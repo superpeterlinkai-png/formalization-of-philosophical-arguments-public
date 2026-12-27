@@ -173,7 +173,7 @@
 {"name": "Recheck.Inquiry.Questions.survives", "back": "若事件有实例且都使 p 成立，甲又在当前表上弱支配乙，则把两者的弱支配比较作为当前答复时，p 满足 Given。p 满足 RCQ 恰在原表有一列满足 p 且甲严格胜乙时。", "limit": "第一道题给出 Given，当前这道题的答复能否保持取决于保留的列。"}
 {"name": "Recheck.Inquiry.Questions.twoQuestions", "back": "若事件有实例且成立时总有 p，则在这套双题安排里，第一题的原答复成立，p 满足 Given。p 满足 RCQ 恰在当前题原表的答复与将它限于 p 后的答复等价时。", "limit": "用第一张表提供 Given 的见证，当前关心的题另有自己的表。"}
 {"name": "Recheck.Inquiry.Questions.whenTied", "back": "若当前表既有 p 列又有非 q 列，表中 p 蕴涵 q，所有 q 列上甲乙同奖，其余列上甲严格胜乙，那么以 p 限定原表作给定题，以原表比较弱支配作当前题，p 满足 Given 却不满足 RCQ。", "limit": "p 无须取遍所有 q 列。只要留下的是同奖的列，严格占优的见证便失去。"}
-{"name": "Recheck.Inquiry.Scope.localUse", "back": "只看在当地说当地话，两条规则的判定完全相同。身在 Podunk 讲到 Quintopino 的西班牙语，按目的地给出的规则成立，要求当下就在那个地方的规则不成立。", "limit": "说话处所与所谈地点分列，判断沿用两处各有一种当地语言的例子。"}
+{"name": "Recheck.Inquiry.Scope.localUse", "back": "当发言地点和所谈的地点相同时，两条规则在任意地点、任意语言上的判定函数相等。身在 Podunk 谈 Quintopino 的西班牙语时，standing 成立，inForceAt 不成立。", "limit": "说话处所与所谈地点分列，判断沿用两处各有一种当地语言的例子。"}
 {"name": "Recheck.Inquiry.Speech.after", "back": "得知后还有发言，恰在得知的时刻严格早于末句时。", "limit": "只把严格在得知以后说出的话记作继续。"}
 {"name": "Recheck.Inquiry.Speech.lastWord", "back": "若得知消息与末句同一时刻，发言和已知消息有重叠，得知后却没有继续发言。", "limit": "两个条件在共同端点处分开。"}
 {"name": "Recheck.Inquiry.Speech.overlap", "back": "发言同已知消息的时间有重叠，恰在得知时刻不晚于末句时刻时。", "limit": "从零开始一直发言，得知后消息一直有效。"}
@@ -375,7 +375,7 @@
 {"name": "Recheck.SongMingStudy.settledHere", "back": "设 f 已是合乎众契的全图。任一界在所有合图中的填法都与 f 相同，当且仅当至少有一契的一条记载及于该界。", "limit": "若无记载，单改这一处仍可合乎众契。此处各界之间未添形状限制。"}
 {"name": "Recheck.SongMingStudy.twice", "back": "从上、下、前、后、左、右任一面转到相对的一面，再转一次，都回到原面。", "limit": "依《大学章句》絜矩六句逐对记录相应方向。"}
 {"name": "Recheck.SongMingStudy.twoWordings", "back": "由公于己能推到公于人，由公于人能推到能公于人，又排除了不公于己却能公于人的情形。若对公于己可以消去双重否定，则公于己与公于人、公于人与能公于人、能公于人与公于己，三组各自等价。", "limit": "《通书》〈公明〉两处分别写「公于人」和「能公于人」。从已经做到推到能做到是补入的一步。"}
-{"name": "Recheck.SongMingStudy.withoutBridge", "back": "能给三项判断赋值，使公于己推出公于人，且不会不公于己却能公于人，而公于人仍真、公于己却假。", "limit": "这里故意抽出从已公于人到能公于人的一步，检验它在论证中的作用。"}
+{"name": "Recheck.SongMingStudy.withoutBridge", "back": "可分别给 A「公于己」、B「公于人」、C「能公于人」赋值，使 A 蕴涵 B，也排除了 A 假而 C 真的情形，同时 B 真而 A 假。", "limit": "〈公明〉的两个说法在这里各占一项。所给赋值令 A、C 假而 B 真，因而没有保留从实际做到推出能做到的条件。"}
 {"name": "Recheck.SpinozaStudy.activeDesire", "back": "可以让理解排除受动，悲哀必为受动，凡不受动必有喜悦或欲望。在标为真的一面已理解，不再悲哀，有欲望却没有喜悦，标为假的另一面仍有悲哀。", "limit": "只取第三部命题 59 的分类，未加上理解本身令人喜悦。"}
 {"name": "Recheck.SpinozaStudy.adviceAtEveryPact", "back": "对一切在当事人遇险时劝其行诈的准则，每次可能的缔约都至少有一位当事人被劝行诈，恰在每次可能的缔约都有一位当事人遇险时成立。", "limit": "所有符合条件的劝告都列入。遇险包括可借失信脱险这一条件。"}
 {"name": "Recheck.SpinozaStudy.consequencesInView", "back": "可使可能情形都没有回爱，求回爱须设想至少一种实现，设想的实现都有回爱，毁灭都引致悲哀，有设想的实现且每种都引致悲哀便不会去求。仍可以既有可能情形，又有毁灭的情形，且确实求回爱。", "limit": "只保留对可能情形的限制，未要求在所设想的情形也承认回爱会使所爱者毁灭。"}

@@ -26,6 +26,14 @@
 ∀ {x : Recheck.Nicod.Form} (v : Nat → Bool), Recheck.Nicod.Ded x → Recheck.Nicod.eval v x = true
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {x : Recheck.Nicod.Form} (v : Nat → Bool), Recheck.Nicod.Ded x → @Eq Bool (Recheck.Nicod.eval v x) true
+~~~
+
+</details>
+
 ## S3
 
 `Recheck.Nicod.mp`　[Lean 声明与证明](../checks/Nicod.lean#L49) · [原条 2677](../entries/09-Russell.md#2677)
@@ -42,13 +50,21 @@
 
 `Recheck.Nicod.twist`　[Lean 声明与证明](../checks/Nicod.lean#L52) · [原条 2676](../entries/09-Russell.md#2676)
 
-已经断定一个形如 p｜(q｜r) 的式，便可推出带着 s、q 倒序的后式。
+若可推出 p｜(q｜r)，则对任一式 s，都可推出「(s｜q) 蕴涵 (p｜s)」。
 
 **范围**　第 35 页。此时还不能用一般三段论。r 从后式消失。
 
 ~~~text
 ∀ {x y z : Recheck.Nicod.Form} (s : Recheck.Nicod.Form), Recheck.Nicod.Ded (x ⋏ y ⋏ z) → Recheck.Nicod.Ded (Recheck.Nicod.I (s ⋏ y) (x ⋏ s))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {x y z : Recheck.Nicod.Form} (s : Recheck.Nicod.Form), Recheck.Nicod.Ded (x.stroke (y.stroke z)) → Recheck.Nicod.Ded (Recheck.Nicod.I (s.stroke y) (x.stroke s))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,17 +78,33 @@
 ∀ (s u t : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (u ⋏ Recheck.Nicod.I t t ⋏ s) ((s ⋏ Recheck.Nicod.I t t) ⋏ u))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (s u t : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (u.stroke ((Recheck.Nicod.I t t).stroke s)) ((s.stroke (Recheck.Nicod.I t t)).stroke u))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Nicod.swing`　[Lean 声明与证明](../checks/Nicod.lean#L63) · [原条 2676](../entries/09-Russell.md#2676)
 
-由 III 和移位得到以原来的 P 收尾的式。
+对任意 p、q、r、s、t，令 A 为 p ⋏ (q ⋏ r)，B 为「(s ⋏ q) 蕴涵 (p ⋏ s)」，则笔画式 (B ⋏ I(t,t)) ⋏ A 可证，其中 I(t,t) 是 t 蕴涵自身。
 
 **范围**　第 36 页 d。这里只改变嵌套位置，未抽出任何一个合取项。
 
 ~~~text
 ∀ (p q r s t : Recheck.Nicod.Form), Recheck.Nicod.Ded ((Recheck.Nicod.B p q s ⋏ Recheck.Nicod.I t t) ⋏ Recheck.Nicod.A p q r)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q r s t : Recheck.Nicod.Form), Recheck.Nicod.Ded (((Recheck.Nicod.B p q s).stroke (Recheck.Nicod.I t t)).stroke (Recheck.Nicod.A p q r))
+~~~
+
+</details>
 
 ## S7
 
@@ -90,7 +122,7 @@
 
 `Recheck.Nicod.perm`　[Lean 声明与证明](../checks/Nicod.lean#L81) · [原条 2676](../entries/09-Russell.md#2676)
 
-可由任意两项的笔画式推出其两项颠倒的式。
+任给 s 和 p，整个蕴涵式「若 s ⋏ p，则 p ⋏ s」可证。
 
 **范围**　第 37 页 Permutation。先取得蕴涵本身。
 
@@ -98,17 +130,33 @@
 ∀ (s p : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (s ⋏ p) (p ⋏ s))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (s p : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (s.stroke p) (p.stroke s))
+~~~
+
+</details>
+
 ## S9
 
 `Recheck.Nicod.turn`　[Lean 声明与证明](../checks/Nicod.lean#L84) · [原条 2677](../entries/09-Russell.md#2677)
 
-已经推得笔画式后，按这个蕴涵作一次推断就能翻转两项。
+若笔画式 x ⋏ y 可证，则 y ⋏ x 也可证。
 
 **范围**　区分证明换序公式和以它处理眼前的一式。
 
 ~~~text
 ∀ {x y : Recheck.Nicod.Form}, Recheck.Nicod.Ded (x ⋏ y) → Recheck.Nicod.Ded (y ⋏ x)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {x y : Recheck.Nicod.Form}, Recheck.Nicod.Ded (x.stroke y) → Recheck.Nicod.Ded (y.stroke x)
+~~~
+
+</details>
 
 ## S10
 
@@ -134,6 +182,14 @@ s 蕴涵 p 与 s 的否定所作的笔画式。
 ∀ (s p : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I s (p ⋏ Recheck.Nicod.N s))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (s p : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I s (p.stroke (Recheck.Nicod.N s)))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Nicod.negative`　[Lean 声明与证明](../checks/Nicod.lean#L96) · [原条 2676](../entries/09-Russell.md#2676)
@@ -145,6 +201,14 @@ s 蕴涵 p 与 s 的否定所作的笔画式。
 ~~~text
 ∀ (p s : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.N p) (s ⋏ p))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p s : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.N p) (s.stroke p))
+~~~
+
+</details>
 
 ## S13
 
@@ -158,11 +222,19 @@ s 蕴涵 p 与 s 的否定所作的笔画式。
 ∀ {p q r : Recheck.Nicod.Form}, Recheck.Nicod.Ded (p ⋏ q ⋏ r) → Recheck.Nicod.Ded (Recheck.Nicod.I p r)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {p q r : Recheck.Nicod.Form}, Recheck.Nicod.Ded (p.stroke (q.stroke r)) → Recheck.Nicod.Ded (Recheck.Nicod.I p r)
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.Nicod.twisted`　[Lean 声明与证明](../checks/Nicod.lean#L107) · [原条 2676](../entries/09-Russell.md#2676)
 
-现在能断言 P 蕴涵 Q 的整个条件式。
+任给 p、q、r、s，从 p ⋏ (q ⋏ r) 到「(s ⋏ q) 蕴涵 (p ⋏ s)」的整个蕴涵式可证。
 
 **范围**　第 38 页 S′。此处不再要求事先有 P 的证明。
 
@@ -182,17 +254,33 @@ s 蕴涵 p 与 s 的否定所作的笔画式。
 ∀ (q s u : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.N ((q ⋏ s) ⋏ u) ⋏ (s ⋏ q) ⋏ u)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (q s u : Recheck.Nicod.Form), Recheck.Nicod.Ded ((Recheck.Nicod.N ((q.stroke s).stroke u)).stroke ((s.stroke q).stroke u))
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.Nicod.syll`　[Lean 声明与证明](../checks/Nicod.lean#L118) · [原条 2676](../entries/09-Russell.md#2676)
 
-第 38 页的一般三段式由 III 可推。
+任给 p、q、r、s，从 p ⋏ (q ⋏ r) 到「(q ⋏ s) 蕴涵 (p ⋏ s)」的整个蕴涵式可证。
 
 **范围**　去掉原来 s、q 的倒序。r 任取，后式只用 q。
 
 ~~~text
 ∀ (p q r s : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.A p q r) (Recheck.Nicod.I (q ⋏ s) (p ⋏ s)))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q r s : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.A p q r) (Recheck.Nicod.I (q.stroke s) (p.stroke s)))
+~~~
+
+</details>
 
 ## S17
 
@@ -230,6 +318,14 @@ s 蕴涵 p 与 s 的否定所作的笔画式。
 ∀ (q p : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I q ((q ⋏ p) ⋏ p))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (q p : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I q ((q.stroke p).stroke p))
+~~~
+
+</details>
+
 ## S20
 
 `Recheck.Nicod.association`　[Lean 声明与证明](../checks/Nicod.lean#L147) · [原条 2673](../entries/09-Russell.md#2673)
@@ -242,11 +338,19 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 ∀ (p q r : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.I p (q ⋏ r)) (Recheck.Nicod.I q (p ⋏ r)))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q r : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.I p (q.stroke r)) (Recheck.Nicod.I q (p.stroke r)))
+~~~
+
+</details>
+
 ## S21
 
 `Recheck.Nicod.second`　[Lean 声明与证明](../checks/Nicod.lean#L153) · [原条 2676](../entries/09-Russell.md#2676)
 
-按这套定义，第二条形式命题由添加得到。
+对任意 p、q，蕴涵式「若 q，则 p 或 q」可证。
 
 **范围**　第 37 页。添加式中用 p 的否定替换那个任取的式。
 
@@ -258,7 +362,7 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 
 `Recheck.Nicod.third`　[Lean 声明与证明](../checks/Nicod.lean#L156) · [原条 2676](../entries/09-Russell.md#2676)
 
-第三条形式命题从笔画换位得到。
+任给 p、q，蕴涵式「若 p 或 q，则 q 或 p」可证。
 
 **范围**　代入两个否定式。颠倒式在语法上还得单独给出。
 
@@ -282,7 +386,7 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 
 `Recheck.Nicod.fifth`　[Lean 声明与证明](../checks/Nicod.lean#L163) · [原条 2674](../entries/09-Russell.md#2674)
 
-第五条形式命题由先后三段式和 Association 得到。
+任取 p、q、r，整个蕴涵式「若 q 蕴涵 r，则 (p 或 q) 蕴涵 (p 或 r)」可证。
 
 **范围**　第 39 页 Summation。第一项代入否定，后两项在中间式中各重复。
 
@@ -302,6 +406,14 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 ¬Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.I (Recheck.Nicod.Form.letter 0) (Recheck.Nicod.Form.letter 1 ⋏ Recheck.Nicod.Form.letter 2)) (Recheck.Nicod.I (Recheck.Nicod.Form.letter 1) (Recheck.Nicod.Form.letter 0 ⋏ Recheck.Nicod.Form.letter 3)))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Not (Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.I (Recheck.Nicod.Form.letter 0) ((Recheck.Nicod.Form.letter 1).stroke (Recheck.Nicod.Form.letter 2))) (Recheck.Nicod.I (Recheck.Nicod.Form.letter 1) ((Recheck.Nicod.Form.letter 0).stroke (Recheck.Nicod.Form.letter 3)))))
+~~~
+
+</details>
+
 ## S26
 
 `Recheck.Nicod.definingI`　[Lean 声明与证明](../checks/Nicod.lean#L175) · [原条 2676](../entries/09-Russell.md#2676)
@@ -313,6 +425,14 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 ~~~text
 ∀ (p q : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.I p q) (Recheck.Nicod.O (Recheck.Nicod.N p) q)) ∧ Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.O (Recheck.Nicod.N p) q) (Recheck.Nicod.I p q))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q : Recheck.Nicod.Form), And (Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.I p q) (Recheck.Nicod.O (Recheck.Nicod.N p) q))) (Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.O (Recheck.Nicod.N p) q) (Recheck.Nicod.I p q)))
+~~~
+
+</details>
 
 ## S27
 
@@ -326,6 +446,14 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 ∀ {x y : Recheck.Nicod.Form}, Recheck.Nicod.Ded (Recheck.Nicod.I x y) → ∀ (r : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (y ⋏ r) (x ⋏ r)) ∧ Recheck.Nicod.Ded (Recheck.Nicod.I (r ⋏ y) (r ⋏ x))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {x y : Recheck.Nicod.Form}, Recheck.Nicod.Ded (Recheck.Nicod.I x y) → ∀ (r : Recheck.Nicod.Form), And (Recheck.Nicod.Ded (Recheck.Nicod.I (y.stroke r) (x.stroke r))) (Recheck.Nicod.Ded (Recheck.Nicod.I (r.stroke y) (r.stroke x)))
+~~~
+
+</details>
+
 ## S28
 
 `Recheck.Nicod.definingBar`　[Lean 声明与证明](../checks/Nicod.lean#L187) · [原条 2659](../entries/09-Russell.md#2659)
@@ -337,6 +465,14 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 ~~~text
 ∀ (p q : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (p ⋏ q) (Recheck.Nicod.O (Recheck.Nicod.N p) (Recheck.Nicod.N q))) ∧ Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.O (Recheck.Nicod.N p) (Recheck.Nicod.N q)) (p ⋏ q))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q : Recheck.Nicod.Form), And (Recheck.Nicod.Ded (Recheck.Nicod.I (p.stroke q) (Recheck.Nicod.O (Recheck.Nicod.N p) (Recheck.Nicod.N q)))) (Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.O (Recheck.Nicod.N p) (Recheck.Nicod.N q)) (p.stroke q)))
+~~~
+
+</details>
 
 ## S29
 
@@ -362,6 +498,14 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 ∀ (p q : Recheck.Nicod.Form), Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.C p q) (Recheck.Nicod.N (Recheck.Nicod.O (Recheck.Nicod.N p) (Recheck.Nicod.N q)))) ∧ Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.N (Recheck.Nicod.O (Recheck.Nicod.N p) (Recheck.Nicod.N q))) (Recheck.Nicod.C p q))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q : Recheck.Nicod.Form), And (Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.C p q) (Recheck.Nicod.N (Recheck.Nicod.O (Recheck.Nicod.N p) (Recheck.Nicod.N q))))) (Recheck.Nicod.Ded (Recheck.Nicod.I (Recheck.Nicod.N (Recheck.Nicod.O (Recheck.Nicod.N p) (Recheck.Nicod.N q))) (Recheck.Nicod.C p q)))
+~~~
+
+</details>
+
 ## S31
 
 `Recheck.Nicod.justOne`　[Lean 声明与证明](../checks/Nicod.lean#L214) · [原条 2676](../entries/09-Russell.md#2676)
@@ -373,6 +517,14 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 ~~~text
 ∀ {x : Recheck.Nicod.Form}, Recheck.Nicod.Literal x ↔ x = Recheck.Nicod.printed
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {x : Recheck.Nicod.Form}, Iff (Recheck.Nicod.Literal x) (@Eq Recheck.Nicod.Form x Recheck.Nicod.printed)
+~~~
+
+</details>
 
 ## S32
 
@@ -386,14 +538,30 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 ∀ {x : Recheck.Nicod.Form}, Recheck.Nicod.Explicit x ↔ Recheck.Nicod.Ded x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {x : Recheck.Nicod.Form}, Iff (Recheck.Nicod.Explicit x) (Recheck.Nicod.Ded x)
+~~~
+
+</details>
+
 ## S33
 
 `Recheck.Nicod.separates`　[Lean 声明与证明](../checks/Nicod.lean#L242) · [原条 2676](../entries/09-Russell.md#2676)
 
-自身蕴涵正好能分开这两种读法。
+第零个字母对自身的蕴涵式，按明许代入的 Explicit 读法可得，按 Literal 的字面读法不可得。
 
 **范围**　图式允许任意代入时可推。从只准用规则 II 的固定印式推不出来。
 
 ~~~text
 Recheck.Nicod.Explicit (Recheck.Nicod.I (Recheck.Nicod.Form.letter 0) (Recheck.Nicod.Form.letter 0)) ∧ ¬Recheck.Nicod.Literal (Recheck.Nicod.I (Recheck.Nicod.Form.letter 0) (Recheck.Nicod.Form.letter 0))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (Recheck.Nicod.Explicit (Recheck.Nicod.I (Recheck.Nicod.Form.letter 0) (Recheck.Nicod.Form.letter 0))) (Not (Recheck.Nicod.Literal (Recheck.Nicod.I (Recheck.Nicod.Form.letter 0) (Recheck.Nicod.Form.letter 0))))
+~~~
+
+</details>

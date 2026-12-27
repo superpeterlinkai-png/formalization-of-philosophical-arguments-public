@@ -14,6 +14,14 @@
 ∀ {A : Type u_1}, (∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ) ↔ ∀ (I : Type u_1) (F : I → A → Prop), (∀ (i : I), ∃ (a : A), F i a) → ∃ (S : A → I → Prop), PhilosophyLean.Russell.Book.Selections.Represents F S
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1}, Iff (@Exists (Recheck.Zermelo.Mark A) fun (γ : Recheck.Zermelo.Mark A) => @Recheck.Zermelo.Choice A γ) (∀ (I : Type u_1) (F : I → A → Prop), (∀ (i : I), @Exists A fun (a : A) => F i a) → @Exists (A → I → Prop) fun (S : A → I → Prop) => @PhilosophyLean.Russell.Book.Selections.Represents A I F S)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Zermelo.ofPick`　[Lean 声明与证明](../checks/Zermelo.lean#L40) · [原条 2644](../entries/09-Russell.md#2644)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {A : Type u_1}, PhilosophyLean.Russell.Book.Multiplicative (PhilosophyLean.Russell.Book.Selections.Live A) A → ∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1}, PhilosophyLean.Russell.Book.Multiplicative (PhilosophyLean.Russell.Book.Selections.Live A) A → @Exists (Recheck.Zermelo.Mark A) fun (γ : Recheck.Zermelo.Mark A) => @Recheck.Zermelo.Choice A γ
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → ∀ (C D : Recheck.Zermelo.Chain γ), Recheck.Zermelo.Initial C D ∨ Recheck.Zermelo.Initial D C
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → @Recheck.Zermelo.Choice A γ → ∀ (C D : @Recheck.Zermelo.Chain A γ), Or (@Recheck.Zermelo.Initial A γ C D) (@Recheck.Zermelo.Initial A γ D C)
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Zermelo.agrees`　[Lean 声明与证明](../checks/Zermelo.lean#L99) · [原条 2644](../entries/09-Russell.md#2644)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → ∀ (C : Recheck.Zermelo.Chain γ) {x : A}, C.mem x → ∀ (y : A), C.less y x ↔ Recheck.Zermelo.Earlier γ y x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → @Recheck.Zermelo.Choice A γ → ∀ (C : @Recheck.Zermelo.Chain A γ) {x : A}, @Recheck.Zermelo.Chain.mem A γ C x → ∀ (y : A), Iff (@Recheck.Zermelo.Chain.less A γ C y x) (@Recheck.Zermelo.Earlier A γ y x)
+~~~
+
+</details>
 
 ## S5
 
@@ -62,11 +94,19 @@
 ∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → ∀ (x : A), Recheck.Zermelo.Occurs γ x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → @Recheck.Zermelo.Choice A γ → ∀ (x : A), @Recheck.Zermelo.Occurs A γ x
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Zermelo.wellOrder`　[Lean 声明与证明](../checks/Zermelo.lean#L204) · [原条 2644](../entries/09-Russell.md#2644)
 
-固定一次选取后，原域上存在依它取遍各项的良序。
+在排中律下，若 γ 为每个非空类恰选定一个成员，则由所有合规 γ 序的先后取并所得的 Earlier γ 本身是良序，并且每项 x 都是 γ 从所有不先于 x 的项中选出的成员。
 
 **范围**　罗素第 123 页的“直至取完”现在由并与添一项证明。A 可以为空，序的各点也可以有无穷多前项。
 
@@ -74,17 +114,33 @@
 ∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → Recheck.Zermelo.Follows γ (Recheck.Zermelo.Earlier γ)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → @Recheck.Zermelo.Choice A γ → @Recheck.Zermelo.Follows A γ (@Recheck.Zermelo.Earlier A γ)
+~~~
+
+</details>
+
 ## S7
 
 `Recheck.Zermelo.determined`　[Lean 声明与证明](../checks/Zermelo.lean#L226) · [原条 2644](../entries/09-Russell.md#2644)
 
-同一个 γ 决定的全域良序唯一。
+假定排中律，且 γ 为每个非空类恰选定一个成员。原域上每个依 γ 逐项取出的良序 R 都等于所有合规 γ 序先后关系的并 Earlier γ。
 
 **范围**　第 516 页。良序只询问各初段的补，γ 还要在其余非空子类上有值。
 
 ~~~text
 ∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → ∀ {R : A → A → Prop}, Recheck.Zermelo.Follows γ R → R = Recheck.Zermelo.Earlier γ
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → @Recheck.Zermelo.Choice A γ → ∀ {R : A → A → Prop}, @Recheck.Zermelo.Follows A γ R → @Eq (A → A → Prop) R (@Recheck.Zermelo.Earlier A γ)
+~~~
+
+</details>
 
 ## S8
 
@@ -98,6 +154,14 @@
 ∀ {A : Type u_1}, Recheck.Zermelo.EM → ∀ {R : A → A → Prop}, PhilosophyLean.Russell.Book.WellOrdered R → Recheck.Zermelo.Choice (Recheck.Zermelo.minimum R) ∧ Recheck.Zermelo.Follows (Recheck.Zermelo.minimum R) R
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1}, Recheck.Zermelo.EM → ∀ {R : A → A → Prop}, @PhilosophyLean.Russell.Book.WellOrdered A R → And (@Recheck.Zermelo.Choice A (@Recheck.Zermelo.minimum A R)) (@Recheck.Zermelo.Follows A (@Recheck.Zermelo.minimum A R) R)
+~~~
+
+</details>
+
 ## S9
 
 `Recheck.Zermelo.zermelo`　[Lean 声明与证明](../checks/Zermelo.lean#L243) · [原条 2644](../entries/09-Russell.md#2644)
@@ -110,11 +174,19 @@
 ∀ {A : Type u_1}, Recheck.Zermelo.EM → ((∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ) ↔ ∃ (R : A → A → Prop), PhilosophyLean.Russell.Book.WellOrdered R)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1}, Recheck.Zermelo.EM → Iff (@Exists (Recheck.Zermelo.Mark A) fun (γ : Recheck.Zermelo.Mark A) => @Recheck.Zermelo.Choice A γ) (@Exists (A → A → Prop) fun (R : A → A → Prop) => @PhilosophyLean.Russell.Book.WellOrdered A R)
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.Zermelo.three`　[Lean 声明与证明](../checks/Zermelo.lean#L261) · [原条 2644](../entries/09-Russell.md#2644)
 
-三个位置按给定先后组成良序。
+在排中律下，三个位置上的指定关系 lt 是良序。
 
 **范围**　显式讨论非空部类是否含头两项，不需要给所有部类预设判定函数。
 
@@ -122,17 +194,33 @@
 Recheck.Zermelo.EM → PhilosophyLean.Russell.Book.WellOrdered Recheck.Zermelo.lt
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Recheck.Zermelo.EM → @PhilosophyLean.Russell.Book.WellOrdered Recheck.Zermelo.Place Recheck.Zermelo.lt
+~~~
+
+</details>
+
 ## S11
 
 `Recheck.Zermelo.sameOrder`　[Lean 声明与证明](../checks/Zermelo.lean#L293) · [原条 2644](../entries/09-Russell.md#2644)
 
-让第二个代表关系只在有首尾、缺中项的子类中改选末项，两个关系仍给出同一良序。
+假定排中律。在给定三项序中，取首项的关系和 track 都是选择关系，二者不同，但按各自合规的序取得的先后关系都恰是原序 lt。
 
 **范围**　此处三个余部分别是全域、末两项、末项。原文没有指定这个例子。
 
 ~~~text
 Recheck.Zermelo.EM → Recheck.Zermelo.Choice (Recheck.Zermelo.minimum Recheck.Zermelo.lt) ∧ Recheck.Zermelo.Choice Recheck.Zermelo.track ∧ Recheck.Zermelo.minimum Recheck.Zermelo.lt ≠ Recheck.Zermelo.track ∧ Recheck.Zermelo.Earlier (Recheck.Zermelo.minimum Recheck.Zermelo.lt) = Recheck.Zermelo.lt ∧ Recheck.Zermelo.Earlier Recheck.Zermelo.track = Recheck.Zermelo.lt
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Recheck.Zermelo.EM → And (@Recheck.Zermelo.Choice Recheck.Zermelo.Place (@Recheck.Zermelo.minimum Recheck.Zermelo.Place Recheck.Zermelo.lt)) (And (@Recheck.Zermelo.Choice Recheck.Zermelo.Place Recheck.Zermelo.track) (And (@Ne (Recheck.Zermelo.Mark Recheck.Zermelo.Place) (@Recheck.Zermelo.minimum Recheck.Zermelo.Place Recheck.Zermelo.lt) Recheck.Zermelo.track) (And (@Eq (Recheck.Zermelo.Place → Recheck.Zermelo.Place → Prop) (@Recheck.Zermelo.Earlier Recheck.Zermelo.Place (@Recheck.Zermelo.minimum Recheck.Zermelo.Place Recheck.Zermelo.lt)) Recheck.Zermelo.lt) (@Eq (Recheck.Zermelo.Place → Recheck.Zermelo.Place → Prop) (@Recheck.Zermelo.Earlier Recheck.Zermelo.Place Recheck.Zermelo.track) Recheck.Zermelo.lt))))
+~~~
+
+</details>
 
 ## S12
 
@@ -146,6 +234,14 @@ Recheck.Zermelo.EM → Recheck.Zermelo.Choice (Recheck.Zermelo.minimum Recheck.Z
 Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell.Book.ProductNonzero (PhilosophyLean.Russell.Book.Selections.tagged fun (x : I) (x : A) => True) ↔ I → Nonempty A
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), Iff (@PhilosophyLean.Russell.Book.ProductNonzero I (Prod A I) (@PhilosophyLean.Russell.Book.Selections.tagged A I fun (x : I) (x : A) => True)) (I → Nonempty A)
+~~~
+
+</details>
+
 ## S13
 
 `Recheck.Zermelo.emptyCopies`　[Lean 声明与证明](../checks/Zermelo.lean#L339) · [原条 2642](../entries/09-Russell.md#2642)
@@ -157,6 +253,14 @@ Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell
 ~~~text
 ∀ {I : Type u_1} (i j : I), PhilosophyLean.Russell.Book.Selections.tagged (fun (x : I) (x : Empty) => True) i = PhilosophyLean.Russell.Book.Selections.tagged (fun (x : I) (x : Empty) => True) j
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type u_1} (i j : I), @Eq (Prod Empty I → Prop) (@PhilosophyLean.Russell.Book.Selections.tagged Empty I (fun (x : I) (x : Empty) => True) i) (@PhilosophyLean.Russell.Book.Selections.tagged Empty I (fun (x : I) (x : Empty) => True) j)
+~~~
+
+</details>
 
 ## S14
 
@@ -170,6 +274,14 @@ Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell
 ∀ {I : Type u_2} {D : I → Type u_1} {E : I → Type u_3}, PhilosophyLean.Russell.Book.Multiplicative I (Sigma (Recheck.Zermelo.BijAt D E)) → (∀ (i : I), PhilosophyLean.Russell.Book.Infinite.Same (D i) (E i)) → ∃ (f : (i : I) → D i → E i), ∀ (i : I), PhilosophyLean.Russell.Book.Infinite.Inj (f i) ∧ PhilosophyLean.Russell.Book.Infinite.Onto (f i)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type u_2} {D : I → Type u_1} {E : I → Type u_3}, PhilosophyLean.Russell.Book.Multiplicative I (@Sigma I (@Recheck.Zermelo.BijAt I D E)) → (∀ (i : I), PhilosophyLean.Russell.Book.Infinite.Same (D i) (E i)) → @Exists ((i : I) → D i → E i) fun (f : (i : I) → D i → E i) => ∀ (i : I), And (@PhilosophyLean.Russell.Book.Infinite.Inj (D i) (E i) (f i)) (@PhilosophyLean.Russell.Book.Infinite.Onto (D i) (E i) (f i))
+~~~
+
+</details>
+
 ## S15
 
 `Recheck.Zermelo.together`　[Lean 声明与证明](../checks/Zermelo.lean#L361) · [原条 2645](../entries/09-Russell.md#2645)
@@ -181,6 +293,14 @@ Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell
 ~~~text
 ∀ {I : Type u_2} {D : I → Type u_1} {E : I → Type u_3}, PhilosophyLean.Russell.Book.Multiplicative I (Sigma (Recheck.Zermelo.BijAt D E)) → (∀ (i : I), PhilosophyLean.Russell.Book.Infinite.Same (D i) (E i)) → PhilosophyLean.Russell.Book.Infinite.Same (Sigma D) (Sigma E)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type u_2} {D : I → Type u_1} {E : I → Type u_3}, PhilosophyLean.Russell.Book.Multiplicative I (@Sigma I (@Recheck.Zermelo.BijAt I D E)) → (∀ (i : I), PhilosophyLean.Russell.Book.Infinite.Same (D i) (E i)) → PhilosophyLean.Russell.Book.Infinite.Same (@Sigma I D) (@Sigma I E)
+~~~
+
+</details>
 
 ## S16
 
@@ -194,6 +314,14 @@ Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell
 ∀ {n : Nat} {B : Fin n → Type u_1} {C : Fin n → Type u_2}, (∀ (i : Fin n), PhilosophyLean.Russell.Book.Infinite.Same (B i) (C i)) → PhilosophyLean.Russell.Book.Infinite.Same (Sigma B) (Sigma C)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {n : Nat} {B : Fin n → Type u_1} {C : Fin n → Type u_2}, (∀ (i : Fin n), PhilosophyLean.Russell.Book.Infinite.Same (B i) (C i)) → PhilosophyLean.Russell.Book.Infinite.Same (@Sigma (Fin n) B) (@Sigma (Fin n) C)
+~~~
+
+</details>
+
 ## S17
 
 `Recheck.Zermelo.removeOutsiders`　[Lean 声明与证明](../checks/Zermelo.lean#L377) · [原条 2639](../entries/09-Russell.md#2639)
@@ -205,6 +333,14 @@ Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell
 ~~~text
 ∀ {A : Type u_1} {I : Type u_2} {F : I → A → Prop} {D : A → Prop}, Recheck.Zermelo.OneInEach F D → PhilosophyLean.Russell.Book.Selections.Seats F fun (a : A) => D a ∧ ∃ (i : I), F i a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {I : Type u_2} {F : I → A → Prop} {D : A → Prop}, @Recheck.Zermelo.OneInEach A I F D → @PhilosophyLean.Russell.Book.Selections.Seats A I F fun (a : A) => And (D a) (@Exists I fun (i : I) => F i a)
+~~~
+
+</details>
 
 ## S18
 
@@ -218,6 +354,14 @@ Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell
 ∀ {A : Type u_1} {I : Type u_2} (F : I → A → Prop), (∃ (R : A → I → Prop), PhilosophyLean.Russell.Book.Selections.Represents F R) ↔ ∃ (D : A × I → Prop), Recheck.Zermelo.OneInEach (PhilosophyLean.Russell.Book.Selections.tagged F) D
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {I : Type u_2} (F : I → A → Prop), Iff (@Exists (A → I → Prop) fun (R : A → I → Prop) => @PhilosophyLean.Russell.Book.Selections.Represents A I F R) (@Exists (Prod A I → Prop) fun (D : Prod A I → Prop) => @Recheck.Zermelo.OneInEach (Prod A I) I (@PhilosophyLean.Russell.Book.Selections.tagged A I F) D)
+~~~
+
+</details>
+
 ## S19
 
 `Recheck.Zermelo.exclusiveForm`　[Lean 声明与证明](../checks/Zermelo.lean#L420) · [原条 2644](../entries/09-Russell.md#2644)
@@ -229,6 +373,14 @@ Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell
 ~~~text
 Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Iff Recheck.Zermelo.Exclusive (∀ (A : Type u_1), @Exists (Recheck.Zermelo.Mark A) fun (γ : Recheck.Zermelo.Mark A) => @Recheck.Zermelo.Choice A γ)
+~~~
+
+</details>
 
 ## S20
 
@@ -242,6 +394,14 @@ Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (γ : Recheck.Zermelo.Mark
 Recheck.Zermelo.Restricted ↔ ∀ (A : Type u_1), ∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Iff Recheck.Zermelo.Restricted (∀ (A : Type u_1), @Exists (Recheck.Zermelo.Mark A) fun (γ : Recheck.Zermelo.Mark A) => @Recheck.Zermelo.Choice A γ)
+~~~
+
+</details>
+
 ## S21
 
 `Recheck.Zermelo.allOrders`　[Lean 声明与证明](../checks/Zermelo.lean#L458) · [原条 2644](../entries/09-Russell.md#2644)
@@ -253,6 +413,14 @@ Recheck.Zermelo.Restricted ↔ ∀ (A : Type u_1), ∃ (γ : Recheck.Zermelo.Mar
 ~~~text
 Recheck.Zermelo.EM → (Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (R : A → A → Prop), PhilosophyLean.Russell.Book.WellOrdered R)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Recheck.Zermelo.EM → Iff Recheck.Zermelo.Exclusive (∀ (A : Type u_1), @Exists (A → A → Prop) fun (R : A → A → Prop) => @PhilosophyLean.Russell.Book.WellOrdered A R)
+~~~
+
+</details>
 
 ## S22
 
@@ -266,6 +434,14 @@ Recheck.Zermelo.EM → (Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (R
 ∀ {A B J : Type u_1} {F : J → A → Prop} {G : J → B → Prop}, PhilosophyLean.Russell.Book.Selections.Apart F → PhilosophyLean.Russell.Book.Selections.Apart G → ∀ {T : (A → B → Prop) → J → Prop}, PhilosophyLean.Russell.Book.Selections.Represents (fun (i : J) => Recheck.Zermelo.Pairs (F i) (G i)) T → Recheck.Zermelo.Pairs (Recheck.Zermelo.members F) (Recheck.Zermelo.members G) (Recheck.Zermelo.bundle T)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B J : Type u_1} {F : J → A → Prop} {G : J → B → Prop}, @PhilosophyLean.Russell.Book.Selections.Apart A J F → @PhilosophyLean.Russell.Book.Selections.Apart B J G → ∀ {T : (A → B → Prop) → J → Prop}, @PhilosophyLean.Russell.Book.Selections.Represents (A → B → Prop) J (fun (i : J) => @Recheck.Zermelo.Pairs A B (F i) (G i)) T → @Recheck.Zermelo.Pairs A B (@Recheck.Zermelo.members A J F) (@Recheck.Zermelo.members B J G) (@Recheck.Zermelo.bundle A B J T)
+~~~
+
+</details>
+
 ## S23
 
 `Recheck.Zermelo.logicalSum`　[Lean 声明与证明](../checks/Zermelo.lean#L506) · [原条 2645](../entries/09-Russell.md#2645)
@@ -278,17 +454,33 @@ Recheck.Zermelo.EM → (Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (R
 ∀ {A B J : Type u_1}, Recheck.Zermelo.Exclusive → ∀ {F : J → A → Prop} {G : J → B → Prop}, PhilosophyLean.Russell.Book.Selections.Apart F → PhilosophyLean.Russell.Book.Selections.Apart G → (∀ (i : J), ∃ (R : A → B → Prop), Recheck.Zermelo.Pairs (F i) (G i) R) → ∃ (S : A → B → Prop), Recheck.Zermelo.Pairs (Recheck.Zermelo.members F) (Recheck.Zermelo.members G) S
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B J : Type u_1}, Recheck.Zermelo.Exclusive → ∀ {F : J → A → Prop} {G : J → B → Prop}, @PhilosophyLean.Russell.Book.Selections.Apart A J F → @PhilosophyLean.Russell.Book.Selections.Apart B J G → (∀ (i : J), @Exists (A → B → Prop) fun (R : A → B → Prop) => @Recheck.Zermelo.Pairs A B (F i) (G i) R) → @Exists (A → B → Prop) fun (S : A → B → Prop) => @Recheck.Zermelo.Pairs A B (@Recheck.Zermelo.members A J F) (@Recheck.Zermelo.members B J G) S
+~~~
+
+</details>
+
 ## S24
 
 `Recheck.Zermelo.twoDistricts`　[Lean 声明与证明](../checks/Zermelo.lean#L516) · [原条 2640](../entries/09-Russell.md#2640)
 
-恰有两个选区时，两种不同的逐区人选能给出同一名单，当且仅当至少有两名选民为双方共有。
+在排中律下，恰有两个选区时，两套不同的逐区人选能给出同一名单，当且仅当至少有两名相异的选民同时属于两个选区。
 
 **范围**　第 120 页。每区必选且只选一人。若一个位置变了，原来那人只能在另一位置重现。
 
 ~~~text
 ∀ {A : Type u_1}, Recheck.Zermelo.EM → ∀ (F : Bool → A → Prop), (∃ (s : Bool → A), ∃ (t : Bool → A), PhilosophyLean.Russell.Book.Selector F s ∧ PhilosophyLean.Russell.Book.Selector F t ∧ s ≠ t ∧ Recheck.Zermelo.SameList s t) ↔ ∃ (a : A), ∃ (b : A), a ≠ b ∧ (∀ (i : Bool), F i a) ∧ ∀ (i : Bool), F i b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1}, Recheck.Zermelo.EM → ∀ (F : Bool → A → Prop), Iff (@Exists (Bool → A) fun (s : Bool → A) => @Exists (Bool → A) fun (t : Bool → A) => And (@PhilosophyLean.Russell.Book.Selector Bool A F s) (And (@PhilosophyLean.Russell.Book.Selector Bool A F t) (And (@Ne (Bool → A) s t) (@Recheck.Zermelo.SameList A Bool s t)))) (@Exists A fun (a : A) => @Exists A fun (b : A) => And (@Ne A a b) (And (∀ (i : Bool), F i a) (∀ (i : Bool), F i b)))
+~~~
+
+</details>
 
 ## S25
 
@@ -302,6 +494,14 @@ Recheck.Zermelo.EM → (Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (R
 ∃ (F : Recheck.Zermelo.Place → Recheck.Zermelo.Place → Prop), ∃ (s : Recheck.Zermelo.Place → Recheck.Zermelo.Place), ∃ (t : Recheck.Zermelo.Place → Recheck.Zermelo.Place), (∀ (i j x y : Recheck.Zermelo.Place), i ≠ j → F i x → F j x → F i y → F j y → x = y) ∧ PhilosophyLean.Russell.Book.Selector F s ∧ PhilosophyLean.Russell.Book.Selector F t ∧ s ≠ t ∧ Recheck.Zermelo.SameList s t
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Recheck.Zermelo.Place → Recheck.Zermelo.Place → Prop) fun (F : Recheck.Zermelo.Place → Recheck.Zermelo.Place → Prop) => @Exists (Recheck.Zermelo.Place → Recheck.Zermelo.Place) fun (s : Recheck.Zermelo.Place → Recheck.Zermelo.Place) => @Exists (Recheck.Zermelo.Place → Recheck.Zermelo.Place) fun (t : Recheck.Zermelo.Place → Recheck.Zermelo.Place) => And (∀ (i j x y : Recheck.Zermelo.Place), @Ne Recheck.Zermelo.Place i j → F i x → F j x → F i y → F j y → @Eq Recheck.Zermelo.Place x y) (And (@PhilosophyLean.Russell.Book.Selector Recheck.Zermelo.Place Recheck.Zermelo.Place F s) (And (@PhilosophyLean.Russell.Book.Selector Recheck.Zermelo.Place Recheck.Zermelo.Place F t) (And (@Ne (Recheck.Zermelo.Place → Recheck.Zermelo.Place) s t) (@Recheck.Zermelo.SameList Recheck.Zermelo.Place Recheck.Zermelo.Place s t))))
+~~~
+
+</details>
+
 ## S26
 
 `Recheck.Zermelo.empty`　[Lean 声明与证明](../checks/Zermelo.lean#L583) · [原条 2655](../entries/09-Russell.md#2655)
@@ -313,3 +513,11 @@ Recheck.Zermelo.EM → (Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (R
 ~~~text
 ∀ {A : Type u_1} {I : Type u_2}, Recheck.Zermelo.EM → (PhilosophyLean.Russell.Book.Multiplicative I A ↔ ∀ (F : I → A → Prop), ¬PhilosophyLean.Russell.Book.ProductNonzero F ↔ ∃ (i : I), ∀ (a : A), ¬F i a)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {I : Type u_2}, Recheck.Zermelo.EM → Iff (PhilosophyLean.Russell.Book.Multiplicative I A) (∀ (F : I → A → Prop), Iff (Not (@PhilosophyLean.Russell.Book.ProductNonzero I A F)) (@Exists I fun (i : I) => ∀ (a : A), Not (F i a)))
+~~~
+
+</details>

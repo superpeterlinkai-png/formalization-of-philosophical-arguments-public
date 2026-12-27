@@ -14,6 +14,14 @@
 ∀ {A : Type} (hasSense : (A → Bool) → Prop) (q : PhilosophyLean.Wittgenstein.Formula A), (∀ (v : A → Bool), hasSense v → PhilosophyLean.Wittgenstein.Ground q v) → (∃ (v : A → Bool), ¬PhilosophyLean.Wittgenstein.Ground q v) → ∃ (v : A → Bool), ¬hasSense v
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (hasSense : (A → Bool) → Prop) (q : PhilosophyLean.Wittgenstein.Formula A), (∀ (v : A → Bool), hasSense v → @PhilosophyLean.Wittgenstein.Ground A q v) → (@Exists (A → Bool) fun (v : A → Bool) => Not (@PhilosophyLean.Wittgenstein.Ground A q v)) → @Exists (A → Bool) fun (v : A → Bool) => Not (hasSense v)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Tractatus.sufficientOnly`　[Lean 声明与证明](../checks/Tractatus.lean#L23)
@@ -25,6 +33,14 @@
 ~~~text
 let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x : Bool → Bool) => True; (∀ (v : Bool → Bool), PhilosophyLean.Wittgenstein.Ground q v → hasSense v) ∧ (∃ (v : Bool → Bool), ¬PhilosophyLean.Wittgenstein.Ground q v) ∧ (∃ (v : Bool → Bool), PhilosophyLean.Wittgenstein.Ground q v) ∧ ∀ (v : Bool → Bool), hasSense v
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let q := @PhilosophyLean.Wittgenstein.Formula.atom Bool true; let hasSense := fun (x : Bool → Bool) => True; And (∀ (v : Bool → Bool), @PhilosophyLean.Wittgenstein.Ground Bool q v → hasSense v) (And (@Exists (Bool → Bool) fun (v : Bool → Bool) => Not (@PhilosophyLean.Wittgenstein.Ground Bool q v)) (And (@Exists (Bool → Bool) fun (v : Bool → Bool) => @PhilosophyLean.Wittgenstein.Ground Bool q v) (∀ (v : Bool → Bool), hasSense v)))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ∀ {I : Type} (p : PhilosophyLean.Wittgenstein.Formula I) (v w : I → Bool), (∀ (i : I), i ∈ Recheck.Tractatus.used p → v i = w i) → PhilosophyLean.Wittgenstein.eval v p = PhilosophyLean.Wittgenstein.eval w p
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type} (p : PhilosophyLean.Wittgenstein.Formula I) (v w : I → Bool), (∀ (i : I), @Membership.mem I (List I) (@List.instMembership I) i (@Recheck.Tractatus.used I p) → @Eq Bool (v i) (w i)) → @Eq Bool (@PhilosophyLean.Wittgenstein.eval I v p) (@PhilosophyLean.Wittgenstein.eval I w p)
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Tractatus.bitCheck`　[Lean 声明与证明](../checks/Tractatus.lean#L59)
@@ -49,6 +73,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ~~~text
 ∀ {I : Type} (v w : I → Bool) (i : I), PhilosophyLean.Wittgenstein.Ground (Recheck.Tractatus.matchAt v i) w ↔ w i = v i
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type} (v w : I → Bool) (i : I), Iff (@PhilosophyLean.Wittgenstein.Ground I (@Recheck.Tractatus.matchAt I v i) w) (@Eq Bool (w i) (v i))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ∀ {I : Type} (p q : PhilosophyLean.Wittgenstein.Formula I) (v : I → Bool), PhilosophyLean.Wittgenstein.Ground (PhilosophyLean.Tractatus.both p q) v ↔ PhilosophyLean.Wittgenstein.Ground p v ∧ PhilosophyLean.Wittgenstein.Ground q v
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type} (p q : PhilosophyLean.Wittgenstein.Formula I) (v : I → Bool), Iff (@PhilosophyLean.Wittgenstein.Ground I (@PhilosophyLean.Tractatus.both I p q) v) (And (@PhilosophyLean.Wittgenstein.Ground I p v) (@PhilosophyLean.Wittgenstein.Ground I q v))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Tractatus.profileCheck`　[Lean 声明与证明](../checks/Tractatus.lean#L67)
@@ -73,6 +113,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ~~~text
 ∀ {I : Type} (v w : I → Bool) (i : I) (js : List I), PhilosophyLean.Wittgenstein.Ground (Recheck.Tractatus.profile v i js) w ↔ w i = v i ∧ ∀ (j : I), j ∈ js → w j = v j
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type} (v w : I → Bool) (i : I) (js : List I), Iff (@PhilosophyLean.Wittgenstein.Ground I (@Recheck.Tractatus.profile I v i js) w) (And (@Eq Bool (w i) (v i)) (∀ (j : I), @Membership.mem I (List I) (@List.instMembership I) j js → @Eq Bool (w j) (v j)))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ∀ {I O : Type} (f : O → I → Bool) (a : O), (∃ (p : PhilosophyLean.Wittgenstein.Formula I), PhilosophyLean.TractatusReview.Singles (fun (o : O) => PhilosophyLean.Wittgenstein.Ground p (f o)) a) ↔ ∃ (i : I), ∃ (js : List I), ∀ (b : O), f b i = f a i → (∀ (j : I), j ∈ js → f b j = f a j) → b = a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I O : Type} (f : O → I → Bool) (a : O), Iff (@Exists (PhilosophyLean.Wittgenstein.Formula I) fun (p : PhilosophyLean.Wittgenstein.Formula I) => @PhilosophyLean.TractatusReview.Singles O (fun (o : O) => @PhilosophyLean.Wittgenstein.Ground I p (f o)) a) (@Exists I fun (i : I) => @Exists (List I) fun (js : List I) => ∀ (b : O), @Eq Bool (f b i) (f a i) → (∀ (j : I), @Membership.mem I (List I) (@List.instMembership I) j js → @Eq Bool (f b j) (f a j)) → @Eq O b a)
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.Tractatus.shortlist`　[Lean 声明与证明](../checks/Tractatus.lean#L89)
@@ -97,6 +153,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ~~~text
 ∀ {I O : Type} (f : O → I → Bool) (a : O) (ls : List O), (∀ (b : O), b ∈ ls → b = a ∨ ∃ (i : I), f b i ≠ f a i) → ∃ (js : List I), ∀ (b : O), b ∈ ls → (∀ (j : I), j ∈ js → f b j = f a j) → b = a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I O : Type} (f : O → I → Bool) (a : O) (ls : List O), (∀ (b : O), @Membership.mem O (List O) (@List.instMembership O) b ls → Or (@Eq O b a) (@Exists I fun (i : I) => @Ne Bool (f b i) (f a i))) → @Exists (List I) fun (js : List I) => ∀ (b : O), @Membership.mem O (List O) (@List.instMembership O) b ls → (∀ (j : I), @Membership.mem I (List I) (@List.instMembership I) j js → @Eq Bool (f b j) (f a j)) → @Eq O b a
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ∀ {I O : Type} (f : O → I → Bool) (a : O), I → ∀ (ls : List O), (∀ (b : O), b ∈ ls) → (∀ (b : O), b = a ∨ ∃ (j : I), f b j ≠ f a j) → ∃ (p : PhilosophyLean.Wittgenstein.Formula I), PhilosophyLean.TractatusReview.Singles (fun (o : O) => PhilosophyLean.Wittgenstein.Ground p (f o)) a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I O : Type} (f : O → I → Bool) (a : O), I → ∀ (ls : List O), (∀ (b : O), @Membership.mem O (List O) (@List.instMembership O) b ls) → (∀ (b : O), Or (@Eq O b a) (@Exists I fun (j : I) => @Ne Bool (f b j) (f a j))) → @Exists (PhilosophyLean.Wittgenstein.Formula I) fun (p : PhilosophyLean.Wittgenstein.Formula I) => @PhilosophyLean.TractatusReview.Singles O (fun (o : O) => @PhilosophyLean.Wittgenstein.Ground I p (f o)) a
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.Tractatus.print1921`　[Lean 声明与证明](../checks/Tractatus.lean#L126)
@@ -121,6 +193,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ~~~text
 ∀ {A K B : Type} (allowed : K → Prop) (app : K → A → B) (inner : K) (outer e : B → Prop) (fx u : A), (∃ (g : K), allowed g ∧ app g u = app inner u) → ((outer (app inner fx) ↔ Recheck.Tractatus.version allowed app e inner u) ↔ (outer (app inner fx) ↔ e (app inner u)))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A K B : Type} (allowed : K → Prop) (app : K → A → B) (inner : K) (outer e : B → Prop) (fx u : A), (@Exists K fun (g : K) => And (allowed g) (@Eq B (app g u) (app inner u))) → Iff (Iff (outer (app inner fx)) (@Recheck.Tractatus.version A K B allowed app e inner u)) (Iff (outer (app inner fx)) (e (app inner u)))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ∀ {A K B : Type} (allowed : K → Prop) (app : K → A → B) (inner : K) (outer : B → Prop) (u : A), allowed inner → (outer (app inner u) ↔ Recheck.Tractatus.version allowed app outer inner u)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A K B : Type} (allowed : K → Prop) (app : K → A → B) (inner : K) (outer : B → Prop) (u : A), allowed inner → Iff (outer (app inner u)) (@Recheck.Tractatus.version A K B allowed app outer inner u)
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Tractatus.threeReadings`　[Lean 声明与证明](../checks/Tractatus.lean#L147)
@@ -145,6 +233,14 @@ let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x :
 ~~~text
 let app := fun (g : Bool → Bool) => g; let all := fun (x : Bool → Bool) => True; let outer := fun (b : Bool) => b = true; (outer (app id true) ∧ ¬Recheck.Tractatus.version all app outer id false) ∧ (outer (app id true) ∧ ¬Recheck.Tractatus.version all app (fun (b : Bool) => b = false) id true) ∧ outer (app id true) ∧ ¬Recheck.Tractatus.version (fun (g : Bool → Bool) => g true = false) app outer id true
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let app := fun (g : Bool → Bool) => g; let all := fun (x : Bool → Bool) => True; let outer := fun (b : Bool) => @Eq Bool b true; And (And (outer (app (@id Bool) true)) (Not (@Recheck.Tractatus.version Bool (Bool → Bool) Bool all app outer (@id Bool) false))) (And (And (outer (app (@id Bool) true)) (Not (@Recheck.Tractatus.version Bool (Bool → Bool) Bool all app (fun (b : Bool) => @Eq Bool b false) (@id Bool) true))) (And (outer (app (@id Bool) true)) (Not (@Recheck.Tractatus.version Bool (Bool → Bool) Bool (fun (g : Bool → Bool) => @Eq Bool (g true) false) app outer (@id Bool) true))))
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@ let app := fun (g : Bool → Bool) => g; let all := fun (x : Bool → Bool) => T
 ∀ {A : Type} (p q : PhilosophyLean.Wittgenstein.Formula A), PhilosophyLean.Wittgenstein.Consequence [q] p ↔ Recheck.Tractatus.included q p
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (p q : PhilosophyLean.Wittgenstein.Formula A), Iff (@PhilosophyLean.Wittgenstein.Consequence A (@List.cons (PhilosophyLean.Wittgenstein.Formula A) q (@List.nil (PhilosophyLean.Wittgenstein.Formula A))) p) (@Recheck.Tractatus.included A q p)
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.Tractatus.unequalDirections`　[Lean 声明与证明](../checks/Tractatus.lean#L171)
@@ -169,6 +273,14 @@ let app := fun (g : Bool → Bool) => g; let all := fun (x : Bool → Bool) => T
 ~~~text
 let x := PhilosophyLean.Wittgenstein.Formula.atom false; let y := PhilosophyLean.Wittgenstein.Formula.atom true; let p := PhilosophyLean.Tractatus.both x y; let q := x; (Recheck.Tractatus.included p q ∧ ¬PhilosophyLean.Wittgenstein.Consequence [q] p) ∧ PhilosophyLean.Wittgenstein.Consequence [p] q ∧ ¬Recheck.Tractatus.included q p
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let x := @PhilosophyLean.Wittgenstein.Formula.atom Bool false; let y := @PhilosophyLean.Wittgenstein.Formula.atom Bool true; let p := @PhilosophyLean.Tractatus.both Bool x y; let q := x; And (And (@Recheck.Tractatus.included Bool p q) (Not (@PhilosophyLean.Wittgenstein.Consequence Bool (@List.cons (PhilosophyLean.Wittgenstein.Formula Bool) q (@List.nil (PhilosophyLean.Wittgenstein.Formula Bool))) p))) (And (@PhilosophyLean.Wittgenstein.Consequence Bool (@List.cons (PhilosophyLean.Wittgenstein.Formula Bool) p (@List.nil (PhilosophyLean.Wittgenstein.Formula Bool))) q) (Not (@Recheck.Tractatus.included Bool q p)))
+~~~
+
+</details>
 
 ## S15
 
@@ -182,6 +294,14 @@ let x := PhilosophyLean.Wittgenstein.Formula.atom false; let y := PhilosophyLean
 ∀ {A : Type} (p q : PhilosophyLean.Wittgenstein.Formula A), Recheck.Tractatus.included p q ∧ Recheck.Tractatus.included q p ↔ ∀ (w : A → Bool), PhilosophyLean.Wittgenstein.eval w p = PhilosophyLean.Wittgenstein.eval w q
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (p q : PhilosophyLean.Wittgenstein.Formula A), Iff (And (@Recheck.Tractatus.included A p q) (@Recheck.Tractatus.included A q p)) (∀ (w : A → Bool), @Eq Bool (@PhilosophyLean.Wittgenstein.eval A w p) (@PhilosophyLean.Wittgenstein.eval A w q))
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.Tractatus.printedColumns`　[Lean 声明与证明](../checks/Tractatus.lean#L205)
@@ -193,6 +313,14 @@ let x := PhilosophyLean.Wittgenstein.Formula.atom false; let y := PhilosophyLean
 ~~~text
 List.map (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatus.encode (PhilosophyLean.TractatusTable.col p)) PhilosophyLean.TractatusTable.catalogue = Recheck.Tractatus.german
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Eq (List String) (@List.map (PhilosophyLean.Wittgenstein.Formula Bool) String (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatus.encode (PhilosophyLean.TractatusTable.col p)) PhilosophyLean.TractatusTable.catalogue) Recheck.Tractatus.german
+~~~
+
+</details>
 
 ## S17
 
@@ -206,6 +334,14 @@ List.map (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatu
 ∀ (p q : PhilosophyLean.Wittgenstein.Formula Bool), Recheck.Tractatus.subset (PhilosophyLean.TractatusTable.col p) (PhilosophyLean.TractatusTable.col q) = true ↔ Recheck.Tractatus.included p q
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q : PhilosophyLean.Wittgenstein.Formula Bool), Iff (@Eq Bool (Recheck.Tractatus.subset (PhilosophyLean.TractatusTable.col p) (PhilosophyLean.TractatusTable.col q)) true) (@Recheck.Tractatus.included Bool p q)
+~~~
+
+</details>
+
 ## S18
 
 `Recheck.Tractatus.counts`　[Lean 声明与证明](../checks/Tractatus.lean#L239)
@@ -217,6 +353,14 @@ List.map (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatu
 ~~~text
 (Recheck.Tractatus.pairsWith fun (a b : Bool) => a && b) = 16 ∧ (Recheck.Tractatus.pairsWith fun (a b : Bool) => a && !b) = 65 ∧ (Recheck.Tractatus.pairsWith fun (a b : Bool) => !a && b) = 65 ∧ (Recheck.Tractatus.pairsWith fun (a b : Bool) => !a && !b) = 110
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Eq Nat (Recheck.Tractatus.pairsWith fun (a b : Bool) => and a b) 16) (And (@Eq Nat (Recheck.Tractatus.pairsWith fun (a b : Bool) => and a (not b)) 65) (And (@Eq Nat (Recheck.Tractatus.pairsWith fun (a b : Bool) => and (not a) b) 65) (@Eq Nat (Recheck.Tractatus.pairsWith fun (a b : Bool) => and (not a) (not b)) 110)))
+~~~
+
+</details>
 
 ## S19
 
@@ -230,6 +374,14 @@ List.map (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatu
 ∀ {A : Type} (r s : PhilosophyLean.Wittgenstein.Formula A), (∀ (v : A → Bool), PhilosophyLean.Wittgenstein.Ground r v → ¬PhilosophyLean.Wittgenstein.Ground s v) → ∀ (vs : List (A → Bool)), PhilosophyLean.Tractatus.countTrue (PhilosophyLean.Tractatus.both r s) vs = 0
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (r s : PhilosophyLean.Wittgenstein.Formula A), (∀ (v : A → Bool), @PhilosophyLean.Wittgenstein.Ground A r v → Not (@PhilosophyLean.Wittgenstein.Ground A s v)) → ∀ (vs : List (A → Bool)), @Eq Nat (@PhilosophyLean.Tractatus.countTrue A (@PhilosophyLean.Tractatus.both A r s) vs) 0
+~~~
+
+</details>
+
 ## S20
 
 `Recheck.Tractatus.plusHits`　[Lean 声明与证明](../checks/Tractatus.lean#L270)
@@ -241,6 +393,14 @@ List.map (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatu
 ~~~text
 ∀ {A : Type} (f : A → Bool) (xs ys : List A), Recheck.Tractatus.hits f (xs ++ ys) = Recheck.Tractatus.hits f xs + Recheck.Tractatus.hits f ys
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (f : A → Bool) (xs ys : List A), @Eq Nat (@Recheck.Tractatus.hits A f (@HAppend.hAppend (List A) (List A) (List A) (@instHAppendOfAppend (List A) (@List.instAppend A)) xs ys)) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@Recheck.Tractatus.hits A f xs) (@Recheck.Tractatus.hits A f ys))
+~~~
+
+</details>
 
 ## S21
 
@@ -254,6 +414,14 @@ List.map (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatu
 ∀ {A B : Type} (r : A → Bool) (s : B → Bool) (xs : List A) (ys : List B), Recheck.Tractatus.hits (fun (z : A × B) => r z.fst && s z.snd) (Recheck.Tractatus.grid xs ys) = Recheck.Tractatus.hits r xs * Recheck.Tractatus.hits s ys
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type} (r : A → Bool) (s : B → Bool) (xs : List A) (ys : List B), @Eq Nat (@Recheck.Tractatus.hits (Prod A B) (fun (z : Prod A B) => and (r (@Prod.fst A B z)) (s (@Prod.snd A B z))) (@Recheck.Tractatus.grid A B xs ys)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@Recheck.Tractatus.hits A r xs) (@Recheck.Tractatus.hits B s ys))
+~~~
+
+</details>
+
 ## S22
 
 `Recheck.Tractatus.givenRows`　[Lean 声明与证明](../checks/Tractatus.lean#L292)
@@ -265,6 +433,14 @@ List.map (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatu
 ~~~text
 ∀ {A B : Type} (r : A → Bool) (xs : List A) (ys : List B), Recheck.Tractatus.hits (fun (z : A × B) => r z.fst) (Recheck.Tractatus.grid xs ys) = Recheck.Tractatus.hits r xs * ys.length
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type} (r : A → Bool) (xs : List A) (ys : List B), @Eq Nat (@Recheck.Tractatus.hits (Prod A B) (fun (z : Prod A B) => r (@Prod.fst A B z)) (@Recheck.Tractatus.grid A B xs ys)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@Recheck.Tractatus.hits A r xs) (@List.length B ys))
+~~~
+
+</details>
 
 ## S23
 
@@ -278,6 +454,14 @@ List.map (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatu
 ∀ {A B : Type} (r : A → Bool) (s : B → Bool) (xs : List A) (ys : List B), 0 < Recheck.Tractatus.hits (fun (z : A × B) => r z.fst) (Recheck.Tractatus.grid xs ys) → (2 * Recheck.Tractatus.hits (fun (z : A × B) => r z.fst && s z.snd) (Recheck.Tractatus.grid xs ys) = Recheck.Tractatus.hits (fun (z : A × B) => r z.fst) (Recheck.Tractatus.grid xs ys) ↔ 2 * Recheck.Tractatus.hits s ys = ys.length)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type} (r : A → Bool) (s : B → Bool) (xs : List A) (ys : List B), @LT.lt Nat instLTNat 0 (@Recheck.Tractatus.hits (Prod A B) (fun (z : Prod A B) => r (@Prod.fst A B z)) (@Recheck.Tractatus.grid A B xs ys)) → Iff (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 2 (@Recheck.Tractatus.hits (Prod A B) (fun (z : Prod A B) => and (r (@Prod.fst A B z)) (s (@Prod.snd A B z))) (@Recheck.Tractatus.grid A B xs ys))) (@Recheck.Tractatus.hits (Prod A B) (fun (z : Prod A B) => r (@Prod.fst A B z)) (@Recheck.Tractatus.grid A B xs ys))) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 2 (@Recheck.Tractatus.hits B s ys)) (@List.length B ys))
+~~~
+
+</details>
+
 ## S24
 
 `Recheck.Tractatus.reversedCondition`　[Lean 声明与证明](../checks/Tractatus.lean#L314)
@@ -289,6 +473,14 @@ List.map (fun (p : PhilosophyLean.Wittgenstein.Formula Bool) => Recheck.Tractatu
 ~~~text
 let r := PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three.first; let s := (PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three.second).disj (PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three.third); PhilosophyLean.Tractatus.countTrue (PhilosophyLean.Tractatus.both s r) PhilosophyLean.Tractatus.tripleRows = 3 ∧ PhilosophyLean.Tractatus.countTrue s PhilosophyLean.Tractatus.tripleRows = 6 ∧ PhilosophyLean.Tractatus.countTrue (PhilosophyLean.Tractatus.both r s) PhilosophyLean.Tractatus.tripleRows = 3 ∧ PhilosophyLean.Tractatus.countTrue r PhilosophyLean.Tractatus.tripleRows = 4
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let r := @PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three PhilosophyLean.Tractatus.Three.first; let s := @PhilosophyLean.Wittgenstein.Formula.disj PhilosophyLean.Tractatus.Three (@PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three PhilosophyLean.Tractatus.Three.second) (@PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three PhilosophyLean.Tractatus.Three.third); And (@Eq Nat (@PhilosophyLean.Tractatus.countTrue PhilosophyLean.Tractatus.Three (@PhilosophyLean.Tractatus.both PhilosophyLean.Tractatus.Three s r) PhilosophyLean.Tractatus.tripleRows) 3) (And (@Eq Nat (@PhilosophyLean.Tractatus.countTrue PhilosophyLean.Tractatus.Three s PhilosophyLean.Tractatus.tripleRows) 6) (And (@Eq Nat (@PhilosophyLean.Tractatus.countTrue PhilosophyLean.Tractatus.Three (@PhilosophyLean.Tractatus.both PhilosophyLean.Tractatus.Three r s) PhilosophyLean.Tractatus.tripleRows) 3) (@Eq Nat (@PhilosophyLean.Tractatus.countTrue PhilosophyLean.Tractatus.Three r PhilosophyLean.Tractatus.tripleRows) 4)))
+~~~
+
+</details>
 
 ## S25
 
@@ -302,6 +494,14 @@ let r := PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three
 ∀ {A : Type} (white : A → Bool) (swap : A → A), (∀ (x : A), white (swap x) = !white x) → ∀ (xs : List A), 2 * Recheck.Tractatus.hits white (xs ++ List.map swap xs) = (xs ++ List.map swap xs).length
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (white : A → Bool) (swap : A → A), (∀ (x : A), @Eq Bool (white (swap x)) (not (white x))) → ∀ (xs : List A), @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 2 (@Recheck.Tractatus.hits A white (@HAppend.hAppend (List A) (List A) (List A) (@instHAppendOfAppend (List A) (@List.instAppend A)) xs (@List.map A A swap xs)))) (@List.length A (@HAppend.hAppend (List A) (List A) (List A) (@instHAppendOfAppend (List A) (@List.instAppend A)) xs (@List.map A A swap xs)))
+~~~
+
+</details>
+
 ## S26
 
 `Recheck.Tractatus.draws`　[Lean 声明与证明](../checks/Tractatus.lean#L332)
@@ -313,6 +513,14 @@ let r := PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three
 ~~~text
 ∀ (n : Nat), Recheck.Tractatus.hits id (List.replicate n true) = n ∧ Recheck.Tractatus.hits id (List.replicate n false) = 0
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n : Nat), And (@Eq Nat (@Recheck.Tractatus.hits Bool (@id Bool) (@List.replicate Bool n true)) n) (@Eq Nat (@Recheck.Tractatus.hits Bool (@id Bool) (@List.replicate Bool n false)) 0)
+~~~
+
+</details>
 
 ## S27
 
@@ -326,6 +534,14 @@ let r := PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three
 ∀ {A I K : Type} [inst : DecidableEq A] (small : I → A) (large : K → A), (∀ (v w : A → Bool), Recheck.Tractatus.agree large v w → Recheck.Tractatus.agree small v w) ↔ ∀ (i : I), ∃ (j : K), large j = small i
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A I K : Type} [inst : DecidableEq A] (small : I → A) (large : K → A), Iff (∀ (v w : A → Bool), @Recheck.Tractatus.agree A K large v w → @Recheck.Tractatus.agree A I small v w) (∀ (i : I), @Exists K fun (j : K) => @Eq A (large j) (small i))
+~~~
+
+</details>
+
 ## S28
 
 `Recheck.Tractatus.focus`　[Lean 声明与证明](../checks/Tractatus.lean#L370)
@@ -337,6 +553,14 @@ let r := PhilosophyLean.Wittgenstein.Formula.atom PhilosophyLean.Tractatus.Three
 ~~~text
 let eachReadsFirst := fun (x l : Bool) => l = false; let oneReadsBoth := fun (s x : Bool) => s = false; (Recheck.Tractatus.soleLanguage eachReadsFirst false false ∧ ¬Recheck.Tractatus.soleSpeaker eachReadsFirst false false) ∧ Recheck.Tractatus.soleSpeaker oneReadsBoth false false ∧ ¬Recheck.Tractatus.soleLanguage oneReadsBoth false false
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let eachReadsFirst := fun (x l : Bool) => @Eq Bool l false; let oneReadsBoth := fun (s x : Bool) => @Eq Bool s false; And (And (@Recheck.Tractatus.soleLanguage Bool Bool eachReadsFirst false false) (Not (@Recheck.Tractatus.soleSpeaker Bool Bool eachReadsFirst false false))) (And (@Recheck.Tractatus.soleSpeaker Bool Bool oneReadsBoth false false) (Not (@Recheck.Tractatus.soleLanguage Bool Bool oneReadsBoth false false)))
+~~~
+
+</details>
 
 ## S29
 
@@ -350,6 +574,14 @@ let eachReadsFirst := fun (x l : Bool) => l = false; let oneReadsBoth := fun (s 
 let all := fun (x x : Bool) => True; all false false ∧ ¬Recheck.Tractatus.soleLanguage all false false ∧ ¬Recheck.Tractatus.soleSpeaker all false false
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let all := fun (x x : Bool) => True; And (all false false) (And (Not (@Recheck.Tractatus.soleLanguage Bool Bool all false false)) (Not (@Recheck.Tractatus.soleSpeaker Bool Bool all false false)))
+~~~
+
+</details>
+
 ## S30
 
 `Recheck.Tractatus.readLines`　[Lean 声明与证明](../checks/Tractatus.lean#L398)
@@ -361,6 +593,14 @@ let all := fun (x x : Bool) => True; all false false ∧ ¬Recheck.Tractatus.sol
 ~~~text
 ∀ (p q : Bool), Recheck.Tractatus.first1921 p q = (p && !q) ∧ Recheck.Tractatus.first1922 p q = (!p || q) ∧ Recheck.Tractatus.lastDiagram q p = !Recheck.Tractatus.first1921 p q ∧ Recheck.Tractatus.lastDiagram q p = Recheck.Tractatus.first1922 p q
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q : Bool), And (@Eq Bool (Recheck.Tractatus.first1921 p q) (and p (not q))) (And (@Eq Bool (Recheck.Tractatus.first1922 p q) (or (not p) q)) (And (@Eq Bool (Recheck.Tractatus.lastDiagram q p) (not (Recheck.Tractatus.first1921 p q))) (@Eq Bool (Recheck.Tractatus.lastDiagram q p) (Recheck.Tractatus.first1922 p q))))
+~~~
+
+</details>
 
 ## S31
 
@@ -374,6 +614,14 @@ let all := fun (x x : Bool) => True; all false false ∧ ¬Recheck.Tractatus.sol
 ∀ (p : Bool), Recheck.Tractatus.first1921 p p = false ∧ Recheck.Tractatus.first1922 p p = true ∧ Recheck.Tractatus.lastDiagram p p = true
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p : Bool), And (@Eq Bool (Recheck.Tractatus.first1921 p p) false) (And (@Eq Bool (Recheck.Tractatus.first1922 p p) true) (@Eq Bool (Recheck.Tractatus.lastDiagram p p) true))
+~~~
+
+</details>
+
 ## S32
 
 `Recheck.Tractatus.diagramFormula`　[Lean 声明与证明](../checks/Tractatus.lean#L409)
@@ -385,3 +633,11 @@ let all := fun (x x : Bool) => True; all false false ∧ ¬Recheck.Tractatus.sol
 ~~~text
 ∀ {A : Type} (p q : PhilosophyLean.Wittgenstein.Formula A) (w : A → Bool), let x := PhilosophyLean.Wittgenstein.eval w p; let y := PhilosophyLean.Wittgenstein.eval w q; PhilosophyLean.Wittgenstein.eval w (PhilosophyLean.Tractatus.both p q.neg) = Recheck.Tractatus.first1921 x y ∧ PhilosophyLean.Wittgenstein.eval w (PhilosophyLean.Tractatus.both p q.neg).neg = Recheck.Tractatus.first1922 x y ∧ PhilosophyLean.Wittgenstein.eval w (PhilosophyLean.Tractatus.both q.neg p).neg = Recheck.Tractatus.lastDiagram y x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (p q : PhilosophyLean.Wittgenstein.Formula A) (w : A → Bool), let x := @PhilosophyLean.Wittgenstein.eval A w p; let y := @PhilosophyLean.Wittgenstein.eval A w q; And (@Eq Bool (@PhilosophyLean.Wittgenstein.eval A w (@PhilosophyLean.Tractatus.both A p (@PhilosophyLean.Wittgenstein.Formula.neg A q))) (Recheck.Tractatus.first1921 x y)) (And (@Eq Bool (@PhilosophyLean.Wittgenstein.eval A w (@PhilosophyLean.Wittgenstein.Formula.neg A (@PhilosophyLean.Tractatus.both A p (@PhilosophyLean.Wittgenstein.Formula.neg A q)))) (Recheck.Tractatus.first1922 x y)) (@Eq Bool (@PhilosophyLean.Wittgenstein.eval A w (@PhilosophyLean.Wittgenstein.Formula.neg A (@PhilosophyLean.Tractatus.both A (@PhilosophyLean.Wittgenstein.Formula.neg A q) p))) (Recheck.Tractatus.lastDiagram y x)))
+~~~
+
+</details>

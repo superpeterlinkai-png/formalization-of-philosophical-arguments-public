@@ -14,6 +14,14 @@
 ∃ (p : Recheck.KU.Pleasure), ∃ (q : Recheck.KU.Pleasure), (∀ (i : Bool), p.occurs i ↔ q.occurs i) ∧ Recheck.KU.unchanged p ∧ Recheck.KU.unchanged q ∧ Recheck.KU.formAlone p ∧ q.gain true ∧ ¬q.form true ∧ ¬Recheck.KU.formAlone q
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists Recheck.KU.Pleasure fun (p : Recheck.KU.Pleasure) => @Exists Recheck.KU.Pleasure fun (q : Recheck.KU.Pleasure) => And (∀ (i : Bool), Iff (p.occurs i) (q.occurs i)) (And (Recheck.KU.unchanged p) (And (Recheck.KU.unchanged q) (And (Recheck.KU.formAlone p) (And (q.gain true) (And (Not (q.form true)) (Not (Recheck.KU.formAlone q)))))))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.KU.mixedInterest`　[Lean 声明与证明](../checks/KU.lean#L33) · [原条 0536](../entries/03-KU.md#0536)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ (p : Recheck.KU.Pleasure), p.occurs false → (p.form false → p.form true) → Recheck.KU.unchanged p ∧ (Recheck.KU.formAlone p ↔ ¬p.gain true)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p : Recheck.KU.Pleasure), p.occurs false → (p.form false → p.form true) → And (Recheck.KU.unchanged p) (Iff (Recheck.KU.formAlone p) (Not (p.gain true)))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ (lo hi m n : Nat), ((∀ (a b : Nat), PhilosophyLean.KantCritiques.KU.Finality.MechanicalMean lo hi m n a → PhilosophyLean.KantCritiques.KU.Finality.MechanicalMean lo hi m n b → a = b) ↔ 0 < m + n) ∧ ∀ (a : Nat), PhilosophyLean.KantCritiques.KU.Finality.MechanicalMean lo hi 0 0 a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (lo hi m n : Nat), And (Iff (∀ (a b : Nat), PhilosophyLean.KantCritiques.KU.Finality.MechanicalMean lo hi m n a → PhilosophyLean.KantCritiques.KU.Finality.MechanicalMean lo hi m n b → @Eq Nat a b) (@LT.lt Nat instLTNat 0 (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m n))) (∀ (a : Nat), PhilosophyLean.KantCritiques.KU.Finality.MechanicalMean lo hi 0 0 a)
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.KU.differentHearers`　[Lean 声明与证明](../checks/KU.lean#L63) · [原条 0581](../entries/03-KU.md#0581)
@@ -49,6 +73,14 @@
 ~~~text
 ∃ (rank : Bool → Nat), ∃ (felt : Bool → Bool → Prop), (∀ (p : Bool), PhilosophyLean.KantCritiques.KU.Proportion.Best (fun (x : Bool) => True) rank p ↔ p = true) ∧ (∀ (a p q : Bool), PhilosophyLean.KantCritiques.KU.Proportion.Best (fun (x : Bool) => True) rank p → PhilosophyLean.KantCritiques.KU.Proportion.Best (fun (x : Bool) => True) rank q → (felt a p ↔ felt a q)) ∧ felt true true ∧ ¬felt false true
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Nat) fun (rank : Bool → Nat) => @Exists (Bool → Bool → Prop) fun (felt : Bool → Bool → Prop) => And (∀ (p : Bool), Iff (@PhilosophyLean.KantCritiques.KU.Proportion.Best Bool (fun (x : Bool) => True) rank p) (@Eq Bool p true)) (And (∀ (a p q : Bool), @PhilosophyLean.KantCritiques.KU.Proportion.Best Bool (fun (x : Bool) => True) rank p → @PhilosophyLean.KantCritiques.KU.Proportion.Best Bool (fun (x : Bool) => True) rank q → Iff (felt a p) (felt a q)) (And (felt true true) (Not (felt false true))))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {S A : Type} (fit : A → S → Prop) (rank : A → S → Nat) (felt : A → S → Prop) (chosen : A → S) (common : S), (∀ (a : A), PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) (chosen a)) → (∀ (a : A), PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) common) → (∀ (a : A) (p q : S), PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) p → PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) q → (felt a p ↔ felt a q)) → ((∀ (a b : A), felt a (chosen a) ↔ felt b (chosen b)) ↔ ∀ (a b : A), felt a common ↔ felt b common)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {S A : Type} (fit : A → S → Prop) (rank : A → S → Nat) (felt : A → S → Prop) (chosen : A → S) (common : S), (∀ (a : A), @PhilosophyLean.KantCritiques.KU.Proportion.Best S (fit a) (rank a) (chosen a)) → (∀ (a : A), @PhilosophyLean.KantCritiques.KU.Proportion.Best S (fit a) (rank a) common) → (∀ (a : A) (p q : S), @PhilosophyLean.KantCritiques.KU.Proportion.Best S (fit a) (rank a) p → @PhilosophyLean.KantCritiques.KU.Proportion.Best S (fit a) (rank a) q → Iff (felt a p) (felt a q)) → Iff (∀ (a b : A), Iff (felt a (chosen a)) (felt b (chosen b))) (∀ (a b : A), Iff (felt a common) (felt b common))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.KU.fixedCapacity`　[Lean 声明与证明](../checks/KU.lean#L98) · [原条 0614](../entries/03-KU.md#0614)
@@ -74,17 +114,33 @@
 ∀ (s : Nat), ∃ (cap : Bool → Nat), ∃ (pain : Bool → Prop), ∃ (law : Bool → Prop), ∃ (joy : Bool → Prop), (∀ (w : Bool), cap w = s ∧ (pain w ↔ PhilosophyLean.KantCritiques.KU.Discord.Inadequate (PhilosophyLean.KantCritiques.KU.Estimate.Together (cap w))) ∧ (joy w ↔ pain w ∧ law w) ∧ pain w) ∧ law true ∧ ¬law false ∧ joy true ∧ ¬joy false
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (s : Nat), @Exists (Bool → Nat) fun (cap : Bool → Nat) => @Exists (Bool → Prop) fun (pain : Bool → Prop) => @Exists (Bool → Prop) fun (law : Bool → Prop) => @Exists (Bool → Prop) fun (joy : Bool → Prop) => And (∀ (w : Bool), And (@Eq Nat (cap w) s) (And (Iff (pain w) (PhilosophyLean.KantCritiques.KU.Discord.Inadequate (PhilosophyLean.KantCritiques.KU.Estimate.Together (cap w)))) (And (Iff (joy w) (And (pain w) (law w))) (pain w)))) (And (law true) (And (Not (law false)) (And (joy true) (Not (joy false)))))
+~~~
+
+</details>
+
 ## S7
 
 `Recheck.KU.possibleClarification`　[Lean 声明与证明](../checks/KU.lean#L109) · [原条 0672](../entries/03-KU.md#0672)
 
-保留共同条件、纯鉴赏、四项解说与普遍要求，可以有唯一候选根据，在当前无法澄清，别处却能澄清，且凡可规定者都有澄清的机会。
+可以在三个相关域各有一项的鉴赏模型中同时满足共同条件、纯鉴赏、四项解说和示范性的要求。示范性要求蕴涵有根据，凡可规定者都能在某一情形下澄清，且根据若在当前情形 false 中澄清，便会有概念参与。唯一的候选项在情形 true 中能澄清，且没有哪个根据不可规定。
 
 **范围**　只排除当前的概念规定，放开“别处澄清就已规定当前判断”。这时连有根据也不保证有不可规定的根据。
 
 ~~~text
 ∃ (t : PhilosophyLean.KantCritiques.KU.Taste Unit Unit Unit), ∃ (g : Unit → Prop), ∃ (spec : Unit → Prop), ∃ (clear : Unit → Bool → Prop), PhilosophyLean.KantCritiques.KU.Common t ∧ PhilosophyLean.KantCritiques.KU.Pure t () () ∧ PhilosophyLean.KantCritiques.KU.Accounted t () () ∧ PhilosophyLean.KantCritiques.KU.Exemplary t () ∧ (PhilosophyLean.KantCritiques.KU.Exemplary t () → ∃ (x : Unit), g x) ∧ (∀ (x : Unit), spec x → ∃ (w : Bool), clear x w) ∧ (∀ (x : Unit), g x → clear x false → t.concept () ()) ∧ clear () true ∧ ¬∃ (x : Unit), g x ∧ ¬spec x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (PhilosophyLean.KantCritiques.KU.Taste Unit Unit Unit) fun (t : PhilosophyLean.KantCritiques.KU.Taste Unit Unit Unit) => @Exists (Unit → Prop) fun (g : Unit → Prop) => @Exists (Unit → Prop) fun (spec : Unit → Prop) => @Exists (Unit → Bool → Prop) fun (clear : Unit → Bool → Prop) => And (@PhilosophyLean.KantCritiques.KU.Common Unit Unit Unit t) (And (@PhilosophyLean.KantCritiques.KU.Pure Unit Unit Unit t Unit.unit Unit.unit) (And (@PhilosophyLean.KantCritiques.KU.Accounted Unit Unit Unit t Unit.unit Unit.unit) (And (@PhilosophyLean.KantCritiques.KU.Exemplary Unit Unit Unit t Unit.unit) (And (@PhilosophyLean.KantCritiques.KU.Exemplary Unit Unit Unit t Unit.unit → @Exists Unit fun (x : Unit) => g x) (And (∀ (x : Unit), spec x → @Exists Bool fun (w : Bool) => clear x w) (And (∀ (x : Unit), g x → clear x false → @PhilosophyLean.KantCritiques.KU.Taste.concept Unit Unit Unit t Unit.unit Unit.unit) (And (clear Unit.unit true) (Not (@Exists Unit fun (x : Unit) => And (g x) (Not (spec x)))))))))))
+~~~
+
+</details>
 
 ## S8
 
@@ -98,6 +154,14 @@
 ∀ {X : Type} (p : PhilosophyLean.KantCritiques.KU.Product X), PhilosophyLean.KantCritiques.KU.Teleology.Together p ↔ ∀ (U : X → Prop), (∃ (x : X), U x) → (∃ (y : X), ¬U y) → ¬∀ (a b : X), U a → p.forms a b → U b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (p : PhilosophyLean.KantCritiques.KU.Product X), Iff (@PhilosophyLean.KantCritiques.KU.Teleology.Together X p) (∀ (U : X → Prop), (@Exists X fun (x : X) => U x) → (@Exists X fun (y : X) => Not (U y)) → Not (∀ (a b : X), U a → @PhilosophyLean.KantCritiques.KU.Product.forms X p a b → U b))
+~~~
+
+</details>
+
 ## S9
 
 `Recheck.KU.examplesOfUnity`　[Lean 声明与证明](../checks/KU.lean#L145) · [原条 0712](../entries/03-KU.md#0712)
@@ -109,6 +173,14 @@
 ~~~text
 PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.KU.reciprocalParts ∧ ¬PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.KU.watch ∧ PhilosophyLean.KantCritiques.KU.Organized PhilosophyLean.KantCritiques.KU.Teleology.pairs ∧ ¬PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.KU.Teleology.pairs
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@PhilosophyLean.KantCritiques.KU.Teleology.Together Bool PhilosophyLean.KantCritiques.KU.reciprocalParts) (And (Not (@PhilosophyLean.KantCritiques.KU.Teleology.Together Bool PhilosophyLean.KantCritiques.KU.watch)) (And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.KantCritiques.KU.Teleology.pairs) (Not (@PhilosophyLean.KantCritiques.KU.Teleology.Together (Prod Bool Bool) PhilosophyLean.KantCritiques.KU.Teleology.pairs))))
+~~~
+
+</details>
 
 ## S10
 
@@ -122,17 +194,33 @@ PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.
 ∃ (d : PhilosophyLean.KantCritiques.KpV.Deed), ∃ (openTo : Bool → Prop), ∃ (author : Bool → Prop), ∃ (laterLife : Bool → Prop), ∃ (help : Bool → Prop), ∃ (fulfillment : Bool → Bool → Prop), d.conforms ∧ PhilosophyLean.KantCritiques.KpV.Worth d ∧ ¬PhilosophyLean.KantCritiques.KpV.HappinessMotive d ∧ Recheck.KU.excludes openTo author laterLife ∧ (∃ (w : Bool), openTo w ∧ help w) ∧ (∃ (w : Bool), openTo w ∧ ¬help w) ∧ (∀ (reading w : Bool), fulfillment reading w → help w) ∧ (∃ (w : Bool), openTo w ∧ fulfillment true w) ∧ ¬∃ (w : Bool), openTo w ∧ fulfillment false w
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists PhilosophyLean.KantCritiques.KpV.Deed fun (d : PhilosophyLean.KantCritiques.KpV.Deed) => @Exists (Bool → Prop) fun (openTo : Bool → Prop) => @Exists (Bool → Prop) fun (author : Bool → Prop) => @Exists (Bool → Prop) fun (laterLife : Bool → Prop) => @Exists (Bool → Prop) fun (help : Bool → Prop) => @Exists (Bool → Bool → Prop) fun (fulfillment : Bool → Bool → Prop) => And d.conforms (And (PhilosophyLean.KantCritiques.KpV.Worth d) (And (Not (PhilosophyLean.KantCritiques.KpV.HappinessMotive d)) (And (@Recheck.KU.excludes Bool openTo author laterLife) (And (@Exists Bool fun (w : Bool) => And (openTo w) (help w)) (And (@Exists Bool fun (w : Bool) => And (openTo w) (Not (help w))) (And (∀ (reading w : Bool), fulfillment reading w → help w) (And (@Exists Bool fun (w : Bool) => And (openTo w) (fulfillment true w)) (Not (@Exists Bool fun (w : Bool) => And (openTo w) (fulfillment false w))))))))))
+~~~
+
+</details>
+
 ## S11
 
 `Recheck.KU.hopeAndOrder`　[Lean 声明与证明](../checks/KU.lean#L181) · [原条 0729](../entries/03-KU.md#0729)
 
-若在仍考虑的情形中终极目的的实现需要有规律的配合，而这种配合又要求道德世界原因，那么排除神与来世的立场不能再把终极目的当作可能。若要保留那种可能，须至少在一个实现情形中容许这个原因。
+若在考虑范围内，终极目的实现须有规律的配合，而这种配合又须有道德世界原因，则有以下两项结论。只要所考虑的情形非空且其中处处排除神与来世，就没有一种这样的情形能实现终极目的。若范围内有实现情形，便至少有一种实现情形也容许这个原因。
 
 **范围**　第二步的因果要求比偶尔受惠强。证明没有使用排除来世这一半，所需条件可从证明体看出。后一句是另起的条件句，不要求同时维持矛盾信念。
 
 ~~~text
 ∀ {W : Type} (openTo author laterLife fulfills regular : W → Prop), (∀ (w : W), openTo w → fulfills w → regular w) → (∀ (w : W), openTo w → regular w → author w) → (Recheck.KU.excludes openTo author laterLife → ¬∃ (w : W), openTo w ∧ fulfills w) ∧ ((∃ (w : W), openTo w ∧ fulfills w) → ∃ (w : W), openTo w ∧ fulfills w ∧ author w)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} (openTo author laterLife fulfills regular : W → Prop), (∀ (w : W), openTo w → fulfills w → regular w) → (∀ (w : W), openTo w → regular w → author w) → And (@Recheck.KU.excludes W openTo author laterLife → Not (@Exists W fun (w : W) => And (openTo w) (fulfills w))) ((@Exists W fun (w : W) => And (openTo w) (fulfills w)) → @Exists W fun (w : W) => And (openTo w) (And (fulfills w) (author w)))
+~~~
+
+</details>
 
 ## S12
 
@@ -146,6 +234,14 @@ PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.
 ∃ (first : Bool → Prop), ∃ (reports : Bool → Prop), ∃ (relays : Bool → Bool → Prop), (∀ (x : Bool), first x → reports x) ∧ (∀ (x y : Bool), relays x y → reports x → reports y) ∧ relays false true ∧ (∀ (x : Bool), reports x) ∧ ¬∃ (x : Bool), first x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Prop) fun (first : Bool → Prop) => @Exists (Bool → Prop) fun (reports : Bool → Prop) => @Exists (Bool → Bool → Prop) fun (relays : Bool → Bool → Prop) => And (∀ (x : Bool), first x → reports x) (And (∀ (x y : Bool), relays x y → reports x → reports y) (And (relays false true) (And (∀ (x : Bool), reports x) (Not (@Exists Bool fun (x : Bool) => first x)))))
+~~~
+
+</details>
+
 ## S13
 
 `Recheck.KU.testimony`　[Lean 声明与证明](../checks/KU.lean#L203) · [原条 0733](../entries/03-KU.md#0733)
@@ -157,3 +253,11 @@ PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.
 ~~~text
 ∀ {S : Type} (first : S → Prop) (relays : S → S → Prop) (y : S), Recheck.KU.Passed first relays y ↔ ∃ (x : S), ∃ (n : Nat), first x ∧ PhilosophyLean.KantCritiques.KrV.Steps relays x n y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {S : Type} (first : S → Prop) (relays : S → S → Prop) (y : S), Iff (@Recheck.KU.Passed S first relays y) (@Exists S fun (x : S) => @Exists Nat fun (n : Nat) => And (first x) (@PhilosophyLean.KantCritiques.KrV.Steps S relays x n y))
+~~~
+
+</details>

@@ -14,6 +14,14 @@
 ∀ {S E : Type} (step : S → E → S) (ok : S → Prop) (s : S) (e : E) (es : List E), Recheck.Brandom.throughout step ok s (e :: es) ↔ ok s ∧ Recheck.Brandom.throughout step ok (step s e) es
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {S E : Type} (step : S → E → S) (ok : S → Prop) (s : S) (e : E) (es : List E), Iff (@Recheck.Brandom.throughout S E step ok s (@List.cons E e es)) (And (ok s) (@Recheck.Brandom.throughout S E step ok (step s e) es))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Brandom.safePaths`　[Lean 声明与证明](../checks/Brandom.lean#L47)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {S E : Type} (step : S → E → S) (ok : S → Prop) (clear : S → E → Prop), (∀ (s : S) (e : E), ok s → clear s e → ok (step s e)) ↔ ∀ (s : S) (es : List E), ok s → Recheck.Brandom.passes step clear s es → Recheck.Brandom.throughout step ok s es
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {S E : Type} (step : S → E → S) (ok : S → Prop) (clear : S → E → Prop), Iff (∀ (s : S) (e : E), ok s → clear s e → ok (step s e)) (∀ (s : S) (es : List E), ok s → @Recheck.Brandom.passes S E step clear s es → @Recheck.Brandom.throughout S E step ok s es)
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {S E : Type} (step : S → E → S) (ok : S → Prop) (clear : S → E → Prop), (∀ (s : S) (e : E), ok s → (clear s e ↔ ok (step s e))) → ∀ (s : S) (es : List E), ok s → (Recheck.Brandom.passes step clear s es ↔ Recheck.Brandom.throughout step ok s es)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {S E : Type} (step : S → E → S) (ok : S → Prop) (clear : S → E → Prop), (∀ (s : S) (e : E), ok s → Iff (clear s e) (ok (step s e))) → ∀ (s : S) (es : List E), ok s → Iff (@Recheck.Brandom.passes S E step clear s es) (@Recheck.Brandom.throughout S E step ok s es)
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Brandom.listCriterion`　[Lean 声明与证明](../checks/Brandom.lean#L123)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ (s : Recheck.Brandom.Background) (e : Recheck.Brandom.Edit), Recheck.Brandom.usable s → (Recheck.Brandom.cleared s e ↔ Recheck.Brandom.usable (Recheck.Brandom.change s e))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (s : Recheck.Brandom.Background) (e : Recheck.Brandom.Edit), Recheck.Brandom.usable s → Iff (Recheck.Brandom.cleared s e) (Recheck.Brandom.usable (Recheck.Brandom.change s e))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ (s : Recheck.Brandom.Background) (es : List Recheck.Brandom.Edit), Recheck.Brandom.usable s → (Recheck.Brandom.passes Recheck.Brandom.change Recheck.Brandom.cleared s es ↔ Recheck.Brandom.throughout Recheck.Brandom.change Recheck.Brandom.usable s es)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (s : Recheck.Brandom.Background) (es : List Recheck.Brandom.Edit), Recheck.Brandom.usable s → Iff (@Recheck.Brandom.passes Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.cleared s es) (@Recheck.Brandom.throughout Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.usable s es)
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Brandom.sequence`　[Lean 声明与证明](../checks/Brandom.lean#L141)
@@ -73,6 +113,14 @@
 ~~~text
 Recheck.Brandom.usable Recheck.Brandom.basic ∧ ¬Recheck.Brandom.usable (Recheck.Brandom.change Recheck.Brandom.basic Recheck.Brandom.Edit.addField) ∧ Recheck.Brandom.usable (Recheck.Brandom.run Recheck.Brandom.change Recheck.Brandom.basic [Recheck.Brandom.Edit.addField, Recheck.Brandom.Edit.addCage]) ∧ ¬Recheck.Brandom.usable (Recheck.Brandom.run Recheck.Brandom.change Recheck.Brandom.basic [Recheck.Brandom.Edit.addField, Recheck.Brandom.Edit.addCage, Recheck.Brandom.Edit.addLow]) ∧ ¬Recheck.Brandom.usable (Recheck.Brandom.run Recheck.Brandom.change Recheck.Brandom.basic [Recheck.Brandom.Edit.addField, Recheck.Brandom.Edit.addCage, Recheck.Brandom.Edit.dropCage])
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (Recheck.Brandom.usable Recheck.Brandom.basic) (And (Not (Recheck.Brandom.usable (Recheck.Brandom.change Recheck.Brandom.basic Recheck.Brandom.Edit.addField))) (And (Recheck.Brandom.usable (@Recheck.Brandom.run Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.basic (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addField (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addCage (@List.nil Recheck.Brandom.Edit))))) (And (Not (Recheck.Brandom.usable (@Recheck.Brandom.run Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.basic (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addField (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addCage (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addLow (@List.nil Recheck.Brandom.Edit))))))) (Not (Recheck.Brandom.usable (@Recheck.Brandom.run Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.basic (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addField (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addCage (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.dropCage (@List.nil Recheck.Brandom.Edit))))))))))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@ Recheck.Brandom.usable Recheck.Brandom.basic ∧ ¬Recheck.Brandom.usable (Reche
 Recheck.Brandom.usable Recheck.Brandom.protectedNow ∧ (∀ (e : Recheck.Brandom.Edit), e ∈ [Recheck.Brandom.Edit.addField, Recheck.Brandom.Edit.dropCage] → Recheck.Brandom.cleared Recheck.Brandom.protectedNow e) ∧ ¬Recheck.Brandom.cleared Recheck.Brandom.protectedField Recheck.Brandom.Edit.dropCage ∧ ¬Recheck.Brandom.usable (Recheck.Brandom.run Recheck.Brandom.change Recheck.Brandom.protectedNow [Recheck.Brandom.Edit.addField, Recheck.Brandom.Edit.dropCage])
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (Recheck.Brandom.usable Recheck.Brandom.protectedNow) (And (∀ (e : Recheck.Brandom.Edit), @Membership.mem Recheck.Brandom.Edit (List Recheck.Brandom.Edit) (@List.instMembership Recheck.Brandom.Edit) e (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addField (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.dropCage (@List.nil Recheck.Brandom.Edit))) → Recheck.Brandom.cleared Recheck.Brandom.protectedNow e) (And (Not (Recheck.Brandom.cleared Recheck.Brandom.protectedField Recheck.Brandom.Edit.dropCage)) (Not (Recheck.Brandom.usable (@Recheck.Brandom.run Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.protectedNow (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addField (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.dropCage (@List.nil Recheck.Brandom.Edit))))))))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.Brandom.order`　[Lean 声明与证明](../checks/Brandom.lean#L169)
@@ -97,3 +153,11 @@ Recheck.Brandom.usable Recheck.Brandom.protectedNow ∧ (∀ (e : Recheck.Brando
 ~~~text
 Recheck.Brandom.run Recheck.Brandom.change Recheck.Brandom.basic [Recheck.Brandom.Edit.addCage, Recheck.Brandom.Edit.addField] = Recheck.Brandom.run Recheck.Brandom.change Recheck.Brandom.basic [Recheck.Brandom.Edit.addField, Recheck.Brandom.Edit.addCage] ∧ Recheck.Brandom.throughout Recheck.Brandom.change Recheck.Brandom.usable Recheck.Brandom.basic [Recheck.Brandom.Edit.addCage, Recheck.Brandom.Edit.addField] ∧ ¬Recheck.Brandom.throughout Recheck.Brandom.change Recheck.Brandom.usable Recheck.Brandom.basic [Recheck.Brandom.Edit.addField, Recheck.Brandom.Edit.addCage]
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Eq Recheck.Brandom.Background (@Recheck.Brandom.run Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.basic (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addCage (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addField (@List.nil Recheck.Brandom.Edit)))) (@Recheck.Brandom.run Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.basic (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addField (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addCage (@List.nil Recheck.Brandom.Edit))))) (And (@Recheck.Brandom.throughout Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.usable Recheck.Brandom.basic (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addCage (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addField (@List.nil Recheck.Brandom.Edit)))) (Not (@Recheck.Brandom.throughout Recheck.Brandom.Background Recheck.Brandom.Edit Recheck.Brandom.change Recheck.Brandom.usable Recheck.Brandom.basic (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addField (@List.cons Recheck.Brandom.Edit Recheck.Brandom.Edit.addCage (@List.nil Recheck.Brandom.Edit))))))
+~~~
+
+</details>

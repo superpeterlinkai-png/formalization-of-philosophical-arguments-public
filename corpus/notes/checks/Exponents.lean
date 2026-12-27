@@ -39,7 +39,7 @@ theorem ordered (p : Serial P) (q : WellOrdered Q) : Serial (Exp P Q) := by
     exact (p.connected _ _ h).imp (fun t => ⟨i,t,fun a l _ => u a l⟩)
       (fun t => ⟨i,t,fun a l _ => (u a l).symm⟩)
 
--- @2565 两次取幂的首异位是外层指标在前、内层指标在后的有序对。|对应 *176·57。外层关系不自连。内层关系即使有回边也须保留异位限制。
+-- @2565 若外层关系 R 无自环，则任意 f、g 满足先按 Q 再按 R 取幂所得的关系，当且仅当把两表展开为以外层指标在前、内层指标在后的有序对作参数后，满足按 R、Q 的字典序积取幂所得的关系。|对应 *176·57。外层关系不自连。内层关系即使有回边也须保留异位限制。
 theorem outerFirst (r : ∀ c, ¬ R c c) (f g : C → B → A) :
     Exp (Exp P Q) R f g ↔
       Exp P (lex R Q) (fun p => f p.1 p.2) (fun p => g p.1 p.2) := by
@@ -57,14 +57,14 @@ theorem outerFirst (r : ∀ c, ¬ R c c) (f g : C → B → A) :
     · exact fun y l ne => v (c,y) (.inr ⟨rfl,l⟩) (fun e => ne (congrArg Prod.snd e))
     · exact fun z l ne => funext fun y => v (z,y) (.inl l) (fun e => ne (congrArg Prod.fst e))
 
--- @2565 原书以外层指标块数在左写积，故 (P 的 Q 次幂) 的 R 次幂与 P 的 R 乘 Q 次幂同序。|在带有给定载集的关系上给出保序的双射。未交换到 Q 乘 R。
+-- @2565 给定 P、Q，若 R 无自环，则 (P 的 Q 次幂) 的 R 次幂与 P 的字典序积 R 乘 Q 次幂之间存在保持并反映关系的双射。|在带有给定载集的关系上给出保序的双射。未交换到 Q 乘 R。
 theorem powerPower (P : A → A → Prop) (Q : B → B → Prop) (r : ∀ c, ¬ R c c) :
     Nonempty (Correlator (Exp (Exp P Q) R) (Exp P (lex R Q))) := by
   refine ⟨⟨fun f p => f p.1 p.2,?_,?_,outerFirst r⟩⟩
   · exact fun e => funext fun c => funext fun b => congrFun e (c,b)
   · exact fun f => ⟨fun c b => f (c,b),rfl⟩
 
--- @2565 指标先排 Q 后排 R，整张表按首异位比较，与先比 Q 表再比 R 表一致。|把两段指标作有标签的和。*176·42 的原域非空、分离条件另见正文。
+-- @2565 任给三种关系 P、Q、R，把指标按先 Q 后 R 拼接，取以 P 为底的幂，所得关系与两个幂按先比 Q 表、相等再比 R 表组成的关系之间，有保持并反映关系的双射。|幂的比较要求某一位上有 P 关系，而先于它的其余各位对应相等。P 无自环时，作比较的那一位才一定有异。
 theorem powerSum (P : A → A → Prop) (Q : B → B → Prop) (R : C → C → Prop) :
     Nonempty (Correlator (Exp P (join True Q R)) (lex (Exp P Q) (Exp P R))) := by
   let split := fun h : Sum B C → A => (fun b => h (.inl b),fun c => h (.inr c))
@@ -111,7 +111,7 @@ theorem two : WellOrdered bit := by
     · obtain ⟨x,f⟩ := h
       exact ⟨_,f,fun _ l t => e (t.1 ▸ l)⟩
 
--- @2565 用到的两种整张表的次序都是严格全序。|一边先比第一整列，另一边逐行比两个格子。两边各自任给两张不同的表都能比。
+-- @2565 按通常自然数次序作指标的比特表、两比特的字典序积、两张比特表的字典序积，以及以两比特的积为值并按自然数作指标的表，所定的四种关系全是严格全序。|一边先比第一整列，另一边逐行比两个格子。两边各自任给两张不同的表都能比。
 theorem areOrders : Serial bits ∧ Serial square ∧ Serial blocks ∧ Serial stream := by
   have b := ordered two.1 natWell
   have s : Serial square := layersSerial two.1 (fun _ => two.1)
@@ -140,7 +140,7 @@ theorem twoPlaces (P : A → A → Prop) :
         subst b
         exact e
 
--- @2565 保持并反映值的次序的双射，可逐项用于整张函数表。|指标关系保持原样。仅从目标表反查原像时取逆。
+-- @2565 若 P 和 Q 之间给定保持并反映关系的双射，则任取指标关系 R，在 P 的 R 次幂与 Q 的 R 次幂之间也存在保持并反映关系的双射。|指标关系保持原样。仅从目标表反查原像时取逆。
 theorem onValues (m : Correlator P Q) (R : C → C → Prop) :
     Nonempty (Correlator (Exp P R) (Exp Q R)) := by
   refine ⟨⟨fun f c => m.map (f c),?_,?_,?_⟩⟩
@@ -239,7 +239,7 @@ theorem printedFails :
 
 def spike (n : Nat) (i : Nat) := decide (i=n)
 
--- @2565 在无穷二值串中，只在一处填真的各串构成一个没有首项的非空子类。|首异位比较的幂可使两个良序的结果失去良序。不能把它自动读成仍属良序的序数幂。
+-- @2565 无穷二值串上的次序 bits 不是良序。|证明选取只在一位写真的那些串，给出一个非空而没有首项的子类。
 theorem notWell : ¬ WellOrdered bits := by
   intro h
   obtain ⟨_,⟨n,rfl⟩,least⟩ :=
@@ -347,7 +347,7 @@ abbrev Three := Sum Nat (Sum Nat Nat)
 def three : Three → Three → Prop := join True usual (join True (rev usual) usual)
 def segment (x : Three) := ∃ n, x = .inl n
 
--- @2557 一条进列接一条倒排进列再接一条进列，有首项，每一项有紧邻的后项，但第一段之后没有最先的一项。|这是项目为检验定义设计的例子。只查首项和逐项的后继会漏掉整段。
+-- @2557 一条进列接一条倒排进列再接一条进列，所得是严格全序，第一段的零在最前，每一项都有紧邻后项。第一段之后确有项，却没有紧接第一段的首项，且全序不是良序。|这是项目为检验定义设计的例子。只查首项和逐项的后继会漏掉整段。
 theorem firstAndNext : Serial three ∧ (∀ y, ¬ three y (.inl 0)) ∧
     (∀ x, ∃ y, three x y ∧ ¬ ∃ z, three x z ∧ three z y) ∧
     (∃ y, After three segment y) ∧ (¬ ∃ y, Immediately three segment y) ∧

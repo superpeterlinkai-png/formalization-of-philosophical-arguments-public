@@ -48,7 +48,7 @@ theorem sound (v : Nat → Bool) (h : Ded x) : eval v x = true := by
 -- @2677 可以把前件和通常的蕴涵式分两次提交，取得后件。|规则 II 的 r 取成 q。一般的规则 II 只取嵌套右边的最后一项。
 theorem mp (h : Ded (I x y)) (p : Ded x) : Ded y := Ded.rule h p
 
--- @2676 已经断定一个形如 p｜(q｜r) 的式，便可推出带着 s、q 倒序的后式。|第 35 页。此时还不能用一般三段论。r 从后式消失。
+-- @2676 若可推出 p｜(q｜r)，则对任一式 s，都可推出「(s｜q) 蕴涵 (p｜s)」。|第 35 页。此时还不能用一般三段论。r 从后式消失。
 theorem twist (s : Form) (h : Ded (x ⋏ (y ⋏ z))) : Ded (I (s ⋏ y) (x ⋏ s)) :=
   Ded.rule (Ded.prop x y z s s) h
 
@@ -59,7 +59,7 @@ theorem movePi (s u t : Form) :
   have b : Ded (I (s ⋏ I t t) (I t t ⋏ s)) := twist s a
   exact twist u b
 
--- @2676 由 III 和移位得到以原来的 P 收尾的式。|第 36 页 d。这里只改变嵌套位置，未抽出任何一个合取项。
+-- @2676 对任意 p、q、r、s、t，令 A 为 p ⋏ (q ⋏ r)，B 为「(s ⋏ q) 蕴涵 (p ⋏ s)」，则笔画式 (B ⋏ I(t,t)) ⋏ A 可证，其中 I(t,t) 是 t 蕴涵自身。|第 36 页 d。这里只改变嵌套位置，未抽出任何一个合取项。
 theorem swing (p q r s t : Form) : Ded ((B p q s ⋏ I t t) ⋏ A p q r) :=
   mp (movePi (B p q s) (A p q r) t) (Ded.prop p q r s t)
 
@@ -77,10 +77,10 @@ theorem identity (t : Form) : Ded (I t t) := by
   have e : Ded (I ((Q ⋏ π) ⋏ P) (T ⋏ (Q ⋏ π))) := twist (Q ⋏ π) c
   exact Ded.rule (mp e d) a
 
--- @2676 可由任意两项的笔画式推出其两项颠倒的式。|第 37 页 Permutation。先取得蕴涵本身。
+-- @2676 任给 s 和 p，整个蕴涵式「若 s ⋏ p，则 p ⋏ s」可证。|第 37 页 Permutation。先取得蕴涵本身。
 theorem perm (s p : Form) : Ded (I (s ⋏ p) (p ⋏ s)) := twist s (identity p)
 
--- @2677 已经推得笔画式后，按这个蕴涵作一次推断就能翻转两项。|区分证明换序公式和以它处理眼前的一式。
+-- @2677 若笔画式 x ⋏ y 可证，则 y ⋏ x 也可证。|区分证明换序公式和以它处理眼前的一式。
 theorem turn (h : Ded (x ⋏ y)) : Ded (y ⋏ x) := mp (perm x y) h
 
 -- @2676 两个相同项的析取蕴涵该项。|第 37 页 Tautology，对应《原理》第一条形式命题。对否定式作恒等，再倒换。
@@ -103,7 +103,7 @@ theorem last {p q r : Form} (d : Ded (p ⋏ (q ⋏ r))) : Ded (I p r) := by
   have h : Ded (I (p ⋏ (q ⋏ r)) (N r ⋏ p)) := twist p (negative r q)
   exact turn (mp h d)
 
--- @2676 现在能断言 P 蕴涵 Q 的整个条件式。|第 38 页 S′。此处不再要求事先有 P 的证明。
+-- @2676 任给 p、q、r、s，从 p ⋏ (q ⋏ r) 到「(s ⋏ q) 蕴涵 (p ⋏ s)」的整个蕴涵式可证。|第 38 页 S′。此处不再要求事先有 P 的证明。
 theorem twisted (p q r s : Form) : Ded (I (A p q r) (B p q s)) :=
   last (Ded.prop p q r s r)
 
@@ -114,7 +114,7 @@ theorem straight (q s u : Form) : Ded (N ((q ⋏ s) ⋏ u) ⋏ ((s ⋏ q) ⋏ u)
       (N ((q ⋏ s) ⋏ u))) (perm (s ⋏ q) u)
   exact turn (mp b a)
 
--- @2676 第 38 页的一般三段式由 III 可推。|去掉原来 s、q 的倒序。r 任取，后式只用 q。
+-- @2676 任给 p、q、r、s，从 p ⋏ (q ⋏ r) 到「(q ⋏ s) 蕴涵 (p ⋏ s)」的整个蕴涵式可证。|去掉原来 s、q 的倒序。r 任取，后式只用 q。
 theorem syll (p q r s : Form) :
     Ded (I (A p q r) (I (q ⋏ s) (p ⋏ s))) := by
   let S := I (q ⋏ s) (p ⋏ s)
@@ -149,17 +149,17 @@ theorem association (p q r : Form) :
   compose (syll p (q ⋏ r) (q ⋏ r) r)
     (mp (chain q ((q ⋏ r) ⋏ r) (p ⋏ r)) (lemmaL q r))
 
--- @2676 按这套定义，第二条形式命题由添加得到。|第 37 页。添加式中用 p 的否定替换那个任取的式。
+-- @2676 对任意 p、q，蕴涵式「若 q，则 p 或 q」可证。|第 37 页。添加式中用 p 的否定替换那个任取的式。
 theorem second (p q : Form) : Ded (I q (O p q)) := add q (N p)
 
--- @2676 第三条形式命题从笔画换位得到。|代入两个否定式。颠倒式在语法上还得单独给出。
+-- @2676 任给 p、q，蕴涵式「若 p 或 q，则 q 或 p」可证。|代入两个否定式。颠倒式在语法上还得单独给出。
 theorem third (p q : Form) : Ded (I (O p q) (O q p)) := perm (N p) (N q)
 
 -- @2673 对任意 p、q、r，整个蕴涵式「若 p 或（q 或 r），则 q 或（p 或 r）」可证。|第 39 页。三处都用相应的否定式，末项仍然同一。
 theorem fourth (p q r : Form) : Ded (I (O p (O q r)) (O q (O p r))) :=
   association (N p) (N q) (N r)
 
--- @2674 第五条形式命题由先后三段式和 Association 得到。|第 39 页 Summation。第一项代入否定，后两项在中间式中各重复。
+-- @2674 任取 p、q、r，整个蕴涵式「若 q 蕴涵 r，则 (p 或 q) 蕴涵 (p 或 r)」可证。|第 39 页 Summation。第一项代入否定，后两项在中间式中各重复。
 theorem fifth (p q r : Form) : Ded (I (I q r) (I (O p q) (O p r))) :=
   mp (association (O p q) (I q r) (N (O p r)))
     (syll (N p) q q (N r))
@@ -238,7 +238,7 @@ theorem explicitIff : Explicit x ↔ Ded x := by
       exact Explicit.inst f Explicit.original
     | rule _ _ ih j => exact Explicit.step ih j
 
--- @2676 自身蕴涵正好能分开这两种读法。|图式允许任意代入时可推。从只准用规则 II 的固定印式推不出来。
+-- @2676 第零个字母对自身的蕴涵式，按明许代入的 Explicit 读法可得，按 Literal 的字面读法不可得。|图式允许任意代入时可推。从只准用规则 II 的固定印式推不出来。
 theorem separates : Explicit (I (.letter 0) (.letter 0)) ∧ ¬ Literal (I (.letter 0) (.letter 0)) :=
   ⟨explicitIff.mpr (identity _), fun h => by cases justOne.mp h⟩
 

@@ -14,6 +14,14 @@
 ∀ {Name Colour : Type} (tile : Name → Colour × Colour) (s : List Name), (Recheck.WittgensteinStudy.unpack tile s).length = 2 * s.length
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Name Colour : Type} (tile : Name → Prod Colour Colour) (s : List Name), @Eq Nat (@List.length Colour (@Recheck.WittgensteinStudy.unpack Name Colour tile s)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 2 (@List.length Name s))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.WittgensteinStudy.recoverNames`　[Lean 声明与证明](../checks/WittgensteinStudy.lean#L18)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {Name Colour : Type} (tile : Name → Colour × Colour), (∀ (s t : List Name), Recheck.WittgensteinStudy.unpack tile s = Recheck.WittgensteinStudy.unpack tile t → s = t) ↔ ∀ (b c : Name), tile b = tile c → b = c
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Name Colour : Type} (tile : Name → Prod Colour Colour), Iff (∀ (s t : List Name), @Eq (List Colour) (@Recheck.WittgensteinStudy.unpack Name Colour tile s) (@Recheck.WittgensteinStudy.unpack Name Colour tile t) → @Eq (List Name) s t) (∀ (b c : Name), @Eq (Prod Colour Colour) (tile b) (tile c) → @Eq Name b c)
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {Name Colour : Type} (tile : Name → Colour × Colour), (∀ (t : List Colour), (∃ (s : List Name), Recheck.WittgensteinStudy.unpack tile s = t) ↔ ∃ (k : Nat), t.length = 2 * k) ↔ ∀ (x y : Colour), ∃ (b : Name), tile b = (x, y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Name Colour : Type} (tile : Name → Prod Colour Colour), Iff (∀ (t : List Colour), Iff (@Exists (List Name) fun (s : List Name) => @Eq (List Colour) (@Recheck.WittgensteinStudy.unpack Name Colour tile s) t) (@Exists Nat fun (k : Nat) => @Eq Nat (@List.length Colour t) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 2 k))) (∀ (x y : Colour), @Exists Name fun (b : Name) => @Eq (Prod Colour Colour) (tile b) (@Prod.mk Colour Colour x y))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.WittgensteinStudy.twoNames`　[Lean 声明与证明](../checks/WittgensteinStudy.lean#L81)
@@ -49,6 +73,14 @@
 ~~~text
 Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.sample [Recheck.WittgensteinStudy.PairName.U, Recheck.WittgensteinStudy.PairName.V] = [Recheck.WittgensteinStudy.Swatch.R, Recheck.WittgensteinStudy.Swatch.G, Recheck.WittgensteinStudy.Swatch.G, Recheck.WittgensteinStudy.Swatch.W] ∧ (∀ (s t : List Recheck.WittgensteinStudy.PairName), Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.sample s = Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.sample t → s = t) ∧ ¬∃ (s : List Recheck.WittgensteinStudy.PairName), Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.sample s = [Recheck.WittgensteinStudy.Swatch.G, Recheck.WittgensteinStudy.Swatch.R]
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Eq (List Recheck.WittgensteinStudy.Swatch) (@Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.PairName Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.sample (@List.cons Recheck.WittgensteinStudy.PairName Recheck.WittgensteinStudy.PairName.U (@List.cons Recheck.WittgensteinStudy.PairName Recheck.WittgensteinStudy.PairName.V (@List.nil Recheck.WittgensteinStudy.PairName)))) (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.R (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.G (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.G (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.W (@List.nil Recheck.WittgensteinStudy.Swatch)))))) (And (∀ (s t : List Recheck.WittgensteinStudy.PairName), @Eq (List Recheck.WittgensteinStudy.Swatch) (@Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.PairName Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.sample s) (@Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.PairName Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.sample t) → @Eq (List Recheck.WittgensteinStudy.PairName) s t) (Not (@Exists (List Recheck.WittgensteinStudy.PairName) fun (s : List Recheck.WittgensteinStudy.PairName) => @Eq (List Recheck.WittgensteinStudy.Swatch) (@Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.PairName Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.sample s) (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.G (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.R (@List.nil Recheck.WittgensteinStudy.Swatch))))))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@ Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.sample [Recheck.Wittg
 ∀ {Name : Type} (tile : Name → Recheck.WittgensteinStudy.Swatch × Recheck.WittgensteinStudy.Swatch), ¬∃ (s : List Name), Recheck.WittgensteinStudy.unpack tile s = [Recheck.WittgensteinStudy.Swatch.R, Recheck.WittgensteinStudy.Swatch.R, Recheck.WittgensteinStudy.Swatch.S, Recheck.WittgensteinStudy.Swatch.G, Recheck.WittgensteinStudy.Swatch.G, Recheck.WittgensteinStudy.Swatch.G, Recheck.WittgensteinStudy.Swatch.R, Recheck.WittgensteinStudy.Swatch.W, Recheck.WittgensteinStudy.Swatch.W]
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Name : Type} (tile : Name → Prod Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch), Not (@Exists (List Name) fun (s : List Name) => @Eq (List Recheck.WittgensteinStudy.Swatch) (@Recheck.WittgensteinStudy.unpack Name Recheck.WittgensteinStudy.Swatch tile s) (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.R (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.R (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.S (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.G (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.G (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.G (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.R (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.W (@List.cons Recheck.WittgensteinStudy.Swatch Recheck.WittgensteinStudy.Swatch.W (@List.nil Recheck.WittgensteinStudy.Swatch)))))))))))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.WittgensteinStudy.sameColumn`　[Lean 声明与证明](../checks/WittgensteinStudy.lean#L125)
@@ -73,6 +113,14 @@ Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.sample [Recheck.Wittg
 ~~~text
 ∀ {Result : Type} (r : Recheck.WittgensteinStudy.Row → Result), (∀ (i : Recheck.WittgensteinStudy.Row), r (Recheck.WittgensteinStudy.arrow i) = r i) ↔ ∀ (i j : Recheck.WittgensteinStudy.Row), r i = r j
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Result : Type} (r : Recheck.WittgensteinStudy.Row → Result), Iff (∀ (i : Recheck.WittgensteinStudy.Row), @Eq Result (r (Recheck.WittgensteinStudy.arrow i)) (r i)) (∀ (i j : Recheck.WittgensteinStudy.Row), @Eq Result (r i) (r j))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@ Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.sample [Recheck.Wittg
 ∀ {Result : Type} (old fresh : Recheck.WittgensteinStudy.Row → Result), (∀ (i : Recheck.WittgensteinStudy.Row), fresh (Recheck.WittgensteinStudy.arrow i) = old i) ↔ ∀ (i : Recheck.WittgensteinStudy.Row), fresh i = old (Recheck.WittgensteinStudy.back i)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Result : Type} (old fresh : Recheck.WittgensteinStudy.Row → Result), Iff (∀ (i : Recheck.WittgensteinStudy.Row), @Eq Result (fresh (Recheck.WittgensteinStudy.arrow i)) (old i)) (∀ (i : Recheck.WittgensteinStudy.Row), @Eq Result (fresh i) (old (Recheck.WittgensteinStudy.back i)))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.WittgensteinStudy.ambiguousTest`　[Lean 声明与证明](../checks/WittgensteinStudy.lean#L155)
@@ -98,6 +154,14 @@ Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.sample [Recheck.Wittg
 ∀ {Result : Type} (tested : Recheck.WittgensteinStudy.Row → Prop) (a b : Recheck.WittgensteinStudy.Row → Result), (∃ (reply : Recheck.WittgensteinStudy.Row → Result), Recheck.WittgensteinStudy.withinOne tested reply a ∧ Recheck.WittgensteinStudy.withinOne tested reply b) ↔ ∃ (i : Recheck.WittgensteinStudy.Row), ∃ (j : Recheck.WittgensteinStudy.Row), ∀ (k : Recheck.WittgensteinStudy.Row), tested k → a k ≠ b k → k = i ∨ k = j
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Result : Type} (tested : Recheck.WittgensteinStudy.Row → Prop) (a b : Recheck.WittgensteinStudy.Row → Result), Iff (@Exists (Recheck.WittgensteinStudy.Row → Result) fun (reply : Recheck.WittgensteinStudy.Row → Result) => And (@Recheck.WittgensteinStudy.withinOne Result tested reply a) (@Recheck.WittgensteinStudy.withinOne Result tested reply b)) (@Exists Recheck.WittgensteinStudy.Row fun (i : Recheck.WittgensteinStudy.Row) => @Exists Recheck.WittgensteinStudy.Row fun (j : Recheck.WittgensteinStudy.Row) => ∀ (k : Recheck.WittgensteinStudy.Row), tested k → @Ne Result (a k) (b k) → Or (@Eq Recheck.WittgensteinStudy.Row k i) (@Eq Recheck.WittgensteinStudy.Row k j))
+~~~
+
+</details>
+
 ## S9
 
 `Recheck.WittgensteinStudy.threeCommands`　[Lean 声明与证明](../checks/WittgensteinStudy.lean#L178)
@@ -109,3 +173,11 @@ Recheck.WittgensteinStudy.unpack Recheck.WittgensteinStudy.sample [Recheck.Wittg
 ~~~text
 ∀ {Result : Type} (r : Recheck.WittgensteinStudy.Row → Result), (∀ (i j : Recheck.WittgensteinStudy.Row), r i = r j → i = j) → (∃ (reply : Recheck.WittgensteinStudy.Row → Result), Recheck.WittgensteinStudy.withinOne (fun (k : Recheck.WittgensteinStudy.Row) => k = Recheck.WittgensteinStudy.Row.one ∨ k = Recheck.WittgensteinStudy.Row.two) reply r ∧ Recheck.WittgensteinStudy.withinOne (fun (k : Recheck.WittgensteinStudy.Row) => k = Recheck.WittgensteinStudy.Row.one ∨ k = Recheck.WittgensteinStudy.Row.two) reply fun (k : Recheck.WittgensteinStudy.Row) => r (Recheck.WittgensteinStudy.arrow k)) ∧ ¬∃ (reply : Recheck.WittgensteinStudy.Row → Result), Recheck.WittgensteinStudy.withinOne (fun (k : Recheck.WittgensteinStudy.Row) => k ≠ Recheck.WittgensteinStudy.Row.four) reply r ∧ Recheck.WittgensteinStudy.withinOne (fun (k : Recheck.WittgensteinStudy.Row) => k ≠ Recheck.WittgensteinStudy.Row.four) reply fun (k : Recheck.WittgensteinStudy.Row) => r (Recheck.WittgensteinStudy.arrow k)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Result : Type} (r : Recheck.WittgensteinStudy.Row → Result), (∀ (i j : Recheck.WittgensteinStudy.Row), @Eq Result (r i) (r j) → @Eq Recheck.WittgensteinStudy.Row i j) → And (@Exists (Recheck.WittgensteinStudy.Row → Result) fun (reply : Recheck.WittgensteinStudy.Row → Result) => And (@Recheck.WittgensteinStudy.withinOne Result (fun (k : Recheck.WittgensteinStudy.Row) => Or (@Eq Recheck.WittgensteinStudy.Row k Recheck.WittgensteinStudy.Row.one) (@Eq Recheck.WittgensteinStudy.Row k Recheck.WittgensteinStudy.Row.two)) reply r) (@Recheck.WittgensteinStudy.withinOne Result (fun (k : Recheck.WittgensteinStudy.Row) => Or (@Eq Recheck.WittgensteinStudy.Row k Recheck.WittgensteinStudy.Row.one) (@Eq Recheck.WittgensteinStudy.Row k Recheck.WittgensteinStudy.Row.two)) reply fun (k : Recheck.WittgensteinStudy.Row) => r (Recheck.WittgensteinStudy.arrow k))) (Not (@Exists (Recheck.WittgensteinStudy.Row → Result) fun (reply : Recheck.WittgensteinStudy.Row → Result) => And (@Recheck.WittgensteinStudy.withinOne Result (fun (k : Recheck.WittgensteinStudy.Row) => @Ne Recheck.WittgensteinStudy.Row k Recheck.WittgensteinStudy.Row.four) reply r) (@Recheck.WittgensteinStudy.withinOne Result (fun (k : Recheck.WittgensteinStudy.Row) => @Ne Recheck.WittgensteinStudy.Row k Recheck.WittgensteinStudy.Row.four) reply fun (k : Recheck.WittgensteinStudy.Row) => r (Recheck.WittgensteinStudy.arrow k))))
+~~~
+
+</details>

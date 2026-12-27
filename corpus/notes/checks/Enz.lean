@@ -33,7 +33,7 @@ theorem oneTrueOneFalse :
   rintro ⟨r, h⟩
   exact Bool.false_ne_true ((h false).mp ((h true).mpr rfl))
 
--- @985 同值重复能留住首项并辨认输入，却不出现相反项。固定给出同一对则在相应输入上不能辨认起点。|三项检验分别施于同一记录。有些失败联合发生，未断言三者相互独立。
+-- @985 对每个布尔输入 x，重复写 x 的记录首位保留输入，第二位不与它相反，整对能辨认输入。固定写成 (假,真) 的记录不能据此认出 x，重复写 x 的反值则首位不保留 x。|三项检验分别施于同一记录。有些失败联合发生，未断言三者相互独立。
 theorem deficientRecords (x : Bool) :
     sideIn (fun i => (i,i)) x .abstract ∧
     ¬sideIn (fun i => (i,i)) x .dialectical ∧
@@ -70,7 +70,7 @@ theorem threeOnARoute :
   refine ⟨(· < ·), 0, 1, 2, ?_⟩
   decide
 
--- @991 若“第一”指没有先行项，则一段中介关系的终点不可能是第一项。反向的推断还需要每个有先行项者都有两步来路。|先后只取一个给定关系。这里把是否有前驱和是否不同明确分开。
+-- @991 任给先后关系和 x，若有两步通到 x，就不能说没有任何项先于 x。「若不能说没有任何项先于 x，就有两步通到 x」成立，当且仅当「若确有一项先于 x，就有两步通到 x」成立。|先后只取一个给定关系。这里把是否有前驱和是否不同明确分开。
 theorem mediatedHasAPrior {X : Type} (precedes : X → X → Prop) (x : X) :
     ((∃ a b, precedes a b ∧ precedes b x) → ¬ (∀ t, ¬precedes t x)) ∧
     ((¬ (∀ t, ¬precedes t x) → ∃ a b, precedes a b ∧ precedes b x) ↔
@@ -99,7 +99,7 @@ theorem lowerAfterExpansion {w v z : Nat} (hw : 0 < w) (hv : 0 < v) (h : v < z) 
     0 < z ∧ w * v < w * z ∧ ¬ EqualDensity w v w z := by
   exact ⟨Nat.lt_trans hv h,Nat.mul_lt_mul_of_pos_left h hw,expansionAltersDensity hw h⟩
 
--- @1076 即使我的每一项权利和别人的义务按同一事项相应，我仍可能只有这项权利而没有对任何人的同项义务。|同一主体如何既享有这项权利又负有义务，需要另写主体与自由意志内容的关系。
+-- @1076 就两个人和一件事可以安排权利与义务，使任意一方对另一方有权利当且仅当对方对他负有同项义务。甲（false）对乙（true）有此权利，乙对甲负有此义务，甲却不对任何人负同项义务。|同一主体如何既享有这项权利又负有义务，需要另写主体与自由意志内容的关系。
 theorem whoIsBound :
     ∃ (right duty : Bool → Bool → Unit → Prop),
       (∀ a b i, right a b i ↔ duty b a i) ∧ right false true () ∧
@@ -193,7 +193,7 @@ namespace Recheck.Enz.Orbit
 def areaRelation (x b l t y d m u : Nat) : Prop :=
   (x*b)*(x*b)*(m*(u*u)) = (y*d)*(y*d)*(l*(t*t))
 
--- @1055 有两条正通径，短轴平方各等于长轴乘通径时，代入两椭圆的面积比，周期与长轴的关系可向两个方向换算。|通径与面积速度的关系来自命题十四及等时扫过面积的比较。这里只算最后一步。
+-- @1055 两椭圆的长轴、短轴、通径、周期分别以自然数 x、b、l、t 和 y、d、m、u 表示。若 l、m 为正且 b²=xl、d²=ym，则面积比例式 (xb)²mu²=(yd)²lt² 等价于 x³u²=y³t²。|通径与面积速度的关系来自命题十四及等时扫过面积的比较。这里只算最后一步。
 theorem periodLaw {x b l t y d m u : Nat} (hl : 0 < l) (hm : 0 < m)
     (hb : b*b = x*l) (hd : d*d = y*m) :
     areaRelation x b l t y d m u ↔ x*x*x*(u*u) = y*y*y*(t*t) := by
@@ -221,7 +221,7 @@ theorem scale {q a b : Nat} (hq : 0 < q) : solution q a b ↔ a < b := by
     refine ⟨q,b-a,hq,Nat.sub_pos_of_lt h,?_⟩
     rw [Nat.mul_comm q, ← Nat.add_mul, Nat.add_sub_of_le (Nat.le_of_lt h)]
 
--- @1055 让第二焦点到 P 的距离取正有理值。两个方向各有有限解的条件对应通径严格小于、大于临界值。等号时两式都无解。|牛顿判定圆锥曲线种类还用焦点的位置以及极限图形。缺少有限解本身没有构造抛物线。
+-- @1055 设自然数 p、l 均为正，令通径为 l，临界值为 c。方程 lu+lpv=cu 有正整数解当且仅当 l<c，方程 cu+lpv=lu 有正整数解当且仅当 c<l。两式都无正整数解当且仅当 l=c。|牛顿判定圆锥曲线种类还用焦点的位置以及极限图形。缺少有限解本身没有构造抛物线。
 theorem conics {p l c : Nat} (hp : 0 < p) (hl : 0 < l) :
     (solution (l*p) l c ↔ l < c) ∧ (solution (l*p) c l ↔ c < l) ∧
     (¬solution (l*p) l c ∧ ¬solution (l*p) c l ↔ l = c) := by
@@ -230,7 +230,7 @@ theorem conics {p l c : Nat} (hp : 0 < p) (hl : 0 < l) :
   rw [scale q, scale q]
   omega
 
--- @1055 在顶点以同半径的圆周速度作参照，通径小于四倍距离，恰好当给定速度的平方小于圆周速度平方的两倍。|已假定推论二的速度比，取非零距离和非零参照速度。没有把平方律直接用于瞬时半径。
+-- @1055 设自然数 p、w 为正，通径 l 满足 lw²=2pv²。则 l 小于 4p 当且仅当 v² 小于 2w²，l 大于 4p 当且仅当 v² 大于 2w²。|已假定推论二的速度比，取非零距离和非零参照速度。没有把平方律直接用于瞬时半径。
 theorem speed {p l w v : Nat} (hp : 0 < p) (hw : 0 < w)
     (h : l*(w*w) = 2*p*(v*v)) :
     (l < 4*p ↔ v*v < 2*(w*w)) ∧ (4*p < l ↔ 2*(w*w) < v*v) := by
@@ -257,7 +257,7 @@ theorem vertex {p : Nat} (hp : 0 < p) :
     rw [hi,Nat.add_mul, Nat.mul_assoc (2*p) p v] at h
     exact (Nat.mul_left_cancel h₂ (Nat.add_left_cancel h)).symm
 
--- @1055 固定距离为二，圆周速度为二，给定速度一、二、三各有通径一、四、九，三落在临界值的另一边。|这三例只检验严格不等式。速度平方为圆周速度平方两倍时的等号由上式核对。
+-- @1055 任给自然数 v，有 v²×2²=2×2×v²。另对方程 au+qw=bu，取 (q,a,b) 为 (2,1,8)、(8,4,8)、(18,8,9) 时各有正整数解 (u,w)，取 (16,8,8) 时无正整数解。|这三例只检验严格不等式。速度平方为圆周速度平方两倍时的等号由上式核对。
 theorem threeSpeeds :
     (∀ v : Nat, (v*v)*(2*2) = 2*2*(v*v)) ∧
     solution (1*2) 1 8 ∧ solution (4*2) 4 8 ∧ solution (9*2) 8 9 ∧

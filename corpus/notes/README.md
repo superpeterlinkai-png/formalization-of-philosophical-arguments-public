@@ -1,6 +1,6 @@
 # 逐条核读与版本校记
 
-[十七篇著述与体系](../systems/README.md) · [编号总表](index.csv) · [原有定理名与定位对照](../data/reading_index.csv) · [校读证明逐条读法](COMPANION.md) · [公理清单](axioms.csv) · [4,737 条回译评阅](../NUMBERED_REVIEW.md)
+[十七篇著述与体系](../systems/README.md) · [编号总表](index.csv) · [原有定理名与定位对照](../data/reading_index.csv) · [校读证明逐条读法](COMPANION.md) · [公理清单](axioms.csv) · [4,737 条回译评阅](../NUMBERED_REVIEW.md) · [校读证明的两轮复核](../COMPANION_REVIEW.md)
 
 本编把 4,737 条命题按上下文排成 1,873 组。四位数字沿用基础库次序，字母开头的分章号按[分章对照表](../../catalog/INDEX.md)查找。[中国哲学三章](../../catalog/CHINESE.md)另收 157 条。C01 至 C56 是基础库的选例。康德专题的 [Q01 至 Q21](../../studies/kant/correspondence/Index.md) 另编。
 
@@ -72,4 +72,4 @@
 
 维特根斯坦[全书 526 个编号](Tractatus-lines.md)按原顺序逐号释读，分别标出 309 条主库命题的入口。[字母与图线的版本差别](Tractatus.md)对读 1921 年德文、1922 年对页本和 1933 年重印本。参看卡尔纳普的[外延记号与类](ExtensionSigns.md)和[视野构造](Aufbau.md)、[麦克法兰的评估语境与撤回](Assess.md)、[布兰顿的火柴例子](Brandom.md)和[维勒曼、韦瑟森的交往与决策例](Inquiry.md)。
 
-校记所附 50 个模块的 1,205 项具名证明见[中文、公式和声明](COMPANION.md)及[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。
+校记所附 50 个模块的 1,211 项具名证明见[中文、公式和声明](COMPANION.md)及[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。

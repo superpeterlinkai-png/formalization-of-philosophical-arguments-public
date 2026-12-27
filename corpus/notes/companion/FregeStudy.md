@@ -14,6 +14,14 @@
 ∀ {X : Type} (P Q : X → Prop) (a b : X), (Recheck.FregeStudy.wording P Q a b → Recheck.FregeStudy.displayed P Q a b) ∧ (a = b → Recheck.FregeStudy.displayed P Q a b → Recheck.FregeStudy.wording P Q a b)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (P Q : X → Prop) (a b : X), And (@Recheck.FregeStudy.wording X P Q a b → @Recheck.FregeStudy.displayed X P Q a b) (@Eq X a b → @Recheck.FregeStudy.displayed X P Q a b → @Recheck.FregeStudy.wording X P Q a b)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.FregeStudy.beforeEquality`　[Lean 声明与证明](../checks/FregeStudy.lean#L24)
@@ -25,6 +33,14 @@ a、b 不同时，令 P 只收 b，Q 为空。在两者以外逐点核对的印�
 ~~~text
 ∀ {X : Type} (a b : X), a ≠ b → Recheck.FregeStudy.displayed (fun (x : X) => x = b) (fun (x : X) => False) a b ∧ ¬Recheck.FregeStudy.wording (fun (x : X) => x = b) (fun (x : X) => False) a b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (a b : X), @Ne X a b → And (@Recheck.FregeStudy.displayed X (fun (x : X) => @Eq X x b) (fun (x : X) => False) a b) (Not (@Recheck.FregeStudy.wording X (fun (x : X) => @Eq X x b) (fun (x : X) => False) a b))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@ a、b 不同，P 只收 a，Q 只收 b。文字检验与印式检验都通过。
 ∀ {X : Type} (P Q : X → Prop) (a b : X), a ≠ b → (∀ (x : X), P x ↔ x = a) → (∀ (x : X), Q x ↔ x = b) → Recheck.FregeStudy.wording P Q a b ∧ Recheck.FregeStudy.displayed P Q a b ∧ ¬(Recheck.FregeStudy.wording P Q a b → a = b) ∧ ¬(Recheck.FregeStudy.displayed P Q a b → a = b)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (P Q : X → Prop) (a b : X), @Ne X a b → (∀ (x : X), Iff (P x) (@Eq X x a)) → (∀ (x : X), Iff (Q x) (@Eq X x b)) → And (@Recheck.FregeStudy.wording X P Q a b) (And (@Recheck.FregeStudy.displayed X P Q a b) (And (Not (@Recheck.FregeStudy.wording X P Q a b → @Eq X a b)) (Not (@Recheck.FregeStudy.displayed X P Q a b → @Eq X a b))))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.FregeStudy.retainedDirections`　[Lean 声明与证明](../checks/FregeStudy.lean#L44)
@@ -49,6 +73,14 @@ a、b 不同，P 只收 a，Q 只收 b。文字检验与印式检验都通过。
 ~~~text
 ∀ {X : Type} (a b : X), ((∀ (x : X), x = a ↔ x = b) → a = b) ∧ (a = b → ∀ (x : X), x ≠ a → (x = a ↔ x = b)) ∧ (a = b → ∀ (x : X), x ≠ b → (x = a ↔ x = b))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (a b : X), And ((∀ (x : X), Iff (@Eq X x a) (@Eq X x b)) → @Eq X a b) (And (@Eq X a b → ∀ (x : X), @Ne X x a → Iff (@Eq X x a) (@Eq X x b)) (@Eq X a b → ∀ (x : X), @Ne X x b → Iff (@Eq X x a) (@Eq X x b)))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@ v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l�
 ∀ {X L : Type} (M : L → X → X → Prop) (l m k : L) (v w : X), Recheck.FregeStudy.onLine M v l → M m v w → Recheck.FregeStudy.onLine M v k → Recheck.FregeStudy.onLine M w k → Recheck.FregeStudy.parallel M l m
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X L : Type} (M : L → X → X → Prop) (l m k : L) (v w : X), @Recheck.FregeStudy.onLine X L M v l → M m v w → @Recheck.FregeStudy.onLine X L M v k → @Recheck.FregeStudy.onLine X L M w k → @Recheck.FregeStudy.parallel X L M l m
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.FregeStudy.anyAxes`　[Lean 声明与证明](../checks/FregeStudy.lean#L87)
@@ -73,6 +113,14 @@ v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l�
 ~~~text
 ∀ {X L : Type} (M : L → X → X → Prop), (∀ (l : L), ∃ (v : X), Recheck.FregeStudy.onLine M v l) → (∀ (m : L) (v : X), ∃ (w : X), M m v w) → (∀ (v w : X), ∃ (k : L), Recheck.FregeStudy.onLine M v k ∧ Recheck.FregeStudy.onLine M w k) → ∀ (l m : L), Recheck.FregeStudy.parallel M l m
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X L : Type} (M : L → X → X → Prop), (∀ (l : L), @Exists X fun (v : X) => @Recheck.FregeStudy.onLine X L M v l) → (∀ (m : L) (v : X), @Exists X fun (w : X) => M m v w) → (∀ (v w : X), @Exists L fun (k : L) => And (@Recheck.FregeStudy.onLine X L M v k) (@Recheck.FregeStudy.onLine X L M w k)) → ∀ (l m : L), @Recheck.FregeStudy.parallel X L M l m
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@ v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l�
 ∀ {X L : Type} (M : L → X → X → Prop) (perp : L → L → Prop), (∀ (l k : L) (u v : X), M l u v → u ≠ v → Recheck.FregeStudy.onLine M u k → Recheck.FregeStudy.onLine M v k → perp l k) → ∀ (l m : L) (u v w : X), M l u v → M m v w → u ≠ v → v ≠ w → Recheck.FregeStudy.collinear M u v w → ∃ (k : L), perp l k ∧ perp m k
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X L : Type} (M : L → X → X → Prop) (perp : L → L → Prop), (∀ (l k : L) (u v : X), M l u v → @Ne X u v → @Recheck.FregeStudy.onLine X L M u k → @Recheck.FregeStudy.onLine X L M v k → perp l k) → ∀ (l m : L) (u v w : X), M l u v → M m v w → @Ne X u v → @Ne X v w → @Recheck.FregeStudy.collinear X L M u v w → @Exists L fun (k : L) => And (perp l k) (perp m k)
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.FregeStudy.nonparallel`　[Lean 声明与证明](../checks/FregeStudy.lean#L137)
@@ -97,6 +153,14 @@ v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l�
 ~~~text
 Recheck.FregeStudy.intersection Recheck.FregeStudy.mirror (-3, 8) Recheck.FregeStudy.Axis.first Recheck.FregeStudy.Axis.target ∧ Recheck.FregeStudy.intersection Recheck.FregeStudy.mirror (-1, 6) Recheck.FregeStudy.Axis.second Recheck.FregeStudy.Axis.target ∧ Recheck.FregeStudy.parallel Recheck.FregeStudy.mirror Recheck.FregeStudy.Axis.first Recheck.FregeStudy.Axis.target ∧ Recheck.FregeStudy.parallel Recheck.FregeStudy.mirror Recheck.FregeStudy.Axis.second Recheck.FregeStudy.Axis.target
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.FregeStudy.intersection Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror (@Prod.mk Int Int (-3) 8) Recheck.FregeStudy.Axis.first Recheck.FregeStudy.Axis.target) (And (@Recheck.FregeStudy.intersection Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror (@Prod.mk Int Int (-1) 6) Recheck.FregeStudy.Axis.second Recheck.FregeStudy.Axis.target) (And (@Recheck.FregeStudy.parallel Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.Axis.first Recheck.FregeStudy.Axis.target) (@Recheck.FregeStudy.parallel Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.Axis.second Recheck.FregeStudy.Axis.target)))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@ Recheck.FregeStudy.intersection Recheck.FregeStudy.mirror (-3, 8) Recheck.FregeS
 Recheck.FregeStudy.congruent Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.FregeStudy.congruent Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.FregeStudy.twoRepresentatives`　[Lean 声明与证明](../checks/FregeStudy.lean#L154)
@@ -121,6 +193,14 @@ O 与 A 不同。对给定的 O、A 和三点 O、C、D，(0,2) 与 (0,3) 都满
 ~~~text
 Recheck.FregeStudy.O ≠ Recheck.FregeStudy.A ∧ Recheck.FregeStudy.represents Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.A Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D (0, 2) ∧ Recheck.FregeStudy.represents Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.A Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D (0, 3) ∧ (0, 2) ≠ (0, 3)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Ne Recheck.FregeStudy.Pt Recheck.FregeStudy.O Recheck.FregeStudy.A) (And (@Recheck.FregeStudy.represents Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.A Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D (@Prod.mk Int Int 0 2)) (And (@Recheck.FregeStudy.represents Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.A Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D (@Prod.mk Int Int 0 3)) (@Ne (Prod Int Int) (@Prod.mk Int Int 0 2) (@Prod.mk Int Int 0 3))))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@ Recheck.FregeStudy.O ≠ Recheck.FregeStudy.A ∧ Recheck.FregeStudy.represents 
 ∀ {Name Concept : Type} {H K : Recheck.FregeStudy.Vocabulary.Sentence Name Concept → Prop} {s : Recheck.FregeStudy.Vocabulary.Sentence Name Concept} (f : Name → Name) (g : Concept → Concept), (∀ (t : Recheck.FregeStudy.Vocabulary.Sentence Name Concept), H t → K (Recheck.FregeStudy.Vocabulary.translate f g t)) → Recheck.FregeStudy.Vocabulary.Proof H s → Recheck.FregeStudy.Vocabulary.Proof K (Recheck.FregeStudy.Vocabulary.translate f g s)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Name Concept : Type} {H K : Recheck.FregeStudy.Vocabulary.Sentence Name Concept → Prop} {s : Recheck.FregeStudy.Vocabulary.Sentence Name Concept} (f : Name → Name) (g : Concept → Concept), (∀ (t : Recheck.FregeStudy.Vocabulary.Sentence Name Concept), H t → K (@Recheck.FregeStudy.Vocabulary.translate Name Concept f g t)) → @Recheck.FregeStudy.Vocabulary.Proof Name Concept H s → @Recheck.FregeStudy.Vocabulary.Proof Name Concept K (@Recheck.FregeStudy.Vocabulary.translate Name Concept f g s)
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.FregeStudy.Vocabulary.sound`　[Lean 声明与证明](../checks/FregeStudy.lean#L207)
@@ -145,6 +233,14 @@ Recheck.FregeStudy.O ≠ Recheck.FregeStudy.A ∧ Recheck.FregeStudy.represents 
 ~~~text
 ∀ {X Name Concept : Type} {K : Recheck.FregeStudy.Vocabulary.Sentence Name Concept → Prop} {t : Recheck.FregeStudy.Vocabulary.Sentence Name Concept} (n : Name → X) (p : Concept → X → Prop), (∀ (s : Recheck.FregeStudy.Vocabulary.Sentence Name Concept), K s → Recheck.FregeStudy.Vocabulary.holds n p s) → Recheck.FregeStudy.Vocabulary.Proof K t → Recheck.FregeStudy.Vocabulary.holds n p t
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X Name Concept : Type} {K : Recheck.FregeStudy.Vocabulary.Sentence Name Concept → Prop} {t : Recheck.FregeStudy.Vocabulary.Sentence Name Concept} (n : Name → X) (p : Concept → X → Prop), (∀ (s : Recheck.FregeStudy.Vocabulary.Sentence Name Concept), K s → @Recheck.FregeStudy.Vocabulary.holds X Name Concept n p s) → @Recheck.FregeStudy.Vocabulary.Proof Name Concept K t → @Recheck.FregeStudy.Vocabulary.holds X Name Concept n p t
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@ Recheck.FregeStudy.O ≠ Recheck.FregeStudy.A ∧ Recheck.FregeStudy.represents 
 ∀ {X Name Concept : Type} {H : Recheck.FregeStudy.Vocabulary.Sentence Name Concept → Prop} {s : Recheck.FregeStudy.Vocabulary.Sentence Name Concept} (f : Name → Name) (g : Concept → Concept) (n : Name → X) (p : Concept → X → Prop), (∀ (t : Recheck.FregeStudy.Vocabulary.Sentence Name Concept), H t → Recheck.FregeStudy.Vocabulary.holds n p (Recheck.FregeStudy.Vocabulary.translate f g t)) → ¬Recheck.FregeStudy.Vocabulary.holds n p (Recheck.FregeStudy.Vocabulary.translate f g s) → ¬Recheck.FregeStudy.Vocabulary.Proof H s
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X Name Concept : Type} {H : Recheck.FregeStudy.Vocabulary.Sentence Name Concept → Prop} {s : Recheck.FregeStudy.Vocabulary.Sentence Name Concept} (f : Name → Name) (g : Concept → Concept) (n : Name → X) (p : Concept → X → Prop), (∀ (t : Recheck.FregeStudy.Vocabulary.Sentence Name Concept), H t → @Recheck.FregeStudy.Vocabulary.holds X Name Concept n p (@Recheck.FregeStudy.Vocabulary.translate Name Concept f g t)) → Not (@Recheck.FregeStudy.Vocabulary.holds X Name Concept n p (@Recheck.FregeStudy.Vocabulary.translate Name Concept f g s)) → Not (@Recheck.FregeStudy.Vocabulary.Proof Name Concept H s)
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.FregeStudy.Vocabulary.identityForced`　[Lean 声明与证明](../checks/FregeStudy.lean#L233)
@@ -169,3 +273,11 @@ Recheck.FregeStudy.O ≠ Recheck.FregeStudy.A ∧ Recheck.FregeStudy.represents 
 ~~~text
 ∀ {X : Type} (R : X → X → Prop), (∀ (H : Recheck.FregeStudy.Vocabulary.Sentence X (X → Prop) → Prop) (s : Recheck.FregeStudy.Vocabulary.Sentence X (X → Prop)), (∀ (t : Recheck.FregeStudy.Vocabulary.Sentence X (X → Prop)), H t → Recheck.FregeStudy.Vocabulary.readAs R t) → Recheck.FregeStudy.Vocabulary.Proof H s → Recheck.FregeStudy.Vocabulary.readAs R s) → ∀ (a b : X), R a b ↔ a = b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (R : X → X → Prop), (∀ (H : Recheck.FregeStudy.Vocabulary.Sentence X (X → Prop) → Prop) (s : Recheck.FregeStudy.Vocabulary.Sentence X (X → Prop)), (∀ (t : Recheck.FregeStudy.Vocabulary.Sentence X (X → Prop)), H t → @Recheck.FregeStudy.Vocabulary.readAs X R t) → @Recheck.FregeStudy.Vocabulary.Proof X (X → Prop) H s → @Recheck.FregeStudy.Vocabulary.readAs X R s) → ∀ (a b : X), Iff (R a b) (@Eq X a b)
+~~~
+
+</details>

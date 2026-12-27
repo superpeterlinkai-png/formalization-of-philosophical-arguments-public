@@ -14,6 +14,14 @@
 ∀ {BodyA MindA BodyB MindB : Type} (allowed : BodyA → MindA → Prop) (move : BodyA → BodyB) (perceive : MindA → MindB) (prick : BodyB → Prop), (∃ (pain : MindB → Prop), ∀ (b : BodyA) (s : MindA), allowed b s → (pain (perceive s) ↔ prick (move b))) ↔ ∀ (b : BodyA) (s : MindA) (c : BodyA) (t : MindA), allowed b s → allowed c t → perceive s = perceive t → (prick (move b) ↔ prick (move c))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {BodyA MindA BodyB MindB : Type} (allowed : BodyA → MindA → Prop) (move : BodyA → BodyB) (perceive : MindA → MindB) (prick : BodyB → Prop), Iff (@Exists (MindB → Prop) fun (pain : MindB → Prop) => ∀ (b : BodyA) (s : MindA), allowed b s → Iff (pain (perceive s)) (prick (move b))) (∀ (b : BodyA) (s : MindA) (c : BodyA) (t : MindA), allowed b s → allowed c t → @Eq MindB (perceive s) (perceive t) → Iff (prick (move b)) (prick (move c)))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.LeibnizStudy.antecedentDifference`　[Lean 声明与证明](../checks/Leibniz.lean#L26)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {BodyA MindA BodyB MindB Notice : Type} (allowed : BodyA → MindA → Prop) (move : BodyA → BodyB) (perceive : MindA → MindB) (prick : BodyB → Prop) (pain : MindB → Prop) (noticed : MindA → Notice), (∀ (b : BodyA) (s : MindA), allowed b s → (pain (perceive s) ↔ prick (move b))) → ∀ (b c : BodyA) (s t : MindA), allowed b s → allowed c t → noticed s = noticed t → prick (move b) → ¬prick (move c) → s ≠ t ∧ perceive s ≠ perceive t ∧ ¬∃ (forecast : Notice → Prop), ∀ (u : MindA), pain (perceive u) ↔ forecast (noticed u)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {BodyA MindA BodyB MindB Notice : Type} (allowed : BodyA → MindA → Prop) (move : BodyA → BodyB) (perceive : MindA → MindB) (prick : BodyB → Prop) (pain : MindB → Prop) (noticed : MindA → Notice), (∀ (b : BodyA) (s : MindA), allowed b s → Iff (pain (perceive s)) (prick (move b))) → ∀ (b c : BodyA) (s t : MindA), allowed b s → allowed c t → @Eq Notice (noticed s) (noticed t) → prick (move b) → Not (prick (move c)) → And (@Ne MindA s t) (And (@Ne MindB (perceive s) (perceive t)) (Not (@Exists (Notice → Prop) fun (forecast : Notice → Prop) => ∀ (u : MindA), Iff (pain (perceive u)) (forecast (noticed u)))))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∃ (allowed : Bool → Bool → Prop), ∃ (move : Bool → Bool), ∃ (perceive : Bool → Bool), ∃ (prick : Bool → Prop), ∃ (pain : Bool → Prop), ∃ (noticed : Bool → Bool), allowed true true ∧ allowed false false ∧ noticed true = false ∧ noticed false = false ∧ prick (move true) ∧ ¬prick (move false) ∧ (∀ (b s : Bool), allowed b s → (pain (perceive s) ↔ prick (move b))) ∧ ¬∃ (p : Bool → Prop), ∀ (b s : Bool), p (perceive s) ↔ prick (move b)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Bool → Prop) fun (allowed : Bool → Bool → Prop) => @Exists (Bool → Bool) fun (move : Bool → Bool) => @Exists (Bool → Bool) fun (perceive : Bool → Bool) => @Exists (Bool → Prop) fun (prick : Bool → Prop) => @Exists (Bool → Prop) fun (pain : Bool → Prop) => @Exists (Bool → Bool) fun (noticed : Bool → Bool) => And (allowed true true) (And (allowed false false) (And (@Eq Bool (noticed true) false) (And (@Eq Bool (noticed false) false) (And (prick (move true)) (And (Not (prick (move false))) (And (∀ (b s : Bool), allowed b s → Iff (pain (perceive s)) (prick (move b))) (Not (@Exists (Bool → Prop) fun (p : Bool → Prop) => ∀ (b s : Bool), Iff (p (perceive s)) (prick (move b))))))))))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.LeibnizStudy.bestWithRestFixed`　[Lean 声明与证明](../checks/Leibniz.lean#L62)
@@ -50,6 +74,14 @@
 ∀ {X Y : Type} (allowed : X → Y → Prop) (betterPart : X → X → Prop) (betterWhole : X → Y → X → Y → Prop) (a : X) (b : Y), allowed a b → (∀ (x : X) (y : Y), allowed x y → ¬betterWhole x y a b) → (∀ (x : X), allowed x b → betterPart x a → betterWhole x b a b) → (allowed a b ∧ ∀ (x : X), allowed x b → ¬betterPart x a) ∧ ∀ (x : X) (y : Y), allowed x y → betterPart x a → y ≠ b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X Y : Type} (allowed : X → Y → Prop) (betterPart : X → X → Prop) (betterWhole : X → Y → X → Y → Prop) (a : X) (b : Y), allowed a b → (∀ (x : X) (y : Y), allowed x y → Not (betterWhole x y a b)) → (∀ (x : X), allowed x b → betterPart x a → betterWhole x b a b) → And (And (allowed a b) (∀ (x : X), allowed x b → Not (betterPart x a))) (∀ (x : X) (y : Y), allowed x y → betterPart x a → @Ne Y y b)
+~~~
+
+</details>
+
 ## S5
 
 `Recheck.LeibnizStudy.jointImprovement`　[Lean 声明与证明](../checks/Leibniz.lean#L77)
@@ -61,3 +93,11 @@
 ~~~text
 ∃ (allowed : Nat → Nat → Prop), allowed 3 3 ∧ (∀ (x : Nat), allowed x 3 → x ≤ 3) ∧ (∀ (y : Nat), allowed 3 y → y ≤ 3) ∧ allowed 2 5 ∧ 3 + 3 < 2 + 5 ∧ (∀ (x y : Nat), allowed x y → x + y ≤ 2 + 5) ∧ ¬allowed 3 5
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Nat → Nat → Prop) fun (allowed : Nat → Nat → Prop) => And (allowed 3 3) (And (∀ (x : Nat), allowed x 3 → @LE.le Nat instLENat x 3) (And (∀ (y : Nat), allowed 3 y → @LE.le Nat instLENat y 3) (And (allowed 2 5) (And (@LT.lt Nat instLTNat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 3 3) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 2 5)) (And (∀ (x y : Nat), allowed x y → @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x y) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 2 5)) (Not (allowed 3 5)))))))
+~~~
+
+</details>

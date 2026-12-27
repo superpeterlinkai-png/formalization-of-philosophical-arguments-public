@@ -17,7 +17,7 @@ theorem counsel :
    ⟨.speaker,True.intro,rfl,rfl,id⟩,
    ⟨.listener,True.intro,Person.noConfusion,Person.noConfusion⟩⟩
 
--- @353 每个人都获准抵赖并且每人都知道这项许可，仍可有不同的人彼此寄存，无人向自己寄存。|知道许可按如实通报填写。保留返还预期以检验“众所周知”是否已经包含 Public 所要求的预期消失。
+-- @353 可以给二人安排寄存与知情关系，使每人都获准抵赖，每人都恰好知道所有获准者有此许可，人人向他人寄存，无人向自己寄存，而且并非凡获准抵赖者都无人期待他返还寄存物。|知道许可按如实通报填写。保留返还预期以检验“众所周知”是否已经包含 Public 所要求的预期消失。
 theorem knownToEach :
     ∃ (d : Deposit Person) (knows : Person → Person → Prop),
       (∀ a b, knows a b ↔ d.mayDeny b) ∧ (∀ b, d.mayDeny b) ∧
@@ -63,7 +63,7 @@ theorem remainingIsNotAdvancing (r : Progress Unit) :
   obtain ⟨k,h⟩ := all 1
   exact Nat.noConfusion (h k (Nat.le_refl _))
 
--- @474 只要每项合规行为最终都由求福动机规定，就没有道德价值的实例。反过来，若每项都合规且没有价值实例，则每一项都由求福动机规定。|反向用经典逻辑消去双重否定，并沿用模型仅列两类根据的限制。仍不能指认具体是怕受罚或求报偿。
+-- @474 在考察的行为全都合规的条件下，没有一件具有道德价值，当且仅当每件都由求福动机规定。|反向用经典逻辑消去双重否定，并沿用模型仅列两类根据的限制。仍不能指认具体是怕受罚或求报偿。
 theorem incentiveCoverage {X : Type} (scene : X → Deed)
     (lawful : ∀ x, (scene x).conforms) :
     (¬ ∃ x, Worth (scene x)) ↔ ∀ x, HappinessMotive (scene x) := by
@@ -92,7 +92,7 @@ theorem completeTable (lost : Interest → Prop) :
     exact Iff.trans ⟨fun h j q _ => h j q (all j),fun h j q _ => h j q True.intro⟩
       (allStakesRemoved x)
 
--- @516 在同一主体那里可以同时出现采纳报复、不承认报复有普遍效力且此项判断正确、另承认一条与报复冲突的普遍要求。|把采纳和承认效力分成两个关系。冲突由这一次必须报复和必须克制的行动条件构成。另一个要求的具体内容是为显示相容性而设的。
+-- @516 可安排两条要求和两种行动。说话者采纳报复（true），只承认它约束自己，报复并无普遍效力，另一条（false）有普遍效力。两条中，说话者承认它对所有人有效当且仅当它有普遍效力。两条各有行动可满足，却没有同一行动能兼顾两条。|把采纳和承认效力分成两个关系。冲突由这一次必须报复和必须克制的行动条件构成。另一个要求的具体内容是为显示相容性而设的。
 theorem conflicted :
     ∃ (adopted lawful : Bool → Prop) (recognizes : Bool → Person → Person → Prop)
       (fulfills : Bool → Bool → Prop),

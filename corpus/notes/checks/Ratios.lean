@@ -165,7 +165,7 @@ theorem transfer (r : Reduced p q a b) (w : Valid c d) (e : a*d = c*b) :
   rw [t.1,t.2]
   exact s
 
--- @2465 在以自然数为载体的全体关系上，两种有效的测量比外延相同，当且仅当交叉积相同。|充分性可移到任意载体。必要性在这里用自然数平移作试验，不把无限多的步数塞进固定的有限阶型。
+-- @2465 设自然数对 (a,b)、(c,d) 各至少有一个正项。以自然数为关系的载体，两对数所定的测量比谓词相等，当且仅当 ad=cb。|Lean 原声明的 measures (A := Nat) 固定了关系的载体。必要方向使用自然数平移作试验，充分方向另有适用于任意载体的证明。
 theorem measuredSame (v : Valid a b) (w : Valid c d) :
     measures (A := Nat) a b = measures c d ↔ a*d = c*b := by
   constructor

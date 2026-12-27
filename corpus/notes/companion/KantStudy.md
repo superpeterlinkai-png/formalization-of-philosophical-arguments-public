@@ -14,6 +14,14 @@
 ∀ {R P H : Type} (person : R → P) (due takes : R → H → Prop), Recheck.KantStudy.personal person due takes → (∀ (s : R) (h : H), takes s h → ¬due s h) → ((∃ (verdict : P → H → Prop), ∀ (r : R) (h : H), verdict (person r) h ↔ due r h) ↔ ¬∃ (r : R), ∃ (h : H), due r h)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {R P H : Type} (person : R → P) (due takes : R → H → Prop), @Recheck.KantStudy.personal R P H person due takes → (∀ (s : R) (h : H), takes s h → Not (due s h)) → Iff (@Exists (P → H → Prop) fun (verdict : P → H → Prop) => ∀ (r : R) (h : H), Iff (verdict (person r) h) (due r h)) (Not (@Exists R fun (r : R) => @Exists H fun (h : H) => due r h))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.KantStudy.sameBearer`　[Lean 声明与证明](../checks/KantStudy.lean#L27)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {P H : Type} (oldDebt : P → H → Prop), (∃ (p : P), ∃ (h : H), oldDebt p h) → ∃ (due : P × Bool → H → Prop), ∃ (takes : P × Bool → H → Prop), Recheck.KantStudy.personal Prod.fst due takes ∧ (∀ (s : P × Bool) (h : H), takes s h → ¬due s h) ∧ (∀ (p : P) (h : H), due (p, false) h ↔ oldDebt p h) ∧ (∀ (p : P) (h : H), takes (p, true) h ↔ oldDebt p h) ∧ ¬Recheck.KantStudy.personal id due takes
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {P H : Type} (oldDebt : P → H → Prop), (@Exists P fun (p : P) => @Exists H fun (h : H) => oldDebt p h) → @Exists (Prod P Bool → H → Prop) fun (due : Prod P Bool → H → Prop) => @Exists (Prod P Bool → H → Prop) fun (takes : Prod P Bool → H → Prop) => And (@Recheck.KantStudy.personal (Prod P Bool) P H (@Prod.fst P Bool) due takes) (And (∀ (s : Prod P Bool) (h : H), takes s h → Not (due s h)) (And (∀ (p : P) (h : H), Iff (due (@Prod.mk P Bool p false) h) (oldDebt p h)) (And (∀ (p : P) (h : H), Iff (takes (@Prod.mk P Bool p true) h) (oldDebt p h)) (Not (@Recheck.KantStudy.personal (Prod P Bool) (Prod P Bool) H (@id (Prod P Bool)) due takes)))))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∃ (due : Fin 3 → Nat), ∃ (gift : Fin 3 → Nat), (∀ (i : Fin 3), 0 < due i ∧ 0 < gift i) ∧ Recheck.KantStudy.total due = Recheck.KantStudy.total gift ∧ due 0 = gift 0 ∧ (∀ (i j : Fin 3), due i < due j ↔ gift i < gift j) ∧ ¬∃ (p : Nat), ∃ (q : Nat), 0 < q ∧ ∀ (i : Fin 3), q * gift i = p * due i
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Fin 3 → Nat) fun (due : Fin 3 → Nat) => @Exists (Fin 3 → Nat) fun (gift : Fin 3 → Nat) => And (∀ (i : Fin 3), And (@LT.lt Nat instLTNat 0 (due i)) (@LT.lt Nat instLTNat 0 (gift i))) (And (@Eq Nat (Recheck.KantStudy.total due) (Recheck.KantStudy.total gift)) (And (@Eq Nat (due 0) (gift 0)) (And (∀ (i j : Fin 3), Iff (@LT.lt Nat instLTNat (due i) (due j)) (@LT.lt Nat instLTNat (gift i) (gift j))) (Not (@Exists Nat fun (p : Nat) => @Exists Nat fun (q : Nat) => And (@LT.lt Nat instLTNat 0 q) (∀ (i : Fin 3), @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q (gift i)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p (due i))))))))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.KantStudy.disjointErrors`　[Lean 声明与证明](../checks/KantStudy.lean#L80)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ (s : Recheck.KantStudy.SilentTrials), s.both = 0 → (Recheck.KantStudy.independent s ↔ s.leftOnly = 0 ∨ s.rightOnly = 0)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (s : Recheck.KantStudy.SilentTrials), @Eq Nat s.both 0 → Iff (Recheck.KantStudy.independent s) (Or (@Eq Nat s.leftOnly 0) (@Eq Nat s.rightOnly 0))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∃ (a : Recheck.KantStudy.SilentTrials), ∃ (b : Recheck.KantStudy.SilentTrials), a.neither + a.leftOnly + a.rightOnly + a.both = 16 ∧ b.neither + b.leftOnly + b.rightOnly + b.both = 16 ∧ a.leftOnly + a.both = 4 ∧ a.rightOnly + a.both = 4 ∧ b.leftOnly + b.both = 4 ∧ b.rightOnly + b.both = 4 ∧ Recheck.KantStudy.independent a ∧ 0 < a.both ∧ ¬Recheck.KantStudy.independent b ∧ b.both = 0
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists Recheck.KantStudy.SilentTrials fun (a : Recheck.KantStudy.SilentTrials) => @Exists Recheck.KantStudy.SilentTrials fun (b : Recheck.KantStudy.SilentTrials) => And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a.neither a.leftOnly) a.rightOnly) a.both) 16) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b.neither b.leftOnly) b.rightOnly) b.both) 16) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a.leftOnly a.both) 4) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a.rightOnly a.both) 4) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b.leftOnly b.both) 4) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b.rightOnly b.both) 4) (And (Recheck.KantStudy.independent a) (And (@LT.lt Nat instLTNat 0 a.both) (And (Not (Recheck.KantStudy.independent b)) (@Eq Nat b.both 0)))))))))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.KantStudy.threeObjects`　[Lean 声明与证明](../checks/KantStudy.lean#L99)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ {X : Type} (possible atWill direct : X → Prop) (feeling temper tryFor : X), (∀ (x : X), direct x → atWill x) → possible feeling → ¬atWill feeling → ¬direct temper → direct tryFor → (∃ (x : X), possible x ∧ ¬direct x) ∧ atWill tryFor ∧ tryFor ≠ feeling ∧ tryFor ≠ temper
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (possible atWill direct : X → Prop) (feeling temper tryFor : X), (∀ (x : X), direct x → atWill x) → possible feeling → Not (atWill feeling) → Not (direct temper) → direct tryFor → And (@Exists X fun (x : X) => And (possible x) (Not (direct x))) (And (atWill tryFor) (And (@Ne X tryFor feeling) (@Ne X tryFor temper)))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∃ (possible : Nat → Prop), ∃ (atWill : Nat → Prop), ∃ (direct : Nat → Prop), (∀ (x : Nat), direct x → atWill x) ∧ possible 0 ∧ ¬atWill 0 ∧ direct 2 ∧ direct 1 ∧ 0 ≠ 1 ∧ 1 ≠ 2
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Nat → Prop) fun (possible : Nat → Prop) => @Exists (Nat → Prop) fun (atWill : Nat → Prop) => @Exists (Nat → Prop) fun (direct : Nat → Prop) => And (∀ (x : Nat), direct x → atWill x) (And (possible 0) (And (Not (atWill 0)) (And (direct 2) (And (direct 1) (And (@Ne Nat 0 1) (@Ne Nat 1 2))))))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.KantStudy.noExtraOrder`　[Lean 声明与证明](../checks/KantStudy.lean#L120)
@@ -97,3 +153,11 @@
 ~~~text
 ∀ {S : Type} (glad justRespect needed opposed : S → Prop), (∀ (s : S), glad s → ¬needed s) → (∀ (s : S), justRespect s → opposed s) → ¬∃ (s : S), (glad s ∨ justRespect s) ∧ needed s ∧ ¬opposed s
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {S : Type} (glad justRespect needed opposed : S → Prop), (∀ (s : S), glad s → Not (needed s)) → (∀ (s : S), justRespect s → opposed s) → Not (@Exists S fun (s : S) => And (Or (glad s) (justRespect s)) (And (needed s) (Not (opposed s))))
+~~~
+
+</details>

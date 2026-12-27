@@ -14,6 +14,14 @@
 ∀ (A B C : Prop), (A → B) → (B → C) → ¬(¬A ∧ C) → (¬¬A → A) → (A ↔ B) ∧ (B ↔ C) ∧ (C ↔ A)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (A B C : Prop), (A → B) → (B → C) → Not (And (Not A) C) → (Not (Not A) → A) → And (Iff A B) (And (Iff B C) (Iff C A))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.SongMingStudy.doubleNegation`　[Lean 声明与证明](../checks/SongMingStudy.lean#L12)
@@ -26,17 +34,33 @@
 ∀ (A : Prop), (∀ (B C : Prop), (A → B) → (B → C) → ¬(¬A ∧ C) → C → A) ↔ ¬¬A → A
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (A : Prop), Iff (∀ (B C : Prop), (A → B) → (B → C) → Not (And (Not A) C) → C → A) (Not (Not A) → A)
+~~~
+
+</details>
+
 ## S3
 
 `Recheck.SongMingStudy.withoutBridge`　[Lean 声明与证明](../checks/SongMingStudy.lean#L21)
 
-能给三项判断赋值，使公于己推出公于人，且不会不公于己却能公于人，而公于人仍真、公于己却假。
+可分别给 A「公于己」、B「公于人」、C「能公于人」赋值，使 A 蕴涵 B，也排除了 A 假而 C 真的情形，同时 B 真而 A 假。
 
-**范围**　这里故意抽出从已公于人到能公于人的一步，检验它在论证中的作用。
+**范围**　〈公明〉的两个说法在这里各占一项。所给赋值令 A、C 假而 B 真，因而没有保留从实际做到推出能做到的条件。
 
 ~~~text
 ∃ (A : Prop), ∃ (B : Prop), ∃ (C : Prop), (A → B) ∧ ¬(¬A ∧ C) ∧ B ∧ ¬A
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists Prop fun (A : Prop) => @Exists Prop fun (B : Prop) => @Exists Prop fun (C : Prop) => And (A → B) (And (Not (And (Not A) C)) (And B (Not A)))
+~~~
+
+</details>
 
 ## S4
 
@@ -50,6 +74,14 @@
 ∀ {T : Type} (R : T → T → Prop) (Q F V : T → Prop), Recheck.SongMingStudy.Change R Q F V → ∀ (start : T), Q start → ∀ (n : Nat), ∃ (t : T), Recheck.SongMingStudy.Rounds R F V start n t ∧ Q t
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {T : Type} (R : T → T → Prop) (Q F V : T → Prop), @Recheck.SongMingStudy.Change T R Q F V → ∀ (start : T), Q start → ∀ (n : Nat), @Exists T fun (t : T) => And (@Recheck.SongMingStudy.Rounds T R F V start n t) (Q t)
+~~~
+
+</details>
+
 ## S5
 
 `Recheck.SongMingStudy.laterStage`　[Lean 声明与证明](../checks/SongMingStudy.lean#L50)
@@ -61,6 +93,14 @@
 ~~~text
 ∀ {T : Type} (R : T → T → Prop) (F V : T → Prop) (start t : T) (n : Nat) (rank : T → Nat), (∀ (u v : T), R u v → rank u < rank v) → Recheck.SongMingStudy.Rounds R F V start n t → rank start + 2 * n ≤ rank t
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {T : Type} (R : T → T → Prop) (F V : T → Prop) (start t : T) (n : Nat) (rank : T → Nat), (∀ (u v : T), R u v → @LT.lt Nat instLTNat (rank u) (rank v)) → @Recheck.SongMingStudy.Rounds T R F V start n t → @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (rank start) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 2 n)) (rank t)
+~~~
+
+</details>
 
 ## S6
 
@@ -74,6 +114,14 @@
 ∀ {T : Type} (R : T → T → Prop) (Q F V H : T → Prop), Recheck.SongMingStudy.Change R Q F V → ∀ (start : T), Q start → (∀ (v : T), V v → ¬H v) → ∀ (rank : T → Nat), (∀ (u v : T), R u v → rank u < rank v) → ∀ (n : Nat), ∃ (v : T), n < rank v ∧ Q v ∧ ¬H v
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {T : Type} (R : T → T → Prop) (Q F V H : T → Prop), @Recheck.SongMingStudy.Change T R Q F V → ∀ (start : T), Q start → (∀ (v : T), V v → Not (H v)) → ∀ (rank : T → Nat), (∀ (u v : T), R u v → @LT.lt Nat instLTNat (rank u) (rank v)) → ∀ (n : Nat), @Exists T fun (v : T) => And (@LT.lt Nat instLTNat n (rank v)) (And (Q v) (Not (H v)))
+~~~
+
+</details>
+
 ## S7
 
 `Recheck.SongMingStudy.repeatedIndex`　[Lean 声明与证明](../checks/SongMingStudy.lean#L72)
@@ -85,6 +133,14 @@
 ~~~text
 ∃ (R : Unit → Unit → Prop), ∃ (Q : Unit → Prop), ∃ (F : Unit → Prop), ∃ (V : Unit → Prop), Recheck.SongMingStudy.Change R Q F V ∧ Q () ∧ (∀ (n : Nat), Recheck.SongMingStudy.Rounds R F V () n ()) ∧ ¬∃ (rank : Unit → Nat), ∀ (u v : Unit), R u v → rank u < rank v
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Unit → Unit → Prop) fun (R : Unit → Unit → Prop) => @Exists (Unit → Prop) fun (Q : Unit → Prop) => @Exists (Unit → Prop) fun (F : Unit → Prop) => @Exists (Unit → Prop) fun (V : Unit → Prop) => And (@Recheck.SongMingStudy.Change Unit R Q F V) (And (Q Unit.unit) (And (∀ (n : Nat), @Recheck.SongMingStudy.Rounds Unit R F V Unit.unit n Unit.unit) (Not (@Exists (Unit → Nat) fun (rank : Unit → Nat) => ∀ (u v : Unit), R u v → @LT.lt Nat instLTNat (rank u) (rank v)))))
+~~~
+
+</details>
 
 ## S8
 
@@ -98,6 +154,14 @@
 ∀ {D S : Type} (m : D → S → Bool → Prop), (∃ (f : S → Bool), Recheck.SongMingStudy.fits m f) ↔ Recheck.SongMingStudy.compatible m
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D S : Type} (m : D → S → Bool → Prop), Iff (@Exists (S → Bool) fun (f : S → Bool) => @Recheck.SongMingStudy.fits D S m f) (@Recheck.SongMingStudy.compatible D S m)
+~~~
+
+</details>
+
 ## S9
 
 `Recheck.SongMingStudy.settledHere`　[Lean 声明与证明](../checks/SongMingStudy.lean#L120)
@@ -109,6 +173,14 @@
 ~~~text
 ∀ {D S : Type} (m : D → S → Bool → Prop) (f : S → Bool), Recheck.SongMingStudy.fits m f → ∀ (s : S), (∀ (g : S → Bool), Recheck.SongMingStudy.fits m g → g s = f s) ↔ ∃ (d : D), ∃ (b : Bool), m d s b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D S : Type} (m : D → S → Bool → Prop) (f : S → Bool), @Recheck.SongMingStudy.fits D S m f → ∀ (s : S), Iff (∀ (g : S → Bool), @Recheck.SongMingStudy.fits D S m g → @Eq Bool (g s) (f s)) (@Exists D fun (d : D) => @Exists Bool fun (b : Bool) => m d s b)
+~~~
+
+</details>
 
 ## S10
 
@@ -122,6 +194,14 @@
 ∀ {D S : Type} (m : D → S → Bool → Prop), (∃ (f : S → Bool), Recheck.SongMingStudy.fits m f ∧ ∀ (g : S → Bool), Recheck.SongMingStudy.fits m g → g = f) ↔ Recheck.SongMingStudy.compatible m ∧ Recheck.SongMingStudy.covered m
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D S : Type} (m : D → S → Bool → Prop), Iff (@Exists (S → Bool) fun (f : S → Bool) => And (@Recheck.SongMingStudy.fits D S m f) (∀ (g : S → Bool), @Recheck.SongMingStudy.fits D S m g → @Eq (S → Bool) g f)) (And (@Recheck.SongMingStudy.compatible D S m) (@Recheck.SongMingStudy.covered D S m))
+~~~
+
+</details>
+
 ## S11
 
 `Recheck.SongMingStudy.addRecord`　[Lean 声明与证明](../checks/SongMingStudy.lean#L150)
@@ -133,6 +213,14 @@
 ~~~text
 ∀ {D S : Type} (m n : D → S → Bool → Prop) (g : S → Bool), Recheck.SongMingStudy.fits (fun (d : D) (s : S) (b : Bool) => m d s b ∨ n d s b) g ↔ Recheck.SongMingStudy.fits m g ∧ Recheck.SongMingStudy.fits n g
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D S : Type} (m n : D → S → Bool → Prop) (g : S → Bool), Iff (@Recheck.SongMingStudy.fits D S (fun (d : D) (s : S) (b : Bool) => Or (m d s b) (n d s b)) g) (And (@Recheck.SongMingStudy.fits D S m g) (@Recheck.SongMingStudy.fits D S n g))
+~~~
+
+</details>
 
 ## S12
 
@@ -146,6 +234,14 @@
 ∀ {X : Type} (know : Nat → X → Prop), (∀ (i : Nat) (x : X), know i x → know (i + 1) x) → (∀ (x : X), ∃ (i : Nat), know i x) → ∀ (items : List X), ∃ (n : Nat), ∀ (i : Nat), n ≤ i → ∀ (x : X), x ∈ items → know i x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (know : Nat → X → Prop), (∀ (i : Nat) (x : X), know i x → know (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) i 1) x) → (∀ (x : X), @Exists Nat fun (i : Nat) => know i x) → ∀ (items : List X), @Exists Nat fun (n : Nat) => ∀ (i : Nat), @LE.le Nat instLENat n i → ∀ (x : X), @Membership.mem X (List X) (@List.instMembership X) x items → know i x
+~~~
+
+</details>
+
 ## S13
 
 `Recheck.SongMingStudy.twice`　[Lean 声明与证明](../checks/SongMingStudy.lean#L193)
@@ -157,6 +253,14 @@
 ~~~text
 ∀ (p : Recheck.SongMingStudy.Side), Recheck.SongMingStudy.across (Recheck.SongMingStudy.across p) = p
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p : Recheck.SongMingStudy.Side), @Eq Recheck.SongMingStudy.Side (Recheck.SongMingStudy.across (Recheck.SongMingStudy.across p)) p
+~~~
+
+</details>
 
 ## S14
 
@@ -170,6 +274,14 @@
 ∀ {A : Type} (bad : Recheck.SongMingStudy.Side → A → Prop) (q : Recheck.SongMingStudy.Side) (a : A), (∀ (ban : Recheck.SongMingStudy.Side → A → Prop), Recheck.SongMingStudy.measure bad ban → ban q a) ↔ bad (Recheck.SongMingStudy.across q) a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (bad : Recheck.SongMingStudy.Side → A → Prop) (q : Recheck.SongMingStudy.Side) (a : A), Iff (∀ (ban : Recheck.SongMingStudy.Side → A → Prop), @Recheck.SongMingStudy.measure A bad ban → ban q a) (bad (Recheck.SongMingStudy.across q) a)
+~~~
+
+</details>
+
 ## S15
 
 `Recheck.SongMingStudy.particularDirection`　[Lean 声明与证明](../checks/SongMingStudy.lean#L207)
@@ -181,6 +293,14 @@
 ~~~text
 ∃ (bad : Recheck.SongMingStudy.Side → Unit → Prop), ∃ (ban : Recheck.SongMingStudy.Side → Unit → Prop), Recheck.SongMingStudy.measure bad ban ∧ bad Recheck.SongMingStudy.Side.above () ∧ ban Recheck.SongMingStudy.Side.below () ∧ ¬ban Recheck.SongMingStudy.Side.above ()
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Recheck.SongMingStudy.Side → Unit → Prop) fun (bad : Recheck.SongMingStudy.Side → Unit → Prop) => @Exists (Recheck.SongMingStudy.Side → Unit → Prop) fun (ban : Recheck.SongMingStudy.Side → Unit → Prop) => And (@Recheck.SongMingStudy.measure Unit bad ban) (And (bad Recheck.SongMingStudy.Side.above Unit.unit) (And (ban Recheck.SongMingStudy.Side.below Unit.unit) (Not (ban Recheck.SongMingStudy.Side.above Unit.unit))))
+~~~
+
+</details>
 
 ## S16
 
@@ -194,6 +314,14 @@
 ∀ {I X : Type} (r : I → X → Prop) (w : I → Prop) (domain : X → Prop), (∀ (a : X → Prop), Recheck.SongMingStudy.doneOn r w a → ∀ (x : X), domain x → a x) ↔ ∀ (x : X), domain x → Recheck.SongMingStudy.inView r w x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I X : Type} (r : I → X → Prop) (w : I → Prop) (domain : X → Prop), Iff (∀ (a : X → Prop), @Recheck.SongMingStudy.doneOn I X r w a → ∀ (x : X), domain x → a x) (∀ (x : X), domain x → @Recheck.SongMingStudy.inView I X r w x)
+~~~
+
+</details>
+
 ## S17
 
 `Recheck.SongMingStudy.oneIntention`　[Lean 声明与证明](../checks/SongMingStudy.lean#L239)
@@ -205,6 +333,14 @@
 ~~~text
 ∃ (r : Unit → Bool → Prop), ∃ (w : Unit → Prop), ∃ (a : Bool → Prop), (∀ (i : Unit), ∃ (x : Bool), r i x) ∧ w () ∧ Recheck.SongMingStudy.doneOn r w a ∧ ¬∀ (x : Bool), a x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Unit → Bool → Prop) fun (r : Unit → Bool → Prop) => @Exists (Unit → Prop) fun (w : Unit → Prop) => @Exists (Bool → Prop) fun (a : Bool → Prop) => And (∀ (i : Unit), @Exists Bool fun (x : Bool) => r i x) (And (w Unit.unit) (And (@Recheck.SongMingStudy.doneOn Unit Bool r w a) (Not (∀ (x : Bool), a x))))
+~~~
+
+</details>
 
 ## S18
 
@@ -218,6 +354,14 @@
 ∀ {I X : Type} (r : I → X → Prop) (w honest : I → Prop) (aim : I → Recheck.SongMingStudy.Aim) (carry remove : I → X → Prop), (∀ (i : I) (x : X), w i → r i x → ¬Recheck.SongMingStudy.enacted aim carry remove i x → ¬honest i) → (∀ (i : I), w i → honest i) → (∀ (i : I) (x : X), ¬¬Recheck.SongMingStudy.enacted aim carry remove i x → Recheck.SongMingStudy.enacted aim carry remove i x) → ∀ (i : I) (x : X), w i → r i x → Recheck.SongMingStudy.enacted aim carry remove i x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I X : Type} (r : I → X → Prop) (w honest : I → Prop) (aim : I → Recheck.SongMingStudy.Aim) (carry remove : I → X → Prop), (∀ (i : I) (x : X), w i → r i x → Not (@Recheck.SongMingStudy.enacted I X aim carry remove i x) → Not (honest i)) → (∀ (i : I), w i → honest i) → (∀ (i : I) (x : X), Not (Not (@Recheck.SongMingStudy.enacted I X aim carry remove i x)) → @Recheck.SongMingStudy.enacted I X aim carry remove i x) → ∀ (i : I) (x : X), w i → r i x → @Recheck.SongMingStudy.enacted I X aim carry remove i x
+~~~
+
+</details>
+
 ## S19
 
 `Recheck.SongMingStudy.moreThanOneMatter`　[Lean 声明与证明](../checks/SongMingStudy.lean#L266)
@@ -229,3 +373,11 @@
 ~~~text
 ∃ (r : Unit → Bool → Prop), ∃ (a : Unit → Bool → Prop), (∀ (i : Unit), ∃ (x : Bool), r i x ∧ a i x) ∧ ¬∀ (i : Unit) (x : Bool), r i x → a i x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Unit → Bool → Prop) fun (r : Unit → Bool → Prop) => @Exists (Unit → Bool → Prop) fun (a : Unit → Bool → Prop) => And (∀ (i : Unit), @Exists Bool fun (x : Bool) => And (r i x) (a i x)) (Not (∀ (i : Unit) (x : Bool), r i x → a i x))
+~~~
+
+</details>

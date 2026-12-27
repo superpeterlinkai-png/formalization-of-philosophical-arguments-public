@@ -73,7 +73,7 @@ theorem translation (f : Int → Int → Int) :
     rw [h a (b+1), h a b]
     omega
 
--- @1796 同一个运算若还保留加正单位的原义，便逐项等于整数加法。整数加法确实满足这两条。|以标准整数列作模型，给出存在性与唯一性。从这一重建不能断定作者在第 15 条已经写下证明。
+-- @1796 整数上的二元运算 f 逐项等于整数加法，当且仅当任意 a、b 都满足 f(a,b+1)=f(a,b)+1，且任意 a 都有 f(a,1)=a+1。|以标准整数列作模型，给出存在性与唯一性。从这一重建不能断定作者在第 15 条已经写下证明。
 theorem unitFixes (f : Int → Int → Int) :
     (moves f ∧ ∀ a, f a 1 = a+1) ↔ f = fun a b => a+b := by
   constructor
@@ -85,7 +85,7 @@ theorem unitFixes (f : Int → Int → Int) :
     rw [e]
     exact ⟨fun a b => (Int.add_assoc a b 1).symm, fun _ => rfl⟩
 
--- @1796 在前项解释下，加零、加负单位的运算与教材相合，且正项部分恰给旧检验下标加法加一后的值。|此处的 0 是整数零，旧式中的下标 0 对应正单位。
+-- @1796 若整数运算满足 f(a,b+1)=f(a,b)+1，且 f(a,1)=a+1，则对任意整数 a 有 f(a,0)=a 和 f(a,−1)=a−1。对任意自然数 a、b，把正整数写成下标加一，就有 f(a+1,b+1)=(a+1+b)+1。|此处的 0 是整数零，旧式中的下标 0 对应正单位。
 theorem bothDirections (f : Int → Int → Int) (h : moves f) (u : ∀ a, f a 1 = a+1) :
     (∀ a, f a 0 = a ∧ f a (-1) = a-1) ∧
     (∀ a b : Nat, f (a+1) (b+1) = ↑(a+1+b : Nat) + 1) := by
@@ -157,7 +157,7 @@ theorem recoverPairs {A : Type u} {F : A → Prop} {a b : A} (fa : F a) (fb : F 
     · exact ⟨b,h,fb,e.symm ▸ ab⟩
     · exact ⟨a,h,fa,e⟩
 
--- @1841 补入等边推出等角的桥梁，直角无论在哪一顶点，直线等边直角三角形的数都为零。|角和定理与等边推出等角是明列前提。这里用整度数验算。
+-- @1841 在给定的计数规则下，设平面三角形的三角和为 180 度，平面等边三角形的三个角都相等。则平面等边三角形中至少有一个角为 90 度的个数是零。|角和定理与等边推出等角是明列前提。这里用整度数验算。
 theorem straight {A B : Type u} (C : Counting A B) (plane equilateral : A → Prop)
     (p q r : A → Nat) (sum : ∀ x, plane x → p x + q x + r x = 180)
     (angles : ∀ x, plane x → equilateral x → p x = q x ∧ q x = r x) :
@@ -360,7 +360,7 @@ theorem mismatchedEndpoint :
 
 def flip (a b : Bool) := b = !a
 
--- @1941 单值的两点环上，两个不同的跟随者可以相互在后。|第一项也经过两步回到自己。单值不足以赋予严格线性次序。
+-- @1941 真与假互换的关系是单值的。真跟随假，假跟随自身，也跟随真。真与假有别，并满足如下条件，若彼此均不跟随对方，假就等于真。|末一条件 C 在这里由已经成立的跟随关系保证。由单值性推到严格的先后次序，仍需排除这类环。
 theorem twoWays :
     U flip ∧ S flip false true ∧ S flip false false ∧ S flip true false ∧
     true ≠ false ∧ C flip true false := by
@@ -370,7 +370,7 @@ theorem twoWays :
   have aa : S flip false false := sound n98 ab ba
   exact ⟨u,ab,aa,ba,Ne.symm Bool.false_ne_true,sound n133 u ab aa⟩
 
--- @2202 可以有单值关系，在每个输入处都没有输出。|同时给出没有一步可走就没有任何跟随者的证明。全称式 115 没有给出总性。
+-- @2202 在两个布尔值上恒假的关系 r 是单值的。每个输入都没有输出，且任意 x、y 都不满足由 r 定义的严格后继关系 S。|同时给出没有一步可走就没有任何跟随者的证明。全称式 115 没有给出总性。
 theorem noneOut :
     let r := fun (_ _ : Bool) => False
     U r ∧ (∀ x, ¬∃ y, r x y) ∧ ∀ x y, ¬ S r x y :=
@@ -401,7 +401,7 @@ theorem secondLaw (t l : A → A → A) (one : ∀ a b, t (l a b) b = a) :
 
 def neutral (t : A → A → A) (n : A) := ∀ a, t a n = a ∧ t n a = a
 
--- @1959 域中给定 a，两式、结合律和第二位置的消去律成立时，逆算 a 与 a 得到唯一双侧单位，所有右单位都等于它。|汉克尔 23 页另设一个单位。这里从更早给出的两式与「完全单义」读法补出存在和唯一，完全没有用交换律。
+-- @1959 给定 a。若对任意 x、b 有 t(l(x,b),b)=x 和 l(t(x,b),b)=x，且 t 可结合，固定第一项时可由结果确定第二项，则 l(a,a) 是双侧单位元，对每个 b 都有 l(b,b)=l(a,a)，每个右单位也都等于 l(a,a)。|汉克尔 23 页另设一个单位。这里从更早给出的两式与「完全单义」读法补出存在和唯一，完全没有用交换律。
 theorem modulus (a : A) (t l : A → A → A)
     (one : ∀ x b, t (l x b) b = x)
     (two : ∀ x b, l (t x b) b = x)
@@ -417,14 +417,14 @@ theorem modulus (a : A) (t l : A → A → A)
   exact ⟨fun x => ⟨eq x,eq' x⟩, fun b => right _ _ b ((one b b).trans (eq' b).symm),
     fun n e => (eq' n).symm.trans (e (l a a))⟩
 
--- @1959 外域可以空，两式、结合律与消去律都真，却没有单位。|上条至少取出一个 a 确有用处。
+-- @1959 在空域令 t(x,b)=x。则 t(t(x,b),b)=x 普遍成立，t 可结合，同一第一参数下可消去它来确定第二参数，且没有双侧单位元。|上条至少取出一个 a 确有用处。
 theorem empty :
     let t := fun (x _ : Empty) => x
     (∀ x b, t (t x b) b = x) ∧ (∀ x y z, t (t x y) z = t x (t y z)) ∧
     (∀ x y z, t x y = t x z → y = z) ∧ ¬∃ n, neutral t n :=
   ⟨fun _ _ => rfl, fun _ _ _ => rfl, (fun x => nomatch x), fun ⟨x,_⟩ => nomatch x⟩
 
--- @1959 在二元域只取第一项，两式和结合律照旧成立，每项都是右单位，却没有双侧单位。|少了汉克尔 22–23 页对第二位置的要求，不能直接从第一位置移过去。
+-- @1959 在布尔域取 t(x,b)=x。则 t(t(x,b),b)=x，t 可结合，每项都是右单位，但没有双侧单位元。|少了汉克尔 22–23 页对第二位置的要求，不能直接从第一位置移过去。
 theorem lopsided :
     let t := fun (x _ : Bool) => x
     (∀ x b, t (t x b) b = x) ∧ (∀ x y z, t (t x y) z = t x (t y z)) ∧
@@ -442,7 +442,7 @@ theorem twice (n : Int) : swap56 (swap56 n) = n := by
 def changed (x y : Int) := swap56 (swap56 x + swap56 y)
 theorem law (x y : Int) : swap56 (changed x y) = swap56 x + swap56 y := twice _
 
--- @1959 即使两种运算保留同一零、1 加 1 和 1 加 2，仍可分别算出 2 加 3 为五和六。|第二张表由对调 5、6 搬运而来。若要求每项加一都给旧后继，这张表就不合格。
+-- @1959 通常的整数加法和改过的运算 changed 都可结合、可交换、能唯一逆求第一项，都以零为双侧单位元。按 changed 算，1 加 1 得 2，1 加 2 得 3，2 加 3 得 6，4 加 1 不等于 5。按通常加法 2 加 3 得 5。|第二张表由对调 5、6 搬运而来。若要求每项加一都给旧后继，这张表就不合格。
 theorem sharedZero :
     additionTest Int.add ∧ additionTest changed ∧ neutral Int.add 0 ∧ neutral changed 0 ∧
     changed 1 1 = 2 ∧ changed 1 2 = 3 ∧ Int.add 2 3 = 5 ∧ changed 2 3 = 6 ∧
@@ -476,7 +476,7 @@ abbrev Grid := Int × Int
 def plus (p q : Grid) : Grid := (p.1+q.1,p.2+q.2)
 def reflect (p : Grid) : Grid := (p.1,-p.2)
 
--- @1960 保持所有实整数、加法、乘法且可逆的同一个置换，能交换两个平方为负一的点。|对应科萨克 27 页改变转向的自由。这里用整坐标格检验，未把格点当成除法总能做的数域。
+-- @1960 整数对上的反射 reflect 连做两次回到原项，固定每个 (a,0)，保持加法与复数乘法。它把 (0,1) 和 (0,−1) 相互交换，这两项各自的平方都是负一。|对应科萨克 27 页改变转向的自由。这里用整坐标格检验，未把格点当成除法总能做的数域。
 theorem swap :
     (∀ p, reflect (reflect p) = p) ∧ (∀ a, reflect (a,0) = (a,0)) ∧
     (∀ p q, reflect (plus p q) = plus (reflect p) (reflect q)) ∧

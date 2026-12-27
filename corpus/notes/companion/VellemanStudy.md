@@ -14,6 +14,14 @@
 ∀ {D : Type} [inst : DecidableEq D] (s : D) (E : D → Prop) [inst_1 : DecidablePred E], Recheck.VellemanStudy.Fits s E (Recheck.VellemanStudy.cautious s E)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type} [inst : DecidableEq D] (s : D) (E : D → Prop) [inst_1 : @DecidablePred D E], @Recheck.VellemanStudy.Fits D s E (@Recheck.VellemanStudy.cautious D inst s E inst_1)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.VellemanStudy.supported`　[Lean 声明与证明](../checks/VellemanStudy.lean#L22)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {D : Type} [inst : DecidableEq D] (s : D) (E : D → Prop) [inst : DecidablePred E] (d : D), (∀ (f : Option D → Option D), Recheck.VellemanStudy.Fits s E f → f (some d) = some d) ↔ d = s ∨ E d
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type} [inst : DecidableEq D] (s : D) (E : D → Prop) [inst : @DecidablePred D E] (d : D), Iff (∀ (f : Option D → Option D), @Recheck.VellemanStudy.Fits D s E f → @Eq (Option D) (f (@some D d)) (@some D d)) (Or (@Eq D d s) (E d))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {D : Type} [inst : DecidableEq D] (s lab : D), lab ≠ s → ∃ (f : Option D → Option D), ∃ (g : Option D → Option D), Recheck.VellemanStudy.Fits s (fun (x : D) => False) f ∧ Recheck.VellemanStudy.Fits s (fun (x : D) => False) g ∧ f (some lab) = some lab ∧ g (some lab) = none
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type} [inst : DecidableEq D] (s lab : D), @Ne D lab s → @Exists (Option D → Option D) fun (f : Option D → Option D) => @Exists (Option D → Option D) fun (g : Option D → Option D) => And (@Recheck.VellemanStudy.Fits D s (fun (x : D) => False) f) (And (@Recheck.VellemanStudy.Fits D s (fun (x : D) => False) g) (And (@Eq (Option D) (f (@some D lab)) (@some D lab)) (@Eq (Option D) (g (@some D lab)) (@none D))))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.VellemanStudy.entry`　[Lean 声明与证明](../checks/VellemanStudy.lean#L49)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {D : Type} [inst : DecidableEq D] (s : D) (E : D → Prop) [inst : DecidablePred E] (readBack : D → Option D) (d : D), Recheck.VellemanStudy.Assured s E readBack d ↔ readBack d = some d ∧ (d = s ∨ E d)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type} [inst : DecidableEq D] (s : D) (E : D → Prop) [inst : @DecidablePred D E] (readBack : D → Option D) (d : D), Iff (@Recheck.VellemanStudy.Assured D s E readBack d) (And (@Eq (Option D) (readBack d) (@some D d)) (Or (@Eq D d s) (E d)))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {D : Type} [inst : DecidableEq D] (s lab : D), lab ≠ s → ∀ (E : D → Prop) [inst : DecidablePred E], E lab → let echo := fun (d : D) => some d; let want := fun (x : D) => some s; echo s = want s ∧ Recheck.VellemanStudy.Assured s E echo s ∧ Recheck.VellemanStudy.Assured s E want s ∧ Recheck.VellemanStudy.Assured s E echo lab ∧ (∀ (d : D), Recheck.VellemanStudy.Assured s E want d ↔ d = s) ∧ ¬Recheck.VellemanStudy.Assured s E want lab
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type} [inst : DecidableEq D] (s lab : D), @Ne D lab s → ∀ (E : D → Prop) [inst : @DecidablePred D E], E lab → let echo := fun (d : D) => @some D d; let want := fun (x : D) => @some D s; And (@Eq (Option D) (echo s) (want s)) (And (@Recheck.VellemanStudy.Assured D s E echo s) (And (@Recheck.VellemanStudy.Assured D s E want s) (And (@Recheck.VellemanStudy.Assured D s E echo lab) (And (∀ (d : D), Iff (@Recheck.VellemanStudy.Assured D s E want d) (@Eq D d s)) (Not (@Recheck.VellemanStudy.Assured D s E want lab))))))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.VellemanStudy.contrarian`　[Lean 声明与证明](../checks/VellemanStudy.lean#L80)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ (f : Option Bool → Option Bool), (∀ (d : Bool), f (some d) = some d) → ¬∃ (d : Bool), f (some !d) = some d
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (f : Option Bool → Option Bool), (∀ (d : Bool), @Eq (Option Bool) (f (@some Bool d)) (@some Bool d)) → Not (@Exists Bool fun (d : Bool) => @Eq (Option Bool) (f (@some Bool (not d))) (@some Bool d))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ {D : Type} (s lab : D), lab ≠ s → ∀ (E : D → Prop), E lab → ∀ (f : Option D → Option D), Recheck.VellemanStudy.Fits s E f → let earlier := fun (outcome : Option D) => outcome ≠ some lab; earlier (f (some s)) ∧ ¬earlier (f (some lab))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type} (s lab : D), @Ne D lab s → ∀ (E : D → Prop), E lab → ∀ (f : Option D → Option D), @Recheck.VellemanStudy.Fits D s E f → let earlier := fun (outcome : Option D) => @Ne (Option D) outcome (@some D lab); And (earlier (f (@some D s))) (Not (earlier (f (@some D lab))))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.VellemanStudy.cannotStart`　[Lean 声明与证明](../checks/VellemanStudy.lean#L102)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ (a b : Nat → Prop), Recheck.VellemanStudy.Waits a b → Recheck.VellemanStudy.Waits b a → ∀ (t : Nat), ¬a t ∧ ¬b t
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b : Nat → Prop), Recheck.VellemanStudy.Waits a b → Recheck.VellemanStudy.Waits b a → ∀ (t : Nat), And (Not (a t)) (Not (b t))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∃ (a : Nat → Prop), ∃ (b : Nat → Prop), ((∃ (t : Nat), a t) ↔ ∃ (t : Nat), b t) ∧ (∃ (t : Nat), a t) ∧ Recheck.VellemanStudy.Waits b a ∧ ¬Recheck.VellemanStudy.Waits a b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Nat → Prop) fun (a : Nat → Prop) => @Exists (Nat → Prop) fun (b : Nat → Prop) => And (Iff (@Exists Nat fun (t : Nat) => a t) (@Exists Nat fun (t : Nat) => b t)) (And (@Exists Nat fun (t : Nat) => a t) (And (Recheck.VellemanStudy.Waits b a) (Not (Recheck.VellemanStudy.Waits a b))))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.VellemanStudy.withoutFirst`　[Lean 声明与证明](../checks/VellemanStudy.lean#L130)
@@ -121,3 +193,11 @@
 ~~~text
 ∃ (a : Int → Prop), ∃ (b : Int → Prop), (∃ (t : Int), a t) ∧ (∀ (t : Int), a t → ∃ (u : Int), u < t ∧ b u) ∧ ∀ (t : Int), b t → ∃ (u : Int), u < t ∧ a u
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Int → Prop) fun (a : Int → Prop) => @Exists (Int → Prop) fun (b : Int → Prop) => And (@Exists Int fun (t : Int) => a t) (And (∀ (t : Int), a t → @Exists Int fun (u : Int) => And (@LT.lt Int Int.instLTInt u t) (b u)) (∀ (t : Int), b t → @Exists Int fun (u : Int) => And (@LT.lt Int Int.instLTInt u t) (a u)))
+~~~
+
+</details>

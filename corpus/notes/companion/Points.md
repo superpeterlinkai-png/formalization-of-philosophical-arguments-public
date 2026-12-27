@@ -14,6 +14,14 @@
 ∀ {A : Type u_1} {F G L : Recheck.Points.Group A}, Recheck.Points.Sub F G → Recheck.Points.Sub G L → Recheck.Points.Sub F L
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F G L : Recheck.Points.Group A}, @Recheck.Points.Sub A F G → @Recheck.Points.Sub A G L → @Recheck.Points.Sub A F L
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Points.enough.larger`　[Lean 声明与证明](../Points.lean#L31)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {A : Type u_1} {F G : Recheck.Points.Group A}, Recheck.Points.enough F → Recheck.Points.Sub F G → Recheck.Points.enough G
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F G : Recheck.Points.Group A}, @Recheck.Points.enough A F → @Recheck.Points.Sub A F G → @Recheck.Points.enough A G
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Recheck.Points.compatible K G → Recheck.Points.Sub F G → Recheck.Points.compatible K F
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.compatible A K G → @Recheck.Points.Sub A F G → @Recheck.Points.compatible A K F
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Points.decreasing`　[Lean 声明与证明](../Points.lean#L38)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Recheck.Points.Sub F G → Recheck.Points.Sub (Recheck.Points.R K G) (Recheck.Points.R K F)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.Sub A F G → @Recheck.Points.Sub A (@Recheck.Points.R A K G) (@Recheck.Points.R A K F)
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Recheck.Points.compatible K F ↔ Recheck.Points.Sub F (Recheck.Points.R K F)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Iff (@Recheck.Points.compatible A K F) (@Recheck.Points.Sub A F (@Recheck.Points.R A K F))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Points.add`　[Lean 声明与证明](../Points.lean#L51)
@@ -73,6 +113,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {x : A}, Recheck.Points.compatible K F → Recheck.Points.R K F x → Recheck.Points.compatible K fun (y : A) => F y ∨ y = x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {x : A}, @Recheck.Points.compatible A K F → @Recheck.Points.R A K F x → @Recheck.Points.compatible A K fun (y : A) => Or (F y) (@Eq A y x)
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Recheck.Points.point K F ↔ Recheck.Points.enough F ∧ Recheck.Points.R K F = F
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Iff (@Recheck.Points.point A K F) (And (@Recheck.Points.enough A F) (@Eq (A → Prop) (@Recheck.Points.R A K F) F))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.Points.incomparable`　[Lean 声明与证明](../Points.lean#L76)
@@ -97,6 +153,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Recheck.Points.point K F → Recheck.Points.point K G → Recheck.Points.Sub F G → F = G
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.point A K F → @Recheck.Points.point A K G → @Recheck.Points.Sub A F G → @Eq (Recheck.Points.Group A) F G
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Recheck.Points.point K G → Recheck.Points.Sub F G → Recheck.Points.enough F → Recheck.Points.co K F
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.point A K G → @Recheck.Points.Sub A F G → @Recheck.Points.enough A F → @Recheck.Points.co A K F
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.Points.containsPoint`　[Lean 声明与证明](../Points.lean#L83)
@@ -121,6 +193,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Recheck.Points.point K G → Recheck.Points.Sub G F → Recheck.Points.Sub (Recheck.Points.R K F) F
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F G : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.point A K G → @Recheck.Points.Sub A G F → @Recheck.Points.Sub A (@Recheck.Points.R A K F) F
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Recheck.Points.co K F → Recheck.Points.Sub (Recheck.Points.R K F) F → Recheck.Points.point K F
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.co A K F → @Recheck.Points.Sub A (@Recheck.Points.R A K F) F → @Recheck.Points.point A K F
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Points.Scan.lastAdded`　[Lean 声明与证明](../Points.lean#L106)
@@ -145,6 +233,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {D : Recheck.Points.Group A} (s : Recheck.Points.Scan D) (F : Recheck.Points.Group A) (n : Nat) (t : Fin n → A), (∀ (i : Fin n), D (t i)) → (∀ (i : Fin n), F (t i)) ∨ ∃ (i : Fin n), ¬F (t i) ∧ ∀ (j : Fin n), t j ≠ t i → F (t j) ∨ s.before (t j) (t i)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {D : Recheck.Points.Group A} (s : @Recheck.Points.Scan A D) (F : Recheck.Points.Group A) (n : Nat) (t : Fin n → A), (∀ (i : Fin n), D (t i)) → Or (∀ (i : Fin n), F (t i)) (@Exists (Fin n) fun (i : Fin n) => And (Not (F (t i))) (∀ (j : Fin n), @Ne A (t j) (t i) → Or (F (t j)) (@Recheck.Points.Scan.before A D s (t j) (t i))))
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : Recheck.Points.Scan D) (x : A), s.build K F x ↔ F x ∨ D x ∧ Recheck.Points.R K (s.past K F x) x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : @Recheck.Points.Scan A D) (x : A), Iff (@Recheck.Points.Scan.build A D s K F x) (Or (F x) (And (D x) (@Recheck.Points.R A K (@Recheck.Points.Scan.past A D s K F x) x)))
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.Points.Scan.starts`　[Lean 声明与证明](../Points.lean#L160)
@@ -169,6 +273,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : Recheck.Points.Scan D), Recheck.Points.Sub F (s.build K F)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : @Recheck.Points.Scan A D), @Recheck.Points.Sub A F (@Recheck.Points.Scan.build A D s K F)
+~~~
+
+</details>
 
 ## S15
 
@@ -182,6 +294,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : Recheck.Points.Scan D) (x : A), Recheck.Points.Sub (s.past K F x) (s.build K F)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : @Recheck.Points.Scan A D) (x : A), @Recheck.Points.Sub A (@Recheck.Points.Scan.past A D s K F x) (@Recheck.Points.Scan.build A D s K F)
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.Points.Scan.within`　[Lean 声明与证明](../Points.lean#L164)
@@ -193,6 +313,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : Recheck.Points.Scan D), Recheck.Points.Sub F D → Recheck.Points.Sub (s.build K F) D
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : @Recheck.Points.Scan A D), @Recheck.Points.Sub A F D → @Recheck.Points.Sub A (@Recheck.Points.Scan.build A D s K F) D
+~~~
+
+</details>
 
 ## S17
 
@@ -206,6 +334,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : Recheck.Points.Scan D), Recheck.Points.Sub F D → Recheck.Points.compatible K F → Recheck.Points.compatible K (s.build K F)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : @Recheck.Points.Scan A D), @Recheck.Points.Sub A F D → @Recheck.Points.compatible A K F → @Recheck.Points.compatible A K (@Recheck.Points.Scan.build A D s K F)
+~~~
+
+</details>
+
 ## S18
 
 `Recheck.Points.Scan.noMore`　[Lean 声明与证明](../Points.lean#L178)
@@ -217,6 +353,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : Recheck.Points.Scan D), Recheck.Points.Sub (Recheck.Points.R K F) D → Recheck.Points.Sub (Recheck.Points.R K (s.build K F)) (s.build K F)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : @Recheck.Points.Scan A D), @Recheck.Points.Sub A (@Recheck.Points.R A K F) D → @Recheck.Points.Sub A (@Recheck.Points.R A K (@Recheck.Points.Scan.build A D s K F)) (@Recheck.Points.Scan.build A D s K F)
+~~~
+
+</details>
 
 ## S19
 
@@ -230,6 +374,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : Recheck.Points.Scan D), Recheck.Points.Sub (Recheck.Points.R K F) D → Recheck.Points.co K F → Recheck.Points.point K (s.build K F)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop} {D : Recheck.Points.Group A} (s : @Recheck.Points.Scan A D), @Recheck.Points.Sub A (@Recheck.Points.R A K F) D → @Recheck.Points.co A K F → @Recheck.Points.point A K (@Recheck.Points.Scan.build A D s K F)
+~~~
+
+</details>
+
 ## S20
 
 `Recheck.Points.restrictOrder`　[Lean 声明与证明](../Points.lean#L191)
@@ -241,6 +393,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, (Recheck.Points.Scan fun (x : A) => True) → Recheck.Points.localOrder K
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, (@Recheck.Points.Scan A fun (x : A) => True) → @Recheck.Points.localOrder A K
+~~~
+
+</details>
 
 ## S21
 
@@ -254,6 +414,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, Recheck.Points.localOrder K → Recheck.Points.enough F → (Recheck.Points.Sub F (Recheck.Points.R K F) ↔ ∃ (G : Recheck.Points.Group A), Recheck.Points.point K G ∧ Recheck.Points.Sub F G)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {F : Recheck.Points.Group A} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.localOrder A K → @Recheck.Points.enough A F → Iff (@Recheck.Points.Sub A F (@Recheck.Points.R A K F)) (@Exists (Recheck.Points.Group A) fun (G : Recheck.Points.Group A) => And (@Recheck.Points.point A K G) (@Recheck.Points.Sub A F G))
+~~~
+
+</details>
+
 ## S22
 
 `Recheck.Points.throughEvent`　[Lean 声明与证明](../Points.lean#L205)
@@ -265,6 +433,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, Recheck.Points.localOrder K → ∀ (x : A), (∃ (G : Recheck.Points.Group A), Recheck.Points.point K G ∧ G x) ↔ ∃ (F : Recheck.Points.Group A), Recheck.Points.co K F ∧ F x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.localOrder A K → ∀ (x : A), Iff (@Exists (Recheck.Points.Group A) fun (G : Recheck.Points.Group A) => And (@Recheck.Points.point A K G) (G x)) (@Exists (Recheck.Points.Group A) fun (F : Recheck.Points.Group A) => And (@Recheck.Points.co A K F) (F x))
+~~~
+
+</details>
 
 ## S23
 
@@ -278,6 +454,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ (k : Nat) (f : Fin k → Fin k), (∀ (i j : Fin k), f i = f j → i = j) → ∀ (z : Fin k), ∃ (i : Fin k), f i = z
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (k : Nat) (f : Fin k → Fin k), (∀ (i j : Fin k), @Eq (Fin k) (f i) (f j) → @Eq (Fin k) i j) → ∀ (z : Fin k), @Exists (Fin k) fun (i : Fin k) => @Eq (Fin k) (f i) z
+~~~
+
+</details>
+
 ## S24
 
 `Recheck.Points.sameFive`　[Lean 声明与证明](../Points.lean#L245)
@@ -289,6 +473,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {A : Type u_1} {q t : Recheck.Points.Five A}, Recheck.Points.distinct q → Recheck.Points.Sub (Recheck.Points.members q) (Recheck.Points.members t) → Recheck.Points.members q = Recheck.Points.members t
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {q t : Recheck.Points.Five A}, @Recheck.Points.distinct A q → @Recheck.Points.Sub A (@Recheck.Points.members A q) (@Recheck.Points.members A t) → @Eq (A → Prop) (@Recheck.Points.members A q) (@Recheck.Points.members A t)
+~~~
+
+</details>
 
 ## S25
 
@@ -302,6 +494,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, Recheck.Points.localOrder K → ∀ (x : A), (∃ (G : Recheck.Points.Group A), Recheck.Points.point K G ∧ G x) ↔ ∃ (t : Recheck.Points.Five A), Recheck.Points.distinct t ∧ K (Recheck.Points.members t) ∧ Recheck.Points.members t x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.localOrder A K → ∀ (x : A), Iff (@Exists (Recheck.Points.Group A) fun (G : Recheck.Points.Group A) => And (@Recheck.Points.point A K G) (G x)) (@Exists (Recheck.Points.Five A) fun (t : Recheck.Points.Five A) => And (@Recheck.Points.distinct A t) (And (K (@Recheck.Points.members A t)) (@Recheck.Points.members A t x)))
+~~~
+
+</details>
+
 ## S26
 
 `Recheck.Points.Sites.shared`　[Lean 声明与证明](../Points.lean#L299)
@@ -313,6 +513,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ {F : Recheck.Points.Group Recheck.Points.Sites.E}, Recheck.Points.compatible Recheck.Points.Sites.meet F ↔ Recheck.Points.Sites.meet F
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {F : Recheck.Points.Group Recheck.Points.Sites.E}, Iff (@Recheck.Points.compatible Recheck.Points.Sites.E Recheck.Points.Sites.meet F) (Recheck.Points.Sites.meet F)
+~~~
+
+</details>
 
 ## S27
 
@@ -326,6 +534,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ (i : Recheck.Points.Sites.I), Recheck.Points.distinct (Recheck.Points.Sites.quintet i) ∧ Recheck.Points.Sub (Recheck.Points.members (Recheck.Points.Sites.quintet i)) (Recheck.Points.Sites.allAt i) ∧ Recheck.Points.Sub (Recheck.Points.members (Recheck.Points.Sites.quintet i)) Recheck.Points.Sites.oneEach
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (i : Recheck.Points.Sites.I), And (@Recheck.Points.distinct Recheck.Points.Sites.E (Recheck.Points.Sites.quintet i)) (And (@Recheck.Points.Sub Recheck.Points.Sites.E (@Recheck.Points.members Recheck.Points.Sites.E (Recheck.Points.Sites.quintet i)) (Recheck.Points.Sites.allAt i)) (@Recheck.Points.Sub Recheck.Points.Sites.E (@Recheck.Points.members Recheck.Points.Sites.E (Recheck.Points.Sites.quintet i)) Recheck.Points.Sites.oneEach))
+~~~
+
+</details>
+
 ## S28
 
 `Recheck.Points.Sites.site`　[Lean 声明与证明](../Points.lean#L342)
@@ -337,6 +553,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ (i : Recheck.Points.Sites.I), Recheck.Points.point Recheck.Points.Sites.meet (Recheck.Points.Sites.allAt i)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (i : Recheck.Points.Sites.I), @Recheck.Points.point Recheck.Points.Sites.E Recheck.Points.Sites.meet (Recheck.Points.Sites.allAt i)
+~~~
+
+</details>
 
 ## S29
 
@@ -350,6 +574,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ (F : Recheck.Points.Group Recheck.Points.Sites.E), Recheck.Points.point Recheck.Points.Sites.meet F ↔ ∃ (i : Recheck.Points.Sites.I), F = Recheck.Points.Sites.allAt i
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (F : Recheck.Points.Group Recheck.Points.Sites.E), Iff (@Recheck.Points.point Recheck.Points.Sites.E Recheck.Points.Sites.meet F) (@Exists Recheck.Points.Sites.I fun (i : Recheck.Points.Sites.I) => @Eq (Recheck.Points.Group Recheck.Points.Sites.E) F (Recheck.Points.Sites.allAt i))
+~~~
+
+</details>
+
 ## S30
 
 `Recheck.Points.Sites.everywhere`　[Lean 声明与证明](../Points.lean#L361)
@@ -361,6 +593,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ∀ (x : Recheck.Points.Sites.E), ∃ (F : Recheck.Points.Group Recheck.Points.Sites.E), Recheck.Points.point Recheck.Points.Sites.meet F ∧ F x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : Recheck.Points.Sites.E), @Exists (Recheck.Points.Group Recheck.Points.Sites.E) fun (F : Recheck.Points.Group Recheck.Points.Sites.E) => And (@Recheck.Points.point Recheck.Points.Sites.E Recheck.Points.Sites.meet F) (F x)
+~~~
+
+</details>
 
 ## S31
 
@@ -374,6 +614,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ∀ (x : Recheck.Points.Sites.E), Recheck.Points.R Recheck.Points.Sites.meet Recheck.Points.Sites.oneEach x ↔ x = none
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : Recheck.Points.Sites.E), Iff (@Recheck.Points.R Recheck.Points.Sites.E Recheck.Points.Sites.meet Recheck.Points.Sites.oneEach x) (@Eq Recheck.Points.Sites.E x (@none (Prod Recheck.Points.Sites.I Bool)))
+~~~
+
+</details>
+
 ## S32
 
 `Recheck.Points.Sites.noInner`　[Lean 声明与证明](../Points.lean#L411)
@@ -385,6 +633,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 ~~~text
 ¬∃ (F : Recheck.Points.Group Recheck.Points.Sites.E), Recheck.Points.point Recheck.Points.Sites.meet F ∧ Recheck.Points.Sub F Recheck.Points.Sites.oneEach
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Not (@Exists (Recheck.Points.Group Recheck.Points.Sites.E) fun (F : Recheck.Points.Group Recheck.Points.Sites.E) => And (@Recheck.Points.point Recheck.Points.Sites.E Recheck.Points.Sites.meet F) (@Recheck.Points.Sub Recheck.Points.Sites.E F Recheck.Points.Sites.oneEach))
+~~~
+
+</details>
 
 ## S33
 
@@ -398,6 +654,14 @@ F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。
 Recheck.Points.localOrder Recheck.Points.Sites.meet
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.Points.localOrder Recheck.Points.Sites.E Recheck.Points.Sites.meet
+~~~
+
+</details>
+
 ## S34
 
 `Recheck.Points.Sites.conditionNotSufficient`　[Lean 声明与证明](../Points.lean#L439)
@@ -409,6 +673,14 @@ Recheck.Points.localOrder Recheck.Points.Sites.meet
 ~~~text
 Recheck.Points.localOrder Recheck.Points.Sites.meet ∧ (∀ (x : Recheck.Points.Sites.E), ∃ (t : Recheck.Points.Five Recheck.Points.Sites.E), Recheck.Points.distinct t ∧ Recheck.Points.Sites.meet (Recheck.Points.members t) ∧ Recheck.Points.members t x) ∧ Recheck.Points.enough Recheck.Points.Sites.oneEach ∧ (∃ (x : Recheck.Points.Sites.E), Recheck.Points.R Recheck.Points.Sites.meet Recheck.Points.Sites.oneEach x) ∧ Recheck.Points.Sub (Recheck.Points.R Recheck.Points.Sites.meet Recheck.Points.Sites.oneEach) Recheck.Points.Sites.oneEach ∧ ¬∃ (F : Recheck.Points.Group Recheck.Points.Sites.E), Recheck.Points.point Recheck.Points.Sites.meet F ∧ Recheck.Points.Sub F Recheck.Points.Sites.oneEach
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Points.localOrder Recheck.Points.Sites.E Recheck.Points.Sites.meet) (And (∀ (x : Recheck.Points.Sites.E), @Exists (Recheck.Points.Five Recheck.Points.Sites.E) fun (t : Recheck.Points.Five Recheck.Points.Sites.E) => And (@Recheck.Points.distinct Recheck.Points.Sites.E t) (And (Recheck.Points.Sites.meet (@Recheck.Points.members Recheck.Points.Sites.E t)) (@Recheck.Points.members Recheck.Points.Sites.E t x))) (And (@Recheck.Points.enough Recheck.Points.Sites.E Recheck.Points.Sites.oneEach) (And (@Exists Recheck.Points.Sites.E fun (x : Recheck.Points.Sites.E) => @Recheck.Points.R Recheck.Points.Sites.E Recheck.Points.Sites.meet Recheck.Points.Sites.oneEach x) (And (@Recheck.Points.Sub Recheck.Points.Sites.E (@Recheck.Points.R Recheck.Points.Sites.E Recheck.Points.Sites.meet Recheck.Points.Sites.oneEach) Recheck.Points.Sites.oneEach) (Not (@Exists (Recheck.Points.Group Recheck.Points.Sites.E) fun (F : Recheck.Points.Group Recheck.Points.Sites.E) => And (@Recheck.Points.point Recheck.Points.Sites.E Recheck.Points.Sites.meet F) (@Recheck.Points.Sub Recheck.Points.Sites.E F Recheck.Points.Sites.oneEach)))))))
+~~~
+
+</details>
 
 ## S35
 
@@ -422,6 +694,14 @@ Recheck.Points.localOrder Recheck.Points.Sites.meet ∧ (∀ (x : Recheck.Points
 ∀ (i : Recheck.Points.Sites.I), Recheck.Points.co Recheck.Points.Sites.meet (Recheck.Points.members (Recheck.Points.Sites.quintet i)) ∧ (∃ (F : Recheck.Points.Group Recheck.Points.Sites.E), Recheck.Points.point Recheck.Points.Sites.meet F ∧ Recheck.Points.Sub (Recheck.Points.members (Recheck.Points.Sites.quintet i)) F) ∧ ¬∃ (F : Recheck.Points.Group Recheck.Points.Sites.E), Recheck.Points.point Recheck.Points.Sites.meet F ∧ Recheck.Points.Sub F (Recheck.Points.members (Recheck.Points.Sites.quintet i))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (i : Recheck.Points.Sites.I), And (@Recheck.Points.co Recheck.Points.Sites.E Recheck.Points.Sites.meet (@Recheck.Points.members Recheck.Points.Sites.E (Recheck.Points.Sites.quintet i))) (And (@Exists (Recheck.Points.Group Recheck.Points.Sites.E) fun (F : Recheck.Points.Group Recheck.Points.Sites.E) => And (@Recheck.Points.point Recheck.Points.Sites.E Recheck.Points.Sites.meet F) (@Recheck.Points.Sub Recheck.Points.Sites.E (@Recheck.Points.members Recheck.Points.Sites.E (Recheck.Points.Sites.quintet i)) F)) (Not (@Exists (Recheck.Points.Group Recheck.Points.Sites.E) fun (F : Recheck.Points.Group Recheck.Points.Sites.E) => And (@Recheck.Points.point Recheck.Points.Sites.E Recheck.Points.Sites.meet F) (@Recheck.Points.Sub Recheck.Points.Sites.E F (@Recheck.Points.members Recheck.Points.Sites.E (Recheck.Points.Sites.quintet i))))))
+~~~
+
+</details>
+
 ## S36
 
 `Recheck.Points.innerCriterion`　[Lean 声明与证明](../Points.lean#L462)
@@ -433,6 +713,14 @@ Recheck.Points.localOrder Recheck.Points.Sites.meet ∧ (∀ (x : Recheck.Points
 ~~~text
 ∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, Recheck.Points.localOrder K → ∀ (F : Recheck.Points.Group A), (∃ (G : Recheck.Points.Group A), Recheck.Points.point K G ∧ Recheck.Points.Sub G F) ↔ ∃ (L : Recheck.Points.Group A), Recheck.Points.co K L ∧ Recheck.Points.Sub L F ∧ Recheck.Points.Sub (Recheck.Points.R K L) F
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.localOrder A K → ∀ (F : Recheck.Points.Group A), Iff (@Exists (Recheck.Points.Group A) fun (G : Recheck.Points.Group A) => And (@Recheck.Points.point A K G) (@Recheck.Points.Sub A G F)) (@Exists (Recheck.Points.Group A) fun (L : Recheck.Points.Group A) => And (@Recheck.Points.co A K L) (And (@Recheck.Points.Sub A L F) (@Recheck.Points.Sub A (@Recheck.Points.R A K L) F)))
+~~~
+
+</details>
 
 ## S37
 
@@ -446,6 +734,14 @@ Recheck.Points.localOrder Recheck.Points.Sites.meet ∧ (∀ (x : Recheck.Points
 ∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, Recheck.Points.localOrder K → ∀ (F : Recheck.Points.Group A), (∃ (G : Recheck.Points.Group A), Recheck.Points.point K G ∧ Recheck.Points.Sub F G) ↔ ∃ (t : Recheck.Points.Five A), Recheck.Points.distinct t ∧ Recheck.Points.compatible K fun (x : A) => F x ∨ Recheck.Points.members t x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {K : Recheck.Points.Group A → Prop}, @Recheck.Points.localOrder A K → ∀ (F : Recheck.Points.Group A), Iff (@Exists (Recheck.Points.Group A) fun (G : Recheck.Points.Group A) => And (@Recheck.Points.point A K G) (@Recheck.Points.Sub A F G)) (@Exists (Recheck.Points.Five A) fun (t : Recheck.Points.Five A) => And (@Recheck.Points.distinct A t) (@Recheck.Points.compatible A K fun (x : A) => Or (F x) (@Recheck.Points.members A t x)))
+~~~
+
+</details>
+
 ## S38
 
 `Recheck.Points.Pair.order`　[Lean 声明与证明](../Points.lean#L489)
@@ -457,6 +753,14 @@ Recheck.Points.localOrder Recheck.Points.Sites.meet ∧ (∀ (x : Recheck.Points
 ~~~text
 Recheck.Points.localOrder Recheck.Points.Pair.oneSide
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.Points.localOrder Recheck.Points.Pair.E Recheck.Points.Pair.oneSide
+~~~
+
+</details>
 
 ## S39
 
@@ -470,6 +774,14 @@ Recheck.Points.localOrder Recheck.Points.Pair.oneSide
 ∀ (x : Recheck.Points.Pair.E), ∃ (G : Recheck.Points.Group Recheck.Points.Pair.E), Recheck.Points.point Recheck.Points.Pair.oneSide G ∧ G x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : Recheck.Points.Pair.E), @Exists (Recheck.Points.Group Recheck.Points.Pair.E) fun (G : Recheck.Points.Group Recheck.Points.Pair.E) => And (@Recheck.Points.point Recheck.Points.Pair.E Recheck.Points.Pair.oneSide G) (G x)
+~~~
+
+</details>
+
 ## S40
 
 `Recheck.Points.Pair.together`　[Lean 声明与证明](../Points.lean#L507)
@@ -481,6 +793,14 @@ Recheck.Points.localOrder Recheck.Points.Pair.oneSide
 ~~~text
 ∀ (G : Recheck.Points.Group Recheck.Points.Pair.E), Recheck.Points.point Recheck.Points.Pair.oneSide G → Recheck.Points.Pair.oneSide G
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (G : Recheck.Points.Group Recheck.Points.Pair.E), @Recheck.Points.point Recheck.Points.Pair.E Recheck.Points.Pair.oneSide G → Recheck.Points.Pair.oneSide G
+~~~
+
+</details>
 
 ## S41
 
@@ -494,6 +814,14 @@ Recheck.Points.localOrder Recheck.Points.Pair.oneSide
 (∀ (x : Recheck.Points.Pair.E), ∃ (G : Recheck.Points.Group Recheck.Points.Pair.E), Recheck.Points.point Recheck.Points.Pair.oneSide G ∧ G x) ∧ Recheck.Points.Sub Recheck.Points.Pair.two (Recheck.Points.R Recheck.Points.Pair.oneSide Recheck.Points.Pair.two) ∧ ¬∃ (G : Recheck.Points.Group Recheck.Points.Pair.E), Recheck.Points.point Recheck.Points.Pair.oneSide G ∧ Recheck.Points.Sub Recheck.Points.Pair.two G
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (x : Recheck.Points.Pair.E), @Exists (Recheck.Points.Group Recheck.Points.Pair.E) fun (G : Recheck.Points.Group Recheck.Points.Pair.E) => And (@Recheck.Points.point Recheck.Points.Pair.E Recheck.Points.Pair.oneSide G) (G x)) (And (@Recheck.Points.Sub Recheck.Points.Pair.E Recheck.Points.Pair.two (@Recheck.Points.R Recheck.Points.Pair.E Recheck.Points.Pair.oneSide Recheck.Points.Pair.two)) (Not (@Exists (Recheck.Points.Group Recheck.Points.Pair.E) fun (G : Recheck.Points.Group Recheck.Points.Pair.E) => And (@Recheck.Points.point Recheck.Points.Pair.E Recheck.Points.Pair.oneSide G) (@Recheck.Points.Sub Recheck.Points.Pair.E Recheck.Points.Pair.two G))))
+~~~
+
+</details>
+
 ## S42
 
 `Recheck.Points.separated`　[Lean 声明与证明](../Points.lean#L557)
@@ -505,3 +833,11 @@ Recheck.Points.localOrder Recheck.Points.Pair.oneSide
 ~~~text
 ∀ {A : Type u_1} {X : Type u_2} (atSite : A → X → Prop) (t : Recheck.Points.Five A), Recheck.Points.distinct t → (∀ (p : X), atSite (t 0) p → ¬atSite (t 1) p) → Recheck.Points.enough (Recheck.Points.members t) ∧ (∀ (x : A), ¬Recheck.Points.R (Recheck.Points.share atSite) (Recheck.Points.members t) x) ∧ ¬∃ (G : Recheck.Points.Group A), Recheck.Points.point (Recheck.Points.share atSite) G ∧ Recheck.Points.Sub G (Recheck.Points.members t)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {X : Type u_2} (atSite : A → X → Prop) (t : Recheck.Points.Five A), @Recheck.Points.distinct A t → (∀ (p : X), atSite (t 0) p → Not (atSite (t 1) p)) → And (@Recheck.Points.enough A (@Recheck.Points.members A t)) (And (∀ (x : A), Not (@Recheck.Points.R A (@Recheck.Points.share A X atSite) (@Recheck.Points.members A t) x)) (Not (@Exists (Recheck.Points.Group A) fun (G : Recheck.Points.Group A) => And (@Recheck.Points.point A (@Recheck.Points.share A X atSite) G) (@Recheck.Points.Sub A G (@Recheck.Points.members A t)))))
+~~~
+
+</details>

@@ -383,9 +383,9 @@ class Book:
                     body.append('<p class="meta">'+href('note-'+d+'.xhtml', self.docs[d]['title'])+'</p>')
                 if c.get('parent'):
                     body.append(self.links([c['parent']], '原条与原典位置'))
-            title = 'Lean 读出的命题' if c.get('supplement') else '形式命题'
+            title = 'Lean 读出的命题' if (c.get('supplement') or c.get('variant')) else '形式命题'
             body += [paragraph(title, 'tag'), paragraph(c['formula'], 'formula')]
-            if c.get('supplement') and '⋯' in c['formula']:
+            if (c.get('supplement') or c.get('variant')) and '⋯' in c['formula']:
                 body.append(paragraph('⋯ 为 Lean 略写的证明项，详见声明。', 'legend'))
             if c.get('symbols'):
                 body.append(paragraph(c['symbols'], 'legend'))
@@ -418,7 +418,12 @@ class Book:
         body += ['<p class="meta">'+self.origin(c, c['path']+'　'+str(c['line']))+
                  '　'+href(c['proof'], 'GitHub')+'</p>']
         for other in c.get("other", []):
-            body += ['<p class="meta">'+self.origin(other, other['name'])+'</p>', self.pointers(other), self.excerpt(other)]
+            body += ['<p class="meta">'+self.origin(other, other['name'])+'</p>',
+                     paragraph('附证回译', 'tag'), paragraph(other['back']),
+                     paragraph('Lean 读出的命题', 'tag'), paragraph(other['formula'], 'formula'),
+                     paragraph('适用范围', 'tag'), paragraph(other['limit']), self.pointers(other),
+                     self.excerpt(other)]
+            self.checks['subproofs'] += 1
         if c.get("control"):
             x = c['control']
             body += [paragraph("改动条件后的检验", "tag"), paragraph(x['note']),
@@ -618,6 +623,7 @@ class Book:
             visit += [v.split("#")[0] for v in self.edges.get(k, ())]
         missing = set(self.spine)-reached-{'cover.xhtml'}
         assert not missing, sorted(missing)[:8]
+        assert self.checks['subproofs'] == 4
         assert self.checks['claims'] == sum('formula' in c for c in self.cards.values())
 
     def package(self, dest):

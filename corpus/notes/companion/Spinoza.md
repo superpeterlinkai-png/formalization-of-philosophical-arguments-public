@@ -14,6 +14,14 @@
 ∀ (alive hit : Nat → Prop), alive 0 → (∀ (n : Nat), alive n → ¬hit n → alive (n + 1)) → ∀ (t : Nat), (∀ (j : Nat), j ≤ t → alive j) ∨ ∃ (n : Nat), n < t ∧ (∀ (j : Nat), j ≤ n → alive j) ∧ hit n ∧ ¬alive (n + 1)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (alive hit : Nat → Prop), alive 0 → (∀ (n : Nat), alive n → Not (hit n) → alive (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) → ∀ (t : Nat), Or (∀ (j : Nat), @LE.le Nat instLENat j t → alive j) (@Exists Nat fun (n : Nat) => And (@LT.lt Nat instLTNat n t) (And (∀ (j : Nat), @LE.le Nat instLENat j n → alive j) (And (hit n) (Not (alive (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))))))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.SpinozaStudy.adviceAtEveryPact`　[Lean 声明与证明](../checks/Spinoza.lean#L36)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {P C : Type} (possible : C → Prop) (party urgent : P → C → Prop), (∀ (advise : P → C → Prop), (∀ (p : P) (c : C), party p c → urgent p c → advise p c) → ∀ (c : C), possible c → ∃ (p : P), party p c ∧ advise p c) ↔ ∀ (c : C), possible c → ∃ (p : P), party p c ∧ urgent p c
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {P C : Type} (possible : C → Prop) (party urgent : P → C → Prop), Iff (∀ (advise : P → C → Prop), (∀ (p : P) (c : C), party p c → urgent p c → advise p c) → ∀ (c : C), possible c → @Exists P fun (p : P) => And (party p c) (advise p c)) (∀ (c : C), possible c → @Exists P fun (p : P) => And (party p c) (urgent p c))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {P : Type}, P → ∃ (urgent : P → Bool → Prop), ∃ (advise : P → Bool → Prop), (∀ (p : P) (c : Bool), urgent p c → advise p c) ∧ (∀ (p : P), urgent p true ∧ advise p true) ∧ (∀ (p : P), ¬urgent p false ∧ ¬advise p false) ∧ (∃ (p : P), ∃ (c : Bool), advise p c) ∧ ¬∀ (c : Bool), ∃ (p : P), advise p c
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {P : Type}, P → @Exists (P → Bool → Prop) fun (urgent : P → Bool → Prop) => @Exists (P → Bool → Prop) fun (advise : P → Bool → Prop) => And (∀ (p : P) (c : Bool), urgent p c → advise p c) (And (∀ (p : P), And (urgent p true) (advise p true)) (And (∀ (p : P), And (Not (urgent p false)) (Not (advise p false))) (And (@Exists P fun (p : P) => @Exists Bool fun (c : Bool) => advise p c) (Not (∀ (c : Bool), @Exists P fun (p : P) => advise p c)))))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.SpinozaStudy.oneCouncillor`　[Lean 声明与证明](../checks/Spinoza.lean#L72)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ (other : Nat) (rest : List Bool), other + Recheck.SpinozaStudy.familyVote false rest < 100 ∧ 100 ≤ other + Recheck.SpinozaStudy.familyVote true rest ↔ other = 99 ∧ ∀ (v : Bool), v ∈ rest → v = true
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (other : Nat) (rest : List Bool), Iff (And (@LT.lt Nat instLTNat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) other (Recheck.SpinozaStudy.familyVote false rest)) 100) (@LE.le Nat instLENat 100 (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) other (Recheck.SpinozaStudy.familyVote true rest)))) (And (@Eq Nat other 99) (∀ (v : Bool), @Membership.mem Bool (List Bool) (@List.instMembership Bool) v rest → @Eq Bool v true))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {I S : Type} (tie : S → I → Prop), S → (∀ (i : I), ∃ (s : S), tie s i) → (∀ (s t : S), ∃ (u : S), ∀ (i : I), tie s i ∨ tie t i → tie u i) → ∀ (images : List I), ∃ (s : S), ∀ (i : I), i ∈ images → tie s i
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I S : Type} (tie : S → I → Prop), S → (∀ (i : I), @Exists S fun (s : S) => tie s i) → (∀ (s t : S), @Exists S fun (u : S) => ∀ (i : I), Or (tie s i) (tie t i) → tie u i) → ∀ (images : List I), @Exists S fun (s : S) => ∀ (i : I), @Membership.mem I (List I) (@List.instMembership I) i images → tie s i
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.SpinozaStudy.withoutLastImage`　[Lean 声明与证明](../checks/Spinoza.lean#L110)
@@ -73,6 +113,14 @@
 ~~~text
 ∃ (tie : Nat → Nat → Prop), (∀ (i : Nat), ∃ (s : Nat), tie s i) ∧ (∀ (s t : Nat), ∃ (u : Nat), ∀ (i : Nat), tie s i ∨ tie t i → tie u i) ∧ (∀ (images : List Nat), ∃ (s : Nat), ∀ (i : Nat), i ∈ images → tie s i) ∧ ¬∃ (s : Nat), ∀ (i : Nat), tie s i
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Nat → Nat → Prop) fun (tie : Nat → Nat → Prop) => And (∀ (i : Nat), @Exists Nat fun (s : Nat) => tie s i) (And (∀ (s t : Nat), @Exists Nat fun (u : Nat) => ∀ (i : Nat), Or (tie s i) (tie t i) → tie u i) (And (∀ (images : List Nat), @Exists Nat fun (s : Nat) => ∀ (i : Nat), @Membership.mem Nat (List Nat) (@List.instMembership Nat) i images → tie s i) (Not (@Exists Nat fun (s : Nat) => ∀ (i : Nat), tie s i))))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ {S : Type} (understands cause joy loves : S → Prop) (more joyAbove loveAbove : S → S → Prop), (∀ (s : S), understands s → joy s ∧ cause s) → (∀ (s : S), loves s ↔ joy s ∧ cause s) → (∀ (y x : S), understands y → understands x → more y x → joyAbove y x) → (∀ (y x : S), cause y → cause x → joyAbove y x → loveAbove y x) → ∀ (x y : S), understands x → understands y → more y x → loves x ∧ loves y ∧ loveAbove y x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {S : Type} (understands cause joy loves : S → Prop) (more joyAbove loveAbove : S → S → Prop), (∀ (s : S), understands s → And (joy s) (cause s)) → (∀ (s : S), Iff (loves s) (And (joy s) (cause s))) → (∀ (y x : S), understands y → understands x → more y x → joyAbove y x) → (∀ (y x : S), cause y → cause x → joyAbove y x → loveAbove y x) → ∀ (x y : S), understands x → understands y → more y x → And (loves x) (And (loves y) (loveAbove y x))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.SpinozaStudy.fullSupport`　[Lean 声明与证明](../checks/Spinoza.lean#L147)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ {I A : Type} (support : A → I → Prop) (occupiesMore : A → A → Prop) (love : A), (∀ (i : I), support love i) → (∀ (a b : A), (∀ (i : I), support b i → support a i) → (∃ (i : I), support a i ∧ ¬support b i) → occupiesMore a b) → ∀ (b : A), (∃ (i : I), ¬support b i) → occupiesMore love b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I A : Type} (support : A → I → Prop) (occupiesMore : A → A → Prop) (love : A), (∀ (i : I), support love i) → (∀ (a b : A), (∀ (i : I), support b i → support a i) → (@Exists I fun (i : I) => And (support a i) (Not (support b i))) → occupiesMore a b) → ∀ (b : A), (@Exists I fun (i : I) => Not (support b i)) → occupiesMore love b
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∃ (support : Bool → Bool → Prop), ∃ (more : Bool → Bool → Prop), (∀ (a i : Bool), support a i) ∧ (∀ (a b : Bool), (∀ (i : Bool), support b i → support a i) → (∃ (i : Bool), support a i ∧ ¬support b i) → more a b) ∧ ¬∃ (a : Bool), ∀ (b : Bool), b ≠ a → more a b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Bool → Prop) fun (support : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (more : Bool → Bool → Prop) => And (∀ (a i : Bool), support a i) (And (∀ (a b : Bool), (∀ (i : Bool), support b i → support a i) → (@Exists Bool fun (i : Bool) => And (support a i) (Not (support b i))) → more a b) (Not (@Exists Bool fun (a : Bool) => ∀ (b : Bool), @Ne Bool b a → more a b)))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.SpinozaStudy.sadnessAsUnderstood`　[Lean 声明与证明](../checks/Spinoza.lean#L171)
@@ -121,6 +193,14 @@
 ~~~text
 ∀ {I : Type} (understood passive sad hate joy : I → Prop), (∀ (i : I), understood i → ¬passive i) → (∀ (i : I), sad i → passive i) → (∀ (i : I), hate i → sad i) → (∀ (i : I), understood i → joy i) → (∀ (i : I), understood i → ¬sad i) ∧ ∀ (i : I), understood i → ¬hate i ∧ joy i
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type} (understood passive sad hate joy : I → Prop), (∀ (i : I), understood i → Not (passive i)) → (∀ (i : I), sad i → passive i) → (∀ (i : I), hate i → sad i) → (∀ (i : I), understood i → joy i) → And (∀ (i : I), understood i → Not (sad i)) (∀ (i : I), understood i → And (Not (hate i)) (joy i))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@
 ∃ (clear : Bool → Prop), ∃ (passive : Bool → Prop), ∃ (sad : Bool → Prop), ∃ (desire : Bool → Prop), ∃ (joy : Bool → Prop), (∀ (i : Bool), clear i → ¬passive i) ∧ (∀ (i : Bool), sad i → passive i) ∧ (∀ (i : Bool), ¬passive i → joy i ∨ desire i) ∧ clear true ∧ ¬sad true ∧ desire true ∧ ¬joy true ∧ sad false
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Prop) fun (clear : Bool → Prop) => @Exists (Bool → Prop) fun (passive : Bool → Prop) => @Exists (Bool → Prop) fun (sad : Bool → Prop) => @Exists (Bool → Prop) fun (desire : Bool → Prop) => @Exists (Bool → Prop) fun (joy : Bool → Prop) => And (∀ (i : Bool), clear i → Not (passive i)) (And (∀ (i : Bool), sad i → passive i) (And (∀ (i : Bool), Not (passive i) → Or (joy i) (desire i)) (And (clear true) (And (Not (sad true)) (And (desire true) (And (Not (joy true)) (sad false)))))))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.SpinozaStudy.reciprocalAim`　[Lean 声明与证明](../checks/Spinoza.lean#L198)
@@ -145,6 +233,14 @@
 ~~~text
 ∀ {W : Type} (aim : Prop) (candidates returned destroyed sad : W → Prop), (aim → ∃ (w : W), candidates w) → (∀ (w : W), candidates w → returned w) → (∀ (w : W), candidates w → returned w → destroyed w) → (∀ (w : W), destroyed w → sad w) → ((∃ (w : W), candidates w) → (∀ (w : W), candidates w → sad w) → ¬aim) → ¬aim
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} (aim : Prop) (candidates returned destroyed sad : W → Prop), (aim → @Exists W fun (w : W) => candidates w) → (∀ (w : W), candidates w → returned w) → (∀ (w : W), candidates w → returned w → destroyed w) → (∀ (w : W), destroyed w → sad w) → ((@Exists W fun (w : W) => candidates w) → (∀ (w : W), candidates w → sad w) → Not aim) → Not aim
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@
 ∃ (possible : Bool → Prop), ∃ (candidates : Bool → Prop), ∃ (returned : Bool → Prop), ∃ (destroyed : Bool → Prop), ∃ (sad : Bool → Prop), ∃ (aim : Prop), (∀ (w : Bool), possible w → ¬returned w) ∧ (aim → ∃ (w : Bool), candidates w) ∧ (∀ (w : Bool), candidates w → returned w) ∧ (∀ (w : Bool), destroyed w → sad w) ∧ ((∃ (w : Bool), candidates w) → (∀ (w : Bool), candidates w → sad w) → ¬aim) ∧ (∃ (w : Bool), possible w) ∧ (∃ (w : Bool), destroyed w) ∧ aim
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Prop) fun (possible : Bool → Prop) => @Exists (Bool → Prop) fun (candidates : Bool → Prop) => @Exists (Bool → Prop) fun (returned : Bool → Prop) => @Exists (Bool → Prop) fun (destroyed : Bool → Prop) => @Exists (Bool → Prop) fun (sad : Bool → Prop) => @Exists Prop fun (aim : Prop) => And (∀ (w : Bool), possible w → Not (returned w)) (And (aim → @Exists Bool fun (w : Bool) => candidates w) (And (∀ (w : Bool), candidates w → returned w) (And (∀ (w : Bool), destroyed w → sad w) (And ((@Exists Bool fun (w : Bool) => candidates w) → (∀ (w : Bool), candidates w → sad w) → Not aim) (And (@Exists Bool fun (w : Bool) => possible w) (And (@Exists Bool fun (w : Bool) => destroyed w) aim))))))
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.SpinozaStudy.fixedInadequate`　[Lean 声明与证明](../checks/Spinoza.lean#L229)
@@ -170,6 +274,14 @@
 ∀ (a b n : Nat), 0 < n → (a * (b + n) < b * (a + n) ↔ a < b) ∧ (n * (a + n) < n * (b + n) ↔ a < b)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b n : Nat), @LT.lt Nat instLTNat 0 n → And (Iff (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b n)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a n))) (@LT.lt Nat instLTNat a b)) (Iff (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a n)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b n))) (@LT.lt Nat instLTNat a b))
+~~~
+
+</details>
+
 ## S15
 
 `Recheck.SpinozaStudy.smallShare`　[Lean 声明与证明](../checks/Spinoza.lean#L240)
@@ -181,3 +293,11 @@
 ~~~text
 ∀ (n k : Nat), 0 < n → 0 < k → ∃ (a : Nat), a = k * n ∧ 0 < a ∧ k * n < a + n
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n k : Nat), @LT.lt Nat instLTNat 0 n → @LT.lt Nat instLTNat 0 k → @Exists Nat fun (a : Nat) => And (@Eq Nat a (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k n)) (And (@LT.lt Nat instLTNat 0 a) (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k n) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a n)))
+~~~
+
+</details>

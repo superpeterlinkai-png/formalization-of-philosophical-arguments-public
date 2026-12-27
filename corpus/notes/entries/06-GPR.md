@@ -3848,7 +3848,7 @@
 
 **范围**　直接令三项全空的弱例，定义中漏掉了 §334 指出的战争。补证另纳入战争，检验哪一种条件才要求实际开战。
 
-**相关校读证明**　[GPR.warIfDecided](../companion/GPR.md#s9) · [GPR.openDispute](../companion/GPR.md#s10)
+**相关校读证明**　[GPR.warIfDecided](../companion/GPR.md#s9) · [GPR.openDispute](../companion/GPR.md#s10) · [GPR.Interstate.retained](../companion/GPR.md#s18) · [GPR.Interstate.envoys](../companion/GPR.md#s19) · [GPR.Interstate.remainsOpen](../companion/GPR.md#s20) · [GPR.Interstate.changedConduct](../companion/GPR.md#s21) · [GPR.Interstate.possibility](../companion/GPR.md#s22) · [GPR.Interstate.noException](../companion/GPR.md#s23)
 
 ## 四个世界历史原则与四个历史王国的对应
 

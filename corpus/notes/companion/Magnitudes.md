@@ -14,6 +14,14 @@
 ∀ {A : Type u_1} (a b c : Recheck.Magnitudes.Rel A), Recheck.Magnitudes.seq (Recheck.Magnitudes.seq a b) c = Recheck.Magnitudes.seq a (Recheck.Magnitudes.seq b c)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (a b c : Recheck.Magnitudes.Rel A), @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.seq A a b) c) (@Recheck.Magnitudes.seq A a (@Recheck.Magnitudes.seq A b c))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Magnitudes.turn`　[Lean 声明与证明](../Magnitudes.lean#L54)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {A : Type u_1} (a b : Recheck.Magnitudes.Rel A), Recheck.Magnitudes.rev (Recheck.Magnitudes.seq a b) = Recheck.Magnitudes.seq (Recheck.Magnitudes.rev b) (Recheck.Magnitudes.rev a)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (a b : Recheck.Magnitudes.Rel A), @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.rev A (@Recheck.Magnitudes.seq A a b)) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.rev A b) (@Recheck.Magnitudes.rev A a))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {A : Type u_1} (a : Recheck.Magnitudes.Rel A), Recheck.Magnitudes.rev (Recheck.Magnitudes.rev a) = a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (a : Recheck.Magnitudes.Rel A), @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.rev A (@Recheck.Magnitudes.rev A a)) a
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Magnitudes.diag`　[Lean 声明与证明](../Magnitudes.lean#L60)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {A : Type u_1} {a : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.single (Recheck.Magnitudes.rev a) → ∀ (x y : A), Recheck.Magnitudes.seq a (Recheck.Magnitudes.rev a) x y ↔ x = y ∧ Recheck.Magnitudes.first a x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {a : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.single A (@Recheck.Magnitudes.rev A a) → ∀ (x y : A), Iff (@Recheck.Magnitudes.seq A a (@Recheck.Magnitudes.rev A a) x y) (And (@Eq A x y) (@Recheck.Magnitudes.first A a x))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → Recheck.Magnitudes.seq a (Recheck.Magnitudes.rev a) = Recheck.Magnitudes.seq (Recheck.Magnitudes.rev b) b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A a (@Recheck.Magnitudes.rev A a)) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.rev A b) b)
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Magnitudes.MinusOne.zero`　[Lean 声明与证明](../Magnitudes.lean#L72)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → Recheck.Magnitudes.seq a (Recheck.Magnitudes.rev a) = Recheck.Magnitudes.seq b (Recheck.Magnitudes.rev b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A a (@Recheck.Magnitudes.rev A a)) (@Recheck.Magnitudes.seq A b (@Recheck.Magnitudes.rev A b))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → Recheck.Magnitudes.seq (Recheck.Magnitudes.seq a (Recheck.Magnitudes.rev a)) b = b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.seq A a (@Recheck.Magnitudes.rev A a)) b) b
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.Magnitudes.MinusOne.unitR`　[Lean 声明与证明](../Magnitudes.lean#L84)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → Recheck.Magnitudes.seq a (Recheck.Magnitudes.seq b (Recheck.Magnitudes.rev b)) = a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A a (@Recheck.Magnitudes.seq A b (@Recheck.Magnitudes.rev A b))) a
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → P c → Recheck.Magnitudes.seq a c = Recheck.Magnitudes.seq b c → a = b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → P c → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A a c) (@Recheck.Magnitudes.seq A b c) → @Eq (Recheck.Magnitudes.Rel A) a b
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.Magnitudes.MinusOne.cancelL`　[Lean 声明与证明](../Magnitudes.lean#L92)
@@ -121,6 +193,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → P c → Recheck.Magnitudes.seq c a = Recheck.Magnitudes.seq c b → a = b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → P c → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A c a) (@Recheck.Magnitudes.seq A c b) → @Eq (Recheck.Magnitudes.Rel A) a b
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → (Recheck.Magnitudes.smaller P a b ↔ ∃ (r : Recheck.Magnitudes.Rel A), P r ∧ b = Recheck.Magnitudes.seq r a)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → Iff (@Recheck.Magnitudes.smaller A P a b) (@Exists (Recheck.Magnitudes.Rel A) fun (r : Recheck.Magnitudes.Rel A) => And (P r) (@Eq (Recheck.Magnitudes.Rel A) b (@Recheck.Magnitudes.seq A r a)))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Magnitudes.MinusOne.up`　[Lean 声明与证明](../Magnitudes.lean#L104)
@@ -145,6 +233,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → Recheck.Magnitudes.smaller P a (Recheck.Magnitudes.seq b a)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → @Recheck.Magnitudes.smaller A P a (@Recheck.Magnitudes.seq A b a)
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → ¬Recheck.Magnitudes.smaller P a a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → Not (@Recheck.Magnitudes.smaller A P a a)
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.Magnitudes.MinusOne.trans`　[Lean 声明与证明](../Magnitudes.lean#L109)
@@ -169,6 +273,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → P c → Recheck.Magnitudes.smaller P a b → Recheck.Magnitudes.smaller P b c → Recheck.Magnitudes.smaller P a c
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → P c → @Recheck.Magnitudes.smaller A P a b → @Recheck.Magnitudes.smaller A P b c → @Recheck.Magnitudes.smaller A P a c
+~~~
+
+</details>
 
 ## S15
 
@@ -182,6 +294,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → Recheck.Magnitudes.smaller P a b → Recheck.Magnitudes.smaller P b a → False
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → @Recheck.Magnitudes.smaller A P a b → @Recheck.Magnitudes.smaller A P b a → False
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.Magnitudes.MinusOne.tri`　[Lean 声明与证明](../Magnitudes.lean#L118)
@@ -193,6 +313,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → Recheck.Magnitudes.smaller P a b ∨ a = b ∨ Recheck.Magnitudes.smaller P b a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → Or (@Recheck.Magnitudes.smaller A P a b) (Or (@Eq (Recheck.Magnitudes.Rel A) a b) (@Recheck.Magnitudes.smaller A P b a))
+~~~
+
+</details>
 
 ## S17
 
@@ -206,6 +334,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → P b → P c → (Recheck.Magnitudes.smaller P (Recheck.Magnitudes.seq a c) (Recheck.Magnitudes.seq b c) ↔ Recheck.Magnitudes.smaller P a b)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → P b → P c → Iff (@Recheck.Magnitudes.smaller A P (@Recheck.Magnitudes.seq A a c) (@Recheck.Magnitudes.seq A b c)) (@Recheck.Magnitudes.smaller A P a b)
+~~~
+
+</details>
+
 ## S18
 
 `Recheck.Magnitudes.edgeUnique`　[Lean 声明与证明](../Magnitudes.lean#L139)
@@ -217,6 +353,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → ∀ {Φ : Recheck.Magnitudes.Family A}, Recheck.Magnitudes.edge P Φ a → Recheck.Magnitudes.edge P Φ b → a = b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → ∀ {Φ : Recheck.Magnitudes.Family A}, @Recheck.Magnitudes.edge A P Φ a → @Recheck.Magnitudes.edge A P Φ b → @Eq (Recheck.Magnitudes.Rel A) a b
+~~~
+
+</details>
 
 ## S19
 
@@ -230,6 +374,14 @@
 ∀ {A : Type u_1} (a : Recheck.Magnitudes.Rel A) (n : Nat), Recheck.Magnitudes.mul a (n + 1) = Recheck.Magnitudes.seq a (Recheck.Magnitudes.mul a n)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (a : Recheck.Magnitudes.Rel A) (n : Nat), @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.mul A a (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) (@Recheck.Magnitudes.seq A a (@Recheck.Magnitudes.mul A a n))
+~~~
+
+</details>
+
 ## S20
 
 `Recheck.Magnitudes.combine`　[Lean 声明与证明](../Magnitudes.lean#L158)
@@ -241,6 +393,14 @@
 ~~~text
 ∀ {A : Type u_1} (a : Recheck.Magnitudes.Rel A) (n k : Nat), Recheck.Magnitudes.seq (Recheck.Magnitudes.mul a n) (Recheck.Magnitudes.mul a k) = Recheck.Magnitudes.mul a (n + k + 1)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (a : Recheck.Magnitudes.Rel A) (n k : Nat), @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.mul A a n) (@Recheck.Magnitudes.mul A a k)) (@Recheck.Magnitudes.mul A a (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n k) 1))
+~~~
+
+</details>
 
 ## S21
 
@@ -254,6 +414,14 @@
 ∀ {A : Type u_1} (a : Recheck.Magnitudes.Rel A) (n k : Nat), Recheck.Magnitudes.seq (Recheck.Magnitudes.mul a n) (Recheck.Magnitudes.mul a k) = Recheck.Magnitudes.seq (Recheck.Magnitudes.mul a k) (Recheck.Magnitudes.mul a n)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (a : Recheck.Magnitudes.Rel A) (n k : Nat), @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.mul A a n) (@Recheck.Magnitudes.mul A a k)) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.mul A a k) (@Recheck.Magnitudes.mul A a n))
+~~~
+
+</details>
+
 ## S22
 
 `Recheck.Magnitudes.MinusOne.many`　[Lean 声明与证明](../Magnitudes.lean#L171)
@@ -265,6 +433,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → ∀ (n : Nat), P (Recheck.Magnitudes.mul a n)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → ∀ (n : Nat), P (@Recheck.Magnitudes.mul A a n)
+~~~
+
+</details>
 
 ## S23
 
@@ -278,6 +454,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → P a → ∀ (n : Nat), Recheck.Magnitudes.smaller P (Recheck.Magnitudes.mul a n) (Recheck.Magnitudes.mul a (n + 1))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → P a → ∀ (n : Nat), @Recheck.Magnitudes.smaller A P (@Recheck.Magnitudes.mul A a n) (@Recheck.Magnitudes.mul A a (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))
+~~~
+
+</details>
+
 ## S24
 
 `Recheck.Magnitudes.MinusOne.archimedean`　[Lean 声明与证明](../Magnitudes.lean#L182)
@@ -289,6 +473,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.boundaries P → Recheck.Magnitudes.arch P
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.boundaries A P → @Recheck.Magnitudes.arch A P
+~~~
+
+</details>
 
 ## S25
 
@@ -302,6 +494,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → P a → P b → Recheck.Magnitudes.smaller P a (Recheck.Magnitudes.seq a b)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → P a → P b → @Recheck.Magnitudes.smaller A P a (@Recheck.Magnitudes.seq A a b)
+~~~
+
+</details>
+
 ## S26
 
 `Recheck.Magnitudes.MinusOne.left`　[Lean 声明与证明](../Magnitudes.lean#L236)
@@ -313,6 +513,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → P a → P b → P c → Recheck.Magnitudes.smaller P a b → Recheck.Magnitudes.smaller P (Recheck.Magnitudes.seq c a) (Recheck.Magnitudes.seq c b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → P a → P b → P c → @Recheck.Magnitudes.smaller A P a b → @Recheck.Magnitudes.smaller A P (@Recheck.Magnitudes.seq A c a) (@Recheck.Magnitudes.seq A c b)
+~~~
+
+</details>
 
 ## S27
 
@@ -326,6 +534,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c d : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → P a → P b → P c → P d → Recheck.Magnitudes.smaller P a b → Recheck.Magnitudes.smaller P c d → Recheck.Magnitudes.smaller P (Recheck.Magnitudes.seq a c) (Recheck.Magnitudes.seq b d)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c d : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → P a → P b → P c → P d → @Recheck.Magnitudes.smaller A P a b → @Recheck.Magnitudes.smaller A P c d → @Recheck.Magnitudes.smaller A P (@Recheck.Magnitudes.seq A a c) (@Recheck.Magnitudes.seq A b d)
+~~~
+
+</details>
+
 ## S28
 
 `Recheck.Magnitudes.MinusOne.cap`　[Lean 声明与证明](../Magnitudes.lean#L251)
@@ -337,6 +553,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c d : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → P a → P b → P c → P d → ¬Recheck.Magnitudes.smaller P b a → ¬Recheck.Magnitudes.smaller P d c → ¬Recheck.Magnitudes.smaller P (Recheck.Magnitudes.seq b d) (Recheck.Magnitudes.seq a c)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c d : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → P a → P b → P c → P d → Not (@Recheck.Magnitudes.smaller A P b a) → Not (@Recheck.Magnitudes.smaller A P d c) → Not (@Recheck.Magnitudes.smaller A P (@Recheck.Magnitudes.seq A b d) (@Recheck.Magnitudes.seq A a c))
+~~~
+
+</details>
 
 ## S29
 
@@ -350,6 +574,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.steps P → P a → P b → ∃ (r : Recheck.Magnitudes.Rel A), P r ∧ Recheck.Magnitudes.smaller P r a ∧ Recheck.Magnitudes.smaller P r b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.steps A P → P a → P b → @Exists (Recheck.Magnitudes.Rel A) fun (r : Recheck.Magnitudes.Rel A) => And (P r) (And (@Recheck.Magnitudes.smaller A P r a) (@Recheck.Magnitudes.smaller A P r b))
+~~~
+
+</details>
+
 ## S30
 
 `Recheck.Magnitudes.MinusOne.fine`　[Lean 声明与证明](../Magnitudes.lean#L276)
@@ -361,6 +593,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → Recheck.Magnitudes.steps P → P a → P b → P c → ∃ (u : Recheck.Magnitudes.Rel A), P u ∧ Recheck.Magnitudes.smaller P u b ∧ Recheck.Magnitudes.smaller P u c ∧ Recheck.Magnitudes.smaller P (Recheck.Magnitudes.seq u u) a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b c : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → @Recheck.Magnitudes.steps A P → P a → P b → P c → @Exists (Recheck.Magnitudes.Rel A) fun (u : Recheck.Magnitudes.Rel A) => And (P u) (And (@Recheck.Magnitudes.smaller A P u b) (And (@Recheck.Magnitudes.smaller A P u c) (@Recheck.Magnitudes.smaller A P (@Recheck.Magnitudes.seq A u u) a)))
+~~~
+
+</details>
 
 ## S31
 
@@ -374,6 +614,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → P a → P b → Recheck.Magnitudes.smaller P b a → ∃ (n : Nat), Recheck.Magnitudes.smaller P (Recheck.Magnitudes.mul b n) a ∧ ¬Recheck.Magnitudes.smaller P (Recheck.Magnitudes.mul b (n + 1)) a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → P a → P b → @Recheck.Magnitudes.smaller A P b a → @Exists Nat fun (n : Nat) => And (@Recheck.Magnitudes.smaller A P (@Recheck.Magnitudes.mul A b n) a) (Not (@Recheck.Magnitudes.smaller A P (@Recheck.Magnitudes.mul A b (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) a))
+~~~
+
+</details>
+
 ## S32
 
 `Recheck.Magnitudes.MinusOne.width`　[Lean 声明与证明](../Magnitudes.lean#L300)
@@ -385,6 +633,14 @@
 ~~~text
 ∀ {A : Type u_1} (p : Recheck.Magnitudes.Rel A) (n k : Nat), Recheck.Magnitudes.seq (Recheck.Magnitudes.mul p (n + 1)) (Recheck.Magnitudes.mul p (k + 1)) = Recheck.Magnitudes.seq (Recheck.Magnitudes.seq p p) (Recheck.Magnitudes.seq (Recheck.Magnitudes.mul p k) (Recheck.Magnitudes.mul p n))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (p : Recheck.Magnitudes.Rel A) (n k : Nat), @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.mul A p (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) (@Recheck.Magnitudes.mul A p (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) k 1))) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.seq A p p) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.mul A p k) (@Recheck.Magnitudes.mul A p n)))
+~~~
+
+</details>
 
 ## S33
 
@@ -398,6 +654,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → Recheck.Magnitudes.steps P → P a → P b → ¬Recheck.Magnitudes.smaller P (Recheck.Magnitudes.seq a b) (Recheck.Magnitudes.seq b a)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → @Recheck.Magnitudes.steps A P → P a → P b → Not (@Recheck.Magnitudes.smaller A P (@Recheck.Magnitudes.seq A a b) (@Recheck.Magnitudes.seq A b a))
+~~~
+
+</details>
+
 ## S34
 
 `Recheck.Magnitudes.MinusOne.abelian`　[Lean 声明与证明](../Magnitudes.lean#L318)
@@ -409,6 +673,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → Recheck.Magnitudes.steps P → P a → P b → Recheck.Magnitudes.seq a b = Recheck.Magnitudes.seq b a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → @Recheck.Magnitudes.steps A P → P a → P b → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A a b) (@Recheck.Magnitudes.seq A b a)
+~~~
+
+</details>
 
 ## S35
 
@@ -422,6 +694,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → Recheck.Magnitudes.steps P → P a → P b → Recheck.Magnitudes.seq (Recheck.Magnitudes.rev a) b = Recheck.Magnitudes.seq b (Recheck.Magnitudes.rev a)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → @Recheck.Magnitudes.steps A P → P a → P b → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.rev A a) b) (@Recheck.Magnitudes.seq A b (@Recheck.Magnitudes.rev A a))
+~~~
+
+</details>
+
 ## S36
 
 `Recheck.Magnitudes.MinusOne.restore`　[Lean 声明与证明](../Magnitudes.lean#L333)
@@ -433,6 +713,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → Recheck.Magnitudes.steps P → Recheck.Magnitudes.other P
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → @Recheck.Magnitudes.steps A P → @Recheck.Magnitudes.other A P
+~~~
+
+</details>
 
 ## S37
 
@@ -446,6 +734,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → Recheck.Magnitudes.steps P → P a → Recheck.Magnitudes.domain P b → Recheck.Magnitudes.seq a b = Recheck.Magnitudes.seq b a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → @Recheck.Magnitudes.steps A P → P a → @Recheck.Magnitudes.domain A P b → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A a b) (@Recheck.Magnitudes.seq A b a)
+~~~
+
+</details>
+
 ## S38
 
 `Recheck.Magnitudes.MinusOne.inverseSign`　[Lean 声明与证明](../Magnitudes.lean#L345)
@@ -457,6 +753,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → Recheck.Magnitudes.steps P → P b → Recheck.Magnitudes.domain P a → Recheck.Magnitudes.seq a (Recheck.Magnitudes.rev b) = Recheck.Magnitudes.seq (Recheck.Magnitudes.rev b) a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → @Recheck.Magnitudes.steps A P → P b → @Recheck.Magnitudes.domain A P a → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A a (@Recheck.Magnitudes.rev A b)) (@Recheck.Magnitudes.seq A (@Recheck.Magnitudes.rev A b) a)
+~~~
+
+</details>
 
 ## S39
 
@@ -470,6 +774,14 @@
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.MinusOne P → Recheck.Magnitudes.arch P → Recheck.Magnitudes.steps P → Recheck.Magnitudes.domain P a → Recheck.Magnitudes.domain P b → Recheck.Magnitudes.seq a b = Recheck.Magnitudes.seq b a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.MinusOne A P → @Recheck.Magnitudes.arch A P → @Recheck.Magnitudes.steps A P → @Recheck.Magnitudes.domain A P a → @Recheck.Magnitudes.domain A P b → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A a b) (@Recheck.Magnitudes.seq A b a)
+~~~
+
+</details>
+
 ## S40
 
 `Recheck.Magnitudes.law689`　[Lean 声明与证明](../Magnitudes.lean#L364)
@@ -481,6 +793,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, Recheck.Magnitudes.positive P → Recheck.Magnitudes.domain P a → Recheck.Magnitudes.domain P b → Recheck.Magnitudes.seq a b = Recheck.Magnitudes.seq b a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : Recheck.Magnitudes.Family A} {a b : Recheck.Magnitudes.Rel A}, @Recheck.Magnitudes.positive A P → @Recheck.Magnitudes.domain A P a → @Recheck.Magnitudes.domain A P b → @Eq (Recheck.Magnitudes.Rel A) (@Recheck.Magnitudes.seq A a b) (@Recheck.Magnitudes.seq A b a)
+~~~
+
+</details>
 
 ## S41
 
@@ -494,6 +814,14 @@
 ∀ {A : Type u_1} (P : Recheck.Magnitudes.Family A), Recheck.Magnitudes.positive P ↔ Recheck.Magnitudes.MinusOne P ∧ Recheck.Magnitudes.steps P ∧ Recheck.Magnitudes.boundaries P
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (P : Recheck.Magnitudes.Family A), Iff (@Recheck.Magnitudes.positive A P) (And (@Recheck.Magnitudes.MinusOne A P) (And (@Recheck.Magnitudes.steps A P) (@Recheck.Magnitudes.boundaries A P)))
+~~~
+
+</details>
+
 ## S42
 
 `Recheck.Magnitudes.Shift.firstDiff`　[Lean 声明与证明](../Magnitudes.lean#L385)
@@ -505,6 +833,14 @@
 ~~~text
 ∀ {f : Recheck.Magnitudes.Shift.Line}, Recheck.Magnitudes.Shift.supported f → f = Recheck.Magnitudes.Shift.blank ∨ Recheck.Magnitudes.Shift.lead f ∨ Recheck.Magnitudes.Shift.lead (Recheck.Magnitudes.Shift.neg f)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {f : Recheck.Magnitudes.Shift.Line}, Recheck.Magnitudes.Shift.supported f → Or (@Eq Recheck.Magnitudes.Shift.Line f Recheck.Magnitudes.Shift.blank) (Or (Recheck.Magnitudes.Shift.lead f) (Recheck.Magnitudes.Shift.lead (Recheck.Magnitudes.Shift.neg f)))
+~~~
+
+</details>
 
 ## S43
 
@@ -518,6 +854,14 @@
 ∀ {f g : Recheck.Magnitudes.Shift.Line}, Recheck.Magnitudes.Shift.lead f → Recheck.Magnitudes.Shift.lead g → Recheck.Magnitudes.Shift.lead fun (i : Int) => f i + g i
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {f g : Recheck.Magnitudes.Shift.Line}, Recheck.Magnitudes.Shift.lead f → Recheck.Magnitudes.Shift.lead g → Recheck.Magnitudes.Shift.lead fun (i : Int) => @HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (f i) (g i)
+~~~
+
+</details>
+
 ## S44
 
 `Recheck.Magnitudes.Shift.prod`　[Lean 声明与证明](../Magnitudes.lean#L424)
@@ -529,6 +873,14 @@
 ~~~text
 ∀ (n k : Int) (f g : Recheck.Magnitudes.Shift.Line), Recheck.Magnitudes.seq (Recheck.Magnitudes.Shift.G n f) (Recheck.Magnitudes.Shift.G k g) = Recheck.Magnitudes.Shift.G (n + k) fun (i : Int) => f i + g (i - n)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n k : Int) (f g : Recheck.Magnitudes.Shift.Line), @Eq (Recheck.Magnitudes.Rel Recheck.Magnitudes.Shift.Line) (@Recheck.Magnitudes.seq Recheck.Magnitudes.Shift.Line (Recheck.Magnitudes.Shift.G n f) (Recheck.Magnitudes.Shift.G k g)) (Recheck.Magnitudes.Shift.G (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) n k) fun (i : Int) => @HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (f i) (g (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) i n)))
+~~~
+
+</details>
 
 ## S45
 
@@ -542,6 +894,14 @@
 ∀ (n : Int) (f : Recheck.Magnitudes.Shift.Line), Recheck.Magnitudes.rev (Recheck.Magnitudes.Shift.G n f) = Recheck.Magnitudes.Shift.G (-n) fun (i : Int) => -f (i + n)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n : Int) (f : Recheck.Magnitudes.Shift.Line), @Eq (Recheck.Magnitudes.Rel Recheck.Magnitudes.Shift.Line) (@Recheck.Magnitudes.rev Recheck.Magnitudes.Shift.Line (Recheck.Magnitudes.Shift.G n f)) (Recheck.Magnitudes.Shift.G (@Neg.neg Int Int.instNegInt n) fun (i : Int) => @Neg.neg Int Int.instNegInt (f (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) i n)))
+~~~
+
+</details>
+
 ## S46
 
 `Recheck.Magnitudes.Shift.diff`　[Lean 声明与证明](../Magnitudes.lean#L449)
@@ -553,6 +913,14 @@
 ~~~text
 ∀ (n k : Int) (f g : Recheck.Magnitudes.Shift.Line), Recheck.Magnitudes.seq (Recheck.Magnitudes.Shift.G n f) (Recheck.Magnitudes.rev (Recheck.Magnitudes.Shift.G k g)) = Recheck.Magnitudes.Shift.G (n - k) fun (i : Int) => f i - g (i - (n - k))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n k : Int) (f g : Recheck.Magnitudes.Shift.Line), @Eq (Recheck.Magnitudes.Rel Recheck.Magnitudes.Shift.Line) (@Recheck.Magnitudes.seq Recheck.Magnitudes.Shift.Line (Recheck.Magnitudes.Shift.G n f) (@Recheck.Magnitudes.rev Recheck.Magnitudes.Shift.Line (Recheck.Magnitudes.Shift.G k g))) (Recheck.Magnitudes.Shift.G (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) n k) fun (i : Int) => @HSub.hSub Int Int Int (@instHSub Int Int.instSub) (f i) (g (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) i (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) n k))))
+~~~
+
+</details>
 
 ## S47
 
@@ -566,6 +934,14 @@
 ∀ (n : Int) (f : Recheck.Magnitudes.Shift.Line), Recheck.Magnitudes.seq (Recheck.Magnitudes.Shift.G n f) (Recheck.Magnitudes.rev (Recheck.Magnitudes.Shift.G n f)) = Recheck.Magnitudes.Shift.G 0 Recheck.Magnitudes.Shift.blank
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n : Int) (f : Recheck.Magnitudes.Shift.Line), @Eq (Recheck.Magnitudes.Rel Recheck.Magnitudes.Shift.Line) (@Recheck.Magnitudes.seq Recheck.Magnitudes.Shift.Line (Recheck.Magnitudes.Shift.G n f) (@Recheck.Magnitudes.rev Recheck.Magnitudes.Shift.Line (Recheck.Magnitudes.Shift.G n f))) (Recheck.Magnitudes.Shift.G 0 Recheck.Magnitudes.Shift.blank)
+~~~
+
+</details>
+
 ## S48
 
 `Recheck.Magnitudes.Shift.away`　[Lean 声明与证明](../Magnitudes.lean#L460)
@@ -577,6 +953,14 @@ G(0,零序列) 不属于这里构造的正向关系类 good。
 ~~~text
 ¬Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G 0 Recheck.Magnitudes.Shift.blank)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Not (Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G 0 Recheck.Magnitudes.Shift.blank))
+~~~
+
+</details>
 
 ## S49
 
@@ -602,6 +986,14 @@ Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G 1 Recheck.Magnitudes.S
 ∀ {f : Recheck.Magnitudes.Shift.Line} {n : Int}, Recheck.Magnitudes.Shift.supported f → 0 ≤ n → Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G n f)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {f : Recheck.Magnitudes.Shift.Line} {n : Int}, Recheck.Magnitudes.Shift.supported f → @LE.le Int Int.instLEInt 0 n → @Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G n f)
+~~~
+
+</details>
+
 ## S51
 
 `Recheck.Magnitudes.Shift.direct`　[Lean 声明与证明](../Magnitudes.lean#L487)
@@ -613,6 +1005,14 @@ Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G 1 Recheck.Magnitudes.S
 ~~~text
 ∀ {f g : Recheck.Magnitudes.Shift.Line} (n k : Int), Recheck.Magnitudes.Shift.supported f → Recheck.Magnitudes.Shift.supported g → k ≤ n → Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.seq (Recheck.Magnitudes.Shift.G n f) (Recheck.Magnitudes.rev (Recheck.Magnitudes.Shift.G k g)))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {f g : Recheck.Magnitudes.Shift.Line} (n k : Int), Recheck.Magnitudes.Shift.supported f → Recheck.Magnitudes.Shift.supported g → @LE.le Int Int.instLEInt k n → @Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good (@Recheck.Magnitudes.seq Recheck.Magnitudes.Shift.Line (Recheck.Magnitudes.Shift.G n f) (@Recheck.Magnitudes.rev Recheck.Magnitudes.Shift.Line (Recheck.Magnitudes.Shift.G k g)))
+~~~
+
+</details>
 
 ## S52
 
@@ -626,6 +1026,14 @@ Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G 1 Recheck.Magnitudes.S
 ∀ {a : Recheck.Magnitudes.Rel Recheck.Magnitudes.Shift.Line}, Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.good a → Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.rev a)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {a : Recheck.Magnitudes.Rel Recheck.Magnitudes.Shift.Line}, @Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good a → @Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good (@Recheck.Magnitudes.rev Recheck.Magnitudes.Shift.Line a)
+~~~
+
+</details>
+
 ## S53
 
 `Recheck.Magnitudes.Shift.rest`　[Lean 声明与证明](../Magnitudes.lean#L498)
@@ -637,6 +1045,14 @@ Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G 1 Recheck.Magnitudes.S
 ~~~text
 Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good
+~~~
+
+</details>
 
 ## S54
 
@@ -650,6 +1066,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good
 ∀ {j : Int}, 0 ≤ j → Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G 0 (Recheck.Magnitudes.Shift.hit j))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {j : Int}, @LE.le Int Int.instLEInt 0 j → Recheck.Magnitudes.Shift.good (Recheck.Magnitudes.Shift.G 0 (Recheck.Magnitudes.Shift.hit j))
+~~~
+
+</details>
+
 ## S55
 
 `Recheck.Magnitudes.Shift.manySmall`　[Lean 声明与证明](../Magnitudes.lean#L538)
@@ -661,6 +1085,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good
 ~~~text
 Recheck.Magnitudes.steps Recheck.Magnitudes.Shift.good
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.Magnitudes.steps Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good
+~~~
+
+</details>
 
 ## S56
 
@@ -686,6 +1118,14 @@ Recheck.Magnitudes.steps Recheck.Magnitudes.Shift.good
 ∀ {a : Recheck.Magnitudes.Rel Recheck.Magnitudes.Shift.Line}, Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.good a → Recheck.Magnitudes.Shift.inward a ∨ Recheck.Magnitudes.Shift.inward (Recheck.Magnitudes.rev a)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {a : Recheck.Magnitudes.Rel Recheck.Magnitudes.Shift.Line}, @Recheck.Magnitudes.domain Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good a → Or (Recheck.Magnitudes.Shift.inward a) (Recheck.Magnitudes.Shift.inward (@Recheck.Magnitudes.rev Recheck.Magnitudes.Shift.Line a))
+~~~
+
+</details>
+
 ## S58
 
 `Recheck.Magnitudes.Shift.misses`　[Lean 声明与证明](../Magnitudes.lean#L569)
@@ -697,6 +1137,14 @@ Recheck.Magnitudes.steps Recheck.Magnitudes.Shift.good
 ~~~text
 ¬Recheck.Magnitudes.other Recheck.Magnitudes.Shift.good
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Not (@Recheck.Magnitudes.other Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good)
+~~~
+
+</details>
 
 ## S59
 
@@ -710,6 +1158,14 @@ good 满足 M，也满足总有更小成员的条件，却不满足 Ψ 第七行
 Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes.steps Recheck.Magnitudes.Shift.good ∧ ¬Recheck.Magnitudes.other Recheck.Magnitudes.Shift.good ∧ ¬Recheck.Magnitudes.boundaries Recheck.Magnitudes.Shift.good
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good) (And (@Recheck.Magnitudes.steps Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good) (And (Not (@Recheck.Magnitudes.other Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good)) (Not (@Recheck.Magnitudes.boundaries Recheck.Magnitudes.Shift.Line Recheck.Magnitudes.Shift.good))))
+~~~
+
+</details>
+
 ## S60
 
 `Recheck.Magnitudes.Model.zeroL`　[Lean 声明与证明](../Magnitudes.lean#L600)
@@ -721,6 +1177,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 ~~~text
 ∀ (x : PhilosophyLean.Frege.Book.Signed.S), 0 + x = x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : PhilosophyLean.Frege.Book.Signed.S), @Eq PhilosophyLean.Frege.Book.Signed.S (@HAdd.hAdd PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHAdd PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instAddS) 0 x) x
+~~~
+
+</details>
 
 ## S61
 
@@ -734,6 +1198,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 ∀ (x y : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.seq (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D y) = Recheck.Magnitudes.Model.D (x + y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x y : PhilosophyLean.Frege.Book.Signed.S), @Eq (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) (@Recheck.Magnitudes.seq PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D y)) (Recheck.Magnitudes.Model.D (@HAdd.hAdd PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHAdd PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instAddS) x y))
+~~~
+
+</details>
+
 ## S62
 
 `Recheck.Magnitudes.Model.back`　[Lean 声明与证明](../Magnitudes.lean#L607)
@@ -745,6 +1217,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 ~~~text
 ∀ (x : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.rev (Recheck.Magnitudes.Model.D x) = Recheck.Magnitudes.Model.D (-x)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : PhilosophyLean.Frege.Book.Signed.S), @Eq (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) (@Recheck.Magnitudes.rev PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x)) (Recheck.Magnitudes.Model.D (@Neg.neg PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instNegS x))
+~~~
+
+</details>
 
 ## S63
 
@@ -758,6 +1238,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 ∀ (x y : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Model.D x = Recheck.Magnitudes.Model.D y ↔ x = y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x y : PhilosophyLean.Frege.Book.Signed.S), Iff (@Eq (PhilosophyLean.Frege.Book.Signed.S → PhilosophyLean.Frege.Book.Signed.S → Prop) (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D y)) (@Eq PhilosophyLean.Frege.Book.Signed.S x y)
+~~~
+
+</details>
+
 ## S64
 
 `Recheck.Magnitudes.Model.test`　[Lean 声明与证明](../Magnitudes.lean#L620)
@@ -769,6 +1257,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 ~~~text
 ∀ (x : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D x) ↔ ¬PhilosophyLean.Frege.Book.Signed.le x 0
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : PhilosophyLean.Frege.Book.Signed.S), Iff (Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D x)) (Not (PhilosophyLean.Frege.Book.Signed.le x 0))
+~~~
+
+</details>
 
 ## S65
 
@@ -782,6 +1278,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 ∀ (x y : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.smaller Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D y) ↔ ¬PhilosophyLean.Frege.Book.Signed.le y x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x y : PhilosophyLean.Frege.Book.Signed.S), Iff (@Recheck.Magnitudes.smaller PhilosophyLean.Frege.Book.Signed.S Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D y)) (Not (PhilosophyLean.Frege.Book.Signed.le y x))
+~~~
+
+</details>
+
 ## S66
 
 `Recheck.Magnitudes.Model.weak`　[Lean 声明与证明](../Magnitudes.lean#L627)
@@ -793,6 +1297,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 ~~~text
 ∀ {x y : PhilosophyLean.Frege.Book.Signed.S}, ¬PhilosophyLean.Frege.Book.Signed.le y x → PhilosophyLean.Frege.Book.Signed.le x y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {x y : PhilosophyLean.Frege.Book.Signed.S}, Not (PhilosophyLean.Frege.Book.Signed.le y x) → PhilosophyLean.Frege.Book.Signed.le x y
+~~~
+
+</details>
 
 ## S67
 
@@ -806,6 +1318,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 ¬PhilosophyLean.Frege.Book.Signed.le 1 0
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Not (PhilosophyLean.Frege.Book.Signed.le 1 0)
+~~~
+
+</details>
+
 ## S68
 
 `Recheck.Magnitudes.Model.allD`　[Lean 声明与证明](../Magnitudes.lean#L630)
@@ -817,6 +1337,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 ~~~text
 ∀ (x : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.domain Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D x)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : PhilosophyLean.Frege.Book.Signed.S), @Recheck.Magnitudes.domain PhilosophyLean.Frege.Book.Signed.S Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D x)
+~~~
+
+</details>
 
 ## S69
 
@@ -830,6 +1358,14 @@ Recheck.Magnitudes.MinusOne Recheck.Magnitudes.Shift.good ∧ Recheck.Magnitudes
 Recheck.Magnitudes.positival Recheck.Magnitudes.Model.Cone
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.Magnitudes.positival PhilosophyLean.Frege.Book.Signed.S Recheck.Magnitudes.Model.Cone
+~~~
+
+</details>
+
 ## S70
 
 `Recheck.Magnitudes.Model.stepD`　[Lean 声明与证明](../Magnitudes.lean#L666)
@@ -841,6 +1377,14 @@ Recheck.Magnitudes.positival Recheck.Magnitudes.Model.Cone
 ~~~text
 Recheck.Magnitudes.steps Recheck.Magnitudes.Model.Cone
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.Magnitudes.steps PhilosophyLean.Frege.Book.Signed.S Recheck.Magnitudes.Model.Cone
+~~~
+
+</details>
 
 ## S71
 
@@ -854,6 +1398,14 @@ Recheck.Magnitudes.steps Recheck.Magnitudes.Model.Cone
 Recheck.Magnitudes.boundaries Recheck.Magnitudes.Model.Cone
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.Magnitudes.boundaries PhilosophyLean.Frege.Book.Signed.S Recheck.Magnitudes.Model.Cone
+~~~
+
+</details>
+
 ## S72
 
 `Recheck.Magnitudes.Model.realExample`　[Lean 声明与证明](../Magnitudes.lean#L702)
@@ -865,6 +1417,14 @@ Cone 是正类，而且单位平移 D(1) 属于它。
 ~~~text
 Recheck.Magnitudes.positive Recheck.Magnitudes.Model.Cone ∧ Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D 1)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Magnitudes.positive PhilosophyLean.Frege.Book.Signed.S Recheck.Magnitudes.Model.Cone) (Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D 1))
+~~~
+
+</details>
 
 ## S73
 
@@ -878,6 +1438,14 @@ Recheck.Magnitudes.positive Recheck.Magnitudes.Model.Cone ∧ Recheck.Magnitudes
 Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) => r ≠ Recheck.Magnitudes.Model.D 1) (Recheck.Magnitudes.Model.D 1) ∧ ∃ (r : Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Model.Cone r ∧ r ≠ Recheck.Magnitudes.Model.D 1 ∧ Recheck.Magnitudes.smaller Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D 1) r
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Magnitudes.grenze PhilosophyLean.Frege.Book.Signed.S Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) => @Ne (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) r (Recheck.Magnitudes.Model.D 1)) (Recheck.Magnitudes.Model.D 1)) (@Exists (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) fun (r : Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) => And (Recheck.Magnitudes.Model.Cone r) (And (@Ne (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) r (Recheck.Magnitudes.Model.D 1)) (@Recheck.Magnitudes.smaller PhilosophyLean.Frege.Book.Signed.S Recheck.Magnitudes.Model.Cone (Recheck.Magnitudes.Model.D 1) r)))
+~~~
+
+</details>
+
 ## S74
 
 `Recheck.Magnitudes.Measure.unitTest`　[Lean 声明与证明](../Magnitudes.lean#L728)
@@ -889,6 +1457,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ~~~text
 ∀ (r x u : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Measure.ratio r (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D u) ↔ ¬PhilosophyLean.Frege.Book.Signed.le u 0 ∧ u * r = x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (r x u : PhilosophyLean.Frege.Book.Signed.S), Iff (Recheck.Magnitudes.Measure.ratio r (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D u)) (And (Not (PhilosophyLean.Frege.Book.Signed.le u 0)) (@Eq PhilosophyLean.Frege.Book.Signed.S (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) u r) x))
+~~~
+
+</details>
 
 ## S75
 
@@ -914,6 +1490,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ∀ (x y : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Measure.ratio x = Recheck.Magnitudes.Measure.ratio y ↔ x = y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x y : PhilosophyLean.Frege.Book.Signed.S), Iff (@Eq (Recheck.Magnitudes.Rel (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S)) (Recheck.Magnitudes.Measure.ratio x) (Recheck.Magnitudes.Measure.ratio y)) (@Eq PhilosophyLean.Frege.Book.Signed.S x y)
+~~~
+
+</details>
+
 ## S77
 
 `Recheck.Magnitudes.Measure.measure`　[Lean 声明与证明](../Magnitudes.lean#L744)
@@ -925,6 +1509,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ~~~text
 ∀ {u : PhilosophyLean.Frege.Book.Signed.S}, ¬PhilosophyLean.Frege.Book.Signed.le u 0 → ∀ (x : PhilosophyLean.Frege.Book.Signed.S), ∃ (r : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Measure.ratio r (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D u) ∧ ∀ (t : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Measure.ratio t (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D u) → r = t
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {u : PhilosophyLean.Frege.Book.Signed.S}, Not (PhilosophyLean.Frege.Book.Signed.le u 0) → ∀ (x : PhilosophyLean.Frege.Book.Signed.S), @Exists PhilosophyLean.Frege.Book.Signed.S fun (r : PhilosophyLean.Frege.Book.Signed.S) => And (Recheck.Magnitudes.Measure.ratio r (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D u)) (∀ (t : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Measure.ratio t (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D u) → @Eq PhilosophyLean.Frege.Book.Signed.S r t)
+~~~
+
+</details>
 
 ## S78
 
@@ -938,6 +1530,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ∀ {u : PhilosophyLean.Frege.Book.Signed.S}, ¬PhilosophyLean.Frege.Book.Signed.le u 0 → ∀ (x y : PhilosophyLean.Frege.Book.Signed.S), PhilosophyLean.Frege.Book.Signed.le (u * x) (u * y) ↔ PhilosophyLean.Frege.Book.Signed.le x y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {u : PhilosophyLean.Frege.Book.Signed.S}, Not (PhilosophyLean.Frege.Book.Signed.le u 0) → ∀ (x y : PhilosophyLean.Frege.Book.Signed.S), Iff (PhilosophyLean.Frege.Book.Signed.le (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) u x) (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) u y)) (PhilosophyLean.Frege.Book.Signed.le x y)
+~~~
+
+</details>
+
 ## S79
 
 `Recheck.Magnitudes.Measure.unitChange`　[Lean 声明与证明](../Magnitudes.lean#L765)
@@ -949,6 +1549,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ~~~text
 ∀ {u : PhilosophyLean.Frege.Book.Signed.S}, ¬PhilosophyLean.Frege.Book.Signed.le u 0 → ∀ (x y r : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Measure.ratio r (Recheck.Magnitudes.Model.D (u * x)) (Recheck.Magnitudes.Model.D (u * y)) ↔ Recheck.Magnitudes.Measure.ratio r (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D y)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {u : PhilosophyLean.Frege.Book.Signed.S}, Not (PhilosophyLean.Frege.Book.Signed.le u 0) → ∀ (x y r : PhilosophyLean.Frege.Book.Signed.S), Iff (Recheck.Magnitudes.Measure.ratio r (Recheck.Magnitudes.Model.D (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) u x)) (Recheck.Magnitudes.Model.D (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) u y))) (Recheck.Magnitudes.Measure.ratio r (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D y))
+~~~
+
+</details>
 
 ## S80
 
@@ -962,6 +1570,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ∀ {y : PhilosophyLean.Frege.Book.Signed.S} (x : PhilosophyLean.Frege.Book.Signed.S), ¬PhilosophyLean.Frege.Book.Signed.le y 0 → Recheck.Magnitudes.seq (Recheck.Magnitudes.Measure.ratio x) (Recheck.Magnitudes.Measure.ratio y) = Recheck.Magnitudes.Measure.ratio (x * y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {y : PhilosophyLean.Frege.Book.Signed.S} (x : PhilosophyLean.Frege.Book.Signed.S), Not (PhilosophyLean.Frege.Book.Signed.le y 0) → @Eq (Recheck.Magnitudes.Rel (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S)) (@Recheck.Magnitudes.seq (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) (Recheck.Magnitudes.Measure.ratio x) (Recheck.Magnitudes.Measure.ratio y)) (Recheck.Magnitudes.Measure.ratio (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) x y))
+~~~
+
+</details>
+
 ## S81
 
 `Recheck.Magnitudes.Measure.iterations`　[Lean 声明与证明](../Magnitudes.lean#L786)
@@ -973,6 +1589,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ~~~text
 ∀ (x : PhilosophyLean.Frege.Book.Signed.S) (n : Nat), Recheck.Magnitudes.mul (Recheck.Magnitudes.Model.D x) n = Recheck.Magnitudes.Model.D (x * Recheck.Magnitudes.Measure.t n)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : PhilosophyLean.Frege.Book.Signed.S) (n : Nat), @Eq (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x) n) (Recheck.Magnitudes.Model.D (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) x (Recheck.Magnitudes.Measure.t n)))
+~~~
+
+</details>
 
 ## S82
 
@@ -986,6 +1610,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ∀ (X : PhilosophyLean.Frege.Book.Signed.M) (m n : Nat), PhilosophyLean.Frege.Book.Signed.has X (Recheck.Magnitudes.Measure.step m n) ↔ ¬PhilosophyLean.Frege.Book.Signed.le (PhilosophyLean.Frege.Book.Signed.inc X) (PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.below (Recheck.Magnitudes.Measure.step m n)))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (X : PhilosophyLean.Frege.Book.Signed.M) (m n : Nat), Iff (PhilosophyLean.Frege.Book.Signed.has X (Recheck.Magnitudes.Measure.step m n)) (Not (PhilosophyLean.Frege.Book.Signed.le (PhilosophyLean.Frege.Book.Signed.inc X) (PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.below (Recheck.Magnitudes.Measure.step m n)))))
+~~~
+
+</details>
+
 ## S83
 
 `Recheck.Magnitudes.Measure.scale`　[Lean 声明与证明](../Magnitudes.lean#L804)
@@ -997,6 +1629,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ~~~text
 ∀ (m n : Nat), Recheck.Magnitudes.Measure.t n * PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.below (Recheck.Magnitudes.Measure.step m n)) = Recheck.Magnitudes.Measure.t m
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (m n : Nat), @Eq PhilosophyLean.Frege.Book.Signed.S (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) (Recheck.Magnitudes.Measure.t n) (PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.below (Recheck.Magnitudes.Measure.step m n)))) (Recheck.Magnitudes.Measure.t m)
+~~~
+
+</details>
 
 ## S84
 
@@ -1010,6 +1650,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ∀ (m : Nat), ¬PhilosophyLean.Frege.Book.Signed.le (Recheck.Magnitudes.Measure.t m) 0
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (m : Nat), Not (PhilosophyLean.Frege.Book.Signed.le (Recheck.Magnitudes.Measure.t m) 0)
+~~~
+
+</details>
+
 ## S85
 
 `Recheck.Magnitudes.Measure.recover`　[Lean 声明与证明](../Magnitudes.lean#L815)
@@ -1021,6 +1669,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ~~~text
 ∀ {u : PhilosophyLean.Frege.Book.Signed.S}, ¬PhilosophyLean.Frege.Book.Signed.le u 0 → ∀ (X : PhilosophyLean.Frege.Book.Signed.M) (m n : Nat), Recheck.Magnitudes.Measure.profile (Recheck.Magnitudes.Model.D (u * PhilosophyLean.Frege.Book.Signed.inc X)) (Recheck.Magnitudes.Model.D u) m n ↔ PhilosophyLean.Frege.Book.Signed.has X (Recheck.Magnitudes.Measure.step m n)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {u : PhilosophyLean.Frege.Book.Signed.S}, Not (PhilosophyLean.Frege.Book.Signed.le u 0) → ∀ (X : PhilosophyLean.Frege.Book.Signed.M) (m n : Nat), Iff (Recheck.Magnitudes.Measure.profile (Recheck.Magnitudes.Model.D (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) u (PhilosophyLean.Frege.Book.Signed.inc X))) (Recheck.Magnitudes.Model.D u) m n) (PhilosophyLean.Frege.Book.Signed.has X (Recheck.Magnitudes.Measure.step m n))
+~~~
+
+</details>
 
 ## S86
 
@@ -1034,6 +1690,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ∀ {u z : PhilosophyLean.Frege.Book.Signed.S}, ¬PhilosophyLean.Frege.Book.Signed.le u 0 → ¬PhilosophyLean.Frege.Book.Signed.le z 0 → ∀ (X Y : PhilosophyLean.Frege.Book.Signed.M), (∀ (m n : Nat), Recheck.Magnitudes.Measure.profile (Recheck.Magnitudes.Model.D (u * PhilosophyLean.Frege.Book.Signed.inc X)) (Recheck.Magnitudes.Model.D u) m n ↔ Recheck.Magnitudes.Measure.profile (Recheck.Magnitudes.Model.D (z * PhilosophyLean.Frege.Book.Signed.inc Y)) (Recheck.Magnitudes.Model.D z) m n) ↔ Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc X) = Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc Y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {u z : PhilosophyLean.Frege.Book.Signed.S}, Not (PhilosophyLean.Frege.Book.Signed.le u 0) → Not (PhilosophyLean.Frege.Book.Signed.le z 0) → ∀ (X Y : PhilosophyLean.Frege.Book.Signed.M), Iff (∀ (m n : Nat), Iff (Recheck.Magnitudes.Measure.profile (Recheck.Magnitudes.Model.D (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) u (PhilosophyLean.Frege.Book.Signed.inc X))) (Recheck.Magnitudes.Model.D u) m n) (Recheck.Magnitudes.Measure.profile (Recheck.Magnitudes.Model.D (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) z (PhilosophyLean.Frege.Book.Signed.inc Y))) (Recheck.Magnitudes.Model.D z) m n)) (@Eq (Recheck.Magnitudes.Rel (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S)) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc X)) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc Y)))
+~~~
+
+</details>
+
 ## S87
 
 `Recheck.Magnitudes.Measure.rootRatio`　[Lean 声明与证明](../Magnitudes.lean#L831)
@@ -1045,6 +1709,14 @@ Recheck.Magnitudes.grenze Recheck.Magnitudes.Model.Cone (fun (r : Recheck.Magnit
 ~~~text
 Recheck.Magnitudes.seq (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc PhilosophyLean.Frege.Book.Signed.root)) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc PhilosophyLean.Frege.Book.Signed.root)) = Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.whole 2)) ∧ ∀ (p : PhilosophyLean.Frege.Book.NewNumbers.Pair), Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc PhilosophyLean.Frege.Book.Signed.root) ≠ Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.fractionValue p)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Eq (Recheck.Magnitudes.Rel (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S)) (@Recheck.Magnitudes.seq (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc PhilosophyLean.Frege.Book.Signed.root)) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc PhilosophyLean.Frege.Book.Signed.root))) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.whole 2)))) (∀ (p : PhilosophyLean.Frege.Book.NewNumbers.Pair), @Ne (Recheck.Magnitudes.Rel (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S)) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc PhilosophyLean.Frege.Book.Signed.root)) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.fractionValue p)))
+~~~
+
+</details>
 
 ## S88
 
@@ -1058,6 +1730,14 @@ Recheck.Magnitudes.seq (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.B
 ∀ (n : Nat) (x : PhilosophyLean.Frege.Book.Signed.S), Recheck.Magnitudes.Measure.count n ≠ Recheck.Magnitudes.Measure.amount x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n : Nat) (x : PhilosophyLean.Frege.Book.Signed.S), @Ne Recheck.Magnitudes.Measure.Name (Recheck.Magnitudes.Measure.count n) (Recheck.Magnitudes.Measure.amount x)
+~~~
+
+</details>
+
 ## S89
 
 `Recheck.Magnitudes.Measure.transfer`　[Lean 声明与证明](../Magnitudes.lean#L848)
@@ -1069,6 +1749,14 @@ Recheck.Magnitudes.seq (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.B
 ~~~text
 ∀ (m n : Nat), Recheck.Magnitudes.Measure.amount (PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.whole m)) = Recheck.Magnitudes.Measure.amount (PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.whole n)) ↔ Recheck.Magnitudes.Measure.count m = Recheck.Magnitudes.Measure.count n
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (m n : Nat), Iff (@Eq Recheck.Magnitudes.Measure.Name (Recheck.Magnitudes.Measure.amount (PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.whole m))) (Recheck.Magnitudes.Measure.amount (PhilosophyLean.Frege.Book.Signed.inc (PhilosophyLean.Frege.Book.Signed.whole n)))) (@Eq Recheck.Magnitudes.Measure.Name (Recheck.Magnitudes.Measure.count m) (Recheck.Magnitudes.Measure.count n))
+~~~
+
+</details>
 
 ## S90
 
@@ -1082,6 +1770,14 @@ Recheck.Magnitudes.seq (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.B
 ∀ {u z : PhilosophyLean.Frege.Book.Signed.S}, ¬PhilosophyLean.Frege.Book.Signed.le u 0 → ¬PhilosophyLean.Frege.Book.Signed.le z 0 → ∀ (X Y : PhilosophyLean.Frege.Book.Signed.M), Recheck.Magnitudes.Measure.three (Recheck.Magnitudes.Model.D (u * PhilosophyLean.Frege.Book.Signed.inc X)) (Recheck.Magnitudes.Model.D u) (Recheck.Magnitudes.Model.D (z * PhilosophyLean.Frege.Book.Signed.inc Y)) (Recheck.Magnitudes.Model.D z) ↔ Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc X) = Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc Y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {u z : PhilosophyLean.Frege.Book.Signed.S}, Not (PhilosophyLean.Frege.Book.Signed.le u 0) → Not (PhilosophyLean.Frege.Book.Signed.le z 0) → ∀ (X Y : PhilosophyLean.Frege.Book.Signed.M), Iff (Recheck.Magnitudes.Measure.three (Recheck.Magnitudes.Model.D (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) u (PhilosophyLean.Frege.Book.Signed.inc X))) (Recheck.Magnitudes.Model.D u) (Recheck.Magnitudes.Model.D (@HMul.hMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.S (@instHMul PhilosophyLean.Frege.Book.Signed.S PhilosophyLean.Frege.Book.Signed.instMulS) z (PhilosophyLean.Frege.Book.Signed.inc Y))) (Recheck.Magnitudes.Model.D z)) (@Eq (Recheck.Magnitudes.Rel (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S)) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc X)) (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.Book.Signed.inc Y)))
+~~~
+
+</details>
+
 ## S91
 
 `Recheck.Magnitudes.Measure.timesSum`　[Lean 声明与证明](../Magnitudes.lean#L882)
@@ -1093,6 +1789,14 @@ Recheck.Magnitudes.seq (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.B
 ~~~text
 ∀ (x y : PhilosophyLean.Frege.Book.Signed.S) (m : Nat), Recheck.Magnitudes.mul (Recheck.Magnitudes.seq (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D y)) m = Recheck.Magnitudes.seq (Recheck.Magnitudes.mul (Recheck.Magnitudes.Model.D x) m) (Recheck.Magnitudes.mul (Recheck.Magnitudes.Model.D y) m)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x y : PhilosophyLean.Frege.Book.Signed.S) (m : Nat), @Eq (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (@Recheck.Magnitudes.seq PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x) (Recheck.Magnitudes.Model.D y)) m) (@Recheck.Magnitudes.seq PhilosophyLean.Frege.Book.Signed.S (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x) m) (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D y) m))
+~~~
+
+</details>
 
 ## S92
 
@@ -1106,6 +1810,14 @@ Recheck.Magnitudes.seq (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.B
 ∀ (x : PhilosophyLean.Frege.Book.Signed.S) (m n : Nat), Recheck.Magnitudes.mul (Recheck.Magnitudes.mul (Recheck.Magnitudes.Model.D x) m) n = Recheck.Magnitudes.mul (Recheck.Magnitudes.Model.D x) ((m + 1) * n + m)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : PhilosophyLean.Frege.Book.Signed.S) (m n : Nat), @Eq (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x) m) n) (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m 1) n) m))
+~~~
+
+</details>
+
 ## S93
 
 `Recheck.Magnitudes.Measure.plusTimes`　[Lean 声明与证明](../Magnitudes.lean#L893)
@@ -1117,3 +1829,11 @@ Recheck.Magnitudes.seq (Recheck.Magnitudes.Measure.ratio (PhilosophyLean.Frege.B
 ~~~text
 ∀ (x : PhilosophyLean.Frege.Book.Signed.S) (m n : Nat), Recheck.Magnitudes.seq (Recheck.Magnitudes.mul (Recheck.Magnitudes.Model.D x) m) (Recheck.Magnitudes.mul (Recheck.Magnitudes.Model.D x) n) = Recheck.Magnitudes.mul (Recheck.Magnitudes.Model.D x) (m + n + 1)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : PhilosophyLean.Frege.Book.Signed.S) (m n : Nat), @Eq (Recheck.Magnitudes.Rel PhilosophyLean.Frege.Book.Signed.S) (@Recheck.Magnitudes.seq PhilosophyLean.Frege.Book.Signed.S (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x) m) (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x) n)) (@Recheck.Magnitudes.mul PhilosophyLean.Frege.Book.Signed.S (Recheck.Magnitudes.Model.D x) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m n) 1))
+~~~
+
+</details>

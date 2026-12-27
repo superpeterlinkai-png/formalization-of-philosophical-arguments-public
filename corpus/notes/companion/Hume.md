@@ -14,6 +14,14 @@
 ∀ {S : Type} (son other : S), son ≠ other → ∀ (grief : S → Bool), (∀ (s : S), s = son ∨ s = other → grief s = true) → let news := fun (s : S) => s = son ∨ s = other; let named := fun (s : S) => s = son; ¬Recheck.HumeStudy.settled news id ∧ Recheck.HumeStudy.settled named id ∧ Recheck.HumeStudy.settled news grief ∧ Recheck.HumeStudy.settled named grief ∧ ∀ (b : Bool), (∃ (s : S), news s ∧ grief s = b) ↔ ∃ (s : S), named s ∧ grief s = b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {S : Type} (son other : S), @Ne S son other → ∀ (grief : S → Bool), (∀ (s : S), Or (@Eq S s son) (@Eq S s other) → @Eq Bool (grief s) true) → let news := fun (s : S) => Or (@Eq S s son) (@Eq S s other); let named := fun (s : S) => @Eq S s son; And (Not (@Recheck.HumeStudy.settled S S news (@id S))) (And (@Recheck.HumeStudy.settled S S named (@id S)) (And (@Recheck.HumeStudy.settled S Bool news grief) (And (@Recheck.HumeStudy.settled S Bool named grief) (∀ (b : Bool), Iff (@Exists S fun (s : S) => And (news s) (@Eq Bool (grief s) b)) (@Exists S fun (s : S) => And (named s) (@Eq Bool (grief s) b))))))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.HumeStudy.bedside`　[Lean 声明与证明](../checks/Hume.lean#L30)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ (seen : Bool), let away := fun (x : Bool × Bool) => True; let near := fun (x : Bool × Bool) => x.snd = seen; (∀ (p : Bool → Prop), (∃ (x : Bool × Bool), away x ∧ p x.fst) ↔ ∃ (x : Bool × Bool), near x ∧ p x.fst) ∧ ¬Recheck.HumeStudy.settled away Prod.snd ∧ Recheck.HumeStudy.settled near Prod.snd
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (seen : Bool), let away := fun (x : Prod Bool Bool) => True; let near := fun (x : Prod Bool Bool) => @Eq Bool (@Prod.snd Bool Bool x) seen; And (∀ (p : Bool → Prop), Iff (@Exists (Prod Bool Bool) fun (x : Prod Bool Bool) => And (away x) (p (@Prod.fst Bool Bool x))) (@Exists (Prod Bool Bool) fun (x : Prod Bool Bool) => And (near x) (p (@Prod.fst Bool Bool x)))) (And (Not (@Recheck.HumeStudy.settled (Prod Bool Bool) Bool away (@Prod.snd Bool Bool))) (@Recheck.HumeStudy.settled (Prod Bool Bool) Bool near (@Prod.snd Bool Bool)))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ (a b c d : Nat), Recheck.HumeStudy.unchanged a b c d ↔ a * d = b * c
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b c d : Nat), Iff (Recheck.HumeStudy.unchanged a b c d) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.HumeStudy.samePossibilities`　[Lean 声明与证明](../checks/Hume.lean#L60)
@@ -49,6 +73,14 @@
 ~~~text
 2 + 2 = 1 + 3 ∧ 2 + 2 + 2 + 2 = 1 + 3 + 3 + 1 ∧ Recheck.HumeStudy.unchanged 2 2 2 2 ∧ ¬Recheck.HumeStudy.unchanged 1 3 3 1
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 2 2) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 1 3)) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 2 2) 2) 2) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 1 3) 3) 1)) (And (Recheck.HumeStudy.unchanged 2 2 2 2) (Not (Recheck.HumeStudy.unchanged 1 3 3 1))))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {I : Type} (idea : Nat → I) (n : Nat), (∀ (j : Nat), j < n → idea j = idea (j + 1)) → idea 0 = idea n
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type} (idea : Nat → I) (n : Nat), (∀ (j : Nat), @LT.lt Nat instLTNat j n → @Eq I (idea j) (idea (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j 1))) → @Eq I (idea 0) (idea n)
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.HumeStudy.oneDifference`　[Lean 声明与证明](../checks/Hume.lean#L77)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ {I : Type} (idea : Nat → I) (n : Nat), idea 0 ≠ idea n → ∃ (j : Nat), j < n ∧ idea j ≠ idea (j + 1)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I : Type} (idea : Nat → I) (n : Nat), @Ne I (idea 0) (idea n) → @Exists Nat fun (j : Nat) => And (@LT.lt Nat instLTNat j n) (@Ne I (idea j) (idea (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j 1)))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∃ (idea : Nat → Bool), idea 0 ≠ idea 2 ∧ idea 0 = idea 1 ∧ ¬∀ (j : Nat), j < 2 → idea j ≠ idea (j + 1)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Nat → Bool) fun (idea : Nat → Bool) => And (@Ne Bool (idea 0) (idea 2)) (And (@Eq Bool (idea 0) (idea 1)) (Not (∀ (j : Nat), @LT.lt Nat instLTNat j 2 → @Ne Bool (idea j) (idea (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j 1)))))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.HumeStudy.singleGap`　[Lean 声明与证明](../checks/Hume.lean#L93)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ (before : Nat) (seen : Nat → Prop), seen before → seen (before + 2) → ¬seen (before + 1) → ∃ (x : Nat), before < x ∧ x < before + 2 ∧ ¬seen x ∧ ∀ (y : Nat), before ≤ y → y ≤ before + 2 → ¬seen y → y = x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (before : Nat) (seen : Nat → Prop), seen before → seen (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) before 2) → Not (seen (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) before 1)) → @Exists Nat fun (x : Nat) => And (@LT.lt Nat instLTNat before x) (And (@LT.lt Nat instLTNat x (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) before 2)) (And (Not (seen x)) (∀ (y : Nat), @LE.le Nat instLENat before y → @LE.le Nat instLENat y (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) before 2) → Not (seen y) → @Eq Nat y x)))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∀ (before : Nat), ∃ (seen : Nat → Prop), ∃ (canA : Nat → Prop), ∃ (canB : Nat → Prop), seen before ∧ seen (before + 2) ∧ ¬seen (before + 1) ∧ (∀ (y : Nat), y ≠ before + 1 → (canA y ↔ seen y) ∧ (canB y ↔ seen y)) ∧ canA (before + 1) ∧ ¬canB (before + 1)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (before : Nat), @Exists (Nat → Prop) fun (seen : Nat → Prop) => @Exists (Nat → Prop) fun (canA : Nat → Prop) => @Exists (Nat → Prop) fun (canB : Nat → Prop) => And (seen before) (And (seen (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) before 2)) (And (Not (seen (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) before 1))) (And (∀ (y : Nat), @Ne Nat y (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) before 1) → And (Iff (canA y) (seen y)) (Iff (canB y) (seen y))) (And (canA (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) before 1)) (Not (canB (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) before 1)))))))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.HumeStudy.possibleImage`　[Lean 声明与证明](../checks/Hume.lean#L116)
@@ -121,6 +193,14 @@
 ~~~text
 ∃ (seen : Bool → Prop), ∃ (formed : Bool → Bool → Prop), ∃ (actual : Bool), ∃ (a : Bool), ¬seen a ∧ (∃ (c : Bool), formed c a) ∧ (∀ (x : Bool), formed actual x → seen x) ∧ ¬∀ (x : Bool), (∃ (c : Bool), formed c x) → seen x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Prop) fun (seen : Bool → Prop) => @Exists (Bool → Bool → Prop) fun (formed : Bool → Bool → Prop) => @Exists Bool fun (actual : Bool) => @Exists Bool fun (a : Bool) => And (Not (seen a)) (And (@Exists Bool fun (c : Bool) => formed c a) (And (∀ (x : Bool), formed actual x → seen x) (Not (∀ (x : Bool), (@Exists Bool fun (c : Bool) => formed c x) → seen x))))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@
 ∀ {I X : Type} (copy : I → I → Prop) (content : I → X) (time : I → Nat), (∀ (x y : I), copy x y → content x = content y) → (∀ (x y : I), copy x y → time x < time y) → ∀ {p y : I}, Recheck.HumeStudy.Origin copy p y → content p = content y ∧ time p < time y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I X : Type} (copy : I → I → Prop) (content : I → X) (time : I → Nat), (∀ (x y : I), copy x y → @Eq X (content x) (content y)) → (∀ (x y : I), copy x y → @LT.lt Nat instLTNat (time x) (time y)) → ∀ {p y : I}, @Recheck.HumeStudy.Origin I copy p y → And (@Eq X (content p) (content y)) (@LT.lt Nat instLTNat (time p) (time y))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.HumeStudy.anotherImage`　[Lean 声明与证明](../checks/Hume.lean#L147)
@@ -146,6 +234,14 @@
 ∃ (copy : Nat → Nat → Prop), copy 0 1 ∧ copy 1 2 ∧ Recheck.HumeStudy.Origin copy 0 2 ∧ ¬copy 0 2
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Nat → Nat → Prop) fun (copy : Nat → Nat → Prop) => And (copy 0 1) (And (copy 1 2) (And (@Recheck.HumeStudy.Origin Nat copy 0 2) (Not (copy 0 2))))
+~~~
+
+</details>
+
 ## S13
 
 `Recheck.HumeStudy.noCorrespondingImpression`　[Lean 声明与证明](../checks/Hume.lean#L154)
@@ -157,3 +253,11 @@
 ~~~text
 ∀ {I X : Type} (copy : I → I → Prop) (content : I → X) (time : I → Nat) (impression : I → Prop) (y : I), (∀ (x z : I), copy x z → content x = content z) → (∀ (x z : I), copy x z → time x < time z) → (∀ (p : I), impression p → time p < time y → content p ≠ content y) → ¬∃ (p : I), impression p ∧ Recheck.HumeStudy.Origin copy p y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I X : Type} (copy : I → I → Prop) (content : I → X) (time : I → Nat) (impression : I → Prop) (y : I), (∀ (x z : I), copy x z → @Eq X (content x) (content z)) → (∀ (x z : I), copy x z → @LT.lt Nat instLTNat (time x) (time z)) → (∀ (p : I), impression p → @LT.lt Nat instLTNat (time p) (time y) → @Ne X (content p) (content y)) → Not (@Exists I fun (p : I) => And (impression p) (@Recheck.HumeStudy.Origin I copy p y))
+~~~
+
+</details>

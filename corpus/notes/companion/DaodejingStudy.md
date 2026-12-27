@@ -14,6 +14,14 @@
 ∀ {K S : Type} (need : K → S → Prop) (a b : K), (∀ (free : S → Prop), Recheck.DaodejingStudy.roomFor need free a → Recheck.DaodejingStudy.roomFor need free b) ↔ ∀ (s : S), need b s → need a s
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {K S : Type} (need : K → S → Prop) (a b : K), Iff (∀ (free : S → Prop), @Recheck.DaodejingStudy.roomFor K S need free a → @Recheck.DaodejingStudy.roomFor K S need free b) (∀ (s : S), need b s → need a s)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.DaodejingStudy.otherOpening`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L21)
@@ -25,6 +33,14 @@
 ~~~text
 ∃ (need : Unit → Bool → Prop), ∃ (free : Bool → Prop), (∃ (s : Bool), free s) ∧ (∃ (s : Bool), need () s) ∧ ¬Recheck.DaodejingStudy.roomFor need free ()
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Unit → Bool → Prop) fun (need : Unit → Bool → Prop) => @Exists (Bool → Prop) fun (free : Bool → Prop) => And (@Exists Bool fun (s : Bool) => free s) (And (@Exists Bool fun (s : Bool) => need Unit.unit s) (Not (@Recheck.DaodejingStudy.roomFor Unit Bool need free Unit.unit)))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {X N : Type} (fromWhat : Recheck.DaodejingStudy.Office → X) (called : Recheck.DaodejingStudy.Office → N), fromWhat Recheck.DaodejingStudy.Office.outset = fromWhat Recheck.DaodejingStudy.Office.nurture → called Recheck.DaodejingStudy.Office.outset ≠ called Recheck.DaodejingStudy.Office.nurture → ¬∃ (which : X → N), ∀ (j : Recheck.DaodejingStudy.Office), called j = which (fromWhat j)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X N : Type} (fromWhat : Recheck.DaodejingStudy.Office → X) (called : Recheck.DaodejingStudy.Office → N), @Eq X (fromWhat Recheck.DaodejingStudy.Office.outset) (fromWhat Recheck.DaodejingStudy.Office.nurture) → @Ne N (called Recheck.DaodejingStudy.Office.outset) (called Recheck.DaodejingStudy.Office.nurture) → Not (@Exists (X → N) fun (which : X → N) => ∀ (j : Recheck.DaodejingStudy.Office), @Eq N (called j) (which (fromWhat j)))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.DaodejingStudy.nameAtWork`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L44)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {X N : Type} (fromWhat : Recheck.DaodejingStudy.Office → X) (called : Recheck.DaodejingStudy.Office → N), ∃ (f : X → Recheck.DaodejingStudy.Office → N), ∀ (j : Recheck.DaodejingStudy.Office), called j = f (fromWhat j) j
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X N : Type} (fromWhat : Recheck.DaodejingStudy.Office → X) (called : Recheck.DaodejingStudy.Office → N), @Exists (X → Recheck.DaodejingStudy.Office → N) fun (f : X → Recheck.DaodejingStudy.Office → N) => ∀ (j : Recheck.DaodejingStudy.Office), @Eq N (called j) (f (fromWhat j) j)
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {X N : Type} (shaped : X → Prop) (names styles : X → N → Prop) (d : X) (tao : N), (∀ (x : X) (n : N), names x n → shaped x) → ¬shaped d → styles d tao → (¬∃ (n : N), names d n) ∧ (∃ (n : N), styles d n) ∧ ¬∀ (x : X), (∃ (n : N), styles x n) → ∃ (n : N), names x n
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X N : Type} (shaped : X → Prop) (names styles : X → N → Prop) (d : X) (tao : N), (∀ (x : X) (n : N), names x n → shaped x) → Not (shaped d) → styles d tao → And (Not (@Exists N fun (n : N) => names d n)) (And (@Exists N fun (n : N) => styles d n) (Not (∀ (x : X), (@Exists N fun (n : N) => styles x n) → @Exists N fun (n : N) => names x n)))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.DaodejingStudy.traceBack`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L70)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ {X : Type} (via : X → Recheck.DaodejingStudy.Work → Recheck.DaodejingStudy.Work → Prop) (x : X), via x Recheck.DaodejingStudy.Work.finish Recheck.DaodejingStudy.Work.shape → via x Recheck.DaodejingStudy.Work.shape Recheck.DaodejingStudy.Work.nourish → via x Recheck.DaodejingStudy.Work.nourish Recheck.DaodejingStudy.Work.begin → Recheck.DaodejingStudy.ByWay via x Recheck.DaodejingStudy.Work.finish Recheck.DaodejingStudy.Work.begin
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (via : X → Recheck.DaodejingStudy.Work → Recheck.DaodejingStudy.Work → Prop) (x : X), via x Recheck.DaodejingStudy.Work.finish Recheck.DaodejingStudy.Work.shape → via x Recheck.DaodejingStudy.Work.shape Recheck.DaodejingStudy.Work.nourish → via x Recheck.DaodejingStudy.Work.nourish Recheck.DaodejingStudy.Work.begin → @Recheck.DaodejingStudy.ByWay X via x Recheck.DaodejingStudy.Work.finish Recheck.DaodejingStudy.Work.begin
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∃ (t : Unit → Recheck.DaodejingStudy.Work → Nat), ∃ (via : Unit → Recheck.DaodejingStudy.Work → Recheck.DaodejingStudy.Work → Prop), Recheck.DaodejingStudy.orderOf t ∧ ¬Recheck.DaodejingStudy.ByWay via () Recheck.DaodejingStudy.Work.finish Recheck.DaodejingStudy.Work.begin
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Unit → Recheck.DaodejingStudy.Work → Nat) fun (t : Unit → Recheck.DaodejingStudy.Work → Nat) => @Exists (Unit → Recheck.DaodejingStudy.Work → Recheck.DaodejingStudy.Work → Prop) fun (via : Unit → Recheck.DaodejingStudy.Work → Recheck.DaodejingStudy.Work → Prop) => And (@Recheck.DaodejingStudy.orderOf Unit t) (Not (@Recheck.DaodejingStudy.ByWay Unit via Unit.unit Recheck.DaodejingStudy.Work.finish Recheck.DaodejingStudy.Work.begin))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.DaodejingStudy.separateRhythms`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L91)
@@ -97,6 +153,14 @@
 ~~~text
 ∃ (t : Bool → Recheck.DaodejingStudy.Work → Nat), Recheck.DaodejingStudy.orderOf t ∧ t false Recheck.DaodejingStudy.Work.finish < t true Recheck.DaodejingStudy.Work.begin
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Recheck.DaodejingStudy.Work → Nat) fun (t : Bool → Recheck.DaodejingStudy.Work → Nat) => And (@Recheck.DaodejingStudy.orderOf Bool t) (@LT.lt Nat instLTNat (t false Recheck.DaodejingStudy.Work.finish) (t true Recheck.DaodejingStudy.Work.begin))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∀ {P A : Type} (doable : P → A → Prop), (∃ (assignment : P → A), Recheck.DaodejingStudy.givenWork doable assignment) ↔ ∀ (p : P), ∃ (a : A), doable p a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {P A : Type} (doable : P → A → Prop), Iff (@Exists (P → A) fun (assignment : P → A) => @Recheck.DaodejingStudy.givenWork P A doable assignment) (∀ (p : P), @Exists A fun (a : A) => doable p a)
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.DaodejingStudy.restrictingWork`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L121)
@@ -121,6 +193,14 @@
 ~~~text
 ∀ {P A : Type} (doable : P → A → Prop) (permitted : A → Prop), Recheck.DaodejingStudy.allows doable permitted ↔ ∀ (p : P), ∃ (a : A), doable p a ∧ permitted a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {P A : Type} (doable : P → A → Prop) (permitted : A → Prop), Iff (@Recheck.DaodejingStudy.allows P A doable permitted) (∀ (p : P), @Exists A fun (a : A) => And (doable p a) (permitted a))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@
 ∀ {P A : Type} (doable : P → A → Prop) (a : A), (Recheck.DaodejingStudy.allows doable fun (b : A) => b = a) ↔ ∀ (p : P), doable p a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {P A : Type} (doable : P → A → Prop) (a : A), Iff (@Recheck.DaodejingStudy.allows P A doable fun (b : A) => @Eq A b a) (∀ (p : P), doable p a)
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.DaodejingStudy.ownAbility`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L137)
@@ -145,6 +233,14 @@
 ~~~text
 ∃ (doable : Bool → Bool → Prop), (∃ (g : Bool → Bool), Recheck.DaodejingStudy.givenWork doable g) ∧ ¬∃ (a : Bool), Recheck.DaodejingStudy.allows doable fun (b : Bool) => b = a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Bool → Prop) fun (doable : Bool → Bool → Prop) => And (@Exists (Bool → Bool) fun (g : Bool → Bool) => @Recheck.DaodejingStudy.givenWork Bool Bool doable g) (Not (@Exists Bool fun (a : Bool) => @Recheck.DaodejingStudy.allows Bool Bool doable fun (b : Bool) => @Eq Bool b a))
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@
 ∃ (able : Bool → Bool → Prop), ∃ (hired : Bool → Bool → Prop), ∃ (honored : Bool → Prop), (∀ (p a : Bool), hired p a → able p a) ∧ (∀ (p : Bool), ∃ (a : Bool), hired p a) ∧ ∀ (p : Bool), ¬honored p
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Bool → Prop) fun (able : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (hired : Bool → Bool → Prop) => @Exists (Bool → Prop) fun (honored : Bool → Prop) => And (∀ (p a : Bool), hired p a → able p a) (And (∀ (p : Bool), @Exists Bool fun (a : Bool) => hired p a) (∀ (p : Bool), Not (honored p)))
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.DaodejingStudy.eachDevice`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L159)
@@ -169,6 +273,14 @@
 ~~~text
 ∃ (known : Bool → Prop), ∃ (escapes : Bool → Bool → Prop), (∀ (d : Bool), known d) ∧ Recheck.DaodejingStudy.evadable known escapes ∧ ¬∃ (r : Bool), ∀ (d : Bool), known d → escapes d r
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Prop) fun (known : Bool → Prop) => @Exists (Bool → Bool → Prop) fun (escapes : Bool → Bool → Prop) => And (∀ (d : Bool), known d) (And (@Recheck.DaodejingStudy.evadable Bool Bool known escapes) (Not (@Exists Bool fun (r : Bool) => ∀ (d : Bool), known d → escapes d r)))
+~~~
+
+</details>
 
 ## S15
 
@@ -182,6 +294,14 @@
 ∀ {D R : Type} (known : D → Prop) (escapes : D → R → Prop), Recheck.DaodejingStudy.evadable known escapes → ∀ (ds : List D), (∀ (d : D), d ∈ ds → known d) → ∃ (rs : List R), Recheck.DaodejingStudy.Answers escapes ds rs
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D R : Type} (known : D → Prop) (escapes : D → R → Prop), @Recheck.DaodejingStudy.evadable D R known escapes → ∀ (ds : List D), (∀ (d : D), @Membership.mem D (List D) (@List.instMembership D) d ds → known d) → @Exists (List R) fun (rs : List R) => @Recheck.DaodejingStudy.Answers D R escapes ds rs
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.DaodejingStudy.bothDirections`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L191)
@@ -193,6 +313,14 @@
 ~~~text
 ∀ {Country : Type} (low : Country → Country → Prop) (b s : Country), (∀ (join takeIn : Country → Country → Prop), (low b s → join s b) → (low s b → takeIn b s) → Recheck.DaodejingStudy.accepts join takeIn b s) ↔ low b s ∧ low s b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Country : Type} (low : Country → Country → Prop) (b s : Country), Iff (∀ (join takeIn : Country → Country → Prop), (low b s → join s b) → (low s b → takeIn b s) → @Recheck.DaodejingStudy.accepts Country join takeIn b s) (And (low b s) (low s b))
+~~~
+
+</details>
 
 ## S17
 
@@ -206,6 +334,14 @@
 ∀ {Country : Type} (b s : Country) (rank : Country → Nat), ¬(rank b < rank s ∧ rank s < rank b)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Country : Type} (b s : Country) (rank : Country → Nat), Not (And (@LT.lt Nat instLTNat (rank b) (rank s)) (@LT.lt Nat instLTNat (rank s) (rank b)))
+~~~
+
+</details>
+
 ## S18
 
 `Recheck.DaodejingStudy.recordedResults`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L209)
@@ -217,6 +353,14 @@
 ~~~text
 ∃ (low : Bool → Bool → Prop), ∃ (join : Bool → Bool → Prop), ∃ (takeIn : Bool → Bool → Prop), (low true false → join false true) ∧ (low false true → takeIn true false) ∧ Recheck.DaodejingStudy.accepts join takeIn true false ∧ ¬low true false ∧ ¬low false true
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Bool → Prop) fun (low : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (join : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (takeIn : Bool → Bool → Prop) => And (low true false → join false true) (And (low false true → takeIn true false) (And (@Recheck.DaodejingStudy.accepts Bool join takeIn true false) (And (Not (low true false)) (Not (low false true)))))
+~~~
+
+</details>
 
 ## S19
 
@@ -230,6 +374,14 @@
 ∃ (a : Bool → Bool → Prop), (∀ (s : Bool), ∃ (b : Bool), a b s) ∧ ¬∃ (b : Bool), ∀ (s : Bool), a b s
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Bool → Prop) fun (a : Bool → Bool → Prop) => And (∀ (s : Bool), @Exists Bool fun (b : Bool) => a b s) (Not (@Exists Bool fun (b : Bool) => ∀ (s : Bool), a b s))
+~~~
+
+</details>
+
 ## S20
 
 `Recheck.DaodejingStudy.manyNeighbors`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L226)
@@ -241,6 +393,14 @@
 ~~~text
 ∀ {B Small : Type} (down : B → Small → Prop) (defer join : Small → B → Prop) (takeIn : B → Small → Prop), (∀ (b : B) (s : Small), down b s → join s b) → (∀ (b : B) (s : Small), defer s b → takeIn b s) → ∀ (b : B), (∀ (s : Small), down b s) → (∀ (s : Small), defer s b) → ∀ (s : Small), join s b ∧ takeIn b s
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {B Small : Type} (down : B → Small → Prop) (defer join : Small → B → Prop) (takeIn : B → Small → Prop), (∀ (b : B) (s : Small), down b s → join s b) → (∀ (b : B) (s : Small), defer s b → takeIn b s) → ∀ (b : B), (∀ (s : Small), down b s) → (∀ (s : Small), defer s b) → ∀ (s : Small), And (join s b) (takeIn b s)
+~~~
+
+</details>
 
 ## S21
 
@@ -254,6 +414,14 @@
 ∀ {Case Person : Type} (large settled proper : Case → Prop) (hurt repair left : Case → Person → Prop), (∀ (c : Case), large c → settled c → ∃ (p : Person), hurt c p ∧ ¬repair c p) → (∀ (c : Case) (p : Person), hurt c p → ¬repair c p → left c p) → (∃ (c : Case), large c ∧ settled c ∧ proper c) → (∃ (c : Case), ∃ (p : Person), proper c ∧ settled c ∧ left c p) ∧ ¬∀ (c : Case), proper c → settled c → ∀ (p : Person), ¬left c p
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Case Person : Type} (large settled proper : Case → Prop) (hurt repair left : Case → Person → Prop), (∀ (c : Case), large c → settled c → @Exists Person fun (p : Person) => And (hurt c p) (Not (repair c p))) → (∀ (c : Case) (p : Person), hurt c p → Not (repair c p) → left c p) → (@Exists Case fun (c : Case) => And (large c) (And (settled c) (proper c))) → And (@Exists Case fun (c : Case) => @Exists Person fun (p : Person) => And (proper c) (And (settled c) (left c p))) (Not (∀ (c : Case), proper c → settled c → ∀ (p : Person), Not (left c p)))
+~~~
+
+</details>
+
 ## S22
 
 `Recheck.DaodejingStudy.keepTally`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L252)
@@ -265,6 +433,14 @@
 ~~~text
 ∀ {Case Origin : Type} (care : Case → Prop) (source checked : Case → Origin → Prop) (large : Case → Prop), (∀ (c : Case), large c → ∃ (o : Origin), source c o ∧ ¬checked c o) → (∀ (c : Case), care c → ∀ (o : Origin), source c o → checked c o) → ∀ (c : Case), care c → ¬large c
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Case Origin : Type} (care : Case → Prop) (source checked : Case → Origin → Prop) (large : Case → Prop), (∀ (c : Case), large c → @Exists Origin fun (o : Origin) => And (source c o) (Not (checked c o))) → (∀ (c : Case), care c → ∀ (o : Origin), source c o → checked c o) → ∀ (c : Case), care c → Not (large c)
+~~~
+
+</details>
 
 ## S23
 
@@ -278,6 +454,14 @@
 ∀ {Case Measure : Type} (small great : Case → Prop) (common : Case → Measure → Prop), (∃ (reply : Case → Option Measure), ∀ (c : Case), Recheck.DaodejingStudy.answer small great common reply c) ↔ (∀ (c : Case), ¬(small c ∧ great c)) ∧ ∀ (c : Case), great c → ∃ (m : Measure), common c m
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {Case Measure : Type} (small great : Case → Prop) (common : Case → Measure → Prop), Iff (@Exists (Case → Option Measure) fun (reply : Case → Option Measure) => ∀ (c : Case), @Recheck.DaodejingStudy.answer Case Measure small great common reply c) (And (∀ (c : Case), Not (And (small c) (great c))) (∀ (c : Case), great c → @Exists Measure fun (m : Measure) => common c m))
+~~~
+
+</details>
+
 ## S24
 
 `Recheck.DaodejingStudy.attention`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L302)
@@ -289,6 +473,14 @@
 ~~~text
 ∀ (calm slight hold disperse : Nat → Prop) (n : Nat), Recheck.DaodejingStudy.throughout (Recheck.DaodejingStudy.watch calm slight hold disperse) n ↔ (∀ (j : Nat), j ≤ n → calm j → hold j) ∧ ∀ (j : Nat), j ≤ n → slight j → disperse j
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (calm slight hold disperse : Nat → Prop) (n : Nat), Iff (Recheck.DaodejingStudy.throughout (Recheck.DaodejingStudy.watch calm slight hold disperse) n) (And (∀ (j : Nat), @LE.le Nat instLENat j n → calm j → hold j) (∀ (j : Nat), @LE.le Nat instLENat j n → slight j → disperse j))
+~~~
+
+</details>
 
 ## S25
 
@@ -302,6 +494,14 @@
 ∀ (n : Nat), ∃ (calm : Nat → Prop), ∃ (slight : Nat → Prop), ∃ (hold : Nat → Prop), ∃ (disperse : Nat → Prop), Recheck.DaodejingStudy.throughout (Recheck.DaodejingStudy.watch calm slight hold disperse) n ∧ calm 0 ∧ slight (n + 1) ∧ ¬disperse (n + 1) ∧ ¬Recheck.DaodejingStudy.throughout (Recheck.DaodejingStudy.watch calm slight hold disperse) (n + 1)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n : Nat), @Exists (Nat → Prop) fun (calm : Nat → Prop) => @Exists (Nat → Prop) fun (slight : Nat → Prop) => @Exists (Nat → Prop) fun (hold : Nat → Prop) => @Exists (Nat → Prop) fun (disperse : Nat → Prop) => And (Recheck.DaodejingStudy.throughout (Recheck.DaodejingStudy.watch calm slight hold disperse) n) (And (calm 0) (And (slight (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) (And (Not (disperse (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))) (Not (Recheck.DaodejingStudy.throughout (Recheck.DaodejingStudy.watch calm slight hold disperse) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))))))
+~~~
+
+</details>
+
 ## S26
 
 `Recheck.DaodejingStudy.ObjectsOfKnowing.gap`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L338)
@@ -313,6 +513,14 @@
 ~~~text
 ∀ {W : Type} (can : W → W → Prop) (p : W → Prop) (w : W), can w w → Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap can p w → ¬Recheck.DaodejingStudy.ObjectsOfKnowing.knows can p w
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} (can : W → W → Prop) (p : W → Prop) (w : W), can w w → @Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap W can p w → Not (@Recheck.DaodejingStudy.ObjectsOfKnowing.knows W can p w)
+~~~
+
+</details>
 
 ## S27
 
@@ -326,6 +534,14 @@
 ∃ (can : Bool → Bool → Prop), ∃ (p : Bool → Prop), (∀ (w : Bool), can w w) ∧ (∀ (w : Bool), Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap can p w) ∧ p true ∧ ¬p false ∧ ¬Recheck.DaodejingStudy.ObjectsOfKnowing.knows can (fun (v : Bool) => ¬p v) false
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Bool → Prop) fun (can : Bool → Bool → Prop) => @Exists (Bool → Prop) fun (p : Bool → Prop) => And (∀ (w : Bool), can w w) (And (∀ (w : Bool), @Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap Bool can p w) (And (p true) (And (Not (p false)) (Not (@Recheck.DaodejingStudy.ObjectsOfKnowing.knows Bool can (fun (v : Bool) => Not (p v)) false)))))
+~~~
+
+</details>
+
 ## S28
 
 `Recheck.DaodejingStudy.ObjectsOfKnowing.firstReading`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L355)
@@ -337,6 +553,14 @@
 ~~~text
 ∀ {W : Type} (can : W → W → Prop) (p claims : W → Prop), (∀ (w : W), can w w) → ((∀ (w : W), Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap can p w → ¬(¬Recheck.DaodejingStudy.ObjectsOfKnowing.knows can p w ∧ claims w)) ↔ ∀ (w : W), Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap can p w → ¬claims w)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} (can : W → W → Prop) (p claims : W → Prop), (∀ (w : W), can w w) → Iff (∀ (w : W), @Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap W can p w → Not (And (Not (@Recheck.DaodejingStudy.ObjectsOfKnowing.knows W can p w)) (claims w))) (∀ (w : W), @Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap W can p w → Not (claims w))
+~~~
+
+</details>
 
 ## S29
 
@@ -350,6 +574,14 @@
 ∀ {W : Type} (can : W → W → Prop) (q ill : W → Prop), (∀ (w : W), ¬Recheck.DaodejingStudy.ObjectsOfKnowing.knows can q w → ill w) → ∀ (w : W), ¬ill w → Recheck.DaodejingStudy.ObjectsOfKnowing.knows can q w
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} (can : W → W → Prop) (q ill : W → Prop), (∀ (w : W), Not (@Recheck.DaodejingStudy.ObjectsOfKnowing.knows W can q w) → ill w) → ∀ (w : W), Not (ill w) → @Recheck.DaodejingStudy.ObjectsOfKnowing.knows W can q w
+~~~
+
+</details>
+
 ## S30
 
 `Recheck.DaodejingStudy.ObjectsOfKnowing.twoObjects`　[Lean 声明与证明](../checks/DaodejingStudy.lean#L373)
@@ -361,3 +593,11 @@
 ~~~text
 ∃ (can : Bool → Bool → Prop), ∃ (p : Bool → Prop), ∃ (q₁ : Bool → Prop), ∃ (q₂ : Bool → Prop), (∀ (w : Bool), can w w) ∧ Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap can p true ∧ q₁ true ∧ q₂ true ∧ Recheck.DaodejingStudy.ObjectsOfKnowing.knows can q₁ true ∧ ¬Recheck.DaodejingStudy.ObjectsOfKnowing.knows can q₂ true
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Bool → Prop) fun (can : Bool → Bool → Prop) => @Exists (Bool → Prop) fun (p : Bool → Prop) => @Exists (Bool → Prop) fun (q₁ : Bool → Prop) => @Exists (Bool → Prop) fun (q₂ : Bool → Prop) => And (∀ (w : Bool), can w w) (And (@Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap Bool can p true) (And (q₁ true) (And (q₂ true) (And (@Recheck.DaodejingStudy.ObjectsOfKnowing.knows Bool can q₁ true) (Not (@Recheck.DaodejingStudy.ObjectsOfKnowing.knows Bool can q₂ true))))))
+~~~
+
+</details>

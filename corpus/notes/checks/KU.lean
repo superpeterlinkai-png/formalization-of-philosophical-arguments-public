@@ -105,7 +105,7 @@ theorem fixedCapacity (s : Nat) :
     fun _ => ⟨rfl,Iff.rfl,Iff.rfl,(cannotMeetDemand s).2.1⟩,rfl,Bool.noConfusion,
     ⟨(cannotMeetDemand s).2.1,rfl⟩,fun h => Bool.noConfusion h.2⟩
 
--- @672 保留共同条件、纯鉴赏、四项解说与普遍要求，可以有唯一候选根据，在当前无法澄清，别处却能澄清，且凡可规定者都有澄清的机会。|只排除当前的概念规定，放开“别处澄清就已规定当前判断”。这时连有根据也不保证有不可规定的根据。
+-- @672 可以在三个相关域各有一项的鉴赏模型中同时满足共同条件、纯鉴赏、四项解说和示范性的要求。示范性要求蕴涵有根据，凡可规定者都能在某一情形下澄清，且根据若在当前情形 false 中澄清，便会有概念参与。唯一的候选项在情形 true 中能澄清，且没有哪个根据不可规定。|只排除当前的概念规定，放开“别处澄清就已规定当前判断”。这时连有根据也不保证有不可规定的根据。
 theorem possibleClarification :
     ∃ (t : Taste Unit Unit Unit) (g spec : Unit → Prop) (clear : Unit → Bool → Prop),
       Common t ∧ Pure t () () ∧ Accounted t () () ∧ Exemplary t () ∧
@@ -177,7 +177,7 @@ theorem honestAndUncertain :
   rintro ⟨_,_,h,_⟩
   exact Bool.noConfusion h
 
--- @729 若在仍考虑的情形中终极目的的实现需要有规律的配合，而这种配合又要求道德世界原因，那么排除神与来世的立场不能再把终极目的当作可能。若要保留那种可能，须至少在一个实现情形中容许这个原因。|第二步的因果要求比偶尔受惠强。证明没有使用排除来世这一半，所需条件可从证明体看出。后一句是另起的条件句，不要求同时维持矛盾信念。
+-- @729 若在考虑范围内，终极目的实现须有规律的配合，而这种配合又须有道德世界原因，则有以下两项结论。只要所考虑的情形非空且其中处处排除神与来世，就没有一种这样的情形能实现终极目的。若范围内有实现情形，便至少有一种实现情形也容许这个原因。|第二步的因果要求比偶尔受惠强。证明没有使用排除来世这一半，所需条件可从证明体看出。后一句是另起的条件句，不要求同时维持矛盾信念。
 theorem hopeAndOrder {W : Type} (openTo author laterLife fulfills regular : W → Prop)
     (order : ∀ w, openTo w → fulfills w → regular w)
     (source : ∀ w, openTo w → regular w → author w) :

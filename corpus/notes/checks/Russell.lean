@@ -115,7 +115,7 @@ theorem clock :
       have a := step k (ih (by omega))
       simpa [tick,show k ≠ 23 by omega] using a
 
--- @2365 取零和二，后继仍为加一。全域传递的归纳成立，只从数走的归纳失败。|这个反例保留零和后继的两条不相混条件，缺少数域的封闭。与删去零的例子分开。
+-- @2365 数域只取零和二，后继仍为加一。零是数，数的后继相同便是同一个数，且数的后继不会是零。从零出发并要求性质在全域随取后继保持，能推出所有数都有该性质。若只要求以数为起点时保持，这条归纳就不成立。|这个反例保留零和后继的两条不相混条件，缺少数域的封闭。与删去零的例子分开。
 theorem skipOne :
     let N := fun n : Nat => n = 0 ∨ n = 2
     N 0 ∧ (∀ n m, N n → N m → n+1 = m+1 → n = m) ∧ (∀ n, N n → n+1 ≠ 0) ∧
@@ -157,7 +157,7 @@ theorem half :
 def evenSlot (n : Nat) := ∃ i, 2*i = n
 def listed (P : Nat → Prop) := P ≠ evenSlot
 
--- @2365 把所有谓词中恰好表示数域的那个从「类」中去掉，余五条按 1908 年字面仍成立。|第六例。这里改变「类」这个谓词，保留「是数」的解释。若论理系统已规定每个谓词都给一类，便不可照搬。
+-- @2365 把偶自然数当作数，后继取加二。偶数谓词本身不在所列类中。零是数，数的后继是数，数的后继相同则原数相同，且后继不为零。凡列出的类，若含零并对加二封闭，就含全部这样的数，且确有列出的类含零并对加二封闭。|第六例。这里改变「类」这个谓词，保留「是数」的解释。若论理系统已规定每个谓词都给一类，便不可照搬。
 theorem omittedClass :
     ¬ listed evenSlot ∧
     evenSlot 0 ∧
@@ -359,11 +359,11 @@ theorem tighten (T : SixLaws B) (p : B a c d) (q : B a b c) : B b c d := by
   · exact False.elim (clash T q h)
   · exact h
 
--- @2399 a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项，余下三项仍按此顺序有介于关系。|用到第 5 条。这里不要求点间另有新点。
+-- @2399 设介于关系满足所列各律。若 b 介于 a 和 c 之间，c 介于 b 和 d 之间，则 b 和 c 各自介于 a 和 d 之间。|用到第 5 条。这里不要求点间另有新点。
 theorem splice (T : BetweenLaws B) (p : B a b c) (q : B b c d) : B a b d ∧ B a c d :=
   ⟨T.turn (T.extend (T.turn q) (T.turn p)),T.extend p q⟩
 
--- @2401 按介于关系定义的直线不随给定两点的交换而变。|只要求介于关系允许交换两端，所生的方向尚未比较。
+-- @2401 若居间关系 B 在交换两端时保持，则任取两点 a 和 b，按 B 定义的直线不因交换 a 和 b 而改变。|只要求介于关系允许交换两端，所生的方向尚未比较。
 theorem swapAnchors (turn : ∀ {r s t}, B r s t → B t s r) (a b : A) :
     line B a b = line B b a := by
   have h {u v : A} : ∀ w, line B u v w → line B v u w := by
@@ -404,7 +404,7 @@ theorem shorter (T : BetweenLaws B) (p : B a b c) : line B a c = line B a b := b
       · exact ⟨2,.middle (T.extend e he)⟩
       · exact ⟨4,.east (T.extend p he)⟩
 
--- @2401 保持第一点，沿线另取异于它的第二点，得到同一直线。|两点在原来线上的相对方向没有限制。
+-- @2401 若 B 满足居间公理，x 在由 a、b 定出的直线上且 x 不同于 a，则 a、b 和 a、x 所定出的直线相同。|两点在原来线上的相对方向没有限制。
 theorem slide (T : BetweenLaws B) (ax : a ≠ x)
     (onLine : line B a b x) : line B a b = line B a x := by
   rcases onLine with ⟨_,h⟩
@@ -432,7 +432,7 @@ def Relative (B : A → A → A → Prop) (a x y : A) (i j : Nat) :=
   (2 ≤ i → B a x y) ∧
   (i = 0 → 2 ≤ j → B x a y)
 
--- @2398 从左向右一对点若都在 a 之前、都在 a 之后或分居两侧，三点的中间项依次为右点、左点或 a。|按五区的原定义逐区推出。a 本身为所取一点时三项条件均不触发。
+-- @2398 若 B 满足居间公理，x、y 按同一对基点 a、b 分别在第 i、j 区，且 i<j 或同区内 x 居左，则 j=0 时 y 在 x 与 a 之间，i≥2 时 x 在 a 与 y 之间，i=0 且 j≥2 时 a 在 x 与 y 之间。|按五区的原定义逐区推出。a 本身为所取一点时三项条件均不触发。
 theorem relativeTo (T : BetweenLaws B) {i j : Nat}
     (p : Zone B a b x i) (q : Zone B a b y j)
     (lt : i < j ∨ (i = j ∧ localLeft B a b i x y)) :
@@ -652,7 +652,7 @@ theorem rotate (h : round4 R j k l i) : round4 R i j k l := by
 
 def front (R : D → D → Prop) (i j k l : D) := R i j ∧ R i k ∧ R i l
 
--- @2395 严格序中四个不同点必有一个最早的点。|逐对比较，未使用良序或选择。
+-- @2395 严格全序中任取四个互异的点，其中必有一个点先于其余三个。|逐对比较，未使用良序或选择。
 theorem earliest (L : Serial R)
     (ij : i ≠ j) (ik : i ≠ k) (il : i ≠ l)
     (jk : j ≠ k) (jl : j ≠ l) (kl : k ≠ l) :
@@ -673,7 +673,7 @@ theorem earliest (L : Serial R)
 
 variable (f : D → A)
 
--- @2395 若每个递增四项都给分隔，且一组已分隔的四点中第一项最早，则只剩两个方向。|选定起点后，第三项必须在第二、第四项之间，否则与分隔的排他性冲突。
+-- @2395 若 S 满足分隔公理、R 是严格全序且每组严格递增四项的像满足 S，给定四项 i、j、k、l 的像满足 S 且 i 最早，则四项按 R 构成圆周交错排列。|选定起点后，第三项必须在第二、第四项之间，否则与分隔的排他性冲突。
 theorem fromFront (t : Laws S) (s : Serial R)
     (sound : ∀ a b c d, order4 R a b c d → S (f a) (f b) (f c) (f d))
     (h : S (f i) (f j) (f k) (f l)) (start : front R i j k l) :
@@ -721,7 +721,7 @@ theorem exactOn (t : Laws S) (s : Serial R)
 
 variable {b₀ c₀ : Rest p}
 
--- @2395 固定起点 p 和余下两个不同点，所生直线含 p 之外的每一点。|一般直线七条未必使别处的点也在线上，此处还用了分隔三分。
+-- @2395 若分隔关系满足所列各律，固定起点 p，在其余各点中取两个异点，沿 p 切开后由这两个点生成的直线就含 p 以外的每一点。|一般直线七条未必使别处的点也在线上，此处还用了分隔三分。
 theorem covers (t : Laws S) (h : b₀ ≠ c₀) (x : Rest p) :
     line (cut S p) b₀ c₀ x := by
   by_cases xb : x = b₀
@@ -763,7 +763,7 @@ theorem faithful (t : Laws S) (h : b₀ ≠ c₀) :
     · exact ⟨none,e.symm⟩
     · exact ⟨some ⟨⟨a,e⟩,covers t h _⟩,rfl⟩
 
--- @2395 起点在先，将固定的另两点按给定方向排入，其余点按五区顺序排，得到严格序。|三点必须预先指定。后两点的位置只规定其相对方向，不要求紧邻。
+-- @2395 设分隔关系满足所列各律。固定起点 p，在余下各点中取两个异点定向，依五区的规则排序，把 p 放在最前，所得先后关系是严格全序。|三点必须预先指定。后两点的位置只规定其相对方向，不要求紧邻。
 theorem ordered (t : Laws S) (h : b₀ ≠ c₀) :
     Serial (@before A S p b₀ c₀) := by
   have L := lineSerial (openAt t p).toSixLaws h
@@ -848,7 +848,7 @@ theorem cannot (s : Serial R) (h : sees R i j k) (g : sees R i k j) : False := b
   · exact s.diverse _ a
   · exact s.asymmetric _ _ a b
 
--- @2395 三个不同点，从第一点出发按既给方向，总能先遇到另两点中的一个。|六种线性排列归成两种定向。
+-- @2395 若 R 是严格全序且三点 i、j、k 两两相异，则从 i 出发按给定的循环方向看，或先见 j 再见 k，或先见 k 再见 j。|六种线性排列归成两种定向。
 theorem oneWay (s : Serial R) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     sees R i j k ∨ sees R i k j := by
   rcases s.connected _ _ ij with a|a <;> rcases s.connected _ _ ik with b|b
@@ -861,14 +861,14 @@ theorem oneWay (s : Serial R) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     · exact Or.inl (Or.inr (Or.inl ⟨c,b⟩))
     · exact Or.inr (Or.inr (Or.inl ⟨c,a⟩))
 
--- @2395 两对分隔等价于从一点看另三点，第三项在第二与第四项之间。|可沿两个方向读，合起来是八种排列。
+-- @2395 若 R 是严格全序，则 i、j、k、l 满足四项分隔，当且仅当从 i 看依次见到 j、k 且见到 k、l，或依次见到 l、k 且见到 k、j。|可沿两个方向读，合起来是八种排列。
 theorem eitherWay (s : Serial R) :
     round4 R i j k l ↔
       (sees R i j k ∧ sees R i k l) ∨ (sees R i l k ∧ sees R i k j) := by
   rw [together s, together s]
   simp only [direct,round4,or_assoc]
 
--- @2395 不论原严格序的端点、稠密性和长度，按两对交错所得关系都满足分隔诸条。|§§203–204 的一个充分条件。若点少于四个，三分条件没有实例可试。
+-- @2395 若 R 是严格全序，则由此序的四项交错排列所定义的圆周关系满足全部分隔公理。|§§203–204 的一个充分条件。若点少于四个，三分条件没有实例可试。
 theorem produces (s : Serial R) : Laws (round4 R) where
   strict := by
     intro a b c d h eq
@@ -927,7 +927,7 @@ theorem reversed (R : D → D → Prop) (i j k l : D) :
   simp only [round4, order4]
   simp only [and_left_comm,and_comm,and_assoc,or_left_comm,or_comm,or_assoc]
 
--- @2395 按英国、苏伊士、新西兰、旧金山的次序读，英国与新西兰由另两地分隔，换错一对便没有分隔。|用四个位置标记一次周游。反方向保持这一分隔，却改变从英国先到哪里。
+-- @2395 令 0 到 3 依次为英国、苏伊士、新西兰、旧金山。按自然数顺序，英国与新西兰由另两地分隔，英国与苏伊士却不由另两地分隔。反序下前一分隔仍成立。从英国依次见到苏伊士、旧金山，在原序成立，在反序不成立。|用四个位置标记一次周游。反方向保持这一分隔，却改变从英国先到哪里。
 theorem journey :
     let R := fun i j : Nat => i < j
     let Q := fun i j : Nat => j < i
@@ -944,7 +944,7 @@ open PhilosophyLean.Russell.Book.Kinds
 separate set D of possible bearers. Incompatibility means absence of a joint instance. -/
 def apart {D : Type u} (P : A → D → Prop) (x y : A) := ¬∃ d, P x d ∧ P y d
 
--- @2408 允许另取谓词的适用域，每个对称非自返关系都可以写作两谓词没有共同实例，且各谓词都有自己的实例。|把任意相容的一对作为一个可能的承载者。这里只按外延解释不相容。
+-- @2408 对域 A 上任意对称且无自环的关系 R，都可给每个 x 配一个在 A×A 上的谓词 P(x)，使 (x,x) 满足 P(x)，并使 R(x,y) 成立当且仅当 P(x)、P(y) 没有共同实例。|把任意相容的一对作为一个可能的承载者。这里只按外延解释不相容。
 theorem allSymmetric (R : A → A → Prop) (sym : ∀ x y, R x y → R y x)
     (none : ∀ x, ¬R x x) :
     ∃ P : A → A × A → Prop, (∀ x, P x (x,x)) ∧ ∀ x y, R x y ↔ apart P x y := by

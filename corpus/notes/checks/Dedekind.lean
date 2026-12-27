@@ -27,7 +27,7 @@ theorem bracketNat (D : Nat) : ∃ k : Nat, k*k ≤ D ∧ D < (k+1)*(k+1) := by
       simp only [Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one]
       omega
 
--- @2473 假设 D 严格夹在相邻平方之间且有正分母解，按第 13–14 页构成的新分母严格变小，分子、分母仍正且满足同一等式。|沿用原式 t′ = Du − λt 与 u′ = t − λu。用无减法的交叉积核对数值不变。
+-- @2473 若自然数 D 严格介于 l² 和 (l+1)² 之间，且自然数 t、u 满足 u>0、t²=Du²，令 v=t−lu、s=Du−lt，则 0<v<u、s>0、tv=us 且 s²=Dv²。|沿用原式 t′ = Du − λt 与 u′ = t − λu。用无减法的交叉积核对数值不变。
 theorem shorter (lo : l*l < D) (hi : D < (l+1)*(l+1)) (pos : 0 < u)
     (e : t*t = D*(u*u)) :
     let v := t-l*u
@@ -303,7 +303,7 @@ theorem openSide (l : Line R) (p : Proper R F) :
   obtain ⟨z,t,v⟩ := l.between r
   exact ⟨z,⟨j,h,v⟩,t⟩
 
--- @2478 两个下类取严格内部后相同，恰当原来的分配至多在一项上不同。|第 15–16 页同一个有理数产生两种切分的统一判准。稠密性用在反向，保证不同的两项之间还有一项。
+-- @2478 设底序稠密、两端开放且为严格全序。若 F、G 各向下封闭且内外都有项，则二者严格内部相同，当且仅当 F 与 G 至多在一项上不同。|第 15–16 页同一个有理数产生两种切分的统一判准。稠密性用在反向，保证不同的两项之间还有一项。
 theorem identify (l : Line R) (f : Proper R F) (g : Proper R G) :
     inner R F = inner R G ↔ onePlace F G := by
   have agree (h : inner R F = inner R G) (x y : A) (r : R x y) (k : ¬ (F y ↔ G y)) :
@@ -404,7 +404,7 @@ theorem completion (l : Line R) : Line (earlier (R:=R)) := by
 
 def trace (l : Line R) (H : RealOf R → Prop) (x : A) := H (base l x)
 
--- @2483 将实数的一次切分限制到来自原序列的那些数上，仍是两侧都不空的切分。|下侧取一个原项，上侧从不在某段里的原项出发。没有预设上下两类已有共同边界。
+-- @2483 设原序为无端点的稠密严格全序。若在其上构成的实数中，H 向下封闭且内外都有项，则沿原序的嵌入限制 H，所得下类仍向下封闭且内外都有项。|下侧取一个原项，上侧从不在某段里的原项出发。没有预设上下两类已有共同边界。
 theorem onBase (l : Line R) {H : RealOf R → Prop} (p : Proper earlier H) :
     Proper R (trace l H) := by
   obtain ⟨X,x⟩ := p.2.1
@@ -674,7 +674,7 @@ theorem missing :
 
 def lowerOf (x : Term) : Cut rel := base line x |>.val
 
--- @2482 按每项正下方的段来配，得到一个单射，但确实漏掉删点处的段。|非满射特指这一次配法。
+-- @2482 把每项配给它严格下方的段所成的映射 lowerOf 是单射，且不是满射。|非满射特指这一次配法。
 theorem naturalMap : Inj lowerOf ∧ ¬ Onto lowerOf := by
   constructor
   · intro x y e

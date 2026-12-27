@@ -14,6 +14,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop} {x y : A} (U : A → A → Prop), (∀ (x y : A), U x y → U y x) → (∀ (x y : A), P x y → ¬U x y) → (∀ (x y : A), ¬U x y → P x y ∨ P y x) → (U x y ↔ Recheck.Instants.O P x y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x y : A} (U : A → A → Prop), (∀ (x y : A), U x y → U y x) → (∀ (x y : A), P x y → Not (U x y)) → (∀ (x y : A), Not (U x y) → Or (P x y) (P y x)) → Iff (U x y) (@Recheck.Instants.O A P x y)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Instants.crossing`　[Lean 声明与证明](../checks/Instants.lean#L27) · [原条 2595](../entries/09-Russell.md#2595)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop}, Recheck.Instants.OrderFacts P → (Recheck.Instants.W P ↔ ∀ (a b c d : A), P a b → P c d → P a d ∨ P c b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, @Recheck.Instants.OrderFacts A P → Iff (@Recheck.Instants.W A P) (∀ (a b c d : A), P a b → P c d → Or (P a d) (P c b))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop} (I : Recheck.Instants.Instant P), A → ∃ (y : A), I.val y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} (I : @Recheck.Instants.Instant A P), A → @Exists A fun (y : A) => @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) I y
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Instants.pair`　[Lean 声明与证明](../checks/Instants.lean#L52) · [原条 2595](../entries/09-Russell.md#2595)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop} {x y : A} {I : Recheck.Instants.Instant P}, I.val x → I.val y → Recheck.Instants.O P x y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x y : A} {I : @Recheck.Instants.Instant A P}, @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) I x → @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) I y → @Recheck.Instants.O A P x y
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop} (I : Recheck.Instants.Instant P), ¬Recheck.Instants.Before I I
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} (I : @Recheck.Instants.Instant A P), Not (@Recheck.Instants.Before A P I I)
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Instants.includeWhen`　[Lean 声明与证明](../checks/Instants.lean#L61) · [原条 2595](../entries/09-Russell.md#2595)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop} {x : A} {I J : Recheck.Instants.Instant P}, ¬Recheck.Instants.Before I J → ¬Recheck.Instants.Before J I → I.val x → J.val x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x : A} {I J : @Recheck.Instants.Instant A P}, Not (@Recheck.Instants.Before A P I J) → Not (@Recheck.Instants.Before A P J I) → @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) I x → @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) J x
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop} (I J : Recheck.Instants.Instant P), I ≠ J → Recheck.Instants.Before I J ∨ Recheck.Instants.Before J I
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} (I J : @Recheck.Instants.Instant A P), @Ne (@Recheck.Instants.Instant A P) I J → Or (@Recheck.Instants.Before A P I J) (@Recheck.Instants.Before A P J I)
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.Instants.series`　[Lean 声明与证明](../checks/Instants.lean#L73) · [原条 2595](../entries/09-Russell.md#2595)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop}, Recheck.Instants.W P → PhilosophyLean.Russell.Book.Serial Recheck.Instants.Before
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, @Recheck.Instants.W A P → @PhilosophyLean.Russell.Book.Serial (@Recheck.Instants.Instant A P) (@Recheck.Instants.Before A P)
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop}, Recheck.Instants.OrderFacts P → Recheck.Instants.Covered P → PhilosophyLean.Russell.Book.Serial Recheck.Instants.Before → Recheck.Instants.W P
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, @Recheck.Instants.OrderFacts A P → @Recheck.Instants.Covered A P → @PhilosophyLean.Russell.Book.Serial (@Recheck.Instants.Instant A P) (@Recheck.Instants.Before A P) → @Recheck.Instants.W A P
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.Instants.itself`　[Lean 声明与证明](../checks/Instants.lean#L101) · [原条 2595](../entries/09-Russell.md#2595)
@@ -121,6 +193,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop}, (∀ (x : A), ¬P x x) → ∀ (d : A), Recheck.Instants.Initial P d d
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, (∀ (x : A), Not (P x x)) → ∀ (d : A), @Recheck.Instants.Initial A P d d
+~~~
+
+</details>
 
 ## S11
 
@@ -134,17 +214,33 @@
 ∀ {A : Type u_1} {P : A → A → Prop}, (∀ (x : A), ¬P x x) → Recheck.Instants.L P → ∀ (d : A), Recheck.Instants.Fixed P (Recheck.Instants.Initial P d)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, (∀ (x : A), Not (P x x)) → @Recheck.Instants.L A P → ∀ (d : A), @Recheck.Instants.Fixed A P (@Recheck.Instants.Initial A P d)
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Instants.first`　[Lean 声明与证明](../checks/Instants.lean#L120) · [原条 2595](../entries/09-Russell.md#2595)
 
-凡含 d 的瞬间都不在 d 的最初同时者之前。
+设先后关系无自环且满足条件 L。若瞬间 I 含 d，I 就不先于由 d 的最初同时者组成的瞬间。
 
 **范围**　若另有成列定理，这就给出了含 d 的首个瞬间。只看“不在它之前”仍然容许其他位置上的环路。
 
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop} {d : A} {I : Recheck.Instants.Instant P} (i : ∀ (x : A), ¬P x x) (l : Recheck.Instants.L P), I.val d → ¬Recheck.Instants.Before I (Recheck.Instants.start i ⋯ d)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {d : A} {I : @Recheck.Instants.Instant A P} (i : ∀ (x : A), Not (P x x)) (l : @Recheck.Instants.L A P), @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) I d → Not (@Recheck.Instants.Before A P I (@Recheck.Instants.start A P i ⋯ d))
+~~~
+
+</details>
 
 ⋯ 为 Lean 略写的证明项，展开见源文件。
 
@@ -160,6 +256,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop} {x y : A}, Recheck.Instants.W P → Recheck.Instants.O P x y → Recheck.Instants.Initial P x y ∨ Recheck.Instants.Initial P y x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x y : A}, @Recheck.Instants.W A P → @Recheck.Instants.O A P x y → Or (@Recheck.Instants.Initial A P x y) (@Recheck.Instants.Initial A P y x)
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.Instants.covers`　[Lean 声明与证明](../checks/Instants.lean#L134) · [原条 2595](../entries/09-Russell.md#2595)
@@ -171,6 +275,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop}, (∀ (x : A), ¬P x x) → Recheck.Instants.W P → Recheck.Instants.L P → Recheck.Instants.Covered P
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, (∀ (x : A), Not (P x x)) → @Recheck.Instants.W A P → @Recheck.Instants.L A P → @Recheck.Instants.Covered A P
+~~~
+
+</details>
 
 ## S15
 
@@ -184,6 +296,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop} {x y : A}, (∀ (x : A), ¬P x x) → Recheck.Instants.W P → Recheck.Instants.L P → (P x y ↔ ∀ (I J : Recheck.Instants.Instant P), I.val x → J.val y → Recheck.Instants.Before I J)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x y : A}, (∀ (x : A), Not (P x x)) → @Recheck.Instants.W A P → @Recheck.Instants.L A P → Iff (P x y) (∀ (I J : @Recheck.Instants.Instant A P), @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) I x → @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) J y → @Recheck.Instants.Before A P I J)
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.Instants.interval`　[Lean 声明与证明](../checks/Instants.lean#L153) · [原条 2595](../entries/09-Russell.md#2595)
@@ -195,6 +315,14 @@
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop} {x : A} {I J K : Recheck.Instants.Instant P}, PhilosophyLean.Russell.Book.Serial Recheck.Instants.Before → I.val x → K.val x → Recheck.Instants.Before I J → Recheck.Instants.Before J K → J.val x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x : A} {I J K : @Recheck.Instants.Instant A P}, @PhilosophyLean.Russell.Book.Serial (@Recheck.Instants.Instant A P) (@Recheck.Instants.Before A P) → @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) I x → @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) K x → @Recheck.Instants.Before A P I J → @Recheck.Instants.Before A P J K → @Subtype.val (A → Prop) (fun (I : A → Prop) => @Recheck.Instants.Fixed A P I) J x
+~~~
+
+</details>
 
 ## S17
 
@@ -208,6 +336,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop} {I J : Recheck.Instants.Instant P}, (∀ (x : A), ¬P x x) → Recheck.Instants.L P → Recheck.Instants.Filling P → Recheck.Instants.Before I J → ∃ (K : Recheck.Instants.Instant P), Recheck.Instants.Before I K ∧ Recheck.Instants.Before K J
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {I J : @Recheck.Instants.Instant A P}, (∀ (x : A), Not (P x x)) → @Recheck.Instants.L A P → @Recheck.Instants.Filling A P → @Recheck.Instants.Before A P I J → @Exists (@Recheck.Instants.Instant A P) fun (K : @Recheck.Instants.Instant A P) => And (@Recheck.Instants.Before A P I K) (@Recheck.Instants.Before A P K J)
+~~~
+
+</details>
+
 ## S18
 
 `Recheck.Instants.earlyInitial`　[Lean 声明与证明](../checks/Instants.lean#L177) · [原条 2595](../entries/09-Russell.md#2595)
@@ -220,11 +356,19 @@
 ∀ {A : Type u_1} {P : A → A → Prop} {x d : A}, (∀ (x : A), ¬P x x) → Recheck.Instants.Early P x d → Recheck.Instants.Initial P d x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x d : A}, (∀ (x : A), Not (P x x)) → @Recheck.Instants.Early A P x d → @Recheck.Instants.Initial A P d x
+~~~
+
+</details>
+
 ## S19
 
 `Recheck.Instants.precursors`　[Lean 声明与证明](../checks/Instants.lean#L181) · [原条 2595](../entries/09-Russell.md#2595)
 
-原事件与早期部分有相同的严格前件。
+若事件的先后关系传递且无自环，且 x 是 d 的早期部分，则任一事件 z 先于 d 当且仅当 z 先于 x。
 
 **范围**　还使用完全在先的传递性。由此看到“早期”限制了哪一个端点。
 
@@ -232,17 +376,33 @@
 ∀ {A : Type u_1} {P : A → A → Prop} {x z d : A}, Recheck.Instants.OrderFacts P → Recheck.Instants.Early P x d → (P z d ↔ P z x)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x z d : A}, @Recheck.Instants.OrderFacts A P → @Recheck.Instants.Early A P x d → Iff (P z d) (P z x)
+~~~
+
+</details>
+
 ## S20
 
 `Recheck.Instants.impliesL`　[Lean 声明与证明](../checks/Instants.lean#L190) · [原条 2595](../entries/09-Russell.md#2595)
 
-以早期部分作见证的附加假定蕴含第四讲的条件 e。
+设无事件先于自身。若每当 x 与 d 重叠而 x 先于 y 时，都有 d 的一个早期部分先于 y，那么在同样条件下也总有 d 的一个最初同时者先于 y。
 
 **范围**　同一见证够用。从最初同时者回推早期部分另有障碍。
 
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop}, (∀ (x : A), ¬P x x) → Recheck.Instants.M P → Recheck.Instants.L P
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, (∀ (x : A), Not (P x x)) → @Recheck.Instants.M A P → @Recheck.Instants.L A P
+~~~
+
+</details>
 
 ## S21
 
@@ -256,17 +416,33 @@
 ∀ {A : Type u_1} {P : A → A → Prop}, Recheck.Instants.OrderFacts P → Recheck.Instants.M P → Recheck.Instants.W P
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, @Recheck.Instants.OrderFacts A P → @Recheck.Instants.M A P → @Recheck.Instants.W A P
+~~~
+
+</details>
+
 ## S22
 
 `Recheck.Instants.coincidences`　[Lean 声明与证明](../checks/Instants.lean#L205) · [原条 2595](../entries/09-Russell.md#2595)
 
-加上早期部分假定，事件的开始恰好就是它的最初同时者全体。
+若无事件先于自身，且每当 x 与 d 重叠而 x 先于 y 时都有 d 的某个早期部分先于 y，则每个事件的开始恰是它的最初同时者全体。
 
 **范围**　定义“开始”量化到一切早期部分。原事件本身也算自己的早期部分。
 
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop} {d : A}, (∀ (x : A), ¬P x x) → Recheck.Instants.M P → Recheck.Instants.Beginning P d = Recheck.Instants.Initial P d
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {d : A}, (∀ (x : A), Not (P x x)) → @Recheck.Instants.M A P → @Eq (A → Prop) (@Recheck.Instants.Beginning A P d) (@Recheck.Instants.Initial A P d)
+~~~
+
+</details>
 
 ## S23
 
@@ -280,6 +456,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop}, Recheck.Instants.OrderFacts P → Recheck.Instants.M P → PhilosophyLean.Russell.Book.Serial Recheck.Instants.Before ∧ Recheck.Instants.Covered P ∧ ∀ (d : A), Recheck.Instants.Fixed P (Recheck.Instants.Beginning P d) ∧ Recheck.Instants.Beginning P d d
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, @Recheck.Instants.OrderFacts A P → @Recheck.Instants.M A P → And (@PhilosophyLean.Russell.Book.Serial (@Recheck.Instants.Instant A P) (@Recheck.Instants.Before A P)) (And (@Recheck.Instants.Covered A P) (∀ (d : A), And (@Recheck.Instants.Fixed A P (@Recheck.Instants.Beginning A P d)) (@Recheck.Instants.Beginning A P d d)))
+~~~
+
+</details>
+
 ## S24
 
 `Recheck.Instants.basic`　[Lean 声明与证明](../checks/Instants.lean#L233) · [原条 2595](../entries/09-Russell.md#2595)
@@ -292,11 +476,19 @@
 ∀ {A : Type u_1} {P : A → A → Prop}, PhilosophyLean.Russell.Book.Serial P → Recheck.Instants.OrderFacts (Recheck.Instants.Copies P)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, @PhilosophyLean.Russell.Book.Serial A P → @Recheck.Instants.OrderFacts (Prod Bool A) (@Recheck.Instants.Copies A P)
+~~~
+
+</details>
+
 ## S25
 
 `Recheck.Instants.transversal`　[Lean 声明与证明](../checks/Instants.lean#L239) · [原条 2595](../entries/09-Russell.md#2595)
 
-两列各任取一个事件，就得到一个瞬间。
+把同一严格全序复制两份，列间一概重叠。从两列各任选一项，所得的事件组就构成一个瞬间。
 
 **范围**　若添加别的事件，必和自己同列的已选项分离。证明固定点等式的两个方向。
 
@@ -304,11 +496,19 @@
 ∀ {A : Type u_1} {P : A → A → Prop}, PhilosophyLean.Russell.Book.Serial P → ∀ (a : Bool → A), Recheck.Instants.Fixed (Recheck.Instants.Copies P) (Recheck.Instants.Across a)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, @PhilosophyLean.Russell.Book.Serial A P → ∀ (a : Bool → A), @Recheck.Instants.Fixed (Prod Bool A) (@Recheck.Instants.Copies A P) (@Recheck.Instants.Across A a)
+~~~
+
+</details>
+
 ## S26
 
 `Recheck.Instants.both`　[Lean 声明与证明](../checks/Instants.lean#L254) · [原条 2595](../entries/09-Russell.md#2595)
 
-两列中任意重叠的一对同处某瞬间。
+把同一严格全序复制成两列，只保留各列内部的先后关系。如此得到的事件中，任一对重叠者都能同处某一瞬间。
 
 **范围**　同列时这两个事件相等。异列时各取给定的一个。
 
@@ -316,17 +516,33 @@
 ∀ {A : Type u_1} {P : A → A → Prop}, PhilosophyLean.Russell.Book.Serial P → Recheck.Instants.Covered (Recheck.Instants.Copies P)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, @PhilosophyLean.Russell.Book.Serial A P → @Recheck.Instants.Covered (Prod Bool A) (@Recheck.Instants.Copies A P)
+~~~
+
+</details>
+
 ## S27
 
 `Recheck.Instants.starts`　[Lean 声明与证明](../checks/Instants.lean#L266) · [原条 2595](../entries/09-Russell.md#2595)
 
-若每列都有首项，第四讲的条件 e 也满足。
+把有首项 d 的同一严格全序复制两份，列间一概重叠。则每当 x 与某事件 e 重叠且 x 先于 y，就有 e 的一个最初同时者先于 y。
 
 **范围**　同列且重叠时取给定事件自己，异列时取较早事件所在列的首项。
 
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop} {d : A}, PhilosophyLean.Russell.Book.Serial P → (∀ (z : A), ¬P z d) → Recheck.Instants.L (Recheck.Instants.Copies P)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {d : A}, @PhilosophyLean.Russell.Book.Serial A P → (∀ (z : A), Not (P z d)) → @Recheck.Instants.L (Prod Bool A) (@Recheck.Instants.Copies A P)
+~~~
+
+</details>
 
 ## S28
 
@@ -340,6 +556,14 @@
 ∀ {A : Type u_1} {P : A → A → Prop} {x y : A}, PhilosophyLean.Russell.Book.Serial P → P x y → ∃ (I : Recheck.Instants.Instant (Recheck.Instants.Copies P)), ∃ (J : Recheck.Instants.Instant (Recheck.Instants.Copies P)), Recheck.Instants.Before I J ∧ Recheck.Instants.Before J I
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x y : A}, @PhilosophyLean.Russell.Book.Serial A P → P x y → @Exists (@Recheck.Instants.Instant (Prod Bool A) (@Recheck.Instants.Copies A P)) fun (I : @Recheck.Instants.Instant (Prod Bool A) (@Recheck.Instants.Copies A P)) => @Exists (@Recheck.Instants.Instant (Prod Bool A) (@Recheck.Instants.Copies A P)) fun (J : @Recheck.Instants.Instant (Prod Bool A) (@Recheck.Instants.Copies A P)) => And (@Recheck.Instants.Before (Prod Bool A) (@Recheck.Instants.Copies A P) I J) (@Recheck.Instants.Before (Prod Bool A) (@Recheck.Instants.Copies A P) J I)
+~~~
+
+</details>
+
 ## S29
 
 `Recheck.Instants.four`　[Lean 声明与证明](../checks/Instants.lean#L287) · [原条 2595](../entries/09-Russell.md#2595)
@@ -351,6 +575,14 @@
 ~~~text
 let P := Recheck.Instants.Copies fun (a b : Bool) => a = false ∧ b = true; Recheck.Instants.OrderFacts P ∧ Recheck.Instants.L P ∧ Recheck.Instants.Covered P ∧ ¬PhilosophyLean.Russell.Book.Serial Recheck.Instants.Before
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let P := @Recheck.Instants.Copies Bool fun (a b : Bool) => And (@Eq Bool a false) (@Eq Bool b true); And (@Recheck.Instants.OrderFacts (Prod Bool Bool) P) (And (@Recheck.Instants.L (Prod Bool Bool) P) (And (@Recheck.Instants.Covered (Prod Bool Bool) P) (Not (@PhilosophyLean.Russell.Book.Serial (@Recheck.Instants.Instant (Prod Bool Bool) P) (@Recheck.Instants.Before (Prod Bool Bool) P)))))
+~~~
+
+</details>
 
 ## S30
 
@@ -364,11 +596,19 @@ let P := Recheck.Instants.Copies fun (a b : Bool) => a = false ∧ b = true; Rec
 ∀ {A : Type u_1} {P : A → A → Prop}, PhilosophyLean.Russell.Book.Serial P → PhilosophyLean.Russell.Book.Infinite.Dense P → Recheck.Instants.Filling (Recheck.Instants.Copies P)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, @PhilosophyLean.Russell.Book.Serial A P → @PhilosophyLean.Russell.Book.Infinite.Dense A P → @Recheck.Instants.Filling (Prod Bool A) (@Recheck.Instants.Copies A P)
+~~~
+
+</details>
+
 ## S31
 
 `Recheck.Instants.allThree`　[Lean 声明与证明](../checks/Instants.lean#L306) · [原条 2595](../entries/09-Russell.md#2595)
 
-即使把第四讲注 17 的三组条件合用，仍不能保证瞬间成列。
+取两份依 before 排列的序，列间一概重叠。先后关系传递且无自环，若 x 与 d 重叠而 x 先于 y，便有 d 的一个最初同时者先于 y。每当 x 先于 y 都有重叠的 u、v 使 x 先于 u、v 先于 y。每对重叠事件共处某一瞬间，瞬间的先后却不构成严格全序。
 
 **范围**　取两份包括端点的实数段列。每份内部稠密。两份之间保持重叠，最小反例里的环依然存在。
 
@@ -376,17 +616,33 @@ let P := Recheck.Instants.Copies fun (a b : Bool) => a = false ∧ b = true; Rec
 let P := Recheck.Instants.Copies PhilosophyLean.Russell.Book.Infinite.before; Recheck.Instants.OrderFacts P ∧ Recheck.Instants.L P ∧ Recheck.Instants.Filling P ∧ Recheck.Instants.Covered P ∧ ¬PhilosophyLean.Russell.Book.Serial Recheck.Instants.Before
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let P := @Recheck.Instants.Copies (@PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt) PhilosophyLean.Russell.Book.Infinite.before; And (@Recheck.Instants.OrderFacts (Prod Bool (@PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt)) P) (And (@Recheck.Instants.L (Prod Bool (@PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt)) P) (And (@Recheck.Instants.Filling (Prod Bool (@PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt)) P) (And (@Recheck.Instants.Covered (Prod Bool (@PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt)) P) (Not (@PhilosophyLean.Russell.Book.Serial (@Recheck.Instants.Instant (Prod Bool (@PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt)) P) (@Recheck.Instants.Before (Prod Bool (@PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt)) P))))))
+~~~
+
+</details>
+
 ## S32
 
 `Recheck.Instants.unequal`　[Lean 声明与证明](../checks/Instants.lean#L322) · [原条 2595](../entries/09-Russell.md#2595)
 
-维纳式传递和条件 e 一起仍不蕴含早期部分假定。
+在首尾相接的四个闭区间上，以前一区间的右端点严格小于后一区间的左端点为在先。这一关系无自环且传递，满足维纳式传递和条件 L，却不满足早期部分假定 M。
 
 **范围**　四个首尾相接的闭区间。第 1 项与第 2 项重叠且先于第 3 项，能作最初同时者，但第 0 项与它重叠而不与第 2 项重叠。
 
 ~~~text
 Recheck.Instants.OrderFacts Recheck.Instants.Chain ∧ Recheck.Instants.W Recheck.Instants.Chain ∧ Recheck.Instants.L Recheck.Instants.Chain ∧ ¬Recheck.Instants.M Recheck.Instants.Chain
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Instants.OrderFacts (Fin 4) Recheck.Instants.Chain) (And (@Recheck.Instants.W (Fin 4) Recheck.Instants.Chain) (And (@Recheck.Instants.L (Fin 4) Recheck.Instants.Chain) (Not (@Recheck.Instants.M (Fin 4) Recheck.Instants.Chain))))
+~~~
+
+</details>
 
 ## S33
 
@@ -400,6 +656,14 @@ Recheck.Instants.OrderFacts Recheck.Instants.Chain ∧ Recheck.Instants.W Rechec
 Recheck.Instants.Fixed Recheck.Instants.Chain (Recheck.Instants.Initial Recheck.Instants.Chain 2) ∧ ¬Recheck.Instants.Fixed Recheck.Instants.Chain (Recheck.Instants.Beginning Recheck.Instants.Chain 2)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Instants.Fixed (Fin 4) Recheck.Instants.Chain (@Recheck.Instants.Initial (Fin 4) Recheck.Instants.Chain 2)) (Not (@Recheck.Instants.Fixed (Fin 4) Recheck.Instants.Chain (@Recheck.Instants.Beginning (Fin 4) Recheck.Instants.Chain 2)))
+~~~
+
+</details>
+
 ## S34
 
 `Recheck.Instants.window`　[Lean 声明与证明](../checks/Instants.lean#L364) · [原条 2595](../entries/09-Russell.md#2595)
@@ -411,6 +675,14 @@ Recheck.Instants.Fixed Recheck.Instants.Chain (Recheck.Instants.Initial Recheck.
 ~~~text
 ∀ (j : Fin 3), Recheck.Instants.Fixed Recheck.Instants.Gap (Recheck.Instants.Window j)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (j : Fin 3), @Recheck.Instants.Fixed (Fin 5) Recheck.Instants.Gap (Recheck.Instants.Window j)
+~~~
+
+</details>
 
 ## S35
 
@@ -424,6 +696,14 @@ Recheck.Instants.Fixed Recheck.Instants.Chain (Recheck.Instants.Initial Recheck.
 ∀ {A : Type u_1} {P : A → A → Prop} {U V : A → Prop}, Recheck.Instants.Fixed P U → (∀ (x : A), U x → V x) → (∀ (x y : A), V x → V y → Recheck.Instants.O P x y) → U = V
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {U V : A → Prop}, @Recheck.Instants.Fixed A P U → (∀ (x : A), U x → V x) → (∀ (x y : A), V x → V y → @Recheck.Instants.O A P x y) → @Eq (A → Prop) U V
+~~~
+
+</details>
+
 ## S36
 
 `Recheck.Instants.five`　[Lean 声明与证明](../checks/Instants.lean#L384) · [原条 2595](../entries/09-Russell.md#2595)
@@ -435,6 +715,14 @@ Recheck.Instants.Fixed Recheck.Instants.Chain (Recheck.Instants.Initial Recheck.
 ~~~text
 ∀ {U : Fin 5 → Prop}, Recheck.Instants.Fixed Recheck.Instants.Gap U ↔ (∃ (j : Fin 3), U = Recheck.Instants.Window j) ∧ U 2
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {U : Fin 5 → Prop}, Iff (@Recheck.Instants.Fixed (Fin 5) Recheck.Instants.Gap U) (And (@Exists (Fin 3) fun (j : Fin 3) => @Eq (Fin 5 → Prop) U (Recheck.Instants.Window j)) (U 2))
+~~~
+
+</details>
 
 ## S37
 
@@ -448,6 +736,14 @@ Recheck.Instants.Fixed Recheck.Instants.Chain (Recheck.Instants.Initial Recheck.
 ∀ {A : Type u_1} {x y z : A} {t : A → Prop}, Recheck.Instants.At t x y → Recheck.Instants.At t y z → Recheck.Instants.At t x z
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {x y z : A} {t : A → Prop}, @Recheck.Instants.At A t x y → @Recheck.Instants.At A t y z → @Recheck.Instants.At A t x z
+~~~
+
+</details>
+
 ## S38
 
 `Recheck.Instants.someGroup`　[Lean 声明与证明](../checks/Instants.lean#L425) · [原条 2595](../entries/09-Russell.md#2595)
@@ -460,11 +756,19 @@ Recheck.Instants.Fixed Recheck.Instants.Chain (Recheck.Instants.Initial Recheck.
 Recheck.Instants.Together Recheck.Instants.Gap 0 2 ∧ Recheck.Instants.Together Recheck.Instants.Gap 2 4 ∧ ¬Recheck.Instants.Together Recheck.Instants.Gap 0 4
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Instants.Together (Fin 5) Recheck.Instants.Gap 0 2) (And (@Recheck.Instants.Together (Fin 5) Recheck.Instants.Gap 2 4) (Not (@Recheck.Instants.Together (Fin 5) Recheck.Instants.Gap 0 4)))
+~~~
+
+</details>
+
 ## S39
 
 `Recheck.Instants.persists`　[Lean 声明与证明](../checks/Instants.lean#L432) · [原条 2595](../entries/09-Russell.md#2595)
 
-当“其间”专指两边都完全在先，若一项和首末两项重叠，它就和中间项重叠。
+若先后关系传递且无自环，d 与 x 和 z 分别重叠，且 x 先于 y、y 先于 z，则 d 也与 y 重叠。
 
 **范围**　第 231 页连续存在的一个受限读法。原文还使用可以伴有重叠的较早关系，两者不能随意替换。
 
@@ -472,17 +776,33 @@ Recheck.Instants.Together Recheck.Instants.Gap 0 2 ∧ Recheck.Instants.Together
 ∀ {A : Type u_1} {P : A → A → Prop} {x y z d : A}, Recheck.Instants.OrderFacts P → Recheck.Instants.O P d x → Recheck.Instants.O P d z → P x y → P y z → Recheck.Instants.O P d y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {x y z d : A}, @Recheck.Instants.OrderFacts A P → @Recheck.Instants.O A P d x → @Recheck.Instants.O A P d z → P x y → P y z → @Recheck.Instants.O A P d y
+~~~
+
+</details>
+
 ## S40
 
 `Recheck.Instants.distinct`　[Lean 声明与证明](../checks/Instants.lean#L443) · [原条 2595](../entries/09-Russell.md#2595)
 
-当“较早”由某两个占据的瞬间一先一后给出时，对不同的瞬间，两种比较相合。
+若先后关系无自环，满足维纳式传递及最初同时者条件 L，则对不同瞬间 I、J，I 中每个事件相对 J 中每个事件都可找到所占瞬间来见证较早，当且仅当 I 先于 J。
 
 **范围**　把第四讲想要恢复的较早关系代入第 229 页。若瞬间反序，第 232 页的见证会排除一对事件的较早关系。
 
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop} {I J : Recheck.Instants.Instant P}, (∀ (x : A), ¬P x x) → Recheck.Instants.W P → Recheck.Instants.L P → I ≠ J → (Recheck.Instants.EveryEarlier I J ↔ Recheck.Instants.Before I J)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop} {I J : @Recheck.Instants.Instant A P}, (∀ (x : A), Not (P x x)) → @Recheck.Instants.W A P → @Recheck.Instants.L A P → @Ne (@Recheck.Instants.Instant A P) I J → Iff (@Recheck.Instants.EveryEarlier A P I J) (@Recheck.Instants.Before A P I J)
+~~~
+
+</details>
 
 ## S41
 
@@ -496,6 +816,14 @@ Recheck.Instants.Together Recheck.Instants.Gap 0 2 ∧ Recheck.Instants.Together
 Recheck.Instants.OrderFacts Recheck.Instants.Lasting ∧ Recheck.Instants.M Recheck.Instants.Lasting
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Instants.OrderFacts (Prod Bool Nat) Recheck.Instants.Lasting) (@Recheck.Instants.M (Prod Bool Nat) Recheck.Instants.Lasting)
+~~~
+
+</details>
+
 ## S42
 
 `Recheck.Instants.limitFixed`　[Lean 声明与证明](../checks/Instants.lean#L468) · [原条 2595](../entries/09-Russell.md#2595)
@@ -508,6 +836,14 @@ Recheck.Instants.OrderFacts Recheck.Instants.Lasting ∧ Recheck.Instants.M Rech
 Recheck.Instants.Fixed Recheck.Instants.Lasting fun (x : Bool × Nat) => x.fst = true
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.Instants.Fixed (Prod Bool Nat) Recheck.Instants.Lasting fun (x : Prod Bool Nat) => @Eq Bool (@Prod.fst Bool Nat x) true
+~~~
+
+</details>
+
 ## S43
 
 `Recheck.Instants.selfTest`　[Lean 声明与证明](../checks/Instants.lean#L480) · [原条 2595](../entries/09-Russell.md#2595)
@@ -519,3 +855,11 @@ Recheck.Instants.Fixed Recheck.Instants.Lasting fun (x : Bool × Nat) => x.fst =
 ~~~text
 ∃ (I : Recheck.Instants.Instant Recheck.Instants.Lasting), Recheck.Instants.EveryEarlier I I ∧ ¬Recheck.Instants.Before I I
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (@Recheck.Instants.Instant (Prod Bool Nat) Recheck.Instants.Lasting) fun (I : @Recheck.Instants.Instant (Prod Bool Nat) Recheck.Instants.Lasting) => And (@Recheck.Instants.EveryEarlier (Prod Bool Nat) Recheck.Instants.Lasting I I) (Not (@Recheck.Instants.Before (Prod Bool Nat) Recheck.Instants.Lasting I I))
+~~~
+
+</details>

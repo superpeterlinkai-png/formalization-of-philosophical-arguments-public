@@ -118,6 +118,8 @@ def prepare(cards, index, snippet):
             row = more[name]
             require(row["line"] == n and row["file"] == file, name + " supplementary anchor")
             rec.update(formula=row["formula"], back=row["back"], limit=row["limit"])
+            if row["expanded"] != row["formula"]:
+                rec["expanded"] = row["expanded"]
             if row["entry"]:
                 rec["parent"] = row["entry"]
                 cards[refs[row["entry"]]].setdefault("checks", []).append(key)

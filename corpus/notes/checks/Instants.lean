@@ -116,7 +116,7 @@ theorem fixed (i : ∀ x, ¬P x x) (l : L P) (d : A) : Fixed P (Initial P d) := 
 def start (i : ∀ x, ¬P x x) (l : L P) (d : A) : Instant P :=
   ⟨Initial P d,fixed i l d⟩
 
--- @2595 凡含 d 的瞬间都不在 d 的最初同时者之前。|若另有成列定理，这就给出了含 d 的首个瞬间。只看“不在它之前”仍然容许其他位置上的环路。
+-- @2595 设先后关系无自环且满足条件 L。若瞬间 I 含 d，I 就不先于由 d 的最初同时者组成的瞬间。|若另有成列定理，这就给出了含 d 的首个瞬间。只看“不在它之前”仍然容许其他位置上的环路。
 theorem first (i : ∀ x, ¬P x x) (l : L P) (t : I.val d) : ¬ Before I (start i l d) := by
   rintro ⟨x,y,a,b,p⟩
   exact b.2 x (pair (I:=I) a t) p
@@ -177,7 +177,7 @@ def M (P : A → A → Prop) :=
 theorem earlyInitial (i : ∀ x, ¬P x x) (e : Early P x d) : Initial P d x :=
   ⟨e.1 x ⟨i x,i x⟩,fun z t p => e.2 z p t⟩
 
--- @2595 原事件与早期部分有相同的严格前件。|还使用完全在先的传递性。由此看到“早期”限制了哪一个端点。
+-- @2595 若事件的先后关系传递且无自环，且 x 是 d 的早期部分，则任一事件 z 先于 d 当且仅当 z 先于 x。|还使用完全在先的传递性。由此看到“早期”限制了哪一个端点。
 theorem precursors (o : OrderFacts P) (e : Early P x d) : P z d ↔ P z x := by
   have a := (earlyInitial o.irr e).1
   constructor
@@ -186,7 +186,7 @@ theorem precursors (o : OrderFacts P) (e : Early P x d) : P z d ↔ P z x := by
   · intro p
     exact Classical.byContradiction fun n => e.2 z p ⟨n,fun q => a.2 (o.tr q p)⟩
 
--- @2595 以早期部分作见证的附加假定蕴含第四讲的条件 e。|同一见证够用。从最初同时者回推早期部分另有障碍。
+-- @2595 设无事件先于自身。若每当 x 与 d 重叠而 x 先于 y 时，都有 d 的一个早期部分先于 y，那么在同样条件下也总有 d 的一个最初同时者先于 y。|同一见证够用。从最初同时者回推早期部分另有障碍。
 theorem impliesL (i : ∀ x, ¬P x x) (m : M P) : L P := by
   intro x d y h p
   obtain ⟨u,e,t⟩ := m h p
@@ -201,7 +201,7 @@ theorem impliesW (o : OrderFacts P) (m : M P) : W P := by
   obtain ⟨u,e,uy⟩ := m xw xy
   exact h.2 (o.tr ((precursors o e).mp zw) uy)
 
--- @2595 加上早期部分假定，事件的开始恰好就是它的最初同时者全体。|定义“开始”量化到一切早期部分。原事件本身也算自己的早期部分。
+-- @2595 若无事件先于自身，且每当 x 与 d 重叠而 x 先于 y 时都有 d 的某个早期部分先于 y，则每个事件的开始恰是它的最初同时者全体。|定义“开始”量化到一切早期部分。原事件本身也算自己的早期部分。
 theorem coincidences (i : ∀ x, ¬P x x) (m : M P) :
     Beginning P d = Initial P d := by
   funext x
@@ -235,7 +235,7 @@ theorem basic (o : Serial P) : OrderFacts (Copies P) :=
 
 def Across (a : Bool → A) (x : Bool × A) := x.2 = a x.1
 
--- @2595 两列各任取一个事件，就得到一个瞬间。|若添加别的事件，必和自己同列的已选项分离。证明固定点等式的两个方向。
+-- @2595 把同一严格全序复制两份，列间一概重叠。从两列各任选一项，所得的事件组就构成一个瞬间。|若添加别的事件，必和自己同列的已选项分离。证明固定点等式的两个方向。
 theorem transversal (o : Serial P) (a : Bool → A) : Fixed (Copies P) (Across a) := by
   intro x
   constructor
@@ -250,7 +250,7 @@ theorem transversal (o : Serial P) (a : Bool → A) : Fixed (Copies P) (Across a
     exact Classical.byContradiction fun ne => (o.connected x.2 (a x.1) ne).elim
       (fun p => t.1 ⟨rfl,p⟩) (fun p => t.2 ⟨rfl,p⟩)
 
--- @2595 两列中任意重叠的一对同处某瞬间。|同列时这两个事件相等。异列时各取给定的一个。
+-- @2595 把同一严格全序复制成两列，只保留各列内部的先后关系。如此得到的事件中，任一对重叠者都能同处某一瞬间。|同列时这两个事件相等。异列时各取给定的一个。
 theorem both (o : Serial P) : Covered (Copies P) := by
   intro x y h
   let a := fun b => if b = x.1 then x.2 else y.2
@@ -262,7 +262,7 @@ theorem both (o : Serial P) : Covered (Copies P) := by
       (fun p => h.2 ⟨e,p⟩) (fun p => h.1 ⟨e.symm,p⟩)
   · simp [a,e]
 
--- @2595 若每列都有首项，第四讲的条件 e 也满足。|同列且重叠时取给定事件自己，异列时取较早事件所在列的首项。
+-- @2595 把有首项 d 的同一严格全序复制两份，列间一概重叠。则每当 x 与某事件 e 重叠且 x 先于 y，就有 e 的一个最初同时者先于 y。|同列且重叠时取给定事件自己，异列时取较早事件所在列的首项。
 theorem starts (o : Serial P) (f : ∀ z, ¬P z d) : L (Copies P) := by
   intro x t y h p
   by_cases e : x.1 = t.1
@@ -302,7 +302,7 @@ theorem copiesDense (o : Serial P) (d : Dense P) : Filling (Copies P) := by
   have i := (basic o).irr (x.1,z)
   exact ⟨(x.1,z),(x.1,z),⟨rfl,a⟩,⟨i,i⟩,p.1,b⟩
 
--- @2595 即使把第四讲注 17 的三组条件合用，仍不能保证瞬间成列。|取两份包括端点的实数段列。每份内部稠密。两份之间保持重叠，最小反例里的环依然存在。
+-- @2595 取两份依 before 排列的序，列间一概重叠。先后关系传递且无自环，若 x 与 d 重叠而 x 先于 y，便有 d 的一个最初同时者先于 y。每当 x 先于 y 都有重叠的 u、v 使 x 先于 u、v 先于 y。每对重叠事件共处某一瞬间，瞬间的先后却不构成严格全序。|取两份包括端点的实数段列。每份内部稠密。两份之间保持重叠，最小反例里的环依然存在。
 theorem allThree :
     let P := Copies before
     OrderFacts P ∧ L P ∧ Filling P ∧ Covered P ∧ ¬Serial (@Before _ P) := by
@@ -318,7 +318,7 @@ theorem allThree :
 /- 四个闭区间 [0,1]、[1,2]、[2,3]、[3,4]。下标为左端点。 -/
 def Chain (a b : Fin 4) := a.val + 1 < b.val
 
--- @2595 维纳式传递和条件 e 一起仍不蕴含早期部分假定。|四个首尾相接的闭区间。第 1 项与第 2 项重叠且先于第 3 项，能作最初同时者，但第 0 项与它重叠而不与第 2 项重叠。
+-- @2595 在首尾相接的四个闭区间上，以前一区间的右端点严格小于后一区间的左端点为在先。这一关系无自环且传递，满足维纳式传递和条件 L，却不满足早期部分假定 M。|四个首尾相接的闭区间。第 1 项与第 2 项重叠且先于第 3 项，能作最初同时者，但第 0 项与它重叠而不与第 2 项重叠。
 theorem unequal :
     OrderFacts Chain ∧ W Chain ∧ L Chain ∧ ¬M Chain := by
   refine ⟨⟨?_,?_⟩,?_,?_,?_⟩
@@ -428,7 +428,7 @@ theorem someGroup : Together Gap 0 2 ∧ Together Gap 2 4 ∧ ¬Together Gap 0 4
   rintro ⟨I,a,b⟩
   exact (pair (I:=I) a b).1 (by unfold Gap;decide)
 
--- @2595 当“其间”专指两边都完全在先，若一项和首末两项重叠，它就和中间项重叠。|第 231 页连续存在的一个受限读法。原文还使用可以伴有重叠的较早关系，两者不能随意替换。
+-- @2595 若先后关系传递且无自环，d 与 x 和 z 分别重叠，且 x 先于 y、y 先于 z，则 d 也与 y 重叠。|第 231 页连续存在的一个受限读法。原文还使用可以伴有重叠的较早关系，两者不能随意替换。
 theorem persists (o : OrderFacts P) (a : O P d x) (b : O P d z)
     (p : P x y) (q : P y z) : O P d y :=
   ⟨fun h => b.1 (o.tr h q),fun h => a.2 (o.tr p h)⟩
@@ -439,7 +439,7 @@ def Earlier (P : A → A → Prop) (x y : A) :=
   ∃ I J : Instant P, I.val x ∧ J.val y ∧ Before I J
 def EveryEarlier (I J : Instant P) := ∀ x y, I.val x → J.val y → Earlier P x y
 
--- @2595 当“较早”由某两个占据的瞬间一先一后给出时，对不同的瞬间，两种比较相合。|把第四讲想要恢复的较早关系代入第 229 页。若瞬间反序，第 232 页的见证会排除一对事件的较早关系。
+-- @2595 若先后关系无自环，满足维纳式传递及最初同时者条件 L，则对不同瞬间 I、J，I 中每个事件相对 J 中每个事件都可找到所占瞬间来见证较早，当且仅当 I 先于 J。|把第四讲想要恢复的较早关系代入第 229 页。若瞬间反序，第 232 页的见证会排除一对事件的较早关系。
 theorem distinct (i : ∀ x, ¬P x x) (g : W P) (l : L P) (ne : I ≠ J) :
     EveryEarlier I J ↔ Before I J := by
   constructor

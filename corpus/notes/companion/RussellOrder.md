@@ -14,6 +14,14 @@
 ∀ {T D : Type} (record : T → D) (before : T → T → Prop), (∀ (i : T), ¬before i i) → (∀ (i j k : T), before i j → before j k → before i k) → ((∃ (R : D → D → Prop), (∀ (a : D), ¬R a a) ∧ (∀ (a b c : D), R a b → R b c → R a c) ∧ ∀ (i j : T), R (record i) (record j) ↔ before i j) ↔ ∀ (i i' j j' : T), record i = record i' → record j = record j' → (before i j ↔ before i' j'))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {T D : Type} (record : T → D) (before : T → T → Prop), (∀ (i : T), Not (before i i)) → (∀ (i j k : T), before i j → before j k → before i k) → Iff (@Exists (D → D → Prop) fun (R : D → D → Prop) => And (∀ (a : D), Not (R a a)) (And (∀ (a b c : D), R a b → R b c → R a c) (∀ (i j : T), Iff (R (record i) (record j)) (before i j)))) (∀ (i i' j j' : T), @Eq D (record i) (record i') → @Eq D (record j) (record j') → Iff (before i j) (before i' j'))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.RussellStudy.noReflection`　[Lean 声明与证明](../checks/RussellOrder.lean#L32)
@@ -26,6 +34,14 @@
 let before := fun (i j : Nat) => i = 0 ∧ j = 1; let record := fun (i : Nat) => decide (i = 1); (∀ (i j : Nat), before i j → record i ≠ record j) ∧ ¬∃ (R : Bool → Bool → Prop), ∀ (i j : Nat), R (record i) (record j) ↔ before i j
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let before := fun (i j : Nat) => And (@Eq Nat i 0) (@Eq Nat j 1); let record := fun (i : Nat) => @decide (@Eq Nat i 1) (instDecidableEqNat i 1); And (∀ (i j : Nat), before i j → @Ne Bool (record i) (record j)) (Not (@Exists (Bool → Bool → Prop) fun (R : Bool → Bool → Prop) => ∀ (i j : Nat), Iff (R (record i) (record j)) (before i j)))
+~~~
+
+</details>
+
 ## S3
 
 `Recheck.RussellStudy.orderedStrokes`　[Lean 声明与证明](../checks/RussellOrder.lean#L47)
@@ -37,3 +53,11 @@ let before := fun (i j : Nat) => i = 0 ∧ j = 1; let record := fun (i : Nat) =>
 ~~~text
 ∀ {T D : Type} (record : T → D) (before : T → T → Prop), (∀ (i : T), ¬before i i) → (∀ (i j k : T), before i j → before j k → before i k) → (∀ (i j : T), before i j ∨ i = j ∨ before j i) → ((∃ (R : D → D → Prop), (∀ (a : D), ¬R a a) ∧ (∀ (a b c : D), R a b → R b c → R a c) ∧ ∀ (i j : T), R (record i) (record j) ↔ before i j) ↔ ∀ (i j : T), before i j → record i ≠ record j)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {T D : Type} (record : T → D) (before : T → T → Prop), (∀ (i : T), Not (before i i)) → (∀ (i j k : T), before i j → before j k → before i k) → (∀ (i j : T), Or (before i j) (Or (@Eq T i j) (before j i))) → Iff (@Exists (D → D → Prop) fun (R : D → D → Prop) => And (∀ (a : D), Not (R a a)) (And (∀ (a b c : D), R a b → R b c → R a c) (∀ (i j : T), Iff (R (record i) (record j)) (before i j)))) (∀ (i j : T), before i j → @Ne D (record i) (record j))
+~~~
+
+</details>

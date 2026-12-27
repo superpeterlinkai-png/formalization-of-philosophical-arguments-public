@@ -14,6 +14,14 @@
 ∀ {T X Y : Type} (u : T → X → Prop) (d : T → Y → X → Prop), Recheck.AnalectsStudy.observe u d ↔ ¬∃ (t : T), ∃ (b : Y), ∃ (x : X), u t x ∧ d t b x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {T X Y : Type} (u : T → X → Prop) (d : T → Y → X → Prop), Iff (@Recheck.AnalectsStudy.observe T X Y u d) (Not (@Exists T fun (t : T) => @Exists Y fun (b : Y) => @Exists X fun (x : X) => And (u t x) (d t b x)))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.AnalectsStudy.forgettingTime`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L22)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {T X : Type} (u : T → X → Prop), (∀ (d : T → Unit → X → Prop), Recheck.AnalectsStudy.observe u d ↔ Recheck.AnalectsStudy.joinTimes u d) ↔ ∀ (t s : T) (x : X), u t x → u s x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {T X : Type} (u : T → X → Prop), Iff (∀ (d : T → Unit → X → Prop), Iff (@Recheck.AnalectsStudy.observe T X Unit u d) (@Recheck.AnalectsStudy.joinTimes T X Unit u d)) (∀ (t s : T) (x : X), u t x → u s x)
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ (r : Recheck.AnalectsStudy.Provision → Recheck.AnalectsStudy.Provision → Prop), Recheck.AnalectsStudy.ranked r ↔ ∀ (x y : Recheck.AnalectsStudy.Provision), r x y ↔ Recheck.AnalectsStudy.stage x < Recheck.AnalectsStudy.stage y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (r : Recheck.AnalectsStudy.Provision → Recheck.AnalectsStudy.Provision → Prop), Iff (Recheck.AnalectsStudy.ranked r) (∀ (x y : Recheck.AnalectsStudy.Provision), Iff (r x y) (@LT.lt Nat instLTNat (Recheck.AnalectsStudy.stage x) (Recheck.AnalectsStudy.stage y)))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.AnalectsStudy.unaskedPair`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L102)
@@ -49,6 +73,14 @@
 ~~~text
 ∃ (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), ∃ (g : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.responses f ∧ Recheck.AnalectsStudy.responses g ∧ f { hasArms := true, hasFood := false, hasTrust := true } = Recheck.AnalectsStudy.Provision.arms ∧ g { hasArms := true, hasFood := false, hasTrust := true } = Recheck.AnalectsStudy.Provision.trust
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) fun (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) => @Exists (Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) fun (g : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) => And (Recheck.AnalectsStudy.responses f) (And (Recheck.AnalectsStudy.responses g) (And (@Eq Recheck.AnalectsStudy.Provision (f (Recheck.AnalectsStudy.Left.mk true false true)) Recheck.AnalectsStudy.Provision.arms) (@Eq Recheck.AnalectsStudy.Provision (g (Recheck.AnalectsStudy.Left.mk true false true)) Recheck.AnalectsStudy.Provision.trust)))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.responses f → (Recheck.AnalectsStudy.savesTrust f ↔ ∀ (m : Recheck.AnalectsStudy.Left), m.hasTrust = true → f m = Recheck.AnalectsStudy.ordinary m)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.responses f → Iff (Recheck.AnalectsStudy.savesTrust f) (∀ (m : Recheck.AnalectsStudy.Left), @Eq Bool m.hasTrust true → @Eq Recheck.AnalectsStudy.Provision (f m) (Recheck.AnalectsStudy.ordinary m))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.AnalectsStudy.withoutTrust`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L140)
@@ -73,6 +113,14 @@
 ~~~text
 ∃ (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.responses f ∧ Recheck.AnalectsStudy.savesTrust f ∧ f { hasArms := true, hasFood := true, hasTrust := false } = Recheck.AnalectsStudy.Provision.food
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) fun (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) => And (Recheck.AnalectsStudy.responses f) (And (Recheck.AnalectsStudy.savesTrust f) (@Eq Recheck.AnalectsStudy.Provision (f (Recheck.AnalectsStudy.Left.mk true true false)) Recheck.AnalectsStudy.Provision.food))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ {N W A : Type} (say : N → W → Prop) (doable : W → A → Prop), Recheck.AnalectsStudy.bothSteps say doable → Recheck.AnalectsStudy.throughSpeech say doable
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {N W A : Type} (say : N → W → Prop) (doable : W → A → Prop), @Recheck.AnalectsStudy.bothSteps N W A say doable → @Recheck.AnalectsStudy.throughSpeech N W A say doable
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.AnalectsStudy.alternateSpeech`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L170)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ {N W A : Type} (say : N → W → Prop) (doable : W → A → Prop), Recheck.AnalectsStudy.throughSpeech say doable → (Recheck.AnalectsStudy.bothSteps say doable ↔ ∀ (n : N) (w v : W), say n w → say n v → (∃ (a : A), doable w a) → ∃ (b : A), doable v b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {N W A : Type} (say : N → W → Prop) (doable : W → A → Prop), @Recheck.AnalectsStudy.throughSpeech N W A say doable → Iff (@Recheck.AnalectsStudy.bothSteps N W A say doable) (∀ (n : N) (w v : W), say n w → say n v → (@Exists A fun (a : A) => doable w a) → @Exists A fun (b : A) => doable v b)
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∃ (s : Unit → Bool → Prop), ∃ (d : Bool → Unit → Prop), Recheck.AnalectsStudy.throughSpeech s d ∧ ¬Recheck.AnalectsStudy.bothSteps s d
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Unit → Bool → Prop) fun (s : Unit → Bool → Prop) => @Exists (Bool → Unit → Prop) fun (d : Bool → Unit → Prop) => And (@Recheck.AnalectsStudy.throughSpeech Unit Bool Unit s d) (Not (@Recheck.AnalectsStudy.bothSteps Unit Bool Unit s d))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.AnalectsStudy.sameRecord`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L204)
@@ -122,6 +194,14 @@
 ∀ {I R B : Type} (d z : R) (k : I → Bool) (p : I → R → B → Prop) (f : I → B), Recheck.AnalectsStudy.explained (fun (x : Bool) => d) p k f ∧ Recheck.AnalectsStudy.explained (fun (b : Bool) => if b = true then d else z) p k f ↔ (∀ (i : I), k i = true → p i d (f i)) ∧ ∀ (i : I), k i = false → p i d (f i) ∧ p i z (f i)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I R B : Type} (d z : R) (k : I → Bool) (p : I → R → B → Prop) (f : I → B), Iff (And (@Recheck.AnalectsStudy.explained I R B (fun (x : Bool) => d) p k f) (@Recheck.AnalectsStudy.explained I R B (fun (b : Bool) => @ite R (@Eq Bool b true) (instDecidableEqBool b true) d z) p k f)) (And (∀ (i : I), @Eq Bool (k i) true → p i d (f i)) (∀ (i : I), @Eq Bool (k i) false → And (p i d (f i)) (p i z (f i))))
+~~~
+
+</details>
+
 ## S11
 
 `Recheck.AnalectsStudy.canCoincide`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L225)
@@ -133,3 +213,11 @@
 ~~~text
 ∀ {I R B : Type} (d z : R) (k : I → Bool) (p : I → R → B → Prop), (∃ (f : I → B), Recheck.AnalectsStudy.explained (fun (x : Bool) => d) p k f ∧ Recheck.AnalectsStudy.explained (fun (b : Bool) => if b = true then d else z) p k f) ↔ ∀ (i : I), ∃ (b : B), p i d b ∧ p i (if k i = true then d else z) b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I R B : Type} (d z : R) (k : I → Bool) (p : I → R → B → Prop), Iff (@Exists (I → B) fun (f : I → B) => And (@Recheck.AnalectsStudy.explained I R B (fun (x : Bool) => d) p k f) (@Recheck.AnalectsStudy.explained I R B (fun (b : Bool) => @ite R (@Eq Bool b true) (instDecidableEqBool b true) d z) p k f)) (∀ (i : I), @Exists B fun (b : B) => And (p i d b) (p i (@ite R (@Eq Bool (k i) true) (instDecidableEqBool (k i) true) d z) b))
+~~~
+
+</details>

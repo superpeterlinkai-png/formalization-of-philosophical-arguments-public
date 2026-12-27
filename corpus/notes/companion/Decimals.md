@@ -14,6 +14,14 @@
 ∀ {m n i j : Nat}, m % 10 ≠ 0 → n % 10 ≠ 0 → m * 10 ^ i = n * 10 ^ j → m = n ∧ i = j
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {m n i j : Nat}, @Ne Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) m 10) 0 → @Ne Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) n 10) 0 → @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) m (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 10 i)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 10 j)) → And (@Eq Nat m n) (@Eq Nat i j)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Decimals.strip`　[Lean 声明与证明](../checks/Decimals.lean#L45) · [原条 2561](../entries/09-Russell.md#2561)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {n : Nat}, 0 < n → ∃ (m : Nat), ∃ (z : Nat), m % 10 ≠ 0 ∧ m * 10 ^ z = n
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {n : Nat}, @LT.lt Nat instLTNat 0 n → @Exists Nat fun (m : Nat) => @Exists Nat fun (z : Nat) => And (@Ne Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) m 10) 0) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) m (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 10 z)) n)
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {m : Nat}, m % 10 ≠ 0 → ∃ (d : Nat), 10 ^ d ≤ m ∧ m < 10 ^ (d + 1)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {m : Nat}, @Ne Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) m 10) 0 → @Exists Nat fun (d : Nat) => And (@LE.le Nat instLENat (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 10 d) m) (@LT.lt Nat instLTNat m (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 10 (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) d 1)))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Decimals.sameRange`　[Lean 声明与证明](../checks/Decimals.lean#L69) · [原条 2561](../entries/09-Russell.md#2561)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {k : Nat} (a : Recheck.Decimals.Decimal), a.m < 10 ^ (k + 1) → a.d ≤ k
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {k : Nat} (a : Recheck.Decimals.Decimal), @LT.lt Nat instLTNat a.m (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 10 (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) k 1)) → @LE.le Nat instLENat a.d k
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ (a b : Recheck.Decimals.Decimal), a.m = b.m → a.z = b.z → a = b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b : Recheck.Decimals.Decimal), @Eq Nat a.m b.m → @Eq Nat a.z b.z → @Eq Recheck.Decimals.Decimal a b
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Decimals.assigned`　[Lean 声明与证明](../checks/Decimals.lean#L83) · [原条 2561](../entries/09-Russell.md#2561)
@@ -73,6 +113,14 @@
 ~~~text
 PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Decimals.code ∧ ∀ (a : Recheck.Decimals.Decimal), 0 < Recheck.Decimals.code a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Decimals.Decimal Nat Recheck.Decimals.code) (∀ (a : Recheck.Decimals.Decimal), @LT.lt Nat instLTNat 0 (Recheck.Decimals.code a))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@ PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Decimals.code ∧ ∀ (a : Rech
 PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Decimals.place ∧ PhilosophyLean.Russell.Book.Infinite.Onto Recheck.Decimals.place
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Decimals.Decimal Recheck.Decimals.Positive Recheck.Decimals.place) (@PhilosophyLean.Russell.Book.Infinite.Onto Recheck.Decimals.Decimal Recheck.Decimals.Positive Recheck.Decimals.place)
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.Decimals.restricted`　[Lean 声明与证明](../checks/Decimals.lean#L103) · [原条 2561](../entries/09-Russell.md#2561)
@@ -97,6 +153,14 @@ PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Decimals.place ∧ PhilosophyLe
 ~~~text
 PhilosophyLean.Russell.Book.Infinite.Same { a : Recheck.Decimals.Decimal // a.z = 0 } { n : Nat // n % 10 ≠ 0 }
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+PhilosophyLean.Russell.Book.Infinite.Same (@Subtype Recheck.Decimals.Decimal fun (a : Recheck.Decimals.Decimal) => @Eq Nat a.z 0) (@Subtype Nat fun (n : Nat) => @Ne Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) n 10) 0)
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@ PhilosophyLean.Russell.Book.Infinite.Same { a : Recheck.Decimals.Decimal // a.z 
 ∀ (x : Recheck.Decimals.Decimal), x.m < 10 ^ Recheck.Decimals.width x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : Recheck.Decimals.Decimal), @LT.lt Nat instLTNat x.m (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 10 (Recheck.Decimals.width x))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.Decimals.writeAt`　[Lean 声明与证明](../checks/Decimals.lean#L116) · [原条 2561](../entries/09-Russell.md#2561)
@@ -121,6 +193,14 @@ PhilosophyLean.Russell.Book.Infinite.Same { a : Recheck.Decimals.Decimal // a.z 
 ~~~text
 ∀ {m k : Nat}, m % 10 ≠ 0 → m < 10 ^ k → ∃ (x : Recheck.Decimals.Decimal), x.m = m ∧ Recheck.Decimals.width x = k
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {m k : Nat}, @Ne Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) m 10) 0 → @LT.lt Nat instLTNat m (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 10 k) → @Exists Recheck.Decimals.Decimal fun (x : Recheck.Decimals.Decimal) => And (@Eq Nat x.m m) (@Eq Nat (Recheck.Decimals.width x) k)
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@ PhilosophyLean.Russell.Book.Infinite.Same { a : Recheck.Decimals.Decimal // a.z 
 PhilosophyLean.Russell.Book.Serial Recheck.Decimals.sooner
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@PhilosophyLean.Russell.Book.Serial Recheck.Decimals.Decimal Recheck.Decimals.sooner
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Decimals.between`　[Lean 声明与证明](../checks/Decimals.lean#L145) · [原条 2562](../entries/09-Russell.md#2562)
@@ -145,6 +233,14 @@ PhilosophyLean.Russell.Book.Serial Recheck.Decimals.sooner
 ~~~text
 PhilosophyLean.Russell.Book.Infinite.Dense Recheck.Decimals.sooner
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@PhilosophyLean.Russell.Book.Infinite.Dense Recheck.Decimals.Decimal Recheck.Decimals.sooner
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@ PhilosophyLean.Russell.Book.Infinite.Dense Recheck.Decimals.sooner
 PhilosophyLean.Russell.Book.Infinite.Same Recheck.Decimals.Decimal { n : Nat // 0 < n } ∧ PhilosophyLean.Russell.Book.Serial Recheck.Decimals.sooner ∧ PhilosophyLean.Russell.Book.Infinite.Dense Recheck.Decimals.sooner ∧ ¬PhilosophyLean.Russell.Book.WellOrdered Recheck.Decimals.sooner
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (PhilosophyLean.Russell.Book.Infinite.Same Recheck.Decimals.Decimal (@Subtype Nat fun (n : Nat) => @LT.lt Nat instLTNat 0 n)) (And (@PhilosophyLean.Russell.Book.Serial Recheck.Decimals.Decimal Recheck.Decimals.sooner) (And (@PhilosophyLean.Russell.Book.Infinite.Dense Recheck.Decimals.Decimal Recheck.Decimals.sooner) (Not (@PhilosophyLean.Russell.Book.WellOrdered Recheck.Decimals.Decimal Recheck.Decimals.sooner))))
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.Decimals.endpoint`　[Lean 声明与证明](../checks/Decimals.lean#L175) · [原条 2561](../entries/09-Russell.md#2561)
@@ -170,6 +274,14 @@ PhilosophyLean.Russell.Book.Infinite.Same Recheck.Decimals.Decimal { n : Nat // 
 ∀ (x : Recheck.Decimals.Decimal), 10 ^ Recheck.Decimals.width x ≤ x.m * 10 ↔ x.z = 0
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : Recheck.Decimals.Decimal), Iff (@LE.le Nat instLENat (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 10 (Recheck.Decimals.width x)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) x.m 10)) (@Eq Nat x.z 0)
+~~~
+
+</details>
+
 ## S15
 
 `Recheck.Decimals.exampleOrder`　[Lean 声明与证明](../checks/Decimals.lean#L191) · [原条 2561](../entries/09-Russell.md#2561)
@@ -181,6 +293,14 @@ PhilosophyLean.Russell.Book.Infinite.Same Recheck.Decimals.Decimal { n : Nat // 
 ~~~text
 let x := { m := 12, d := 1, z := 2, short := ⋯, long := ⋯, trimmed := ⋯ }; let y := { m := 12, d := 1, z := 0, short := ⋯, long := ⋯, trimmed := ⋯ }; let z := { m := 2, d := 0, z := 0, short := ⋯, long := ⋯, trimmed := ⋯ }; Recheck.Decimals.code x = 1200 ∧ Recheck.Decimals.code y = 12 ∧ Recheck.Decimals.code z = 2 ∧ Recheck.Decimals.sooner x y ∧ Recheck.Decimals.sooner y z
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let x := Recheck.Decimals.Decimal.mk 12 1 2 ⋯ ⋯ ⋯; let y := Recheck.Decimals.Decimal.mk 12 1 0 ⋯ ⋯ ⋯; let z := Recheck.Decimals.Decimal.mk 2 0 0 ⋯ ⋯ ⋯; And (@Eq Nat (Recheck.Decimals.code x) 1200) (And (@Eq Nat (Recheck.Decimals.code y) 12) (And (@Eq Nat (Recheck.Decimals.code z) 2) (And (Recheck.Decimals.sooner x y) (Recheck.Decimals.sooner y z))))
+~~~
+
+</details>
 
 ⋯ 为 Lean 略写的证明项，展开见源文件。
 
@@ -196,6 +316,14 @@ let x := { m := 12, d := 1, z := 2, short := ⋯, long := ⋯, trimmed := ⋯ };
 ∀ (a b : Recheck.Decimals.Decimal), Recheck.Decimals.sooner a b → ∃ (f : Nat → Recheck.Decimals.Decimal), PhilosophyLean.Russell.Book.Infinite.Inj f ∧ (∀ (n : Nat), Recheck.Decimals.sooner a (f n) ∧ Recheck.Decimals.sooner (f n) b) ∧ ∀ (i j : Nat), i < j → Recheck.Decimals.sooner (f i) (f j)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b : Recheck.Decimals.Decimal), Recheck.Decimals.sooner a b → @Exists (Nat → Recheck.Decimals.Decimal) fun (f : Nat → Recheck.Decimals.Decimal) => And (@PhilosophyLean.Russell.Book.Infinite.Inj Nat Recheck.Decimals.Decimal f) (And (∀ (n : Nat), And (Recheck.Decimals.sooner a (f n)) (Recheck.Decimals.sooner (f n) b)) (∀ (i j : Nat), @LT.lt Nat instLTNat i j → Recheck.Decimals.sooner (f i) (f j)))
+~~~
+
+</details>
+
 ## S17
 
 `Recheck.Decimals.onNumbers`　[Lean 声明与证明](../checks/Decimals.lean#L239) · [原条 2562](../entries/09-Russell.md#2562)
@@ -207,3 +335,11 @@ let x := { m := 12, d := 1, z := 2, short := ⋯, long := ⋯, trimmed := ⋯ };
 ~~~text
 PhilosophyLean.Russell.Book.Serial Recheck.Decimals.precedes ∧ PhilosophyLean.Russell.Book.Infinite.Dense Recheck.Decimals.precedes ∧ ¬PhilosophyLean.Russell.Book.WellOrdered Recheck.Decimals.precedes
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@PhilosophyLean.Russell.Book.Serial Recheck.Decimals.Positive Recheck.Decimals.precedes) (And (@PhilosophyLean.Russell.Book.Infinite.Dense Recheck.Decimals.Positive Recheck.Decimals.precedes) (Not (@PhilosophyLean.Russell.Book.WellOrdered Recheck.Decimals.Positive Recheck.Decimals.precedes)))
+~~~
+
+</details>

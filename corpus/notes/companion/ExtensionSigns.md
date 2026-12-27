@@ -14,6 +14,14 @@
 ∀ {M L X : Type} {r s : M → L} {v : L → X → Prop}, Recheck.ExtensionSigns.SameRange v r s → ∀ (x : X) (a : Recheck.ExtensionSigns.Classes M), Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.test r x a) ↔ Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.test s x a)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {M L X : Type} {r s : M → L} {v : L → X → Prop}, @Recheck.ExtensionSigns.SameRange M L X v r s → ∀ (x : X) (a : Recheck.ExtensionSigns.Classes M), Iff (@Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.test M L X r x a)) (@Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.test M L X s x a))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.ExtensionSigns.general`　[Lean 声明与证明](../checks/ExtensionSigns.lean#L61) · [原条 3210](../entries/11-Carnap.md#3210)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {M L X : Type} (v : L → X → Prop) (r : M → L) (a b : Recheck.ExtensionSigns.Classes M), Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate r (Recheck.ExtensionSigns.Sentence.included a b)) ↔ ∀ (x : X), Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.test r x a) → Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.test r x b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {M L X : Type} (v : L → X → Prop) (r : M → L) (a b : Recheck.ExtensionSigns.Classes M), Iff (@Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.translate M L X r (@Recheck.ExtensionSigns.Sentence.included X M a b))) (∀ (x : X), @Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.test M L X r x a) → @Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.test M L X r x b))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {M L X : Type} {r s : M → L} {v : L → X → Prop}, Recheck.ExtensionSigns.SameRange v r s → ∀ (p : Recheck.ExtensionSigns.Sentence X M), Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate r p) ↔ Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate s p)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {M L X : Type} {r s : M → L} {v : L → X → Prop}, @Recheck.ExtensionSigns.SameRange M L X v r s → ∀ (p : Recheck.ExtensionSigns.Sentence X M), Iff (@Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.translate M L X r p)) (@Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.translate M L X s p))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.ExtensionSigns.exactCondition`　[Lean 声明与证明](../checks/ExtensionSigns.lean#L77) · [原条 3210](../entries/11-Carnap.md#3210)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {M L X : Type} (v : L → X → Prop) (r s : M → L), (∀ (p : Recheck.ExtensionSigns.Sentence X M), Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate r p) ↔ Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate s p)) ↔ Recheck.ExtensionSigns.SameRange v r s
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {M L X : Type} (v : L → X → Prop) (r s : M → L), Iff (∀ (p : Recheck.ExtensionSigns.Sentence X M), Iff (@Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.translate M L X r p)) (@Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.translate M L X s p))) (@Recheck.ExtensionSigns.SameRange M L X v r s)
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {M L X : Type} (v : L → X → Prop) (r : M → L) (a : Recheck.ExtensionSigns.Classes M), Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate r (Recheck.ExtensionSigns.Sentence.included a a))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {M L X : Type} (v : L → X → Prop) (r : M → L) (a : Recheck.ExtensionSigns.Classes M), @Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.translate M L X r (@Recheck.ExtensionSigns.Sentence.included X M a a))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.ExtensionSigns.sphere`　[Lean 声明与证明](../checks/ExtensionSigns.lean#L91) · [原条 3207](../entries/11-Carnap.md#3207)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ {M L U : Type} {ok : U → Prop} (v : L → Subtype ok → Prop) (r : M → L) (a : Recheck.ExtensionSigns.Classes M), (∀ (y : Subtype ok), Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.test r y a) ∨ ¬Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.test r y a)) → ∀ (x : U), Recheck.ExtensionSigns.admitted v r (a.join a.compl) x ↔ ok x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {M L U : Type} {ok : U → Prop} (v : L → @Subtype U ok → Prop) (r : M → L) (a : Recheck.ExtensionSigns.Classes M), (∀ (y : @Subtype U ok), Or (@Recheck.ExtensionSigns.holds L (@Subtype U ok) v (@Recheck.ExtensionSigns.test M L (@Subtype U ok) r y a)) (Not (@Recheck.ExtensionSigns.holds L (@Subtype U ok) v (@Recheck.ExtensionSigns.test M L (@Subtype U ok) r y a)))) → ∀ (x : U), Iff (@Recheck.ExtensionSigns.admitted M L U ok v r (@Recheck.ExtensionSigns.Classes.join M a (@Recheck.ExtensionSigns.Classes.compl M a)) x) (ok x)
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ {M L U : Type} {ok : U → Prop} (v : L → Subtype ok → Prop) (r : M → L) (a : Recheck.ExtensionSigns.Classes M) (x : U), ¬ok x → ¬Recheck.ExtensionSigns.admitted v r a x ∧ ¬Recheck.ExtensionSigns.admitted v r a.compl x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {M L U : Type} {ok : U → Prop} (v : L → @Subtype U ok → Prop) (r : M → L) (a : Recheck.ExtensionSigns.Classes M) (x : U), Not (ok x) → And (Not (@Recheck.ExtensionSigns.admitted M L U ok v r a x)) (Not (@Recheck.ExtensionSigns.admitted M L U ok v r (@Recheck.ExtensionSigns.Classes.compl M a) x))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.ExtensionSigns.threeVersions`　[Lean 声明与证明](../checks/ExtensionSigns.lean#L114) · [原条 3210](../entries/11-Carnap.md#3210)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ {X : Type} (d : X), Recheck.ExtensionSigns.translate (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.human) (Recheck.ExtensionSigns.exampleOf d) = Recheck.ExtensionSigns.Plain.pred Recheck.ExtensionSigns.Word.human d ∧ Recheck.ExtensionSigns.translate (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.rationalAnimal) (Recheck.ExtensionSigns.exampleOf d) = Recheck.ExtensionSigns.Plain.pred Recheck.ExtensionSigns.Word.rationalAnimal d ∧ Recheck.ExtensionSigns.translate (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.featherlessBiped) (Recheck.ExtensionSigns.exampleOf d) = Recheck.ExtensionSigns.Plain.pred Recheck.ExtensionSigns.Word.featherlessBiped d
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (d : X), And (@Eq (Recheck.ExtensionSigns.Plain X Recheck.ExtensionSigns.Word) (@Recheck.ExtensionSigns.translate Recheck.ExtensionSigns.Mark Recheck.ExtensionSigns.Word X (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.human) (@Recheck.ExtensionSigns.exampleOf X d)) (@Recheck.ExtensionSigns.Plain.pred X Recheck.ExtensionSigns.Word Recheck.ExtensionSigns.Word.human d)) (And (@Eq (Recheck.ExtensionSigns.Plain X Recheck.ExtensionSigns.Word) (@Recheck.ExtensionSigns.translate Recheck.ExtensionSigns.Mark Recheck.ExtensionSigns.Word X (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.rationalAnimal) (@Recheck.ExtensionSigns.exampleOf X d)) (@Recheck.ExtensionSigns.Plain.pred X Recheck.ExtensionSigns.Word Recheck.ExtensionSigns.Word.rationalAnimal d)) (@Eq (Recheck.ExtensionSigns.Plain X Recheck.ExtensionSigns.Word) (@Recheck.ExtensionSigns.translate Recheck.ExtensionSigns.Mark Recheck.ExtensionSigns.Word X (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.featherlessBiped) (@Recheck.ExtensionSigns.exampleOf X d)) (@Recheck.ExtensionSigns.Plain.pred X Recheck.ExtensionSigns.Word Recheck.ExtensionSigns.Word.featherlessBiped d)))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∀ {X : Type} (v : Recheck.ExtensionSigns.Word → X → Prop), (∀ (x : X), v Recheck.ExtensionSigns.Word.human x ↔ v Recheck.ExtensionSigns.Word.rationalAnimal x) → (∀ (x : X), v Recheck.ExtensionSigns.Word.human x ↔ v Recheck.ExtensionSigns.Word.featherlessBiped x) → ∀ (p : Recheck.ExtensionSigns.Sentence X Recheck.ExtensionSigns.Mark), (Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.human) p) ↔ Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.rationalAnimal) p)) ∧ (Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.human) p) ↔ Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.translate (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.featherlessBiped) p))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (v : Recheck.ExtensionSigns.Word → X → Prop), (∀ (x : X), Iff (v Recheck.ExtensionSigns.Word.human x) (v Recheck.ExtensionSigns.Word.rationalAnimal x)) → (∀ (x : X), Iff (v Recheck.ExtensionSigns.Word.human x) (v Recheck.ExtensionSigns.Word.featherlessBiped x)) → ∀ (p : Recheck.ExtensionSigns.Sentence X Recheck.ExtensionSigns.Mark), And (Iff (@Recheck.ExtensionSigns.holds Recheck.ExtensionSigns.Word X v (@Recheck.ExtensionSigns.translate Recheck.ExtensionSigns.Mark Recheck.ExtensionSigns.Word X (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.human) p)) (@Recheck.ExtensionSigns.holds Recheck.ExtensionSigns.Word X v (@Recheck.ExtensionSigns.translate Recheck.ExtensionSigns.Mark Recheck.ExtensionSigns.Word X (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.rationalAnimal) p))) (Iff (@Recheck.ExtensionSigns.holds Recheck.ExtensionSigns.Word X v (@Recheck.ExtensionSigns.translate Recheck.ExtensionSigns.Mark Recheck.ExtensionSigns.Word X (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.human) p)) (@Recheck.ExtensionSigns.holds Recheck.ExtensionSigns.Word X v (@Recheck.ExtensionSigns.translate Recheck.ExtensionSigns.Mark Recheck.ExtensionSigns.Word X (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.featherlessBiped) p)))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.ExtensionSigns.different`　[Lean 声明与证明](../checks/ExtensionSigns.lean#L129) · [原条 3210](../entries/11-Carnap.md#3210)
@@ -121,6 +193,14 @@
 ~~~text
 ∀ {X : Type} (d : X), Recheck.ExtensionSigns.translate (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.human) (Recheck.ExtensionSigns.exampleOf d) ≠ Recheck.ExtensionSigns.translate (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.featherlessBiped) (Recheck.ExtensionSigns.exampleOf d)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (d : X), @Ne (Recheck.ExtensionSigns.Plain X Recheck.ExtensionSigns.Word) (@Recheck.ExtensionSigns.translate Recheck.ExtensionSigns.Mark Recheck.ExtensionSigns.Word X (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.human) (@Recheck.ExtensionSigns.exampleOf X d)) (@Recheck.ExtensionSigns.translate Recheck.ExtensionSigns.Mark Recheck.ExtensionSigns.Word X (Recheck.ExtensionSigns.fromWord Recheck.ExtensionSigns.Word.featherlessBiped) (@Recheck.ExtensionSigns.exampleOf X d))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@
 ∀ {L X : Type} (v : L → X → Prop) (a b c d : L), (∀ (x : X), v a x ↔ v c x) → (∀ (x : X), v b x ↔ v d x) → (Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.implication a b) ↔ Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.implication c d))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {L X : Type} (v : L → X → Prop) (a b c d : L), (∀ (x : X), Iff (v a x) (v c x)) → (∀ (x : X), Iff (v b x) (v d x)) → Iff (@Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.implication L X a b)) (@Recheck.ExtensionSigns.holds L X v (@Recheck.ExtensionSigns.implication L X c d))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.ExtensionSigns.twoPlaces`　[Lean 声明与证明](../checks/ExtensionSigns.lean#L148) · [原条 3210](../entries/11-Carnap.md#3210)
@@ -145,6 +233,14 @@
 ~~~text
 ∀ {X : Type} (v : Recheck.ExtensionSigns.Word → X → Prop), (∀ (x : X), v Recheck.ExtensionSigns.Word.human x ↔ v Recheck.ExtensionSigns.Word.rationalAnimal x) → (∀ (x : X), v Recheck.ExtensionSigns.Word.human x ↔ v Recheck.ExtensionSigns.Word.featherlessBiped x) → Recheck.ExtensionSigns.holds v (Recheck.ExtensionSigns.implication Recheck.ExtensionSigns.Word.rationalAnimal Recheck.ExtensionSigns.Word.featherlessBiped)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (v : Recheck.ExtensionSigns.Word → X → Prop), (∀ (x : X), Iff (v Recheck.ExtensionSigns.Word.human x) (v Recheck.ExtensionSigns.Word.rationalAnimal x)) → (∀ (x : X), Iff (v Recheck.ExtensionSigns.Word.human x) (v Recheck.ExtensionSigns.Word.featherlessBiped x)) → @Recheck.ExtensionSigns.holds Recheck.ExtensionSigns.Word X v (@Recheck.ExtensionSigns.implication Recheck.ExtensionSigns.Word X Recheck.ExtensionSigns.Word.rationalAnimal Recheck.ExtensionSigns.Word.featherlessBiped)
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@
 ∀ {X W I : Type} {pieces : W → I → X → Prop}, Recheck.ExtensionSigns.Whole.sameParts pieces → ∀ {k : X → Prop} {w z : W}, Recheck.ExtensionSigns.Whole.corresponds pieces k w → Recheck.ExtensionSigns.Whole.corresponds pieces k z → w = z
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X W I : Type} {pieces : W → I → X → Prop}, @Recheck.ExtensionSigns.Whole.sameParts X W I pieces → ∀ {k : X → Prop} {w z : W}, @Recheck.ExtensionSigns.Whole.corresponds X W I pieces k w → @Recheck.ExtensionSigns.Whole.corresponds X W I pieces k z → @Eq W w z
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.ExtensionSigns.Whole.noTwo`　[Lean 声明与证明](../checks/ExtensionSigns.lean#L190)
@@ -169,6 +273,14 @@
 ~~~text
 ∀ {X U : Type} {view : Recheck.ExtensionSigns.Whole.Cut → X → Prop} {asObject : (X → Prop) → U} {dog : U}, Recheck.ExtensionSigns.Whole.diverse view → Recheck.ExtensionSigns.Whole.distinguishes view asObject → ∀ {i j : Recheck.ExtensionSigns.Whole.Cut}, Recheck.ExtensionSigns.Whole.Identity view asObject dog i → Recheck.ExtensionSigns.Whole.Identity view asObject dog j → i = j
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X U : Type} {view : Recheck.ExtensionSigns.Whole.Cut → X → Prop} {asObject : (X → Prop) → U} {dog : U}, @Recheck.ExtensionSigns.Whole.diverse X view → @Recheck.ExtensionSigns.Whole.distinguishes X U view asObject → ∀ {i j : Recheck.ExtensionSigns.Whole.Cut}, @Recheck.ExtensionSigns.Whole.Identity X U view asObject dog i → @Recheck.ExtensionSigns.Whole.Identity X U view asObject dog j → @Eq Recheck.ExtensionSigns.Whole.Cut i j
+~~~
+
+</details>
 
 ## S15
 
@@ -182,6 +294,14 @@
 ∀ {X U : Type} {view : Recheck.ExtensionSigns.Whole.Cut → X → Prop} {asObject : (X → Prop) → U}, Recheck.ExtensionSigns.Whole.diverse view → Recheck.ExtensionSigns.Whole.distinguishes view asObject → ∀ (dog : U), ¬∀ (i : Recheck.ExtensionSigns.Whole.Cut), Recheck.ExtensionSigns.Whole.Identity view asObject dog i
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X U : Type} {view : Recheck.ExtensionSigns.Whole.Cut → X → Prop} {asObject : (X → Prop) → U}, @Recheck.ExtensionSigns.Whole.diverse X view → @Recheck.ExtensionSigns.Whole.distinguishes X U view asObject → ∀ (dog : U), Not (∀ (i : Recheck.ExtensionSigns.Whole.Cut), @Recheck.ExtensionSigns.Whole.Identity X U view asObject dog i)
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.ExtensionSigns.Whole.none`　[Lean 声明与证明](../checks/ExtensionSigns.lean#L208)
@@ -194,6 +314,14 @@
 ∀ {X U : Type} {view : Recheck.ExtensionSigns.Whole.Cut → X → Prop} {asObject : (X → Prop) → U} {dog : U}, Recheck.ExtensionSigns.Whole.diverse view → Recheck.ExtensionSigns.Whole.distinguishes view asObject → Recheck.ExtensionSigns.Whole.alike view asObject dog → ∀ (i : Recheck.ExtensionSigns.Whole.Cut), ¬Recheck.ExtensionSigns.Whole.Identity view asObject dog i
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X U : Type} {view : Recheck.ExtensionSigns.Whole.Cut → X → Prop} {asObject : (X → Prop) → U} {dog : U}, @Recheck.ExtensionSigns.Whole.diverse X view → @Recheck.ExtensionSigns.Whole.distinguishes X U view asObject → @Recheck.ExtensionSigns.Whole.alike X U view asObject dog → ∀ (i : Recheck.ExtensionSigns.Whole.Cut), Not (@Recheck.ExtensionSigns.Whole.Identity X U view asObject dog i)
+~~~
+
+</details>
+
 ## S17
 
 `Recheck.ExtensionSigns.Whole.oneCandidate`　[Lean 声明与证明](../checks/ExtensionSigns.lean#L214)
@@ -205,3 +333,11 @@
 ~~~text
 Recheck.ExtensionSigns.Whole.diverse Recheck.ExtensionSigns.Whole.singlePart ∧ Recheck.ExtensionSigns.Whole.distinguishes Recheck.ExtensionSigns.Whole.singlePart id ∧ Recheck.ExtensionSigns.Whole.Identity Recheck.ExtensionSigns.Whole.singlePart id (Recheck.ExtensionSigns.Whole.singlePart Recheck.ExtensionSigns.Whole.Cut.limbs) Recheck.ExtensionSigns.Whole.Cut.limbs ∧ ¬Recheck.ExtensionSigns.Whole.alike Recheck.ExtensionSigns.Whole.singlePart id (Recheck.ExtensionSigns.Whole.singlePart Recheck.ExtensionSigns.Whole.Cut.limbs)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.ExtensionSigns.Whole.diverse Recheck.ExtensionSigns.Whole.Cut Recheck.ExtensionSigns.Whole.singlePart) (And (@Recheck.ExtensionSigns.Whole.distinguishes Recheck.ExtensionSigns.Whole.Cut (Recheck.ExtensionSigns.Whole.Cut → Prop) Recheck.ExtensionSigns.Whole.singlePart (@id (Recheck.ExtensionSigns.Whole.Cut → Prop))) (And (@Recheck.ExtensionSigns.Whole.Identity Recheck.ExtensionSigns.Whole.Cut (Recheck.ExtensionSigns.Whole.Cut → Prop) Recheck.ExtensionSigns.Whole.singlePart (@id (Recheck.ExtensionSigns.Whole.Cut → Prop)) (Recheck.ExtensionSigns.Whole.singlePart Recheck.ExtensionSigns.Whole.Cut.limbs) Recheck.ExtensionSigns.Whole.Cut.limbs) (Not (@Recheck.ExtensionSigns.Whole.alike Recheck.ExtensionSigns.Whole.Cut (Recheck.ExtensionSigns.Whole.Cut → Prop) Recheck.ExtensionSigns.Whole.singlePart (@id (Recheck.ExtensionSigns.Whole.Cut → Prop)) (Recheck.ExtensionSigns.Whole.singlePart Recheck.ExtensionSigns.Whole.Cut.limbs)))))
+~~~
+
+</details>

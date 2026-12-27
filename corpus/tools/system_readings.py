@@ -426,6 +426,8 @@ def dataset():
     require(len(supplement['ids']) == 4894, 'Reading inventory')
     from terms import connect
     glossary = connect(cards, snippet)
+    from variants import attach
+    attach(cards)
     return dict(articles=articles, cards=cards, index=index, glossary=glossary, **supplement,
                 files={p: "\n".join(lines(ROOT / p)) for p in sorted(sources)})
 
@@ -459,7 +461,7 @@ def save(name, content, write):
 
 
 def build(write=False, verify=True):
-    require({p.stem for p in HERE.glob("*.md") if p.stem != "README"} == AUTHORS.keys(), "Essay inventory")
+    require({p.stem for p in HERE.glob("*.md") if p.stem not in {"README", "VARIANTS"}} == AUTHORS.keys(), "Essay inventory")
     refs = list(references())
     print("Base declarations cited", len({r[3] for r in refs}), Counter(r[0] for r in refs))
     save("references.csv", table(("author", "section", "paragraph_line", "theorem",

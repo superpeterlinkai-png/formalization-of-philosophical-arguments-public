@@ -14,6 +14,14 @@
 ∀ {A : Type u_1} (F : A → Prop), PhilosophyLean.Russell.Book.Infinite.Reflects F ↔ PhilosophyLean.Russell.Book.Expansion.forward 1 (PhilosophyLean.Frege.numberExtension F) (PhilosophyLean.Frege.numberExtension F)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (F : A → Prop), Iff (@PhilosophyLean.Russell.Book.Infinite.Reflects A F) (@PhilosophyLean.Russell.Book.Expansion.forward A 1 (@PhilosophyLean.Frege.numberExtension A F) (@PhilosophyLean.Frege.numberExtension A F))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Ratios.fixedAll`　[Lean 声明与证明](../checks/Ratios.lean#L27) · [原条 2458](../entries/09-Russell.md#2458)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {A : Type u_1} (F : A → Prop), PhilosophyLean.Russell.Book.Infinite.Reflects F ↔ ∀ (k : Nat) (y : PhilosophyLean.Russell.Book.Bundle A), PhilosophyLean.Russell.Book.Expansion.forward k y (PhilosophyLean.Frege.numberExtension F) ↔ y = PhilosophyLean.Frege.numberExtension F
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (F : A → Prop), Iff (@PhilosophyLean.Russell.Book.Infinite.Reflects A F) (∀ (k : Nat) (y : PhilosophyLean.Russell.Book.Bundle A), Iff (@PhilosophyLean.Russell.Book.Expansion.forward A k y (@PhilosophyLean.Frege.numberExtension A F)) (@Eq (PhilosophyLean.Russell.Book.Bundle A) y (@PhilosophyLean.Frege.numberExtension A F)))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {m n : Nat}, m.gcd n = 1 ↔ ∀ (t : Nat), t ∣ m → t ∣ n → t = 1
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {m n : Nat}, Iff (@Eq Nat (m.gcd n) 1) (∀ (t : Nat), @Dvd.dvd Nat Nat.instDvd t m → @Dvd.dvd Nat Nat.instDvd t n → @Eq Nat t 1)
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Ratios.factor`　[Lean 声明与证明](../checks/Ratios.lean#L57) · [原条 2465](../entries/09-Russell.md#2465)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {m n p q : Nat}, Recheck.Ratios.Reduced p q m n → 0 < m.gcd n ∧ m = m.gcd n * p ∧ n = m.gcd n * q
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {m n p q : Nat}, Recheck.Ratios.Reduced p q m n → And (@LT.lt Nat instLTNat 0 (m.gcd n)) (And (@Eq Nat m (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (m.gcd n) p)) (@Eq Nat n (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (m.gcd n) q)))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {m n : Nat}, (∃ (p : Nat), ∃ (q : Nat), Recheck.Ratios.Reduced p q m n) ↔ PhilosophyLean.Russell.Book.Expansion.Valid m n
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {m n : Nat}, Iff (@Exists Nat fun (p : Nat) => @Exists Nat fun (q : Nat) => Recheck.Ratios.Reduced p q m n) (PhilosophyLean.Russell.Book.Expansion.Valid m n)
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Ratios.only`　[Lean 声明与证明](../checks/Ratios.lean#L79) · [原条 2465](../entries/09-Russell.md#2465)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ {a b m n p q : Nat}, Recheck.Ratios.Reduced p q m n → Recheck.Ratios.Reduced a b m n → p = a ∧ q = b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {a b m n p q : Nat}, Recheck.Ratios.Reduced p q m n → Recheck.Ratios.Reduced a b m n → And (@Eq Nat p a) (@Eq Nat q b)
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ {A : Type u_1} (R S : A → A → Prop), ¬Recheck.Ratios.measures 0 0 R S
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (R S : A → A → Prop), Not (@Recheck.Ratios.measures A 0 0 R S)
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.Ratios.bySteps`　[Lean 声明与证明](../checks/Ratios.lean#L90) · [原条 2465](../entries/09-Russell.md#2465)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ {A : Type u_1} {m n p q : Nat}, Recheck.Ratios.Reduced p q m n → ∀ (R S : A → A → Prop), Recheck.Ratios.measures m n R S ↔ ∃ (x : A), ∃ (y : A), Recheck.Ratios.power R q x y ∧ Recheck.Ratios.power S p x y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {m n p q : Nat}, Recheck.Ratios.Reduced p q m n → ∀ (R S : A → A → Prop), Iff (@Recheck.Ratios.measures A m n R S) (@Exists A fun (x : A) => @Exists A fun (y : A) => And (@Recheck.Ratios.power A R q x y) (@Recheck.Ratios.power A S p x y))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∀ (t i x y : Nat), Recheck.Ratios.power (Recheck.Ratios.move t) i x y ↔ y = x + i * t
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (t i x y : Nat), Iff (@Recheck.Ratios.power Nat (Recheck.Ratios.move t) i x y) (@Eq Nat y (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) i t)))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.Ratios.measured`　[Lean 声明与证明](../checks/Ratios.lean#L114) · [原条 2465](../entries/09-Russell.md#2465)
@@ -121,6 +193,14 @@
 ~~~text
 ∀ (m n a b : Nat), Recheck.Ratios.measures m n (Recheck.Ratios.move a) (Recheck.Ratios.move b) ↔ PhilosophyLean.Russell.Book.Expansion.Valid m n ∧ PhilosophyLean.Russell.Book.ratio m n a b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (m n a b : Nat), Iff (@Recheck.Ratios.measures Nat m n (Recheck.Ratios.move a) (Recheck.Ratios.move b)) (And (PhilosophyLean.Russell.Book.Expansion.Valid m n) (PhilosophyLean.Russell.Book.ratio m n a b))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@
 ∀ {m n p q : Nat}, Recheck.Ratios.Reduced p q m n → ∀ {k : Nat}, 0 < k → Recheck.Ratios.Reduced p q (k * m) (k * n)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {m n p q : Nat}, Recheck.Ratios.Reduced p q m n → ∀ {k : Nat}, @LT.lt Nat instLTNat 0 k → Recheck.Ratios.Reduced p q (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k n)
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Ratios.transfer`　[Lean 声明与证明](../checks/Ratios.lean#L138) · [原条 2465](../entries/09-Russell.md#2465)
@@ -146,17 +234,33 @@
 ∀ {a b c d p q : Nat}, Recheck.Ratios.Reduced p q a b → PhilosophyLean.Russell.Book.Expansion.Valid c d → a * d = c * b → Recheck.Ratios.Reduced p q c d
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {a b c d p q : Nat}, Recheck.Ratios.Reduced p q a b → PhilosophyLean.Russell.Book.Expansion.Valid c d → @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) c b) → Recheck.Ratios.Reduced p q c d
+~~~
+
+</details>
+
 ## S13
 
 `Recheck.Ratios.measuredSame`　[Lean 声明与证明](../checks/Ratios.lean#L169) · [原条 2465](../entries/09-Russell.md#2465)
 
-在以自然数为载体的全体关系上，两种有效的测量比外延相同，当且仅当交叉积相同。
+设自然数对 (a,b)、(c,d) 各至少有一个正项。以自然数为关系的载体，两对数所定的测量比谓词相等，当且仅当 ad=cb。
 
-**范围**　充分性可移到任意载体。必要性在这里用自然数平移作试验，不把无限多的步数塞进固定的有限阶型。
+**范围**　Lean 原声明的 measures (A := Nat) 固定了关系的载体。必要方向使用自然数平移作试验，充分方向另有适用于任意载体的证明。
 
 ~~~text
 ∀ {a b c d : Nat}, PhilosophyLean.Russell.Book.Expansion.Valid a b → PhilosophyLean.Russell.Book.Expansion.Valid c d → (Recheck.Ratios.measures a b = Recheck.Ratios.measures c d ↔ a * d = c * b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {a b c d : Nat}, PhilosophyLean.Russell.Book.Expansion.Valid a b → PhilosophyLean.Russell.Book.Expansion.Valid c d → Iff (@Eq ((Nat → Nat → Prop) → (Nat → Nat → Prop) → Prop) (@Recheck.Ratios.measures Nat a b) (@Recheck.Ratios.measures Nat c d)) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) c b))
+~~~
+
+</details>
 
 ## S14
 
@@ -170,6 +274,14 @@
 ∀ (a b c d : Nat), PhilosophyLean.Russell.Book.ratio a b = PhilosophyLean.Russell.Book.ratio c d ↔ a * d = c * b ∧ (PhilosophyLean.Russell.Book.Expansion.Valid a b ↔ PhilosophyLean.Russell.Book.Expansion.Valid c d)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b c d : Nat), Iff (@Eq (Nat → Nat → Prop) (PhilosophyLean.Russell.Book.ratio a b) (PhilosophyLean.Russell.Book.ratio c d)) (And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) c b)) (Iff (PhilosophyLean.Russell.Book.Expansion.Valid a b) (PhilosophyLean.Russell.Book.Expansion.Valid c d)))
+~~~
+
+</details>
+
 ## S15
 
 `Recheck.Ratios.sumValid`　[Lean 声明与证明](../checks/Ratios.lean#L203) · [原条 2471](../entries/09-Russell.md#2471)
@@ -181,6 +293,14 @@
 ~~~text
 ∀ {a b c d : Nat}, PhilosophyLean.Russell.Book.Expansion.Valid a b → PhilosophyLean.Russell.Book.Expansion.Valid c d → (PhilosophyLean.Russell.Book.Expansion.Valid (a * d + c * b) (b * d) ↔ 0 < b ∨ 0 < d)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {a b c d : Nat}, PhilosophyLean.Russell.Book.Expansion.Valid a b → PhilosophyLean.Russell.Book.Expansion.Valid c d → Iff (PhilosophyLean.Russell.Book.Expansion.Valid (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) c b)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b d)) (Or (@LT.lt Nat instLTNat 0 b) (@LT.lt Nat instLTNat 0 d))
+~~~
+
+</details>
 
 ## S16
 
@@ -194,6 +314,14 @@
 ∀ {a b c : Nat}, 0 < b → 0 < c → PhilosophyLean.Russell.Book.ratio (a * 0 + c * b) (b * 0) = PhilosophyLean.Russell.Book.ratio 1 0
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {a b c : Nat}, @LT.lt Nat instLTNat 0 b → @LT.lt Nat instLTNat 0 c → @Eq (Nat → Nat → Prop) (PhilosophyLean.Russell.Book.ratio (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a 0) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) c b)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b 0)) (PhilosophyLean.Russell.Book.ratio 1 0)
+~~~
+
+</details>
+
 ## S17
 
 `Recheck.Ratios.Crossings.along`　[Lean 声明与证明](../checks/Ratios.lean#L227) · [原条 2465](../entries/09-Russell.md#2465)
@@ -205,6 +333,14 @@
 ~~~text
 ∀ {A : Type u_1} (f : Nat → A), (∀ {i j : Nat}, f i = f j → i = j) → ∀ (k : Nat) (x y : A), Recheck.Ratios.power (Recheck.Ratios.Crossings.next f) k x y ↔ ∃ (i : Nat), f i = x ∧ f (i + k) = y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (f : Nat → A), (∀ {i j : Nat}, @Eq A (f i) (f j) → @Eq Nat i j) → ∀ (k : Nat) (x y : A), Iff (@Recheck.Ratios.power A (@Recheck.Ratios.Crossings.next A f) k x y) (@Exists Nat fun (i : Nat) => And (@Eq A (f i) x) (@Eq A (f (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) i k)) y))
+~~~
+
+</details>
 
 ## S18
 
@@ -218,6 +354,14 @@
 ∀ {i j : Nat}, Recheck.Ratios.Crossings.Q i = Recheck.Ratios.Crossings.Q j → i = j
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {i j : Nat}, @Eq (Prod Nat Nat) (Recheck.Ratios.Crossings.Q i) (Recheck.Ratios.Crossings.Q j) → @Eq Nat i j
+~~~
+
+</details>
+
 ## S19
 
 `Recheck.Ratios.Crossings.shared`　[Lean 声明与证明](../checks/Ratios.lean#L262) · [原条 2465](../entries/09-Russell.md#2465)
@@ -229,6 +373,14 @@
 ~~~text
 ∀ (i j : Nat), Recheck.Ratios.Crossings.P i = Recheck.Ratios.Crossings.Q j ↔ i = 0 ∧ j = 0 ∨ i = 4 ∧ j = 5 ∨ i = 10 ∧ j = 8 ∨ i = 12 ∧ j = 24
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (i j : Nat), Iff (@Eq (Prod Nat Nat) (Recheck.Ratios.Crossings.P i) (Recheck.Ratios.Crossings.Q j)) (Or (And (@Eq Nat i 0) (@Eq Nat j 0)) (Or (And (@Eq Nat i 4) (@Eq Nat j 5)) (Or (And (@Eq Nat i 10) (@Eq Nat j 8)) (And (@Eq Nat i 12) (@Eq Nat j 24)))))
+~~~
+
+</details>
 
 ## S20
 
@@ -242,6 +394,14 @@
 ∀ (p q : Nat), Recheck.Ratios.Crossings.Gap p q ↔ p = 0 ∧ q = 0 ∨ p = 5 ∧ q = 4 ∨ p = 8 ∧ q = 10 ∨ p = 24 ∧ q = 12 ∨ p = 3 ∧ q = 6 ∨ p = 19 ∧ q = 8 ∨ p = 16 ∧ q = 2
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q : Nat), Iff (Recheck.Ratios.Crossings.Gap p q) (Or (And (@Eq Nat p 0) (@Eq Nat q 0)) (Or (And (@Eq Nat p 5) (@Eq Nat q 4)) (Or (And (@Eq Nat p 8) (@Eq Nat q 10)) (Or (And (@Eq Nat p 24) (@Eq Nat q 12)) (Or (And (@Eq Nat p 3) (@Eq Nat q 6)) (Or (And (@Eq Nat p 19) (@Eq Nat q 8)) (And (@Eq Nat p 16) (@Eq Nat q 2))))))))
+~~~
+
+</details>
+
 ## S21
 
 `Recheck.Ratios.Crossings.primeGaps`　[Lean 声明与证明](../checks/Ratios.lean#L303) · [原条 2465](../entries/09-Russell.md#2465)
@@ -253,6 +413,14 @@
 ~~~text
 ∀ (p q : Nat), p.gcd q = 1 ∧ Recheck.Ratios.Crossings.Gap p q ↔ p = 5 ∧ q = 4 ∨ p = 19 ∧ q = 8
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q : Nat), Iff (And (@Eq Nat (p.gcd q) 1) (Recheck.Ratios.Crossings.Gap p q)) (Or (And (@Eq Nat p 5) (@Eq Nat q 4)) (And (@Eq Nat p 19) (@Eq Nat q 8)))
+~~~
+
+</details>
 
 ## S22
 
@@ -266,6 +434,14 @@
 let R := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.P; let S := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.Q; Recheck.Ratios.measures 5 4 R S ∧ Recheck.Ratios.measures 19 8 R S ∧ (Recheck.Ratios.Crossings.Gap 8 10 ∧ ¬Recheck.Ratios.measures 8 10 R S) ∧ Recheck.Ratios.Crossings.Gap 24 12 ∧ ¬Recheck.Ratios.measures 24 12 R S
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let R := @Recheck.Ratios.Crossings.next (Prod Nat Nat) Recheck.Ratios.Crossings.P; let S := @Recheck.Ratios.Crossings.next (Prod Nat Nat) Recheck.Ratios.Crossings.Q; And (@Recheck.Ratios.measures (Prod Nat Nat) 5 4 R S) (And (@Recheck.Ratios.measures (Prod Nat Nat) 19 8 R S) (And (And (Recheck.Ratios.Crossings.Gap 8 10) (Not (@Recheck.Ratios.measures (Prod Nat Nat) 8 10 R S))) (And (Recheck.Ratios.Crossings.Gap 24 12) (Not (@Recheck.Ratios.measures (Prod Nat Nat) 24 12 R S)))))
+~~~
+
+</details>
+
 ## S23
 
 `Recheck.Ratios.Marked.present`　[Lean 声明与证明](../checks/Ratios.lean#L359) · [原条 2488](../entries/09-Russell.md#2488)
@@ -277,6 +453,14 @@ let R := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.P; let S := Rech
 ~~~text
 ∀ (X : PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.lt), (∀ (z : Option PhilosophyLean.Russell.Book.Expansion.Point), Recheck.Ratios.Marked.mark PhilosophyLean.Russell.Book.Expansion.emptyCut z ↔ z = none) ∧ ∃ (a : Option PhilosophyLean.Russell.Book.Expansion.Pos), Recheck.Ratios.Marked.mark X (Recheck.Ratios.Marked.value a)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (X : @PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt), And (∀ (z : Option PhilosophyLean.Russell.Book.Expansion.Point), Iff (Recheck.Ratios.Marked.mark PhilosophyLean.Russell.Book.Expansion.emptyCut z) (@Eq (Option PhilosophyLean.Russell.Book.Expansion.Point) z (@none PhilosophyLean.Russell.Book.Expansion.Point))) (@Exists (Option PhilosophyLean.Russell.Book.Expansion.Pos) fun (a : Option PhilosophyLean.Russell.Book.Expansion.Pos) => Recheck.Ratios.Marked.mark X (Recheck.Ratios.Marked.value a))
+~~~
+
+</details>
 
 ## S24
 
@@ -290,6 +474,14 @@ let R := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.P; let S := Rech
 ∀ (X Y : PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.lt), Recheck.Ratios.Marked.mark X = Recheck.Ratios.Marked.mark Y ↔ X = Y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (X Y : @PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt), Iff (@Eq (Option PhilosophyLean.Russell.Book.Expansion.Point → Prop) (Recheck.Ratios.Marked.mark X) (Recheck.Ratios.Marked.mark Y)) (@Eq (@PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt) X Y)
+~~~
+
+</details>
+
 ## S25
 
 `Recheck.Ratios.Marked.signs`　[Lean 声明与证明](../checks/Ratios.lean#L379) · [原条 2488](../entries/09-Russell.md#2488)
@@ -301,6 +493,14 @@ let R := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.P; let S := Rech
 ~~~text
 ∀ (X Y : PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.lt), (Recheck.Ratios.Marked.Live (PhilosophyLean.Frege.Book.Signed.sumCut X Y) ↔ Recheck.Ratios.Marked.Live X ∨ Recheck.Ratios.Marked.Live Y) ∧ (Recheck.Ratios.Marked.Live (PhilosophyLean.Frege.Book.Signed.prodCut X Y) ↔ Recheck.Ratios.Marked.Live X ∧ Recheck.Ratios.Marked.Live Y)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (X Y : @PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt), And (Iff (Recheck.Ratios.Marked.Live (PhilosophyLean.Frege.Book.Signed.sumCut X Y)) (Or (Recheck.Ratios.Marked.Live X) (Recheck.Ratios.Marked.Live Y))) (Iff (Recheck.Ratios.Marked.Live (PhilosophyLean.Frege.Book.Signed.prodCut X Y)) (And (Recheck.Ratios.Marked.Live X) (Recheck.Ratios.Marked.Live Y)))
+~~~
+
+</details>
 
 ## S26
 
@@ -314,6 +514,14 @@ let R := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.P; let S := Rech
 ∀ (X Y : PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.lt), Recheck.Ratios.Marked.paired Recheck.Ratios.Marked.add X Y = Recheck.Ratios.Marked.mark (PhilosophyLean.Frege.Book.Signed.sumCut X Y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (X Y : @PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt), @Eq (Option PhilosophyLean.Russell.Book.Expansion.Point → Prop) (Recheck.Ratios.Marked.paired Recheck.Ratios.Marked.add X Y) (Recheck.Ratios.Marked.mark (PhilosophyLean.Frege.Book.Signed.sumCut X Y))
+~~~
+
+</details>
+
 ## S27
 
 `Recheck.Ratios.Marked.multiplication`　[Lean 声明与证明](../checks/Ratios.lean#L432) · [原条 2488](../entries/09-Russell.md#2488)
@@ -325,6 +533,14 @@ let R := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.P; let S := Rech
 ~~~text
 ∀ (X Y : PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.lt), Recheck.Ratios.Marked.paired Recheck.Ratios.Marked.mul X Y = Recheck.Ratios.Marked.mark (PhilosophyLean.Frege.Book.Signed.prodCut X Y)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (X Y : @PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt), @Eq (Option PhilosophyLean.Russell.Book.Expansion.Point → Prop) (Recheck.Ratios.Marked.paired Recheck.Ratios.Marked.mul X Y) (Recheck.Ratios.Marked.mark (PhilosophyLean.Frege.Book.Signed.prodCut X Y))
+~~~
+
+</details>
 
 ## S28
 
@@ -338,6 +554,14 @@ let R := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.P; let S := Rech
 ∀ {p q : Nat} (x : PhilosophyLean.Russell.Book.Expansion.Pos), Recheck.Ratios.Reduced p q x.m x.n → ∃ (y : PhilosophyLean.Russell.Book.Expansion.Pos), y.m = p ∧ y.n = q ∧ PhilosophyLean.Russell.Book.Expansion.atRatio x = PhilosophyLean.Russell.Book.Expansion.atRatio y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {p q : Nat} (x : PhilosophyLean.Russell.Book.Expansion.Pos), Recheck.Ratios.Reduced p q x.m x.n → @Exists PhilosophyLean.Russell.Book.Expansion.Pos fun (y : PhilosophyLean.Russell.Book.Expansion.Pos) => And (@Eq Nat y.m p) (And (@Eq Nat y.n q) (@Eq PhilosophyLean.Russell.Book.Expansion.Point (PhilosophyLean.Russell.Book.Expansion.atRatio x) (PhilosophyLean.Russell.Book.Expansion.atRatio y)))
+~~~
+
+</details>
+
 ## S29
 
 `Recheck.Ratios.reducedCode`　[Lean 声明与证明](../checks/Ratios.lean#L473) · [原条 2521](../entries/09-Russell.md#2521)
@@ -350,6 +574,14 @@ let R := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.P; let S := Rech
 ∀ (x : PhilosophyLean.Russell.Book.Expansion.Pos), PhilosophyLean.Russell.Book.Infinite.rank (PhilosophyLean.Russell.Book.Expansion.atRatio x) = PhilosophyLean.Russell.Book.Infinite.pairCode x.m x.n ↔ x.m.gcd x.n = 1
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : PhilosophyLean.Russell.Book.Expansion.Pos), Iff (@Eq Nat (PhilosophyLean.Russell.Book.Infinite.rank (PhilosophyLean.Russell.Book.Expansion.atRatio x)) (PhilosophyLean.Russell.Book.Infinite.pairCode x.m x.n)) (@Eq Nat (x.m.gcd x.n) 1)
+~~~
+
+</details>
+
 ## S30
 
 `Recheck.Ratios.duplicateOne`　[Lean 声明与证明](../checks/Ratios.lean#L502) · [原条 2521](../entries/09-Russell.md#2521)
@@ -361,5 +593,13 @@ let R := Recheck.Ratios.Crossings.next Recheck.Ratios.Crossings.P; let S := Rech
 ~~~text
 let x := { m := 1, n := 1, pm := ⋯, pn := ⋯ }; let y := { m := 2, n := 2, pm := ⋯, pn := ⋯ }; PhilosophyLean.Russell.Book.Infinite.rank (PhilosophyLean.Russell.Book.Expansion.atRatio x) = 5 ∧ PhilosophyLean.Russell.Book.Infinite.rank (PhilosophyLean.Russell.Book.Expansion.atRatio y) = 5 ∧ PhilosophyLean.Russell.Book.Infinite.pairCode 2 2 = 18
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let x := PhilosophyLean.Russell.Book.Expansion.Pos.mk 1 1 ⋯ ⋯; let y := PhilosophyLean.Russell.Book.Expansion.Pos.mk 2 2 ⋯ ⋯; And (@Eq Nat (PhilosophyLean.Russell.Book.Infinite.rank (PhilosophyLean.Russell.Book.Expansion.atRatio x)) 5) (And (@Eq Nat (PhilosophyLean.Russell.Book.Infinite.rank (PhilosophyLean.Russell.Book.Expansion.atRatio y)) 5) (@Eq Nat (PhilosophyLean.Russell.Book.Infinite.pairCode 2 2) 18))
+~~~
+
+</details>
 
 ⋯ 为 Lean 略写的证明项，展开见源文件。

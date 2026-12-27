@@ -14,6 +14,14 @@
 ∀ {X : Type} (p q : Recheck.HusserlStudy.Comparison X), p.ordered = q.ordered ↔ q = p ∨ q = p.converse
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (p q : Recheck.HusserlStudy.Comparison X), Iff (@Eq (Prod X X) (@Recheck.HusserlStudy.Comparison.ordered X p) (@Recheck.HusserlStudy.Comparison.ordered X q)) (Or (@Eq (Recheck.HusserlStudy.Comparison X) q p) (@Eq (Recheck.HusserlStudy.Comparison X) q (@Recheck.HusserlStudy.Comparison.converse X p)))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.HusserlStudy.directionOfComparison`　[Lean 声明与证明](../checks/Husserl.lean#L35)
@@ -26,6 +34,14 @@
 ∀ {X : Type} [inst : DecidableEq X] (p q : Recheck.HusserlStudy.Comparison X), p.ordered.fst ≠ p.ordered.snd → p ≠ p.converse ∧ ((∀ (m : X → Nat), Recheck.HusserlStudy.Comparison.holds m p ↔ Recheck.HusserlStudy.Comparison.holds m q) ↔ q = p ∨ q = p.converse)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} [inst : DecidableEq X] (p q : Recheck.HusserlStudy.Comparison X), @Ne X (@Prod.fst X X (@Recheck.HusserlStudy.Comparison.ordered X p)) (@Prod.snd X X (@Recheck.HusserlStudy.Comparison.ordered X p)) → And (@Ne (Recheck.HusserlStudy.Comparison X) p (@Recheck.HusserlStudy.Comparison.converse X p)) (Iff (∀ (m : X → Nat), Iff (@Recheck.HusserlStudy.Comparison.holds X m p) (@Recheck.HusserlStudy.Comparison.holds X m q)) (Or (@Eq (Recheck.HusserlStudy.Comparison X) q p) (@Eq (Recheck.HusserlStudy.Comparison X) q (@Recheck.HusserlStudy.Comparison.converse X p))))
+~~~
+
+</details>
+
 ## S3
 
 `Recheck.HusserlStudy.selfComparisons`　[Lean 声明与证明](../checks/Husserl.lean#L62)
@@ -37,3 +53,11 @@
 ~~~text
 ∃ (p : Recheck.HusserlStudy.Comparison Bool), ∃ (q : Recheck.HusserlStudy.Comparison Bool), (∀ (m : Bool → Nat), Recheck.HusserlStudy.Comparison.holds m p ↔ Recheck.HusserlStudy.Comparison.holds m q) ∧ q ≠ p ∧ q ≠ p.converse
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Recheck.HusserlStudy.Comparison Bool) fun (p : Recheck.HusserlStudy.Comparison Bool) => @Exists (Recheck.HusserlStudy.Comparison Bool) fun (q : Recheck.HusserlStudy.Comparison Bool) => And (∀ (m : Bool → Nat), Iff (@Recheck.HusserlStudy.Comparison.holds Bool m p) (@Recheck.HusserlStudy.Comparison.holds Bool m q)) (And (@Ne (Recheck.HusserlStudy.Comparison Bool) q p) (@Ne (Recheck.HusserlStudy.Comparison Bool) q (@Recheck.HusserlStudy.Comparison.converse Bool p)))
+~~~
+
+</details>

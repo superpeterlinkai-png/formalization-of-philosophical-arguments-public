@@ -14,17 +14,33 @@
 ∀ (D : Nat), ∃ (k : Nat), k * k ≤ D ∧ D < (k + 1) * (k + 1)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (D : Nat), @Exists Nat fun (k : Nat) => And (@LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k k) D) (@LT.lt Nat instLTNat D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) k 1) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) k 1)))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Dedekind.Roots.shorter`　[Lean 声明与证明](../checks/Dedekind.lean#L31) · [原条 2473](../entries/09-Russell.md#2473)
 
-假设 D 严格夹在相邻平方之间且有正分母解，按第 13–14 页构成的新分母严格变小，分子、分母仍正且满足同一等式。
+若自然数 D 严格介于 l² 和 (l+1)² 之间，且自然数 t、u 满足 u\>0、t²=Du²，令 v=t−lu、s=Du−lt，则 0\<v\<u、s\>0、tv=us 且 s²=Dv²。
 
 **范围**　沿用原式 t′ = Du − λt 与 u′ = t − λu。用无减法的交叉积核对数值不变。
 
 ~~~text
 ∀ {D l t u : Nat}, l * l < D → D < (l + 1) * (l + 1) → 0 < u → t * t = D * (u * u) → let v := t - l * u; let s := D * u - l * t; 0 < v ∧ v < u ∧ 0 < s ∧ t * v = u * s ∧ s * s = D * (v * v)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D l t u : Nat}, @LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) l l) D → @LT.lt Nat instLTNat D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) l 1) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) l 1)) → @LT.lt Nat instLTNat 0 u → @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) t t) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) u u)) → let v := @HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) t (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) l u); let s := @HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D u) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) l t); And (@LT.lt Nat instLTNat 0 v) (And (@LT.lt Nat instLTNat v u) (And (@LT.lt Nat instLTNat 0 s) (And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) t v) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) u s)) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) s s) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) v v))))))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {D t u : Nat}, 0 < u → t * t = D * (u * u) → ∃ (l : Nat), l * l = D
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D t u : Nat}, @LT.lt Nat instLTNat 0 u → @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) t t) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) u u)) → @Exists Nat fun (l : Nat) => @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) l l) D
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Dedekind.Roots.squareCriterion`　[Lean 声明与证明](../checks/Dedekind.lean#L79) · [原条 2473](../entries/09-Russell.md#2473)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ (D : Nat), (∃ (p : PhilosophyLean.Russell.Book.Expansion.Pos), p.m * p.m = D * (p.n * p.n)) ↔ ∃ (k : Nat), 0 < k ∧ k * k = D
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (D : Nat), Iff (@Exists PhilosophyLean.Russell.Book.Expansion.Pos fun (p : PhilosophyLean.Russell.Book.Expansion.Pos) => @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m p.m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.n p.n))) (@Exists Nat fun (k : Nat) => And (@LT.lt Nat instLTNat 0 k) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k k) D))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ (a b d : Nat), b = a + d → b * (Recheck.Dedekind.Roots.weight b a * Recheck.Dedekind.Roots.weight b a) = a * (Recheck.Dedekind.Roots.weight a b * Recheck.Dedekind.Roots.weight a b) + d * d * d
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b d : Nat), @Eq Nat b (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a d) → @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (Recheck.Dedekind.Roots.weight b a) (Recheck.Dedekind.Roots.weight b a))) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (Recheck.Dedekind.Roots.weight a b) (Recheck.Dedekind.Roots.weight a b))) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) d d) d))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Dedekind.Roots.preserve`　[Lean 声明与证明](../checks/Dedekind.lean#L103) · [原条 2476](../entries/09-Russell.md#2476)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ {a b : Nat}, a < b → a * (Recheck.Dedekind.Roots.weight a b * Recheck.Dedekind.Roots.weight a b) < b * (Recheck.Dedekind.Roots.weight b a * Recheck.Dedekind.Roots.weight b a)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {a b : Nat}, @LT.lt Nat instLTNat a b → @LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (Recheck.Dedekind.Roots.weight a b) (Recheck.Dedekind.Roots.weight a b))) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (Recheck.Dedekind.Roots.weight b a) (Recheck.Dedekind.Roots.weight b a)))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ (D : Nat) (p : PhilosophyLean.Russell.Book.Expansion.Pos), (PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio p) (PhilosophyLean.Russell.Book.Expansion.atRatio (Recheck.Dedekind.Roots.jump D p)) ↔ p.m * p.m < D * (p.n * p.n)) ∧ (PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio (Recheck.Dedekind.Roots.jump D p)) (PhilosophyLean.Russell.Book.Expansion.atRatio p) ↔ D * (p.n * p.n) < p.m * p.m)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (D : Nat) (p : PhilosophyLean.Russell.Book.Expansion.Pos), And (Iff (PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio p) (PhilosophyLean.Russell.Book.Expansion.atRatio (Recheck.Dedekind.Roots.jump D p))) (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m p.m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.n p.n)))) (Iff (PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio (Recheck.Dedekind.Roots.jump D p)) (PhilosophyLean.Russell.Book.Expansion.atRatio p)) (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.n p.n)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m p.m)))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.Dedekind.Roots.stays`　[Lean 声明与证明](../checks/Dedekind.lean#L133) · [原条 2476](../entries/09-Russell.md#2476)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ (D : Nat) (p : PhilosophyLean.Russell.Book.Expansion.Pos), let x := p.m * p.m; let y := D * (p.n * p.n); let q := Recheck.Dedekind.Roots.jump D p; (x < y → q.m * q.m < D * (q.n * q.n)) ∧ (y < x → D * (q.n * q.n) < q.m * q.m)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (D : Nat) (p : PhilosophyLean.Russell.Book.Expansion.Pos), let x := @HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m p.m; let y := @HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.n p.n); let q := Recheck.Dedekind.Roots.jump D p; And (@LT.lt Nat instLTNat x y → @LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q.m q.m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q.n q.n))) (@LT.lt Nat instLTNat y x → @LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q.n q.n)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q.m q.m))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∀ {D : Nat} {p q : PhilosophyLean.Russell.Book.Expansion.Pos}, p.m * q.n ≤ q.m * p.n → q.m * q.m < D * (q.n * q.n) → p.m * p.m < D * (p.n * p.n)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Nat} {p q : PhilosophyLean.Russell.Book.Expansion.Pos}, @LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m q.n) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q.m p.n) → @LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q.m q.m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q.n q.n)) → @LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m p.m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.n p.n))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.Dedekind.Roots.check`　[Lean 声明与证明](../checks/Dedekind.lean#L158) · [原条 2476](../entries/09-Russell.md#2476)
@@ -121,6 +193,14 @@
 ~~~text
 ∀ {D : Nat} {p : PhilosophyLean.Russell.Book.Expansion.Pos}, Recheck.Dedekind.Roots.below D (PhilosophyLean.Russell.Book.Expansion.atRatio p) ↔ p.m * p.m < D * (p.n * p.n)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Nat} {p : PhilosophyLean.Russell.Book.Expansion.Pos}, Iff (Recheck.Dedekind.Roots.below D (PhilosophyLean.Russell.Book.Expansion.atRatio p)) (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m p.m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.n p.n)))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@
 ∀ (D : Nat), PhilosophyLean.Russell.Book.Segment PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Roots.below D)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (D : Nat), @PhilosophyLean.Russell.Book.Segment PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Roots.below D)
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Dedekind.Roots.gap`　[Lean 声明与证明](../checks/Dedekind.lean#L176) · [原条 2480](../entries/09-Russell.md#2480)
@@ -145,6 +233,14 @@
 ~~~text
 ∀ {D : Nat}, (¬∃ (k : Nat), k * k = D) → (¬∃ (z : PhilosophyLean.Russell.Book.Expansion.Point), PhilosophyLean.Russell.Book.Boundary PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Roots.below D) z) ∧ ¬∃ (z : PhilosophyLean.Russell.Book.Expansion.Point), PhilosophyLean.Russell.Book.Boundary (PhilosophyLean.Russell.Book.Kinds.rev PhilosophyLean.Russell.Book.Expansion.lt) (fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => ¬Recheck.Dedekind.Roots.below D x) z
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Nat}, Not (@Exists Nat fun (k : Nat) => @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k k) D) → And (Not (@Exists PhilosophyLean.Russell.Book.Expansion.Point fun (z : PhilosophyLean.Russell.Book.Expansion.Point) => @PhilosophyLean.Russell.Book.Boundary PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Roots.below D) z)) (Not (@Exists PhilosophyLean.Russell.Book.Expansion.Point fun (z : PhilosophyLean.Russell.Book.Expansion.Point) => @PhilosophyLean.Russell.Book.Boundary PhilosophyLean.Russell.Book.Expansion.Point (@PhilosophyLean.Russell.Book.Kinds.rev PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt) (fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => Not (Recheck.Dedekind.Roots.below D x)) z))
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@
 ∀ (D : Nat) (p : PhilosophyLean.Russell.Book.Expansion.Pos), PhilosophyLean.Russell.Book.Boundary PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Roots.below D) (PhilosophyLean.Russell.Book.Expansion.atRatio p) ↔ p.m * p.m = D * (p.n * p.n)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (D : Nat) (p : PhilosophyLean.Russell.Book.Expansion.Pos), Iff (@PhilosophyLean.Russell.Book.Boundary PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Roots.below D) (PhilosophyLean.Russell.Book.Expansion.atRatio p)) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m p.m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.n p.n)))
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.Dedekind.Roots.grid`　[Lean 声明与证明](../checks/Dedekind.lean#L216) · [原条 2487](../entries/09-Russell.md#2487)
@@ -169,6 +273,14 @@
 ~~~text
 ∀ {D : Nat} (z : PhilosophyLean.Russell.Book.Expansion.Pos), z.m < D * z.n → ∀ {n : Nat}, (D + D + 1) * z.n < n → ∃ (p : PhilosophyLean.Russell.Book.Expansion.Pos), p.n = n ∧ p.m * p.m < D * (p.n * p.n) ∧ z.m * (p.n * p.n) < p.m * p.m * z.n
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Nat} (z : PhilosophyLean.Russell.Book.Expansion.Pos), @LT.lt Nat instLTNat z.m (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D z.n) → ∀ {n : Nat}, @LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) D D) 1) z.n) n → @Exists PhilosophyLean.Russell.Book.Expansion.Pos fun (p : PhilosophyLean.Russell.Book.Expansion.Pos) => And (@Eq Nat p.n n) (And (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m p.m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.n p.n))) (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) z.m (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.n p.n)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) p.m p.m) z.n)))
+~~~
+
+</details>
 
 ## S15
 
@@ -182,6 +294,14 @@
 ∀ (D : Nat), PhilosophyLean.Russell.Book.Expansion.values PhilosophyLean.Russell.Book.Expansion.times (Recheck.Dedekind.Roots.root D) (Recheck.Dedekind.Roots.root D) = fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => ∃ (z : PhilosophyLean.Russell.Book.Expansion.Pos), x = PhilosophyLean.Russell.Book.Expansion.atRatio z ∧ z.m < D * z.n
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (D : Nat), @Eq (PhilosophyLean.Russell.Book.Expansion.Point → Prop) (PhilosophyLean.Russell.Book.Expansion.values PhilosophyLean.Russell.Book.Expansion.times (Recheck.Dedekind.Roots.root D) (Recheck.Dedekind.Roots.root D)) fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => @Exists PhilosophyLean.Russell.Book.Expansion.Pos fun (z : PhilosophyLean.Russell.Book.Expansion.Pos) => And (@Eq PhilosophyLean.Russell.Book.Expansion.Point x (PhilosophyLean.Russell.Book.Expansion.atRatio z)) (@LT.lt Nat instLTNat z.m (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D z.n))
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.Dedekind.Sections.openSide`　[Lean 声明与证明](../checks/Dedekind.lean#L294) · [原条 2478](../entries/09-Russell.md#2478)
@@ -194,17 +314,33 @@
 ∀ {A : Type u_1} {R : A → A → Prop} {F : A → Prop}, Recheck.Dedekind.Sections.Line R → Recheck.Dedekind.Sections.Proper R F → Recheck.Dedekind.Sections.Proper R (Recheck.Dedekind.Sections.inner R F) ∧ PhilosophyLean.Russell.Book.Segment R (Recheck.Dedekind.Sections.inner R F)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {R : A → A → Prop} {F : A → Prop}, @Recheck.Dedekind.Sections.Line A R → @Recheck.Dedekind.Sections.Proper A R F → And (@Recheck.Dedekind.Sections.Proper A R (@Recheck.Dedekind.Sections.inner A R F)) (@PhilosophyLean.Russell.Book.Segment A R (@Recheck.Dedekind.Sections.inner A R F))
+~~~
+
+</details>
+
 ## S17
 
 `Recheck.Dedekind.Sections.identify`　[Lean 声明与证明](../checks/Dedekind.lean#L307) · [原条 2478](../entries/09-Russell.md#2478)
 
-两个下类取严格内部后相同，恰当原来的分配至多在一项上不同。
+设底序稠密、两端开放且为严格全序。若 F、G 各向下封闭且内外都有项，则二者严格内部相同，当且仅当 F 与 G 至多在一项上不同。
 
 **范围**　第 15–16 页同一个有理数产生两种切分的统一判准。稠密性用在反向，保证不同的两项之间还有一项。
 
 ~~~text
 ∀ {A : Type u_1} {R : A → A → Prop} {F G : A → Prop}, Recheck.Dedekind.Sections.Line R → Recheck.Dedekind.Sections.Proper R F → Recheck.Dedekind.Sections.Proper R G → (Recheck.Dedekind.Sections.inner R F = Recheck.Dedekind.Sections.inner R G ↔ Recheck.Dedekind.Sections.onePlace F G)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {R : A → A → Prop} {F G : A → Prop}, @Recheck.Dedekind.Sections.Line A R → @Recheck.Dedekind.Sections.Proper A R F → @Recheck.Dedekind.Sections.Proper A R G → Iff (@Eq (A → Prop) (@Recheck.Dedekind.Sections.inner A R F) (@Recheck.Dedekind.Sections.inner A R G)) (@Recheck.Dedekind.Sections.onePlace A F G)
+~~~
+
+</details>
 
 ## S18
 
@@ -218,6 +354,14 @@
 ∀ {A : Type u_1} {R : A → A → Prop} (l : Recheck.Dedekind.Sections.Line R) {x y : A}, Recheck.Dedekind.Sections.earlier (Recheck.Dedekind.Sections.base l x) (Recheck.Dedekind.Sections.base l y) ↔ R x y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {R : A → A → Prop} (l : @Recheck.Dedekind.Sections.Line A R) {x y : A}, Iff (@Recheck.Dedekind.Sections.earlier A R (@Recheck.Dedekind.Sections.base A R l x) (@Recheck.Dedekind.Sections.base A R l y)) (R x y)
+~~~
+
+</details>
+
 ## S19
 
 `Recheck.Dedekind.Sections.member`　[Lean 声明与证明](../checks/Dedekind.lean#L362) · [原条 2482](../entries/09-Russell.md#2482)
@@ -229,6 +373,14 @@
 ~~~text
 ∀ {A : Type u_1} {R : A → A → Prop} (l : Recheck.Dedekind.Sections.Line R) (x : A) (X : Recheck.Dedekind.Sections.RealOf R), Recheck.Dedekind.Sections.earlier (Recheck.Dedekind.Sections.base l x) X ↔ X.val.val x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {R : A → A → Prop} (l : @Recheck.Dedekind.Sections.Line A R) (x : A) (X : @Recheck.Dedekind.Sections.RealOf A R), Iff (@Recheck.Dedekind.Sections.earlier A R (@Recheck.Dedekind.Sections.base A R l x) X) (@Subtype.val (A → Prop) (fun (F : A → Prop) => @PhilosophyLean.Russell.Book.Segment A R F) (@Subtype.val (@PhilosophyLean.Russell.Book.Expansion.Cut A R) (fun (X : @PhilosophyLean.Russell.Book.Expansion.Cut A R) => @Recheck.Dedekind.Sections.Proper A R (@Subtype.val (A → Prop) (fun (F : A → Prop) => @PhilosophyLean.Russell.Book.Segment A R F) X)) X) x)
+~~~
+
+</details>
 
 ## S20
 
@@ -242,6 +394,14 @@
 ∀ {A : Type u_1} {R : A → A → Prop} (l : Recheck.Dedekind.Sections.Line R) {X Y : Recheck.Dedekind.Sections.RealOf R}, Recheck.Dedekind.Sections.earlier X Y → ∃ (x : A), Recheck.Dedekind.Sections.earlier X (Recheck.Dedekind.Sections.base l x) ∧ Recheck.Dedekind.Sections.earlier (Recheck.Dedekind.Sections.base l x) Y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {R : A → A → Prop} (l : @Recheck.Dedekind.Sections.Line A R) {X Y : @Recheck.Dedekind.Sections.RealOf A R}, @Recheck.Dedekind.Sections.earlier A R X Y → @Exists A fun (x : A) => And (@Recheck.Dedekind.Sections.earlier A R X (@Recheck.Dedekind.Sections.base A R l x)) (@Recheck.Dedekind.Sections.earlier A R (@Recheck.Dedekind.Sections.base A R l x) Y)
+~~~
+
+</details>
+
 ## S21
 
 `Recheck.Dedekind.Sections.completion`　[Lean 声明与证明](../checks/Dedekind.lean#L387) · [原条 2483](../entries/09-Russell.md#2483)
@@ -254,17 +414,33 @@
 ∀ {A : Type u_1} {R : A → A → Prop}, Recheck.Dedekind.Sections.Line R → Recheck.Dedekind.Sections.Line Recheck.Dedekind.Sections.earlier
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {R : A → A → Prop}, @Recheck.Dedekind.Sections.Line A R → @Recheck.Dedekind.Sections.Line (@Recheck.Dedekind.Sections.RealOf A R) (@Recheck.Dedekind.Sections.earlier A R)
+~~~
+
+</details>
+
 ## S22
 
 `Recheck.Dedekind.Sections.onBase`　[Lean 声明与证明](../checks/Dedekind.lean#L408) · [原条 2483](../entries/09-Russell.md#2483)
 
-将实数的一次切分限制到来自原序列的那些数上，仍是两侧都不空的切分。
+设原序为无端点的稠密严格全序。若在其上构成的实数中，H 向下封闭且内外都有项，则沿原序的嵌入限制 H，所得下类仍向下封闭且内外都有项。
 
 **范围**　下侧取一个原项，上侧从不在某段里的原项出发。没有预设上下两类已有共同边界。
 
 ~~~text
 ∀ {A : Type u_1} {R : A → A → Prop} (l : Recheck.Dedekind.Sections.Line R) {H : Recheck.Dedekind.Sections.RealOf R → Prop}, Recheck.Dedekind.Sections.Proper Recheck.Dedekind.Sections.earlier H → Recheck.Dedekind.Sections.Proper R (Recheck.Dedekind.Sections.trace l H)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {R : A → A → Prop} (l : @Recheck.Dedekind.Sections.Line A R) {H : @Recheck.Dedekind.Sections.RealOf A R → Prop}, @Recheck.Dedekind.Sections.Proper (@Recheck.Dedekind.Sections.RealOf A R) (@Recheck.Dedekind.Sections.earlier A R) H → @Recheck.Dedekind.Sections.Proper A R (@Recheck.Dedekind.Sections.trace A R l H)
+~~~
+
+</details>
 
 ## S23
 
@@ -277,6 +453,14 @@
 ~~~text
 ∀ {A : Type u_1} {R : A → A → Prop} (l : Recheck.Dedekind.Sections.Line R) {H : Recheck.Dedekind.Sections.RealOf R → Prop} (p : Recheck.Dedekind.Sections.Proper Recheck.Dedekind.Sections.earlier H), let B := Recheck.Dedekind.Sections.normalized l ⋯; (∀ (X : Recheck.Dedekind.Sections.RealOf R), Recheck.Dedekind.Sections.earlier X B → H X) ∧ ∀ (X : Recheck.Dedekind.Sections.RealOf R), Recheck.Dedekind.Sections.earlier B X → ¬H X
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {R : A → A → Prop} (l : @Recheck.Dedekind.Sections.Line A R) {H : @Recheck.Dedekind.Sections.RealOf A R → Prop} (p : @Recheck.Dedekind.Sections.Proper (@Recheck.Dedekind.Sections.RealOf A R) (@Recheck.Dedekind.Sections.earlier A R) H), let B := @Recheck.Dedekind.Sections.normalized A R (@Recheck.Dedekind.Sections.trace A R l H) l ⋯; And (∀ (X : @Recheck.Dedekind.Sections.RealOf A R), @Recheck.Dedekind.Sections.earlier A R X B → H X) (∀ (X : @Recheck.Dedekind.Sections.RealOf A R), @Recheck.Dedekind.Sections.earlier A R B X → Not (H X))
+~~~
+
+</details>
 
 ⋯ 为 Lean 略写的证明项，展开见源文件。
 
@@ -292,6 +476,14 @@
 ∀ {A : Type u_1} {R : A → A → Prop}, Recheck.Dedekind.Sections.Line R → ∀ {H : Recheck.Dedekind.Sections.RealOf R → Prop}, Recheck.Dedekind.Sections.Proper Recheck.Dedekind.Sections.earlier H → ∃ (B : Recheck.Dedekind.Sections.RealOf R), PhilosophyLean.Russell.Book.Boundary Recheck.Dedekind.Sections.earlier H B ∧ ∀ (C : Recheck.Dedekind.Sections.RealOf R), PhilosophyLean.Russell.Book.Boundary Recheck.Dedekind.Sections.earlier H C → C = B
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {R : A → A → Prop}, @Recheck.Dedekind.Sections.Line A R → ∀ {H : @Recheck.Dedekind.Sections.RealOf A R → Prop}, @Recheck.Dedekind.Sections.Proper (@Recheck.Dedekind.Sections.RealOf A R) (@Recheck.Dedekind.Sections.earlier A R) H → @Exists (@Recheck.Dedekind.Sections.RealOf A R) fun (B : @Recheck.Dedekind.Sections.RealOf A R) => And (@PhilosophyLean.Russell.Book.Boundary (@Recheck.Dedekind.Sections.RealOf A R) (@Recheck.Dedekind.Sections.earlier A R) H B) (∀ (C : @Recheck.Dedekind.Sections.RealOf A R), @PhilosophyLean.Russell.Book.Boundary (@Recheck.Dedekind.Sections.RealOf A R) (@Recheck.Dedekind.Sections.earlier A R) H C → @Eq (@Recheck.Dedekind.Sections.RealOf A R) C B)
+~~~
+
+</details>
+
 ## S25
 
 `Recheck.Dedekind.Sections.twoLocations`　[Lean 声明与证明](../checks/Dedekind.lean#L462) · [原条 2481](../entries/09-Russell.md#2481)
@@ -303,6 +495,14 @@
 ~~~text
 ∀ (r : PhilosophyLean.Russell.Book.Expansion.Point), (Recheck.Dedekind.Sections.inner PhilosophyLean.Russell.Book.Expansion.lt fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean.Russell.Book.Expansion.lt x r ∨ x = r) = (PhilosophyLean.Russell.Book.Expansion.rationalCut r).val ∧ (Recheck.Dedekind.Sections.inner PhilosophyLean.Russell.Book.Expansion.lt fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean.Russell.Book.Expansion.lt x r) = (PhilosophyLean.Russell.Book.Expansion.rationalCut r).val
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (r : PhilosophyLean.Russell.Book.Expansion.Point), And (@Eq (PhilosophyLean.Russell.Book.Expansion.Point → Prop) (@Recheck.Dedekind.Sections.inner PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => Or (PhilosophyLean.Russell.Book.Expansion.lt x r) (@Eq PhilosophyLean.Russell.Book.Expansion.Point x r)) (@Subtype.val (PhilosophyLean.Russell.Book.Expansion.Point → Prop) (fun (F : PhilosophyLean.Russell.Book.Expansion.Point → Prop) => @PhilosophyLean.Russell.Book.Segment PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt F) (PhilosophyLean.Russell.Book.Expansion.rationalCut r))) (@Eq (PhilosophyLean.Russell.Book.Expansion.Point → Prop) (@Recheck.Dedekind.Sections.inner PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean.Russell.Book.Expansion.lt x r) (@Subtype.val (PhilosophyLean.Russell.Book.Expansion.Point → Prop) (fun (F : PhilosophyLean.Russell.Book.Expansion.Point → Prop) => @PhilosophyLean.Russell.Book.Segment PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt F) (PhilosophyLean.Russell.Book.Expansion.rationalCut r)))
+~~~
+
+</details>
 
 ## S26
 
@@ -316,6 +516,14 @@
 ∀ (p q z : PhilosophyLean.Russell.Book.Expansion.Pos), PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio z) (PhilosophyLean.Russell.Book.Expansion.atRatio (PhilosophyLean.Russell.Book.Expansion.plus p q)) → ∃ (u : PhilosophyLean.Russell.Book.Expansion.Pos), ∃ (v : PhilosophyLean.Russell.Book.Expansion.Pos), PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio u) (PhilosophyLean.Russell.Book.Expansion.atRatio p) ∧ PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio v) (PhilosophyLean.Russell.Book.Expansion.atRatio q) ∧ PhilosophyLean.Russell.Book.Expansion.atRatio z = PhilosophyLean.Russell.Book.Expansion.atRatio (PhilosophyLean.Russell.Book.Expansion.plus u v)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q z : PhilosophyLean.Russell.Book.Expansion.Pos), PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio z) (PhilosophyLean.Russell.Book.Expansion.atRatio (PhilosophyLean.Russell.Book.Expansion.plus p q)) → @Exists PhilosophyLean.Russell.Book.Expansion.Pos fun (u : PhilosophyLean.Russell.Book.Expansion.Pos) => @Exists PhilosophyLean.Russell.Book.Expansion.Pos fun (v : PhilosophyLean.Russell.Book.Expansion.Pos) => And (PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio u) (PhilosophyLean.Russell.Book.Expansion.atRatio p)) (And (PhilosophyLean.Russell.Book.Expansion.lt (PhilosophyLean.Russell.Book.Expansion.atRatio v) (PhilosophyLean.Russell.Book.Expansion.atRatio q)) (@Eq PhilosophyLean.Russell.Book.Expansion.Point (PhilosophyLean.Russell.Book.Expansion.atRatio z) (PhilosophyLean.Russell.Book.Expansion.atRatio (PhilosophyLean.Russell.Book.Expansion.plus u v))))
+~~~
+
+</details>
+
 ## S27
 
 `Recheck.Dedekind.Sections.sumComparison`　[Lean 声明与证明](../checks/Dedekind.lean#L497) · [原条 2486](../entries/09-Russell.md#2486)
@@ -327,6 +535,14 @@
 ~~~text
 ∀ {L M : PhilosophyLean.Russell.Book.Expansion.Point → Prop} (l : Recheck.Dedekind.Sections.Proper PhilosophyLean.Russell.Book.Expansion.lt L) (m : Recheck.Dedekind.Sections.Proper PhilosophyLean.Russell.Book.Expansion.lt M), Recheck.Dedekind.Sections.inner PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Sections.weakSum L M) = PhilosophyLean.Russell.Book.Expansion.values PhilosophyLean.Russell.Book.Expansion.plus (Recheck.Dedekind.Sections.openCut l) (Recheck.Dedekind.Sections.openCut m)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {L M : PhilosophyLean.Russell.Book.Expansion.Point → Prop} (l : @Recheck.Dedekind.Sections.Proper PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt L) (m : @Recheck.Dedekind.Sections.Proper PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt M), @Eq (PhilosophyLean.Russell.Book.Expansion.Point → Prop) (@Recheck.Dedekind.Sections.inner PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Sections.weakSum L M)) (PhilosophyLean.Russell.Book.Expansion.values PhilosophyLean.Russell.Book.Expansion.plus (@Recheck.Dedekind.Sections.openCut L l) (@Recheck.Dedekind.Sections.openCut M m))
+~~~
+
+</details>
 
 ## S28
 
@@ -340,6 +556,14 @@
 let L := fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean.Russell.Book.Expansion.lt x PhilosophyLean.Russell.Book.Expansion.unity ∨ x = PhilosophyLean.Russell.Book.Expansion.unity; let two := PhilosophyLean.Russell.Book.Expansion.atRatio (PhilosophyLean.Russell.Book.Expansion.plus PhilosophyLean.Russell.Book.Expansion.onePos PhilosophyLean.Russell.Book.Expansion.onePos); Recheck.Dedekind.Sections.weakSum L L two ∧ ¬Recheck.Dedekind.Sections.inner PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Sections.weakSum L L) two
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let L := fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => Or (PhilosophyLean.Russell.Book.Expansion.lt x PhilosophyLean.Russell.Book.Expansion.unity) (@Eq PhilosophyLean.Russell.Book.Expansion.Point x PhilosophyLean.Russell.Book.Expansion.unity); let two := PhilosophyLean.Russell.Book.Expansion.atRatio (PhilosophyLean.Russell.Book.Expansion.plus PhilosophyLean.Russell.Book.Expansion.onePos PhilosophyLean.Russell.Book.Expansion.onePos); And (Recheck.Dedekind.Sections.weakSum L L two) (Not (@Recheck.Dedekind.Sections.inner PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Sections.weakSum L L) two))
+~~~
+
+</details>
+
 ## S29
 
 `Recheck.Dedekind.Product.test`　[Lean 声明与证明](../checks/Dedekind.lean#L543) · [原条 2487](../entries/09-Russell.md#2487)
@@ -351,6 +575,14 @@ let L := fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean
 ~~~text
 ∀ (X : PhilosophyLean.Frege.Book.Signed.M) (p : PhilosophyLean.Russell.Book.Expansion.Pos), PhilosophyLean.Frege.Book.Signed.has (X * X) (PhilosophyLean.Russell.Book.Expansion.times p p) ↔ PhilosophyLean.Frege.Book.Signed.has X p
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (X : PhilosophyLean.Frege.Book.Signed.M) (p : PhilosophyLean.Russell.Book.Expansion.Pos), Iff (PhilosophyLean.Frege.Book.Signed.has (@HMul.hMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instMulM) X X) (PhilosophyLean.Russell.Book.Expansion.times p p)) (PhilosophyLean.Frege.Book.Signed.has X p)
+~~~
+
+</details>
 
 ## S30
 
@@ -364,6 +596,14 @@ let L := fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean
 ∀ {X Y : PhilosophyLean.Frege.Book.Signed.M}, X * X = Y * Y → X = Y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X Y : PhilosophyLean.Frege.Book.Signed.M}, @Eq PhilosophyLean.Frege.Book.Signed.M (@HMul.hMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instMulM) X X) (@HMul.hMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instMulM) Y Y) → @Eq PhilosophyLean.Frege.Book.Signed.M X Y
+~~~
+
+</details>
+
 ## S31
 
 `Recheck.Dedekind.Product.recovers`　[Lean 声明与证明](../checks/Dedekind.lean#L574) · [原条 2487](../entries/09-Russell.md#2487)
@@ -375,6 +615,14 @@ let L := fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean
 ~~~text
 ∀ (D : Nat), Recheck.Dedekind.Product.radical D * Recheck.Dedekind.Product.radical D = PhilosophyLean.Frege.Book.Signed.whole D
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (D : Nat), @Eq PhilosophyLean.Frege.Book.Signed.M (@HMul.hMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instMulM) (Recheck.Dedekind.Product.radical D) (Recheck.Dedekind.Product.radical D)) (PhilosophyLean.Frege.Book.Signed.whole D)
+~~~
+
+</details>
 
 ## S32
 
@@ -388,6 +636,14 @@ let L := fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean
 ∀ (D E : Nat), Recheck.Dedekind.Product.radical D * Recheck.Dedekind.Product.radical E = Recheck.Dedekind.Product.radical (D * E)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (D E : Nat), @Eq PhilosophyLean.Frege.Book.Signed.M (@HMul.hMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instMulM) (Recheck.Dedekind.Product.radical D) (Recheck.Dedekind.Product.radical E)) (Recheck.Dedekind.Product.radical (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D E))
+~~~
+
+</details>
+
 ## S33
 
 `Recheck.Dedekind.Product.exampleOnPageTwenty`　[Lean 声明与证明](../checks/Dedekind.lean#L603) · [原条 2487](../entries/09-Russell.md#2487)
@@ -399,6 +655,14 @@ let L := fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean
 ~~~text
 Recheck.Dedekind.Product.radical 2 * Recheck.Dedekind.Product.radical 3 = Recheck.Dedekind.Product.radical 6 ∧ ∀ (D : Nat), D = 2 ∨ D = 3 ∨ D = 6 → ¬∃ (x : PhilosophyLean.Russell.Book.Expansion.Point), PhilosophyLean.Russell.Book.Boundary PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Roots.below D) x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Eq PhilosophyLean.Frege.Book.Signed.M (@HMul.hMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHMul PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instMulM) (Recheck.Dedekind.Product.radical 2) (Recheck.Dedekind.Product.radical 3)) (Recheck.Dedekind.Product.radical 6)) (∀ (D : Nat), Or (@Eq Nat D 2) (Or (@Eq Nat D 3) (@Eq Nat D 6)) → Not (@Exists PhilosophyLean.Russell.Book.Expansion.Point fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => @PhilosophyLean.Russell.Book.Boundary PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt (Recheck.Dedekind.Roots.below D) x))
+~~~
+
+</details>
 
 ## S34
 
@@ -412,6 +676,14 @@ Recheck.Dedekind.Product.radical 2 * Recheck.Dedekind.Product.radical 3 = Rechec
 ∀ {x y : Recheck.Dedekind.Missing.Term}, Recheck.Dedekind.Missing.rel x y → ∃ (p : PhilosophyLean.Russell.Book.Expansion.Point), Recheck.Dedekind.Missing.rel x (Recheck.Dedekind.Missing.point p) ∧ Recheck.Dedekind.Missing.rel (Recheck.Dedekind.Missing.point p) y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {x y : Recheck.Dedekind.Missing.Term}, Recheck.Dedekind.Missing.rel x y → @Exists PhilosophyLean.Russell.Book.Expansion.Point fun (p : PhilosophyLean.Russell.Book.Expansion.Point) => And (Recheck.Dedekind.Missing.rel x (Recheck.Dedekind.Missing.point p)) (Recheck.Dedekind.Missing.rel (Recheck.Dedekind.Missing.point p) y)
+~~~
+
+</details>
+
 ## S35
 
 `Recheck.Dedekind.Missing.line`　[Lean 声明与证明](../checks/Dedekind.lean#L634) · [原条 2482](../entries/09-Russell.md#2482)
@@ -423,6 +695,14 @@ Recheck.Dedekind.Product.radical 2 * Recheck.Dedekind.Product.radical 3 = Rechec
 ~~~text
 Recheck.Dedekind.Sections.Line Recheck.Dedekind.Missing.rel
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Recheck.Dedekind.Sections.Line Recheck.Dedekind.Missing.Term Recheck.Dedekind.Missing.rel
+~~~
+
+</details>
 
 ## S36
 
@@ -436,17 +716,33 @@ Recheck.Dedekind.Sections.Line Recheck.Dedekind.Missing.rel
 Recheck.Dedekind.Sections.Proper Recheck.Dedekind.Missing.rel Recheck.Dedekind.Missing.gap ∧ PhilosophyLean.Russell.Book.Segment Recheck.Dedekind.Missing.rel Recheck.Dedekind.Missing.gap ∧ ∀ (x : Recheck.Dedekind.Missing.Term), ¬Recheck.Dedekind.Missing.gap x → ∃ (y : Recheck.Dedekind.Missing.Term), ¬Recheck.Dedekind.Missing.gap y ∧ Recheck.Dedekind.Missing.rel y x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Dedekind.Sections.Proper Recheck.Dedekind.Missing.Term Recheck.Dedekind.Missing.rel Recheck.Dedekind.Missing.gap) (And (@PhilosophyLean.Russell.Book.Segment Recheck.Dedekind.Missing.Term Recheck.Dedekind.Missing.rel Recheck.Dedekind.Missing.gap) (∀ (x : Recheck.Dedekind.Missing.Term), Not (Recheck.Dedekind.Missing.gap x) → @Exists Recheck.Dedekind.Missing.Term fun (y : Recheck.Dedekind.Missing.Term) => And (Not (Recheck.Dedekind.Missing.gap y)) (Recheck.Dedekind.Missing.rel y x)))
+~~~
+
+</details>
+
 ## S37
 
 `Recheck.Dedekind.Missing.naturalMap`　[Lean 声明与证明](../checks/Dedekind.lean#L678) · [原条 2482](../entries/09-Russell.md#2482)
 
-按每项正下方的段来配，得到一个单射，但确实漏掉删点处的段。
+把每项配给它严格下方的段所成的映射 lowerOf 是单射，且不是满射。
 
 **范围**　非满射特指这一次配法。
 
 ~~~text
 PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Dedekind.Missing.lowerOf ∧ ¬PhilosophyLean.Russell.Book.Infinite.Onto Recheck.Dedekind.Missing.lowerOf
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Dedekind.Missing.Term (@PhilosophyLean.Russell.Book.Expansion.Cut Recheck.Dedekind.Missing.Term Recheck.Dedekind.Missing.rel) Recheck.Dedekind.Missing.lowerOf) (Not (@PhilosophyLean.Russell.Book.Infinite.Onto Recheck.Dedekind.Missing.Term (@PhilosophyLean.Russell.Book.Expansion.Cut Recheck.Dedekind.Missing.Term Recheck.Dedekind.Missing.rel) Recheck.Dedekind.Missing.lowerOf))
+~~~
+
+</details>
 
 ## S38
 
@@ -460,6 +756,14 @@ PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Dedekind.Missing.lowerOf ∧ ¬
 PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Dedekind.Missing.restriction
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@PhilosophyLean.Russell.Book.Infinite.Inj (@PhilosophyLean.Russell.Book.Expansion.Cut Recheck.Dedekind.Missing.Term Recheck.Dedekind.Missing.rel) (@PhilosophyLean.Russell.Book.Expansion.Cut PhilosophyLean.Russell.Book.Expansion.Point PhilosophyLean.Russell.Book.Expansion.lt) Recheck.Dedekind.Missing.restriction
+~~~
+
+</details>
+
 ## S39
 
 `Recheck.Dedekind.Missing.equallyMany`　[Lean 声明与证明](../checks/Dedekind.lean#L714) · [原条 2482](../entries/09-Russell.md#2482)
@@ -472,6 +776,14 @@ PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Dedekind.Missing.restriction
 PhilosophyLean.Russell.Book.Infinite.Same Recheck.Dedekind.Missing.Term (PhilosophyLean.Russell.Book.Expansion.Cut Recheck.Dedekind.Missing.rel)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+PhilosophyLean.Russell.Book.Infinite.Same Recheck.Dedekind.Missing.Term (@PhilosophyLean.Russell.Book.Expansion.Cut Recheck.Dedekind.Missing.Term Recheck.Dedekind.Missing.rel)
+~~~
+
+</details>
+
 ## S40
 
 `Recheck.Dedekind.Missing.sameProper`　[Lean 声明与证明](../checks/Dedekind.lean#L741) · [原条 2482](../entries/09-Russell.md#2482)
@@ -483,3 +795,11 @@ PhilosophyLean.Russell.Book.Infinite.Same Recheck.Dedekind.Missing.Term (Philoso
 ~~~text
 PhilosophyLean.Russell.Book.Infinite.Same Recheck.Dedekind.Missing.Term (Recheck.Dedekind.Sections.RealOf Recheck.Dedekind.Missing.rel)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+PhilosophyLean.Russell.Book.Infinite.Same Recheck.Dedekind.Missing.Term (@Recheck.Dedekind.Sections.RealOf Recheck.Dedekind.Missing.Term Recheck.Dedekind.Missing.rel)
+~~~
+
+</details>

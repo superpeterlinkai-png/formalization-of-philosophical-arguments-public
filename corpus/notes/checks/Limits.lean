@@ -14,7 +14,7 @@ variable {a : A} {b : B} {f : A → B}
    取正半径时 N ε a t 就是偏移 t-a 的绝对值严格小于 ε。 -/
 variable {I : Type w} {J : Type} {N : I → A → A → Prop} {M : J → B → B → Prop}
 
--- @2605 不连续当且仅当有一种输出容差，使每个输入邻域中都能找出一个超出要求的点。|只假定两套邻域各与它那一列的开区间互相细化。否定整个全称，得到一个容差见证。
+-- @2605 若 N 和 M 分别构成输入次序 Q 与输出次序 P 的区间邻域基，则 f 在 a 不连续，当且仅当存在围绕 f(a) 的一档输出容差，使 a 的每个输入邻域中都有一点，其函数值超出这档容差。|只假定两套邻域各与它那一列的开区间互相细化。否定整个全称，得到一个容差见证。
 theorem failure (i : Basis Q N) (j : Basis P M) :
     ¬ ContinuousAt Q P f a ↔ ∃ σ, ∀ ε, ∃ t, N ε a t ∧ ¬M σ (f a) (f t) := by
   rw [prescribedTolerance i j]
@@ -36,7 +36,7 @@ theorem failure (i : Basis Q N) (j : Basis P M) :
     obtain ⟨t,d,n⟩ := u ε
     exact n (c t d)
 
--- @2605 若有一档宽容差已经覆盖所有值，便不可能每一档容差都失败。|只需存在一个输入邻域。原文的有界函数可选足够大的正容差。
+-- @2605 若输入邻域的档位域非空，且围绕 f(a) 的某一输出容差 s 容纳每个 f(t)，则并非对每一输出容差和每一输入档位都能在 a 的相应邻域里找到超出该容差的例子。|只需存在一个输入邻域。原文的有界函数可选足够大的正容差。
 theorem wide [Nonempty I] (s : J) (h : ∀ t, M s (f a) (f t)) :
     ¬∀ σ, ∀ ε, ∃ t, N ε a t ∧ ¬M σ (f a) (f t) := by
   intro k
@@ -49,7 +49,7 @@ def Whole (Q : A → A → Prop) (P : B → B → Prop) (f : A → B) (a : A) :=
   ∀ l r, Interval P l r (f a) → ∃ u v, Interval Q u v a ∧
     ∀ t, Weak Q u t → Weak Q t v → Interval P l r (f t)
 
--- @2622 给定点的左右四项条件，能把输入区间的两端一同包括进来。|两边各有两个起点，分别并到较近的那个起点。比较《数学原理》第 728、741 页。
+-- @2622 设输入带严格全序。若函数 f 在 a 的左右两侧均以 f(a) 为极限，则每个包住 f(a) 的开区间都包含某个包住 a 的闭区间上的全部函数值。|两边各有两个起点，分别并到较近的那个起点。比较《数学原理》第 728、741 页。
 theorem closedInput (q : Serial Q) (h : Both Q P f a (f a)) : Whole Q P f a := by
   intro l r t
   obtain ⟨u,ua,i⟩ := combine q (h.1.1 l t.1) (h.1.2 r t.2)
@@ -85,7 +85,7 @@ theorem four (q : Serial Q) (p : Interior P (f a)) (h : Whole Q P f a) :
     obtain ⟨v,av,i⟩ := (k l t lb bt).2
     exact ⟨v,av,fun x hx => (i x hx).2⟩
 
--- @2623 当两侧都可继续向 a 插点且输出为内点，两种输入范围可以互换。|输入开区间按《导论》第 115 页，输入闭区间按卷二第 728 页。仍假定自变量排成严格全序。
+-- @2623 设输入为严格全序，a 每一侧的项与 a 之间都还有项，且 f(a) 是值域内点。则 f 在 a 连续，当且仅当包含 f(a) 的每个开区间都含有某个包住 a 的闭区间的全部像。|输入开区间按《导论》第 115 页，输入闭区间按卷二第 728 页。仍假定自变量排成严格全序。
 theorem choices (q : Serial Q) (d : Approached Q a) (e : Approached (rev Q) a)
     (i : Interior P (f a)) : ContinuousAt Q P f a ↔ Whole Q P f a :=
   ⟨fun h => closedInput q (fourFromInterval q d e i h),
@@ -103,7 +103,7 @@ def Loose (Q : A → A → Prop) (P : B → B → Prop) (f : A → B) (a : A) (b
 
 def Free (P : B → B → Prop) (b : B) := Approached P b ∧ Approached (rev P) b
 
--- @2636 若界点两边都没有紧邻项，输出侧的阈值从严或留等号等效。|从卷二第 725 页式 C 的带等号条件走到其下一行。须越过的界点给定后，另选一个更近的。
+-- @2636 若值序 P 是严格全序且 b 两侧均无紧邻项，则对 f 在 a 处以 b 为候选值的单侧检验，输出阈值留等号与取严格不等号等价。|从卷二第 725 页式 C 的带等号条件走到其下一行。须越过的界点给定后，另选一个更近的。
 theorem tighten (p : Serial P) (i : Free P b) :
     Loose Q P f a b ↔ Side Q P f a b := by
   constructor
@@ -126,7 +126,7 @@ theorem tighten (p : Serial P) (i : Free P b) :
       obtain ⟨y,ya,h⟩ := t.2 z bz
       exact ⟨y,ya,fun x e => Or.inl (h x e)⟩
 
--- @2636 若值列有紧邻项，则即使恒取零也可通过对一的非严格单侧检验，却通不过严格检验。|当给定阈值恰为零，恒达到和终于严格超过有区别。这里输入和输出都取自然数。
+-- @2636 以输入、值域上的自然数通常次序为准，在输入点一把一当作候选极限，常零函数通过非严格的单侧检验，却通不过严格检验。|当给定阈值恰为零，恒达到和终于严格超过有区别。这里输入和输出都取自然数。
 theorem looseOnly :
     Loose usual usual (fun _ => 0) 1 1 ∧ ¬Side usual usual (fun _ => 0) 1 1 := by
   refine ⟨⟨?_,?_⟩,?_⟩
@@ -140,7 +140,7 @@ theorem looseOnly :
     obtain ⟨y,p,k⟩ := t.1 0 (Nat.lt_succ_self _)
     exact Nat.lt_irrefl _ (k y (tailStart p))
 
--- @2617 一旦使用严格的单侧条件，极限就是最终下截段的上边界，无须在整条值列假定稠密。|若 b 已在该段中，就用 b 作证。否则一段内值都严格低于 b，再从同一段找高于指定值的项。
+-- @2617 若输入和值域各成严格全序，且 f 在 a 处沿指定一侧以 b 为极限，则 b 是该侧最终下截段的上边界。|若 b 已在该段中，就用 b 作证。否则一段内值都严格低于 b，再从同一段找高于指定值的项。
 theorem localEdge (q : Serial Q) (p : Serial P) (t : Side Q P f a b) :
     Boundary P (Ultimate Q P f a) b := by
   intro z
@@ -164,13 +164,13 @@ theorem edges (q : Serial Q) (p : Serial P) :
    fun t => ⟨fun _ e => beyondBoundary (afterReversal p) t.2 e,
      fun _ e => beyondBoundary p t.1 e⟩⟩
 
--- @2636 输入含端点时，只要值为内点，两条严格全序就够比较四个界与该点的值。|用闭输入区间和严格的输出阈值。此处专门把两种端点条件分离，未把值无紧邻项写入定义。
+-- @2636 若输入与值域各成严格全序，f(a) 为值域内点，则每个包住 f(a) 的开区间都包含某个包住 a 的闭区间的全部像，当且仅当在输入正序和反序两侧分别取出的上下两界都是 f(a)。|用闭输入区间和严格的输出阈值。此处专门把两种端点条件分离，未把值无紧邻项写入定义。
 theorem fourAt (q : Serial Q) (p : Serial P) (i : Interior P (f a)) :
     Whole Q P f a ↔ TwoEdges Q P f a (f a) ∧ TwoEdges (rev Q) P f a (f a) := by
   rw [← edges q p,← edges (afterReversal q) p]
   exact ⟨four q i,closedInput q⟩
 
--- @2636 对于开输入区间，还原四个界时可去掉值列稠密，只要求自变量两边能逼近，值为内点。|这是补强正文 fourEdges 的结果。不能从这里删去自变量的条件，见 closedFails。
+-- @2636 若输入、值域各成严格全序，a 的任一前项或后项与 a 之间都还有项，且 f(a) 是值序内点，则 f 在 a 连续，当且仅当从左右分别取得的上下四个界都是 f(a)。|这是补强正文 fourEdges 的结果。不能从这里删去自变量的条件，见 closedFails。
 theorem openFour (q : Serial Q) (p : Serial P) (d : Approached Q a)
     (e : Approached (rev Q) a) (i : Interior P (f a)) :
     ContinuousAt Q P f a ↔ TwoEdges Q P f a (f a) ∧ TwoEdges (rev Q) P f a (f a) :=
@@ -201,7 +201,7 @@ theorem allClasses (p : Serial P) (c : Complete P) :
     obtain ⟨b,h⟩ := c (Ultimate Q P f a)
     exact ⟨b,sideFromEdge p t h⟩
 
--- @2614 狄尼给定整段值的上下界，在有界完备的值列中，最终振荡至多含一项也恰好等于有单侧极限。|取 a 以前任一项作起点即可得到所需局部有界性。这里还用到 a 确有前项。
+-- @2614 设输入、值域都带严格全序，值域有界完备，点 a 有前项，且有上下两界夹住函数的全部取值，允许取到界。则函数沿输入次序在 a 处有单侧极限，当且仅当该侧的最终振荡类至多含一项。|取 a 以前任一项作起点即可得到所需局部有界性。这里还用到 a 确有前项。
 theorem limited (q : Serial Q) (p : Serial P) (c : BoundedComplete P) (u : ∃ y, Q y a)
     (bound : ∃ l r, ∀ t, Weak P l (f t) ∧ Weak P (f t) r) :
     (∃ b, Side Q P f a b) ↔ AtMostOne (Swing Q P f a) := by
@@ -211,7 +211,7 @@ theorem limited (q : Serial Q) (p : Serial P) (c : BoundedComplete P) (u : ∃ y
   obtain ⟨b,h⟩ := edgeExists q p c t
   exact ⟨fun ⟨_,s⟩ => twoValuesPrevent p s,fun o => ⟨b,sideFromEdge p o h⟩⟩
 
--- @2620 严格阈值读法下单侧极限若有就唯一。|两列是严格全序即可。本条另由最终下截段的边界唯一性给出，去掉原证明的全局稠密条件。
+-- @2620 若输入和值域各成严格全序，且 b 和 c 都是 f 在 a 处同一侧的严格单侧极限，则 b=c。|两列是严格全序即可。本条另由最终下截段的边界唯一性给出，去掉原证明的全局稠密条件。
 theorem only (q : Serial Q) (p : Serial P) {c : B}
     (h : Side Q P f a b) (k : Side Q P f a c) : b=c :=
   boundaryUnique p (localEdge q p h) (localEdge q p k)
@@ -219,7 +219,7 @@ theorem only (q : Serial Q) (p : Serial P) {c : B}
 noncomputable def setAt (f : A → B) (a : A) (b : B) (t : A) :=
   @ite B (t=a) (Classical.propDecidable _) b (f t)
 
--- @2620 狄尼第 38 页提出的单点修补，对值列的内点 b 成功当且仅当原来两侧都趋于 b。|两侧须能向 a 逼近。左右极限都不用 a 处的值，区间连续要用该值。
+-- @2620 设输入带严格全序，a 的任一前项、后项与 a 之间都各有一项，且 b 在值序中有前项和后项。那么只把 f 在 a 处的值改为 b 后函数在 a 连续，当且仅当原函数在 a 两侧都趋于 b。|两侧须能向 a 逼近。左右极限都不用 a 处的值，区间连续要用该值。
 theorem repair (q : Serial Q) (l : Approached Q a) (r : Approached (rev Q) a)
     (i : Interior P b) :
     ContinuousAt Q P (setAt f a b) a ↔ Both Q P f a b := by
@@ -233,7 +233,7 @@ theorem repair (q : Serial Q) (l : Approached Q a) (r : Approached (rev Q) a)
     fun t => ⟨sameOnSide (fun x h => (u x h).symm) t.1,
       sameOnSide (fun x h => (v x h).symm) t.2⟩⟩
 
--- @2620 若只改 a 一处就能恢复连续，并且候选值为内点，则改法唯一。|左侧极限唯一已够。若两侧所给的答案不同，前条连一次修补都不允许。
+-- @2620 若输入、值域各成严格全序，a 的任一前项或后项与 a 之间都还有项，b、c 都是值域内点，且把同一函数在 a 的值单独改为 b 或改为 c 都能使它在 a 连续，则 b=c。|左侧极限唯一已够。若两侧所给的答案不同，前条连一次修补都不允许。
 theorem onlyRepair (q : Serial Q) (p : Serial P) (l : Approached Q a) (r : Approached (rev Q) a)
     {c : B} (i : Interior P b) (j : Interior P c)
     (h : ContinuousAt Q P (setAt f a b) a) (t : ContinuousAt Q P (setAt f a c) a) : b=c :=
@@ -297,7 +297,7 @@ theorem phases {g : Half → B} {c : B} (p : Serial P) (bc : P b c)
     | succ n h => rw [Nat.mul_succ,turn,turn,h,one,two]
   exact ⟨e,by rw [turn,e,one]⟩
 
--- @2608 在同一半直线上只跳两个值，也可有整段最终振荡。|第三个阈值若在两者之间，虽也在最终振荡中，却根本不是函数值。第 111 页的定义不要求取遍区间。
+-- @2608 设值域带严格全序且 b 先于 c。可在所给半直线上取一个值仅限于 b 和 c 的函数，使它在零处的单侧最终振荡类恰为从 b 到 c 的整个闭区间，且它在这一侧没有极限。|第三个阈值若在两者之间，虽也在最终振荡中，却根本不是函数值。第 111 页的定义不要求取遍区间。
 theorem twoOnly {c : B} (p : Serial P) (bc : P b c) :
     ∃ g : Half → B, (∀ x, g x=b ∨ g x=c) ∧
       (∀ z, Swing earlier P g zero z ↔ Weak P b z ∧ Weak P z c) ∧
@@ -344,7 +344,7 @@ theorem imageTest {R : B → A → Prop} (s : OneMany R) (t : ∀ x, R (f x) x) 
     obtain ⟨u,v,k,p⟩ := h l r e
     exact ⟨u,v,k,⟨_,t u⟩,⟨_,t v⟩,fun x _ d i z => (s (t x) z) ▸ p x d i⟩
 
--- @2625 在没有空缺的全函数上，若输入两边均可逼近、输出为内点，闭输入像包含与开区间逐点有值相合。|卷二与第 115 页的两种写法。若要加上值无紧邻项，两边都须加。
+-- @2625 设输入为严格全序，R 单值且对每个 x 都有 R(f(x),x)，a 的任一前项或后项与 a 之间都有项，f(a) 是值序内点。则在 a、f(a) 处，R 的开输入区间逐点有值检验与闭输入区间像包含检验等价。|卷二与第 115 页的两种写法。若要加上值无紧邻项，两边都须加。
 theorem compareGraphs {R : B → A → Prop} (q : Serial Q) (s : OneMany R)
     (t : ∀ x, R (f x) x) (d : Approached Q a) (e : Approached (rev Q) a)
     (i : Interior P (f a)) : GraphAt Q P R a (f a) ↔ ImageAt Q P R a (f a) :=
@@ -376,7 +376,7 @@ theorem partialMap (q : Serial Q) (d : Dense Q) (i : Interior Q a)
     · exact q.diverse a (h ▸ ta)
     · exact q.asymmetric a r ar (h ▸ ta)
 
--- @2605 只把常值函数在一点改成较大值，会有一档容差使所有输入邻域都不合格，但另有一档容差处处合格。|把德译本第 51 页的否定范围拆开。额外要求邻域系有一档能同时容下两个值，如通常正半径。
+-- @2605 设输入、输出各成严格全序，a 两侧都有项且任一侧的项与 a 之间都有项，c 两侧也有项，b 先于 c，邻域系 N、M 分别构成相应的基。若 c 处的容差 s 容下 b、c，把常值 b 只在 a 改成 c 后，就有某一输出容差，使每个输入邻域都含超差点，又有一个输入邻域使全部值都合乎 s。|把德译本第 51 页的否定范围拆开。额外要求邻域系有一档能同时容下两个值，如通常正半径。
 theorem oneBad {c : B} (q : Serial Q) (p : Serial P) (d : Approached Q a)
     (e : Approached (rev Q) a) (i : Interior Q a) (j : Interior P c) (t : P b c)
     (m : Basis Q N) (n : Basis P M) (s : J) (w : M s c b) (v : M s c c) :

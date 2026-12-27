@@ -411,6 +411,9 @@ function seeTerm(name,from,scroll=0){
 function localTerms(c){
  return termLinks(c.terms)+(c.depends?.length?badge('证明用到')+namedProofs(c.depends):'');
 }
+function explicitType(c){
+ return c.expanded?'<details class="expanded"><summary>显示 Lean 隐含的参数与实例</summary>'+math(c.expanded)+'</details>':'';
+}
 function proof(k,from,scroll=0){
  const c=db.cards[k],pos=lineMap[k], t=c?.control;
  if(!c)return;
@@ -453,8 +456,9 @@ function proof(k,from,scroll=0){
   if(c.text)html+=badge('段落中的字句')+'<blockquote>'+esc(c.text)+'</blockquote>'+para(c.gloss);
   if(c.note)html+=badge('段落与论证')+para(c.note);
   if(c.supplement)html+=badge('中文回译')+para(c.back);
-  if(c.formula)html+=badge(c.supplement?'Lean 读出的命题':'形式表述')+math(c.formula)+(c.symbols?'<p class="mini">'+esc(c.symbols)+'</p>':'');
-  if(c.supplement&&c.formula.includes('⋯'))html+=para('⋯ 为 Lean 略写的证明项，详见下方声明。');
+  if(c.formula)html+=badge((c.supplement||c.variant)?'Lean 读出的命题':'形式表述')+math(c.formula)+(c.symbols?'<p class="mini">'+esc(c.symbols)+'</p>':'');
+  html+=explicitType(c);
+  if((c.supplement||c.variant)&&c.formula.includes('⋯'))html+=para('⋯ 为 Lean 略写的证明项，详见下方声明。');
   if(!c.supplement&&c.back)html+=badge('回译')+para(c.back);
   if(c.limit)html+=badge('适用范围')+para(c.limit);
  }
@@ -465,7 +469,7 @@ function proof(k,from,scroll=0){
  if(t)html+='<details class="alter"><summary>试改一个条件后的反证</summary>'+para(t.note)+math(t.formula)+
   '<details><summary>查看反例和改式的反证</summary>'+para(t.counter)+localTerms(t)+rawProof(t)+'</details></details>';
  html+='<details '+(c.formula?'':'open ')+'class="lean"><summary>Lean 声明与证明</summary>'+rawProof(c)+'</details>';
- for(const q of (c.other||[]))html+='<details><summary>相关证明 · '+esc(q.name)+'</summary>'+localTerms(q)+rawProof(q)+'</details>';
+ for(const q of (c.other||[]))html+='<details><summary>相关证明 · '+esc(q.name)+'</summary>'+badge('附证回译')+para(q.back)+badge('Lean 读出的命题')+math(q.formula)+explicitType(q)+badge('适用范围')+para(q.limit)+localTerms(q)+rawProof(q)+'</details>';
  if(c.axioms!==undefined)html+='<p class="small">Lean 公理依赖　'+esc(c.axioms||'未报告依赖')+'</p>';
  if(c.applied?.length)html+=badge('其他用到本项的证明')+namedProofs(c.applied);
  if(c.checks?.length)html+=badge('相关校读证明')+'<div class="inline chipset">'+c.checks.map(key=>
@@ -537,7 +541,7 @@ function searchable(){
   const kind=c.supplement?'extra':c.gloss?'aligned':c.group.startsWith('原文案例')?'cases':c.group==='分章对照'?'chapters':c.group==='基础声明'?'base':'other';
   const r=c.reading;
   const fields=[r?.claim,r?.limit,r?.title,r?.context,r?.quote,r?.location,c.id,c.replay?.note,c.replay?.text,c.replay?.trace,c.replay&&'式 '+c.replay.number,c.replay&&'式'+c.replay.number,c.back,c.note,c.loc,c.text,c.gloss,c.limit,c.control?.note,c.control?.counter,c.formula,c.symbols,
-                c.title,c.item,c.group,c.structural,...(c.archived||[]),c.signature,declaration(c),...(c.other||[]).map(declaration),c.control?.formula,c.control&&declaration(c.control),c.replay&&declaration(c.replay)].filter(Boolean);
+                c.title,c.item,c.group,c.structural,...(c.archived||[]),c.signature,declaration(c),...(c.other||[]).flatMap(q=>[q.name,q.back,q.limit,q.formula,declaration(q)]),c.control?.formula,c.control&&declaration(c.control),c.replay&&declaration(c.replay)].filter(Boolean);
   out.push({a:c.author,kind,group:c.group,k,name:r?c.id+' · '+r.title:(c.gloss||c.item||c.title),fields});
  }
  const who={};

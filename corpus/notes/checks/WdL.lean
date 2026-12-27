@@ -98,7 +98,7 @@ theorem anyAlphabet {A : Type} (x : Nat → A) (n : Nat) :
     · exact ie.symm ▸ e
     · exact (l i (by omega)).trans (r i (by omega)).symm
 
--- @1535 即便保留大小和相加关系读数仍可加倍。若每一个自然数都能作为第一套读数出现、相加关系保持且某一单位在两套中同为一，那么每一处读数都相同。|这里只要求和式沿一个方向保持，不需另给单射性。充足的可实现量和共同的单位都另行说明。
+-- @1535 若第一套自然数读数 d 取遍所有自然数，每个在 d 下成立的加法关系在读数 e 下也成立，且有一项在两套读数中同为一，则两套读数逐项相等。|这里只要求和式沿一个方向保持，不需另给单射性。充足的可实现量和共同的单位都另行说明。
 theorem normalizedScale (d e : X → Nat)
     (full : ∀ n, ∃ x, d x = n)
     (respects : ∀ x y z, d z = d x + d y → e z = e x + e y)
@@ -279,7 +279,7 @@ theorem separateWidths {m n : Nat} (h : m < n) :
       omega
     exact Nat.not_lt_of_ge (Nat.le_trans limit le) larger
 
--- @1586 对上一族外端点，给定宽度试值的两个整数，比较平方距离和半径加试值的平方，正好得到分离引理所用的判据。|同乘正数消去点的坐标分母。把试值解释为分数时另需分母为正，分离引理已给。
+-- @1586 任取自然数 n、p、q，令 d=n²+1。则 (p+q)²d² 严格小于 distance2(8n²,8n,d) 乘 q²，当且仅当判据 widerThan(n,p,q) 成立。|按去分母后的不等式比较，q 取零时仍有意义。要把 p/q 当作宽度试值还须 q 为正。
 theorem widthTest (n p q : Nat) :
     let d := n*n+1
     (p+q)*(p+q)*(d*d) < distance2 (8*(n*n)) (8*n) d * (q*q) ↔
@@ -289,7 +289,7 @@ theorem widthTest (n p q : Nat) :
   rw [eq,← Nat.mul_assoc,Nat.mul_right_comm (4*d+32)]
   exact ⟨Nat.lt_of_mul_lt_mul_right,fun h => Nat.mul_lt_mul_of_pos_right h (Nat.succ_pos _)⟩
 
--- @1586 在由任意小的正单位分数界定的邻域内，靠近较窄端的外圆点已给出无限多种可区别的间距。|取 k 为正时，以外圆周端点到 (8,0) 的距离平方小于 1/k 为邻近条件。只断言任意小的这一段内有无穷多种，不声称枚举了连续统。
+-- @1586 任给自然数 k，都可取 N，使对每一对 N ≤ m < n，m²+1 和 n²+1 都大于 64k，且有正整数 p、q，使第 m 条射线的间距大于 p/q，第 n 条的间距却不大于它。|取 k 为正时，以外圆周端点到 (8,0) 的距离平方小于 1/k 为邻近条件。只断言任意小的这一段内有无穷多种，不声称枚举了连续统。
 theorem nearNarrowEnd (k : Nat) :
     ∃ N, ∀ m n, N ≤ m → m < n →
       64*k < m*m+1 ∧ 64*k < n*n+1 ∧
@@ -304,7 +304,7 @@ theorem nearNarrowEnd (k : Nat) :
     ⟨Nat.lt_succ_of_le (Nat.le_trans l (sq _)),
       Nat.lt_succ_of_le (Nat.le_trans (Nat.le_trans l (Nat.le_of_lt h)) (sq _)),separateWidths h⟩⟩
 
--- @1586 第 n 个点到最窄端外点的距离平方是 64/(n²+1)，所以可用上一条的单一不等式检验靠近程度。|坐标已乘共同分母，横坐标差恒为八，纵坐标为八乘序号。
+-- @1586 任取自然数 n，令 d=n²+1、x=8n²、y=8n，则 x ≤ 8d 且 (8d−x)²+y²=64d。|把等式除以 d² 得第 n 点到 (8,0) 的距离平方为 64/(n²+1)。前一不等式保证自然数的减法没有截去负值。
 theorem endDistance (n : Nat) :
     let d := n*n+1
     let x := 8*(n*n)
@@ -316,7 +316,7 @@ theorem endDistance (n : Nat) :
   rw [h,Nat.mul_add 8,Nat.mul_add 64, Nat.add_sub_cancel_left]
   omega
 
--- @1612 两个正分数的积为一个正分数时，第一项小于、等于、大于这个积，分别等价于第二项大于、等于、小于一。|把第二版的积、极大和零都暂按数值来读。与乘积相等的条件并不要求第二项归零。
+-- @1612 任取自然数 a、b、c、d、k、m。若 c、b、d、k 为正且 acm=kbd，则 a、m 也为正。此时 am 小于 kb 等价于 d 小于 c，am 等于 kb 等价于 c=d，am 大于 kb 等价于 c 小于 d。|把第二版的积、极大和零都暂按数值来读。与乘积相等的条件并不要求第二项归零。
 theorem productBoundary (a b c d k m : Nat) (hc : 0 < c) (hb : 0 < b) (hd : 0 < d)
     (hk : 0 < k) (h : a*c*m = k*b*d) :
     0 < a ∧ 0 < m ∧ (a*m < k*b ↔ d < c) ∧ (a*m = k*b ↔ c = d) ∧ (k*b < a*m ↔ c < d) := by
@@ -482,7 +482,7 @@ theorem twoLists (t : A → B → Nat) (pos : ∀ i j, 0 < t i j) (a : A) (b : B
     rw [rearrange,rearrange,e,e,e,e]
     simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
 
--- @1642 已知一个正交叉的三格和比例，第四格若取正有理数有确定的表示。若还要求它是自然数，恰须对角乘积可整除。|表的排列为第一行 a、b，第二行 c、所求。交叉相乘使分数和任意同值表示都能检验。
+-- @1642 任给正自然数 a、b、c，(bc,a) 表示正比。自然数对 (d,e) 与它等比当且仅当 ad=bce。存在自然数 d 使 ad=bc，当且仅当 a 整除 bc，且任意两个满足此式的自然数都相等。|表的排列为第一行 a、b，第二行 c、所求。交叉相乘使分数和任意同值表示都能检验。
 theorem fourthEntry (a b c : Nat) (pa : 0 < a) (pb : 0 < b) (pc : 0 < c) :
     proper (b*c,a) ∧ (∀ d e : Nat, sameRatio (d,e) (b*c,a) ↔ a*d=b*c*e) ∧
     ((∃ d : Nat, a*d = b*c) ↔ a ∣ b*c) ∧
@@ -506,7 +506,7 @@ theorem entriesDiffer :
     germanColumn.get? 11 = some 1583 ∧ frenchColumn.get? 11 = some 1683 := by
   decide
 
--- @1639 用酸列数 a 除以碱列数 b 得每单位碱的值。同一行两格相除，任取两行都会得到相同的比。即便替换掉某个正的酸列数，这条检查仍会通过。|把两个正分数相除写成分子分母交叉相乘。比为 d 比 b，次序与表中选出的 b、d 相反。
+-- @1639 对任意正自然数 a、b、c、d，(ad)/(ba) 和 (cd)/(bc) 都是正比，二者相等，且前一个等于 d/b。|把两个正分数相除写成分子分母交叉相乘。比为 d 比 b，次序与表中选出的 b、d 相反。
 theorem columnRatio (a b c d : Nat) (pa : 0 < a) (pb : 0 < b) (pc : 0 < c) (pd : 0 < d) :
     proper (a*d,b*a) ∧ proper (c*d,b*c) ∧
     sameRatio (a*d,b*a) (c*d,b*c) ∧ sameRatio (a*d,b*a) (d,b) := by
@@ -525,7 +525,7 @@ theorem sameCheckDistinctReadings :
     have h := Nat.mul_lt_mul_of_pos_right (show 1583 < 1683 by decide) p
     exact ⟨h, Nat.ne_of_lt h⟩
 
--- @1683 从第二端 q 的一个实例出发，也能找到不同于它的第一端实例，仍是从第一端指向第二端的同一关系。|用定义的另一半，保留有向次序，不要求关系可以倒转。
+-- @1683 若 p 恰由经 r 通到 q 的项组成，q 恰由 p 经 r 通到的项组成，且两类相斥，则对每个属于 q 的 y，都有异于 y 的 x 属于 p 且 r(x,y) 成立。|用定义的另一半，保留有向次序，不要求关系可以倒转。
 theorem otherEndpoint {r : X → X → Prop} {p q : X → Prop}
     (link : Relational r p q) (apart : Excludes p q) (y : X) (hy : q y) :
     ∃ x, p x ∧ x ≠ y ∧ r x y := by

@@ -12,13 +12,13 @@ theorem sometimes (em : (∃ x, F x) ∨ ¬ ∃ x, F x) :
     (∃ x, F x) ↔ ¬ ∀ x, ¬ F x :=
   ⟨fun ⟨x,h⟩ all => all x h,fun h => em.resolve_right (fun n => h fun x t => n ⟨x,t⟩)⟩
 
--- @2712 「无一是」等价于「没有共同实例」。|第 162 页。由没有共同实例转成逐项的实质蕴涵，用到逐处判定前件的条件。
+-- @2712 若每一项都属于 F 或不属于 F，则「没有一个 F 是 G」与「F 和 G 没有共同实例」等价。|第 162 页。由没有共同实例转成逐项的实质蕴涵，用到逐处判定前件的条件。
 theorem none (em : ∀ x, F x ∨ ¬ F x) :
     AllAre F (fun x => ¬ G x) ↔ ¬ SomeAre F G := by
   exact ⟨fun a ⟨x,f,g⟩ => detachment f (a x) g, fun no x =>
     (em x).elim (fun f => Or.inr (fun g => no ⟨x,f,g⟩)) Or.inl⟩
 
--- @2712 「有些不是」等价于「并非凡是前者都是后者」。|第 162–164 页。先反设无见证，再逐处得到后件的双重否定。这里把排中列明。
+-- @2712 假定排中律。有些 F 不是 G，当且仅当并非所有 F 都是 G。|第 162–164 页。先反设无见证，再逐处得到后件的双重否定。这里把排中列明。
 theorem someNot (em : ∀ P : Prop, P ∨ ¬P) :
     SomeAre F (fun x => ¬ G x) ↔ ¬ AllAre F G := by
   refine ⟨fun ⟨x,f,ng⟩ a => ng (detachment f (a x)),?_⟩
@@ -57,12 +57,12 @@ theorem hasBall (bag : A → Prop) :
   · rintro ⟨x,b⟩ _ all
     exact ⟨x,b,all x b⟩
 
--- @2711 所有候选球都是白的，而且有球时，「必白」和「可能白」重合。|第 165 页的 sometimes 包括 always 在内。若想要互斥的第三种，要另要求也有不白的球。
+-- @2711 若 a 在袋中且袋中球必白，则可能取到白球，且「不可能取到白球」不成立。|第 165 页的 sometimes 包括 always 在内。若想要互斥的第三种，要另要求也有不白的球。
 theorem overlap {bag white : A → Prop} {a : A} (b : bag a) (h : Must bag white) :
     May bag white ∧ ¬ Cannot bag white :=
   ⟨⟨a,b,h a b⟩,fun k => k a b (h a b)⟩
 
--- @2711 可能而非必然，恰在有白球也有非白球时成立。|从非全称取得另一个见证时用经典排中。没有要求白球和非白球机会一样大。
+-- @2711 在排中律下，袋中可能取到白球而不一定取到白球，当且仅当袋中有白球也有非白球。|从非全称取得另一个见证时用经典排中。没有要求白球和非白球机会一样大。
 theorem mixed (em : ∀ p : Prop, p ∨ ¬ p) (bag white : A → Prop) :
     May bag white ∧ ¬ Must bag white ↔ May bag white ∧ May bag (fun x => ¬ white x) := by
   constructor
@@ -71,7 +71,7 @@ theorem mixed (em : ∀ p : Prop, p ∨ ¬ p) (bag white : A → Prop) :
   · rintro ⟨m,x,h,p⟩
     exact ⟨m,fun n => p (n x h)⟩
 
--- @2711 可取的对象收窄时，原先的必然保留，原先的可能却未必保留。|第 165 页。限制在仍有对象的新域也能失去白球。这里变化的是未定的 x 可取哪些值。
+-- @2711 若 F 包含在 G 中，则在 G 中必为白，在 F 中也必为白。又可在两个布尔对象上取 F、G 和白色条件，使 F 包含在 G 中且 F 非空，在 G 中可能取到白球，在 F 中却不可能取到白球。|第 165 页。限制在仍有对象的新域也能失去白球。这里变化的是未定的 x 可取哪些值。
 theorem shrink : (∀ F G white : A → Prop, (∀ x, F x → G x) → Must G white → Must F white) ∧
     (∃ F G white : Bool → Prop, (∀ x, F x → G x) ∧ (∃ x, F x) ∧
       May G white ∧ Cannot F white) := by
@@ -82,7 +82,7 @@ theorem shrink : (∀ F G white : A → Prop, (∀ x, F x → G x) → Must G wh
 
 def Only (F : A → Prop) (a : A) := ∀ x, F x ↔ x = a
 
--- @2680 要检验描述能否像给定名字一样占据述谓位置，把两种套入放在所有述谓中比较即可。|第 176–178 页。反方向只要取「等于 a」，不必给空描述补一个默认对象。
+-- @2680 任给 a。把由 F 作出的摹状词放进任一谓词 G，结果都与 G(a) 等值，当且仅当 a 是唯一满足 F 的项。|第 176–178 页。反方向只要取「等于 a」，不必给空描述补一个默认对象。
 theorem asName (a : A) :
     (∀ G, descriptionHolds F G ↔ G a) ↔ Only F a := by
   constructor
@@ -121,7 +121,7 @@ theorem scopeIff (d : descriptionHolds F G ∨ ¬ descriptionHolds F G) :
   · obtain ⟨a,p,_⟩ := h.mp no
     exact ⟨a,p⟩
 
--- @2681 各种案情中都有唯一作案者且他同时满足两个线索。两线索可以各排除一人，又共同留下两名候选。|第 178 页。这回没有把线索取作真常项。A、B 是人身上的两个特征，两个布尔坐标合起来标记四个嫌疑人。
+-- @2681 在两种案情和四名候选者上，可安排每案都有唯一作案者且他满足两条线索。有一名候选者只符合第一条，另有一名只符合第二条，没有谁是两案共同的作案者。|第 178 页。这回没有把线索取作真常项。A、B 是人身上的两个特征，两个布尔坐标合起来标记四个嫌疑人。
 theorem twoClues :
     ∃ (who : Bool → Bool × Bool → Prop) (a b : Bool × Bool → Prop),
     (∀ w, descriptionHolds (who w) (fun x => a x ∧ b x)) ∧
@@ -276,7 +276,7 @@ theorem noFirst : ¬ ∃ d, Presents see First d := by
   have b : c := (t (a n) (Nat.le_refl n)).mp ((u _).mpr trivial)
   exact (u (l n)).mp ((t (l n) (Nat.le_refl n)).mpr b)
 
--- @2684 这一种性质失去代表，统一的可化归条件便不成立。|下面换掉第二列的后继，仍使用这个库。
+-- @2684 在这两列上，不能给每一种性质都在允许的检验项中找到外延相同的代表。|下面换掉第二列的后继，仍使用这个库。
 theorem missingFirst : ¬ Reducible see := fun red => noFirst (red First)
 
 -- @2684 受限检验把两条列上的每一项都当作第一列首项的后裔。|含首项的遗传性质已含全部第一列成员。界后同真，遂含第二列任意远的左端。沿后继可以从那里走回任一处。
@@ -355,7 +355,7 @@ theorem skipPair (k : Nat) :
   intro y
   cases y <;> simp [exceptPair,paired]
 
--- @2684 同一性质库对改过的后继能精确认出第一列。|第一列本身仍无代表。把能表示全部性质、能表示这个后裔类、能得到恰当检验结果三个要求分别检查。
+-- @2684 任取位置 x。以 a(0) 为起点、paired 为后继，x 通过性质库 see 的受限检验当且仅当 x 是真正的后裔，而 x 是这一后裔当且仅当它位于第一列。|第一列本身仍无代表。把能表示全部性质、能表示这个后裔类、能得到恰当检验结果三个要求分别检查。
 theorem enough (x : Place) :
     (Restricted see (a 0) paired x ↔ Posterity (a 0) paired x) ∧
     (Posterity (a 0) paired x ↔ First x) := by
@@ -471,7 +471,7 @@ theorem printedThree : ∃ (p q : Bool → Prop) (y : Bool),
   rw [← e] at h
   exact Bool.false_ne_true h
 
--- @2714 在第 (3) 行的两个前提下，原结论与 β 包含在 α 中恰好等价。|加上这个条件能补这一步。若只想说 y 在 α 中，则无须加。
+-- @2714 若 α 有成员不属 β，且 α 包含在 β 添入 y 所得的类中，则 y 属于 α，并且 α 等于 β 添入 y 所得的类当且仅当 β 包含于 α。|加上这个条件能补这一步。若只想说 y 在 α 中，则无须加。
 theorem conditionThree {p q : A → Prop} {y : A}
     (m : misses p q) (s : part p (addOne q y)) :
     p y ∧ (p = addOne q y ↔ part q p) := by
@@ -490,7 +490,7 @@ def exceptStart (x : Place) := x ≠ a 0
 theorem growsAvailable : grows Available :=
   ⟨constant False, fun _ y h => boolean h (singleton y) Or⟩
 
--- @2714 族含空类且容许逐点添加，收 β 不收 α，α 有一项在 β 外。加一项后 β 可以已把 α 包完。|二版 654 页第 (4) 行的遗传步骤。这里 μ 取 Available，α 是第一列，β 是只缺首项的全体。没有声称可在分支类型论的指定阶写出这个 μ。
+-- @2714 远处取同一真值的类组成的族含空类，容许逐点添加。族中不收第一列 α，收去掉第一列起点后的全域 β。α 有成员在 β 外。把这一点添回 β，所得的类仍在族中，含尽 α 且不等于 α。|二版 654 页第 (4) 行的遗传步骤。这里 μ 取 Available，α 是第一列，β 是只缺首项的全体。没有声称可在分支类型论的指定阶写出这个 μ。
 theorem printedFour : grows Available ∧ ¬ Available First ∧
     Available exceptStart ∧ misses First exceptStart ∧
     Available (addOne exceptStart (a 0)) ∧ First ≠ addOne exceptStart (a 0) ∧
@@ -599,7 +599,7 @@ theorem logic {K H : (Place → Prop) → Prop}
   change op (K p) (H p) ↔ op (K q) (H q)
   rw [propext uk,propext vh]
 
--- @2714 要检验给定类加一个位置之后的情形，可以沿用原来的名单。|所加的位置任给，与是否在名单中无关。
+-- @2714 若在可用的类中，检验 K 的结果由某张有限位置名单上的取值决定，则对任意固定位置 x，「给类添上 x 再作 K 检验」的结果也由某张有限位置名单上的取值决定。|所加的位置任给，与是否在名单中无关。
 theorem afterAdd {K : (Place → Prop) → Prop} (h : Visible K) (x : Place) :
     Visible (fun p => K (addOne p x)) := by
   obtain ⟨l,u⟩ := h

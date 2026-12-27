@@ -61,7 +61,8 @@ CREATE TABLE begriffsschrift_use (
 CREATE TABLE supplementary_proof (
   name TEXT PRIMARY KEY, path TEXT, line INTEGER, standard_axioms TEXT,
   formula TEXT NOT NULL, back_translation TEXT NOT NULL, scope_note TEXT NOT NULL,
-  entry TEXT REFERENCES commentary, address TEXT NOT NULL UNIQUE, UNIQUE(path,line)
+  entry TEXT REFERENCES commentary, address TEXT NOT NULL UNIQUE,
+  expanded TEXT NOT NULL, UNIQUE(path,line)
 );
 CREATE INDEX by_parent_proof ON supplementary_proof(entry);
 CREATE TABLE lean_declaration (
@@ -74,16 +75,23 @@ CREATE TABLE lean_link (
   CHECK(origin != target), PRIMARY KEY(origin, target, kind)
 ) WITHOUT ROWID;
 CREATE INDEX lean_incoming ON lean_link(target, kind);
+CREATE TABLE variant_proof (
+  name TEXT PRIMARY KEY REFERENCES lean_declaration, entry TEXT REFERENCES commentary,
+  formula TEXT NOT NULL, expanded TEXT NOT NULL, back_translation TEXT NOT NULL,
+  scope_note TEXT NOT NULL, address TEXT NOT NULL UNIQUE
+);
 CREATE TABLE paired_review (
-  version TEXT NOT NULL CHECK (version IN ('before','after','retained','chapter','reading','control')),
+  version TEXT NOT NULL CHECK (version IN ('before','after','retained','chapter','reading','control','supplement')),
   target TEXT NOT NULL,
   entry TEXT REFERENCES commentary, reconstruction TEXT REFERENCES reconstruction,
   shown_formula TEXT NOT NULL, shown_back TEXT NOT NULL, shown_symbols TEXT,
   definitions TEXT NOT NULL, source TEXT NOT NULL,
+  supplement TEXT REFERENCES supplementary_proof, variant TEXT REFERENCES variant_proof,
   PRIMARY KEY(version,target),
-  CHECK ((entry IS NULL) <> (reconstruction IS NULL)),
-  CHECK (target = coalesce(entry,reconstruction)),
-  CHECK ((version IN ('reading','control')) = (entry IS NULL))
+  CHECK ((entry IS NOT NULL) + (reconstruction IS NOT NULL) + (supplement IS NOT NULL) + (variant IS NOT NULL) = 1),
+  CHECK (target = coalesce(entry,reconstruction,supplement,variant)),
+  CHECK ((version IN ('reading','control')) = (reconstruction IS NOT NULL)),
+  CHECK ((version = 'supplement') = (supplement IS NOT NULL))
 );
 CREATE TABLE paired_verdict (
   version TEXT, target TEXT, pass INTEGER NOT NULL CHECK(pass IN (1,2)),
@@ -95,11 +103,13 @@ CREATE TABLE paired_verdict (
 CREATE VIEW paired_reading AS
  SELECT p.*, a.number AS first_number, a.verdict AS first_verdict, a.reason AS first_reason,
         b.number AS second_number, b.verdict AS second_verdict, b.reason AS second_reason,
-        coalesce(c.claim,r.back_translation) AS current_back
+        coalesce(c.claim,r.back_translation,s.back_translation,v.back_translation) AS current_back
  FROM paired_review p JOIN paired_verdict a USING (version,target)
  JOIN paired_verdict b USING (version,target)
  LEFT JOIN commentary c ON p.entry = c.id
  LEFT JOIN reconstruction r ON p.reconstruction = r.theorem_name
+ LEFT JOIN supplementary_proof s ON p.supplement = s.name
+ LEFT JOIN variant_proof v ON p.variant = v.name
  WHERE a.pass = 1 AND b.pass = 2;
 CREATE VIEW paired_counts AS
  SELECT version, count(*) AS items, sum(first_verdict = second_verdict) AS same_verdict,
@@ -163,6 +173,12 @@ def compiled_links(db):
                     raise ValueError(("Declaration kind", n, target))
                 edges.append((n, target, kind))
     db.executemany("INSERT INTO lean_link VALUES (?,?,?)", edges)
+    from variants import readings
+    for n, q in readings().items():
+        if (q["path"], q["line"]) != (ix[n]["path"], ix[n]["line"]):
+            raise ValueError(("Essay or chapter test", n))
+        db.execute("INSERT INTO variant_proof VALUES (?,?,?,?,?,?,?)",
+                   (n, q.get("entry"), q["formula"], q["expanded"], q["back"], q["limit"], q["address"]))
     for n, p, i in db.execute("SELECT name, path, line FROM supplementary_proof"):
         if (p, i) != ("corpus/" + ix[n]["path"], ix[n]["line"]):
             raise ValueError(("Source location", n, p, i))
@@ -173,17 +189,24 @@ def paired_records(db):
     from retained_review import retained
     series = paired()
     series["retained"] = retained(series)
+    from companion_review import supplementary
+    series["supplement"] = supplementary()
+    variants = {k for k, in db.execute("SELECT name FROM variant_proof")}
     for version, items in series.items():
         for k, row in items.items():
-            entry, reconstruction = (None, k) if k.startswith('Read.') else (k, None)
-            db.execute("INSERT INTO paired_review VALUES (?,?,?,?,?,?,?,?,?)", (
+            supplement = k if k.startswith("Recheck.") else None
+            reconstruction = k if k.startswith("Read.") else None
+            variant = k if k in variants else None
+            entry = k if not (supplement or reconstruction or variant) else None
+            db.execute("INSERT INTO paired_review VALUES (?,?,?,?,?,?,?,?,?,?,?)", (
                 version, k, entry, reconstruction, row["formula"], row["back"],
-                row.get("symbols"), row["definitions"], row["source"]))
+                row.get("symbols"), row["definitions"], row["source"], supplement, variant))
             for i, reply in enumerate(row["reviews"], 1):
                 db.execute("INSERT INTO paired_verdict VALUES (?,?,?,?,?,?)", (
                     version, k, i, reply["number"], reply["verdict"], reply["reason"]))
     counts = dict(db.execute("SELECT version, items FROM paired_counts"))
-    if counts != {"before": 250, "after": 250, "retained": 4487, "chapter": 157, "reading": 548, "control": 35}:
+    if counts != {"before": 250, "after": 250, "retained": 4487, "chapter": 157,
+                  "reading": 548, "control": 35, "supplement": 1188}:
         raise ValueError(counts)
     for version, k, now in db.execute("SELECT version, target, current_back FROM paired_reading"):
         if series[version][k]["now"] != now:
@@ -323,9 +346,9 @@ def fill(db):
         row, addr = readings.pop(r["theorem"])
         if (row["file"], row["line"]) != (r["file"], n):
             raise ValueError("Unexpected declaration " + r["theorem"])
-        db.execute("INSERT INTO supplementary_proof VALUES (?,?,?,?,?,?,?,?,?)",
+        db.execute("INSERT INTO supplementary_proof VALUES (?,?,?,?,?,?,?,?,?,?)",
                    (r["theorem"], "corpus/notes/" + r["file"], n, r["standard_axioms"],
-                    row["formula"], row["back"], row["limit"], row["entry"] or None, addr))
+                    row["formula"], row["back"], row["limit"], row["entry"] or None, addr, row["expanded"]))
     if any(inventory.values()) or readings:
         raise ValueError("Incomplete supplementary proof inventory")
     compiled_links(db)
@@ -335,5 +358,5 @@ def fill(db):
         raise ValueError("Database integrity check failed")
     for table in ("commentary", "essay_paragraph", "essay_reference", "reconstruction", "scope_test",
                   "tractatus", "tractatus_entry", "begriffsschrift", "begriffsschrift_use", "supplementary_proof", "review_trial",
-                  "lean_declaration", "lean_link", "paired_review", "paired_verdict"):
+                  "lean_declaration", "lean_link", "variant_proof", "paired_review", "paired_verdict"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])

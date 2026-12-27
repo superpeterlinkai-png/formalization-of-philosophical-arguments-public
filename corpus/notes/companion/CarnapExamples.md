@@ -14,6 +14,14 @@
 ∀ {I J X Y : Type} (z : I → X) (p : I → J) (r : J → Y), (∀ (a : X) (b c : Y), Recheck.CarnapStudy.sensoryLink z p r a b → Recheck.CarnapStudy.sensoryLink z p r a c → b = c) ↔ ∀ (i j : I), z i = z j → r (p i) = r (p j)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {I J X Y : Type} (z : I → X) (p : I → J) (r : J → Y), Iff (∀ (a : X) (b c : Y), @Recheck.CarnapStudy.sensoryLink I J X Y z p r a b → @Recheck.CarnapStudy.sensoryLink I J X Y z p r a c → @Eq Y b c) (∀ (i j : I), @Eq X (z i) (z j) → @Eq Y (r (p i)) (r (p j)))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.CarnapStudy.sameAssignment`　[Lean 声明与证明](../checks/CarnapExamples.lean#L20)
@@ -25,6 +33,14 @@
 ~~~text
 let z := Prod.fst; let p := fun (x : Bool × Bool) => (!x.fst, x.snd); let q := fun (x : Bool × Bool) => (x.snd, x.fst); (∃ (i : Bool × Bool), ∃ (j : Bool × Bool), i ≠ j ∧ z i = z j) ∧ (∀ (i : Bool × Bool), p (p i) = i ∧ q (q i) = i) ∧ (∀ (a b : Bool), Recheck.CarnapStudy.sensoryLink z p z a b ↔ b = !a) ∧ ∀ (a b : Bool), Recheck.CarnapStudy.sensoryLink z q z a b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let z := @Prod.fst Bool Bool; let p := fun (x : Prod Bool Bool) => @Prod.mk Bool Bool (not (@Prod.fst Bool Bool x)) (@Prod.snd Bool Bool x); let q := fun (x : Prod Bool Bool) => @Prod.mk Bool Bool (@Prod.snd Bool Bool x) (@Prod.fst Bool Bool x); And (@Exists (Prod Bool Bool) fun (i : Prod Bool Bool) => @Exists (Prod Bool Bool) fun (j : Prod Bool Bool) => And (@Ne (Prod Bool Bool) i j) (@Eq Bool (z i) (z j))) (And (∀ (i : Prod Bool Bool), And (@Eq (Prod Bool Bool) (p (p i)) i) (@Eq (Prod Bool Bool) (q (q i)) i)) (And (∀ (a b : Bool), Iff (@Recheck.CarnapStudy.sensoryLink (Prod Bool Bool) (Prod Bool Bool) Bool Bool z p z a b) (@Eq Bool b (not a))) (∀ (a b : Bool), @Recheck.CarnapStudy.sensoryLink (Prod Bool Bool) (Prod Bool Bool) Bool Bool z q z a b)))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@ let z := Prod.fst; let p := fun (x : Bool × Bool) => (!x.fst, x.snd); let q := 
 ((∃ (w : Bool × Bool), Recheck.CarnapStudy.weightComparison w ∧ w.snd ≠ true) ∧ (∀ (w : Bool × Bool), Recheck.CarnapStudy.weightComparison w → w.snd ≠ true → w.fst ≠ true) ∧ ¬∀ (w : Bool × Bool), Recheck.CarnapStudy.weightComparison w → w.fst ≠ true) ∧ ∀ (a b : Bool → Prop), (∃ (m : Bool), a m) → (∃ (m : Bool), b m) → ¬∃ (o : Bool → Prop), (∀ (w : Bool × Bool), Recheck.CarnapStudy.weightComparison w → a w.snd → o w.fst) ∧ ∀ (w : Bool × Bool), Recheck.CarnapStudy.weightComparison w → b w.snd → ¬o w.fst
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (And (@Exists (Prod Bool Bool) fun (w : Prod Bool Bool) => And (Recheck.CarnapStudy.weightComparison w) (@Ne Bool (@Prod.snd Bool Bool w) true)) (And (∀ (w : Prod Bool Bool), Recheck.CarnapStudy.weightComparison w → @Ne Bool (@Prod.snd Bool Bool w) true → @Ne Bool (@Prod.fst Bool Bool w) true) (Not (∀ (w : Prod Bool Bool), Recheck.CarnapStudy.weightComparison w → @Ne Bool (@Prod.fst Bool Bool w) true)))) (∀ (a b : Bool → Prop), (@Exists Bool fun (m : Bool) => a m) → (@Exists Bool fun (m : Bool) => b m) → Not (@Exists (Bool → Prop) fun (o : Bool → Prop) => And (∀ (w : Prod Bool Bool), Recheck.CarnapStudy.weightComparison w → a (@Prod.snd Bool Bool w) → o (@Prod.fst Bool Bool w)) (∀ (w : Prod Bool Bool), Recheck.CarnapStudy.weightComparison w → b (@Prod.snd Bool Bool w) → Not (o (@Prod.fst Bool Bool w)))))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.CarnapStudy.chicagoEstimate`　[Lean 声明与证明](../checks/CarnapExamples.lean#L62)
@@ -49,3 +73,11 @@ let z := Prod.fst; let p := fun (x : Bool × Bool) => (!x.fst, x.snd); let q := 
 ~~~text
 ∀ (n : Nat), 80 < n → let all := 100 * 60 + 73 * (n - 80); all = 73 * n + 160 ∧ 73 * n < all ∧ all < 75 * n
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n : Nat), @LT.lt Nat instLTNat 80 n → let all := @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 60) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 73 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n 80)); And (@Eq Nat all (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 73 n) 160)) (And (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 73 n) all) (@LT.lt Nat instLTNat all (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 75 n)))
+~~~
+
+</details>

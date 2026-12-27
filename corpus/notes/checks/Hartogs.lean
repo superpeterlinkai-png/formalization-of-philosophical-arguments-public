@@ -123,7 +123,7 @@ theorem noDrop (cx : C.dom x) (ax : C.lt a x) (t : Twin C a C x) : False := by
   obtain ⟨v,h,n⟩ := (close r).2 q qp
   exact m q ⟨v,h,n⟩ qp
 
--- @2644 两个有效位置若与同一点同位，必为同一项。|在另一侧倒过来用就有单射性。这里用排中律消去两项不等的反设。
+-- @2644 假定排中律。若 y、b 均在良序代表 D 的域内，且两者在 D 中都与 C 中的 x 同位，则 y 等于 b。|在另一侧倒过来用就有单射性。这里用排中律消去两项不等的反设。
 theorem single (em : EM) (dy : D.dom y) (db : D.dom b)
     (p : Twin C x D y) (q : Twin C x D b) : y = b :=
   (em _).resolve_right fun ne => (D.cmp dy db ne).elim
@@ -164,7 +164,7 @@ theorem noCut (cx : C.dom x) : ¬ Similar C (cut C x cx) := by
 
 def Miss (C : W A) (D : W B) (x : A) := ¬ ∃ b, D.dom b ∧ Twin C x D b
 
--- @2644 若左序有一点在右序找不到同位者，左序的一个真初段就同整个右序相似。|第 440 页第 6 条的推演。取左序第一个落单的位置。若右序还有未配上的第一项，它正可同此位置相配。
+-- @2644 假定排中律。若左侧良序中有一点在右侧良序里找不到同位者，则左侧良序有一个真初段与整个右侧良序相似。|第 440 页第 6 条的推演。取左序第一个落单的位置。若右序还有未配上的第一项，它正可同此位置相配。
 theorem gap (em : EM) (m : ∃ x, C.dom x ∧ Miss C D x) :
     ∃ x, ∃ cx : C.dom x, Similar (cut C x cx) D := by
   obtain ⟨p,cp,miss,first⟩ := C.first (Miss C D) m
@@ -264,7 +264,7 @@ theorem unique (em : EM) (cx : C.dom x) (ca : C.dom a)
     (e : rank (cut C x cx) = rank (cut C a ca)) : x = a :=
   single em cx ca (self _ _) ((prior cx ca).mpr (same.mp e))
 
--- @2644 相似类上的次序是良序。|第 441–442 页。先取待查子类中任意一类，若还有更早者，就在该类的一个代表中找满足要求的最早截口。
+-- @2644 在排中律下，良序子集的相似类依照 below 的先后关系构成良序。|第 441–442 页。先取待查子类中任意一类，若还有更早者，就在该类的一个代表中找满足要求的最早截口。
 theorem ordered (em : EM) : WellOrdered (below (A:=A)) := by
   refine ⟨serial em,?_⟩
   rintro P ⟨r,p⟩
@@ -282,7 +282,7 @@ theorem ordered (em : EM) : WellOrdered (below (A:=A)) := by
 
 def points (C : W A) (x : A) (k : L A) := ∃ h : C.dom x, k = rank (cut C x h)
 
--- @2644 每项配给该项以前的初段所属之类，这一配对可双向追到所有前项。|第 442 页。对截口和相似类逐步核对。
+-- @2644 在排中律下，把良序中每一项配给它以前的初段所归的相似类。对每一对配上的项，两边任一边的每个前项都能在另一边找到同样配上的前项。|第 442 页。对截口和相似类逐步核对。
 theorem position (em : EM) (C : W A) :
     Bi C (full (ordered (A:=A) em)) (points C) := by
   rintro x k ⟨cx,rfl⟩
@@ -397,7 +397,7 @@ theorem back {s : B → B → Prop} (w : WellOrdered s)
 
 def CanOrder (A : Type u) := ∃ r : A → A → Prop, WellOrdered r
 
--- @2644 原域只须能同构造出的这一个良序域比较大小，就能良序。|第 438 页第一条脚注及第 442 页。任意域与所有已良序的域都可比当然够用。
+-- @2644 在排中律下，任给域 A，A 与由其良序子集构成的相似类域 L(A) 至少有一方向存在单射，当且仅当 A 可以良序。|第 438 页第一条脚注及第 442 页。任意域与所有已良序的域都可比当然够用。
 theorem justOne (em : EM) (A : Type u) :
     (Embeds A (L A) ∨ Embeds (L A) A) ↔ CanOrder A := by
   constructor
@@ -437,7 +437,7 @@ theorem previous (q : Pairing S) (p : Visit R S x) (s : S y x) :
   · exact False.elim (no ⟨y,s⟩)
   exact ⟨a,w,q.inj t s ▸ e⟩
 
--- @2644 若两个域各能单射进对方，它们之间有双向唯一且两端配尽的关系。|《数学的原则》第 306 页的伯恩斯坦与施勒德定理。配尽取主库 Matching，构造不用基数可比公理。
+-- @2644 假定排中律。若两个域各能单射进对方，就存在一个两端都配尽且双向唯一的配对关系。|《数学的原则》第 306 页的伯恩斯坦与施勒德定理。配尽取主库 Matching，构造不用基数可比公理。
 theorem bernstein (em : EM) (p : Embeds A B) (q : Embeds B A) :
     Nonempty (Matching A B) := by
   obtain ⟨R,r,u⟩ := p

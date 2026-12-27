@@ -14,6 +14,14 @@
 ∀ {W : Type} (u a : W → Prop), (∀ (w : W), PhilosophyLean.Assessment.horizons u a w ↔ u w ∧ a w) ↔ (∀ (w : W), a w → u w) ∨ ∀ (w : W), u w → a w
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} (u a : W → Prop), Iff (∀ (w : W), Iff (@PhilosophyLean.Assessment.horizons W u a w) (And (u w) (a w))) (Or (∀ (w : W), a w → u w) (∀ (w : W), u w → a w))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.MacFarlaneStudy.commonHistory`　[Lean 声明与证明](../checks/MacFarlaneStudy.lean#L37)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {W X : Type} (trace : W → Nat → X) (s t : Nat) (x y : W), (∃ (z : W), PhilosophyLean.Assessment.Applications.access trace s x z ∧ PhilosophyLean.Assessment.Applications.access trace t y z) → ∀ (w : W), PhilosophyLean.Assessment.horizons (PhilosophyLean.Assessment.Applications.access trace s x) (PhilosophyLean.Assessment.Applications.access trace t y) w ↔ PhilosophyLean.Assessment.Applications.access trace s x w ∧ PhilosophyLean.Assessment.Applications.access trace t y w
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W X : Type} (trace : W → Nat → X) (s t : Nat) (x y : W), (@Exists W fun (z : W) => And (@PhilosophyLean.Assessment.Applications.access W X trace s x z) (@PhilosophyLean.Assessment.Applications.access W X trace t y z)) → ∀ (w : W), Iff (@PhilosophyLean.Assessment.horizons W (@PhilosophyLean.Assessment.Applications.access W X trace s x) (@PhilosophyLean.Assessment.Applications.access W X trace t y) w) (And (@PhilosophyLean.Assessment.Applications.access W X trace s x w) (@PhilosophyLean.Assessment.Applications.access W X trace t y w))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ (h t : Nat), (Recheck.MacFarlaneStudy.everyReading h ↔ h = 195) ∧ ((∃ (r : Nat), Recheck.MacFarlaneStudy.together h r) ↔ Recheck.MacFarlaneStudy.height h) ∧ ((∃ (x : Nat), Recheck.MacFarlaneStudy.together x t) ↔ Recheck.MacFarlaneStudy.threshold t)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (h t : Nat), And (Iff (Recheck.MacFarlaneStudy.everyReading h) (@Eq Nat h 195)) (And (Iff (@Exists Nat fun (r : Nat) => Recheck.MacFarlaneStudy.together h r) (Recheck.MacFarlaneStudy.height h)) (Iff (@Exists Nat fun (x : Nat) => Recheck.MacFarlaneStudy.together x t) (Recheck.MacFarlaneStudy.threshold t)))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.MacFarlaneStudy.afterMeasurement`　[Lean 声明与证明](../checks/MacFarlaneStudy.lean#L75)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ (m : Nat), Recheck.MacFarlaneStudy.height m → (∀ (t : Nat), Recheck.MacFarlaneStudy.together m t ↔ 185 ≤ t ∧ t ≤ m) ∧ ((∀ (t : Nat), Recheck.MacFarlaneStudy.recombine m t ↔ Recheck.MacFarlaneStudy.together m t) ↔ m = 195) ∧ ∀ (h : Nat), Recheck.MacFarlaneStudy.together h 194 ↔ 194 ≤ h ∧ h ≤ 195
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (m : Nat), Recheck.MacFarlaneStudy.height m → And (∀ (t : Nat), Iff (Recheck.MacFarlaneStudy.together m t) (And (@LE.le Nat instLENat 185 t) (@LE.le Nat instLENat t m))) (And (Iff (∀ (t : Nat), Iff (Recheck.MacFarlaneStudy.recombine m t) (Recheck.MacFarlaneStudy.together m t)) (@Eq Nat m 195)) (∀ (h : Nat), Iff (Recheck.MacFarlaneStudy.together h 194) (And (@LE.le Nat instLENat 194 h) (@LE.le Nat instLENat h 195))))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ¬Recheck.MacFarlaneStudy.everyReading 193 ∧ (∀ (t : Nat), Recheck.MacFarlaneStudy.together 193 t ↔ 185 ≤ t ∧ t ≤ 193) ∧ Recheck.MacFarlaneStudy.recombine 193 195 ∧ ¬Recheck.MacFarlaneStudy.together 193 195
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (Not (Recheck.MacFarlaneStudy.everyReading 193)) (And (∀ (t : Nat), Iff (Recheck.MacFarlaneStudy.together 193 t) (And (@LE.le Nat instLENat 185 t) (@LE.le Nat instLENat t 193))) (And (Recheck.MacFarlaneStudy.recombine 193 195) (Not (Recheck.MacFarlaneStudy.together 193 195))))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.MacFarlaneStudy.permittedCuts`　[Lean 声明与证明](../checks/MacFarlaneStudy.lean#L116)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ (lo hi : Nat), lo < hi → (∀ (t : Nat), Recheck.MacFarlaneStudy.available (Recheck.MacFarlaneStudy.undecided lo hi) t ↔ Recheck.MacFarlaneStudy.available (Recheck.MacFarlaneStudy.indifferent lo hi) t) ∧ Recheck.MacFarlaneStudy.undecided lo hi (Recheck.MacFarlaneStudy.precise lo) ∧ ¬Recheck.MacFarlaneStudy.indifferent lo hi (Recheck.MacFarlaneStudy.precise lo)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (lo hi : Nat), @LT.lt Nat instLTNat lo hi → And (∀ (t : Nat), Iff (Recheck.MacFarlaneStudy.available (Recheck.MacFarlaneStudy.undecided lo hi) t) (Recheck.MacFarlaneStudy.available (Recheck.MacFarlaneStudy.indifferent lo hi) t)) (And (Recheck.MacFarlaneStudy.undecided lo hi (Recheck.MacFarlaneStudy.precise lo)) (Not (Recheck.MacFarlaneStudy.indifferent lo hi (Recheck.MacFarlaneStudy.precise lo))))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ (lo h hi : Nat), lo ≤ h → h < hi → ¬Recheck.MacFarlaneStudy.accepts (Recheck.MacFarlaneStudy.undecided lo hi) (Recheck.MacFarlaneStudy.positive h) ∧ ¬Recheck.MacFarlaneStudy.accepts (Recheck.MacFarlaneStudy.undecided lo hi) (Recheck.MacFarlaneStudy.negative h) ∧ (Recheck.MacFarlaneStudy.accepts (Recheck.MacFarlaneStudy.undecided lo hi) fun (p : Recheck.MacFarlaneStudy.Plan) => Recheck.MacFarlaneStudy.positive h p ∨ Recheck.MacFarlaneStudy.negative h p) ∧ ¬Recheck.MacFarlaneStudy.accepts (Recheck.MacFarlaneStudy.indifferent lo hi) fun (p : Recheck.MacFarlaneStudy.Plan) => Recheck.MacFarlaneStudy.positive h p ∨ Recheck.MacFarlaneStudy.negative h p
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (lo h hi : Nat), @LE.le Nat instLENat lo h → @LT.lt Nat instLTNat h hi → And (Not (Recheck.MacFarlaneStudy.accepts (Recheck.MacFarlaneStudy.undecided lo hi) (Recheck.MacFarlaneStudy.positive h))) (And (Not (Recheck.MacFarlaneStudy.accepts (Recheck.MacFarlaneStudy.undecided lo hi) (Recheck.MacFarlaneStudy.negative h))) (And (Recheck.MacFarlaneStudy.accepts (Recheck.MacFarlaneStudy.undecided lo hi) fun (p : Recheck.MacFarlaneStudy.Plan) => Or (Recheck.MacFarlaneStudy.positive h p) (Recheck.MacFarlaneStudy.negative h p)) (Not (Recheck.MacFarlaneStudy.accepts (Recheck.MacFarlaneStudy.indifferent lo hi) fun (p : Recheck.MacFarlaneStudy.Plan) => Or (Recheck.MacFarlaneStudy.positive h p) (Recheck.MacFarlaneStudy.negative h p)))))
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.MacFarlaneStudy.sixFeet`　[Lean 声明与证明](../checks/MacFarlaneStudy.lean#L151)
@@ -97,6 +153,14 @@
 ~~~text
 let g := fun (p : Recheck.MacFarlaneStudy.Plan) => p = Recheck.MacFarlaneStudy.precise 73; Recheck.MacFarlaneStudy.accepts g (Recheck.MacFarlaneStudy.negative 72) ∧ ¬Recheck.MacFarlaneStudy.accepts g (Recheck.MacFarlaneStudy.positive 72)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let g := fun (p : Recheck.MacFarlaneStudy.Plan) => @Eq Recheck.MacFarlaneStudy.Plan p (Recheck.MacFarlaneStudy.precise 73); And (Recheck.MacFarlaneStudy.accepts g (Recheck.MacFarlaneStudy.negative 72)) (Not (Recheck.MacFarlaneStudy.accepts g (Recheck.MacFarlaneStudy.positive 72)))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@ let g := fun (p : Recheck.MacFarlaneStudy.Plan) => p = Recheck.MacFarlaneStudy.p
 ∀ (w v : Recheck.MacFarlaneStudy.Person), (∃ (a : Recheck.MacFarlaneStudy.Person), Recheck.MacFarlaneStudy.eitherName a) ∧ (v = w ∧ Recheck.MacFarlaneStudy.eitherName v ↔ w = Recheck.MacFarlaneStudy.Person.gabor ∧ v = Recheck.MacFarlaneStudy.Person.gabor ∨ w = Recheck.MacFarlaneStudy.Person.anscombe ∧ v = Recheck.MacFarlaneStudy.Person.anscombe) ∧ ((∃ (a : Recheck.MacFarlaneStudy.Person), a = w ∧ Recheck.MacFarlaneStudy.eitherName a) ↔ Recheck.MacFarlaneStudy.eitherName w) ∧ ∃ (a : Recheck.MacFarlaneStudy.Person), Recheck.MacFarlaneStudy.Person.cox ≠ a ∧ Recheck.MacFarlaneStudy.eitherName a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (w v : Recheck.MacFarlaneStudy.Person), And (@Exists Recheck.MacFarlaneStudy.Person fun (a : Recheck.MacFarlaneStudy.Person) => Recheck.MacFarlaneStudy.eitherName a) (And (Iff (And (@Eq Recheck.MacFarlaneStudy.Person v w) (Recheck.MacFarlaneStudy.eitherName v)) (Or (And (@Eq Recheck.MacFarlaneStudy.Person w Recheck.MacFarlaneStudy.Person.gabor) (@Eq Recheck.MacFarlaneStudy.Person v Recheck.MacFarlaneStudy.Person.gabor)) (And (@Eq Recheck.MacFarlaneStudy.Person w Recheck.MacFarlaneStudy.Person.anscombe) (@Eq Recheck.MacFarlaneStudy.Person v Recheck.MacFarlaneStudy.Person.anscombe)))) (And (Iff (@Exists Recheck.MacFarlaneStudy.Person fun (a : Recheck.MacFarlaneStudy.Person) => And (@Eq Recheck.MacFarlaneStudy.Person a w) (Recheck.MacFarlaneStudy.eitherName a)) (Recheck.MacFarlaneStudy.eitherName w)) (@Exists Recheck.MacFarlaneStudy.Person fun (a : Recheck.MacFarlaneStudy.Person) => And (@Ne Recheck.MacFarlaneStudy.Person Recheck.MacFarlaneStudy.Person.cox a) (Recheck.MacFarlaneStudy.eitherName a))))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.MacFarlaneStudy.stakes`　[Lean 声明与证明](../checks/MacFarlaneStudy.lean#L183)
@@ -121,6 +193,14 @@ let g := fun (p : Recheck.MacFarlaneStudy.Plan) => p = Recheck.MacFarlaneStudy.p
 ~~~text
 ∀ (gain loss x n : Nat), x ≤ n → (gain * x > loss * (n - x) ↔ loss * n < (gain + loss) * x) ∧ (gain * x = loss * (n - x) ↔ loss * n = (gain + loss) * x) ∧ (gain * x < loss * (n - x) ↔ (gain + loss) * x < loss * n)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (gain loss x n : Nat), @LE.le Nat instLENat x n → And (Iff (@GT.gt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) gain x) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) loss (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n x))) (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) loss n) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) gain loss) x))) (And (Iff (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) gain x) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) loss (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n x))) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) loss n) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) gain loss) x))) (Iff (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) gain x) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) loss (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n x))) (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) gain loss) x) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) loss n))))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@ let g := fun (p : Recheck.MacFarlaneStudy.Plan) => p = Recheck.MacFarlaneStudy.p
 ∀ (x n : Nat), x ≤ n → (x > 100 * (n - x) ↔ 100 * n < 101 * x) ∧ (x = 100 * (n - x) ↔ 100 * n = 101 * x) ∧ (100 * x ≤ 99 * n → 100 * x + n ≤ 100 * (100 * (n - x)))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x n : Nat), @LE.le Nat instLENat x n → And (Iff (@GT.gt Nat instLTNat x (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n x))) (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 n) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 101 x))) (And (Iff (@Eq Nat x (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n x))) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 n) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 101 x))) (@LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 x) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 99 n) → @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 x) n) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n x)))))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.MacFarlaneStudy.aboutTheLimit`　[Lean 声明与证明](../checks/MacFarlaneStudy.lean#L200)
@@ -145,3 +233,11 @@ let g := fun (p : Recheck.MacFarlaneStudy.Plan) => p = Recheck.MacFarlaneStudy.p
 ~~~text
 100 * (100 - 99) = 99 + 1 ∧ 100 * (101 - 100) = 100 ∧ 100 * (102 - 101) + 1 = 101
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) 100 99)) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 99 1)) (And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) 101 100)) 100) (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 100 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) 102 101)) 1) 101))
+~~~
+
+</details>

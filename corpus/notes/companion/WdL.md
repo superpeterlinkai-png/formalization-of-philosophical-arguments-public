@@ -14,6 +14,14 @@
 ∀ {F I : Type} (neg : (F → Prop) → I → Prop), (∃ (read : (I → Prop) → F → Prop), PhilosophyLean.HegelLogic.RetainsSource neg read) ↔ ∀ (p q : F → Prop), PhilosophyLean.HegelLogic.SameContent (neg p) (neg q) → PhilosophyLean.HegelLogic.SameContent p q
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {F I : Type} (neg : (F → Prop) → I → Prop), Iff (@Exists ((I → Prop) → F → Prop) fun (read : (I → Prop) → F → Prop) => @PhilosophyLean.HegelLogic.RetainsSource F I neg read) (∀ (p q : F → Prop), @PhilosophyLean.HegelLogic.SameContent I (neg p) (neg q) → @PhilosophyLean.HegelLogic.SameContent F p q)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.WdL.twoCompletions`　[Lean 声明与证明](../checks/WdL.lean#L31) · [原条 1452](../entries/07-WdL.md#1452)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {F : Type} (v : PhilosophyLean.HegelLogic.Pole → F → Prop), PhilosophyLean.HegelLogic.SameContent (v PhilosophyLean.HegelLogic.Pole.being) (v PhilosophyLean.HegelLogic.Pole.nothing) → let ok := fun (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) => (∀ (x : PhilosophyLean.HegelLogic.Pole), ∃ (y : PhilosophyLean.HegelLogic.Pole), r x y ∧ ∀ (z : PhilosophyLean.HegelLogic.Pole), r x z → z = y) ∧ ∀ (x y : PhilosophyLean.HegelLogic.Pole), r x y → PhilosophyLean.HegelLogic.SameContent (v x) (v y); ∃ (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop), ∃ (s : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop), ok r ∧ ok s ∧ PhilosophyLean.HegelLogic.BothWays r ∧ ¬PhilosophyLean.HegelLogic.BothWays s
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {F : Type} (v : PhilosophyLean.HegelLogic.Pole → F → Prop), @PhilosophyLean.HegelLogic.SameContent F (v PhilosophyLean.HegelLogic.Pole.being) (v PhilosophyLean.HegelLogic.Pole.nothing) → let ok := fun (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) => And (∀ (x : PhilosophyLean.HegelLogic.Pole), @Exists PhilosophyLean.HegelLogic.Pole fun (y : PhilosophyLean.HegelLogic.Pole) => And (r x y) (∀ (z : PhilosophyLean.HegelLogic.Pole), r x z → @Eq PhilosophyLean.HegelLogic.Pole z y)) (∀ (x y : PhilosophyLean.HegelLogic.Pole), r x y → @PhilosophyLean.HegelLogic.SameContent F (v x) (v y)); @Exists (PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) fun (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) => @Exists (PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) fun (s : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) => And (ok r) (And (ok s) (And (PhilosophyLean.HegelLogic.BothWays r) (Not (PhilosophyLean.HegelLogic.BothWays s))))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop}, PhilosophyLean.HegelLogic.BothWays r → ∀ (p : PhilosophyLean.HegelLogic.Pole × PhilosophyLean.HegelLogic.Pole → Prop), (∃ (read : (PhilosophyLean.HegelLogic.Pole → Prop) → Prop), ∀ (d : PhilosophyLean.HegelLogic.Pole × PhilosophyLean.HegelLogic.Pole), PhilosophyLean.HegelLogic.IsDirection r d → (read (PhilosophyLean.HegelLogic.MomentsOf d) ↔ p d)) ↔ (p (PhilosophyLean.HegelLogic.Pole.being, PhilosophyLean.HegelLogic.Pole.nothing) ↔ p (PhilosophyLean.HegelLogic.Pole.nothing, PhilosophyLean.HegelLogic.Pole.being))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop}, PhilosophyLean.HegelLogic.BothWays r → ∀ (p : Prod PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole → Prop), Iff (@Exists ((PhilosophyLean.HegelLogic.Pole → Prop) → Prop) fun (read : (PhilosophyLean.HegelLogic.Pole → Prop) → Prop) => ∀ (d : Prod PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole), PhilosophyLean.HegelLogic.IsDirection r d → Iff (read (PhilosophyLean.HegelLogic.MomentsOf d)) (p d)) (Iff (p (@Prod.mk PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole.being PhilosophyLean.HegelLogic.Pole.nothing)) (p (@Prod.mk PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole.nothing PhilosophyLean.HegelLogic.Pole.being)))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.WdL.silenceAtAnyDepth`　[Lean 声明与证明](../checks/WdL.lean#L77) · [原条 1517](../entries/07-WdL.md#1517)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ (x : PhilosophyLean.HegelLogic.PureQuantity.Trace), (∀ (i : Nat), x i = false) → ∀ (n : Nat), ∃ (y : PhilosophyLean.HegelLogic.PureQuantity.Trace), PhilosophyLean.HegelLogic.PureQuantity.record n y = PhilosophyLean.HegelLogic.PureQuantity.record n x ∧ (∃ (j : Nat), y j = true) ∧ ¬∀ (z : PhilosophyLean.HegelLogic.PureQuantity.Trace), PhilosophyLean.HegelLogic.PureQuantity.record n z = PhilosophyLean.HegelLogic.PureQuantity.record n x → ∀ (j : Nat), z j = false
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x : PhilosophyLean.HegelLogic.PureQuantity.Trace), (∀ (i : Nat), @Eq Bool (x i) false) → ∀ (n : Nat), @Exists PhilosophyLean.HegelLogic.PureQuantity.Trace fun (y : PhilosophyLean.HegelLogic.PureQuantity.Trace) => And (@Eq (List Bool) (PhilosophyLean.HegelLogic.PureQuantity.record n y) (PhilosophyLean.HegelLogic.PureQuantity.record n x)) (And (@Exists Nat fun (j : Nat) => @Eq Bool (y j) true) (Not (∀ (z : PhilosophyLean.HegelLogic.PureQuantity.Trace), @Eq (List Bool) (PhilosophyLean.HegelLogic.PureQuantity.record n z) (PhilosophyLean.HegelLogic.PureQuantity.record n x) → ∀ (j : Nat), @Eq Bool (z j) false)))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,17 +94,33 @@
 ∀ {A : Type} (x : Nat → A) (n : Nat), let agree := fun (m : Nat) (u v : Nat → A) => ∀ (i : Nat), i < m → u i = v i; (∀ (a : A), ∃ (y : Nat → A), agree n y x ∧ y n = a) ∧ ∀ (y z : Nat → A), agree n y x → agree n z x → (agree (n + 1) y z ↔ y n = z n)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (x : Nat → A) (n : Nat), let agree := fun (m : Nat) (u v : Nat → A) => ∀ (i : Nat), @LT.lt Nat instLTNat i m → @Eq A (u i) (v i); And (∀ (a : A), @Exists (Nat → A) fun (y : Nat → A) => And (agree n y x) (@Eq A (y n) a)) (∀ (y z : Nat → A), agree n y x → agree n z x → Iff (agree (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) y z) (@Eq A (y n) (z n)))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.WdL.normalizedScale`　[Lean 声明与证明](../checks/WdL.lean#L102) · [原条 1535](../entries/07-WdL.md#1535)
 
-即便保留大小和相加关系读数仍可加倍。若每一个自然数都能作为第一套读数出现、相加关系保持且某一单位在两套中同为一，那么每一处读数都相同。
+若第一套自然数读数 d 取遍所有自然数，每个在 d 下成立的加法关系在读数 e 下也成立，且有一项在两套读数中同为一，则两套读数逐项相等。
 
 **范围**　这里只要求和式沿一个方向保持，不需另给单射性。充足的可实现量和共同的单位都另行说明。
 
 ~~~text
 ∀ {X : Type} (d e : X → Nat), (∀ (n : Nat), ∃ (x : X), d x = n) → (∀ (x y z : X), d z = d x + d y → e z = e x + e y) → ∀ (u : X), d u = 1 → e u = 1 → ∀ (x : X), d x = e x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (d e : X → Nat), (∀ (n : Nat), @Exists X fun (x : X) => @Eq Nat (d x) n) → (∀ (x y z : X), @Eq Nat (d z) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (d x) (d y)) → @Eq Nat (e z) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (e x) (e y))) → ∀ (u : X), @Eq Nat (d u) 1 → @Eq Nat (e u) 1 → ∀ (x : X), @Eq Nat (d x) (e x)
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ {X : Type} (i j : X → Nat), (∀ (a b : X), i a < i b ↔ j a < j b) → (∀ (x : X) (n : Nat), i x = n + 1 → ∃ (y : X), i y = n) → (∀ (x : X) (n : Nat), j x = n + 1 → ∃ (y : X), j y = n) → ∀ (x : X), i x = j x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (i j : X → Nat), (∀ (a b : X), Iff (@LT.lt Nat instLTNat (i a) (i b)) (@LT.lt Nat instLTNat (j a) (j b))) → (∀ (x : X) (n : Nat), @Eq Nat (i x) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) → @Exists X fun (y : X) => @Eq Nat (i y) n) → (∀ (x : X) (n : Nat), @Eq Nat (j x) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) → @Exists X fun (y : X) => @Eq Nat (j y) n) → ∀ (x : X), @Eq Nat (i x) (j x)
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.WdL.checkingNeighbours`　[Lean 声明与证明](../checks/WdL.lean#L141) · [原条 1549](../entries/07-WdL.md#1549)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ (read : Nat → Nat), (∀ (n : Nat), read n ≤ read (n + 1)) → ((∀ (n : Nat), read n ≠ read (n + 1)) ↔ ∀ (a b : Nat), a < b → read a ≠ read b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (read : Nat → Nat), (∀ (n : Nat), @LE.le Nat instLENat (read n) (read (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))) → Iff (∀ (n : Nat), @Ne Nat (read n) (read (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))) (∀ (a b : Nat), @LT.lt Nat instLTNat a b → @Ne Nat (read a) (read b))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 (∀ (n : Nat), PhilosophyLean.HegelLogic.InfiniteMath.rest (n + 6) = PhilosophyLean.HegelLogic.InfiniteMath.rest n) ∧ ∀ (k : Nat), 0 < k → (∀ (n : Nat), PhilosophyLean.HegelLogic.InfiniteMath.rest (n + k) = PhilosophyLean.HegelLogic.InfiniteMath.rest n) → 6 ≤ k
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (n : Nat), @Eq Nat (PhilosophyLean.HegelLogic.InfiniteMath.rest (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 6)) (PhilosophyLean.HegelLogic.InfiniteMath.rest n)) (∀ (k : Nat), @LT.lt Nat instLTNat 0 k → (∀ (n : Nat), @Eq Nat (PhilosophyLean.HegelLogic.InfiniteMath.rest (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n k)) (PhilosophyLean.HegelLogic.InfiniteMath.rest n)) → @LE.le Nat instLENat 6 k)
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.WdL.middleDenominator`　[Lean 声明与证明](../checks/WdL.lean#L171) · [原条 1594](../entries/07-WdL.md#1594)
@@ -121,6 +193,14 @@
 ~~~text
 ∀ {p q r : Nat × Nat}, 0 < q.snd → PhilosophyLean.HegelLogic.Quantum.sameRatio p q → PhilosophyLean.HegelLogic.Quantum.sameRatio q r → PhilosophyLean.HegelLogic.Quantum.sameRatio p r
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {p q r : Prod Nat Nat}, @LT.lt Nat instLTNat 0 (@Prod.snd Nat Nat q) → PhilosophyLean.HegelLogic.Quantum.sameRatio p q → PhilosophyLean.HegelLogic.Quantum.sameRatio q r → PhilosophyLean.HegelLogic.Quantum.sameRatio p r
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@
 ∀ (x y a b : Int), let X := 2 * x + a; let Y := 2 * y + b; (X + a) * (Y + b) - (X - a) * (Y - b) = 4 * ((x + a) * (y + b) - x * y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (x y a b : Int), let X := @HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) 2 x) a; let Y := @HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) 2 y) b; @Eq Int (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) X a) (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) Y b)) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) X a) (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) Y b))) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) 4 (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) x a) (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) y b)) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) x y)))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.WdL.widthBounds`　[Lean 声明与证明](../checks/WdL.lean#L202) · [原条 1585](../entries/07-WdL.md#1585)
@@ -145,6 +233,14 @@
 ~~~text
 (∀ (x y d : Nat), Recheck.WdL.outer x y d → 12 * x * d ≤ x * x + y * y + 36 * (d * d) ∧ 4 * (d * d) ≤ Recheck.WdL.distance2 x y d ∧ Recheck.WdL.distance2 x y d ≤ 36 * (d * d)) ∧ Recheck.WdL.outer 0 0 1 ∧ Recheck.WdL.outer 8 0 1 ∧ Recheck.WdL.distance2 0 0 1 = 36 ∧ Recheck.WdL.distance2 8 0 1 = 4
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 12 x) d) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) x x) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) y y)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 36 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) d d)))) (And (@LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 4 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) d d)) (Recheck.WdL.distance2 x y d)) (@LE.le Nat instLENat (Recheck.WdL.distance2 x y d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 36 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) d d))))) (And (Recheck.WdL.outer 0 0 1) (And (Recheck.WdL.outer 8 0 1) (And (@Eq Nat (Recheck.WdL.distance2 0 0 1) 36) (@Eq Nat (Recheck.WdL.distance2 8 0 1) 4))))
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@
 ∀ (n : Nat), let d := n * n + 1; let x := 8 * (n * n); let y := 8 * n; Recheck.WdL.outer x y d ∧ Recheck.WdL.distance2 x y d = (4 * d + 32) * d
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n : Nat), let d := @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n n) 1; let x := @HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 8 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n n); let y := @HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 8 n; And (Recheck.WdL.outer x y d) (@Eq Nat (Recheck.WdL.distance2 x y d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 4 d) 32) d))
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.WdL.separateWidths`　[Lean 声明与证明](../checks/WdL.lean#L253) · [原条 1586](../entries/07-WdL.md#1586)
@@ -170,23 +274,39 @@
 ∀ {m n : Nat}, m < n → ∃ (p : Nat), ∃ (q : Nat), 0 < p ∧ 0 < q ∧ Recheck.WdL.widerThan m p q ∧ ¬Recheck.WdL.widerThan n p q
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {m n : Nat}, @LT.lt Nat instLTNat m n → @Exists Nat fun (p : Nat) => @Exists Nat fun (q : Nat) => And (@LT.lt Nat instLTNat 0 p) (And (@LT.lt Nat instLTNat 0 q) (And (Recheck.WdL.widerThan m p q) (Not (Recheck.WdL.widerThan n p q))))
+~~~
+
+</details>
+
 ## S15
 
 `Recheck.WdL.widthTest`　[Lean 声明与证明](../checks/WdL.lean#L283) · [原条 1586](../entries/07-WdL.md#1586)
 
-对上一族外端点，给定宽度试值的两个整数，比较平方距离和半径加试值的平方，正好得到分离引理所用的判据。
+任取自然数 n、p、q，令 d=n²+1。则 (p+q)²d² 严格小于 distance2(8n²,8n,d) 乘 q²，当且仅当判据 widerThan(n,p,q) 成立。
 
-**范围**　同乘正数消去点的坐标分母。把试值解释为分数时另需分母为正，分离引理已给。
+**范围**　按去分母后的不等式比较，q 取零时仍有意义。要把 p/q 当作宽度试值还须 q 为正。
 
 ~~~text
 ∀ (n p q : Nat), let d := n * n + 1; (p + q) * (p + q) * (d * d) < Recheck.WdL.distance2 (8 * (n * n)) (8 * n) d * (q * q) ↔ Recheck.WdL.widerThan n p q
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n p q : Nat), let d := @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n n) 1; Iff (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) p q) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) p q)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) d d)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (Recheck.WdL.distance2 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 8 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n n)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 8 n) d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q q))) (Recheck.WdL.widerThan n p q)
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.WdL.nearNarrowEnd`　[Lean 声明与证明](../checks/WdL.lean#L293) · [原条 1586](../entries/07-WdL.md#1586)
 
-在由任意小的正单位分数界定的邻域内，靠近较窄端的外圆点已给出无限多种可区别的间距。
+任给自然数 k，都可取 N，使对每一对 N ≤ m \< n，m²+1 和 n²+1 都大于 64k，且有正整数 p、q，使第 m 条射线的间距大于 p/q，第 n 条的间距却不大于它。
 
 **范围**　取 k 为正时，以外圆周端点到 (8,0) 的距离平方小于 1/k 为邻近条件。只断言任意小的这一段内有无穷多种，不声称枚举了连续统。
 
@@ -194,29 +314,53 @@
 ∀ (k : Nat), ∃ (N : Nat), ∀ (m n : Nat), N ≤ m → m < n → 64 * k < m * m + 1 ∧ 64 * k < n * n + 1 ∧ ∃ (p : Nat), ∃ (q : Nat), 0 < p ∧ 0 < q ∧ Recheck.WdL.widerThan m p q ∧ ¬Recheck.WdL.widerThan n p q
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (k : Nat), @Exists Nat fun (N : Nat) => ∀ (m n : Nat), @LE.le Nat instLENat N m → @LT.lt Nat instLTNat m n → And (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 64 k) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) m m) 1)) (And (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 64 k) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n n) 1)) (@Exists Nat fun (p : Nat) => @Exists Nat fun (q : Nat) => And (@LT.lt Nat instLTNat 0 p) (And (@LT.lt Nat instLTNat 0 q) (And (Recheck.WdL.widerThan m p q) (Not (Recheck.WdL.widerThan n p q))))))
+~~~
+
+</details>
+
 ## S17
 
 `Recheck.WdL.endDistance`　[Lean 声明与证明](../checks/WdL.lean#L308) · [原条 1586](../entries/07-WdL.md#1586)
 
-第 n 个点到最窄端外点的距离平方是 64/(n²+1)，所以可用上一条的单一不等式检验靠近程度。
+任取自然数 n，令 d=n²+1、x=8n²、y=8n，则 x ≤ 8d 且 (8d−x)²+y²=64d。
 
-**范围**　坐标已乘共同分母，横坐标差恒为八，纵坐标为八乘序号。
+**范围**　把等式除以 d² 得第 n 点到 (8,0) 的距离平方为 64/(n²+1)。前一不等式保证自然数的减法没有截去负值。
 
 ~~~text
 ∀ (n : Nat), let d := n * n + 1; let x := 8 * (n * n); let y := 8 * n; x ≤ 8 * d ∧ (8 * d - x) * (8 * d - x) + y * y = 64 * d
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n : Nat), let d := @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n n) 1; let x := @HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 8 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n n); let y := @HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 8 n; And (@LE.le Nat instLENat x (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 8 d)) (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 8 d) x) (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 8 d) x)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) y y)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 64 d))
+~~~
+
+</details>
+
 ## S18
 
 `Recheck.WdL.productBoundary`　[Lean 声明与证明](../checks/WdL.lean#L320) · [原条 1612](../entries/07-WdL.md#1612)
 
-两个正分数的积为一个正分数时，第一项小于、等于、大于这个积，分别等价于第二项大于、等于、小于一。
+任取自然数 a、b、c、d、k、m。若 c、b、d、k 为正且 acm=kbd，则 a、m 也为正。此时 am 小于 kb 等价于 d 小于 c，am 等于 kb 等价于 c=d，am 大于 kb 等价于 c 小于 d。
 
 **范围**　把第二版的积、极大和零都暂按数值来读。与乘积相等的条件并不要求第二项归零。
 
 ~~~text
 ∀ (a b c d k m : Nat), 0 < c → 0 < b → 0 < d → 0 < k → a * c * m = k * b * d → 0 < a ∧ 0 < m ∧ (a * m < k * b ↔ d < c) ∧ (a * m = k * b ↔ c = d) ∧ (k * b < a * m ↔ c < d)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b c d k m : Nat), @LT.lt Nat instLTNat 0 c → @LT.lt Nat instLTNat 0 b → @LT.lt Nat instLTNat 0 d → @LT.lt Nat instLTNat 0 k → @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a c) m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k b) d) → And (@LT.lt Nat instLTNat 0 a) (And (@LT.lt Nat instLTNat 0 m) (And (Iff (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k b)) (@LT.lt Nat instLTNat d c)) (And (Iff (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k b)) (@Eq Nat c d)) (Iff (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k b) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a m)) (@LT.lt Nat instLTNat c d)))))
+~~~
+
+</details>
 
 ## S19
 
@@ -230,6 +374,14 @@
 ∀ (q n : Nat), 0 < q → ∃ (a : Nat), ∃ (b : Nat), ∃ (c : Nat), ∃ (d : Nat), 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ a * c = q * b * d ∧ n * b < a ∧ q * b < a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (q n : Nat), @LT.lt Nat instLTNat 0 q → @Exists Nat fun (a : Nat) => @Exists Nat fun (b : Nat) => @Exists Nat fun (c : Nat) => @Exists Nat fun (d : Nat) => And (@LT.lt Nat instLTNat 0 a) (And (@LT.lt Nat instLTNat 0 b) (And (@LT.lt Nat instLTNat 0 c) (And (@LT.lt Nat instLTNat 0 d) (And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a c) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q b) d)) (And (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n b) a) (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q b) a))))))
+~~~
+
+</details>
+
 ## S20
 
 `Recheck.WdL.differentRemainders`　[Lean 声明与证明](../checks/WdL.lean#L348) · [原条 1615](../entries/07-WdL.md#1615)
@@ -241,6 +393,14 @@
 ~~~text
 ∀ (q : Nat), 0 < q → (∀ (n : Nat), q * (n + 1) + q = q * (n + 2) ∧ q * (n + 1) * (n + 2) = q * (n + 2) * (n + 1) ∧ q * (n + 1) * (n + 1) < q * (n + 2) * (n + 1) ∧ n + 2 = n + 1 + 1) ∧ ∀ (e : Nat × Nat), PhilosophyLean.HegelLogic.Quantum.proper e → ∃ (N : Nat), ∀ (n : Nat), N ≤ n → PhilosophyLean.HegelLogic.Quantum.below (1, n + 1) e
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (q : Nat), @LT.lt Nat instLTNat 0 q → And (∀ (n : Nat), And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) q) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 2))) (And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 2)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 2)) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))) (And (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) q (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 2)) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))) (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 2) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) 1))))) (∀ (e : Prod Nat Nat), PhilosophyLean.HegelLogic.Quantum.proper e → @Exists Nat fun (N : Nat) => ∀ (n : Nat), @LE.le Nat instLENat N n → PhilosophyLean.HegelLogic.Quantum.below (@Prod.mk Nat Nat 1 (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) e)
+~~~
+
+</details>
 
 ## S21
 
@@ -254,6 +414,14 @@
 ∀ {B : Type} (f g : B → Nat), (∀ (j : B), 0 < g j) → ∀ (R : B → B → Prop), Recheck.WdL.spanning R → (∀ (j l : B), R j l → f j * g l = f l * g j) → ∀ (j l : B), f j * g l = f l * g j
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {B : Type} (f g : B → Nat), (∀ (j : B), @LT.lt Nat instLTNat 0 (g j)) → ∀ (R : B → B → Prop), @Recheck.WdL.spanning B R → (∀ (j l : B), R j l → @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (f j) (g l)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (f l) (g j))) → ∀ (j l : B), @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (f j) (g l)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (f l) (g j))
+~~~
+
+</details>
+
 ## S22
 
 `Recheck.WdL.linkedTests`　[Lean 声明与证明](../checks/WdL.lean#L388) · [原条 1642](../entries/07-WdL.md#1642)
@@ -265,6 +433,14 @@
 ~~~text
 ∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), 0 < t i j) → ∀ (cols : B → B → Prop) (rows : B → B → A → A → Prop), Recheck.WdL.spanning cols → (∀ (j l : B), cols j l → Recheck.WdL.spanning (rows j l)) → ((∀ (j l : B), cols j l → ∀ (i k : A), rows j l i k → PhilosophyLean.HegelLogic.RealMeasure.exchangeAt t i k j l) ↔ PhilosophyLean.HegelLogic.RealMeasure.commonSeries t)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), @LT.lt Nat instLTNat 0 (t i j)) → ∀ (cols : B → B → Prop) (rows : B → B → A → A → Prop), @Recheck.WdL.spanning B cols → (∀ (j l : B), cols j l → @Recheck.WdL.spanning A (rows j l)) → Iff (∀ (j l : B), cols j l → ∀ (i k : A), rows j l i k → @PhilosophyLean.HegelLogic.RealMeasure.exchangeAt A B t i k j l) (@PhilosophyLean.HegelLogic.RealMeasure.commonSeries A B t)
+~~~
+
+</details>
 
 ## S23
 
@@ -278,6 +454,14 @@
 ∀ {B : Type} (R : B → B → Prop), Recheck.WdL.spanning R ↔ ∀ (t : Bool → B → Nat), (∀ (i : Bool) (j : B), 0 < t i j) → (∀ (j l : B), R j l → ∀ (i k : Bool), PhilosophyLean.HegelLogic.RealMeasure.exchangeAt t i k j l) → PhilosophyLean.HegelLogic.RealMeasure.commonSeries t
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {B : Type} (R : B → B → Prop), Iff (@Recheck.WdL.spanning B R) (∀ (t : Bool → B → Nat), (∀ (i : Bool) (j : B), @LT.lt Nat instLTNat 0 (t i j)) → (∀ (j l : B), R j l → ∀ (i k : Bool), @PhilosophyLean.HegelLogic.RealMeasure.exchangeAt Bool B t i k j l) → @PhilosophyLean.HegelLogic.RealMeasure.commonSeries Bool B t)
+~~~
+
+</details>
+
 ## S24
 
 `Recheck.WdL.oneBalance`　[Lean 声明与证明](../checks/WdL.lean#L427) · [原条 1642](../entries/07-WdL.md#1642)
@@ -289,6 +473,14 @@
 ~~~text
 ∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), 0 < t i j) → ∀ (i k : A) (j l : B), PhilosophyLean.HegelLogic.RealMeasure.exchangeAt t i k j l ↔ ∃ (u : Nat), ∃ (v : Nat), 0 < u ∧ 0 < v ∧ t i j * u = t i l * v ∧ t k l * v = t k j * u
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), @LT.lt Nat instLTNat 0 (t i j)) → ∀ (i k : A) (j l : B), Iff (@PhilosophyLean.HegelLogic.RealMeasure.exchangeAt A B t i k j l) (@Exists Nat fun (u : Nat) => @Exists Nat fun (v : Nat) => And (@LT.lt Nat instLTNat 0 u) (And (@LT.lt Nat instLTNat 0 v) (And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t i j) u) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t i l) v)) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t k l) v) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t k j) u)))))
+~~~
+
+</details>
 
 ## S25
 
@@ -302,6 +494,14 @@
 ∀ {B : Type} (R : B → B → Prop), Recheck.WdL.spanning R ↔ ∀ (x y : B), Recheck.WdL.Chain R x y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {B : Type} (R : B → B → Prop), Iff (@Recheck.WdL.spanning B R) (∀ (x y : B), @Recheck.WdL.Chain B R x y)
+~~~
+
+</details>
+
 ## S26
 
 `Recheck.WdL.reversedPair`　[Lean 声明与证明](../checks/WdL.lean#L462) · [原条 1642](../entries/07-WdL.md#1642)
@@ -313,6 +513,14 @@
 ~~~text
 ∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), 0 < t i j) → ∀ (i k : A) (j l : B), PhilosophyLean.HegelLogic.RealMeasure.exchangeAt t i k j l ↔ PhilosophyLean.HegelLogic.RealMeasure.exchangeAt t i k l j
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), @LT.lt Nat instLTNat 0 (t i j)) → ∀ (i k : A) (j l : B), Iff (@PhilosophyLean.HegelLogic.RealMeasure.exchangeAt A B t i k j l) (@PhilosophyLean.HegelLogic.RealMeasure.exchangeAt A B t i k l j)
+~~~
+
+</details>
 
 ## S27
 
@@ -326,17 +534,33 @@
 ∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), 0 < t i j) → A → B → (PhilosophyLean.HegelLogic.RealMeasure.commonSeries t ↔ ∃ (r : A → Nat), ∃ (c : B → Nat), ∃ (m : Nat), 0 < m ∧ (∀ (i : A), 0 < r i) ∧ (∀ (j : B), 0 < c j) ∧ ∀ (i : A) (j : B), t i j * m = r i * c j)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), @LT.lt Nat instLTNat 0 (t i j)) → A → B → Iff (@PhilosophyLean.HegelLogic.RealMeasure.commonSeries A B t) (@Exists (A → Nat) fun (r : A → Nat) => @Exists (B → Nat) fun (c : B → Nat) => @Exists Nat fun (m : Nat) => And (@LT.lt Nat instLTNat 0 m) (And (∀ (i : A), @LT.lt Nat instLTNat 0 (r i)) (And (∀ (j : B), @LT.lt Nat instLTNat 0 (c j)) (∀ (i : A) (j : B), @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t i j) m) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (r i) (c j))))))
+~~~
+
+</details>
+
 ## S28
 
 `Recheck.WdL.fourthEntry`　[Lean 声明与证明](../checks/WdL.lean#L486) · [原条 1642](../entries/07-WdL.md#1642)
 
-已知一个正交叉的三格和比例，第四格若取正有理数有确定的表示。若还要求它是自然数，恰须对角乘积可整除。
+任给正自然数 a、b、c，(bc,a) 表示正比。自然数对 (d,e) 与它等比当且仅当 ad=bce。存在自然数 d 使 ad=bc，当且仅当 a 整除 bc，且任意两个满足此式的自然数都相等。
 
 **范围**　表的排列为第一行 a、b，第二行 c、所求。交叉相乘使分数和任意同值表示都能检验。
 
 ~~~text
 ∀ (a b c : Nat), 0 < a → 0 < b → 0 < c → PhilosophyLean.HegelLogic.Quantum.proper (b * c, a) ∧ (∀ (d e : Nat), PhilosophyLean.HegelLogic.Quantum.sameRatio (d, e) (b * c, a) ↔ a * d = b * c * e) ∧ ((∃ (d : Nat), a * d = b * c) ↔ a ∣ b * c) ∧ ∀ (d f : Nat), a * d = b * c → a * f = b * c → d = f
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b c : Nat), @LT.lt Nat instLTNat 0 a → @LT.lt Nat instLTNat 0 b → @LT.lt Nat instLTNat 0 c → And (PhilosophyLean.HegelLogic.Quantum.proper (@Prod.mk Nat Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c) a)) (And (∀ (d e : Nat), Iff (PhilosophyLean.HegelLogic.Quantum.sameRatio (@Prod.mk Nat Nat d e) (@Prod.mk Nat Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c) a)) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c) e))) (And (Iff (@Exists Nat fun (d : Nat) => @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c)) (@Dvd.dvd Nat Nat.instDvd a (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c))) (∀ (d f : Nat), @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c) → @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a f) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c) → @Eq Nat d f)))
+~~~
+
+</details>
 
 ## S29
 
@@ -350,17 +574,33 @@
 Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ Recheck.WdL.frenchColumn.length = 13 ∧ ((Recheck.WdL.baseColumn ++ Recheck.WdL.germanColumn ++ Recheck.WdL.frenchColumn).all fun (x : Nat) => decide (0 < x)) = true ∧ List.take 11 Recheck.WdL.germanColumn = List.take 11 Recheck.WdL.frenchColumn ∧ List.drop 12 Recheck.WdL.germanColumn = List.drop 12 Recheck.WdL.frenchColumn ∧ Recheck.WdL.germanColumn.get? 11 = some 1583 ∧ Recheck.WdL.frenchColumn.get? 11 = some 1683
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Eq Nat (@List.length Nat Recheck.WdL.baseColumn) 8) (And (@Eq Nat (@List.length Nat Recheck.WdL.germanColumn) 13) (And (@Eq Nat (@List.length Nat Recheck.WdL.frenchColumn) 13) (And (@Eq Bool (@List.all Nat (@HAppend.hAppend (List Nat) (List Nat) (List Nat) (@instHAppendOfAppend (List Nat) (@List.instAppend Nat)) (@HAppend.hAppend (List Nat) (List Nat) (List Nat) (@instHAppendOfAppend (List Nat) (@List.instAppend Nat)) Recheck.WdL.baseColumn Recheck.WdL.germanColumn) Recheck.WdL.frenchColumn) fun (x : Nat) => @decide (@LT.lt Nat instLTNat 0 x) (Nat.decLt 0 x)) true) (And (@Eq (List Nat) (@List.take Nat 11 Recheck.WdL.germanColumn) (@List.take Nat 11 Recheck.WdL.frenchColumn)) (And (@Eq (List Nat) (@List.drop Nat 12 Recheck.WdL.germanColumn) (@List.drop Nat 12 Recheck.WdL.frenchColumn)) (And (@Eq (Option Nat) (@List.get? Nat Recheck.WdL.germanColumn 11) (@some Nat 1583)) (@Eq (Option Nat) (@List.get? Nat Recheck.WdL.frenchColumn 11) (@some Nat 1683))))))))
+~~~
+
+</details>
+
 ## S30
 
 `Recheck.WdL.columnRatio`　[Lean 声明与证明](../checks/WdL.lean#L510) · [原条 1639](../entries/07-WdL.md#1639)
 
-用酸列数 a 除以碱列数 b 得每单位碱的值。同一行两格相除，任取两行都会得到相同的比。即便替换掉某个正的酸列数，这条检查仍会通过。
+对任意正自然数 a、b、c、d，(ad)/(ba) 和 (cd)/(bc) 都是正比，二者相等，且前一个等于 d/b。
 
 **范围**　把两个正分数相除写成分子分母交叉相乘。比为 d 比 b，次序与表中选出的 b、d 相反。
 
 ~~~text
 ∀ (a b c d : Nat), 0 < a → 0 < b → 0 < c → 0 < d → PhilosophyLean.HegelLogic.Quantum.proper (a * d, b * a) ∧ PhilosophyLean.HegelLogic.Quantum.proper (c * d, b * c) ∧ PhilosophyLean.HegelLogic.Quantum.sameRatio (a * d, b * a) (c * d, b * c) ∧ PhilosophyLean.HegelLogic.Quantum.sameRatio (a * d, b * a) (d, b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b c d : Nat), @LT.lt Nat instLTNat 0 a → @LT.lt Nat instLTNat 0 b → @LT.lt Nat instLTNat 0 c → @LT.lt Nat instLTNat 0 d → And (PhilosophyLean.HegelLogic.Quantum.proper (@Prod.mk Nat Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b a))) (And (PhilosophyLean.HegelLogic.Quantum.proper (@Prod.mk Nat Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) c d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c))) (And (PhilosophyLean.HegelLogic.Quantum.sameRatio (@Prod.mk Nat Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b a)) (@Prod.mk Nat Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) c d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b c))) (PhilosophyLean.HegelLogic.Quantum.sameRatio (@Prod.mk Nat Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) b a)) (@Prod.mk Nat Nat d b))))
+~~~
+
+</details>
 
 ## S31
 
@@ -374,17 +614,33 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 (∀ (n : Nat), n = 1583 ∨ n = 1683 → PhilosophyLean.HegelLogic.Quantum.sameRatio (n * 859, 1605 * n) (859, 1605)) ∧ ∀ (b : Nat), 0 < b → PhilosophyLean.HegelLogic.Quantum.below (1583, b) (1683, b) ∧ ¬PhilosophyLean.HegelLogic.Quantum.sameRatio (1583, b) (1683, b)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.HegelLogic.Quantum.sameRatio (@Prod.mk Nat Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) n 859) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 1605 n)) (@Prod.mk Nat Nat 859 1605)) (∀ (b : Nat), @LT.lt Nat instLTNat 0 b → And (PhilosophyLean.HegelLogic.Quantum.below (@Prod.mk Nat Nat 1583 b) (@Prod.mk Nat Nat 1683 b)) (Not (PhilosophyLean.HegelLogic.Quantum.sameRatio (@Prod.mk Nat Nat 1583 b) (@Prod.mk Nat Nat 1683 b))))
+~~~
+
+</details>
+
 ## S32
 
 `Recheck.WdL.otherEndpoint`　[Lean 声明与证明](../checks/WdL.lean#L529) · [原条 1683](../entries/07-WdL.md#1683)
 
-从第二端 q 的一个实例出发，也能找到不同于它的第一端实例，仍是从第一端指向第二端的同一关系。
+若 p 恰由经 r 通到 q 的项组成，q 恰由 p 经 r 通到的项组成，且两类相斥，则对每个属于 q 的 y，都有异于 y 的 x 属于 p 且 r(x,y) 成立。
 
 **范围**　用定义的另一半，保留有向次序，不要求关系可以倒转。
 
 ~~~text
 ∀ {X : Type} {r : X → X → Prop} {p q : X → Prop}, PhilosophyLean.HegelLogic.Relational r p q → PhilosophyLean.HegelLogic.Excludes p q → ∀ (y : X), q y → ∃ (x : X), p x ∧ x ≠ y ∧ r x y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} {r : X → X → Prop} {p q : X → Prop}, @PhilosophyLean.HegelLogic.Relational X r p q → @PhilosophyLean.HegelLogic.Excludes X p q → ∀ (y : X), q y → @Exists X fun (x : X) => And (p x) (And (@Ne X x y) (r x y))
+~~~
+
+</details>
 
 ## S33
 
@@ -398,6 +654,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ∀ {X : Type} (r : X → X → Prop) (p q : X → Prop), PhilosophyLean.HegelLogic.Relational r p q ↔ (∀ (x : X), p x → ∃ (y : X), r x y) ∧ (∀ (y : X), q y → ∃ (x : X), r x y) ∧ ∀ (x y : X), r x y → (p x ↔ q y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (r : X → X → Prop) (p q : X → Prop), Iff (@PhilosophyLean.HegelLogic.Relational X r p q) (And (∀ (x : X), p x → @Exists X fun (y : X) => r x y) (And (∀ (y : X), q y → @Exists X fun (x : X) => r x y) (∀ (x y : X), r x y → Iff (p x) (q y))))
+~~~
+
+</details>
+
 ## S34
 
 `Recheck.WdL.someFamilies`　[Lean 声明与证明](../checks/WdL.lean#L555) · [原条 1684](../entries/07-WdL.md#1684)
@@ -409,6 +673,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ~~~text
 ∀ {X : Type} (take : X → Prop), let r := fun (x y : X × Bool) => x.snd = false ∧ y.snd = true ∧ x.fst = y.fst; let p := fun (x : X × Bool) => x.snd = false ∧ take x.fst; let q := fun (y : X × Bool) => y.snd = true ∧ take y.fst; PhilosophyLean.HegelLogic.Relational r p q ∧ PhilosophyLean.HegelLogic.Excludes p q
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (take : X → Prop), let r := fun (x y : Prod X Bool) => And (@Eq Bool (@Prod.snd X Bool x) false) (And (@Eq Bool (@Prod.snd X Bool y) true) (@Eq X (@Prod.fst X Bool x) (@Prod.fst X Bool y))); let p := fun (x : Prod X Bool) => And (@Eq Bool (@Prod.snd X Bool x) false) (take (@Prod.fst X Bool x)); let q := fun (y : Prod X Bool) => And (@Eq Bool (@Prod.snd X Bool y) true) (take (@Prod.fst X Bool y)); And (@PhilosophyLean.HegelLogic.Relational (Prod X Bool) r p q) (@PhilosophyLean.HegelLogic.Excludes (Prod X Bool) p q)
+~~~
+
+</details>
 
 ## S35
 
@@ -422,6 +694,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ∀ {X : Type} {r s : X → X → Prop} {p m g : X → Prop}, PhilosophyLean.HegelLogic.Means r s p m g → ∀ (x : X), p x → (∃ (z : X), PhilosophyLean.HegelLogic.Through r s x z) ∧ ∀ (z : X), PhilosophyLean.HegelLogic.Through r s x z → g z
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} {r s : X → X → Prop} {p m g : X → Prop}, @PhilosophyLean.HegelLogic.Means X r s p m g → ∀ (x : X), p x → And (@Exists X fun (z : X) => @PhilosophyLean.HegelLogic.Through X X X r s x z) (∀ (z : X), @PhilosophyLean.HegelLogic.Through X X X r s x z → g z)
+~~~
+
+</details>
+
 ## S36
 
 `Recheck.WdL.fallibleUse`　[Lean 声明与证明](../checks/WdL.lean#L578) · [原条 1709](../entries/07-WdL.md#1709)
@@ -433,6 +713,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ~~~text
 ∃ (r : Bool → Bool → Prop), ∃ (s : Bool → Bool → Prop), ∃ (p : Bool → Prop), ∃ (m : Bool → Prop), ∃ (g : Bool → Prop), PhilosophyLean.HegelLogic.Enabled r p ∧ PhilosophyLean.HegelLogic.Carries r p m ∧ PhilosophyLean.HegelLogic.Enabled s m ∧ (∀ (x : Bool), p x → ∃ (y : Bool), ∃ (z : Bool), r x y ∧ m y ∧ s y z ∧ g z) ∧ (∃ (x : Bool), ∃ (y : Bool), ∃ (z : Bool), ∃ (u : Bool), p x ∧ r x y ∧ m y ∧ s y z ∧ s y u ∧ g z ∧ ¬g u) ∧ ¬PhilosophyLean.HegelLogic.Means r s p m g
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Bool → Prop) fun (r : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (s : Bool → Bool → Prop) => @Exists (Bool → Prop) fun (p : Bool → Prop) => @Exists (Bool → Prop) fun (m : Bool → Prop) => @Exists (Bool → Prop) fun (g : Bool → Prop) => And (@PhilosophyLean.HegelLogic.Enabled Bool r p) (And (@PhilosophyLean.HegelLogic.Carries Bool r p m) (And (@PhilosophyLean.HegelLogic.Enabled Bool s m) (And (∀ (x : Bool), p x → @Exists Bool fun (y : Bool) => @Exists Bool fun (z : Bool) => And (r x y) (And (m y) (And (s y z) (g z)))) (And (@Exists Bool fun (x : Bool) => @Exists Bool fun (y : Bool) => @Exists Bool fun (z : Bool) => @Exists Bool fun (u : Bool) => And (p x) (And (r x y) (And (m y) (And (s y z) (And (s y u) (And (g z) (Not (g u)))))))) (Not (@PhilosophyLean.HegelLogic.Means Bool r s p m g))))))
+~~~
+
+</details>
 
 ## S37
 
@@ -446,6 +734,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ∀ {X : Type} {r s : X → X → Prop} {p m : X → Prop}, PhilosophyLean.HegelLogic.Means r s p m p → (∀ (n : Nat) (x y : X), p x → PhilosophyLean.HegelLogic.Rounds (PhilosophyLean.HegelLogic.Through r s) n x y → p y) ∧ PhilosophyLean.HegelLogic.Means Eq Eq p p p
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} {r s : X → X → Prop} {p m : X → Prop}, @PhilosophyLean.HegelLogic.Means X r s p m p → And (∀ (n : Nat) (x y : X), p x → @PhilosophyLean.HegelLogic.Rounds X (@PhilosophyLean.HegelLogic.Through X X X r s) n x y → p y) (@PhilosophyLean.HegelLogic.Means X (@Eq X) (@Eq X) p p p)
+~~~
+
+</details>
+
 ## S38
 
 `Recheck.WdL.countedWear`　[Lean 声明与证明](../checks/WdL.lean#L609) · [原条 1710](../entries/07-WdL.md#1710)
@@ -457,6 +753,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ~~~text
 ∀ (n a b : Nat), PhilosophyLean.HegelLogic.Rounds Recheck.WdL.useOnce n a b ↔ a = b + n
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (n a b : Nat), Iff (@PhilosophyLean.HegelLogic.Rounds Nat Recheck.WdL.useOnce n a b) (@Eq Nat a (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b n))
+~~~
+
+</details>
 
 ## S39
 
@@ -470,6 +774,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ∀ (a : Nat), 1 < a → (∃ (b : Nat), ∃ (c : Nat), Recheck.WdL.useOnce a b ∧ Recheck.WdL.useOnce b c) ∧ PhilosophyLean.HegelLogic.Rounds Recheck.WdL.useOnce a a 0 ∧ ¬∃ (c : Nat), PhilosophyLean.HegelLogic.Rounds Recheck.WdL.useOnce (a + 1) a c
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a : Nat), @LT.lt Nat instLTNat 1 a → And (@Exists Nat fun (b : Nat) => @Exists Nat fun (c : Nat) => And (Recheck.WdL.useOnce a b) (Recheck.WdL.useOnce b c)) (And (@PhilosophyLean.HegelLogic.Rounds Nat Recheck.WdL.useOnce a a 0) (Not (@Exists Nat fun (c : Nat) => @PhilosophyLean.HegelLogic.Rounds Nat Recheck.WdL.useOnce (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a 1) a c)))
+~~~
+
+</details>
+
 ## S40
 
 `Recheck.WdL.properSome`　[Lean 声明与证明](../checks/WdL.lean#L633) · [原条 1742](../entries/07-WdL.md#1742)
@@ -481,6 +793,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ~~~text
 ∀ {X : Type} (person happy : X → Prop), ((∃ (x : X), person x ∧ happy x) ∧ ∃ (y : X), person y ∧ ¬happy y) ↔ (∃ (x : X), person x ∧ happy x) ∧ ¬∀ (y : X), person y → happy y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (person happy : X → Prop), Iff (And (@Exists X fun (x : X) => And (person x) (happy x)) (@Exists X fun (y : X) => And (person y) (Not (happy y)))) (And (@Exists X fun (x : X) => And (person x) (happy x)) (Not (∀ (y : X), person y → happy y)))
+~~~
+
+</details>
 
 ## S41
 
@@ -494,6 +814,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ∀ {X : Type} (person happy : X → Prop) (x : X), person x → happy x → ((∃ (y : X), person y ∧ ¬happy y) ↔ ∃ (y : X), x ≠ y ∧ person x ∧ person y ∧ happy x ∧ ¬happy y)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (person happy : X → Prop) (x : X), person x → happy x → Iff (@Exists X fun (y : X) => And (person y) (Not (happy y))) (@Exists X fun (y : X) => And (@Ne X x y) (And (person x) (And (person y) (And (happy x) (Not (happy y))))))
+~~~
+
+</details>
+
 ## S42
 
 `Recheck.WdL.qualification`　[Lean 声明与证明](../checks/WdL.lean#L651) · [原条 1749](../entries/07-WdL.md#1749)
@@ -505,6 +833,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ~~~text
 ∀ {X : Type} (group person other : X → Prop), (∀ (x : X), group x → person x) → (∀ (x : X), other x → ¬group x) → (∀ (x : X), group x ↔ person x ∧ group x) ∧ ((∀ (x : X), other x → ¬(person x ∧ group x) → ¬person x) ↔ ∀ (x : X), other x → ¬person x)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (group person other : X → Prop), (∀ (x : X), group x → person x) → (∀ (x : X), other x → Not (group x)) → And (∀ (x : X), Iff (group x) (And (person x) (group x))) (Iff (∀ (x : X), other x → Not (And (person x) (group x)) → Not (person x)) (∀ (x : X), other x → Not (person x)))
+~~~
+
+</details>
 
 ## S43
 
@@ -518,6 +854,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ∀ (p : Nat → Prop) [inst : DecidablePred p] (n : Nat), (¬∀ (i : Nat), i < n → p i) → ∃ (k : Nat), k < n ∧ ¬p k ∧ ∀ (j : Nat), j < k → p j
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p : Nat → Prop) [inst : @DecidablePred Nat p] (n : Nat), Not (∀ (i : Nat), @LT.lt Nat instLTNat i n → p i) → @Exists Nat fun (k : Nat) => And (@LT.lt Nat instLTNat k n) (And (Not (p k)) (∀ (j : Nat), @LT.lt Nat instLTNat j k → p j))
+~~~
+
+</details>
+
 ## S44
 
 `Recheck.WdL.strengthOfWitness`　[Lean 声明与证明](../checks/WdL.lean#L681) · [原条 1742](../entries/07-WdL.md#1742)
@@ -529,6 +873,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ~~~text
 (∀ (p : Bool → Prop), (¬∀ (i : Bool), p i) → ∃ (j : Bool), ¬p j) → ∀ (q : Prop), ¬q ∨ ¬¬q
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+(∀ (p : Bool → Prop), Not (∀ (i : Bool), p i) → @Exists Bool fun (j : Bool) => Not (p j)) → ∀ (q : Prop), Or (Not q) (Not (Not q))
+~~~
+
+</details>
 
 ## S45
 
@@ -542,6 +894,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 (∀ (n : Nat), ∃ (y : Option Nat), PhilosophyLean.HegelLogic.Rounds Recheck.WdL.countdown n none y ∧ PhilosophyLean.HegelLogic.Mediation.Arises Recheck.WdL.countdown none y) ∧ ∃ (y : Option Nat), PhilosophyLean.HegelLogic.Mediation.Arises Recheck.WdL.countdown none y ∧ ¬∃ (z : Option Nat), Recheck.WdL.countdown y z
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (n : Nat), @Exists (Option Nat) fun (y : Option Nat) => And (@PhilosophyLean.HegelLogic.Rounds (Option Nat) Recheck.WdL.countdown n (@none Nat) y) (@PhilosophyLean.HegelLogic.Mediation.Arises (Option Nat) Recheck.WdL.countdown (@none Nat) y)) (@Exists (Option Nat) fun (y : Option Nat) => And (@PhilosophyLean.HegelLogic.Mediation.Arises (Option Nat) Recheck.WdL.countdown (@none Nat) y) (Not (@Exists (Option Nat) fun (z : Option Nat) => Recheck.WdL.countdown y z)))
+~~~
+
+</details>
+
 ## S46
 
 `Recheck.WdL.noEndlessRoute`　[Lean 声明与证明](../checks/WdL.lean#L718) · [原条 1781](../entries/07-WdL.md#1781)
@@ -554,6 +914,14 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ¬∃ (f : Nat → Option Nat), f 0 = none ∧ ∀ (n : Nat), Recheck.WdL.countdown (f n) (f (n + 1))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Not (@Exists (Nat → Option Nat) fun (f : Nat → Option Nat) => And (@Eq (Option Nat) (f 0) (@none Nat)) (∀ (n : Nat), Recheck.WdL.countdown (f n) (f (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))))
+~~~
+
+</details>
+
 ## S47
 
 `Recheck.WdL.restartEverywhere`　[Lean 声明与证明](../checks/WdL.lean#L744) · [原条 1781](../entries/07-WdL.md#1781)
@@ -565,3 +933,11 @@ Recheck.WdL.baseColumn.length = 8 ∧ Recheck.WdL.germanColumn.length = 13 ∧ R
 ~~~text
 ∀ {X : Type} (r : X → X → Prop) (x : X), (∀ (y : X), PhilosophyLean.HegelLogic.Mediation.Arises r x y → ∃ (z : X), r y z) ↔ ∀ (y : X), PhilosophyLean.HegelLogic.Mediation.Arises r x y → ∃ (f : Nat → X), f 0 = y ∧ (∀ (n : Nat), PhilosophyLean.HegelLogic.Mediation.Arises r x (f n)) ∧ ∀ (n : Nat), r (f n) (f (n + 1))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (r : X → X → Prop) (x : X), Iff (∀ (y : X), @PhilosophyLean.HegelLogic.Mediation.Arises X r x y → @Exists X fun (z : X) => r y z) (∀ (y : X), @PhilosophyLean.HegelLogic.Mediation.Arises X r x y → @Exists (Nat → X) fun (f : Nat → X) => And (@Eq X (f 0) y) (And (∀ (n : Nat), @PhilosophyLean.HegelLogic.Mediation.Arises X r x (f n)) (∀ (n : Nat), r (f n) (f (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)))))
+~~~
+
+</details>

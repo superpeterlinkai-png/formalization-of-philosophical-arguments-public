@@ -155,7 +155,7 @@ theorem compareSize (em : EM) (h : numeral A n F) (t : numeral A n G) :
     obtain ⟨b,hb,g⟩ := t
     exact extendPair em ha hb (ih f g)
 
--- @2650 一个类的数是归纳数，当且仅当某个有限步数能数完该类。|用后裔定义把归纳条件换成存在一个步数，在有代表的类束上解读。
+-- @2650 假定排中律。类 F 的基数是归纳数，当且仅当存在自然数 k 使 F 恰有 k 项。|用后裔定义把归纳条件换成存在一个步数，在有代表的类束上解读。
 theorem numbered (em : EM) : InductiveNumber (numberExtension F) ↔ ∃ k, numeral A k F := by
   constructor
   · intro h
@@ -169,7 +169,7 @@ theorem numbered (em : EM) : InductiveNumber (numberExtension F) ↔ ∃ k, nume
     rw [eq]
     exact numeralInductive _ _
 
--- @2651 从有 n＋1 项的类里任去一项，余下 n 项。|用换序删除，不需要预先给出全类向有限序数的函数。
+-- @2651 假定排中律。若 F 恰有 n+1 项且 a 属于 F，则 F 去掉 a 后恰有 n 项。|用换序删除，不需要预先给出全类向有限序数的函数。
 theorem erase (em : EM) (h : numeral A (n+1) F) (fa : F a) :
     numeral A n (without F a) := by
   induction n generalizing F with
@@ -198,7 +198,7 @@ theorem noRoom (em : EM) (s : Included G F) (f : numeral A n F) (g : numeral A n
     exact (em (x = b)).elim (fun e => e.symm ▸ gb)
       (fun ne => (ih sub (erase em f (s _ gb)) t x ⟨h,ne⟩).1)
 
--- @2536 类与真部分配尽，便没有归纳数那么多项。|这一方向只列出排中律。由对子类的有限归纳得出矛盾。
+-- @2536 在排中律下，若 F 可与它的某个真子类一一配尽，F 的基数就不是归纳数。|这一方向只列出排中律。由对子类的有限归纳得出矛盾。
 theorem noFinite (em : EM) (r : Reflects F) : ¬ InductiveNumber (numberExtension F) := by
   intro h
   obtain ⟨k,c⟩ := (numbered em).mp h
@@ -246,7 +246,7 @@ theorem unionCap (em : EM) {b : Nat} (f : AtMost F b) (g : numeral A n G) :
     · exact Nat.le_succ_of_le (cap m H h fun x hx =>
         inc _ ⟨hx,fun eq => ha (eq ▸ hx)⟩)
 
--- @2652 已选的前 n 类至多容下 1 到 n 的和那么多项。|下标从零起。前零类的并为空。
+-- @2652 假定排中律。若从零起每个第 i 号类都恰有 i+1 项，则任取前 n 类，它们的并至多有从 1 到 n 的和那么多项。|下标从零起。前零类的并为空。
 theorem budget (em : EM) (D : Nat → A → Prop) (size : ∀ i, numeral A (i+1) (D i))
     (n : Nat) : AtMost (seenBefore D n) (total n) := by
   induction n with
@@ -301,7 +301,7 @@ def Stage (P : Nat → Prop) : Nat → Nat → Prop
 
 variable {P : Nat → Prop} {k i j : Nat}
 
--- @2654 任意晚仍有合格位置，因而筛后的每个位次有原位置。|逐个证明有位置，未调用一般选取算子。
+-- @2654 在排中律下，若每个 n 都有不小于 n 的合格位置，则筛后每个位次 k 都能找到相应的原位置。|逐个证明有位置，未调用一般选取算子。
 theorem stageExists (em : EM) (many : ∀ n, ∃ t, n ≤ t ∧ P t) (k : Nat) :
     ∃ i, Stage P k i := by
   induction k with
@@ -363,7 +363,7 @@ theorem everyIndex (em : EM) (many : ∀ n, ∃ t, n ≤ t ∧ P t) (p : P i) :
 def Moves (f : Nat → A) (x y : A) :=
   (∃ n, x = f n ∧ y = f (n+1)) ∨ ((∀ n, x ≠ f n) ∧ x = y)
 
--- @2537 从类里一列互异项得到全类同删掉列首之类的配对。|列上的项各进一位，列外原位配对。关系定义无需把列中各项反查成下标函数。
+-- @2537 在排中律下，若序列 f 各项都属于 F 且两两相异，则 F 与删掉 f(0) 以后的类等势。|列上的项各进一位，列外原位配对。关系定义无需把列中各项反查成下标函数。
 theorem shift (em : EM) (f : Nat → A) (mem : ∀ n, F (f n)) (inj : Inj f) :
     Equinumerous F (without F (f 0)) := by
   refine ⟨⟨fun x y => Moves f x.val y.val,?_,?_,?_,?_⟩⟩
@@ -402,7 +402,7 @@ theorem blocks (em : EM) (classes : Multiplicative Nat (A → Prop))
 def NewAt (D : Nat → A → Prop) (k : Nat) (x : A) :=
   ∃ i, Stage (fun j => ∃ y, Fresh D j y) k i ∧ Fresh D i x
 
--- @2654 保留有新项的各类，取其中的新项所成的类就得到一列两两不相交的非空类。|从首次出现的定义得到互斥，尚未取代表。
+-- @2654 假定排中律。若从零编号的第 i 号类都恰有 i+1 项，依次筛出有新项的各类并各自只取新项，则所得类列每项非空，且两两不交。|从首次出现的定义得到互斥，尚未取代表。
 theorem newGroups (em : EM) (D : Nat → A → Prop) (size : ∀ i, numeral A (i+1) (D i)) :
     (∀ k, ∃ x, NewAt D k x) ∧ Apart (NewAt D) := by
   constructor
@@ -420,7 +420,7 @@ theorem newGroups (em : EM) (D : Nat → A → Prop) (size : ∀ i, numeral A (i
     · exact e
     · exact (Nat.ne_of_lt (stageLT l t s) eq.symm).elim
 
--- @2654 第二次从各个非空的新项类中选取一项，所得列没有重复。|这次的选择只作用于对象。所给子类要全都位于原类之内。
+-- @2654 假定排中律且 A 上任意按自然数编号的逐项非空类族都能同时选取。若有一列 F 的子类，从零起每个第 i 号子类恰有 i+1 项，则存在从自然数到 A 的单射，所取各值都在 F 内。|这次的选择只作用于对象。所给子类要全都位于原类之内。
 theorem points (em : EM) (members : Multiplicative Nat A) (D : Nat → A → Prop)
     (h : ∀ i, numeral A (i+1) (D i) ∧ Included (D i) F) :
     ∃ f : Nat → A, (∀ n, F (f n)) ∧ Inj f := by
@@ -442,7 +442,7 @@ theorem twice (em : EM) (classes : Multiplicative Nat (A → Prop))
   obtain ⟨f,p,i⟩ := points em members D t
   exact ⟨without F (f 0),fun _ k => k.1,fun s => (s _ (p 0)).2 rfl,shift em f p i⟩
 
--- @2650 有 n 项的类内任何数得完的子类都至多有 n 项。|从空类的界开始使用并集上界。
+-- @2650 假定排中律。若 F 恰有 n 项，F 中任一有确定有限项数的子类都至多有 n 项。|从空类的界开始使用并集上界。
 theorem bounded (em : EM) (h : numeral A n F) : AtMost F n := by
   have empty : AtMost (fun _ : A => False) 0 := by
     intro k D h sub
@@ -454,7 +454,7 @@ theorem bounded (em : EM) (h : numeral A n F) : AtMost F n := by
   intro k G g inc
   exact Nat.zero_add n ▸ unionCap em empty h k G g (fun x hx => Or.inr (inc x hx))
 
--- @2650 一个类数得完，其步数唯一。|这使不同步数对应的子类族互斥。对无代表的数束不能援引。
+-- @2650 假定排中律。若同一个类 F 恰有 n 项又恰有 k 项，则 n=k。|这使不同步数对应的子类族互斥。对无代表的数束不能援引。
 theorem sizeUnique (em : EM) (h : numeral A n F) (g : numeral A k F) : n = k :=
   Nat.le_antisymm (bounded em g _ _ h (fun _ => id)) (bounded em h _ _ g (fun _ => id))
 
@@ -473,7 +473,7 @@ theorem higher (em : EM) (h : ¬ InductiveNumber (numberExtension F)) :
   exact ⟨without P (Family F 0),fun _ t => t.1,fun u => (u _ (mem 0)).2 rfl,
     shift em _ mem j⟩
 
--- @2654 第一次选择后，原类的幂类能同真部分配尽。|各子类大小互异即足够，尚未使用新项的互斥性。
+-- @2654 假定排中律，且域 A 的子类所成的域上每个以自然数为指标的逐项非空族都能同时选取。若 F 的基数不是归纳数，则 F 的所有子类所成的类与它的某个真子类等势。|各子类大小互异即足够，尚未使用新项的互斥性。
 theorem middle (em : EM) (classes : Multiplicative Nat (A → Prop))
     (h : ¬ InductiveNumber (numberExtension F)) :
     Reflects (fun D => Included D F) := by
@@ -496,7 +496,7 @@ def Chain (R : A → A → Prop) (z : A) : Nat → A → Prop
   | 0, x => z = x
   | k+1, x => ∃ y, Chain R z k y ∧ R y x
 
--- @2537 从真部分遗漏的一项出发，沿配对关系反复走，每个位次都有唯一一项，位次互不相撞。|见证只作关系，未借选择把整条关系强制转成函数。
+-- @2537 假定排中律。若 F 和它的某一真子类等势，则有一个按自然数列举的关系，使各位置恰有一个 F 的成员且不同位置的成员互异。|见证只作关系，未借选择把整条关系强制转成函数。
 theorem extract (em : EM) (r : Reflects F) : ∃ T, Listed F T := by
   obtain ⟨G,sub,proper,⟨m⟩⟩ := r
   have lost : ∃ z, F z ∧ ¬ G z :=
@@ -543,7 +543,7 @@ theorem extract (em : EM) (r : Reflects F) : ∃ T, Listed F T := by
         have e : a = b := congrArg (fun t : Subtype F => t.val) (m.uniqueLeft p q)
         exact congrArg Nat.succ (ih k _ u (e.symm ▸ v))
 
--- @2537 类同真部配尽，恰好相当于类中有一列逐项唯一、互不重复的成员。|两边均用一一关系，不把函数抽取藏入等价式。为辨别列内列外明列排中律。
+-- @2537 在排中律下，类 F 同自身某个真子类等势，当且仅当有一个按自然数列举的关系，每个位置恰列一个 F 的成员，不同位置列出的成员互异。|两边均用一一关系，不把函数抽取藏入等价式。为辨别列内列外明列排中律。
 theorem relationTest (em : EM) : Reflects F ↔ ∃ T, Listed F T := by
   refine ⟨extract em,?_⟩
   rintro ⟨T,h⟩
@@ -736,7 +736,7 @@ theorem successorMisses (y : Nat) : ¬ AllMaps Nat.succ y := by
   have s := rises Nat.succ (k:=0) (fun _ _ => Nat.le_refl _) (y+1) x (Nat.zero_le _)
   exact Nat.not_succ_le_self _ (Nat.le_trans (Nat.le_add_left _ _) (t ▸ s))
 
--- @2508 从零开始按加倍叠图，每层都保留的项恰好是零。|罗伊斯说的是给定投影下的极限点。这里谈自然数上的交集，没有给它设距离。
+-- @2508 对每个自然数 y，无论把加倍映射迭代多少次都能找到某个输入使结果为 y，当且仅当 y 是零。|罗伊斯说的是给定投影下的极限点。这里谈自然数上的交集，没有给它设距离。
 theorem doubleKeeps (y : Nat) : AllMaps (fun x => 2*x) y ↔ y = 0 := by
   have z (n) : iter (fun x => 2*x) n 0 = 0 := by
     induction n with
@@ -772,7 +772,7 @@ theorem allSizes : Infinity A ↔ ∀ k, ∃ F, numeral A k F := by
   obtain ⟨k,rfl⟩ := steps p
   exact h k
 
--- @2706 无穷公理恰在全体个体的数不是归纳数时成立。|第 131 页。由逐个有代表排除全域的任何有限上界，反向用第 127 页的逐个子类，不调用两次选择。
+-- @2706 假定排中律，则无穷公理在域 A 上成立，当且仅当全体个体的基数不是归纳数。|第 131 页。由逐个有代表排除全域的任何有限上界，反向用第 127 页的逐个子类，不调用两次选择。
 theorem world (em : EM) : Infinity A ↔ ¬ InductiveNumber (numberExtension (fun _ : A => True)) := by
   rw [allSizes]
   constructor
@@ -794,7 +794,7 @@ theorem practical (em : EM) : Infinity A ↔ Practical A := by
     exact Nat.succ_ne_self k (sizeUnique em t f)
   exact fun h _ p => witness em h p
 
--- @2656 若每束都有代表，按有限步数得到的束两两不同，反过来也够。|第 131–132 页。比较发生在束上，排出来的一列没有直接选取一列个体。
+-- @2656 在排中律下，每个归纳数束都有代表类，当且仅当自然数 n 取到的第 n 号数束两两不同。|第 131–132 页。比较发生在束上，排出来的一列没有直接选取一列个体。
 theorem distinct (em : EM) : Infinity A ↔ Inj (numeral A) := by
   constructor
   · intro h n k e
@@ -806,7 +806,7 @@ theorem distinct (em : EM) : Infinity A ↔ Inj (numeral A) := by
   obtain ⟨k,rfl⟩ := steps p
   exact Nat.succ_ne_self k (i (x:=k+1) (y:=k) e)
 
--- @2656 对这一定义的归纳数束，后继可消去等价于无穷公理。|第 131 页。反向须用零的代表排除零作后继。单有一般函数的可消去性并不够。
+-- @2656 假定排中律。无穷公理在域 A 上成立，当且仅当归纳数束的后继满足消去律。|第 131 页。反向须用零的代表排除零作后继。单有一般函数的可消去性并不够。
 theorem cancel (em : EM) : Infinity A ↔ CancelLaw A := by
   constructor
   · intro h N M p q e
@@ -828,7 +828,7 @@ theorem cancel (em : EM) : Infinity A ↔ CancelLaw A := by
   | succ k ih =>
     exact fun e => ih (law _ _ (numeralInductive _ (k+1)) (numeralInductive _ k) e)
 
--- @2706 只要有一个含 n＋1 项的类，从它删去不同的一项，就得到彼此不同的 n 项子类。|第 131 页。删去者在所给类内。n 为零时这种删法只有一种结果。
+-- @2706 假定排中律。若 F 含 n+1 项，删去它的任一成员都得到 F 的 n 项子类，不同成员所对应的删后子类彼此不同。|第 131 页。删去者在所给类内。n 为零时这种删法只有一种结果。
 theorem omissions (em : EM) (f : numeral A (n+1) F) :
     (∀ x : Subtype F, Family F n (without F x.1)) ∧
     Inj (fun x : Subtype F => without F x.1) := by
@@ -840,7 +840,7 @@ theorem omissions (em : EM) (f : numeral A (n+1) F) :
   have t : without F b.1 a.1 := ⟨a.2,ne⟩
   exact (Eq.mpr (congrFun h a.1) t : without F a.1 a.1).2 rfl
 
--- @2706 有无穷公理时，数为 n 的不同子类至少有两个，恰好在 n 不是零时成立。|第 131 页的 many 对零例外。零只收空类。
+-- @2706 若排中律和域 A 上的无穷公理成立，则对任意自然数 n，能找到两个不同的 n 项子类，当且仅当 n 不为零。|第 131 页的 many 对零例外。零只收空类。
 theorem many (em : EM) (h : Infinity A) (n : Nat) :
     (∃ F G, numeral A n F ∧ numeral A n G ∧ F ≠ G) ↔ n ≠ 0 := by
   constructor
@@ -869,7 +869,7 @@ def put (m : Nat) : Bool × Fin m → Fin (m+m)
   | (true,i) => ⟨i.val,Nat.lt_of_lt_of_le i.isLt (Nat.le_add_right _ _)⟩
   | (false,i) => ⟨m+i.val,Nat.add_lt_add_left i.isLt _⟩
 
--- @2886 有限的两段可按先后标出位置。|第 133 页的计数。第二段先扣除第一段的长度。
+-- @2886 任取 2m 个位置中的 i，先拆成所属半段及段内位置，再按 put 的规则合回，所得位置就是 i。|第 133 页的计数。第二段先扣除第一段的长度。
 theorem back (i : Fin (m+m)) : put m (separate i) = i := by
   unfold separate
   rcases Nat.lt_or_ge i.val m with h|h'
@@ -951,7 +951,7 @@ def Layer (b : Nat) : Nat → Type
   | 0 => Fin b
   | i+1 => Layer b i → Prop
 
--- @2497 有限个体域的第 i 层能精确配给从底数起反复取二的幂所得的容量。|第 133–134 页。每升一级取上一域所有谓词，有限步数在外部给定。
+-- @2497 假定排中律。任给自然数 b、i，从 b 项起建的第 i 层与具有该层容量那么多项的有限编号域之间有双射。|第 133–134 页。每升一级取上一域所有谓词，有限步数在外部给定。
 theorem capacityExact (em : EM) (b i : Nat) :
     Same (Fin (capacity b i)) (Layer b i) := by
   induction i with
@@ -1015,7 +1015,7 @@ theorem emptyStart : capacity 0 1 = 1 ∧ capacity 0 2 = 2 ∧ capacity 0 3 = 4 
 theorem digits : capacity 9 1 = 512 ∧ capacity 9 2 = 2^512 ∧
     10^154 ≤ capacity 9 2 ∧ capacity 9 2 < 10^155 := by decide
 
--- @2497 第 i 层有 n 项子类，恰好当 n 不超过该层容量。|第 133–134 页。固定层上界和按需求取子类都用该层本身的谓词类型。
+-- @2497 假定排中律。对任意自然数 b、i、n，从 b 项起建的第 i 层有一个 n 项子类，当且仅当 n 不超过这一层的容量。|第 133–134 页。固定层上界和按需求取子类都用该层本身的谓词类型。
 theorem exactLimit (em : EM) (b i n : Nat) :
     (∃ F, numeral (Layer b i) n F) ↔ n ≤ capacity b i := by
   constructor
@@ -1027,7 +1027,7 @@ theorem exactLimit (em : EM) (b i n : Nat) :
   have l : Inj g := fun _ _ e => Fin.ext (congrArg (Fin.val (n:=capacity b i)) (j e))
   exact ⟨lists g,rangeSize l⟩
 
--- @2497 从任何有限底域起步，每一有限要求都能在某层实现，无一层能满足无穷公理。|第 134–135 页。第二个结论要求先固定层次。并未把各层的成员合成一个可计数的类。
+-- @2497 假定排中律。从任意 b 项的有限个体域起，任给自然数 n，都有某一层包含一个 n 项子类，却没有哪一层满足无穷公理。|第 134–135 页。第二个结论要求先固定层次。并未把各层的成员合成一个可计数的类。
 theorem noSingleLevel (em : EM) (b : Nat) :
     (∀ n, ∃ i, ∃ F, numeral (Layer b i) n F) ∧ ¬ ∃ i, Infinity (Layer b i) := by
   refine ⟨reach em b,?_⟩
@@ -1050,7 +1050,7 @@ theorem byTenThousands (n k q a b : Nat) (l : 10000*k ≤ n) (u : n ≤ 10000*q)
     rw [Nat.pow_mul,Nat.pow_mul]
     exact Nat.pow_le_pow_left hi q
 
--- @2657 再升一层，项数的十进制位数大于 4.035×10¹⁵³，至多 4.038×10¹⁵³。|第 133 页估计约 3×10¹⁵²。这里比较的是十的幂，所以读位数时左开右闭。
+-- @2657 若 n=2⁵¹²，a=4035×10¹⁵⁰，b=4038×10¹⁵⁰，则 2 的 n 次方至少是 10 的 a 次方，严格小于 10 的 b 次方。|第 133 页估计约 3×10¹⁵²。这里比较的是十的幂，所以读位数时左开右闭。
 theorem paper (n a b : Nat) (e : n = 2^512) (r : a = 4035*10^150) (s : b = 4038*10^150) :
     10^a ≤ 2^n ∧ 2^n < 10^b := by
   apply byTenThousands n (2^512 / 10000) (2^512 / 10000 + 1) a b
@@ -1071,7 +1071,7 @@ theorem lost (em : EM) (n : Nat) :
   funext F
   exact propext ⟨fun f => (bad ⟨F,f⟩).elim,fun ⟨_,_,t⟩ => (bad ⟨_,t⟩).elim⟩
 
--- @2708 若大小 n 有代表，较小的每一种大小也有代表。|可以逐次删点。这里没有把全体代表收成一个选取函数。
+-- @2708 若 F 有 n 项而 k 不超过 n，则域中有一个恰含 k 项的类。|可以逐次删点。这里没有把全体代表收成一个选取函数。
 theorem smaller (f : numeral A n F) (h : k ≤ n) : ∃ D, numeral A k D := by
   induction h generalizing F with
   | refl => exact ⟨F,f⟩
@@ -1154,7 +1154,7 @@ theorem truthAlone : numeral Prop 1 (fun p => p) := by
   refine ⟨True,trivial,(zeroClass _).mpr ?_⟩
   exact fun _ h => h.2 (propext ⟨fun _ => trivial,fun _ => h.1⟩)
 
--- @2706 保真且区分所有真内容的译法不能只落在 Prop 中。|两个已足够，第一项跟它的第一次断真。这里考察的是保存同一性条件的困难。
+-- @2706 若 p 为真，则任一从内容到 Prop 的译法 T，只要把 affirmed p 中的各项都译为真命题，就不可能是单射。|两个已足够，第一项跟它的第一次断真。这里考察的是保存同一性条件的困难。
 theorem noCollapse {p : Prop} (h : p) (T : Content → Prop)
     (keep : Included (affirmed p) T) : ¬ Inj T := by
   intro inj
@@ -1198,7 +1198,7 @@ theorem exchanged : Inj Bool.not ∧ (∀ b, (!b) ≠ b) ∧ (∀ b, ∃ a, (!a)
 
 /- 第 142–143 页。如果有最后的主体，向上各层的真假随之确定。 -/
 
--- @2707 由一个 n 项类可以得到一列恰好列尽它而不重复的 n 项。|每给一个有限类只作有限次存在消去，不交付同时列举所有有限类的规则。
+-- @2707 假定排中律。若 F 恰有 n 项，则存在从 n 个编号到原域的单射，所列出的类恰为 F。|每给一个有限类只作有限次存在消去，不交付同时列举所有有限类的规则。
 theorem listing (em : EM) (h : numeral A n F) : ∃ f : Fin n → A, Inj f ∧ lists f = F := by
   induction n generalizing F with
   | zero =>

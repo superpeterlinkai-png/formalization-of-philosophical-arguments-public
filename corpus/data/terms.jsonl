@@ -8237,6 +8237,21 @@
 {"calls": [], "kind": "theorem", "line": 191, "name": "Recheck.GPR.Grounds.incompatible", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Grounds.followsOne"]}
 {"calls": [], "kind": "theorem", "line": 181, "name": "Recheck.GPR.Grounds.selection", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Grounds.followsOne", "Recheck.GPR.Grounds.usable"]}
 {"kind": "def", "line": 173, "name": "Recheck.GPR.Grounds.usable", "path": "notes/checks/GPR.lean", "terms": []}
+{"kind": "structure", "line": 219, "name": "Recheck.GPR.Interstate.Act", "path": "notes/checks/GPR.lean", "terms": []}
+{"calls": ["Recheck.GPR.Interstate.envoys"], "kind": "theorem", "line": 276, "name": "Recheck.GPR.Interstate.changedConduct", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.Act", "Recheck.GPR.Interstate.conduct", "Recheck.GPR.Interstate.next", "Recheck.GPR.Interstate.openPeace", "Recheck.GPR.Interstate.order", "Recheck.GPR.Interstate.outcome", "Recheck.GPR.Interstate.throughEnvoys"]}
+{"kind": "def", "line": 257, "name": "Recheck.GPR.Interstate.conduct", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.Act"]}
+{"calls": [], "kind": "theorem", "line": 247, "name": "Recheck.GPR.Interstate.envoys", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.Act", "Recheck.GPR.Interstate.openPeace", "Recheck.GPR.Interstate.throughEnvoys"]}
+{"kind": "def", "line": 255, "name": "Recheck.GPR.Interstate.next", "path": "notes/checks/GPR.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 298, "name": "Recheck.GPR.Interstate.noException", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.viaWar"]}
+{"kind": "def", "line": 215, "name": "Recheck.GPR.Interstate.openPeace", "path": "notes/checks/GPR.lean", "terms": []}
+{"kind": "def", "line": 232, "name": "Recheck.GPR.Interstate.order", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.Act", "Recheck.GPR.Interstate.openPeace", "Recheck.GPR.Interstate.restraint"]}
+{"kind": "def", "line": 254, "name": "Recheck.GPR.Interstate.outcome", "path": "notes/checks/GPR.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 291, "name": "Recheck.GPR.Interstate.possibility", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.viaWar"]}
+{"calls": [], "kind": "theorem", "line": 267, "name": "Recheck.GPR.Interstate.remainsOpen", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.Act", "Recheck.GPR.Interstate.conduct", "Recheck.GPR.Interstate.next", "Recheck.GPR.Interstate.openPeace", "Recheck.GPR.Interstate.order", "Recheck.GPR.Interstate.outcome"]}
+{"kind": "def", "line": 228, "name": "Recheck.GPR.Interstate.restraint", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.Act"]}
+{"calls": [], "kind": "theorem", "line": 236, "name": "Recheck.GPR.Interstate.retained", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.Act", "Recheck.GPR.Interstate.order"]}
+{"kind": "def", "line": 243, "name": "Recheck.GPR.Interstate.throughEnvoys", "path": "notes/checks/GPR.lean", "terms": ["Recheck.GPR.Interstate.Act"]}
+{"kind": "def", "line": 287, "name": "Recheck.GPR.Interstate.viaWar", "path": "notes/checks/GPR.lean", "terms": []}
 {"calls": ["PhilosophyLean.Spirit.lost_distinction"], "kind": "theorem", "line": 81, "name": "Recheck.GPR.correlated", "path": "notes/checks/GPR.lean", "terms": ["PhilosophyLean.RightDevelopment.PublicFaith.civilView", "PhilosophyLean.RightDevelopment.PublicFaith.faithView", "PhilosophyLean.Spirit.Expresses"]}
 {"calls": [], "kind": "theorem", "line": 71, "name": "Recheck.GPR.defensibleAndSound", "path": "notes/checks/GPR.lean", "terms": ["PhilosophyLean.RightDevelopment.Conscience.Defensible"]}
 {"calls": [], "kind": "theorem", "line": 101, "name": "Recheck.GPR.delayed", "path": "notes/checks/GPR.lean", "terms": ["PhilosophyLean.RightDevelopment.PublicFaith.Recognition"]}

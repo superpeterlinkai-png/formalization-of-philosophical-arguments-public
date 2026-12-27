@@ -14,6 +14,14 @@
 ∀ {X : Type} {R : X → X → Prop} {I : (X → Bool) → Prop}, Recheck.WeathersonStudy.Family R I → ∀ (p : X → Bool), I p → ∀ (x : X), ∃ (t : X → Bool), I t ∧ t x = true ∧ ∀ (a : X), t a = true → p a = p x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} {R : X → X → Prop} {I : (X → Bool) → Prop}, @Recheck.WeathersonStudy.Family X R I → ∀ (p : X → Bool), I p → ∀ (x : X), @Exists (X → Bool) fun (t : X → Bool) => And (I t) (And (@Eq Bool (t x) true) (∀ (a : X), @Eq Bool (t a) true → @Eq Bool (p a) (p x)))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.WeathersonStudy.criterion`　[Lean 声明与证明](../checks/WeathersonStudy.lean#L32)
@@ -25,6 +33,14 @@ p、q 可以同属一组，当且仅当任取 x、y，都有符合 R 的 a、b�
 ~~~text
 ∀ {X : Type} (R : X → X → Prop) (p q : X → Bool), Recheck.WeathersonStudy.Together R p q ↔ ∀ (x y : X), ∃ (a : X), ∃ (b : X), R a b ∧ Recheck.WeathersonStudy.Same p q a x ∧ Recheck.WeathersonStudy.Same p q b y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (R : X → X → Prop) (p q : X → Bool), Iff (@Recheck.WeathersonStudy.Together X R p q) (∀ (x y : X), @Exists X fun (a : X) => @Exists X fun (b : X) => And (R a b) (And (@Recheck.WeathersonStudy.Same X p q a x) (@Recheck.WeathersonStudy.Same X p q b y)))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@ p、q 可以同属一组，当且仅当任取 x、y，都有符合 R 的 a、b�
 ∀ {X : Type} (R : X → X → Prop) (p : X → Bool), (∀ (a b : X), R a b → p a = p b) → ∀ (x y : X), p x = true → p y = false → ¬Recheck.WeathersonStudy.Together R p p
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (R : X → X → Prop) (p : X → Bool), (∀ (a b : X), R a b → @Eq Bool (p a) (p b)) → ∀ (x y : X), @Eq Bool (p x) true → @Eq Bool (p y) false → Not (@Recheck.WeathersonStudy.Together X R p p)
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.WeathersonStudy.agreement`　[Lean 声明与证明](../checks/WeathersonStudy.lean#L78)
@@ -49,6 +73,14 @@ p、q 可以同属一组，当且仅当任取 x、y，都有符合 R 的 a、b�
 ~~~text
 ∀ {X : Type} (R : X → X → Prop) (p q : X → Bool), (∀ (a b : X), R a b → p a = q a) → Recheck.WeathersonStudy.Together R p q → ∀ (x : X), p x = q x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (R : X → X → Prop) (p q : X → Bool), (∀ (a b : X), R a b → @Eq Bool (p a) (q a)) → @Recheck.WeathersonStudy.Together X R p q → ∀ (x : X), @Eq Bool (p x) (q x)
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@ p、q 可以同属一组，当且仅当任取 x、y，都有符合 R 的 a、b�
 (∀ (c l m h : Bool), Recheck.WeathersonStudy.displayed c l m h = true → c = true) ∧ Recheck.WeathersonStudy.prose false true true true = true ∧ Recheck.WeathersonStudy.displayed false true true true = false ∧ Recheck.WeathersonStudy.displayed true true true false = false
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (c l m h : Bool), @Eq Bool (Recheck.WeathersonStudy.displayed c l m h) true → @Eq Bool c true) (And (@Eq Bool (Recheck.WeathersonStudy.prose false true true true) true) (And (@Eq Bool (Recheck.WeathersonStudy.displayed false true true true) false) (@Eq Bool (Recheck.WeathersonStudy.displayed true true true false) false)))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.WeathersonStudy.aloneAllowed`　[Lean 声明与证明](../checks/WeathersonStudy.lean#L120)
@@ -73,6 +113,14 @@ p、q 可以同属一组，当且仅当任取 x、y，都有符合 R 的 a、b�
 ~~~text
 ∀ (p : Recheck.WeathersonStudy.Item → Bool), (∀ (l r : Bool), p (Recheck.WeathersonStudy.Item.left l r) = l) → (∀ (l r : Bool), p (Recheck.WeathersonStudy.Item.right l r) = r) → Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates p p
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p : Recheck.WeathersonStudy.Item → Bool), (∀ (l r : Bool), @Eq Bool (p (Recheck.WeathersonStudy.Item.left l r)) l) → (∀ (l r : Bool), @Eq Bool (p (Recheck.WeathersonStudy.Item.right l r)) r) → @Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.Item Recheck.WeathersonStudy.mates p p
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@ p、q 可以同属一组，当且仅当任取 x、y，都有符合 R 的 a、b�
 ∀ (p : Recheck.WeathersonStudy.Item → Bool), (∀ (l r : Bool), p (Recheck.WeathersonStudy.Item.left l r) = l) → (∀ (l r : Bool), p (Recheck.WeathersonStudy.Item.right l r) = r) → (Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates p Recheck.WeathersonStudy.shape ↔ ∀ (c : Bool), p (Recheck.WeathersonStudy.Item.single c) = c)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p : Recheck.WeathersonStudy.Item → Bool), (∀ (l r : Bool), @Eq Bool (p (Recheck.WeathersonStudy.Item.left l r)) l) → (∀ (l r : Bool), @Eq Bool (p (Recheck.WeathersonStudy.Item.right l r)) r) → Iff (@Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.Item Recheck.WeathersonStudy.mates p Recheck.WeathersonStudy.shape) (∀ (c : Bool), @Eq Bool (p (Recheck.WeathersonStudy.Item.single c)) c)
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.WeathersonStudy.blocking`　[Lean 声明与证明](../checks/WeathersonStudy.lean#L154)
@@ -97,6 +153,14 @@ p、q 可以同属一组，当且仅当任取 x、y，都有符合 R 的 a、b�
 ~~~text
 Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates Recheck.WeathersonStudy.shape Recheck.WeathersonStudy.shape ∧ Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.prose) (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.prose) ∧ Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.displayed) (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.displayed) ∧ ¬Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.prose) Recheck.WeathersonStudy.shape ∧ ¬Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.displayed) Recheck.WeathersonStudy.shape
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.Item Recheck.WeathersonStudy.mates Recheck.WeathersonStudy.shape Recheck.WeathersonStudy.shape) (And (@Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.Item Recheck.WeathersonStudy.mates (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.prose) (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.prose)) (And (@Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.Item Recheck.WeathersonStudy.mates (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.displayed) (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.displayed)) (And (Not (@Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.Item Recheck.WeathersonStudy.mates (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.prose) Recheck.WeathersonStudy.shape)) (Not (@Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.Item Recheck.WeathersonStudy.mates (Recheck.WeathersonStudy.applyRule Recheck.WeathersonStudy.displayed) Recheck.WeathersonStudy.shape)))))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@ Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates Recheck.Weatherso
 ∀ {X : Type} (ge : X → X → Prop) (join : X → X → X), (∀ (a : X), ge a a) → (∀ (a b c : X), ge a b → ge b c → ge a c) → (∀ (a b c : X), ge c (join a b) → ge c a ∧ ge b c) → ∀ (a b : X), ge b a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (ge : X → X → Prop) (join : X → X → X), (∀ (a : X), ge a a) → (∀ (a b c : X), ge a b → ge b c → ge a c) → (∀ (a b c : X), ge c (join a b) → And (ge c a) (ge b c)) → ∀ (a b : X), ge b a
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.WeathersonStudy.fromFirst`　[Lean 声明与证明](../checks/WeathersonStudy.lean#L189)
@@ -121,6 +193,14 @@ Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates Recheck.Weatherso
 ~~~text
 ∀ {X : Type} (ge : X → X → Prop) (join : X → X → X), (∀ (a : X), ge a a) → (∀ (a b c : X), ge a b → ge b c → ge a c) → Recheck.WeathersonStudy.First ge join → ∀ (a b c : X), ge c (join a b) ↔ ge c a ∧ ge c b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {X : Type} (ge : X → X → Prop) (join : X → X → X), (∀ (a : X), ge a a) → (∀ (a b c : X), ge a b → ge b c → ge a c) → @Recheck.WeathersonStudy.First X ge join → ∀ (a b c : X), Iff (ge c (join a b)) (And (ge c a) (ge c b))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@ Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates Recheck.Weatherso
 ∀ (W : Type), Recheck.WeathersonStudy.First Recheck.WeathersonStudy.above Recheck.WeathersonStudy.either ∧ ∀ (p q r : W → Bool), Recheck.WeathersonStudy.above r (Recheck.WeathersonStudy.either p q) ↔ Recheck.WeathersonStudy.above r p ∧ Recheck.WeathersonStudy.above r q
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (W : Type), And (@Recheck.WeathersonStudy.First (W → Bool) (@Recheck.WeathersonStudy.above W) (@Recheck.WeathersonStudy.either W)) (∀ (p q r : W → Bool), Iff (@Recheck.WeathersonStudy.above W r (@Recheck.WeathersonStudy.either W p q)) (And (@Recheck.WeathersonStudy.above W r p) (@Recheck.WeathersonStudy.above W r q)))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.WeathersonStudy.incomparable`　[Lean 声明与证明](../checks/WeathersonStudy.lean#L229)
@@ -145,3 +233,11 @@ Recheck.WeathersonStudy.Together Recheck.WeathersonStudy.mates Recheck.Weatherso
 ~~~text
 ¬Recheck.WeathersonStudy.above (fun (b : Bool) => b) (Recheck.WeathersonStudy.opposite fun (b : Bool) => b) ∧ ¬Recheck.WeathersonStudy.above (Recheck.WeathersonStudy.opposite fun (b : Bool) => b) fun (b : Bool) => b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (Not (@Recheck.WeathersonStudy.above Bool (fun (b : Bool) => b) (@Recheck.WeathersonStudy.opposite Bool fun (b : Bool) => b))) (Not (@Recheck.WeathersonStudy.above Bool (@Recheck.WeathersonStudy.opposite Bool fun (b : Bool) => b) fun (b : Bool) => b))
+~~~
+
+</details>

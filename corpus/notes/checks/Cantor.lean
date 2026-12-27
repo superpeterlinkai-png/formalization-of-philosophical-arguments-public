@@ -18,7 +18,7 @@ structure Samples (R : A → A → Prop) (a : Nat → A) : Prop where
   between : ∀ {x y}, R x y → ∃ k, R x (a k) ∧ R (a k) y
   inside : ∀ n, (∃ x, R x (a n)) ∧ (∃ y, R (a n) y)
 
--- @2595 从一个可列的中介类取得一张只列内部点的表，每一开间隔中仍有表上的点。|康托尔第 511 页先删掉中介类可能含有的端点。这里改以同一内点补空格，允许重号，保持原来的列举位置。
+-- @2595 在严格全序中，若有可列的中介类，就能找到一张按自然数列举且只列内点的表，每一对先后项之间都有表上某项。|康托尔第 511 页先删掉中介类可能含有的端点。这里改以同一内点补空格，允许重号，保持原来的列举位置。
 theorem samples (r : Serial R) (m : CountedMedian R) : ∃ a, Samples R a := by
   letI := Classical.propDecidable
   obtain ⟨D,⟨e,i,o⟩,d⟩ := m
@@ -49,11 +49,11 @@ theorem left (r : Serial R) {x y z} (h : ¬R y x) (t : R y z) : R x z := by
   · exact d.symm ▸ t
   · exact r.trans ((r.connected x y d).resolve_right h) t
 
--- @2595 若 x 在 y 之前，且 y 不在 z 之后，则 x 在 z 之前。|反转上一步即可供上邻使用。
+-- @2595 在严格全序里，若 x 先于 y 且 z 不先于 y，则 x 先于 z。|反转上一步即可供上邻使用。
 theorem right (r : Serial R) {x y z} (t : R x y) (h : ¬R z y) : R x z :=
   left (afterReversal r) h t
 
--- @2595 在前 n 个表项中过滤出非空的一组，可以找出这组里最靠后的一项。|比较用表项的次序。取号小的规则留到找出空位以后才用。
+-- @2595 若 R 是严格全序，且表 a 的前 n 个位置有满足 P 的位置，则能选出其中一个满足 P 的位置 i，使前 n 个位置中由合格位置给出的值没有一个按 R 排在 a(i) 之后。|比较用表项的次序。取号小的规则留到找出空位以后才用。
 theorem lastFinite (r : Serial R) (a : Nat → A) (P : Nat → Prop)
     (ex : ∃ i, i<n ∧ P i) :
     ∃ i, i<n ∧ P i ∧ ∀ j, j<n → P j → ¬R (a i) (a j) := by
@@ -114,7 +114,7 @@ def Fits (R : A → A → Prop) (S : B → B → Prop) (a : Nat → A) (b : Nat 
     (n : Nat) (x : A) (y : B) :=
   ∀ i, i<n → (R (a i) x ↔ S (b i) y) ∧ (R x (a i) ↔ S y (b i))
 
--- @2595 已配 n 项相互保序并反映先后，则给定左侧新项，总有某个右表号码使配入后相对位置全都对。|若新项同旧项相等，照用原像。否则在已配项之间插入。
+-- @2595 设两边都是严格全序，右表由内点组成且在每一对先后项之间都有表中项。若前 n 对保持并反映先后关系，且已配的每个右项都出现在右表中，则任给左项 x，都有一个右表号码使它与 x 在这 n 对面前相合。|若新项同旧项相等，照用原像。否则在已配项之间插入。
 theorem available (r : Serial R) (s : Serial S) (g : Samples S b)
     {u : Nat → A} {v : Nat → B} (a : Agrees R S u v n)
     (marked : ∀ i, i<n → ∃ j, b j = v i) (x : A) : ∃ j, Fits R S u v n x (b j) := by
@@ -194,7 +194,7 @@ theorem makeGreedy (r : Serial R) (s : Serial S) (a : Nat → A) (g : Samples S 
   exact ⟨(samePast (stable m) _ _).mpr step.1,fun j f =>
     step.2 _ ((samePast (stable m) _ _).mp f)⟩
 
--- @2595 逐次检验相对位置，保证任意两项的先后在两个方向都保持。|两号码不同时，查看较晚填写的那一行。
+-- @2595 设两边都是严格全序，h 按最小合格号码逐步配对。则左表第 i 项先于第 j 项，当且仅当右表第 h(i) 项先于第 h(j) 项。|两号码不同时，查看较晚填写的那一行。
 theorem agrees (r : Serial R) (s : Serial S) (p : Greedy R S a b h)
     (i j : Nat) : R (a i) (a j) ↔ S (b (h i)) (b (h j)) := by
   rcases Nat.lt_trichotomy i j with l|rfl|l
@@ -258,7 +258,7 @@ theorem getsTurn (r : Serial R) (s : Serial S) (f : Samples R a)
     exact same k d z.symm
   · exact congrArg b e
 
--- @2595 两张中介表用最小号码法逐次配入，右表中每个值最终出现。|此处列满是按值说。若列举无重号，即得到康托尔的号码置换。
+-- @2595 设两边都是严格全序，左表所列均为内点，每一对先后项之间都有左表所列的一项。若按右表最小合格号码逐次配入，则右表每个位置上的值都在配成的列中出现。|此处列满是按值说。若列举无重号，即得到康托尔的号码置换。
 theorem covers (r : Serial R) (s : Serial S) (f : Samples R a)
     (p : Greedy R S a b h) (j : Nat) : ∃ i, b (h i)=b j := by
   have all (m : Nat) : ∃ n : Nat, ∀ k, k<m → ∃ i, i<n ∧ b (h i)=b k := by
@@ -276,7 +276,7 @@ theorem covers (r : Serial R) (s : Serial S) (f : Samples R a)
   obtain ⟨n,d⟩ := all j
   exact getsTurn r s f p n j d
 
--- @2595 若两表列举无重号，最小号码法给出自然数的置换。|保序使左表不同值不会用到相同的号。满射另用第 506 页的归纳。
+-- @2595 设两边都是严格全序，左表只列内点，每一对先后项之间都有左表所列的一项。若两表各自无重复且 h 逐次取右表最小合格号码，则 h 是自然数到自然数的双射。|保序使左表不同值不会用到相同的号。满射另用第 506 页的归纳。
 theorem permutation (r : Serial R) (s : Serial S) (f : Samples R a)
     (p : Greedy R S a b h) (i : Inj a) (j : Inj b) : Inj h ∧ Onto h := by
   constructor
@@ -308,7 +308,7 @@ theorem deterministic {k : Nat → Nat} (p : Greedy R S a b h) (q : Greedy R S a
 def Position (R : A → A → Prop) (S : B → B → Prop) (a : Nat → A) (b : Nat → B)
     (x : A) (y : B) := ∀ n, R (a n) x ↔ S (b n) y
 
--- @2595 右表按所配的号码重写后，任意两项之间仍然找到所列的点。|用到配尽，单有保序不能保证这一步。
+-- @2595 设两边是严格全序，两表各只列内点，且每侧每一对先后项之间都有该侧表中项。若 h 逐步取合格的最小号码，则按 h 改写后的右表仍只列内点，且右侧每一对先后项之间都有改写后的表中项。|用到配尽，单有保序不能保证这一步。
 theorem reindex (r : Serial R) (s : Serial S) (f : Samples R a) (g : Samples S b)
     (p : Greedy R S a b h) : Samples S (b ∘ h) := by
   refine ⟨?_,fun k => g.inside _⟩
@@ -317,7 +317,7 @@ theorem reindex (r : Serial R) (s : Serial S) (f : Samples R a) (g : Samples S b
   obtain ⟨i,d⟩ := covers r s f p j
   exact ⟨i,by simp only [Function.comp_apply,d];exact ⟨t,u⟩⟩
 
--- @2595 若两个点先后分明，总有一项在后一点之前而不在前一点之前。这一条件也足以判定先后。|表中不必直接列出这两个点，首末两项也不例外。
+-- @2595 在严格全序中，设表 a 的各项都是内点且任意两先后项之间都有表中项。则 x 先于 y 当且仅当表上有一项先于 y 却不先于 x。|表中不必直接列出这两个点，首末两项也不例外。
 theorem test (r : Serial R) (f : Samples R a) (x y : A) :
     R x y ↔ ∃ i, R (a i) y ∧ ¬ R (a i) x := by
   constructor
@@ -327,14 +327,14 @@ theorem test (r : Serial R) (f : Samples R a) (x y : A) :
   · rintro ⟨i,p,q⟩
     exact left r q p
 
--- @2595 在两边，配对的点若有相同的表项排在它们以前，它们之间的先后相应一致。|这里先假定对应点有着落，下条才用完备性使它落在给定的序列内。
+-- @2595 设两边都是严格全序，两表各只列内点，且在每一对先后项之间都有表中项。若 x 与 y、z 与 w 各自有相同的前方表项编号，则 x 先于 z 当且仅当 y 先于 w。|这里先假定对应点有着落，下条才用完备性使它落在给定的序列内。
 theorem compare (r : Serial R) (s : Serial S) (f : Samples R a) (g : Samples S b)
     {x z y w} (p : Position R S a b x y) (q : Position R S a b z w) : R x z ↔ S y w := by
   rw [test r f,test s g]
   exact ⟨fun ⟨i,l,d⟩ => ⟨i,(q i).mp l,fun h => d ((p i).mpr h)⟩,
     fun ⟨i,l,d⟩ => ⟨i,(q i).mpr l,fun h => d ((p i).mp h)⟩⟩
 
--- @2595 将左边排在 x 以前的各表项送到右边，取所得一类的边界，便得到与 x 同位置的一点。|左边表项可以空，也可全取。用稠密性保证对严格以前的判定不会把其中最后一项误删。
+-- @2595 若左边成严格全序，左表所列均为内点且任意两先后项之间都有表中项，右侧每个子类都有边界，两表各编号间的先后双向相符，则任给左项 x 都存在右项 y，使左表先于 x 的编号恰是右表先于 y 的编号。|左边表项可以空，也可全取。用稠密性保证对严格以前的判定不会把其中最后一项误删。
 theorem extendOne (r : Serial R) (f : Samples R a) (k : Complete S)
     (c : ∀ i j, R (a i) (a j) ↔ S (b i) (b j)) (x : A) :
     ∃ y, Position R S a b x y := by
@@ -360,7 +360,7 @@ theorem only {x : A} {y z : B} (s : Serial S) (g : Samples S b)
   · obtain ⟨k,h,u⟩ := (test s g _ _).mp l
     exact u ((q k).mp ((p k).mpr h))
 
--- @2595 两个每一子类皆有边界的严格全序，若各有一张夹在任意两点之间的表，表上同号的项彼此同序，配对就能唯一延到全序。|先分别证明任一点的像和原像存在，再由位置唯一性得单值与满射。唯一性相对于指定的两张表。
+-- @2595 设两个严格全序中每个子类都有边界，两表各只列内点且在各自任意两先后项间都有表中项。若任意两个编号在两表的先后双向相符，则有一个保持并反映次序的双射把左表每项送到右表同号项，任意两个这样的映射相等。|先分别证明任一点的像和原像存在，再由位置唯一性得单值与满射。唯一性相对于指定的两张表。
 theorem extend (r : Serial R) (s : Serial S) (f : Samples R a) (g : Samples S b)
     (v : Complete R) (w : Complete S) (c : ∀ i j, R (a i) (a j) ↔ S (b i) (b j)) :
     ∃ k : Correlator R S, (∀ n, k.map (a n)=b n) ∧
@@ -447,13 +447,13 @@ theorem endpointTest (r : Serial R) :
     · exact b F p ⟨v,fun x _ => (Oscillation.weakOr r x v).resolve_right (h x)⟩
     · exact ⟨l,fun y => ⟨fun d => (u y d).elim,fun ⟨z,f,_⟩ => (p ⟨z,f⟩).elim⟩⟩
 
--- @2586 非空良序要让全体子类各有边界，必须且只须有末项。|有末项已经保证非空。原书第 101 页宽说的良序需保留这一条件或改为只问有界子类。
+-- @2586 设 R 是良序。所有子类都有边界，当且仅当有一项在 R 中没有后项。|有末项已经保证非空。原书第 101 页宽说的良序需保留这一条件或改为只问有界子类。
 theorem top (w : WellOrdered R) : Complete R ↔ ∃ x, ∀ y, ¬ R x y :=
   ⟨fun c => (ends w.1 c).2,fun ⟨x,h⟩ _ => wellBoundedClass w ⟨x,fun y _ => h y⟩⟩
 
 open PhilosophyLean.Frege.Book
 
--- @2583 允许空选择时，它的上极限恰是首项。|对偶地末项是空类的下极限。这里保留第 98 页的场条件。
+-- @2583 若 R 是严格全序且每项都属于它的关系场，则 x 满足空类的上极限判准，当且仅当 x 没有前项。|对偶地末项是空类的下极限。这里保留第 98 页的场条件。
 theorem empty (r : Serial R) (full : ∀ x, inField R x) (x : A) :
     upper R (fun _ => False) x ↔ ∀ y, ¬R y x := by
   rw [upperBoundary r full]
@@ -499,7 +499,7 @@ theorem noLower (w : WellOrdered R) (full : ∀ x, inField R x) (x : A) :
 def Limit (R : A → A → Prop) (a : Nat → A) (x : A) :=
   (∀ n, R (a n) x) ∧ ∀ y, R y x → ∃ k, ∀ n, k≤n → R y (a n)
 
--- @2589 康托尔第 509 页的上升基本列以 x 为极限，恰当 x 是这列的值域在罗素意义下的上极限。|以任意早于 x 的 y 为准，须给一个号码，从该号起的每一项都越过 y。下行列照逆序读。
+-- @2589 设 R 是严格全序，每项都在它的关系场内，a 是一条严格上升列。任给 x，该列依康托尔的判准以 x 为极限，当且仅当它的值域依罗素的判准以 x 为上极限。|以任意早于 x 的 y 为准，须给一个号码，从该号起的每一项都越过 y。下行列照逆序读。
 theorem agreesWithLimit (r : Serial R) (full : ∀ x, inField R x)
     (p : Ascends R a) (x : A) : Limit R a x ↔ upper R (values a) x := by
   rw [upperBoundary r full]
@@ -520,7 +520,7 @@ theorem agreesWithLimit (r : Serial R) (full : ∀ x, inField R x)
       obtain ⟨_,⟨k,rfl⟩,v⟩ := (b _).mp l
       exact ⟨k+1,fun n d => r.trans v (ascendsAll r p d)⟩
 
--- @2595 若只填合适的号而放弃「最小」，左边每步都能安放，右表却可漏掉整段。|以正比为左表，把右表取作前后两份正比，始终只填第一份。两张表仍无端点且在开间隔内都有项。
+-- @2595 可以在一列和前后拼接的两列上各取一张无重复的表，使各自任意两先后项之间都有表中项。给左表逐项配上右表号码，虽每一步都与先前各对的两个方向的比较相合，仍可能把右边的后一整列漏掉。|以正比为左表，把右表取作前后两份正比，始终只填第一份。两张表仍无端点且在开间隔内都有项。
 theorem notLeast :
     ∃ (a : Nat → Point) (b : Nat → Sum Point Point) (h : Nat → Nat),
       Samples lt a ∧ Samples (join True lt lt) b ∧ Inj a ∧ Inj b ∧
@@ -596,7 +596,7 @@ theorem principal (r : Serial R) (full : ∀ x, inField R x) (x : A) :
   ⟨fun ⟨a,h,t⟩ => ⟨a,h,(agreesWithLimit r full h x).mp t⟩,
    fun ⟨a,h,t⟩ => ⟨a,h,(agreesWithLimit r full h x).mpr t⟩⟩
 
--- @2589 每一条上升的一阶基本列都有极限元素，恰好符合进列的单侧封闭要求。|前后都从列本身取极限，未把它嵌入一个更大的有序集合。
+-- @2589 若 R 是严格全序且每项都属于关系场，则每一条上升的一阶基本列都有极限元素，当且仅当进列的单侧封闭条件成立。|前后都从列本身取极限，未把它嵌入一个更大的有序集合。
 theorem closure (r : Serial R) (full : ∀ x, inField R x) :
     AllLimits R ↔ ClosedSide R := by
   constructor

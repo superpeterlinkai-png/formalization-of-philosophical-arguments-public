@@ -52,6 +52,7 @@ def reproduce(series, block, dest=None):
         "T": ({"reading", "control"}, 6),
         "N": ({"retained"}, 30),
         "C": ({"supplement"}, 10),
+        "Z": ({"followup"}, 6),
     }[series]
     require(len(forms) == len(block["items"]), series)
     require({r["version"] for r in forms.values()} == kinds, series)

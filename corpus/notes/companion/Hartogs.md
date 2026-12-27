@@ -14,6 +14,14 @@
 ∀ {A : Type u_1} (C : Recheck.Hartogs.W A) (x : A), Recheck.Hartogs.Twin C x C x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (C : Recheck.Hartogs.W A) (x : A), @Recheck.Hartogs.Twin A A C x C x
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Hartogs.rev`　[Lean 声明与证明](../checks/Hartogs.lean#L68) · [原条 2644](../entries/09-Russell.md#2644)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {x : A} {y : B}, Recheck.Hartogs.Twin C x D y → Recheck.Hartogs.Twin D y C x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {x : A} {y : B}, @Recheck.Hartogs.Twin A B C x D y → @Recheck.Hartogs.Twin B A D y C x
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {A B E : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {K : Recheck.Hartogs.W E} {x : A} {y : B} {z : E}, Recheck.Hartogs.Twin C x D y → Recheck.Hartogs.Twin D y K z → Recheck.Hartogs.Twin C x K z
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B E : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {K : Recheck.Hartogs.W E} {x : A} {y : B} {z : E}, @Recheck.Hartogs.Twin A B C x D y → @Recheck.Hartogs.Twin B E D y K z → @Recheck.Hartogs.Twin A E C x K z
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Hartogs.close`　[Lean 声明与证明](../checks/Hartogs.lean#L89) · [原条 2644](../entries/09-Russell.md#2644)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B}, Recheck.Hartogs.Bi C D fun (p : A) (q : B) => Recheck.Hartogs.Twin C p D q
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B}, @Recheck.Hartogs.Bi A B C D fun (p : A) (q : B) => @Recheck.Hartogs.Twin A B C p D q
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {x : A} {y : B} (cx : C.dom x) (dy : D.dom y), Recheck.Hartogs.Twin C x D y ↔ Recheck.Hartogs.Similar (Recheck.Hartogs.cut C x cx) (Recheck.Hartogs.cut D y dy)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {x : A} {y : B} (cx : @Recheck.Hartogs.W.dom A C x) (dy : @Recheck.Hartogs.W.dom B D y), Iff (@Recheck.Hartogs.Twin A B C x D y) (@Recheck.Hartogs.Similar A B (@Recheck.Hartogs.cut A C x cx) (@Recheck.Hartogs.cut B D y dy))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Hartogs.noDrop`　[Lean 声明与证明](../checks/Hartogs.lean#L120) · [原条 2644](../entries/09-Russell.md#2644)
@@ -74,17 +114,33 @@
 ∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {x a : A}, C.dom x → C.lt a x → Recheck.Hartogs.Twin C a C x → False
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {x a : A}, @Recheck.Hartogs.W.dom A C x → @Recheck.Hartogs.W.lt A C a x → @Recheck.Hartogs.Twin A A C a C x → False
+~~~
+
+</details>
+
 ## S7
 
 `Recheck.Hartogs.single`　[Lean 声明与证明](../checks/Hartogs.lean#L127) · [原条 2644](../entries/09-Russell.md#2644)
 
-两个有效位置若与同一点同位，必为同一项。
+假定排中律。若 y、b 均在良序代表 D 的域内，且两者在 D 中都与 C 中的 x 同位，则 y 等于 b。
 
 **范围**　在另一侧倒过来用就有单射性。这里用排中律消去两项不等的反设。
 
 ~~~text
 ∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {x : A} {y b : B}, Recheck.Hartogs.EM → D.dom y → D.dom b → Recheck.Hartogs.Twin C x D y → Recheck.Hartogs.Twin C x D b → y = b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {x : A} {y b : B}, Recheck.Hartogs.EM → @Recheck.Hartogs.W.dom B D y → @Recheck.Hartogs.W.dom B D b → @Recheck.Hartogs.Twin A B C x D y → @Recheck.Hartogs.Twin A B C x D b → @Eq B y b
+~~~
+
+</details>
 
 ## S8
 
@@ -98,6 +154,14 @@
 ∀ {A : Type u_1} (C : Recheck.Hartogs.W A), Recheck.Hartogs.Similar C C
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (C : Recheck.Hartogs.W A), @Recheck.Hartogs.Similar A A C C
+~~~
+
+</details>
+
 ## S9
 
 `Recheck.Hartogs.sym`　[Lean 声明与证明](../checks/Hartogs.lean#L138) · [原条 2644](../entries/09-Russell.md#2644)
@@ -109,6 +173,14 @@
 ~~~text
 ∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B}, Recheck.Hartogs.Similar C D → Recheck.Hartogs.Similar D C
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B}, @Recheck.Hartogs.Similar A B C D → @Recheck.Hartogs.Similar B A D C
+~~~
+
+</details>
 
 ## S10
 
@@ -122,6 +194,14 @@
 ∀ {A B E : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {K : Recheck.Hartogs.W E}, Recheck.Hartogs.Similar C D → Recheck.Hartogs.Similar D K → Recheck.Hartogs.Similar C K
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B E : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {K : Recheck.Hartogs.W E}, @Recheck.Hartogs.Similar A B C D → @Recheck.Hartogs.Similar B E D K → @Recheck.Hartogs.Similar A E C K
+~~~
+
+</details>
+
 ## S11
 
 `Recheck.Hartogs.noCut`　[Lean 声明与证明](../checks/Hartogs.lean#L160) · [原条 2644](../entries/09-Russell.md#2644)
@@ -134,17 +214,33 @@
 ∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {x : A} (cx : C.dom x), ¬Recheck.Hartogs.Similar C (Recheck.Hartogs.cut C x cx)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {x : A} (cx : @Recheck.Hartogs.W.dom A C x), Not (@Recheck.Hartogs.Similar A A C (@Recheck.Hartogs.cut A C x cx))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Hartogs.gap`　[Lean 声明与证明](../checks/Hartogs.lean#L168) · [原条 2644](../entries/09-Russell.md#2644)
 
-若左序有一点在右序找不到同位者，左序的一个真初段就同整个右序相似。
+假定排中律。若左侧良序中有一点在右侧良序里找不到同位者，则左侧良序有一个真初段与整个右侧良序相似。
 
 **范围**　第 440 页第 6 条的推演。取左序第一个落单的位置。若右序还有未配上的第一项，它正可同此位置相配。
 
 ~~~text
 ∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B}, Recheck.Hartogs.EM → (∃ (x : A), C.dom x ∧ Recheck.Hartogs.Miss C D x) → ∃ (x : A), ∃ (cx : C.dom x), Recheck.Hartogs.Similar (Recheck.Hartogs.cut C x cx) D
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B}, Recheck.Hartogs.EM → (@Exists A fun (x : A) => And (@Recheck.Hartogs.W.dom A C x) (@Recheck.Hartogs.Miss A B C D x)) → @Exists A fun (x : A) => @Exists (@Recheck.Hartogs.W.dom A C x) fun (cx : @Recheck.Hartogs.W.dom A C x) => @Recheck.Hartogs.Similar A B (@Recheck.Hartogs.cut A C x cx) D
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@
 ∀ {A B : Type u_1}, Recheck.Hartogs.EM → ∀ (C : Recheck.Hartogs.W A) (D : Recheck.Hartogs.W B), Recheck.Hartogs.Similar C D ∨ (∃ (x : A), ∃ (cx : C.dom x), Recheck.Hartogs.Similar (Recheck.Hartogs.cut C x cx) D) ∨ ∃ (y : B), ∃ (dy : D.dom y), Recheck.Hartogs.Similar (Recheck.Hartogs.cut D y dy) C
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1}, Recheck.Hartogs.EM → ∀ (C : Recheck.Hartogs.W A) (D : Recheck.Hartogs.W B), Or (@Recheck.Hartogs.Similar A B C D) (Or (@Exists A fun (x : A) => @Exists (@Recheck.Hartogs.W.dom A C x) fun (cx : @Recheck.Hartogs.W.dom A C x) => @Recheck.Hartogs.Similar A B (@Recheck.Hartogs.cut A C x cx) D) (@Exists B fun (y : B) => @Exists (@Recheck.Hartogs.W.dom B D y) fun (dy : @Recheck.Hartogs.W.dom B D y) => @Recheck.Hartogs.Similar B A (@Recheck.Hartogs.cut B D y dy) C))
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.Hartogs.present`　[Lean 声明与证明](../checks/Hartogs.lean#L215) · [原条 2644](../entries/09-Russell.md#2644)
@@ -169,6 +273,14 @@
 ~~~text
 ∀ {A : Type u_1} (l : Recheck.Hartogs.L A), ∃ (C : Recheck.Hartogs.W A), l = Recheck.Hartogs.rank C
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (l : Recheck.Hartogs.L A), @Exists (Recheck.Hartogs.W A) fun (C : Recheck.Hartogs.W A) => @Eq (Recheck.Hartogs.L A) l (@Recheck.Hartogs.rank A C)
+~~~
+
+</details>
 
 ## S15
 
@@ -182,6 +294,14 @@
 ∀ {A : Type u_1} {C F : Recheck.Hartogs.W A}, Recheck.Hartogs.rank C = Recheck.Hartogs.rank F ↔ Recheck.Hartogs.Similar C F
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {C F : Recheck.Hartogs.W A}, Iff (@Eq (Recheck.Hartogs.L A) (@Recheck.Hartogs.rank A C) (@Recheck.Hartogs.rank A F)) (@Recheck.Hartogs.Similar A A C F)
+~~~
+
+</details>
+
 ## S16
 
 `Recheck.Hartogs.segments`　[Lean 声明与证明](../checks/Hartogs.lean#L230) · [原条 2644](../entries/09-Russell.md#2644)
@@ -193,6 +313,14 @@
 ~~~text
 ∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {l : Recheck.Hartogs.L A}, Recheck.Hartogs.below l (Recheck.Hartogs.rank C) ↔ ∃ (a : A), ∃ (ca : C.dom a), l = Recheck.Hartogs.rank (Recheck.Hartogs.cut C a ca)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {l : Recheck.Hartogs.L A}, Iff (@Recheck.Hartogs.below A l (@Recheck.Hartogs.rank A C)) (@Exists A fun (a : A) => @Exists (@Recheck.Hartogs.W.dom A C a) fun (ca : @Recheck.Hartogs.W.dom A C a) => @Eq (Recheck.Hartogs.L A) l (@Recheck.Hartogs.rank A (@Recheck.Hartogs.cut A C a ca)))
+~~~
+
+</details>
 
 ## S17
 
@@ -206,6 +334,14 @@
 ∀ {A : Type u_1} (l : Recheck.Hartogs.L A), ¬Recheck.Hartogs.below l l
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (l : Recheck.Hartogs.L A), Not (@Recheck.Hartogs.below A l l)
+~~~
+
+</details>
+
 ## S18
 
 `Recheck.Hartogs.thru`　[Lean 声明与证明](../checks/Hartogs.lean#L245) · [原条 2644](../entries/09-Russell.md#2644)
@@ -217,6 +353,14 @@
 ~~~text
 ∀ {A : Type u_1} {l k j : Recheck.Hartogs.L A}, Recheck.Hartogs.below j k → Recheck.Hartogs.below k l → Recheck.Hartogs.below j l
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {l k j : Recheck.Hartogs.L A}, @Recheck.Hartogs.below A j k → @Recheck.Hartogs.below A k l → @Recheck.Hartogs.below A j l
+~~~
+
+</details>
 
 ## S19
 
@@ -230,6 +374,14 @@
 ∀ {A : Type u_1}, Recheck.Hartogs.EM → PhilosophyLean.Russell.Book.Serial Recheck.Hartogs.below
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1}, Recheck.Hartogs.EM → @PhilosophyLean.Russell.Book.Serial (Recheck.Hartogs.L A) (@Recheck.Hartogs.below A)
+~~~
+
+</details>
+
 ## S20
 
 `Recheck.Hartogs.unique`　[Lean 声明与证明](../checks/Hartogs.lean#L263) · [原条 2644](../entries/09-Russell.md#2644)
@@ -242,11 +394,19 @@
 ∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {x a : A}, Recheck.Hartogs.EM → ∀ (cx : C.dom x) (ca : C.dom a), Recheck.Hartogs.rank (Recheck.Hartogs.cut C x cx) = Recheck.Hartogs.rank (Recheck.Hartogs.cut C a ca) → x = a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {x a : A}, Recheck.Hartogs.EM → ∀ (cx : @Recheck.Hartogs.W.dom A C x) (ca : @Recheck.Hartogs.W.dom A C a), @Eq (Recheck.Hartogs.L A) (@Recheck.Hartogs.rank A (@Recheck.Hartogs.cut A C x cx)) (@Recheck.Hartogs.rank A (@Recheck.Hartogs.cut A C a ca)) → @Eq A x a
+~~~
+
+</details>
+
 ## S21
 
 `Recheck.Hartogs.ordered`　[Lean 声明与证明](../checks/Hartogs.lean#L268) · [原条 2644](../entries/09-Russell.md#2644)
 
-相似类上的次序是良序。
+在排中律下，良序子集的相似类依照 below 的先后关系构成良序。
 
 **范围**　第 441–442 页。先取待查子类中任意一类，若还有更早者，就在该类的一个代表中找满足要求的最早截口。
 
@@ -254,17 +414,33 @@
 ∀ {A : Type u_1}, Recheck.Hartogs.EM → PhilosophyLean.Russell.Book.WellOrdered Recheck.Hartogs.below
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1}, Recheck.Hartogs.EM → @PhilosophyLean.Russell.Book.WellOrdered (Recheck.Hartogs.L A) (@Recheck.Hartogs.below A)
+~~~
+
+</details>
+
 ## S22
 
 `Recheck.Hartogs.position`　[Lean 声明与证明](../checks/Hartogs.lean#L286) · [原条 2644](../entries/09-Russell.md#2644)
 
-每项配给该项以前的初段所属之类，这一配对可双向追到所有前项。
+在排中律下，把良序中每一项配给它以前的初段所归的相似类。对每一对配上的项，两边任一边的每个前项都能在另一边找到同样配上的前项。
 
 **范围**　第 442 页。对截口和相似类逐步核对。
 
 ~~~text
 ∀ {A : Type u_1} (em : Recheck.Hartogs.EM) (C : Recheck.Hartogs.W A), Recheck.Hartogs.Bi C (Recheck.Hartogs.full ⋯) (Recheck.Hartogs.points C)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (em : Recheck.Hartogs.EM) (C : Recheck.Hartogs.W A), @Recheck.Hartogs.Bi A (Recheck.Hartogs.L A) C (@Recheck.Hartogs.full (Recheck.Hartogs.L A) (@Recheck.Hartogs.below A) ⋯) (@Recheck.Hartogs.points A C)
+~~~
+
+</details>
 
 ⋯ 为 Lean 略写的证明项，展开见源文件。
 
@@ -280,6 +456,14 @@
 ∀ {A : Type u_1} (em : Recheck.Hartogs.EM) (C : Recheck.Hartogs.W A), Recheck.Hartogs.Similar C (Recheck.Hartogs.cut (Recheck.Hartogs.full ⋯) (Recheck.Hartogs.rank C) trivial)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (em : Recheck.Hartogs.EM) (C : Recheck.Hartogs.W A), @Recheck.Hartogs.Similar A (Recheck.Hartogs.L A) C (@Recheck.Hartogs.cut (Recheck.Hartogs.L A) (@Recheck.Hartogs.full (Recheck.Hartogs.L A) (@Recheck.Hartogs.below A) ⋯) (@Recheck.Hartogs.rank A C) trivial)
+~~~
+
+</details>
+
 ⋯ 为 Lean 略写的证明项，展开见源文件。
 
 ## S24
@@ -294,6 +478,14 @@
 ∀ {A B : Type u_1} {r : A → A → Prop}, Recheck.Hartogs.EM → ∀ {s : B → B → Prop}, PhilosophyLean.Russell.Book.WellOrdered r → PhilosophyLean.Russell.Book.WellOrdered s → Recheck.Hartogs.Embeds A B ∨ Recheck.Hartogs.Embeds B A
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {r : A → A → Prop}, Recheck.Hartogs.EM → ∀ {s : B → B → Prop}, @PhilosophyLean.Russell.Book.WellOrdered A r → @PhilosophyLean.Russell.Book.WellOrdered B s → Or (Recheck.Hartogs.Embeds A B) (Recheck.Hartogs.Embeds B A)
+~~~
+
+</details>
+
 ## S25
 
 `Recheck.Hartogs.sent`　[Lean 声明与证明](../checks/Hartogs.lean#L364) · [原条 2644](../entries/09-Russell.md#2644)
@@ -305,6 +497,14 @@
 ~~~text
 ∀ {A B : Type u_1} {R : A → B → Prop} {r : A → A → Prop} (w : PhilosophyLean.Russell.Book.WellOrdered r) (h : Recheck.Hartogs.Pairing R), (∀ (x : A), ∃ (y : B), R x y) → Recheck.Hartogs.Similar (Recheck.Hartogs.full w) (Recheck.Hartogs.image w h)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {R : A → B → Prop} {r : A → A → Prop} (w : @PhilosophyLean.Russell.Book.WellOrdered A r) (h : @Recheck.Hartogs.Pairing A B R), (∀ (x : A), @Exists B fun (y : B) => R x y) → @Recheck.Hartogs.Similar A B (@Recheck.Hartogs.full A r w) (@Recheck.Hartogs.image A B R r w h)
+~~~
+
+</details>
 
 ## S26
 
@@ -318,6 +518,14 @@
 Recheck.Hartogs.EM → ∀ (A : Type u_1), ¬Recheck.Hartogs.Embeds (Recheck.Hartogs.L A) A
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Recheck.Hartogs.EM → ∀ (A : Type u_1), Not (Recheck.Hartogs.Embeds (Recheck.Hartogs.L A) A)
+~~~
+
+</details>
+
 ## S27
 
 `Recheck.Hartogs.back`　[Lean 声明与证明](../checks/Hartogs.lean#L388) · [原条 2644](../entries/09-Russell.md#2644)
@@ -330,17 +538,33 @@ Recheck.Hartogs.EM → ∀ (A : Type u_1), ¬Recheck.Hartogs.Embeds (Recheck.Har
 ∀ {A B : Type u_1} {s : B → B → Prop}, PhilosophyLean.Russell.Book.WellOrdered s → Recheck.Hartogs.Embeds A B → ∃ (r : A → A → Prop), PhilosophyLean.Russell.Book.WellOrdered r
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {s : B → B → Prop}, @PhilosophyLean.Russell.Book.WellOrdered B s → Recheck.Hartogs.Embeds A B → @Exists (A → A → Prop) fun (r : A → A → Prop) => @PhilosophyLean.Russell.Book.WellOrdered A r
+~~~
+
+</details>
+
 ## S28
 
 `Recheck.Hartogs.justOne`　[Lean 声明与证明](../checks/Hartogs.lean#L401) · [原条 2644](../entries/09-Russell.md#2644)
 
-原域只须能同构造出的这一个良序域比较大小，就能良序。
+在排中律下，任给域 A，A 与由其良序子集构成的相似类域 L(A) 至少有一方向存在单射，当且仅当 A 可以良序。
 
 **范围**　第 438 页第一条脚注及第 442 页。任意域与所有已良序的域都可比当然够用。
 
 ~~~text
 Recheck.Hartogs.EM → ∀ (A : Type u_1), Recheck.Hartogs.Embeds A (Recheck.Hartogs.L A) ∨ Recheck.Hartogs.Embeds (Recheck.Hartogs.L A) A ↔ Recheck.Hartogs.CanOrder A
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Recheck.Hartogs.EM → ∀ (A : Type u_1), Iff (Or (Recheck.Hartogs.Embeds A (Recheck.Hartogs.L A)) (Recheck.Hartogs.Embeds (Recheck.Hartogs.L A) A)) (Recheck.Hartogs.CanOrder A)
+~~~
+
+</details>
 
 ## S29
 
@@ -354,6 +578,14 @@ Recheck.Hartogs.EM → ∀ (A : Type u_1), Recheck.Hartogs.Embeds A (Recheck.Har
 Recheck.Hartogs.EM → ((∀ (A B : Type u_1), Recheck.Hartogs.Embeds A B ∨ Recheck.Hartogs.Embeds B A) ↔ ∀ (A : Type u_1), Recheck.Hartogs.CanOrder A)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Recheck.Hartogs.EM → Iff (∀ (A B : Type u_1), Or (Recheck.Hartogs.Embeds A B) (Recheck.Hartogs.Embeds B A)) (∀ (A : Type u_1), Recheck.Hartogs.CanOrder A)
+~~~
+
+</details>
+
 ## S30
 
 `Recheck.Hartogs.previous`　[Lean 声明与证明](../checks/Hartogs.lean#L428) · [原条 2644](../entries/09-Russell.md#2644)
@@ -366,11 +598,19 @@ Recheck.Hartogs.EM → ((∀ (A B : Type u_1), Recheck.Hartogs.Embeds A B ∨ Re
 ∀ {A B : Type u_1} {x : A} {y : B} {R : A → B → Prop} {S : B → A → Prop}, Recheck.Hartogs.Pairing S → Recheck.Hartogs.Visit R S x → S y x → ∃ (a : A), Recheck.Hartogs.Visit R S a ∧ R a y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1} {x : A} {y : B} {R : A → B → Prop} {S : B → A → Prop}, @Recheck.Hartogs.Pairing B A S → @Recheck.Hartogs.Visit A B R S x → S y x → @Exists A fun (a : A) => And (@Recheck.Hartogs.Visit A B R S a) (R a y)
+~~~
+
+</details>
+
 ## S31
 
 `Recheck.Hartogs.bernstein`　[Lean 声明与证明](../checks/Hartogs.lean#L441) · [原条 2644](../entries/09-Russell.md#2644)
 
-若两个域各能单射进对方，它们之间有双向唯一且两端配尽的关系。
+假定排中律。若两个域各能单射进对方，就存在一个两端都配尽且双向唯一的配对关系。
 
 **范围**　《数学的原则》第 306 页的伯恩斯坦与施勒德定理。配尽取主库 Matching，构造不用基数可比公理。
 
@@ -390,6 +630,14 @@ Recheck.Hartogs.EM → ((∀ (A B : Type u_1), Recheck.Hartogs.Embeds A B ∨ Re
 ∀ {A B : Type u_1}, Nonempty (PhilosophyLean.Frege.Matching A B) → Recheck.Hartogs.Embeds A B ∧ Recheck.Hartogs.Embeds B A
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1}, Nonempty (PhilosophyLean.Frege.Matching A B) → And (Recheck.Hartogs.Embeds A B) (Recheck.Hartogs.Embeds B A)
+~~~
+
+</details>
+
 ## S33
 
 `Recheck.Hartogs.unequal`　[Lean 声明与证明](../checks/Hartogs.lean#L479) · [原条 2644](../entries/09-Russell.md#2644)
@@ -401,3 +649,11 @@ Recheck.Hartogs.EM → ((∀ (A B : Type u_1), Recheck.Hartogs.Embeds A B ∨ Re
 ~~~text
 ∀ {A B : Type u_1}, Recheck.Hartogs.EM → (Recheck.Hartogs.Embeds A B ∨ Recheck.Hartogs.Embeds B A ↔ ¬Nonempty (PhilosophyLean.Frege.Matching A B) → Recheck.Hartogs.Fewer A B ∨ Recheck.Hartogs.Fewer B A)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B : Type u_1}, Recheck.Hartogs.EM → Iff (Or (Recheck.Hartogs.Embeds A B) (Recheck.Hartogs.Embeds B A)) (Not (Nonempty (PhilosophyLean.Frege.Matching A B)) → Or (Recheck.Hartogs.Fewer A B) (Recheck.Hartogs.Fewer B A))
+~~~
+
+</details>

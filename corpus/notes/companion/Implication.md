@@ -14,6 +14,14 @@
 ∀ {r s : Prop}, PhilosophyLean.Russell.Book.implies r ¬s → PhilosophyLean.Russell.Book.implies s ¬r
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {r s : Prop}, PhilosophyLean.Russell.Book.implies r (Not s) → PhilosophyLean.Russell.Book.implies s (Not r)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Implication.easy`　[Lean 声明与证明](../checks/Implication.lean#L16) · [原条 2709](../entries/09-Russell.md#2709)
@@ -26,17 +34,33 @@ p 假或 q 真时，实质蕴涵都可成立。
 ∀ (p q : Prop), (¬p → PhilosophyLean.Russell.Book.implies p q) ∧ (q → PhilosophyLean.Russell.Book.implies p q)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p q : Prop), And (Not p → PhilosophyLean.Russell.Book.implies p q) (q → PhilosophyLean.Russell.Book.implies p q)
+~~~
+
+</details>
+
 ## S3
 
 `Recheck.Implication.allCases`　[Lean 声明与证明](../checks/Implication.lean#L28) · [原条 2709](../entries/09-Russell.md#2709)
 
-每一情形中若前件真后件也真，便与在每一情形实质蕴涵成立等价。
+假定排中律。每个情形中从 p 到 q 的实质蕴涵都成立，当且仅当 p 严格蕴涵 q。
 
 **范围**　反向取经典排中。限制在给定情形集合，不判断情形集合本身是否穷尽可能。
 
 ~~~text
 ∀ {W : Type u_1} {p q : W → Prop}, (∀ (a : Prop), a ∨ ¬a) → ((∀ (w : W), Recheck.Implication.Material p q w) ↔ Recheck.Implication.Strict p q)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type u_1} {p q : W → Prop}, (∀ (a : Prop), Or a (Not a)) → Iff (∀ (w : W), @Recheck.Implication.Material W p q w) (@Recheck.Implication.Strict W p q)
+~~~
+
+</details>
 
 ## S4
 
@@ -50,17 +74,33 @@ p 假或 q 真时，实质蕴涵都可成立。
 ∃ (p : Bool → Prop), ∃ (q : Bool → Prop), (∀ (w : Bool), Recheck.Implication.Material p q w) ∧ (¬∀ (w : Bool), ¬p w) ∧ ¬∀ (w : Bool), q w
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Prop) fun (p : Bool → Prop) => @Exists (Bool → Prop) fun (q : Bool → Prop) => And (∀ (w : Bool), @Recheck.Implication.Material Bool p q w) (And (Not (∀ (w : Bool), Not (p w))) (Not (∀ (w : Bool), q w)))
+~~~
+
+</details>
+
 ## S5
 
 `Recheck.Implication.oneCase`　[Lean 声明与证明](../checks/Implication.lean#L43) · [原条 2709](../entries/09-Russell.md#2709)
 
-在一处实质蕴涵为真，未必排除了别处有真前件假后件。
+在两个布尔情形上，可取 p、q 使命名为 true 的情形中 p、q 以及从 p 到 q 的实质蕴涵都真，但 p 不严格蕴涵 q。
 
 **范围**　把两个不同的情形同时收入。现实处可以已有真前件和真后件。
 
 ~~~text
 ∃ (p : Bool → Prop), ∃ (q : Bool → Prop), p true ∧ q true ∧ Recheck.Implication.Material p q true ∧ ¬Recheck.Implication.Strict p q
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@Exists (Bool → Prop) fun (p : Bool → Prop) => @Exists (Bool → Prop) fun (q : Bool → Prop) => And (p true) (And (q true) (And (@Recheck.Implication.Material Bool p q true) (Not (@Recheck.Implication.Strict Bool p q))))
+~~~
+
+</details>
 
 ## S6
 
@@ -74,17 +114,33 @@ p 假或 q 真时，实质蕴涵都可成立。
 ∀ {W : Type u_1} (p q : W → Prop), ((∀ (w : W), ¬p w) → Recheck.Implication.Strict p q) ∧ ((∀ (w : W), q w) → Recheck.Implication.Strict p q)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type u_1} (p q : W → Prop), And ((∀ (w : W), Not (p w)) → @Recheck.Implication.Strict W p q) ((∀ (w : W), q w) → @Recheck.Implication.Strict W p q)
+~~~
+
+</details>
+
 ## S7
 
 `Recheck.Implication.denial`　[Lean 声明与证明](../checks/Implication.lean#L54) · [原条 2709](../entries/09-Russell.md#2709)
 
-「自身的否定严格蕴涵自己」恰好要求处处真。
+在排中律下，p 的否定严格蕴涵 p，当且仅当 p 在每个情形中为真。
 
 **范围**　1914 年第 245 页。双重否定消去在第一方向显式使用。
 
 ~~~text
 ∀ {W : Type u_1} {p : W → Prop}, (∀ (a : Prop), a ∨ ¬a) → (Recheck.Implication.Strict (Recheck.Implication.neg p) p ↔ ∀ (w : W), p w)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type u_1} {p : W → Prop}, (∀ (a : Prop), Or a (Not a)) → Iff (@Recheck.Implication.Strict W (@Recheck.Implication.neg W p) p) (∀ (w : W), p w)
+~~~
+
+</details>
 
 ## S8
 
@@ -98,6 +154,14 @@ p 假或 q 真时，实质蕴涵都可成立。
 ∀ {W : Type u_1} (p q r : W → Prop), Recheck.Implication.Strict (Recheck.Implication.either p (Recheck.Implication.plus q r)) (Recheck.Implication.either q (Recheck.Implication.plus p r))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type u_1} (p q r : W → Prop), @Recheck.Implication.Strict W (@Recheck.Implication.either W p (@Recheck.Implication.plus W q r)) (@Recheck.Implication.either W q (@Recheck.Implication.plus W p r))
+~~~
+
+</details>
+
 ## S9
 
 `Recheck.Implication.s8Test`　[Lean 声明与证明](../checks/Implication.lean#L71) · [原条 2673](../entries/09-Russell.md#2673)
@@ -109,6 +173,14 @@ p 假或 q 真时，实质蕴涵都可成立。
 ~~~text
 ∀ {W : Type u_1}, (∀ (a : Prop), a ∨ ¬a) → (Recheck.Implication.Eight W ↔ ∀ (a b : W), a = b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type u_1}, (∀ (a : Prop), Or a (Not a)) → Iff (Recheck.Implication.Eight W) (∀ (a b : W), @Eq W a b)
+~~~
+
+</details>
 
 ## S10
 
@@ -122,6 +194,14 @@ p 假或 q 真时，实质蕴涵都可成立。
 ¬Recheck.Implication.Eight Bool
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Not (Recheck.Implication.Eight Bool)
+~~~
+
+</details>
+
 ## S11
 
 `Recheck.Implication.joint`　[Lean 声明与证明](../checks/Implication.lean#L98) · [原条 2673](../entries/09-Russell.md#2673)
@@ -134,6 +214,14 @@ p 假或 q 真时，实质蕴涵都可成立。
 ∀ {W : Type u_1} (p q r : W → Prop), Recheck.Implication.Strict (Recheck.Implication.together p (Recheck.Implication.both q r)) (Recheck.Implication.together q (Recheck.Implication.both p r))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type u_1} (p q r : W → Prop), @Recheck.Implication.Strict W (@Recheck.Implication.together W p (@Recheck.Implication.both W q r)) (@Recheck.Implication.together W q (@Recheck.Implication.both W p r))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Implication.calendar`　[Lean 声明与证明](../checks/Implication.lean#L111) · [原条 2673](../entries/09-Russell.md#2673)
@@ -145,3 +233,11 @@ p 假或 q 真时，实质蕴涵都可成立。
 ~~~text
 Recheck.Implication.together Recheck.Implication.tuesday (Recheck.Implication.together Recheck.Implication.thursday Recheck.Implication.fridayTomorrow) Recheck.Implication.Day.tue ∧ ¬Recheck.Implication.together Recheck.Implication.tuesday (Recheck.Implication.both Recheck.Implication.thursday Recheck.Implication.fridayTomorrow) Recheck.Implication.Day.tue ∧ ¬Recheck.Implication.together Recheck.Implication.thursday (Recheck.Implication.together Recheck.Implication.tuesday Recheck.Implication.fridayTomorrow) Recheck.Implication.Day.tue
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Recheck.Implication.together Recheck.Implication.Day Recheck.Implication.tuesday (@Recheck.Implication.together Recheck.Implication.Day Recheck.Implication.thursday Recheck.Implication.fridayTomorrow) Recheck.Implication.Day.tue) (And (Not (@Recheck.Implication.together Recheck.Implication.Day Recheck.Implication.tuesday (@Recheck.Implication.both Recheck.Implication.Day Recheck.Implication.thursday Recheck.Implication.fridayTomorrow) Recheck.Implication.Day.tue)) (Not (@Recheck.Implication.together Recheck.Implication.Day Recheck.Implication.thursday (@Recheck.Implication.together Recheck.Implication.Day Recheck.Implication.tuesday Recheck.Implication.fridayTomorrow) Recheck.Implication.Day.tue)))
+~~~
+
+</details>

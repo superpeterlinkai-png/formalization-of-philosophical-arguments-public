@@ -6,13 +6,21 @@
 
 `Recheck.Inquiry.Scope.localUse`　[Lean 声明与证明](../checks/Inquiry.lean#L23)
 
-只看在当地说当地话，两条规则的判定完全相同。身在 Podunk 讲到 Quintopino 的西班牙语，按目的地给出的规则成立，要求当下就在那个地方的规则不成立。
+当发言地点和所谈的地点相同时，两条规则在任意地点、任意语言上的判定函数相等。身在 Podunk 谈 Quintopino 的西班牙语时，standing 成立，inForceAt 不成立。
 
 **范围**　说话处所与所谈地点分列，判断沿用两处各有一种当地语言的例子。
 
 ~~~text
 Recheck.Inquiry.Scope.here Recheck.Inquiry.Scope.standing = Recheck.Inquiry.Scope.here PhilosophyLean.Velleman.AristotleInBali.inForceAt ∧ Recheck.Inquiry.Scope.standing PhilosophyLean.Velleman.AristotleInBali.Place.podunk PhilosophyLean.Velleman.AristotleInBali.Place.quintopino PhilosophyLean.Velleman.AristotleInBali.Language.spanish ∧ ¬PhilosophyLean.Velleman.AristotleInBali.inForceAt PhilosophyLean.Velleman.AristotleInBali.Place.podunk PhilosophyLean.Velleman.AristotleInBali.Place.quintopino PhilosophyLean.Velleman.AristotleInBali.Language.spanish
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@Eq (PhilosophyLean.Velleman.AristotleInBali.Place → PhilosophyLean.Velleman.AristotleInBali.Language → Prop) (Recheck.Inquiry.Scope.here Recheck.Inquiry.Scope.standing) (Recheck.Inquiry.Scope.here PhilosophyLean.Velleman.AristotleInBali.inForceAt)) (And (Recheck.Inquiry.Scope.standing PhilosophyLean.Velleman.AristotleInBali.Place.podunk PhilosophyLean.Velleman.AristotleInBali.Place.quintopino PhilosophyLean.Velleman.AristotleInBali.Language.spanish) (Not (PhilosophyLean.Velleman.AristotleInBali.inForceAt PhilosophyLean.Velleman.AristotleInBali.Place.podunk PhilosophyLean.Velleman.AristotleInBali.Place.quintopino PhilosophyLean.Velleman.AristotleInBali.Language.spanish)))
+~~~
+
+</details>
 
 ## S2
 
@@ -26,6 +34,14 @@ Recheck.Inquiry.Scope.here Recheck.Inquiry.Scope.standing = Recheck.Inquiry.Scop
 ∀ {A B S : Type} (s : PhilosophyLean.Velleman.Schema A S) (t : PhilosophyLean.Velleman.Schema B S), PhilosophyLean.Velleman.Coordinated s → PhilosophyLean.Velleman.Coordinated t → (∀ (a : A), ∃ (b : B), t.perform b = s.perform a) → ∀ (f : A → B) (g : B → A), PhilosophyLean.Velleman.Doables.readsAcross s t f → PhilosophyLean.Velleman.Doables.readsAcross t s g → ∀ (a : A), g (f a) = a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B S : Type} (s : PhilosophyLean.Velleman.Schema A S) (t : PhilosophyLean.Velleman.Schema B S), @PhilosophyLean.Velleman.Coordinated A S s → @PhilosophyLean.Velleman.Coordinated B S t → (∀ (a : A), @Exists B fun (b : B) => @Eq S (@PhilosophyLean.Velleman.Schema.perform B S t b) (@PhilosophyLean.Velleman.Schema.perform A S s a)) → ∀ (f : A → B) (g : B → A), @PhilosophyLean.Velleman.Doables.readsAcross A B S s t f → @PhilosophyLean.Velleman.Doables.readsAcross B A S t s g → ∀ (a : A), @Eq A (g (f a)) a
+~~~
+
+</details>
+
 ## S3
 
 `Recheck.Inquiry.Translation.both`　[Lean 声明与证明](../checks/Inquiry.lean#L52)
@@ -37,6 +53,14 @@ Recheck.Inquiry.Scope.here Recheck.Inquiry.Scope.standing = Recheck.Inquiry.Scop
 ~~~text
 ∀ {A B S : Type} (s : PhilosophyLean.Velleman.Schema A S) (t : PhilosophyLean.Velleman.Schema B S), PhilosophyLean.Velleman.Coordinated s → PhilosophyLean.Velleman.Coordinated t → (∀ (z : S), (∃ (a : A), s.perform a = z) ↔ ∃ (b : B), t.perform b = z) → ∀ (f : A → B) (g : B → A), PhilosophyLean.Velleman.Doables.readsAcross s t f → PhilosophyLean.Velleman.Doables.readsAcross t s g → (∀ (a : A), g (f a) = a) ∧ ∀ (b : B), f (g b) = b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A B S : Type} (s : PhilosophyLean.Velleman.Schema A S) (t : PhilosophyLean.Velleman.Schema B S), @PhilosophyLean.Velleman.Coordinated A S s → @PhilosophyLean.Velleman.Coordinated B S t → (∀ (z : S), Iff (@Exists A fun (a : A) => @Eq S (@PhilosophyLean.Velleman.Schema.perform A S s a) z) (@Exists B fun (b : B) => @Eq S (@PhilosophyLean.Velleman.Schema.perform B S t b) z)) → ∀ (f : A → B) (g : B → A), @PhilosophyLean.Velleman.Doables.readsAcross A B S s t f → @PhilosophyLean.Velleman.Doables.readsAcross B A S t s g → And (∀ (a : A), @Eq A (g (f a)) a) (∀ (b : B), @Eq B (f (g b)) b)
+~~~
+
+</details>
 
 ## S4
 
@@ -50,6 +74,14 @@ Recheck.Inquiry.Scope.here Recheck.Inquiry.Scope.standing = Recheck.Inquiry.Scop
 PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code true) ∧ PhilosophyLean.Velleman.Doables.readsAcross (Recheck.Inquiry.Translation.code false) (Recheck.Inquiry.Translation.code true) Recheck.Inquiry.Translation.rotate ∧ PhilosophyLean.Velleman.Doables.readsAcross (Recheck.Inquiry.Translation.code true) (Recheck.Inquiry.Translation.code false) Recheck.Inquiry.Translation.rotate ∧ (∀ (x : Recheck.Inquiry.Translation.Mark), Recheck.Inquiry.Translation.rotate x ≠ x) ∧ ¬∀ (x : Recheck.Inquiry.Translation.Mark), Recheck.Inquiry.Translation.rotate (Recheck.Inquiry.Translation.rotate x) = x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod Bool Recheck.Inquiry.Translation.Mark) (Recheck.Inquiry.Translation.code false)) (And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod Bool Recheck.Inquiry.Translation.Mark) (Recheck.Inquiry.Translation.code true)) (And (@PhilosophyLean.Velleman.Doables.readsAcross Recheck.Inquiry.Translation.Mark Recheck.Inquiry.Translation.Mark (Prod Bool Recheck.Inquiry.Translation.Mark) (Recheck.Inquiry.Translation.code false) (Recheck.Inquiry.Translation.code true) Recheck.Inquiry.Translation.rotate) (And (@PhilosophyLean.Velleman.Doables.readsAcross Recheck.Inquiry.Translation.Mark Recheck.Inquiry.Translation.Mark (Prod Bool Recheck.Inquiry.Translation.Mark) (Recheck.Inquiry.Translation.code true) (Recheck.Inquiry.Translation.code false) Recheck.Inquiry.Translation.rotate) (And (∀ (x : Recheck.Inquiry.Translation.Mark), @Ne Recheck.Inquiry.Translation.Mark (Recheck.Inquiry.Translation.rotate x) x) (Not (∀ (x : Recheck.Inquiry.Translation.Mark), @Eq Recheck.Inquiry.Translation.Mark (Recheck.Inquiry.Translation.rotate (Recheck.Inquiry.Translation.rotate x)) x))))))
+~~~
+
+</details>
+
 ## S5
 
 `Recheck.Inquiry.Assurance.fixedWeights`　[Lean 声明与证明](../checks/Inquiry.lean#L96)
@@ -61,6 +93,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 ~~~text
 ∀ (d : Nat), 0 < d → (∃ (k : Nat), 1 < k ∧ ¬PhilosophyLean.Velleman.Confidence.layer k d 2 PhilosophyLean.Velleman.Doables.Scene.street) ∧ ¬∀ (k : Nat), 1 < k → ∀ (n : Nat), PhilosophyLean.Velleman.Confidence.layer k d n PhilosophyLean.Velleman.Doables.Scene.street
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (d : Nat), @LT.lt Nat instLTNat 0 d → And (@Exists Nat fun (k : Nat) => And (@LT.lt Nat instLTNat 1 k) (Not (PhilosophyLean.Velleman.Confidence.layer k d 2 PhilosophyLean.Velleman.Doables.Scene.street))) (Not (∀ (k : Nat), @LT.lt Nat instLTNat 1 k → ∀ (n : Nat), PhilosophyLean.Velleman.Confidence.layer k d n PhilosophyLean.Velleman.Doables.Scene.street))
+~~~
+
+</details>
 
 ## S6
 
@@ -74,6 +114,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 ∀ {W : Type} {r : Bool → W → W → Prop} (m : Recheck.Inquiry.Assurance.Weights r) (p : W → Prop) (n : Nat) (x : W), (∀ (lower : Nat), ∃ (k : Nat), lower ≤ k ∧ Recheck.Inquiry.Assurance.stage m p k n x) → PhilosophyLean.Velleman.Sociality.depth r p n x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} {r : Bool → W → W → Prop} (m : @Recheck.Inquiry.Assurance.Weights W r) (p : W → Prop) (n : Nat) (x : W), (∀ (lower : Nat), @Exists Nat fun (k : Nat) => And (@LE.le Nat instLENat lower k) (@Recheck.Inquiry.Assurance.stage W r m p k n x)) → @PhilosophyLean.Velleman.Sociality.depth W r p n x
+~~~
+
+</details>
+
 ## S7
 
 `Recheck.Inquiry.Assurance.atAllOdds`　[Lean 声明与证明](../checks/Inquiry.lean#L150)
@@ -85,6 +133,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 ~~~text
 ∀ {W : Type} {r : Bool → W → W → Prop} (m : Recheck.Inquiry.Assurance.Weights r) (p : W → Prop) (x : W), (∀ (k : Nat), 1 < k → ∀ (n : Nat), Recheck.Inquiry.Assurance.stage m p k n x) ↔ PhilosophyLean.Velleman.Doables.common r x p
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} {r : Bool → W → W → Prop} (m : @Recheck.Inquiry.Assurance.Weights W r) (p : W → Prop) (x : W), Iff (∀ (k : Nat), @LT.lt Nat instLTNat 1 k → ∀ (n : Nat), @Recheck.Inquiry.Assurance.stage W r m p k n x) (@PhilosophyLean.Velleman.Doables.common W r x p)
+~~~
+
+</details>
 
 ## S8
 
@@ -98,6 +154,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 ∀ (k d : Nat) (pos : 0 < d) (n : Nat), Recheck.Inquiry.Assurance.stage (Recheck.Inquiry.Assurance.streetWeights d pos) PhilosophyLean.Velleman.Confidence.shared k n = PhilosophyLean.Velleman.Confidence.layer k d n
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (k d : Nat) (pos : @LT.lt Nat instLTNat 0 d) (n : Nat), @Eq (PhilosophyLean.Velleman.Doables.Scene → Prop) (@Recheck.Inquiry.Assurance.stage PhilosophyLean.Velleman.Doables.Scene PhilosophyLean.Velleman.Doables.indistinguishable (Recheck.Inquiry.Assurance.streetWeights d pos) PhilosophyLean.Velleman.Confidence.shared k n) (PhilosophyLean.Velleman.Confidence.layer k d n)
+~~~
+
+</details>
+
 ## S9
 
 `Recheck.Inquiry.Assurance.commonAtThreeScenes`　[Lean 声明与证明](../checks/Inquiry.lean#L202)
@@ -109,6 +173,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 ~~~text
 ∀ (d : Nat), 0 < d → ∀ (x : PhilosophyLean.Velleman.Doables.Scene), (∀ (k : Nat), 1 < k → ∀ (n : Nat), PhilosophyLean.Velleman.Confidence.layer k d n x) ↔ PhilosophyLean.Velleman.Doables.common PhilosophyLean.Velleman.Doables.indistinguishable x PhilosophyLean.Velleman.Confidence.shared
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (d : Nat), @LT.lt Nat instLTNat 0 d → ∀ (x : PhilosophyLean.Velleman.Doables.Scene), Iff (∀ (k : Nat), @LT.lt Nat instLTNat 1 k → ∀ (n : Nat), PhilosophyLean.Velleman.Confidence.layer k d n x) (@PhilosophyLean.Velleman.Doables.common PhilosophyLean.Velleman.Doables.Scene PhilosophyLean.Velleman.Doables.indistinguishable x PhilosophyLean.Velleman.Confidence.shared)
+~~~
+
+</details>
 
 ## S10
 
@@ -122,6 +194,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 ∀ {W : Type} (d p : W → Prop), (∀ (w : W), d w → p w) → Recheck.Inquiry.Questions.restrictTo d p = d
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} (d p : W → Prop), (∀ (w : W), d w → p w) → @Eq (W → Prop) (@Recheck.Inquiry.Questions.restrictTo W d p) d
+~~~
+
+</details>
+
 ## S11
 
 `Recheck.Inquiry.Questions.singleQuestion`　[Lean 声明与证明](../checks/Inquiry.lean#L234)
@@ -133,6 +213,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 ~~~text
 ∀ {W R : Type} (table : Unit → W → Prop) (uses concerns : Unit → Prop) (answer : Unit → (W → Prop) → R) (p : W → Prop), PhilosophyLean.Weatherson.Given (Recheck.Inquiry.Questions.onColumns table uses concerns answer) p → PhilosophyLean.Weatherson.RCQ (Recheck.Inquiry.Questions.onColumns table uses concerns answer) p
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W R : Type} (table : Unit → W → Prop) (uses concerns : Unit → Prop) (answer : Unit → (W → Prop) → R) (p : W → Prop), @PhilosophyLean.Weatherson.Given Unit W R (@Recheck.Inquiry.Questions.onColumns Unit W R table uses concerns answer) p → @PhilosophyLean.Weatherson.RCQ Unit W R (@Recheck.Inquiry.Questions.onColumns Unit W R table uses concerns answer) p
+~~~
+
+</details>
 
 ## S12
 
@@ -146,6 +234,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 ∀ {W : Type} (event : W → Prop), (∃ (w : W), event w) → PhilosophyLean.Weatherson.WeaklyBeats (Recheck.Inquiry.Questions.bet event) event true false
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} (event : W → Prop), (@Exists W fun (w : W) => event w) → @PhilosophyLean.Weatherson.WeaklyBeats W Bool (@Recheck.Inquiry.Questions.bet W event) event true false
+~~~
+
+</details>
+
 ## S13
 
 `Recheck.Inquiry.Questions.twoQuestions`　[Lean 声明与证明](../checks/Inquiry.lean#L262)
@@ -157,6 +253,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 ~~~text
 ∀ {W : Type} (event active p : W → Prop) (reply : (W → Prop) → Prop), (∃ (w : W), event w) → (∀ (w : W), event w → p w) → let d := Recheck.Inquiry.Questions.paired event active reply; d.plain false ∧ PhilosophyLean.Weatherson.Given d p ∧ (PhilosophyLean.Weatherson.RCQ d p ↔ (reply active ↔ reply (Recheck.Inquiry.Questions.restrictTo active p)))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W : Type} (event active p : W → Prop) (reply : (W → Prop) → Prop), (@Exists W fun (w : W) => event w) → (∀ (w : W), event w → p w) → let d := @Recheck.Inquiry.Questions.paired W event active reply; And (@PhilosophyLean.Weatherson.Dispositions.plain Bool W Prop d false) (And (@PhilosophyLean.Weatherson.Given Bool W Prop d p) (Iff (@PhilosophyLean.Weatherson.RCQ Bool W Prop d p) (Iff (reply active) (reply (@Recheck.Inquiry.Questions.restrictTo W active p)))))
+~~~
+
+</details>
 
 ## S14
 
@@ -170,6 +274,14 @@ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧
 let d := Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.blueFixed PhilosophyLean.Weatherson.redFixed fun (u : PhilosophyLean.Weatherson.Pair → Prop) => PhilosophyLean.Weatherson.Best PhilosophyLean.Weatherson.prize u PhilosophyLean.Weatherson.blueTrue; PhilosophyLean.Weatherson.Given d PhilosophyLean.Weatherson.blueFixed ∧ ¬PhilosophyLean.Weatherson.RCQ d PhilosophyLean.Weatherson.blueFixed ∧ PhilosophyLean.Weatherson.Best PhilosophyLean.Weatherson.prize (Recheck.Inquiry.Questions.restrictTo PhilosophyLean.Weatherson.redFixed PhilosophyLean.Weatherson.blueFixed) PhilosophyLean.Weatherson.blueTrue
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let d := @Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.Pair PhilosophyLean.Weatherson.blueFixed PhilosophyLean.Weatherson.redFixed fun (u : PhilosophyLean.Weatherson.Pair → Prop) => @PhilosophyLean.Weatherson.Best PhilosophyLean.Weatherson.Pair PhilosophyLean.Weatherson.Pair PhilosophyLean.Weatherson.prize u PhilosophyLean.Weatherson.blueTrue; And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair Prop d PhilosophyLean.Weatherson.blueFixed) (And (Not (@PhilosophyLean.Weatherson.RCQ Bool PhilosophyLean.Weatherson.Pair Prop d PhilosophyLean.Weatherson.blueFixed)) (@PhilosophyLean.Weatherson.Best PhilosophyLean.Weatherson.Pair PhilosophyLean.Weatherson.Pair PhilosophyLean.Weatherson.prize (@Recheck.Inquiry.Questions.restrictTo PhilosophyLean.Weatherson.Pair PhilosophyLean.Weatherson.redFixed PhilosophyLean.Weatherson.blueFixed) PhilosophyLean.Weatherson.blueTrue))
+~~~
+
+</details>
+
 ## S15
 
 `Recheck.Inquiry.Questions.strictColumn`　[Lean 声明与证明](../checks/Inquiry.lean#L293)
@@ -181,6 +293,14 @@ let d := Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.blueFixed Ph
 ~~~text
 ∀ {W A : Type} (t : PhilosophyLean.Weatherson.Table A W) (a b : A) (active p : W → Prop), PhilosophyLean.Weatherson.WeaklyBeats t active a b → (PhilosophyLean.Weatherson.WeaklyBeats t (Recheck.Inquiry.Questions.restrictTo active p) a b ↔ ∃ (w : W), active w ∧ p w ∧ t b w < t a w)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W A : Type} (t : PhilosophyLean.Weatherson.Table A W) (a b : A) (active p : W → Prop), @PhilosophyLean.Weatherson.WeaklyBeats W A t active a b → Iff (@PhilosophyLean.Weatherson.WeaklyBeats W A t (@Recheck.Inquiry.Questions.restrictTo W active p) a b) (@Exists W fun (w : W) => And (active w) (And (p w) (@LT.lt Nat instLTNat (t b w) (t a w))))
+~~~
+
+</details>
 
 ## S16
 
@@ -194,6 +314,14 @@ let d := Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.blueFixed Ph
 ∀ {W A : Type} (t : PhilosophyLean.Weatherson.Table A W) (a b : A) (event active p : W → Prop), (∃ (w : W), event w) → (∀ (w : W), event w → p w) → PhilosophyLean.Weatherson.WeaklyBeats t active a b → let d := Recheck.Inquiry.Questions.paired event active (Recheck.Inquiry.Questions.comparisonOf t a b); PhilosophyLean.Weatherson.Given d p ∧ (PhilosophyLean.Weatherson.RCQ d p ↔ ∃ (w : W), active w ∧ p w ∧ t b w < t a w)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W A : Type} (t : PhilosophyLean.Weatherson.Table A W) (a b : A) (event active p : W → Prop), (@Exists W fun (w : W) => event w) → (∀ (w : W), event w → p w) → @PhilosophyLean.Weatherson.WeaklyBeats W A t active a b → let d := @Recheck.Inquiry.Questions.paired W event active (@Recheck.Inquiry.Questions.comparisonOf W A t a b); And (@PhilosophyLean.Weatherson.Given Bool W Prop d p) (Iff (@PhilosophyLean.Weatherson.RCQ Bool W Prop d p) (@Exists W fun (w : W) => And (active w) (And (p w) (@LT.lt Nat instLTNat (t b w) (t a w)))))
+~~~
+
+</details>
+
 ## S17
 
 `Recheck.Inquiry.Questions.whenTied`　[Lean 声明与证明](../checks/Inquiry.lean#L315)
@@ -205,6 +333,14 @@ let d := Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.blueFixed Ph
 ~~~text
 ∀ {W A : Type} (t : PhilosophyLean.Weatherson.Table A W) (a b : A) (active p q : W → Prop), (∃ (w : W), active w ∧ p w) → (∃ (w : W), active w ∧ ¬q w) → (∀ (w : W), active w → p w → q w) → (∀ (w : W), active w → q w → t a w = t b w) → (∀ (w : W), active w → ¬q w → t b w < t a w) → let d := Recheck.Inquiry.Questions.paired (Recheck.Inquiry.Questions.restrictTo active p) active (Recheck.Inquiry.Questions.comparisonOf t a b); PhilosophyLean.Weatherson.Given d p ∧ ¬PhilosophyLean.Weatherson.RCQ d p
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {W A : Type} (t : PhilosophyLean.Weatherson.Table A W) (a b : A) (active p q : W → Prop), (@Exists W fun (w : W) => And (active w) (p w)) → (@Exists W fun (w : W) => And (active w) (Not (q w))) → (∀ (w : W), active w → p w → q w) → (∀ (w : W), active w → q w → @Eq Nat (t a w) (t b w)) → (∀ (w : W), active w → Not (q w) → @LT.lt Nat instLTNat (t b w) (t a w)) → let d := @Recheck.Inquiry.Questions.paired W (@Recheck.Inquiry.Questions.restrictTo W active p) active (@Recheck.Inquiry.Questions.comparisonOf W A t a b); And (@PhilosophyLean.Weatherson.Given Bool W Prop d p) (Not (@PhilosophyLean.Weatherson.RCQ Bool W Prop d p))
+~~~
+
+</details>
 
 ## S18
 
@@ -218,6 +354,14 @@ let d := Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.blueFixed Ph
 let p := fun (w : Bool) => w = true; let d := Recheck.Inquiry.Questions.paired (Recheck.Inquiry.Questions.restrictTo (fun (x : Bool) => True) p) (fun (x : Bool) => True) (Recheck.Inquiry.Questions.comparisonOf PhilosophyLean.Weatherson.ConditionalInquiry.modalPrize true false); PhilosophyLean.Weatherson.ConditionalInquiry.zeroWeightScore true = PhilosophyLean.Weatherson.ConditionalInquiry.zeroWeightScore false ∧ PhilosophyLean.Weatherson.Given d p ∧ ¬PhilosophyLean.Weatherson.RCQ d p
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let p := fun (w : Bool) => @Eq Bool w true; let d := @Recheck.Inquiry.Questions.paired Bool (@Recheck.Inquiry.Questions.restrictTo Bool (fun (x : Bool) => True) p) (fun (x : Bool) => True) (@Recheck.Inquiry.Questions.comparisonOf Bool Bool PhilosophyLean.Weatherson.ConditionalInquiry.modalPrize true false); And (@Eq Nat (PhilosophyLean.Weatherson.ConditionalInquiry.zeroWeightScore true) (PhilosophyLean.Weatherson.ConditionalInquiry.zeroWeightScore false)) (And (@PhilosophyLean.Weatherson.Given Bool Bool Prop d p) (Not (@PhilosophyLean.Weatherson.RCQ Bool Bool Prop d p)))
+~~~
+
+</details>
+
 ## S19
 
 `Recheck.Inquiry.Questions.coinTest`　[Lean 声明与证明](../checks/Inquiry.lean#L356)
@@ -229,6 +373,14 @@ let p := fun (w : Bool) => w = true; let d := Recheck.Inquiry.Questions.paired (
 ~~~text
 ∀ (p : PhilosophyLean.Weatherson.Pair → Prop), p (true, true) → PhilosophyLean.Weatherson.Given Recheck.Inquiry.Questions.coinTables p ∧ (PhilosophyLean.Weatherson.RCQ Recheck.Inquiry.Questions.coinTables p ↔ p (true, false))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (p : PhilosophyLean.Weatherson.Pair → Prop), p (@Prod.mk Bool Bool true true) → And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables p) (Iff (@PhilosophyLean.Weatherson.RCQ Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables p) (p (@Prod.mk Bool Bool true false)))
+~~~
+
+</details>
 
 ## S20
 
@@ -242,6 +394,14 @@ let p := fun (w : Bool) => w = true; let d := Recheck.Inquiry.Questions.paired (
 (PhilosophyLean.Weatherson.Given Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.Rationality.implicationBC ∧ ¬PhilosophyLean.Weatherson.RCQ Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.Rationality.implicationBC) ∧ PhilosophyLean.Weatherson.Given Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.blueFixed ∧ ¬PhilosophyLean.Weatherson.RCQ Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.blueFixed
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.Rationality.implicationBC) (Not (@PhilosophyLean.Weatherson.RCQ Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.Rationality.implicationBC))) (And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.blueFixed) (Not (@PhilosophyLean.Weatherson.RCQ Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.blueFixed)))
+~~~
+
+</details>
+
 ## S21
 
 `Recheck.Inquiry.Questions.fullWeightCoin`　[Lean 声明与证明](../checks/Inquiry.lean#L380)
@@ -253,6 +413,14 @@ let p := fun (w : Bool) => w = true; let d := Recheck.Inquiry.Questions.paired (
 ~~~text
 ∀ (total failB failC exc : Nat), 0 < total → failB = failC → failB + failB = failC → exc ≤ failC → 0 < total ∧ (total - exc = total ∧ PhilosophyLean.Weatherson.Given Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.Rationality.implicationBC ∧ ¬PhilosophyLean.Weatherson.RCQ Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.Rationality.implicationBC) ∧ total - failC = total ∧ PhilosophyLean.Weatherson.Given Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.blueFixed ∧ ¬PhilosophyLean.Weatherson.RCQ Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.blueFixed
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (total failB failC exc : Nat), @LT.lt Nat instLTNat 0 total → @Eq Nat failB failC → @Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) failB failB) failC → @LE.le Nat instLENat exc failC → And (@LT.lt Nat instLTNat 0 total) (And (And (@Eq Nat (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) total exc) total) (And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.Rationality.implicationBC) (Not (@PhilosophyLean.Weatherson.RCQ Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.Rationality.implicationBC)))) (And (@Eq Nat (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) total failC) total) (And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.blueFixed) (Not (@PhilosophyLean.Weatherson.RCQ Bool PhilosophyLean.Weatherson.Pair Prop Recheck.Inquiry.Questions.coinTables PhilosophyLean.Weatherson.blueFixed)))))
+~~~
+
+</details>
 
 ## S22
 
@@ -266,6 +434,14 @@ let p := fun (w : Bool) => w = true; let d := Recheck.Inquiry.Questions.paired (
 let p := fun (t : Nat) => t = 1; let first := fun (t : Nat) => t = 1; let later := fun (t : Nat) => t = 0; (∃ (t : Nat), p t) ∧ (∃ (t : Nat), later t) ∧ ¬PhilosophyLean.Velleman.Seriousness.collision p later ∧ PhilosophyLean.Velleman.Seriousness.collision p first ∧ ∀ (i j : Nat), first i → later j → j < i
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let p := fun (t : Nat) => @Eq Nat t 1; let first := fun (t : Nat) => @Eq Nat t 1; let later := fun (t : Nat) => @Eq Nat t 0; And (@Exists Nat fun (t : Nat) => p t) (And (@Exists Nat fun (t : Nat) => later t) (And (Not (PhilosophyLean.Velleman.Seriousness.collision p later)) (And (PhilosophyLean.Velleman.Seriousness.collision p first) (∀ (i j : Nat), first i → later j → @LT.lt Nat instLTNat j i))))
+~~~
+
+</details>
+
 ## S23
 
 `Recheck.Inquiry.Speech.overlap`　[Lean 声明与证明](../checks/Inquiry.lean#L417)
@@ -277,6 +453,14 @@ let p := fun (t : Nat) => t = 1; let first := fun (t : Nat) => t = 1; let later 
 ~~~text
 ∀ (last learn : Nat), PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking last) (Recheck.Inquiry.Speech.aware learn) ↔ learn ≤ last
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (last learn : Nat), Iff (PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking last) (Recheck.Inquiry.Speech.aware learn)) (@LE.le Nat instLENat learn last)
+~~~
+
+</details>
 
 ## S24
 
@@ -290,6 +474,14 @@ let p := fun (t : Nat) => t = 1; let first := fun (t : Nat) => t = 1; let later 
 ∀ (last learn : Nat), Recheck.Inquiry.Speech.continues last learn ↔ learn < last
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (last learn : Nat), Iff (Recheck.Inquiry.Speech.continues last learn) (@LT.lt Nat instLTNat learn last)
+~~~
+
+</details>
+
 ## S25
 
 `Recheck.Inquiry.Speech.lastWord`　[Lean 声明与证明](../checks/Inquiry.lean#L434)
@@ -302,6 +494,14 @@ let p := fun (t : Nat) => t = 1; let first := fun (t : Nat) => t = 1; let later 
 ∀ (t : Nat), PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking t) (Recheck.Inquiry.Speech.aware t) ∧ ¬Recheck.Inquiry.Speech.continues t t
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (t : Nat), And (PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking t) (Recheck.Inquiry.Speech.aware t)) (Not (Recheck.Inquiry.Speech.continues t t))
+~~~
+
+</details>
+
 ## S26
 
 `Recheck.Inquiry.Speech.sameSpeech`　[Lean 声明与证明](../checks/Inquiry.lean#L439)
@@ -313,3 +513,11 @@ let p := fun (t : Nat) => t = 1; let first := fun (t : Nat) => t = 1; let later 
 ~~~text
 ∀ (passed : Nat), let last := passed + 2; Recheck.Inquiry.Speech.continues last passed ∧ ∃ (a : Nat), ∃ (b : Nat), passed ≤ a ∧ passed ≤ b ∧ Recheck.Inquiry.Speech.continues last a ∧ ¬Recheck.Inquiry.Speech.continues last b ∧ ¬PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking last) (Recheck.Inquiry.Speech.aware b)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (passed : Nat), let last := @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) passed 2; And (Recheck.Inquiry.Speech.continues last passed) (@Exists Nat fun (a : Nat) => @Exists Nat fun (b : Nat) => And (@LE.le Nat instLENat passed a) (And (@LE.le Nat instLENat passed b) (And (Recheck.Inquiry.Speech.continues last a) (And (Not (Recheck.Inquiry.Speech.continues last b)) (Not (PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking last) (Recheck.Inquiry.Speech.aware b)))))))
+~~~
+
+</details>

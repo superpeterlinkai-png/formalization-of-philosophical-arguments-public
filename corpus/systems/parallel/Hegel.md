@@ -474,7 +474,7 @@ A³/T² 是那个不变量。
 
 ### boroughs
 
-[《论英国改革法案》1831，TWA 11 83–88](<https://www.hegel-system.de/de/werke/11/11-01.htm#A112>) · [正文第 247 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L247) · [Lean 第 385 行](../arguments/Hegel.lean#L385)
+[《论英国改革法案》1831，TWA 11 83–88](<https://www.hegel-system.de/de/werke/11/11-01.htm#A112>) · [正文第 249 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L249) · [Lean 第 385 行](../arguments/Hegel.lean#L385)
 
 > nach der damaligen Bevölkerung
 

@@ -14,6 +14,14 @@
 ∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} (a : PhilosophyLean.Aufbau.ClassOf E), Recheck.Aufbau.excludes r a a ↔ ∀ (x : E), a x ↔ ∀ (d : PhilosophyLean.Aufbau.ClassOf E), PhilosophyLean.Aufbau.Circle r d → PhilosophyLean.Aufbau.Included a d → d x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} (a : PhilosophyLean.Aufbau.ClassOf E), Iff (@Recheck.Aufbau.excludes E r a a) (∀ (x : E), Iff (a x) (∀ (d : PhilosophyLean.Aufbau.ClassOf E), @PhilosophyLean.Aufbau.Circle E r d → @PhilosophyLean.Aufbau.Included E a d → d x))
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Aufbau.mixedExclusion`　[Lean 声明与证明](../checks/Aufbau.lean#L41)
@@ -25,6 +33,14 @@
 ~~~text
 ∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} (a z : PhilosophyLean.Aufbau.ClassOf E), Recheck.Aufbau.excludes r a a → (Recheck.Aufbau.excludes r a z ↔ PhilosophyLean.Aufbau.Included a z)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} (a z : PhilosophyLean.Aufbau.ClassOf E), @Recheck.Aufbau.excludes E r a a → Iff (@Recheck.Aufbau.excludes E r a z) (@PhilosophyLean.Aufbau.Included E a z)
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@
 ∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a : PhilosophyLean.Aufbau.ClassOf E), Recheck.Aufbau.checkWith m c r a a ↔ PhilosophyLean.Aufbau.QualityTest m c r a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a : PhilosophyLean.Aufbau.ClassOf E), Iff (@Recheck.Aufbau.checkWith E m c r a a) (@PhilosophyLean.Aufbau.QualityTest E m c r a)
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Aufbau.printedTest`　[Lean 声明与证明](../checks/Aufbau.lean#L65)
@@ -49,6 +73,14 @@
 ~~~text
 ∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a b : PhilosophyLean.Aufbau.ClassOf E), Recheck.Aufbau.printed m c r a b ↔ PhilosophyLean.Aufbau.QualityTest m c r a ∧ (∀ (g : PhilosophyLean.Aufbau.ClassOf E), PhilosophyLean.Aufbau.Circle r g → PhilosophyLean.AufbauObjects.significant m c b g → PhilosophyLean.Aufbau.Included b g) ∧ PhilosophyLean.Aufbau.Included a b ∧ ∀ (x y : E), a x → b y → r x y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a b : PhilosophyLean.Aufbau.ClassOf E), Iff (@Recheck.Aufbau.printed E m c r a b) (And (@PhilosophyLean.Aufbau.QualityTest E m c r a) (And (∀ (g : PhilosophyLean.Aufbau.ClassOf E), @PhilosophyLean.Aufbau.Circle E r g → @PhilosophyLean.AufbauObjects.significant E m c b g → @PhilosophyLean.Aufbau.Included E b g) (And (@PhilosophyLean.Aufbau.Included E a b) (∀ (x y : E), a x → b y → r x y))))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@
 ∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a b : PhilosophyLean.Aufbau.Quality m c r), Recheck.Aufbau.asPrinted a b ↔ PhilosophyLean.Aufbau.Included a.members b.members
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a b : @PhilosophyLean.Aufbau.Quality E m c r), Iff (@Recheck.Aufbau.asPrinted E r c m a b) (@PhilosophyLean.Aufbau.Included E (@PhilosophyLean.Aufbau.Quality.members E m c r a) (@PhilosophyLean.Aufbau.Quality.members E m c r b))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Aufbau.printedChain`　[Lean 声明与证明](../checks/Aufbau.lean#L85)
@@ -73,6 +113,14 @@
 ~~~text
 ∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a b : PhilosophyLean.Aufbau.Quality m c r), PhilosophyLean.Aufbau.Chain Recheck.Aufbau.asPrinted a b ↔ PhilosophyLean.Aufbau.Included a.members b.members
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a b : @PhilosophyLean.Aufbau.Quality E m c r), Iff (@PhilosophyLean.Aufbau.Chain (@PhilosophyLean.Aufbau.Quality E m c r) (@Recheck.Aufbau.asPrinted E r c m) a b) (@PhilosophyLean.Aufbau.Included E (@PhilosophyLean.Aufbau.Quality.members E m c r a) (@PhilosophyLean.Aufbau.Quality.members E m c r b))
+~~~
+
+</details>
 
 ## S7
 
@@ -86,6 +134,14 @@
 ∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a b : PhilosophyLean.Aufbau.Quality m c r), (Recheck.Aufbau.checkWith m c r a.members a.members ∧ Recheck.Aufbau.checkWith m c r b.members b.members ∧ ∀ (x y : E), a.members x → b.members y → r x y) ↔ PhilosophyLean.Aufbau.Aq a b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {E : Type} {r : PhilosophyLean.Aufbau.Rel E} {c : PhilosophyLean.Aufbau.Census E} {m : PhilosophyLean.Aufbau.Threshold} (a b : @PhilosophyLean.Aufbau.Quality E m c r), Iff (And (@Recheck.Aufbau.checkWith E m c r (@PhilosophyLean.Aufbau.Quality.members E m c r a) (@PhilosophyLean.Aufbau.Quality.members E m c r a)) (And (@Recheck.Aufbau.checkWith E m c r (@PhilosophyLean.Aufbau.Quality.members E m c r b) (@PhilosophyLean.Aufbau.Quality.members E m c r b)) (∀ (x y : E), @PhilosophyLean.Aufbau.Quality.members E m c r a x → @PhilosophyLean.Aufbau.Quality.members E m c r b y → r x y))) (@PhilosophyLean.Aufbau.Aq E m c r a b)
+~~~
+
+</details>
+
 ## S8
 
 `Recheck.Aufbau.asymmetricReading`　[Lean 声明与证明](../checks/Aufbau.lean#L103)
@@ -97,6 +153,14 @@
 ~~~text
 ∀ (mode : PhilosophyLean.Aufbau.Threshold), ∃ (left : PhilosophyLean.AufbauObjects.Sample mode), ∃ (core : PhilosophyLean.AufbauObjects.Sample mode), left.members = PhilosophyLean.AufbauBasis.leftSet ∧ core.members = PhilosophyLean.AufbauBasis.coreSet ∧ PhilosophyLean.Aufbau.Aq left core ∧ PhilosophyLean.Aufbau.Aq core left ∧ Recheck.Aufbau.asPrinted core left ∧ ¬PhilosophyLean.Aufbau.Chain Recheck.Aufbau.asPrinted left core
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (mode : PhilosophyLean.Aufbau.Threshold), @Exists (PhilosophyLean.AufbauObjects.Sample mode) fun (left : PhilosophyLean.AufbauObjects.Sample mode) => @Exists (PhilosophyLean.AufbauObjects.Sample mode) fun (core : PhilosophyLean.AufbauObjects.Sample mode) => And (@Eq (PhilosophyLean.Aufbau.ClassOf (Fin 6)) (@PhilosophyLean.Aufbau.Quality.members (Fin 6) mode PhilosophyLean.Aufbau.six (@PhilosophyLean.Aufbau.Ae (Fin 6) PhilosophyLean.AufbauBasis.memory) left) PhilosophyLean.AufbauBasis.leftSet) (And (@Eq (PhilosophyLean.Aufbau.ClassOf (Fin 6)) (@PhilosophyLean.Aufbau.Quality.members (Fin 6) mode PhilosophyLean.Aufbau.six (@PhilosophyLean.Aufbau.Ae (Fin 6) PhilosophyLean.AufbauBasis.memory) core) PhilosophyLean.AufbauBasis.coreSet) (And (@PhilosophyLean.Aufbau.Aq (Fin 6) mode PhilosophyLean.Aufbau.six (@PhilosophyLean.Aufbau.Ae (Fin 6) PhilosophyLean.AufbauBasis.memory) left core) (And (@PhilosophyLean.Aufbau.Aq (Fin 6) mode PhilosophyLean.Aufbau.six (@PhilosophyLean.Aufbau.Ae (Fin 6) PhilosophyLean.AufbauBasis.memory) core left) (And (@Recheck.Aufbau.asPrinted (Fin 6) (@PhilosophyLean.Aufbau.Ae (Fin 6) PhilosophyLean.AufbauBasis.memory) PhilosophyLean.Aufbau.six mode core left) (Not (@PhilosophyLean.Aufbau.Chain (@PhilosophyLean.Aufbau.Quality (Fin 6) mode PhilosophyLean.Aufbau.six (@PhilosophyLean.Aufbau.Ae (Fin 6) PhilosophyLean.AufbauBasis.memory)) (@Recheck.Aufbau.asPrinted (Fin 6) (@PhilosophyLean.Aufbau.Ae (Fin 6) PhilosophyLean.AufbauBasis.memory) PhilosophyLean.Aufbau.six mode) left core))))))
+~~~
+
+</details>
 
 ## S9
 
@@ -110,6 +174,14 @@
 ∀ {A : Type} (p : PhilosophyLean.Aufbau.Rel A), (∀ (x y : A), p x y → p y x) → (∀ (x : A), p x x) → ∀ (xs : List A) (a : PhilosophyLean.Aufbau.ClassOf A), PhilosophyLean.AufbauObjects.clique p a → ∃ (b : PhilosophyLean.Aufbau.ClassOf A), PhilosophyLean.Aufbau.Included a b ∧ PhilosophyLean.AufbauObjects.clique p b ∧ ∀ (x : A), x ∈ xs → (∀ (y : A), b y → p x y) → b x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type} (p : PhilosophyLean.Aufbau.Rel A), (∀ (x y : A), p x y → p y x) → (∀ (x : A), p x x) → ∀ (xs : List A) (a : PhilosophyLean.Aufbau.ClassOf A), @PhilosophyLean.AufbauObjects.clique A p a → @Exists (PhilosophyLean.Aufbau.ClassOf A) fun (b : PhilosophyLean.Aufbau.ClassOf A) => And (@PhilosophyLean.Aufbau.Included A a b) (And (@PhilosophyLean.AufbauObjects.clique A p b) (∀ (x : A), @Membership.mem A (List A) (@List.instMembership A) x xs → (∀ (y : A), b y → p x y) → b x))
+~~~
+
+</details>
+
 ## S10
 
 `Recheck.Aufbau.pairInCircle`　[Lean 声明与证明](../checks/Aufbau.lean#L151)
@@ -121,6 +193,14 @@
 ~~~text
 ∀ {A T : Type} (xs : List A), (∀ (x : A), x ∈ xs) → ∀ (seen : A → T → Prop) (x y : A), PhilosophyLean.Aufbau.SeparateOrSame seen x y → ∃ (k : PhilosophyLean.Aufbau.ClassOf A), PhilosophyLean.Aufbau.Circle (PhilosophyLean.Aufbau.SeparateOrSame seen) k ∧ k x ∧ k y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A T : Type} (xs : List A), (∀ (x : A), @Membership.mem A (List A) (@List.instMembership A) x xs) → ∀ (seen : A → T → Prop) (x y : A), @PhilosophyLean.Aufbau.SeparateOrSame A T seen x y → @Exists (PhilosophyLean.Aufbau.ClassOf A) fun (k : PhilosophyLean.Aufbau.ClassOf A) => And (@PhilosophyLean.Aufbau.Circle A (@PhilosophyLean.Aufbau.SeparateOrSame A T seen) k) (And (k x) (k y))
+~~~
+
+</details>
 
 ## S11
 
@@ -134,6 +214,14 @@
 ∀ {A T S : Type} (xs : List A), (∀ (x : A), x ∈ xs) → ∀ (seen : A → T → Prop) (loc : A → S), (∀ (k : PhilosophyLean.Aufbau.ClassOf A), PhilosophyLean.Aufbau.Circle (PhilosophyLean.Aufbau.SeparateOrSame seen) k → ∀ (a b : A), k a → k b → loc a = loc b) ↔ ∀ (a b : A), loc a ≠ loc b → ∃ (t : T), seen a t ∧ seen b t
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A T S : Type} (xs : List A), (∀ (x : A), @Membership.mem A (List A) (@List.instMembership A) x xs) → ∀ (seen : A → T → Prop) (loc : A → S), Iff (∀ (k : PhilosophyLean.Aufbau.ClassOf A), @PhilosophyLean.Aufbau.Circle A (@PhilosophyLean.Aufbau.SeparateOrSame A T seen) k → ∀ (a b : A), k a → k b → @Eq S (loc a) (loc b)) (∀ (a b : A), @Ne S (loc a) (loc b) → @Exists T fun (t : T) => And (seen a t) (seen b t))
+~~~
+
+</details>
+
 ## S12
 
 `Recheck.Aufbau.noProperSubcircle`　[Lean 声明与证明](../checks/Aufbau.lean#L188)
@@ -145,6 +233,14 @@
 ~~~text
 ∀ {A T S : Type} (seen : A → T → Prop) (loc : A → S), (∀ (x y : A), loc x = loc y → PhilosophyLean.Aufbau.SeparateOrSame seen x y) → ∀ (k : PhilosophyLean.Aufbau.ClassOf A), PhilosophyLean.Aufbau.Circle (PhilosophyLean.Aufbau.SeparateOrSame seen) k → ∀ (s : S), (∀ (x : A), k x → loc x = s) → ∀ (x : A), k x ↔ loc x = s
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A T S : Type} (seen : A → T → Prop) (loc : A → S), (∀ (x y : A), @Eq S (loc x) (loc y) → @PhilosophyLean.Aufbau.SeparateOrSame A T seen x y) → ∀ (k : PhilosophyLean.Aufbau.ClassOf A), @PhilosophyLean.Aufbau.Circle A (@PhilosophyLean.Aufbau.SeparateOrSame A T seen) k → ∀ (s : S), (∀ (x : A), k x → @Eq S (loc x) s) → ∀ (x : A), Iff (k x) (@Eq S (loc x) s)
+~~~
+
+</details>
 
 ## S13
 
@@ -158,6 +254,14 @@
 (∀ (a : Option Bool), ∃ (t : Bool), PhilosophyLean.AufbauObjects.observed a t) ∧ (∀ (a b : Option Bool), Recheck.Aufbau.seatOf a = Recheck.Aufbau.seatOf b → PhilosophyLean.Aufbau.SeparateOrSame PhilosophyLean.AufbauObjects.observed a b) ∧ (∀ (t : Bool), ∃ (a : Option Bool), Recheck.Aufbau.seatOf a = false ∧ PhilosophyLean.AufbauObjects.observed a t) ∧ (∃ (k : PhilosophyLean.Aufbau.ClassOf (Option Bool)), PhilosophyLean.Aufbau.Circle (PhilosophyLean.Aufbau.SeparateOrSame PhilosophyLean.AufbauObjects.observed) k ∧ k none ∧ k (some true) ∧ Recheck.Aufbau.seatOf none ≠ Recheck.Aufbau.seatOf (some true)) ∧ ¬∃ (p : PhilosophyLean.Aufbau.Place (PhilosophyLean.Aufbau.SeparateOrSame PhilosophyLean.AufbauObjects.observed)), PhilosophyLean.Aufbau.AtPlace p none
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (a : Option Bool), @Exists Bool fun (t : Bool) => PhilosophyLean.AufbauObjects.observed a t) (And (∀ (a b : Option Bool), @Eq Bool (Recheck.Aufbau.seatOf a) (Recheck.Aufbau.seatOf b) → @PhilosophyLean.Aufbau.SeparateOrSame (Option Bool) Bool PhilosophyLean.AufbauObjects.observed a b) (And (∀ (t : Bool), @Exists (Option Bool) fun (a : Option Bool) => And (@Eq Bool (Recheck.Aufbau.seatOf a) false) (PhilosophyLean.AufbauObjects.observed a t)) (And (@Exists (PhilosophyLean.Aufbau.ClassOf (Option Bool)) fun (k : PhilosophyLean.Aufbau.ClassOf (Option Bool)) => And (@PhilosophyLean.Aufbau.Circle (Option Bool) (@PhilosophyLean.Aufbau.SeparateOrSame (Option Bool) Bool PhilosophyLean.AufbauObjects.observed) k) (And (k (@none Bool)) (And (k (@some Bool true)) (@Ne Bool (Recheck.Aufbau.seatOf (@none Bool)) (Recheck.Aufbau.seatOf (@some Bool true)))))) (Not (@Exists (@PhilosophyLean.Aufbau.Place (Option Bool) (@PhilosophyLean.Aufbau.SeparateOrSame (Option Bool) Bool PhilosophyLean.AufbauObjects.observed)) fun (p : @PhilosophyLean.Aufbau.Place (Option Bool) (@PhilosophyLean.Aufbau.SeparateOrSame (Option Bool) Bool PhilosophyLean.AufbauObjects.observed)) => @PhilosophyLean.Aufbau.AtPlace (Option Bool) (@PhilosophyLean.Aufbau.SeparateOrSame (Option Bool) Bool PhilosophyLean.AufbauObjects.observed) p (@none Bool))))))
+~~~
+
+</details>
+
 ## S14
 
 `Recheck.Aufbau.onlyUniversalCase`　[Lean 声明与证明](../checks/Aufbau.lean#L221)
@@ -170,6 +274,14 @@
 ∀ {E : Type} (m : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E) (r : PhilosophyLean.Aufbau.Rel E), (∀ (a : PhilosophyLean.Aufbau.ClassOf E), PhilosophyLean.Aufbau.QualityTest m c r a → PhilosophyLean.AufbauObjects.clique r a) ↔ (PhilosophyLean.Aufbau.QualityTest m c r fun (x : E) => True) → ∀ (x y : E), r x y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {E : Type} (m : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E) (r : PhilosophyLean.Aufbau.Rel E), Iff (∀ (a : PhilosophyLean.Aufbau.ClassOf E), @PhilosophyLean.Aufbau.QualityTest E m c r a → @PhilosophyLean.AufbauObjects.clique E r a) ((@PhilosophyLean.Aufbau.QualityTest E m c r fun (x : E) => True) → ∀ (x y : E), r x y)
+~~~
+
+</details>
+
 ## S15
 
 `Recheck.Aufbau.noLargeCircle`　[Lean 声明与证明](../checks/Aufbau.lean#L238)
@@ -181,3 +293,11 @@
 ~~~text
 ∀ {E : Type} (m : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E) (r : PhilosophyLean.Aufbau.Rel E) (x y : E), ¬r x y → ((PhilosophyLean.Aufbau.QualityTest m c r fun (x : E) => True) ↔ ∀ (g : PhilosophyLean.Aufbau.ClassOf E), PhilosophyLean.Aufbau.Circle r g → ¬PhilosophyLean.AufbauObjects.significant m c (fun (x : E) => True) g)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {E : Type} (m : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E) (r : PhilosophyLean.Aufbau.Rel E) (x y : E), Not (r x y) → Iff (@PhilosophyLean.Aufbau.QualityTest E m c r fun (x : E) => True) (∀ (g : PhilosophyLean.Aufbau.ClassOf E), @PhilosophyLean.Aufbau.Circle E r g → Not (@PhilosophyLean.AufbauObjects.significant E m c (fun (x : E) => True) g))
+~~~
+
+</details>

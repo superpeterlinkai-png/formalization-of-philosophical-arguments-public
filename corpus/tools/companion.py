@@ -20,10 +20,19 @@ OTHER = DIR / "supplements.jsonl"
 
 def command(names):
     return ('\nset_option pp.funBinderTypes true\nset_option pp.piBinderTypes true\n' +
+            ''.join(f"#check @{n}\n" for n in names) +
+            '#eval IO.println "EXPLICIT FORMS"\nset_option pp.explicit true\n' +
             ''.join(f"#check @{n}\n" for n in names))
 
 
 def signatures(names, log):
+    normal, marker, full = log.partition("EXPLICIT FORMS")
+    require(marker, "Missing expanded Lean output")
+    forms, expanded = parse_types(names, normal), parse_types(names, full)
+    return {n: dict(formula=forms[n], expanded=expanded[n]) for n in names}
+
+
+def parse_types(names, log):
     # Separate the form of the proposition from the emitted name and its @ prefix.
     decls = re.split(r"^@?([\w.']+)\s*:\s*", log, flags=re.M)
     require(not decls[0].strip() and names == decls[1::2], "Supplementary Lean signatures " + names[0])
@@ -31,7 +40,7 @@ def signatures(names, log):
 
 
 def verify_types(printed, write):
-    raw = "".join(json.dumps(dict(name=n, formula=printed[n]), ensure_ascii=False) + "\n"
+    raw = "".join(json.dumps(dict(name=n, **printed[n]), ensure_ascii=False) + "\n"
                   for n in sorted(printed)).encode()
     if write:
         TYPES.write_bytes(raw)
@@ -53,7 +62,7 @@ def keyed(path, fields):
 
 @lru_cache(None)
 def companion():
-    types = keyed(TYPES, {"name", "formula"})
+    types = keyed(TYPES, {"name", "formula", "expanded"})
     separate = keyed(OTHER, {"name", "back", "limit"})
     result = {}
     numbered = notes()
@@ -85,7 +94,7 @@ def companion():
                 texts = separate.pop(k)
                 back, limit = texts["back"], texts["limit"]
             require(k in types and back and limit, "Supplementary formula or text " + k)
-            result[k] = dict(name=k, file=filename, line=n, formula=types.pop(k)["formula"],
+            result[k] = dict(name=k, file=filename, line=n, formula=types[k]["formula"], expanded=types.pop(k)["expanded"],
                              entry=entry, back=back, limit=limit)
         require(not markers, "Misplaced annotation in " + filename)
     require(not types and not separate, "Extra readings or types in companion series")
@@ -139,7 +148,11 @@ def check_sheets(write=False):
              "每页依声明顺序列出中文回译、适用条件和 Lean 读出的命题。"
              "同一原段可能需要多次计算、引理或反例，计数按证明声明。", "",
              "公式取自 Lean 4.8.0 的 `#check @定理名`。花括号标出可由 Lean 补出的参数。"
-             "出现 ⋯ 时，Lean 在类型中略写了证明项，所填内容可在相应声明中查看。"
+             "默认印法还会隐藏可以推知的实参。"
+             "例如[测量比的两个关系](companion/Ratios.md#s13)，展开后可见它们都取自然数作载体。"
+             "可在各式下方展开同一声明开启 `pp.explicit` 后的读数，"
+             "其中还可见相等关系两边的类型和运算使用的实例。"
+             "出现 ⋯ 时，Lean 略写了证明项，可再查声明。"
              "模型里的例子、试改和必要条件都依各篇交代的取法来读。", "",
              "| 校记与原典位置 | 回译、公式与 Lean 证明 | 条数 | 关联编号的条数 |",
              "| --- | --- | ---: | ---: |"]
@@ -160,6 +173,9 @@ def check_sheets(write=False):
             page.extend([f"## S{i}", "", "`" + r["name"] + "`　" + addr, "",
                          md(r["back"]), "", "**范围**　" + md(r["limit"]), "",
                          "~~~text", r["formula"], "~~~", ""])
+            if r["expanded"] != r["formula"]:
+                page.extend(["<details><summary>显示 Lean 隐含的参数与实例</summary>", "",
+                             "~~~text", r["expanded"], "~~~", "", "</details>", ""])
             if "⋯" in r["formula"]:
                 page.extend(["⋯ 为 Lean 略写的证明项，展开见源文件。", ""])
         write_or_check(path, "\n".join(page), write)

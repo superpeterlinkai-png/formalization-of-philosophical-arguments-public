@@ -200,7 +200,7 @@ theorem exhausts (em : EM) (g : Choice γ) (x : A) : Occurs γ x := by
 def Follows (γ : Mark A) (R : A → A → Prop) :=
   WellOrdered R ∧ ∀ x, γ x (fun y => ¬ R y x)
 
--- @2644 固定一次选取后，原域上存在依它取遍各项的良序。|罗素第 123 页的“直至取完”现在由并与添一项证明。A 可以为空，序的各点也可以有无穷多前项。
+-- @2644 在排中律下，若 γ 为每个非空类恰选定一个成员，则由所有合规 γ 序的先后取并所得的 Earlier γ 本身是良序，并且每项 x 都是 γ 从所有不先于 x 的项中选出的成员。|罗素第 123 页的“直至取完”现在由并与添一项证明。A 可以为空，序的各点也可以有无穷多前项。
 theorem wellOrder (em : EM) (g : Choice γ) : Follows γ (Earlier γ) := by
   let C := fusion em g
   have all : ∀ x, C.mem x := exhausts em g
@@ -222,7 +222,7 @@ def completeChain {R : A → A → Prop} (w : Follows γ R) : Chain γ where
     exact ⟨x,trivial,px,m⟩
   picks x _ := w.2 x
 
--- @2644 同一个 γ 决定的全域良序唯一。|第 516 页。良序只询问各初段的补，γ 还要在其余非空子类上有值。
+-- @2644 假定排中律，且 γ 为每个非空类恰选定一个成员。原域上每个依 γ 逐项取出的良序 R 都等于所有合规 γ 序先后关系的并 Earlier γ。|第 516 页。良序只询问各初段的补，γ 还要在其余非空子类上有值。
 theorem determined (em : EM) (g : Choice γ) {R : A → A → Prop}
     (w : Follows γ R) : R = Earlier γ :=
   funext fun y => funext fun x => propext
@@ -257,7 +257,7 @@ def rank : Place → Nat
   | c => 2
 abbrev lt (x y : Place) := rank x < rank y
 
--- @2644 三个位置按给定先后组成良序。|显式讨论非空部类是否含头两项，不需要给所有部类预设判定函数。
+-- @2644 在排中律下，三个位置上的指定关系 lt 是良序。|显式讨论非空部类是否含头两项，不需要给所有部类预设判定函数。
 theorem three (em : EM) : WellOrdered lt := by
   constructor
   · exact ⟨fun x => Nat.lt_irrefl _, fun p q => Nat.lt_trans p q, by
@@ -289,7 +289,7 @@ def hole (x : Place) := x = a ∨ x = c
 def track : Mark Place := fun x P =>
   P = hole ∧ x = c ∨ P ≠ hole ∧ minimum lt x P
 
--- @2644 让第二个代表关系只在有首尾、缺中项的子类中改选末项，两个关系仍给出同一良序。|此处三个余部分别是全域、末两项、末项。原文没有指定这个例子。
+-- @2644 假定排中律。在给定三项序中，取首项的关系和 track 都是选择关系，二者不同，但按各自合规的序取得的先后关系都恰是原序 lt。|此处三个余部分别是全域、末两项、末项。原文没有指定这个例子。
 theorem sameOrder (em : EM) :
     Choice (minimum lt) ∧ Choice track ∧ minimum lt ≠ track ∧
       Earlier (minimum lt) = lt ∧ Earlier track = lt := by
@@ -512,7 +512,7 @@ theorem logicalSum (m : Exclusive.{u}) {F : J → A → Prop} {G : J → B → P
 
 def SameList (s t : I → A) := ∀ a, (∃ i, s i = a) ↔ (∃ i, t i = a)
 
--- @2640 恰有两个选区时，两种不同的逐区人选能给出同一名单，当且仅当至少有两名选民为双方共有。|第 120 页。每区必选且只选一人。若一个位置变了，原来那人只能在另一位置重现。
+-- @2640 在排中律下，恰有两个选区时，两套不同的逐区人选能给出同一名单，当且仅当至少有两名相异的选民同时属于两个选区。|第 120 页。每区必选且只选一人。若一个位置变了，原来那人只能在另一位置重现。
 theorem twoDistricts (em : EM) (F : Bool → A → Prop) :
     (∃ s t, Selector F s ∧ Selector F t ∧ s ≠ t ∧ SameList s t) ↔
     ∃ a b, a ≠ b ∧ (∀ i, F i a) ∧ ∀ i, F i b := by

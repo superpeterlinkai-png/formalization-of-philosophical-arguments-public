@@ -151,7 +151,7 @@ theorem workedObject (serves lord formed enjoy : Bool → Prop)
   have must := fun w h => (maker w (use w h)).resolve_right (rest w)
   exact ⟨must,must true actual,actual,fun h => noWork (must false h)⟩
 
--- @838 在对立的一方已有不变者的个别形象、形象且确实属于某人的两个安排中，仍可让对立中的这个人一处认出自己的形象，另一处只见到别人的形象。|以归属试读认同，补上排中律没有提供的两份见证。每个安排里恰有一人同这形象相属，对立条件固定且确有不对立者。
+-- @838 可在两种情形中安排两个当事人与一个形象。只有标为 true 的当事人处于对立中，且唯一的形象确实出现。每种情形中它都只属于一人，在情形 true 中属于当事人 true，在情形 false 中不属于 true 而属于 false。|以归属试读认同，补上排中律没有提供的两份见证。每个安排里恰有一人同这形象相属，对立条件固定且确有不对立者。
 theorem opposedAndIdentified :
     ∃ (opposed : Bool → Prop) (shape : Unit → Prop)
       (belongs : Bool → Unit → Bool → Prop),
@@ -176,7 +176,7 @@ theorem errorsKeptBack (trueOf convinced says : X → Prop)
   ⟨fun h x _ wrong said => wrong (h x said),
     fun h x said => Classical.byContradiction (fun wrong => h x (sincere x said) wrong said)⟩
 
--- @857 只要两法在这次行动上判得不同，就没有一个与两者逐项都等值的判准。两法完全可以在另一项上相合。|后半直接构造局部冲突与别处相合，撤销第 857 项把一切合人的法者都排除于神的法之外的要求。没有论证冲突怎样发生。
+-- @857 若人法对这次行动作肯定判断而神法否定，就没有与这两法逐项都等值的判准。另可在两个布尔项上安排两法，使它们对 true 分别肯定和否定，对 false 则都肯定。|后半直接构造局部冲突与别处相合，撤销第 857 项把一切合人的法者都排除于神的法之外的要求。没有论证冲突怎样发生。
 theorem conflictInOneAct (human divine : X → Prop) (act : X)
     (judge : human act) (object : ¬divine act) :
     (¬ ∃ law, Embodies (fun i : Bool => if i then human else divine) law) ∧
@@ -186,7 +186,7 @@ theorem conflictInOneAct (human divine : X → Prop) (act : X)
   rintro ⟨law,same⟩
   exact object ((same false act).mpr ((same true act).mp judge))
 
--- @879 如果把按需改读为至少给够，任意两人均能等分且不短缺，即使两人所需不同。|取两人需要的总和作每一份，没有预算约束。它让“正好给所需”在第 879 项里所起的作用显出。
+-- @879 任给两人的自然数需求量，都有一项分配使两人所得相等且各自所得不少于所需。两人所需不同时，按各自所需原数分配就不构成等分。|取两人需要的总和作每一份，没有预算约束。它让“正好给所需”在第 879 项里所起的作用显出。
 theorem enoughForEach (need : Bool → Nat) :
     (∃ allocation : Bool → Nat, Passage.EqualShares allocation ∧
       (∀ a, need a ≤ allocation a)) ∧
@@ -198,7 +198,7 @@ theorem enoughForEach (need : Bool → Nat) :
   | false => exact Nat.le_add_right _ _
   | true => exact Nat.le_add_left _ _
 
--- @933 即使每一形象都唯一属于某个人，仍可给出同一人面对同一形象时相属与不相属的两种安排。|第 838 项补证所用的见证在这里改作对第 933 项合取的非空检验，归属并未由形象自身给出。
+-- @933 可设唯一一个形象确实出现，每种情形给它指定一个所属者。在情形 true 中它属于 true，在情形 false 中不属于 true，因而没有仅凭该形象就能判断它是否属于 true 的读法。|第 838 项补证所用的见证在这里改作对第 933 项合取的非空检验，归属并未由形象自身给出。
 theorem shapeAndOwner :
     ∃ (shape : Unit → Prop) (owner : Bool → Unit → Bool),
       shape () ∧ owner true () = true ∧ owner false () ≠ true ∧

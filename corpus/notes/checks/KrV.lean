@@ -65,7 +65,7 @@ theorem reachesIntuition {X : Type} (immediate : X → Prop) (link : X → X →
     | beginAt => exact .more .beginAt za
     | more _ next prev => exact .more prev next
 
--- @33 若只给每一中介都另有所指，整条路可以处处可续却始终碰不到直观。|用自然数后继作反例。若容许的路径另有终止理由，必须另行说明。
+-- @33 在自然数上可设置中介关系和直观条件，使每一点都有下一步，且确有点满足直观条件，但从 1 出发走任意有限步都到不了满足直观条件的点。|用自然数后继作反例。若容许的路径另有终止理由，必须另行说明。
 theorem endlesslyMediated :
     ∃ (link : Nat → Nat → Prop) (immediate : Nat → Prop),
       (∀ x, ∃ y, link x y) ∧ (∃ y, immediate y) ∧
@@ -111,7 +111,7 @@ theorem mistakenAssessment :
     ∃ s o a : Prop, (s ∧ a) ∧ Knowledge s o ∧ ¬ acknowledged s o a :=
   ⟨True,True,True,⟨True.intro,True.intro⟩,⟨True.intro,True.intro⟩,fun h => h.1.2 True.intro⟩
 
--- @123 即使没有保留任何中间的计数记录，给出规则、已走步数和总步数，仍可重建任一前段并继续到相同的末态。|把读取旧值和从零重算写成同一操作的两支，证明两支一致所需的条件是每个实际保存的值都正确。未解释人怎样记住已走的步数。
+-- @123 给定总步数 n，若每一份保存的计数都和从 (0,0) 起按规则走到相应步数所得的计数相同，则任取不超过 n 的 i，用第 i 步的存档，缺档时从头重算这 i 步，再走 n−i 步，结果都等于从头计数 n 步所得。|把读取旧值和从零重算写成同一操作的两支，证明两支一致所需的条件是每个实际保存的值都正确。未解释人怎样记住已走的步数。
 theorem replayCounter (n : Nat) (saved : Nat → Option (Nat × Nat))
     (faithful : ∀ i v, saved i = some v → v = countFrom (0,0) i) :
     ∀ i, i ≤ n →
@@ -125,7 +125,7 @@ theorem replayCounter (n : Nat) (saved : Nat → Option (Nat × Nat))
     rw [faithful i v e]
     exact replay
 
--- @33 若所有中介都降低自然数等级，且任何没有后继的项都是直观，则每条既有中介链都不长于起点等级，停住时必达直观。|检验任一给定路径。与前一个存在结论相比，等级下降在这里适用于所有边。
+-- @33 若每走一步中介自然数等级都严格下降，且没有后继的项都是直观，则对任意从 x 到 y 的 n 步中介链，n 加终点 y 的等级不超过起点 x 的等级，且若 y 已无后继，y 就是直观。|检验任一给定路径。与前一个存在结论相比，等级下降在这里适用于所有边。
 theorem allMediations {X : Type} (immediate : X → Prop) (link : X → X → Prop)
     (rank : X → Nat) (decrease : ∀ x y, link x y → rank y < rank x)
     (endAt : ∀ y, (∀ z, ¬link y z) → immediate y) {x y : X} {n : Nat}

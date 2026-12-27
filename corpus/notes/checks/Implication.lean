@@ -24,7 +24,7 @@ def together (p q : W → Prop) (_ : W) := ∃ v, p v ∧ q v
 def neg (p : W → Prop) (w : W) := ¬ p w
 variable {p q r : W → Prop}
 
--- @2709 每一情形中若前件真后件也真，便与在每一情形实质蕴涵成立等价。|反向取经典排中。限制在给定情形集合，不判断情形集合本身是否穷尽可能。
+-- @2709 假定排中律。每个情形中从 p 到 q 的实质蕴涵都成立，当且仅当 p 严格蕴涵 q。|反向取经典排中。限制在给定情形集合，不判断情形集合本身是否穷尽可能。
 theorem allCases (em : ∀ a : Prop, a ∨ ¬ a) :
     (∀ w, Material p q w) ↔ Strict p q :=
   ⟨fun h w a => detachment a (h w),fun h w => (em (p w)).elim (fun a => Or.inr (h w a)) Or.inl⟩
@@ -39,7 +39,7 @@ theorem unknownSide :
   · exact Or.inl Bool.false_ne_true
   · exact Or.inr rfl
 
--- @2709 在一处实质蕴涵为真，未必排除了别处有真前件假后件。|把两个不同的情形同时收入。现实处可以已有真前件和真后件。
+-- @2709 在两个布尔情形上，可取 p、q 使命名为 true 的情形中 p、q 以及从 p 到 q 的实质蕴涵都真，但 p 不严格蕴涵 q。|把两个不同的情形同时收入。现实处可以已有真前件和真后件。
 theorem oneCase :
     ∃ p q : Bool → Prop, p true ∧ q true ∧ Material p q true ∧ ¬ Strict p q :=
   ⟨fun _ => True,fun i => i = true,trivial,rfl,Or.inr rfl,
@@ -50,7 +50,7 @@ theorem extremes (p q : W → Prop) :
     ((∀ w, ¬ p w) → Strict p q) ∧ ((∀ w, q w) → Strict p q) :=
   ⟨fun h w t => (h w t).elim,fun h w _ => h w⟩
 
--- @2709 「自身的否定严格蕴涵自己」恰好要求处处真。|1914 年第 245 页。双重否定消去在第一方向显式使用。
+-- @2709 在排中律下，p 的否定严格蕴涵 p，当且仅当 p 在每个情形中为真。|1914 年第 245 页。双重否定消去在第一方向显式使用。
 theorem denial (em : ∀ a : Prop, a ∨ ¬ a) :
     Strict (neg p) p ↔ ∀ w, p w :=
   ⟨fun h w => (em (p w)).elim id (h w),fun h w _ => h w⟩

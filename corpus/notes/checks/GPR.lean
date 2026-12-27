@@ -45,7 +45,7 @@ theorem twoCompletePaths :
     (· = 3), ⟨[1],3⟩, ⟨[2],3⟩,?_⟩
   simp [follows]
 
--- @1267 人人援引同一份持有记载且只支持一个答案，仍可一致判错权利人。|双方已完成权属转让而尚未交付时，旧持有人与新权利人不同。错误按本书对约定效力的解释判定。
+-- @1267 在两人之间可有一次依契约的转让，各证据来源都按同一规则作判断。每一来源支持某人恰好因为转让后持有栏记着此人。各来源都支持 false，唯一有证据支持的也是 false，产权栏却记 true，故据此判的权利人同产权记载不合。|双方已完成权属转让而尚未交付时，旧持有人与新权利人不同。错误按本书对约定效力的解释判定。
 theorem oneAnswerWrong :
     ∃ (h : Holding Bool) (d : Pact Bool) (k : Holding Bool) (cite : Bool → Bool → Prop),
       Transfer h d k ∧ (∀ i b, cite i b ↔ k.hands = some b) ∧
@@ -105,7 +105,7 @@ theorem delayed :
       ∀ t, Recognition false (h t) (h (t+1)) ∧ (h t).1 = true ∧ (h t).2 = false :=
   ⟨.grant false (.inl rfl),.acquire,fun _ => (true,false),rfl,fun _ => ⟨.wait _,rfl,rfl⟩⟩
 
--- @1411 若未达协议而得到裁决就只能经由战争，则在所有争执未获协议时，只要有一桩争执得到裁决，就有一桩诉诸战争。|以争执为单位对齐条件。没有从未达协议单独推出得到裁决，也未从战争反推一定能裁决。
+-- @1411 若每桩未达协议却得到裁决的争执都诉诸战争，且争执全未达成协议，那么只要有一桩得到裁决，就有一桩既得到裁决又诉诸战争。|以争执为单位对齐条件。没有从未达协议单独推出得到裁决，也未从战争反推一定能裁决。
 theorem warIfDecided {D : Type} (agree decide war : D → Prop)
     (only : ∀ d, ¬ agree d → decide d → war d)
     (impasse : ∀ d, ¬ agree d) (settled : ∃ d, decide d) :
@@ -113,7 +113,7 @@ theorem warIfDecided {D : Type} (agree decide war : D → Prop)
   obtain ⟨d,h⟩ := settled
   exact ⟨d,h,only d (impasse d) h⟩
 
--- @1411 两桩争执同样都没有协议，一桩经战争裁决，一桩始终悬置。每次在没有协议时得到的裁决都经过战争，仍不能推出每桩都走向战争。|使「只有」条件有实例，避免让其前件处处落空。未提出任何战争的正当性条件。
+-- @1411 可以安排两桩争执都未达协议。任何一桩若未达协议却得到裁决，必经战争。其中有一桩得到裁决且经过战争，另有一桩既未裁决也未经过战争。|每桩只记当前给定的结果，尚未交代将来会如何。保留一桩确经战争决定的争执，使「只有」条件有实例。
 theorem openDispute :
     ∃ agree decide war : Bool → Prop,
       (∀ d, ¬agree d → decide d → war d) ∧
@@ -205,5 +205,105 @@ theorem excludes {known chosen : G → Prop} {supports : G → A → Prop} {a : 
   exact gap g (h g c).1 (h g c).2
 
 end Grounds
+
+/- §§334, 338. 一个过程允许怎样继续，依靠给定的事实和条件来定。
+   国际法的要求另由应当保留的行为条件表示。 -/
+namespace Interstate
+
+variable {S : Type}
+
+def openPeace (canFollow : S → S → Prop) (peace : S → Prop) (s : S) :=
+  ∃ t, canFollow s t ∧ peace t
+
+/-- 将第 342 页列举的各项限制放在一次行为上。 -/
+structure Act (S : Type) where
+  atWar : S → Prop
+  recognized : S → Prop
+  envoysRespected : S → Prop
+  attacksInstitutions : S → Prop
+  attacksPeacefulFamilyLife : S → Prop
+  attacksPrivateLife : S → Prop
+  attacksPrivatePersons : S → Prop
+
+def restraint (d : Act S) (s : S) :=
+  d.envoysRespected s ∧ ¬ d.attacksInstitutions s ∧
+    ¬ d.attacksPeacefulFamilyLife s ∧ ¬ d.attacksPrivateLife s ∧ ¬ d.attacksPrivatePersons s
+
+def order (d : Act S) (canFollow : S → S → Prop) (peace : S → Prop) (s : S) :=
+  d.atWar s → d.recognized s → openPeace canFollow peace s ∧ restraint d s
+
+-- @1411 若给定情形 s 处于战争中、双方仍相互承认且行为满足所列国际法要求，则有一个可能的后续情形达成和平，s 中使节受尊重，攻击也不针对内部制度、和平的家庭生活、私人生活或私人。|§338 初印本第 341–342 页。order 是检验是否遵守的条件。没有从战争状态直接推出现实行为遵守这些要求。
+theorem retained (d : Act S) (r : S → S → Prop) (peace : S → Prop) (s : S)
+    (war : d.atWar s) (recog : d.recognized s) (law : order d r peace s) :
+    (∃ t, r s t ∧ peace t) ∧ d.envoysRespected s ∧ ¬ d.attacksInstitutions s ∧
+      ¬ d.attacksPeacefulFamilyLife s ∧ ¬ d.attacksPrivateLife s ∧ ¬ d.attacksPrivatePersons s :=
+  law war recog
+
+/-- 每种通往和平的后续安排都要求使节受尊重。 -/
+def throughEnvoys (d : Act S) (r : S → S → Prop) (peace : S → Prop) (s : S) :=
+  ∀ t, r s t → peace t → d.envoysRespected s
+
+-- @1411 若从 s 可能达成和平的每一种后续安排都要求当前尊重使节，且从 s 确有一种后续安排能达成和平，则当前尊重使节。|用一种明列的途径条件来读 §338 的 somit。此条件由重构加入，书中没有逐项穷举谈和途径。
+theorem envoys (d : Act S) (r : S → S → Prop) (peace : S → Prop) (s : S)
+    (route : throughEnvoys d r peace s) (h : openPeace r peace s) :
+    d.envoysRespected s := by
+  obtain ⟨t,reach,endPeace⟩ := h
+  exact route t reach endPeace
+
+/-- 在两个可达情形中取一个作和平的见证。 -/
+def outcome (s : Bool) := s = true
+def next (_ _ : Bool) := True
+
+def conduct (respect : Bool) : Act Bool where
+  atWar s := s = false
+  recognized _ := True
+  envoysRespected _ := respect = true
+  attacksInstitutions _ := False
+  attacksPeacefulFamilyLife _ := False
+  attacksPrivateLife _ := False
+  attacksPrivatePersons _ := False
+
+-- @1411 在两个情形的安排中，起点 false 处于战争中，仍相互承认，尊重使节的行为符合所列要求。按 next 有一种后续情形达成和平，另有一种后续情形没有达成和平。|用两个可能后续给出「和平的可能」的读法。起点仍可接回自身，不规定何时结束战争。
+theorem remainsOpen :
+    (conduct true).atWar false ∧ (conduct true).recognized false ∧
+    order (conduct true) next outcome false ∧ openPeace next outcome false ∧
+    ∃ t, next false t ∧ ¬outcome t :=
+  ⟨rfl, trivial,
+   fun _ _ => ⟨⟨true,trivial,rfl⟩, rfl, id,id,id,id⟩,
+   ⟨true,trivial,rfl⟩,false,trivial,Bool.false_ne_true⟩
+
+-- @1411 在起点 false，若行为改为不尊重使节，交战和相互承认仍成立，按 next 仍有达成和平的可能，但所列要求未获遵守，所有谈和途径都依赖当前尊重使节的条件也不成立。|这是对同一语义模型的改动。两种安排对后续情形给出相同的可能性，区别在使节的待遇。
+theorem changedConduct :
+    (conduct false).atWar false ∧ (conduct false).recognized false ∧
+    openPeace next outcome false ∧ ¬(conduct false).envoysRespected false ∧
+    ¬order (conduct false) next outcome false ∧
+    ¬throughEnvoys (conduct false) next outcome false := by
+  have no : ¬(conduct false).envoysRespected false := Bool.false_ne_true
+  have can : openPeace next outcome false := ⟨true,trivial,rfl⟩
+  exact ⟨rfl,trivial,can,no,fun h => no (h rfl trivial).2.1,
+    fun h => no (envoys _ _ _ _ h can)⟩
+
+/-- §334 将量词分别放在给定的一桩争执和它的可能结局上。 -/
+def viaWar (admissible settled agree war : S → Prop) :=
+  ∀ s, admissible s → ¬agree s → settled s → war s
+
+-- @1411 若每一种允许的结局中，未达协议而了结争执都须经战争，且允许的结局一概未达协议，那么存在允许的已决结局，当且仅当存在允许的、既已决又经战争的结局。|只谈同一桩争执，遍历其可能结局。反向取同一见证。这里没有说一定实际出现其中哪一种。
+theorem possibility (admissible settled agree war : S → Prop)
+    (h : viaWar admissible settled agree war)
+    (no : ∀ s, admissible s → ¬agree s) :
+    (∃ s, admissible s ∧ settled s) ↔ ∃ s, admissible s ∧ settled s ∧ war s :=
+  ⟨fun ⟨s,a,d⟩ => ⟨s,a,d,h s a (no s a) d⟩,fun ⟨s,a,d,_⟩ => ⟨s,a,d⟩⟩
+
+-- @1411 所有允许的结局都要求未达协议而已决须经战争，这等价于不存在既允许、又未达协议且已决、却未经战争的结局。这里假定对每个结局都能判定是否经战争。|在给定结局集上分别检查必要条件和对例外的排除。反推时只用关于战争这一谓词的逐项排中。
+theorem noException (admissible settled agree war : S → Prop)
+    (casesWar : ∀ s, war s ∨ ¬ war s) :
+    viaWar admissible settled agree war ↔
+      ¬∃ s, admissible s ∧ ¬ agree s ∧ settled s ∧ ¬ war s := by
+  constructor
+  · exact fun h ⟨s,a,n,d,w⟩ => w (h s a n d)
+  · intro bad s a n d
+    exact (casesWar s).resolve_right fun nw => bad ⟨s,a,n,d,nw⟩
+
+end Interstate
 
 end Recheck.GPR

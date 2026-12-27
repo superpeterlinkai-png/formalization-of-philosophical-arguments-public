@@ -14,6 +14,14 @@
 ∀ {A : Type u_1} (N : A → Prop) (z : A) (s : A → A), N z → (∀ (x : A), N x → N (s x)) → (Recheck.Russell.Peano.classInd N z s ↔ Recheck.Russell.Peano.onNumbers N z s)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (N : A → Prop) (z : A) (s : A → A), N z → (∀ (x : A), N x → N (s x)) → Iff (@Recheck.Russell.Peano.classInd A N z s) (@Recheck.Russell.Peano.onNumbers A N z s)
+~~~
+
+</details>
+
 ## S2
 
 `Recheck.Russell.Peano.omitZero`　[Lean 声明与证明](../checks/Russell.lean#L30) · [原条 2365](../entries/09-Russell.md#2365)
@@ -25,6 +33,14 @@
 ~~~text
 let N := fun (n : Nat) => 0 < n; ¬N 0 ∧ (∀ (n : Nat), N n → N (n + 1)) ∧ (∀ (n m : Nat), N n → N m → n + 1 = m + 1 → n = m) ∧ (∀ (n : Nat), N n → n + 1 ≠ 0) ∧ Recheck.Russell.Peano.classInd N 0 Nat.succ ∧ ¬Recheck.Russell.Peano.onNumbers N 0 Nat.succ
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let N := fun (n : Nat) => @LT.lt Nat instLTNat 0 n; And (Not (N 0)) (And (∀ (n : Nat), N n → N (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)) (And (∀ (n m : Nat), N n → N m → @Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m 1) → @Eq Nat n m) (And (∀ (n : Nat), N n → @Ne Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) 0) (And (@Recheck.Russell.Peano.classInd Nat N 0 Nat.succ) (Not (@Recheck.Russell.Peano.onNumbers Nat N 0 Nat.succ))))))
+~~~
+
+</details>
 
 ## S3
 
@@ -38,6 +54,14 @@ let N := fun (n : Nat) => 0 < n; ¬N 0 ∧ (∀ (n : Nat), N n → N (n + 1)) �
 let N := fun (n : Nat) => n < 3; N 0 ∧ (¬∀ (n : Nat), N n → N (n + 1)) ∧ (∀ (n m : Nat), N n → N m → n + 1 = m + 1 → n = m) ∧ (∀ (n : Nat), N n → n + 1 ≠ 0) ∧ Recheck.Russell.Peano.classInd N 0 Nat.succ ∧ Recheck.Russell.Peano.onNumbers N 0 Nat.succ
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let N := fun (n : Nat) => @LT.lt Nat instLTNat n 3; And (N 0) (And (Not (∀ (n : Nat), N n → N (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))) (And (∀ (n m : Nat), N n → N m → @Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m 1) → @Eq Nat n m) (And (∀ (n : Nat), N n → @Ne Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) 0) (And (@Recheck.Russell.Peano.classInd Nat N 0 Nat.succ) (@Recheck.Russell.Peano.onNumbers Nat N 0 Nat.succ)))))
+~~~
+
+</details>
+
 ## S4
 
 `Recheck.Russell.Peano.addedCopy`　[Lean 声明与证明](../checks/Russell.lean#L63) · [原条 2365](../entries/09-Russell.md#2365)
@@ -49,6 +73,14 @@ let N := fun (n : Nat) => n < 3; N 0 ∧ (¬∀ (n : Nat), N n → N (n + 1)) �
 ~~~text
 let N := fun (x : Bool × Nat) => True; let z := (false, 0); N z ∧ (∀ (x : Bool × Nat), N x → N (Recheck.Russell.Peano.next x)) ∧ (∀ (x y : Bool × Nat), N x → N y → Recheck.Russell.Peano.next x = Recheck.Russell.Peano.next y → x = y) ∧ (∀ (x : Bool × Nat), N x → Recheck.Russell.Peano.next x ≠ z) ∧ ¬Recheck.Russell.Peano.classInd N z Recheck.Russell.Peano.next
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let N := fun (x : Prod Bool Nat) => True; let z := @Prod.mk Bool Nat false 0; And (N z) (And (∀ (x : Prod Bool Nat), N x → N (Recheck.Russell.Peano.next x)) (And (∀ (x y : Prod Bool Nat), N x → N y → @Eq (Prod Bool Nat) (Recheck.Russell.Peano.next x) (Recheck.Russell.Peano.next y) → @Eq (Prod Bool Nat) x y) (And (∀ (x : Prod Bool Nat), N x → @Ne (Prod Bool Nat) (Recheck.Russell.Peano.next x) z) (Not (@Recheck.Russell.Peano.classInd (Prod Bool Nat) N z Recheck.Russell.Peano.next)))))
+~~~
+
+</details>
 
 ## S5
 
@@ -62,6 +94,14 @@ let N := fun (x : Bool × Nat) => True; let z := (false, 0); N z ∧ (∀ (x : B
 let N := fun (x : Bool) => True; N false ∧ (∀ (x : Bool), N x → N (Recheck.Russell.Peano.one x)) ∧ (¬∀ (x y : Bool), N x → N y → Recheck.Russell.Peano.one x = Recheck.Russell.Peano.one y → x = y) ∧ (∀ (x : Bool), N x → Recheck.Russell.Peano.one x ≠ false) ∧ Recheck.Russell.Peano.classInd N false Recheck.Russell.Peano.one
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let N := fun (x : Bool) => True; And (N false) (And (∀ (x : Bool), N x → N (Recheck.Russell.Peano.one x)) (And (Not (∀ (x y : Bool), N x → N y → @Eq Bool (Recheck.Russell.Peano.one x) (Recheck.Russell.Peano.one y) → @Eq Bool x y)) (And (∀ (x : Bool), N x → @Ne Bool (Recheck.Russell.Peano.one x) false) (@Recheck.Russell.Peano.classInd Bool N false Recheck.Russell.Peano.one))))
+~~~
+
+</details>
+
 ## S6
 
 `Recheck.Russell.Peano.clock`　[Lean 声明与证明](../checks/Russell.lean#L97) · [原条 2365](../entries/09-Russell.md#2365)
@@ -74,17 +114,33 @@ let N := fun (x : Bool) => True; N false ∧ (∀ (x : Bool), N x → N (Recheck
 let N := fun (n : Nat) => n < 24; N 0 ∧ (∀ (x : Nat), N x → N (Recheck.Russell.Peano.tick x)) ∧ (∀ (x y : Nat), N x → N y → Recheck.Russell.Peano.tick x = Recheck.Russell.Peano.tick y → x = y) ∧ (¬∀ (x : Nat), N x → Recheck.Russell.Peano.tick x ≠ 0) ∧ Recheck.Russell.Peano.classInd N 0 Recheck.Russell.Peano.tick
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let N := fun (n : Nat) => @LT.lt Nat instLTNat n 24; And (N 0) (And (∀ (x : Nat), N x → N (Recheck.Russell.Peano.tick x)) (And (∀ (x y : Nat), N x → N y → @Eq Nat (Recheck.Russell.Peano.tick x) (Recheck.Russell.Peano.tick y) → @Eq Nat x y) (And (Not (∀ (x : Nat), N x → @Ne Nat (Recheck.Russell.Peano.tick x) 0)) (@Recheck.Russell.Peano.classInd Nat N 0 Recheck.Russell.Peano.tick))))
+~~~
+
+</details>
+
 ## S7
 
 `Recheck.Russell.Peano.skipOne`　[Lean 声明与证明](../checks/Russell.lean#L119) · [原条 2365](../entries/09-Russell.md#2365)
 
-取零和二，后继仍为加一。全域传递的归纳成立，只从数走的归纳失败。
+数域只取零和二，后继仍为加一。零是数，数的后继相同便是同一个数，且数的后继不会是零。从零出发并要求性质在全域随取后继保持，能推出所有数都有该性质。若只要求以数为起点时保持，这条归纳就不成立。
 
 **范围**　这个反例保留零和后继的两条不相混条件，缺少数域的封闭。与删去零的例子分开。
 
 ~~~text
 let N := fun (n : Nat) => n = 0 ∨ n = 2; N 0 ∧ (∀ (n m : Nat), N n → N m → n + 1 = m + 1 → n = m) ∧ (∀ (n : Nat), N n → n + 1 ≠ 0) ∧ Recheck.Russell.Peano.classInd N 0 Nat.succ ∧ ¬Recheck.Russell.Peano.onNumbers N 0 Nat.succ
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let N := fun (n : Nat) => Or (@Eq Nat n 0) (@Eq Nat n 2); And (N 0) (And (∀ (n m : Nat), N n → N m → @Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m 1) → @Eq Nat n m) (And (∀ (n : Nat), N n → @Ne Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) 0) (And (@Recheck.Russell.Peano.classInd Nat N 0 Nat.succ) (Not (@Recheck.Russell.Peano.onNumbers Nat N 0 Nat.succ)))))
+~~~
+
+</details>
 
 ## S8
 
@@ -98,17 +154,33 @@ let N := fun (n : Nat) => n = 0 ∨ n = 2; N 0 ∧ (∀ (n m : Nat), N n → N m
 Recheck.Russell.Peano.nonnegativeRat 0 ∧ (∀ (x : PhilosophyLean.Frege.Book.Signed.M), Recheck.Russell.Peano.nonnegativeRat x → Recheck.Russell.Peano.nonnegativeRat (x + 1)) ∧ (∀ (x y : PhilosophyLean.Frege.Book.Signed.M), Recheck.Russell.Peano.nonnegativeRat x → Recheck.Russell.Peano.nonnegativeRat y → x + 1 = y + 1 → x = y) ∧ (∀ (x : PhilosophyLean.Frege.Book.Signed.M), Recheck.Russell.Peano.nonnegativeRat x → x + 1 ≠ 0) ∧ ¬Recheck.Russell.Peano.classInd Recheck.Russell.Peano.nonnegativeRat 0 fun (x : PhilosophyLean.Frege.Book.Signed.M) => x + 1
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (Recheck.Russell.Peano.nonnegativeRat 0) (And (∀ (x : PhilosophyLean.Frege.Book.Signed.M), Recheck.Russell.Peano.nonnegativeRat x → Recheck.Russell.Peano.nonnegativeRat (@HAdd.hAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instAddM) x 1)) (And (∀ (x y : PhilosophyLean.Frege.Book.Signed.M), Recheck.Russell.Peano.nonnegativeRat x → Recheck.Russell.Peano.nonnegativeRat y → @Eq PhilosophyLean.Frege.Book.Signed.M (@HAdd.hAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instAddM) x 1) (@HAdd.hAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instAddM) y 1) → @Eq PhilosophyLean.Frege.Book.Signed.M x y) (And (∀ (x : PhilosophyLean.Frege.Book.Signed.M), Recheck.Russell.Peano.nonnegativeRat x → @Ne PhilosophyLean.Frege.Book.Signed.M (@HAdd.hAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instAddM) x 1) 0) (Not (@Recheck.Russell.Peano.classInd PhilosophyLean.Frege.Book.Signed.M Recheck.Russell.Peano.nonnegativeRat 0 fun (x : PhilosophyLean.Frege.Book.Signed.M) => @HAdd.hAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.M (@instHAdd PhilosophyLean.Frege.Book.Signed.M PhilosophyLean.Frege.Book.Signed.instAddM) x 1)))))
+~~~
+
+</details>
+
 ## S9
 
 `Recheck.Russell.Peano.omittedClass`　[Lean 声明与证明](../checks/Russell.lean#L161) · [原条 2365](../entries/09-Russell.md#2365)
 
-把所有谓词中恰好表示数域的那个从「类」中去掉，余五条按 1908 年字面仍成立。
+把偶自然数当作数，后继取加二。偶数谓词本身不在所列类中。零是数，数的后继是数，数的后继相同则原数相同，且后继不为零。凡列出的类，若含零并对加二封闭，就含全部这样的数，且确有列出的类含零并对加二封闭。
 
 **范围**　第六例。这里改变「类」这个谓词，保留「是数」的解释。若论理系统已规定每个谓词都给一类，便不可照搬。
 
 ~~~text
 ¬Recheck.Russell.Peano.listed Recheck.Russell.Peano.evenSlot ∧ Recheck.Russell.Peano.evenSlot 0 ∧ (∀ (x : Nat), Recheck.Russell.Peano.evenSlot x → Recheck.Russell.Peano.evenSlot (x + 2)) ∧ (∀ (P : Nat → Prop), Recheck.Russell.Peano.listed P → P 0 → (∀ (x : Nat), P x → P (x + 2)) → ∀ (x : Nat), Recheck.Russell.Peano.evenSlot x → P x) ∧ (∀ (x y : Nat), Recheck.Russell.Peano.evenSlot x → Recheck.Russell.Peano.evenSlot y → x + 2 = y + 2 → x = y) ∧ (∀ (x : Nat), Recheck.Russell.Peano.evenSlot x → x + 2 ≠ 0) ∧ ∃ (P : Nat → Prop), Recheck.Russell.Peano.listed P ∧ P 0 ∧ ∀ (x : Nat), P x → P (x + 2)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (Not (Recheck.Russell.Peano.listed Recheck.Russell.Peano.evenSlot)) (And (Recheck.Russell.Peano.evenSlot 0) (And (∀ (x : Nat), Recheck.Russell.Peano.evenSlot x → Recheck.Russell.Peano.evenSlot (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x 2)) (And (∀ (P : Nat → Prop), Recheck.Russell.Peano.listed P → P 0 → (∀ (x : Nat), P x → P (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x 2)) → ∀ (x : Nat), Recheck.Russell.Peano.evenSlot x → P x) (And (∀ (x y : Nat), Recheck.Russell.Peano.evenSlot x → Recheck.Russell.Peano.evenSlot y → @Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x 2) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) y 2) → @Eq Nat x y) (And (∀ (x : Nat), Recheck.Russell.Peano.evenSlot x → @Ne Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x 2) 0) (@Exists (Nat → Prop) fun (P : Nat → Prop) => And (Recheck.Russell.Peano.listed P) (And (P 0) (∀ (x : Nat), P x → P (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x 2)))))))))
+~~~
+
+</details>
 
 ## S10
 
@@ -122,6 +194,14 @@ Recheck.Russell.Peano.nonnegativeRat 0 ∧ (∀ (x : PhilosophyLean.Frege.Book.S
 ∀ {A : Type u_1} (N : A → Prop) (z : A) (s : A → A), ¬N z → (Recheck.Russell.Peano.onNumbers N z s ↔ ∀ (x : A), ¬N x)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (N : A → Prop) (z : A) (s : A → A), Not (N z) → Iff (@Recheck.Russell.Peano.onNumbers A N z s) (∀ (x : A), Not (N x))
+~~~
+
+</details>
+
 ## S11
 
 `Recheck.Russell.Peano.shortList`　[Lean 声明与证明](../checks/Russell.lean#L194) · [原条 2365](../entries/09-Russell.md#2365)
@@ -133,6 +213,14 @@ Recheck.Russell.Peano.nonnegativeRat 0 ∧ (∀ (x : PhilosophyLean.Frege.Book.S
 ~~~text
 ∀ (k : Nat), 0 < k → let N := fun (x : Nat) => x < k; N 0 ∧ (¬∀ (x : Nat), N x → N (x + 1)) ∧ (∀ (x y : Nat), N x → N y → x + 1 = y + 1 → x = y) ∧ (∀ (x : Nat), N x → x + 1 ≠ 0) ∧ Recheck.Russell.Peano.classInd N 0 Nat.succ ∧ Recheck.Russell.Peano.onNumbers N 0 Nat.succ
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (k : Nat), @LT.lt Nat instLTNat 0 k → let N := fun (x : Nat) => @LT.lt Nat instLTNat x k; And (N 0) (And (Not (∀ (x : Nat), N x → N (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x 1))) (And (∀ (x y : Nat), N x → N y → @Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x 1) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) y 1) → @Eq Nat x y) (And (∀ (x : Nat), N x → @Ne Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x 1) 0) (And (@Recheck.Russell.Peano.classInd Nat N 0 Nat.succ) (@Recheck.Russell.Peano.onNumbers Nat N 0 Nat.succ)))))
+~~~
+
+</details>
 
 ## S12
 
@@ -146,6 +234,14 @@ Recheck.Russell.Peano.nonnegativeRat 0 ∧ (∀ (x : PhilosophyLean.Frege.Book.S
 let N := fun (x : Nat) => True; let s := fun (n : Nat) => n + 2; N 0 ∧ (∀ (n : Nat), N n → N (s n)) ∧ (∀ (n m : Nat), N n → N m → s n = s m → n = m) ∧ (∀ (n : Nat), N n → s n ≠ 0) ∧ ¬Recheck.Russell.Peano.classInd N 0 s ∧ ¬Recheck.Russell.Peano.onNumbers N 0 s
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let N := fun (x : Nat) => True; let s := fun (n : Nat) => @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 2; And (N 0) (And (∀ (n : Nat), N n → N (s n)) (And (∀ (n m : Nat), N n → N m → @Eq Nat (s n) (s m) → @Eq Nat n m) (And (∀ (n : Nat), N n → @Ne Nat (s n) 0) (And (Not (@Recheck.Russell.Peano.classInd Nat N 0 s)) (Not (@Recheck.Russell.Peano.onNumbers Nat N 0 s))))))
+~~~
+
+</details>
+
 ## S13
 
 `Recheck.Russell.Peano.dropOne`　[Lean 声明与证明](../checks/Russell.lean#L251) · [原条 2365](../entries/09-Russell.md#2365)
@@ -157,6 +253,14 @@ let N := fun (x : Nat) => True; let s := fun (n : Nat) => n + 2; N 0 ∧ (∀ (n
 ~~~text
 ∀ {A : Type u_1} (H : PhilosophyLean.Russell.Book.Arithmetic A) (x : A), (Recheck.Russell.Peano.shift H 1).numbers x ↔ H.numbers x ∧ x ≠ H.first
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (H : PhilosophyLean.Russell.Book.Arithmetic A) (x : A), Iff (@PhilosophyLean.Russell.Book.Arithmetic.numbers A (@Recheck.Russell.Peano.shift A H 1) x) (And (@PhilosophyLean.Russell.Book.Arithmetic.numbers A H x) (@Ne A x (@PhilosophyLean.Russell.Book.Arithmetic.first A H)))
+~~~
+
+</details>
 
 ## S14
 
@@ -170,6 +274,14 @@ let N := fun (x : Nat) => True; let s := fun (n : Nat) => n + 2; N 0 ∧ (∀ (n
 ∀ {A : Type u_1} (H : PhilosophyLean.Russell.Book.Arithmetic A), ∃ (f : Nat → PhilosophyLean.Russell.Book.Arithmetic A), (∀ (i : Nat), (f i).succ = H.succ) ∧ ∀ (i j : Nat), (f i).first = (f j).first → i = j
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (H : PhilosophyLean.Russell.Book.Arithmetic A), @Exists (Nat → PhilosophyLean.Russell.Book.Arithmetic A) fun (f : Nat → PhilosophyLean.Russell.Book.Arithmetic A) => And (∀ (i : Nat), @Eq (A → A) (@PhilosophyLean.Russell.Book.Arithmetic.succ A (f i)) (@PhilosophyLean.Russell.Book.Arithmetic.succ A H)) (∀ (i j : Nat), @Eq A (@PhilosophyLean.Russell.Book.Arithmetic.first A (f i)) (@PhilosophyLean.Russell.Book.Arithmetic.first A (f j)) → @Eq Nat i j)
+~~~
+
+</details>
+
 ## S15
 
 `Recheck.Russell.Heredity.emended`　[Lean 声明与证明](../checks/Russell.lean#L278) · [原条 2373](../entries/09-Russell.md#2373)
@@ -181,6 +293,14 @@ let N := fun (x : Nat) => True; let s := fun (n : Nat) => n + 2; N 0 ∧ (∀ (n
 ~~~text
 Recheck.Russell.Heredity.closed fun (n : Nat) => 1000 ≤ n
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Recheck.Russell.Heredity.closed fun (n : Nat) => @LE.le Nat instLENat 1000 n
+~~~
+
+</details>
 
 ## S16
 
@@ -194,6 +314,14 @@ Recheck.Russell.Heredity.closed fun (n : Nat) => 1000 ≤ n
 let P := fun (n : Nat) => n = 0 ∨ 100 ≤ n; P 0 ∧ Recheck.Russell.Heredity.containsTail P ∧ ¬Recheck.Russell.Heredity.closed P
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let P := fun (n : Nat) => Or (@Eq Nat n 0) (@LE.le Nat instLENat 100 n); And (P 0) (And (Recheck.Russell.Heredity.containsTail P) (Not (Recheck.Russell.Heredity.closed P)))
+~~~
+
+</details>
+
 ## S17
 
 `Recheck.Russell.Heredity.tails`　[Lean 声明与证明](../checks/Russell.lean#L289) · [原条 2373](../entries/09-Russell.md#2373)
@@ -205,6 +333,14 @@ let P := fun (n : Nat) => n = 0 ∨ 100 ≤ n; P 0 ∧ Recheck.Russell.Heredity.
 ~~~text
 ∀ (P : Nat → Prop), Recheck.Russell.Heredity.closed P ↔ (∀ (n : Nat), ¬P n) ∨ ∃ (k : Nat), ∀ (n : Nat), P n ↔ k ≤ n
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (P : Nat → Prop), Iff (Recheck.Russell.Heredity.closed P) (Or (∀ (n : Nat), Not (P n)) (@Exists Nat fun (k : Nat) => ∀ (n : Nat), Iff (P n) (@LE.le Nat instLENat k n)))
+~~~
+
+</details>
 
 ## S18
 
@@ -218,6 +354,14 @@ let P := fun (n : Nat) => n = 0 ∨ 100 ≤ n; P 0 ∧ Recheck.Russell.Heredity.
 ¬PhilosophyLean.Russell.Book.ancestorOf PhilosophyLean.Russell.Book.dyadicStep (true, 3) (false, 3)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Not (@PhilosophyLean.Russell.Book.ancestorOf (Prod Bool Nat) PhilosophyLean.Russell.Book.dyadicStep (@Prod.mk Bool Nat true 3) (@Prod.mk Bool Nat false 3))
+~~~
+
+</details>
+
 ## S19
 
 `Recheck.Russell.Dyadic.sameAnswer`　[Lean 声明与证明](../checks/Russell.lean#L325) · [原条 2377](../entries/09-Russell.md#2377)
@@ -229,6 +373,14 @@ let P := fun (n : Nat) => n = 0 ∨ 100 ≤ n; P 0 ∧ Recheck.Russell.Heredity.
 ~~~text
 ¬PhilosophyLean.Russell.Book.ancestorOf Recheck.Russell.Dyadic.viaValues (false, 3) (true, 3)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+Not (@PhilosophyLean.Russell.Book.ancestorOf Recheck.Russell.Dyadic.Point Recheck.Russell.Dyadic.viaValues (@Prod.mk Bool Nat false 3) (@Prod.mk Bool Nat true 3))
+~~~
+
+</details>
 
 ## S20
 
@@ -242,6 +394,14 @@ let P := fun (n : Nat) => n = 0 ∨ 100 ≤ n; P 0 ∧ Recheck.Russell.Heredity.
 PhilosophyLean.Russell.Book.ancestorOf Recheck.Russell.Dyadic.viaValues (true, 3) (false, 3)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+@PhilosophyLean.Russell.Book.ancestorOf Recheck.Russell.Dyadic.Point Recheck.Russell.Dyadic.viaValues (@Prod.mk Bool Nat true 3) (@Prod.mk Bool Nat false 3)
+~~~
+
+</details>
+
 ## S21
 
 `Recheck.Russell.Line.tighten`　[Lean 声明与证明](../checks/Russell.lean#L356) · [原条 2392](../entries/09-Russell.md#2392)
@@ -254,11 +414,19 @@ PhilosophyLean.Russell.Book.ancestorOf Recheck.Russell.Dyadic.viaValues (true, 3
 ∀ {A : Type u_1} {B : A → A → A → Prop} {a b c d : A}, PhilosophyLean.Russell.Book.Orders.SixLaws B → B a c d → B a b c → B b c d
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop} {a b c d : A}, @PhilosophyLean.Russell.Book.Orders.SixLaws A B → B a c d → B a b c → B b c d
+~~~
+
+</details>
+
 ## S22
 
 `Recheck.Russell.Line.splice`　[Lean 声明与证明](../checks/Russell.lean#L363) · [原条 2399](../entries/09-Russell.md#2399)
 
-a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项，余下三项仍按此顺序有介于关系。
+设介于关系满足所列各律。若 b 介于 a 和 c 之间，c 介于 b 和 d 之间，则 b 和 c 各自介于 a 和 d 之间。
 
 **范围**　用到第 5 条。这里不要求点间另有新点。
 
@@ -266,17 +434,33 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {B : A → A → A → Prop} {a b c d : A}, PhilosophyLean.Russell.Book.Orders.BetweenLaws B → B a b c → B b c d → B a b d ∧ B a c d
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop} {a b c d : A}, @PhilosophyLean.Russell.Book.Orders.BetweenLaws A B → B a b c → B b c d → And (B a b d) (B a c d)
+~~~
+
+</details>
+
 ## S23
 
 `Recheck.Russell.Line.swapAnchors`　[Lean 声明与证明](../checks/Russell.lean#L367) · [原条 2401](../entries/09-Russell.md#2401)
 
-按介于关系定义的直线不随给定两点的交换而变。
+若居间关系 B 在交换两端时保持，则任取两点 a 和 b，按 B 定义的直线不因交换 a 和 b 而改变。
 
 **范围**　只要求介于关系允许交换两端，所生的方向尚未比较。
 
 ~~~text
 ∀ {A : Type u_1} {B : A → A → A → Prop}, (∀ {r s t : A}, B r s t → B t s r) → ∀ (a b : A), PhilosophyLean.Russell.Book.Orders.line B a b = PhilosophyLean.Russell.Book.Orders.line B b a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop}, (∀ {r s t : A}, B r s t → B t s r) → ∀ (a b : A), @Eq (A → Prop) (@PhilosophyLean.Russell.Book.Orders.line A B a b) (@PhilosophyLean.Russell.Book.Orders.line A B b a)
+~~~
+
+</details>
 
 ## S24
 
@@ -290,17 +474,33 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {B : A → A → A → Prop} {a b c : A}, PhilosophyLean.Russell.Book.Orders.BetweenLaws B → B a b c → PhilosophyLean.Russell.Book.Orders.line B a c = PhilosophyLean.Russell.Book.Orders.line B a b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop} {a b c : A}, @PhilosophyLean.Russell.Book.Orders.BetweenLaws A B → B a b c → @Eq (A → Prop) (@PhilosophyLean.Russell.Book.Orders.line A B a c) (@PhilosophyLean.Russell.Book.Orders.line A B a b)
+~~~
+
+</details>
+
 ## S25
 
 `Recheck.Russell.Line.slide`　[Lean 声明与证明](../checks/Russell.lean#L408) · [原条 2401](../entries/09-Russell.md#2401)
 
-保持第一点，沿线另取异于它的第二点，得到同一直线。
+若 B 满足居间公理，x 在由 a、b 定出的直线上且 x 不同于 a，则 a、b 和 a、x 所定出的直线相同。
 
 **范围**　两点在原来线上的相对方向没有限制。
 
 ~~~text
 ∀ {A : Type u_1} {B : A → A → A → Prop} {a b x : A}, PhilosophyLean.Russell.Book.Orders.BetweenLaws B → a ≠ x → PhilosophyLean.Russell.Book.Orders.line B a b x → PhilosophyLean.Russell.Book.Orders.line B a b = PhilosophyLean.Russell.Book.Orders.line B a x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop} {a b x : A}, @PhilosophyLean.Russell.Book.Orders.BetweenLaws A B → @Ne A a x → @PhilosophyLean.Russell.Book.Orders.line A B a b x → @Eq (A → Prop) (@PhilosophyLean.Russell.Book.Orders.line A B a b) (@PhilosophyLean.Russell.Book.Orders.line A B a x)
+~~~
+
+</details>
 
 ## S26
 
@@ -314,17 +514,33 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {B : A → A → A → Prop} {a b x y : A}, PhilosophyLean.Russell.Book.Orders.BetweenLaws B → PhilosophyLean.Russell.Book.Orders.line B a b x → PhilosophyLean.Russell.Book.Orders.line B a b y → x ≠ y → PhilosophyLean.Russell.Book.Orders.line B a b = PhilosophyLean.Russell.Book.Orders.line B x y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop} {a b x y : A}, @PhilosophyLean.Russell.Book.Orders.BetweenLaws A B → @PhilosophyLean.Russell.Book.Orders.line A B a b x → @PhilosophyLean.Russell.Book.Orders.line A B a b y → @Ne A x y → @Eq (A → Prop) (@PhilosophyLean.Russell.Book.Orders.line A B a b) (@PhilosophyLean.Russell.Book.Orders.line A B x y)
+~~~
+
+</details>
+
 ## S27
 
 `Recheck.Russell.Line.relativeTo`　[Lean 声明与证明](../checks/Russell.lean#L436) · [原条 2398](../entries/09-Russell.md#2398)
 
-从左向右一对点若都在 a 之前、都在 a 之后或分居两侧，三点的中间项依次为右点、左点或 a。
+若 B 满足居间公理，x、y 按同一对基点 a、b 分别在第 i、j 区，且 i\<j 或同区内 x 居左，则 j=0 时 y 在 x 与 a 之间，i≥2 时 x 在 a 与 y 之间，i=0 且 j≥2 时 a 在 x 与 y 之间。
 
 **范围**　按五区的原定义逐区推出。a 本身为所取一点时三项条件均不触发。
 
 ~~~text
 ∀ {A : Type u_1} {B : A → A → A → Prop} {a b x y : A}, PhilosophyLean.Russell.Book.Orders.BetweenLaws B → ∀ {i j : Nat}, PhilosophyLean.Russell.Book.Orders.Zone B a b x i → PhilosophyLean.Russell.Book.Orders.Zone B a b y j → i < j ∨ i = j ∧ PhilosophyLean.Russell.Book.Orders.localLeft B a b i x y → Recheck.Russell.Line.Relative B a x y i j
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop} {a b x y : A}, @PhilosophyLean.Russell.Book.Orders.BetweenLaws A B → ∀ {i j : Nat}, @PhilosophyLean.Russell.Book.Orders.Zone A B a b x i → @PhilosophyLean.Russell.Book.Orders.Zone A B a b y j → Or (@LT.lt Nat instLTNat i j) (And (@Eq Nat i j) (@PhilosophyLean.Russell.Book.Orders.localLeft A B a b i x y)) → @Recheck.Russell.Line.Relative A B a x y i j
+~~~
+
+</details>
 
 ## S28
 
@@ -338,6 +554,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {B : A → A → A → Prop} {a b : A}, PhilosophyLean.Russell.Book.Orders.BetweenLaws B → a ≠ b → ∀ {l m r : Subtype (PhilosophyLean.Russell.Book.Orders.line B a b)}, PhilosophyLean.Russell.Book.Orders.leftOf B a b l m → PhilosophyLean.Russell.Book.Orders.leftOf B a b m r → B l.val m.val r.val
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop} {a b : A}, @PhilosophyLean.Russell.Book.Orders.BetweenLaws A B → @Ne A a b → ∀ {l m r : @Subtype A (@PhilosophyLean.Russell.Book.Orders.line A B a b)}, @PhilosophyLean.Russell.Book.Orders.leftOf A B a b l m → @PhilosophyLean.Russell.Book.Orders.leftOf A B a b m r → B (@Subtype.val A (@PhilosophyLean.Russell.Book.Orders.line A B a b) l) (@Subtype.val A (@PhilosophyLean.Russell.Book.Orders.line A B a b) m) (@Subtype.val A (@PhilosophyLean.Russell.Book.Orders.line A B a b) r)
+~~~
+
+</details>
+
 ## S29
 
 `Recheck.Russell.Line.recoverAll`　[Lean 声明与证明](../checks/Russell.lean#L506) · [原条 2398](../entries/09-Russell.md#2398)
@@ -349,6 +573,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ~~~text
 ∀ {A : Type u_1} {B : A → A → A → Prop} {a b : A}, PhilosophyLean.Russell.Book.Orders.BetweenLaws B → a ≠ b → ∀ (l m r : Subtype (PhilosophyLean.Russell.Book.Orders.line B a b)), B l.val m.val r.val ↔ PhilosophyLean.Russell.Book.Orders.leftOf B a b l m ∧ PhilosophyLean.Russell.Book.Orders.leftOf B a b m r ∨ PhilosophyLean.Russell.Book.Orders.leftOf B a b r m ∧ PhilosophyLean.Russell.Book.Orders.leftOf B a b m l
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop} {a b : A}, @PhilosophyLean.Russell.Book.Orders.BetweenLaws A B → @Ne A a b → ∀ (l m r : @Subtype A (@PhilosophyLean.Russell.Book.Orders.line A B a b)), Iff (B (@Subtype.val A (@PhilosophyLean.Russell.Book.Orders.line A B a b) l) (@Subtype.val A (@PhilosophyLean.Russell.Book.Orders.line A B a b) m) (@Subtype.val A (@PhilosophyLean.Russell.Book.Orders.line A B a b) r)) (Or (And (@PhilosophyLean.Russell.Book.Orders.leftOf A B a b l m) (@PhilosophyLean.Russell.Book.Orders.leftOf A B a b m r)) (And (@PhilosophyLean.Russell.Book.Orders.leftOf A B a b r m) (@PhilosophyLean.Russell.Book.Orders.leftOf A B a b m l)))
+~~~
+
+</details>
 
 ## S30
 
@@ -362,6 +594,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {B : A → A → A → Prop}, PhilosophyLean.Russell.Book.Orders.SixLaws B → (PhilosophyLean.Russell.Book.Orders.BetweenLaws B ↔ ∀ (a b : A), a ≠ b → ∀ (l m r : Subtype (PhilosophyLean.Russell.Book.Orders.line B a b)), PhilosophyLean.Russell.Book.Orders.leftOf B a b l m → PhilosophyLean.Russell.Book.Orders.leftOf B a b m r → B l.val m.val r.val)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : A → A → A → Prop}, @PhilosophyLean.Russell.Book.Orders.SixLaws A B → Iff (@PhilosophyLean.Russell.Book.Orders.BetweenLaws A B) (∀ (a b : A), @Ne A a b → ∀ (l m r : @Subtype A (@PhilosophyLean.Russell.Book.Orders.line A B a b)), @PhilosophyLean.Russell.Book.Orders.leftOf A B a b l m → @PhilosophyLean.Russell.Book.Orders.leftOf A B a b m r → B (@Subtype.val A (@PhilosophyLean.Russell.Book.Orders.line A B a b) l) (@Subtype.val A (@PhilosophyLean.Russell.Book.Orders.line A B a b) m) (@Subtype.val A (@PhilosophyLean.Russell.Book.Orders.line A B a b) r))
+~~~
+
+</details>
+
 ## S31
 
 `Recheck.Russell.Circle.Laws.rot`　[Lean 声明与证明](../checks/Russell.lean#L572) · [原条 2395](../entries/09-Russell.md#2395)
@@ -373,6 +613,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ~~~text
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d : A}, Recheck.Russell.Circle.Laws S → S a b c d → S b c d a
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d : A}, @Recheck.Russell.Circle.Laws A S → S a b c d → S b c d a
+~~~
+
+</details>
 
 ## S32
 
@@ -386,6 +634,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d : A}, Recheck.Russell.Circle.Laws S → S a b c d → S d a b c
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d : A}, @Recheck.Russell.Circle.Laws A S → S a b c d → S d a b c
+~~~
+
+</details>
+
 ## S33
 
 `Recheck.Russell.Circle.Laws.half`　[Lean 声明与证明](../checks/Russell.lean#L578) · [原条 2395](../entries/09-Russell.md#2395)
@@ -397,6 +653,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ~~~text
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d : A}, Recheck.Russell.Circle.Laws S → S a b c d → S c d a b
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d : A}, @Recheck.Russell.Circle.Laws A S → S a b c d → S c d a b
+~~~
+
+</details>
 
 ## S34
 
@@ -410,6 +674,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d : A}, Recheck.Russell.Circle.Laws S → S a b c d → b ≠ c
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d : A}, @Recheck.Russell.Circle.Laws A S → S a b c d → @Ne A b c
+~~~
+
+</details>
+
 ## S35
 
 `Recheck.Russell.Circle.Laws.omit`　[Lean 声明与证明](../checks/Russell.lean#L586) · [原条 2395](../entries/09-Russell.md#2395)
@@ -421,6 +693,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ~~~text
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d e : A}, Recheck.Russell.Circle.Laws S → S a b c d → S a c d e → S a b d e ∧ S a b c e ∧ S b c d e
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {a b c d e : A}, @Recheck.Russell.Circle.Laws A S → S a b c d → S a c d e → And (S a b d e) (And (S a b c e) (S b c d e))
+~~~
+
+</details>
 
 ## S36
 
@@ -434,6 +714,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A}, Recheck.Russell.Circle.Laws S → ∀ {x y z : Recheck.Russell.Circle.Rest p}, x ≠ y → x ≠ z → y ≠ z → Recheck.Russell.Circle.cut S p x y z ∨ Recheck.Russell.Circle.cut S p y z x ∨ Recheck.Russell.Circle.cut S p z x y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A}, @Recheck.Russell.Circle.Laws A S → ∀ {x y z : @Recheck.Russell.Circle.Rest A p}, @Ne (@Recheck.Russell.Circle.Rest A p) x y → @Ne (@Recheck.Russell.Circle.Rest A p) x z → @Ne (@Recheck.Russell.Circle.Rest A p) y z → Or (@Recheck.Russell.Circle.cut A S p x y z) (Or (@Recheck.Russell.Circle.cut A S p y z x) (@Recheck.Russell.Circle.cut A S p z x y))
+~~~
+
+</details>
+
 ## S37
 
 `Recheck.Russell.Circle.openAt`　[Lean 声明与证明](../checks/Russell.lean#L603) · [原条 2395](../entries/09-Russell.md#2395)
@@ -445,6 +733,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ~~~text
 ∀ {A : Type u_1} {S : A → A → A → A → Prop}, Recheck.Russell.Circle.Laws S → ∀ (p : A), PhilosophyLean.Russell.Book.Orders.BetweenLaws (Recheck.Russell.Circle.cut S p)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop}, @Recheck.Russell.Circle.Laws A S → ∀ (p : A), @PhilosophyLean.Russell.Book.Orders.BetweenLaws (@Recheck.Russell.Circle.Rest A p) (@Recheck.Russell.Circle.cut A S p)
+~~~
+
+</details>
 
 ## S38
 
@@ -458,11 +754,19 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, Recheck.Russell.Circle.round4 R j k l i → Recheck.Russell.Circle.round4 R i j k l
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, @Recheck.Russell.Circle.round4 D R j k l i → @Recheck.Russell.Circle.round4 D R i j k l
+~~~
+
+</details>
+
 ## S39
 
 `Recheck.Russell.Circle.earliest`　[Lean 声明与证明](../checks/Russell.lean#L656) · [原条 2395](../entries/09-Russell.md#2395)
 
-严格序中四个不同点必有一个最早的点。
+严格全序中任取四个互异的点，其中必有一个点先于其余三个。
 
 **范围**　逐对比较，未使用良序或选择。
 
@@ -470,17 +774,33 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, PhilosophyLean.Russell.Book.Serial R → i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l → Recheck.Russell.Circle.front R i j k l ∨ Recheck.Russell.Circle.front R j k l i ∨ Recheck.Russell.Circle.front R k l i j ∨ Recheck.Russell.Circle.front R l i j k
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, @PhilosophyLean.Russell.Book.Serial D R → @Ne D i j → @Ne D i k → @Ne D i l → @Ne D j k → @Ne D j l → @Ne D k l → Or (@Recheck.Russell.Circle.front D R i j k l) (Or (@Recheck.Russell.Circle.front D R j k l i) (Or (@Recheck.Russell.Circle.front D R k l i j) (@Recheck.Russell.Circle.front D R l i j k)))
+~~~
+
+</details>
+
 ## S40
 
 `Recheck.Russell.Circle.fromFront`　[Lean 声明与证明](../checks/Russell.lean#L677) · [原条 2395](../entries/09-Russell.md#2395)
 
-若每个递增四项都给分隔，且一组已分隔的四点中第一项最早，则只剩两个方向。
+若 S 满足分隔公理、R 是严格全序且每组严格递增四项的像满足 S，给定四项 i、j、k、l 的像满足 S 且 i 最早，则四项按 R 构成圆周交错排列。
 
 **范围**　选定起点后，第三项必须在第二、第四项之间，否则与分隔的排他性冲突。
 
 ~~~text
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {D : Type u_1} {R : D → D → Prop} {i j k l : D} (f : D → A), Recheck.Russell.Circle.Laws S → PhilosophyLean.Russell.Book.Serial R → (∀ (a b c d : D), Recheck.Russell.Circle.order4 R a b c d → S (f a) (f b) (f c) (f d)) → S (f i) (f j) (f k) (f l) → Recheck.Russell.Circle.front R i j k l → Recheck.Russell.Circle.round4 R i j k l
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {D : Type u_1} {R : D → D → Prop} {i j k l : D} (f : D → A), @Recheck.Russell.Circle.Laws A S → @PhilosophyLean.Russell.Book.Serial D R → (∀ (a b c d : D), @Recheck.Russell.Circle.order4 D R a b c d → S (f a) (f b) (f c) (f d)) → S (f i) (f j) (f k) (f l) → @Recheck.Russell.Circle.front D R i j k l → @Recheck.Russell.Circle.round4 D R i j k l
+~~~
+
+</details>
 
 ## S41
 
@@ -494,17 +814,33 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {D : Type u_1} {R : D → D → Prop} (f : D → A), Recheck.Russell.Circle.Laws S → PhilosophyLean.Russell.Book.Serial R → (∀ (a b c d : D), Recheck.Russell.Circle.order4 R a b c d → S (f a) (f b) (f c) (f d)) → ∀ (i j k l : D), S (f i) (f j) (f k) (f l) ↔ Recheck.Russell.Circle.round4 R i j k l
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {D : Type u_1} {R : D → D → Prop} (f : D → A), @Recheck.Russell.Circle.Laws A S → @PhilosophyLean.Russell.Book.Serial D R → (∀ (a b c d : D), @Recheck.Russell.Circle.order4 D R a b c d → S (f a) (f b) (f c) (f d)) → ∀ (i j k l : D), Iff (S (f i) (f j) (f k) (f l)) (@Recheck.Russell.Circle.round4 D R i j k l)
+~~~
+
+</details>
+
 ## S42
 
 `Recheck.Russell.Circle.covers`　[Lean 声明与证明](../checks/Russell.lean#L725) · [原条 2395](../entries/09-Russell.md#2395)
 
-固定起点 p 和余下两个不同点，所生直线含 p 之外的每一点。
+若分隔关系满足所列各律，固定起点 p，在其余各点中取两个异点，沿 p 切开后由这两个点生成的直线就含 p 以外的每一点。
 
 **范围**　一般直线七条未必使别处的点也在线上，此处还用了分隔三分。
 
 ~~~text
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A} {b₀ c₀ : Recheck.Russell.Circle.Rest p}, Recheck.Russell.Circle.Laws S → b₀ ≠ c₀ → ∀ (x : Recheck.Russell.Circle.Rest p), PhilosophyLean.Russell.Book.Orders.line (Recheck.Russell.Circle.cut S p) b₀ c₀ x
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A} {b₀ c₀ : @Recheck.Russell.Circle.Rest A p}, @Recheck.Russell.Circle.Laws A S → @Ne (@Recheck.Russell.Circle.Rest A p) b₀ c₀ → ∀ (x : @Recheck.Russell.Circle.Rest A p), @PhilosophyLean.Russell.Book.Orders.line (@Recheck.Russell.Circle.Rest A p) (@Recheck.Russell.Circle.cut A S p) b₀ c₀ x
+~~~
+
+</details>
 
 ## S43
 
@@ -518,17 +854,33 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A} {b₀ c₀ : Recheck.Russell.Circle.Rest p}, Recheck.Russell.Circle.Laws S → b₀ ≠ c₀ → (∀ (x y : Recheck.Russell.Circle.View S p b₀ c₀), Recheck.Russell.Circle.read x = Recheck.Russell.Circle.read y → x = y) ∧ ∀ (a : A), ∃ (x : Recheck.Russell.Circle.View S p b₀ c₀), Recheck.Russell.Circle.read x = a
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A} {b₀ c₀ : @Recheck.Russell.Circle.Rest A p}, @Recheck.Russell.Circle.Laws A S → @Ne (@Recheck.Russell.Circle.Rest A p) b₀ c₀ → And (∀ (x y : @Recheck.Russell.Circle.View A S p b₀ c₀), @Eq A (@Recheck.Russell.Circle.read A S p b₀ c₀ x) (@Recheck.Russell.Circle.read A S p b₀ c₀ y) → @Eq (@Recheck.Russell.Circle.View A S p b₀ c₀) x y) (∀ (a : A), @Exists (@Recheck.Russell.Circle.View A S p b₀ c₀) fun (x : @Recheck.Russell.Circle.View A S p b₀ c₀) => @Eq A (@Recheck.Russell.Circle.read A S p b₀ c₀ x) a)
+~~~
+
+</details>
+
 ## S44
 
 `Recheck.Russell.Circle.ordered`　[Lean 声明与证明](../checks/Russell.lean#L767) · [原条 2395](../entries/09-Russell.md#2395)
 
-起点在先，将固定的另两点按给定方向排入，其余点按五区顺序排，得到严格序。
+设分隔关系满足所列各律。固定起点 p，在余下各点中取两个异点定向，依五区的规则排序，把 p 放在最前，所得先后关系是严格全序。
 
 **范围**　三点必须预先指定。后两点的位置只规定其相对方向，不要求紧邻。
 
 ~~~text
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A} {b₀ c₀ : Recheck.Russell.Circle.Rest p}, Recheck.Russell.Circle.Laws S → b₀ ≠ c₀ → PhilosophyLean.Russell.Book.Serial Recheck.Russell.Circle.before
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A} {b₀ c₀ : @Recheck.Russell.Circle.Rest A p}, @Recheck.Russell.Circle.Laws A S → @Ne (@Recheck.Russell.Circle.Rest A p) b₀ c₀ → @PhilosophyLean.Russell.Book.Serial (@Recheck.Russell.Circle.View A S p b₀ c₀) (@Recheck.Russell.Circle.before A S p b₀ c₀)
+~~~
+
+</details>
 
 ## S45
 
@@ -542,6 +894,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A} {b₀ c₀ : Recheck.Russell.Circle.Rest p}, Recheck.Russell.Circle.Laws S → b₀ ≠ c₀ → ∀ (i j k l : Recheck.Russell.Circle.View S p b₀ c₀), S (Recheck.Russell.Circle.read i) (Recheck.Russell.Circle.read j) (Recheck.Russell.Circle.read k) (Recheck.Russell.Circle.read l) ↔ Recheck.Russell.Circle.round4 Recheck.Russell.Circle.before i j k l
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop} {p : A} {b₀ c₀ : @Recheck.Russell.Circle.Rest A p}, @Recheck.Russell.Circle.Laws A S → @Ne (@Recheck.Russell.Circle.Rest A p) b₀ c₀ → ∀ (i j k l : @Recheck.Russell.Circle.View A S p b₀ c₀), Iff (S (@Recheck.Russell.Circle.read A S p b₀ c₀ i) (@Recheck.Russell.Circle.read A S p b₀ c₀ j) (@Recheck.Russell.Circle.read A S p b₀ c₀ k) (@Recheck.Russell.Circle.read A S p b₀ c₀ l)) (@Recheck.Russell.Circle.round4 (@Recheck.Russell.Circle.View A S p b₀ c₀) (@Recheck.Russell.Circle.before A S p b₀ c₀) i j k l)
+~~~
+
+</details>
+
 ## S46
 
 `Recheck.Russell.Circle.coincident`　[Lean 声明与证明](../checks/Russell.lean#L805) · [原条 2395](../entries/09-Russell.md#2395)
@@ -553,6 +913,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ~~~text
 ∀ {A : Type u_1} {S : A → A → A → A → Prop}, Recheck.Russell.Circle.Laws S → ∀ (x : A), ¬(S x x x x ∨ S x x x x ∨ S x x x x)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop}, @Recheck.Russell.Circle.Laws A S → ∀ (x : A), Not (Or (S x x x x) (Or (S x x x x) (S x x x x)))
+~~~
+
+</details>
 
 ## S47
 
@@ -566,6 +934,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, PhilosophyLean.Russell.Book.Serial R → (Recheck.Russell.Circle.sees R i j k ∧ Recheck.Russell.Circle.sees R i k l ↔ Recheck.Russell.Circle.direct R i j k l)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, @PhilosophyLean.Russell.Book.Serial D R → Iff (And (@Recheck.Russell.Circle.sees D R i j k) (@Recheck.Russell.Circle.sees D R i k l)) (@Recheck.Russell.Circle.direct D R i j k l)
+~~~
+
+</details>
+
 ## S48
 
 `Recheck.Russell.Circle.onward`　[Lean 声明与证明](../checks/Russell.lean#L836) · [原条 2395](../entries/09-Russell.md#2395)
@@ -577,6 +953,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ~~~text
 ∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, PhilosophyLean.Russell.Book.Serial R → Recheck.Russell.Circle.sees R i j k → Recheck.Russell.Circle.sees R i k l → Recheck.Russell.Circle.sees R i j l
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, @PhilosophyLean.Russell.Book.Serial D R → @Recheck.Russell.Circle.sees D R i j k → @Recheck.Russell.Circle.sees D R i k l → @Recheck.Russell.Circle.sees D R i j l
+~~~
+
+</details>
 
 ## S49
 
@@ -590,11 +974,19 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {D : Type u_1} {R : D → D → Prop} {i j k : D}, PhilosophyLean.Russell.Book.Serial R → Recheck.Russell.Circle.sees R i j k → Recheck.Russell.Circle.sees R i k j → False
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type u_1} {R : D → D → Prop} {i j k : D}, @PhilosophyLean.Russell.Book.Serial D R → @Recheck.Russell.Circle.sees D R i j k → @Recheck.Russell.Circle.sees D R i k j → False
+~~~
+
+</details>
+
 ## S50
 
 `Recheck.Russell.Circle.oneWay`　[Lean 声明与证明](../checks/Russell.lean#L852) · [原条 2395](../entries/09-Russell.md#2395)
 
-三个不同点，从第一点出发按既给方向，总能先遇到另两点中的一个。
+若 R 是严格全序且三点 i、j、k 两两相异，则从 i 出发按给定的循环方向看，或先见 j 再见 k，或先见 k 再见 j。
 
 **范围**　六种线性排列归成两种定向。
 
@@ -602,11 +994,19 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {D : Type u_1} {R : D → D → Prop} {i j k : D}, PhilosophyLean.Russell.Book.Serial R → i ≠ j → i ≠ k → j ≠ k → Recheck.Russell.Circle.sees R i j k ∨ Recheck.Russell.Circle.sees R i k j
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type u_1} {R : D → D → Prop} {i j k : D}, @PhilosophyLean.Russell.Book.Serial D R → @Ne D i j → @Ne D i k → @Ne D j k → Or (@Recheck.Russell.Circle.sees D R i j k) (@Recheck.Russell.Circle.sees D R i k j)
+~~~
+
+</details>
+
 ## S51
 
 `Recheck.Russell.Circle.eitherWay`　[Lean 声明与证明](../checks/Russell.lean#L865) · [原条 2395](../entries/09-Russell.md#2395)
 
-两对分隔等价于从一点看另三点，第三项在第二与第四项之间。
+若 R 是严格全序，则 i、j、k、l 满足四项分隔，当且仅当从 i 看依次见到 j、k 且见到 k、l，或依次见到 l、k 且见到 k、j。
 
 **范围**　可沿两个方向读，合起来是八种排列。
 
@@ -614,17 +1014,33 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, PhilosophyLean.Russell.Book.Serial R → (Recheck.Russell.Circle.round4 R i j k l ↔ Recheck.Russell.Circle.sees R i j k ∧ Recheck.Russell.Circle.sees R i k l ∨ Recheck.Russell.Circle.sees R i l k ∧ Recheck.Russell.Circle.sees R i k j)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type u_1} {R : D → D → Prop} {i j k l : D}, @PhilosophyLean.Russell.Book.Serial D R → Iff (@Recheck.Russell.Circle.round4 D R i j k l) (Or (And (@Recheck.Russell.Circle.sees D R i j k) (@Recheck.Russell.Circle.sees D R i k l)) (And (@Recheck.Russell.Circle.sees D R i l k) (@Recheck.Russell.Circle.sees D R i k j)))
+~~~
+
+</details>
+
 ## S52
 
 `Recheck.Russell.Circle.produces`　[Lean 声明与证明](../checks/Russell.lean#L872) · [原条 2395](../entries/09-Russell.md#2395)
 
-不论原严格序的端点、稠密性和长度，按两对交错所得关系都满足分隔诸条。
+若 R 是严格全序，则由此序的四项交错排列所定义的圆周关系满足全部分隔公理。
 
 **范围**　§§203–204 的一个充分条件。若点少于四个，三分条件没有实例可试。
 
 ~~~text
 ∀ {D : Type u_1} {R : D → D → Prop}, PhilosophyLean.Russell.Book.Serial R → Recheck.Russell.Circle.Laws (Recheck.Russell.Circle.round4 R)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type u_1} {R : D → D → Prop}, @PhilosophyLean.Russell.Book.Serial D R → @Recheck.Russell.Circle.Laws D (@Recheck.Russell.Circle.round4 D R)
+~~~
+
+</details>
 
 ## S53
 
@@ -638,6 +1054,14 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {A : Type u_1} {S : A → A → A → A → Prop}, (∀ (a b c d : A), S a b c d → S a d c b) → ((∀ (a b c d e : A), Recheck.Russell.Circle.sep S a b c d → Recheck.Russell.Circle.sep S a c b e → Recheck.Russell.Circle.sep S a c d e) ↔ ∀ (a b c d e : A), S a b c d → S a c d e → S a b d e)
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {S : A → A → A → A → Prop}, (∀ (a b c d : A), S a b c d → S a d c b) → Iff (∀ (a b c d e : A), @Recheck.Russell.Circle.sep A S a b c d → @Recheck.Russell.Circle.sep A S a c b e → @Recheck.Russell.Circle.sep A S a c d e) (∀ (a b c d e : A), S a b c d → S a c d e → S a b d e)
+~~~
+
+</details>
+
 ## S54
 
 `Recheck.Russell.Circle.reversed`　[Lean 声明与证明](../checks/Russell.lean#L925) · [原条 2395](../entries/09-Russell.md#2395)
@@ -650,11 +1074,19 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 ∀ {D : Type u_1} (R : D → D → Prop) (i j k l : D), Recheck.Russell.Circle.round4 (fun (a b : D) => R b a) i j k l ↔ Recheck.Russell.Circle.round4 R i j k l
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {D : Type u_1} (R : D → D → Prop) (i j k l : D), Iff (@Recheck.Russell.Circle.round4 D (fun (a b : D) => R b a) i j k l) (@Recheck.Russell.Circle.round4 D R i j k l)
+~~~
+
+</details>
+
 ## S55
 
 `Recheck.Russell.Circle.journey`　[Lean 声明与证明](../checks/Russell.lean#L931) · [原条 2395](../entries/09-Russell.md#2395)
 
-按英国、苏伊士、新西兰、旧金山的次序读，英国与新西兰由另两地分隔，换错一对便没有分隔。
+令 0 到 3 依次为英国、苏伊士、新西兰、旧金山。按自然数顺序，英国与新西兰由另两地分隔，英国与苏伊士却不由另两地分隔。反序下前一分隔仍成立。从英国依次见到苏伊士、旧金山，在原序成立，在反序不成立。
 
 **范围**　用四个位置标记一次周游。反方向保持这一分隔，却改变从英国先到哪里。
 
@@ -662,17 +1094,33 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 let R := fun (i j : Nat) => i < j; let Q := fun (i j : Nat) => j < i; Recheck.Russell.Circle.sep (Recheck.Russell.Circle.round4 R) 0 2 1 3 ∧ ¬Recheck.Russell.Circle.sep (Recheck.Russell.Circle.round4 R) 0 1 2 3 ∧ Recheck.Russell.Circle.sep (Recheck.Russell.Circle.round4 Q) 0 2 1 3 ∧ Recheck.Russell.Circle.sees R 0 1 3 ∧ ¬Recheck.Russell.Circle.sees Q 0 1 3
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let R := fun (i j : Nat) => @LT.lt Nat instLTNat i j; let Q := fun (i j : Nat) => @LT.lt Nat instLTNat j i; And (@Recheck.Russell.Circle.sep Nat (@Recheck.Russell.Circle.round4 Nat R) 0 2 1 3) (And (Not (@Recheck.Russell.Circle.sep Nat (@Recheck.Russell.Circle.round4 Nat R) 0 1 2 3)) (And (@Recheck.Russell.Circle.sep Nat (@Recheck.Russell.Circle.round4 Nat Q) 0 2 1 3) (And (@Recheck.Russell.Circle.sees Nat R 0 1 3) (Not (@Recheck.Russell.Circle.sees Nat Q 0 1 3)))))
+~~~
+
+</details>
+
 ## S56
 
 `Recheck.Russell.Predicates.allSymmetric`　[Lean 声明与证明](../checks/Russell.lean#L948) · [原条 2408](../entries/09-Russell.md#2408)
 
-允许另取谓词的适用域，每个对称非自返关系都可以写作两谓词没有共同实例，且各谓词都有自己的实例。
+对域 A 上任意对称且无自环的关系 R，都可给每个 x 配一个在 A×A 上的谓词 P(x)，使 (x,x) 满足 P(x)，并使 R(x,y) 成立当且仅当 P(x)、P(y) 没有共同实例。
 
 **范围**　把任意相容的一对作为一个可能的承载者。这里只按外延解释不相容。
 
 ~~~text
 ∀ {A : Type u_1} (R : A → A → Prop), (∀ (x y : A), R x y → R y x) → (∀ (x : A), ¬R x x) → ∃ (P : A → A × A → Prop), (∀ (x : A), P x (x, x)) ∧ ∀ (x y : A), R x y ↔ Recheck.Russell.Predicates.apart P x y
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (R : A → A → Prop), (∀ (x y : A), R x y → R y x) → (∀ (x : A), Not (R x x)) → @Exists (A → Prod A A → Prop) fun (P : A → Prod A A → Prop) => And (∀ (x : A), P x (@Prod.mk A A x x)) (∀ (x y : A), Iff (R x y) (@Recheck.Russell.Predicates.apart A (Prod A A) P x y))
+~~~
+
+</details>
 
 ## S57
 
@@ -686,6 +1134,14 @@ let R := fun (i j : Nat) => i < j; let Q := fun (i j : Nat) => j < i; Recheck.Ru
 ∀ {A D : Type u_1} (P : A → D → Prop) (x y : A), Recheck.Russell.Predicates.apart P x y ↔ Recheck.Russell.Predicates.apart P y x
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A D : Type u_1} (P : A → D → Prop) (x y : A), Iff (@Recheck.Russell.Predicates.apart A D P x y) (@Recheck.Russell.Predicates.apart A D P y x)
+~~~
+
+</details>
+
 ## S58
 
 `Recheck.Russell.Predicates.coverFinite`　[Lean 声明与证明](../checks/Russell.lean#L970) · [原条 2408](../entries/09-Russell.md#2408)
@@ -697,6 +1153,14 @@ let R := fun (i j : Nat) => i < j; let Q := fun (i j : Nat) => j < i; Recheck.Ru
 ~~~text
 ∀ {k : Nat} (f : Fin k → Fin k), (∀ (x y : Fin k), f x = f y → x = y) → ∀ (z : Fin k), ∃ (i : Fin k), f i = z
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {k : Nat} (f : Fin k → Fin k), (∀ (x y : Fin k), @Eq (Fin k) (f x) (f y) → @Eq (Fin k) x y) → ∀ (z : Fin k), @Exists (Fin k) fun (i : Fin k) => @Eq (Fin k) (f i) z
+~~~
+
+</details>
 
 ## S59
 
@@ -710,6 +1174,14 @@ let R := fun (i j : Nat) => i < j; let Q := fun (i j : Nat) => j < i; Recheck.Ru
 (∀ (x y : Fin 5), Recheck.Russell.Predicates.conflict x y → Recheck.Russell.Predicates.conflict y x) ∧ (∀ (x : Fin 5), ¬Recheck.Russell.Predicates.conflict x x) ∧ ¬∃ (P : Fin 5 → Fin 5 → Prop), ∀ (x y : Fin 5), Recheck.Russell.Predicates.conflict x y ↔ Recheck.Russell.Predicates.apart P x y
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (x y : Fin 5), Recheck.Russell.Predicates.conflict x y → Recheck.Russell.Predicates.conflict y x) (And (∀ (x : Fin 5), Not (Recheck.Russell.Predicates.conflict x x)) (Not (@Exists (Fin 5 → Fin 5 → Prop) fun (P : Fin 5 → Fin 5 → Prop) => ∀ (x y : Fin 5), Iff (Recheck.Russell.Predicates.conflict x y) (@Recheck.Russell.Predicates.apart (Fin 5) (Fin 5) P x y))))
+~~~
+
+</details>
+
 ## S60
 
 `Recheck.Russell.Predicates.family`　[Lean 声明与证明](../checks/Russell.lean#L1025) · [原条 2417](../entries/09-Russell.md#2417)
@@ -721,6 +1193,14 @@ let R := fun (i j : Nat) => i < j; let Q := fun (i j : Nat) => j < i; Recheck.Ru
 ~~~text
 ∀ {A : Type u_1} (parent brother : A → A → Prop), (∀ (x y z : A), parent x y → brother y z → parent x z) → (PhilosophyLean.Russell.Book.Kinds.product parent brother = parent ↔ ∀ (x z : A), parent x z → ∃ (y : A), parent x y ∧ brother y z)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (parent brother : A → A → Prop), (∀ (x y z : A), parent x y → brother y z → parent x z) → Iff (@Eq (A → A → Prop) (@PhilosophyLean.Russell.Book.Kinds.product A A A parent brother) parent) (∀ (x z : A), parent x z → @Exists A fun (y : A) => And (parent x y) (brother y z))
+~~~
+
+</details>
 
 ## S61
 
@@ -734,6 +1214,14 @@ let R := fun (i j : Nat) => i < j; let Q := fun (i j : Nat) => j < i; Recheck.Ru
 let p := fun (x y : Bool) => x = false ∧ y = true; let b := fun (x x : Bool) => False; PhilosophyLean.Russell.Book.Kinds.product p b = b ∧ PhilosophyLean.Russell.Book.Kinds.product b p = b ∧ p ≠ b
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let p := fun (x y : Bool) => And (@Eq Bool x false) (@Eq Bool y true); let b := fun (x x : Bool) => False; And (@Eq (Bool → Bool → Prop) (@PhilosophyLean.Russell.Book.Kinds.product Bool Bool Bool p b) b) (And (@Eq (Bool → Bool → Prop) (@PhilosophyLean.Russell.Book.Kinds.product Bool Bool Bool b p) b) (@Ne (Bool → Bool → Prop) p b))
+~~~
+
+</details>
+
 ## S62
 
 `Recheck.Russell.Maps.allFormulas`　[Lean 声明与证明](../checks/Russell.lean#L1063) · [原条 2436](../entries/09-Russell.md#2436)
@@ -745,6 +1233,14 @@ let p := fun (x y : Bool) => x = false ∧ y = true; let b := fun (x x : Bool) =
 ~~~text
 ∀ {A : Type u_1} {B : Type u_2} {P : A → A → Prop} {Q : B → B → Prop} (f : A → B), PhilosophyLean.Russell.Book.Infinite.Onto f → (Recheck.Russell.Maps.Carries P Q f ↔ PhilosophyLean.Russell.Book.Infinite.Inj f ∧ ∀ (i j : A), P i j ↔ Q (f i) (f j))
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : Type u_2} {P : A → A → Prop} {Q : B → B → Prop} (f : A → B), @PhilosophyLean.Russell.Book.Infinite.Onto A B f → Iff (@Recheck.Russell.Maps.Carries A B P Q f) (And (@PhilosophyLean.Russell.Book.Infinite.Inj A B f) (∀ (i j : A), Iff (P i j) (Q (f i) (f j))))
+~~~
+
+</details>
 
 ## S63
 
@@ -758,6 +1254,14 @@ let p := fun (x y : Bool) => x = false ∧ y = true; let b := fun (x x : Bool) =
 ∀ {A : Type u_1} (P : A → A → Prop) (B : Type u_2), (∃ (Q : B → B → Prop), Nonempty (PhilosophyLean.Russell.Book.Correlator P Q)) ↔ PhilosophyLean.Russell.Book.Infinite.Same A B
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (P : A → A → Prop) (B : Type u_2), Iff (@Exists (B → B → Prop) fun (Q : B → B → Prop) => Nonempty (@PhilosophyLean.Russell.Book.Correlator A B P Q)) (PhilosophyLean.Russell.Book.Infinite.Same A B)
+~~~
+
+</details>
+
 ## S64
 
 `Recheck.Russell.Maps.freeField`　[Lean 声明与证明](../checks/Russell.lean#L1096) · [原条 2454](../entries/09-Russell.md#2454)
@@ -769,6 +1273,14 @@ let p := fun (x y : Bool) => x = false ∧ y = true; let b := fun (x x : Bool) =
 ~~~text
 ∀ {A : Type u_1} (P : A → A → Prop) (B : Type u_2), (∃ (Q : B → B → Prop), PhilosophyLean.Russell.Book.Likeness.Like P Q) ↔ ∃ (f : Subtype (PhilosophyLean.Russell.Book.inField P) → B), PhilosophyLean.Russell.Book.Infinite.Inj f
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (P : A → A → Prop) (B : Type u_2), Iff (@Exists (B → B → Prop) fun (Q : B → B → Prop) => @PhilosophyLean.Russell.Book.Likeness.Like A B P Q) (@Exists (@Subtype A (@PhilosophyLean.Russell.Book.inField A P) → B) fun (f : @Subtype A (@PhilosophyLean.Russell.Book.inField A P) → B) => @PhilosophyLean.Russell.Book.Infinite.Inj (@Subtype A (@PhilosophyLean.Russell.Book.inField A P)) B f)
+~~~
+
+</details>
 
 ## S65
 
@@ -782,6 +1294,14 @@ let p := fun (x y : Bool) => x = false ∧ y = true; let b := fun (x x : Bool) =
 ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {P : A → A → Prop} {Q : B → B → Prop} {R : C → C → Prop} {S : D → D → Prop}, PhilosophyLean.Russell.Book.Likeness.Like P R → PhilosophyLean.Russell.Book.Likeness.Like Q S → Nonempty (PhilosophyLean.Russell.Book.Correlator (PhilosophyLean.Russell.Book.Likeness.join True (PhilosophyLean.Russell.Book.Likeness.onField P) (PhilosophyLean.Russell.Book.Likeness.onField Q)) (PhilosophyLean.Russell.Book.Likeness.join True (PhilosophyLean.Russell.Book.Likeness.onField R) (PhilosophyLean.Russell.Book.Likeness.onField S)))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {P : A → A → Prop} {Q : B → B → Prop} {R : C → C → Prop} {S : D → D → Prop}, @PhilosophyLean.Russell.Book.Likeness.Like A C P R → @PhilosophyLean.Russell.Book.Likeness.Like B D Q S → Nonempty (@PhilosophyLean.Russell.Book.Correlator (Sum (@Subtype A (@PhilosophyLean.Russell.Book.inField A P)) (@Subtype B (@PhilosophyLean.Russell.Book.inField B Q))) (Sum (@Subtype C (@PhilosophyLean.Russell.Book.inField C R)) (@Subtype D (@PhilosophyLean.Russell.Book.inField D S))) (@PhilosophyLean.Russell.Book.Likeness.join (@Subtype A (@PhilosophyLean.Russell.Book.inField A P)) (@Subtype B (@PhilosophyLean.Russell.Book.inField B Q)) True (@PhilosophyLean.Russell.Book.Likeness.onField A P) (@PhilosophyLean.Russell.Book.Likeness.onField B Q)) (@PhilosophyLean.Russell.Book.Likeness.join (@Subtype C (@PhilosophyLean.Russell.Book.inField C R)) (@Subtype D (@PhilosophyLean.Russell.Book.inField D S)) True (@PhilosophyLean.Russell.Book.Likeness.onField C R) (@PhilosophyLean.Russell.Book.Likeness.onField D S)))
+~~~
+
+</details>
+
 ## S66
 
 `Recheck.Russell.Maps.noSingleton`　[Lean 声明与证明](../checks/Russell.lean#L1140) · [原条 2441](../entries/09-Russell.md#2441)
@@ -793,6 +1313,14 @@ let p := fun (x y : Bool) => x = false ∧ y = true; let b := fun (x x : Bool) =
 ~~~text
 ∀ {A : Type u_1} {P : A → A → Prop}, (∀ (i : A), ¬P i i) → ∀ {i : A}, PhilosophyLean.Russell.Book.inField P i → ∃ (j : A), PhilosophyLean.Russell.Book.inField P j ∧ j ≠ i
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {P : A → A → Prop}, (∀ (i : A), Not (P i i)) → ∀ {i : A}, @PhilosophyLean.Russell.Book.inField A P i → @Exists A fun (j : A) => And (@PhilosophyLean.Russell.Book.inField A P j) (@Ne A j i)
+~~~
+
+</details>
 
 ## S67
 
@@ -806,6 +1334,14 @@ let p := fun (x y : Bool) => x = false ∧ y = true; let b := fun (x x : Bool) =
 PhilosophyLean.Russell.Book.Likeness.Like (Recheck.Russell.Maps.blank Unit) (Recheck.Russell.Maps.blank Bool) ∧ ¬PhilosophyLean.Russell.Book.Likeness.Like (PhilosophyLean.Russell.Book.Likeness.join True (Recheck.Russell.Maps.blank Unit) (Recheck.Russell.Maps.blank Unit)) (PhilosophyLean.Russell.Book.Likeness.join True (Recheck.Russell.Maps.blank Bool) (Recheck.Russell.Maps.blank Unit))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (@PhilosophyLean.Russell.Book.Likeness.Like Unit Bool (Recheck.Russell.Maps.blank Unit) (Recheck.Russell.Maps.blank Bool)) (Not (@PhilosophyLean.Russell.Book.Likeness.Like (Sum Unit Unit) (Sum Bool Unit) (@PhilosophyLean.Russell.Book.Likeness.join Unit Unit True (Recheck.Russell.Maps.blank Unit) (Recheck.Russell.Maps.blank Unit)) (@PhilosophyLean.Russell.Book.Likeness.join Bool Unit True (Recheck.Russell.Maps.blank Bool) (Recheck.Russell.Maps.blank Unit))))
+~~~
+
+</details>
+
 ## S68
 
 `Recheck.Russell.Maps.withRecord`　[Lean 声明与证明](../checks/Russell.lean#L1167) · [原条 2454](../entries/09-Russell.md#2454)
@@ -817,6 +1353,14 @@ PhilosophyLean.Russell.Book.Likeness.Like (Recheck.Russell.Maps.blank Unit) (Rec
 ~~~text
 ∀ {A : Type u_1} {B : Type u_2} (P : A → A → Prop) (U R : B → B → Prop), (∃ (Q : B → B → Prop), Recheck.Russell.Maps.Agrees U R Q ∧ Nonempty (PhilosophyLean.Russell.Book.Correlator P Q)) ↔ ∃ (f : A → B), PhilosophyLean.Russell.Book.Infinite.Inj f ∧ PhilosophyLean.Russell.Book.Infinite.Onto f ∧ ∀ (i j : A), U (f i) (f j) → (R (f i) (f j) ↔ P i j)
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : Type u_2} (P : A → A → Prop) (U R : B → B → Prop), Iff (@Exists (B → B → Prop) fun (Q : B → B → Prop) => And (@Recheck.Russell.Maps.Agrees B U R Q) (Nonempty (@PhilosophyLean.Russell.Book.Correlator A B P Q))) (@Exists (A → B) fun (f : A → B) => And (@PhilosophyLean.Russell.Book.Infinite.Inj A B f) (And (@PhilosophyLean.Russell.Book.Infinite.Onto A B f) (∀ (i j : A), U (f i) (f j) → Iff (R (f i) (f j)) (P i j))))
+~~~
+
+</details>
 
 ## S69
 
@@ -830,6 +1374,14 @@ PhilosophyLean.Russell.Book.Likeness.Like (Recheck.Russell.Maps.blank Unit) (Rec
 (∀ (a b : Fin 4), Recheck.Russell.Maps.different a b ↔ Recheck.Russell.Maps.star a b ∨ Recheck.Russell.Maps.star b a) ∧ ¬PhilosophyLean.Russell.Book.Likeness.Like Recheck.Russell.Maps.star Recheck.Russell.Maps.different
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (a b : Fin 4), Iff (Recheck.Russell.Maps.different a b) (Or (Recheck.Russell.Maps.star a b) (Recheck.Russell.Maps.star b a))) (Not (@PhilosophyLean.Russell.Book.Likeness.Like (Fin 4) (Fin 4) Recheck.Russell.Maps.star Recheck.Russell.Maps.different))
+~~~
+
+</details>
+
 ## S70
 
 `Recheck.Russell.Maps.wholeField`　[Lean 声明与证明](../checks/Russell.lean#L1215) · [原条 2454](../entries/09-Russell.md#2454)
@@ -841,6 +1393,14 @@ PhilosophyLean.Russell.Book.Likeness.Like (Recheck.Russell.Maps.blank Unit) (Rec
 ~~~text
 ∀ {A : Type u_1} (P : A → A → Prop) (B : Type u_2), (∃ (Q : B → B → Prop), (∀ (b : B), PhilosophyLean.Russell.Book.inField Q b) ∧ PhilosophyLean.Russell.Book.Likeness.Like P Q) ↔ PhilosophyLean.Russell.Book.Infinite.Same (Subtype (PhilosophyLean.Russell.Book.inField P)) B
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} (P : A → A → Prop) (B : Type u_2), Iff (@Exists (B → B → Prop) fun (Q : B → B → Prop) => And (∀ (b : B), @PhilosophyLean.Russell.Book.inField B Q b) (@PhilosophyLean.Russell.Book.Likeness.Like A B P Q)) (PhilosophyLean.Russell.Book.Infinite.Same (@Subtype A (@PhilosophyLean.Russell.Book.inField A P)) B)
+~~~
+
+</details>
 
 ## S71
 
@@ -854,6 +1414,14 @@ PhilosophyLean.Russell.Book.Likeness.Like (Recheck.Russell.Maps.blank Unit) (Rec
 ∀ {A : Type u_1} {B : Type u_2} (P : A → A → Prop) (f : A → B), (∃ (Q : B → B → Prop), ∀ (a b : A), P a b ↔ Q (f a) (f b)) ↔ Recheck.Russell.Maps.Stable P f
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : Type u_2} (P : A → A → Prop) (f : A → B), Iff (@Exists (B → B → Prop) fun (Q : B → B → Prop) => ∀ (a b : A), Iff (P a b) (Q (f a) (f b))) (@Recheck.Russell.Maps.Stable A B P f)
+~~~
+
+</details>
+
 ## S72
 
 `Recheck.Russell.Maps.coarseTranslation`　[Lean 声明与证明](../checks/Russell.lean#L1259) · [原条 2454](../entries/09-Russell.md#2454)
@@ -865,6 +1433,14 @@ PhilosophyLean.Russell.Book.Likeness.Like (Recheck.Russell.Maps.blank Unit) (Rec
 ~~~text
 ∀ {A : Type u_1} {B : Type u_2} {P : A → A → Prop} {Q : B → B → Prop} (f : A → B), PhilosophyLean.Russell.Book.Infinite.Onto f → (∀ (i j : A), P i j ↔ Q (f i) (f j)) → ∀ (p : PhilosophyLean.Russell.Book.Likeness.SentencePart), Recheck.Russell.Maps.withoutSame p → ∀ (e : Nat → A), PhilosophyLean.Russell.Book.Likeness.readAs P e p ↔ PhilosophyLean.Russell.Book.Likeness.readAs Q (f ∘ e) p
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : Type u_2} {P : A → A → Prop} {Q : B → B → Prop} (f : A → B), @PhilosophyLean.Russell.Book.Infinite.Onto A B f → (∀ (i j : A), Iff (P i j) (Q (f i) (f j))) → ∀ (p : PhilosophyLean.Russell.Book.Likeness.SentencePart), Recheck.Russell.Maps.withoutSame p → ∀ (e : Nat → A), Iff (@PhilosophyLean.Russell.Book.Likeness.readAs A P e p) (@PhilosophyLean.Russell.Book.Likeness.readAs B Q (@Function.comp Nat A B f e) p)
+~~~
+
+</details>
 
 ## S73
 
@@ -878,6 +1454,14 @@ PhilosophyLean.Russell.Book.Likeness.Like (Recheck.Russell.Maps.blank Unit) (Rec
 ∀ {A : Type u_1} {B : Type u_2} {P : A → A → Prop} {Q : B → B → Prop} (f : A → B), PhilosophyLean.Russell.Book.Infinite.Onto f → ((∀ (p : PhilosophyLean.Russell.Book.Likeness.SentencePart), Recheck.Russell.Maps.withoutSame p → ∀ (e : Nat → A), PhilosophyLean.Russell.Book.Likeness.readAs P e p → PhilosophyLean.Russell.Book.Likeness.readAs Q (f ∘ e) p) ↔ ∀ (i j : A), P i j ↔ Q (f i) (f j))
 ~~~
 
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ {A : Type u_1} {B : Type u_2} {P : A → A → Prop} {Q : B → B → Prop} (f : A → B), @PhilosophyLean.Russell.Book.Infinite.Onto A B f → Iff (∀ (p : PhilosophyLean.Russell.Book.Likeness.SentencePart), Recheck.Russell.Maps.withoutSame p → ∀ (e : Nat → A), @PhilosophyLean.Russell.Book.Likeness.readAs A P e p → @PhilosophyLean.Russell.Book.Likeness.readAs B Q (@Function.comp Nat A B f e) p) (∀ (i j : A), Iff (P i j) (Q (f i) (f j)))
+~~~
+
+</details>
+
 ## S74
 
 `Recheck.Russell.Maps.collapsed`　[Lean 声明与证明](../checks/Russell.lean#L1293) · [原条 2454](../entries/09-Russell.md#2454)
@@ -889,3 +1473,11 @@ PhilosophyLean.Russell.Book.Likeness.Like (Recheck.Russell.Maps.blank Unit) (Rec
 ~~~text
 let P := fun (x x : Bool) => True; let Q := fun (x x : Unit) => True; let f := fun (x : Bool) => (); PhilosophyLean.Russell.Book.Infinite.Onto f ∧ (∀ (i j : Bool), P i j ↔ Q (f i) (f j)) ∧ ∀ (e : Nat → Bool), ¬PhilosophyLean.Russell.Book.Likeness.readAs P e Recheck.Russell.Maps.atMostOne ∧ PhilosophyLean.Russell.Book.Likeness.readAs Q (f ∘ e) Recheck.Russell.Maps.atMostOne
 ~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+let P := fun (x x : Bool) => True; let Q := fun (x x : Unit) => True; let f := fun (x : Bool) => Unit.unit; And (@PhilosophyLean.Russell.Book.Infinite.Onto Bool Unit f) (And (∀ (i j : Bool), Iff (P i j) (Q (f i) (f j))) (∀ (e : Nat → Bool), And (Not (@PhilosophyLean.Russell.Book.Likeness.readAs Bool P e Recheck.Russell.Maps.atMostOne)) (@PhilosophyLean.Russell.Book.Likeness.readAs Unit Q (@Function.comp Nat Bool Unit f e) Recheck.Russell.Maps.atMostOne)))
+~~~
+
+</details>
