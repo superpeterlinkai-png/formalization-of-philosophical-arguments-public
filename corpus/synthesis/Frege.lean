@@ -245,4 +245,34 @@ theorem countAgain (F G : A → Prop) (eq : Equinumerous F G)
     (countSegment r hn)
   exact ⟨hg,next,(twoDirections r).1 next (countSegment r hg)⟩
 
+
+theorem indirectReplacement {Clause Thought : Type} (T : Clause → Thought)
+    (B : Thought → Prop) {p q : Clause} (h : T p = T q) :
+    B (T p) ↔ B (T q) := sameArgument h B
+
+theorem numberMembership {F G : A → Prop} (h : num r F = num r G) :
+    ∀ H, Equinumerous H F ↔ Equinumerous H G := by
+  intro H
+  rw [← numberIdentity r H F, ← numberIdentity r H G, h]
+
+variable (e : (A → Prop) → A)
+
+def diagonal (x : A) := ∃ G, e G = x ∧ ¬ G x
+def d := e (diagonal e)
+
+theorem diagonalInstance (h : ¬ diagonal e (d e)) : diagonal e (d e) :=
+  ⟨diagonal e, rfl, h⟩
+
+theorem exceptionAtExtension :
+    ∃ G, e G = d e ∧ diagonal e (d e) ∧ ¬ G (d e) := by
+  have hd : diagonal e (d e) :=
+    Classical.byContradiction fun h => h (diagonalInstance e h)
+  obtain ⟨G,h,hn⟩ := hd
+  exact ⟨G,h,⟨G,h,hn⟩,hn⟩
+
+theorem failureOfVb :
+    ¬∀ P Q, e P = e Q → ∀ x, P x ↔ Q x := by
+  obtain ⟨G,h,hD,hG⟩ := exceptionAtExtension e
+  exact fun vb => hG ((vb G (diagonal e) h (d e)).mpr hD)
+
 end Synthesis.Frege

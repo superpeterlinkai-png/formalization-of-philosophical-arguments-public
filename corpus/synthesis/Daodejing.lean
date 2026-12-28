@@ -274,13 +274,13 @@ theorem mysteriousVirtue (c : Course X) (unowned deep : X → Prop)
     (own : ∀ x, a.arises x → ¬ a.credit x)
     (rely : ∀ x, a.fares x → ¬ a.relies x)
     (grow : ∀ x, a.matures x → ¬ a.mastered x)
-    (sense : ∀ x, withoutMastery a x → unowned x ∧ deep x) (x : X) :
+    (sense : ∀ x, threeClauses a x → unowned x ∧ deep x) (x : X) :
     c.finished x ∧ a.matures x → c.shaped x ∧ withoutMastery a x ∧ unowned x ∧ deep x := by
   intro h
-  obtain ⟨f,⟨_,b⟩,⟨_,r'⟩,_,m⟩ :=
+  obtain ⟨f,all⟩ :=
     careThroughCompletion a c giving caring birth sustenance own rely grow x h
-  have clauses : withoutMastery a x := ⟨b,r',m⟩
-  exact ⟨f,clauses,sense x clauses⟩
+  have clauses : withoutMastery a x := ⟨all.1.2,all.2.1.2,all.2.2.2⟩
+  exact ⟨f,clauses,sense x all⟩
 
 theorem keepingSourceAndEffects {M C K safe aim : Prop}
     (know : M → C) (keeps : C ∧ K → safe) (purpose : K → aim) :
@@ -288,5 +288,106 @@ theorem keepingSourceAndEffects {M C K safe aim : Prop}
   intro h
   obtain ⟨c,s⟩ := guardingTheMother know keeps h
   exact ⟨c,fun k => ⟨s k,purpose k⟩⟩
+
+-- 《老子指略》: the determinate form by which a name fixes its bearer.
+structure Naming (Z M : Type) where
+  names : M → Z → Prop
+  shaped : Z → Prop
+  limited : Z → Prop
+  form : ∀ m z, names m z → shaped z
+  part : ∀ z, shaped z → limited z
+
+variable {Z M : Type} (n : Naming Z M)
+
+theorem determinateName (z : Z) :
+    (∃ m, n.names m z) → n.shaped z ∧ n.limited z := by
+  rintro ⟨m,h⟩
+  have f := n.form m z h
+  exact ⟨f,n.part z f⟩
+
+theorem designation (d : Z) (fromIt : X → Z → Prop) (calledDao : Z → Prop)
+    (shapeless : ¬ n.shaped d) (source : ∀ x, fromIt x d)
+    (call : (∀ x, fromIt x d) → calledDao d) :
+    calledDao d ∧ ¬ ∃ m, n.names m d :=
+  ⟨call source,fun someName => shapeless (determinateName n d someName).1⟩
+
+-- §§1, 11, 40. No identity of emptiness in the hub and the source
+-- of existing things is required in the proof.
+inductive Artifact where
+  | cart | vessel | room
+
+theorem usefulnessOfTheThree (benefit useEmpty : Artifact → Prop)
+    (rule : ∀ t, benefit t → useEmpty t)
+    (cart : benefit .cart) (clay : benefit .vessel) (walls : benefit .room) :
+    ∀ t, benefit t ∧ useEmpty t := by
+  intro t
+  have b : benefit t := by cases t
+                           · exact cart
+                           · exact clay
+                           · exact walls
+  exact ⟨b,rule t b⟩
+
+theorem hubAndSpokes (benefit useEmpty : Artifact → Prop)
+    (rule : ∀ t, benefit t → useEmpty t)
+    (cart : benefit .cart) (clay : benefit .vessel) (walls : benefit .room)
+    {receive gather : Prop} (accept : useEmpty .cart → receive)
+    (together : receive → gather) :
+    useEmpty .cart ∧ receive ∧ gather := by
+  have h := (usefulnessOfTheThree benefit useEmpty rule cart clay walls .cart).2
+  exact ⟨h,accept h,together (accept h)⟩
+
+-- 《周易》复彖注, 《老子》三十八章注.
+theorem heartOfHeaven {Y : Type} (root heart : Y → Prop) (silent : Y)
+    (quietRoot : root silent) (asHeart : ∀ y, root y → heart y)
+    {positive : Prop} (persists : X → Prop)
+    (all : ∀ x, persists x)
+    (excludes : positive → ¬ ∀ x, persists x) :
+    heart silent ∧ ¬ positive :=
+  ⟨asHeart silent quietRoot,fun pos => excludes pos all⟩
+
+theorem allKinds {Y : Type} (root heart : Y → Prop) (silent : Y)
+    (quietRoot : root silent) (asHeart : ∀ y, root y → heart y)
+    {positive useWu : Prop} (persists carries : X → Prop)
+    (all : ∀ x, persists x)
+    (excludes : positive → ¬ ∀ x, persists x)
+    (through : useWu → ∀ x, carries x) (inUse : useWu) :
+    heart silent ∧ ¬ positive ∧ ¬ ∃ x, ¬ carries x := by
+  obtain ⟨h,ex⟩ := heartOfHeaven root heart silent quietRoot asHeart persists all excludes
+  exact ⟨h,ex,fun ⟨x,miss⟩ => miss (through inUse x)⟩
+
+-- The expression 事復則無事 is applied in the sense of the comment on
+-- chapter 48 only where action follows what is there.
+theorem affairsReturning {returns suspends follows take rich : Prop}
+    (rest : returns → suspends)
+    (rule : suspends ∧ follows → take)
+    (people : suspends ∧ follows → rich) :
+    returns → suspends ∧ (follows → take ∧ rich) :=
+  fun r => ⟨rest r,fun f => withoutAffairs rule people ⟨rest r,f⟩⟩
+
+theorem governingWithSimplicity {G : Type}
+    (guard changes wants stills calm quiet settled straight : G → Prop)
+    (transform : ∀ g, guard g → changes g)
+    (settle : ∀ g, changes g ∧ wants g → stills g)
+    (plain : ∀ g, stills g → calm g)
+    (peace : ∀ g, calm g → quiet g) (order : ∀ g, quiet g → settled g)
+    (correct : ∀ g, stills g → straight g) :
+    ∀ g, guard g → wants g → changes g ∧ settled g ∧ straight g := by
+  intro g h w
+  obtain ⟨t,k⟩ := settledOfItself guard changes wants stills calm quiet settled
+    transform settle plain peace order g h
+  obtain ⟨p,_,_,e⟩ := k w
+  exact ⟨t,e,correct g p⟩
+
+theorem absenceOfTheft {wuWei changes quiet correct free rule prosperous
+    noDesire people plain reward theft : Prop}
+    (transform : wuWei → changes) (rectify : quiet → correct) (take : free → rule)
+    (prosper : free → prosperous) (follow : noDesire → people)
+    (simplicity : people → plain) (without : people → reward → ¬ theft) :
+    wuWei ∧ quiet ∧ free ∧ noDesire →
+      changes ∧ correct ∧ prosperous ∧ plain ∧ (reward → ¬ theft) := by
+  intro h
+  obtain ⟨_,c,z,f,p,b⟩ :=
+    responsesOfThePeople transform rectify take prosper follow simplicity h
+  exact ⟨c,z,f,b,without p⟩
 
 end Synthesis.Daodejing

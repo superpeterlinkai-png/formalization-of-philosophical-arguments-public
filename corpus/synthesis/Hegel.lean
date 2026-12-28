@@ -276,6 +276,65 @@ theorem resultAndBeginning (a b r : X) (one : m.negates b a) (two : m.negates r 
   refine ⟨again,ha,different,d,h,firstContent opening start d,ref,back,?_⟩
   exact fun study bare => firstContent study bare d h
 
+-- Phenomenology §§183–191 and Encyclopaedia §§436, 490.
+-- R(a,b) is directional. Reciprocity belongs to the relation at issue.
+variable {Person : Type}
+def reciprocal (R : Person → Person → Prop) (x y : Person) := R x y ∧ R y x
+
+theorem recognitionInBoth (R freeFor knows : Person → Person → Prop)
+    (account : ∀ x y, knows x y → R x y ∧ freeFor x y)
+    (x y : Person) (first : knows x y) (second : knows y x) :
+    reciprocal R x y ∧ reciprocal freeFor x y := by
+  obtain ⟨a,b⟩ := account x y first
+  obtain ⟨c,d⟩ := account y x second
+  exact ⟨⟨a,c⟩,b,d⟩
+
+theorem unequalRecognition (R freeFor knows : Person → Person → Prop)
+    (account : ∀ x y, knows x y → R x y ∧ freeFor x y)
+    (x y : Person) (lack : ¬ reciprocal R x y) :
+    ¬ reciprocal knows x y :=
+  fun h => lack (recognitionInBoth R freeFor knows account x y h.1 h.2).1
+
+-- Right §§71, 74–75, 78–79. The two parties and the particular thing
+-- are fixed by one transfer. Agreement is presupposed in a stipulation.
+structure Transfer (A B : Type) where
+  person : A → A → Prop
+  owner : A → A → Prop
+  contract : A → A → B → Prop
+  gives : A → B → Prop
+  accepts : A → B → Prop
+  agreed : A → A → B → Prop
+  performance : A → A → B → Prop
+  bound : A → A → B → Prop
+  passed : A → A → B → Prop
+  recognition : ∀ x y t, contract x y t →
+    reciprocal person x y ∧ reciprocal owner x y
+  wills : ∀ x y t, contract x y t → gives x t ∧ accepts y t
+  expression : ∀ x y t, agreed x y t → contract x y t
+  effects : ∀ x y t, agreed x y t → passed x y t ∧ bound x y t
+
+variable {Thing : Type} (tr : Transfer Person Thing)
+
+theorem partiesToContract (x y : Person) (t : Thing) (h : tr.contract x y t) :
+    reciprocal (fun a b => tr.person a b ∧ tr.owner a b) x y ∧
+      tr.gives x t ∧ tr.accepts y t := by
+  obtain ⟨persons,owners⟩ := tr.recognition x y t h
+  exact ⟨⟨⟨persons.1,owners.1⟩,persons.2,owners.2⟩,tr.wills x y t h⟩
+
+theorem consentOfRecipient (x y : Person) (t : Thing) (no : ¬ tr.accepts y t) :
+    ¬ tr.contract x y t ∧ ¬ tr.agreed x y t := by
+  have n : ¬ tr.contract x y t := fun h => no (partiesToContract tr x y t h).2.2
+  exact ⟨n,fun a => n (tr.expression x y t a)⟩
+
+theorem pendingPerformance (x y : Person) (t : Thing)
+    (h : tr.agreed x y t) (pending : ¬ tr.performance x y t) :
+    tr.gives x t ∧ tr.accepts y t ∧ tr.passed x y t ∧ tr.bound x y t ∧
+      ¬ tr.performance x y t := by
+  obtain ⟨_,g,a⟩ := partiesToContract tr x y t (tr.expression x y t h)
+  obtain ⟨p,b⟩ := tr.effects x y t h
+  exact ⟨g,a,p,b,pending⟩
+
+
 structure Labour (P : Type) where
   earns : P → Prop
   linked : P → Prop
@@ -307,6 +366,42 @@ theorem divisionOfLabour (singled divided uniform increased restricted dependent
   have d := partition h
   obtain ⟨more,limited⟩ := effect (abstraction d)
   exact ⟨d,more,dependence limited,possible (mechanism limited)⟩
+
+-- Phenomenology §§788, 798, 805 and Science of Logic, GW 11:33.
+-- The argument tracks a content through changes of form.
+structure Knowing (C : Type) where
+  presented : C → Prop
+  shapedAsSelf : C → Prop
+  comprehended : C → Prop
+  endOfCourse : C → Prop
+  pure : C → Prop
+  simple : C → Prop
+  completion : ∀ c, shapedAsSelf c → comprehended c
+  concept : ∀ c, comprehended c → endOfCourse c
+  outcome : ∀ c, endOfCourse c → pure c
+  unity : ∀ c, pure c → simple c
+
+variable {Content : Type} (w : Knowing Content)
+
+theorem conceptAsElement (c : Content) (pres : w.presented c) (self : w.shapedAsSelf c) :
+    w.presented c ∧ w.comprehended c ∧ w.endOfCourse c := by
+  have h := w.completion c self
+  exact ⟨pres,h,w.concept c h⟩
+
+theorem returnToLogic (c : Content) (pres : w.presented c) (self : w.shapedAsSelf c) :
+    w.presented c ∧ w.comprehended c ∧ w.pure c ∧ w.simple c := by
+  obtain ⟨r,k,e⟩ := conceptAsElement w c pres self
+  exact ⟨r,k,pureKnowing _ _ _ e (w.outcome c) (w.unity c)⟩
+
+-- §572 applies both determinations to the same differentiated content.
+theorem artAndReligion {C : Type} (inUnity distinct necessary free : C → Prop)
+    (differentiated : ∀ c, inUnity c → distinct c → necessary c)
+    (seenFree : ∀ c, inUnity c → necessary c → free c) :
+    ∀ c, inUnity c → distinct c → necessary c ∧ free c := by
+  intro c h d
+  have n := differentiated c h d
+  exact ⟨n,seenFree c h n⟩
+
 
 -- A first presentation and the determination reached at the end are
 -- compared for the role they occupy, not identified as contents.

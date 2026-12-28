@@ -219,6 +219,44 @@ theorem countDescription (F P : A → Prop) :
     says F P ↔ numberExtension F = increment (nilNumber A) ∧ ∀ x, F x → P x := by
   rw [descriptionIff,exactlyOne]
 
+
+theorem authorIdentity (F : A → Prop) (a : A) :
+    says F (fun x => x = a) ↔ F a ∧ ∀ x, F x → x = a := by
+  rw [countDescription, ← exactlyOne]
+  constructor
+  · rintro ⟨⟨c,h⟩,u⟩
+    exact ⟨(h a).mpr (u c ((h c).mpr rfl)).symm,u⟩
+  · rintro ⟨f,u⟩
+    exact ⟨⟨a,fun x => ⟨u x,fun h => h.symm ▸ f⟩⟩,u⟩
+
+theorem merelyDescriptive {Desc : Type} (f : Desc) (sat : Desc → A → Prop)
+    (acquainted : A → Prop) (knowsExistence : Desc → Prop)
+    (knowsIdentity : Desc → A → Prop)
+    (trueExistence : knowsExistence f → denotes (sat f))
+    (known : knowsExistence f) (none : ¬∃ a, acquainted a ∧ knowsIdentity f a) :
+    numberExtension (sat f) = increment (nilNumber A) ∧
+    ∀ a, acquainted a → ¬ knowsIdentity f a :=
+  ⟨(exactlyOne _).mp (trueExistence known),fun a h k => none ⟨a,h,k⟩⟩
+
+theorem describedJudgement {F : A → Prop} {b : A}
+    (h : says F (fun x => x = b)) (P : A → Prop) : says F P ↔ P b := by
+  obtain ⟨f,u⟩ := (authorIdentity F b).mp h
+  rw [descriptionIff]
+  exact ⟨fun k => k.2 b f,fun p =>
+    ⟨((descriptionIff F _).mp h).1,fun x g => (u x g).symm ▸ p⟩⟩
+
+theorem sharedSubject {F G : A → Prop}
+    (f : numberExtension F = increment (nilNumber A))
+    (g : numberExtension G = increment (nilNumber A))
+    (share : ∃ x, F x ∧ G x) :
+    ∃ b, F b ∧ G b ∧ ∀ P, (says F P ↔ P b) ∧ (says G P ↔ P b) := by
+  obtain ⟨b,h,k⟩ := share
+  have u := ((denotesIff F).mp ((exactlyOne F).mpr f)).2
+  have v := ((denotesIff G).mp ((exactlyOne G).mpr g)).2
+  exact ⟨b,h,k,fun P =>
+    ⟨describedJudgement ((authorIdentity F b).mpr ⟨h,fun x a => u x b a h⟩) P,
+     describedJudgement ((authorIdentity G b).mpr ⟨k,fun x a => v x b a k⟩) P⟩⟩
+
 theorem atPredicateLevel {sat : D → A → Prop} (red : Reducible sat)
     {n : Bundle A} (G : A → Prop) :
     ClassPred sat (fun d => n (sat d)) G ↔ n G := by

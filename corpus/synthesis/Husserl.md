@@ -1,12 +1,12 @@
-# 胡塞尔　同一事物的显现、意指的充实与充分给予
+# 胡塞尔　同一事物的显现、意指的充实与表达
 
 <!-- generated -->
 [作品论证总目](README.md)　·　[作者与著作](../systems/Husserl.md)　·　[完整证明](Husserl.lean)
 <!-- /generated -->
 
-胡塞尔绕着桌子走动，桌面上的颜色在一系列不断过渡的色彩感觉中显现。一直被看作不变的那片颜色在桌面上，流变的感觉则是这段知觉体验的实项成分。闭眼再睁眼，新的知觉和记忆联结起来，原来的桌子重新显现。一次知觉的实项成分列得再全，也还要说明，在不断更换的知觉中，同一事物如何带着越来越丰富的规定呈现出来。
+《观念》第一卷 §41 中，胡塞尔用绕桌察看的经过举例。桌面上的颜色在一系列不断过渡的色彩感觉中显现。一直被看作不变的那片颜色在桌面上，流变的感觉则是这段知觉体验的实项成分。闭眼再睁眼，新的知觉和记忆联结起来，原来的桌子重新显现。一次知觉的实项成分列得再全，也还要说明，在不断更换的知觉中，同一事物如何带着越来越丰富的规定呈现出来。
 
-到第四篇论理性和现实性，胡塞尔把一件事物的真实存在同它能够得到充分的原初给予联系起来。这就要用到第二篇关于侧面显现的分析和第三篇关于同一个意向对象的分析。每次察看都有一个可继续规定的视域。对空间事物，充分给予具有康德意义上的理念的形式。下文先沿一条相互印证、能继续深入的进程考察已经得到充实的规定，再把这些结果用到同一对象的多条显现进程中。最后回到《逻辑研究》第六研究，考察同一对象上的意指怎样逐项得到充实，一项落空时其余各项还有怎样的根据。
+到第四篇论理性和现实性，胡塞尔把一件事物的真实存在同它能够得到充分的原初给予联系起来。这就要用到第二篇关于侧面显现的分析和第三篇关于同一个意向对象的分析。每次察看都有一个可继续规定的视域。对空间事物，充分给予具有康德意义上的理念的形式。下文先沿一条相互印证、能继续深入的进程考察已经得到充实的规定，再把这些结果用到同一对象的多条显现进程中。最后回到《逻辑研究》第六研究，考察同一对象上的意指怎样逐项得到充实，一项落空时其余各项还有怎样的根据。第六研究从白纸的例子接着写到整个纸面和它的白在一次综合中怎样得到把握。《观念》第一卷把这层分节带进对表达的分析。由此可以逐项追溯，实际说出来的内容在当下所见中有何根据，又有哪些所见还留在言外。
 
 <!-- generated -->
 <details>
@@ -40,6 +40,14 @@ flowchart TD
   s23["忠实的描述仍给进一步显现留下余地"]
   s24["当下直观中没有显现的规定"]
   s25["与当下直观相合的描述及其视域"]
+  s26["在整体中一并看到的白"]
+  s27["把握带有这个环节的整体"]
+  s28["分节的知觉得到表达"]
+  s29["车驶来时喊出的两声"]
+  s30["表达所说的各项在直观中的根据"]
+  s31["完全表达当下所见以后的继续显现"]
+  s32["已分节而未说出的项和后来才显现的项"]
+  s33["清晰程度与注意的变化"]
   s0 --> s2
   s1 --> s2
   s2 --> s3
@@ -89,6 +97,11 @@ flowchart TD
   s21 --> s23
   s23 --> s25
   s24 --> s25
+  s25 --> s31
+  s30 --> s31
+  s25 --> s32
+  s29 --> s32
+  s30 --> s32
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -408,5 +421,101 @@ P 遍及规定和值的配对所能组成的集合。由前一步，K 的每项�
 `Rₙ，Gₙ ⊆ Dₙ，Fₙ(K) ⊢ Tₙ(K) ∧ ¬Tₙ(U) ∧ ∃m i v [n < m ∧ Dₘ(i,v) ∧ ¬Dₙ(i,v) ∧ ¬Gₙ(i,v) ∧ ¬K(i,v)]`
 
 <!-- generated -->
-取用 [忠实的描述仍给进一步显现留下余地](#忠实的描述仍给进一步显现留下余地)、[当下直观中没有显现的规定](#当下直观中没有显现的规定)　·　[Lean](Husserl.lean#L300)
+取用 [忠实的描述仍给进一步显现留下余地](#忠实的描述仍给进一步显现留下余地)、[当下直观中没有显现的规定](#当下直观中没有显现的规定)　·　用于 [完全表达当下所见以后的继续显现](#完全表达当下所见以后的继续显现)、[已分节而未说出的项和后来才显现的项](#已分节而未说出的项和后来才显现的项)　·　[Lean](Husserl.lean#L300)
+<!-- /generated -->
+
+## 从纸的白到“这张纸是白的”
+
+### 在整体中一并看到的白
+<!-- step:momentInUnity -->
+
+[第六研究 §40，第 130–131 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=143>)从白纸说起。在纸上能看到白，说“这张纸是白的”又把白述说于这张纸。[§43，第 137 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=150>)指出，在纸上再仔细寻找，也找不到一个同颜色并列的“是”。胡塞尔在[§48，第 153–154 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=166>)转向知觉本身的进程。目光起初朝着整体 A，环节 p 在其中已被一并把握。目光专门转到 q 上时，先前的整体把握仍起作用。同一环节在两种作用中重合。
+
+记前后两种把握为 I 和 S，记两者在综合中的联结为 Uₛ。以下用 B(A,p) 缩写 I(A,p) ∧ S(p) ∧ Uₛ(A,p)。p = q 只记重合处的同一，综合的发生另有 Uₛ 一项。
+
+`I(A,p)，S(q)，p = q，Uₛ(A,q) ⊢ B(A,p)`
+
+<!-- generated -->
+[Lean](Husserl.lean#L335)
+<!-- /generated -->
+
+### 把握带有这个环节的整体
+<!-- step:twoDirections -->
+
+[第六研究 §48，第 154 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=167>)把这次重合的作用写得很细。它帮助构成一个新的对象。目光从整体出发，A 显为带着 p 的 A。反过来，p 显为在 A 中的 p。记取向为 W、M，H形、N形 标明呈现的方向，H、N 分别记录在前述综合中依这两种方向得到的所见。这里把两种呈现写成不同的构造，保留每一种所需的取向。
+
+`B(A,p) ⊢ [W(A,p) → H(A,p)] ∧ [M(A,p) → N(p,A)]`
+
+<!-- generated -->
+[Lean](Husserl.lean#L341)
+<!-- /generated -->
+
+### 分节的知觉得到表达
+<!-- step:thesisInExpression -->
+
+[《观念》I §124，第 257 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=271>)说，按“这是白的”这个式样把所予展开、把各环节联在一起看，已经可以在还没有词和词义时发生。想到或说出这句话，所意指者才又有了表达层。[§125，第 259 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=273>)说到两层相合处只有一个 Thesis。原来的设定性或中立性也进入表达。
+
+取上一节以整体为出发点的呈现作为表达 x 所依的内容 b(x)。在相合处，两层共用一个方式 t，形式化按这条原文规定只存一次。于是从这个表达仍可取回先前的分节，读出它所保留的方式。
+
+`b(x) = H形(A,p)，呈现(b(x))，下层方式(x) = t ⊢ B(A,p) ∧ 表达方式(x) = t`
+
+<!-- generated -->
+[Lean](Husserl.lean#L357)
+<!-- /generated -->
+
+### 车驶来时喊出的两声
+<!-- step:partUnexpressed -->
+
+[《观念》I §126，第 261 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=275>)写的是车载着盼望已久的客人驶来，朝屋里喊“车！客人！”两声把车和客人说出来，整个过程中的联系只得到部分表达。胡塞尔称表达为完全时，要求下层的综合形式和质料全都在概念意义中得到表述。
+
+以下按能逐项辨认的形式和质料来比较。J 收进下层已经分节的各项，K 收进表达说到的各项，每项仍用一对指标和值记录，关系也可占一项。全表达记作 E(J,K)，要求双方所含项目相互覆盖。对相合范围内的表达，用经典逻辑可将不完全落实到一个遗漏处。
+
+`E(J,K) ≔ K ⊆ J ∧ J ⊆ K，K ⊆ J ⊢ ¬E(J,K) ↔ ∃i v [J(i,v) ∧ ¬K(i,v)]`
+
+<!-- generated -->
+用于 [已分节而未说出的项和后来才显现的项](#已分节而未说出的项和后来才显现的项)　·　[Lean](Husserl.lean#L369)
+<!-- /generated -->
+
+### 表达所说的各项在直观中的根据
+<!-- step:articulatedFit -->
+
+把[《观念》I §126](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=275>)用于[第六研究 §37](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=131>)所论的当下描述。现将范围收回到能按前文逐项核对的直观描述。下层分节的各项若都在直观中有据，表达选取的各项也有据。要从表达逐项切合推回下层的每一项，完全表达提供了所需的覆盖关系。这里的 G 包含经综合而得到直观充实的规定，参见[第六研究 §45，第 142 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=155>)。
+
+`K ⊆ J ⊢ [J ⊆ G → K ⊆ G] ∧ [E(J,K) → K ⊆ G → J ⊆ G]`
+
+<!-- generated -->
+用于 [完全表达当下所见以后的继续显现](#完全表达当下所见以后的继续显现)、[已分节而未说出的项和后来才显现的项](#已分节而未说出的项和后来才显现的项)　·　[Lean](Husserl.lean#L379)
+<!-- /generated -->
+
+### 完全表达当下所见以后的继续显现
+<!-- step:completeButOpen -->
+
+继续限定在上文那条[空间事物的协调显现进程](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=311>)内。若已分节的各项确实在当下显现，表达又把[这些形式和质料悉数说出](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=275>)，便可沿用前文关于当下描述和视域的推导。后来得到充实的一项当时还没有显现，因而也还没有进入当时据此展开的分节。即使当时的表达已经完全，这个后来的规定仍有确定的位置。
+
+`Rₙ，G ⊆ Dₙ，J ⊆ G，E(J,K) ⊢ Tₙ(K) ∧ ¬Tₙ(U) ∧ ∃m i v [n < m ∧ Dₘ(i,v) ∧ ¬J(i,v) ∧ ¬K(i,v)]`
+
+<!-- generated -->
+取用 [与当下直观相合的描述及其视域](#与当下直观相合的描述及其视域)、[表达所说的各项在直观中的根据](#表达所说的各项在直观中的根据)　·　[Lean](Husserl.lean#L385)
+<!-- /generated -->
+
+### 已分节而未说出的项和后来才显现的项
+<!-- step:omittedAndFuture -->
+
+仍在同一进程中，若这一次只说出一部分，[§126 的不完全表达](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=275>)给出一项 p，它已经进入分节，因而已有当下的直观根据。[§143 的继续显现](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=311>)又给出一项 q，要到后来才得到充实。两项都没有说出。若它们是同一项，把 p 在当时已有的根据移给 q，就同 q 当时尚未得到充实相抵触。这一推论用到了前后各次显现相互印证的限制。车和客人的例句只用于说明部分表达。
+
+`Rₙ，G ⊆ Dₙ，J ⊆ G，K ⊆ J，¬E(J,K) ⊢ ∃p m q [J(p) ∧ Dₙ(p) ∧ ¬K(p) ∧ n < m ∧ Dₘ(q) ∧ ¬Dₙ(q) ∧ ¬K(q) ∧ p ≠ q]`
+
+<!-- generated -->
+取用 [与当下直观相合的描述及其视域](#与当下直观相合的描述及其视域)、[车驶来时喊出的两声](#车驶来时喊出的两声)、[表达所说的各项在直观中的根据](#表达所说的各项在直观中的根据)　·　[Lean](Husserl.lean#L395)
+<!-- /generated -->
+
+### 清晰程度与注意的变化
+<!-- step:degreeNotRecovered -->
+
+[《观念》I §126，第 261–262 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=275>)随即谈到表达的一般性。相对清晰、明晰以及注意的变化，有整整一些维度未进入表达意义。因此前文对完全表达的逐项核对只及形式和质料。记表达意义为 L，取一种这样的变化为 d。若两次体验在 L 上相同，在 d 上有别，从同一个 L 读回 d 的函数就得在同一处取两个不同的值。
+
+`L(x) = L(y)，d(x) ≠ d(y) ⊢ ¬∃f [f(L(x)) = d(x) ∧ f(L(y)) = d(y)]`
+
+<!-- generated -->
+[Lean](Husserl.lean#L411)
 <!-- /generated -->

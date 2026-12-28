@@ -261,12 +261,81 @@ theorem measureAllSides (resent forbid act : Side → X → Prop)
 theorem sharedLikes (resent forbid act : Side → X → Prop)
     (rule : ∀ d x, resent d x → forbid (across d) x)
     (kept : ∀ d x, forbid d x → ¬ act d x)
-    {shared asChildren asParents noMonopoly proper peace : Prop}
-    (asFamily : (¬ ∃ d x, resent d x ∧ act (across d) x) ∧ shared → asChildren ∧ asParents)
+    {canMeasure shared asChildren asParents noMonopoly proper peace : Prop}
+    (asFamily : canMeasure ∧ shared → asChildren ∧ asParents)
     (endOfChapter : shared ∧ noMonopoly → proper ∧ peace) :
-    shared → asChildren ∧ asParents ∧ (noMonopoly → proper ∧ peace) := by
+    (¬ ∃ d x, resent d x ∧ act (across d) x) ∧
+      (canMeasure ∧ shared → asChildren ∧ asParents ∧ (noMonopoly → proper ∧ peace)) := by
+  refine ⟨measureAllSides resent forbid act rule kept,?_⟩
   intro h
-  obtain ⟨c,p⟩ := asFamily ⟨measureAllSides resent forbid act rule kept,h⟩
-  exact ⟨c,p,fun n => endOfChapter ⟨h,n⟩⟩
+  obtain ⟨c,p⟩ := asFamily h
+  exact ⟨c,p,fun n => endOfChapter ⟨h.2,n⟩⟩
+
+
+variable {selfRight order act follow contrary : Prop}
+  (withoutOrder : selfRight ∧ ¬ order → act)
+  (againstOrder : ¬ selfRight ∧ order → ¬ follow)
+
+theorem commandFollowed :
+    (order ∧ follow → selfRight) ∧ (selfRight → ¬ order → act) := by
+  constructor
+  · exact fun h => Classical.byContradiction (fun n => againstOrder ⟨n,h.1⟩ h.2)
+  · exact fun h n => withoutOrder ⟨h,n⟩
+
+theorem exampleAndOrder (reverse : contrary → ¬ follow) :
+    order ∧ follow → selfRight ∧ ¬ contrary :=
+  fun h => ⟨(commandFollowed withoutOrder againstOrder).1 h,fun c => reverse c h.2⟩
+
+theorem correctingOthers {self others : Prop} (ask correct has : X → Prop)
+    (needed : ¬ self → ¬ others)
+    (good : ∀ x, ask x → has x) (bad : ∀ x, correct x → ¬ has x) :
+    others → self ∧ ¬ ∃ x, (ask x ∧ ¬ has x) ∨ (correct x ∧ has x) := by
+  intro h
+  refine ⟨Classical.byContradiction (fun n => needed n h),?_⟩
+  rintro ⟨x,⟨a,n⟩|⟨b,y⟩⟩
+  · exact n (good x a)
+  · exact bad x b y
+
+variable {parents friends superior govern sincere clear : Prop}
+
+theorem confidenceAbove (f : ¬ parents → ¬ friends) (s : ¬ friends → ¬ superior)
+    (g : ¬ superior → ¬ govern) :
+    ¬ parents → ¬ friends ∧ ¬ superior ∧ ¬ govern :=
+  fun p => ⟨f p,s (f p),g (s (f p))⟩
+
+theorem seeingTheGood (f : ¬ parents → ¬ friends) (s : ¬ friends → ¬ superior)
+    (g : ¬ superior → ¬ govern) (p : ¬ sincere → ¬ parents) (i : ¬ clear → ¬ sincere) :
+    ¬ clear → ¬ sincere ∧ ¬ parents ∧ ¬ friends ∧ ¬ superior ∧ ¬ govern :=
+  fun n => ⟨i n,p (i n),confidenceAbove f s g (p (i n))⟩
+
+theorem governFromBelow (f : ¬ parents → ¬ friends) (s : ¬ friends → ¬ superior)
+    (g : ¬ superior → ¬ govern) (p : ¬ sincere → ¬ parents) (i : ¬ clear → ¬ sincere) :
+    govern → clear ∧ sincere ∧ parents ∧ friends ∧ superior := by
+  intro gov
+  have pa := Classical.byContradiction fun n => (confidenceAbove f s g n).2.2 gov
+  exact ⟨Classical.byContradiction fun n => (seeingTheGood f s g p i n).2.2.2.2 gov,
+    Classical.byContradiction fun n => p n pa,pa,
+    Classical.byContradiction fun n => g (s n) gov,
+    Classical.byContradiction fun n => g n gov⟩
+
+
+inductive Endeavour where
+  | learn | ask | think | discern | act
+
+theorem notLayingAside (begun achieved forbidden cease : Endeavour → Prop)
+    (rule : ∀ i, begun i ∧ ¬ achieved i → forbidden i)
+    (kept : ∀ i, forbidden i → ¬ cease i) :
+    ∀ i, begun i ∧ cease i → achieved i := by
+  have n := respectingTheBan (fun i => begun i ∧ ¬ achieved i) forbidden cease rule kept
+  exact fun i h => Classical.byContradiction fun missing => n ⟨i,⟨h.1,missing⟩,h.2⟩
+
+theorem discernAndHold (begun achieved forbidden cease : Endeavour → Prop)
+    (rule : ∀ i, begun i ∧ ¬ achieved i → forbidden i)
+    (kept : ∀ i, forbidden i → ¬ cease i) :
+    (∀ i, begun i ∧ cease i) →
+      (achieved .learn ∧ achieved .ask ∧ achieved .think ∧ achieved .discern) ∧ achieved .act := by
+  intro all
+  have result := fun i => notLayingAside begun achieved forbidden cease rule kept i (all i)
+  exact ⟨⟨result .learn,result .ask,result .think,result .discern⟩,result .act⟩
 
 end Synthesis.Analects

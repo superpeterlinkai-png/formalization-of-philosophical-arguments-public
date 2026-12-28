@@ -57,6 +57,16 @@ theorem standardForHumanLife {move distinguish affairs still fix centre standard
   obtain ⟨b,c,_⟩ := approaching root light reach fair extend near w
   exact ⟨d,s,quietly w,b,c,setStandard f,joinHeaven (setStandard f)⟩
 
+theorem returnFromError {turn free honest : Prop}
+    (back : turn → free) (sincere : free → honest) :
+    turn → free ∧ honest := fun h => ⟨back h,sincere (back h)⟩
+
+theorem personAndHousehold {turn free honest root model harmony : Prop}
+    (back : turn → free) (sincere : free → honest)
+    (trueRoot : honest → root) (kin : model ↔ harmony) :
+    turn → (root ∧ model ↔ harmony) := fun h =>
+  ⟨fun p => kin.mp p.2,fun k => ⟨trueRoot (returnFromError back sincere h).2,kin.mpr k⟩⟩
+
 /- Zhang Zai, Zhengmeng, Taihe. The index marks succession only. -/
 structure Taihe where
   qi : Nat → Prop
@@ -140,6 +150,22 @@ theorem continuingTheirWork {subtle ready effective secure nourish mature shen h
   refine ⟨(preparedForAction prepare applyWell settle sustain h).2.2,?_⟩
   intro m
   exact ⟨tell (ripen m).2, inherit (ripen m).1⟩
+
+theorem bodyInBoth (body : Nat → Prop) (inForm : ∀ j, z.things j → body j)
+    (spread : ∀ k, z.dispersed k → body k) (i : Nat) :
+    z.qi i → ∃ j k, i < j ∧ j < k ∧ body j ∧ body k ∧ z.dispersed k := by
+  intro q
+  obtain ⟨j,h,g⟩ := z.gather i q
+  obtain ⟨k,f,d⟩ := z.scatter j g
+  exact ⟨j,k,h,f,inForm j g,spread k d,d⟩
+
+theorem kinInDistress {Person : Type} (kin vulnerable alone : Person → Prop)
+    (family : ∀ x, kin x) (condition : ∀ x, vulnerable x → alone x) :
+    (∀ x, vulnerable x → kin x ∧ alone x) ∧
+      ¬ ∃ x, vulnerable x ∧ ¬ (kin x ∧ alone x) := by
+  have included : ∀ x, vulnerable x → kin x ∧ alone x :=
+    fun x h => ⟨family x,condition x h⟩
+  exact ⟨included,fun ⟨x,h,n⟩ => n (included x h)⟩
 
 /- Zhu Xi, supplement to Daxue zhangju V, and glosses on the classic. -/
 structure Learning (S : Type) where
@@ -235,6 +261,20 @@ theorem knownToOneself {Moment : Type} (knows real deceives alone watch : Moment
   rintro x ⟨a',k,n⟩
   exact ⟨care x a',Classical.byContradiction fun f => n (selfDeception x ⟨k,f⟩)⟩
 
+theorem partialityAtHome {cultivate able : Prop} (blind biased : Fin 5 → Prop)
+    (neglect : ∀ i, blind i → biased i ∧ ¬ cultivate) (root : ¬ cultivate → ¬ able) :
+    ∀ i, blind i → biased i ∧ ¬ able :=
+  fun i h => ⟨(neglect i h).1,root (neglect i h).2⟩
+
+theorem judgementInTheFamily {cultivate able home country world : Prop}
+    (root : ¬ cultivate → ¬ able) (effective : home → able)
+    (family : country → home) (realm : world → country)
+    (blind biased : Fin 5 → Prop) (neglect : ∀ i, blind i → biased i ∧ ¬ cultivate) :
+    country → cultivate ∧ ∀ i, ¬ blind i := by
+  intro c
+  exact ⟨(rootAndBranches root effective family realm).2.1 c,
+    fun i b => (partialityAtHome blind biased neglect root i b).2 (effective (family c))⟩
+
 -- The four indices stand for the four encounters in the opening reply.
 theorem fourResponses {openHeart : Prop} (seen moved one : Fin 4 → Prop)
     (respond : ∀ i, openHeart ∧ seen i → moved i)
@@ -314,12 +354,13 @@ theorem completeInPractice (right : X → Prop) {full content honest sincere : P
     (fulfilled : (∀ x, attended atWork x → good x → done x) →
       (∀ x, attended atWork x → bad x → removed x) →
       (∀ x, attended atWork x → right x) ∧ full)
-    (satisfied : full → content) (truthful : content → honest) (real : honest → sincere)
+    (satisfied : (∀ x, attended atWork x → good x → done x) →
+      (∀ x, attended atWork x → bad x → removed x) → full → content) (truthful : content → honest) (real : honest → sincere)
     (work : practice atWork good bad done removed) :
     (∀ x, attended atWork x → right x) ∧ full ∧ content ∧ honest ∧ sincere := by
   obtain ⟨g,b⟩ := noMatterOmitted atWork good bad done removed work
   obtain ⟨r,f⟩ := fulfilled g b
-  have c := satisfied f
+  have c := satisfied g b f
   have h := truthful c
   exact ⟨r,f,c,h,real h⟩
 
@@ -330,15 +371,23 @@ theorem unfinishedMatter {want avoid performed eliminated right love hate : Prop
   fun r => ⟨fun w => Classical.byContradiction fun n => (unperformed ⟨w,n⟩).1 r,
     fun h => Classical.byContradiction fun n => (unremoved ⟨h,n⟩).1 r⟩
 
-theorem fulfilThisIntention (right love hate : X → Prop)
+theorem fulfilThisIntention (right love hate want avoid : X → Prop)
     (occasion : ∀ i, ∃ x, atWork i x)
-    (unperformed : ∀ x, good x ∧ ¬ done x → ¬ right x ∧ ¬ love x)
-    (unremoved : ∀ x, bad x ∧ ¬ removed x → ¬ right x ∧ ¬ hate x) :
+    (unperformed : ∀ x, want x ∧ ¬ done x → ¬ right x ∧ ¬ love x)
+    (unremoved : ∀ x, avoid x ∧ ¬ removed x → ¬ right x ∧ ¬ hate x) :
     ∀ i, ∃ x, atWork i x ∧ attended atWork x ∧
-      (right x → (good x → done x) ∧ (bad x → removed x)) := by
+      (right x → (want x → done x) ∧ (avoid x → removed x)) := by
   intro i
   obtain ⟨x,h⟩ := occasion i
   exact ⟨x,h,⟨i,h⟩,unfinishedMatter (unperformed x) (unremoved x)⟩
+
+theorem towardsAllIntentions (right love hate want avoid : X → Prop)
+    (all : ∀ x, attended atWork x → right x)
+    (unperformed : ∀ x, want x ∧ ¬ done x → ¬ right x ∧ ¬ love x)
+    (unremoved : ∀ x, avoid x ∧ ¬ removed x → ¬ right x ∧ ¬ hate x) :
+    ∀ i x, atWork i x → (want x → done x) ∧ (avoid x → removed x) := by
+  apply (fromIntention atWork (fun x => (want x → done x) ∧ (avoid x → removed x))).mpr
+  exact fun x h => unfinishedMatter (unperformed x) (unremoved x) (all x h)
 
 theorem knowledgeInConduct (duties : Relation → X → Prop)
     (unity clear knows : Relation → Prop)
@@ -352,5 +401,20 @@ theorem knowledgeInConduct (duties : Relation → X → Prop)
   · obtain ⟨⟨x,duty⟩,fulfilled⟩ :=
       (extendingCare (extendsTo duties done) unity clear onlyThroughCare onlyInUnity i h).2
     exact ⟨x,duty,fulfilled x duty⟩
+
+theorem aversionWhenSmelt {T : Type} (smelt known disliked acted : T → Prop)
+    (perceive : ∀ t, smelt t → known t) (already : ∀ t, smelt t → disliked t)
+    (actNow : ∀ t, disliked t → acted t) :
+    ∀ t, smelt t → known t ∧ disliked t ∧ acted t :=
+  fun t h => ⟨perceive t h,already t h,actNow t (already t h)⟩
+
+theorem blockedSense {T : Type} (smelt known disliked acted present : T → Prop)
+    (perceive : ∀ t, smelt t → known t) (already : ∀ t, smelt t → disliked t)
+    (actNow : ∀ t, disliked t → acted t)
+    (blocked : ∃ t, present t ∧ ¬ smelt t ∧ ¬ known t) :
+    (∀ t, smelt t → acted t) ∧ ¬ (∀ t, present t → known t) := by
+  obtain ⟨t,p,_,n⟩ := blocked
+  exact ⟨fun s h => (aversionWhenSmelt smelt known disliked acted perceive already actNow s h).2.2,
+    fun all => n (all t p)⟩
 
 end Synthesis.SongMing

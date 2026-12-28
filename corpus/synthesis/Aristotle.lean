@@ -121,6 +121,74 @@ theorem endsAndMeans (c : Choice X)
   exact ⟨v,p,aim x justly v,means x justly p,
     (practicalSuccess c rightDesire trueThought sameObject goodChoice x justly).2.2⟩
 
+-- Posterior Analytics II.19, Metaphysics I.1, EN VI.7.
+-- The cases are those remembered. The general judgment is an additional
+-- acquisition. No universal rule is inferred by enumerating cases.
+theorem oneExperience {D : Type} (remembered : D → Prop)
+    (repeated experience settled art : Prop)
+    (many : repeated) (retained : repeated → ∃ x, remembered x)
+    (forms : repeated → experience)
+    (universal : experience → settled → art) :
+    (∃ x, remembered x) ∧ experience ∧ (settled → art) :=
+  ⟨retained many,forms many,universal (forms many)⟩
+
+theorem inThisCase {D : Type} (ofKind helps : D → Prop)
+    (general : ∀ x, ofKind x → helps x) (x : D) (here : ofKind x) :
+    ofKind x ∧ helps x := ⟨here,general x here⟩
+
+theorem lightFood {D : Type} (light digestible healthy : D → Prop)
+    (use : ∀ x, light x → digestible x ∧ healthy x) (bird : D) :
+    light bird → light bird ∧ digestible bird ∧ healthy bird :=
+  inThisCase light (fun x => digestible x ∧ healthy x) use bird
+
+-- APo I.2–3. Priority below is unqualified, in one order of explanation.
+structure Explanation (D : Type) where
+  prior : D → D → Prop
+  premise : D → D → Prop
+  before : ∀ p q, premise p q → prior p q
+  asymmetric : ∀ p q, prior p q → ¬ prior q p
+
+variable {D : Type}
+def initial (d : Explanation D) (p : D) := ¬ ∃ r, d.prior r p
+def demonstrated (d : Explanation D) (q : D) := ∃ p, d.premise p q
+
+theorem noExchange (d : Explanation D) (p q : D) (h : d.premise p q) :
+    d.prior p q ∧ ¬ d.premise q p := by
+  have e := d.before p q h
+  exact ⟨e,fun back => d.asymmetric p q e (d.before q p back)⟩
+
+theorem immediatePrinciple (d : Explanation D) (p : D) (h : initial d p) :
+    ¬ demonstrated d p := by
+  rintro ⟨q,pr⟩
+  exact h ⟨q,(noExchange d q p pr).1⟩
+
+-- EN VI.6. The four candidates at the end of the chapter are candidates
+-- for apprehending principles as such, not a list of all human capacities.
+inductive Grasp where
+  | science | practical | wisdom | intellect
+
+theorem intellectOfPrinciples (d : Explanation D) (p : D)
+    (h : initial d p) (k : Grasp)
+    (byProof : k = .science → demonstrated d p)
+    (invariable : k ≠ .practical) (notComposite : k ≠ .wisdom) :
+    k = .intellect ∧ ¬ demonstrated d p := by
+  have n := immediatePrinciple d p h
+  refine ⟨?_,n⟩
+  cases k with
+  | science => exact False.elim (n (byProof rfl))
+  | practical => exact False.elim (invariable rfl)
+  | wisdom => exact False.elim (notComposite rfl)
+  | intellect => rfl
+
+theorem wisdomAndKnowledge (d : Explanation D) (p q : D) (k : Grasp)
+    (h : initial d p) (fromP : d.premise p q)
+    (byProof : k = .science → demonstrated d p)
+    (invariable : k ≠ .practical) (notComposite : k ≠ .wisdom) :
+    k = .intellect ∧ ¬ demonstrated d p ∧ demonstrated d q ∧ ¬ d.premise q p := by
+  obtain ⟨i,n⟩ := intellectOfPrinciples d p h k byProof invariable notComposite
+  exact ⟨i,n,⟨p,fromP⟩,(noExchange d p q fromP).2⟩
+
+
 -- EN III.3, De anima III.10 and De motu animalium 7.
 -- The predicates record what is sought in this deliberation, not material
 -- implication from being one possible means to being the only means.
@@ -256,6 +324,18 @@ theorem sharingThought (f : Fellowship L)
 
 
 -- Book X. Only the reading of complete happiness invoking the highest excellence.
+-- EN VI.7 and X.7. Use the same excellence that is exercised.
+theorem wisdomInActivity (e : Ends E) (a : FunctionAccount e L V)
+    (wisdom insight science : V → Prop)
+    (highest : ∀ v, a.best v → wisdom v)
+    (parts : ∀ v, wisdom v → insight v ∧ science v)
+    (l : L) (happy : a.attains l e.happiness) :
+    a.whole l ∧ ∃ v, a.acts l .reason v ∧ wisdom v ∧ insight v ∧ science v := by
+  obtain ⟨all,v,act,top⟩ := excellentActivity e a l happy
+  have w := highest v top
+  exact ⟨all,v,act,w,parts v w⟩
+
+
 theorem contemplation (e : Ends E) (a : FunctionAccount e L V)
     (intellectual : V → Prop) (contemplates : L → Prop)
     (highest : ∀ v, a.best v → intellectual v)

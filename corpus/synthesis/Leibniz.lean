@@ -129,6 +129,42 @@ theorem actualOptimum (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
   obtain ⟨w,made⟩ := c.production z u n
   exact ⟨z,w,u,n,made,c.wisdom z w u n (c.goodness z w u n made)⟩
 
+-- Third paper §§2,5–8. 'preference' means a sufficient reason to choose
+-- the given world over the other. 'atLeast' alone does not establish it.
+def Decides {g : Grounds G} (c : Choice g W) (preference : G → W → W → Prop) :=
+  ∀ z w v, c.chosen z w → w ≠ v → preference z w v
+
+theorem reasonForPreference {g : Grounds G} (c : Choice g W)
+    (preference : G → W → W → Prop) (psr : Decides c preference)
+    {z : G} {w : W} (actual : Realized c z w) (v : W)
+    (none : ¬ preference z w v) : w = v := by
+  have chose := c.goodness z w actual.1 actual.2.1 actual.2.2.1
+  exact Classical.byContradiction fun distinct => none (psr z w v chose distinct)
+
+structure Displacement {g : Grounds G} (c : Choice g W)
+    (preference : G → W → W → Prop) where
+  absolute : Prop
+  sameOrder : W → W → Prop
+  shift : ∀ z w, Realized c z w → absolute → ∃ v, w ≠ v ∧ sameOrder w v
+  symmetry : ∀ z w v, Realized c z w → absolute → sameOrder w v → ¬ preference z w v
+
+theorem unchangedOrder (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (preference : G → W → W → Prop) (psr : Decides c preference)
+    (d : Displacement c preference) : ¬d.absolute := by
+  obtain ⟨z,w,h⟩ := actualOptimum g wholeHasGround c
+  intro abs
+  obtain ⟨v,diff,same⟩ := d.shift z w h abs
+  exact diff (reasonForPreference c preference psr h v (d.symmetry z w v h abs same))
+
+-- Fifth paper §47. F indexes the fixed bodies, V the respects in
+-- which the two relations agree. R indexes individual affections.
+theorem samePlace {R P : Type} (owner : R → X) (profile : R → F → V)
+    (place : R → P)
+    (coincide : ∀ r s, (∀ i, profile r i = profile s i) → place r = place s)
+    (r s : R) (distinct : owner r ≠ owner s) (agree : ∀ i, profile r i = profile s i) :
+    place r = place s ∧ r ≠ s :=
+  ⟨coincide r s agree, fun e => distinct (congrArg owner e)⟩
+
 -- §§51–57. The relation is directed: y is accommodated to x.
 structure Accommodation {g : Grounds G} (c : Choice g W) (X : Type) where
   belongs : W → X → Prop
@@ -159,7 +195,7 @@ theorem commonUniverse (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
   intro s t hs ht ne
   exact a.mirror w s t (a.order z w best.2.2.1 s t hs ht ne)
 
--- A finite sequence of observations, not a discrete metaphysics of time.
+-- Each finite observation index is covered. Time itself may be continuous.
 theorem conformity {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
     (c : Choice g W) (a : Accommodation c X) (d : Created X K)
     (here : ∀ z w, c.makes z w → HasComposite a d w)
@@ -196,6 +232,22 @@ theorem individualNotion (n : Notion F) (king : F → Prop)
     ∃ p, n.holds p ∧ Contains n p ∧ ¬king p := by
   obtain ⟨p,h,no⟩ := incomplete
   exact ⟨p,h,truePredicate n p h,no⟩
+
+-- Monadology §9 supplies an intrinsic difference. Identify a true
+-- predicate in the corresponding complete notion, in either direction.
+theorem intrinsicDifference (n : X → Notion F) (internal : F → Prop)
+    (difference : ∀ x y, x ≠ y → ∃ p, internal p ∧ ¬((n x).holds p ↔ (n y).holds p))
+    (x y : X) (distinct : x ≠ y) :
+    ∃ p, internal p ∧
+      (((n x).holds p ∧ Contains (n x) p ∧ ¬(n y).holds p) ∨
+       ((n y).holds p ∧ Contains (n y) p ∧ ¬(n x).holds p)) := by
+  obtain ⟨p,h,d⟩ := difference x y distinct
+  refine ⟨p,h,?_⟩
+  by_cases a : (n x).holds p
+  · exact .inl ⟨a,truePredicate _ p a,fun b => d ⟨fun _ => b,fun _ => a⟩⟩
+  · have b : (n y).holds p := Classical.byContradiction fun nb =>
+      d ⟨fun t => (a t).elim,fun t => (nb t).elim⟩
+    exact .inr ⟨b,truePredicate _ p b,a⟩
 
 theorem caesar (n : Notion F) (p : F) (event : n.holds p)
     (presupposes certain opposite necessary : Prop)

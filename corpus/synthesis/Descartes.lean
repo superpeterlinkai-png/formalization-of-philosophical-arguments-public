@@ -96,6 +96,69 @@ theorem reliableSource (med : Meditation m A) (p : Principles m) :
     med.bearer med.idea med.knowledge med.full
   exact exclusionOfDeceit m (originalOfUnity m comparison p.origin p.adequate) p.defect
 
+-- Third Meditation, pp. 53–55. R y x means that x presently depends
+-- on another y, not that y is a temporal predecessor of x.
+structure Conservation where
+  prior : C → C → Prop
+  independent : C → Prop
+  thinksOfGod : C → Prop
+  mine : thinksOfGod m.ego
+  division : ∀ x, m.actual x → independent x ∨ ∃ y, prior y x
+  carries : ∀ x y, prior y x → thinksOfGod x → m.actual y ∧ thinksOfGod y
+  selfSufficient : ∀ x, independent x → thinksOfGod x → ∀ p, m.has x p
+
+variable (chain : Conservation m)
+
+theorem sustainedNow (med : Meditation m A) :
+    m.actual m.ego ∧ ¬ chain.independent m.ego ∧
+    ∃ y, chain.prior y m.ego ∧ m.actual y ∧ chain.thinksOfGod y := by
+  obtain ⟨here,_,p,lack⟩ := thoughtAndLack m med.mine med.doubts med.thinks
+    med.d med.act med.bearer med.idea med.knowledge med.full
+  have no : ¬ chain.independent m.ego :=
+    fun own => lack (chain.selfSufficient _ own chain.mine p)
+  obtain ⟨y,h⟩ := (chain.division _ here).resolve_left no
+  exact ⟨here,no,y,h,chain.carries _ _ h chain.mine⟩
+
+-- Keep the link to the same present dependence throughout the induction.
+inductive Upstream (r : C → C → Prop) : C → C → Prop
+  | direct {y x} : r y x → Upstream r y x
+  | extend {z y x} : Upstream r z y → r y x → Upstream r z x
+
+theorem preservingSource (med : Meditation m A) (terminates : Acc chain.prior m.ego) :
+    ∃ z, Upstream chain.prior z m.ego ∧ m.actual z ∧
+      chain.independent z ∧ z ≠ m.ego ∧ (∀ p, m.has z p) := by
+  have trace : ∀ y, Acc chain.prior y → m.actual y → chain.thinksOfGod y →
+      ∃ z, (z = y ∨ Upstream chain.prior z y) ∧ m.actual z ∧
+        chain.independent z ∧ (∀ p, m.has z p) := by
+    intro y ac
+    induction ac with
+    | intro y _ ih =>
+      intro real knows
+      rcases chain.division y real with free|⟨w,r⟩
+      · exact ⟨y,.inl rfl,real,free,chain.selfSufficient _ free knows⟩
+      · obtain ⟨e,k⟩ := chain.carries _ _ r knows
+        obtain ⟨z,link,h⟩ := ih w r e k
+        refine ⟨z,.inr ?_,h⟩
+        rcases link with rfl|step
+        · exact .direct r
+        · exact .extend step r
+  obtain ⟨_,no,y,r,real,knows⟩ := sustainedNow m chain med
+  obtain ⟨z,link,h,free,all⟩ := trace y (terminates.inv r) real knows
+  refine ⟨z,?_,h,free,fun eq => no (eq ▸ free),all⟩
+  rcases link with rfl|step
+  · exact .direct r
+  · exact .extend step r
+
+theorem noDeceitInPreserving (med : Meditation m A) (terminates : Acc chain.prior m.ego)
+    (defect : ∀ c, m.deceives c → ∃ p, ¬ m.has c p) :
+    ∃ z, Upstream chain.prior z m.ego ∧ m.actual z ∧
+      chain.independent z ∧ z ≠ m.ego ∧ ¬ m.deceives z := by
+  obtain ⟨z,h,e,f,ne,all⟩ := preservingSource m chain med terminates
+  refine ⟨z,h,e,f,ne,?_⟩
+  intro bad
+  obtain ⟨p,absent⟩ := defect z bad
+  exact absent (all p)
+
 -- III–IV. Attribution of the faculty to its giver is separately
 -- required. Possession of the idea by itself does not supply it.
 structure Attribution (j : Judgment J) where
@@ -269,5 +332,37 @@ theorem conductToOthers {B : Type} (knows resolved : B → Prop)
   refine ⟨service x g (values x g),?_⟩
   rintro ⟨y,diff,c⟩
   exact (noContempt knows resolved allows contempt shared regard x g y diff).2 c
+
+-- Letters, 4 and 18 August 1645. Most sustained satisfaction requires
+-- actual effort as well as firmness; mere absence of a good is not a fault.
+theorem groundsForRegret {T : Type} (dictates done : T → Prop) (grounds : Prop)
+    (obeys : ∀ t, dictates t → done t)
+    (fault : grounds → ∃ t, dictates t ∧ ¬ done t) :
+    ¬ (∃ t, dictates t ∧ ¬ done t) ∧ ¬grounds := by
+  have none : ¬ ∃ t, dictates t ∧ ¬ done t :=
+    fun ⟨t,d,n⟩ => n (obeys t d)
+  exact ⟨none,fun g => none (fault g)⟩
+
+theorem quietInConscience {T : Type} (dictates done : T → Prop)
+    (grounds restless prevented : Prop)
+    (obeys : ∀ t, dictates t → done t)
+    (fault : grounds → ∃ t, dictates t ∧ ¬ done t)
+    (limit : ¬restless) (obstacle : prevented → restless ∨ grounds) :
+    ¬grounds ∧ ¬prevented := by
+  have none := (groundsForRegret dictates done grounds obeys fault).2
+  exact ⟨none,fun h => (obstacle h).elim limit none⟩
+
+theorem lastingContentment {B : Type} (knows resolved sound firm effort resolve : B → Prop)
+    (needed : ∀ x, sound x → firm x) (includesBoth : ∀ x, firm x → effort x ∧ resolve x)
+    (allows contempt : B → B → Prop)
+    (shared : ∀ x y, x ≠ y → knows x → resolved x → allows x y)
+    (regard : ∀ x y, Generous knows resolved x → allows x y → ¬ contempt x y)
+    (x : B) (lasting : sound x) (recognizes : knows x)
+    (aware : resolve x → resolved x) :
+    effort x ∧ Generous knows resolved x ∧ ∀ y, x ≠ y → ¬ contempt x y := by
+  obtain ⟨work,will⟩ := includesBoth x (needed x lasting)
+  have g : Generous knows resolved x := ⟨recognizes,aware will⟩
+  exact ⟨work,g,fun y other => (noContempt knows resolved allows contempt
+    shared regard x g y other).2⟩
 
 end Synthesis.Descartes

@@ -2,7 +2,7 @@
   {
     "book": "Aristotle",
     "author": "亚里士多德",
-    "title": "人的善、行动与城邦的教育",
+    "title": "人的善、实践智慧与沉思的生活",
     "steps": [
       {
         "section": "第一卷　目的的次序",
@@ -135,10 +135,112 @@
         ]
       },
       {
+        "section": "经验、普遍判断和个别行动",
+        "title": "关于同一件事的许多记忆形成一种经验",
+        "theorem": "Synthesis.Aristotle.oneExperience",
+        "line": 127,
+        "formula": "R，R → ∃x M(x)，R → E，E ∧ U → T ⊢ (∃x M(x)) ∧ E ∧ (U → T)",
+        "type": "∀ {D : Type} (remembered : D → Prop) (repeated experience settled art : Prop),\n  repeated →\n    (repeated → ∃ x, remembered x) →\n      (repeated → experience) → (experience → settled → art) → (∃ x, remembered x) ∧ experience ∧ (settled → art)",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "经验、普遍判断和个别行动",
+        "title": "治疗落在卡利亚身上",
+        "theorem": "Synthesis.Aristotle.inThisCase",
+        "line": 135,
+        "formula": "∀x [F(x) → B(x)]，F(c) ⊢ F(c) ∧ B(c)",
+        "type": "∀ {D : Type} (ofKind helps : D → Prop), (∀ (x : D), ofKind x → helps x) → ∀ (x : D), ofKind x → ofKind x ∧ helps x",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "经验、普遍判断和个别行动",
+        "title": "实践智慧所用的个别知识",
+        "theorem": "Synthesis.Aristotle.lightFood",
+        "line": 139,
+        "formula": "∀x [L(x) → D(x) ∧ H(x)] ⊢ L(b) → L(b) ∧ D(b) ∧ H(b)",
+        "type": "∀ {D : Type} (light digestible healthy : D → Prop),\n  (∀ (x : D), light x → digestible x ∧ healthy x) →\n    ∀ (bird : D), light bird → light bird ∧ digestible bird ∧ healthy bird",
+        "uses": [
+          "Synthesis.Aristotle.inThisCase"
+        ],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "证明所从出的原理与智慧",
+        "title": "证明中的在先关系",
+        "theorem": "Synthesis.Aristotle.noExchange",
+        "line": 155,
+        "formula": "∀p q [P(p,q) → A(p,q)]，∀p q [A(p,q) → ¬A(q,p)]，P(p,q) ⊢ A(p,q) ∧ ¬P(q,p)",
+        "type": "∀ {D : Type} (d : Synthesis.Aristotle.Explanation D) (p q : D), d.premise p q → d.prior p q ∧ ¬d.premise q p",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Aristotle.Explanation"
+        ]
+      },
+      {
+        "section": "证明所从出的原理与智慧",
+        "title": "直接的前提不能再由证明取得",
+        "theorem": "Synthesis.Aristotle.immediatePrinciple",
+        "line": 160,
+        "formula": "D(p) ≔ ∃r P(r,p)，¬∃r A(r,p)，∀r [P(r,p) → A(r,p)] ⊢ ¬D(p)",
+        "type": "∀ {D : Type} (d : Synthesis.Aristotle.Explanation D) (p : D),\n  Synthesis.Aristotle.initial d p → ¬Synthesis.Aristotle.demonstrated d p",
+        "uses": [
+          "Synthesis.Aristotle.noExchange"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Aristotle.Explanation",
+          "Synthesis.Aristotle.initial",
+          "Synthesis.Aristotle.demonstrated"
+        ]
+      },
+      {
+        "section": "证明所从出的原理与智慧",
+        "title": "理智把握原理",
+        "theorem": "Synthesis.Aristotle.intellectOfPrinciples",
+        "line": 170,
+        "formula": "k ∈ {E,Pᵣ,S,N}，¬D(p)，k = E → D(p)，k ≠ Pᵣ，k ≠ S ⊢ k = N ∧ ¬D(p)",
+        "type": "∀ {D : Type} (d : Synthesis.Aristotle.Explanation D) (p : D),\n  Synthesis.Aristotle.initial d p →\n    ∀ (k : Synthesis.Aristotle.Grasp),\n      (k = Synthesis.Aristotle.Grasp.science → Synthesis.Aristotle.demonstrated d p) →\n        k ≠ Synthesis.Aristotle.Grasp.practical →\n          k ≠ Synthesis.Aristotle.Grasp.wisdom →\n            k = Synthesis.Aristotle.Grasp.intellect ∧ ¬Synthesis.Aristotle.demonstrated d p",
+        "uses": [
+          "Synthesis.Aristotle.immediatePrinciple"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Aristotle.Explanation",
+          "Synthesis.Aristotle.initial",
+          "Synthesis.Aristotle.Grasp",
+          "Synthesis.Aristotle.demonstrated"
+        ]
+      },
+      {
+        "section": "证明所从出的原理与智慧",
+        "title": "智慧所知的原理和从原理得出的东西",
+        "theorem": "Synthesis.Aristotle.wisdomAndKnowledge",
+        "line": 183,
+        "formula": "沿用对 k 的限定，¬∃r A(r,p)，P(p,q) ⊢ k = N ∧ ¬D(p) ∧ D(q) ∧ ¬P(q,p)",
+        "type": "∀ {D : Type} (d : Synthesis.Aristotle.Explanation D) (p q : D) (k : Synthesis.Aristotle.Grasp),\n  Synthesis.Aristotle.initial d p →\n    d.premise p q →\n      (k = Synthesis.Aristotle.Grasp.science → Synthesis.Aristotle.demonstrated d p) →\n        k ≠ Synthesis.Aristotle.Grasp.practical →\n          k ≠ Synthesis.Aristotle.Grasp.wisdom →\n            k = Synthesis.Aristotle.Grasp.intellect ∧\n              ¬Synthesis.Aristotle.demonstrated d p ∧ Synthesis.Aristotle.demonstrated d q ∧ ¬d.premise q p",
+        "uses": [
+          "Synthesis.Aristotle.noExchange",
+          "Synthesis.Aristotle.intellectOfPrinciples"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Aristotle.Explanation",
+          "Synthesis.Aristotle.Grasp",
+          "Synthesis.Aristotle.initial",
+          "Synthesis.Aristotle.demonstrated"
+        ]
+      },
+      {
         "section": "审议的次序和行动的开端",
         "title": "欲求的对象使思考开始",
         "theorem": "Synthesis.Aristotle.orderOfInquiry",
-        "line": 138,
+        "line": 206,
         "formula": "W(z)，∀x [W(x) → R(x)]，N(z,b)，N(b,a)，∀x y [R(x) ∧ N(x,y) → R(y)] ⊢ R(z) ∧ R(b) ∧ R(a)",
         "type": "∀ {M : Type} (s : Synthesis.Aristotle.Search M) (z b a : M),\n  s.wanted z → s.needs z b → s.needs b a → s.considered z ∧ s.considered b ∧ s.considered a",
         "uses": [],
@@ -151,7 +253,7 @@
         "section": "审议的次序和行动的开端",
         "title": "最后查到的事先做",
         "theorem": "Synthesis.Aristotle.firstInAction",
-        "line": 145,
+        "line": 213,
         "formula": "R(a)，L(a)，∀u [R(u) ∧ L(u) → F(u)] ⊢ R(a) ∧ F(a)",
         "type": "∀ {M : Type} (s : Synthesis.Aristotle.Search M) (z b a : M),\n  s.wanted z → s.needs z b → s.needs b a → s.last a → s.considered a ∧ s.firstToDo a",
         "uses": [
@@ -166,7 +268,7 @@
         "section": "审议的次序和行动的开端",
         "title": "衣服与取得 A 的行动",
         "theorem": "Synthesis.Aristotle.makingTheCloak",
-        "line": 151,
+        "line": 219,
         "formula": "C，S，C ∧ S → Y，Y → W(z)，W(z) ∧ N(z,b) ∧ N(b,a) ∧ L(a) → F(a)，N(z,b)，N(b,a)，L(a)，P(a)，∀u [F(u) ∧ P(u) → D(u)] ⊢ Y ∧ W(z) ∧ F(a) ∧ D(a)",
         "type": "∀ {M : Type} (s : Synthesis.Aristotle.Search M) (cloak b a : M) (coverNeed cloakCovers cloakNeed : Prop),\n  coverNeed →\n    cloakCovers →\n      (coverNeed → cloakCovers → cloakNeed) →\n        (cloakNeed → s.wanted cloak) →\n          s.needs cloak b →\n            s.needs b a →\n              s.last a →\n                ∀ (free acts : M → Prop),\n                  free a →\n                    (∀ (u : M), s.firstToDo u → free u → acts u) → cloakNeed ∧ s.wanted cloak ∧ s.firstToDo a ∧ acts a",
         "uses": [
@@ -181,7 +283,7 @@
         "section": "第八、九卷　朋友与共同生活",
         "title": "朋友相互知晓彼此的善意",
         "theorem": "Synthesis.Aristotle.reciprocalCare",
-        "line": 177,
+        "line": 245,
         "formula": "Fᵥ(x,y)，Fᵥ(x,y) → F₀(x,y) ∧ Oᵐ(x,y)，F₀(x,y) → Wᵐ(x,y) ∧ Kᵐ(x,y) ⊢ (W ∧ O ∧ K)ᵐ(x,y)",
         "type": "∀ {L : Type} (f : Synthesis.Aristotle.Fellowship L) (x y : L),\n  f.excellent x y →\n    (f.wishesGood x y ∧ f.onAccountOfOther x y ∧ f.awareOfReturn x y) ∧\n      f.wishesGood y x ∧ f.onAccountOfOther y x ∧ f.awareOfReturn y x",
         "uses": [],
@@ -194,7 +296,7 @@
         "section": "第八、九卷　朋友与共同生活",
         "title": "感觉到自己正在活动",
         "theorem": "Synthesis.Aristotle.awareOfActivity",
-        "line": 201,
+        "line": 269,
         "formula": "H(x,h) → ∃v E(x,v)，∀v [E(x,v) → P(x,v)]，∀v [P(x,v) → Z(x,v)]，∀v [(P(x,v) ∧ Z(x,v)) → J(x)] ⊢ H(x,h) → ∃v [A(x,r,v) ∧ Z(x,v) ∧ J(x)]",
         "type": "∀ {E L V : Type} {e : Synthesis.Aristotle.Ends E} {a : Synthesis.Aristotle.FunctionAccount e L V}\n  (b : Synthesis.Aristotle.Awareness e a) (x : L),\n  a.attains x e.happiness → ∃ v, a.acts x Synthesis.Aristotle.LifeKind.reason v ∧ b.aware x v ∧ b.awareOfLiving x",
         "uses": [
@@ -215,7 +317,7 @@
         "section": "第八、九卷　朋友与共同生活",
         "title": "觉知善的生活本身带来愉悦",
         "theorem": "Synthesis.Aristotle.ownLife",
-        "line": 208,
+        "line": 276,
         "formula": "H(x,h) → J(x)，G(x) ∧ J(x) → Y(x)，G(x) ∧ Y(x) → V(x) ⊢ H(x,h) ∧ G(x) → Y(x) ∧ V(x)",
         "type": "∀ {E L V : Type} {e : Synthesis.Aristotle.Ends E} {a : Synthesis.Aristotle.FunctionAccount e L V}\n  (b : Synthesis.Aristotle.Awareness e a) (x : L),\n  a.attains x e.happiness → b.fineLife x → b.enjoysLiving x ∧ b.prizesLiving x",
         "uses": [
@@ -236,7 +338,7 @@
         "section": "第八、九卷　朋友与共同生活",
         "title": "自足的生活需要品性好的朋友",
         "theorem": "Synthesis.Aristotle.needsFriends",
-        "line": 228,
+        "line": 296,
         "formula": "H(x,h)，G(x)，V(x)，G(x) ∧ V(x) → D(x,g)，D(x,g) ∧ ¬M(x,g) → L₀(x,g)，H(x,h) → ¬L₀(x,g) ⊢ D(x,g) ∧ ∃y [y ≠ x ∧ Fᵥ(x,y)]",
         "type": "∀ {E L V : Type} {e : Synthesis.Aristotle.Ends E} {a : Synthesis.Aristotle.FunctionAccount e L V}\n  {f : Synthesis.Aristotle.Fellowship L} {b : Synthesis.Aristotle.Awareness e a} {G : Type}\n  (n : Synthesis.Aristotle.Needs f b G) (x : L),\n  a.attains x e.happiness → b.fineLife x → n.wanted x n.goodFriends ∧ ∃ y, y ≠ x ∧ f.excellent x y",
         "uses": [
@@ -263,7 +365,7 @@
         "section": "第八、九卷　朋友与共同生活",
         "title": "从朋友的存在到愿意共同生活",
         "theorem": "Synthesis.Aristotle.seekSharedLife",
-        "line": 237,
+        "line": 305,
         "formula": "∃y [y ≠ x ∧ Fᵥ(x,y)]，V(x)，∀y [Fᵥ(x,y) → Oᵐ(x,y)]，∀y [Fᵥ(x,y) ∧ V(x) → C(x,y)]，∀y [C(x,y) → S(x,y)] ⊢ ∃y [y ≠ x ∧ Fᵥ(x,y) ∧ Oᵐ(x,y) ∧ C(x,y) ∧ S(x,y)]",
         "type": "∀ {E L V : Type} {e : Synthesis.Aristotle.Ends E} {a : Synthesis.Aristotle.FunctionAccount e L V}\n  {f : Synthesis.Aristotle.Fellowship L} {b : Synthesis.Aristotle.Awareness e a} {G : Type},\n  Synthesis.Aristotle.Needs f b G →\n    ∀ (wantsAwareness seeksCompany : L → L → Prop),\n      (∀ (x y : L), f.excellent x y → b.prizesLiving x → wantsAwareness x y) →\n        (∀ (x y : L), wantsAwareness x y → seeksCompany x y) →\n          ∀ (x : L),\n            a.attains x e.happiness →\n              b.fineLife x →\n                ∃ y,\n                  y ≠ x ∧\n                    f.excellent x y ∧\n                      f.onAccountOfOther x y ∧ f.onAccountOfOther y x ∧ wantsAwareness x y ∧ seeksCompany x y",
         "uses": [
@@ -292,7 +394,7 @@
         "section": "第八、九卷　朋友与共同生活",
         "title": "在言谈和思想中共同生活",
         "theorem": "Synthesis.Aristotle.sharingThought",
-        "line": 249,
+        "line": 317,
         "formula": "Fᵥ(x,y)，U(x,y)，Fᵥ(x,y) → Kᵐ(x,y)，U(x,y) → L(x,y) ∧ N(x,y) ⊢ Kᵐ(x,y) ∧ L(x,y) ∧ N(x,y)",
         "type": "∀ {L : Type} (f : Synthesis.Aristotle.Fellowship L) (livesWith sharesSpeech sharesThought : L → L → Prop),\n  (∀ (x y : L), livesWith x y → sharesSpeech x y ∧ sharesThought x y) →\n    ∀ (x y : L),\n      f.excellent x y → livesWith x y → f.awareOfReturn x y ∧ f.awareOfReturn y x ∧ sharesSpeech x y ∧ sharesThought x y",
         "uses": [
@@ -305,9 +407,29 @@
       },
       {
         "section": "第十卷重取第一卷的规定",
+        "title": "从一生所实现的德性看智慧的内容",
+        "theorem": "Synthesis.Aristotle.wisdomInActivity",
+        "line": 328,
+        "formula": "H(l,h)，H(l,h) → L(l) ∧ ∃v [A(l,r,v) ∧ B(v)]，∀v [B(v) → S(v)]，∀v [S(v) → N(v) ∧ E(v)] ⊢ L(l) ∧ ∃v [A(l,r,v) ∧ S(v) ∧ N(v) ∧ E(v)]",
+        "type": "∀ {E L V : Type} (e : Synthesis.Aristotle.Ends E) (a : Synthesis.Aristotle.FunctionAccount e L V)\n  (wisdom insight science : V → Prop),\n  (∀ (v : V), a.best v → wisdom v) →\n    (∀ (v : V), wisdom v → insight v ∧ science v) →\n      ∀ (l : L),\n        a.attains l e.happiness →\n          a.whole l ∧ ∃ v, a.acts l Synthesis.Aristotle.LifeKind.reason v ∧ wisdom v ∧ insight v ∧ science v",
+        "uses": [
+          "Synthesis.Aristotle.excellentActivity"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Aristotle.Ends",
+          "Synthesis.Aristotle.FunctionAccount",
+          "Roundtrip.Aristotle.Terminal",
+          "Roundtrip.Aristotle.Reaches",
+          "Synthesis.Aristotle.LifeKind",
+          "Synthesis.Aristotle.Complete"
+        ]
+      },
+      {
+        "section": "第十卷重取第一卷的规定",
         "title": "最完善的德性所成就的活动",
         "theorem": "Synthesis.Aristotle.contemplation",
-        "line": 259,
+        "line": 339,
         "formula": "H(l,h), H(l,h) → L(l) ∧ ∃v(A(l,r,v) ∧ B(v)), ∀v(B(v) → Iₙ(v)), ∀v((Iₙ(v) ∧ A(l,r,v)) → Q(l)) ⊢ L(l) ∧ Q(l)",
         "type": "∀ {E L V : Type} (e : Synthesis.Aristotle.Ends E) (a : Synthesis.Aristotle.FunctionAccount e L V)\n  (intellectual : V → Prop) (contemplates : L → Prop),\n  (∀ (v : V), a.best v → intellectual v) →\n    (∀ (l : L) (v : V), intellectual v → a.acts l Synthesis.Aristotle.LifeKind.reason v → contemplates l) →\n      ∀ (l : L), a.attains l e.happiness → a.whole l ∧ contemplates l",
         "uses": [
@@ -327,7 +449,7 @@
         "section": "第十卷重取第一卷的规定",
         "title": "从事沉思的人仍须有生活的供给",
         "theorem": "Synthesis.Aristotle.conditionsOfContemplation",
-        "line": 268,
+        "line": 348,
         "formula": "H(l,h), H(l,h) → L(l) ∧ Q(l), Q(l) → 健康(l) ∧ 供给(l) ⊢ L(l) ∧ Q(l) ∧ 健康(l) ∧ 供给(l)",
         "type": "∀ {E L V : Type} (e : Synthesis.Aristotle.Ends E) (a : Synthesis.Aristotle.FunctionAccount e L V)\n  (intellectual : V → Prop) (contemplates : L → Prop),\n  (∀ (v : V), a.best v → intellectual v) →\n    (∀ (l : L) (v : V), intellectual v → a.acts l Synthesis.Aristotle.LifeKind.reason v → contemplates l) →\n      ∀ (health provision : L → Prop),\n        (∀ (l : L), contemplates l → health l ∧ provision l) →\n          ∀ (l : L), a.attains l e.happiness → a.whole l ∧ contemplates l ∧ health l ∧ provision l",
         "uses": [
@@ -347,7 +469,7 @@
         "section": "理智的活动与沉思",
         "title": "神的生命在理智的现实活动中",
         "theorem": "Synthesis.Aristotle.livingIntellect",
-        "line": 280,
+        "line": 360,
         "formula": "I(u)，∀u [I(u) → Z(u)]，∀u [I(u) → E(u)] ⊢ Z(u) ∧ E(u)",
         "type": "∀ {U : Type} (intellect alive active : U → Prop),\n  (∀ (u : U), intellect u → alive u) → (∀ (u : U), intellect u → active u) → ∀ (u : U), intellect u → alive u ∧ active u",
         "uses": [],
@@ -358,7 +480,7 @@
         "section": "理智的活动与沉思",
         "title": "从神的活动中除去实践和制作",
         "theorem": "Synthesis.Aristotle.divineStudy",
-        "line": 285,
+        "line": 365,
         "formula": "Z(u) ∧ E(u)，¬A(u)，¬M(u)，∀u [Z(u) ∧ E(u) ∧ ¬A(u) ∧ ¬M(u) → T(u)] ⊢ Z(u) ∧ T(u)",
         "type": "∀ {U : Type} (intellect alive active : U → Prop),\n  (∀ (u : U), intellect u → alive u) →\n    (∀ (u : U), intellect u → active u) →\n      ∀ (acts makes studies : U → Prop),\n        (∀ (u : U), alive u → active u → ¬acts u → ¬makes u → studies u) →\n          ∀ (u : U), intellect u → ¬acts u → ¬makes u → alive u ∧ studies u",
         "uses": [
@@ -371,7 +493,7 @@
         "section": "理智的活动与沉思",
         "title": "人的活动中与这种生命最相近的一种",
         "theorem": "Synthesis.Aristotle.humanKinship",
-        "line": 294,
+        "line": 374,
         "formula": "H(l,h)，H(l,h) → L(l) ∧ Q(l)，T(u)，∀l u [Q(l) ∧ T(u) → K(l,u)] ⊢ L(l) ∧ Q(l) ∧ T(u) ∧ K(l,u)",
         "type": "∀ {E L V : Type} (e : Synthesis.Aristotle.Ends E) (a : Synthesis.Aristotle.FunctionAccount e L V)\n  (intellectual : V → Prop) (contemplates : L → Prop),\n  (∀ (v : V), a.best v → intellectual v) →\n    (∀ (l : L) (v : V), intellectual v → a.acts l Synthesis.Aristotle.LifeKind.reason v → contemplates l) →\n      ∀ (l : L),\n        a.attains l e.happiness →\n          ∀ {U : Type} (intellect alive active : U → Prop),\n            (∀ (u : U), intellect u → alive u) →\n              (∀ (u : U), intellect u → active u) →\n                ∀ (acts makes studies : U → Prop),\n                  (∀ (u : U), alive u → active u → ¬acts u → ¬makes u → studies u) →\n                    ∀ (u : U),\n                      intellect u →\n                        ¬acts u →\n                          ¬makes u →\n                            ∀ (akin : L → U → Prop),\n                              (∀ (l : L) (u : U), contemplates l → studies u → akin l u) →\n                                a.whole l ∧ contemplates l ∧ studies u ∧ akin l u",
         "uses": [
@@ -392,7 +514,7 @@
         "section": "从立法到公民的教育",
         "title": "城邦的幸福见于它做得好",
         "theorem": "Synthesis.Aristotle.civicActivity",
-        "line": 327,
+        "line": 407,
         "formula": "F(c)，∀c [F(c) → B(c)]，∀c [B(c) → V(c) ∧ W(c)] ⊢ B(c) ∧ V(c) ∧ W(c)",
         "type": "∀ {C P : Type} (z : Synthesis.Aristotle.Civic C P) (c : C), z.happy c → z.actsWell c ∧ z.virtuous c ∧ z.wise c",
         "uses": [],
@@ -405,7 +527,7 @@
         "section": "从立法到公民的教育",
         "title": "在公民都参与政事的政制中",
         "theorem": "Synthesis.Aristotle.eachCitizen",
-        "line": 333,
+        "line": 413,
         "formula": "∀p [(J(c,p) ∧ G(c,p)) → D(p)]，∀p [J(c,p) → G(c,p)]，(∀p [J(c,p) → D(p)]) → V(c) ⊢ (∀p [J(c,p) → D(p)]) ∧ V(c)",
         "type": "∀ {C P : Type} (z : Synthesis.Aristotle.Civic C P) (c : C),\n  (∀ (p : P), z.citizen c p → z.governs c p → z.good p) →\n    (∀ (p : P), z.citizen c p → z.governs c p) →\n      ((∀ (p : P), z.citizen c p → z.good p) → z.virtuous c) → (∀ (p : P), z.citizen c p → z.good p) ∧ z.virtuous c",
         "uses": [],
@@ -418,7 +540,7 @@
         "section": "从立法到公民的教育",
         "title": "天性、习惯和理性相协调",
         "theorem": "Synthesis.Aristotle.formation",
-        "line": 341,
+        "line": 421,
         "formula": "∀p [J(c,p) → D(p)]，∀p [D(p) → U(p)]，∀p [D(p) → H(p)] ⊢ ∀p [J(c,p) → U(p) ∧ H(p)]",
         "type": "∀ {C P : Type} (z : Synthesis.Aristotle.Civic C P) (c : C),\n  (∀ (p : P), z.citizen c p → z.governs c p → z.good p) →\n    (∀ (p : P), z.citizen c p → z.governs c p) →\n      ((∀ (p : P), z.citizen c p → z.good p) → z.virtuous c) →\n        ∀ (inAccord habituated : P → Prop),\n          (∀ (p : P), z.good p → inAccord p) →\n            (∀ (p : P), z.good p → habituated p) → ∀ (p : P), z.citizen c p → inAccord p ∧ habituated p",
         "uses": [
@@ -433,7 +555,7 @@
         "section": "从立法到公民的教育",
         "title": "共同目的要求共同安排教育",
         "theorem": "Synthesis.Aristotle.commonEducation",
-        "line": 354,
+        "line": 434,
         "formula": "O(c)，∀c [O(c) → K(c)]，∀c [O(c) → P(c)] ⊢ K(c) ∧ P(c)",
         "type": "∀ {C : Type} (oneEnd commonTraining publicCare : C → Prop),\n  (∀ (c : C), oneEnd c → commonTraining c) →\n    (∀ (c : C), oneEnd c → publicCare c) → ∀ (c : C), oneEnd c → commonTraining c ∧ publicCare c",
         "uses": [],
@@ -441,8 +563,8 @@
         "definitions": []
       }
     ],
-    "source_sha256": "9204b2f865234820cf5eab5fdd0a80f99fad7ecaad306c89c4c4f287104cff03",
-    "lean_sha256": "9eaa5b3af9501ab58b03691ca9e076341ca8c53432cc6b87fae7d70689bd815f"
+    "source_sha256": "3e2bc383948c258454915650de3f93a753eb868f1c59858408dd30f87fd8c47c",
+    "lean_sha256": "557ddc2887ebae00c15002248a1fcb1b9406b2aa02761c7a8ad0cec25637c21c"
   },
   {
     "book": "Descartes",
@@ -594,10 +716,78 @@
         ]
       },
       {
+        "section": "现在仍须有使我存在的原因",
+        "title": "我在此刻所依赖者",
+        "theorem": "Synthesis.Descartes.sustainedNow",
+        "line": 112,
+        "formula": "D ≔ {∀x [E(x) → S(x) ∨ ∃y R(y,x)]，∀x y [R(y,x) ∧ Y(x) → E(y) ∧ Y(y)]，∀x [S(x) ∧ Y(x) → ∀p H(x,p)]}，M，D，Y(i) ⊢ E(i) ∧ ¬S(i) ∧ ∃y [R(y,i) ∧ E(y) ∧ Y(y)]",
+        "type": "∀ {A C P : Type} (m : Roundtrip.Descartes.Origin C P) (chain : Synthesis.Descartes.Conservation m),\n  Synthesis.Descartes.Meditation m A →\n    m.actual m.ego ∧ ¬chain.independent m.ego ∧ ∃ y, chain.prior y m.ego ∧ m.actual y ∧ chain.thinksOfGod y",
+        "uses": [
+          "Synthesis.Descartes.thoughtAndLack"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Roundtrip.Descartes.Origin",
+          "Synthesis.Descartes.Conservation",
+          "Synthesis.Descartes.Meditation",
+          "Synthesis.Descartes.Doubting"
+        ]
+      },
+      {
+        "section": "现在仍须有使我存在的原因",
+        "title": "沿此刻的依赖关系追到最后原因",
+        "theorem": "Synthesis.Descartes.preservingSource",
+        "line": 127,
+        "formula": "M，D，Y(i)，Acc(R,i) ⊢ ∃z [R⁺(z,i) ∧ E(z) ∧ S(z) ∧ z ≠ i ∧ ∀p H(z,p)]",
+        "type": "∀ {A C P : Type} (m : Roundtrip.Descartes.Origin C P) (chain : Synthesis.Descartes.Conservation m),\n  Synthesis.Descartes.Meditation m A →\n    Acc chain.prior m.ego →\n      ∃ z,\n        Synthesis.Descartes.Upstream chain.prior z m.ego ∧\n          m.actual z ∧ chain.independent z ∧ z ≠ m.ego ∧ ∀ (p : P), m.has z p",
+        "uses": [
+          "Synthesis.Descartes.sustainedNow"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Roundtrip.Descartes.Origin",
+          "Synthesis.Descartes.Conservation",
+          "Synthesis.Descartes.Meditation",
+          "Synthesis.Descartes.Upstream",
+          "Synthesis.Descartes.Doubting"
+        ]
+      },
+      {
+        "section": "现在仍须有使我存在的原因",
+        "title": "现在保存我的原因也无欺骗的意愿",
+        "theorem": "Synthesis.Descartes.noDeceitInPreserving",
+        "line": 152,
+        "formula": "M，D，Y(i)，Acc(R,i)，∀c [J(c) → ∃p ¬H(c,p)] ⊢ ∃z [R⁺(z,i) ∧ E(z) ∧ S(z) ∧ z ≠ i ∧ ¬J(z)]",
+        "type": "∀ {A C P : Type} (m : Roundtrip.Descartes.Origin C P) (chain : Synthesis.Descartes.Conservation m),\n  Synthesis.Descartes.Meditation m A →\n    Acc chain.prior m.ego →\n      (∀ (c : C), m.deceives c → ∃ p, ¬m.has c p) →\n        ∃ z,\n          Synthesis.Descartes.Upstream chain.prior z m.ego ∧\n            m.actual z ∧ chain.independent z ∧ z ≠ m.ego ∧ ¬m.deceives z",
+        "uses": [
+          "Synthesis.Descartes.preservingSource"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Roundtrip.Descartes.Origin",
+          "Synthesis.Descartes.Conservation",
+          "Synthesis.Descartes.Meditation",
+          "Synthesis.Descartes.Upstream",
+          "Synthesis.Descartes.Doubting"
+        ]
+      },
+      {
         "section": "正确使用判断力与已经完成的证明",
         "title": "清楚分明的领会与造物者的完善",
         "theorem": "Synthesis.Descartes.evidence",
-        "line": 106,
+        "line": 169,
         "formula": "A ≔ (∀c(F(c) → J(c))) ∧ (∀cx((J(c) ∧ L(x) ∧ ¬真(x)) → D(c)))，M, P, A ⊢ ∀x(L(x) → 真(x))",
         "type": "∀ {A C P J : Type} (m : Roundtrip.Descartes.Origin C P),\n  Synthesis.Descartes.Meditation m A →\n    Synthesis.Descartes.Principles m →\n      ∀ (j : Roundtrip.Descartes.Judgment J), Synthesis.Descartes.Attribution m j → Roundtrip.Descartes.Guarantee j",
         "uses": [
@@ -625,7 +815,7 @@
         "section": "正确使用判断力与已经完成的证明",
         "title": "把意志的决定限在知性看清的范围内",
         "theorem": "Synthesis.Descartes.exerciseOfWill",
-        "line": 113,
+        "line": 176,
         "formula": "M, P, A, ∀x(¬L(x) → ¬同意(x)) ⊢ ¬∃x(同意(x) ∧ ¬真(x))",
         "type": "∀ {A C P J : Type} (m : Roundtrip.Descartes.Origin C P),\n  Synthesis.Descartes.Meditation m A →\n    Synthesis.Descartes.Principles m →\n      ∀ (j : Roundtrip.Descartes.Judgment J),\n        Synthesis.Descartes.Attribution m j →\n          (∀ (x : J), ¬Roundtrip.Descartes.Illuminated j x → ¬j.assent x) → ¬∃ x, j.assent x ∧ ¬j.right x",
         "uses": [
@@ -652,7 +842,7 @@
         "section": "正确使用判断力与已经完成的证明",
         "title": "心思移开以后仍能持有三角形的证明",
         "theorem": "Synthesis.Descartes.retainedDemonstration",
-        "line": 119,
+        "line": 182,
         "formula": "M, P, A, ∀x(记得曾看清(x) → L(x)) ⊢ ∀x(记得曾看清(x) → 真(x))",
         "type": "∀ {A C P J : Type} (m : Roundtrip.Descartes.Origin C P),\n  Synthesis.Descartes.Meditation m A →\n    Synthesis.Descartes.Principles m →\n      ∀ (j : Roundtrip.Descartes.Judgment J),\n        Synthesis.Descartes.Attribution m j →\n          ∀ (recall : J → Prop),\n            (∀ (x : J), recall x → Roundtrip.Descartes.Illuminated j x) → ∀ (x : J), recall x → j.right x",
         "uses": [
@@ -679,7 +869,7 @@
         "section": "记得证明与追认旧判断",
         "title": "自以为先前曾经看清",
         "theorem": "Synthesis.Descartes.mistakenMemory",
-        "line": 127,
+        "line": 190,
         "formula": "M, P, A, ∀y(R(y) → L(y)), H(x), ¬真(x) ⊢ H(x) ∧ ¬R(x) ∧ ¬L(x)",
         "type": "∀ {A C P J : Type} (m : Roundtrip.Descartes.Origin C P),\n  Synthesis.Descartes.Meditation m A →\n    Synthesis.Descartes.Principles m →\n      ∀ (j : Roundtrip.Descartes.Judgment J),\n        Synthesis.Descartes.Attribution m j →\n          ∀ (recall : J → Prop),\n            (∀ (x : J), recall x → Roundtrip.Descartes.Illuminated j x) →\n              ∀ (assumed : J → Prop) (x : J),\n                assumed x → ¬j.right x → assumed x ∧ ¬recall x ∧ ¬Roundtrip.Descartes.Illuminated j x",
         "uses": [
@@ -707,7 +897,7 @@
         "section": "记得证明与追认旧判断",
         "title": "一想起就同意",
         "theorem": "Synthesis.Descartes.assentBeyondLight",
-        "line": 135,
+        "line": 198,
         "formula": "M, P, A, ∀y(R(y) → L(y)), H(x), ¬真(x), 同意(x) ⊢ ¬R(x) ∧ ¬∀y(¬L(y) → ¬同意(y))",
         "type": "∀ {A C P J : Type} (m : Roundtrip.Descartes.Origin C P),\n  Synthesis.Descartes.Meditation m A →\n    Synthesis.Descartes.Principles m →\n      ∀ (j : Roundtrip.Descartes.Judgment J),\n        Synthesis.Descartes.Attribution m j →\n          ∀ (recall : J → Prop),\n            (∀ (x : J), recall x → Roundtrip.Descartes.Illuminated j x) →\n              ∀ (assumed : J → Prop) (x : J),\n                assumed x →\n                  ¬j.right x → j.assent x → ¬recall x ∧ ¬∀ (y : J), ¬Roundtrip.Descartes.Illuminated j y → ¬j.assent y",
         "uses": [
@@ -735,7 +925,7 @@
         "section": "第六沉思中物体的两次出场",
         "title": "能够分别存在的心与身",
         "theorem": "Synthesis.Descartes.realDistinction",
-        "line": 144,
+        "line": 207,
         "formula": "C, P 的本原与充分性两项, ∀cxy((G(c) ∧ S(x,y)) → Δ(x,y)), S(i,b), S(b,i) ⊢ i ≠ b ∧ Δ(i,b) ∧ Δ(b,i) 〔Δ(x,y) ≡ ∃w(Ew(x) ∧ ¬Ew(y))〕",
         "type": "∀ {C P : Type} (m : Roundtrip.Descartes.Origin C P) {W : Type},\n  Synthesis.Descartes.Comparison m →\n    (m.actual m.ego → (∀ (p : P), m.represents p) → ∃ c, m.original c) →\n      Roundtrip.Descartes.Adequate m →\n        ∀ (apart : C → C → Prop) (possible : W → C → Prop) (body : C),\n          (∀ (c : C),\n              m.actual c → (∀ (r : P), m.has c r) → ∀ (x y : C), apart x y → ∃ w, possible w x ∧ ¬possible w y) →\n            apart m.ego body →\n              apart body m.ego →\n                m.ego ≠ body ∧ (∃ w, possible w m.ego ∧ ¬possible w body) ∧ ∃ w, possible w body ∧ ¬possible w m.ego",
         "uses": [
@@ -752,7 +942,7 @@
         "section": "第六沉思中物体的两次出场",
         "title": "感觉观念实际来自物体",
         "theorem": "Synthesis.Descartes.sensoryCause",
-        "line": 155,
+        "line": 218,
         "formula": "M, P, R₁, R₁ → ∃x K(x), K(i) → I ∨ U, ¬I ∧ ¬U, B, ¬R₀, ∀x(K(x) → E(x)), ∀c(F(c) → Z(c)), ∀c((Z(c) ∧ B ∧ ¬R₀ ∧ X ∧ ¬Y) → D(c)) ⊢ ∃x(K(x) ∧ E(x) ∧ 物体(x) ∧ x ≠ i)",
         "type": "∀ {A C P : Type} (m : Roundtrip.Descartes.Origin C P),\n  Synthesis.Descartes.Meditation m A →\n    Synthesis.Descartes.Principles m →\n      ∀ (makes bodily : C → Prop) (intellect cooperation tendency remedy received : Prop),\n        received →\n          (received → ∃ x, makes x) →\n            (makes m.ego → intellect ∨ cooperation) →\n              ¬intellect ∧ ¬cooperation →\n                tendency →\n                  ¬remedy →\n                    (∀ (x : C), makes x → m.actual x) →\n                      ∀ (endows : C → Prop),\n                        (∀ (c : C), Synthesis.Descartes.PerfectOrigin m c → endows c) →\n                          (∀ (c : C),\n                              endows c →\n                                tendency →\n                                  ¬remedy →\n                                    (∃ x, makes x ∧ x ≠ m.ego) →\n                                      (¬∃ x, makes x ∧ x ≠ m.ego ∧ bodily x) → m.deceives c) →\n                            ∃ x, makes x ∧ m.actual x ∧ bodily x ∧ x ≠ m.ego",
         "uses": [
@@ -776,7 +966,7 @@
         "section": "心身结合与日常判断",
         "title": "身体的伤由我亲自感到",
         "theorem": "Synthesis.Descartes.feltInjury",
-        "line": 175,
+        "line": 238,
         "formula": "¬U → ∀e [受伤(e) → ¬痛(e)]，∃e [受伤(e) ∧ 痛(e)] ⊢ U",
         "type": "∀ {E : Type} (injury pain : E → Prop) (united : Prop),\n  (¬united → ∀ (e : E), injury e → ¬pain e) → (∃ e, injury e ∧ pain e) → united",
         "uses": [],
@@ -791,7 +981,7 @@
         "section": "心身结合与日常判断",
         "title": "感到脚痛时神经所传的运动",
         "theorem": "Synthesis.Descartes.referredPain",
-        "line": 180,
+        "line": 243,
         "formula": "B(a) = B(b)，F(a)，¬F(b) ⊢ S(B(a)) = S(B(b)) ∧ ¬∃J ∀w [J(S(B(w))) ↔ F(w)]",
         "type": "∀ {W B S : Type} (brain : W → B) (sensation : B → S) (foot : W → Prop) (a b : W),\n  brain a = brain b →\n    foot a →\n      ¬foot b → sensation (brain a) = sensation (brain b) ∧ ¬∃ test, ∀ (w : W), test (sensation (brain w)) ↔ foot w",
         "uses": [],
@@ -802,7 +992,7 @@
         "section": "心身结合与日常判断",
         "title": "记忆把当下知觉接入一生的活动",
         "theorem": "Synthesis.Descartes.wakingEpisode",
-        "line": 196,
+        "line": 259,
         "formula": "∀w [梦(w) → ¬N(w)] ⊢ ∀w [(L(w) ∧ N(w)) → L(w) ∧ ¬梦(w)]",
         "type": "∀ {W : Type} (v : Synthesis.Descartes.Scrutiny W) (w : W), v.located w → v.joined w → v.located w ∧ ¬v.dream w",
         "uses": [],
@@ -815,7 +1005,7 @@
         "section": "心身结合与日常判断",
         "title": "对清醒时所遇之事的复核",
         "theorem": "Synthesis.Descartes.closingExamination",
-        "line": 200,
+        "line": 263,
         "formula": "V，∀w [梦(w) → ¬N(w)]，∀c [F(c) → Z(c)]，∀c w [(Z(c) ∧ L(w) ∧ ¬梦(w) ∧ Q(w) ∧ ¬C(w) ∧ ¬R(w)) → D(c)] ⊢ ∀w [(L(w) ∧ N(w) ∧ Q(w) ∧ ¬C(w)) → ¬梦(w) ∧ R(w)]",
         "type": "∀ {A C P : Type} (m : Roundtrip.Descartes.Origin C P) {W : Type},\n  Synthesis.Descartes.Meditation m A →\n    Synthesis.Descartes.Principles m →\n      ∀ (v : Synthesis.Descartes.Scrutiny W) (gift : C → Prop),\n        (∀ (c : C), Synthesis.Descartes.PerfectOrigin m c → gift c) →\n          (∀ (c : C) (w : W),\n              gift c → v.located w → ¬v.dream w → v.consulted w → ¬v.conflict w → ¬v.correct w → m.deceives c) →\n            ∀ (w : W), v.located w → v.joined w → v.consulted w → ¬v.conflict w → ¬v.dream w ∧ v.correct w",
         "uses": [
@@ -841,7 +1031,7 @@
         "section": "身体各部分的配合",
         "title": "灵魂与器官组成的全体结合",
         "theorem": "Synthesis.Descartes.wholeBody",
-        "line": 214,
+        "line": 277,
         "formula": "¬U → ∀e(受伤(e) → ¬痛(e)), ∃e(受伤(e) ∧ 痛(e)), U → W, W → ∀r ¬X(r) ⊢ W ∧ ¬∃r X(r)",
         "type": "∀ {E R : Type} (injury pain : E → Prop) (united : Prop),\n  (¬united → ∀ (e : E), injury e → ¬pain e) →\n    (∃ e, injury e ∧ pain e) →\n      ∀ (whole : Prop) (exclusive : R → Prop),\n        (united → whole) → (whole → ∀ (r : R), ¬exclusive r) → whole ∧ ¬∃ r, exclusive r",
         "uses": [
@@ -858,7 +1048,7 @@
         "section": "身体各部分的配合",
         "title": "脑中小腺体的作用",
         "theorem": "Synthesis.Descartes.specialFunction",
-        "line": 223,
+        "line": 286,
         "formula": "I, S(g) ⊢ W ∧ S(g) ∧ ¬X(g)",
         "type": "∀ {E R : Type} (injury pain : E → Prop) (united : Prop),\n  (¬united → ∀ (e : E), injury e → ¬pain e) →\n    (∃ e, injury e ∧ pain e) →\n      ∀ (whole : Prop) (exclusive special : R → Prop),\n        (united → whole) →\n          (whole → ∀ (r : R), ¬exclusive r) → ∀ (gland : R), special gland → whole ∧ special gland ∧ ¬exclusive gland",
         "uses": [
@@ -875,7 +1065,7 @@
         "section": "行动的决断与欲望的范围",
         "title": "择取平常较安全的路",
         "theorem": "Synthesis.Descartes.roadToTake",
-        "line": 234,
+        "line": 297,
         "formula": "∀r(P(r) → D(r)), P(s) ⊢ D(s)",
         "type": "∀ {R : Type} (prudent prescribed : R → Prop),\n  (∀ (r : R), prudent r → prescribed r) → ∀ (safer : R), prudent safer → prescribed safer",
         "uses": [],
@@ -886,7 +1076,7 @@
         "section": "行动的决断与欲望的范围",
         "title": "依照理性选路以后",
         "theorem": "Synthesis.Descartes.endOfDesire",
-        "line": 239,
+        "line": 302,
         "formula": "∀r(P(r) → D(r)), P(s), ∀r((D(r) ∧ F(r)) → Q(r)), F(s) ⊢ D(s) ∧ Q(s)",
         "type": "∀ {R : Type} (prudent prescribed : R → Prop),\n  (∀ (r : R), prudent r → prescribed r) →\n    ∀ (safer : R),\n      prudent safer →\n        ∀ (follows oughtToRest : R → Prop),\n          (∀ (r : R), prescribed r → follows r → oughtToRest r) → follows safer → prescribed safer ∧ oughtToRest safer",
         "uses": [
@@ -899,7 +1089,7 @@
         "section": "慷慨与待人",
         "title": "估量自己和他人运用意志的能力",
         "theorem": "Synthesis.Descartes.noContempt",
-        "line": 250,
+        "line": 313,
         "formula": "G(x) ≔ K(x) ∧ R(x), ∀xy((x ≠ y ∧ K(x) ∧ R(x)) → A(x,y)), ∀xy((G(x) ∧ A(x,y)) → ¬C(x,y)), G(a) ⊢ ∀y(a ≠ y → A(a,y) ∧ ¬C(a,y))",
         "type": "∀ {B : Type} (knows resolved : B → Prop) (allows contempt : B → B → Prop),\n  (∀ (x y : B), x ≠ y → knows x → resolved x → allows x y) →\n    (∀ (x y : B), Synthesis.Descartes.Generous knows resolved x → allows x y → ¬contempt x y) →\n      ∀ (x : B), Synthesis.Descartes.Generous knows resolved x → ∀ (y : B), x ≠ y → allows x y ∧ ¬contempt x y",
         "uses": [],
@@ -912,7 +1102,7 @@
         "section": "慷慨与待人",
         "title": "看重有益于别人的行动",
         "theorem": "Synthesis.Descartes.conductToOthers",
-        "line": 260,
+        "line": 323,
         "formula": "T, ∀x(G(x) → B(x)), ∀x((G(x) ∧ B(x)) → S(x)), G(a) ⊢ S(a) ∧ ¬∃y(a ≠ y ∧ C(a,y))",
         "type": "∀ {B : Type} (knows resolved : B → Prop) (allows contempt : B → B → Prop),\n  (∀ (x y : B), x ≠ y → knows x → resolved x → allows x y) →\n    (∀ (x y : B), Synthesis.Descartes.Generous knows resolved x → allows x y → ¬contempt x y) →\n      ∀ (helpHighest helpful : B → Prop),\n        (∀ (x : B), Synthesis.Descartes.Generous knows resolved x → helpHighest x) →\n          (∀ (x : B), Synthesis.Descartes.Generous knows resolved x → helpHighest x → helpful x) →\n            ∀ (x : B), Synthesis.Descartes.Generous knows resolved x → helpful x ∧ ¬∃ y, x ≠ y ∧ contempt x y",
         "uses": [
@@ -922,10 +1112,49 @@
         "definitions": [
           "Synthesis.Descartes.Generous"
         ]
+      },
+      {
+        "section": "写给伊丽莎白的信　决心、德性与内心的满足",
+        "title": "已经尽力遵行理性",
+        "theorem": "Synthesis.Descartes.groundsForRegret",
+        "line": 338,
+        "formula": "∀t [D(t) → F(t)]，G → ∃t [D(t) ∧ ¬F(t)] ⊢ ¬∃t [D(t) ∧ ¬F(t)] ∧ ¬G",
+        "type": "∀ {T : Type} (dictates done : T → Prop) (grounds : Prop),\n  (∀ (t : T), dictates t → done t) → (grounds → ∃ t, dictates t ∧ ¬done t) → (¬∃ t, dictates t ∧ ¬done t) ∧ ¬grounds",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "写给伊丽莎白的信　决心、德性与内心的满足",
+        "title": "欲望妨碍满足的情形",
+        "theorem": "Synthesis.Descartes.quietInConscience",
+        "line": 346,
+        "formula": "T，¬U，B → U ∨ G ⊢ ¬G ∧ ¬B",
+        "type": "∀ {T : Type} (dictates done : T → Prop) (grounds restless prevented : Prop),\n  (∀ (t : T), dictates t → done t) →\n    (grounds → ∃ t, dictates t ∧ ¬done t) → ¬restless → (prevented → restless ∨ grounds) → ¬grounds ∧ ¬prevented",
+        "uses": [
+          "Synthesis.Descartes.groundsForRegret"
+        ],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "写给伊丽莎白的信　决心、德性与内心的满足",
+        "title": "持久的满足所需的德性",
+        "theorem": "Synthesis.Descartes.lastingContentment",
+        "line": 355,
+        "formula": "∀x [S(x) → V(x)]，∀x [V(x) → E(x) ∧ W(x)]，W(a) → R(a)，G(x) ≔ K(x) ∧ R(x)，T₁₅₄，S(a)，K(a) ⊢ E(a) ∧ G(a) ∧ ∀y [a ≠ y → ¬C(a,y)]",
+        "type": "∀ {B : Type} (knows resolved sound firm effort resolve : B → Prop),\n  (∀ (x : B), sound x → firm x) →\n    (∀ (x : B), firm x → effort x ∧ resolve x) →\n      ∀ (allows contempt : B → B → Prop),\n        (∀ (x y : B), x ≠ y → knows x → resolved x → allows x y) →\n          (∀ (x y : B), Synthesis.Descartes.Generous knows resolved x → allows x y → ¬contempt x y) →\n            ∀ (x : B),\n              sound x →\n                knows x →\n                  (resolve x → resolved x) →\n                    effort x ∧ Synthesis.Descartes.Generous knows resolved x ∧ ∀ (y : B), x ≠ y → ¬contempt x y",
+        "uses": [
+          "Synthesis.Descartes.noContempt"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Descartes.Generous"
+        ]
       }
     ],
-    "source_sha256": "f49a01e13bbff747e35528333feba52d68d029b854c68517620a850bf19d247e",
-    "lean_sha256": "d4e398d5e6d2501d67c2d73ab075ec1bc064d9f83cf208ec54380d6289fc04ed"
+    "source_sha256": "62bacba36345e49e8f446151b4ae300a1345197862f4a23a553d34467d1c95a1",
+    "lean_sha256": "6d851995804e4f273140cc5c838d134dfb3b88bd845dc926fe723d33c3b593aa"
   },
   {
     "book": "Spinoza",
@@ -990,10 +1219,76 @@
         ]
       },
       {
+        "section": "第一部　实体、属性和样态",
+        "title": "神是万物的内在因",
+        "theorem": "Synthesis.Spinoza.immanentCause",
+        "line": 41,
+        "formula": "∀x(E(x) → J(x,g)), ∀x(E(x) ∧ J(x,g) → C(g,x)), ∀x(S(x) → x=g) ⊢ ∀x(E(x) → J(x,g) ∧ C(g,x)) ∧ ¬∃x(S(x) ∧ x≠g)",
+        "type": "∀ {X A E : Type} {m : Roundtrip.Spinoza.P1Lang X A E},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m →\n      Synthesis.Spinoza.Production m →\n        (∀ (x : X), m.actual x → m.inOf x m.god ∧ m.causes m.god x) ∧ ¬∃ x, m.Sub x ∧ x ≠ m.god",
+        "uses": [
+          "Synthesis.Spinoza.onlySubstance",
+          "Synthesis.Spinoza.inAndThrough"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Roundtrip.Spinoza.P1Lang",
+          "Roundtrip.Spinoza.P1Base",
+          "Synthesis.Spinoza.SameAttribute",
+          "Synthesis.Spinoza.Production",
+          "Roundtrip.Spinoza.P1Lang.Sub",
+          "Roundtrip.Spinoza.P1Lang.Mode",
+          "Roundtrip.Spinoza.P1Lang.Necessary"
+        ]
+      },
+      {
+        "section": "第一部　实体、属性和样态",
+        "title": "自然中发生的事与普遍法则",
+        "theorem": "Synthesis.Spinoza.universalLaws",
+        "line": 60,
+        "formula": "∀x(E(x) → C(g,x)), ∀l D(l), ∀x l(D(l) ∧ B(x,l) → A(x)), ∀x(C(g,x) → ¬A(x)) ⊢ ∀x(E(x) → ∀l ¬B(x,l))",
+        "type": "∀ {X A E : Type} {m : Roundtrip.Spinoza.P1Lang X A E} {L : Type},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m →\n      Synthesis.Spinoza.Production m →\n        ∀ (o : Synthesis.Spinoza.Order m L) (x : X), m.actual x → ∀ (l : L), ¬o.opposes x l",
+        "uses": [
+          "Synthesis.Spinoza.immanentCause"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Roundtrip.Spinoza.P1Lang",
+          "Roundtrip.Spinoza.P1Base",
+          "Synthesis.Spinoza.SameAttribute",
+          "Synthesis.Spinoza.Production",
+          "Synthesis.Spinoza.Order",
+          "Roundtrip.Spinoza.P1Lang.Sub",
+          "Roundtrip.Spinoza.P1Lang.Mode",
+          "Roundtrip.Spinoza.P1Lang.Necessary"
+        ]
+      },
+      {
+        "section": "第一部　实体、属性和样态",
+        "title": "奇迹的名称和记述者能给出的解释",
+        "theorem": "Synthesis.Spinoza.miracleReport",
+        "line": 67,
+        "formula": "∀r x(M(r,x) → ¬F(r,x)), ∀x(E(x) → ∀l ¬B(x,l)) ⊢ ∀r x(E(x) ∧ M(r,x) → ¬F(r,x) ∧ ∀l ¬B(x,l))",
+        "type": "∀ {X A E : Type} {m : Roundtrip.Spinoza.P1Lang X A E} {L R : Type},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m →\n      Synthesis.Spinoza.Production m →\n        ∀ (o : Synthesis.Spinoza.Order m L) (miracle familiarAccount : R → X → Prop),\n          (∀ (r : R) (x : X), miracle r x → ¬familiarAccount r x) →\n            ∀ (r : R) (x : X), m.actual x → miracle r x → ¬familiarAccount r x ∧ ∀ (l : L), ¬o.opposes x l",
+        "uses": [
+          "Synthesis.Spinoza.universalLaws"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Roundtrip.Spinoza.P1Lang",
+          "Roundtrip.Spinoza.P1Base",
+          "Synthesis.Spinoza.SameAttribute",
+          "Synthesis.Spinoza.Production",
+          "Synthesis.Spinoza.Order",
+          "Roundtrip.Spinoza.P1Lang.Sub",
+          "Roundtrip.Spinoza.P1Lang.Mode",
+          "Roundtrip.Spinoza.P1Lang.Necessary"
+        ]
+      },
+      {
         "section": "第二部　个别事物的观念和人人可有的认识",
         "title": "一个现实个物的观念包含神的本质",
         "theorem": "Synthesis.Spinoza.ideaOfSingular",
-        "line": 55,
+        "line": 93,
         "formula": "L, IIp8 绎理, IIp6, Ia4, Id6 ⊢ ∀ix(O(i,x) → F(i,g))",
         "type": "∀ {X A E I H : Type} {m : Roundtrip.Spinoza.P1Lang X A E},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m → ∀ (b : Synthesis.Spinoza.Ideas m I H), Synthesis.Spinoza.InEvery m b m.god",
         "uses": [
@@ -1015,7 +1310,7 @@
         "section": "第二部　个别事物的观念和人人可有的认识",
         "title": "人的心灵对神的本质有充分认识",
         "theorem": "Synthesis.Spinoza.knowledgeInEach",
-        "line": 68,
+        "line": 106,
         "formula": "∀ix(O(i,x) → F(i,g)), Q, ∀h∃ix(持有(h,i) ∧ O(i,x)) ⊢ ∀h K(h,g)",
         "type": "∀ {X A E I H : Type} {m : Roundtrip.Spinoza.P1Lang X A E},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m →\n      ∀ (b : Synthesis.Spinoza.Ideas m I H), Synthesis.Spinoza.Common b → ∀ (h : H), b.adequate h m.god",
         "uses": [
@@ -1038,7 +1333,7 @@
         "section": "第三部　个别事物保持自身存在的努力",
         "title": "能毁灭一物者与它相反",
         "theorem": "Synthesis.Spinoza.incompatible",
-        "line": 89,
+        "line": 127,
         "formula": "E₀，∀d [(I(d) ∧ D(d)) → ¬E₀]，∀d [T(d) → I(d)] ⊢ ∀d [D(d) → ¬I(d) ∧ ¬T(d)]",
         "type": "∀ {D : Type} (p : Synthesis.Spinoza.Preservation D) (d : D), p.destroys d → ¬p.inside d ∧ ¬p.together d",
         "uses": [],
@@ -1051,7 +1346,7 @@
         "section": "第三部　个别事物保持自身存在的努力",
         "title": "个物以确定的方式表现神的能力",
         "theorem": "Synthesis.Spinoza.perseverance",
-        "line": 98,
+        "line": 136,
         "formula": "P，∀d [D(d) → ¬T(d)]，∀d [(P ∧ D(d) ∧ ¬T(d)) → O(d)] ⊢ P ∧ ∀d [D(d) → O(d)]",
         "type": "∀ {D : Type} (p : Synthesis.Spinoza.Preservation D), Synthesis.Spinoza.Strives p",
         "uses": [
@@ -1067,7 +1362,7 @@
         "section": "第四部　从保存自身到努力理解",
         "title": "德性以保存自己的努力为基础",
         "theorem": "Synthesis.Spinoza.noEarlierVirtue",
-        "line": 102,
+        "line": 140,
         "formula": "S₀，S₀ → e = a，∀v [V(v) → v = a]，¬(a ≺ a) ⊢ e = a ∧ ¬∃v [V(v) ∧ v ≺ e]",
         "type": "∀ {D Y : Type} (p : Synthesis.Spinoza.Preservation D) (effort essence : Y) (virtue : Y → Prop) (before : Y → Y → Prop),\n  (Synthesis.Spinoza.Strives p → effort = essence) →\n    (∀ (v : Y), virtue v → v = essence) → ¬before essence essence → effort = essence ∧ ¬∃ v, virtue v ∧ before v effort",
         "uses": [
@@ -1083,7 +1378,7 @@
         "section": "第四部　从保存自身到努力理解",
         "title": "依自身本性的法则行动",
         "theorem": "Synthesis.Spinoza.byReason",
-        "line": 124,
+        "line": 162,
         "formula": "V ↔ A，A ↔ K₀，R₀ ↔ K₀，V → U ⊢ V ↔ (R₀ ∧ U)",
         "type": "∀ (r : Synthesis.Spinoza.RationalAction), r.a.virtue ↔ r.reason ∧ r.ownGood",
         "uses": [],
@@ -1097,7 +1392,7 @@
         "section": "第四部　从保存自身到努力理解",
         "title": "理性所追求的是理解",
         "theorem": "Synthesis.Spinoza.seeksUnderstanding",
-        "line": 127,
+        "line": 165,
         "formula": "V ↔ (R₀ ∧ U)，R₀ → Q ⊢ V → R₀ ∧ Q",
         "type": "∀ (r : Synthesis.Spinoza.RationalAction), r.a.virtue → r.reason ∧ r.seek",
         "uses": [
@@ -1113,7 +1408,7 @@
         "section": "第四部　从保存自身到努力理解",
         "title": "心灵最高的善在于认识神",
         "theorem": "Synthesis.Spinoza.highestKnowledge",
-        "line": 141,
+        "line": 179,
         "formula": "L, C(g), R ≡ ∀x((C(x) ∧ Through(x,g)) → x ≼ g) ⊢ C(g) ∧ ∀x(C(x) → x ≼ g)",
         "type": "∀ {X A E : Type} {m : Roundtrip.Spinoza.P1Lang X A E},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m → ∀ (v : Synthesis.Spinoza.Value m), Synthesis.Spinoza.Highest m v.le m.god",
         "uses": [
@@ -1135,7 +1430,7 @@
         "section": "第四部　从保存自身到努力理解",
         "title": "最高的善可以共同享有",
         "theorem": "Synthesis.Spinoza.commonGood",
-        "line": 147,
+        "line": 185,
         "formula": "Top(g), ∀h K(h,g) ⊢ ∃y(Top(y) ∧ ∀h K(h,y))",
         "type": "∀ {X A E I H : Type} {m : Roundtrip.Spinoza.P1Lang X A E},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m →\n      ∀ (b : Synthesis.Spinoza.Ideas m I H),\n        Synthesis.Spinoza.Common b →\n          ∀ (v : Synthesis.Spinoza.Value m), ∃ y, Synthesis.Spinoza.Highest m v.le y ∧ ∀ (h : H), b.adequate h y",
         "uses": [
@@ -1161,7 +1456,7 @@
         "section": "第四部　从保存自身到努力理解",
         "title": "追求德性的人也愿他人理解",
         "theorem": "Synthesis.Spinoza.understandingForOthers",
-        "line": 153,
+        "line": 191,
         "formula": "V → R₀ ∧ Q，∀h B(h)，∀h [(R₀ ∧ B(h)) → W(h)]，∀h [W(h) → Y(h)] ⊢ V → Q ∧ ∀h Y(h)",
         "type": "∀ {H : Type} (r : Synthesis.Spinoza.RationalAction) (benefit wantReason wantInsight : H → Prop),\n  (∀ (h : H), benefit h) →\n    (∀ (h : H), r.reason → benefit h → wantReason h) →\n      (∀ (h : H), wantReason h → wantInsight h) → r.a.virtue → r.seek ∧ ∀ (h : H), wantInsight h",
         "uses": [
@@ -1177,7 +1472,7 @@
         "section": "第五部　身体的变状、直观与理智之爱",
         "title": "身体的各种变状都可联系到神的观念",
         "theorem": "Synthesis.Spinoza.referImages",
-        "line": 165,
+        "line": 203,
         "formula": "L, ∀x(变状(x) → ∃i P(x,i)), ∀xi(P(x,i) → C(x)), ∀xiz((P(x,i) ∧ Through(x,z)) → J(x,z)) ⊢ ∀x(变状(x) → J(x,g))",
         "type": "∀ {X A E I : Type} {m : Roundtrip.Spinoza.P1Lang X A E},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m →\n      ∀ (image : X → Prop) (canForm : X → I → Prop) (canRefer : X → X → Prop),\n        (∀ (x : X), image x → ∃ i, canForm x i) →\n          (∀ (x : X) (i : I), canForm x i → m.conceivable x) →\n            (∀ (x : X) (i : I) (z : X), canForm x i → m.through x z → canRefer x z) →\n              ∀ (x : X), image x → canRefer x m.god",
         "uses": [
@@ -1197,7 +1492,7 @@
         "section": "第五部　身体的变状、直观与理智之爱",
         "title": "第三种认识带来伴有自知的喜悦",
         "theorem": "Synthesis.Spinoza.satisfaction",
-        "line": 190,
+        "line": 228,
         "formula": "Top(g), T → U₃(g), ∀y((U₃(y) ∧ Top(y)) → J₃), T → A ⊢ T → J₃ ∧ A",
         "type": "∀ {X A E : Type} {m : Roundtrip.Spinoza.P1Lang X A E},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m →\n      ∀ (v : Synthesis.Spinoza.Value m) (t : Synthesis.Spinoza.Intuition v), t.third → t.joy ∧ t.aware",
         "uses": [
@@ -1220,7 +1515,7 @@
         "section": "第五部　身体的变状、直观与理智之爱",
         "title": "以神为原因的观念伴随这种喜悦",
         "theorem": "Synthesis.Spinoza.loveFromKnowledge",
-        "line": 195,
+        "line": 233,
         "formula": "T → J₃ ∧ A, (T ∧ A) → B, L₃ ↔ J₃ ∧ B ⊢ T → L₃",
         "type": "∀ {X A E : Type} {m : Roundtrip.Spinoza.P1Lang X A E},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m →\n      ∀ (v : Synthesis.Spinoza.Value m) (t : Synthesis.Spinoza.Intuition v), t.third → t.love",
         "uses": [
@@ -1243,7 +1538,7 @@
         "section": "第五部　身体的变状、直观与理智之爱",
         "title": "幸福在心灵的活动本身",
         "theorem": "Synthesis.Spinoza.blessedActivity",
-        "line": 204,
+        "line": 242,
         "formula": "T → L₃, 幸福 ↔ L₃, L₃ → O₃, O₃ → 源于充分观念, 源于充分观念 → 行动, 德性 ↔ 行动 ⊢ (T → 幸福) ∧ (幸福 → 行动 ∧ 德性)",
         "type": "∀ {X A E : Type} {m : Roundtrip.Spinoza.P1Lang X A E},\n  Roundtrip.Spinoza.P1Base m →\n    Synthesis.Spinoza.SameAttribute m →\n      ∀ (v : Synthesis.Spinoza.Value m) (t : Synthesis.Spinoza.Intuition v) (a : Roundtrip.Spinoza.P4Motive)\n        (blessed fromThird : Prop),\n        (blessed ↔ t.love) →\n          (t.love → fromThird) → (fromThird → a.adequate) → (t.third → blessed) ∧ (blessed → a.acting ∧ a.virtue)",
         "uses": [
@@ -1267,7 +1562,7 @@
         "section": "第五部　身体的变状、直观与理智之爱",
         "title": "享有这种爱时心灵对情感的能力",
         "theorem": "Synthesis.Spinoza.strengthOfRestraint",
-        "line": 216,
+        "line": 254,
         "formula": "∀xy(B(x,y) → K₊(x,y)), ∀xy(K₊(x,y) → P₊(x,y)), ∀xy(K₊(x,y) → S₋(x,y)) ⊢ ∀xy(B(x,y) → K₊(x,y) ∧ P₊(x,y) ∧ S₋(x,y))",
         "type": "∀ {S : Type} (enjoy understand command suffer : S → S → Prop),\n  (∀ (x y : S), enjoy x y → understand x y) →\n    (∀ (x y : S), understand x y → command x y) →\n      (∀ (x y : S), understand x y → suffer x y) → ∀ (x y : S), enjoy x y → understand x y ∧ command x y ∧ suffer x y",
         "uses": [],
@@ -1278,7 +1573,7 @@
         "section": "第五部　身体的变状、直观与理智之爱",
         "title": "享有幸福增进节制欲望的能力",
         "theorem": "Synthesis.Spinoza.powerOverAppetites",
-        "line": 225,
+        "line": 263,
         "formula": "∀xy [B(x,y) → K₊(x,y) ∧ P₊(x,y) ∧ S₋(x,y)]，∀xy [(P₊(x,y) ∧ S₋(x,y)) → C(x)] ⊢ ∀xy [B(x,y) → K₊(x,y) ∧ C(x)]",
         "type": "∀ {S : Type} (enjoy understand command sufferLess : S → S → Prop) (canRestrain : S → Prop),\n  (∀ (x y : S), enjoy x y → understand x y) →\n    (∀ (x y : S), understand x y → command x y) →\n      (∀ (x y : S), understand x y → sufferLess x y) →\n        (∀ (x y : S), command x y → sufferLess x y → canRestrain x) →\n          ∀ (x y : S), enjoy x y → understand x y ∧ canRestrain x",
         "uses": [
@@ -1291,7 +1586,7 @@
         "section": "自然权利的范围",
         "title": "尽其所能保持自身",
         "theorem": "Synthesis.Spinoza.naturalEffort",
-        "line": 238,
+        "line": 276,
         "formula": "S₀, ∀b(R(b) ↔ C(b)), S₀ → C(e) ⊢ S₀ ∧ R(e)",
         "type": "∀ {D : Type} (p : Synthesis.Spinoza.Preservation D) {B : Type} (can right : B → Prop),\n  (∀ (b : B), right b ↔ can b) →\n    ∀ (e : B), (Synthesis.Spinoza.Strives p → can e) → Synthesis.Spinoza.Strives p ∧ right e",
         "uses": [
@@ -1307,7 +1602,7 @@
         "section": "自然权利的范围",
         "title": "欲求在个体身上发生效力",
         "theorem": "Synthesis.Spinoza.appetiteAndRight",
-        "line": 245,
+        "line": 283,
         "formula": "S₀, ∀b(R(b) ↔ C(b)), S₀ → C(e), ∀b((S₀ ∧ D(b)) → C(b)) ⊢ R(e) ∧ ∀b(D(b) → R(b))",
         "type": "∀ {D : Type} (p : Synthesis.Spinoza.Preservation D) {B : Type} (can right : B → Prop),\n  (∀ (b : B), right b ↔ can b) →\n    ∀ (e : B),\n      (Synthesis.Spinoza.Strives p → can e) →\n        ∀ (driven : B → Prop),\n          (∀ (b : B), Synthesis.Spinoza.Strives p → driven b → can b) → right e ∧ ∀ (b : B), driven b → right b",
         "uses": [
@@ -1323,7 +1618,7 @@
         "section": "联合起来的众人的力量",
         "title": "合力所及的权利",
         "theorem": "Synthesis.Spinoza.allies",
-        "line": 255,
+        "line": 293,
         "formula": "∀u(R(u) = P(u)), A → (P(x) ≺ P(j) ∧ P(y) ≺ P(j)), A ⊢ R(x) ≺ R(j) ∧ R(y) ≺ R(j)",
         "type": "∀ {B L : Type} (power right : B → L) (lt : L → L → Prop),\n  (∀ (x : B), right x = power x) →\n    ∀ (x y joint : B) (allied : Prop),\n      (allied → lt (power x) (power joint) ∧ lt (power y) (power joint)) →\n        allied → lt (right x) (right joint) ∧ lt (right y) (right joint)",
         "uses": [],
@@ -1334,7 +1629,7 @@
         "section": "联合起来的众人的力量",
         "title": "以共同权利组织行动",
         "theorem": "Synthesis.Spinoza.civilExtent",
-        "line": 264,
+        "line": 302,
         "formula": "H, M → Z = R(j), M ⊢ Z = P(j) ∧ R(x) ≺ Z ∧ R(y) ≺ Z",
         "type": "∀ {B L : Type} (power right : B → L) (lt : L → L → Prop),\n  (∀ (x : B), right x = power x) →\n    ∀ (x y joint : B) (allied : Prop),\n      (allied → lt (power x) (power joint) ∧ lt (power y) (power joint)) →\n        allied →\n          ∀ (oneMind : Prop) (civil : L),\n            (oneMind → civil = right joint) → oneMind → civil = power joint ∧ lt (right x) civil ∧ lt (right y) civil",
         "uses": [
@@ -1347,7 +1642,7 @@
         "section": "联合起来的众人的力量",
         "title": "许诺与威吓所能促成的事",
         "theorem": "Synthesis.Spinoza.outsideCommand",
-        "line": 275,
+        "line": 313,
         "formula": "∀a(J(a) → ∃x M(x,a)) ⊢ ∀a((∀x ¬M(x,a)) → ¬J(a))",
         "type": "∀ {Person Act : Type} (subject : Act → Prop) (moved : Person → Act → Prop),\n  (∀ (a : Act), subject a → ∃ x, moved x a) → ∀ (a : Act), (∀ (x : Person), ¬moved x a) → ¬subject a",
         "uses": [],
@@ -1358,7 +1653,7 @@
         "section": "联合起来的众人的力量",
         "title": "判断能力的保留",
         "theorem": "Synthesis.Spinoza.judgmentKept",
-        "line": 283,
+        "line": 321,
         "formula": "∀a(J(a) → ∃x M(x,a)), ∀x ¬M(x,c), ∀x ¬T(x) ⊢ ¬J(c) ∧ ¬∃x T(x)",
         "type": "∀ {Person Act : Type} (subject : Act → Prop) (moved : Person → Act → Prop),\n  (∀ (a : Act), subject a → ∃ x, moved x a) →\n    ∀ (cede : Act),\n      (∀ (x : Person), ¬moved x cede) →\n        ∀ (transfer : Person → Prop), (∀ (x : Person), ¬transfer x) → ¬subject cede ∧ ¬∃ x, transfer x",
         "uses": [
@@ -1371,7 +1666,7 @@
         "section": "公民提出废法意见",
         "title": "表达所见并遵行法令",
         "theorem": "Synthesis.Spinoza.reasonedSpeech",
-        "line": 302,
+        "line": 340,
         "formula": "(A ∧ S ∧ O) → F, A, S, O ⊢ F ∧ O",
         "type": "∀ (r : Synthesis.Spinoza.Repeal), r.reasoned → r.submits → r.obeys → r.maySpeak ∧ r.obeys",
         "uses": [],
@@ -1384,7 +1679,7 @@
         "section": "公民提出废法意见",
         "title": "指出法律有违健全理性",
         "theorem": "Synthesis.Spinoza.repealProposal",
-        "line": 306,
+        "line": 344,
         "formula": "(A ∧ S ∧ O) → F, (A ∧ P ∧ S ∧ O) → B, A, P, S, O ⊢ F ∧ B",
         "type": "∀ (r : Synthesis.Spinoza.Repeal), r.reasoned → r.proposes → r.submits → r.obeys → r.maySpeak ∧ r.serves",
         "uses": [
@@ -1396,8 +1691,8 @@
         ]
       }
     ],
-    "source_sha256": "b6376cd81d353eaa976f492add2274a58c42282d22b009fdd166a02174cbf2d2",
-    "lean_sha256": "aef800496a8e1a809af5828e28d73e91b08e526191e7d93cdaa3de7941682af1"
+    "source_sha256": "7fa218176c7a108bb17cfe9f0476437dce66e164e650de3a1e5e65d7b1b9586f",
+    "lean_sha256": "de36f92d685e0044e2021f70d0e32390b7ad9c3ae95c9823101e5fb0f441d852"
   },
   {
     "book": "Leibniz",
@@ -1542,9 +1837,64 @@
       },
       {
         "section": "从事实的理由到世界的选择",
+        "title": "选择这个世界的理由",
+        "theorem": "Synthesis.Leibniz.reasonForPreference",
+        "line": 137,
+        "formula": "Ω(z,w), Ω(z,w) → Ch(z,w), ∀z w v(Ch(z,w) ∧ w≠v → R(z,w,v)), ¬R(z,w,v) ⊢ w=v",
+        "type": "∀ {W G : Type} {g : Synthesis.Leibniz.Grounds G} (c : Synthesis.Leibniz.Choice g W) (preference : G → W → W → Prop),\n  Synthesis.Leibniz.Decides c preference →\n    ∀ {z : G} {w : W}, Synthesis.Leibniz.Realized c z w → ∀ (v : W), ¬preference z w v → w = v",
+        "uses": [],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Leibniz.Grounds",
+          "Synthesis.Leibniz.Choice",
+          "Synthesis.Leibniz.Decides",
+          "Synthesis.Leibniz.Realized"
+        ]
+      },
+      {
+        "section": "从事实的理由到世界的选择",
+        "title": "物体的相互位置和事件的先后",
+        "theorem": "Synthesis.Leibniz.unchangedOrder",
+        "line": 151,
+        "formula": "∃z w Ω(z,w), ∀z w(Ω(z,w) ∧ A → ∃v(w≠v ∧ O(w,v))), ∀z w v(Ω(z,w) ∧ A ∧ O(w,v) → ¬R(z,w,v)), ∀z w v(Ω(z,w) ∧ ¬R(z,w,v) → w=v) ⊢ ¬A",
+        "type": "∀ {W G : Type} (g : Synthesis.Leibniz.Grounds G),\n  (∃ z, g.ultimate z) →\n    ∀ (c : Synthesis.Leibniz.Choice g W) (preference : G → W → W → Prop),\n      Synthesis.Leibniz.Decides c preference → ∀ (d : Synthesis.Leibniz.Displacement c preference), ¬d.absolute",
+        "uses": [
+          "Synthesis.Leibniz.actualOptimum",
+          "Synthesis.Leibniz.reasonForPreference"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Leibniz.Grounds",
+          "Synthesis.Leibniz.Choice",
+          "Synthesis.Leibniz.Decides",
+          "Synthesis.Leibniz.Displacement",
+          "Synthesis.Leibniz.Realized"
+        ]
+      },
+      {
+        "section": "从事实的理由到世界的选择",
+        "title": "先后占据同一位置的物体",
+        "theorem": "Synthesis.Leibniz.samePlace",
+        "line": 161,
+        "formula": "∀r s((∀i V(r,i)=V(s,i)) → P(r)=P(s)), U(r)≠U(s), ∀i V(r,i)=V(s,i) ⊢ P(r)=P(s) ∧ r≠s",
+        "type": "∀ {X F V R P : Type} (owner : R → X) (profile : R → F → V) (place : R → P),\n  (∀ (r s : R), (∀ (i : F), profile r i = profile s i) → place r = place s) →\n    ∀ (r s : R), owner r ≠ owner s → (∀ (i : F), profile r i = profile s i) → place r = place s ∧ r ≠ s",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "从事实的理由到世界的选择",
         "title": "每个单子从自己的位置表达同一世界",
         "theorem": "Synthesis.Leibniz.commonUniverse",
-        "line": 150,
+        "line": 186,
         "formula": "∃zw Ω(z,w), ∀u(B(u) → ∃y(P(y,u) ∧ D(y))), ∀zw(B₀(z,w) → B₁(w) ∧ ∀xy Ad(w,y,x)), ∀wxy(Ad(w,y,x) → Ex(w,x,y)) ⊢ ∃zw(Ω(z,w) ∧ M₀(w) ∧ ∃y(y∈w ∧ D(y)))",
         "type": "∀ {X K W G : Type} (g : Synthesis.Leibniz.Grounds G),\n  (∃ z, g.ultimate z) →\n    ∀ (c : Synthesis.Leibniz.Choice g W) (a : Synthesis.Leibniz.Accommodation c X) (d : Synthesis.Leibniz.Created X K),\n      (∀ (z : G) (w : W), c.makes z w → Synthesis.Leibniz.HasComposite a d w) →\n        ∃ z w,\n          Synthesis.Leibniz.Realized c z w ∧\n            Synthesis.Leibniz.Mirrors a w ∧ ∃ y, a.belongs w y ∧ Synthesis.Leibniz.FromWithin d y",
         "uses": [
@@ -1571,7 +1921,7 @@
         "section": "从事实的理由到世界的选择",
         "title": "灵魂与身体各循其法则而相应",
         "theorem": "Synthesis.Leibniz.conformity",
-        "line": 163,
+        "line": 199,
         "formula": "∃zv(Ω(z,v) ∧ M₀(v)), ∀zv((B₀(z,v) ∧ M₀(v)) → Rᵥ(s₀,b₀)), ∀zvsb((B₀(z,v) ∧ Rᵥ(s,b)) → Rᵥ(F(s),H(b))), ∀n(sₙ₊₁ = F(sₙ) ∧ bₙ₊₁ = H(bₙ)) ⊢ ∃zv(Ω(z,v) ∧ ∀n Rᵥ(sₙ,bₙ))",
         "type": "∀ {X K W G S B : Type} (g : Synthesis.Leibniz.Grounds G),\n  (∃ z, g.ultimate z) →\n    ∀ (c : Synthesis.Leibniz.Choice g W) (a : Synthesis.Leibniz.Accommodation c X) (d : Synthesis.Leibniz.Created X K),\n      (∀ (z : G) (w : W), c.makes z w → Synthesis.Leibniz.HasComposite a d w) →\n        ∀ (soul : Nat → S) (body : Nat → B) (ends : S → S) (motions : B → B) (agree : W → S → B → Prop),\n          (∀ (n : Nat), soul (n + 1) = ends (soul n)) →\n            (∀ (n : Nat), body (n + 1) = motions (body n)) →\n              (∀ (z : G) (w : W), c.makes z w → Synthesis.Leibniz.Mirrors a w → agree w (soul 0) (body 0)) →\n                (∀ (z : G) (w : W), c.makes z w → ∀ (s : S) (b : B), agree w s b → agree w (ends s) (motions b)) →\n                  ∃ z w, Synthesis.Leibniz.Realized c z w ∧ ∀ (n : Nat), agree w (soul n) (body n)",
         "uses": [
@@ -1596,7 +1946,7 @@
         "section": "世界的选择与个体一生中的事件",
         "title": "真谓词在主词中的根据",
         "theorem": "Synthesis.Leibniz.truePredicate",
-        "line": 188,
+        "line": 224,
         "formula": "∀p((T(p) ∧ ¬E(p)) → V(p)) ⊢ ∀p(T(p) → I(p))",
         "type": "∀ {F : Type} (n : Synthesis.Leibniz.Notion F) (p : F), n.holds p → Synthesis.Leibniz.Contains n p",
         "uses": [],
@@ -1614,7 +1964,7 @@
         "section": "世界的选择与个体一生中的事件",
         "title": "亚历山大的个体概念",
         "theorem": "Synthesis.Leibniz.individualNotion",
-        "line": 194,
+        "line": 230,
         "formula": "∀p(T(p) → I(p)), ∃p(T(p) ∧ ¬K(p)) ⊢ ∃p(T(p) ∧ I(p) ∧ ¬K(p))",
         "type": "∀ {F : Type} (n : Synthesis.Leibniz.Notion F) (king : F → Prop),\n  (∃ p, n.holds p ∧ ¬king p) → ∃ p, n.holds p ∧ Synthesis.Leibniz.Contains n p ∧ ¬king p",
         "uses": [
@@ -1632,9 +1982,29 @@
       },
       {
         "section": "世界的选择与个体一生中的事件",
+        "title": "个体概念与内在差异",
+        "theorem": "Synthesis.Leibniz.intrinsicDifference",
+        "line": 238,
+        "formula": "∀u p(T(u,p) → I(u,p)), ∀u v(u≠v → ∃p(D(p) ∧ ¬(T(u,p) ↔ T(v,p)))), x≠y ⊢ ∃p(D(p) ∧ (B(x,y,p) ∨ B(y,x,p)))",
+        "type": "∀ {X F : Type} (n : X → Synthesis.Leibniz.Notion F) (internal : F → Prop),\n  (∀ (x y : X), x ≠ y → ∃ p, internal p ∧ ¬((n x).holds p ↔ (n y).holds p)) →\n    ∀ (x y : X),\n      x ≠ y →\n        ∃ p,\n          internal p ∧\n            ((n x).holds p ∧ Synthesis.Leibniz.Contains (n x) p ∧ ¬(n y).holds p ∨\n              (n y).holds p ∧ Synthesis.Leibniz.Contains (n y) p ∧ ¬(n x).holds p)",
+        "uses": [
+          "Synthesis.Leibniz.truePredicate"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Leibniz.Notion",
+          "Synthesis.Leibniz.Contains"
+        ]
+      },
+      {
+        "section": "世界的选择与个体一生中的事件",
         "title": "恺撒决意渡过卢比孔河",
         "theorem": "Synthesis.Leibniz.caesar",
-        "line": 200,
+        "line": 252,
         "formula": "∀q(T(q) → I(q)), T(p), I(p) → D, D → (C ∧ O), N → ¬O ⊢ I(p) ∧ C ∧ O ∧ ¬N",
         "type": "∀ {F : Type} (n : Synthesis.Leibniz.Notion F) (p : F),\n  n.holds p →\n    ∀ (presupposes certain opposite necessary : Prop),\n      (Synthesis.Leibniz.Contains n p → presupposes) →\n        (presupposes → certain ∧ opposite) →\n          (necessary → ¬opposite) → Synthesis.Leibniz.Contains n p ∧ certain ∧ opposite ∧ ¬necessary",
         "uses": [
@@ -1654,7 +2024,7 @@
         "section": "世界的选择与个体一生中的事件",
         "title": "较不完善的安排仍在可能者之列",
         "theorem": "Synthesis.Leibniz.lesserPlan",
-        "line": 211,
+        "line": 263,
         "formula": "∃zw Ω(z,w), ∀zv((Z(z) ∧ Ch(z,v)) → ∀u v ≽ u) ⊢ ∃zw(Ω(z,w) ∧ ∀v(¬(v ≽ w) → v ≠ w ∧ ¬Ch(z,v)))",
         "type": "∀ {W G : Type} (g : Synthesis.Leibniz.Grounds G),\n  (∃ z, g.ultimate z) →\n    ∀ (c : Synthesis.Leibniz.Choice g W),\n      ∃ z w, Synthesis.Leibniz.Realized c z w ∧ ∀ (v : W), ¬c.atLeast v w → v ≠ w ∧ ¬c.chosen z v",
         "uses": [
@@ -1675,7 +2045,7 @@
         "section": "同一世界中的身体行动",
         "title": "灵魂意欲行动时身体已有相应的准备",
         "theorem": "Synthesis.Leibniz.regulatedAppearance",
-        "line": 224,
+        "line": 276,
         "formula": "∃zw(Ω(z,w) ∧ ∀n Rʷ(sₙ,bₙ)), ∀wsb((Rʷ(s,b) ∧ V(s)) → P(b)) ⊢ ∃zw(Ω(z,w) ∧ ∀n(V(sₙ) → Rʷ(sₙ,bₙ) ∧ P(bₙ)))",
         "type": "∀ {X K W G S B : Type} (g : Synthesis.Leibniz.Grounds G),\n  (∃ z, g.ultimate z) →\n    ∀ (c : Synthesis.Leibniz.Choice g W) (a : Synthesis.Leibniz.Accommodation c X) (d : Synthesis.Leibniz.Created X K),\n      (∀ (z : G) (w : W), c.makes z w → Synthesis.Leibniz.HasComposite a d w) →\n        ∀ (soul : Nat → S) (body : Nat → B) (ends : S → S) (motions : B → B) (agree : W → S → B → Prop),\n          (∀ (n : Nat), soul (n + 1) = ends (soul n)) →\n            (∀ (n : Nat), body (n + 1) = motions (body n)) →\n              (∀ (z : G) (w : W), c.makes z w → Synthesis.Leibniz.Mirrors a w → agree w (soul 0) (body 0)) →\n                (∀ (z : G) (w : W), c.makes z w → ∀ (s : S) (b : B), agree w s b → agree w (ends s) (motions b)) →\n                  ∀ (wills : S → Prop) (ready : B → Prop),\n                    (∀ (w : W) (s : S) (b : B), agree w s b → wills s → ready b) →\n                      ∃ z w,\n                        Synthesis.Leibniz.Realized c z w ∧\n                          ∀ (n : Nat), wills (soul n) → agree w (soul n) (body n) ∧ ready (body n)",
         "uses": [
@@ -1700,7 +2070,7 @@
         "section": "诸精神在自然世界中组成的道德世界",
         "title": "精神认识宇宙体系并能仿效其中一部分",
         "theorem": "Synthesis.Leibniz.imageOfMaker",
-        "line": 253,
+        "line": 305,
         "formula": "B₀(z,w)，∀u [(B₀(z,w) ∧ Cʷ(u)) → D(z,u) ∧ K₁(w,u) ∧ A₁(w,u)]，∀u [(D(z,u) ∧ K₁(w,u) ∧ A₁(w,u)) → L(z,u)]，Cʷ(x) ⊢ D(z,x) ∧ L(z,x)",
         "type": "∀ {X W G : Type} {g : Synthesis.Leibniz.Grounds G} {c : Synthesis.Leibniz.Choice g W}\n  {a : Synthesis.Leibniz.Accommodation c X} {r : Synthesis.Leibniz.Reflection X} (city : Synthesis.Leibniz.City a r)\n  {z : G} {w : W}, c.makes z w → ∀ (x : X), Synthesis.Leibniz.Citizen a r w x → city.image z x ∧ city.canAssociate z x",
         "uses": [],
@@ -1718,7 +2088,7 @@
         "section": "诸精神在自然世界中组成的道德世界",
         "title": "第三十节所说的我也在诸精神之中",
         "theorem": "Synthesis.Leibniz.reflectiveMember",
-        "line": 260,
+        "line": 312,
         "formula": "S(x) ∧ I(x) ∧ O(x)，x ∈ w，Cʷ(x) ≡ x ∈ w ∧ S(x)，∀u [Cʷ(u) → D(z,u) ∧ L(z,u)] ⊢ Cʷ(x) ∧ I(x) ∧ O(x) ∧ L(z,x)",
         "type": "∀ {X W G : Type} {g : Synthesis.Leibniz.Grounds G} {c : Synthesis.Leibniz.Choice g W}\n  {a : Synthesis.Leibniz.Accommodation c X} {r : Synthesis.Leibniz.Reflection X} (city : Synthesis.Leibniz.City a r)\n  {z : G} {w : W},\n  c.makes z w →\n    ∀ (x : X),\n      a.belongs w x →\n        r.knows x → r.abstracts x → Synthesis.Leibniz.Citizen a r w x ∧ r.self x ∧ r.objects x ∧ city.canAssociate z x",
         "uses": [
@@ -1739,7 +2109,7 @@
         "section": "诸精神在自然世界中组成的道德世界",
         "title": "自然世界中的上帝之城",
         "theorem": "Synthesis.Leibniz.spiritsInNature",
-        "line": 268,
+        "line": 320,
         "formula": "∃zw [Ω(z,w) ∧ M₀(w)]，∀zwx [(B₀(z,w) ∧ Cʷ(x)) → D(z,x) ∧ L(z,x)] ⊢ ∃zw [Ω(z,w) ∧ ∀x (Cʷ(x) → (∀y ((y∈w ∧ y≠x) → Ex(w,x,y))) ∧ D(z,x) ∧ L(z,x))]",
         "type": "∀ {X K W G : Type} (g : Synthesis.Leibniz.Grounds G),\n  (∃ z, g.ultimate z) →\n    ∀ (c : Synthesis.Leibniz.Choice g W) (a : Synthesis.Leibniz.Accommodation c X) (d : Synthesis.Leibniz.Created X K),\n      (∀ (z : G) (w : W), c.makes z w → Synthesis.Leibniz.HasComposite a d w) →\n        ∀ (r : Synthesis.Leibniz.Reflection X) (city : Synthesis.Leibniz.City a r),\n          ∃ z w,\n            Synthesis.Leibniz.Realized c z w ∧\n              ∀ (x : X),\n                Synthesis.Leibniz.Citizen a r w x →\n                  (∀ (y : X), a.belongs w y → x ≠ y → a.expresses w x y) ∧ city.image z x ∧ city.canAssociate z x",
         "uses": [
@@ -1767,7 +2137,7 @@
         "section": "诸精神在自然世界中组成的道德世界",
         "title": "赏罚通过自然途径实现",
         "theorem": "Synthesis.Leibniz.naturalMeans",
-        "line": 280,
+        "line": 332,
         "formula": "∀x [Cʷ(x) → L(z,x)]，∀xd [(Cʷ(x) ∧ L(z,x) ∧ J(x,d)) → U(z,x,d)]，∀xd [U(z,x,d) → ∃t (N(w,x,d,t) ∧ R(w,x,d,t))] ⊢ ∀xd [(Cʷ(x) ∧ J(x,d)) → ∃t (N(w,x,d,t) ∧ R(w,x,d,t))]",
         "type": "∀ {X W G D T : Type} {g : Synthesis.Leibniz.Grounds G} {c : Synthesis.Leibniz.Choice g W}\n  {a : Synthesis.Leibniz.Accommodation c X} {r : Synthesis.Leibniz.Reflection X} (city : Synthesis.Leibniz.City a r)\n  {z : G} {w : W},\n  c.makes z w →\n    ∀ (good bad : X → D → Prop) (due : G → X → D → Prop) (natural realized : W → X → D → T → Prop),\n      (∀ (x : X) (d : D), Synthesis.Leibniz.Citizen a r w x → city.canAssociate z x → good x d ∨ bad x d → due z x d) →\n        (∀ (x : X) (d : D), due z x d → ∃ t, natural w x d t ∧ realized w x d t) →\n          ∀ (x : X) (d : D),\n            Synthesis.Leibniz.Citizen a r w x → good x d ∨ bad x d → ∃ t, natural w x d t ∧ realized w x d t",
         "uses": [
@@ -1787,7 +2157,7 @@
         "section": "上帝之城中精神的幸福",
         "title": "以所爱者的完善和幸福为乐",
         "theorem": "Synthesis.Leibniz.loveAndPleasure",
-        "line": 293,
+        "line": 345,
         "formula": "∀u(Cʷ(u) → L(z,u)), Cʷ(x), H(z), ∀yu((A(y,u) ∧ H(u)) → J(y,u)), A(x,z) ⊢ L(z,x) ∧ J(x,z)",
         "type": "∀ {X W G : Type} {g : Synthesis.Leibniz.Grounds G} {c : Synthesis.Leibniz.Choice g W}\n  {a : Synthesis.Leibniz.Accommodation c X} {r : Synthesis.Leibniz.Reflection X} (city : Synthesis.Leibniz.City a r)\n  {z : G} {w : W},\n  c.makes z w →\n    ∀ (x : X),\n      Synthesis.Leibniz.Citizen a r w x →\n        ∀ (pure joy : X → G → Prop) (perfect : G → Prop),\n          perfect z → (∀ (y : X) (u : G), pure y u → perfect u → joy y u) → pure x z → city.canAssociate z x ∧ joy x z",
         "uses": [
@@ -1807,7 +2177,7 @@
         "section": "上帝之城中精神的幸福",
         "title": "从爱到对造物者善意的信赖",
         "theorem": "Synthesis.Leibniz.tranquillity",
-        "line": 301,
+        "line": 353,
         "formula": "A → F, F → Q ⊢ A → F ∧ Q",
         "type": "∀ (love trust peace : Prop), (love → trust) → (trust → peace) → love → trust ∧ peace",
         "uses": [],
@@ -1818,7 +2188,7 @@
         "section": "上帝之城中精神的幸福",
         "title": "幸福向新的快乐和完善进展",
         "theorem": "Synthesis.Leibniz.progressOfHappiness",
-        "line": 306,
+        "line": 358,
         "formula": "I, I → ∀s ¬K(s), ∀s(E(s) → K(s)), ∀s(B(s) → ∃t(B(t) ∧ J(s,t))) ⊢ ∀s(B(s) → ¬E(s) ∧ ∃t(B(t) ∧ J(s,t) ∧ ¬E(t)))",
         "type": "∀ {Stage : Type} (infinite : Prop),\n  infinite →\n    ∀ (happy complete fulfilled : Stage → Prop) (further : Stage → Stage → Prop),\n      (infinite → ∀ (s : Stage), ¬complete s) →\n        (∀ (s : Stage), fulfilled s → complete s) →\n          (∀ (s : Stage), happy s → ∃ t, happy t ∧ further s t) →\n            ∀ (s : Stage), happy s → ¬fulfilled s ∧ ∃ t, happy t ∧ further s t ∧ ¬fulfilled t",
         "uses": [],
@@ -1826,8 +2196,8 @@
         "definitions": []
       }
     ],
-    "source_sha256": "e2658668bc67db5d16b5897a181d77c753856ce76e76ee09702593e2aca2054a",
-    "lean_sha256": "c78d7a2a409a91eff5700a8d7a69365f4701bb3db8123deb1ca31f99c450d0c6"
+    "source_sha256": "57f75b66693d275903af982f6906bdb39635e03f7c9bc3b658ff92cf8dc8f3f4",
+    "lean_sha256": "5573efb991806c8558f3323d9de1dac3192426486446c40ef99764eb2cd5a094"
   },
   {
     "book": "Hume",
@@ -2013,9 +2383,25 @@
       },
       {
         "section": "行动、动机和对行为者的评价",
+        "title": "归责所需的自由和必然性",
+        "theorem": "Synthesis.Hume.libertyInImputation",
+        "line": 150,
+        "formula": "∀x(B(x) → N(x)), ∀x(V(x) → ¬B(x)), ∀x(L(x) ↔ R(x) ∧ A(x)), ∀x(B(x) → L(x)) ⊢ ∀x(B(x) → N(x) ∧ R(x) ∧ A(x) ∧ ¬V(x))",
+        "type": "∀ {X : Type} (r : Synthesis.Hume.Imputation X) (free canRestIfChosen canMoveIfChosen : X → Prop),\n  (∀ (x : X), free x ↔ canRestIfChosen x ∧ canMoveIfChosen x) →\n    (∀ (x : X), r.blamed x → free x) →\n      ∀ (x : X), r.blamed x → r.necessitated x ∧ canRestIfChosen x ∧ canMoveIfChosen x ∧ ¬r.forced x",
+        "uses": [
+          "Synthesis.Hume.durableOrigin",
+          "Synthesis.Hume.momentOrForce"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hume.Imputation"
+        ]
+      },
+      {
+        "section": "行动、动机和对行为者的评价",
         "title": "悔改伴随生活和品行的改变",
         "theorem": "Synthesis.Hume.reformation",
-        "line": 148,
+        "line": 159,
         "formula": "∀x [B(x) → I(x)]，∀x [A(x) → ¬I(x)] ⊢ ∀x [A(x) → ¬B(x)]",
         "type": "∀ {X : Type} (r : Synthesis.Hume.Imputation X) (changed : X → Prop),\n  (∀ (x : X), changed x → ¬r.indication x) → ∀ (x : X), changed x → ¬r.blamed x",
         "uses": [
@@ -2030,7 +2416,7 @@
         "section": "证言和日常的事实推断",
         "title": "相反的经验削减证言的分量",
         "theorem": "Synthesis.Hume.survivingEvidence",
-        "line": 154,
+        "line": 165,
         "formula": "(0 < f − m ↔ m < f) ∧ (0 < f − m → (f − m) + m = f ∧ m − f = 0)",
         "type": "∀ (testimony experience : Nat),\n  (0 < testimony - experience ↔ experience < testimony) ∧\n    (0 < testimony - experience → testimony - experience + experience = testimony ∧ experience - testimony = 0)",
         "uses": [],
@@ -2045,7 +2431,7 @@
         "section": "证言和日常的事实推断",
         "title": "证言抵消以后所余的根据",
         "theorem": "Synthesis.Hume.noExcess",
-        "line": 164,
+        "line": 175,
         "formula": "(0 < f − m ↔ m < f)，f ≤ m ⊢ f − m = 0",
         "type": "∀ (f m : Nat), f ≤ m → f - m = 0",
         "uses": [
@@ -2062,7 +2448,7 @@
         "section": "证言和日常的事实推断",
         "title": "怀疑以后日常的信念仍会发生",
         "theorem": "Synthesis.Hume.returnOfBelief",
-        "line": 169,
+        "line": 180,
         "formula": "B(t) ∧ ¬∃j ¬U(j) ⊢ ¬∃j ¬U(j) ∧ ¬∀u ¬B(u)",
         "type": "∀ {X J T : Type} (r : Synthesis.Hume.Reasons J X) (h : Synthesis.Hume.Habit T) (t : T),\n  h.presented t → h.accustomed t → (¬∃ j, ¬r.presupposes j) ∧ ¬∀ (u : T), ¬h.believes u",
         "uses": [
@@ -2075,10 +2461,74 @@
         ]
       },
       {
+        "section": "理性对行动的影响与欲求的目的",
+        "title": "计算和因果推理怎样进入行动",
+        "theorem": "Synthesis.Hume.independentImpulse",
+        "line": 196,
+        "formula": "∀x(D(x) ∨ E(x)), ∀x(D(x) → ¬I(x)), ∀x(E(x) → ¬I(x)) ⊢ ¬∃x I(x)",
+        "type": "∀ {X : Type} (d : Synthesis.Hume.Deliberation X), ¬∃ x, d.original x",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hume.Deliberation"
+        ]
+      },
+      {
+        "section": "理性对行动的影响与欲求的目的",
+        "title": "制止意愿所需的反向冲动",
+        "theorem": "Synthesis.Hume.contraryImpulse",
+        "line": 200,
+        "formula": "∀x(P(x) → C(x)), ∀x(C(x) → I(x)), ¬∃x I(x) ⊢ ¬∃x P(x)",
+        "type": "∀ {X : Type} (d : Synthesis.Hume.Deliberation X) (prevents contrary : X → Prop),\n  (∀ (x : X), prevents x → contrary x) → (∀ (x : X), contrary x → d.original x) → ¬∃ x, prevents x",
+        "uses": [
+          "Synthesis.Hume.independentImpulse"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hume.Deliberation"
+        ]
+      },
+      {
+        "section": "理性对行动的影响与欲求的目的",
+        "title": "从锻炼身体到欲求所止之处",
+        "theorem": "Synthesis.Hume.ultimateEnd",
+        "line": 212,
+        "formula": "Acc(N,x) ⊢ ∃z(T(x,z) ∧ ¬∃y N(y,z))",
+        "type": "∀ {X : Type} (next : X → X → Prop) (x : X), Acc next x → ∃ z, Synthesis.Hume.Pursues next x z ∧ ¬∃ y, next y z",
+        "uses": [],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Hume.Pursues"
+        ]
+      },
+      {
+        "section": "理性对行动的影响与欲求的目的",
+        "title": "目的自身与情感相合",
+        "theorem": "Synthesis.Hume.valuedInItself",
+        "line": 222,
+        "formula": "Acc(N,x), D(x), ∀a b(D(a) ∧ N(b,a) → D(b)), ∀a(D(a) ∧ ¬∃b N(b,a) → F(a)) ⊢ ∃z(T(x,z) ∧ D(z) ∧ (¬∃y N(y,z)) ∧ F(z))",
+        "type": "∀ {X : Type} (next : X → X → Prop) (x : X),\n  Acc next x →\n    ∀ (desired felt : X → Prop),\n      desired x →\n        (∀ (a b : X), desired a → next b a → desired b) →\n          (∀ (a : X), desired a → (¬∃ b, next b a) → felt a) →\n            ∃ z, Synthesis.Hume.Pursues next x z ∧ desired z ∧ (¬∃ y, next y z) ∧ felt z",
+        "uses": [
+          "Synthesis.Hume.ultimateEnd"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Hume.Pursues"
+        ]
+      },
+      {
         "section": "行动作为动机的迹象",
         "title": "原有动机的作用受到阻碍",
         "theorem": "Synthesis.Hume.impededMotive",
-        "line": 176,
+        "line": 237,
         "formula": "∀x(B(x) → I(x)), ∀x(K(x) → ¬I(x)), ∀x(K(x) → E(x)) ⊢ ∀x(K(x) → ¬B(x) ∧ E(x))",
         "type": "∀ {X : Type} (r : Synthesis.Hume.Imputation X) (blocked esteemed : X → Prop),\n  (∀ (x : X), blocked x → ¬r.indication x) →\n    (∀ (x : X), blocked x → esteemed x) → ∀ (x : X), blocked x → ¬r.blamed x ∧ esteemed x",
         "uses": [
@@ -2093,7 +2543,7 @@
         "section": "行动作为动机的迹象",
         "title": "最初赋予行动以德性的动机",
         "theorem": "Synthesis.Hume.firstGround",
-        "line": 193,
+        "line": 254,
         "formula": "∀m(F(m) → m ≺ v), ∀m(R(m) → v ≺ m), ∀ab(a ≺ b → ¬(b ≺ a)) ⊢ ∀m(F(m) → ¬R(m))",
         "type": "∀ {M : Type} (r : Synthesis.Hume.Priority M) (m : M), r.initial m → ¬r.regard m",
         "uses": [],
@@ -2106,7 +2556,7 @@
         "section": "行动作为动机的迹象",
         "title": "出于义务感而感恩",
         "theorem": "Synthesis.Hume.dutyInPractice",
-        "line": 197,
+        "line": 258,
         "formula": "∀m(F(m) → ¬R(m)), D → ∃m(F(m) ∧ P(m)) ⊢ D → ∃m(P(m) ∧ ¬R(m))",
         "type": "∀ {M : Type} (r : Synthesis.Hume.Priority M) (possible : M → Prop) (duty : Prop),\n  (duty → ∃ m, r.initial m ∧ possible m) → duty → ∃ m, possible m ∧ ¬r.regard m",
         "uses": [
@@ -2121,7 +2571,7 @@
         "section": "占有的稳定与正义",
         "title": "预期别人也会遵行",
         "theorem": "Synthesis.Hume.expectOthers",
-        "line": 221,
+        "line": 282,
         "formula": "∀x Uₓ, ∀x Qₓ(tₓ), ∀x Hₓ(tₓ) ⊢ ∀x(Tₓ(tₓ) ∧ Bₓ(tₓ))",
         "type": "∀ {X T : Type} (r : Synthesis.Hume.Convention X T) (x : X),\n  (r.habits x).passes (r.occasion x) ∧ (r.habits x).believes (r.occasion x)",
         "uses": [
@@ -2137,7 +2587,7 @@
         "section": "占有的稳定与正义",
         "title": "各自让对方继续占有财物",
         "theorem": "Synthesis.Hume.mutualRestraint",
-        "line": 225,
+        "line": 286,
         "formula": "∀x Bₓ(tₓ), C, ∀x((C ∧ Bₓ(tₓ)) → A(x)) ⊢ ∀x A(x)",
         "type": "∀ {X T : Type} (r : Synthesis.Hume.Convention X T), r.common → ∀ (x : X), r.abstains x",
         "uses": [
@@ -2153,7 +2603,7 @@
         "section": "占有的稳定与正义",
         "title": "正义和财产权观念的发生",
         "theorem": "Synthesis.Hume.stablePossession",
-        "line": 229,
+        "line": 290,
         "formula": "C, ∀x A(x), (C ∧ ∀x A(x)) → ∀x S(x), (C ∧ ∀x A(x) ∧ ∀x S(x)) → J ∧ P ⊢ (∀x S(x)) ∧ J ∧ P",
         "type": "∀ {X T : Type} (r : Synthesis.Hume.Convention X T), r.common → (∀ (x : X), r.stable x) ∧ r.justice ∧ r.property",
         "uses": [
@@ -2169,7 +2619,7 @@
         "section": "占有的稳定与正义",
         "title": "对远处不义行为的不赞许",
         "theorem": "Synthesis.Hume.remoteInjustice",
-        "line": 236,
+        "line": 297,
         "formula": "∀x(D(x) → H(x)), ∀x(H(x) → U(x)), ∀x(U(x) → V(x)) ⊢ ∀x(D(x) → U(x) ∧ V(x))",
         "type": "∀ {X : Type} (remote harmful uneasy vicious : X → Prop),\n  (∀ (x : X), remote x → harmful x) →\n    (∀ (x : X), harmful x → uneasy x) → (∀ (x : X), uneasy x → vicious x) → ∀ (x : X), remote x → uneasy x ∧ vicious x",
         "uses": [],
@@ -2177,10 +2627,23 @@
         "definitions": []
       },
       {
+        "section": "占有的稳定与正义",
+        "title": "对社会利害的关切",
+        "theorem": "Synthesis.Hume.publicConcern",
+        "line": 307,
+        "formula": "∃x D(x), ∀x(D(x) → H(x)), ∀x(D(x) → U(x) ∧ V(x)), I → ∀x(H(x) → ¬U(x)) ⊢ ¬I",
+        "type": "∀ {X : Type} (remote harmful uneasy vicious : X → Prop),\n  (∀ (x : X), remote x → harmful x) →\n    (∀ (x : X), harmful x → uneasy x) →\n      (∀ (x : X), uneasy x → vicious x) →\n        ∀ (indifferent : Prop), (indifferent → ∀ (x : X), harmful x → ¬uneasy x) → (∃ x, remote x) → ¬indifferent",
+        "uses": [
+          "Synthesis.Hume.remoteInjustice"
+        ],
+        "axioms": [],
+        "definitions": []
+      },
+      {
         "section": "继承规则和共同遵行的后果",
         "title": "继承来的财富被用来作恶",
         "theorem": "Synthesis.Hume.inheritance",
-        "line": 246,
+        "line": 318,
         "formula": "G, R(i), H(i) ⊢ G ∧ ¬∀x(R(x) → ¬H(x))",
         "type": "∀ {X : Type} (application harms : X → Prop) (advantageous : Prop),\n  advantageous → ∀ (legacy : X), application legacy → harms legacy → advantageous ∧ ¬∀ (x : X), application x → ¬harms x",
         "uses": [],
@@ -2191,7 +2654,7 @@
         "section": "继承规则和共同遵行的后果",
         "title": "遵行通则时所考虑的范围",
         "theorem": "Synthesis.Hume.generalRules",
-        "line": 252,
+        "line": 324,
         "formula": "K ≔ ¬∀x(R(x) → ¬H(x)), G ∧ K, K → (A → L ∧ E), A ⊢ G ∧ L ∧ E",
         "type": "∀ {X : Type} (application harms : X → Prop) (advantageous : Prop),\n  advantageous →\n    ∀ (legacy : X),\n      application legacy →\n        harms legacy →\n          ∀ (embraces expects considers : Prop),\n            ((¬∀ (x : X), application x → ¬harms x) → embraces → considers ∧ expects) →\n              embraces → advantageous ∧ considers ∧ expects",
         "uses": [
@@ -2204,7 +2667,7 @@
         "section": "继承规则和共同遵行的后果",
         "title": "共同划船的约定",
         "theorem": "Synthesis.Hume.rowing",
-        "line": 261,
+        "line": 333,
         "formula": "∀x(C(x) → V(x)), C(b), ¬P(b) ⊢ (∃x(V(x) ∧ ¬P(x))) ∧ ¬∀x(V(x) → P(x))",
         "type": "∀ {X : Type} (coordinated convention promise : X → Prop) (boat : X),\n  (∀ (x : X), coordinated x → convention x) →\n    coordinated boat → ¬promise boat → (∃ x, convention x ∧ ¬promise x) ∧ ¬∀ (x : X), convention x → promise x",
         "uses": [],
@@ -2212,8 +2675,8 @@
         "definitions": []
       }
     ],
-    "source_sha256": "cd44211099e459c6266c6d71c48c1eb54eebe702a50ef79f8cac42a5c069f4a1",
-    "lean_sha256": "3f16dd5362ac379120119e1ec6524852a7f47cc42d779f1067639a82fb6111f0"
+    "source_sha256": "98946cd3af0b4ea549806fe2312af11b051679c3b480c1dd0a9661db11f3b999",
+    "lean_sha256": "56aa7bb6a481f6d5e06ea61b0198db3ace9901e883a0995d76c8b98c289cca55"
   },
   {
     "book": "Hegel",
@@ -2616,10 +3079,84 @@
         ]
       },
       {
+        "section": "自我意识的相互承认与契约",
+        "title": "各自在对方那里知道自己得到承认",
+        "theorem": "Synthesis.Hegel.recognitionInBoth",
+        "line": 284,
+        "formula": "∀x y [K(x,y) → R(x,y) ∧ F(x,y)]，K(x,y)，K(y,x) ⊢ M(R,x,y) ∧ M(F,x,y)",
+        "type": "∀ {Person : Type} (R freeFor knows : Person → Person → Prop),\n  (∀ (x y : Person), knows x y → R x y ∧ freeFor x y) →\n    ∀ (x y : Person), knows x y → knows y x → Synthesis.Hegel.reciprocal R x y ∧ Synthesis.Hegel.reciprocal freeFor x y",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hegel.reciprocal"
+        ]
+      },
+      {
+        "section": "自我意识的相互承认与契约",
+        "title": "主仆关系中承认的片面性",
+        "theorem": "Synthesis.Hegel.unequalRecognition",
+        "line": 292,
+        "formula": "M(K,x,y) → M(R,x,y) ∧ M(F,x,y)，¬M(R,x,y) ⊢ ¬M(K,x,y)",
+        "type": "∀ {Person : Type} (R freeFor knows : Person → Person → Prop),\n  (∀ (x y : Person), knows x y → R x y ∧ freeFor x y) →\n    ∀ (x y : Person), ¬Synthesis.Hegel.reciprocal R x y → ¬Synthesis.Hegel.reciprocal knows x y",
+        "uses": [
+          "Synthesis.Hegel.recognitionInBoth"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hegel.reciprocal"
+        ]
+      },
+      {
+        "section": "自我意识的相互承认与契约",
+        "title": "契约中的人、所有者和同一件物",
+        "theorem": "Synthesis.Hegel.partiesToContract",
+        "line": 318,
+        "formula": "C(x,y,t)，C(x,y,t) → M(P,x,y) ∧ M(O,x,y)，C(x,y,t) → G(x,t) ∧ A(y,t) ⊢ M(P∧O,x,y) ∧ G(x,t) ∧ A(y,t)",
+        "type": "∀ {Person Thing : Type} (tr : Synthesis.Hegel.Transfer Person Thing) (x y : Person) (t : Thing),\n  tr.contract x y t →\n    Synthesis.Hegel.reciprocal (fun a b => tr.person a b ∧ tr.owner a b) x y ∧ tr.gives x t ∧ tr.accepts y t",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hegel.Transfer",
+          "Synthesis.Hegel.reciprocal"
+        ]
+      },
+      {
+        "section": "自我意识的相互承认与契约",
+        "title": "受让一方的意志",
+        "theorem": "Synthesis.Hegel.consentOfRecipient",
+        "line": 324,
+        "formula": "C(x,y,t) → A(y,t)，S(x,y,t) → C(x,y,t)，¬A(y,t) ⊢ ¬C(x,y,t) ∧ ¬S(x,y,t)",
+        "type": "∀ {Person Thing : Type} (tr : Synthesis.Hegel.Transfer Person Thing) (x y : Person) (t : Thing),\n  ¬tr.accepts y t → ¬tr.contract x y t ∧ ¬tr.agreed x y t",
+        "uses": [
+          "Synthesis.Hegel.partiesToContract"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hegel.Transfer",
+          "Synthesis.Hegel.reciprocal"
+        ]
+      },
+      {
+        "section": "自我意识的相互承认与契约",
+        "title": "合意已经表达而给付尚待履行",
+        "theorem": "Synthesis.Hegel.pendingPerformance",
+        "line": 329,
+        "formula": "S，¬L，S → C，C → G ∧ A，S → T ∧ B ⊢ G ∧ A ∧ T ∧ B ∧ ¬L",
+        "type": "∀ {Person Thing : Type} (tr : Synthesis.Hegel.Transfer Person Thing) (x y : Person) (t : Thing),\n  tr.agreed x y t →\n    ¬tr.performance x y t → tr.gives x t ∧ tr.accepts y t ∧ tr.passed x y t ∧ tr.bound x y t ∧ ¬tr.performance x y t",
+        "uses": [
+          "Synthesis.Hegel.partiesToContract"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hegel.Transfer",
+          "Synthesis.Hegel.reciprocal"
+        ]
+      },
+      {
         "section": "客观精神中的中介　需要、劳动和社会财富",
         "title": "为自己生产时也为他人生产",
         "theorem": "Synthesis.Hegel.ownAndOthers",
-        "line": 289,
+        "line": 348,
         "formula": "E(p)，∀p [E(p) → D(p)]，∀p [D(p) ∧ E(p) → B(p)] ⊢ D(p) ∧ B(p)",
         "type": "∀ {P : Type} (s : Synthesis.Hegel.Labour P) (p : P), s.earns p → s.linked p ∧ s.contributes p",
         "uses": [],
@@ -2632,7 +3169,7 @@
         "section": "客观精神中的中介　需要、劳动和社会财富",
         "title": "经劳动取得的所得也维持共同财富",
         "theorem": "Synthesis.Hegel.commonResources",
-        "line": 293,
+        "line": 352,
         "formula": "E(p)，D(p) ∧ B(p)，∀p [E(p) ∧ B(p) → W(p)] ⊢ D(p) ∧ B(p) ∧ W(p)",
         "type": "∀ {P : Type} (s : Synthesis.Hegel.Labour P) (p : P), s.earns p → s.linked p ∧ s.contributes p ∧ s.sustains p",
         "uses": [
@@ -2647,9 +3184,49 @@
         "section": "客观精神中的中介　需要、劳动和社会财富",
         "title": "分工所带来的专门技能和依赖",
         "theorem": "Synthesis.Hegel.divisionOfLabour",
-        "line": 299,
+        "line": 358,
         "formula": "A，A → D，D → U，U → I ∧ S，S → R，S → M，M → P ⊢ D ∧ I ∧ R ∧ P",
         "type": "∀ (singled divided uniform increased restricted dependent mechanical replaceable : Prop),\n  singled →\n    (singled → divided) →\n      (divided → uniform) →\n        (uniform → increased ∧ restricted) →\n          (restricted → dependent) →\n            (restricted → mechanical) → (mechanical → replaceable) → divided ∧ increased ∧ dependent ∧ replaceable",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "绝对知识的内容与形式",
+        "title": "在宗教中已有的内容取得自身的形式",
+        "theorem": "Synthesis.Hegel.conceptAsElement",
+        "line": 386,
+        "formula": "R(c)，S(c)，∀c [S(c) → K(c)]，∀c [K(c) → E(c)] ⊢ R(c) ∧ K(c) ∧ E(c)",
+        "type": "∀ {Content : Type} (w : Synthesis.Hegel.Knowing Content) (c : Content),\n  w.presented c → w.shapedAsSelf c → w.presented c ∧ w.comprehended c ∧ w.endOfCourse c",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hegel.Knowing"
+        ]
+      },
+      {
+        "section": "绝对知识的内容与形式",
+        "title": "再读《逻辑学》取得的纯知",
+        "theorem": "Synthesis.Hegel.returnToLogic",
+        "line": 391,
+        "formula": "R(c) ∧ K(c) ∧ E(c)，E(c) → P(c)，P(c) → I(c) ⊢ R(c) ∧ K(c) ∧ P(c) ∧ I(c)",
+        "type": "∀ {Content : Type} (w : Synthesis.Hegel.Knowing Content) (c : Content),\n  w.presented c → w.shapedAsSelf c → w.presented c ∧ w.comprehended c ∧ w.pure c ∧ w.simple c",
+        "uses": [
+          "Synthesis.Hegel.pureKnowing",
+          "Synthesis.Hegel.conceptAsElement"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Hegel.Knowing"
+        ]
+      },
+      {
+        "section": "绝对知识的内容与形式",
+        "title": "艺术和宗教的内容在思想中得到认识",
+        "theorem": "Synthesis.Hegel.artAndReligion",
+        "line": 397,
+        "formula": "∀c [U(c) ∧ D(c) → N(c)]，∀c [U(c) ∧ N(c) → F(c)] ⊢ ∀c [U(c) ∧ D(c) → N(c) ∧ F(c)]",
+        "type": "∀ {C : Type} (inUnity distinct necessary free : C → Prop),\n  (∀ (c : C), inUnity c → distinct c → necessary c) →\n    (∀ (c : C), inUnity c → necessary c → free c) → ∀ (c : C), inUnity c → distinct c → necessary c ∧ free c",
         "uses": [],
         "axioms": [],
         "definitions": []
@@ -2658,7 +3235,7 @@
         "section": "《百科全书》末尾的三个推论",
         "title": "作为结果重新取得开端",
         "theorem": "Synthesis.Hegel.circleOfScience",
-        "line": 313,
+        "line": 408,
         "formula": "沿用结果与开端的推导，S(r) = S(a) ⊢ S(r) = S(a) ∧ r ≠ a ∧ 可再开端(r) ∧ ∃d [奠基(d,a) ∧ C(r,d) ∧ ¬C(a,d)]",
         "type": "∀ {T D X : Type} (m : Synthesis.Hegel.Method X D) (a b r : X),\n  m.negates b a →\n    m.negates r b →\n      ∀ (opening : PhilosophyLean.HegelLogic.Analysis (m.content a)),\n        PhilosophyLean.HegelLogic.Unmediated opening →\n          ∀ (standpoint : X → T),\n            standpoint r = standpoint a →\n              standpoint r = standpoint a ∧ r ≠ a ∧ m.opens r ∧ ∃ d, m.grounds d a ∧ m.content r d ∧ ¬m.content a d",
         "uses": [
@@ -2676,7 +3253,7 @@
         "section": "《百科全书》末尾的三个推论",
         "title": "自然居中",
         "theorem": "Synthesis.Hegel.natureInTheMiddle",
-        "line": 342,
+        "line": 437,
         "formula": "P(L,N)，P(N,G)，P(L,N) ∧ P(N,G) → J(L,N,G) ⊢ P(L,N) ∧ P(N,G) ∧ J(L,N,G)",
         "type": "∀ {Y : Type} (f : Synthesis.Hegel.Figures Y),\n  f.passes f.logic f.nature ∧ f.passes f.nature f.spirit ∧ f.joins f.logic f.nature f.spirit",
         "uses": [],
@@ -2689,7 +3266,7 @@
         "section": "《百科全书》末尾的三个推论",
         "title": "精神居中",
         "theorem": "Synthesis.Hegel.spiritualReflection",
-        "line": 347,
+        "line": 442,
         "formula": "J(L,N,G)，V(G,N) ∧ J(N,G,L) ⊢ J(L,N,G) ∧ V(G,N) ∧ J(N,G,L)",
         "type": "∀ {Y : Type} (f : Synthesis.Hegel.Figures Y),\n  f.joins f.logic f.nature f.spirit ∧ f.presupposes f.spirit f.nature ∧ f.joins f.nature f.spirit f.logic",
         "uses": [
@@ -2704,7 +3281,7 @@
         "section": "《百科全书》末尾的三个推论",
         "title": "自知的理性把前两个推论规定为自己的显现",
         "theorem": "Synthesis.Hegel.knowingReason",
-        "line": 352,
+        "line": 447,
         "formula": "J(L,N,G)，J(N,G,L)，J(G,R,N)，J(L,N,G) → A(R,L,N,G)，J(N,G,L) → A(R,N,G,L) ⊢ J(G,R,N) ∧ A(R,L,N,G) ∧ A(R,N,G,L)",
         "type": "∀ {Y : Type} (f : Synthesis.Hegel.Figures Y),\n  f.joins f.spirit f.reason f.nature ∧\n    f.manifests f.reason f.logic f.nature f.spirit ∧ f.manifests f.reason f.nature f.spirit f.logic",
         "uses": [
@@ -2719,7 +3296,7 @@
         "section": "《百科全书》末尾的三个推论",
         "title": "三次中介的次序",
         "theorem": "Synthesis.Hegel.allMiddles",
-        "line": 361,
+        "line": 456,
         "formula": "J(L,N,G)，J(N,G,L)，J(G,R,N) ⊢ ∀y [(y = N ∨ y = G ∨ y = R) → ∃x z J(x,y,z)]",
         "type": "∀ {Y : Type} (f : Synthesis.Hegel.Figures Y) (y : Y),\n  y = f.nature ∨ y = f.spirit ∨ y = f.reason → Synthesis.Hegel.middleOf f y",
         "uses": [
@@ -2733,8 +3310,8 @@
         ]
       }
     ],
-    "source_sha256": "f31561ce99c32c0b06666e86e9c028e68eaa0988689f39ef0702e8f93fe4e660",
-    "lean_sha256": "972a37e8ac261da27b369d3f365cfcbfcda983880267a36b66859c5b4a388a66"
+    "source_sha256": "68cfb42b83ab973aac1de480fb67c0fd087f57f5e53824d3d9533a286f9df233",
+    "lean_sha256": "30ed17a1b7a4ab9cb742b63df24289bc170fed77fdd09d48d059f4722e67147f"
   },
   {
     "book": "Frege",
@@ -3341,15 +3918,101 @@
           "PhilosophyLean.Frege.Book.Follows",
           "PhilosophyLean.Frege.Book.Hereditary"
         ]
+      },
+      {
+        "section": "同一数在判断中的位置",
+        "title": "间接引语中替换的是从句所表达的思想",
+        "theorem": "Synthesis.Frege.indirectReplacement",
+        "line": 249,
+        "formula": "T(p) = T(q) ⊢ B(T(p)) ↔ B(T(q))",
+        "type": "∀ {Clause Thought : Type} (T : Clause → Thought) (B : Thought → Prop) {p q : Clause}, T p = T q → (B (T p) ↔ B (T q))",
+        "uses": [
+          "Synthesis.Frege.sameArgument"
+        ],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "数的外延与基本规律 V",
+        "title": "从数的同一性回推一个概念属于哪一族",
+        "theorem": "Synthesis.Frege.numberMembership",
+        "line": 253,
+        "formula": "#F = #G ⊢ ∀H (H ≈ F ↔ H ≈ G)",
+        "type": "∀ {A : Type} (r : Synthesis.Frege.Representatives A) {F G : A → Prop},\n  Synthesis.Frege.num r F = Synthesis.Frege.num r G →\n    ∀ (H : A → Prop), PhilosophyLean.Frege.Equinumerous H F ↔ PhilosophyLean.Frege.Equinumerous H G",
+        "uses": [
+          "Synthesis.Frege.numberIdentity"
+        ],
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Frege.Representatives",
+          "Synthesis.Frege.num",
+          "PhilosophyLean.Frege.Equinumerous",
+          "PhilosophyLean.Frege.numberExtension",
+          "PhilosophyLean.Frege.Matching"
+        ]
+      },
+      {
+        "section": "数的外延与基本规律 V",
+        "title": "把概念的外延代入概念",
+        "theorem": "Synthesis.Frege.diagonalInstance",
+        "line": 263,
+        "formula": "D(x) ≔ ∃G (e(G) = x ∧ ¬G(x))，d ≔ e(D)，¬D(d) → D(d)",
+        "type": "∀ {A : Type} (e : (A → Prop) → A),\n  ¬Synthesis.Frege.diagonal e (Synthesis.Frege.d e) → Synthesis.Frege.diagonal e (Synthesis.Frege.d e)",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Frege.diagonal",
+          "Synthesis.Frege.d"
+        ]
+      },
+      {
+        "section": "数的外延与基本规律 V",
+        "title": "在同一个外延处取值相异",
+        "theorem": "Synthesis.Frege.exceptionAtExtension",
+        "line": 266,
+        "formula": "∃G (e(G) = d ∧ D(d) ∧ ¬G(d))",
+        "type": "∀ {A : Type} (e : (A → Prop) → A),\n  ∃ G, e G = Synthesis.Frege.d e ∧ Synthesis.Frege.diagonal e (Synthesis.Frege.d e) ∧ ¬G (Synthesis.Frege.d e)",
+        "uses": [
+          "Synthesis.Frege.diagonalInstance"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Frege.d",
+          "Synthesis.Frege.diagonal"
+        ]
+      },
+      {
+        "section": "数的外延与基本规律 V",
+        "title": "基本规律 V 的回推方向",
+        "theorem": "Synthesis.Frege.failureOfVb",
+        "line": 273,
+        "formula": "¬∀P Q (e(P) = e(Q) → ∀x (P(x) ↔ Q(x)))",
+        "type": "∀ {A : Type} (e : (A → Prop) → A), ¬∀ (P Q : A → Prop), e P = e Q → ∀ (x : A), P x ↔ Q x",
+        "uses": [
+          "Synthesis.Frege.exceptionAtExtension"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": []
       }
     ],
-    "source_sha256": "30d0edac3f88558cc6b5d528d757b67aaf373f7abab3f18ff645bfd1ddf299b4",
-    "lean_sha256": "cc0ecfd85963d900338af83890056159893bac124b6dde7ad1b8ce36ab178f37"
+    "source_sha256": "abb961e091043cd56d128378f13aa84da133de243e098ea9bbbb049fa6331f16",
+    "lean_sha256": "5822187b965eafd67d878e21a5c265c1491dec41743b9ff98012b02b96df0dea"
   },
   {
     "book": "Husserl",
     "author": "胡塞尔",
-    "title": "同一事物的显现、意指的充实与充分给予",
+    "title": "同一事物的显现、意指的充实与表达",
     "steps": [
       {
         "section": "悬搁以后所见的事物",
@@ -4011,10 +4674,160 @@
           "Synthesis.Husserl.basis",
           "Synthesis.Husserl.worldly"
         ]
+      },
+      {
+        "section": "从纸的白到“这张纸是白的”",
+        "title": "在整体中一并看到的白",
+        "theorem": "Synthesis.Husserl.momentInUnity",
+        "line": 335,
+        "formula": "I(A,p)，S(q)，p = q，Uₛ(A,q) ⊢ B(A,p)",
+        "type": "∀ {W M : Type} (e : Synthesis.Husserl.Explication W M) (w : W) (p q : M),\n  e.implicitIn w p → e.singledOut q → p = q → e.united w q → Synthesis.Husserl.articulated e w p",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Husserl.Explication",
+          "Synthesis.Husserl.articulated"
+        ]
+      },
+      {
+        "section": "从纸的白到“这张纸是白的”",
+        "title": "把握带有这个环节的整体",
+        "theorem": "Synthesis.Husserl.twoDirections",
+        "line": 341,
+        "formula": "B(A,p) ⊢ [W(A,p) → H(A,p)] ∧ [M(A,p) → N(p,A)]",
+        "type": "∀ {W M : Type} (e : Synthesis.Husserl.Explication W M) (w : W) (p : M),\n  Synthesis.Husserl.articulated e w p →\n    (e.fromWhole w p → Synthesis.Husserl.displays e (Synthesis.Husserl.Presentation.having w p)) ∧\n      (e.fromMoment w p → Synthesis.Husserl.displays e (Synthesis.Husserl.Presentation.within p w))",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Husserl.Explication",
+          "Synthesis.Husserl.articulated",
+          "Synthesis.Husserl.displays",
+          "Synthesis.Husserl.Presentation"
+        ]
+      },
+      {
+        "section": "从纸的白到“这张纸是白的”",
+        "title": "分节的知觉得到表达",
+        "theorem": "Synthesis.Husserl.thesisInExpression",
+        "line": 357,
+        "formula": "b(x) = H形(A,p)，呈现(b(x))，下层方式(x) = t ⊢ B(A,p) ∧ 表达方式(x) = t",
+        "type": "∀ {W M : Type} (e : Synthesis.Husserl.Explication W M) (w : W) (p : M)\n  (x : Synthesis.Husserl.Expressed (Synthesis.Husserl.Presentation W M)),\n  x.basis = Synthesis.Husserl.Presentation.having w p →\n    Synthesis.Husserl.displays e x.basis →\n      ∀ (t : Synthesis.Husserl.Mode),\n        Synthesis.Husserl.basisMode x = t → Synthesis.Husserl.articulated e w p ∧ Synthesis.Husserl.expressiveMode x = t",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Husserl.Explication",
+          "Synthesis.Husserl.Expressed",
+          "Synthesis.Husserl.Presentation",
+          "Synthesis.Husserl.displays",
+          "Synthesis.Husserl.Mode",
+          "Synthesis.Husserl.basisMode",
+          "Synthesis.Husserl.articulated",
+          "Synthesis.Husserl.expressiveMode"
+        ]
+      },
+      {
+        "section": "从纸的白到“这张纸是白的”",
+        "title": "车驶来时喊出的两声",
+        "theorem": "Synthesis.Husserl.partUnexpressed",
+        "line": 369,
+        "formula": "E(J,K) ≔ K ⊆ J ∧ J ⊆ K，K ⊆ J ⊢ ¬E(J,K) ↔ ∃i v [J(i,v) ∧ ¬K(i,v)]",
+        "type": "∀ {I V : Type} (J K : I → V → Prop),\n  Synthesis.Husserl.currentFit J K → (¬Synthesis.Husserl.full J K ↔ Synthesis.Husserl.omitted J K)",
+        "uses": [],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Husserl.currentFit",
+          "Synthesis.Husserl.full",
+          "Synthesis.Husserl.omitted"
+        ]
+      },
+      {
+        "section": "从纸的白到“这张纸是白的”",
+        "title": "表达所说的各项在直观中的根据",
+        "theorem": "Synthesis.Husserl.articulatedFit",
+        "line": 379,
+        "formula": "K ⊆ J ⊢ [J ⊆ G → K ⊆ G] ∧ [E(J,K) → K ⊆ G → J ⊆ G]",
+        "type": "∀ {I V : Type} (G J K : I → V → Prop),\n  Synthesis.Husserl.currentFit J K →\n    (Synthesis.Husserl.currentFit G J → Synthesis.Husserl.currentFit G K) ∧\n      (Synthesis.Husserl.full J K → Synthesis.Husserl.currentFit G K → Synthesis.Husserl.currentFit G J)",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Husserl.currentFit",
+          "Synthesis.Husserl.full"
+        ]
+      },
+      {
+        "section": "从纸的白到“这张纸是白的”",
+        "title": "完全表达当下所见以后的继续显现",
+        "theorem": "Synthesis.Husserl.completeButOpen",
+        "line": 385,
+        "formula": "Rₙ，G ⊆ Dₙ，J ⊆ G，E(J,K) ⊢ Tₙ(K) ∧ ¬Tₙ(U) ∧ ∃m i v [n < m ∧ Dₘ(i,v) ∧ ¬J(i,v) ∧ ¬K(i,v)]",
+        "type": "∀ {X I V : Type} (r : Synthesis.Husserl.Line X I V) {A : Type} (s : Synthesis.Husserl.Intention A X I V) (a : A)\n  (n : Nat),\n  Synthesis.Husserl.directed r s a n →\n    ∀ (G J : I → V → Prop),\n      Synthesis.Husserl.currentFit (r.content n) G →\n        Synthesis.Husserl.currentFit G J →\n          Synthesis.Husserl.full J (s.means a) →\n            Synthesis.Husserl.takes r n (s.means a) ∧\n              ¬Synthesis.Husserl.takes r n (Synthesis.Husserl.along r) ∧\n                ∃ m i v, n < m ∧ r.content m i v ∧ ¬J i v ∧ ¬s.means a i v",
+        "uses": [
+          "Synthesis.Husserl.currentFitAndHorizon",
+          "Synthesis.Husserl.articulatedFit"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Husserl.Line",
+          "Synthesis.Husserl.Intention",
+          "Synthesis.Husserl.directed",
+          "Synthesis.Husserl.currentFit",
+          "Synthesis.Husserl.full",
+          "Synthesis.Husserl.takes",
+          "Synthesis.Husserl.along",
+          "Synthesis.Husserl.licensed",
+          "Synthesis.Husserl.Judgment",
+          "Roundtrip.Husserl.active",
+          "Synthesis.Husserl.basis",
+          "Synthesis.Husserl.worldly"
+        ]
+      },
+      {
+        "section": "从纸的白到“这张纸是白的”",
+        "title": "已分节而未说出的项和后来才显现的项",
+        "theorem": "Synthesis.Husserl.omittedAndFuture",
+        "line": 395,
+        "formula": "Rₙ，G ⊆ Dₙ，J ⊆ G，K ⊆ J，¬E(J,K) ⊢ ∃p m q [J(p) ∧ Dₙ(p) ∧ ¬K(p) ∧ n < m ∧ Dₘ(q) ∧ ¬Dₙ(q) ∧ ¬K(q) ∧ p ≠ q]",
+        "type": "∀ {X I V : Type} (r : Synthesis.Husserl.Line X I V) {A : Type} (s : Synthesis.Husserl.Intention A X I V) (a : A)\n  (n : Nat),\n  Synthesis.Husserl.directed r s a n →\n    ∀ (G J : I → V → Prop),\n      Synthesis.Husserl.currentFit (r.content n) G →\n        Synthesis.Husserl.currentFit G J →\n          Synthesis.Husserl.currentFit J (s.means a) →\n            ¬Synthesis.Husserl.full J (s.means a) →\n              ∃ i v m j u,\n                J i v ∧\n                  r.content n i v ∧\n                    ¬s.means a i v ∧ n < m ∧ r.content m j u ∧ ¬r.content n j u ∧ ¬s.means a j u ∧ (i, v) ≠ (j, u)",
+        "uses": [
+          "Synthesis.Husserl.currentFitAndHorizon",
+          "Synthesis.Husserl.partUnexpressed",
+          "Synthesis.Husserl.articulatedFit"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Husserl.Line",
+          "Synthesis.Husserl.Intention",
+          "Synthesis.Husserl.directed",
+          "Synthesis.Husserl.currentFit",
+          "Synthesis.Husserl.full"
+        ]
+      },
+      {
+        "section": "从纸的白到“这张纸是白的”",
+        "title": "清晰程度与注意的变化",
+        "theorem": "Synthesis.Husserl.degreeNotRecovered",
+        "line": 411,
+        "formula": "L(x) = L(y)，d(x) ≠ d(y) ⊢ ¬∃f [f(L(x)) = d(x) ∧ f(L(y)) = d(y)]",
+        "type": "∀ {B E L : Type} (words : B → E) (degree : B → L) (x y : B),\n  words x = words y → degree x ≠ degree y → ¬∃ read, read (words x) = degree x ∧ read (words y) = degree y",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
       }
     ],
-    "source_sha256": "3223a42ed37331460e598d968ae5626fb496f69a1b438b686bffac3167c137d4",
-    "lean_sha256": "c223aee6368b7b984435c63f3f14b3684d050340f92af38b627434ed5e2a3cfa"
+    "source_sha256": "a326bada974721f7f4e59cab09832f7491d0be6e88199ae2e5eae023e59132d4",
+    "lean_sha256": "13f30378e0a6a49ac0c2064c4ece9e1eb5f834402aff05ca04003b9ef366b84a"
   },
   {
     "book": "Russell",
@@ -4570,10 +5383,111 @@
         ]
       },
       {
+        "section": "摹状知识中的存在、辨认与传达",
+        "title": "司各特是《威弗利》的作者",
+        "theorem": "Synthesis.Russell.authorIdentity",
+        "line": 223,
+        "formula": "D(F,λx. x = a) ↔ F(a) ∧ ∀x (F(x) → x = a)",
+        "type": "∀ {A : Type} (F : A → Prop) (a : A), (Synthesis.Russell.says F fun x => x = a) ↔ F a ∧ ∀ (x : A), F x → x = a",
+        "uses": [
+          "Synthesis.Russell.exactlyOne",
+          "Synthesis.Russell.countDescription"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Russell.says"
+        ]
+      },
+      {
+        "section": "摹状知识中的存在、辨认与传达",
+        "title": "仅凭摹状所知的候选人",
+        "theorem": "Synthesis.Russell.merelyDescriptive",
+        "line": 232,
+        "formula": "F = ⟦f⟧，Kₑ(f) → E(F)，Kₑ(f) ∧ ¬∃a (A(a) ∧ Kᵢ(f,a)) ⊢ #F = 1 ∧ ∀a (A(a) → ¬Kᵢ(f,a))",
+        "type": "∀ {A Desc : Type} (f : Desc) (sat : Desc → A → Prop) (acquainted : A → Prop) (knowsExistence : Desc → Prop)\n  (knowsIdentity : Desc → A → Prop),\n  (knowsExistence f → Synthesis.Russell.denotes (sat f)) →\n    knowsExistence f →\n      (¬∃ a, acquainted a ∧ knowsIdentity f a) →\n        PhilosophyLean.Frege.numberExtension (sat f) =\n            PhilosophyLean.Russell.Book.increment (PhilosophyLean.Russell.Book.nilNumber A) ∧\n          ∀ (a : A), acquainted a → ¬knowsIdentity f a",
+        "uses": [
+          "Synthesis.Russell.exactlyOne"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Russell.denotes",
+          "PhilosophyLean.Frege.numberExtension",
+          "PhilosophyLean.Russell.Book.increment",
+          "PhilosophyLean.Russell.Book.nilNumber",
+          "PhilosophyLean.Frege.Equinumerous",
+          "PhilosophyLean.Russell.Book.Bundle",
+          "PhilosophyLean.Frege.Book.without",
+          "PhilosophyLean.Frege.Book.Counting.zero",
+          "PhilosophyLean.Frege.Book.extensionCounting",
+          "PhilosophyLean.Frege.Matching",
+          "PhilosophyLean.Frege.Book.Counting"
+        ]
+      },
+      {
+        "section": "摹状知识中的存在、辨认与传达",
+        "title": "对同一位满足者所作的论断",
+        "theorem": "Synthesis.Russell.describedJudgement",
+        "line": 241,
+        "formula": "D(F,λx. x = b) ⊢ D(F,P) ↔ P(b)",
+        "type": "∀ {A : Type} {F : A → Prop} {b : A},\n  (Synthesis.Russell.says F fun x => x = b) → ∀ (P : A → Prop), Synthesis.Russell.says F P ↔ P b",
+        "uses": [
+          "Synthesis.Russell.descriptionIff",
+          "Synthesis.Russell.authorIdentity"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Russell.says"
+        ]
+      },
+      {
+        "section": "摹状知识中的存在、辨认与传达",
+        "title": "由不同摹状说到的同一个命题",
+        "theorem": "Synthesis.Russell.sharedSubject",
+        "line": 248,
+        "formula": "#F = 1 ∧ #G = 1 ∧ ∃x (F(x) ∧ G(x)) ⊢ ∃b (F(b) ∧ G(b) ∧ ∀P ((D(F,P) ↔ P(b)) ∧ (D(G,P) ↔ P(b))))",
+        "type": "∀ {A : Type} {F G : A → Prop},\n  PhilosophyLean.Frege.numberExtension F =\n      PhilosophyLean.Russell.Book.increment (PhilosophyLean.Russell.Book.nilNumber A) →\n    PhilosophyLean.Frege.numberExtension G =\n        PhilosophyLean.Russell.Book.increment (PhilosophyLean.Russell.Book.nilNumber A) →\n      (∃ x, F x ∧ G x) →\n        ∃ b, F b ∧ G b ∧ ∀ (P : A → Prop), (Synthesis.Russell.says F P ↔ P b) ∧ (Synthesis.Russell.says G P ↔ P b)",
+        "uses": [
+          "Synthesis.Russell.denotesIff",
+          "Synthesis.Russell.exactlyOne",
+          "Synthesis.Russell.authorIdentity",
+          "Synthesis.Russell.describedJudgement"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "PhilosophyLean.Frege.numberExtension",
+          "PhilosophyLean.Russell.Book.increment",
+          "PhilosophyLean.Russell.Book.nilNumber",
+          "Synthesis.Russell.says",
+          "PhilosophyLean.Frege.Equinumerous",
+          "PhilosophyLean.Russell.Book.Bundle",
+          "PhilosophyLean.Frege.Book.without",
+          "PhilosophyLean.Frege.Book.Counting.zero",
+          "PhilosophyLean.Frege.Book.extensionCounting",
+          "PhilosophyLean.Frege.Matching",
+          "PhilosophyLean.Frege.Book.Counting"
+        ]
+      },
+      {
         "section": "类名的消去与数学中的存在断言",
         "title": "把类族的成员句译成命题函数的句子",
         "theorem": "Synthesis.Russell.atPredicateLevel",
-        "line": 222,
+        "line": 260,
         "formula": "R → ((∃d∈D ((∀x (x ∈ ⟦d⟧ ↔ G(x))) ∧ n(⟦d⟧))) ↔ n(G))",
         "type": "∀ {A D : Type} {sat : D → A → Prop},\n  PhilosophyLean.Russell.Book.Reducible sat →\n    ∀ {n : PhilosophyLean.Russell.Book.Bundle A} (G : A → Prop),\n      PhilosophyLean.Russell.Book.ClassPred sat (fun d => n (sat d)) G ↔ n G",
         "uses": [],
@@ -4592,7 +5506,7 @@
         "section": "类名的消去与数学中的存在断言",
         "title": "再把单位类的条件写到命题函数上",
         "theorem": "Synthesis.Russell.unitAtPredicateLevel",
-        "line": 236,
+        "line": 274,
         "formula": "R ⊢ D(F,P) ↔ (∃d∈D [(∀x (sat(d,x) ↔ F(x))) ∧ S(0)(⟦d⟧)]) ∧ ∀x [F(x) → P(x)]",
         "type": "∀ {A D : Type} {sat : D → A → Prop},\n  PhilosophyLean.Russell.Book.Reducible sat →\n    ∀ (F P : A → Prop),\n      Synthesis.Russell.says F P ↔\n        PhilosophyLean.Russell.Book.ClassPred sat\n            (fun d => PhilosophyLean.Russell.Book.increment (PhilosophyLean.Russell.Book.nilNumber A) (sat d)) F ∧\n          ∀ (x : A), F x → P x",
         "uses": [
@@ -4626,7 +5540,7 @@
         "section": "类名的消去与数学中的存在断言",
         "title": "个体类的存在要求随翻译保留",
         "theorem": "Synthesis.Russell.arithmeticInFunctions",
-        "line": 242,
+        "line": 280,
         "formula": "R → (Π(A) ↔ ∀n (I(n) → ∃d∈D n(⟦d⟧)))",
         "type": "∀ {A D : Type} {sat : D → A → Prop},\n  PhilosophyLean.Russell.Book.Reducible sat →\n    (Synthesis.Russell.peanoAt A ↔\n      ∀ (n : PhilosophyLean.Russell.Book.Bundle A), PhilosophyLean.Russell.Book.InductiveNumber n → ∃ d, n (sat d))",
         "uses": [
@@ -4661,7 +5575,7 @@
         "section": "类名的消去与数学中的存在断言",
         "title": "逻辑词汇写出的断言仍会随个体域改变",
         "theorem": "Synthesis.Russell.variationOfDomain",
-        "line": 254,
+        "line": 292,
         "formula": "Π(ℕ) ∧ ¬Π(Fin 9)",
         "type": "Synthesis.Russell.peanoAt Nat ∧ ¬Synthesis.Russell.peanoAt (Fin 9)",
         "uses": [
@@ -4692,13 +5606,13 @@
         ]
       }
     ],
-    "source_sha256": "5b7b96ef99ad949e6697c1f7190e138647dd083e2b28386a9ee9d533ed53df54",
-    "lean_sha256": "6f19bf3995d46b184259e39299f00ed0b19558629b4b57d98165e6a2cf4f010b"
+    "source_sha256": "97b7f654e46af98e6fabda57345dfb4c5e60da79cf40c7bc9e521dda965ea268",
+    "lean_sha256": "04b9ec33802e998e565783411f6fb792285d8f46c0344b7222482e7ad677fdb2"
   },
   {
     "book": "Wittgenstein",
     "author": "维特根斯坦",
-    "title": "图的配属、真值表与颜色记号的用法",
+    "title": "图的配属、真值表、运算与规则的使用",
     "steps": [
       {
         "section": "从名字的位置到可以比较的情形",
@@ -5381,10 +6295,117 @@
           "Synthesis.Wittgenstein.fits",
           "Synthesis.Wittgenstein.lookup"
         ]
+      },
+      {
+        "section": "同一运算的反复应用与数列的续写",
+        "title": "把运算的结果再当作出发项",
+        "theorem": "Synthesis.Wittgenstein.repetition",
+        "line": 298,
+        "formula": "Ωᵐ(Ωⁿx) = Ωⁿ⁺ᵐx",
+        "type": "∀ {X : Type} (f : X → X) (x : X) (n m : Nat),\n  Synthesis.Wittgenstein.repeatOp f m (Synthesis.Wittgenstein.repeatOp f n x) =\n    Synthesis.Wittgenstein.repeatOp f (n + m) x",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Wittgenstein.repeatOp"
+        ]
+      },
+      {
+        "section": "同一运算的反复应用与数列的续写",
+        "title": "以两次为一组的替换",
+        "theorem": "Synthesis.Wittgenstein.groupsOfTwo",
+        "line": 304,
+        "formula": "∀n (Ω²)ⁿx = Ω^(2n)x，故 (Ω²)²x = Ω⁴x",
+        "type": "∀ {X : Type} (f : X → X) (x : X) (n : Nat),\n  Synthesis.Wittgenstein.repeatOp (Synthesis.Wittgenstein.repeatOp f 2) n x =\n    Synthesis.Wittgenstein.repeatOp f (2 * n) x",
+        "uses": [
+          "Synthesis.Wittgenstein.repetition"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Wittgenstein.repeatOp"
+        ]
+      },
+      {
+        "section": "同一运算的反复应用与数列的续写",
+        "title": "把命令「+2」用于基本数列",
+        "theorem": "Synthesis.Wittgenstein.ordinarySeries",
+        "line": 313,
+        "formula": "S(x) = x + 1，(S²)ᵏ0 = 2k",
+        "type": "∀ (k : Nat), Synthesis.Wittgenstein.repeatOp Synthesis.Wittgenstein.teacher k 0 = 2 * k",
+        "uses": [
+          "Synthesis.Wittgenstein.groupsOfTwo"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Wittgenstein.repeatOp",
+          "Synthesis.Wittgenstein.teacher"
+        ]
+      },
+      {
+        "section": "同一运算的反复应用与数列的续写",
+        "title": "练习所及的每一项",
+        "theorem": "Synthesis.Wittgenstein.practiceRange",
+        "line": 323,
+        "formula": "U(x) ≔ x + 2(⌊x/1000⌋ + 1)，∀k ≤ 500 (Uᵏ0 = (S²)ᵏ0)",
+        "type": "∀ (k : Nat),\n  k ≤ 500 →\n    Synthesis.Wittgenstein.repeatOp Synthesis.Wittgenstein.pupil k 0 =\n      Synthesis.Wittgenstein.repeatOp Synthesis.Wittgenstein.teacher k 0",
+        "uses": [
+          "Synthesis.Wittgenstein.ordinarySeries"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Wittgenstein.repeatOp",
+          "Synthesis.Wittgenstein.pupil",
+          "Synthesis.Wittgenstein.teacher"
+        ]
+      },
+      {
+        "section": "同一运算的反复应用与数列的续写",
+        "title": "一千后面写下的三项",
+        "theorem": "Synthesis.Wittgenstein.continuation",
+        "line": 334,
+        "formula": "(S²)^501 0 = 1002 ∧ U^501 0 = 1004 ∧ U^502 0 = 1008 ∧ U^503 0 = 1012",
+        "type": "Synthesis.Wittgenstein.repeatOp Synthesis.Wittgenstein.teacher 501 0 = 1002 ∧\n  Synthesis.Wittgenstein.repeatOp Synthesis.Wittgenstein.pupil 501 0 = 1004 ∧\n    Synthesis.Wittgenstein.repeatOp Synthesis.Wittgenstein.pupil 502 0 = 1008 ∧\n      Synthesis.Wittgenstein.repeatOp Synthesis.Wittgenstein.pupil 503 0 = 1012",
+        "uses": [
+          "Synthesis.Wittgenstein.ordinarySeries",
+          "Synthesis.Wittgenstein.practiceRange"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Wittgenstein.repeatOp",
+          "Synthesis.Wittgenstein.teacher",
+          "Synthesis.Wittgenstein.pupil"
+        ]
+      },
+      {
+        "section": "同一运算的反复应用与数列的续写",
+        "title": "已有记录所能确定的范围",
+        "theorem": "Synthesis.Wittgenstein.recordLimit",
+        "line": 343,
+        "formula": "¬∀f g ((∀k ≤ 500 (fᵏ0 = gᵏ0)) → f^501 0 = g^501 0)",
+        "type": "¬∀ (f g : Nat → Nat),\n    (∀ (k : Nat), k ≤ 500 → Synthesis.Wittgenstein.repeatOp f k 0 = Synthesis.Wittgenstein.repeatOp g k 0) →\n      Synthesis.Wittgenstein.repeatOp f 501 0 = Synthesis.Wittgenstein.repeatOp g 501 0",
+        "uses": [
+          "Synthesis.Wittgenstein.practiceRange",
+          "Synthesis.Wittgenstein.continuation"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Wittgenstein.repeatOp"
+        ]
       }
     ],
-    "source_sha256": "93efcf149660779c561fcd929608ab30f51543ef85ea947ec678e6c6e3f7b1a0",
-    "lean_sha256": "ffb41187f291f27c7302371275d3ef519dc04751cb49a6023a0e25c44bc53415"
+    "source_sha256": "6554cf47ea480919a52fd56d99c05b02fc9d338ed9dd3f6bf6b92c03aa52af53",
+    "lean_sha256": "27e277a1522aec938f68434fa76a3c6b1e41207cd270e72ed2a6b58ba2e99614"
   },
   {
     "book": "Carnap",
@@ -6184,9 +7205,73 @@
       },
       {
         "section": "视觉和时间进入物理空间的构造",
+        "title": "暂定次序在观察点上的实现",
+        "theorem": "Synthesis.Carnap.timePlacement",
+        "line": 236,
+        "formula": "B(R,τ) ≔ ∀x y (x ≺ᵣ y → τ(x) < τ(y))，B(R,τ) ⊢ Acy(R) ∧ ∀x y (x ≺ᵣ y → ¬(y ≺ᵣ x))",
+        "type": "∀ {E T : Type} [inst : LT T],\n  (∀ (t u : T), t < u → ¬u < t) →\n    ∀ (p : PhilosophyLean.Aufbau.Rel E) (time : E → T),\n      Synthesis.Carnap.placesTime p time →\n        (∀ (x : E), ¬PhilosophyLean.Aufbau.Chain p x x) ∧\n          ∀ (x y : E), PhilosophyLean.Aufbau.Chain p x y → ¬PhilosophyLean.Aufbau.Chain p y x",
+        "uses": [
+          "Synthesis.Carnap.earlierInTime"
+        ],
+        "axioms": [],
+        "definitions": [
+          "PhilosophyLean.Aufbau.Rel",
+          "Synthesis.Carnap.placesTime",
+          "PhilosophyLean.Aufbau.Chain"
+        ]
+      },
+      {
+        "section": "视觉和时间进入物理空间的构造",
+        "title": "固定观察点再反转回忆关系",
+        "theorem": "Synthesis.Carnap.fixedCoordinates",
+        "line": 242,
+        "formula": "B(R,τ) ∧ Rxy ⊢ (L(R) ↔ L(R⁻¹)) ∧ ¬B(R⁻¹,τ)",
+        "type": "∀ {E : Type} (mode : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E)\n  (five : PhilosophyLean.AufbauObjects.DzFive (PhilosophyLean.Aufbau.ClassOf E))\n  (dim : PhilosophyLean.AufbauObjects.Homogeneous (PhilosophyLean.Aufbau.ClassOf E)) {T : Type} [inst : LT T],\n  (∀ (t u : T), t < u → ¬u < t) →\n    ∀ (p : PhilosophyLean.Aufbau.Rel E) (time : E → T),\n      Synthesis.Carnap.placesTime p time →\n        ∀ {x y : E},\n          p x y →\n            (PhilosophyLean.AufbauObjects.expressionFive mode c p five dim ↔\n                PhilosophyLean.AufbauObjects.expressionFive mode c (PhilosophyLean.Aufbau.converse p) five dim) ∧\n              ¬Synthesis.Carnap.placesTime (PhilosophyLean.Aufbau.converse p) time",
+        "uses": [
+          "Synthesis.Carnap.reversedTime",
+          "Synthesis.Carnap.sameLawDifferentTime",
+          "Synthesis.Carnap.timePlacement"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "PhilosophyLean.Aufbau.Threshold",
+          "PhilosophyLean.Aufbau.Census",
+          "PhilosophyLean.AufbauObjects.DzFive",
+          "PhilosophyLean.Aufbau.ClassOf",
+          "PhilosophyLean.AufbauObjects.Homogeneous",
+          "PhilosophyLean.Aufbau.Rel",
+          "Synthesis.Carnap.placesTime",
+          "PhilosophyLean.AufbauObjects.expressionFive",
+          "PhilosophyLean.Aufbau.converse",
+          "PhilosophyLean.Aufbau.Chain",
+          "PhilosophyLean.AufbauObjects.adjacency",
+          "PhilosophyLean.AufbauObjects.colourGroups",
+          "PhilosophyLean.AufbauObjects.pickVision",
+          "PhilosophyLean.AufbauObjects.components",
+          "PhilosophyLean.AufbauObjects.localByClasses",
+          "PhilosophyLean.Aufbau.Circle",
+          "PhilosophyLean.AufbauObjects.visualFre",
+          "PhilosophyLean.AufbauObjects.rawEdge",
+          "PhilosophyLean.AufbauObjects.touch",
+          "PhilosophyLean.AufbauObjects.visualLinks",
+          "PhilosophyLean.AufbauObjects.seats",
+          "PhilosophyLean.AufbauObjects.rawCandidate",
+          "PhilosophyLean.AufbauObjects.residue",
+          "PhilosophyLean.AufbauObjects.rawCircle",
+          "PhilosophyLean.Aufbau.Meets",
+          "PhilosophyLean.Aufbau.tally",
+          "PhilosophyLean.Aufbau.Included"
+        ]
+      },
+      {
+        "section": "视觉和时间进入物理空间的构造",
         "title": "同一体验在同一位置至多有一个视觉感觉",
         "theorem": "Synthesis.Carnap.singleSensation",
-        "line": 233,
+        "line": 249,
         "formula": "X∈P(V_R) ∧ α∈X ∧ β∈X ∧ x∈α ∧ x∈β ⊢ α = β",
         "type": "∀ {E : Type} (mode : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E)\n  (five : PhilosophyLean.AufbauObjects.DzFive (PhilosophyLean.Aufbau.ClassOf E)) (p : PhilosophyLean.Aufbau.Rel E)\n  {x : E} {s : PhilosophyLean.Aufbau.ClassOf (PhilosophyLean.Aufbau.ClassOf E)},\n  Synthesis.Carnap.positions (Synthesis.Carnap.visual mode c five p) s →\n    ∀ {a b : PhilosophyLean.Aufbau.ClassOf E}, s a → s b → a x → b x → a = b",
         "uses": [
@@ -6224,7 +7309,7 @@
         "section": "视觉和时间进入物理空间的构造",
         "title": "由视觉感觉到位置的配属是部分一一的",
         "theorem": "Synthesis.Carnap.oneSight",
-        "line": 242,
+        "line": 258,
         "formula": "X∈P(V) ∧ Y∈P(V_R) ∧ α∈X ∩ Y ∧ β∈Y ∧ x∈α ∩ β ⊢ X = Y ∧ α = β",
         "type": "∀ {E : Type} (mode : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E)\n  (five : PhilosophyLean.AufbauObjects.DzFive (PhilosophyLean.Aufbau.ClassOf E)) (p : PhilosophyLean.Aufbau.Rel E)\n  {x : E} {s t : PhilosophyLean.Aufbau.ClassOf (PhilosophyLean.Aufbau.ClassOf E)},\n  Synthesis.Carnap.positions (Synthesis.Carnap.visualByQuality mode c five p) s →\n    Synthesis.Carnap.positions (Synthesis.Carnap.visual mode c five p) t →\n      ∀ {a b : PhilosophyLean.Aufbau.ClassOf E}, s a → t a → t b → a x → b x → s = t ∧ a = b",
         "uses": [
@@ -6272,7 +7357,7 @@
         "section": "视觉和时间进入物理空间的构造",
         "title": "两次体验中同一对位置所配的视线",
         "theorem": "Synthesis.Carnap.angleAtAssignedRays",
-        "line": 249,
+        "line": 265,
         "formula": "[N(Aq,V)(X,Y) ↔ 小(u)] ∧ u = v ⊢ [N(T_R,V_R)(X,Y) ↔ 小(v)] ∧ [小(u) ↔ 小(v)]",
         "type": "∀ {E : Type} (mode : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E)\n  (five : PhilosophyLean.AufbauObjects.DzFive (PhilosophyLean.Aufbau.ClassOf E)) (p : PhilosophyLean.Aufbau.Rel E)\n  (X Y : PhilosophyLean.Aufbau.ClassOf (PhilosophyLean.Aufbau.ClassOf E)) {Angle : Type} (small : Angle → Prop)\n  (u v : Angle),\n  (Synthesis.Carnap.nearSeats (PhilosophyLean.AufbauObjects.highEdge mode c p)\n        (Synthesis.Carnap.visualByQuality mode c five p) X Y ↔\n      small u) →\n    u = v →\n      (Synthesis.Carnap.nearSeats (PhilosophyLean.AufbauObjects.rawEdge mode c p)\n            (Synthesis.Carnap.visual mode c five p) X Y ↔\n          small v) ∧\n        (small u ↔ small v)",
         "uses": [
@@ -6322,7 +7407,7 @@
         "section": "由构造结果指认基本关系",
         "title": "由经验命题指认基本关系还需要唯一性",
         "theorem": "Synthesis.Carnap.identifyingTheBasis",
-        "line": 259,
+        "line": 275,
         "formula": "Er = ιR (Φ(R) ∧ L(R)) → ∀S (Φ(S) ∧ A_S = A_Er → S = Er)",
         "type": "∀ {E : Type} (mode : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E)\n  (five : PhilosophyLean.AufbauObjects.DzFive (PhilosophyLean.Aufbau.ClassOf E))\n  (dim : PhilosophyLean.AufbauObjects.Homogeneous (PhilosophyLean.Aufbau.ClassOf E)) (p : PhilosophyLean.Aufbau.Rel E)\n  (fund : PhilosophyLean.Aufbau.ClassOf (PhilosophyLean.Aufbau.Rel E)),\n  PhilosophyLean.Aufbau.Describes (fun s => fund s ∧ PhilosophyLean.AufbauObjects.expressionFive mode c s five dim) p →\n    ∀ (q : PhilosophyLean.Aufbau.Rel E), fund q → PhilosophyLean.Aufbau.Ae q = PhilosophyLean.Aufbau.Ae p → q = p",
         "uses": [
@@ -6367,7 +7452,7 @@
         "section": "由构造结果指认基本关系",
         "title": "回忆的先后方向给出对唯一性的检验",
         "theorem": "Synthesis.Carnap.reversalTest",
-        "line": 265,
+        "line": 281,
         "formula": "(∃x y (x Er y ∧ ¬y Er x)) ∧ Φ(Er⁻¹) → ¬(Er = ιR (Φ(R) ∧ L(R)))",
         "type": "∀ {E : Type} (mode : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E)\n  (five : PhilosophyLean.AufbauObjects.DzFive (PhilosophyLean.Aufbau.ClassOf E))\n  (dim : PhilosophyLean.AufbauObjects.Homogeneous (PhilosophyLean.Aufbau.ClassOf E)) (p : PhilosophyLean.Aufbau.Rel E)\n  (fund : PhilosophyLean.Aufbau.ClassOf (PhilosophyLean.Aufbau.Rel E)),\n  (∃ x y, p x y ∧ ¬p y x) →\n    fund (PhilosophyLean.Aufbau.converse p) →\n      ¬PhilosophyLean.Aufbau.Describes (fun s => fund s ∧ PhilosophyLean.AufbauObjects.expressionFive mode c s five dim)\n          p",
         "uses": [
@@ -6412,7 +7497,7 @@
         "section": "从回译到有条件的还原",
         "title": "从未入水时的全称条件句",
         "theorem": "Synthesis.Carnap.vacantConditions",
-        "line": 281,
+        "line": 297,
         "formula": "∀t ¬A(t) ⊢ ∀t [A(t) → B(t)]",
         "type": "∀ {T : Type} {test : T → Prop} (result : T → Prop), (∀ (t : T), ¬test t) → Synthesis.Carnap.conditionalList test result",
         "uses": [],
@@ -6425,7 +7510,7 @@
         "section": "从回译到有条件的还原",
         "title": "定义草案把火柴判作可溶",
         "theorem": "Synthesis.Carnap.burntMatch",
-        "line": 285,
+        "line": 301,
         "formula": "(∀t ¬A(t)) ∧ [P ↔ ∀t (A(t) → B(t))] ⊢ P",
         "type": "∀ {T : Type} {test : T → Prop} (result : T → Prop),\n  (∀ (t : T), ¬test t) → ∀ {soluble : Prop}, (soluble ↔ Synthesis.Carnap.conditionalList test result) → soluble",
         "uses": [
@@ -6440,7 +7525,7 @@
         "section": "从回译到有条件的还原",
         "title": "把检验条件移到双条件之外",
         "theorem": "Synthesis.Carnap.opposedTests",
-        "line": 293,
+        "line": 309,
         "formula": "R(A,B,P) ≔ ∀t [A(t) → (P ↔ B(t))]，R(A,B,P) ↔ (∀t [A(t) → (B(t) → P)]) ∧ ∀t [A(t) → (¬B(t) → ¬P)]",
         "type": "∀ {T : Type} (test result : T → Prop) (property : Prop),\n  Synthesis.Carnap.trial test result property ↔\n    (∀ (t : T), test t → result t → property) ∧ ∀ (t : T), test t → ¬result t → ¬property",
         "uses": [],
@@ -6457,7 +7542,7 @@
         "section": "从回译到有条件的还原",
         "title": "同一根未经检验的火柴在还原句中留下的余地",
         "theorem": "Synthesis.Carnap.undetermined",
-        "line": 302,
+        "line": 318,
         "formula": "∀t ¬A(t) ⊢ R(A,B,真) ∧ R(A,B,假)",
         "type": "∀ {T : Type} {test : T → Prop} (result : T → Prop),\n  (∀ (t : T), ¬test t) → Synthesis.Carnap.trial test result True ∧ Synthesis.Carnap.trial test result False",
         "uses": [
@@ -6472,7 +7557,7 @@
         "section": "从回译到有条件的还原",
         "title": "由同种物质的其他试样缩小未定范围",
         "theorem": "Synthesis.Carnap.transferResult",
-        "line": 307,
+        "line": 323,
         "formula": "R(A,B,P) ∧ (P ↔ P_c) ∧ A(t) ∧ ¬B(t) ⊢ ¬P_c",
         "type": "∀ {T : Type} {test result : T → Prop} {sample matchSoluble : Prop},\n  Synthesis.Carnap.trial test result sample → (sample ↔ matchSoluble) → ∀ {t : T}, test t → ¬result t → ¬matchSoluble",
         "uses": [
@@ -6491,7 +7576,7 @@
         "section": "多种检验方法与谓词消去",
         "title": "两种方法同时适用时的经验后果",
         "theorem": "Synthesis.Carnap.twoMethods",
-        "line": 314,
+        "line": 330,
         "formula": "R₁(A,B,P) ∧ R₁(C,D,P) ⊢ ∀x [(A(x) ∧ C(x)) → (B(x) ↔ D(x))]",
         "type": "∀ {X : Type} {a b c d p : X → Prop},\n  Synthesis.Carnap.bilateral a b p → Synthesis.Carnap.bilateral c d p → ∀ (x : X), a x → c x → (b x ↔ d x)",
         "uses": [],
@@ -6504,7 +7589,7 @@
         "section": "多种检验方法与谓词消去",
         "title": "两组条件容许同一谓词的确切范围",
         "theorem": "Synthesis.Carnap.commonPredicate",
-        "line": 319,
+        "line": 335,
         "formula": "(∃P [R₁(A,B,P) ∧ R₁(C,D,P)]) ↔ ∀x [(A(x) ∧ C(x)) → (B(x) ↔ D(x))]",
         "type": "∀ {X : Type} (a b c d : X → Prop),\n  (∃ p, Synthesis.Carnap.bilateral a b p ∧ Synthesis.Carnap.bilateral c d p) ↔ ∀ (x : X), a x → c x → (b x ↔ d x)",
         "uses": [
@@ -6517,9 +7602,93 @@
       },
       {
         "section": "多种检验方法与谓词消去",
+        "title": "一个检验以外的两种定义",
+        "theorem": "Synthesis.Carnap.provisionalDefinitions",
+        "line": 349,
+        "formula": "R₁(A,B,D₁) ∧ R₁(A,B,D₂) ∧ ∀c (¬A(c) → ¬D₁(c) ∧ D₂(c))",
+        "type": "∀ {X : Type} (a b : X → Prop),\n  (Synthesis.Carnap.bilateral a b fun x => a x ∧ b x) ∧\n    (Synthesis.Carnap.bilateral a b fun x => ¬a x ∨ b x) ∧ ∀ (x : X), ¬a x → ¬(a x ∧ b x) ∧ (¬a x ∨ b x)",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Carnap.bilateral"
+        ]
+      },
+      {
+        "section": "多种检验方法与谓词消去",
+        "title": "多组还原句的事实内容",
+        "theorem": "Synthesis.Carnap.factualContent",
+        "line": 358,
+        "formula": "R(U,V,P) ≔ (∀x (U(x) → P(x))) ∧ ∀x (V(x) → ¬P(x))，(∃P R(U,V,P)) ↔ ∀x ¬(U(x) ∧ V(x))",
+        "type": "∀ {X : Type} (u v : X → Prop), (∃ p, Synthesis.Carnap.reductions u v p) ↔ ∀ (x : X), ¬(u x ∧ v x)",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Carnap.reductions"
+        ]
+      },
+      {
+        "section": "多种检验方法与谓词消去",
+        "title": "可由还原句决定的全部点",
+        "theorem": "Synthesis.Carnap.determinedRange",
+        "line": 365,
+        "formula": "(∃P R(U,V,P)) ⊢ ∀x ((U(x) ∨ V(x)) ↔ ∀P Q (R(U,V,P) ∧ R(U,V,Q) → (P(x) ↔ Q(x))))",
+        "type": "∀ {X : Type} {u v : X → Prop},\n  (∃ p, Synthesis.Carnap.reductions u v p) →\n    ∀ (x : X),\n      u x ∨ v x ↔\n        ∀ (p q : X → Prop), Synthesis.Carnap.reductions u v p → Synthesis.Carnap.reductions u v q → (p x ↔ q x)",
+        "uses": [
+          "Synthesis.Carnap.factualContent"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Carnap.reductions"
+        ]
+      },
+      {
+        "section": "多种检验方法与谓词消去",
+        "title": "后加检验保留的断言",
+        "theorem": "Synthesis.Carnap.supplement",
+        "line": 378,
+        "formula": "U ⊆ U′ ∧ V ⊆ V′ ∧ R(U,V,P) ∧ R(U′,V′,Q) ⊢ ∀x ((U(x) ∨ V(x)) → (P(x) ↔ Q(x)))",
+        "type": "∀ {X : Type} {u v w z p q : X → Prop},\n  (∀ (x : X), u x → w x) →\n    (∀ (x : X), v x → z x) →\n      Synthesis.Carnap.reductions u v p → Synthesis.Carnap.reductions w z q → ∀ (x : X), u x ∨ v x → (p x ↔ q x)",
+        "uses": [
+          "Synthesis.Carnap.determinedRange"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Carnap.reductions"
+        ]
+      },
+      {
+        "section": "多种检验方法与谓词消去",
+        "title": "还原条件遍及全域时的替换",
+        "theorem": "Synthesis.Carnap.completeReduction",
+        "line": 384,
+        "formula": "R(U,V,P) ∧ ∀x (U(x) ∨ V(x)) ⊢ ∀K (K(P) ↔ K(U))",
+        "type": "∀ {X : Type} {u v p : X → Prop},\n  Synthesis.Carnap.reductions u v p → (∀ (x : X), u x ∨ v x) → ∀ (context : (X → Prop) → Prop), context p ↔ context u",
+        "uses": [
+          "Synthesis.Carnap.factualContent",
+          "Synthesis.Carnap.determinedRange"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Carnap.reductions"
+        ]
+      },
+      {
+        "section": "多种检验方法与谓词消去",
         "title": "条件普遍成立时的外延相等",
         "theorem": "Synthesis.Carnap.unconditional",
-        "line": 332,
+        "line": 392,
         "formula": "R₁(A,B,P) ∧ (∀x A(x)) ⊢ P = B",
         "type": "∀ {X : Type} {a b p : X → Prop}, Synthesis.Carnap.bilateral a b p → (∀ (x : X), a x) → p = b",
         "uses": [],
@@ -6535,12 +7704,12 @@
         "section": "多种检验方法与谓词消去",
         "title": "回到色体命题，沿定义作替换",
         "theorem": "Synthesis.Carnap.colourElimination",
-        "line": 336,
+        "line": 396,
         "formula": "∀K [K(R ↦ D₃(Nbfarb_R)) ↔ K(R ↦ L(R))]",
         "type": "∀ {E : Type} (mode : PhilosophyLean.Aufbau.Threshold) (c : PhilosophyLean.Aufbau.Census E)\n  (five : PhilosophyLean.AufbauObjects.DzFive (PhilosophyLean.Aufbau.ClassOf E))\n  (dim : PhilosophyLean.AufbauObjects.Homogeneous (PhilosophyLean.Aufbau.ClassOf E))\n  (context : (PhilosophyLean.Aufbau.Rel E → Prop) → Prop),\n  (context fun r => dim 3 (PhilosophyLean.AufbauObjects.colourGraph mode c r five)) ↔\n    context fun r => PhilosophyLean.AufbauObjects.expressionFive mode c r five dim",
         "uses": [
           "Synthesis.Carnap.translateLaw",
-          "Synthesis.Carnap.unconditional"
+          "Synthesis.Carnap.completeReduction"
         ],
         "axioms": [
           "Classical.choice",
@@ -6588,7 +7757,7 @@
         "section": "多种检验方法与谓词消去",
         "title": "房间里没有观察者时的知觉条件句",
         "theorem": "Synthesis.Carnap.noObservers",
-        "line": 345,
+        "line": 406,
         "formula": "¬T ∧ (∀x i ¬Aᵢ(x)) ⊢ (∀x i [Aᵢ(x) → Bᵢ(x)]) ∧ ¬(T ↔ ∀x i [Aᵢ(x) → Bᵢ(x)])",
         "type": "∀ {X T : Type} {condition : X → T → Prop} (perception : X → T → Prop),\n  (∀ (x : X) (t : T), ¬condition x t) →\n    ∀ {table : Prop},\n      ¬table →\n        (∀ (x : X), Synthesis.Carnap.conditionalList (condition x) (perception x)) ∧\n          ¬(table ↔ ∀ (x : X), Synthesis.Carnap.conditionalList (condition x) (perception x))",
         "uses": [
@@ -6600,13 +7769,13 @@
         ]
       }
     ],
-    "source_sha256": "16c94686abc8b7c27b7813e83188f03aa11887b5a55f6acafedee7ded34e8024",
-    "lean_sha256": "b71e33517876eff16997e22541e47521a9b09ebfc27f34f332c9a168eb8a803c"
+    "source_sha256": "db1bed38595535bbc5e4f9319d834222ab55596911e482652fa7139fae44c433",
+    "lean_sha256": "d674c4528b8b83d62864d28d2349814a0df474cfac367469f34e5bccb754228f"
   },
   {
     "book": "Daodejing",
     "author": "《道德经》与王弼《老子指略》",
-    "title": "生之畜之、知常与守母",
+    "title": "物的生养、道的称谓与复卦所见的天地之心",
     "steps": [
       {
         "section": "从始、母到生之、畜之",
@@ -6940,8 +8109,8 @@
         "title": "有德而无主",
         "theorem": "Synthesis.Daodejing.mysteriousVirtue",
         "line": 269,
-        "formula": "成(x) ∧ 自长足(x) → 形(x) ∧ X(x)，X(x) → T(x)，T(x) → 有德无主(x) ∧ 玄德(x) ⊢ 成(x) ∧ 自长足(x) → 形(x) ∧ T(x) ∧ 有德无主(x) ∧ 玄德(x)",
-        "type": "∀ {X : Type} (a : Synthesis.Daodejing.Nurture X) (c : Synthesis.Daodejing.Course X) (unowned deep : X → Prop),\n  (∀ (x : X), c.born x → ¬a.blocks x) →\n    (∀ (x : X), c.nourished x → ¬a.constrains x) →\n      (∀ (x : X), ¬a.blocks x → a.arises x) →\n        (∀ (x : X), ¬a.constrains x → a.fares x) →\n          (∀ (x : X), a.arises x → ¬a.credit x) →\n            (∀ (x : X), a.fares x → ¬a.relies x) →\n              (∀ (x : X), a.matures x → ¬a.mastered x) →\n                (∀ (x : X), Synthesis.Daodejing.withoutMastery a x → unowned x ∧ deep x) →\n                  ∀ (x : X),\n                    c.finished x ∧ a.matures x →\n                      c.shaped x ∧ Synthesis.Daodejing.withoutMastery a x ∧ unowned x ∧ deep x",
+        "formula": "成(x) ∧ 自长足(x) → 形(x) ∧ X(x)，X(x) → T(x)，X(x) → 有德无主(x) ∧ 玄德(x) ⊢ 成(x) ∧ 自长足(x) → 形(x) ∧ T(x) ∧ 有德无主(x) ∧ 玄德(x)",
+        "type": "∀ {X : Type} (a : Synthesis.Daodejing.Nurture X) (c : Synthesis.Daodejing.Course X) (unowned deep : X → Prop),\n  (∀ (x : X), c.born x → ¬a.blocks x) →\n    (∀ (x : X), c.nourished x → ¬a.constrains x) →\n      (∀ (x : X), ¬a.blocks x → a.arises x) →\n        (∀ (x : X), ¬a.constrains x → a.fares x) →\n          (∀ (x : X), a.arises x → ¬a.credit x) →\n            (∀ (x : X), a.fares x → ¬a.relies x) →\n              (∀ (x : X), a.matures x → ¬a.mastered x) →\n                (∀ (x : X), Synthesis.Daodejing.threeClauses a x → unowned x ∧ deep x) →\n                  ∀ (x : X),\n                    c.finished x ∧ a.matures x →\n                      c.shaped x ∧ Synthesis.Daodejing.withoutMastery a x ∧ unowned x ∧ deep x",
         "uses": [
           "Synthesis.Daodejing.careThroughCompletion"
         ],
@@ -6949,6 +8118,7 @@
         "definitions": [
           "Synthesis.Daodejing.Nurture",
           "Synthesis.Daodejing.Course",
+          "Synthesis.Daodejing.threeClauses",
           "Synthesis.Daodejing.withoutMastery"
         ]
       },
@@ -6964,10 +8134,129 @@
         ],
         "axioms": [],
         "definitions": []
+      },
+      {
+        "section": "道的称谓与天地之心",
+        "title": "名所定的形",
+        "theorem": "Synthesis.Daodejing.determinateName",
+        "line": 302,
+        "formula": "∀m z [N(m,z) → F(z)]，∀z [F(z) → B(z)] ⊢ ∀z [(∃m N(m,z)) → F(z) ∧ B(z)]",
+        "type": "∀ {Z M : Type} (n : Synthesis.Daodejing.Naming Z M) (z : Z), (∃ m, n.names m z) → n.shaped z ∧ n.limited z",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Daodejing.Naming"
+        ]
+      },
+      {
+        "section": "道的称谓与天地之心",
+        "title": "「字之曰道」所取的无物不由",
+        "theorem": "Synthesis.Daodejing.designation",
+        "line": 308,
+        "formula": "¬F(d)，∀x R(x,d)，(∀x R(x,d)) → C(d)，(∃m N(m,d)) → F(d) ∧ B(d) ⊢ C(d) ∧ ¬∃m N(m,d)",
+        "type": "∀ {X Z M : Type} (n : Synthesis.Daodejing.Naming Z M) (d : Z) (fromIt : X → Z → Prop) (calledDao : Z → Prop),\n  ¬n.shaped d → (∀ (x : X), fromIt x d) → ((∀ (x : X), fromIt x d) → calledDao d) → calledDao d ∧ ¬∃ m, n.names m d",
+        "uses": [
+          "Synthesis.Daodejing.determinateName"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Daodejing.Naming"
+        ]
+      },
+      {
+        "section": "道的称谓与天地之心",
+        "title": "车、器、室所用的无",
+        "theorem": "Synthesis.Daodejing.usefulnessOfTheThree",
+        "line": 319,
+        "formula": "L(车)，L(器)，L(室)，∀t [L(t) → U(t)] ⊢ ∀t [L(t) ∧ U(t)]",
+        "type": "∀ (benefit useEmpty : Synthesis.Daodejing.Artifact → Prop),\n  (∀ (t : Synthesis.Daodejing.Artifact), benefit t → useEmpty t) →\n    benefit Synthesis.Daodejing.Artifact.cart →\n      benefit Synthesis.Daodejing.Artifact.vessel →\n        benefit Synthesis.Daodejing.Artifact.room → ∀ (t : Synthesis.Daodejing.Artifact), benefit t ∧ useEmpty t",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Daodejing.Artifact"
+        ]
+      },
+      {
+        "section": "道的称谓与天地之心",
+        "title": "一毂能统三十辐",
+        "theorem": "Synthesis.Daodejing.hubAndSpokes",
+        "line": 330,
+        "formula": "U(车)，U(车) → 毂能受物，毂能受物 → 能统三十辐 ⊢ U(车) ∧ 毂能受物 ∧ 能统三十辐",
+        "type": "∀ (benefit useEmpty : Synthesis.Daodejing.Artifact → Prop),\n  (∀ (t : Synthesis.Daodejing.Artifact), benefit t → useEmpty t) →\n    benefit Synthesis.Daodejing.Artifact.cart →\n      benefit Synthesis.Daodejing.Artifact.vessel →\n        benefit Synthesis.Daodejing.Artifact.room →\n          ∀ {receive gather : Prop},\n            (useEmpty Synthesis.Daodejing.Artifact.cart → receive) →\n              (receive → gather) → useEmpty Synthesis.Daodejing.Artifact.cart ∧ receive ∧ gather",
+        "uses": [
+          "Synthesis.Daodejing.usefulnessOfTheThree"
+        ],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.Daodejing.Artifact"
+        ]
+      },
+      {
+        "section": "道的称谓与天地之心",
+        "title": "《复》卦所见的天地之心",
+        "theorem": "Synthesis.Daodejing.heartOfHeaven",
+        "line": 340,
+        "formula": "B(w)，∀y [B(y) → H(y)]，∀x S(x)，Y → ¬∀x S(x) ⊢ H(w) ∧ ¬Y",
+        "type": "∀ {X Y : Type} (root heart : Y → Prop) (silent : Y),\n  root silent →\n    (∀ (y : Y), root y → heart y) →\n      ∀ {positive : Prop} (persists : X → Prop),\n        (∀ (x : X), persists x) → (positive → ¬∀ (x : X), persists x) → heart silent ∧ ¬positive",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "道的称谓与天地之心",
+        "title": "尽德所用与天地所载",
+        "theorem": "Synthesis.Daodejing.allKinds",
+        "line": 348,
+        "formula": "H(w) ∧ ¬Y，U，U → ∀x A(x) ⊢ H(w) ∧ ¬Y ∧ ¬∃x ¬A(x)",
+        "type": "∀ {X Y : Type} (root heart : Y → Prop) (silent : Y),\n  root silent →\n    (∀ (y : Y), root y → heart y) →\n      ∀ {positive useWu : Prop} (persists carries : X → Prop),\n        (∀ (x : X), persists x) →\n          (positive → ¬∀ (x : X), persists x) →\n            (useWu → ∀ (x : X), carries x) → useWu → heart silent ∧ ¬positive ∧ ¬∃ x, ¬carries x",
+        "uses": [
+          "Synthesis.Daodejing.heartOfHeaven"
+        ],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "从复卦的先王回到无事与自化",
+        "title": "「事复则无事」的限度",
+        "theorem": "Synthesis.Daodejing.affairsReturning",
+        "line": 360,
+        "formula": "B → S，S ∧ F → 能取天下，S ∧ F → 民自富 ⊢ B → S ∧ (F → 能取天下 ∧ 民自富)",
+        "type": "∀ {returns suspends follows take rich : Prop},\n  (returns → suspends) →\n    (suspends ∧ follows → take) → (suspends ∧ follows → rich) → returns → suspends ∧ (follows → take ∧ rich)",
+        "uses": [
+          "Synthesis.Daodejing.withoutAffairs"
+        ],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "从复卦的先王回到无事与自化",
+        "title": "镇之以朴所及的自正",
+        "theorem": "Synthesis.Daodejing.governingWithSimplicity",
+        "line": 367,
+        "formula": "守道 → 自化 ∧ (欲作 → 镇之以朴 ∧ 无欲竞 ∧ 静 ∧ 自定)，镇之以朴 → 自正 ⊢ 守道 → 欲作 → 自化 ∧ 自定 ∧ 自正",
+        "type": "∀ {G : Type} (guard changes wants stills calm quiet settled straight : G → Prop),\n  (∀ (g : G), guard g → changes g) →\n    (∀ (g : G), changes g ∧ wants g → stills g) →\n      (∀ (g : G), stills g → calm g) →\n        (∀ (g : G), calm g → quiet g) →\n          (∀ (g : G), quiet g → settled g) →\n            (∀ (g : G), stills g → straight g) → ∀ (g : G), guard g → wants g → changes g ∧ settled g ∧ straight g",
+        "uses": [
+          "Synthesis.Daodejing.settledOfItself"
+        ],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "从复卦的先王回到无事与自化",
+        "title": "「我无欲」与民不窃",
+        "theorem": "Synthesis.Daodejing.absenceOfTheft",
+        "line": 381,
+        "formula": "依前文四句，我无欲 → 民无欲，民无欲 → (赏 → ¬窃) ⊢ 无为 ∧ 好静 ∧ 无事 ∧ 我无欲 → 自化 ∧ 自正 ∧ 自富 ∧ 自朴 ∧ (赏 → ¬窃)",
+        "type": "∀ {wuWei changes quiet correct free rule prosperous noDesire people plain reward theft : Prop},\n  (wuWei → changes) →\n    (quiet → correct) →\n      (free → rule) →\n        (free → prosperous) →\n          (noDesire → people) →\n            (people → plain) →\n              (people → reward → ¬theft) →\n                wuWei ∧ quiet ∧ free ∧ noDesire → changes ∧ correct ∧ prosperous ∧ plain ∧ (reward → ¬theft)",
+        "uses": [
+          "Synthesis.Daodejing.responsesOfThePeople"
+        ],
+        "axioms": [],
+        "definitions": []
       }
     ],
-    "source_sha256": "0b6ac9f3972102af82bf872ce63d2cae9641ed4e3854b0c92ddc68e0e8e7ddf8",
-    "lean_sha256": "39c6badffc803b6ad2410e4d866c1863e4c51213458cc780518d5a44810ee947"
+    "source_sha256": "ccda55acf6e035d6f48bac20478d09a1d5a4dcf3f550ec9864f1a14ff68e38b3",
+    "lean_sha256": "42ab5f2f97b55428566720544ed47a575addded16f1320a2cad7c27ba1fe586a"
   },
   {
     "book": "Analects",
@@ -7371,8 +8660,8 @@
         "title": "絜矩、同好恶与平天下",
         "theorem": "Synthesis.Analects.sharedLikes",
         "line": 261,
-        "formula": "M，同好恶 ≔ 以民心为己心，M ∧ 同好恶 → 爱民如子 ∧ 民爱之如父母，同好恶 ∧ 不专利 → 各得其所 ∧ 天下平 ⊢ 同好恶 → 爱民如子 ∧ 民爱之如父母 ∧ (不专利 → 各得其所 ∧ 天下平)",
-        "type": "∀ {X : Type} (resent forbid act : Synthesis.Analects.Side → X → Prop),\n  (∀ (d : Synthesis.Analects.Side) (x : X), resent d x → forbid (Synthesis.Analects.across d) x) →\n    (∀ (d : Synthesis.Analects.Side) (x : X), forbid d x → ¬act d x) →\n      ∀ {shared asChildren asParents noMonopoly proper peace : Prop},\n        ((¬∃ d x, resent d x ∧ act (Synthesis.Analects.across d) x) ∧ shared → asChildren ∧ asParents) →\n          (shared ∧ noMonopoly → proper ∧ peace) → shared → asChildren ∧ asParents ∧ (noMonopoly → proper ∧ peace)",
+        "formula": "M，同好恶 ≔ 以民心为己心，K ∧ 同好恶 → 爱民如子 ∧ 民爱之如父母，同好恶 ∧ 不专利 → 各得其所 ∧ 天下平 ⊢ M ∧ (K ∧ 同好恶 → 爱民如子 ∧ 民爱之如父母 ∧ (不专利 → 各得其所 ∧ 天下平))",
+        "type": "∀ {X : Type} (resent forbid act : Synthesis.Analects.Side → X → Prop),\n  (∀ (d : Synthesis.Analects.Side) (x : X), resent d x → forbid (Synthesis.Analects.across d) x) →\n    (∀ (d : Synthesis.Analects.Side) (x : X), forbid d x → ¬act d x) →\n      ∀ {canMeasure shared asChildren asParents noMonopoly proper peace : Prop},\n        (canMeasure ∧ shared → asChildren ∧ asParents) →\n          (shared ∧ noMonopoly → proper ∧ peace) →\n            (¬∃ d x, resent d x ∧ act (Synthesis.Analects.across d) x) ∧\n              (canMeasure ∧ shared → asChildren ∧ asParents ∧ (noMonopoly → proper ∧ peace))",
         "uses": [
           "Synthesis.Analects.measureAllSides"
         ],
@@ -7381,10 +8670,137 @@
           "Synthesis.Analects.Side",
           "Synthesis.Analects.across"
         ]
+      },
+      {
+        "section": "从为政者所行的事追到明善",
+        "title": "正身与从令",
+        "theorem": "Synthesis.Analects.commandFollowed",
+        "line": 279,
+        "formula": "(身正 ∧ ¬令 → 行), (¬身正 ∧ 令 → ¬从) ⊢ (令 ∧ 从 → 身正) ∧ (身正 → (¬令 → 行))",
+        "type": "∀ {selfRight order act follow : Prop},\n  (selfRight ∧ ¬order → act) →\n    (¬selfRight ∧ order → ¬follow) → (order ∧ follow → selfRight) ∧ (selfRight → ¬order → act)",
+        "uses": [],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": []
+      },
+      {
+        "section": "从为政者所行的事追到明善",
+        "title": "所令与所好",
+        "theorem": "Synthesis.Analects.exampleAndOrder",
+        "line": 285,
+        "formula": "上步, (所令反所好 → ¬从) ⊢ 令 ∧ 从 → 身正 ∧ ¬所令反所好",
+        "type": "∀ {selfRight order act follow contrary : Prop},\n  (selfRight ∧ ¬order → act) →\n    (¬selfRight ∧ order → ¬follow) → (contrary → ¬follow) → order ∧ follow → selfRight ∧ ¬contrary",
+        "uses": [
+          "Synthesis.Analects.commandFollowed"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": []
+      },
+      {
+        "section": "从为政者所行的事追到明善",
+        "title": "责人之善与正人之恶",
+        "theorem": "Synthesis.Analects.correctingOthers",
+        "line": 289,
+        "formula": "(¬能正己 → ¬能正人), (∀x, 可责其善 x → 己有 x), (∀x, 可正其恶 x → ¬己有 x) ⊢ 能正人 → 能正己 ∧ ¬∃x, (可责其善 x ∧ ¬己有 x) ∨ (可正其恶 x ∧ 己有 x)",
+        "type": "∀ {X : Type} {self others : Prop} (ask correct has : X → Prop),\n  (¬self → ¬others) →\n    (∀ (x : X), ask x → has x) →\n      (∀ (x : X), correct x → ¬has x) → others → self ∧ ¬∃ x, ask x ∧ ¬has x ∨ correct x ∧ has x",
+        "uses": [],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": []
+      },
+      {
+        "section": "从为政者所行的事追到明善",
+        "title": "在下位者的顺亲、见信与获上",
+        "theorem": "Synthesis.Analects.confidenceAbove",
+        "line": 301,
+        "formula": "(¬顺亲 → ¬见信), (¬见信 → ¬获上), (¬获上 → ¬可治) ⊢ ¬顺亲 → ¬见信 ∧ ¬获上 ∧ ¬可治",
+        "type": "∀ {parents friends superior govern : Prop},\n  (¬parents → ¬friends) → (¬friends → ¬superior) → (¬superior → ¬govern) → ¬parents → ¬friends ∧ ¬superior ∧ ¬govern",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "从为政者所行的事追到明善",
+        "title": "从明善到在身所存所发",
+        "theorem": "Synthesis.Analects.seeingTheGood",
+        "line": 306,
+        "formula": "上步, (¬诚身 → ¬顺亲), (¬明善 → ¬诚身) ⊢ ¬明善 → ¬诚身 ∧ ¬顺亲 ∧ ¬见信 ∧ ¬获上 ∧ ¬可治",
+        "type": "∀ {parents friends superior govern sincere clear : Prop},\n  (¬parents → ¬friends) →\n    (¬friends → ¬superior) →\n      (¬superior → ¬govern) →\n        (¬sincere → ¬parents) → (¬clear → ¬sincere) → ¬clear → ¬sincere ∧ ¬parents ∧ ¬friends ∧ ¬superior ∧ ¬govern",
+        "uses": [
+          "Synthesis.Analects.confidenceAbove"
+        ],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "从为政者所行的事追到明善",
+        "title": "治民所需的明善与诚身",
+        "theorem": "Synthesis.Analects.governFromBelow",
+        "line": 311,
+        "formula": "前两步所列五句 ⊢ 可治 → 明善 ∧ 诚身 ∧ 顺亲 ∧ 见信 ∧ 获上",
+        "type": "∀ {parents friends superior govern sincere clear : Prop},\n  (¬parents → ¬friends) →\n    (¬friends → ¬superior) →\n      (¬superior → ¬govern) →\n        (¬sincere → ¬parents) → (¬clear → ¬sincere) → govern → clear ∧ sincere ∧ parents ∧ friends ∧ superior",
+        "uses": [
+          "Synthesis.Analects.confidenceAbove",
+          "Synthesis.Analects.seeingTheGood"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": []
+      },
+      {
+        "section": "从为政者所行的事追到明善",
+        "title": "已学、已问、已思、已辨、已行",
+        "theorem": "Synthesis.Analects.notLayingAside",
+        "line": 325,
+        "formula": "i∈{学,问,思,辨,行}，∀i [已始 i ∧ ¬成 i → 弗措 i]，∀i [弗措 i → ¬措 i] ⊢ ∀i [已始 i ∧ 措 i → 成 i]",
+        "type": "∀ (begun achieved forbidden cease : Synthesis.Analects.Endeavour → Prop),\n  (∀ (i : Synthesis.Analects.Endeavour), begun i ∧ ¬achieved i → forbidden i) →\n    (∀ (i : Synthesis.Analects.Endeavour), forbidden i → ¬cease i) →\n      ∀ (i : Synthesis.Analects.Endeavour), begun i ∧ cease i → achieved i",
+        "uses": [
+          "Synthesis.Analects.respectingTheBan"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Analects.Endeavour"
+        ]
+      },
+      {
+        "section": "从为政者所行的事追到明善",
+        "title": "择善与固执的工夫",
+        "theorem": "Synthesis.Analects.discernAndHold",
+        "line": 332,
+        "formula": "上步两项通则 ⊢ (∀i, 已始 i ∧ 措 i) → (学能 ∧ 问知 ∧ 思得 ∧ 辨明) ∧ 行笃",
+        "type": "∀ (begun achieved forbidden cease : Synthesis.Analects.Endeavour → Prop),\n  (∀ (i : Synthesis.Analects.Endeavour), begun i ∧ ¬achieved i → forbidden i) →\n    (∀ (i : Synthesis.Analects.Endeavour), forbidden i → ¬cease i) →\n      (∀ (i : Synthesis.Analects.Endeavour), begun i ∧ cease i) →\n        (achieved Synthesis.Analects.Endeavour.learn ∧\n            achieved Synthesis.Analects.Endeavour.ask ∧\n              achieved Synthesis.Analects.Endeavour.think ∧ achieved Synthesis.Analects.Endeavour.discern) ∧\n          achieved Synthesis.Analects.Endeavour.act",
+        "uses": [
+          "Synthesis.Analects.notLayingAside"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.Analects.Endeavour"
+        ]
       }
     ],
-    "source_sha256": "a309303df41a2ac6f2b4e89331b5d2a0901f03788b8b99638175f9d5a3677b94",
-    "lean_sha256": "08e7a576a7bd259f1c7d95fd3ca515014f7b762bc2538a81e68bf237b17ecc46"
+    "source_sha256": "a5de8fd32ecca551e332fe05ef54b7a2c1c95f329f537acc6769935965e21609",
+    "lean_sha256": "789d3c15da965d5480e2a2b1fd5e8488def89d15cb5c53b23a910251b375d3cc"
   },
   {
     "book": "SongMing",
@@ -7480,10 +8896,34 @@
         "definitions": []
       },
       {
+        "section": "周敦颐《通书》　学圣的要领",
+        "title": "从不善之动复归无妄",
+        "theorem": "Synthesis.SongMing.returnFromError",
+        "line": 60,
+        "formula": "(妄复 → 无妄), (无妄 → 诚) ⊢ 妄复 → 无妄 ∧ 诚",
+        "type": "∀ {turn free honest : Prop}, (turn → free) → (free → honest) → turn → free ∧ honest",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "周敦颐《通书》　学圣的要领",
+        "title": "治天下的本与则",
+        "theorem": "Synthesis.SongMing.personAndHousehold",
+        "line": 64,
+        "formula": "上步, (诚 → 端本), (善则 ↔ 和亲) ⊢ 妄复 → ((端本 ∧ 善则) ↔ 和亲)",
+        "type": "∀ {turn free honest root model harmony : Prop},\n  (turn → free) → (free → honest) → (honest → root) → (model ↔ harmony) → turn → (root ∧ model ↔ harmony)",
+        "uses": [
+          "Synthesis.SongMing.returnFromError"
+        ],
+        "axioms": [],
+        "definitions": []
+      },
+      {
         "section": "张载《正蒙》　散入无形以后",
         "title": "气由聚成物，物复散为太虚",
         "theorem": "Synthesis.SongMing.fromGathering",
-        "line": 73,
+        "line": 83,
         "formula": "有气(i) → ∃j [i < j ∧ 聚为物(j)]，∀j [聚为物(j) → ∃k (j < k ∧ 散为太虚(k))] ⊢ 有气(i) → ∃j k [i < j ∧ 聚为物(j) ∧ j < k ∧ 散为太虚(k)]",
         "type": "∀ (z : Synthesis.SongMing.Taihe) (i : Nat), z.qi i → ∃ j k, i < j ∧ z.things j ∧ j < k ∧ z.dispersed k",
         "uses": [],
@@ -7496,7 +8936,7 @@
         "section": "张载《正蒙》　散入无形以后",
         "title": "散时离明无所施，太虚仍有气",
         "theorem": "Synthesis.SongMing.inTheFormless",
-        "line": 80,
+        "line": 90,
         "formula": "∀i [有气(i) → ∃j k (i < j ∧ 聚为物(j) ∧ j < k ∧ 散为太虚(k))]，∀k [散为太虚(k) → 有气(k) ∧ ¬有形可见(k)] ⊢ ∀i [有气(i) → ∃k [i < k ∧ 散为太虚(k) ∧ 有气(k) ∧ ¬有形可见(k)]]",
         "type": "∀ (z : Synthesis.SongMing.Taihe) (i : Nat), z.qi i → ∃ k, i < k ∧ z.dispersed k ∧ z.qi k ∧ ¬z.visible k",
         "uses": [
@@ -7511,7 +8951,7 @@
         "section": "张载《正蒙》　散入无形以后",
         "title": "「循是出入」可再用在每一次散后",
         "theorem": "Synthesis.SongMing.alwaysFurther",
-        "line": 86,
+        "line": 96,
         "formula": "有气(i) ⟹ ∀n∈ℕ ∃k [i + n < k ∧ 散为太虚(k) ∧ 有气(k) ∧ ¬有形可见(k)]",
         "type": "∀ (z : Synthesis.SongMing.Taihe) (i : Nat), z.qi i → ∀ (n : Nat), ∃ k, i + n < k ∧ z.dispersed k ∧ z.qi k ∧ ¬z.visible k",
         "uses": [
@@ -7530,7 +8970,7 @@
         "section": "张载《正蒙》　散入无形以后",
         "title": "无形之后又可见形",
         "theorem": "Synthesis.SongMing.visibleAgain",
-        "line": 96,
+        "line": 106,
         "formula": "∀n∈ℕ ∃k [i+n < k ∧ D(k)]，∀k [有气(k) → ∃j (k < j ∧ 聚为物(j))]，∀j [聚为物(j) → 有形可见(j)] ⊢ ∀n∈ℕ ∃k j [i+n < k ∧ D(k) ∧ k < j ∧ 聚为物(j) ∧ 有形可见(j)]",
         "type": "∀ (z : Synthesis.SongMing.Taihe),\n  (∀ (j : Nat), z.things j → z.visible j) →\n    ∀ (i : Nat),\n      z.qi i →\n        ∀ (n : Nat), ∃ k j, i + n < k ∧ (z.dispersed k ∧ z.qi k ∧ ¬z.visible k) ∧ k < j ∧ z.things j ∧ z.visible j",
         "uses": [
@@ -7549,7 +8989,7 @@
         "section": "张载《正蒙》　散入无形以后",
         "title": "聚散都属气之变化",
         "theorem": "Synthesis.SongMing.oneProcess",
-        "line": 105,
+        "line": 115,
         "formula": "D(k) ≔ 散为太虚(k) ∧ 有气(k) ∧ ¬见形(k)，∃k j [D(k) ∧ k < j ∧ 聚为物(j) ∧ 见形(j)]，∀t [散为太虚(t) → Q(t)]，∀t [聚为物(t) → Q(t)] ⊢ ∃k j [k < j ∧ Q(k) ∧ ¬见形(k) ∧ Q(j) ∧ 见形(j)]",
         "type": "∀ (z : Synthesis.SongMing.Taihe),\n  (∀ (j : Nat), z.things j → z.visible j) →\n    ∀ (i : Nat),\n      z.qi i →\n        ∀ (phase : Nat → Prop),\n          (∀ (t : Nat), z.dispersed t → phase t) →\n            (∀ (t : Nat), z.things t → phase t) → ∃ k j, k < j ∧ phase k ∧ ¬z.visible k ∧ phase j ∧ z.visible j",
         "uses": [
@@ -7568,7 +9008,7 @@
         "section": "张载《正蒙》　散入无形以后",
         "title": "离明与幽明之故",
         "theorem": "Synthesis.SongMing.unseenButPresent",
-        "line": 113,
+        "line": 123,
         "formula": "∀n ∃k j [i+n < k ∧ D(k) ∧ k < j ∧ 聚为物(j) ∧ 见形(j)]，∀j [见形(j) → 离明得施(j)] ⊢ ¬∀k [¬见形(k) → ¬有气(k)] ∧ ∀n ∃k j [i+n < k ∧ D(k) ∧ k < j ∧ 见形(j) ∧ 离明得施(j)]",
         "type": "∀ (z : Synthesis.SongMing.Taihe),\n  (∀ (j : Nat), z.things j → z.visible j) →\n    ∀ (i : Nat),\n      z.qi i →\n        ∀ (li : Nat → Prop),\n          (∀ (j : Nat), z.visible j → li j) →\n            (¬∀ (k : Nat), ¬z.visible k → ¬z.qi k) ∧\n              ∀ (n : Nat), ∃ k j, i + n < k ∧ (z.dispersed k ∧ z.qi k ∧ ¬z.visible k) ∧ k < j ∧ z.visible j ∧ li j",
         "uses": [
@@ -7588,7 +9028,7 @@
         "section": "张载《正蒙》　散入无形以后",
         "title": "从精义入神到利用安身",
         "theorem": "Synthesis.SongMing.preparedForAction",
-        "line": 126,
+        "line": 136,
         "formula": "精义入神 → 有备，有备 → 用利，用利 → 身安，身安 → 有以养德 ⊢ 精义入神 → 用利 ∧ 身安 ∧ 有以养德",
         "type": "∀ {subtle ready effective secure nourish : Prop},\n  (subtle → ready) →\n    (ready → effective) → (effective → secure) → (secure → nourish) → subtle → effective ∧ secure ∧ nourish",
         "uses": [],
@@ -7599,7 +9039,7 @@
         "section": "张载《正蒙》　散入无形以后",
         "title": "《西铭》的善述与善继",
         "theorem": "Synthesis.SongMing.continuingTheirWork",
-        "line": 134,
+        "line": 144,
         "formula": "精义入神 → 有以养德，德盛仁熟 → 穷神 ∧ 知化，知化 → 善述其事，穷神 → 善继其志 ⊢ 精义入神 → 有以养德 ∧ (德盛仁熟 → 善述其事 ∧ 善继其志)",
         "type": "∀ {subtle ready effective secure nourish mature shen hua deed will : Prop},\n  (subtle → ready) →\n    (ready → effective) →\n      (effective → secure) →\n        (secure → nourish) →\n          (mature → shen ∧ hua) → (hua → deed) → (shen → will) → subtle → nourish ∧ (mature → deed ∧ will)",
         "uses": [
@@ -7609,10 +9049,34 @@
         "definitions": []
       },
       {
+        "section": "张载《正蒙》　散入无形以后",
+        "title": "聚与散都在「吾体」之内",
+        "theorem": "Synthesis.SongMing.bodyInBoth",
+        "line": 154,
+        "formula": "太和聚散律, (∀j, 聚成物 j → 吾体 j), (∀k, 散 k → 吾体 k) ⊢ 气 i → ∃j k, i < j ∧ j < k ∧ 吾体 j ∧ 吾体 k ∧ 散 k",
+        "type": "∀ (z : Synthesis.SongMing.Taihe) (body : Nat → Prop),\n  (∀ (j : Nat), z.things j → body j) →\n    (∀ (k : Nat), z.dispersed k → body k) → ∀ (i : Nat), z.qi i → ∃ j k, i < j ∧ j < k ∧ body j ∧ body k ∧ z.dispersed k",
+        "uses": [],
+        "axioms": [],
+        "definitions": [
+          "Synthesis.SongMing.Taihe"
+        ]
+      },
+      {
+        "section": "张载《正蒙》　散入无形以后",
+        "title": "同胞之中颠连无告者",
+        "theorem": "Synthesis.SongMing.kinInDistress",
+        "line": 162,
+        "formula": "∀x 同胞(x)，∀x [困(x) → 颠连无告(x)] ⊢ (∀x [困(x) → 同胞(x) ∧ 颠连无告(x)]) ∧ ¬∃x [困(x) ∧ ¬(同胞(x) ∧ 颠连无告(x))]",
+        "type": "∀ {Person : Type} (kin vulnerable alone : Person → Prop),\n  (∀ (x : Person), kin x) →\n    (∀ (x : Person), vulnerable x → alone x) →\n      (∀ (x : Person), vulnerable x → kin x ∧ alone x) ∧ ¬∃ x, vulnerable x ∧ ¬(kin x ∧ alone x)",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
         "section": "朱熹《大学章句》　物理之极与吾心之知",
         "title": "一旦贯通时同时说物格和知至",
         "theorem": "Synthesis.SongMing.atInsight",
-        "line": 160,
+        "line": 186,
         "formula": "久用力 → ∃t 贯通(t)，∀t [贯通(t) → 无不到(t) ∧ 无不明(t)]，∀t [无不到(t) → 物格(t)]，∀t [无不明(t) → 知至(t)] ⊢ 久用力 → ∃t [贯通(t) ∧ 物格(t) ∧ 知至(t)]",
         "type": "∀ {S : Type} (u : Synthesis.SongMing.Learning S), u.longWork → ∃ t, u.sees t ∧ u.investigated t ∧ u.complete t",
         "uses": [],
@@ -7625,7 +9089,7 @@
         "section": "朱熹《大学章句》　物理之极与吾心之知",
         "title": "用补传开头检验「知至」的范围",
         "theorem": "Synthesis.SongMing.noMissingPrinciple",
-        "line": 165,
+        "line": 191,
         "formula": "∃t [贯通(t) ∧ 物格(t) ∧ 知至(t)]，∀t [(∃r ¬穷(t,r)) → ¬知至(t)] ⊢ ∃t [物格(t) ∧ 知至(t) ∧ ∀r ¬¬穷(t,r)]",
         "type": "∀ {S : Type} (u : Synthesis.SongMing.Learning S) {R : Type} (examined : S → R → Prop),\n  (∀ (t : S), (∃ r, ¬examined t r) → ¬u.complete t) →\n    u.longWork → ∃ t, u.investigated t ∧ u.complete t ∧ ∀ (r : R), ¬¬examined t r",
         "uses": [
@@ -7640,7 +9104,7 @@
         "section": "朱熹《大学章句》　物理之极与吾心之知",
         "title": "知既尽，意可得而实",
         "theorem": "Synthesis.SongMing.canSetRight",
-        "line": 171,
+        "line": 197,
         "formula": "∃t [贯通(t) ∧ 物格(t) ∧ 知至(t)]，∀t (知至(t) → ∃v [A(t,v) ∧ 意实(v)])，∀v (意实(v) → ∃w [A(v,w) ∧ 心正(w)]) ⊢ ∃t v w [物格(t) ∧ 知至(t) ∧ A(t,v) ∧ 意实(v) ∧ A(v,w) ∧ 心正(w)]",
         "type": "∀ {S : Type} (u : Synthesis.SongMing.Learning S) (can : S → S → Prop) (sincere upright : S → Prop),\n  (∀ (t : S), u.complete t → ∃ v, can t v ∧ sincere v) →\n    (∀ (v : S), sincere v → ∃ w, can v w ∧ upright w) →\n      u.longWork → ∃ t v w, u.investigated t ∧ u.complete t ∧ can t v ∧ sincere v ∧ can v w ∧ upright w",
         "uses": [
@@ -7655,7 +9119,7 @@
         "section": "朱熹《大学章句》　物理之极与吾心之知",
         "title": "物格知至也是知止",
         "theorem": "Synthesis.SongMing.knowingTheEnd",
-        "line": 183,
+        "line": 209,
         "formula": "∃t [物格(t) ∧ 知至(t)]，∀t [(物格(t) ∧ 知至(t)) → 知止(t)]，∀t [知止(t) → 志定(t)] ⊢ ∃t [物格(t) ∧ 知至(t) ∧ 知止(t) ∧ 志定(t)]",
         "type": "∀ {S : Type} (u : Synthesis.SongMing.Learning S) (knowsEnd fixed : S → Prop),\n  (∀ (t : S), u.investigated t ∧ u.complete t → knowsEnd t) →\n    (∀ (t : S), knowsEnd t → fixed t) → u.longWork → ∃ t, u.investigated t ∧ u.complete t ∧ knowsEnd t ∧ fixed t",
         "uses": [
@@ -7670,7 +9134,7 @@
         "section": "朱熹《大学章句》　物理之极与吾心之知",
         "title": "从志有定向到处事精详",
         "theorem": "Synthesis.SongMing.deliberation",
-        "line": 196,
+        "line": 222,
         "formula": "∃t [知止(t) ∧ 志定(t)]，志定 ⇒ₐ 静，静 ⇒ₐ 安，安 ⇒ₐ 虑 ⊢ ∃t v w y [知止(t) ∧ 志定(t) ∧ A(t,v) ∧ 静(v) ∧ A(v,w) ∧ 安(w) ∧ A(w,y) ∧ 虑(y)]",
         "type": "∀ {S : Type} (u : Synthesis.SongMing.Learning S) (knowsEnd fixed : S → Prop),\n  (∀ (t : S), u.investigated t ∧ u.complete t → knowsEnd t) →\n    (∀ (t : S), knowsEnd t → fixed t) →\n      ∀ (a : S → S → Prop) (quiet ease reflection : S → Prop),\n        Synthesis.SongMing.CanReach a fixed quiet →\n          Synthesis.SongMing.CanReach a quiet ease →\n            Synthesis.SongMing.CanReach a ease reflection →\n              u.longWork → ∃ t v w y, knowsEnd t ∧ fixed t ∧ a t v ∧ quiet v ∧ a v w ∧ ease w ∧ a w y ∧ reflection y",
         "uses": [
@@ -7686,7 +9150,7 @@
         "section": "朱熹《大学章句》　物理之极与吾心之知",
         "title": "所得正是起初所当止之地",
         "theorem": "Synthesis.SongMing.attainTheEnd",
-        "line": 208,
+        "line": 234,
         "formula": "∃t v w y [知止(t) ∧ 志定(t) ∧ A(t,v) ∧ 静(v) ∧ A(v,w) ∧ 安(w) ∧ A(w,y) ∧ 虑(y)]，虑 ⇒ₐ 得所止 ⊢ ∃t z [知止(t) ∧ A⁴(t,z) ∧ 得所止(z)]",
         "type": "∀ {S : Type} (u : Synthesis.SongMing.Learning S) (knowsEnd fixed : S → Prop),\n  (∀ (t : S), u.investigated t ∧ u.complete t → knowsEnd t) →\n    (∀ (t : S), knowsEnd t → fixed t) →\n      ∀ (a : S → S → Prop) (quiet ease reflection : S → Prop),\n        Synthesis.SongMing.CanReach a fixed quiet →\n          Synthesis.SongMing.CanReach a quiet ease →\n            Synthesis.SongMing.CanReach a ease reflection →\n              ∀ (reached : S → Prop),\n                Synthesis.SongMing.CanReach a reflection reached →\n                  u.longWork → ∃ t z, knowsEnd t ∧ Synthesis.SongMing.FourSteps a quiet ease reflection t z ∧ reached z",
         "uses": [
@@ -7703,7 +9167,7 @@
         "section": "朱熹《大学章句》　物理之极与吾心之知",
         "title": "修身为本",
         "theorem": "Synthesis.SongMing.rootAndBranches",
-        "line": 216,
+        "line": 242,
         "formula": "¬修身 → ¬能齐家，齐家 → 能齐家，治国 → 齐家，平天下 → 治国 ⊢ (齐家 → 修身) ∧ (治国 → 修身) ∧ (平天下 → 修身)",
         "type": "∀ {cultivate able home country world : Prop},\n  (¬cultivate → ¬able) →\n    (home → able) →\n      (country → home) → (world → country) → (home → cultivate) ∧ (country → cultivate) ∧ (world → cultivate)",
         "uses": [],
@@ -7718,7 +9182,7 @@
         "section": "朱熹《大学章句》　物理之极与吾心之知",
         "title": "知至所须的存心",
         "theorem": "Synthesis.SongMing.keepingTheMind",
-        "line": 224,
+        "line": 250,
         "formula": "∃t [物格(t) ∧ 知至(t) ∧ 知止(t) ∧ 志定(t)]，∀t [知至(t) → 致知有成(t)]，∀t [¬存心(t) → ¬致知有成(t)] ⊢ ∃t [知至(t) ∧ 知止(t) ∧ 志定(t) ∧ 存心(t)]",
         "type": "∀ {S : Type} (u : Synthesis.SongMing.Learning S) (knowsEnd fixed : S → Prop),\n  (∀ (t : S), u.investigated t ∧ u.complete t → knowsEnd t) →\n    (∀ (t : S), knowsEnd t → fixed t) →\n      u.longWork →\n        ∀ (achieved preserved : S → Prop),\n          (∀ (t : S), u.complete t → achieved t) →\n            (∀ (t : S), ¬preserved t → ¬achieved t) → ∃ t, u.complete t ∧ knowsEnd t ∧ fixed t ∧ preserved t",
         "uses": [
@@ -7737,7 +9201,7 @@
         "section": "朱熹《大学章句》　物理之极与吾心之知",
         "title": "意实与慎独所及的细处",
         "theorem": "Synthesis.SongMing.knownToOneself",
-        "line": 231,
+        "line": 257,
         "formula": "∀x [知当为善去恶(x) ∧ ¬意实(x) → 自欺(x)]，∀x [己独知(x) → 当谨(x)] ⊢ ∀x [己独知(x) ∧ 知当为善去恶(x) ∧ ¬自欺(x) → 当谨(x) ∧ 意实(x)]",
         "type": "∀ {Moment : Type} (knows real deceives alone watch : Moment → Prop),\n  (∀ (x : Moment), knows x ∧ ¬real x → deceives x) →\n    (∀ (x : Moment), alone x → watch x) → ∀ (x : Moment), alone x ∧ knows x ∧ ¬deceives x → watch x ∧ real x",
         "uses": [],
@@ -7749,10 +9213,39 @@
         "definitions": []
       },
       {
+        "section": "朱熹《大学章句》　物理之极与吾心之知",
+        "title": "所亲爱之处的偏",
+        "theorem": "Synthesis.SongMing.partialityAtHome",
+        "line": 264,
+        "formula": "(∀i∈五者, 徇而不审 i → 偏 i ∧ ¬身修), (¬身修 → ¬可齐家) ⊢ ∀i∈五者, 徇而不审 i → 偏 i ∧ ¬可齐家",
+        "type": "∀ {cultivate able : Prop} (blind biased : Fin 5 → Prop),\n  (∀ (i : Fin 5), blind i → biased i ∧ ¬cultivate) → (¬cultivate → ¬able) → ∀ (i : Fin 5), blind i → biased i ∧ ¬able",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "朱熹《大学章句》　物理之极与吾心之知",
+        "title": "国治与家中五者的审察",
+        "theorem": "Synthesis.SongMing.judgementInTheFamily",
+        "line": 269,
+        "formula": "修身为本诸条件, (∀i∈五者, 徇而不审 i → 偏 i ∧ ¬身修) ⊢ 国治 → 身修 ∧ ∀i∈五者, ¬徇而不审 i",
+        "type": "∀ {cultivate able home country world : Prop},\n  (¬cultivate → ¬able) →\n    (home → able) →\n      (country → home) →\n        (world → country) →\n          ∀ (blind biased : Fin 5 → Prop),\n            (∀ (i : Fin 5), blind i → biased i ∧ ¬cultivate) → country → cultivate ∧ ∀ (i : Fin 5), ¬blind i",
+        "uses": [
+          "Synthesis.SongMing.rootAndBranches",
+          "Synthesis.SongMing.partialityAtHome"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": []
+      },
+      {
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "孺子、鸟兽、草木、瓦石",
         "theorem": "Synthesis.SongMing.fourResponses",
-        "line": 239,
+        "line": 279,
         "formula": "∀i [(未蔽 ∧ 见(i)) → 感(i)]，∀i [(未蔽 ∧ 感(i)) → 仁与之为一体(i)] ⊢ 未蔽 → ∀i [见(i) → 感(i) ∧ 仁与之为一体(i)]",
         "type": "∀ {openHeart : Prop} (seen moved one : Fin 4 → Prop),\n  (∀ (i : Fin 4), openHeart ∧ seen i → moved i) →\n    (∀ (i : Fin 4), openHeart ∧ moved i → one i) → openHeart → ∀ (i : Fin 4), seen i → moved i ∧ one i",
         "uses": [],
@@ -7763,7 +9256,7 @@
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "去蔽与明明德",
         "theorem": "Synthesis.SongMing.restoredHumaneness",
-        "line": 247,
+        "line": 287,
         "formula": "去蔽已成 → 未蔽，未蔽 → ∀i [见(i) → 感(i) ∧ 仁与之为一体(i)] ⊢ 去蔽已成 → ¬∃i [见(i) ∧ ¬仁与之为一体(i)]",
         "type": "∀ {openHeart cleared : Prop} (seen moved one : Fin 4 → Prop),\n  (∀ (i : Fin 4), openHeart ∧ seen i → moved i) →\n    (∀ (i : Fin 4), openHeart ∧ moved i → one i) → (cleared → openHeart) → cleared → ¬∃ i, seen i ∧ ¬one i",
         "uses": [
@@ -7776,7 +9269,7 @@
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "亲民与孝弟之明",
         "theorem": "Synthesis.SongMing.extendingCare",
-        "line": 260,
+        "line": 300,
         "formula": "∀i [实与之一体(i) → 亲及(i)]，∀i [明(i) → 实与之一体(i)] ⊢ ∀i∈{父,兄} [明(i) → 实与之一体(i) ∧ 亲及(i)]",
         "type": "∀ (care unity clear : Synthesis.SongMing.Relation → Prop),\n  (∀ (i : Synthesis.SongMing.Relation), unity i → care i) →\n    (∀ (i : Synthesis.SongMing.Relation), clear i → unity i) →\n      ∀ (i : Synthesis.SongMing.Relation), clear i → unity i ∧ care i",
         "uses": [],
@@ -7789,7 +9282,7 @@
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "意所在的事限定了所格之物",
         "theorem": "Synthesis.SongMing.fromIntention",
-        "line": 271,
+        "line": 311,
         "formula": "I(x) ≔ ∃i R(i,x)，(∀i x [R(i,x) → F(x)]) ↔ (∀x [I(x) → F(x)])",
         "type": "∀ {I X : Type} (atWork : I → X → Prop) (task : X → Prop),\n  (∀ (i : I) (x : X), atWork i x → task x) ↔ ∀ (x : X), Synthesis.SongMing.attended atWork x → task x",
         "uses": [],
@@ -7802,7 +9295,7 @@
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "把实为其善与实去其恶落实到每一事",
         "theorem": "Synthesis.SongMing.noMatterOmitted",
-        "line": 282,
+        "line": 322,
         "formula": "∀i x [R(i,x) → ((善(x) → 实为(x)) ∧ (恶(x) → 实去(x)))] ⊢ (∀x [I(x) → (善(x) → 实为(x))]) ∧ (∀x [I(x) → (恶(x) → 实去(x))])",
         "type": "∀ {I X : Type} (atWork : I → X → Prop) (good bad done removed : X → Prop),\n  Synthesis.SongMing.practice atWork good bad done removed →\n    (∀ (x : X), Synthesis.SongMing.attended atWork x → good x → done x) ∧\n      ∀ (x : X), Synthesis.SongMing.attended atWork x → bad x → removed x",
         "uses": [
@@ -7818,7 +9311,7 @@
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "亲吾之父的工夫落在事亲上",
         "theorem": "Synthesis.SongMing.practisingCare",
-        "line": 294,
+        "line": 334,
         "formula": "E(i) ≔ ∃x B(i,x)，广(i) ≔ E(i) ∧ ∀x [B(i,x) → I(x) ∧ 善(x)]，亲及(i) ≔ E(i) ∧ ∀x [B(i,x) → 实为(x)]，∀x [I(x) → (善(x) → 实为(x))]，∀i [明(i) → 实与之一体(i) ∧ 亲及(i)] ⊢ ∀i [(广(i) → 亲及(i)) ∧ (明(i) → ∃x (B(i,x) ∧ 实为(x)))]",
         "type": "∀ {I X : Type} (atWork : I → X → Prop) (good bad done removed : X → Prop),\n  Synthesis.SongMing.practice atWork good bad done removed →\n    ∀ (duties : Synthesis.SongMing.Relation → X → Prop) (unity clear : Synthesis.SongMing.Relation → Prop),\n      (∀ (i : Synthesis.SongMing.Relation), unity i → Synthesis.SongMing.extendsTo duties done i) →\n        (∀ (i : Synthesis.SongMing.Relation), clear i → unity i) →\n          ∀ (i : Synthesis.SongMing.Relation),\n            (Synthesis.SongMing.extendsTo duties (fun x => Synthesis.SongMing.attended atWork x ∧ good x) i →\n                Synthesis.SongMing.extendsTo duties done i) ∧\n              (clear i → ∃ x, duties i x ∧ done x)",
         "uses": [
@@ -7837,9 +9330,9 @@
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "物无不格与良知之无所障蔽",
         "theorem": "Synthesis.SongMing.completeInPractice",
-        "line": 313,
-        "formula": "J，J → (∀x [I(x) → 格(x)]) ∧ 知至，知至 → 自慊，自慊 → 无自欺，无自欺 → 意诚 ⊢ (∀x [I(x) → 格(x)]) ∧ 知至 ∧ 自慊 ∧ 无自欺 ∧ 意诚",
-        "type": "∀ {I X : Type} (atWork : I → X → Prop) (good bad done removed right : X → Prop) {full content honest sincere : Prop},\n  ((∀ (x : X), Synthesis.SongMing.attended atWork x → good x → done x) →\n      (∀ (x : X), Synthesis.SongMing.attended atWork x → bad x → removed x) →\n        (∀ (x : X), Synthesis.SongMing.attended atWork x → right x) ∧ full) →\n    (full → content) →\n      (content → honest) →\n        (honest → sincere) →\n          Synthesis.SongMing.practice atWork good bad done removed →\n            (∀ (x : X), Synthesis.SongMing.attended atWork x → right x) ∧ full ∧ content ∧ honest ∧ sincere",
+        "line": 353,
+        "formula": "J，J → (∀x [I(x) → 格(x)]) ∧ 知至，J ∧ 知至 → 自慊，自慊 → 无自欺，无自欺 → 意诚 ⊢ (∀x [I(x) → 格(x)]) ∧ 知至 ∧ 自慊 ∧ 无自欺 ∧ 意诚",
+        "type": "∀ {I X : Type} (atWork : I → X → Prop) (good bad done removed right : X → Prop) {full content honest sincere : Prop},\n  ((∀ (x : X), Synthesis.SongMing.attended atWork x → good x → done x) →\n      (∀ (x : X), Synthesis.SongMing.attended atWork x → bad x → removed x) →\n        (∀ (x : X), Synthesis.SongMing.attended atWork x → right x) ∧ full) →\n    ((∀ (x : X), Synthesis.SongMing.attended atWork x → good x → done x) →\n        (∀ (x : X), Synthesis.SongMing.attended atWork x → bad x → removed x) → full → content) →\n      (content → honest) →\n        (honest → sincere) →\n          Synthesis.SongMing.practice atWork good bad done removed →\n            (∀ (x : X), Synthesis.SongMing.attended atWork x → right x) ∧ full ∧ content ∧ honest ∧ sincere",
         "uses": [
           "Synthesis.SongMing.noMatterOmitted"
         ],
@@ -7853,7 +9346,7 @@
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "一事尚未实为或实去",
         "theorem": "Synthesis.SongMing.unfinishedMatter",
-        "line": 326,
+        "line": 367,
         "formula": "善且欲好 ∧ ¬实为 → ¬格 ∧ ¬好意诚，恶且欲恶 ∧ ¬实去 → ¬格 ∧ ¬恶意诚 ⊢ 格 → (善且欲好 → 实为) ∧ (恶且欲恶 → 实去)",
         "type": "∀ {want avoid performed eliminated right love hate : Prop},\n  (want ∧ ¬performed → ¬right ∧ ¬love) →\n    (avoid ∧ ¬eliminated → ¬right ∧ ¬hate) → right → (want → performed) ∧ (avoid → eliminated)",
         "uses": [],
@@ -7868,10 +9361,30 @@
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "事亲之意与实为",
         "theorem": "Synthesis.SongMing.fulfilThisIntention",
-        "line": 333,
+        "line": 374,
         "formula": "∀i ∃x R(i,x)，∀x [格(x) → (善且欲好(x) → 实为(x)) ∧ (恶且欲恶(x) → 实去(x))] ⊢ ∀i ∃x [R(i,x) ∧ I(x) ∧ (格(x) → (善且欲好(x) → 实为(x)) ∧ (恶且欲恶(x) → 实去(x)))]",
-        "type": "∀ {I X : Type} (atWork : I → X → Prop) (good bad done removed right love hate : X → Prop),\n  (∀ (i : I), ∃ x, atWork i x) →\n    (∀ (x : X), good x ∧ ¬done x → ¬right x ∧ ¬love x) →\n      (∀ (x : X), bad x ∧ ¬removed x → ¬right x ∧ ¬hate x) →\n        ∀ (i : I),\n          ∃ x, atWork i x ∧ Synthesis.SongMing.attended atWork x ∧ (right x → (good x → done x) ∧ (bad x → removed x))",
+        "type": "∀ {I X : Type} (atWork : I → X → Prop) (done removed right love hate want avoid : X → Prop),\n  (∀ (i : I), ∃ x, atWork i x) →\n    (∀ (x : X), want x ∧ ¬done x → ¬right x ∧ ¬love x) →\n      (∀ (x : X), avoid x ∧ ¬removed x → ¬right x ∧ ¬hate x) →\n        ∀ (i : I),\n          ∃ x, atWork i x ∧ Synthesis.SongMing.attended atWork x ∧ (right x → (want x → done x) ∧ (avoid x → removed x))",
         "uses": [
+          "Synthesis.SongMing.unfinishedMatter"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "definitions": [
+          "Synthesis.SongMing.attended"
+        ]
+      },
+      {
+        "section": "王守仁《大学问》　就意所在之事实为实去",
+        "title": "所欲好恶在每一事上的落实",
+        "theorem": "Synthesis.SongMing.towardsAllIntentions",
+        "line": 384,
+        "formula": "∀x [I(x) → 格(x)]，∀x [格(x) → (欲好(x) → 实为(x)) ∧ (欲恶(x) → 实去(x))] ⊢ ∀i x [R(i,x) → (欲好(x) → 实为(x)) ∧ (欲恶(x) → 实去(x))]",
+        "type": "∀ {I X : Type} (atWork : I → X → Prop) (done removed right love hate want avoid : X → Prop),\n  (∀ (x : X), Synthesis.SongMing.attended atWork x → right x) →\n    (∀ (x : X), want x ∧ ¬done x → ¬right x ∧ ¬love x) →\n      (∀ (x : X), avoid x ∧ ¬removed x → ¬right x ∧ ¬hate x) →\n        ∀ (i : I) (x : X), atWork i x → (want x → done x) ∧ (avoid x → removed x)",
+        "uses": [
+          "Synthesis.SongMing.fromIntention",
           "Synthesis.SongMing.unfinishedMatter"
         ],
         "axioms": [
@@ -7887,7 +9400,7 @@
         "section": "王守仁《大学问》　就意所在之事实为实去",
         "title": "知孝、知弟所凭的行",
         "theorem": "Synthesis.SongMing.knowledgeInConduct",
-        "line": 343,
+        "line": 392,
         "formula": "F(i) ≔ ∃x [B(i,x) ∧ 实为(x)]，∀i [可称知(i) → F(i)]，∀i [明(i) → 实与之一体(i) ∧ 亲及(i)] ⊢ ∀i [可称知(i) ∨ 明(i) → F(i)]",
         "type": "∀ {X : Type} (done : X → Prop) (duties : Synthesis.SongMing.Relation → X → Prop)\n  (unity clear knows : Synthesis.SongMing.Relation → Prop),\n  (∀ (i : Synthesis.SongMing.Relation), unity i → Synthesis.SongMing.extendsTo duties done i) →\n    (∀ (i : Synthesis.SongMing.Relation), clear i → unity i) →\n      (∀ (i : Synthesis.SongMing.Relation), knows i → ∃ x, duties i x ∧ done x) →\n        ∀ (i : Synthesis.SongMing.Relation), knows i ∨ clear i → ∃ x, duties i x ∧ done x",
         "uses": [
@@ -7898,10 +9411,34 @@
           "Synthesis.SongMing.Relation",
           "Synthesis.SongMing.extendsTo"
         ]
+      },
+      {
+        "section": "王守仁《大学问》　就意所在之事实为实去",
+        "title": "「只闻那恶臭时」的知与行",
+        "theorem": "Synthesis.SongMing.aversionWhenSmelt",
+        "line": 405,
+        "formula": "(∀t, 闻 t → 知 t), (∀t, 闻 t → 恶 t), (∀t, 恶 t → 行 t) ⊢ ∀t, 闻 t → 知 t ∧ 恶 t ∧ 行 t",
+        "type": "∀ {T : Type} (smelt known disliked acted : T → Prop),\n  (∀ (t : T), smelt t → known t) →\n    (∀ (t : T), smelt t → disliked t) →\n      (∀ (t : T), disliked t → acted t) → ∀ (t : T), smelt t → known t ∧ disliked t ∧ acted t",
+        "uses": [],
+        "axioms": [],
+        "definitions": []
+      },
+      {
+        "section": "王守仁《大学问》　就意所在之事实为实去",
+        "title": "鼻塞时臭在前",
+        "theorem": "Synthesis.SongMing.blockedSense",
+        "line": 411,
+        "formula": "上步三句, (∃t, 臭在前 t ∧ ¬闻 t ∧ ¬知 t) ⊢ (∀t, 闻 t → 行 t) ∧ ¬(∀t, 臭在前 t → 知 t)",
+        "type": "∀ {T : Type} (smelt known disliked acted present : T → Prop),\n  (∀ (t : T), smelt t → known t) →\n    (∀ (t : T), smelt t → disliked t) →\n      (∀ (t : T), disliked t → acted t) →\n        (∃ t, present t ∧ ¬smelt t ∧ ¬known t) → (∀ (t : T), smelt t → acted t) ∧ ¬∀ (t : T), present t → known t",
+        "uses": [
+          "Synthesis.SongMing.aversionWhenSmelt"
+        ],
+        "axioms": [],
+        "definitions": []
       }
     ],
-    "source_sha256": "ad9b01ce2c4b02a5b94cda5f3136d0358d11c5cd9506ed8a5a2956eb9e0cbff1",
-    "lean_sha256": "469679797daad3313febd13d922787deb94c77c3dc6eb673c24a6186f4dcfa69"
+    "source_sha256": "1ccdb3200545a86f7d60790b7be3dc03ed1711006b9700757dcf87bfbb0eff2b",
+    "lean_sha256": "c5a7a51db90e8992967fd84365c5f85798e4577c5f059f8ef215480fdc0ea4a1"
   },
   {
     "book": "Kant",

@@ -8,7 +8,7 @@
 
 《算术基础》§79 明说要换一种说法重述《概念文字》对「跟随」的定义。这个定义给出了从零作归纳的依据，也决定了数到某一项为止究竟要数进哪些对象。后文再沿《函数与概念》和《论意义与意谓》对真值的讨论，考察重认同一个数时，已经证明的判断怎样继续使用。
 
-下文用 #F 记属于概念 F 的数。F ≈ G 表示存在一种关系，F 下每项都恰好配到 G 下一项，反向也如此。Lean 先把与 F 等数的概念收成一族，再用对象代表这样的族。不同的数外延要有不同的代表。这是为表示弗雷格把数当作对象所需的解释条件。证明只给这些族指定代表。[§107](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=140>) 回顾了书中对概念外延的预设。
+下文用 #F 记属于概念 F 的数。F ≈ G 表示存在一种关系，F 下每项都恰好配到 G 下一项，反向也如此。Lean 先把与 F 等数的概念收成一族，再用对象代表这样的族。不同的数外延要有不同的代表。这是为表示弗雷格把数当作对象所需的解释条件。《算术基本规律》第二卷后记又回到这个步骤。把一个概念的外延当作对象，便能把它本身放到概念的变元位置。下文从这里追出基本规律 V 的矛盾，并逐项对照前面的计数证明所用的条件。[§107](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=140>) 回顾了书中对概念外延的预设。
 
 <!-- generated -->
 <details>
@@ -40,6 +40,11 @@ flowchart TD
   s21["同一对象给概念的同一真值"]
   s22["数词替换与等数的判准"]
   s23["再数一次截至该数的序列"]
+  s24["间接引语中替换的是从句所表达的思想"]
+  s25["从数的同一性回推一个概念属于哪一族"]
+  s26["把概念的外延代入概念"]
+  s27["在同一个外延处取值相异"]
+  s28["基本规律 V 的回推方向"]
   s0 --> s1
   s1 --> s2
   s0 --> s3
@@ -91,6 +96,10 @@ flowchart TD
   s3 --> s23
   s16 --> s23
   s22 --> s23
+  s21 --> s24
+  s0 --> s25
+  s26 --> s27
+  s27 --> s28
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -108,7 +117,7 @@ flowchart TD
 `#F = #G ↔ F ≈ G`
 
 <!-- generated -->
-用于 [属于空概念的数](#属于空概念的数)、[紧接关系在两个方向上都唯一](#紧接关系在两个方向上都唯一)、[全体有限数的数是无限数](#全体有限数的数是无限数)、[对任意概念认出同一个无限数](#对任意概念认出同一个无限数)、[数词替换与等数的判准](#数词替换与等数的判准)　·　[Lean](Frege.lean#L23)
+用于 [属于空概念的数](#属于空概念的数)、[紧接关系在两个方向上都唯一](#紧接关系在两个方向上都唯一)、[全体有限数的数是无限数](#全体有限数的数是无限数)、[对任意概念认出同一个无限数](#对任意概念认出同一个无限数)、[数词替换与等数的判准](#数词替换与等数的判准)、[从数的同一性回推一个概念属于哪一族](#从数的同一性回推一个概念属于哪一族)　·　[Lean](Frege.lean#L23)
 <!-- /generated -->
 
 ### 属于空概念的数
@@ -184,7 +193,7 @@ flowchart TD
 ### 一次应用已经构成跟随
 <!-- step:firstStep -->
 
-[《概念文字》式（92）](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=80>) 令 y 为把关系应用于 x 所得的一项。凡在起点的所有直接后项上成立的性质，自然已在 y 上成立。这就给出了跟随定义所要的全称断定。
+[《概念文字》式（91）](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=80>) 令 y 为把关系应用于 x 所得的一项。凡在起点的所有直接后项上成立的性质，自然已在 y 上成立。这就给出了跟随定义所要的全称断定。
 
 `R(x,y) ⊢ x ≺ᵣ y`
 
@@ -349,12 +358,12 @@ flowchart TD
 ### 同一对象给概念的同一真值
 <!-- step:sameArgument -->
 
-[《函数与概念》第 13–15 页](<https://archive.org/download/bub_gb_BtwEAAAAYAAJ/bub_gb_BtwEAAAAYAAJ_djvu.txt>)把概念解释为始终以真值为值的函数。[《论意义与意谓》第 34–35 页](<https://odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Ueber_Sinn_und_Bedeutung.pdf>)讨论在通常意谓下用同指的表达式替换句子成分。这里仅取一个对象位置，用 P(x) 表示概念在 x 处取真，双条件表示真值相同。Lean 没有给名称的呈现方式或间接引语建模。
+[《函数与概念》第 13–15 页](<https://archive.org/download/bub_gb_BtwEAAAAYAAJ/bub_gb_BtwEAAAAYAAJ_djvu.txt>)把概念解释为始终以真值为值的函数。[《论意义与意谓》第 34–35 页](<https://odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Ueber_Sinn_und_Bedeutung.pdf>)讨论在通常意谓下用同指的表达式替换句子成分。这里仅取一个对象位置，用 P(x) 表示概念在 x 处取真，双条件表示真值相同。后面转入间接引语时，要另行确定在同一个位置上作变元的是什么。
 
 `x = y ⊢ ∀P [P(x) ↔ P(y)]`
 
 <!-- generated -->
-用于 [数词替换与等数的判准](#数词替换与等数的判准)　·　[Lean](Frege.lean#L227)
+用于 [数词替换与等数的判准](#数词替换与等数的判准)、[间接引语中替换的是从句所表达的思想](#间接引语中替换的是从句所表达的思想)　·　[Lean](Frege.lean#L227)
 <!-- /generated -->
 
 ### 数词替换与等数的判准
@@ -377,4 +386,61 @@ flowchart TD
 
 <!-- generated -->
 取用 [紧接关系在两个方向上都唯一](#紧接关系在两个方向上都唯一)、[数截至 n 的全段，便找到 n 的后项](#数截至-n-的全段便找到-n-的后项)、[数词替换与等数的判准](#数词替换与等数的判准)　·　[Lean](Frege.lean#L238)
+<!-- /generated -->
+
+### 间接引语中替换的是从句所表达的思想
+<!-- step:indirectReplacement -->
+
+[《论意义与意谓》第 36–37 页](<https://odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Ueber_Sinn_und_Bedeutung.pdf#page=7>)列出两句关于哥白尼信念的报道。一句说行星轨道是圆，另一句说太阳运动的表象由地球的实际运动造成。两句报道都真，从句各自的通常真值却有别。在「哥白尼相信……」里，从句的间接意谓是它通常表达的思想。以 T 记从句所表达的思想，B 记哥白尼相信某一思想。把前面同一对象的替换规则用在这里，得到一条充分条件。弗雷格列举的两条报道恰好同真，所表达的两个信念各有内容。
+
+`T(p) = T(q) ⊢ B(T(p)) ↔ B(T(q))`
+
+<!-- generated -->
+取用 [同一对象给概念的同一真值](#同一对象给概念的同一真值)　·　[Lean](Frege.lean#L249)
+<!-- /generated -->
+
+## 数的外延与基本规律 V
+
+### 从数的同一性回推一个概念属于哪一族
+<!-- step:numberMembership -->
+
+[《算术基础》§§68–73](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=103>)的外延中，作为成员的是与 F 等数的概念 H。给定 #F = #G，可以先把 H ≈ F 改写成 #H = #F，换右项，再由 #H = #G 返回 H ≈ G。[《算术基本规律》第二卷后记第 253 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=571>)明确把外延向对象的过渡同数的对象地位联系起来。这里只在计数证明已经使用的那些族上做回推。
+
+`#F = #G ⊢ ∀H (H ≈ F ↔ H ≈ G)`
+
+<!-- generated -->
+取用 [配对给出数的同一性](#配对给出数的同一性)　·　[Lean](Frege.lean#L253)
+<!-- /generated -->
+
+### 把概念的外延代入概念
+<!-- step:diagonalInstance -->
+
+[后记第 256 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=574>)让 G 遍取对象的概念，e(G) 是 G 的外延所成的对象。D(x) 说 x 是某个 G 的外延，而 x 不落在这个 G 下。令 d 为 D 的外延。若 d 不落在 D 下，取 G 为 D 就满足 D(d) 的存在条件。这一方向用到每个概念都有外延，尚未使用外延相同所能推出的任何结论。
+
+`D(x) ≔ ∃G (e(G) = x ∧ ¬G(x))，d ≔ e(D)，¬D(d) → D(d)`
+
+<!-- generated -->
+用于 [在同一个外延处取值相异](#在同一个外延处取值相异)　·　[Lean](Frege.lean#L263)
+<!-- /generated -->
+
+### 在同一个外延处取值相异
+<!-- step:exceptionAtExtension -->
+
+[后记第 256–257、262 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>)的推导还给出一个存在结论。由上一步反证得 D(d)。展开它就得到另一个概念 G，外延同为 d，d 却不落在 G 下。两概念取值不同的那个变元正是它们共同的外延。
+
+`∃G (e(G) = d ∧ D(d) ∧ ¬G(d))`
+
+<!-- generated -->
+取用 [把概念的外延代入概念](#把概念的外延代入概念)　·　用于 [基本规律 V 的回推方向](#基本规律-v-的回推方向)　·　[Lean](Frege.lean#L266)
+<!-- /generated -->
+
+### 基本规律 V 的回推方向
+<!-- step:failureOfVb -->
+
+[后记第 256 页的 Vb 应用](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=574>)允许从外延相同推出两个概念在每个对象处取相同的值。取刚才的 D、G 和 d，即与所得的存在结论相抵触。[第 262 页的 V′b](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>)把这个外延本身排除在回推所及的对象之外，因而此处的代入失效。Lean 证明的是原来回推规则的失败。前面关于 #F 的证明仅对等数族使用代表的单射性，没有把任意对象概念的外延交给它。这里也没有给修订后的整套规律作相容性证明。
+
+`¬∀P Q (e(P) = e(Q) → ∀x (P(x) ↔ Q(x)))`
+
+<!-- generated -->
+取用 [在同一个外延处取值相异](#在同一个外延处取值相异)　·　[Lean](Frege.lean#L273)
 <!-- /generated -->

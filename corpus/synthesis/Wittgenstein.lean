@@ -290,4 +290,61 @@ theorem reconstruct {I : Type} {text : I → Sign} {tile other : I → Hue}
   exact ((readWrite (tile i) .R).1.symm.trans
     (congrArg lookup (congrFun e i))).trans (readWrite (other i) .R).1
 
+
+def repeatOp {X : Type} (f : X → X) : Nat → X → X
+  | 0, x => x
+  | n+1, x => f (repeatOp f n x)
+
+theorem repetition {X : Type} (f : X → X) (x : X) (n m : Nat) :
+    repeatOp f m (repeatOp f n x) = repeatOp f (n+m) x := by
+  induction m with
+  | zero => rfl
+  | succ m ih => exact congrArg f ih
+
+theorem groupsOfTwo {X : Type} (f : X → X) (x : X) (n : Nat) :
+    repeatOp (repeatOp f 2) n x = repeatOp f (2*n) x := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [repeatOp,ih,repetition,Nat.mul_succ]
+
+abbrev teacher := repeatOp Nat.succ 2
+
+theorem ordinarySeries (k : Nat) : repeatOp teacher k 0 = 2*k := by
+  rw [groupsOfTwo]
+  suffices ∀ i, repeatOp Nat.succ i 0 = i from this _
+  intro i
+  induction i with
+  | zero => rfl
+  | succ i ih => exact congrArg Nat.succ ih
+
+def pupil (x : Nat) := x + 2*(x/1000 + 1)
+
+theorem practiceRange (k : Nat) (h : k ≤ 500) :
+    repeatOp pupil k 0 = repeatOp teacher k 0 := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [repeatOp,ih (by omega),ordinarySeries,ordinarySeries]
+    unfold pupil
+    rw [Nat.div_eq_of_lt (by omega : 2*k < 1000)]
+    omega
+
+set_option maxRecDepth 4096 in
+theorem continuation :
+    repeatOp teacher 501 0 = 1002 ∧ repeatOp pupil 501 0 = 1004 ∧
+    repeatOp pupil 502 0 = 1008 ∧ repeatOp pupil 503 0 = 1012 := by
+  have h : repeatOp pupil 500 0 = 1000 :=
+    (practiceRange 500 (Nat.le_refl _)).trans (ordinarySeries 500)
+  have h1 : repeatOp pupil 501 0 = 1004 := congrArg pupil h
+  have h2 : repeatOp pupil 502 0 = 1008 := congrArg pupil h1
+  exact ⟨ordinarySeries 501,h1,h2,congrArg pupil h2⟩
+
+theorem recordLimit :
+    ¬ ∀ f g : Nat → Nat, (∀ k, k ≤ 500 → repeatOp f k 0 = repeatOp g k 0) →
+      repeatOp f 501 0 = repeatOp g 501 0 := by
+  intro h
+  have e := continuation.2.1.symm.trans ((h pupil teacher practiceRange).trans continuation.1)
+  exact (by decide : (1004 : Nat) ≠ 1002) e
+
 end Synthesis.Wittgenstein

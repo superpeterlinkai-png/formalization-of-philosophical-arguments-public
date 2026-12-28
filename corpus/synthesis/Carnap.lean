@@ -230,6 +230,22 @@ theorem sameLawDifferentTime (p : Rel E) (acyclic : ∀ x, ¬ Chain p x x)
   exact ⟨factorsThroughSimilarity mode c five dim (sameAeConverse p),link,
     fun h => different (reversedTime (converse p) h)⟩
 
+def placesTime {T : Type} [LT T] (p : Rel E) (time : E → T) :=
+  ∀ x y, Chain p x y → time x < time y
+
+theorem timePlacement {T : Type} [LT T] (strict : ∀ t u : T, t < u → ¬ u < t) (p : Rel E)
+    (time : E → T) (places : placesTime p time) :
+    (∀ x, ¬ Chain p x x) ∧ ∀ x y, Chain p x y → ¬ Chain p y x := by
+  have ac : ∀ x, ¬ Chain p x x := fun x e => strict _ _ (places x x e) (places x x e)
+  exact ⟨ac,(earlierInTime p ac).2⟩
+
+theorem fixedCoordinates {T : Type} [LT T] (strict : ∀ t u : T, t < u → ¬ u < t) (p : Rel E)
+    (time : E → T) (places : placesTime p time) {x y : E} (e : p x y) :
+    (expressionFive mode c p five dim ↔ expressionFive mode c (converse p) five dim) ∧
+    ¬ placesTime (converse p) time := by
+  obtain ⟨h,k,_⟩ := sameLawDifferentTime mode c five dim p (timePlacement strict p time places).1 e
+  exact ⟨h,fun other => strict _ _ (places x y k) (other y x (reversedTime p k))⟩
+
 theorem singleSensation (p : Rel E) {x : E} {s : ClassOf (ClassOf E)}
     (h : positions (visual mode c five p) s) {a b : ClassOf E}
     (sa : s a) (sb : s b) (ax : a x) (bx : b x) : a = b := by
@@ -329,6 +345,50 @@ theorem commonPredicate (a b c d : X → Prop) :
     · exact fun x v => ⟨fun t => t.elim
         (fun q => (compat x q.1 v).mp q.2) And.right,fun y => Or.inr ⟨v,y⟩⟩
 
+
+theorem provisionalDefinitions (a b : X → Prop) :
+    bilateral a b (fun x => a x ∧ b x) ∧ bilateral a b (fun x => ¬ a x ∨ b x) ∧
+    ∀ x, ¬ a x → ¬ (a x ∧ b x) ∧ (¬ a x ∨ b x) :=
+  ⟨fun _ h => ⟨And.right,fun k => ⟨h,k⟩⟩,fun _ h => ⟨fun e => e.resolve_left
+    (fun m => m h),Or.inr⟩,fun _ h => ⟨fun t => h t.1,Or.inl h⟩⟩
+
+def reductions (u v p : X → Prop) :=
+  (∀ x, u x → p x) ∧ ∀ x, v x → ¬ p x
+
+theorem factualContent (u v : X → Prop) :
+    (∃ p, reductions u v p) ↔ ∀ x, ¬ (u x ∧ v x) := by
+  constructor
+  · rintro ⟨_,h,k⟩ x ⟨s,t⟩
+    exact k x t (h x s)
+  · exact fun h => ⟨u,fun _ s => s,fun x t s => h x ⟨s,t⟩⟩
+
+theorem determinedRange {u v : X → Prop} (valid : ∃ p, reductions u v p) (x : X) :
+    (u x ∨ v x) ↔ ∀ p q, reductions u v p → reductions u v q → (p x ↔ q x) := by
+  constructor
+  · intro h p q hp hq
+    rcases h with a|a
+    · exact ⟨fun _ => hq.1 x a,fun _ => hp.1 x a⟩
+    · exact ⟨fun y => (hp.2 x a y).elim,fun y => (hq.2 x a y).elim⟩
+  · intro all
+    have h := (factualContent u v).mp valid
+    have t := all u (fun z => ¬ v z) ⟨fun _ s => s,fun y b a => h y ⟨a,b⟩⟩
+      ⟨fun y a b => h y ⟨a,b⟩,fun _ b n => n b⟩
+    exact (Classical.em (v x)).elim Or.inr (fun m => Or.inl (t.mpr m))
+
+theorem supplement {u v w z p q : X → Prop} (a : ∀ x, u x → w x)
+    (b : ∀ x, v x → z x) (h : reductions u v p) (k : reductions w z q) :
+    ∀ x, (u x ∨ v x) → (p x ↔ q x) :=
+  fun x t => (determinedRange ⟨p,h⟩ x).mp t p q h
+    ⟨fun y s => k.1 y (a y s),fun y s => k.2 y (b y s)⟩
+
+theorem completeReduction {u v p : X → Prop} (h : reductions u v p)
+    (all : ∀ x, u x ∨ v x) (context : (X → Prop) → Prop) : context p ↔ context u := by
+  have t := (factualContent u v).mp ⟨p,h⟩
+  have k : reductions u v u := ⟨fun _ s => s,fun x b a => t x ⟨a,b⟩⟩
+  have e : p = u := funext fun x => propext
+    ((determinedRange ⟨p,h⟩ x).mp (all x) p u h k)
+  rw [e]
+
 theorem unconditional {a b p : X → Prop} (h : bilateral a b p)
     (every : ∀ x, a x) : p = b :=
   funext fun x => propext (h x (every x))
@@ -336,11 +396,12 @@ theorem unconditional {a b p : X → Prop} (h : bilateral a b p)
 theorem colourElimination (context : (Rel E → Prop) → Prop) :
     context (fun r => dim 3 (colourGraph mode c r five)) ↔
     context (fun r => expressionFive mode c r five dim) := by
-  have h : bilateral (fun _ : Rel E => True)
-      (fun r => expressionFive mode c r five dim)
+  let u := fun r => expressionFive mode c r five dim
+  have h : reductions u (fun r => ¬ u r)
       (fun r => dim 3 (colourGraph mode c r five)) :=
-    fun r _ => translateLaw mode c five dim r
-  rw [unconditional h (fun _ => trivial)]
+    ⟨fun r => (translateLaw mode c five dim r).mpr,
+     fun r m t => m ((translateLaw mode c five dim r).mp t)⟩
+  exact completeReduction h (fun r => Classical.em (u r)) context
 
 theorem noObservers {condition : X → T → Prop} (perception : X → T → Prop)
     (vacant : ∀ x t, ¬ condition x t) {table : Prop} (empty : ¬ table) :
@@ -350,4 +411,5 @@ theorem noObservers {condition : X → T → Prop} (perception : X → T → Pro
   exact ⟨h,fun eq => empty (eq.mpr h)⟩
 
 end Reduction
+
 end Synthesis.Carnap

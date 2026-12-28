@@ -311,4 +311,108 @@ theorem currentFitAndHorizon (n : Nat) (id : directed r s a n)
   exact ⟨ok,incomplete,m,i,v,lt,shown,missing,absent,
     fun h => absentFromIntuition G (s.means a) i v h absent fit⟩
 
+-- VI §48. Track one moment of the whole through the coincidence
+-- of the two functions. Keep direction in the type of presentation.
+inductive Presentation (W M : Type) where
+  | having : W → M → Presentation W M
+  | within : M → W → Presentation W M
+
+structure Explication (W M : Type) where
+  implicitIn : W → M → Prop
+  singledOut : M → Prop
+  united : W → M → Prop
+  fromWhole : W → M → Prop
+  fromMoment : W → M → Prop
+
+variable {W M : Type} (e : Explication W M) (w : W) (p : M)
+
+def articulated := e.implicitIn w p ∧ e.singledOut p ∧ e.united w p
+
+def displays : Presentation W M → Prop
+  | .having x y => articulated e x y ∧ e.fromWhole x y
+  | .within y x => articulated e x y ∧ e.fromMoment x y
+
+theorem momentInUnity (q : M) (inWhole : e.implicitIn w p)
+    (focus : e.singledOut q) (same : p = q) (joint : e.united w q) :
+    articulated e w p := by
+  subst q
+  exact ⟨inWhole, focus, joint⟩
+
+theorem twoDirections (h : articulated e w p) :
+    (e.fromWhole w p → displays e (.having w p)) ∧
+    (e.fromMoment w p → displays e (.within p w)) :=
+  ⟨fun d => ⟨h,d⟩, fun d => ⟨h,d⟩⟩
+
+-- Ideen I §§124–125. For an expression coinciding with its basis,
+-- record one thesis and the two ways of referring to it.
+inductive Mode where | positional | neutral
+
+structure Expressed (B : Type) where
+  basis : B
+  mode : Mode
+
+def basisMode {B : Type} (x : Expressed B) := x.mode
+def expressiveMode {B : Type} (x : Expressed B) := x.mode
+
+theorem thesisInExpression (x : Expressed (Presentation W M))
+    (about : x.basis = .having w p) (appears : displays e x.basis)
+    (t : Mode) (position : basisMode x = t) :
+    articulated e w p ∧ expressiveMode x = t := by
+  rw [about] at appears
+  exact ⟨appears.1,position⟩
+
+-- §126. J restricts the comparison to articulated forms and matters.
+-- K records the expressed part, independently of the evidence for K.
+def full (J K : I → V → Prop) := currentFit J K ∧ currentFit K J
+def omitted (J K : I → V → Prop) := ∃ i v, J i v ∧ ¬ K i v
+
+theorem partUnexpressed (J K : I → V → Prop) (part : currentFit J K) :
+    ¬ full J K ↔ omitted J K := by
+  constructor
+  · intro h
+    apply Classical.byContradiction
+    intro none
+    exact h ⟨part,fun i v j => Classical.byContradiction (fun k => none ⟨i,v,j,k⟩)⟩
+  · rintro ⟨i,v,j,k⟩ all
+    exact k (all.2 i v j)
+
+theorem articulatedFit (G J K : I → V → Prop)
+    (part : currentFit J K) :
+    (currentFit G J → currentFit G K) ∧ (full J K → currentFit G K → currentFit G J) :=
+  ⟨fun given i v k => given i v (part i v k), fun all =>
+    fun ok i v j => ok i v (all.2 i v j)⟩
+
+theorem completeButOpen (n : Nat) (id : directed r s a n)
+    (G J : I → V → Prop) (recorded : currentFit (r.content n) G)
+    (given : currentFit G J) (all : full J (s.means a)) :
+    takes r n (s.means a) ∧ ¬ takes r n (along r) ∧
+    ∃ m i v, n < m ∧ r.content m i v ∧ ¬ J i v ∧ ¬ s.means a i v := by
+  have fit := (articulatedFit G J _ all.1).1 given
+  obtain ⟨ok,openLine,m,i,v,lt,h,_,miss,k⟩ :=
+    currentFitAndHorizon r s a n id G recorded fit
+  exact ⟨ok,openLine,m,i,v,lt,h,fun j => miss (given i v j),k⟩
+
+theorem omittedAndFuture (n : Nat) (id : directed r s a n)
+    (G J : I → V → Prop) (recorded : currentFit (r.content n) G)
+    (given : currentFit G J) (part : currentFit J (s.means a))
+    (short : ¬ full J (s.means a)) :
+    ∃ i v m j u, J i v ∧ r.content n i v ∧ ¬ s.means a i v ∧
+      n < m ∧ r.content m j u ∧ ¬ r.content n j u ∧ ¬ s.means a j u ∧
+      (i,v) ≠ (j,u) := by
+  obtain ⟨i,v,now,leftout⟩ := (partUnexpressed J _ part).mp short
+  have atN := recorded i v (given i v now)
+  obtain ⟨_,_,m,j,u,lt,new,notYet,_,absent⟩ :=
+    currentFitAndHorizon r s a n id G recorded ((articulatedFit G J _ part).1 given)
+  refine ⟨i,v,m,j,u,now,atN,leftout,lt,new,notYet,absent,?_⟩
+  intro eq
+  cases eq
+  exact notYet atN
+
+theorem degreeNotRecovered {B E L : Type} (words : B → E) (degree : B → L)
+    (x y : B) (same : words x = words y) (different : degree x ≠ degree y) :
+    ¬ ∃ read : E → L, read (words x) = degree x ∧ read (words y) = degree y := by
+  rintro ⟨read,h,k⟩
+  exact different (h.symm.trans ((congrArg read same).trans k))
+
+
 end Synthesis.Husserl

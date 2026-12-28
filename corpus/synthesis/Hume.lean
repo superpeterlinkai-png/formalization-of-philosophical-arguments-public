@@ -145,6 +145,17 @@ theorem momentOrForce (r : Imputation X) :
   have root := (durableOrigin r x charge).2.1
   exact circumstance.elim (fun h => r.momentary x h root) (fun h => r.violence x h root)
 
+-- EHU 8.23, 31. Conditional powers, with no assertion that either
+-- choice was made. Necessity retains the sense of 8.27–29.
+theorem libertyInImputation (r : Imputation X)
+    (free canRestIfChosen canMoveIfChosen : X → Prop)
+    (definition : ∀ x, free x ↔ canRestIfChosen x ∧ canMoveIfChosen x)
+    (required : ∀ x, r.blamed x → free x) :
+    ∀ x, r.blamed x → r.necessitated x ∧ canRestIfChosen x ∧ canMoveIfChosen x ∧ ¬r.forced x := by
+  intro x blame
+  obtain ⟨rest,move⟩ := (definition x).mp (required x blame)
+  exact ⟨(durableOrigin r x blame).2.2,rest,move,fun v => momentOrForce r x (.inr v) blame⟩
+
 theorem reformation (r : Imputation X) (changed : X → Prop)
     (lost : ∀ x, changed x → ¬ r.indication x) :
     ∀ x, changed x → ¬ r.blamed x :=
@@ -171,6 +182,56 @@ theorem returnOfBelief (r : Reasons J X) (h : Habit T) (t : T)
     (¬ ∃ j, ¬ r.presupposes j) ∧ ¬ (∀ u, ¬ h.believes u) := by
   obtain ⟨belief,limits⟩ := groundsAndExpectation r h t event habit
   exact ⟨limits,fun suspension => suspension t belief⟩
+
+-- Treatise 2.3.3.2–4. Original influence is a capacity of a kind
+-- of reasoning taken by itself, independent of any antecedent impulse.
+structure Deliberation (X : Type) where
+  original : X → Prop
+  demonstration : X → Prop
+  experience : X → Prop
+  types : ∀ x, demonstration x ∨ experience x
+  directs : ∀ x, demonstration x → ¬original x
+  discovers : ∀ x, experience x → ¬original x
+
+theorem independentImpulse (d : Deliberation X) : ¬∃ x, d.original x := by
+  rintro ⟨x,act⟩
+  exact (d.types x).elim (fun h => d.directs x h act) (fun h => d.discovers x h act)
+
+theorem contraryImpulse (d : Deliberation X) (prevents contrary : X → Prop)
+    (requires : ∀ x, prevents x → contrary x)
+    (alone : ∀ x, contrary x → d.original x) : ¬∃ x, prevents x := by
+  rintro ⟨x,stops⟩
+  exact independentImpulse d ⟨x,alone x (requires x stops)⟩
+
+-- EPM App. I.18–19. For the explanation of this very desire,
+-- next y x means that x is desired for the sake of y.
+inductive Pursues (next : X → X → Prop) : X → X → Prop
+  | here (x : X) : Pursues next x x
+  | via {x y z : X} : next y x → Pursues next y z → Pursues next x z
+
+theorem ultimateEnd (next : X → X → Prop) (x : X) (finite : Acc next x) :
+    ∃ z, Pursues next x z ∧ ¬∃ y, next y z := by
+  induction finite with
+  | intro a _ ih =>
+    by_cases h : ∃ y, next y a
+    · obtain ⟨y,k⟩ := h
+      obtain ⟨z,path,last⟩ := ih y k
+      exact ⟨z,.via k path,last⟩
+    · exact ⟨a,.here a,h⟩
+
+theorem valuedInItself (next : X → X → Prop) (x : X) (finite : Acc next x)
+    (desired felt : X → Prop) (want : desired x)
+    (objectOf : ∀ a b, desired a → next b a → desired b)
+    (immediate : ∀ a, desired a → (¬∃ b, next b a) → felt a) :
+    ∃ z, Pursues next x z ∧ desired z ∧ (¬∃ y, next y z) ∧ felt z := by
+  obtain ⟨z,path,last⟩ := ultimateEnd next x finite
+  have propagation : ∀ a b, Pursues next a b → desired a → desired b := by
+    intro a b h
+    induction h with
+    | here => exact id
+    | via step _ ih => exact fun w => ih (objectOf _ _ w step)
+  have wants := propagation x z path want
+  exact ⟨z,path,wants,last,immediate z wants last⟩
 
 -- T 3.2.1.2–3: the failure to act was initially taken to show disregard.
 theorem impededMotive (r : Imputation X) (blocked esteemed : X → Prop)
@@ -241,6 +302,17 @@ theorem remoteInjustice (remote harmful uneasy vicious : X → Prop)
   intro x h
   have felt := sympathy x (injury x h)
   exact ⟨felt,survey x felt⟩
+
+-- The uneasiness here is precisely on account of the harm to others.
+theorem publicConcern (remote harmful uneasy vicious : X → Prop)
+    (injury : ∀ x, remote x → harmful x)
+    (sympathy : ∀ x, harmful x → uneasy x)
+    (survey : ∀ x, uneasy x → vicious x)
+    (indifferent : Prop) (unmoved : indifferent → ∀ x, harmful x → ¬uneasy x)
+    (instanceOf : ∃ x, remote x) : ¬indifferent := by
+  obtain ⟨x,h⟩ := instanceOf
+  have felt := (remoteInjustice remote harmful uneasy vicious injury sympathy survey x h).1
+  exact fun i => unmoved i x (injury x h) felt
 
 -- EPM App. III.3,6. The scope of the judgment of utility is the scheme.
 theorem inheritance (application harms : X → Prop) (advantageous : Prop)

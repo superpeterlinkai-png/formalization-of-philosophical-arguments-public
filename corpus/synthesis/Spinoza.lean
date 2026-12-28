@@ -34,6 +34,44 @@ theorem inAndThrough (base : P1Base m) (five : SameAttribute m) :
   · exact (only x sub) ▸ (show m.inOf x x ∧ m.through x x from ⟨sub.1,sub.2.1⟩)
   · exact (only y sy) ▸ (show m.inOf x y ∧ m.through x y from ⟨inside,via⟩)
 
+-- Ip16c1 is used as in the demonstration of Ip18.
+structure Production (m : P1Lang X A E) : Prop where
+  efficient : ∀ x, m.actual x → m.inOf x m.god → m.causes m.god x
+
+theorem immanentCause (base : P1Base m) (five : SameAttribute m) (prod : Production m) :
+    (∀ x, m.actual x → m.inOf x m.god ∧ m.causes m.god x) ∧
+    ¬∃ x, m.Sub x ∧ x ≠ m.god := by
+  constructor
+  · intro x h
+    have inside := (inAndThrough base five x (.inl h)).1
+    exact ⟨inside, prod.efficient x h inside⟩
+  · exact fun ⟨x,s,d⟩ => d ((onlySubstance base five).2 x s)
+
+-- TTP VI. L ranges over universal laws. A happening is considered as a
+-- determination of nature, not as the narrator's interpretation of it.
+structure Order (m : P1Lang X A E) (L : Type) where
+  decree : L → Prop
+  opposes : X → L → Prop
+  againstNature : X → Prop
+  laws : ∀ l, decree l
+  contrary : ∀ x l, decree l → opposes x l → againstNature x
+  consistent : ∀ x, m.causes m.god x → ¬againstNature x
+
+theorem universalLaws {L : Type} (base : P1Base m) (five : SameAttribute m)
+    (prod : Production m) (o : Order m L) :
+    ∀ x, m.actual x → ∀ l, ¬o.opposes x l := by
+  intro x hx l breach
+  have cause := ((immanentCause base five prod).1 x hx).2
+  exact o.consistent x cause (o.contrary x l (o.laws l) breach)
+
+theorem miracleReport {L R : Type} (base : P1Base m) (five : SameAttribute m)
+    (prod : Production m) (o : Order m L)
+    (miracle familiarAccount : R → X → Prop)
+    (sense : ∀ r x, miracle r x → ¬familiarAccount r x) :
+    ∀ r x, m.actual x → miracle r x →
+      ¬familiarAccount r x ∧ ∀ l, ¬o.opposes x l :=
+  fun r x hx story => ⟨sense r x story, universalLaws base five prod o x hx⟩
+
 -- The domain of "ofThing" is restricted to ideas of actual singulars.
 structure Ideas (m : P1Lang X A E) (I H : Type) where
   ofThing : I → X → Prop
