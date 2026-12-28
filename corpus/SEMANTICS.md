@@ -1,5 +1,7 @@
 # 回译与语义核对 · Checking the reconstructions
 
+[原典、释义、公式与 Lean 的独立双评](review/README.md)按对应层次统计九组修订稿。下文保留各轮评阅时的版本和范围。
+
 [56 条逐项对读](READINGS.md) · [康德的 21 项命题与 23 条论证](../studies/kant/correspondence/Index.md) · [原始评阅记录](data/back_translation_review.json) · [Lean 范围检验](TranslationTests.lean)
 
 ## 原书、回译与证明分别核对

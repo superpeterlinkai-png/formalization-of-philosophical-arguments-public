@@ -10,7 +10,7 @@
 
 ## 同外延的代表与函数的层次
 
-[第 187 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=199>)把「K 适用于表达式 P」改成「有一个与 P 处处等值的表达式 d，K 适用于 d」。同外延的 P 和 Q 有完全一样的代表。原来我信一个表述，未必相信另一表述，改问后就同得一个回答。[`least`](../PhilosophyLean/FregeRussellBooks.lean#L12425) 证明若输入和代表在同一范围内，这是把 K 扩到可自由作同外延替换所须的最小一步。
+[第 187 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=199>)把「K 适用于表达式 P」改成「有一个与 P 处处等值的表达式 d，K 适用于 d」。同外延的 P 和 Q 有完全一样的代表。原来我信一个表述，未必相信另一表述，改问后就同得一个回答。[`least`](../PhilosophyLean/FregeRussellBooks.lean#L12429) 证明若输入和代表在同一范围内，这是把 K 扩到可自由作同外延替换所须的最小一步。
 
 现在要给 d 一个范围。同一个人 a，可以问他是军人吗，可以问他是否具备某一整批品性。用遍及一批函数的断言来造关于 a 的新函数，会再升一层。[第 190–191 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=202>)说把范围开到第 n 层也只能应付有限多层。罗素要求选定某一层 τ，往后无论给来哪一个关于 a 的函数，都有 τ 层里的一个与它形式等值。这里「有一个层次」放在「任意函数」外面。若可每次另选一层，把函数自己交回去固然容易，却没有给先前那个 d 找到统一范围。
 

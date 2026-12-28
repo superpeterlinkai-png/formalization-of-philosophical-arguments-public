@@ -21,28 +21,28 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C01 | [How one apperception can accompany every representation](texts/Corpus.md#c01) | A115–117, section III and the note at A117 | [`commonApperception`](../corpus/PhilosophyLean/KantCritiques.lean#L3546) |
-| C02 | [Temporal unity and general rules for determining time](texts/Corpus.md#c02) | AA IV 121–122, III 159, the principle of the Analogies of Experience | [`rulesOfTimeDetermination`](../corpus/PhilosophyLean/KantCritiques.lean#L6341) |
-| C03 | [Existence judgments grounded in actual perception](texts/Corpus.md#c03) | A219–226/B266–273, the postulates of empirical thought | [`leastExtension`](../corpus/PhilosophyLean/KantCritiques.lean#L8076) |
-| C04 | [Judging existence before perceiving the object](texts/Corpus.md#c04) | A225–226/B272–273, prior to perception and prior to experience | [`meetActual`](../corpus/PhilosophyLean/KantCritiques.lean#L8091) |
-| C05 | [How an odorless object defeats both judgments](texts/Corpus.md#c05) | A503/B531, the example of smell | [`neither`](../corpus/PhilosophyLean/KantCritiques.lean#L8987) |
-| C06 | [What finitude and infinity both presuppose](texts/Corpus.md#c06) | A504–506/B532–534, the magnitude of the world | [`magnitude`](../corpus/PhilosophyLean/KantCritiques.lean#L9008) |
+| C01 | [How one apperception can accompany every representation](texts/Corpus.md#c01) | A115–117, section III and the note at A117 | [`commonApperception`](../corpus/PhilosophyLean/KantCritiques.lean#L3548) |
+| C02 | [Temporal unity and general rules for determining time](texts/Corpus.md#c02) | AA IV 121–122, III 159, the principle of the Analogies of Experience | [`rulesOfTimeDetermination`](../corpus/PhilosophyLean/KantCritiques.lean#L6350) |
+| C03 | [Existence judgments grounded in actual perception](texts/Corpus.md#c03) | A219–226/B266–273, the postulates of empirical thought | [`leastExtension`](../corpus/PhilosophyLean/KantCritiques.lean#L8084) |
+| C04 | [Judging existence before perceiving the object](texts/Corpus.md#c04) | A225–226/B272–273, prior to perception and prior to experience | [`meetActual`](../corpus/PhilosophyLean/KantCritiques.lean#L8099) |
+| C05 | [How an odorless object defeats both judgments](texts/Corpus.md#c05) | A503/B531, the example of smell | [`neither`](../corpus/PhilosophyLean/KantCritiques.lean#L8995) |
+| C06 | [What finitude and infinity both presuppose](texts/Corpus.md#c06) | A504–506/B532–534, the magnitude of the world | [`magnitude`](../corpus/PhilosophyLean/KantCritiques.lean#L9016) |
 
 ## Kant · Critique of Practical Reason
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C07 | [Freedom as the ground of being of the moral law](texts/Corpus.md#c07) | Preface, pp. 4–5 n. See also §5, pp. 51–52. | [`ratioEssendi`](../corpus/PhilosophyLean/KantCritiques.lean#L1548) |
-| C08 | [The moral law as the ground of our knowledge of freedom](texts/Corpus.md#c08) | Preface, AA V 4 n. See the remark to §6, AA V 29–30. | [`groundsForAssumingFreedom`](../corpus/PhilosophyLean/KantCritiques.lean#L1555) |
-| C09 | [Freedom and natural mechanism in one subject](texts/Corpus.md#c09) | Preface, AA V 6 n. | [`oneSubjectOfBothCausalities`](../corpus/PhilosophyLean/KantCritiques.lean#L1581) |
+| C07 | [Freedom as the ground of being of the moral law](texts/Corpus.md#c07) | Preface, pp. 4–5 n. See also §5, pp. 51–52. | [`ratioEssendi`](../corpus/PhilosophyLean/KantCritiques.lean#L1550) |
+| C08 | [The moral law as the ground of our knowledge of freedom](texts/Corpus.md#c08) | Preface, AA V 4 n. See the remark to §6, AA V 29–30. | [`groundsForAssumingFreedom`](../corpus/PhilosophyLean/KantCritiques.lean#L1557) |
+| C09 | [Freedom and natural mechanism in one subject](texts/Corpus.md#c09) | Preface, AA V 6 n. | [`oneSubjectOfBothCausalities`](../corpus/PhilosophyLean/KantCritiques.lean#L1583) |
 
 ## Kant · Critique of the Power of Judgment
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C10 | [Concepts in the thesis and antithesis of taste](texts/Corpus.md#c10) | §§56–57, AA V 338–341 | [`conceptsInThesisAndAntithesis`](../corpus/PhilosophyLean/KantCritiques.lean#L1169) |
-| C11 | [Determination by intuition and the possibility of proof](texts/Corpus.md#c11) | §57, AA V 339–340 | [`determinationByIntuition`](../corpus/PhilosophyLean/KantCritiques.lean#L7812) |
-| C12 | [Compatibility of the reformulated claims](texts/Corpus.md#c12) | §57, AA V 340–341 | [`compatibilityOfTheTwoClaims`](../corpus/PhilosophyLean/KantCritiques.lean#L7831) |
+| C10 | [Concepts in the thesis and antithesis of taste](texts/Corpus.md#c10) | §§56–57, AA V 338–341 | [`conceptsInThesisAndAntithesis`](../corpus/PhilosophyLean/KantCritiques.lean#L1171) |
+| C11 | [Determination by intuition and the possibility of proof](texts/Corpus.md#c11) | §57, AA V 339–340 | [`determinationByIntuition`](../corpus/PhilosophyLean/KantCritiques.lean#L7820) |
+| C12 | [Compatibility of the reformulated claims](texts/Corpus.md#c12) | §57, AA V 340–341 | [`compatibilityOfTheTwoClaims`](../corpus/PhilosophyLean/KantCritiques.lean#L7839) |
 
 ## Hegel · Phenomenology of Spirit
 
@@ -80,41 +80,41 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C25 | [Parts of the boundaries already drawn](texts/Corpus.md#c25) | §88, pp. 99–101, especially p. 100 n. ** (Gutenberg n. 103) | [`boundaryFromConstituentMarks`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L4465) |
-| C26 | [A universal judgment and an assertion of existence](texts/Corpus.md#c26) | §§53, 88, pp. 64–65, 99–100. Compare §§74–75, pp. 87–89 | [`universalAndExistentialJudgments`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12253) |
-| C27 | [Removing an instance of the given concept](texts/Corpus.md#c27) | §§73, 76, 78, pp. 85–86, 89–92. Read with §88, p. 101 | [`successionByDeletingFromTheGivenConcept`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12236) |
-| C28 | [A number immediately following itself](texts/Corpus.md#c28) | §§76, 83–84, pp. 89–90, 95–97. Compare §88, p. 101 | [`selfSuccessionAndInfinity`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12267) |
-| C29 | [Two series ending in finite numbers](texts/Corpus.md#c29) | §§81–83, 91, pp. 94–96, 103–104. See also Begriffsschrift (1879), pp. 86–87, formula (133) | [`nestedSegmentsOfFiniteNumbers`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12279) |
+| C25 | [Parts of the boundaries already drawn](texts/Corpus.md#c25) | §88, pp. 99–101, especially p. 100 n. ** (Gutenberg n. 103) | [`boundaryFromConstituentMarks`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L4468) |
+| C26 | [A universal judgment and an assertion of existence](texts/Corpus.md#c26) | §§53, 88, pp. 64–65, 99–100. Compare §§74–75, pp. 87–89 | [`universalAndExistentialJudgments`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12257) |
+| C27 | [Removing an instance of the given concept](texts/Corpus.md#c27) | §§73, 76, 78, pp. 85–86, 89–92. Read with §88, p. 101 | [`successionByDeletingFromTheGivenConcept`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12240) |
+| C28 | [A number immediately following itself](texts/Corpus.md#c28) | §§76, 83–84, pp. 89–90, 95–97. Compare §88, p. 101 | [`selfSuccessionAndInfinity`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12271) |
+| C29 | [Two series ending in finite numbers](texts/Corpus.md#c29) | §§81–83, 91, pp. 94–96, 103–104. See also Begriffsschrift (1879), pp. 86–87, formula (133) | [`nestedSegmentsOfFiniteNumbers`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12283) |
 
 ## Russell · Introduction to Mathematical Philosophy
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | C30 | [Four connectives expressed through incompatibility](texts/Corpus.md#c30) | Chapter XIV, pp. 147–148, 151–152, incompatibility | [`incompatibilityBasis`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L1154) |
-| C31 | [How the fourth principle exchanges disjuncts](texts/Corpus.md#c31) | Chapter XIV, pp. 149–150, principle (4) | [`fourth`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12374) |
-| C32 | [How the fifth principle preserves a common disjunct](texts/Corpus.md#c32) | Chapter XIV, p. 150, principle (5) | [`fifth`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12380) |
-| C33 | [Transitivity from the fifth and fourth principles](texts/Corpus.md#c33) | Chapter XIV, pp. 150–151, the two uses of a principle | [`ordered_chain`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12385) |
+| C31 | [How the fourth principle exchanges disjuncts](texts/Corpus.md#c31) | Chapter XIV, pp. 149–150, principle (4) | [`fourth`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12378) |
+| C32 | [How the fifth principle preserves a common disjunct](texts/Corpus.md#c32) | Chapter XIV, p. 150, principle (5) | [`fifth`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12384) |
+| C33 | [Transitivity from the fifth and fourth principles](texts/Corpus.md#c33) | Chapter XIV, pp. 150–151, the two uses of a principle | [`ordered_chain`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12389) |
 | C34 | [A shorter proof when both implications are given](texts/Corpus.md#c34) | Compare Chapter XIV, pp. 149–151 | [`implicationChain`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L1173) |
 
 ## Wittgenstein · Tractatus Logico-Philosophicus
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C35 | [Reading the symphony from the score](texts/Corpus.md#c35) | 4.011–4.0141, German pp. 62–64 | [`usableRule`](../corpus/PhilosophyLean/LanguageConstruction.lean#L10049) |
-| C36 | [Translating between the score and the record](texts/Corpus.md#c36) | 4.014–4.0141, German p. 64 | [`discAndScore`](../corpus/PhilosophyLean/LanguageConstruction.lean#L10065) |
-| C37 | [From the groove through the symphony to the score](texts/Corpus.md#c37) | 4.0141, German p. 64 | [`scoreFromTheSymphony`](../corpus/PhilosophyLean/LanguageConstruction.lean#L10077) |
-| C38 | [The sense of the conclusion within that of the premise](texts/Corpus.md#c38) | 5.11–5.122, German pp. 104–106. See also 4.463 | [`senseInclusion`](../corpus/PhilosophyLean/LanguageConstruction.lean#L155) |
-| C39 | [A proposition that affirms both propositions](texts/Corpus.md#c39) | 5.124–5.1241, German p. 106. See also 4.46–4.463 | [`commonAssertion`](../corpus/PhilosophyLean/LanguageConstruction.lean#L2076) |
+| C35 | [Reading the symphony from the score](texts/Corpus.md#c35) | 4.011–4.0141, German pp. 62–64 | [`usableRule`](../corpus/PhilosophyLean/LanguageConstruction.lean#L10051) |
+| C36 | [Translating between the score and the record](texts/Corpus.md#c36) | 4.014–4.0141, German p. 64 | [`discAndScore`](../corpus/PhilosophyLean/LanguageConstruction.lean#L10067) |
+| C37 | [From the groove through the symphony to the score](texts/Corpus.md#c37) | 4.0141, German p. 64 | [`scoreFromTheSymphony`](../corpus/PhilosophyLean/LanguageConstruction.lean#L10079) |
+| C38 | [The sense of the conclusion within that of the premise](texts/Corpus.md#c38) | 5.11–5.122, German pp. 104–106. See also 4.463 | [`senseInclusion`](../corpus/PhilosophyLean/LanguageConstruction.lean#L156) |
+| C39 | [A proposition that affirms both propositions](texts/Corpus.md#c39) | 5.124–5.1241, German p. 106. See also 4.46–4.463 | [`commonAssertion`](../corpus/PhilosophyLean/LanguageConstruction.lean#L2077) |
 
 ## Carnap · The Logical Structure of the World
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C40 | [Three, two, and a reported total of four](texts/Corpus.md#c40) | §181, printed p. 257, the apples | [`apple_rule`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9613) |
-| C41 | [When two lists of apples give a total of four](texts/Corpus.md#c41) | §181, printed p. 257, the apples | [`apples`](../corpus/PhilosophyLean/LanguageConstruction.lean#L10530) |
-| C42 | [The smallest domain generated by shared experience](texts/Corpus.md#c42) | §181, printed pp. 256–258 | [`minimal`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9588) |
-| C43 | [When a claim based on revelation is open to testing](texts/Corpus.md#c43) | §181, printed pp. 256–257, revelation | [`contact`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9606) |
-| C44 | [Two conditions for excluding mystical intuition](texts/Corpus.md#c44) | §§181–183, printed pp. 256–260, especially pp. 257–258 | [`island`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9597) |
+| C40 | [Three, two, and a reported total of four](texts/Corpus.md#c40) | §181, printed p. 257, the apples | [`apple_rule`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9615) |
+| C41 | [When two lists of apples give a total of four](texts/Corpus.md#c41) | §181, printed p. 257, the apples | [`apples`](../corpus/PhilosophyLean/LanguageConstruction.lean#L10532) |
+| C42 | [The smallest domain generated by shared experience](texts/Corpus.md#c42) | §181, printed pp. 256–258 | [`minimal`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9590) |
+| C43 | [When a claim based on revelation is open to testing](texts/Corpus.md#c43) | §181, printed pp. 256–257, revelation | [`contact`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9608) |
+| C44 | [Two conditions for excluding mystical intuition](texts/Corpus.md#c44) | §§181–183, printed pp. 256–260, especially pp. 257–258 | [`island`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9599) |
 
 ## MacFarlane · Assessment Sensitivity: Relative Truth and Its Applications
 
@@ -136,9 +136,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C51 | [Acting with an avatar](texts/Corpus.md#c51) | II, pp. 11–14 | [`actingWithAvatar`](../corpus/PhilosophyLean/RelativityBooks.lean#L5737) |
-| C52 | [Growing into the part](texts/Corpus.md#c52) | II, pp. 19–21 | [`growingIntoTheSuit`](../corpus/PhilosophyLean/RelativityBooks.lean#L5750) |
-| C53 | [One mind and two conceptions of self](texts/Corpus.md#c53) | II, p. 21 | [`selvesOfOneMind`](../corpus/PhilosophyLean/RelativityBooks.lean#L5763) |
+| C51 | [Acting with an avatar](texts/Corpus.md#c51) | II, pp. 11–14 | [`actingWithAvatar`](../corpus/PhilosophyLean/RelativityBooks.lean#L5742) |
+| C52 | [Growing into the part](texts/Corpus.md#c52) | II, pp. 19–21 | [`growingIntoTheSuit`](../corpus/PhilosophyLean/RelativityBooks.lean#L5755) |
+| C53 | [One mind and two conceptions of self](texts/Corpus.md#c53) | II, p. 21 | [`selvesOfOneMind`](../corpus/PhilosophyLean/RelativityBooks.lean#L5768) |
 
 ## Weatherson · Knowledge: A Human Interest Story
 

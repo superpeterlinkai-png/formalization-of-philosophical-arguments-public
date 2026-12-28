@@ -45,7 +45,7 @@ s)) ⟶ (∀(r : R) (e : E) (s : S) . canEnter(r, e) ⟶ belongs(e, s) ⟶ canOw
 
 共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论，原公式则对任意主体要求它。结论说每个表象都能归于同一主体，并未要求同时意识到所有表象。
 
-[Lean 4 · commonApperception](../../corpus/PhilosophyLean/KantCritiques.lean#L3546)
+[Lean 4 · commonApperception](../../corpus/PhilosophyLean/KantCritiques.lean#L3548)
 
 ```lean
 ∀ {R E S : Type} (canEnter : R → E → Prop) (belongs : E → S → Prop) (canOwn : S → R → Prop),
@@ -84,7 +84,7 @@ unifiedInTime(m)) ⟶ (∀(m : M) . unifiedInTime(m) ⟶ (∀(d : D) . determina
 
 把康德用来表述综合统一的法则列作前提。结论保留每一时间规定各有所属规则的范围。三条类比各自的内容由后文分别说明。
 
-[Lean 4 · rulesOfTimeDetermination](../../corpus/PhilosophyLean/KantCritiques.lean#L6341)
+[Lean 4 · rulesOfTimeDetermination](../../corpus/PhilosophyLean/KantCritiques.lean#L6350)
 
 ```lean
 ∀ (M D R : Type) (oneCognition unifiedInTime : M → Prop) (determination : M → D → Prop) (general : R → Prop)
@@ -123,7 +123,7 @@ reached(start, edge, y)) ∧ (∀(q : X → Prop) . (∀(x : X) . start(x) ⟶ q
 
 从起点到自身的零步也算。最小性只相对于所给起点与关系成立，不能据此决定哪些经验法则有资格把两项连起来。
 
-[Lean 4 · leastExtension](../../corpus/PhilosophyLean/KantCritiques.lean#L8076)
+[Lean 4 · leastExtension](../../corpus/PhilosophyLean/KantCritiques.lean#L8084)
 
 ```lean
 ∀ {X : Type} (start : X → Prop) (edge : X → X → Prop),
@@ -164,7 +164,7 @@ reached(perceived(p), edge, x))
 
 左边把直接知觉和从所知觉者经许可路径到达的情形合起来。右边用零步保留直接知觉。路径与有限链双向对应是前提，铁屑受吸引与磁性物质的联系须另由经验法则给出。
 
-[Lean 4 · meetActual](../../corpus/PhilosophyLean/KantCritiques.lean#L8091)
+[Lean 4 · meetActual](../../corpus/PhilosophyLean/KantCritiques.lean#L8099)
 
 ```lean
 ∀ {X : Type} {s : PhilosophyLean.KantCritiques.KrV.Sensibility X} (p : PhilosophyLean.KantCritiques.KrV.Perception s)
@@ -200,7 +200,7 @@ Kant first keeps the condition of having a smell in both descriptions. A body wi
 
 式中固定一个物体，D 表示有气味，P 表示好闻。第二种描述把非 P 限在 D 成立时。否定整个第一种描述则连全无气味也包括在内。原段从每个物体说到有些物体，量词变化在此略去。
 
-[Lean 4 · neither](../../corpus/PhilosophyLean/KantCritiques.lean#L8987)
+[Lean 4 · neither](../../corpus/PhilosophyLean/KantCritiques.lean#L8995)
 
 ```lean
 ∀ (D P : Prop), ¬(D ∧ P) ∧ ¬(D ∧ ¬P) ↔ ¬D
@@ -233,7 +233,7 @@ whole ∧ ¬split) ⟶ (¬infinite ∧ ¬finite ↔ ¬whole)
 
 两条释义都把世界当作大小已经确定的全体。否定无限本身尚未肯定有限，后者还肯定了这个全体。世界能否当作如此现成的全体，要回到二律背反的论证。
 
-[Lean 4 · magnitude](../../corpus/PhilosophyLean/KantCritiques.lean#L9008)
+[Lean 4 · magnitude](../../corpus/PhilosophyLean/KantCritiques.lean#L9016)
 
 ```lean
 ∀ (whole infinite finite split : Prop), (infinite ↔ whole ∧ split) → (finite ↔ whole ∧ ¬split) → (¬infinite ∧ ¬finite ↔ ¬whole)
@@ -266,7 +266,7 @@ At AA 5:4 n. Kant calls freedom the ratio essendi of the moral law. Section 5 as
 
 模型要求质料立法依赖一项可能缺席的欲求。因此普遍效力排除质料立法，再由形式不属显象推出消极意义的自由。定理取其逆否方向。它没有从自由推出道德律，也未把存在根据当成时间上在先的原因。
 
-[Lean 4 · ratioEssendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1548)
+[Lean 4 · ratioEssendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1550)
 
 ```lean
 ∀ {A I X : Type} (c : PhilosophyLean.KantCritiques.KpV.Preface.Account A I X),
@@ -302,7 +302,7 @@ Kant calls the moral law the ground of our cognition of freedom. Even though fre
 
 这里把康德的反事实判断写成条件前提。康德在括号里承认自由并不自相矛盾。证明只说明在给定条件下，这一点为何还不够。第 30 页的例子里，房前架起了绞刑架，纵欲后便会立即被绞死。此时克制欲望有利于保命。君主又以立即处死相威胁，要同一个人作伪证陷害一个正直的人。拒绝作伪证会危及性命。他意识到自己应当拒绝，因而判断自己能拒绝，尽管他也许不敢断言自己会怎样做。附证把这种迟疑列为假定，把从义务意识到能力判断的步骤列为前提。
 
-[Lean 4 · groundsForAssumingFreedom](../../corpus/PhilosophyLean/KantCritiques.lean#L1555)
+[Lean 4 · groundsForAssumingFreedom](../../corpus/PhilosophyLean/KantCritiques.lean#L1557)
 
 ```lean
 ∀ (lawClearlyThoughtFirst takesSelfJustified conceptOfFreedomConsistent : Prop),
@@ -341,7 +341,7 @@ inEmpiricalConsciousness(x)
 
 存在量词从前提到结论沿用同一主体。两种表象的规定都取自脚注。
 
-[Lean 4 · oneSubjectOfBothCausalities](../../corpus/PhilosophyLean/KantCritiques.lean#L1581)
+[Lean 4 · oneSubjectOfBothCausalities](../../corpus/PhilosophyLean/KantCritiques.lean#L1583)
 
 ```lean
 ∀ (X : Type) (freeCausality naturalMechanism inPureConsciousness inEmpiricalConsciousness : X → Prop),
@@ -378,7 +378,7 @@ Kant distinguishes seeking agreement through contention from settling a verdict 
 
 论域限定为概念。正题、反题按 AA V 340 末至 341 首的改述分别给出。
 
-[Lean 4 · conceptsInThesisAndAntithesis](../../corpus/PhilosophyLean/KantCritiques.lean#L1169)
+[Lean 4 · conceptsInThesisAndAntithesis](../../corpus/PhilosophyLean/KantCritiques.lean#L1171)
 
 ```lean
 ∀ (C : Type) (ground determinate : C → Prop),
@@ -414,7 +414,7 @@ ground(c)) ⟶ (∀(c : C) . ground(c) ⟶ determinable(c) ⟶ possibleProof) �
 
 把假设完善概念时所用的推论推广到一切可由直观规定的概念根据，单列为前提。
 
-[Lean 4 · determinationByIntuition](../../corpus/PhilosophyLean/KantCritiques.lean#L7812)
+[Lean 4 · determinationByIntuition](../../corpus/PhilosophyLean/KantCritiques.lean#L7820)
 
 ```lean
 ∀ (C : Type) (ground determinable : C → Prop) (possibleProof : Prop),
@@ -451,7 +451,7 @@ Kant says that resolving the antinomy requires showing how both claims can stand
 
 证明只须把所给概念列为根据。康德在 AA V 340–341 提出的超感性基底是他的具体解释。
 
-[Lean 4 · compatibilityOfTheTwoClaims](../../corpus/PhilosophyLean/KantCritiques.lean#L7831)
+[Lean 4 · compatibilityOfTheTwoClaims](../../corpus/PhilosophyLean/KantCritiques.lean#L7839)
 
 ```lean
 ∀ (C : Type) (determinate : C → Prop) (s : C),
@@ -964,7 +964,7 @@ boundaryAt(N,x,test(i)))
 
 将界点写为每个邻域内都有一点同本点的归属不同。若两项各在一个邻域中归属不变，它们在两个邻域的交内都不变，因而合取、析取也不变。逐层回推到原有标志。
 
-[Lean 4 · boundaryFromConstituentMarks](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L4465)
+[Lean 4 · boundaryFromConstituentMarks](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L4468)
 
 ```lean
 ∀ (A I : Type u) (test : I → A → Prop) (N : (A → Prop) → Prop) (x : A) (m : PhilosophyLean.Frege.Book.Series.Marks I),
@@ -1001,7 +1001,7 @@ P(x)) ↔ Counting.count(C,λ(x : A) . F(x) ∧ P(x)) ≠ Counting.zero(C))
 
 把 §53 的存在说法用于 §88 提到的两种句式。第一句排除反例，第二句要有共同实例。由前一概念为空恢复全称肯定时使用经典推理。
 
-[Lean 4 · universalAndExistentialJudgments](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12253)
+[Lean 4 · universalAndExistentialJudgments](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12257)
 
 ```lean
 ∀ (A B : Type) (C : PhilosophyLean.Frege.Book.Counting A B) (F P : A → Prop),
@@ -1037,7 +1037,7 @@ G 的数紧接在 F 的数之后，恰当能在 G 之下取出一项，使余下
 
 §76 给出的见证可以是另一个与 G 等数的概念。借配对把原来取出的对象移到 G 下，两端各去一项，余下的仍可配齐，才得到关于指定的 G 的说法。
 
-[Lean 4 · successionByDeletingFromTheGivenConcept](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12236)
+[Lean 4 · successionByDeletingFromTheGivenConcept](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12240)
 
 ```lean
 ∀ (A B : Type) (C : PhilosophyLean.Frege.Book.Counting A B) (F G : A → Prop),
@@ -1074,7 +1074,7 @@ Counting.Next(C,Counting.count(C,F),Counting.count(C,F)) ∧
 
 用同一个 F 占据紧接两端的概念位置，再由 §83 的无环性排除有限。反向只用自接。§84 说 ∞₁ 跟随自身。这里取「有限数」为 F，删去零，即可补出紧接自身这一步。
 
-[Lean 4 · selfSuccessionAndInfinity](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12267)
+[Lean 4 · selfSuccessionAndInfinity](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12271)
 
 ```lean
 ∀ (A B : Type) (C : PhilosophyLean.Frege.Book.Counting A B) (F : A → Prop),
@@ -1111,7 +1111,7 @@ Reach(Counting.Next(C),z,m))
 
 §91 引式 133 说的是共同起点以后的两项可比较。这里用在从零起的列。若一项正是零，须另取 §81 允许相同的条款。其余情形由该式和跟随的传递得到包含。
 
-[Lean 4 · nestedSegmentsOfFiniteNumbers](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12279)
+[Lean 4 · nestedSegmentsOfFiniteNumbers](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12283)
 
 ```lean
 ∀ (A : Type) (C : PhilosophyLean.Frege.Book.Counting A A) (m y : A),
@@ -1189,7 +1189,7 @@ Russell distinguishes the simple interchange of two disjuncts in principle (3) f
 
 前两项交换，末项不动。以非 p 和非 q 占前两处，就从 p 蕴涵（q 蕴涵 r）转到 q 蕴涵（p 蕴涵 r）。
 
-[Lean 4 · fourth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12374)
+[Lean 4 · fourth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12378)
 
 ```lean
 ∀ (p q r : Prop), PhilosophyLean.Russell.Book.implies (p ∨ q ∨ r) (q ∨ p ∨ r)
@@ -1221,7 +1221,7 @@ The fifth principle holds one disjunct fixed as an implication changes the other
 
 令 p₁、p₂、p₃ 依次表示 p 蕴涵 q、q 蕴涵 r、p 蕴涵 r。两处同添非 p，得到的 A 是 p₂ 蕴涵（p₁ 蕴涵 p₃）。
 
-[Lean 4 · fifth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12380)
+[Lean 4 · fifth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12384)
 
 ```lean
 ∀ (p q r : Prop),
@@ -1255,7 +1255,7 @@ Russell gives this proof to explain two uses of a principle of deduction. The in
 
 第四条的实例 B 以前一步 A 为前件，以 p₁ 蕴涵（p₂ 蕴涵 p₃）为后件。分离时真正交给规则的两项是 A 和 B。
 
-[Lean 4 · ordered_chain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12385)
+[Lean 4 · ordered_chain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12389)
 
 ```lean
 ∀ (p q r : Prop),
@@ -1323,7 +1323,7 @@ e(t) ⟶ m(s) = m(t))
 
 读法只须在实际生成的记录上成功，其他输入可以不给结果。证明从产生同一记录的场合中任选一次作代表，取得这样的函数。音乐家读谱本有通则可循。附证从刻纹写成总谱，再从谱读回交响曲。
 
-[Lean 4 · usableRule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10049)
+[Lean 4 · usableRule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10051)
 
 ```lean
 ∀ {S A B : Type} (e : S → A) (m : S → B), PhilosophyLean.TractatusProjection.recoverable e m ↔ ∀ (s t : S), e s = e t → m s = m t
@@ -1358,7 +1358,7 @@ score(y))))
 
 给定这两种记法，交响曲不同，谱必不同，刻纹也必不同。所以只需考察同一交响曲的各个场合。附证把总谱译成唱片的记法，再循刻纹经交响曲写回谱，说明来回之后仍能从谱读出原曲。
 
-[Lean 4 · discAndScore](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10065)
+[Lean 4 · discAndScore](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10067)
 
 ```lean
 ∀ {S A B C : Type} (disc : S → A) (score : S → B) (music : S → C),
@@ -1398,7 +1398,7 @@ music(q))
 
 按指定的投射规则写成的谱可以直接由刻纹取得。因为读谱能读回乐曲，相同的谱也就给出相同的交响曲。附证再说明从谱出发走完一趟，重得原谱的充要条件是这份谱本来就能依该规则写出。
 
-[Lean 4 · scoreFromTheSymphony](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10077)
+[Lean 4 · scoreFromTheSymphony](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10079)
 
 ```lean
 ∀ (P D M S : Type) (disc : P → D) (music : P → M) (play : D → M) (write : M → S) (read : S → M),
@@ -1435,7 +1435,7 @@ At 5.12 the 1922 German text makes all truth-grounds of the second proposition, 
 
 依 1922 年版，令 q 真的每个赋值也令 p 真。参照 4.463，以被排除的赋值表示内容，包含方向便随取补而反转。5.12 用 wenn 引出一个条件，式中的充要关系来自对单前提推出与内容包含的定义。
 
-[Lean 4 · senseInclusion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L155)
+[Lean 4 · senseInclusion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L156)
 
 ```lean
 ∀ {A : Type} (q p : PhilosophyLean.Wittgenstein.Formula A),
@@ -1470,7 +1470,7 @@ Ground(q, w)))
 
 参照 4.46–4.463，把有意义（sinnvoll）落实为能真也能假。若有一个这样的句子同时肯定两者，从它取一个真例就得到共同根据。反过来用合取，拿共同根据作它的真例，再取 p 的一个假例作它的假例。
 
-[Lean 4 · commonAssertion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L2076)
+[Lean 4 · commonAssertion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L2077)
 
 ```lean
 ∀ {A : Type} {p q : PhilosophyLean.Wittgenstein.Formula A},
@@ -1507,7 +1507,7 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 Reports 只把三个数分别定为 3、2、4。抵触来自另加的合计规则。附证把抵触当作前提，才得到算术句进入知识领域的结论。归入这一领域与断定句子为真分属两步。
 
-[Lean 4 · apple_rule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9613)
+[Lean 4 · apple_rule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9615)
 
 ```lean
 PhilosophyLean.Aufbau.Boundary.Reports 3 2 4 ∧ ¬∃ x y z, PhilosophyLean.Aufbau.Boundary.Reports x y z ∧ z = x + y
@@ -1540,7 +1540,7 @@ We vary the convention used to count the apples. Counting one apple in both stoc
 
 准许两人共同占有是这里增设的变例。分别计数时同一只苹果可能算了两遍，合计时只算一次。改变的是报告中合计的算法，三加二仍等于五。
 
-[Lean 4 · apples](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10530)
+[Lean 4 · apples](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10532)
 
 ```lean
 ∀ (shared : Nat), shared ≤ 2 → (3 + 2 = 4 + shared ↔ shared = 1) ∧ (3 + 2 - shared = 5 ↔ shared = 0)
@@ -1574,7 +1574,7 @@ C(p)) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ C(p))
 
 R 可把一组材料与一项判断联系起来，材料不必只有一项，式中也未要求它有限。归纳用到每项根据均已在域内。判断是真是假、具体联系是否构成证实或抵触，仍须另查。
 
-[Lean 4 · minimal](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9588)
+[Lean 4 · minimal](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9590)
 
 ```lean
 ∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} (C : A → Prop),
@@ -1610,7 +1610,7 @@ InField(seed, R, p)
 
 这里直接假定 R 对整个起始范围和该判断成立。单说判断来自启示还没有给出证实或抵触关系。即使找到了这样的关系，判断进入知识领域，真假仍待考察。
 
-[Lean 4 · contact](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9606)
+[Lean 4 · contact](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9608)
 
 ```lean
 ∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} {p : A},
@@ -1645,7 +1645,7 @@ I(q))) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ ¬I(p))
 
 岛内各项起初都不在域中。此后每次要引入岛内一项都须先有岛内材料，这就截断了所有间接路线。仅仅同起点没有直接联系还不够。若用来解释不可言说的内容，仍须论证隔绝条件，区分体验状态和所称的内容。
 
-[Lean 4 · island](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9597)
+[Lean 4 · island](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9599)
 
 ```lean
 ∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} (I : A → Prop),
@@ -1943,7 +1943,7 @@ directs(i,a))) ⟶ (∀(i : I) (a : A) . ownMotive(i) ⟶ directs(i,a) ⟶ bodil
 
 这里取长时间使用同一化身、已经熟练的玩家。两处都指同一项意向。第二项前提采用第 14 页对身体行动的分析。
 
-[Lean 4 · actingWithAvatar](../../corpus/PhilosophyLean/RelativityBooks.lean#L5737)
+[Lean 4 · actingWithAvatar](../../corpus/PhilosophyLean/RelativityBooks.lean#L5742)
 
 ```lean
 ∀ (I A : Type) (ownMotive : I → Prop) (directs : I → A → Prop) (withAvatar bodilyAgency : A → Prop),
@@ -1980,7 +1980,7 @@ enacted(t) ∧ expectAcquisition(t) ∧ expectToGuide(t))
 
 第 21 页从乐手穿上西装说到玩家，原文用 should。第二项前提写入这个类比所许可的预期。后文玩家说自己害羞，维勒曼用这句话印证推断。这里没有把所有玩家都已养成相应性情写进结论。
 
-[Lean 4 · growingIntoTheSuit](../../corpus/PhilosophyLean/RelativityBooks.lean#L5750)
+[Lean 4 · growingIntoTheSuit](../../corpus/PhilosophyLean/RelativityBooks.lean#L5755)
 
 ```lean
 ∀ (T : Type) (fits enacted expectAcquisition expectToGuide : T → Prop),
@@ -2019,7 +2019,7 @@ holds(m,w) ∧ ofCreature(v) = x ∧ ofCreature(w) = y ∧ v ≠ w)
 
 x、y 在第 21 页分别指虚拟身体与真实心灵结合的生灵、生活在现实中的人。ofCreature 把每项构想的对象记为一个。两项构想即使所述性情相同，也能依对象区分。
 
-[Lean 4 · selvesOfOneMind](../../corpus/PhilosophyLean/RelativityBooks.lean#L5763)
+[Lean 4 · selvesOfOneMind](../../corpus/PhilosophyLean/RelativityBooks.lean#L5768)
 
 ```lean
 ∀ (M C V : Type) (mind : C → M) (ofCreature : V → C) (holds : M → V → Prop) (x y : C),

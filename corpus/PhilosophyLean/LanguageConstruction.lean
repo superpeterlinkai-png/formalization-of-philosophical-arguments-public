@@ -79,8 +79,9 @@ theorem pictureBipolar (name : S → O) (sign : S × S) :
     (∃ w : O × O → Bool, ¬ Ground (.atom (pairMap name sign)) w) :=
   ⟨⟨fun _ => true, rfl⟩, ⟨fun _ => false, by intro h; cases h⟩⟩
 
-/-- 3.1431–3.1432, 3.14, 3.21. The hypothesis singles out a directed instance. What is doing
-the representing in 3.1432 is the way the signs are related. -/
+/-- 3.1431–3.1432, 3.14, 3.21. The hypothesis singles out a directed instance and entails that
+the two signs differ. What is doing the representing in 3.1432 is the way the signs are related.
+-/
 theorem signsInRelation :
     ∀ (O S : Type) (name : S → O) (a b : S) (w : O × O → Bool), (w (((name a) , (name b)))) = true
       → (w (((name b) , (name a)))) = false → (Ground ((Formula.atom ((pairMap name ((a , b))))))
@@ -9271,8 +9272,8 @@ theorem variablePattern [DecidableEq A] [DecidableEq B] (slot : I → A) (other 
     exact ⟨fun g i j e => g i j ((h i j).mpr e),fun g i j e => g i j ((h i j).mp e)⟩
 
 /-- 3.312–3.315, 3.316–3.317. The variables range over expressions, and their values give
-sentences. The proof compares classes of sentences without assuming that every change in one
-expression changes the sentence. -/
+sentences. Given a value for the second expression, the proof compares classes of sentences
+without assuming that every change in one expression changes the sentence. -/
 theorem varyingTheExpressions :
     ∀ (A B S : Type) (form : A → B → S) (fixed : A), (∀ (s : S), (∃ (b : B), (form fixed b) = s) →
       (∃ (a : A) (b : B), (form a b) = s)) ∧ ((∀ (a c : A) (b d : B), (form a b) = (form c d) → a
@@ -9323,8 +9324,9 @@ theorem ownInstance (allowed : K → Prop) (app : K → A → B)
     expanded allowed app outer f u ↔ outer (app f u) :=
   (substitutionRange allowed app f u).mpr ⟨f,ok,rfl⟩ outer
 
-/-- 3.333, 3.315–3.317. This combines the finite prototypes with the 1922 expansion.
-Identifying the quantifier range by a common prototype is the interpretive assumption. -/
+/-- 3.333, 3.315–3.317. The higher candidate g and the outer condition are independent inputs.
+This combines the finite prototypes with the 1922 expansion. Identifying the quantifier range by
+a common prototype is the interpretive assumption. -/
 theorem quantifyingByPrototype :
     ∀ (K A B : Type) (shape : K → Shape) (app : K → A → B) (f g : K) (u : A) (outer : B → Prop),
       (shape g) = (Shape.takes ((shape f))) → ((expanded (fun (h : K) => (shape h) = (shape f))
@@ -9855,17 +9857,17 @@ theorem membershipIsNotIdentity {E : Type} (kind : ClassOf (ClassOf E))
     exact ne hx
 
 /-! §165，书页228–230。知觉世界的两处赋质允许不同，时间邻接须另给。
-先按时间邻接合成两条条件句，再单列由状态取得变化率的函数。 -/
+各步还须没有别的情况妨碍。先在此条件下按时间邻接合成两条条件句，再单列由状态取得变化率的函数。 -/
 def FunctionalLaw {S : Type} (eligible : Rel S) (before after : ClassOf S) :=
   ∀ x y, eligible x y → before x → after y
 
-def CausalLaw {S : Type} (earlier adjacent : Rel S) (before after : ClassOf S) :=
-  FunctionalLaw (fun x y => earlier x y ∧ adjacent x y) before after
+def CausalLaw {S : Type} (earlier adjacent unobstructed : Rel S) (before after : ClassOf S) :=
+  FunctionalLaw (fun x y => earlier x y ∧ adjacent x y ∧ unobstructed x y) before after
 
-theorem causalIsFunctional {S : Type} (earlier adjacent : Rel S) (a b c : ClassOf S)
-    (h : CausalLaw earlier adjacent a b) (k : CausalLaw earlier adjacent b c) :
-    FunctionalLaw (fun x z => ∃ y, (earlier x y ∧ adjacent x y) ∧
-      (earlier y z ∧ adjacent y z)) a c := by
+theorem causalIsFunctional {S : Type} (earlier adjacent clearAB clearBC : Rel S) (a b c : ClassOf S)
+    (h : CausalLaw earlier adjacent clearAB a b) (k : CausalLaw earlier adjacent clearBC b c) :
+    FunctionalLaw (fun x z => ∃ y, (earlier x y ∧ adjacent x y ∧ clearAB x y) ∧
+      (earlier y z ∧ adjacent y z ∧ clearBC y z)) a c := by
   rintro x z ⟨y,hxy,hyz⟩ hx
   exact k y z hyz (h x y hxy hx)
 

@@ -24,7 +24,7 @@
 
 [《导论》第 124 页印本末行](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=136>)把“选出一个……”直接接到“选取”上。[Klement 校记](<https://courses.umass.edu/klement/imp/imp.html#appchanges>)据手稿补回同 α 配 β 的那条对应、每对都照此做，以及下一句的开头。校记所说的漏行恰好在全称量词换位置的地方。此处依据校记，未直接阅手稿。
 
-[`logicalSum`](checks/Zermelo.lean#L506)沿着图的读法，先用全称的乘法公理取 T，再以 `glue` 合并。另一个版本 [`choosePairs`](checks/Zermelo.lean#L350) 直接要求有能力从带行号的候选双射中同时选择，得到 ∃f ∀i，f(i) 配尽该行。主库 [`assemble`](../PhilosophyLean/FregeRussellBooks.lean#L12705) 从这里才开始，证明的是带行号的总和等势。有限行可用归纳完成选择。两条证明都没有从一个不保行的总双射反推出一个保行的总双射。罗素第 124 页把等势的应用放在「尚不知等价」一段里，逻辑强度须另外论证。
+[`logicalSum`](checks/Zermelo.lean#L506)沿着图的读法，先用全称的乘法公理取 T，再以 `glue` 合并。另一个版本 [`choosePairs`](checks/Zermelo.lean#L350) 直接要求有能力从带行号的候选双射中同时选择，得到 ∃f ∀i，f(i) 配尽该行。主库 [`assemble`](../PhilosophyLean/FregeRussellBooks.lean#L12709) 从这里才开始，证明的是带行号的总和等势。有限行可用归纳完成选择。两条证明都没有从一个不保行的总双射反推出一个保行的总双射。罗素第 124 页把等势的应用放在「尚不知等价」一段里，逻辑强度须另外论证。
 
 ## 用标记把任意族改写成互斥族
 

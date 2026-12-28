@@ -1498,10 +1498,14 @@ theorem infinityCode : sameDomain.count sameDomain.Finite = 0 ∧
 /-- §68 的限制。若给所有二阶外延都分配彼此不同的原域代码，单个概念所成的
 单元素类便已足够把全部一阶概念编码为对象，与对角论证矛盾。 -/
 theorem noAllExtensions {A : Type u} (assign : Bundle A → A) :
+    ¬ (∀ F G : A → Prop, assign (fun U => U = F) = assign (fun U => U = G) → F = G) ∧
     ¬ (∀ E H, assign E = assign H → E = H) := by
-  intro inj
   let tag := fun F : A → Prop => assign (fun G => G = F)
   let read := fun a x => ∃ F, tag F = a ∧ F x
+  suffices small : ¬ (∀ F G, tag F = tag G → F = G) by
+    refine ⟨small, fun full => small (fun F G eq => ?_)⟩
+    exact (Iff.of_eq (congrFun (full _ _ eq) F)).mp rfl
+  intro inj
   apply diagonal read
   intro P
   refine ⟨tag P,?_⟩
@@ -1509,8 +1513,7 @@ theorem noAllExtensions {A : Type u} (assign : Bundle A → A) :
   apply propext
   constructor
   · rintro ⟨F,h,hx⟩
-    have eq := inj (fun G => G = F) (fun G => G = P) h
-    have same : F = P := (Iff.of_eq (congrFun eq F)).mp rfl
+    have same : F = P := inj F P h
     exact same ▸ hx
   · exact fun hx => ⟨P,rfl,hx⟩
 
@@ -5688,9 +5691,9 @@ theorem transferMembership110 :
   intro A R x y m first after
   exact line77 after (line109 R x) first
 
-/-- Begriffsschrift §30, p. 75, (111), shortened derivation. The last two clauses form the
-comparison of z with m. Formula (108) already supplies membership, so (111) can add the
-negative antecedent by the rule in (1). -/
+/-- Begriffsschrift §30, p. 75, (111), shortened derivation. On p. 75 Frege applies (25) to
+(108) to obtain (111). In the shorter proof the membership statement already available from
+(108) receives an extra antecedent by (1). -/
 theorem compareFromMembership111 :
     ∀ (A : Type u) (R : A → A → Prop) (x z m : A), (Weak R m x) → (R x z) → ¬Follows R z m → (Weak
       R m z) := by
@@ -9829,7 +9832,8 @@ theorem proofUnderACondition :
     exact commonAntecedent _ _ _ _ (rule _ _ _ (Or.inr step))
       (l fun q c => premise q (Or.inl c)) (r fun q c => premise q (Or.inr c))
 
-/-- §§76–78, pp. 89–91, §88, p. 101. This uses both directions of uniqueness in §78(5)
+/-- §§76–78, pp. 89–91, §88, p. 101. This step uses uniqueness of the predecessor. The auxiliary
+lemma uses uniqueness of the successor. These are the two directions of uniqueness in §78(5)
 together with existence at one and the zero criterion. The final observation in §78
 distinguishes uniqueness from the claim of existence at every term. -/
 theorem predecessorOfOne :

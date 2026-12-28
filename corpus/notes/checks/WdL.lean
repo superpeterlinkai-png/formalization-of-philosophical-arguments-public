@@ -14,7 +14,7 @@ theorem theOppositeIncludedInTheRicherConcept (contains : X → X → Prop)
       ∃ d, contains result d ∧ ¬contains first d := by
   exact ⟨original,fun h => new (h ▸ added),opposite,added,new⟩
 
--- @1452 若纯有与纯无在所列规定上相同，而每一项都立即消逝在自己的对方之中，那么从任一项看，消逝所至的对方都与它同样无规定。|第 44 页分别给出双方的无规定性和彼此消逝。证明从两句共同出发，保留「对方」所含的区别。
+-- @1452 给定纯有与纯无彼此有别，各自都没有规定，又都已消逝在对方之中。从任一项出发，都有一个与它有别的对方，它已消逝在其中，双方的内容同样空无规定。|第 44 页分别给出双方的无规定性和彼此消逝。证明从两句共同出发，保留「对方」所含的区别。
 theorem vanishingInTheOther (v : X → F → Prop) (vanishesIn : X → X → Prop)
     (being nothing : X) (different : being ≠ nothing)
     (none : EmptyContent (v being)) (also : EmptyContent (v nothing))
@@ -26,7 +26,7 @@ theorem vanishingInTheOther (v : X → F → Prop) (vanishesIn : X → X → Pro
   · exact ⟨nothing,different,intoNothing,also,same⟩
   · exact ⟨being,different.symm,intoBeing,none,fun f => (same f).symm⟩
 
--- @1469 若扬弃使环节失去其原有的直接性而保存它，那么有、无一同被扬弃时，新的统一虽有直接性，两环节都保存在内，却已各失其独立的直接性。|按第 57 页末和第 58 页附注，把结果的直接性系于统一，把曾经独立的直接性系于各个环节。
+-- @1469 若扬弃使环节失去其原有的直接性而保存它，有、无又一同被扬弃，且所得的统一本身具有直接性，则这一统一既有直接性，又保存两个环节，而两环节各自原有的独立直接性都已失去。|按第 57 页末和第 58 页附注，把结果的直接性系于统一，把曾经独立的直接性系于各个环节。
 theorem immediacyOfTheUnity (keptIn sublatedIn : X → X → Prop)
     (immediateOnItsOwn immediateUnity : X → Prop)
     (being nothing result : X)
@@ -67,7 +67,7 @@ theorem equidistanceWhenTheUnitChanges
   exact ⟨fun scaled x y a b => Nat.mul_left_cancel positive (scaled x y a b),
     fun equal x y a b => congrArg (fun n => k * n) (equal x y a b)⟩
 
--- @1542 第十度、第二十度各是一个度。若把十和二十写成相应个数的单位，列出的单位总数各不同于指明一个度时所数的项数。|按第 133 页区别用以说出某度的数和同时数出几个度。
+-- @1542 第十度、第二十度各是一个度。若把十和二十写成相应个数的单位，列出的单位总数各不同于指明一个度时所数的项数。|第 133 页以第十度和第二十度说明怎样用数指明一个度。此处先任取一个度，分别数单项表和单位表中的项数。阶次与该度的对应由读法给定。
 theorem namingADegreeAndCountingItsUnits (degree : X) (u : F) (n : Nat)
     (given : n = 10 ∨ n = 20) :
     [degree].length = 1 ∧ (List.replicate n u).length = n ∧
@@ -388,13 +388,13 @@ theorem spanningChains (R : B → B → Prop) :
     | next _ h ih => exact ih.trans (keep _ _ h)
     | prev _ h ih => exact ih.trans (keep _ _ h).symm
 
--- @1643 取若干可以把各列接起来的列对。每一对上若任意两行都有一次分离，且各次都给出完全换配的两条中和等式，正数表的任两行就在全体列上成比例。|第 213 页原有「若发生分离」的限制。此处把实际分离的范围列作条件，先用同一次分离推出比例，再经共同列传递。
+-- @1643 取若干可以把各列接起来的列对。每一对上若任意不同的两行都有一次以正量发生的分离，且各次都给出完全换配的两条中和等式，正数表的任两行就在全体列上成比例。|第 213 页原有「若发生分离」的限制。同一行与自身的比例由乘法等式直接给出。此处把不同行实际分离的范围列作条件，先用同一次分离推出比例，再经共同列传递。
 theorem commonSeriesThroughActualSeparations
     (t : A → B → Nat) (pos : ∀ i j, 0 < t i j) (cols : B → B → Prop)
     (connected : spanning cols) (separates : A → A → B → B → Nat → Nat → Prop)
     (balance : ∀ i k j l u v, separates i k j l u v →
       t i j * u = t i l * v ∧ t k l * v = t k j * u)
-    (casesFound : ∀ j l, cols j l → ∀ i k,
+    (casesFound : ∀ j l, cols j l → ∀ i k, i ≠ k →
       ∃ u v, 0 < u ∧ 0 < v ∧ separates i k j l u v) :
     commonSeries t := by
   intro i k j l
@@ -402,7 +402,10 @@ theorem commonSeriesThroughActualSeparations
   rw [Nat.mul_comm (t k j)]
   refine propagateRatio (t i) (t k) (pos k) cols connected ?_ j l
   intro b c h
-  have row := separationAndBothProducts A B t separates balance i k b c (casesFound b c h i k)
+  by_cases same : i = k
+  · subst k
+    exact Nat.mul_comm _ _
+  have row := separationAndBothProducts A B t separates balance i k b c (casesFound b c h i k same)
   exact row.trans (Nat.mul_comm _ _)
 
 -- @1639 有基准行列的正整数表处处成比例，恰在可以给每行一个正数、每列一个正数和一个公共正倍数，让每格乘该倍数等于相应行列两数相乘时。|两串数可同时带有单位选择，表示不保证唯一。由两串数重算出来的表依构造便满足比例，不能拿来独立证实规则。
@@ -465,7 +468,7 @@ theorem sameCheckDistinctReadings :
     have h := Nat.mul_lt_mul_of_pos_right (show 1583 < 1683 by decide) p
     exact ⟨h, Nat.ne_of_lt h⟩
 
--- @1683 在排除中被设为否定者的正是反思自己的规定。若扬弃这种被设定性就是返回自身，则能指出一个既由排除所设、又在同一反思中被扬弃的规定。|取 GW 11 第 281 页「它设定自己为否定者」与「这个否定者正是它所扬弃的」两处的同一指称。
+-- @1683 给定发生排除的反思。若它在排除中总设定某个否定者，又扬弃所设的这个否定者，且这样的设定和扬弃使它返回自身，则能指出同一规定既被设定又被扬弃，并得出这一反思返回自身。|取 GW 11 第 281 页「它设定自己为否定者」与「这个否定者正是它所扬弃的」两处的同一指称。模型只跟踪这两项关系中的同一规定。
 theorem theNegativeItPositsAndSublates
     (excluding : X → Prop) (positsAsNegative cancels : X → F → Prop)
     (returns : X → Prop)
@@ -490,7 +493,7 @@ theorem bothDeterminationsInTheReturnToGround
   obtain ⟨l,r⟩ := lowered x a b h
   exact ⟨unity x a b h l r,⟨l,lost x a l⟩,r,lost x b r⟩
 
--- @1684 若上与下是同一关系相反两端，且两端彼此有别，则有上位就有与它相对的下位，有下位也就有与它相对的上位。|第 288 页先说上与下，继而说父与子。各项先作为一个位置出现，角色在关系中定出。
+-- @1684 设上与下互为逆关系，且一项在另一项之上就排除反向也在上。从上位可得一个与它有别的下位，后者不在前者之上。从下位也可得一个与它有别的上位，后者不在前者之下。|第 288 页先说上与下，继而说父与子。各项先作为一个位置出现，角色在关系中定出。
 theorem aboveAndBelowInOneRelation (above below : X → X → Prop)
     (converse : ∀ x y, above x y ↔ below y x) (asymmetric : ∀ x y, above x y → ¬above y x) :
     (∀ x, (∃ y, above x y) → ∃ y, x ≠ y ∧ below y x ∧ ¬above y x) ∧
@@ -504,7 +507,7 @@ theorem aboveAndBelowInOneRelation (above below : X → X → Prop)
     have no := asymmetric _ _ a
     exact ⟨x,fun e => by subst y; exact no a,a,fun b => no ((converse y x).mpr b)⟩
 
--- @1709 目的让工具代为承受外在的作用。若由直接投入这一过程才有相应的磨损，则目的本身可以保存在工具之后，承受磨损的是作手段的客体。|GW 12 第 166 页的「机巧」先涉及谁进入机械过程。此处按这次劳动分别标出目的和客体的位置。
+-- @1709 目的在自己与对象之间置入工具，工具据此进入机械过程，目的本身免于直接承受机械的作用。若工具一经工作就承受磨损，则目的不直接受力，并有同一工具被置入、工作且承受磨损。|GW 12 第 166 页的「机巧」先涉及谁进入机械过程。此处按这次劳动分别标出目的和客体的位置。
 theorem theImplementBearsTheMechanicalAction
     (interposed : X → F → Prop) (directlyExposed : X → Prop)
     (works enduresWear : F → Prop)
@@ -516,18 +519,19 @@ theorem theImplementBearsTheMechanicalAction
   obtain ⟨act,f⟩ := delegation p m hm
   exact ⟨f,m,hm,act,wear m act⟩
 
--- @1709 若制成的房屋和钟表要在使用中才实现规定，使用又把成品作为手段，那么就同一个已制成的对象说，它已经是制作的目的，同时又是使用中的手段。|据第 168–169 页，分开工具所针对的制作和成品的使用。成品的两种地位以不同的目的为参照。
+-- @1709 给定为某一目的制成且实现了自身规定的成品。若它只有经使用和磨损才实现规定，使用又把它作为手段，则可以指出同一成品为某一目的制成，已实现规定，且在使用中既承受磨损又充当手段。|据第 168–169 页，分开工具所针对的制作和成品的使用。黑格尔举房屋和钟表，写到石料、梁木、轮轴所受的压力或摩擦。式中分别记制作所向和使用所向，未要求两者相异。
 theorem finishedPurposeServingAFurtherPurpose
     (producedFor usedFor meansFor : X → F → Prop)
-    (throughUse : ∀ x p, producedFor x p → ∃ q, usedFor x q)
+    (fulfils wearsDown : X → Prop)
+    (throughUse : ∀ x, fulfils x → ∃ q, usedFor x q ∧ wearsDown x)
     (asMeans : ∀ x q, usedFor x q → meansFor x q)
-    (p : F) (produced : ∃ x, producedFor x p) :
-    ∃ x q, producedFor x p ∧ usedFor x q ∧ meansFor x q := by
-  obtain ⟨x,h⟩ := produced
-  obtain ⟨q,use⟩ := throughUse x p h
-  exact ⟨x,q,h,use,asMeans x q use⟩
+    (p : F) (produced : ∃ x, producedFor x p ∧ fulfils x) :
+    ∃ x q, producedFor x p ∧ fulfils x ∧ usedFor x q ∧ wearsDown x ∧ meansFor x q := by
+  obtain ⟨x,h,doneWith⟩ := produced
+  obtain ⟨q,use,wear⟩ := throughUse x doneWith
+  exact ⟨x,q,h,doneWith,use,wear,asMeans x q use⟩
 
--- @1710 活物把外物变为自己的手段，同时剥去外物原有的特殊性。若原有的规定已经消失，被同化的正是先前占有的这一外物。|第 189 页关于占有和同化的同一主词与宾词。特取外物在此过程中丧失的规定。
+-- @1710 若活物占有外物就把它同化、用作手段，同化又使外物失去原有的特殊规定，则活物占有一件原有这类规定的外物时，既同化它又用它作手段，并能指出它失去的一项规定。|第 189 页关于占有和同化的同一主词与宾词。特取外物在此过程中丧失的规定。
 theorem appropriationTransformsTheObject
     (appropriates assimilates uses : X → F → Prop) (former : F → I → Prop)
     (remains : X → F → I → Prop)
@@ -539,20 +543,20 @@ theorem appropriationTransformsTheObject
   obtain ⟨d,p⟩ := before
   exact ⟨u,a,d,p,loss l o d a p⟩
 
--- @1710 若有机体同外物的机械和化学作用进入它自己的内部过程，产物又由这个生命规定，则它既同外物发生这些作用，又通过其产物维持自己的个体性。|第 189 页把肢体与外物的冲突称为再生产的客观环节，产物所归的个体就是起初活动的个体。
+-- @1710 设有机体与外物的作用进入它的内部过程，这次作用的产物由该个体规定，凡由它这样规定的产物都维持这个体。给定这种作用及其产物，即可指出有机体同外物发生作用、规定此次作用的产物并借之维持自身。|第 189 页把肢体与外物的冲突称为再生产的客观环节，把产物系于起初活动的个体。由规定产物达到维持自身，在式中另列为前提。
 theorem externalConflictInTheInternalProcess
     (interacts incorporates : X → F → Prop)
-    (productOf : F → I → Prop) (determines maintains : X → I → Prop)
+    (productOf : X → F → I → Prop) (determines maintains : X → I → Prop)
     (inner : ∀ l o, interacts l o → incorporates l o)
-    (life : ∀ l o p, incorporates l o → productOf o p → determines l p)
+    (life : ∀ l o p, incorporates l o → productOf l o p → determines l p)
     (result : ∀ l p, determines l p → maintains l p)
-    (l : X) (given : ∃ o p, interacts l o ∧ productOf o p) :
-    ∃ o p, interacts l o ∧ productOf o p ∧ determines l p ∧ maintains l p := by
+    (l : X) (given : ∃ o p, interacts l o ∧ productOf l o p) :
+    ∃ o p, interacts l o ∧ productOf l o p ∧ determines l p ∧ maintains l p := by
   obtain ⟨o,p,h,out⟩ := given
   have made := life l o p (inner l o h) out
   exact ⟨o,p,h,out,made,result l p made⟩
 
--- @1710 同一活物先同外在对象相对，再使自己的外在性取另一活的个体的形式。若这一对方属于同一类并保持独立，个体便在同类者的独立存在中同自己相联系。|据第 189–190 页，从自我维持接到类的关系。两者属于同一类并相互独立是后一步新加的规定。
+-- @1710 若作对方的个体同属一类，独立于某个体又要求与它有别，那么给定一个独立于这个体的对方，就有一个与它有别、与它同类且独立于它的对方。|据第 189–190 页，从自我维持接到类的关系。这里只写对方独立于该个体这一方向。第 190 页所说在另一独立个体中与自己相联系，尚未在此表达。
 theorem anotherLivingIndividualAsObject
     (kind : X → F) (other independentOf : X → X → Prop)
     (same : ∀ x y, other x y → kind y = kind x)

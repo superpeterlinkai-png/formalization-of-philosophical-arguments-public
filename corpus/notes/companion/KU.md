@@ -8,7 +8,7 @@
 
 若观看者对宫殿的表象满意而无意得到它，便不能从他的满意推出他想得到宫殿。
 
-**范围**　AA V 204–205。此处的观看者既满意又无意获得宫殿，两项均列作条件。
+**范围**　AA V 204–205。康德论及对象存在与否，取得宫殿只取这一例中的一面。此处的观看者既满意又无意获得宫殿，两项均列作条件。
 
 ~~~text
 ∀ (delighted seeksPossession : Prop), delighted → ¬seeksPossession → ¬(delighted → seeksPossession)
@@ -68,7 +68,7 @@
 
 若有一种最有利于一般认识的调谐，每种这样的调谐又只能由感受确定，就有一种能由感受确定的最有利的调谐。
 
-**范围**　AA V 238–239。存在由康德给出。下项另以等级重建最适条件。
+**范围**　AA V 238–239。byFeeling 在这里指只由感受、无须借助概念来确定。康德断定有这种调谐。下项另以等级重建最适条件。
 
 ~~~text
 ∀ {S : Type} (optimal byFeeling : S → Prop), (∃ (s : S), optimal s) → (∀ (s : S), optimal s → byFeeling s) → ∃ (s : S), optimal s ∧ byFeeling s
@@ -88,7 +88,7 @@
 
 若有一个人人最优的配合，且对每个人来说各自所有最优项都给他相同感受，那么所选最优项上的人际一致，恰好取决于那一个共同最优项上的人际一致。
 
-**范围**　只在一个共同位置比较人与人，允许别处各人感受不同。共同最优可用第 579 项的次序条件取得。
+**范围**　这里只比较各人是否有指定的感受。只在一个共同位置比较人与人，允许别处各人感受不同。共同最优可用第 579 项的次序条件取得。
 
 ~~~text
 ∀ {S A : Type} (fit : A → S → Prop) (rank : A → S → Nat) (felt : A → S → Prop) (chosen : A → S) (common : S), (∀ (a : A), PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) (chosen a)) → (∀ (a : A), PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) common) → (∀ (a : A) (p q : S), PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) p → PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) q → (felt a p ↔ felt a q)) → ((∀ (a b : A), felt a (chosen a) ↔ felt b (chosen b)) ↔ ∀ (a b : A), felt a common ↔ felt b common)
@@ -106,7 +106,7 @@
 
 `Recheck.KU.vocationAndPleasure`　[Lean 声明与证明](../checks/KU.lean#L56) · [原条 0614](../entries/03-KU.md#0614)
 
-若觉察感性尺度不足引起不快，这种不快唤起超感性使命之感，而据此觉察不足又合目的而令人愉快，则这里既有不快也有愉快。
+若觉察感性尺度不足引起不快，这种不快唤起超感性使命之感，而据此觉察不足又合目的而令人愉快，则在已觉察这种不足时，既有不快也有愉快。
 
 **范围**　AA V 258 第 4–9 行。不快与愉快所据关系各有前提。
 

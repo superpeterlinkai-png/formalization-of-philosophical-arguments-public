@@ -641,13 +641,13 @@ of external work described on page 166. Exposure to wear need not mean immediate
 theorem theObjectInterposedAsAMeans :
     ∀ (P O : Type) (actsThrough : P → O → O → Prop) (determines : P → O → Prop) (actsOn : O → O →
       Prop) (exposed : O → Prop) (finiteWork : P → O → Prop), (∀ (p : P) (o : O), (finiteWork p o)
-      → (∃ (m : O), (actsThrough p m o))) → (∀ (p : P) (m o : O), (actsThrough p m o) →
+      → (∃ (m : O), m ≠ o ∧ (actsThrough p m o))) → (∀ (p : P) (m o : O), (actsThrough p m o) →
       (determines p m) ∧ (actsOn m o)) → (∀ (m o : O), (actsOn m o) → (exposed m)) → (∀ (p : P) (o
-      : O), (finiteWork p o) → (∃ (m : O), (determines p m) ∧ (actsOn m o) ∧ (exposed m))) := by
+      : O), (finiteWork p o) → (∃ (m : O), m ≠ o ∧ (determines p m) ∧ (actsOn m o) ∧ (exposed m))) := by
   intro P O through determines actsOn exposed work tool mediates wear p o h
-  obtain ⟨m,hm⟩ := tool p o h
+  obtain ⟨m,ne,hm⟩ := tool p o h
   obtain ⟨directed,act⟩ := mediates p m o hm
-  exact ⟨m,directed,act,wear m o act⟩
+  exact ⟨m,ne,directed,act,wear m o act⟩
 
 /-! ### 生命、认识和实践理念 -/
 
@@ -725,7 +725,7 @@ theorem enrichmentOfTheBeginningInItsResult :
   have now := shows r d new
   exact ⟨keeps a r h,fun same => missing (same ▸ now),d,now,missing⟩
 
-/-- GW 12, 250–252. The backward reference is to the beginning as ground to be exhibited. The
+/-- GW 12, 250–252. The backward reference is to the beginning whose ground is exhibited. The
 premises are drawn from the account of determinations as reflections into self on page 251. -/
 theorem furtherDeterminationAndGroundingTheBeginning :
     ∀ (X D : Type) (advance : X → D → Prop) (reflects : D → Prop) (grounds : D → X → Prop), (∀ (a
@@ -2395,11 +2395,11 @@ theorem thePointWhereTheLineBegins :
     ∀ (X : Type) (boundaryOf endsAt beginsAt elementOf : X → X → Prop) (point line surface solid :
       X), (boundaryOf point line) → (boundaryOf line surface) → (boundaryOf surface solid) → (∀ (x
       y : X), (boundaryOf x y) → (endsAt y x) ∧ (elementOf x y)) → (beginsAt line point) →
-      ((endsAt line point) ∧ (beginsAt line point)) ∧ (∃ (x : X), (elementOf point x) ∧ (elementOf
-      x surface) ∧ (endsAt x point)) ∧ (elementOf surface solid) := by
+      ((endsAt line point) ∧ (beginsAt line point)) ∧ ((elementOf point line) ∧ (elementOf
+      line surface)) ∧ (elementOf surface solid) := by
   intro X boundaryOf endsAt beginsAt elementOf point line surface solid p l s principle start
   obtain ⟨stop,part⟩ := principle point line p
-  exact ⟨⟨stop,start⟩,⟨line,part,(principle line surface l).2,stop⟩,(principle surface solid s).2⟩
+  exact ⟨⟨stop,start⟩,⟨part,(principle line surface l).2⟩,(principle surface solid s).2⟩
 
 /-- GW 11, 70–72. Q is restricted to the determinations Hegel treats as constitutive in this
 account of quality. The converse in the first premise reads page 72 as requiring what belongs to
@@ -3061,12 +3061,12 @@ theorem whatRemainsWhenCompositionIsRemoved :
     ∀ (X S : Type) (stripped : S → Prop) (substantial simple composite : X → Prop) (remains : S →
       X → Prop), (∃ (s : S), (stripped s)) → (∀ (s : S), (stripped s) → (∃ (x : X), (substantial
       x) ∧ (remains s x))) → (∀ (s : S) (x : X), (stripped s) → (remains s x) → ¬composite x) → (∀
-      (x : X), (substantial x) → ¬composite x → (simple x)) → (∃ (x : X), (substantial x) ∧
+      (x : X), (substantial x) → ¬composite x → (simple x)) → (∃ (s : S) (x : X), stripped s ∧ substantial x ∧ remains s x ∧
       (simple x)) := by
   intro X S stripped substantial simple composite remains possible stays gone basic
   obtain ⟨s,p⟩ := possible
   obtain ⟨x,h,r⟩ := stays s p
-  exact ⟨x,h,basic x h (gone s x p r)⟩
+  exact ⟨s,x,p,h,r,basic x h (gone s x p r)⟩
 
 /-- GW 11, 117–118. The dependencies record Hegel’s reading of the parenthesis and the closing
 sentence. Calling a relation contingent and calling it an external state are taken to carry the
@@ -3115,7 +3115,7 @@ theorem whatItTakesToApplyBothArgumentsToTheSameThing :
       x) → (manifold x)) → (∀ (x : X), (manifold x) → (composite x)) → (∀ (x : X), (simple x) →
       ¬composite x) → (∃ (x : X), (substantial x) ∧ (simple x) ∧ ¬spatialPart x) := by
   intro X S stripped substantial simple composite remains spatialPart occupiesSpace manifold possible stays gone basic spatial many comp excludes
-  obtain ⟨x,q,s⟩ := whatRemainsWhenCompositionIsRemoved X S stripped substantial simple composite remains possible stays gone basic
+  obtain ⟨_,x,_,q,_,s⟩ := whatRemainsWhenCompositionIsRemoved X S stripped substantial simple composite remains possible stays gone basic
   exact ⟨x,q,s,fun p => anAllegedlySimplePartOccupyingSpace X spatialPart occupiesSpace manifold composite simple spatial many comp excludes x p s⟩
 
 /-- GW 11, 117–119. This distinction comes from Kant’s note at AA III 304, lines 3–11, read
@@ -3446,11 +3446,13 @@ theorem theDeterminateCountWithinTheNumber :
 inequalities are needed for strict comparison of the counts, not for equality of the measured
 totals. -/
 theorem increasingTheUnitChangesTheCount :
-    ∀ (u k n : Nat), 1 < k → 0 < n → (measured (u * k) n) = (measured u (k * n)) ∧ n < k * n := by
-  intro u k n h p
+    ∀ (u k n : Nat), (measured (u * k) n) = (measured u (k * n)) ∧ (1 < k → 0 < n → n < k * n) := by
+  intro u k n
+  refine ⟨Nat.mul_assoc _ _ _,?_⟩
+  intro h p
   have more := Nat.mul_lt_mul_of_pos_right h p
   rw [Nat.one_mul] at more
-  exact ⟨Nat.mul_assoc _ _ _,more⟩
+  exact more
 
 /-- GW 11, 127–128. The proof uses only equality and a point on the circle. It isolates the
 comparison Hegel mentions without attempting to define the entire locus. -/
@@ -3596,14 +3598,14 @@ theorem theTenthNumberIsTen :
 multitude inside an extensive magnitude to a relation to other intensities on the scale. -/
 theorem theDegreeDeterminedAmongOtherDegrees :
     ∀ (D : Type) (determinate simple : D → Prop) (dependsForNumberOn insideAsPart inRelationTo : D
-      → D → Prop), (∀ (d : D), (determinate d) → (∃ (e : D), (dependsForNumberOn d e))) → (∀ (d e
+      → D → Prop), (∀ (d : D), (determinate d) → (∃ (e : D), e ≠ d ∧ (dependsForNumberOn d e))) → (∀ (d e
       : D), (dependsForNumberOn d e) → (insideAsPart e d) ∨ (inRelationTo d e)) → (∀ (d : D),
       (simple d) → (∀ (e : D), ¬insideAsPart e d)) → (∀ (d : D), (simple d) → (determinate d) → (∃
-      (e : D), (dependsForNumberOn d e) ∧ (inRelationTo d e) ∧ ¬insideAsPart e d)) := by
+      (e : D), e ≠ d ∧ (dependsForNumberOn d e) ∧ (inRelationTo d e) ∧ ¬insideAsPart e d)) := by
   intro D determinate simple dependsForNumberOn insideAsPart inRelationTo needs kinds single d s q
-  obtain ⟨e,n⟩ := needs d q
+  obtain ⟨e,other,n⟩ := needs d q
   have no := single d s e
-  exact ⟨e,n,(kinds d e n).resolve_left no,no⟩
+  exact ⟨e,other,n,(kinds d e n).resolve_left no,no⟩
 
 /-- GW 11, 134–135. The premise relating the degree to its own amount is Hegel’s positive claim in
 this passage. The neighbouring degrees supply the comparisons. -/
@@ -4246,18 +4248,18 @@ theorem decimalShortfall (n : Nat) :
 /-- GW 11, 159–160. For each positive rational tolerance all sufficiently long truncations have
 smaller errors. No truncation is exact. -/
 theorem decimalPrecision (e : Nat × Nat) (pe : proper e) :
-    ∃ N, ∀ n, N ≤ n → below (rest n,7*10^n) e ∧ ¬ sameRatio (digits n,10^n) (2,7) := by
-  refine ⟨e.2,fun n hn => ?_⟩
+    (∃ N, ∀ n, N ≤ n → below (rest n,7*10^n) e) ∧ (∀ n, ¬ sameRatio (digits n,10^n) (2,7)) := by
+  refine ⟨⟨e.2,fun n hn => ?_⟩,fun n => Nat.ne_of_lt (decimalShortfall n).2.2.2⟩
   have grow : n < 10^n := by
     clear hn
     induction n with
     | zero => decide
     | succ m ih => rw [Nat.pow_succ]; omega
-  obtain ⟨_,_,small,less⟩ := decimalShortfall n
-  exact ⟨Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left (Nat.lt_of_le_of_lt hn grow)
+  obtain ⟨_,_,small,_⟩ := decimalShortfall n
+  exact Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left (Nat.lt_of_le_of_lt hn grow)
       (decimalShortfall n).2.1)
     (Nat.le_trans (Nat.mul_le_mul_right _ (Nat.le_of_lt small))
-      (Nat.le_mul_of_pos_left _ pe.1)),Nat.ne_of_lt less⟩
+      (Nat.le_mul_of_pos_left _ pe.1))
 
 def fitsDigits (a b : Nat) :=
   ∀ n, b*digits n ≤ a*10^n ∧ a*10^n < b*(digits n + 1)
@@ -4929,27 +4931,27 @@ theorem qualityBoundToItsMeasure :
 /-- GW 11, 193. The length and the place where it is taken stay fixed. Pairs with positive
 denominators express fractional units. -/
 theorem choosingAPartOfThePendulum :
-    ∀ (length m n : Nat), 0 < length → 0 < m → 0 < n → (sameRatio ((length * m , m)) ((length * n
-      , n))) ∧ ((sameRatio ((length , m)) ((length , n))) ↔ m = n) ∧ ((below ((length , m))
+    ∀ (length m n : Nat), 0 < length → 0 < m → 0 < n → (sameRatio ((length * m , m)) ((length , 1))) ∧
+      (sameRatio ((length * n , n)) ((length , 1))) ∧ ((sameRatio ((length , m)) ((length , n))) ↔ m = n) ∧ ((below ((length , m))
       ((length , n))) ↔ n < m) := by
   intro length m n pos pm _
-  refine ⟨?_,(otherTermMatters _ _ _ pos pm).1,?_⟩
-  · change length*m*n=length*n*m
-    exact Nat.mul_right_comm _ _ _
+  refine ⟨?_,?_,(otherTermMatters _ _ _ pos pm).1,?_⟩
+  · exact Nat.mul_one (length*m)
+  · exact Nat.mul_one (length*n)
   · exact ⟨fun h => Nat.lt_of_mul_lt_mul_left h,fun h => Nat.mul_lt_mul_of_pos_left h pos⟩
 
 /-- GW 11, 193. When a common positive unit is replaced by another, the ordering and equality of
 the two readings are preserved. A positive quantity has the same reading in both units just when
 they are equal. -/
-theorem measuringStick (a b u v : Nat) (pa : 0<a) (pu : 0<u) (pv : 0<v) :
+theorem measuringStick (a b u v : Nat) (pu : 0<u) (pv : 0<v) :
     (below (a,u) (b,u) ↔ below (a,v) (b,v)) ∧
     (sameRatio (a,u) (b,u) ↔ sameRatio (a,v) (b,v)) ∧
-    (sameRatio (a,u) (a,v) ↔ u=v) := by
+    (0 < a → (sameRatio (a,u) (a,v) ↔ u=v)) := by
   refine ⟨⟨fun h => Nat.mul_lt_mul_of_pos_right (Nat.lt_of_mul_lt_mul_right h) pv,
     fun h => Nat.mul_lt_mul_of_pos_right (Nat.lt_of_mul_lt_mul_right h) pu⟩,
     ⟨fun h => congrArg (· * v) (Nat.mul_right_cancel pu h),
      fun h => congrArg (· * u) (Nat.mul_right_cancel pv h)⟩,
-    (otherTermMatters _ _ _ pa pu).1⟩
+    fun pa => (otherTermMatters _ _ _ pa pu).1⟩
 
 /-- GW 11, 194–195. A constant increment at each step is equivalent to the formula giving the
 initial value plus the step count measured in that increment. -/
@@ -4986,8 +4988,8 @@ theorem specifiedSteps (n : Nat) :
     have two : 4=k*2 := h 2
     omega
 
-/-- GW 11, 197. A pair of unequal ratios is assumed. The calculation reconstructs the consequence
-Hegel draws from variation of specific heats, without supplying a thermal law. -/
+/-- GW 11, 197. The calculation assumes unequal ratios at the two comparisons. It tests
+constancy of the ratio across those comparisons. The thermal data enter as assumptions. -/
 theorem capacitiesAtDifferentTemperatures :
     ∀ (heatA heatB : Nat → Nat) (s t : Nat), 0 < (heatB s) → 0 < (heatB t) → ¬(sameRatio (((heatA
       s) , (heatB s))) (((heatA t) , (heatB t)))) → ¬(∃ (p q : Nat), 0 < q ∧ (∀ (u : Nat), 0 <
@@ -7044,12 +7046,12 @@ theorem severalGroundsOfPunishment :
 proof makes it a sufficient condition of manifestation. -/
 theorem propertyInRelationToAnotherThing :
     ∀ (X P : Type) (shows : X → P → X → Prop) (possesses suited : X → P → Prop), (∀ (x y : X) (p :
-      P), (shows x p y) → (possesses x p) ∧ (suited y p)) → (∀ (x y : X) (p : P), ¬suited y p →
+      P), (shows x p y) → x ≠ y ∧ (possesses x p) ∧ (suited y p)) → (∀ (x y : X) (p : P), ¬suited y p →
       ¬shows x p y) ∧ (∀ (x : X) (p : P), (∃ (y : X), (shows x p y)) → (possesses x p) ∧ (∃ (y :
-      X), (suited y p))) := by
+      X), x ≠ y ∧ (suited y p))) := by
   intro X P shows possesses suited requires
-  exact ⟨fun x y p unfit manifests => unfit (requires x y p manifests).2,
-    fun x p ⟨y,h⟩ => ⟨(requires x y p h).1,y,(requires x y p h).2⟩⟩
+  exact ⟨fun x y p unfit manifests => unfit (requires x y p manifests).2.2,
+    fun x p ⟨y,h⟩ => ⟨(requires x y p h).2.1,y,(requires x y p h).1,(requires x y p h).2.2⟩⟩
 
 /-- GW 11, 338–339. Occupying the same point is a premise of Hegel's account of the thing. It is
 stronger than sharing a volume, as in the example of water vapour in air. -/
@@ -7441,12 +7443,12 @@ theorem relativeCentresMediateDependentObjects :
 distinct premises from the transition to chemism. -/
 theorem theOpposedObjectOfStriving :
     ∀ (X D : Type) (bears : X → D → Prop) (opposed : D → D → Prop) (seeks : X → X → Prop), (∀ (x :
-      X) (d : D), (bears x d) → (∃ (e : D), (opposed d e) ∧ (∃ (y : X), (bears y e)))) → (∀ (x y :
-      X) (d e : D), (bears x d) → (opposed d e) → (bears y e) → (seeks x y)) → (∀ (x : X) (d : D),
-      (bears x d) → (∃ (y : X) (e : D), (seeks x y) ∧ (bears y e) ∧ (opposed d e))) := by
+      X) (d : D), (bears x d) → (∃ (e : D), (opposed d e) ∧ (∃ (y : X), y ≠ x ∧ (bears y e)))) → (∀ (x y :
+      X) (d e : D), (bears x d) → (opposed d e) → (bears y e) → y ≠ x → (seeks x y)) → (∀ (x : X) (d : D),
+      (bears x d) → (∃ (y : X) (e : D), y ≠ x ∧ (seeks x y) ∧ (bears y e) ∧ (opposed d e))) := by
   intro X D bears opposed seeks objective directed x d hx
-  obtain ⟨e,op,y,hy⟩ := objective x d hx
-  exact ⟨y,e,directed x y d e hx op hy,hy,op⟩
+  obtain ⟨e,op,y,ne,hy⟩ := objective x d hx
+  exact ⟨y,e,ne,directed x y d e hx op hy ne,hy,op⟩
 
 /-- GW 12, 150–153. Hegel limits this dependence to the process which presupposes the difference
 and is extinguished in its product. The third syllogism concerns the production of a
@@ -7724,13 +7726,13 @@ conclusion and beginning relations share a content without imposing an external 
 theorem eachScienceShowsItsSuccessorInItsConclusion :
     ∀ (S C : Type) (conclusion beginning : S → C → Prop) (returnsToStart : C → S → Prop), (∀ (s :
       S) (c : C), (conclusion s c) → (returnsToStart c s)) → (∀ (s : S) (c : C), (conclusion s c)
-      → (returnsToStart c s) → (∃ (t : S), (beginning t c))) → (∀ (s : S), (∃ (c : C), (conclusion
-      s c)) → (∃ (c : C) (t : S), (conclusion s c) ∧ (returnsToStart c s) ∧ (beginning t c))) := by
+      → (returnsToStart c s) → (∃ (t : S), t ≠ s ∧ (beginning t c))) → (∀ (s : S), (∃ (c : C), (conclusion
+      s c)) → (∃ (c : C) (t : S), t ≠ s ∧ (conclusion s c) ∧ (returnsToStart c s) ∧ (beginning t c))) := by
   intro S C conclusion beginning returns back opens s
   rintro ⟨c,h⟩
   have r := back s c h
-  obtain ⟨t,b⟩ := opens s c h r
-  exact ⟨c,t,h,r,b⟩
+  obtain ⟨t,ne,b⟩ := opens s c h r
+  exact ⟨c,t,ne,h,r,b⟩
 
 /-- GW 12, 252–253. The connection between freedom and this form of externality is an explicit
 premise from page 253. The passage treats the determination as a free release, distinct from the

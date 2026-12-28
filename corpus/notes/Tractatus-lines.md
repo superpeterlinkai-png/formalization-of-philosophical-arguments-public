@@ -122,7 +122,7 @@
 
 ### 2.0131
 
-空间对象必在无限空间中，空间点是一个自变量位置。视野里的斑点可以不红，却必须有颜色。音有音高，触觉对象有硬度。
+空间对象必在无限空间中，空间点是一个自变量位置。视野里的斑点可以不红，却必须有颜色。音必有音高，触觉对象必有硬度。
 
 [1921 德 200](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=16>) · [1922 德 32](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=35>) · [1922 英 33](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=36>) · [1933 德 32](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=36>) · [1933 英 33](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=37>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=96>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=28>)
 
@@ -658,7 +658,7 @@
 
 ### 3.12
 
-表达思想用的是命题记号，把它放在对世界的投影关系里，才谈到命题。
+表达思想用的是命题记号，把它放在对世界的投影关系里，才谈到命题。第 2933 项用名称间的排列说明投影，第 2935 项只讨论真值函项在换写时怎样保真。
 
 [1921 德 204](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=20>) · [1922 德 44](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=47>) · [1922 英 45](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=48>) · [1933 德 44](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=48>) · [1933 英 45](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=49>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=102>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=33>)
 
@@ -860,7 +860,7 @@
 
 ### 3.315
 
-让一个成分可变，所得的一类命题通常还依赖其余部分怎样约定。把一切靠约定才有所指的记号都换成变量，余下的这一类就只依赖命题本性，对应于逻辑形式、逻辑原型。
+让一个成分可变，所得的一类命题通常还依赖其余部分怎样约定。把一切靠约定才有所指的记号都换成变量，余下的这一类就只依赖命题本性，对应于逻辑形式、逻辑原型。第 2958 项比较的是开放一个和两个位置时所得的命题类。
 
 [1921 德 207](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=23>) · [1922 德 52](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=55>) · [1922 英 53](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=56>) · [1933 德 52](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=56>) · [1933 英 53](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=57>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=105>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=36>)
 
@@ -958,15 +958,13 @@
 
 [1921 德 209](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=25>) · [1922 德 56](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=59>) · [1922 英 57](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=60>) · [1933 德 56](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=60>) · [1933 英 57](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=61>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=107>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=38>)
 
-重构　[2972](entries/10-Wittgenstein.md#2972)
-
 ### 3.333
 
 函数记号已经含有自变量的原型，又不能含有自身。在 1922 年的 F(F(fx)) 里，内层形式为 φ(fx)，外层为 ψ(φ(fx))。共用字母 F 掩住了两个位置的不同。末行另以 u 改写，详见异文校读。
 
 [1921 德 209](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=25>) · [1922 德 56](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=59>) · [1922 英 57](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=60>) · [1933 德 56](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=60>) · [1933 英 57](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=61>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=107>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=38>)
 
-重构　[2962](entries/10-Wittgenstein.md#2962) · [2964](entries/10-Wittgenstein.md#2964) · [2965](entries/10-Wittgenstein.md#2965) · [2966](entries/10-Wittgenstein.md#2966) · [2967](entries/10-Wittgenstein.md#2967) · [2968](entries/10-Wittgenstein.md#2968) · [2969](entries/10-Wittgenstein.md#2969) · [2970](entries/10-Wittgenstein.md#2970) · [2971](entries/10-Wittgenstein.md#2971)
+重构　[2962](entries/10-Wittgenstein.md#2962) · [2964](entries/10-Wittgenstein.md#2964) · [2965](entries/10-Wittgenstein.md#2965) · [2966](entries/10-Wittgenstein.md#2966) · [2967](entries/10-Wittgenstein.md#2967) · [2968](entries/10-Wittgenstein.md#2968) · [2969](entries/10-Wittgenstein.md#2969) · [2971](entries/10-Wittgenstein.md#2971) · [2972](entries/10-Wittgenstein.md#2972)
 
 ### 3.334
 
@@ -1052,7 +1050,7 @@
 
 ### 3.42
 
-每一命题只定一处，却得给出整个逻辑空间，否则否定、逻辑和与积会再引进新坐标。
+每一命题只定一处，却得给出整个逻辑空间，否则否定、逻辑和与积会在配列中不断引入新的元素（in Koordination）。
 
 [1921 德 211](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=27>) · [1922 德 60](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=63>) · [1922 英 61](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=64>) · [1933 德 60](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=64>) · [1933 英 61](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=65>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=109>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=40>)
 
@@ -1430,7 +1428,7 @@ fa 显示对象 a 在它的意思中。把 fa 和 ga 合看，又显示两句说
 
 ### 4.124
 
-情形的内在性质在呈现它的命题中也成为内在性质。再断言命题有它或没有它，作者认为同样失当。
+一种可能情形的内在性质，借呈现这种情形的命题所具有的内在性质表现出来。断言命题具有某一形式性质，或否认它具有这一性质，两者同样无意义（unsinnig）。
 
 [1921 德 219](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=35>) · [1922 德 80](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=83>) · [1922 英 81](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=84>) · [1933 德 80](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=84>) · [1933 英 81](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=85>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=117>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=48>)
 
@@ -1466,7 +1464,7 @@ fa 显示对象 a 在它的意思中。把 fa 和 ga 合看，又显示两句说
 
 ### 4.126
 
-名字显示它指对象，数码显示它指数。一般概念能以函数表示，形式概念则见于符号所共有的特征。把这个特征固定，别处可变，便以命题变量表达形式概念。
+名字显示它指对象，数码显示它指数。真正的概念（eigentliche Begriffe）能以函数表示，形式概念则见于符号所共有的特征。把这个特征固定，别处可变，便以命题变量表达形式概念。
 
 [1921 德 219](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=35>) · [1922 德 82](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=85>) · [1922 英 83](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=86>) · [1933 德 82](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=86>) · [1933 英 83](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=87>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=118>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=49>)
 
@@ -1512,13 +1510,13 @@ fa 显示对象 a 在它的意思中。把 fa 和 ga 合看，又显示两句说
 
 ### 4.128
 
-从逻辑形式无数，作者说到逻辑中没有特出的数，继而排除哲学上的一元论、二元论等。
+逻辑形式不受数的规定。这里依 1922 年英译 anumerical 读 zahllos。维特根斯坦由此推出逻辑中没有特出的数，继而排除哲学上的一元论、二元论等。
 
 [1921 德 221](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=37>) · [1922 德 86](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=89>) · [1922 英 87](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=90>) · [1933 德 86](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=90>) · [1933 英 87](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=91>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=120>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=51>)
 
 ### 4.2
 
-一些事态成立，一些不成立。命题的意思在于它同哪些这样的可能情形相合，同哪些不合。
+事态可以成立，也可以不成立。命题的意思在于它同哪些这样的可能情形相合，同哪些不合。
 
 [1921 德 221](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=37>) · [1922 德 86](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=89>) · [1922 英 87](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=90>) · [1933 德 86](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=90>) · [1933 英 87](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=91>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=120>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=51>)
 
@@ -1600,7 +1598,7 @@ fa 显示对象 a 在它的意思中。把 fa 和 ga 合看，又显示两句说
 
 ### 4.27
 
-n 个事态可有任意几项成立，其余不成立。按成立项的个数 ν 从 0 到 n，将各个组合数 C(n,ν) 相加，得 Kₙ，也就是 2ⁿ。
+n 个事态可有任意几项成立，其余不成立。按成立项的个数 ν 从 0 到 n，将各个组合数 C(n,ν) 相加，得 Kₙ，也就是 2ⁿ。第 3020 项另核对各种组合是否都能取到。
 
 [1921 德 223](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=39>) · [1922 德 90](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=93>) · [1922 英 91](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=94>) · [1933 德 90](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=94>) · [1933 英 91](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=95>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=121>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=52>)
 
@@ -1692,7 +1690,7 @@ n 个基本命题能有的各组真值条件可以列出次序。
 
 ### 4.46
 
-两端是全真和全假，分别叫重言式和矛盾式。
+两端是全真和全假，分别叫重言式和矛盾式。第 3014 项按所给指派检验这两端。
 
 [1921 德 225](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=41>) · [1922 德 96](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=99>) · [1922 英 97](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=100>) · [1933 德 96](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=100>) · [1933 英 97](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=101>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=124>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=55>)
 
@@ -1792,7 +1790,7 @@ n 个基本命题能有的各组真值条件可以列出次序。
 
 ### 5.02
 
-+ 的下标 c 按约定标出基数加法，可以改用一个记号。∼p 中的 p 则是自项，必须先懂 p 才懂 ∼p。维特根斯坦据此批评弗雷格，又用 Julius Cäsar 中的 Julius 说明指标可以是描述的一部分。
++ 的下标 c 按约定标出基数加法，可以改用一个记号。∼p 中的 p 则是自项，必须先懂 p 才懂 ∼p。维特根斯坦说，若自己没有弄错，弗雷格关于命题和函数意谓的理论就出于对自项和指标的混淆，又用 Julius Cäsar 中的 Julius 说明指标可以是描述的一部分。
 
 [1921 德 228](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=44>) · [1922 德 102](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=105>) · [1922 英 103](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=106>) · [1933 德 102](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=106>) · [1933 英 103](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=107>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=126>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=57>)
 
@@ -1880,7 +1878,7 @@ p 与 q 的合取同时肯定两句。若没有一个有意义的命题同时肯
 
 ### 5.132
 
-若 p 从 q 推出，就可由 q 推断 p。怎样推断、凭什么推断，作者说只须看这两个命题本身。他因此说，弗雷格和罗素用来给推断提供理由的「推断律」是 sinnlos，也是多余的。
+若 p 从 q 推出，就可由 q 推断 p。怎样推断、凭什么推断，作者说只须看这两个命题本身。他因此说，弗雷格和罗素用来给推断提供理由的「推断律」是 sinnlos，也会是多余的。
 
 [1921 德 230](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=46>) · [1922 德 108](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=111>) · [1922 英 109](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=112>) · [1933 德 108](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=112>) · [1933 英 109](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=113>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=129>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=59>)
 
@@ -1950,13 +1948,13 @@ p 能从 q 推出，q 又能从 p 推出。维特根斯坦说，二者是同一�
 
 ### 5.143
 
-一无所共有的命题仍以重言式为共同者。作者又把矛盾式说成没有哪句同另一句共有的那种「共同者」。末句的比方是，矛盾式在诸命题的外界，重言式是没有实质的中心。
+一无所共有的命题仍以重言式为共同者。作者又把矛盾式说成没有哪句同另一句共有的那种「共同者」。末句的比方是，矛盾式是诸命题的外边界，重言式是没有实质的中心。
 
 [1921 德 230](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=46>) · [1922 德 110](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=113>) · [1922 英 111](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=114>) · [1933 德 110](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=114>) · [1933 英 111](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=115>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=129>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=60>)
 
 ### 5.15
 
-r 给 s 的概率，按共同真行数与 r 真行数的比来量。
+r 给 s 的概率，按共同真行数与 r 真行数的比来量。分母为零时的限制见第 3028 项。
 
 [1921 德 231](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=47>) · [1922 德 110](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=113>) · [1922 英 111](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=114>) · [1933 德 110](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=114>) · [1933 英 111](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=115>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=130>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=60>)
 
@@ -2248,7 +2246,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 5.461
 
-析取和蕴涵须用括号，括号的作用提示我们重新看所谓原记号。
+析取和蕴涵须用括号，这已经提示，这两个看似原始的记号并非真正的原记号。括号本身也没有独立的所指。
 
 [1921 德 237](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=53>) · [1922 德 126](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=129>) · [1922 英 127](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=130>) · [1933 德 126](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=130>) · [1933 英 127](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=131>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=136>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=66>)
 
@@ -2260,7 +2258,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 5.47
 
-凡关于命题形式先天地能说的，都须能一次说出。fa 同 (∃x).fx.x=a 说的一样，基本命题里已经有了所有逻辑运算。维特根斯坦称一切命题依其本性所共有的一般命题形式为那个唯一的逻辑常项。
+凡关于命题形式先天地能说的，都须能一次说出。fa 同 (∃x).fx.x=a 说的一样，基本命题里已经有了所有逻辑运算。维特根斯坦说，或可称一切命题依其本性所共有的一般命题形式为那个唯一的逻辑常项。
 
 [1921 德 237](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=53>) · [1922 德 126](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=129>) · [1922 英 127](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=130>) · [1933 德 126](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=130>) · [1933 英 127](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=131>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=136>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=67>)
 
@@ -2308,7 +2306,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 5.4733
 
-弗雷格说每个合规则构成的命题都须有意义。维特根斯坦说每个可能的命题都合规则，若没有意义，只能是有些部分还没获给所指。identisch 作等号和作形容词属不同符号。前一种用法有了规定，后一种仍可缺少规定。
+按维特根斯坦的转述，弗雷格说每个合规则构成的命题都须有意义。维特根斯坦说每个可能的命题都合规则，若没有意义，只能是有些部分还没获给所指。identisch 作等号和作形容词属不同符号。前一种用法有了规定，后一种仍可缺少规定。
 
 [1921 德 238](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=54>) · [1922 德 128](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=131>) · [1922 英 129](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=132>) · [1933 德 128](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=132>) · [1933 英 129](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=133>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=137>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=67>)
 
@@ -2364,7 +2362,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 5.51
 
-若 ξ 只取一个值 p，N(ξ̄) 就是 ∼p。若取两个值 p、q，便是 ∼p 与 ∼q 的合取，「既非 p 亦非 q」。
+若 ξ 只取一个值 p，N(ξ̄) 就是 ∼p。若取两个值 p、q，便是 ∼p 与 ∼q 的合取，「既非 p 亦非 q」。第 3192 项以 p 重复两次说明如何写出 ∼p。
 
 [1921 德 239](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=55>) · [1922 德 132](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=135>) · [1922 英 133](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=136>) · [1933 德 132](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=136>) · [1933 英 133](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=137>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=139>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=69>)
 
@@ -2420,7 +2418,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 5.521
 
-作者把「所有」这个概念同真值函数分开。他认为弗雷格和罗素把一般性同逻辑积或逻辑和一起引入，反使人难于理解包含这两个观念的存在句和全称句。
+作者把「所有」这个概念同真值函数分开。他认为弗雷格和罗素把一般性同逻辑积或逻辑和一起引入，反使人难于理解包含这两个观念的存在句和全称句。第 3051 项另写出一族句子没有任何真例的条件。
 
 [1921 德 241](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=57>) · [1922 德 134](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=137>) · [1922 英 135](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=138>) · [1933 德 134](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=138>) · [1933 英 135](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=139>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=140>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=70>)
 
@@ -2592,7 +2590,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 5.55
 
-作者要求先天地回答基本命题有何种可能形式。可是有所指相异的名字若干，无从给出，因而基本命题的组成也无从给出。
+作者要求先天地回答基本命题有何种可能形式。可是无法指明所指各异的名字有多少，因而基本命题的组成也无从给出。
 
 [1921 德 244](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=60>) · [1922 德 144](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=147>) · [1922 英 145](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=148>) · [1933 德 144](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=148>) · [1933 英 145](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=149>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=144>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=74>)
 
@@ -2616,7 +2614,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 5.553
 
-罗素说不同数量的东西之间可以有简单关系。究竟是哪些数？凭什么决定？靠经验吗？维特根斯坦重提，哪个数也没有特出的地位。
+按维特根斯坦的转述，罗素说不同数量的东西之间可以有简单关系。究竟是哪些数？凭什么决定？靠经验吗？维特根斯坦重提，哪个数也没有特出的地位。
 
 [1921 德 245](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=61>) · [1922 德 146](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=149>) · [1922 英 147](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=150>) · [1933 德 146](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=150>) · [1933 英 147](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=151>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=145>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=74>)
 
@@ -2692,7 +2690,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 5.61
 
-逻辑充满世界，世界的界限也是逻辑的界限。若能在逻辑里列举世界有这个而没有那个，就仿佛能站到界限另一边去排除可能。作者最后从不能思说到不能说。
+逻辑充满世界，世界的界限也是逻辑的界限。若能在逻辑里列举世界有这个而没有那个，就仿佛能站到界限另一边去排除可能。末句说，不能思的也就不能说。第 3176 项给出这一步用到的前提。
 
 [1921 德 246](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=62>) · [1922 德 148](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=151>) · [1922 英 149](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=152>) · [1933 德 148](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=152>) · [1933 英 149](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=153>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=146>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=76>)
 
@@ -2768,7 +2766,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.001
 
-维特根斯坦用一句话读上式，每一命题都是从基本命题出发，相继应用 N 的结果。
+维特根斯坦用一句话读上式，每一命题都是从基本命题出发，相继应用 N 的结果。第 3044 项给出有限式的改写，第 3065 项再列出从真值表造式的有限性条件。
 
 [1921 德 248](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=64>) · [1922 德 152](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=155>) · [1922 英 153](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=156>) · [1933 德 152](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=156>) · [1933 英 153](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=157>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=148>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=77>)
 
@@ -2814,7 +2812,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.03
 
-[0, ξ, ξ + 1] 表示整数的一般形式。这一写法以零开头，逐次加一。
+[0, ξ, ξ + 1] 表示整数的一般形式。这一写法以零开头，逐次加一，因此这里所列的是非负整数。
 
 [1921 德 249](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=65>) · [1922 德 154](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=157>) · [1922 英 155](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=158>) · [1933 德 154](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=158>) · [1933 英 155](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=159>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=149>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=78>)
 
@@ -2904,7 +2902,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.1221
 
-若 p ⊃ q 是重言式，q 就从 p 推出。同样，能从 p ⊃ q 和 p 推出 q，这一点可以直接从两句看出，也可以把推理合写成一个重言式来显示。
+若 p ⊃ q 是重言式，q 就从 p 推出。同样，能从 p ⊃ q 和 p 推出 q，这一点可以直接从两句看出，也可以把推理合写成一个重言式来显示。后一个例子见第 3087、3101 项。
 
 [1921 德 252](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=68>) · [1922 德 162](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=165>) · [1922 英 163](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=166>) · [1933 德 162](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=166>) · [1933 英 163](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=167>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=152>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=81>)
 
@@ -2944,7 +2942,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.1232
 
-「一切人都会死」的普遍性是偶然的。维特根斯坦把逻辑的普遍性称作本质的。罗素的可化约公理在他看来即使为真，也只能靠有利的偶然情况才真。
+「一切人都会死」的普遍性是偶然的。维特根斯坦说，可把逻辑的普遍有效性称作本质的。罗素的可化约公理一类命题不属逻辑命题，这就解释了我们何以觉得它们即使为真，也只能靠有利的偶然情况才真。
 
 [1921 德 252](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=68>) · [1922 德 162](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=165>) · [1922 英 163](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=166>) · [1933 德 162](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=166>) · [1933 英 163](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=167>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=153>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=82>)
 
@@ -2966,7 +2964,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.125
 
-可预先给出一切真的逻辑命题的描述。
+即使依照旧的逻辑观，也可预先给出一切「真的」逻辑命题的描述。
 
 [1921 德 253](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=69>) · [1922 德 164](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=167>) · [1922 英 165](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=168>) · [1933 德 164](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=168>) · [1933 英 165](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=169>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=153>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=82>)
 
@@ -3000,7 +2998,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.1263
 
-由别的句子证明一个有义命题与在逻辑之内证明须分开。
+由别的句子证明一个有义命题与在逻辑之内证明须分开。第 3101 项分别处理有前提和无前提的证明。
 
 [1921 德 254](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=70>) · [1922 德 166](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=169>) · [1922 英 167](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=170>) · [1933 德 166](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=170>) · [1933 英 167](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=171>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=154>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=83>)
 
@@ -3072,7 +3070,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 [1921 德 255](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=71>) · [1922 德 168](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=171>) · [1922 英 169](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=172>) · [1933 德 168](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=172>) · [1933 英 169](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=173>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=155>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=84>)
 
-重构　[3108](entries/10-Wittgenstein.md#3108) · [3109](entries/10-Wittgenstein.md#3109) · [3110](entries/10-Wittgenstein.md#3110)
+重构　[2970](entries/10-Wittgenstein.md#2970) · [3108](entries/10-Wittgenstein.md#3108) · [3109](entries/10-Wittgenstein.md#3109) · [3110](entries/10-Wittgenstein.md#3110)
 
 ### 6.231
 
@@ -3208,7 +3206,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.342
 
-任一幅这样的图都能用某种形状的网来描述。指明用哪张网、细到什么程度就能把这幅图完全描出，才说出了图的特点。同样，牛顿力学能怎样描述这个世界，哪一种力学描述起来更简单，都告诉我们一些关于世界的事。
+用形状已给定的网能够描述这样的图，对这一类图都成立。指出用特定形状的网细到哪一步就可以把这幅图完全描出，才说出了图的特点。同样，牛顿力学能怎样描述这个世界，哪一种力学描述起来更简单，都告诉我们一些关于世界的事。
 
 [1921 德 257](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=73>) · [1922 德 174](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=177>) · [1922 英 175](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=178>) · [1933 德 174](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=178>) · [1933 英 175](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=179>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=158>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=87>)
 
@@ -3246,13 +3244,13 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.36
 
-作者试把因果律写作「有自然律」，随即说这点说不出来，它显示出来。
+维特根斯坦说，假使有一条因果律，它或许可写成「有自然律」。他随即说这点说不出来，它显示出来。
 
 [1921 德 258](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=74>) · [1922 德 176](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=179>) · [1922 英 177](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=180>) · [1933 德 176](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=180>) · [1933 英 177](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=181>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=159>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=87>)
 
 ### 6.361
 
-借赫兹的说法，能想的是有规律的联系。
+借赫兹的表达方式，可以说，只有合乎规律的联系才是可思的。
 
 [1921 德 258](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=74>) · [1922 德 176](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=179>) · [1922 英 177](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=180>) · [1933 德 176](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=180>) · [1933 英 177](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=181>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=159>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=88>)
 
@@ -3290,7 +3288,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.3631
 
-作者说归纳只有心理上的根据，逻辑并不保证实际发生的恰是最简单的情形。
+作者说归纳只有心理上的根据，没有逻辑上的根据。我们并没有理由相信最简单的情形就会实际发生。
 
 [1921 德 259](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=75>) · [1922 德 180](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=183>) · [1922 英 181](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=184>) · [1933 德 180](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=184>) · [1933 英 181](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=185>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=160>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=88>)
 
@@ -3344,7 +3342,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.3751
 
-视野一点同时有两种颜色，作者说这为颜色的逻辑结构所排除。他从粒子不能同时有两种速度，追到同一时刻在不同位置的粒子不能是同一个。括注把两个基本命题的逻辑积同两色同时同处的陈述放在一起，前者不可能是矛盾式，后者正是矛盾式。
+视野一点同时有两种颜色，作者说这为颜色的逻辑结构所排除。他从粒子不能同时有两种速度，追到同一时刻在不同位置的粒子不能是同一个。括注把两个基本命题的逻辑积同两色同时同处的陈述放在一起，前者既不可能是重言式也不可能是矛盾式，后者正是矛盾式。
 
 [1921 德 260](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=76>) · [1922 德 180](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=183>) · [1922 英 181](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=184>) · [1933 德 180](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=184>) · [1933 英 181](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=185>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=161>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=89>)
 
@@ -3380,7 +3378,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.422
 
-立下一条「你应该……」的律，首先会想到「要是我不这样做呢？」作者先说伦理同通常的赏罚无关，又承认这样的发问总有一点对。他把伦理的赏罚放在行动本身中，排除那些作为后果而发生的事件。
+立下一条「你应该……」的律，首先会想到「要是我不这样做呢？」作者先说伦理同通常的赏罚无关，又承认这样的发问总有一点对。他说一定有某种伦理的赏罚，这种赏罚必须在行动本身中。作为后果而发生的事件已被排除。
 
 [1921 德 260](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=76>) · [1922 德 182](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=185>) · [1922 英 183](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=186>) · [1933 德 182](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=186>) · [1933 英 183](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=187>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=161>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=90>)
 
@@ -3394,7 +3392,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.43
 
-善的或恶的意愿若能改变世界，改的就只能是世界的界限，事实和语言能表达的东西都不变。作者说，世界得整个增减。幸福者的世界同不幸者的世界不同。
+善的或恶的意愿若能改变世界，改的就只能是世界的界限，事实和语言能表达的东西都不变。可以说，世界得作为一个整体缩小或增大。幸福者的世界同不幸者的世界不同。
 
 [1921 德 261](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=77>) · [1922 德 184](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=187>) · [1922 英 185](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=188>) · [1933 德 184](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=188>) · [1933 英 185](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=189>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=162>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=90>)
 
@@ -3434,7 +3432,7 @@ p 的一个真值函数所表达的意思，取决于 p 的意思。否定、逻
 
 ### 6.44
 
-神秘之处在世界存在，至于这个世界是什么样，则是另一回事。
+世界怎样并不神秘，神秘的是世界存在。
 
 [1921 德 261](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=77>) · [1922 德 186](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=189>) · [1922 英 187](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=190>) · [1933 德 186](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=190>) · [1933 英 187](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=191>) · [重排德](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=163>) · [重排英](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=91>)
 

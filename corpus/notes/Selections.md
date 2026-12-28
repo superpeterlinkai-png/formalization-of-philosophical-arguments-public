@@ -1,6 +1,6 @@
 # 从有限子类到无穷进列的两次选择
 
-[罗素章](../systems/Russell.md) · [版本对读](Russell-editions.md) · [原有证明](../PhilosophyLean/FregeRussellBooks.lean#L12784) · [按关系重证](checks/Selections.lean)
+[罗素章](../systems/Russell.md) · [版本对读](Russell-editions.md) · [原有证明](../PhilosophyLean/FregeRussellBooks.lean#L12788) · [按关系重证](checks/Selections.lean)
 
 [《数学哲学导论》第 88 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=100>) 说，一类若能和自己的某一真部分一一配尽，便不是归纳数那么多项。罗素在逆向推理中从类 F 的数不在零的后裔里出发。中间一步是从 F 排出一列互不重复的项。
 
@@ -53,13 +53,13 @@
 
 在每双都有且只有两个成员、不同双互不重叠的条件下，给一个选择关系，把第 i 双中选中的一只编成 2i，另一只编成 2i＋1。双号从零起。`occupied` 和 `onePlace` 分别证每一位置不空且唯一。`countSocks` 在排中律下证全体恰被逐只报完。若原来就已经有逐只的编号关系，每双取编号较小的那只便得选择关系。`selectSocks` 只在一双之内比较两个数，连不同双互斥也不用。合起来是 `socks`。
 
-另一个版本 [sockNumbers](../PhilosophyLean/FregeRussellBooks.lean#L12723) 给每只袜子附上双号。即使同一对象归到两双，附号后也算两份。所以两次定理的对象条件稍有不同。[原书](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=139>) 也设想到空间中选一点，比较两只袜子的质心离它多远。那会增加可供选择的资料。只给抽象的成双关系时，作者没有说自己已经找到了无法选择的一柜袜子。
+另一个版本 [sockNumbers](../PhilosophyLean/FregeRussellBooks.lean#L12727) 给每只袜子附上双号。即使同一对象归到两双，附号后也算两份。所以两次定理的对象条件稍有不同。[原书](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=139>) 也设想到空间中选一点，比较两只袜子的质心离它多远。那会增加可供选择的资料。只给抽象的成双关系时，作者没有说自己已经找到了无法选择的一柜袜子。
 
 ## 两次应用乘法公理所用的对象域
 
 `Multiplicative Nat B` 说，给一列 B 上的非空谓词，可以给出一个函数，在每个位置取一项满足该处谓词。第一处把 B 取成子类的类型，第二处把 B 取成对象类型。这两项是对这两个类型的可列族都有效的条件，强于只给眼前两个族配好选择。证明没有断定这些条件分别必要，也没有证明任何公理的独立性。[第 129–130 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=142>) 把这条路线同通过良序定理的路线比较，强调只需可列的指标集。
 
-[原有 doubleSelection](../PhilosophyLean/FregeRussellBooks.lean#L12894) 也把这两个条件列进定理。其内部给筛后的位次编号时使用 Lean 提供的选择。`twice` 另走一遍，同样使用主库的数束、后继、归纳数、选取及配尽的定义。以下命令在 corpus 目录运行，打印的是内核追溯整个证明所得的依赖。
+[原有 doubleSelection](../PhilosophyLean/FregeRussellBooks.lean#L12898) 也把这两个条件列进定理。其内部给筛后的位次编号时使用 Lean 提供的选择。`twice` 另走一遍，同样使用主库的数束、后继、归纳数、选取及配尽的定义。以下命令在 corpus 目录运行，打印的是内核追溯整个证明所得的依赖。
 
 ```sh
 {

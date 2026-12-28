@@ -18,21 +18,21 @@
 
 | 核读页 | 条目 | 一致 | 有差异 | 存疑 | 回译有改动 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [康德《纯粹理性批判》](notes/entries/01-KrV.md) | 326 | 316 | 9 | 1 | 238 |
-| [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 102 |
-| [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 146 |
+| [康德《纯粹理性批判》](notes/entries/01-KrV.md) | 326 | 316 | 9 | 1 | 241 |
+| [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 109 |
+| [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 151 |
 | [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 191 |
 | [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 216 |
 | [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 281 |
 | [黑格尔《逻辑学》](notes/entries/07-WdL.md) | 344 | 334 | 10 | 0 | 336 |
-| [弗雷格](notes/entries/08-Frege.md) | 571 | 557 | 11 | 3 | 288 |
-| [罗素](notes/entries/09-Russell.md) | 528 | 507 | 19 | 2 | 67 |
+| [弗雷格](notes/entries/08-Frege.md) | 571 | 557 | 11 | 3 | 289 |
+| [罗素](notes/entries/09-Russell.md) | 528 | 507 | 19 | 2 | 69 |
 | [维特根斯坦《逻辑哲学论》](notes/entries/10-Wittgenstein.md) | 309 | 305 | 2 | 2 | 309 |
-| [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 56 |
+| [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 62 |
 | [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 214 |
 | [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 191 |
 | [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 150 |
-| [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 210 |
+| [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 211 |
 | [亚里士多德](notes/entries/16-Aristotle.md) | 50 | 50 | 0 | 0 | 0 |
 | [笛卡尔](notes/entries/17-Descartes.md) | 44 | 44 | 0 | 0 | 0 |
 | [斯宾诺莎](notes/entries/18-Spinoza.md) | 134 | 134 | 0 | 0 | 8 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 3,011 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 3,036 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 
@@ -63,7 +63,13 @@
 
 **G01-134　有差异**　自在且取自主体时，公式要求对象效力不成立。无从保证效力仍容许实际有效，因而不足以凭独立和有效排除这一路。
 
-**现行回译**　设对象按自在之物或按现象来考虑。若按自在之物考虑，概念须取自对象或取自主体。取自对象就不独立于经验。若按自在之物考虑而概念取自主体，则仅凭主体所出的概念不能规定对象的性状。在这些假定下，兼有经验独立性与对象效力时就须按现象考虑。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(inItself, external, internal, appearance, independent, valid : Prop) . inItself ∨ appearance ⟶ (inItself ⟶ external ∨ internal) ⟶ (inItself ⟶ external ⟶ ¬independent) ⟶ (inItself ⟶ internal ⟶ ¬valid) ⟶ independent ⟶ valid ⟶ appearance
+~~~
+
+**现行回译**　设对象按自在之物或按现象来考虑。若按自在之物考虑，概念须取自对象或取自主体。在这一考察下，取自对象就不独立于经验。若按自在之物考虑而概念取自主体，则仅凭主体所出的概念不能规定对象的性状。在这些假定下，兼有经验独立性与对象效力时就须按现象考虑。
 
 ### 0125
 
@@ -111,7 +117,7 @@
 
 **G02-025　存疑**　“沿用这些条件”没有可核的所指，无法确认是否逐情形要求三重综合或统觉。独立而不纯粹与给定经验来源相合。
 
-**现行回译**　沿用上一项的知性、图型和综合条件，取族内任一情形为实际情形。若变易概念取自经验，就能构造一份给出事件客观次序的论证，其推理根据独立于经验，概念材料却不纯粹。
+**现行回译**　沿用上一项的知性、图型和综合条件，取族内任一情形为实际情形。若以外加条件标记变易概念取自经验，就能构造一份给出事件客观次序的论证，其推理根据独立于经验，概念材料却不纯粹。
 
 ### 0223
 
@@ -416,7 +422,7 @@
 [命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
 
 ~~~text
-∀(X : 𝒰) (requires : X → X → Prop) (natural : X → Prop) . (∀(x : X) . natural(x) ⟶ (∃(y : X) . requires(x, y))) ⟶ (∀(x : X) . FinalEnd(requires, x) ⟶ ¬natural(x))
+∀(X : 𝒰) (requires : X → X → Prop) (natural : X → Prop) . (∀(x : X) . natural(x) ⟶ (∃(y : X) . y ≠ x ∧ requires(x, y))) ⟶ (∀(x : X) . FinalEnd(requires, x) ⟶ ¬natural(x))
 ~~~
 
 **现行回译**　若作为自然中有条件的目的都以另一目的为条件，则终极目的不属于这类自然目的。
@@ -832,7 +838,7 @@
 [命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
 
 ~~~text
-∀(u, k, n : ℕ) . 1 < k ⟶ 0 < n ⟶ measured(u · k,n) = measured(u,k · n) ∧ n < k · n
+∀(u, k, n : ℕ) . measured(u · k,n) = measured(u,k · n) ∧ (1 < k ⟶ 0 < n ⟶ n < k · n)
 ~~~
 
 **现行回译**　以 k 个旧单位作一个新单位，取 n 个新单位同取 k 乘 n 个旧单位所得相等。若 k 大于一且 n 为正，则用旧单位计的份数严格更多。
@@ -986,10 +992,10 @@
 [命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
 
 ~~~text
-∀(S, C : 𝒰) (conclusion, beginning : S → C → Prop) (returnsToStart : C → S → Prop) . (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s)) ⟶ (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s) ⟶ (∃(t : S) . beginning(t,c))) ⟶ (∀(s : S) . (∃(c : C) . conclusion(s,c)) ⟶ (∃(c : C) (t : S) . conclusion(s,c) ∧ returnsToStart(c,s) ∧ beginning(t,c)))
+∀(S, C : 𝒰) (conclusion, beginning : S → C → Prop) (returnsToStart : C → S → Prop) . (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s)) ⟶ (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s) ⟶ (∃(t : S) . t ≠ s ∧ beginning(t,c))) ⟶ (∀(s : S) . (∃(c : C) . conclusion(s,c)) ⟶ (∃(c : C) (t : S) . t ≠ s ∧ conclusion(s,c) ∧ returnsToStart(c,s) ∧ beginning(t,c)))
 ~~~
 
-**现行回译**　若一门科学的结尾返回它自己的开端，又在这一返回中开出另一环节，那么能指出同一内容既收束这一门、回到它的开端，又开始后续的一门。
+**现行回译**　若一门科学的结尾返回它自己的开端，又在这一返回中开出另一环节，那么能指出同一内容既收束这一门、回到它的开端，又构成另一门科学的开端。
 
 ## 弗雷格
 

@@ -214,7 +214,7 @@ prize(blueTrue, ⟨true, true⟩) = 50 ∧ prize(redTrue, ⟨true, true⟩) = 50
 ∀(rules, history, redWin, blueWin : Prop) . (redWin ⟶ rules) ⟶ (rules ⟶ history) ⟶ (rules ⟶ history ⟶ blueWin) ⟶ ¬(redWin ∧ ¬blueWin) ∧ (redWin ⟶ ¬(¬blueWin))
 ~~~
 
-**范围**　这排除了印本第 1、2 句同真。第 41 页说的是第 1 句真而第 2 句假，按字面容许两边都过关。这里依第 40 页的推论保留两次否定。
+**范围**　这排除了印本第 1、2 句同真。第 41 页说的是第 1 句真而第 2 句假，按字面容许两边都过关。第 40 页的合取封闭假定用在合并红句和规则、再传到蓝句的步骤。这里依该页的推论保留两次否定。
 
 ## 蓝字换成稍繁的算术真理
 
@@ -616,10 +616,10 @@ J 问 K，病人若有肝炎，该怎么办。书中让 K 回答做 X，X 没有
 
 推论　[`adviceOnSupposition`](../../PhilosophyLean/RelativityBooks.lean#L2369)
 
-若当前所考虑的情形包括实患肝炎的本例和未患病的另一情形，且给定诊断时医嘱是做 X，则当前范围里诊断尚未给定。只取患病情形后范围非空，医嘱适用。
+若当前所考虑的情形包括实患肝炎的本例和未患病的另一情形，且非空范围内给定诊断时医嘱是做 X，则当前范围里诊断尚未给定。只取患病情形后范围非空，医嘱适用。
 
 ~~~text
-∀(W : 𝒰) (openCases, hepatitis : W → Prop) (recommendX : (W → Prop) → Prop) (actual, other : W) . openCases(actual) ⟶ hepatitis(actual) ⟶ openCases(other) ⟶ ¬hepatitis(other) ⟶ (∀(d : W → Prop) . FixedIn(d, hepatitis) ⟶ recommendX(d)) ⟶ ¬FixedIn(openCases, hepatitis) ∧ (∃(w : W) . openCases(w) ∧ hepatitis(w)) ∧ recommendX(λ(w : W) . openCases(w) ∧ hepatitis(w))
+∀(W : 𝒰) (openCases, hepatitis : W → Prop) (recommendX : (W → Prop) → Prop) (actual, other : W) . openCases(actual) ⟶ hepatitis(actual) ⟶ openCases(other) ⟶ ¬hepatitis(other) ⟶ (∀(d : W → Prop) . (∃(w : W) . d(w)) ⟶ FixedIn(d, hepatitis) ⟶ recommendX(d)) ⟶ ¬FixedIn(openCases, hepatitis) ∧ (∃(w : W) . openCases(w) ∧ hepatitis(w)) ∧ recommendX(λ(w : W) . openCases(w) ∧ hepatitis(w))
 ~~~
 
 **范围**　把一种诊断取为给定，按所考虑的情形都符合诊断来表示。此前如何行动仍未定。
@@ -818,7 +818,7 @@ OldTest(λ(x : 𝟙) . ⊤, interested(byTheStream), λ(x : 𝟙) . plain(byTheS
 ∀(a, b, c, d, u, v : ℕ) . 0 < b + d ⟶ (a · u + b · u) + (c · v + d · v) = (a + b) · u + (c + d) · v ∧ decide(0 < b + d) ≠ decide(0 < 0)
 ~~~
 
-**范围**　公式逐个行动核算。书中当事人实际求了四项概率，这里只取其中已足以看出答复有异的一点。
+**范围**　删列后直接把相应权重置零。按条件概率解读另需所留两列的总权重 a+c 为正。公式逐个行动核算。书中当事人实际求了四项概率，这里只取其中已足以看出答复有异的一点。
 
 ## 斯特拉面对赌约时的六项判断
 
@@ -832,7 +832,7 @@ OldTest(λ(x : 𝟙) . ⊤, interested(byTheStream), λ(x : 𝟙) . plain(byTheS
 
 推论　[`stellaAttends`](../../PhilosophyLean/RelativityBooks.lean#L2545)
 
-斯特拉若实际考虑能否净得一便士，相信钢更结实时就能净得一便士，偏好白得这一便士，且按第 3、5 项推理和行动，那么拒赌排除了她此刻仍相信钢比泡沫塑料结实。
+斯特拉若实际考虑能否净得一便士，相信若钢更结实，接受赌约便净得一便士，偏好白得这一便士，且按第 3、5 项推理和行动，那么拒赌排除了她此刻仍相信钢比泡沫塑料结实。
 
 ~~~text
 ∀(s, r, c, g, p, t : Prop) . c ⟶ r ⟶ (s ⟶ r ⟶ c ⟶ g) ⟶ p ⟶ (g ⟶ p ⟶ t) ⟶ ¬t ⟶ ¬s
@@ -1783,7 +1783,7 @@ Immune(historian(false), ⋆) ∧ ¬risky(historian(true), false, ⋆) ∧ (∀(
 若判定费为正，直接报对比付费后报对净得更多。若自行作答的对错次数总和为正，按总次数交费的费用又小于自行答错所失的总奖额，则付费求准的净收益较高。
 
 ~~~text
-∀(reward, fee, right, wrong : ℕ) . 0 < fee ⟶ 0 < right + wrong ⟶ (right + wrong) · fee < wrong · reward ⟶ netBetter(reward, 0, reward, fee) ∧ netBetter((right + wrong) · reward, (right + wrong) · fee, right · reward, 0)
+∀(reward, fee, right, wrong : ℕ) . (0 < fee ⟶ netBetter(reward, 0, reward, fee)) ∧ (0 < right + wrong ⟶ (right + wrong) · fee < wrong · reward ⟶ netBetter((right + wrong) · reward, (right + wrong) · fee, right · reward, 0))
 ~~~
 
 **范围**　把奖励按固定数额计，答错没有奖励。加入自行作答的对错次数，用来解释第 174 页所说的长期表现。
@@ -1798,7 +1798,7 @@ Immune(historian(false), ⋆) ∧ ¬risky(historian(true), false, ⋆) ∧ (∀(
 
 ### 4199
 
-推论　[`toyModel`](../../PhilosophyLean/RelativityBooks.lean#L2910)
+推论　[`toyModel`](../../PhilosophyLean/RelativityBooks.lean#L2913)
 
 若简表的每一列都已满足 p，再把 p 加入列的条件，任一选项是否逐列最优都不变。
 
@@ -1842,7 +1842,7 @@ Immune(historian(false), ⋆) ∧ ¬risky(historian(true), false, ⋆) ∧ (∀(
 
 ### 4201
 
-概念与条件　[`sameRiskDifferentCosts`](../../PhilosophyLean/RelativityBooks.lean#L2917)
+概念与条件　[`sameRiskDifferentCosts`](../../PhilosophyLean/RelativityBooks.lean#L2920)
 
 若可免的预期损失相同，便宜的检查成本低于它，昂贵的达到或超过它，重复任意正次数，仍只有便宜的检查严格划算。
 
@@ -1862,7 +1862,7 @@ Immune(historian(false), ⋆) ∧ ¬risky(historian(true), false, ⋆) ∧ (∀(
 
 ### 4202
 
-推论　[`evidenceIdentity`](../../PhilosophyLean/RelativityBooks.lean#L2931)
+推论　[`evidenceIdentity`](../../PhilosophyLean/RelativityBooks.lean#L2934)
 
 若每个场合下属证据恰好就是已知，两场合中 p 是否属证据相同，它是否已知也相同。
 
@@ -1914,7 +1914,7 @@ accurate(corrected) ∧ accurate(digital) ∧ nearby(false, corrected) ∧ nearb
 
 ### 4204
 
-例证　[`updateFailure`](../../PhilosophyLean/RelativityBooks.lean#L2943)
+例证　[`updateFailure`](../../PhilosophyLean/RelativityBooks.lean#L2946)
 
 复读时漏收了错误的更新，再读时收到了改正的更新，两次屏幕上显示同一句话。前次若收到会错，后次收不收都对。
 
@@ -1926,7 +1926,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4205
 
-推论　[`cannotReadOffSignal`](../../PhilosophyLean/RelativityBooks.lean#L2951)
+推论　[`cannotReadOffSignal`](../../PhilosophyLean/RelativityBooks.lean#L2954)
 
 若知识须安全且夏洛特在改正后已有知识，就没有只凭屏幕上这一句而两次都能符合知识归属的判法。
 
@@ -1946,7 +1946,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4206
 
-推论　[`contingentExplanation`](../../PhilosophyLean/RelativityBooks.lean#L2963)
+推论　[`contingentExplanation`](../../PhilosophyLean/RelativityBooks.lean#L2966)
 
 若实际情形有各项说明根据和所说明的结果，另一情形中根据都保留而结果消失，那么实际情形中两者同在，各项根据却没有在所有情形下都蕴涵结果。
 
@@ -1966,7 +1966,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4207
 
-概念与条件　[`buildingWithoutEntailment`](../../PhilosophyLean/RelativityBooks.lean#L2972)
+概念与条件　[`buildingWithoutEntailment`](../../PhilosophyLean/RelativityBooks.lean#L2975)
 
 在眼下的场合已知 p。若凡知道时，p 为真、对 p 的态度合理和相信 p 这三项共同给出知识的完整说明，又有一处三者齐备却没有知识，那么三项在眼下给出完整说明，又没有在所有场合都蕴涵知识。
 
@@ -1976,19 +1976,19 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 **范围**　explains 记第 189 页的形而上学说明。反例取自韦瑟森承认理性真信念也会不足以构成知识这一点。第 190 页涉及关切的论断还要说明何时足够，证明只走到说明与蕴涵的区别。
 
-## 容易去到的地方
+## 很可能置身其中的地方
 
 [第七章第 192 页](<https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=201>)
 
 > a network of college towns and universities
 
-韦瑟森说，自己很容易到世界各地的一些大学和大学城去，开车不远的好些地方却不在这个范围。假如他的兴趣转向附近的郊区，这个范围就会改变。他沿用达斯关于环境的说法，再看取信方法在这样的环境里表现怎样。
+韦瑟森说，自己很可能身处世界各地的一些大学和大学城，开车不远的好些地方却不在这个范围。假如他的兴趣转向附近的郊区，这个范围就会改变。他沿用达斯关于环境的说法，再看取信方法在这样的环境里表现怎样。
 
 ### 4208
 
-例证　[`placesWithinReach`](../../PhilosophyLean/RelativityBooks.lean#L2985)
+例证　[`placesWithinReach`](../../PhilosophyLean/RelativityBooks.lean#L2988)
 
-若一种关切下的环境由当事人容易去到的地方组成，换了关切后有处地方现在容易去而先前不容易去，就有一处地方在后来的环境中而不在从前的环境中，两个环境因而不同。
+若一种关切下的环境由当事人很可能身处的地方组成，换了关切后他现在很可能身处某地而先前并非如此，就有一处地方在后来的环境中而不在从前的环境中，两个环境因而不同。
 
 ~~~text
 ∀(I, P : 𝒰) (easy, environment : I → P → Prop) (earlier, later : I) . (∀(i : I) (p : P) . environment(i, p) ↔ easy(i, p)) ⟶ (∃(p : P) . easy(later, p) ∧ ¬easy(earlier, p)) ⟶ (∃(p : P) . environment(later, p) ∧ ¬environment(earlier, p)) ∧ environment(later) ≠ environment(earlier)
@@ -2006,7 +2006,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4209
 
-推论　[`frequentErrorInAnEnvironment`](../../PhilosophyLean/RelativityBooks.lean#L2999)
+推论　[`frequentErrorInAnEnvironment`](../../PhilosophyLean/RelativityBooks.lean#L3002)
 
 固定取信方法。两种关切下收到相同的信号，第一种情形中已经知道，第二种中这次答对而方法在该环境里经常出错。若知识要求方法在所在环境中不常出错，两次信号虽相同，第二次答对也没有取得知识，两个环境必有不同。
 
@@ -2026,7 +2026,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4210
 
-推论　[`relevantDisagreement`](../../PhilosophyLean/RelativityBooks.lean#L3505)
+推论　[`relevantDisagreement`](../../PhilosophyLean/RelativityBooks.lean#L3509)
 
 若信 p 须满足以上两项条件，且当事人关心的一道题在给定 p 前后答法不同，就不能说她信 p。
 
@@ -2058,7 +2058,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4212
 
-例证　[`dispositionAndMerit`](../../PhilosophyLean/RelativityBooks.lean#L3472)
+例证　[`dispositionAndMerit`](../../PhilosophyLean/RelativityBooks.lean#L3476)
 
 模型中只有接受赌约这一题。年份已作为给定，直接问与给定年份后问，回答都是接受，信念的两项条件都满足。在上述权重范围，按十计算期望净收益为正，按十亿计算则不为正。另有十小于五十，五十小于十亿。
 
@@ -2066,7 +2066,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 ∀(w : ℕ) . 10 < w ⟶ w < 1000000000 ⟶ BeliefConditions(betMind, λ(w′ : 𝔹) . w′ = true) ∧ worth(w, 1, 1, 10) ∧ ¬worth(w, 1, 1, 1000000000) ∧ 10 < 50 ∧ 50 < 1000000000
 ~~~
 
-**范围**　这里把「白得一美元」视作两次答复的共同理由，式中只记答复本身。第 197 页另让她在五十美元和纸条上的数目间选择，这一步与战役无关。
+**范围**　这里把「白得一美元」视作两次答复的共同理由，式中只记答复本身，按 RCQ 把理由也列入答复时须另给这个共同理由。第 197 页另让她在五十美元和纸条上的数目间选择，这一步与战役无关。
 
 ## 用五十美元和更换赌题追踪失当的缘由
 
@@ -2078,19 +2078,19 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4213
 
-例证　[`dateAndEnvelope`](../../PhilosophyLean/RelativityBooks.lean#L3437)
+例证　[`dateAndEnvelope`](../../PhilosophyLean/RelativityBooks.lean#L3440)
 
-对年份、对信封的两项态度都参与最初下注。换去信封后，再有一项涉及年份的失当选择。这与以下评判可以并存。在证明所取的例子里，第一次失当归因于她对信封的态度，第二次失当的具体原因留空。对年份的信念仍合理。
+对年份、对信封的两项态度都参与最初下注。换去信封后，再有一项涉及年份的失当选择。这与以下评判可以并存。在证明所取的例子里，第一次失当归因于她对信封的态度，第二次失当的具体原因在这两项中留空。对年份的信念仍合理。
 
 ~~~text
-∃(role, source : 𝔹 → 𝔹 → Prop) . Diagnosis(role, source, λ(x : 𝔹) . ⊤, λ(p : 𝔹) . p = false) ∧ role(false, true) ∧ role(true, true) ∧ role(false, false) ∧ Attributed(role, source, λ(x : 𝔹) . ⊤, true) ∧ ¬Attributed(role, source, λ(x : 𝔹) . ⊤, false)
+∃(role, source : 𝔹 → 𝔹 → Prop) . Diagnosis(role, source, λ(x : 𝔹) . ⊤, λ(p : 𝔹) . p = false) ∧ role(false, true) ∧ role(true, true) ∧ role(false, false) ∧ ¬role(true, false) ∧ source(true, true) ∧ (∀(p : 𝔹) . ¬source(p, false)) ∧ Attributed(role, source, λ(x : 𝔹) . ⊤, true) ∧ ¬Attributed(role, source, λ(x : 𝔹) . ⊤, false)
 ~~~
 
 **范围**　第 199 页说另一次选择仍可能出错。例中假定确有这次失误。role 记录一种倾向涉及哪项信念，source 记录对哪一项的态度解释了失当。
 
 ### 4214
 
-概念与条件　[`envelopeAcrossDecisions`](../../PhilosophyLean/RelativityBooks.lean#L3453)
+概念与条件　[`envelopeAcrossDecisions`](../../PhilosophyLean/RelativityBooks.lean#L3457)
 
 设年份信念合理，下注失当且涉及年份与金额，选取五十美元也失当，在这两项中只涉及金额。若对某事的态度解释了相关倾向的失当就足以判这项信念不合理，而且对金额的态度至少解释了上述一次失误，那么对年份的态度不解释下注失当，金额信念不合理，确有与金额相关而与年份无关的失当选择。
 
@@ -2110,7 +2110,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4215
 
-例证　[`failingToReconsider`](../../PhilosophyLean/RelativityBooks.lean#L3483)
+例证　[`failingToReconsider`](../../PhilosophyLean/RelativityBooks.lean#L3487)
 
 设柯拉琳对金额的判断正确，对年份的信念合理，却仍把年份视作给定。若在此情形下沿用年份便没有重新考虑而会接受赌约，且看准这笔金额仍不重新考虑就构成实践上的失误，她会在看准金额、合理相信年份时接受赌约，并有实践上的失误。
 
@@ -2130,7 +2130,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4216
 
-推论　[`dateBeliefAndRisk`](../../PhilosophyLean/RelativityBooks.lean#L3495)
+推论　[`dateBeliefAndRisk`](../../PhilosophyLean/RelativityBooks.lean#L3499)
 
 若年份属实，柯拉琳相信它且信得合理，又若在一项该作的探究里，预取年份会因为年份可能有误而应受批评，那么按本书的知识条件，她有关于年份的合理真信念而不知道年份属实，理性真信念普遍足以构成知识的说法也随之失效。
 
@@ -2150,7 +2150,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 ### 4217
 
-概念与条件　[`exceptionalSequence`](../../PhilosophyLean/RelativityBooks.lean#L3517)
+概念与条件　[`exceptionalSequence`](../../PhilosophyLean/RelativityBooks.lean#L3521)
 
 B 真 C 假恰好是首掷为正、随后永远为反。这样的序列存在。
 
@@ -2178,11 +2178,11 @@ B 真 C 假恰好是首掷为正、随后永远为反。这样的序列存在。
 WeaklyBeats(headsBet, λ(x : Pair) . ⊤, false, true)
 ~~~
 
-**范围**　两位置分别记录首掷是否为正、以后是否有正面。第 4219 项再说明这里严格胜出的情形只有这一种。
+**范围**　一分和零分由证明中选定的那一列按 headsBet 直接计算。结论概括为弱占优。两位置分别记录首掷是否为正、以后是否有正面。第 4219 项再说明这里严格胜出的情形只有这一种。
 
 ### 4220
 
-例证　[`anyOutcomeAndAHead`](../../PhilosophyLean/RelativityBooks.lean#L3581)
+例证　[`anyOutcomeAndAHead`](../../PhilosophyLean/RelativityBooks.lean#L3585)
 
 第二局押 A 弱支配押 B，押 A 严格多得恰好在首掷和后面各掷都没有正面的那一列。
 
@@ -2222,7 +2222,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4221
 
-推论　[`takingTheExceptionAsPossible`](../../PhilosophyLean/RelativityBooks.lean#L3593)
+推论　[`takingTheExceptionAsPossible`](../../PhilosophyLean/RelativityBooks.lean#L3597)
 
 设总重为正，B 与 C 的失败权重满足相等与折半两项条件，B 真 C 假的权重不超过 C 失败的权重。若选择者认为「B 假或 C 真」的否定有可能，且凡认为否定有可能时就不相信原命题，那么这个命题占满总重，选择者仍不相信它，也没有一个不超过总重、达到就足以让她相信它的门槛。
 
@@ -2242,7 +2242,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4219
 
-概念与条件　[`coinAgreement`](../../PhilosophyLean/RelativityBooks.lean#L3541)
+概念与条件　[`coinAgreement`](../../PhilosophyLean/RelativityBooks.lean#L3545)
 
 任取保留列的范围，押 B 弱支配押 C 恰当且仅当还保留首掷独正的一列。
 
@@ -2254,7 +2254,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4357
 
-推论　[`dominanceQuestionOnTheCoins`](../../PhilosophyLean/RelativityBooks.lean#L3565)
+推论　[`dominanceQuestionOnTheCoins`](../../PhilosophyLean/RelativityBooks.lean#L3569)
 
 若一种假定排除了首掷为正、以后全为反的那列，它就使押 B 是否弱支配押 C 的答复改变，因而既不满足 RCQ，也不满足两项信念条件的合取。
 
@@ -2274,7 +2274,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4222
 
-概念与条件　[`tableEightOne`](../../PhilosophyLean/RelativityBooks.lean#L3638)
+概念与条件　[`tableEightOne`](../../PhilosophyLean/RelativityBooks.lean#L3642)
 
 给两列权重 x、y。第一行得四或零，第二行恒得一。第一行的加权收益较大恰在 y 小于 3x 时，第二行较大恰在 y 大于 3x 时。
 
@@ -2294,7 +2294,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4223
 
-例证　[`tableEightTwo`](../../PhilosophyLean/RelativityBooks.lean#L3647)
+例证　[`tableEightTwo`](../../PhilosophyLean/RelativityBooks.lean#L3651)
 
 列方选第二列总比第一列多得，双方互为最佳回应的纯选择恰是第二行和第二列。
 
@@ -2314,7 +2314,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4224
 
-概念与条件　[`mixedDamascus`](../../PhilosophyLean/RelativityBooks.lean#L3661)
+概念与条件　[`mixedDamascus`](../../PhilosophyLean/RelativityBooks.lean#L3665)
 
 正分母 d 下，给第一行权重 r、第一列权重 c，只有最佳回应得正权重，恰在 2r=d 且 20c=11d 时。
 
@@ -2334,7 +2334,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4238
 
-概念与条件　[`conditionalBest`](../../PhilosophyLean/RelativityBooks.lean#L6054)
+概念与条件　[`conditionalBest`](../../PhilosophyLean/RelativityBooks.lean#L6059)
 
 依出牌时给对手向上、向下的权重 x、y，自己向上总能达到最大，向下也达到最大恰在 y 为零时。
 
@@ -2346,7 +2346,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4225
 
-概念与条件　[`upDownEquilibria`](../../PhilosophyLean/RelativityBooks.lean#L3672)
+概念与条件　[`upDownEquilibria`](../../PhilosophyLean/RelativityBooks.lean#L3676)
 
 两人的向上权重各为 a、b，总重各为 d。正权重只给期望最佳回应，恰好要求 a、b 均不超过 d，且至少一项等于 d。
 
@@ -2358,7 +2358,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4226
 
-推论　[`symmetryStep`](../../PhilosophyLean/RelativityBooks.lean#L3677)
+推论　[`symmetryStep`](../../PhilosophyLean/RelativityBooks.lean#L3681)
 
 两位玩家出向上的权重同为 x 时，互为最佳回应恰好要求 x 等于总重 d。
 
@@ -2378,7 +2378,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4227
 
-推论　[`notForcedUp`](../../PhilosophyLean/RelativityBooks.lean#L3749)
+推论　[`notForcedUp`](../../PhilosophyLean/RelativityBooks.lean#L3753)
 
 若能单凭理性得知 A 向上便能让 A 排除 B 向下，若 A 向下在所留各列都最优便可选，又若单凭理性得知 A 向上要求一切许可的选择都向上，就不能由此得知 A 向上。
 
@@ -2398,7 +2398,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4228
 
-概念与条件　[`gameDomain`](../../PhilosophyLean/RelativityBooks.lean#L3715)
+概念与条件　[`gameDomain`](../../PhilosophyLean/RelativityBooks.lean#L3719)
 
 自己向上弱支配向下恰在域内还有对手向下这一列时，自己向下能逐列最优则恰在这一列已删时。
 
@@ -2410,7 +2410,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4230
 
-推论　[`whenRationalityFixesTheMove`](../../PhilosophyLean/RelativityBooks.lean#L3764)
+推论　[`whenRationalityFixesTheMove`](../../PhilosophyLean/RelativityBooks.lean#L3768)
 
 若保留的各列中对手都理性，且理性要求他出向上，就排除了他出向下的那列。自己出向下便在余下各列同样最优，向上也就不再弱支配向下。
 
@@ -2430,7 +2430,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4229
 
-校读　[`bothRisks`](../../PhilosophyLean/RelativityBooks.lean#L3740)
+校读　[`bothRisks`](../../PhilosophyLean/RelativityBooks.lean#L3744)
 
 若另加一列代表收益表有误，并在这列给向上零、向下一，连同原有两列比较，两种选择都不弱支配另一种。
 
@@ -2450,7 +2450,7 @@ B 假须 C 假且首掷也为反，按首掷的公平性与独立性，B 失败�
 
 ### 4233
 
-推论　[`observerBound`](../../PhilosophyLean/RelativityBooks.lean#L6015)
+推论　[`observerBound`](../../PhilosophyLean/RelativityBooks.lean#L6020)
 
 C 的有限记录中，每项正权记录都让 A 作期望最佳回应，则 A 向下的总权重不大于 A 给 B 向下零权重的记录总重。
 
@@ -2462,7 +2462,7 @@ C 的有限记录中，每项正权记录都让 A 作期望最佳回应，则 A 
 
 ### 4239
 
-推论　[`witnessForTheObserver`](../../PhilosophyLean/RelativityBooks.lean#L6073)
+推论　[`witnessForTheObserver`](../../PhilosophyLean/RelativityBooks.lean#L6078)
 
 若在 C 赋予正权的每条记录里，A 对 B 的预测有正的总重，所选也是期望最佳回应，且 C 给 A 向下的总重为正，那么有一条 C 赋予正权的记录，其中 A 选向下，给 B 向上正权、向下零权。
 
@@ -2482,7 +2482,7 @@ C 的有限记录中，每项正权记录都让 A 作期望最佳回应，则 A 
 
 ### 4234
 
-推论　[`oneEventOnly`](../../PhilosophyLean/RelativityBooks.lean#L6036)
+推论　[`oneEventOnly`](../../PhilosophyLean/RelativityBooks.lean#L6041)
 
 设在 C 赋予正权的每条记录中 A 都作期望最佳回应。又设每逢这样的记录中 A 给 B 向下零权，C 也给 B 向下零权。若 C 给 A 向下的总权重大于零，则 C 给 B 向下零权。
 
@@ -2494,7 +2494,7 @@ C 的有限记录中，每项正权记录都让 A 作期望最佳回应，则 A 
 
 ### 4235
 
-例证　[`commonZerosWithoutUniqueness`](../../PhilosophyLean/RelativityBooks.lean#L5993)
+例证　[`commonZerosWithoutUniqueness`](../../PhilosophyLean/RelativityBooks.lean#L5998)
 
 给两种结果配一比二和二比一两套权重。对每个事件，两套配法都同意它是不是零权重，其中一个结果的概率却分别是三分之一和三分之二。
 
@@ -2514,7 +2514,7 @@ C 的有限记录中，每项正权记录都让 A 作期望最佳回应，则 A 
 
 ### 4240
 
-推论　[`agreeingWithAnObserver`](../../PhilosophyLean/RelativityBooks.lean#L6103)
+推论　[`agreeingWithAnObserver`](../../PhilosophyLean/RelativityBooks.lean#L6108)
 
 若 B 同 C 一样给 A 向下以正权重，且 B 选的是期望最佳回应，B 就出向上，向下不能成为期望最佳回应。
 
@@ -2526,7 +2526,7 @@ C 的有限记录中，每项正权记录都让 A 作期望最佳回应，则 A 
 
 ### 4241
 
-概念与条件　[`probabilityOfAgreement`](../../PhilosophyLean/RelativityBooks.lean#L6116)
+概念与条件　[`probabilityOfAgreement`](../../PhilosophyLean/RelativityBooks.lean#L6121)
 
 设 C 给 A 向下的权重和给 B 与自己同意的权重都不超过共同的正总重。若给向下正权就得给同意零权，且 C 给同意正权，那么 C 给向下零权，给向上满权，仍给同意正权。
 
@@ -2546,7 +2546,7 @@ C 的有限记录中，每项正权记录都让 A 作期望最佳回应，则 A 
 
 ### 4231
 
-例证　[`asymmetricReplies`](../../PhilosophyLean/RelativityBooks.lean#L3681)
+例证　[`asymmetricReplies`](../../PhilosophyLean/RelativityBooks.lean#L3685)
 
 取 a 小于 d，给 A 向上权重 a，给 B 向上满权重 d。A 的两项同分，B 严格偏好向上，仍互为期望最佳回应。两人的向上权重都取 a 便不满足该条件。
 
@@ -2558,7 +2558,7 @@ C 的有限记录中，每项正权记录都让 A 作期望最佳回应，则 A 
 
 ### 4232
 
-例证　[`sharedForecast`](../../PhilosophyLean/RelativityBooks.lean#L3696)
+例证　[`sharedForecast`](../../PhilosophyLean/RelativityBooks.lean#L3700)
 
 C 和 B 同给 A 向上权重 a，总重 d 大于 a。A 给 B 向上满权，则 A 两项都能最大化期望，B 出向上也最大化期望。可以安排 C 在 A 的两种行动下都预期 B 与自己同意，给同意的权重于是为 d。
 
@@ -2578,7 +2578,7 @@ C 和 B 同给 A 向上权重 a，总重 d 大于 a。A 给 B 向上满权，则
 
 ### 4340
 
-例证　[`everyOrder`](../../PhilosophyLean/RelativityBooks.lean#L5807)
+例证　[`everyOrder`](../../PhilosophyLean/RelativityBooks.lean#L5812)
 
 A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套下，都保留双方的期望最佳回应、B 与 C 预测相同、C 给 A 向下正权以及各人未排除实况。
 
@@ -2590,7 +2590,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4341
 
-概念与条件　[`swap`](../../PhilosophyLean/RelativityBooks.lean#L5825)
+概念与条件　[`swap`](../../PhilosophyLean/RelativityBooks.lean#L5830)
 
 此族联合权重在对调 A、B 后不变，恰在 A 向下权重为零时。
 
@@ -2602,7 +2602,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4342
 
-反例　[`strictness`](../../PhilosophyLean/RelativityBooks.lean#L5834)
+反例　[`strictness`](../../PhilosophyLean/RelativityBooks.lean#L5839)
 
 两种权重均正时，所有有限层的上述判断成立，C 却不确信 A 向上，联合分布也不对称。
 
@@ -2622,7 +2622,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4236
 
-推论　[`swapAndNull`](../../PhilosophyLean/RelativityBooks.lean#L5948)
+推论　[`swapAndNull`](../../PhilosophyLean/RelativityBooks.lean#L5953)
 
 若每对获准预测都符合期望最佳回应且对调后仍获准，各预测对 A 向下是否零权意见一致，恰好等于每对都给双方向上满权重。
 
@@ -2634,7 +2634,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4237
 
-反例　[`separateRequirements`](../../PhilosophyLean/RelativityBooks.lean#L5962)
+反例　[`separateRequirements`](../../PhilosophyLean/RelativityBooks.lean#L5967)
 
 设 A 向上不足满权、B 满权。连交换所得一起收下，能换位却不再同判零权。只留原来一对，便同判零权却不许换位。
 
@@ -2654,7 +2654,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4242
 
-推论　[`fromNotKnowing`](../../PhilosophyLean/RelativityBooks.lean#L3756)
+推论　[`fromNotKnowing`](../../PhilosophyLean/RelativityBooks.lean#L3760)
 
 若已论证无法知道，且主体由此认清这一限制，而完全相信又不容同时认清该限制，便不能完全相信。
 
@@ -2674,7 +2674,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4243
 
-辅助引理　[`arbitraryLine`](../../PhilosophyLean/RelativityBooks.lean#L3780)
+辅助引理　[`arbitraryLine`](../../PhilosophyLean/RelativityBooks.lean#L3784)
 
 取十万分之一为单位，98755 高于 98750 而低于 98760。若只要达到门槛便算信，要使后一数达标、前一数不达标，门槛须大于 98750 且不大于 98760。
 
@@ -2694,7 +2694,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4244
 
-例证　[`highChanceBadBet`](../../PhilosophyLean/RelativityBooks.lean#L3790)
+例证　[`highChanceBadBet`](../../PhilosophyLean/RelativityBooks.lean#L3794)
 
 任给 m/n 小于一，取胜负权重为 m+1 与 n−m，胜率便严格超过原线。胜得一、败失 m+2 时，加权损失仍大于加权收益。
 
@@ -2714,7 +2714,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4246
 
-推论　[`anAccurateChanceReport`](../../PhilosophyLean/RelativityBooks.lean#L3811)
+推论　[`anAccurateChanceReport`](../../PhilosophyLean/RelativityBooks.lean#L3815)
 
 用千分数记机会为 999，信度与机会相等，报告的数又同信度相等。若事情没有发生，相信它会发生就会犯错，而玛丽没有犯错，那么她报告的机会正确，信度是千分之九百九十九，事情没有发生，她也没有相信它会发生。
 
@@ -2734,7 +2734,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4245
 
-概念与条件　[`bothAttitudesUnderTheThreshold`](../../PhilosophyLean/RelativityBooks.lean#L3801)
+概念与条件　[`bothAttitudesUnderTheThreshold`](../../PhilosophyLean/RelativityBooks.lean#L3805)
 
 假定门槛至多为千分之九百九十九，达到它就算相信事情会发生。若玛丽真诚地说事情可能不发生，且凭这句答复能归给她对这种可能的信念，就会把事情会发生和事情可能不发生两项信念一同归给她。
 
@@ -2754,7 +2754,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4247
 
-例证　[`conjunctionAtAnyLine`](../../PhilosophyLean/RelativityBooks.lean#L3821)
+例证　[`conjunctionAtAnyLine`](../../PhilosophyLean/RelativityBooks.lean#L3825)
 
 对零与一之间的任意有理门槛 m/n，给同真、仅前真、仅后真、同假各 3m−1、2、2、3(n−m−1) 份。总数为 3n。每个命题各占 3m+1，合取却只有 3m−1。
 
@@ -2774,7 +2774,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4248
 
-推论　[`strictCrossingsTransfer`](../../PhilosophyLean/RelativityBooks.lean#L3830)
+推论　[`strictCrossingsTransfer`](../../PhilosophyLean/RelativityBooks.lean#L3834)
 
 若信度严格高于门槛就信，严格低于就不信，那么凡具备共同资格、两个命题各自的信度都严格过线、合取的信度严格低于线的事例，都给出一个具备共同资格、信两项而不信合取的事例。
 
@@ -2794,7 +2794,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4249
 
-校读　[`stoppingMatters`](../../PhilosophyLean/RelativityBooks.lean#L3610)
+校读　[`stoppingMatters`](../../PhilosophyLean/RelativityBooks.lean#L3614)
 
 四种开局各 n 份，n 为正，每种开局符合条件的份数至多 n，两正开局为零。合计至多 3n，低于总共的 4n。
 
@@ -2806,7 +2806,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4364
 
-辅助引理　[`earliestHead`](../../PhilosophyLean/RelativityBooks.lean#L4826)
+辅助引理　[`earliestHead`](../../PhilosophyLean/RelativityBooks.lean#L4831)
 
 尾序列有正面，当且仅当其中有一次正面，在它之前的尾部投掷全为反面。
 
@@ -2818,7 +2818,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4250
 
-概念与条件　[`literalReading`](../../PhilosophyLean/RelativityBooks.lean#L4842)
+概念与条件　[`literalReading`](../../PhilosophyLean/RelativityBooks.lean#L4847)
 
 把余下的结果预先备好，第二掷以后实际再有正面，恰在前两掷未同正且备用序列有正面时。前两掷同正则不可能。
 
@@ -2838,7 +2838,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4251
 
-推论　[`finiteCounts`](../../PhilosophyLean/RelativityBooks.lean#L5682)
+推论　[`finiteCounts`](../../PhilosophyLean/RelativityBooks.lean#L5687)
 
 再备 m 掷，三种未停开局共 3(2ᵐ−1) 种后续达成目标。若四种开局都继续，则有 4(2ᵐ−1) 种。
 
@@ -2850,7 +2850,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4365
 
-辅助引理　[`finiteTailError`](../../PhilosophyLean/RelativityBooks.lean#L4862)
+辅助引理　[`finiteTailError`](../../PhilosophyLean/RelativityBooks.lean#L4867)
 
 任给自然数 q，可选 m 使 3q 小于 4·2ᵐ，三个未停开局的成功串数加三正好是 3·2ᵐ。
 
@@ -2862,7 +2862,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4252
 
-推论　[`exactThreeQuarters`](../../PhilosophyLean/RelativityBooks.lean#L4852)
+推论　[`exactThreeQuarters`](../../PhilosophyLean/RelativityBooks.lean#L4857)
 
 四种开头都取同样的正权重 n。若各自后段始终为反面的权重相同，又满足第 202 页的相等与折半关系，这个权重就为零。保留停止规则时，第二掷以后有正面的总重为 3n。若四种开头都能继续，总重便是 4n。
 
@@ -2882,7 +2882,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4253
 
-概念与条件　[`decidingColumn`](../../PhilosophyLean/RelativityBooks.lean#L6138)
+概念与条件　[`decidingColumn`](../../PhilosophyLean/RelativityBooks.lean#L6143)
 
 另设一道已经排除对手向下的选择题，为 Given 提供见证。当前关心向上是否弱支配向下。模型中信念的两项条件都满足，恰好在当前表已无对手向下那一列时。
 
@@ -2894,7 +2894,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4254
 
-例证　[`sameForecastDifferentQuestions`](../../PhilosophyLean/RelativityBooks.lean#L6162)
+例证　[`sameForecastDifferentQuestions`](../../PhilosophyLean/RelativityBooks.lean#L6167)
 
 双方给向上满权重时互为最佳回应，两种出牌期望相同。当前表仅留对手向上，两项信念检验都通过。全表都留着就不能都通过。
 
@@ -2914,7 +2914,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4255
 
-推论　[`preferenceTransfer`](../../PhilosophyLean/RelativityBooks.lean#L3841)
+推论　[`preferenceTransfer`](../../PhilosophyLean/RelativityBooks.lean#L3845)
 
 若当事人关心这项比较，p 通过两项信念条件，且给定 p 后她肯定 A 比 B 好，那么直接作答她也肯定 A 比 B 好。
 
@@ -2934,7 +2934,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4256
 
-推论　[`groundsOfCriticism`](../../PhilosophyLean/RelativityBooks.lean#L3846)
+推论　[`groundsOfCriticism`](../../PhilosophyLean/RelativityBooks.lean#L3850)
 
 给定风险异议成立且能推出信念不合理或另有严重错误，再给定严重错误会排除以该风险解释行为失当，则保留信念合理性就须有严重错误，而失当若确由风险解释则信念不合理。
 
@@ -2954,7 +2954,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4257
 
-例证　[`manyAverages`](../../PhilosophyLean/RelativityBooks.lean#L3862)
+例证　[`manyAverages`](../../PhilosophyLean/RelativityBooks.lean#L3866)
 
 只要给四十五正权重，给五十任一非负权重，加权平均就低于五十。等权时两项之和也小于一百。
 
@@ -2962,7 +2962,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 ∀(a, b : ℕ) . 0 < a ⟶ a · 45 + b · 50 < (a + b) · 50 ∧ 45 + 50 < 2 · 50
 ~~~
 
-**范围**　四十五和五十都是按第 219 页取的示例数。除去分母时用到总权重为正。这条必要条件还限定在只有一项证据和一项新关切的场合。
+**范围**　四十五和五十都是按第 219 页取的示例数。除去分母时用到总权重为正。这条必要条件还限定在只有一项证据的地位受争议并有一项新关切的场合。
 
 ## 表 9.1 中预测和取盒的配合
 
@@ -2974,12 +2974,12 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4258
 
-例证　[`newcombGame`](../../PhilosophyLean/RelativityBooks.lean#L3872)
+例证　[`newcombGame`](../../PhilosophyLean/RelativityBooks.lean#L3876)
 
 固定预测，取两盒都比只取一盒多得 1。预测者要猜准，双方互为最佳回应的纯选择只剩取两盒并预言取两盒。
 
 ~~~text
-∀(one, prediction : 𝔹) . mutualBest(boxes, predictionScore, one, prediction) ↔ one = false ∧ prediction = false
+∀(one, prediction : 𝔹) . boxes(false, prediction) = boxes(true, prediction) + 1 ∧ (mutualBest(boxes, predictionScore, one, prediction) ↔ one = false ∧ prediction = false)
 ~~~
 
 **范围**　这是同时博弈的表内结论。预测和行动之间另有依赖关系时，须核对能否固定预测比较。
@@ -2994,7 +2994,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4259
 
-校读　[`coordination`](../../PhilosophyLean/RelativityBooks.lean#L3879)
+校读　[`coordination`](../../PhilosophyLean/RelativityBooks.lean#L3884)
 
 按表 9.2，拒赌使人的收益最大恰在 p 不算入证据时。拒赌与解释者的选择构成纳什均衡也恰在 p 不算入时。
 
@@ -3014,7 +3014,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 ### 4358
 
-辅助引理　[`binaryCases`](../../PhilosophyLean/RelativityBooks.lean#L3885)
+辅助引理　[`binaryCases`](../../PhilosophyLean/RelativityBooks.lean#L3890)
 
 一种性质在布尔域全体成立，恰在两个输入上分别成立。
 
@@ -3078,7 +3078,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4262
 
-推论　[`doubleBest`](../../PhilosophyLean/RelativityBooks.lean#L3896)
+推论　[`doubleBest`](../../PhilosophyLean/RelativityBooks.lean#L3901)
 
 输额 L 大于 9，纳入时下注得 10，不纳入得 9−L，拒赌都为零。双方互为最佳回应恰好就是配合成功。
 
@@ -3090,7 +3090,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4263
 
-校读　[`stagRange`](../../PhilosophyLean/RelativityBooks.lean#L3934)
+校读　[`stagRange`](../../PhilosophyLean/RelativityBooks.lean#L3939)
 
 把表 9.3 下的八项大小关系代入表 9.2 的变式，它们同时成立恰在 L 大于 19 时。
 
@@ -3102,7 +3102,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4264
 
-概念与条件　[`evidenceBoundary`](../../PhilosophyLean/RelativityBooks.lean#L3902)
+概念与条件　[`evidenceBoundary`](../../PhilosophyLean/RelativityBooks.lean#L3907)
 
 输额 L 大于九时，双方互为最佳回应而各自合计不低于改选，恰在接受并纳入且 L 不超过十九，或拒绝并排除且 L 不低于十九。
 
@@ -3122,7 +3122,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4270
 
-校读　[`midpointAndScreen`](../../PhilosophyLean/RelativityBooks.lean#L3917)
+校读　[`midpointAndScreen`](../../PhilosophyLean/RelativityBooks.lean#L3922)
 
 输额大于九时，接受并纳入满足两项筛选条件恰在两种下注估值之和非负，拒绝并排除满足条件恰在总和非正。
 
@@ -3142,7 +3142,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4271
 
-校读　[`weakInsteadOfStrict`](../../PhilosophyLean/RelativityBooks.lean#L5709)
+校读　[`weakInsteadOfStrict`](../../PhilosophyLean/RelativityBooks.lean#L5714)
 
 蓝真在两列都不高于红真。未计入 p 时较低，计入时相等。因此第 222 页的严格配合条件不全满足，解释者看到红真，给哪种证据都得一。
 
@@ -3154,7 +3154,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4272
 
-概念与条件　[`redDoesNotSettle`](../../PhilosophyLean/RelativityBooks.lean#L5716)
+概念与条件　[`redDoesNotSettle`](../../PhilosophyLean/RelativityBooks.lean#L5721)
 
 双方互为最佳回应，恰当且仅当选红真或纳入 p。四格中只有选蓝真且排除 p 不行。
 
@@ -3166,7 +3166,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4273
 
-推论　[`licenseNeeded`](../../PhilosophyLean/RelativityBooks.lean#L5723)
+推论　[`licenseNeeded`](../../PhilosophyLean/RelativityBooks.lean#L5728)
 
 若一切获准选择只能是红真，且纳入 p 就许可该列中每个最优选项，则 p 不能纳入。
 
@@ -3186,7 +3186,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4266
 
-校读　[`stagTable`](../../PhilosophyLean/RelativityBooks.lean#L3947)
+校读　[`stagTable`](../../PhilosophyLean/RelativityBooks.lean#L3952)
 
 任取整数 d 和 x，取兔得 x，独自猎鹿得零，共同猎鹿各得 4d。此表满足表 9.3 的八项条件，恰在 2d＜x＜4d 时。
 
@@ -3206,7 +3206,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4267
 
-推论　[`preciseSignals`](../../PhilosophyLean/RelativityBooks.lean#L3952)
+推论　[`preciseSignals`](../../PhilosophyLean/RelativityBooks.lean#L3957)
 
 兔收益用 x/d 表示，0\<x\<4d。在精确信息的表中，纯策略组合是均衡当且仅当双方选择相同。共同猎鹿时行方的收益严格高于共同取兔时。
 
@@ -3226,7 +3226,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4268
 
-推论　[`imperfectInformation`](../../PhilosophyLean/RelativityBooks.lean#L3960)
+推论　[`imperfectInformation`](../../PhilosophyLean/RelativityBooks.lean#L3965)
 
 若仍有两种可能情况且待估的值不同，就没有一个答案在所有可能情形都恰好报准。
 
@@ -3238,7 +3238,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4269
 
-例证　[`theUnsettledBetValue`](../../PhilosophyLean/RelativityBooks.lean#L3969)
+例证　[`theUnsettledBetValue`](../../PhilosophyLean/RelativityBooks.lean#L3974)
 
 当 p 是否计入证据两种情形都保留时，不能用一个数同时报准接受赌约的期望值。拒绝在两列都得零。接受在计入与不计入时各得十和负九十一，以十分之一效用计。
 
@@ -3258,15 +3258,15 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4265
 
-概念与条件　[`sameCutoff`](../../PhilosophyLean/RelativityBooks.lean#L5370)
+概念与条件　[`sameCutoff`](../../PhilosophyLean/RelativityBooks.lean#L5375)
 
-表 9.2 中 L 大于 9 时，人的无差异点是纳入概率 (L−9)/(L+1)，解释者的是二分之一。若用表 9.5 同一个 x/(4d) 同时配准二者，恰须 L 等于 19。
+按表 9.2 分别令两方期望收益相等，手算得 L 大于 9 时，人的无差异点是纳入概率 (L−9)/(L+1)，解释者的是二分之一。若用表 9.5 同一个 x/(4d) 同时配准二者，恰须 L 等于 19。
 
 ~~~text
 ∀(loss : ℤ) . 9 < loss ⟶ ((∃(x, d : ℤ) . 0 < d ∧ (4 · d) · (loss − 9) = x · (loss + 1) ∧ 4 · d = x · 2) ↔ loss = 19)
 ~~~
 
-**范围**　表 9.2 的原输额 100 不满足此式。将对称表的删除论证用于原表还要说明两边各自的界限。
+**范围**　式中直接检验两条无差异方程是否有共同的解。表 9.2 的原输额 100 不满足此式。将对称表的删除论证用于原表还要说明两边各自的界限。
 
 ## 收到信号后对取兔收益的估计
 
@@ -3278,7 +3278,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 ### 4366
 
-概念与条件　[`posteriorSlice`](../../PhilosophyLean/RelativityBooks.lean#L4882)
+概念与条件　[`posteriorSlice`](../../PhilosophyLean/RelativityBooks.lean#L4887)
 
 x 落在端点 max(−4k,s−k)、min(20k,s+k) 之间，等价于它在先验范围内且它能发出信号 s。
 
@@ -3290,7 +3290,7 @@ x 落在端点 max(−4k,s−k)、min(20k,s+k) 之间，等价于它在先验范
 
 ### 4275
 
-推论　[`interiorMean`](../../PhilosophyLean/RelativityBooks.lean#L4890)
+推论　[`interiorMean`](../../PhilosophyLean/RelativityBooks.lean#L4895)
 
 当 −3k≤s≤19k，截面宽为 2k，右端平方减左端平方等于两倍 s 乘宽度。
 
@@ -3310,7 +3310,7 @@ x 落在端点 max(−4k,s−k)、min(20k,s+k) 之间，等价于它在先验范
 
 ### 4276
 
-推论　[`signalDensity`](../../PhilosophyLean/RelativityBooks.lean#L5278)
+推论　[`signalDensity`](../../PhilosophyLean/RelativityBooks.lean#L5283)
 
 取正整数 k 和整数信号 s。截面宽在 \[−5k,−3k\] 是 s+5k，在 \[−3k,19k\] 是 2k，在 \[19k,21k\] 是 21k−s。任将 s 换成 16k−s，左右端点都反射到各自另一端关于 8k 的对称点。两块三角形与中间矩形的面积加倍合计 2(2k)² + 2(22k)(2k)，等于 2(24k)(2k)。
 
@@ -3322,7 +3322,7 @@ x 落在端点 max(−4k,s−k)、min(20k,s+k) 之间，等价于它在先验范
 
 ### 4367
 
-例证　[`truncatedEdge`](../../PhilosophyLean/RelativityBooks.lean#L4900)
+例证　[`truncatedEdge`](../../PhilosophyLean/RelativityBooks.lean#L4905)
 
 取 k=4、s=80，即信号为 5，x 只在 76 到 80 之间。中点小于信号，最低也高于 64，即实际收益 4。
 
@@ -3342,7 +3342,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4274
 
-推论　[`initialBounds`](../../PhilosophyLean/RelativityBooks.lean#L3990)
+推论　[`initialBounds`](../../PhilosophyLean/RelativityBooks.lean#L3995)
 
 误差至多 k，若 s 大于 17k 则 x 大于 16k，若 s 小于 −k 则 x 小于零。
 
@@ -3354,7 +3354,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4277
 
-推论　[`startDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5292)
+推论　[`startDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5297)
 
 取 k\>0、b\>17k，令 c 为 b 和 19k 中较小者，则 17k\<c≤b，c≤19k，且 (c−17k)(c−15k)\>0。任给 s 和 x，若 s\>17k 且 x 不小于左端点，便有 x\>16k 和 16k−x\<0。若 s\<−k 且 x 不大于右端点，便有 x\<0。
 
@@ -3374,7 +3374,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4279
 
-概念与条件　[`squareSection`](../../PhilosophyLean/RelativityBooks.lean#L4908)
+概念与条件　[`squareSection`](../../PhilosophyLean/RelativityBooks.lean#L4913)
 
 各数取整数。令 z=y−s，x=s−k+t，对方信号 x−k+u 低于 y 当且仅当 u \< 2k+z−t。若 0 ≤ z ≤ 2k 且 0 ≤ t ≤ 2k，则截线长在 t ≤ z 时为 2k，在 t \> z 时为 2k+z−t。
 
@@ -3386,7 +3386,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4280
 
-推论　[`sectionIntegral`](../../PhilosophyLean/RelativityBooks.lean#L4924)
+推论　[`sectionIntegral`](../../PhilosophyLean/RelativityBooks.lean#L4929)
 
 对边长 w 的方形，0≤z≤w 时有利面积可拆成宽 z 的矩形和余下梯形。换成负 z 后只余直角三角形，两面积之和等于整方形。
 
@@ -3398,7 +3398,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4368
 
-辅助引理　[`supportEnds`](../../PhilosophyLean/RelativityBooks.lean#L4949)
+辅助引理　[`supportEnds`](../../PhilosophyLean/RelativityBooks.lean#L4954)
 
 偏移达到 w，任一截线都长 w，两倍面积为 2w²。偏移不高于负 w，各截线长和面积都为零。
 
@@ -3410,7 +3410,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4278
 
-辅助引理　[`twoTriangles`](../../PhilosophyLean/RelativityBooks.lean#L3995)
+辅助引理　[`twoTriangles`](../../PhilosophyLean/RelativityBooks.lean#L4000)
 
 从整方形减去角上的三角形，收益分子 4d²−2(d−2z)² 可写成 2d²+8zd−8z²。
 
@@ -3418,11 +3418,11 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 ∀(d, z : ℤ) . 4 · (d · d) − 2 · ((d − 2 · z) · (d − 2 · z)) = (2 · (d · d) + 8 · (z · d)) − 8 · (z · z)
 ~~~
 
-**范围**　在 0≤z≤d/2 才用这项面积解释。除以 d² 再除以 4 得配合概率。
+**范围**　在 0≤z≤d/2 才用这项面积解释。取 d 正，除以 d² 再除以 4 得配合概率。
 
 ### 4281
 
-概念与条件　[`fromSquare`](../../PhilosophyLean/RelativityBooks.lean#L4999)
+概念与条件　[`fromSquare`](../../PhilosophyLean/RelativityBooks.lean#L5004)
 
 双噪声模型中，取整数 k\>0，任给整数偏移 z。式 plusA(true,k,z) 等于边长 2k 的方形中两倍有利面积与整个方形面积的差乘以 8。
 
@@ -3442,7 +3442,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4282
 
-概念与条件　[`atIndifference`](../../PhilosophyLean/RelativityBooks.lean#L4014)
+概念与条件　[`atIndifference`](../../PhilosophyLean/RelativityBooks.lean#L4019)
 
 当 h=t+z，等式 td=8zd−8z² 恰等价于 hd=9zd−8z²。
 
@@ -3454,7 +3454,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4359
 
-辅助引理　[`triangleOrder`](../../PhilosophyLean/RelativityBooks.lean#L4006)
+辅助引理　[`triangleOrder`](../../PhilosophyLean/RelativityBooks.lean#L4011)
 
 间距由 z 增至 t，若 0≤z\<t≤d/2，两条多项式 9zd−8z² 与 8zd−8z² 都严格上升。
 
@@ -3466,7 +3466,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4283
 
-校读　[`tenRounds`](../../PhilosophyLean/RelativityBooks.lean#L4035)
+校读　[`tenRounds`](../../PhilosophyLean/RelativityBooks.lean#L4040)
 
 用一千万倍的整数区间逐轮夹住间距与新界。首两轮精确为 4.250、3.875，随后得到 3.599、3.378、3.195、3.041、2.910、2.798、2.701、2.617。
 
@@ -3486,7 +3486,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4369
 
-概念与条件　[`uniformCdf`](../../PhilosophyLean/RelativityBooks.lean#L4971)
+概念与条件　[`uniformCdf`](../../PhilosophyLean/RelativityBooks.lean#L4976)
 
 取 k\>0。偏移 z 不超过 −k 时，下段长度为零。在 −k≤z≤k 时长度为 k+z，z≥k 时为 2k。任意相反偏移处的两段长度相加都等于 2k。
 
@@ -3506,7 +3506,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4284
 
-校读　[`uniformLength`](../../PhilosophyLean/RelativityBooks.lean#L4052)
+校读　[`uniformLength`](../../PhilosophyLean/RelativityBooks.lean#L4057)
 
 任给整数 k、z，4(k＋z) 乘 4k 等于 (2·4k＋8z) 乘 2k。
 
@@ -3518,7 +3518,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4370
 
-概念与条件　[`fromLine`](../../PhilosophyLean/RelativityBooks.lean#L5030)
+概念与条件　[`fromLine`](../../PhilosophyLean/RelativityBooks.lean#L5035)
 
 单噪声模型中，取整数 k\>0、d=4k。任给整数偏移 z，以切换点以下的长度减去半宽 k，再乘 8d，所得恰是 plusA(false,k,z)。
 
@@ -3530,7 +3530,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4286
 
-校读　[`threeReadings`](../../PhilosophyLean/RelativityBooks.lean#L4982)
+校读　[`threeReadings`](../../PhilosophyLean/RelativityBooks.lean#L4987)
 
 取 x=22/8、y=23/8。高于 y 的概率为四分之一，印出的式子给八分之五，低于 y 的概率为四分之三。相应的猎鹿收益 1 和 2.5 都小于取兔收益 x，第三种收益 3 大于 x。此时还有 5x\>2+4y 和 9x\<2+8y。
 
@@ -3542,7 +3542,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4285
 
-反例　[`printedSlopeFails`](../../PhilosophyLean/RelativityBooks.lean#L4064)
+反例　[`printedSlopeFails`](../../PhilosophyLean/RelativityBooks.lean#L4069)
 
 同一组数满足间距严格介于零和四分之一。按印式得 20/8，按区间得 24/8，取兔的 22/8 在二者之间。
 
@@ -3554,7 +3554,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4287
 
-校读　[`preciseColumn`](../../PhilosophyLean/RelativityBooks.lean#L4058)
+校读　[`preciseColumn`](../../PhilosophyLean/RelativityBooks.lean#L4063)
 
 比较 x 与 2d+8(y−x)，无论哪边严格较大，等价于同方向比较 9x 与 2d+8y。
 
@@ -3574,7 +3574,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4371
 
-辅助引理　[`reflection`](../../PhilosophyLean/RelativityBooks.lean#L5038)
+辅助引理　[`reflection`](../../PhilosophyLean/RelativityBooks.lean#L5043)
 
 两种模型中偏移反号，猎鹿的有符号超额收益也恰好反号。
 
@@ -3586,7 +3586,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4380
 
-辅助引理　[`saturation`](../../PhilosophyLean/RelativityBooks.lean#L5267)
+辅助引理　[`saturation`](../../PhilosophyLean/RelativityBooks.lean#L5272)
 
 设 k\>0、d=4k。单噪声下偏移 z≥k，或双噪声下偏移 z≥2k 时，超额收益的正部都是 2d²。
 
@@ -3598,7 +3598,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4372
 
-概念与条件　[`upperFormula`](../../PhilosophyLean/RelativityBooks.lean#L5044)
+概念与条件　[`upperFormula`](../../PhilosophyLean/RelativityBooks.lean#L5049)
 
 在单、双噪声两种算法中，任给正的 k 和整数偏移 z，截出的正半边超额收益 rise 恰等于在分母 4k、偏移 z 处算出的分段上界 cap。
 
@@ -3610,7 +3610,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4360
 
-推论　[`capLinear`](../../PhilosophyLean/RelativityBooks.lean#L4080)
+推论　[`capLinear`](../../PhilosophyLean/RelativityBooks.lean#L4085)
 
 分母 d 和偏移 z 都为正时，单、双噪声两种模型的分段上界都不超过 8zd。
 
@@ -3622,7 +3622,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4288
 
-推论　[`oneDeletion`](../../PhilosophyLean/RelativityBooks.lean#L4096)
+推论　[`oneDeletion`](../../PhilosophyLean/RelativityBooks.lean#L4101)
 
 在单、双噪声两种模型中，设分母 d 为正，对方切换点的上界偏移 h 非负。若本方信号 t 对应的取兔超额 td 不高于偏移 h−t 处的猎鹿上界，则 9t≤8h。
 
@@ -3634,7 +3634,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4289
 
-推论　[`pointwiseDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5067)
+推论　[`pointwiseDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5072)
 
 单、双噪声均取整数 k、h、y、t，设 k\>0、h≥0、y≤h、9t\>8h。取兔的超额 t·(4k) 严格大于猎鹿的超额 plusA(two,k,y−t)。将 y 和 t 同时反号，取兔的超额 (−t)·(4k) 就严格小于猎鹿的超额 plusA(two,k,−y−(−t))。
 
@@ -3642,7 +3642,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 ∀(two : 𝔹) (k, h, y, t : ℤ) . 0 < k ⟶ 0 ≤ h ⟶ y ≤ h ⟶ 8 · h < 9 · t ⟶ plusA(two, k, y − t) < t · (4 · k) ∧ −t · (4 · k) < plusA(two, k, −y − −t)
 ~~~
 
-**范围**　证明比较各个信号上的得失，下一步才把信号出现的机会计入策略收益。
+**范围**　按收益解读限于信号区间未被先验边界截短的情形。证明比较各个信号上的得失，下一步才把信号出现的机会计入策略收益。
 
 ## 整条策略的期望收益
 
@@ -3654,7 +3654,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4373
 
-辅助引理　[`cubicIdentity`](../../PhilosophyLean/RelativityBooks.lean#L5113)
+辅助引理　[`cubicIdentity`](../../PhilosophyLean/RelativityBooks.lean#L5118)
 
 一段的系数乘端点差，等于 12dv² 在两端的差。双噪声时还要减去 8v³ 在两端的差。
 
@@ -3666,7 +3666,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4379
 
-辅助引理　[`quadraticMean`](../../PhilosophyLean/RelativityBooks.lean#L5251)
+辅助引理　[`quadraticMean`](../../PhilosophyLean/RelativityBooks.lean#L5256)
 
 在未饱和的非负区间，若中点能用当前整数单位表示，两端和中点的正部收益按 1、4、1 加权相加，等于该段系数的两倍。
 
@@ -3678,7 +3678,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4290
 
-概念与条件　[`integralBands`](../../PhilosophyLean/RelativityBooks.lean#L5122)
+概念与条件　[`integralBands`](../../PhilosophyLean/RelativityBooks.lean#L5127)
 
 两端原函数值之差，等于区间在变化段中的有向长度乘该段系数，另加超过饱和点的有向长度乘 6d²。
 
@@ -3690,7 +3690,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4374
 
-辅助引理　[`curveBounds`](../../PhilosophyLean/RelativityBooks.lean#L5131)
+辅助引理　[`curveBounds`](../../PhilosophyLean/RelativityBooks.lean#L5136)
 
 若 0≤u≤v≤d，变化段的系数介于零与 24vd 之间。
 
@@ -3702,7 +3702,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4375
 
-推论　[`integralBounds`](../../PhilosophyLean/RelativityBooks.lean#L5145)
+推论　[`integralBounds`](../../PhilosophyLean/RelativityBooks.lean#L5150)
 
 在单、双噪声两种模型中令 k\>0、d=4k。若 a≤b，q 非负且至少为 24b，正部原函数从 a 到 b 的增量就非负，且不超过 qd(b−a)。
 
@@ -3722,7 +3722,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4376
 
-辅助引理　[`splitGain`](../../PhilosophyLean/RelativityBooks.lean#L5190)
+辅助引理　[`splitGain`](../../PhilosophyLean/RelativityBooks.lean#L5195)
 
 固定对手，连续两次调整的收益差相加等于直接调整。反向调整使增益反号，不调整为零，把双方偏移一同反号则增益不变。
 
@@ -3734,7 +3734,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4377
 
-辅助引理　[`squareGain`](../../PhilosophyLean/RelativityBooks.lean#L5200)
+辅助引理　[`squareGain`](../../PhilosophyLean/RelativityBooks.lean#L5205)
 
 从 b²−a² 减去 2a(b−a) 得 (b−a)²，整体乘 3d 等式仍成立。
 
@@ -3746,7 +3746,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4291
 
-推论　[`exAnteBound`](../../PhilosophyLean/RelativityBooks.lean#L5208)
+推论　[`exAnteBound`](../../PhilosophyLean/RelativityBooks.lean#L5213)
 
 在单、双噪声两种算法中，设 k\>0，d=4k。若对方偏移 y 不超过非负的 h，8h≤9a 且 a≤b，由 b 改用 a 的增益分子至少为 3d(b−a)²。
 
@@ -3766,7 +3766,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4292
 
-推论　[`exAnteDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5224)
+推论　[`exAnteDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5229)
 
 无论单噪声还是双噪声，整数 k \> 0、a \< b ≤ h ≤ 9k 且 8h ≤ 9a 时，有 −3k ≤ 8k−b 和 8k+b ≤ 19k。对手的整数偏移 y 只要在 −h 至 h 之间（含两端），己方从 b 改到 a 和从 −b 改到 −a 都严格获益。
 
@@ -3778,7 +3778,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4378
 
-推论　[`preciseSupport`](../../PhilosophyLean/RelativityBooks.lean#L5242)
+推论　[`preciseSupport`](../../PhilosophyLean/RelativityBooks.lean#L5247)
 
 一方信号精确，k\>0、a\<b≤h≤8k 且 8h≤9a 时，−4k≤8k−b 且 8k+b≤20k。任取对方在 −h 至 h 间的整数偏移 y（含两端），己方从 b 改到 a 和从 −b 改到 −a 都严格获益。
 
@@ -3790,7 +3790,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4293
 
-校读　[`positiveMix`](../../PhilosophyLean/RelativityBooks.lean#L5309)
+校读　[`positiveMix`](../../PhilosophyLean/RelativityBooks.lean#L5314)
 
 取满足上述界限的正长区间，把整段上同一正权重移给较优取法，所得加权增益严格为正。在退化为一点的区间上，增益为零。
 
@@ -3810,7 +3810,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4390
 
-辅助引理　[`rescaleClip`](../../PhilosophyLean/RelativityBooks.lean#L5614)
+辅助引理　[`rescaleClip`](../../PhilosophyLean/RelativityBooks.lean#L5619)
 
 把 k 和偏移同乘正整数 n，裁到变化段的长度与超出饱和点的长度都恰乘 n。
 
@@ -3822,7 +3822,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4391
 
-辅助引理　[`rescaleIntegral`](../../PhilosophyLean/RelativityBooks.lean#L5639)
+辅助引理　[`rescaleIntegral`](../../PhilosophyLean/RelativityBooks.lean#L5644)
 
 同样换单位后，正部原函数值变为原来的 n³ 倍。
 
@@ -3834,7 +3834,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4295
 
-推论　[`sameExpectation`](../../PhilosophyLean/RelativityBooks.lean#L5647)
+推论　[`sameExpectation`](../../PhilosophyLean/RelativityBooks.lean#L5652)
 
 无论单噪声还是双噪声，误差尺度、对手切换点和己方两次切换点按同一正整数 n 放大，增益分子恰放大 n³ 倍。
 
@@ -3854,7 +3854,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4361
 
-辅助引理　[`growth`](../../PhilosophyLean/RelativityBooks.lean#L4113)
+辅助引理　[`growth`](../../PhilosophyLean/RelativityBooks.lean#L4118)
 
 任意自然数 n 都有 (n+8)8ⁿ≤8·9ⁿ。
 
@@ -3866,7 +3866,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4362
 
-推论　[`finiteExclusion`](../../PhilosophyLean/RelativityBooks.lean#L4125)
+推论　[`finiteExclusion`](../../PhilosophyLean/RelativityBooks.lean#L4130)
 
 起始分子 a 为正，n 至少为 8b 时，a·9ⁿ 严格大于 b·8ⁿ。
 
@@ -3878,7 +3878,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4363
 
-推论　[`individualAndUniformRounds`](../../PhilosophyLean/RelativityBooks.lean#L4136)
+推论　[`individualAndUniformRounds`](../../PhilosophyLean/RelativityBooks.lean#L4141)
 
 每个正整数上界 b 都有如下性质。每个正有理数 a/c 到某一轮都会严格超过 b(8/9)ⁿ。可是在任何给定的第 n 轮，都还找得到正数 1/c 严格低于这个界。
 
@@ -3890,7 +3890,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4294
 
-推论　[`candidateFails`](../../PhilosophyLean/RelativityBooks.lean#L4154)
+推论　[`candidateFails`](../../PhilosophyLean/RelativityBooks.lean#L4159)
 
 单、双噪声两种算法各自都有如下结果。给定正分母 d、正偏移分子 a 和非负原界分子 b，存在一轮 n，令 D=d·9ⁿ、H=b·8ⁿ、T=a·9ⁿ，则偏移 H−T 处按 D 算的猎鹿超额上界严格低于取兔超额 T·D。
 
@@ -3910,7 +3910,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4381
 
-辅助引理　[`firstCrossing`](../../PhilosophyLean/RelativityBooks.lean#L5318)
+辅助引理　[`firstCrossing`](../../PhilosophyLean/RelativityBooks.lean#L5323)
 
 若 0\<a≤b，有一轮 n 使 a·9ⁿ 尚不大于 b·8ⁿ，下一轮就严格超过。
 
@@ -3922,7 +3922,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4382
 
-辅助引理　[`roundsBounded`](../../PhilosophyLean/RelativityBooks.lean#L5331)
+辅助引理　[`roundsBounded`](../../PhilosophyLean/RelativityBooks.lean#L5336)
 
 若 b≤9k，任意 n 都有 b·8ⁿ≤9(k·9ⁿ)。
 
@@ -3934,7 +3934,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4296
 
-推论　[`finiteStrategyDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5339)
+推论　[`finiteStrategyDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5344)
 
 无论单噪声还是双噪声，取自然数 0 \< a ≤ b ≤ 9k，均有自然数 n，令 K = k·9^(n+1)、H = b·8^n、T = a·9^(n+1)，则 8H \< T ≤ 9H ≤ 9K。对手的整数偏移 y 在 −9H 到 9H 之间（含两端）时，尺度 K 下由 T 改为 8H、由 −T 改为 −8H 两项增益都严格为正。
 
@@ -3946,7 +3946,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4297
 
-推论　[`centreReplies`](../../PhilosophyLean/RelativityBooks.lean#L5655)
+推论　[`centreReplies`](../../PhilosophyLean/RelativityBooks.lean#L5660)
 
 无论单噪声还是双噪声，凡整数 k 为正、整数偏移 b 非零，对手偏移为零时，把自己的偏移 b 改回零，增益式 gain(two,k,0,0,b) 都严格为正。
 
@@ -3966,7 +3966,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4298
 
-例证　[`sharedSignalAndDominance`](../../PhilosophyLean/RelativityBooks.lean#L4183)
+例证　[`sharedSignalAndDominance`](../../PhilosophyLean/RelativityBooks.lean#L4188)
 
 任给 n≥3，用 1/(2n) 作单位，初始取兔收益为 6n，信号误差至多三。经过至多 n 步共享信号的移动，取兔收益仍非负。第 n＋1 步有一条路到达负六，低于猎鹿的两种收益。
 
@@ -3986,7 +3986,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4383
 
-概念与条件　[`rowFamily`](../../PhilosophyLean/RelativityBooks.lean#L5394)
+概念与条件　[`rowFamily`](../../PhilosophyLean/RelativityBooks.lean#L5399)
 
 以 4k 为尺度，猎鹿表中行方每格减去 x，得到退出为零的下注表。
 
@@ -3998,7 +3998,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4300
 
-例证　[`realisedTable`](../../PhilosophyLean/RelativityBooks.lean#L5398)
+例证　[`realisedTable`](../../PhilosophyLean/RelativityBooks.lean#L5403)
 
 取整数 L＞9，k＝L＋1，横坐标分子 x＝16(L−9) 落在零与 16k 之间。在这个状态，人的四格收益都等于原赌注按十分之一效用所计数值的十六倍。x＜8k 恰在 L＜19 时，x＞8k 恰在 L＞19 时。
 
@@ -4018,7 +4018,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4301
 
-推论　[`matchingCut`](../../PhilosophyLean/RelativityBooks.lean#L5411)
+推论　[`matchingCut`](../../PhilosophyLean/RelativityBooks.lean#L5416)
 
 取正整数 k，给定人的切换点 y。解释者的纳入得分是偏移 y−x 时取到的下段长度，排除得分是 2k 减此长度。纳入较高、排除较高、两者相等，分别当且仅当 x\<y、y\<x、x=y。
 
@@ -4030,7 +4030,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4384
 
-辅助引理　[`matchMargin`](../../PhilosophyLean/RelativityBooks.lean#L5422)
+辅助引理　[`matchMargin`](../../PhilosophyLean/RelativityBooks.lean#L5427)
 
 取 k\>0。写 t=x−y 且 t≥0，排除比纳入多得的配合长度为 2min(k,t)，累积面积在 t≤k 时为 t²，在 t≥k 时为 2tk−k²。
 
@@ -4042,7 +4042,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 ### 4385
 
-辅助引理　[`matchIncrease`](../../PhilosophyLean/RelativityBooks.lean#L5436)
+辅助引理　[`matchIncrease`](../../PhilosophyLean/RelativityBooks.lean#L5441)
 
 k 为正，在非负半轴上，增加距分界的距离便严格增加累积配合面积。
 
@@ -4054,7 +4054,7 @@ k 为正，在非负半轴上，增加距分界的距离便严格增加累积配
 
 ### 4302
 
-推论　[`alternating`](../../PhilosophyLean/RelativityBooks.lean#L5461)
+推论　[`alternating`](../../PhilosophyLean/RelativityBooks.lean#L5466)
 
 在只有一方信号带噪声的模型中，取整数 k、h、a、b，令 k\>0、a\<b≤h≤9k 且 8h≤9a。对方偏移 y 位于 −h 到 h 之间时，人的切换点由 b 改到 a 和由 −b 改到 −a 都严格获益。若 y 位于 −a 到 a 之间，则配合差额的累积面积在 a−y 处小于 b−y 处，在 a+y 处也小于 b+y 处。偏移取整数，两个区间都含端点。
 
@@ -4074,7 +4074,7 @@ k 为正，在非负半轴上，增加距分界的距离便严格增加累积配
 
 ### 4303
 
-概念与条件　[`robustCoordination`](../../PhilosophyLean/RelativityBooks.lean#L5475)
+概念与条件　[`robustCoordination`](../../PhilosophyLean/RelativityBooks.lean#L5480)
 
 取整数输额 L \> 9，令 k=L+1、x=16(L−9)，信号 s 遍及 x−k 到 x+k 间的所有整数（含端点）。全部 s 均严格高于 8k 当且仅当 7L \> 153，全部 s 均严格低于 8k 当且仅当 9L \< 151。
 
@@ -4086,7 +4086,7 @@ k 为正，在非负半轴上，增加距分界的距离便严格增加累积配
 
 ### 4304
 
-例证　[`bookStakes`](../../PhilosophyLean/RelativityBooks.lean#L5493)
+例证　[`bookStakes`](../../PhilosophyLean/RelativityBooks.lean#L5498)
 
 L 为 100 时实际状态为 364/101，信号全高过 2，总分筛选给拒赌和排除。L 为 15 时状态为 1.5，信号全低于 2，筛选给下注和纳入。
 
@@ -4098,7 +4098,7 @@ L 为 100 时实际状态为 364/101，信号全高过 2，总分筛选给拒赌
 
 ### 4305
 
-例证　[`nearBoundary`](../../PhilosophyLean/RelativityBooks.lean#L5502)
+例证　[`nearBoundary`](../../PhilosophyLean/RelativityBooks.lean#L5507)
 
 另取 L 为二十或十八，前一项总分筛选给拒赌和排除，实际横坐标略高于二，后一项给接受和计入，横坐标略低于二。两个信号区间内部都经过二。
 
@@ -4118,7 +4118,7 @@ screened(20, false, false) ∧ ([k : ℤ ≔ 21] [x : ℤ ≔ 16 · 11] 8 · k <
 
 ### 4306
 
-推论　[`localAgreement`](../../PhilosophyLean/RelativityBooks.lean#L5521)
+推论　[`localAgreement`](../../PhilosophyLean/RelativityBooks.lean#L5526)
 
 当 0\<x\<16k，每一种行动与证据组合按合理性计分和按配合计分完全相同。
 
@@ -4130,7 +4130,7 @@ screened(20, false, false) ∧ ([k : ℤ ≔ 21] [x : ℤ ≔ 16 · 11] 8 · k <
 
 ### 4307
 
-推论　[`differentTails`](../../PhilosophyLean/RelativityBooks.lean#L5525)
+推论　[`differentTails`](../../PhilosophyLean/RelativityBooks.lean#L5530)
 
 k 为正。横坐标分子 x 在零以下或在 16k 以上时，固定实际行动，按该行动是否最优来给分，解释者计入和排除 p 所得相等。若仍按是否配合给分，两项所得却不等。
 
@@ -4150,7 +4150,7 @@ k 为正。横坐标分子 x 在零以下或在 16k 以上时，固定实际行�
 
 ### 4386
 
-推论　[`constantVerdict`](../../PhilosophyLean/RelativityBooks.lean#L5539)
+推论　[`constantVerdict`](../../PhilosophyLean/RelativityBooks.lean#L5544)
 
 对任一正整数 k 和各整数信号 s，解释者恒纳入时人以 16k 为切换点符合最优条件，解释者恒排除时以零为切换点也符合。
 
@@ -4158,11 +4158,11 @@ k 为正。横坐标分子 x 在零以下或在 16k 以上时，固定实际行�
 ∀(k, s : ℤ) . 0 < k ⟶ optimalForHuman(k, s, 16 · k, true) ∧ optimalForHuman(k, s, 0, false)
 ~~~
 
-**范围**　还原为 4 和 0。比较使用后验两端的和，包含截短的后验，零密度端点沿用单点值。
+**范围**　还原为 4 和 0。后验解释限于 −5k 至 21k 的信号，域外只保留代数比较。比较使用后验两端的和，包含截短的后验，零密度端点沿用单点值。
 
 ### 4387
 
-概念与条件　[`interiorScore`](../../PhilosophyLean/RelativityBooks.lean#L5550)
+概念与条件　[`interiorScore`](../../PhilosophyLean/RelativityBooks.lean#L5555)
 
 若 0\<x\<16k，则对任一整数切换点 r，纳入的加权分数恰为在 r−x 处算出的下段长度，排除得 2k 减去这一长度。
 
@@ -4174,7 +4174,7 @@ k 为正。横坐标分子 x 在零以下或在 16k 以上时，固定实际行�
 
 ### 4388
 
-推论　[`exteriorScore`](../../PhilosophyLean/RelativityBooks.lean#L5555)
+推论　[`exteriorScore`](../../PhilosophyLean/RelativityBooks.lean#L5560)
 
 若 k\>0，且 x\<0 或 x\>16k 这两个外段条件有一个成立，则人的切换点任取，解释者纳入和排除的加权分数都相同。
 
@@ -4186,7 +4186,7 @@ k 为正。横坐标分子 x 在零以下或在 16k 以上时，固定实际行�
 
 ### 4389
 
-辅助引理　[`endpointScores`](../../PhilosophyLean/RelativityBooks.lean#L5560)
+辅助引理　[`endpointScores`](../../PhilosophyLean/RelativityBooks.lean#L5565)
 
 给定正整数 k，在 x=0 或 x=16k 的端点，人的切换点若为 16k，解释者纳入的分数不低于排除。切换点若为零，排除的分数不低于纳入。
 
@@ -4198,7 +4198,7 @@ k 为正。横坐标分子 x 在零以下或在 16k 以上时，固定实际行�
 
 ### 4308
 
-推论　[`interpreterReplies`](../../PhilosophyLean/RelativityBooks.lean#L5574)
+推论　[`interpreterReplies`](../../PhilosophyLean/RelativityBooks.lean#L5579)
 
 对任一正整数 k 和整数状态 x，切换点 16k 时纳入的期望得分不低于排除，切换点为零时排除的期望得分不低于纳入。
 
@@ -4218,7 +4218,7 @@ k 为正。横坐标分子 x 在零以下或在 16k 以上时，固定实际行�
 
 ### 4309
 
-例证　[`twoSurvivingPairs`](../../PhilosophyLean/RelativityBooks.lean#L5596)
+例证　[`twoSurvivingPairs`](../../PhilosophyLean/RelativityBooks.lean#L5601)
 
 取整数 L＞9，令 k＝L＋1，x＝16(L−9)。在这个 x 上解释者四格的得分与配合表相同，人的收益逐格等于赌注收益的十六倍。恒计入 p 配以人的切换点 16k、恒排除 p 配以切换点零，在指定的信号和状态范围内都相互构成最佳回应。
 
@@ -4250,7 +4250,7 @@ k 为正。横坐标分子 x 在零以下或在 16k 以上时，固定实际行�
 
 ### 4299
 
-概念与条件　[`lossFifteen`](../../PhilosophyLean/RelativityBooks.lean#L3909)
+概念与条件　[`lossFifteen`](../../PhilosophyLean/RelativityBooks.lean#L3914)
 
 输额为十五时，只有接受并纳入 p 通过筛选。若确定不纳入 p，接受的收益是负零点六，严格低于拒赌。另取输额十九，接受并纳入、拒绝并排除都通过。
 
@@ -4514,7 +4514,7 @@ infer(3, 4) ∧ infer(max(4, 3), 5) ∧ infer(max(3, 3), 4) ∧ ¬infer(max(3, 3
 
 ### 4324
 
-例证　[`birdAndCurrentStartingPoints`](../../PhilosophyLean/RelativityBooks.lean#L4245)
+例证　[`birdAndCurrentStartingPoints`](../../PhilosophyLean/RelativityBooks.lean#L4250)
 
 若只看非推得的来路，A 可以与 C 合用，B 不行。再要求保留至今，A 和 B 都落选。取现时可直接起用的 B 和 C，就能合说 B 与 C，不能这样合说 A 与 C。
 
@@ -4534,7 +4534,7 @@ infer(3, 4) ∧ infer(max(4, 3), 5) ∧ infer(max(3, 3), 4) ∧ ¬infer(max(3, 3
 
 ### 4326
 
-推论　[`dependenceOnTheUse`](../../PhilosophyLean/RelativityBooks.lean#L4273)
+推论　[`dependenceOnTheUse`](../../PhilosophyLean/RelativityBooks.lean#L4278)
 
 固定一条史书记载。若两次来路相同，研究历史时知道这件事又无须另给根据，考察该书的可靠性时须另给根据，并且以无须另给根据的知识为证据，那么这条记载在前一处算证据，在后一处不算。只按来路作判断的条件无法同时符合两次结果。
 
@@ -4554,7 +4554,7 @@ infer(3, 4) ∧ infer(max(4, 3), 5) ∧ infer(max(3, 3), 4) ∧ ¬infer(max(3, 3
 
 ### 4310
 
-推论　[`jaidynAfterTheReport`](../../PhilosophyLean/RelativityBooks.lean#L4226)
+推论　[`jaidynAfterTheReport`](../../PhilosophyLean/RelativityBooks.lean#L4231)
 
 false 表示已经忘了出处，true 表示还记得。若记得出处时须另得印证才能知道 p，当前又无这种印证，且如作者所判，忘了出处时仍知 p，也无须再求理由，那么按基本知识说，忘记出处时 p 是证据，仍记得出处时既不知 p，也不以 p 为证据。此时知道 p 不总要记得出处。
 
@@ -4574,9 +4574,9 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4325
 
-概念与条件　[`forgottenOrigin`](../../PhilosophyLean/RelativityBooks.lean#L4259)
+概念与条件　[`forgottenOrigin`](../../PhilosophyLean/RelativityBooks.lean#L4264)
 
-最初观察到 r，能推断 r＋1，却推不到 r＋2。若仅在知识保留且成为基本理由时把起点移到 r＋1，则能由现有起点推到 r＋2 恰在这两项条件成立时。
+最初观察到 r，能推断 r＋1，却推不到 r＋2。若约定当且仅当知识保留且成为基本理由时才把起点移到 r＋1，则能由现有起点推到 r＋2 恰在这两项条件成立时。
 
 ~~~text
 ∀(r : ℕ) (k, basic : Prop) (inst : Decidable(k)) (inst′ : Decidable(basic)) . infer(r, r + 1) ∧ ¬infer(r, r + 2) ∧ (infer(basisAfter(r, k, basic), r + 2) ↔ k ∧ basic)
@@ -4594,7 +4594,7 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4327
 
-推论　[`signsAsEvidence`](../../PhilosophyLean/RelativityBooks.lean#L4290)
+推论　[`signsAsEvidence`](../../PhilosophyLean/RelativityBooks.lean#L4295)
 
 若两项位置都算作直接证据就可以免查，现须核查，且两块街牌应受同样处理，那么两项都不能直接计入。
 
@@ -4614,7 +4614,7 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4328
 
-推论　[`signsAsReasons`](../../PhilosophyLean/RelativityBooks.lean#L4297)
+推论　[`signsAsReasons`](../../PhilosophyLean/RelativityBooks.lean#L4302)
 
 若要接受身在 State 街须信这组街牌或另有来源，信牌又会使她接受身在 Main 街，而后一项不能接受，则接受 State 须另有来源。没有别的来源时也不能接受 State。
 
@@ -4634,7 +4634,7 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4329
 
-例证　[`usesOfWrittenTestimony`](../../PhilosophyLean/RelativityBooks.lean#L4306)
+例证　[`usesOfWrittenTestimony`](../../PhilosophyLean/RelativityBooks.lean#L4311)
 
 同一类阅读方法下，记载直接给出关于世界的证据，推测的段落只直接给出作者这样说的证据。若在这些材料中后者能间接支持关于世界的判断，推测部分仍有这种作用。只按这一粗分的方法，给不出各段的直接作用。
 
@@ -4674,7 +4674,7 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4331
 
-推论　[`counterfactualAndGround`](../../PhilosophyLean/RelativityBooks.lean#L4322)
+推论　[`counterfactualAndGround`](../../PhilosophyLean/RelativityBooks.lean#L4327)
 
 原先可推 r＋1。借此再推至 r＋2 受到批评，但批评的理由没有落在所用前提可能出错上。实际观察推进一英里后，该步不再受批评。
 
@@ -4694,7 +4694,7 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4332
 
-例证　[`enteringThePasscode`](../../PhilosophyLean/RelativityBooks.lean#L4348)
+例证　[`enteringThePasscode`](../../PhilosophyLean/RelativityBooks.lean#L4353)
 
 若 220348 与另一个不同密码给出同一信号，仍可以恰好输入 220348，却没有一种按这信号行事的方法能在两种情形中都输对。若能读出密码本身，就有相应的方法。
 
@@ -4706,7 +4706,7 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4333
 
-推论　[`informationNeeded`](../../PhilosophyLean/RelativityBooks.lean#L4357)
+推论　[`informationNeeded`](../../PhilosophyLean/RelativityBooks.lean#L4362)
 
 每种状态下成功都只许匹配该状态的行动，且有据所收信号必成的方法，则给同一信号的两个状态必相同。
 
@@ -4778,7 +4778,7 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4338
 
-例证　[`oneSaleInTheSecondTable`](../../PhilosophyLean/RelativityBooks.lean#L4380)
+例证　[`oneSaleInTheSecondTable`](../../PhilosophyLean/RelativityBooks.lean#L4385)
 
 若要各列都至少多卖两份才排除一个选址，全表上恰好留下内三处。只看内三列时仍留下三处。按严格支配检查内三列则只留中央一处。
 
@@ -4798,9 +4798,9 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4337
 
-推论　[`ascriptionAcrossStrengths`](../../PhilosophyLean/RelativityBooks.lean#L4366)
+推论　[`ascriptionAcrossStrengths`](../../PhilosophyLean/RelativityBooks.lean#L4371)
 
-把证据强度和所需强度都写成自然数。凡够说话者使用的证据都够行动者使用，恰在行动者的要求不高于说话者时。若说话者要求较低，就有达到前者所需而未达到后者所需的强度。
+把证据强度和所需强度都写成自然数。凡够说话者使用的证据都够行动者使用，恰在行动者的要求不高于说话者时。若说话者要求较低，就有达到说话者所需而未达到行动者所需的强度。
 
 ~~~text
 ∀(speaker, actor : ℕ) . ((∀(strength : ℕ) . speaker ≤ strength ⟶ actor ≤ strength) ↔ actor ≤ speaker) ∧ (speaker < actor ⟶ (∃(strength : ℕ) . speaker ≤ strength ∧ ¬actor ≤ strength))
@@ -4818,7 +4818,7 @@ false 表示已经忘了出处，true 表示还记得。若记得出处时须另
 
 ### 4339
 
-推论　[`dutyAndKnowledge`](../../PhilosophyLean/RelativityBooks.lean#L4388)
+推论　[`dutyAndKnowledge`](../../PhilosophyLean/RelativityBooks.lean#L4393)
 
 设在原有探究中，使用 p 免受可能出错这项批评。再加一项这样的核查，合并后仍免受该批评恰在没有这项核查义务时。若确有义务，遵守所述知识规范就不能把 p 算作已知。
 

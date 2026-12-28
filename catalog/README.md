@@ -134,6 +134,14 @@ ORDER BY s.path, s.line;
 
 The 5,602 earlier presentations in `review_trial` comprise `cases` (112), `second` (170), `reader` (583) and `numbered` (4,737). Items recur within and across exercises. Filter on `kind = 'original'` to exclude deliberate changes. A pair of E judgments is a different measure from two identical judgments. These exercises concern the displayed formulas and their Chinese renderings. The cited passages need their own textual review.
 
+The [source review](../corpus/review/README.md) records two independent AI readings of each revised unit before the new corrections. Join `source_review` to `source_verdict` on `unit` for individual judgments. `source_agreement` compares each layer. Filter on `entry IS NOT NULL` for the 3,122 numbered entries. Other units include commentary, selected cases and cross-references that can overlap those entries.
+
+```sql
+SELECT corpus_group, count(*) AS n, sum(source_same) AS agree_on_source,
+       sum(source_both_e) AS both_rate_source_e
+FROM source_agreement WHERE entry IS NOT NULL GROUP BY corpus_group;
+```
+
 The [paired exercise](../corpus/REPEATED_REVIEW.md) gives each combination of wording and formula to two separate sessions. The 7,524 pairs in `paired_review` have 15,048 judgments in `paired_verdict`. They cover two versions of each of 250 numbered entries (`before`, `after`), [the other 4,487 numbered entries](../corpus/RETAINED_REVIEW.md) in the wording used at first review (`retained`), 157 entries on Chinese philosophy (`chapter`), 548 reconstructions (`reading`), 35 altered formulas (`control`), [1,188 proofs from the critical notes](../corpus/COMPANION_REVIEW.md) (`supplement`) and [609 later readings](../corpus/FOLLOWUP_REVIEW.md) (`followup`). The view `paired_latest` selects one reviewed version for each of 6,692 statements. It excludes deliberately altered formulas and separates the wording shown to the readers from later changes. `paired_counts` separates the frequency of identical verdicts from the frequency of two equivalence verdicts. `paired_reading` preserves the wording shown at review alongside the current Chinese.
 
 The [revision register](../corpus/REVISIONS.md) identifies proofs whose propositions have changed. The table `revision` stores earlier and current names and formulas with their source locations. In `paired_latest` the judgments apply to `shown_formula` and `shown_back`. The view `paired_unchanged` restricts those rows to the ones where both strings still match. This test of the two strings leaves the interpretation of the source open.

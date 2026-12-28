@@ -26,7 +26,7 @@
 
 ## 赫洛比尔对前提和结论的删除规则
 
-[赫洛比尔执笔的合著书第五章第 244 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=35>)用序列写出两种删除。给一次赋值，L 表示前提须达到的标准，R 表示结论须达到的标准。前提全达到 L 时，至少有一项结论达到 R，才算通过。[deletion](checks/BrandomStudy.lean#L164) 证明，可以从所有已通过的序列的右侧删去指定的一项，当且仅当它没有达到 R。总可以从左侧删去指定的一项，当且仅当它达到 L。必要性只须让其余两边都空着。
+[赫洛比尔执笔的合著书第五章第 244 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=35>)用序列写出两种删除。以下把这两条推论推广到给定赋值下的任意一项，考察删除它的条件。给一次赋值，L 表示前提须达到的标准，R 表示结论须达到的标准。前提全达到 L 时，至少有一项结论达到 R，才算通过。[deletion](checks/BrandomStudy.lean#L164) 证明，可以从所有已通过的序列的右侧删去指定的一项，当且仅当它没有达到 R。总可以从左侧删去指定的一项，当且仅当它达到 L。必要性只须让其余两边都空着。
 
 按严格至宽容后承取 L 为高值，R 为非低值。令 A 为中值，则 A ∧ ¬A 与 A ∨ ¬A 都为中值。从空前提列到唯一结论 A ∧ ¬A 能通过，删去结论便失败。只以前提 A ∨ ¬A 对空结论也能通过，因为前提不高，删去它便失败。这里检验的是一份赋值上的删除条件。[noncontradiction](../systems/arguments/Brandom.lean#L610) 在同一个中值例中，既检验从结论列中删去矛盾式，也检验从前提列中删去排中式。至于公式 ¬(A ∧ ¬A) 本身，按 LP 的判准在三种赋值上都取指定值。
 

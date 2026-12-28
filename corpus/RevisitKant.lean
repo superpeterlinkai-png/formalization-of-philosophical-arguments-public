@@ -165,7 +165,7 @@ theorem trainedWork {Work Step : Type} (fine : Work → Prop)
 theorem samePerson {Person End : Type} (natural : Person → Prop)
     (requires : End → End → Prop) (inNature inMorals : Person → End) (a : Person)
     (embodied : natural a)
-    (conditioned : ∀ b, natural b → ∃ y, requires (inNature b) y)
+    (conditioned : ∀ b, natural b → ∃ y, y ≠ inNature b ∧ requires (inNature b) y)
     (final : FinalEnd requires (inMorals a)) :
     natural a ∧ ¬ FinalEnd requires (inNature a) ∧ inNature a ≠ inMorals a ∧
       ¬ (∀ b, natural b → ¬ FinalEnd requires (inMorals b)) := by
@@ -182,7 +182,7 @@ theorem samePerson {Person End : Type} (natural : Person → Prop)
 theorem legislatorOfAnEnd {Person End : Type}
     (requires : End → End → Prop) (subject : End → Person)
     (known : End → Prop) (legislates moral : Person → Prop)
-    (condition : ∀ e, known e → ¬ legislates (subject e) → ∃ y, requires e y)
+    (condition : ∀ e, known e → ¬ legislates (subject e) → ∃ y, y ≠ e ∧ requires e y)
     (identify : ∀ e, known e → legislates (subject e) → moral (subject e))
     (e : End) (recognized : known e) (final : FinalEnd requires e) :
     ¬ ¬ legislates (subject e) ∧

@@ -10,7 +10,7 @@
 
 ### n1
 
-起点 · [初版 26 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=37) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6938) · [保留构式](Replay.lean#L98)
+起点 · [初版 26 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=37) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6941) · [保留构式](Replay.lean#L98)
 
 `(a → (b → a))`
 
@@ -20,7 +20,7 @@
 
 ### n2
 
-起点 · [初版 26 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=37) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6939) · [保留构式](Replay.lean#L99)
+起点 · [初版 26 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=37) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6942) · [保留构式](Replay.lean#L99)
 
 `((c → (b → a)) → ((c → b) → (c → a)))`
 
@@ -30,7 +30,7 @@
 
 ### n3
 
-推得 · [初版 29 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=40) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6940) · [保留构式](Replay.lean#L100)
+推得 · [初版 29 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=40) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6943) · [保留构式](Replay.lean#L100)
 
 `((b → a) → ((c → (b → a)) → ((c → b) → (c → a))))`
 
@@ -40,7 +40,7 @@
 
 ### n4
 
-推得 · [初版 31 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=42) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6941) · [保留构式](Replay.lean#L101)
+推得 · [初版 31 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=42) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6944) · [保留构式](Replay.lean#L101)
 
 `(((b → a) → (c → (b → a))) → ((b → a) → ((c → b) → (c → a))))`
 
@@ -50,7 +50,7 @@
 
 ### n5
 
-推得 · [初版 32 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=43) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6942) · [保留构式](Replay.lean#L102)
+推得 · [初版 32 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=43) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6945) · [保留构式](Replay.lean#L102)
 
 `((b → a) → ((c → b) → (c → a)))`
 
@@ -60,7 +60,7 @@
 
 ### n6
 
-推得 · [初版 33 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=44) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6943) · [保留构式](Replay.lean#L103)
+推得 · [初版 33 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=44) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6946) · [保留构式](Replay.lean#L103)
 
 `((c → (b → a)) → (c → ((d → b) → (d → a))))`
 
@@ -70,7 +70,7 @@
 
 ### n7
 
-推得 · [初版 34 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=45) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6944) · [保留构式](Replay.lean#L104)
+推得 · [初版 34 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=45) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6947) · [保留构式](Replay.lean#L104)
 
 `((b → a) → ((d → (c → b)) → (d → (c → a))))`
 
@@ -80,7 +80,7 @@
 
 ### n8
 
-起点 · [初版 35 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=46) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6945) · [保留构式](Replay.lean#L105)
+起点 · [初版 35 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=46) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6948) · [保留构式](Replay.lean#L105)
 
 `((d → (b → a)) → (b → (d → a)))`
 
@@ -90,7 +90,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n9
 
-推得 · [初版 35 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=46) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6946) · [保留构式](Replay.lean#L106)
+推得 · [初版 35 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=46) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6949) · [保留构式](Replay.lean#L106)
 
 `((c → b) → ((b → a) → (c → a)))`
 
@@ -100,7 +100,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n10
 
-推得 · [初版 36 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=47) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6947) · [保留构式](Replay.lean#L107)
+推得 · [初版 36 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=47) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6950) · [保留构式](Replay.lean#L107)
 
 `(((e → (d → b)) → a) → ((d → (e → b)) → a))`
 
@@ -110,7 +110,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n11
 
-推得 · [初版 36 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=47) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6948) · [保留构式](Replay.lean#L108)
+推得 · [初版 36 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=47) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6951) · [保留构式](Replay.lean#L108)
 
 `(((c → b) → a) → (b → a))`
 
@@ -120,7 +120,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n12
 
-推得 · [初版 37 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=48) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6949) · [保留构式](Replay.lean#L109)
+推得 · [初版 37 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=48) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6952) · [保留构式](Replay.lean#L109)
 
 `((d → (c → (b → a))) → (d → (b → (c → a))))`
 
@@ -130,7 +130,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n13
 
-推得 · [初版 37 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=48) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6950) · [保留构式](Replay.lean#L110)
+推得 · [初版 37 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=48) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6953) · [保留构式](Replay.lean#L110)
 
 `((d → (c → (b → a))) → (b → (d → (c → a))))`
 
@@ -140,7 +140,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n14
 
-推得 · [初版 37 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=48) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6951) · [保留构式](Replay.lean#L111)
+推得 · [初版 37 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=48) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6954) · [保留构式](Replay.lean#L111)
 
 `((e → (d → (c → (b → a)))) → (e → (b → (d → (c → a)))))`
 
@@ -150,7 +150,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n15
 
-推得 · [初版 38 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=49) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6952) · [保留构式](Replay.lean#L112)
+推得 · [初版 38 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=49) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6955) · [保留构式](Replay.lean#L112)
 
 `((e → (d → (c → (b → a)))) → (b → (e → (d → (c → a)))))`
 
@@ -160,7 +160,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n16
 
-推得 · [初版 38 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=49) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6953) · [保留构式](Replay.lean#L113)
+推得 · [初版 38 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=49) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6956) · [保留构式](Replay.lean#L113)
 
 `((e → (d → (c → (b → a)))) → (e → (d → (b → (c → a)))))`
 
@@ -170,7 +170,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n17
 
-推得 · [初版 39 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=50) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6954) · [保留构式](Replay.lean#L114)
+推得 · [初版 39 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=50) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6957) · [保留构式](Replay.lean#L114)
 
 `((d → (c → (b → a))) → (c → (b → (d → a))))`
 
@@ -180,7 +180,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n18
 
-推得 · [初版 39 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=50) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6955) · [保留构式](Replay.lean#L115)
+推得 · [初版 39 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=50) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6958) · [保留构式](Replay.lean#L115)
 
 `((c → (b → a)) → ((d → c) → (b → (d → a))))`
 
@@ -190,7 +190,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n19
 
-推得 · [初版 39 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=50) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6956) · [保留构式](Replay.lean#L116)
+推得 · [初版 39 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=50) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6959) · [保留构式](Replay.lean#L116)
 
 `((d → (c → b)) → ((b → a) → (d → (c → a))))`
 
@@ -200,7 +200,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n20
 
-推得 · [初版 40 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=51) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6957) · [保留构式](Replay.lean#L117)
+推得 · [初版 40 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=51) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6960) · [保留构式](Replay.lean#L117)
 
 `((e → (d → (c → b))) → ((b → a) → (e → (d → (c → a)))))`
 
@@ -210,7 +210,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n21
 
-推得 · [初版 40 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=51) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6958) · [保留构式](Replay.lean#L118)
+推得 · [初版 40 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=51) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6961) · [保留构式](Replay.lean#L118)
 
 `(((d → b) → a) → ((d → c) → ((c → b) → a)))`
 
@@ -220,7 +220,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n22
 
-推得 · [初版 41 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=52) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6959) · [保留构式](Replay.lean#L119)
+推得 · [初版 41 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=52) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6962) · [保留构式](Replay.lean#L119)
 
 `((f → (e → (d → (c → (b → a))))) → (f → (e → (d → (b → (c → a))))))`
 
@@ -230,7 +230,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n23
 
-推得 · [初版 42 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6960) · [保留构式](Replay.lean#L120)
+推得 · [初版 42 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6963) · [保留构式](Replay.lean#L120)
 
 `((d → (c → (b → a))) → ((e → d) → (c → (b → (e → a)))))`
 
@@ -240,7 +240,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n24
 
-推得 · [初版 42 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6961) · [保留构式](Replay.lean#L121)
+推得 · [初版 42 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6964) · [保留构式](Replay.lean#L121)
 
 `((c → a) → (c → (b → a)))`
 
@@ -250,7 +250,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n25
 
-推得 · [初版 42 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6962) · [保留构式](Replay.lean#L122)
+推得 · [初版 42 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6965) · [保留构式](Replay.lean#L122)
 
 `((d → (c → a)) → (d → (c → (b → a))))`
 
@@ -260,7 +260,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n26
 
-推得 · [初版 42 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6963) · [保留构式](Replay.lean#L123)
+推得 · [初版 42 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6966) · [保留构式](Replay.lean#L123)
 
 `(b → (a → a))`
 
@@ -270,7 +270,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n27
 
-推得 · [初版 43 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=54) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6964) · [保留构式](Replay.lean#L124)
+推得 · [初版 43 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=54) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6967) · [保留构式](Replay.lean#L124)
 
 `(a → a)`
 
@@ -282,7 +282,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n28
 
-起点 · [初版 43 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=54) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6968) · [保留构式](Replay.lean#L130)
+起点 · [初版 43 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=54) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6971) · [保留构式](Replay.lean#L130)
 
 `((b → a) → (¬a → ¬b))`
 
@@ -292,7 +292,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n29
 
-推得 · [初版 43 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=54) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6969) · [保留构式](Replay.lean#L131)
+推得 · [初版 43 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=54) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6972) · [保留构式](Replay.lean#L131)
 
 `((c → (b → a)) → (c → (¬a → ¬b)))`
 
@@ -302,7 +302,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n30
 
-推得 · [初版 44 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=55) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6970) · [保留构式](Replay.lean#L132)
+推得 · [初版 44 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=55) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6973) · [保留构式](Replay.lean#L132)
 
 `((b → (c → a)) → (c → (¬a → ¬b)))`
 
@@ -312,7 +312,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n31
 
-起点 · [初版 44 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=55) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6971) · [保留构式](Replay.lean#L133)
+起点 · [初版 44 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=55) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6974) · [保留构式](Replay.lean#L133)
 
 `(¬¬a → a)`
 
@@ -322,7 +322,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n32
 
-推得 · [初版 44 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=55) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6972) · [保留构式](Replay.lean#L134)
+推得 · [初版 44 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=55) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6975) · [保留构式](Replay.lean#L134)
 
 `(((¬b → a) → (¬a → ¬¬b)) → ((¬b → a) → (¬a → b)))`
 
@@ -332,7 +332,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n33
 
-推得 · [初版 44 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=55) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6973) · [保留构式](Replay.lean#L135)
+推得 · [初版 44 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=55) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6976) · [保留构式](Replay.lean#L135)
 
 `((¬b → a) → (¬a → b))`
 
@@ -342,7 +342,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n34
 
-推得 · [初版 45 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=56) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6974) · [保留构式](Replay.lean#L136)
+推得 · [初版 45 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=56) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6977) · [保留构式](Replay.lean#L136)
 
 `((c → (¬b → a)) → (c → (¬a → b)))`
 
@@ -352,7 +352,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n35
 
-推得 · [初版 45 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=56) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6975) · [保留构式](Replay.lean#L137)
+推得 · [初版 45 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=56) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6978) · [保留构式](Replay.lean#L137)
 
 `((c → (¬b → a)) → (¬a → (c → b)))`
 
@@ -362,7 +362,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n36
 
-推得 · [初版 45 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=56) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6976) · [保留构式](Replay.lean#L138)
+推得 · [初版 45 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=56) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6979) · [保留构式](Replay.lean#L138)
 
 `(a → (¬a → b))`
 
@@ -372,7 +372,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n37
 
-推得 · [初版 46 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=57) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6977) · [保留构式](Replay.lean#L139)
+推得 · [初版 46 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=57) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6980) · [保留构式](Replay.lean#L139)
 
 `(((¬c → b) → a) → (c → a))`
 
@@ -382,7 +382,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n38
 
-推得 · [初版 46 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=57) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6978) · [保留构式](Replay.lean#L140)
+推得 · [初版 46 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=57) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6981) · [保留构式](Replay.lean#L140)
 
 `(¬a → (a → b))`
 
@@ -392,7 +392,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n39
 
-推得 · [初版 46 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=57) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6979) · [保留构式](Replay.lean#L141)
+推得 · [初版 46 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=57) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6982) · [保留构式](Replay.lean#L141)
 
 `((¬a → a) → (¬a → b))`
 
@@ -402,7 +402,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n40
 
-推得 · [初版 46 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=57) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6980) · [保留构式](Replay.lean#L142)
+推得 · [初版 46 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=57) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6983) · [保留构式](Replay.lean#L142)
 
 `(¬b → ((¬a → a) → a))`
 
@@ -412,7 +412,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n41
 
-起点 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6981) · [保留构式](Replay.lean#L143)
+起点 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6984) · [保留构式](Replay.lean#L143)
 
 `(a → ¬¬a)`
 
@@ -422,7 +422,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n42
 
-推得 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6982) · [保留构式](Replay.lean#L144)
+推得 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6985) · [保留构式](Replay.lean#L144)
 
 `¬¬(a → a)`
 
@@ -432,7 +432,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n43
 
-推得 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6983) · [保留构式](Replay.lean#L145)
+推得 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6986) · [保留构式](Replay.lean#L145)
 
 `((¬a → a) → a)`
 
@@ -442,7 +442,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n44
 
-推得 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6984) · [保留构式](Replay.lean#L146)
+推得 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6987) · [保留构式](Replay.lean#L146)
 
 `((¬a → c) → ((c → a) → a))`
 
@@ -452,7 +452,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n45
 
-推得 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6985) · [保留构式](Replay.lean#L147)
+推得 · [初版 47 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6988) · [保留构式](Replay.lean#L147)
 
 `(((¬c → a) → (¬a → c)) → ((¬c → a) → ((c → a) → a)))`
 
@@ -462,7 +462,7 @@ d、b 作为同一个后件 a 的两个条件可以交换，给出一种由全�
 
 ### n46
 
-推得 · [初版 48 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=59) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6986) · [保留构式](Replay.lean#L148)
+推得 · [初版 48 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=59) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6989) · [保留构式](Replay.lean#L148)
 
 `((¬c → a) → ((c → a) → a))`
 
@@ -472,7 +472,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n47
 
-推得 · [初版 48 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=59) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6987) · [保留构式](Replay.lean#L149)
+推得 · [初版 48 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=59) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6990) · [保留构式](Replay.lean#L149)
 
 `((¬c → b) → ((b → a) → ((c → a) → a)))`
 
@@ -482,7 +482,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n48
 
-推得 · [初版 49 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=60) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6988) · [保留构式](Replay.lean#L150)
+推得 · [初版 49 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=60) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6991) · [保留构式](Replay.lean#L150)
 
 `((d → (¬c → b)) → ((b → a) → ((c → a) → (d → a))))`
 
@@ -492,7 +492,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n49
 
-推得 · [初版 49 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=60) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6989) · [保留构式](Replay.lean#L151)
+推得 · [初版 49 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=60) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6992) · [保留构式](Replay.lean#L151)
 
 `((¬c → b) → ((c → a) → ((b → a) → a)))`
 
@@ -502,7 +502,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n50
 
-推得 · [初版 49 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=60) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6990) · [保留构式](Replay.lean#L152)
+推得 · [初版 49 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=60) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6993) · [保留构式](Replay.lean#L152)
 
 `((c → a) → ((b → a) → ((¬c → b) → a)))`
 
@@ -512,7 +512,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n51
 
-推得 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6991) · [保留构式](Replay.lean#L153)
+推得 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6994) · [保留构式](Replay.lean#L153)
 
 `((d → (c → a)) → ((b → a) → (d → ((¬c → b) → a))))`
 
@@ -524,7 +524,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n52
 
-起点 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6997) · [保留构式](Replay.lean#L158)
+起点 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7000) · [保留构式](Replay.lean#L158)
 
 `(c=d → (f(c) → f(d)))`
 
@@ -534,7 +534,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n53
 
-推得 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6998) · [保留构式](Replay.lean#L159)
+推得 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7001) · [保留构式](Replay.lean#L159)
 
 `(f(c) → (c=d → f(d)))`
 
@@ -544,7 +544,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n54
 
-起点 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6999) · [保留构式](Replay.lean#L160)
+起点 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7002) · [保留构式](Replay.lean#L160)
 
 `c=c`
 
@@ -554,7 +554,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n55
 
-推得 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7000) · [保留构式](Replay.lean#L161)
+推得 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7003) · [保留构式](Replay.lean#L161)
 
 `(c=d → d=c)`
 
@@ -564,7 +564,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n56
 
-推得 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7001) · [保留构式](Replay.lean#L162)
+推得 · [初版 50 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7004) · [保留构式](Replay.lean#L162)
 
 `((d=c → (f(d) → f(c))) → (c=d → (f(d) → f(c))))`
 
@@ -574,7 +574,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n57
 
-推得 · [初版 51 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=62) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7003) · [保留构式](Replay.lean#L164)
+推得 · [初版 51 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=62) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7006) · [保留构式](Replay.lean#L164)
 
 `(c=d → (f(d) → f(c)))`
 
@@ -584,7 +584,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n58
 
-起点 · [初版 51 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=62) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7004) · [保留构式](Replay.lean#L169)
+起点 · [初版 51 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=62) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7007) · [保留构式](Replay.lean#L169)
 
 `((∀𝔞 f(𝔞)) → f(c))`
 
@@ -594,7 +594,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n59
 
-推得 · [初版 51 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=62) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7005) · [保留构式](Replay.lean#L170)
+推得 · [初版 51 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=62) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7008) · [保留构式](Replay.lean#L170)
 
 `(g(b) → (¬f(b) → ¬(∀𝔞 (g(𝔞) → f(𝔞)))))`
 
@@ -604,7 +604,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n60
 
-推得 · [初版 52 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=63) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7007) · [保留构式](Replay.lean#L172)
+推得 · [初版 52 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=63) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7010) · [保留构式](Replay.lean#L172)
 
 `((∀𝔞 (h(𝔞) → (g(𝔞) → f(𝔞)))) → (g(b) → (h(b) → f(b))))`
 
@@ -614,7 +614,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n61
 
-推得 · [初版 52 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=63) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7009) · [保留构式](Replay.lean#L174)
+推得 · [初版 52 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=63) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7012) · [保留构式](Replay.lean#L174)
 
 `((f(c) → a) → ((∀𝔞 f(𝔞)) → a))`
 
@@ -624,7 +624,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n62
 
-推得 · [初版 52 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=63) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7010) · [保留构式](Replay.lean#L175)
+推得 · [初版 52 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=63) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7013) · [保留构式](Replay.lean#L175)
 
 `(g(x) → ((∀𝔞 (g(𝔞) → f(𝔞))) → f(x)))`
 
@@ -634,7 +634,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n63
 
-推得 · [初版 52 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=63) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7012) · [保留构式](Replay.lean#L177)
+推得 · [初版 52 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=63) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7015) · [保留构式](Replay.lean#L177)
 
 `(g(x) → (m → ((∀𝔞 (g(𝔞) → f(𝔞))) → f(x))))`
 
@@ -644,7 +644,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n64
 
-推得 · [初版 53 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=64) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7013) · [保留构式](Replay.lean#L178)
+推得 · [初版 53 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=64) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7016) · [保留构式](Replay.lean#L178)
 
 `((h(y) → g(x)) → ((∀𝔞 (g(𝔞) → f(𝔞))) → (h(y) → f(x))))`
 
@@ -654,7 +654,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n65
 
-推得 · [初版 53 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=64) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7014) · [保留构式](Replay.lean#L179)
+推得 · [初版 53 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=64) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7017) · [保留构式](Replay.lean#L179)
 
 `((∀𝔞 (h(𝔞) → g(𝔞))) → ((∀𝔞 (g(𝔞) → f(𝔞))) → (h(x) → f(x))))`
 
@@ -664,17 +664,17 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n66
 
-推得 · [初版 54 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=65) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7016) · [保留构式](Replay.lean#L181)
+推得 · [初版 54 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=65) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7019) · [保留构式](Replay.lean#L181)
 
 `((∀𝔞 (g(𝔞) → f(𝔞))) → ((∀𝔞 (h(𝔞) → g(𝔞))) → (∀𝔞 (h(𝔞) → f(𝔞)))))`
 
-两个全称前提都不依赖 x，遂可单独概括结论，再调前提次序，得凡 h 都是 f。
+印本第 54 页由式 8 调换前提，结论仍用拉丁字母 x。重演利用两前提均不含 x，按 §11 先在式 65 的后件补一次概括，再调序，得到凡 h 都是 f。
 
 重演 mp([8](#n8),g₂([65](#n65)))　｜　后用 书末用表中无后用
 
 ### n67
 
-推得 · [初版 54 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=65) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7018) · [保留构式](Replay.lean#L183)
+推得 · [初版 54 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=65) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7021) · [保留构式](Replay.lean#L183)
 
 `((((∀𝔞 f(𝔞)) ≡ b) → (b → (∀𝔞 f(𝔞)))) → (((∀𝔞 f(𝔞)) ≡ b) → (b → f(c))))`
 
@@ -684,7 +684,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n68
 
-推得 · [初版 54 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=65) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7019) · [保留构式](Replay.lean#L184)
+推得 · [初版 54 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=65) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7022) · [保留构式](Replay.lean#L184)
 
 `(((∀𝔞 f(𝔞)) ≡ b) → (b → f(c)))`
 
@@ -696,7 +696,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n69
 
-规定缩写 · [初版 55 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=66) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7029) · [保留构式](Replay.lean#L197)
+规定缩写 · [初版 55 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=66) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7032) · [保留构式](Replay.lean#L197)
 
 `((∀𝔡 (F(𝔡) → (∀𝔞 (f(𝔡,𝔞) → F(𝔞))))) ≡ H(F))`
 
@@ -706,7 +706,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n70
 
-推得 · [初版 58 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=69) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7030) · [保留构式](Replay.lean#L198)
+推得 · [初版 58 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=69) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7033) · [保留构式](Replay.lean#L198)
 
 `(H(F) → (F(x) → (∀𝔞 (f(x,𝔞) → F(𝔞)))))`
 
@@ -716,7 +716,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n71
 
-推得 · [初版 59 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=70) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7032) · [保留构式](Replay.lean#L200)
+推得 · [初版 59 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=70) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7035) · [保留构式](Replay.lean#L200)
 
 `(((∀𝔞 (f(x,𝔞) → F(𝔞))) → (f(x,y) → F(y))) → (H(F) → (F(x) → (f(x,y) → F(y)))))`
 
@@ -726,7 +726,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n72
 
-推得 · [初版 59 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=70) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7034) · [保留构式](Replay.lean#L202)
+推得 · [初版 59 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=70) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7037) · [保留构式](Replay.lean#L202)
 
 `(H(F) → (F(x) → (f(x,y) → F(y))))`
 
@@ -736,7 +736,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n73
 
-推得 · [初版 59 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=70) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7036) · [保留构式](Replay.lean#L204)
+推得 · [初版 59 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=70) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7039) · [保留构式](Replay.lean#L204)
 
 `((H(F) → F(x)) → (H(F) → (f(x,y) → F(y))))`
 
@@ -746,7 +746,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n74
 
-推得 · [初版 60 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7037) · [保留构式](Replay.lean#L205)
+推得 · [初版 60 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7040) · [保留构式](Replay.lean#L205)
 
 `(F(x) → (H(F) → (f(x,y) → F(y))))`
 
@@ -756,7 +756,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n75
 
-推得 · [初版 60 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7038) · [保留构式](Replay.lean#L206)
+推得 · [初版 60 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7041) · [保留构式](Replay.lean#L206)
 
 `((∀𝔡 (F(𝔡) → (∀𝔞 (f(𝔡,𝔞) → F(𝔞))))) → H(F))`
 
@@ -768,7 +768,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n76
 
-规定缩写 · [初版 60 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7040) · [保留构式](Replay.lean#L208)
+规定缩写 · [初版 60 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7043) · [保留构式](Replay.lean#L208)
 
 `((∀𝔉 (H(𝔉) → ((∀𝔞 (f(x,𝔞) → 𝔉(𝔞))) → 𝔉(y)))) ≡ S(x,y))`
 
@@ -778,7 +778,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n77
 
-推得 · [初版 62 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=73) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7041) · [保留构式](Replay.lean#L209)
+推得 · [初版 62 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=73) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7044) · [保留构式](Replay.lean#L209)
 
 `(S(x,y) → (H(F) → ((∀𝔞 (f(x,𝔞) → F(𝔞))) → F(y))))`
 
@@ -788,7 +788,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n78
 
-推得 · [初版 63 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=74) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7043) · [保留构式](Replay.lean#L211)
+推得 · [初版 63 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=74) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7046) · [保留构式](Replay.lean#L211)
 
 `(H(F) → ((∀𝔞 (f(x,𝔞) → F(𝔞))) → (S(x,y) → F(y))))`
 
@@ -798,7 +798,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n79
 
-推得 · [初版 63 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=74) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7044) · [保留构式](Replay.lean#L212)
+推得 · [初版 63 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=74) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7047) · [保留构式](Replay.lean#L212)
 
 `((H(F) → (∀𝔞 (f(x,𝔞) → F(𝔞)))) → (H(F) → (S(x,y) → F(y))))`
 
@@ -808,7 +808,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n80
 
-推得 · [初版 63 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=74) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7045) · [保留构式](Replay.lean#L213)
+推得 · [初版 63 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=74) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7048) · [保留构式](Replay.lean#L213)
 
 `((F(x) → (H(F) → (∀𝔞 (f(x,𝔞) → F(𝔞))))) → (F(x) → (H(F) → (S(x,y) → F(y)))))`
 
@@ -818,7 +818,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n81
 
-推得 · [初版 63 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=74) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7047) · [保留构式](Replay.lean#L215)
+推得 · [初版 63 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=74) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7050) · [保留构式](Replay.lean#L215)
 
 `(F(x) → (H(F) → (S(x,y) → F(y))))`
 
@@ -828,7 +828,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n82
 
-推得 · [初版 64 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=75) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7049) · [保留构式](Replay.lean#L217)
+推得 · [初版 64 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=75) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7052) · [保留构式](Replay.lean#L217)
 
 `((a → F(x)) → (H(F) → (a → (S(x,y) → F(y)))))`
 
@@ -838,7 +838,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n83
 
-推得 · [初版 65 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=76) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7050) · [保留构式](Replay.lean#L218)
+推得 · [初版 65 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=76) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7053) · [保留构式](Replay.lean#L218)
 
 `(H(λt.(¬h(t) → g(t))) → (h(x) → (S(x,y) → (¬h(y) → g(y)))))`
 
@@ -848,7 +848,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n84
 
-推得 · [初版 65 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=76) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7052) · [保留构式](Replay.lean#L220)
+推得 · [初版 65 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=76) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7055) · [保留构式](Replay.lean#L220)
 
 `(H(F) → (F(x) → (S(x,y) → F(y))))`
 
@@ -858,7 +858,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n85
 
-推得 · [初版 66 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=77) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7056) · [保留构式](Replay.lean#L223)
+推得 · [初版 66 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=77) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7059) · [保留构式](Replay.lean#L223)
 
 `(S(x,y) → ((∀𝔞 (f(x,𝔞) → F(𝔞))) → (H(F) → F(y))))`
 
@@ -868,7 +868,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n86
 
-推得 · [初版 66 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=77) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7057) · [保留构式](Replay.lean#L224)
+推得 · [初版 66 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=77) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7060) · [保留构式](Replay.lean#L224)
 
 `(((H(F) → F(y)) → (H(F) → (f(y,z) → F(z)))) → (S(x,y) → ((∀𝔞 (f(x,𝔞) → F(𝔞))) → (H(F) → (f(y,z) → F(z))))))`
 
@@ -878,7 +878,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n87
 
-推得 · [初版 66 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=77) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7059) · [保留构式](Replay.lean#L226)
+推得 · [初版 66 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=77) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7062) · [保留构式](Replay.lean#L226)
 
 `(S(x,y) → ((∀𝔞 (f(x,𝔞) → F(𝔞))) → (H(F) → (f(y,z) → F(z)))))`
 
@@ -888,7 +888,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n88
 
-推得 · [初版 67 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=78) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7060) · [保留构式](Replay.lean#L227)
+推得 · [初版 67 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=78) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7063) · [保留构式](Replay.lean#L227)
 
 `(f(y,z) → (S(x,y) → ((∀𝔞 (f(x,𝔞) → F(𝔞))) → (H(F) → F(z)))))`
 
@@ -900,7 +900,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n89
 
-推得 · [初版 68 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=79) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7061) · [保留构式](Replay.lean#L228)
+推得 · [初版 68 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=79) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7064) · [保留构式](Replay.lean#L228)
 
 `((∀𝔉 (H(𝔉) → ((∀𝔞 (f(x,𝔞) → 𝔉(𝔞))) → 𝔉(y)))) → S(x,y))`
 
@@ -910,7 +910,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n90
 
-推得 · [初版 68 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=79) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7063) · [保留构式](Replay.lean#L230)
+推得 · [初版 68 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=79) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7066) · [保留构式](Replay.lean#L230)
 
 `((c → (∀𝔉 (H(𝔉) → ((∀𝔞 (f(x,𝔞) → 𝔉(𝔞))) → 𝔉(y))))) → (c → S(x,y)))`
 
@@ -920,7 +920,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n91
 
-推得 · [初版 68 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=79) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7064) · [保留构式](Replay.lean#L231)
+推得 · [初版 68 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=79) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7067) · [保留构式](Replay.lean#L231)
 
 `(f(x,y) → S(x,y))`
 
@@ -930,7 +930,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n92
 
-推得 · [初版 69 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=80) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7066) · [保留构式](Replay.lean#L233)
+推得 · [初版 69 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=80) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7069) · [保留构式](Replay.lean#L233)
 
 `(x=z → (f(x,y) → S(z,y)))`
 
@@ -940,7 +940,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n93
 
-推得 · [初版 70 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=81) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7068) · [保留构式](Replay.lean#L235)
+推得 · [初版 70 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=81) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7071) · [保留构式](Replay.lean#L235)
 
 `((∀𝔉 ((∀𝔞 (f(x,𝔞) → 𝔉(𝔞))) → (H(𝔉) → 𝔉(y)))) → S(x,y))`
 
@@ -950,7 +950,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n94
 
-推得 · [初版 70 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=81) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7070) · [保留构式](Replay.lean#L237)
+推得 · [初版 70 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=81) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7073) · [保留构式](Replay.lean#L237)
 
 `((f(y,z) → (S(x,y) → (∀𝔉 ((∀𝔞 (f(x,𝔞) → 𝔉(𝔞))) → (H(𝔉) → 𝔉(z)))))) → (f(y,z) → (S(x,y) → S(x,z))))`
 
@@ -960,7 +960,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n95
 
-推得 · [初版 70 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=81) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7072) · [保留构式](Replay.lean#L239)
+推得 · [初版 70 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=81) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7075) · [保留构式](Replay.lean#L239)
 
 `(f(y,z) → (S(x,y) → S(x,z)))`
 
@@ -970,7 +970,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n96
 
-推得 · [初版 71 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7073) · [保留构式](Replay.lean#L240)
+推得 · [初版 71 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7076) · [保留构式](Replay.lean#L240)
 
 `(S(x,y) → (f(y,z) → S(x,z)))`
 
@@ -980,7 +980,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n97
 
-推得 · [初版 71 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7074) · [保留构式](Replay.lean#L241)
+推得 · [初版 71 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7077) · [保留构式](Replay.lean#L241)
 
 `H(λt.S(x,t))`
 
@@ -990,7 +990,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n98
 
-推得 · [初版 71 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7075) · [保留构式](Replay.lean#L242)
+推得 · [初版 71 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7078) · [保留构式](Replay.lean#L242)
 
 `(S(x,y) → (S(y,z) → S(x,z)))`
 
@@ -1002,7 +1002,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n99
 
-规定缩写 · [初版 71 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7081) · [保留构式](Replay.lean#L247)
+规定缩写 · [初版 71 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7084) · [保留构式](Replay.lean#L247)
 
 `((¬S(x,z) → z=x) ≡ W(x,z))`
 
@@ -1012,7 +1012,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n100
 
-推得 · [初版 72 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=83) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7082) · [保留构式](Replay.lean#L248)
+推得 · [初版 72 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=83) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7085) · [保留构式](Replay.lean#L248)
 
 `(W(x,z) → (¬S(x,z) → z=x))`
 
@@ -1022,7 +1022,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n101
 
-推得 · [初版 72 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=83) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7083) · [保留构式](Replay.lean#L249)
+推得 · [初版 72 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=83) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7086) · [保留构式](Replay.lean#L249)
 
 `((z=x → (f(z,v) → S(x,v))) → ((S(x,z) → (f(z,v) → S(x,v))) → (W(x,z) → (f(z,v) → S(x,v)))))`
 
@@ -1032,7 +1032,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n102
 
-推得 · [初版 72 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=83) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7085) · [保留构式](Replay.lean#L251)
+推得 · [初版 72 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=83) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7088) · [保留构式](Replay.lean#L251)
 
 `(W(x,z) → (f(z,v) → S(x,v)))`
 
@@ -1042,7 +1042,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n103
 
-推得 · [初版 73 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7086) · [保留构式](Replay.lean#L252)
+推得 · [初版 73 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7089) · [保留构式](Replay.lean#L252)
 
 `((z=x → x=z) → (W(x,z) → (¬S(x,z) → x=z)))`
 
@@ -1052,7 +1052,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n104
 
-推得 · [初版 73 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7087) · [保留构式](Replay.lean#L253)
+推得 · [初版 73 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7090) · [保留构式](Replay.lean#L253)
 
 `(W(x,z) → (¬S(x,z) → x=z))`
 
@@ -1062,7 +1062,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n105
 
-推得 · [初版 73 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7088) · [保留构式](Replay.lean#L254)
+推得 · [初版 73 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7091) · [保留构式](Replay.lean#L254)
 
 `((¬S(x,z) → z=x) → W(x,z))`
 
@@ -1072,7 +1072,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n106
 
-推得 · [初版 73 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7089) · [保留构式](Replay.lean#L255)
+推得 · [初版 73 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7092) · [保留构式](Replay.lean#L255)
 
 `(S(x,z) → W(x,z))`
 
@@ -1082,7 +1082,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n107
 
-推得 · [初版 74 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7090) · [保留构式](Replay.lean#L256)
+推得 · [初版 74 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7093) · [保留构式](Replay.lean#L256)
 
 `((W(z,y) → (f(y,v) → S(z,v))) → (W(z,y) → (f(y,v) → W(z,v))))`
 
@@ -1092,7 +1092,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n108
 
-推得 · [初版 74 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7092) · [保留构式](Replay.lean#L258)
+推得 · [初版 74 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7095) · [保留构式](Replay.lean#L258)
 
 `(W(z,y) → (f(y,v) → W(z,v)))`
 
@@ -1102,7 +1102,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n109
 
-推得 · [初版 74 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7093) · [保留构式](Replay.lean#L259)
+推得 · [初版 74 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7096) · [保留构式](Replay.lean#L259)
 
 `H(λt.W(x,t))`
 
@@ -1112,7 +1112,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n110
 
-推得 · [初版 75 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=86) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7094) · [保留构式](Replay.lean#L260)
+推得 · [初版 75 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=86) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7097) · [保留构式](Replay.lean#L260)
 
 `((∀𝔞 (f(y,𝔞) → W(x,𝔞))) → (S(y,m) → W(x,m)))`
 
@@ -1122,7 +1122,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n111
 
-推得 · [初版 75 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=86) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7095) · [保留构式](Replay.lean#L261)
+推得 · [初版 75 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=86) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7098) · [保留构式](Replay.lean#L261)
 
 `(W(z,y) → (f(y,v) → (¬S(v,z) → W(z,v))))`
 
@@ -1132,7 +1132,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n112
 
-推得 · [初版 76 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=87) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7096) · [保留构式](Replay.lean#L262)
+推得 · [初版 76 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=87) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7099) · [保留构式](Replay.lean#L262)
 
 `(z=x → W(x,z))`
 
@@ -1142,7 +1142,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n113
 
-推得 · [初版 76 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=87) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7097) · [保留构式](Replay.lean#L263)
+推得 · [初版 76 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=87) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7100) · [保留构式](Replay.lean#L263)
 
 `((W(z,x) → (¬S(z,x) → z=x)) → (W(z,x) → (¬S(z,x) → W(x,z))))`
 
@@ -1152,7 +1152,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n114
 
-推得 · [初版 76 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=87) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7099) · [保留构式](Replay.lean#L265)
+推得 · [初版 76 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=87) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7102) · [保留构式](Replay.lean#L265)
 
 `(W(z,x) → (¬S(z,x) → W(x,z)))`
 
@@ -1164,7 +1164,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n115
 
-规定缩写 · [初版 77 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=88) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7105) · [保留构式](Replay.lean#L271)
+规定缩写 · [初版 77 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=88) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7108) · [保留构式](Replay.lean#L271)
 
 `((∀𝔢 (∀𝔡 (f(𝔡,𝔢) → (∀𝔞 (f(𝔡,𝔞) → 𝔞=𝔢))))) ≡ U(f))`
 
@@ -1174,7 +1174,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n116
 
-推得 · [初版 77 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=88) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7106) · [保留构式](Replay.lean#L272)
+推得 · [初版 77 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=88) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7109) · [保留构式](Replay.lean#L272)
 
 `(U(f) → (∀𝔡 (f(𝔡,x) → (∀𝔞 (f(𝔡,𝔞) → 𝔞=x)))))`
 
@@ -1184,7 +1184,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n117
 
-推得 · [初版 78 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=89) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7108) · [保留构式](Replay.lean#L274)
+推得 · [初版 78 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=89) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7111) · [保留构式](Replay.lean#L274)
 
 `(((∀𝔡 (f(𝔡,x) → (∀𝔞 (f(𝔡,𝔞) → 𝔞=x)))) → (f(y,x) → (∀𝔞 (f(y,𝔞) → 𝔞=x)))) → (U(f) → (f(y,x) → (∀𝔞 (f(y,𝔞) → 𝔞=x)))))`
 
@@ -1194,7 +1194,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n118
 
-推得 · [初版 78 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=89) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7111) · [保留构式](Replay.lean#L277)
+推得 · [初版 78 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=89) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7114) · [保留构式](Replay.lean#L277)
 
 `(U(f) → (f(y,x) → (∀𝔞 (f(y,𝔞) → 𝔞=x))))`
 
@@ -1204,7 +1204,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n119
 
-推得 · [初版 78 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=89) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7113) · [保留构式](Replay.lean#L279)
+推得 · [初版 78 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=89) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7116) · [保留构式](Replay.lean#L279)
 
 `(((∀𝔞 (f(y,𝔞) → 𝔞=x)) → (f(y,a) → a=x)) → (U(f) → (f(y,x) → (f(y,a) → a=x))))`
 
@@ -1214,7 +1214,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n120
 
-推得 · [初版 78 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=89) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7115) · [保留构式](Replay.lean#L281)
+推得 · [初版 78 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=89) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7118) · [保留构式](Replay.lean#L281)
 
 `(U(f) → (f(y,x) → (f(y,a) → a=x)))`
 
@@ -1224,7 +1224,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n121
 
-推得 · [初版 79 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=90) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7117) · [保留构式](Replay.lean#L283)
+推得 · [初版 79 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=90) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7120) · [保留构式](Replay.lean#L283)
 
 `((a=x → W(x,a)) → (U(f) → (f(y,x) → (f(y,a) → W(x,a)))))`
 
@@ -1234,7 +1234,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n122
 
-推得 · [初版 79 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=90) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7119) · [保留构式](Replay.lean#L285)
+推得 · [初版 79 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=90) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7122) · [保留构式](Replay.lean#L285)
 
 `(U(f) → (f(y,x) → (f(y,a) → W(x,a))))`
 
@@ -1244,7 +1244,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n123
 
-推得 · [初版 79 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=90) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7120) · [保留构式](Replay.lean#L286)
+推得 · [初版 79 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=90) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7123) · [保留构式](Replay.lean#L286)
 
 `(((∀𝔞 (f(y,𝔞) → W(x,𝔞))) → (S(y,m) → W(x,m))) → (U(f) → (f(y,x) → (S(y,m) → W(x,m)))))`
 
@@ -1254,7 +1254,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n124
 
-推得 · [初版 80 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=91) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7122) · [保留构式](Replay.lean#L288)
+推得 · [初版 80 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=91) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7125) · [保留构式](Replay.lean#L288)
 
 `(U(f) → (f(y,x) → (S(y,m) → W(x,m))))`
 
@@ -1264,7 +1264,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n125
 
-推得 · [初版 81 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=92) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7123) · [保留构式](Replay.lean#L289)
+推得 · [初版 81 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=92) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7126) · [保留构式](Replay.lean#L289)
 
 `((W(x,m) → (¬S(x,m) → W(m,x))) → (U(f) → (f(y,x) → (S(y,m) → (¬S(x,m) → W(m,x))))))`
 
@@ -1274,7 +1274,7 @@ c 成立与否定 c 各能推出 a，故得 a。前页末的双冒号把 33 交�
 
 ### n126
 
-推得 · [初版 81 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=92) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7125) · [保留构式](Replay.lean#L291)
+推得 · [初版 81 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=92) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7128) · [保留构式](Replay.lean#L291)
 
 `(U(f) → (f(y,x) → (S(y,m) → (¬S(x,m) → W(m,x)))))`
 
@@ -1284,7 +1284,7 @@ x 是 y 的直接结果，m 跟随 y，则 x 属于始于 m 的系列，或 x �
 
 ### n127
 
-推得 · [初版 82 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=93) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7126) · [保留构式](Replay.lean#L292)
+推得 · [初版 82 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=93) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7129) · [保留构式](Replay.lean#L292)
 
 `(U(f) → (S(y,m) → (f(y,x) → (¬S(x,m) → W(m,x)))))`
 
@@ -1294,7 +1294,7 @@ x 是 y 的直接结果，m 跟随 y，则 x 属于始于 m 的系列，或 x �
 
 ### n128
 
-推得 · [初版 83 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=94) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7127) · [保留构式](Replay.lean#L293)
+推得 · [初版 83 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=94) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7130) · [保留构式](Replay.lean#L293)
 
 `((W(m,y) → (f(y,x) → (¬S(x,m) → W(m,x)))) → (U(f) → ((¬S(y,m) → W(m,y)) → (f(y,x) → (¬S(x,m) → W(m,x))))))`
 
@@ -1304,7 +1304,7 @@ x 是 y 的直接结果，m 跟随 y，则 x 属于始于 m 的系列，或 x �
 
 ### n129
 
-推得 · [初版 83 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=94) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7129) · [保留构式](Replay.lean#L295)
+推得 · [初版 83 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=94) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7132) · [保留构式](Replay.lean#L295)
 
 `(U(f) → ((¬S(y,m) → W(m,y)) → (f(y,x) → (¬S(x,m) → W(m,x)))))`
 
@@ -1314,7 +1314,7 @@ x 是 y 的直接结果，m 跟随 y，则 x 属于始于 m 的系列，或 x �
 
 ### n130
 
-推得 · [初版 84 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=95) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7130) · [保留构式](Replay.lean#L296)
+推得 · [初版 84 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=95) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7133) · [保留构式](Replay.lean#L296)
 
 `(((∀𝔡 ((¬S(𝔡,m) → W(m,𝔡)) → (∀𝔞 (f(𝔡,𝔞) → (¬S(𝔞,m) → W(m,𝔞)))))) → H(λt.(¬S(t,m) → W(m,t)))) → (U(f) → H(λt.(¬S(t,m) → W(m,t)))))`
 
@@ -1324,7 +1324,7 @@ x 是 y 的直接结果，m 跟随 y，则 x 属于始于 m 的系列，或 x �
 
 ### n131
 
-推得 · [初版 85 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=96) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7132) · [保留构式](Replay.lean#L298)
+推得 · [初版 85 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=96) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7135) · [保留构式](Replay.lean#L298)
 
 `(U(f) → H(λt.(¬S(t,m) → W(m,t))))`
 
@@ -1334,7 +1334,7 @@ x 是 y 的直接结果，m 跟随 y，则 x 属于始于 m 的系列，或 x �
 
 ### n132
 
-推得 · [初版 86 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=97) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7133) · [保留构式](Replay.lean#L299)
+推得 · [初版 86 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=97) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7136) · [保留构式](Replay.lean#L299)
 
 `((H(λt.(¬S(t,m) → W(m,t))) → (S(x,m) → (S(x,y) → (¬S(y,m) → W(m,y))))) → (U(f) → (S(x,m) → (S(x,y) → (¬S(y,m) → W(m,y))))))`
 
@@ -1344,7 +1344,7 @@ x 是 y 的直接结果，m 跟随 y，则 x 属于始于 m 的系列，或 x �
 
 ### n133
 
-推得 · [初版 86 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=97) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7135) · [保留构式](Replay.lean#L301)
+推得 · [初版 86 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=97) · [原声明](../PhilosophyLean/FregeRussellBooks.lean#L7138) · [保留构式](Replay.lean#L301)
 
 `(U(f) → (S(x,m) → (S(x,y) → (¬S(y,m) → W(m,y)))))`
 

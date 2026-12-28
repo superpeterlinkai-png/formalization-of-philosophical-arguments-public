@@ -109,7 +109,7 @@ n 是非负整数。f 在负位置一律是零。n 为正时别无所求，n 为
 
 设 a＋b＝c，看看对应于 a、c 的两对之间的关系。b 固定，许多对之间可发生这种关系。再把每一对的方向反过来，就接上第 160 页的反转。接连加两个量，则用到合成。第 162 页马上提醒，类、对、对之间的关系都还不等于无理数，也不能在正式定义中预先调用实数加法。二进的说明是为了使计划容易看懂。
 
-本篇另外拿[有界开下段的差](../PhilosophyLean/FregeRussellBooks.lean#L10360)来检验。取 D(a) 使 x＋a＝y。正的平移构成 P。[逐项验证](Magnitudes.lean#L639)中，比给定正量更小的正量可用段内一个正有理数作出。对任意 Φ，收齐「其下所有正量都在 Φ 中」的正量。它们非空，漏掉的任何正量都是这批量的上界。取这批量的上确界，恰满足原书的界条件。再给出一个单位平移，才有一个有成员的例子。此处已经可以使用 [complete](../PhilosophyLean/FregeRussellBooks.lean#L11095)。
+本篇另外拿[有界开下段的差](../PhilosophyLean/FregeRussellBooks.lean#L10364)来检验。取 D(a) 使 x＋a＝y。正的平移构成 P。[逐项验证](Magnitudes.lean#L639)中，比给定正量更小的正量可用段内一个正有理数作出。对任意 Φ，收齐「其下所有正量都在 Φ 中」的正量。它们非空，漏掉的任何正量都是这批量的上界。取这批量的上确界，恰满足原书的界条件。再给出一个单位平移，才有一个有成员的例子。此处已经可以使用 [complete](../PhilosophyLean/FregeRussellBooks.lean#L11099)。
 
 ### 量比作为关系之间的关系
 
@@ -122,4 +122,4 @@ n 是非负整数。f 在负位置一律是零。n 为正时别无所求，n 为
 
 两项结论都量化到任意正整数倍，没有把有限抽测当作相等的保证。拿 §159 举的正平方根来试，R(√2) 合成自身是 R(2)，没有一个分数给出 R(√2)。[rootRatio](Magnitudes.lean#L831)。这里已依赖下段模型。两个不同单位也在一个给定标量域里，尚未把各种彼此独立的物理量域全部纳入。
 
-最后回到 [§157 第 155–156 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=473>)。问「几个」所得的 Anzahl 与作度量的实数在这里分属不同的域。计数的直接后继关系走到零不能继续倒走，加一的关系则能。本项目的 [overlap](../PhilosophyLean/FregeRussellBooks.lean#L10933) 令 n、差 (n,0) 与分数 n/1 在同一坐标里给出相等的值。本篇 [distinct 与 transfer](Magnitudes.lean#L847) 把数和量比分别作为两类对象，使计数 n 和量比 R(n) 保持有别，证明把前者送到后者既保持也反映相等。两类对象的区分已写在定义里。转用时保留相等要靠配对条件。
+最后回到 [§157 第 155–156 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=473>)。问「几个」所得的 Anzahl 与作度量的实数在这里分属不同的域。计数的直接后继关系走到零不能继续倒走，加一的关系则能。本项目的 [overlap](../PhilosophyLean/FregeRussellBooks.lean#L10937) 令 n、差 (n,0) 与分数 n/1 在同一坐标里给出相等的值。本篇 [distinct 与 transfer](Magnitudes.lean#L847) 把数和量比分别作为两类对象，使计数 n 和量比 R(n) 保持有别，证明把前者送到后者既保持也反映相等。两类对象的区分已写在定义里。转用时保留相等要靠配对条件。

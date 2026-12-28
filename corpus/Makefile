@@ -31,6 +31,7 @@ verify: index
 	$(PYTHON) -B tools/companion_review.py
 	$(PYTHON) -B tools/followup_review.py
 	$(PYTHON) -B tools/revisions.py
+	$(PYTHON) -B tools/source_pairs.py
 	$(PYTHON) chapters/check.py
 	$(PYTHON) -B tools/audit_counts.py
 	$(PYTHON) ethics/index.py

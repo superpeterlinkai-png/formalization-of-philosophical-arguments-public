@@ -14,7 +14,7 @@
 
 ### 0001
 
-推论　[`farther`](../../PhilosophyLean/KantCritiques.lean#L1329)
+推论　[`farther`](../../PhilosophyLean/KantCritiques.lean#L1331)
 
 若从起点沿条件关系走到的每一处都能再走一步，每一步又都使深度严格增加，那么给定任一自然数上界 b，走 b 加一步能到达深度超过 b 的地方。
 
@@ -26,7 +26,7 @@
 
 ### 0002
 
-推论　[`furtherCondition`](../../PhilosophyLean/KantCritiques.lean#L1345)
+推论　[`furtherCondition`](../../PhilosophyLean/KantCritiques.lean#L1347)
 
 若有限步内每个已达的条件都可以再追溯，任给 n，就能找到走 n 步到达的一项以及它的一个条件。接上这一步，便有 n 加一步的追溯。
 
@@ -46,7 +46,7 @@
 
 ### 0003
 
-概念与条件　[`recourseBeyondExperience`](../../PhilosophyLean/KantCritiques.lean#L1759)
+概念与条件　[`recourseBeyondExperience`](../../PhilosophyLean/KantCritiques.lean#L1761)
 
 在理性后来诉诸的原理中，若确有原理在用，凡在用的都越出可能经验，越出者都不能由经验检验，那么确实用到了越出经验的原理，且其中没有一条可由经验检验。
 
@@ -58,7 +58,7 @@
 
 ### 0004
 
-推论　[`errorFromContradiction`](../../PhilosophyLean/KantCritiques.lean#L1772)
+推论　[`errorFromContradiction`](../../PhilosophyLean/KantCritiques.lean#L1774)
 
 若从同一批前提可以分别推出一项断言及其否定，那么对每种赋值，这批前提里至少有一项在该赋值下为假。
 
@@ -78,7 +78,7 @@
 
 ### 0005
 
-概念与条件　[`popularDiction`](../../PhilosophyLean/KantCritiques.lean#L2102)
+概念与条件　[`popularDiction`](../../PhilosophyLean/KantCritiques.lean#L2104)
 
 若自称漠视形而上学的人只要思考就会作出某项形而上学断言，那么其中改换了术语又完全没有作出这类断言的人，就不满足仍在思考这一条件。
 
@@ -98,7 +98,7 @@
 
 ### 0006
 
-推论　[`reliabilityAcrossTasks`](../../PhilosophyLean/KantCritiques.lean#L2112)
+推论　[`reliabilityAcrossTasks`](../../PhilosophyLean/KantCritiques.lean#L2114)
 
 考察同一原理。若它在任何一项理性任务上的充分可靠性都要求它足以应付全部任务，那么只要有一项不能应付，它就不能在任何一项上得到充分信赖。
 
@@ -106,7 +106,7 @@
 ∀(Q : 𝒰) (task, adequate, reliable : Q → Prop) . (∀(q : Q) . task(q) ⟶ reliable(q) ⟶ (∀(r : Q) . task(r) ⟶ adequate(r))) ⟶ (∃(r : Q) . task(r) ∧ ¬adequate(r)) ⟶ (∀(q : Q) . task(q) ⟶ ¬reliable(q))
 ~~~
 
-**范围**　把康德诉诸理性的统一性所作的判断列为首项条件。充分可靠性在此要求能应付其余任务，结论仍容许某一具体解答碰巧正确。
+**范围**　把康德诉诸理性的统一性所作的判断展开为首项条件。理性统一如何支持该条件仍取自原段。充分可靠性在此要求能应付其余任务，结论仍容许某一具体解答碰巧正确。
 
 ## 先天认识所要求的确实性
 
@@ -118,7 +118,7 @@
 
 ### 0007
 
-概念与条件　[`licenseTest`](../../PhilosophyLean/KantCritiques.lean#L1841)
+概念与条件　[`licenseTest`](../../PhilosophyLean/KantCritiques.lean#L1843)
 
 在这里规定的证明树中，每条获准的原理都必然，恰好等于每棵不依赖经验的证明树中各步都必然。逆向推理把一条原理单独作一棵树。
 
@@ -134,11 +134,11 @@
 
 > objective Gültigkeit
 
-客观的演绎要说明纯粹知性概念的先天客观有效性。主观的演绎考察纯粹知性自身的可能和它所依据的认识能力。批判的主要任务在于认清知性和理性独立于经验所能认识的内容及范围。即使读者未被主观的演绎充分说服，康德仍认为初版第 92 至 93 页的论述单独就能给客观的演绎以充分力量。
+客观的演绎要说明纯粹知性概念的先天客观有效性。主观的演绎考察纯粹知性自身的可能和它所依据的认识能力。批判的主要任务在于认清知性和理性独立于经验所能认识的内容及范围。即使读者未被主观的演绎充分说服，康德仍认为初版第 92 至 93 页的论述单独也可能足以给客观的演绎以充分力量。
 
 ### 0008
 
-推论　[`objectiveGrounds`](../../PhilosophyLean/KantCritiques.lean#L2134)
+推论　[`objectiveGrounds`](../../PhilosophyLean/KantCritiques.lean#L2136)
 
 若仅凭一组根据就有对客观有效性的论证，而这组根据在读者仍接受的前提中全部保留，那么从保留的前提仍能推出客观有效性。
 
@@ -146,7 +146,7 @@
 ∀(W : 𝒰) (grounds, retained : (W → Prop) → Prop) (validity : W → Prop) . Argument(grounds,validity) ⟶ (∀(p : W → Prop) . grounds(p) ⟶ retained(p)) ⟶ Argument(retained,validity)
 ~~~
 
-**范围**　这里逐步保留一份给定论证。初版第 92 至 93 页足以独立支持客观演绎，是康德在序中作的判断，列作推论的出发点。
+**范围**　这里逐步保留一份给定论证。初版第 92 至 93 页单独也可望支持客观演绎，是康德在序中作的判断，列作推论的出发点。
 
 ## 批判列出的原理与体系尚待搜集的派生概念
 
@@ -158,7 +158,7 @@
 
 ### 0009
 
-推论　[`derivedConcepts`](../../PhilosophyLean/KantCritiques.lean#L2123)
+推论　[`derivedConcepts`](../../PhilosophyLean/KantCritiques.lean#L2125)
 
 若原理已经列全，体系的完备又要求列全派生概念，那么只要还有派生概念遗漏，体系就不完备，而且有一项缺漏的派生概念不属于原理。
 
@@ -178,7 +178,7 @@
 
 ### 0010
 
-推论　[`metaphysicalStandstill`](../../PhilosophyLean/KantCritiques.lean#L1865)
+推论　[`metaphysicalStandstill`](../../PhilosophyLean/KantCritiques.lean#L1867)
 
 若停滞、屡次折返和无法议定共同做法中任一项足以排除已走上可靠道路，形而上学研究又出现了停滞或屡次折返，就可断定它还没有走上这条路。
 
@@ -198,7 +198,7 @@
 
 ### 0011
 
-概念与条件　[`distinctionOfStandpoints`](../../PhilosophyLean/KantCritiques.lean#L2145)
+概念与条件　[`distinctionOfStandpoints`](../../PhilosophyLean/KantCritiques.lean#L2147)
 
 若就事物自身而言有无条件者，而就我们认识事物的方式而言没有，那么有同一对象，在前一考察下可以如此规定，在后一考察下不可以。因此不能把这项规定从前者一概移到后者。
 
@@ -206,7 +206,7 @@
 ∀(X : 𝒰) (asKnown, inItself : X → Prop) . (∃(x : X) . inItself(x)) ⟶ (∀(x : X) . ¬asKnown(x)) ⟶ (∃(x : X) . inItself(x) ∧ ¬asKnown(x)) ∧ ¬(∀(x : X) . inItself(x) ⟶ asKnown(x))
 ~~~
 
-**范围**　两个谓词都说无条件者在相应考察下可否见于该对象。康德提出的归属放在前提中，推演只检验把这项规定照搬到经验对象上的后果。
+**范围**　两个谓词都说无条件者在相应考察下可否见于该对象。存在前提把康德提出的归属写成模型假设，未给出对某一特定自在之物的认识，推演只检验把这项规定照搬到经验对象上的后果。
 
 ## 给自身存在定时所需要的持存者
 
@@ -218,12 +218,12 @@
 
 ### 0012
 
-推论　[`permanenceForDating`](../../PhilosophyLean/KantCritiques.lean#L2157)
+推论　[`permanenceForDating`](../../PhilosophyLean/KantCritiques.lean#L2159)
 
-若自身存在已在时间中得到规定，这又要求知觉到某个作为定时根据的持存者，且充当这一根据者或在内或在外，在内的规定根据全是表象，而定时所需的持存者有别于一切表象，就有一个现实的、有空间和时间规定的对象。
+若自身存在已在时间中得到规定，这又要求知觉到某个作为定时根据的持存者，且充当这一根据者或在内或在外，在内的规定根据全是表象，而定时所需的持存者有别于一切表象，则有一个被知觉的外在持存者充当这一根据，它是现实的，有空间和时间规定。
 
 ~~~text
-∀(R : 𝒰) (s : Sensibility(R)) (p : Perception(s)) (standard, inner, representation : R → Prop) (dated : Prop) . dated ⟶ (dated ⟶ (∃(x : R) . perceived(p,x) ∧ standard(x))) ⟶ (∀(x : R) . standard(x) ⟶ inner(x) ∨ outer(s,x)) ⟶ (∀(x : R) . inner(x) ⟶ representation(x)) ⟶ (∀(x : R) . standard(x) ⟶ ¬representation(x)) ⟶ (∃(x : R) . Actual(p,x) ∧ spatial(s,x) ∧ temporal(s,x))
+∀(R : 𝒰) (s : Sensibility(R)) (p : Perception(s)) (standard, inner, representation : R → Prop) (dated : Prop) . dated ⟶ (dated ⟶ (∃(x : R) . perceived(p,x) ∧ standard(x))) ⟶ (∀(x : R) . standard(x) ⟶ inner(x) ∨ outer(s,x)) ⟶ (∀(x : R) . inner(x) ⟶ representation(x)) ⟶ (∀(x : R) . standard(x) ⟶ ¬representation(x)) ⟶ (∃(x : R) . perceived(p,x) ∧ standard(x) ∧ outer(s,x) ∧ Actual(p,x) ∧ spatial(s,x) ∧ temporal(s,x))
 ~~~
 
 **范围**　持存者与一切表象有别，取自康德这条注释的后段。内外两类穷尽是重建明列的条件。结论只断定有这样的对象。
@@ -400,7 +400,7 @@
 
 ### 0023
 
-推论　[`residue`](../../PhilosophyLean/KantCritiques.lean#L1358)
+推论　[`residue`](../../PhilosophyLean/KantCritiques.lean#L1360)
 
 若清单中每个抽去特征的操作都保持指定性质，那么从有此性质的起点顺次做完整份有限清单，末了还保有它。
 
@@ -412,7 +412,7 @@
 
 ### 0024
 
-推论　[`spaceAfterAbstraction`](../../PhilosophyLean/KantCritiques.lean#L1370)
+推论　[`spaceAfterAbstraction`](../../PhilosophyLean/KantCritiques.lean#L1372)
 
 起初表象物体和它占有的空间。若每个抽去性状的操作都保留空间，末了物体已经消失，那么所得表象中有空间而无物体。因此，凡表象空间就一并表象物体这一全称式不成立。
 
@@ -432,15 +432,15 @@
 
 ### 0025
 
-反例　[`habitualLink`](../../PhilosophyLean/KantCritiques.lean#L1850)
+反例　[`habitualLink`](../../PhilosophyLean/KantCritiques.lean#L1852)
 
-任给一个有限的观察范围，都有两种历程，在这段里次次相随，往后也同样一直有所期待，却有一条历程里始终相随，另一条里有例外。
+任给一个有限的观察范围，都有两种历程，在这段里次次相随，从第一项起直到以后都同样期待相随，却有一条历程里始终相随，另一条里有例外。
 
 ~~~text
 ∀(n : ℕ) . ∃(follows, expect : 𝔹 → ℕ → Prop) . (∀(b : 𝔹) (i : ℕ) . i ≤ n ⟶ follows(b, i)) ∧ (∀(b : 𝔹) (i : ℕ) . expect(b, i)) ∧ ¬Settled(λ(u, v : 𝔹) . (∀(i : ℕ) . i ≤ n ⟶ (follows(u, i) ↔ follows(v, i))) ∧ (∀(i : ℕ) . expect(u, i) ↔ expect(v, i)), λ(b : 𝔹) . ∀(i : ℕ) . follows(b, i))
 ~~~
 
-**范围**　把期待延长到此后每一次，仍然没有规定它总会兑现。这里检验的是康德所述的习惯说。例中的两条历程是对严格普遍性的检验。
+**范围**　模型给定各次期待，略去习惯形成的过程。这里检验的是康德所述的习惯说。例中的两条历程是对严格普遍性的检验。
 
 ## 经验的确实性与最初的原理
 
@@ -452,7 +452,7 @@
 
 ### 0026
 
-推论　[`necessaryLeaf`](../../PhilosophyLean/KantCritiques.lean#L2177)
+推论　[`necessaryLeaf`](../../PhilosophyLean/KantCritiques.lean#L2180)
 
 若这棵证明树的结论在所有许可情形中都成立，沿每次推理的条件句一侧回溯，终能找到一项获准且必然的叶端原则。
 
@@ -472,7 +472,7 @@
 
 ### 0027
 
-概念与条件　[`roleCriterion`](../../PhilosophyLean/KantCritiques.lean#L1793)
+概念与条件　[`roleCriterion`](../../PhilosophyLean/KantCritiques.lean#L1795)
 
 先为每一项指定承载者。每项或承载自身，或依附于另一自载者，当且仅当再取一次承载者总得到同一项。
 
@@ -484,7 +484,7 @@
 
 ### 0028
 
-概念与条件　[`bearerOfDependent`](../../PhilosophyLean/KantCritiques.lean#L1806)
+概念与条件　[`bearerOfDependent`](../../PhilosophyLean/KantCritiques.lean#L1808)
 
 按这套承载关系，若某项符合上述规定而不承载自身，它就有一项与自己相异、且承载自身的承载者。
 
@@ -496,7 +496,7 @@
 
 ### 0029
 
-推论　[`retainRole`](../../PhilosophyLean/KantCritiques.lean#L1815)
+推论　[`retainRole`](../../PhilosophyLean/KantCritiques.lean#L1817)
 
 若某项的承载者自载，且清单上每种操作都能同取承载者交换次序，那么抽去经验属性后，该项仍在自载或依附的两种角色之中。
 
@@ -508,7 +508,7 @@
 
 ### 0030
 
-推论　[`unavoidableRole`](../../PhilosophyLean/KantCritiques.lean#L1829)
+推论　[`unavoidableRole`](../../PhilosophyLean/KantCritiques.lean#L1831)
 
 若在每一种许可的对象表象中都须作出上述规定，又承认不存在能省去这项规定的对象表象足以说明该概念有先天来源，便能得出这个来源判断。
 
@@ -528,7 +528,7 @@
 
 ### 0031
 
-推论　[`analysisOfBody`](../../PhilosophyLean/KantCritiques.lean#L2190)
+推论　[`analysisOfBody`](../../PhilosophyLean/KantCritiques.lean#L2193)
 
 物体概念中已含广延而未含重量。若每步分析只取输入中已有的标志，则无论做多少个有限步骤，广延原可从概念中取得，分析所得的每个标志也都在原概念中，故结果中没有重量。
 
@@ -568,7 +568,7 @@
 
 ### 0033
 
-概念与条件　[`referenceThroughIntuition`](../../PhilosophyLean/KantCritiques.lean#L2509)
+概念与条件　[`referenceThroughIntuition`](../../PhilosophyLean/KantCritiques.lean#L2511)
 
 沿一条路径逐层追溯其与对象的关系，最终归到末端直观。按此规定，路径关联某对象，当且仅当末端直观给出该对象。
 
@@ -590,7 +590,7 @@
 
 ### 0034
 
-概念与条件　[`twoStageIsolation`](../../PhilosophyLean/KantCritiques.lean#L2535)
+概念与条件　[`twoStageIsolation`](../../PhilosophyLean/KantCritiques.lean#L2537)
 
 先去掉知性所思的概念内容，再去掉感觉材料，两栏都空，形式仍如原来。对所得结果重做两步，结果不变。
 
@@ -602,7 +602,7 @@
 
 ### 0324
 
-辅助引理　[`removalOrder`](../../PhilosophyLean/KantCritiques.lean#L2543)
+辅助引理　[`removalOrder`](../../PhilosophyLean/KantCritiques.lean#L2545)
 
 先清除概念再清除感觉，与先清除感觉再清除概念，所得记录相同。
 
@@ -622,7 +622,7 @@
 
 ### 0035
 
-概念与条件　[`tasteTestsRule`](../../PhilosophyLean/KantCritiques.lean#L2551)
+概念与条件　[`tasteTestsRule`](../../PhilosophyLean/KantCritiques.lean#L2553)
 
 设这条规则出自经验，来自经验的规则不能充当先天法则，正确的规则须经得起所涉鉴赏判断的检验。于是该规则不能充当先天法则。若有一项鉴赏判断使它未通过检验，就不能说它正确。
 
@@ -642,7 +642,7 @@
 
 ### 0036
 
-概念与条件　[`spaceObjectAsymmetry`](../../PhilosophyLean/KantCritiques.lean#L2561)
+概念与条件　[`spaceObjectAsymmetry`](../../PhilosophyLean/KantCritiques.lean#L2563)
 
 若凡表象外部对象的场合都表象空间，又可以表象空间而不表象其中有对象，就不能表象外部对象而没有空间，也不能说一表象空间就表象了其中的对象。
 
@@ -662,7 +662,7 @@
 
 ### 0037
 
-概念与条件　[`thinkingRestrictedSpaces`](../../PhilosophyLean/KantCritiques.lean#L2572)
+概念与条件　[`thinkingRestrictedSpaces`](../../PhilosophyLean/KantCritiques.lean#L2574)
 
 给定同一个空间。若每次思及它的任一部分都须表象这个空间，那么在思及某一部分的每一次活动中，这个空间都已被表象。没有哪次活动能思及部分却不表象这个空间。
 
@@ -682,7 +682,7 @@
 
 ### 0038
 
-概念与条件　[`noFinalSpatialBound`](../../PhilosophyLean/KantCritiques.lean#L2582)
+概念与条件　[`noFinalSpatialBound`](../../PhilosophyLean/KantCritiques.lean#L2584)
 
 若直观进展中达到的每一界限都可由另一可达界限越过，就没有一个可达界限使得所有可达界限都无法越过它。
 
@@ -702,7 +702,7 @@
 
 ### 0039
 
-概念与条件　[`qualifyingOuterSubject`](../../PhilosophyLean/KantCritiques.lean#L2597)
+概念与条件　[`qualifyingOuterSubject`](../../PhilosophyLean/KantCritiques.lean#L2599)
 
 空间规定对外部现象普遍有效，按定义等于对任一项说，只要它作为外部现象被考察，就有空间规定。
 
@@ -714,7 +714,7 @@
 
 ### 0325
 
-推论　[`validityForOuterExperience`](../../PhilosophyLean/KantCritiques.lean#L2606)
+推论　[`validityForOuterExperience`](../../PhilosophyLean/KantCritiques.lean#L2608)
 
 若空间判断对所有外部现象有效，而任一可能的外部经验所给的对象都作为外部现象被考察，空间判断就适用于每一次这样的经验所给的每一个对象。
 
@@ -734,7 +734,7 @@
 
 ### 0040
 
-例证　[`roseColourByEye`](../../PhilosophyLean/KantCritiques.lean#L2616)
+例证　[`roseColourByEye`](../../PhilosophyLean/KantCritiques.lean#L2618)
 
 若两位观察者看到同一朵玫瑰，所见颜色不同，就找不到一种颜色，使每位看到这朵玫瑰的人都见到它呈这种颜色。
 
@@ -754,9 +754,9 @@
 
 ### 0042
 
-概念与条件　[`successionInLine`](../../PhilosophyLean/KantCritiques.lean#L2637)
+概念与条件　[`successionInLine`](../../PhilosophyLean/KantCritiques.lean#L2639)
 
-设用沿线的先后位置表示时间的先后，按这一次序排列的线段可以共在。那么，对每一对相继的时间部分，所画的对应部分既沿线有序，也在图上共在。
+设用沿线的先后位置表示时间的先后，按这一次序排列的线段同时存在。那么，对每一对相继的时间部分，所画的对应部分既沿线有序，也在图上共在。
 
 ~~~text
 ∀(L, T : 𝒰) (before : T → T → Prop) (along, together : L → L → Prop) (draw : T → L) . (∀(s, t : T) . before(s, t) ⟶ along(draw(s), draw(t))) ⟶ (∀(p, q : L) . along(p, q) ⟶ together(p, q)) ⟶ (∀(s, t : T) . before(s, t) ⟶ along(draw(s), draw(t)) ∧ together(draw(s), draw(t)))
@@ -774,7 +774,7 @@
 
 ### 0041
 
-推论　[`outerIsAlsoTemporal`](../../PhilosophyLean/KantCritiques.lean#L2629)
+推论　[`outerIsAlsoTemporal`](../../PhilosophyLean/KantCritiques.lean#L2631)
 
 给定一项属于外部直观的表象，由它属于内在状态及内在状态服从时间形式可得时间规定，再由外感官的形式可得空间规定。
 
@@ -794,7 +794,7 @@
 
 ### 0043
 
-推论　[`timeInEveryExperience`](../../PhilosophyLean/KantCritiques.lean#L2649)
+推论　[`timeInEveryExperience`](../../PhilosophyLean/KantCritiques.lean#L2651)
 
 若经验中所给的对象都是感性直观的对象，而时间条件对所有感性直观的对象有效，那么它对经验中所给的对象普遍有效，其中没有一项例外。
 
@@ -814,7 +814,7 @@
 
 ### 0326
 
-推论　[`changeRequiresEmpiricalTime`](../../PhilosophyLean/KantCritiques.lean#L2662)
+推论　[`changeRequiresEmpiricalTime`](../../PhilosophyLean/KantCritiques.lean#L2664)
 
 若确有变化，又凡变化者都在时间中，就有某物在时间中。
 
@@ -826,7 +826,7 @@
 
 ### 0044
 
-推论　[`sameDeterminationWithoutTime`](../../PhilosophyLean/KantCritiques.lean#L2672)
+推论　[`sameDeterminationWithoutTime`](../../PhilosophyLean/KantCritiques.lean#L2674)
 
 若某一规定在我们的直观中显作变化，显作变化须在时间中被表象，并假定在另一种直观中这同一规定离开了时间条件，则它在我们的直观中有时间规定，在所假定的直观中不显作变化。
 
@@ -846,7 +846,7 @@
 
 ### 0045
 
-推论　[`useWithinSensibility`](../../PhilosophyLean/KantCritiques.lean#L2681)
+推论　[`useWithinSensibility`](../../PhilosophyLean/KantCritiques.lean#L2683)
 
 若这两种形式的客观使用以感性的条件为前提，在这些条件下给出的是现象，则在现象范围之外没有这样的客观使用。
 
@@ -866,7 +866,7 @@
 
 ### 0046
 
-推论　[`motionAndChangeRequirePerception`](../../PhilosophyLean/KantCritiques.lean#L2689)
+推论　[`motionAndChangeRequirePerception`](../../PhilosophyLean/KantCritiques.lean#L2691)
 
 若运动须知觉到可动者，变化须知觉到存在者及其相继的规定，这两种知觉又都提供经验材料，则无论表象运动还是表象变化都需要经验材料。
 
@@ -886,7 +886,7 @@
 
 ### 0047
 
-推论　[`clarificationLimit`](../../PhilosophyLean/KantCritiques.lean#L2924)
+推论　[`clarificationLimit`](../../PhilosophyLean/KantCritiques.lean#L2926)
 
 若一项断言未由现有呈现决定，则把这些呈现交给任何固定的澄清函数，所得仍不能决定该断言。
 
@@ -898,15 +898,15 @@
 
 ### 0048
 
-例证　[`clarifyRight`](../../PhilosophyLean/KantCritiques.lean#L2934)
+例证　[`clarifyRight`](../../PhilosophyLean/KantCritiques.lean#L2936)
 
-若已看清的标志都在概念内，还有原有标志未看清，就能列出一份与原内容相合的清单，保留已看清的标志并至少多列一项，列全原有标志。原清单没有列全。
+若已看清的标志全都属于概念，又有原有标志尚未看清，则存在一个范围，包含已看清的标志并至少多含一项，恰好涵盖原有的所有标志。起初看清的标志尚未涵盖全部内容。
 
 ~~~text
 ∀(M : 𝒰) (content, seen : M → Prop) . Explicit(content, seen) ⟶ (∃(m : M) . content(m) ∧ ¬seen(m)) ⟶ (∃(displayed : M → Prop) . Explicit(content, displayed) ∧ (∀(m : M) . seen(m) ⟶ displayed(m)) ∧ (∃(m : M) . displayed(m) ∧ ¬seen(m)) ∧ (∀(m : M) . content(m) ⟶ displayed(m))) ∧ ¬(∀(m : M) . content(m) ⟶ seen(m))
 ~~~
 
-**范围**　证明直接以原内容为完整清单。它只表示内容相同而明晰程度可异，未说明逐项分析的过程。
+**范围**　以概念原有的标志范围作见证。谓词表示哪些标志属于这一范围，不要求能逐一枚举。
 
 ## 太阳雨、虹和雨滴
 
@@ -918,7 +918,7 @@
 
 ### 0049
 
-概念与条件　[`rainAcrossPositions`](../../PhilosophyLean/KantCritiques.lean#L2947)
+概念与条件　[`rainAcrossPositions`](../../PhilosophyLean/KantCritiques.lean#L2949)
 
 若各个感官位置对雨的规定都与某一位置相同，雨滴又是经验对象，经验对象都作为现象被考察，则任意两位置对雨的规定相同，雨滴也仍属现象。
 
@@ -938,7 +938,7 @@
 
 ### 0050
 
-推论　[`geometricSource`](../../PhilosophyLean/KantCritiques.lean#L2957)
+推论　[`geometricSource`](../../PhilosophyLean/KantCritiques.lean#L2959)
 
 若来源限于经验概念、经验直观、纯概念和纯直观，经验的两项都不给出严格效力，单凭纯概念只能展开已有标志，而所求命题有严格效力并含有原来缺少的标志，那么它须凭借纯直观。
 
@@ -958,7 +958,7 @@
 
 ### 0051
 
-推论　[`twoExcluded`](../../PhilosophyLean/KantCritiques.lean#L2991)
+推论　[`twoExcluded`](../../PhilosophyLean/KantCritiques.lean#L2993)
 
 若两个异点至多同在一条直线上，就不会有两条不同的直线都通过这两个点。
 
@@ -970,7 +970,7 @@
 
 ### 0052
 
-例证　[`triangularIncidence`](../../PhilosophyLean/KantCritiques.lean#L3002)
+例证　[`triangularIncidence`](../../PhilosophyLean/KantCritiques.lean#L3004)
 
 给定的三点连线表既满足至多一线的要求，又无两条边共用一对异端点，却能找到三条异边首尾连着三个异点。
 
@@ -990,7 +990,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0053
 
-辅助引理　[`transferCriterion`](../../PhilosophyLean/KantCritiques.lean#L3017)
+辅助引理　[`transferCriterion`](../../PhilosophyLean/KantCritiques.lean#L3019)
 
 若对所有可构造项成立的每一个性质都适用于全部目标项，则每一目标项都可构造。反过来也成立。
 
@@ -1002,7 +1002,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0054
 
-推论　[`formOfConstructedTriangle`](../../PhilosophyLean/KantCritiques.lean#L3024)
+推论　[`formOfConstructedTriangle`](../../PhilosophyLean/KantCritiques.lean#L3026)
 
 若每个作为外部直观对象的三角形都符合构造的形式条件，这一条件又蕴涵某项几何规定，则每个这样的三角形都具有这项规定。
 
@@ -1022,7 +1022,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0056
 
-推论　[`noExtraction`](../../PhilosophyLean/KantCritiques.lean#L1383)
+推论　[`noExtraction`](../../PhilosophyLean/KantCritiques.lean#L1385)
 
 若根据的先后关系传递而不自返，且空间表象先于每一项外部经验，就找不到一项外部经验同时先于该表象。
 
@@ -1054,7 +1054,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0058
 
-概念与条件　[`changeOfPlace`](../../PhilosophyLean/KantCritiques.lean#L1403)
+概念与条件　[`changeOfPlace`](../../PhilosophyLean/KantCritiques.lean#L1405)
 
 若同一物在时刻 s 处于某地，在时刻 t 不在该地，则 s 和 t 有别，也没有任何一个时刻让它同时在该地又不在该地。
 
@@ -1094,7 +1094,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0059
 
-推论　[`emptyOrBlind`](../../PhilosophyLean/KantCritiques.lean#L3036)
+推论　[`emptyOrBlind`](../../PhilosophyLean/KantCritiques.lean#L3038)
 
 设认识须有给出的直观与所思概念相应。没有直观、没有所思概念、凡给出的直观都与所思概念不相应，这三种情形各自足以排除认识。
 
@@ -1106,7 +1106,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0060
 
-概念与条件　[`correspondingIntuition`](../../PhilosophyLean/KantCritiques.lean#L3050)
+概念与条件　[`correspondingIntuition`](../../PhilosophyLean/KantCritiques.lean#L3052)
 
 有一项给出的直观与一个所思的概念相应，当且仅当有一个所思的概念可以找到相应的给定直观。
 
@@ -1126,7 +1126,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0061
 
-概念与条件　[`applicationAndAttention`](../../PhilosophyLean/KantCritiques.lean#L3062)
+概念与条件　[`applicationAndAttention`](../../PhilosophyLean/KantCritiques.lean#L3064)
 
 若规则不因对象种类改变而失去适用性，固定一种有利于使用知性的主体条件，在这一条件下换一个对象，规则仍适用，该条件仍在。
 
@@ -1146,7 +1146,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0062
 
-例证　[`geometricDetermination`](../../PhilosophyLean/KantCritiques.lean#L3070)
+例证　[`geometricDetermination`](../../PhilosophyLean/KantCritiques.lean#L3072)
 
 取一项关于空间的几何规定。若它是先天的，本身却不属于先验认识，便不能把一切先天认识都称作先验认识。
 
@@ -1166,7 +1166,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0063
 
-辅助引理　[`formCriterionIff`](../../PhilosophyLean/KantCritiques.lean#L3082)
+辅助引理　[`formCriterionIff`](../../PhilosophyLean/KantCritiques.lean#L3084)
 
 存在一个只看形式就能准确判明真假的谓词，当且仅当同形式判断有相同的真值。
 
@@ -1178,7 +1178,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0064
 
-推论　[`necessaryFormalTest`](../../PhilosophyLean/KantCritiques.lean#L3098)
+推论　[`necessaryFormalTest`](../../PhilosophyLean/KantCritiques.lean#L3100)
 
 设与对象相符须合乎形式规则，又容许合乎这些规则却与对象不相符的判断。于是违背规则可以排除相符，合乎规则却不足以保证相符。
 
@@ -1198,7 +1198,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0065
 
-推论　[`noUnrestrictedUse`](../../PhilosophyLean/KantCritiques.lean#L3108)
+推论　[`noUnrestrictedUse`](../../PhilosophyLean/KantCritiques.lean#L3110)
 
 若概念有效就须指向对象，指向对象又要求有与该概念相合的直观已被给予，那么，只要有一个所思的概念同任何已给予的直观都不相合，就不能说凡所思的概念都有效。
 
@@ -1218,7 +1218,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0066
 
-辅助引理　[`completeBySlots`](../../PhilosophyLean/KantCritiques.lean#L3125)
+辅助引理　[`completeBySlots`](../../PhilosophyLean/KantCritiques.lean#L3127)
 
 若表中各项合格且各在其位，每一合格概念都能归入某个位置，而且每一位置至多容纳一个合格概念，则合格者恰好是表中各项。
 
@@ -1230,7 +1230,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0067
 
-辅助引理　[`placeByPrinciple`](../../PhilosophyLean/KantCritiques.lean#L3141)
+辅助引理　[`placeByPrinciple`](../../PhilosophyLean/KantCritiques.lean#L3143)
 
 若把每个基本概念按原则分配到一处，从该处取回的正是这个概念，那么每个基本概念都列在表中，两个基本概念分得同一位置时便是同一个概念。
 
@@ -1250,7 +1250,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0068
 
-推论　[`mediatedPredication`](../../PhilosophyLean/KantCritiques.lean#L3151)
+推论　[`mediatedPredication`](../../PhilosophyLean/KantCritiques.lean#L3153)
 
 若凡金属都是物体，凡物体都有某规定，则凡金属都有该规定。
 
@@ -1270,7 +1270,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0069
 
-校读　[`predicatesInTwoReadings`](../../PhilosophyLean/KantCritiques.lean#L3159)
+校读　[`predicatesInTwoReadings`](../../PhilosophyLean/KantCritiques.lean#L3161)
 
 若凡金属都是物体，则用物体皆可变这一前提可得金属皆可变，用物体皆可分这一前提可得金属皆可分。
 
@@ -1290,7 +1290,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0070
 
-概念与条件　[`singularUse`](../../PhilosophyLean/KantCritiques.lean#L3168)
+概念与条件　[`singularUse`](../../PhilosophyLean/KantCritiques.lean#L3170)
 
 对任何给定的 a，说凡等于 a 的对象都有性质 p，同直接说 a 有 p 等价。
 
@@ -1302,7 +1302,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0071
 
-辅助引理　[`singularRange`](../../PhilosophyLean/KantCritiques.lean#L3175)
+辅助引理　[`singularRange`](../../PhilosophyLean/KantCritiques.lean#L3177)
 
 若 a 在所论范围内且有某谓词，又有范围内一项不具这个谓词，则凡等于 a 者都在所论范围内且具该谓词，却不能说所论范围内各项都具该谓词。
 
@@ -1322,7 +1322,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0072
 
-概念与条件　[`soulInRemainder`](../../PhilosophyLean/KantCritiques.lean#L3186)
+概念与条件　[`soulInRemainder`](../../PhilosophyLean/KantCritiques.lean#L3188)
 
 若余域恰由可能存在者中不死者构成，又取灵魂为可能存在者，那么否定灵魂可死与把灵魂列入余域在外延上等值。
 
@@ -1342,7 +1342,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0073
 
-概念与条件　[`conditionalForce`](../../PhilosophyLean/KantCritiques.lean#L3194)
+概念与条件　[`conditionalForce`](../../PhilosophyLean/KantCritiques.lean#L3196)
 
 给出“若 p 则 q”，再给 p 就能得 q。若只给这层联系，没有一个普遍有效的办法总能取出 p，也没有一个总能取出 q。
 
@@ -1362,7 +1362,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0074
 
-推论　[`disjunctiveSphere`](../../PhilosophyLean/KantCritiques.lean#L3201)
+推论　[`disjunctiveSphere`](../../PhilosophyLean/KantCritiques.lean#L3203)
 
 设至少有一支成立，成立的支必相同，又能判定支是否相同。则否定指定支等于有别支成立，肯定它等于其余各支都不成立。
 
@@ -1382,7 +1382,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0075
 
-概念与条件　[`assertoricMinor`](../../PhilosophyLean/KantCritiques.lean#L3219)
+概念与条件　[`assertoricMinor`](../../PhilosophyLean/KantCritiques.lean#L3221)
 
 设一项后承关系把前件和后件都交给知性考虑，并且允许在断定前件后断定后件。则在给定的后承关系中两项都被考虑，若再断定前件就可断定后件。
 
@@ -1402,7 +1402,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0076
 
-推论　[`carryStep`](../../PhilosophyLean/KantCritiques.lean#L3238)
+推论　[`carryStep`](../../PhilosophyLean/KantCritiques.lean#L3240)
 
 若原来个位的余数小于十，计一次总量增一，新的余数仍小于十。
 
@@ -1414,7 +1414,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0077
 
-推论　[`groupingPreserves`](../../PhilosophyLean/KantCritiques.lean#L3251)
+推论　[`groupingPreserves`](../../PhilosophyLean/KantCritiques.lean#L3253)
 
 从余数合规的记录出发，计任意 n 次，总量增加 n，余数仍合规。
 
@@ -1426,7 +1426,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0078
 
-推论　[`groupingIndependent`](../../PhilosophyLean/KantCritiques.lean#L3259)
+推论　[`groupingIndependent`](../../PhilosophyLean/KantCritiques.lean#L3261)
 
 先数 u 步再数 v 步，所得整份记录等于一次数 u 加 v 步。
 
@@ -1446,7 +1446,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0079
 
-推论　[`coordinatedActs`](../../PhilosophyLean/KantCritiques.lean#L3299)
+推论　[`coordinatedActs`](../../PhilosophyLean/KantCritiques.lean#L3301)
 
 若每次判断与综合用同一机能，且综合时相应范畴已经适用，则认出某次判断的机能就能推出对应范畴在该次适用。
 
@@ -1458,7 +1458,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0080
 
-概念与条件　[`tableCheck`](../../PhilosophyLean/KantCritiques.lean#L3283)
+概念与条件　[`tableCheck`](../../PhilosophyLean/KantCritiques.lean#L3285)
 
 从任一判断机能查到所配范畴，再由范畴反查，回到该判断机能。任取范畴沿相反次序查表也回到原处。
 
@@ -1470,7 +1470,7 @@ Mirrors(category, rowOf)
 
 ### 0081
 
-校读　[`relationRows`](../../PhilosophyLean/KantCritiques.lean#L3291)
+校读　[`relationRows`](../../PhilosophyLean/KantCritiques.lean#L3293)
 
 依两表关系一栏的次序，直言判断对应依存与自存，假言判断对应因果与依赖，选言判断对应共同体即交互作用。
 
@@ -1490,7 +1490,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0082
 
-推论　[`rootTraced`](../../PhilosophyLean/KantCritiques.lean#L3320)
+推论　[`rootTraced`](../../PhilosophyLean/KantCritiques.lean#L3322)
 
 若派生过程从范畴起步，每步添加一种感性样式或合并两项，那么从每个有限构造至少能追溯到一个根本范畴及其相应判断机能。
 
@@ -1510,7 +1510,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0083
 
-概念与条件　[`empiricalAcquisition`](../../PhilosophyLean/KantCritiques.lean#L3333)
+概念与条件　[`empiricalAcquisition`](../../PhilosophyLean/KantCritiques.lean#L3335)
 
 设经验说明可以证成取得概念的事实，而主张纯粹使用须有演绎。若某概念兼有这种来历说明和纯粹使用的主张，则取得的事实已获说明，对纯粹使用的演绎要求也适用。
 
@@ -1530,7 +1530,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0084
 
-概念与条件　[`pureConceptDeduction`](../../PhilosophyLean/KantCritiques.lean#L3342)
+概念与条件　[`pureConceptDeduction`](../../PhilosophyLean/KantCritiques.lean#L3344)
 
 若证成一个概念的纯粹使用须说明它如何先天地关联对象，那么对这项使用，缺少此项说明就还没有完成证成。
 
@@ -1550,7 +1550,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0085
 
-概念与条件　[`followingUnderRule`](../../PhilosophyLean/KantCritiques.lean#L3352)
+概念与条件　[`followingUnderRule`](../../PhilosophyLean/KantCritiques.lean#L3354)
 
 若依规则有 A 必有随之而来的 B，则每个有 A 的情形都有 B，也就没有 A 出现而 B 不随出的情形。
 
@@ -1562,7 +1562,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0086
 
-推论　[`observedRegularity`](../../PhilosophyLean/KantCritiques.lean#L3361)
+推论　[`observedRegularity`](../../PhilosophyLean/KantCritiques.lean#L3363)
 
 即便已观察的场合中凡有 A 都有 B，若有 A 而无 B，那一场合也只可能在观察范围以外。若真有这样一项，便不能把这个相随判断当作必然规则。
 
@@ -1582,7 +1582,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0087
 
-概念与条件　[`necessityTest`](../../PhilosophyLean/KantCritiques.lean#L3379)
+概念与条件　[`necessityTest`](../../PhilosophyLean/KantCritiques.lean#L3381)
 
 若逐条途径都可从双重否定认定用到了某条件，则每条可用的经验途径都用到它，等价于找不到一条可用却绕过它的途径。
 
@@ -1594,7 +1594,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0088
 
-推论　[`conditionInUse`](../../PhilosophyLean/KantCritiques.lean#L3388)
+推论　[`conditionInUse`](../../PhilosophyLean/KantCritiques.lean#L3390)
 
 若每条可用的途径都用到所说条件，每次经验又确有可用途径，则每次经验都能找到用到这个条件的一条途径。
 
@@ -1606,7 +1606,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0089
 
-推论　[`categoryRequirement`](../../PhilosophyLean/KantCritiques.lean#L3399)
+推论　[`categoryRequirement`](../../PhilosophyLean/KantCritiques.lean#L3401)
 
 若每次经验都有可用途径，这些途径必须用指定判断机能，判断与综合机能同一，综合又应用其对应范畴，那么每次经验都有应用指定范畴的途径。
 
@@ -1626,7 +1626,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0090
 
-概念与条件　[`sourcesOfOneSynthesis`](../../PhilosophyLean/KantCritiques.lean#L3414)
+概念与条件　[`sourcesOfOneSynthesis`](../../PhilosophyLean/KantCritiques.lean#L3416)
 
 若感官已综观某一杂多，每项被综观的杂多都由想象力加以综合，原初统觉又给每一这种综合以统一，则有一项综合，所综合的正是所综观的这一杂多，这项综合也具有统一性。
 
@@ -1646,7 +1646,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0091
 
-推论　[`outsideExperience`](../../PhilosophyLean/KantCritiques.lean#L3425)
+推论　[`outsideExperience`](../../PhilosophyLean/KantCritiques.lean#L3427)
 
 若一切有客观关系的概念都须有相应的可能直观，全无这种直观的概念就不具备所说的客观关系。
 
@@ -1658,7 +1658,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0092
 
-推论　[`omittedCondition`](../../PhilosophyLean/KantCritiques.lean#L3437)
+推论　[`omittedCondition`](../../PhilosophyLean/KantCritiques.lean#L3439)
 
 若一切可能直观都须满足某条件，而凡与所拟概念相应者都不满足它，便没有与这个概念相应的可能直观。
 
@@ -1698,7 +1698,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0094
 
-推论　[`apprehensionOrder`](../../PhilosophyLean/KantCritiques.lean#L3451)
+推论　[`apprehensionOrder`](../../PhilosophyLean/KantCritiques.lean#L3453)
 
 若从零到 n 加一的记录时刻严格递增，首尾就分属不同时刻，不可能全挤在同一刻。
 
@@ -1718,7 +1718,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0095
 
-推论　[`opportunityForReproduction`](../../PhilosophyLean/KantCritiques.lean#L3461)
+推论　[`opportunityForReproduction`](../../PhilosophyLean/KantCritiques.lean#L3463)
 
 若经验的想象力取得一种联想机会须以现象具有相应规律为条件，又假定朱砂例中缺少这项规律，那么从红色想到沉重朱砂的联想便没有形成的机会。
 
@@ -1738,7 +1738,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0096
 
-推论　[`lostPart`](../../PhilosophyLean/KantCritiques.lean#L3472)
+推论　[`lostPart`](../../PhilosophyLean/KantCritiques.lean#L3474)
 
 若在第 n 项不能回取某个在先的 i，就不能在第 n 项回取此前所有项。
 
@@ -1758,7 +1758,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0097
 
-概念与条件　[`recognitionInCounting`](../../PhilosophyLean/KantCritiques.lean#L3481)
+概念与条件　[`recognitionInCounting`](../../PhilosophyLean/KantCritiques.lean#L3483)
 
 设已有三重综合的条件。若第 j 步再生了更早的第 i 项，这一项就在该步被认出，并由该步的综合意识伴随。
 
@@ -1778,12 +1778,12 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0098
 
-概念与条件　[`triangleByRule`](../../PhilosophyLean/KantCritiques.lean#L3491)
+概念与条件　[`triangleByRule`](../../PhilosophyLean/KantCritiques.lean#L3493)
 
-若每次需要时都能依规则作图，依该规则作出的又都呈现三角形，则每次都能给出一个符合规则的三角形直观。
+若每次需要时都能依规则作图，依该规则作出的又都呈现三角形，则每次所构造的直观都符合这一规则并呈现三角形。
 
 ~~~text
-∀(O, I : 𝒰) (occasion : O → Prop) (construct : O → I) (byRule, triangle : I → Prop) . (∀(o : O) . occasion(o) ⟶ byRule(construct(o))) ⟶ (∀(i : I) . byRule(i) ⟶ triangle(i)) ⟶ (∀(o : O) . occasion(o) ⟶ (∃(i : I) . byRule(i) ∧ triangle(i)))
+∀(O, I : 𝒰) (occasion : O → Prop) (construct : O → I) (byRule, triangle : I → Prop) . (∀(o : O) . occasion(o) ⟶ byRule(construct(o))) ⟶ (∀(i : I) . byRule(i) ⟶ triangle(i)) ⟶ (∀(o : O) . occasion(o) ⟶ (∃(i : I) . i = construct(o) ∧ byRule(i) ∧ triangle(i)))
 ~~~
 
 **范围**　用同一条合成三条直线的规则贯穿各次构造。规则可以反复执行是前提。
@@ -1798,7 +1798,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0099
 
-推论　[`identityOfCombining`](../../PhilosophyLean/KantCritiques.lean#L3506)
+推论　[`identityOfCombining`](../../PhilosophyLean/KantCritiques.lean#L3508)
 
 若诸表象合属一次经验须有意识的统一，意识的统一又要求能够意识到联结机能的同一，那么合属一次经验就要求有这种意识的可能。
 
@@ -1810,7 +1810,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0100
 
-辅助引理　[`sameOwner`](../../PhilosophyLean/KantCritiques.lean#L3514)
+辅助引理　[`sameOwner`](../../PhilosophyLean/KantCritiques.lean#L3516)
 
 设三重综合满足所列条件，每次行动都归于和最初行动相同的主体，且每项伴随行动的表象都归于该主体，则有一个主体伴随序列中的全部表象。
 
@@ -1830,7 +1830,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0101
 
-推论　[`affinityOfAppearances`](../../PhilosophyLean/KantCritiques.lean#L3531)
+推论　[`affinityOfAppearances`](../../PhilosophyLean/KantCritiques.lean#L3533)
 
 若可能的现象杂多都能统一于同一自我意识中，而这种统一要求依规律联结，则可能的现象杂多都受相应规律制约。
 
@@ -1842,7 +1842,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0102
 
-辅助引理　[`affinityByRule`](../../PhilosophyLean/KantCritiques.lean#L3538)
+辅助引理　[`affinityByRule`](../../PhilosophyLean/KantCritiques.lean#L3540)
 
 若线索相同的场合在所考察的结果上一致，就有只依线索判明结果的规则。
 
@@ -1862,7 +1862,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0103
 
-推论　[`commonApperception`](../../PhilosophyLean/KantCritiques.lean#L3546) · [C01](../../READINGS.md#c01)
+推论　[`commonApperception`](../../PhilosophyLean/KantCritiques.lean#L3548) · [C01](../../READINGS.md#c01)
 
 每个表象都能进入某个经验意识，所有这些意识同归一个主体。若任何主体都能经由属于它的经验意识把其中的表象归于自己，就有一个主体能把所有表象归于自己。
 
@@ -1874,7 +1874,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0104
 
-推论　[`capacityForConnection`](../../PhilosophyLean/KantCritiques.lean#L3559)
+推论　[`capacityForConnection`](../../PhilosophyLean/KantCritiques.lean#L3561)
 
 若认识的可能要求各表象能够联结，能够联结又要求表象同作为能力的统觉有关，那么认识的可能以这种关系为条件。
 
@@ -1894,7 +1894,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0105
 
-概念与条件　[`selectiveReproduction`](../../PhilosophyLean/KantCritiques.lean#L3568)
+概念与条件　[`selectiveReproduction`](../../PhilosophyLean/KantCritiques.lean#L3570)
 
 若按规则 x 能引出 y，又有某项不能由 x 引出，就不会任一项都能引出任一项，并且有一项不同于 y 而不能由 x 引出。
 
@@ -1906,7 +1906,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0106
 
-推论　[`affinityChain`](../../PhilosophyLean/KantCritiques.lean#L3577)
+推论　[`affinityChain`](../../PhilosophyLean/KantCritiques.lean#L3579)
 
 若经验须有依法则的再生，这种再生须有联想，联想须有亲和性，亲和性须有生产性综合，那么经验须有生产性综合，缺少这种综合也就不能有经验。
 
@@ -1926,7 +1926,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0107
 
-推论　[`particularEmpiricalLaw`](../../PhilosophyLean/KantCritiques.lean#L3589)
+推论　[`particularEmpiricalLaw`](../../PhilosophyLean/KantCritiques.lean#L3591)
 
 若每条经验法则都是某一纯知性法则的特殊规定，且作为特殊规定就符合纯知性的规范，则各经验法则都符合这一规范。
 
@@ -1946,12 +1946,12 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0108
 
-推论　[`soleGround`](../../PhilosophyLean/KantCritiques.lean#L3600)
+推论　[`soleGround`](../../PhilosophyLean/KantCritiques.lean#L3602)
 
-设对象按自在之物或按现象来考虑。若按自在之物考虑，概念须取自对象或取自主体。取自对象就不独立于经验。若按自在之物考虑而概念取自主体，则仅凭主体所出的概念不能规定对象的性状。在这些假定下，兼有经验独立性与对象效力时就须按现象考虑。
+设对象按自在之物或按现象来考虑。若按自在之物考虑，概念须取自对象或取自主体。在这一考察下，取自对象就不独立于经验。若按自在之物考虑而概念取自主体，则仅凭主体所出的概念不能规定对象的性状。在这些假定下，兼有经验独立性与对象效力时就须按现象考虑。
 
 ~~~text
-∀(inItself, external, internal, appearance, independent, valid : Prop) . inItself ∨ appearance ⟶ (inItself ⟶ external ∨ internal) ⟶ (external ⟶ ¬independent) ⟶ (inItself ⟶ internal ⟶ ¬valid) ⟶ independent ⟶ valid ⟶ appearance
+∀(inItself, external, internal, appearance, independent, valid : Prop) . inItself ∨ appearance ⟶ (inItself ⟶ external ∨ internal) ⟶ (inItself ⟶ external ⟶ ¬independent) ⟶ (inItself ⟶ internal ⟶ ¬valid) ⟶ independent ⟶ valid ⟶ appearance
 ~~~
 
 **范围**　两次列尽可能和两项排除都是前提。这里的效力指足以规定对象的性状。康德在 AA IV 94 第 12 至 16 行否定只凭主体的表象就有这种根据。现象如何在同一意识中获得必然统一，还需要正面演绎。
@@ -1994,7 +1994,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 ∀(R, S : 𝒰) (t : Stream(R, S)) (b : Apperception(t)) (n : ℕ) . Unified(t, n)
 ~~~
 
-**范围**　结构规定具备感性形式的各项合成一个直观，又规定这一直观的统一要求一个共同意识。将各项取作有限前段是模型的做法。
+**范围**　结构规定具备感性形式的各项合成一个直观，又规定这一直观的统一要求一个共同意识。同属一个直观是另给的条件。有限前段只给出共同伴随的一种实现。
 
 ## 第二十节由判断的机能说到范畴
 
@@ -2008,13 +2008,13 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 推论　[`categoryOfEvent`](../../PhilosophyLean/KantCritiques.lean#L376)
 
-在给定知性结构中，若表象已统一且所考察的是事件，就有相应的假言判断机能，因而适用因果范畴。
+在给定知性结构中，若表象已统一且所考察的是事件，则因果范畴适用。
 
 ~~~text
 ∀(R, S : 𝒰) (t : Stream(R, S)) (u : Understanding(t)) (n : ℕ) . Experience(t, u, n) ⟶ applies(u, causality, n)
 ~~~
 
-**范围**　把事件判断指定给假言机能另列为前提。第二十节所论是范畴一般。
+**范围**　证明先由事件与统一取到假言判断机能，再用同一机能得到结论。将事件判断指定给假言机能是结构中的假定。第二十节所论是范畴一般。
 
 ## 一般逻辑考察思维的形式
 
@@ -2026,7 +2026,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0112
 
-概念与条件　[`formOfInference`](../../PhilosophyLean/KantCritiques.lean#L4536)
+概念与条件　[`formOfInference`](../../PhilosophyLean/KantCritiques.lean#L4544)
 
 若一项推论合于准则与否完全由它的形式决定，那么两项推论形式相同，就同样合于准则或同样不合。
 
@@ -2046,7 +2046,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0113
 
-推论　[`ruleRegress`](../../PhilosophyLean/KantCritiques.lean#L4552)
+推论　[`ruleRegress`](../../PhilosophyLean/KantCritiques.lean#L4560)
 
 若关于一个具体情形的指示能按这里的构造有限完成，便有一项辨认可由学习者自己作出。
 
@@ -2058,7 +2058,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0114
 
-推论　[`furtherInstruction`](../../PhilosophyLean/KantCritiques.lean#L4562)
+推论　[`furtherInstruction`](../../PhilosophyLean/KantCritiques.lean#L4570)
 
 若学习者全无自行辨认的能力，任给一项待判断的情形，也无法靠这样一串有限的指示完成辨认。
 
@@ -2078,7 +2078,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0115
 
-推论　[`faultInApplication`](../../PhilosophyLean/KantCritiques.lean#L4571)
+推论　[`faultInApplication`](../../PhilosophyLean/KantCritiques.lean#L4579)
 
 若在康德所说的情形中，能讲授规则的当事人在应用上出了错，那么在该情形中，能讲授规则不足以保证正确应用。
 
@@ -2098,7 +2098,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0116
 
-推论　[`sufficientMarks`](../../PhilosophyLean/KantCritiques.lean#L4579)
+推论　[`sufficientMarks`](../../PhilosophyLean/KantCritiques.lean#L4587)
 
 若具备标志足以确定所列条件已满足，而这些条件足以容许相应的对象被给予，那么具备标志就足以作出这一可能性判断。
 
@@ -2118,7 +2118,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0117
 
-例证　[`roundnessOfPlate`](../../PhilosophyLean/KantCritiques.lean#L4591)
+例证　[`roundnessOfPlate`](../../PhilosophyLean/KantCritiques.lean#L4599)
 
 若盘子概念中想到圆形，而在圆的几何概念中可以直观到圆形，那么两者有一项共同规定。
 
@@ -2138,15 +2138,15 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0118
 
-推论　[`timeDetermination`](../../PhilosophyLean/KantCritiques.lean#L4604)
+推论　[`timeDetermination`](../../PhilosophyLean/KantCritiques.lean#L4612)
 
-设时间规定的普遍性及先天规则使它与范畴相合，经验表象含有时间使它与现象相合。具备这三项条件时，这一时间规定便能充当中介。
+设时间规定的普遍性及先天规则使它与范畴相合，经验表象含有时间使它与现象相合。具备这三项条件时，便有一项中介。
 
 ~~~text
 ∀(M, X : 𝒰) (expresses : Category → M → Prop) (exhibited : M → X → Prop) (c : Category) (m : M) (x : X) (universal, ruled, inTime : Prop) . (universal ⟶ ruled ⟶ expresses(c, m)) ⟶ (inTime ⟶ exhibited(m, x)) ⟶ universal ⟶ ruled ⟶ inTime ⟶ Mediated(expresses, exhibited, c, x)
 ~~~
 
-**范围**　两个相合关系各自的根据写在前提里。结论取同一项时间规定作见证。
+**范围**　两个相合关系各自的根据写在前提里。证明取同一项时间规定作见证。
 
 ## 经验表象中的时间
 
@@ -2158,7 +2158,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0119
 
-推论　[`temporalReach`](../../PhilosophyLean/KantCritiques.lean#L4613)
+推论　[`temporalReach`](../../PhilosophyLean/KantCritiques.lean#L4621)
 
 对一切时间性表象成立的条件，可移到一切被给予的表象上。对一切空间性表象成立的条件，可移到一切被给予的外表象上。
 
@@ -2170,7 +2170,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0120
 
-推论　[`empiricalTime`](../../PhilosophyLean/KantCritiques.lean#L4623)
+推论　[`empiricalTime`](../../PhilosophyLean/KantCritiques.lean#L4631)
 
 在给定的感性结构中，任取一个已给予的表象，它都具有时间形式。
 
@@ -2190,7 +2190,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0121
 
-推论　[`imageAndMethod`](../../PhilosophyLean/KantCritiques.lean#L4633)
+推论　[`imageAndMethod`](../../PhilosophyLean/KantCritiques.lean#L4641)
 
 按这一方法生成的点列，对每个数都有和从零起算的计数器相同的总量。给定任何一列有限的点，总有一个数的点列与它不等长。
 
@@ -2210,7 +2210,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0122
 
-推论　[`exemplarLimit`](../../PhilosophyLean/KantCritiques.lean#L4646)
+推论　[`exemplarLimit`](../../PhilosophyLean/KantCritiques.lean#L4654)
 
 若同类中有的对象具某特征而有的没有，就没有一件同类样本能在这一特征上与全类的每一件都一致。
 
@@ -2230,7 +2230,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0123
 
-校读　[`successiveUnits`](../../PhilosophyLean/KantCritiques.lean#L4655)
+校读　[`successiveUnits`](../../PhilosophyLean/KantCritiques.lean#L4663)
 
 在 n 步之内取任一处 i，先加 i 个单位，接着加余下的 n−i 个，所得计数与从头依次加 n 个相同。
 
@@ -2244,7 +2244,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0124
 
-推论　[`equalParts`](../../PhilosophyLean/KantCritiques.lean#L4662)
+推论　[`equalParts`](../../PhilosophyLean/KantCritiques.lean#L4670)
 
 将大小相同的单位相加 n 次，和等于 n 乘每个单位的大小。
 
@@ -2264,7 +2264,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0125
 
-推论　[`degreeSteps`](../../PhilosophyLean/KantCritiques.lean#L4674)
+推论　[`degreeSteps`](../../PhilosophyLean/KantCritiques.lean#L4682)
 
 若每个高于零的度和零之间都有一个中间度，就可以从任一正度起往下取任意指定的有限步，末项仍高于零。
 
@@ -2272,7 +2272,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 ∀(D : 𝒰) (below : D → D → Prop) (zero : D) . (∀(d : D) . below(zero, d) ⟶ (∃(c : D) . below(zero, c) ∧ below(c, d))) ⟶ (∀(n : ℕ) (d : D) . below(zero, d) ⟶ Descent(below, zero, d, n))
 ~~~
 
-**范围**　把总能取中间度列作前提。有限步结论只记录连续过渡所含的一项要求，未给出均匀变化的速率。
+**范围**　在程度的解释中，below 读作严格低于。推导用到逐次取得较小正度的条件，无须调用传递性和不自反性。有限步结论只记录连续过渡所含的一项要求，未给出均匀变化的速率。
 
 ## 实体的持存与因果性的相继
 
@@ -2284,7 +2284,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0126
 
-推论　[`regularSuccession`](../../PhilosophyLean/KantCritiques.lean#L4687)
+推论　[`regularSuccession`](../../PhilosophyLean/KantCritiques.lean#L4695)
 
 若每次设定原因都有相应的结果在后出现，而某时以后没有这样的结果，那么该时没有设定这一原因。
 
@@ -2304,7 +2304,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0127
 
-推论　[`communityAtATime`](../../PhilosophyLean/KantCritiques.lean#L4696)
+推论　[`communityAtATime`](../../PhilosophyLean/KantCritiques.lean#L4704)
 
 若按给定规则发生联系时两个实体的相应规定须同时存在，又给定一次这样的联系，就有一个时刻两项规定都存在。
 
@@ -2324,7 +2324,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0128
 
-推论　[`modalTimes`](../../PhilosophyLean/KantCritiques.lean#L4706)
+推论　[`modalTimes`](../../PhilosophyLean/KantCritiques.lean#L4714)
 
 若存在总符合时间条件，则在一切时间存在可推出在指定时刻存在，后者又可推出至少有一个相合的时刻。
 
@@ -2336,7 +2336,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0129
 
-例证　[`opposedDeterminations`](../../PhilosophyLean/KantCritiques.lean#L4714)
+例证　[`opposedDeterminations`](../../PhilosophyLean/KantCritiques.lean#L4722)
 
 若同一事物的相反规定不能同时成立，而它在两个给定时刻分别有这两项规定，那么这两个时刻有别。
 
@@ -2356,7 +2356,7 @@ category(categorical) = substance ∧ category(hypothetical) = causality ∧ cat
 
 ### 0130
 
-校读　[`seriesAndContent`](../../PhilosophyLean/KantCritiques.lean#L4736)
+校读　[`seriesAndContent`](../../PhilosophyLean/KantCritiques.lean#L4744)
 
 按表中定义，单一、多数、全体属时间系列，实在、否定、限制属时间内容。
 
@@ -2368,7 +2368,7 @@ aspect(unity) = series ∧ aspect(plurality) = series ∧ aspect(totality) = ser
 
 ### 0131
 
-校读　[`orderAndScope`](../../PhilosophyLean/KantCritiques.lean#L4745)
+校读　[`orderAndScope`](../../PhilosophyLean/KantCritiques.lean#L4753)
 
 按表中定义，实体、因果性、共同体属时间秩序，可能性、现实性、必然性属时间总括。
 
@@ -2388,7 +2388,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0132
 
-推论　[`useThroughSchema`](../../PhilosophyLean/KantCritiques.lean#L4753)
+推论　[`useThroughSchema`](../../PhilosophyLean/KantCritiques.lean#L4761)
 
 设每次经验都有可用的途径，对每条可用途径，都有一个中项既表出该范畴，又在这条途径中展示出来，而且有这样的联结就足以使范畴有效。由此可得该范畴对每次经验都有效。
 
@@ -2408,7 +2408,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0133
 
-概念与条件　[`logicalSubject`](../../PhilosophyLean/KantCritiques.lean#L4767)
+概念与条件　[`logicalSubject`](../../PhilosophyLean/KantCritiques.lean#L4775)
 
 若按略去持存后所余的意义，实体须能作主词且不作他物的谓词，那么作他物谓词者不满足这项要求。
 
@@ -2428,7 +2428,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0134
 
-推论　[`groundsForCognition`](../../PhilosophyLean/KantCritiques.lean#L4776)
+推论　[`groundsForCognition`](../../PhilosophyLean/KantCritiques.lean#L4784)
 
 若每一可认识的对象都有一个满足所需条件的认识根源，且由这个根源具备该条件就能对相应对象确立原理，则原理适用于每一可认识的对象。
 
@@ -2448,7 +2448,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0135
 
-概念与条件　[`bothAnalyticUses`](../../PhilosophyLean/KantCritiques.lean#L4789)
+概念与条件　[`bothAnalyticUses`](../../PhilosophyLean/KantCritiques.lean#L4797)
 
 一个描述若符合主词概念的全部肯定和否定标志，就没有标志兼属两列。描述肯定每个肯定标志，排除每个否定标志。
 
@@ -2460,7 +2460,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0136
 
-推论　[`excludedByTheConcept`](../../PhilosophyLean/KantCritiques.lean#L4798)
+推论　[`excludedByTheConcept`](../../PhilosophyLean/KantCritiques.lean#L4806)
 
 若主词概念的肯定和否定标志没有重合，则 m 是肯定标志，恰好当没有合规描述否定 m。m 是否定标志，恰好当没有合规描述肯定 m。
 
@@ -2480,7 +2480,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0137
 
-概念与条件　[`predicateAndTime`](../../PhilosophyLean/KantCritiques.lean#L4822)
+概念与条件　[`predicateAndTime`](../../PhilosophyLean/KantCritiques.lean#L4830)
 
 同一人在 s 时无学问，在 t 时有学问，则 s 和 t 必相异。任一时刻固定了「有学问」这一谓词的解释后，都不可能有一个「无学问的人」又有学问。
 
@@ -2500,7 +2500,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0138
 
-概念与条件　[`experienceToObject`](../../PhilosophyLean/KantCritiques.lean#L4837)
+概念与条件　[`experienceToObject`](../../PhilosophyLean/KantCritiques.lean#L4845)
 
 每次可能经验所呈现的每个对象都满足某条件，等价于凡能在某次可能经验中呈现的对象都满足该条件。
 
@@ -2512,7 +2512,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0139
 
-推论　[`synthesisOfAnObject`](../../PhilosophyLean/KantCritiques.lean#L4846)
+推论　[`synthesisOfAnObject`](../../PhilosophyLean/KantCritiques.lean#L4854)
 
 若可能经验都具有时间形式、想象力的综合和统觉的统一，则每一经验对象都在某次可能经验中呈现，这次经验同时满足上述三项条件。
 
@@ -2524,7 +2524,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0140
 
-推论　[`framedObjects`](../../PhilosophyLean/KantCritiques.lean#L4856)
+推论　[`framedObjects`](../../PhilosophyLean/KantCritiques.lean#L4864)
 
 若可能经验所呈现的对象都符合感性给予条件，凡能这样呈现的对象必有时间形式，其中属外的还有空间形式。
 
@@ -2544,9 +2544,9 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0141
 
-概念与条件　[`conditionsOfApplication`](../../PhilosophyLean/KantCritiques.lean#L4864)
+概念与条件　[`conditionsOfApplication`](../../PhilosophyLean/KantCritiques.lean#L4872)
 
-若经验中的经验性思维是某原理必然适用的条件，且每个给定场合都满足此条件，则原理在每个给定场合都适用。
+若在经验性思维的条件下某原理必然适用，且每个给定场合都满足此条件，则原理在每个给定场合都适用。
 
 ~~~text
 ∀(E : 𝒰) (empiricalThought, given, law : E → Prop) . Necessary(λ(e : E) . empiricalThought(e) ⟶ law(e)) ⟶ (∀(e : E) . given(e) ⟶ empiricalThought(e)) ⟶ (∀(e : E) . given(e) ⟶ law(e))
@@ -2564,7 +2564,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0142
 
-推论　[`positiveExtension`](../../PhilosophyLean/KantCritiques.lean#L4872)
+推论　[`positiveExtension`](../../PhilosophyLean/KantCritiques.lean#L4880)
 
 在非负整数序列里，从某一前缀再加若干项，只要末次新增的项严格为正，总和就严格大于原前缀之和。
 
@@ -2576,7 +2576,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0143
 
-推论　[`successiveParts`](../../PhilosophyLean/KantCritiques.lean#L4886)
+推论　[`successiveParts`](../../PhilosophyLean/KantCritiques.lean#L4894)
 
 若两种构造的前 n 个部分逐项等量，则从零到第 n 步，每一步合成的总量都相等。
 
@@ -2608,7 +2608,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0145
 
-校读　[`numberFormula`](../../PhilosophyLean/KantCritiques.lean#L4899)
+校读　[`numberFormula`](../../PhilosophyLean/KantCritiques.lean#L4907)
 
 十二分别不同于七和五。从七再走五步得到一个十和两个一，即十二。两对量分别相等，则相加或在自然数内截断相减仍相等。
 
@@ -2622,7 +2622,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0146
 
-推论　[`sameConstruction`](../../PhilosophyLean/KantCritiques.lean#L4910)
+推论　[`sameConstruction`](../../PhilosophyLean/KantCritiques.lean#L4918)
 
 若经验中的构造均满足纯构造的条件，且纯构造都遵守某规律，经验构造中便没有违例。
 
@@ -2638,11 +2638,11 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 > niemals der kleinste
 
-康德把只能作为统一体加以把握、其多只能通过接近零来表象的量称为内涵量。红色、热和重力的力矩都可有程度。给定任何一个正的程度，还可以有更小的程度。康德还说实在与否定之间有连续的联系。
+康德把只能作为统一体加以把握、其多只能通过接近零来表象的量称为内涵量。红和热各有程度。把现象中的实在看作原因时，康德称它作为原因的程度为 Moment，举的是重力。给定任何一个正的程度，还可以有更小的程度。康德还说实在与否定之间有连续的联系。
 
 ### 0147
 
-推论　[`successiveDiminution`](../../PhilosophyLean/KantCritiques.lean#L4920)
+推论　[`successiveDiminution`](../../PhilosophyLean/KantCritiques.lean#L4928)
 
 设每一正度之下都有较小的正度。给定任一正度和任一有限步数，可以从它开始逐步严格减弱，直至指定的步数仍高于零。
 
@@ -2650,7 +2650,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 ∀(D : 𝒰) (below : D → D → Prop) (zero : D) . (∀(d : D) . below(zero, d) ⟶ (∃(c : D) . below(zero, c) ∧ below(c, d))) ⟶ (∀(d : D) . below(zero, d) ⟶ (∀(n : ℕ) . ∃(f : ℕ → D) . f(0) = d ∧ (∀(i : ℕ) . i ≤ n ⟶ below(zero, f(i))) ∧ (∀(i : ℕ) . i < n ⟶ below(f(i + 1), f(i)))))
 ~~~
 
-**范围**　函数只在指定的有限段上受约束。这一段逐步减弱的性质用于考察没有最小正度的论断。
+**范围**　在程度的解释中，below 读作严格低于。推导用到逐次取得较小正度的条件，无须调用传递性和不自反性。函数只在指定的有限段上受约束。这一段逐步减弱的性质用于考察没有最小正度的论断。
 
 ### 0148
 
@@ -2674,7 +2674,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0149
 
-推论　[`coinsAndContent`](../../PhilosophyLean/KantCritiques.lean#L4945)
+推论　[`coinsAndContent`](../../PhilosophyLean/KantCritiques.lean#L4953)
 
 一到十三的整枚枚数有最小值。若每一份都含有某个更小的合格份，就不存在再无更小份的那一份。
 
@@ -2694,7 +2694,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0150
 
-推论　[`intermediateDegrees`](../../PhilosophyLean/KantCritiques.lean#L4957)
+推论　[`intermediateDegrees`](../../PhilosophyLean/KantCritiques.lean#L4965)
 
 设在任意两时刻间，若终度较高，过程在其间达到所有中间度。给定两时刻 u 先于 v，初度低于 a、b，且 a 低于 b，b 低于终度，则能在两时刻之间依次取到 a 和 b。
 
@@ -2714,7 +2714,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0151
 
-辅助引理　[`threshold`](../../PhilosophyLean/KantCritiques.lean#L4971)
+辅助引理　[`threshold`](../../PhilosophyLean/KantCritiques.lean#L4979)
 
 设强弱关系非对称，每个正度之下都有较弱的正度，感受限度也为正。若比限度弱的各度的记录都与零度相同，任意加工这些记录，都不能仅凭结果判定是否为零。
 
@@ -2726,7 +2726,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0152
 
-推论　[`degreesOfFilling`](../../PhilosophyLean/KantCritiques.lean#L4989)
+推论　[`degreesOfFilling`](../../PhilosophyLean/KantCritiques.lean#L4997)
 
 若一个区域每一点的充实程度都大于零，且任一正度下还有较小的正度，则可以给同一区域的每一点另配一个较低的程度，仍然处处大于零。
 
@@ -2734,7 +2734,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 ∀(X, D : 𝒰) (zero : D) (below : D → D → Prop) (degree : X → D) . (∀(x : X) . below(zero, degree(x))) ⟶ (∀(d : D) . below(zero, d) ⟶ (∃(c : D) . below(zero, c) ∧ below(c, d))) ⟶ (∃(other : X → D) . ∀(x : X) . below(zero, other(x)) ∧ below(other(x), degree(x)))
 ~~~
 
-**范围**　区域保持不变，逐点选取较小正度用到经典选择。这里只构造一种充实程度的分布，康德没有据此断定比重差异的经验原因。
+**范围**　在程度的解释中，below 读作严格低于。推导用到逐次取得较小正度的条件，无须调用传递性和不自反性。区域保持不变，逐点选取较小正度用到经典选择。这里只构造一种充实程度的分布，康德没有据此断定比重差异的经验原因。
 
 ## 感觉的经验给予与对于程度的预期
 
@@ -2746,7 +2746,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0153
 
-概念与条件　[`anticipationOfDegree`](../../PhilosophyLean/KantCritiques.lean#L4999)
+概念与条件　[`anticipationOfDegree`](../../PhilosophyLean/KantCritiques.lean#L5007)
 
 若每一感觉都有某一程度，则任给一种经验性质，具有该性质的每一感觉也都有某一程度。
 
@@ -2766,7 +2766,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0154
 
-概念与条件　[`existenceInOneTime`](../../PhilosophyLean/KantCritiques.lean#L6319)
+概念与条件　[`existenceInOneTime`](../../PhilosophyLean/KantCritiques.lean#L6328)
 
 若每对现象的实存关系都服从相应的时间规定规则，就没有一对现象的这种关系能处在所有这类规则之外。
 
@@ -2786,7 +2786,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0155
 
-推论　[`objectiveDetermination`](../../PhilosophyLean/KantCritiques.lean#L6967)
+推论　[`objectiveDetermination`](../../PhilosophyLean/KantCritiques.lean#L6974)
 
 若经验要求客观的时间规定，这种规定又须借助先天地联结的概念，而这种联结带有必然性，则每一经验都涉及这样的概念，知觉的必然联结通过它得到表象。
 
@@ -2806,7 +2806,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0156
 
-概念与条件　[`relationInExperience`](../../PhilosophyLean/KantCritiques.lean#L6330)
+概念与条件　[`relationInExperience`](../../PhilosophyLean/KantCritiques.lean#L6339)
 
 若对每一给定知觉都已找到相联的知觉，且凡这样找到的都满足所规定的关系，则对每一给定知觉，都有一项经验中所找到的知觉与它处在这种关系中。
 
@@ -2826,7 +2826,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0157
 
-概念与条件　[`persistenceAtBothTimes`](../../PhilosophyLean/KantCritiques.lean#L6979)
+概念与条件　[`persistenceAtBothTimes`](../../PhilosophyLean/KantCritiques.lean#L6986)
 
 若 x 在每个所取的时间位置都在，则任意两个位置或相同或一先一后，且 x 在这两个位置都在。
 
@@ -2846,7 +2846,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0158
 
-概念与条件　[`rulesOfTimeDetermination`](../../PhilosophyLean/KantCritiques.lean#L6341) · [C02](../../READINGS.md#c02)
+概念与条件　[`rulesOfTimeDetermination`](../../PhilosophyLean/KantCritiques.lean#L6350) · [C02](../../READINGS.md#c02)
 
 凡属于同一认识的杂多都须在其时间关系上统一。若这种统一要求其中每一经验性的时间规定都服从一条一般规则，则对属于同一认识的杂多中的每一经验性时间规定，都有一条一般规则适用于它。
 
@@ -2866,7 +2866,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0159
 
-推论　[`repeatedIllumination`](../../PhilosophyLean/KantCritiques.lean#L6354)
+推论　[`repeatedIllumination`](../../PhilosophyLean/KantCritiques.lean#L6363)
 
 若每次相加的同一个单位是正整数，两次合成的总量相等，当且仅当两次所用的单位数相等。
 
@@ -2886,7 +2886,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0160
 
-校读　[`constructedProportional`](../../PhilosophyLean/KantCritiques.lean#L6362)
+校读　[`constructedProportional`](../../PhilosophyLean/KantCritiques.lean#L6371)
 
 取正整数 a、k、c，令 b 为 a 乘 k，则有唯一的正整数 d 使 a 乘 d 等于 b 乘 c。
 
@@ -2900,7 +2900,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0161
 
-概念与条件　[`markOfTheFourth`](../../PhilosophyLean/KantCritiques.lean#L6373)
+概念与条件　[`markOfTheFourth`](../../PhilosophyLean/KantCritiques.lean#L6382)
 
 存在一个已观察到的第四项，使它与第三项构成所求的关系，当且仅当“每个已观察到的项都不符合这一关系”为假。
 
@@ -2920,7 +2920,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0162
 
-概念与条件　[`schemaAsRestriction`](../../PhilosophyLean/KantCritiques.lean#L6387)
+概念与条件　[`schemaAsRestriction`](../../PhilosophyLean/KantCritiques.lean#L6396)
 
 对一切项，原功能与“原功能并满足时间条件”等价，恰好当原功能已保证时间条件。
 
@@ -2940,7 +2940,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0163
 
-概念与条件　[`substratumInAppearance`](../../PhilosophyLean/KantCritiques.lean#L6395)
+概念与条件　[`substratumInAppearance`](../../PhilosophyLean/KantCritiques.lean#L6404)
 
 若每一经验性时间规定都凭借现象中的某一基体而作出，凡这样的基体都持存，则对每一规定都能取到一个为它提供根据且始终实存的基体。
 
@@ -2952,7 +2952,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0164
 
-推论　[`relativeSeries`](../../PhilosophyLean/KantCritiques.lean#L6405)
+推论　[`relativeSeries`](../../PhilosophyLean/KantCritiques.lean#L6414)
 
 若两套自然数刻度都准确表示同一严格先后关系，它们对任意两项的先后和同时判断都一致。
 
@@ -2964,7 +2964,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0165
 
-辅助引理　[`durationAcrossParts`](../../PhilosophyLean/KantCritiques.lean#L6423)
+辅助引理　[`durationAcrossParts`](../../PhilosophyLean/KantCritiques.lean#L6432)
 
 在自然数刻度上，若同一物在相接的两段时间内都始终实存，它在整个区间也始终实存，且全段时长等于两段时长之和。
 
@@ -2984,7 +2984,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0166
 
-概念与条件　[`substanceInEachAppearance`](../../PhilosophyLean/KantCritiques.lean#L6435)
+概念与条件　[`substanceInEachAppearance`](../../PhilosophyLean/KantCritiques.lean#L6444)
 
 若在一个现象中恰把其中的持存者称为实体，那么每一现象中都有承担其可变规定的实体，等价于每一现象中都有承担这些规定的持存者。
 
@@ -3004,7 +3004,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0167
 
-辅助引理　[`quantumOfTheSameSubstance`](../../PhilosophyLean/KantCritiques.lean#L6516)
+辅助引理　[`quantumOfTheSameSubstance`](../../PhilosophyLean/KantCritiques.lean#L6525)
 
 若各时的基体是同一个，而量只由基体本身决定，则任意两时这个基体的量相等。
 
@@ -3016,7 +3016,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0168
 
-推论　[`quantifiedIdentity`](../../PhilosophyLean/KantCritiques.lean#L6524)
+推论　[`quantifiedIdentity`](../../PhilosophyLean/KantCritiques.lean#L6533)
 
 若两个时刻的清单逐位是同一项，各对象的量也各自相等，则任取前若干项，所得总量相等。
 
@@ -3036,7 +3036,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0169
 
-推论　[`smokeBalance`](../../PhilosophyLean/KantCritiques.lean#L6537)
+推论　[`smokeBalance`](../../PhilosophyLean/KantCritiques.lean#L6546)
 
 设灰不重于木，木和额外投入的总重等于灰与烟的总重。木重减灰重等于烟重，恰好在额外投入为零时成立。
 
@@ -3056,7 +3056,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0170
 
-概念与条件　[`pastAndFuture`](../../PhilosophyLean/KantCritiques.lean#L6503)
+概念与条件　[`pastAndFuture`](../../PhilosophyLean/KantCritiques.lean#L6512)
 
 任取一个时刻，始终实存等价于在截至该时的一切时刻都实存，并在从该时起的一切时刻都实存。
 
@@ -3068,7 +3068,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0171
 
-推论　[`beginningOfSubstance`](../../PhilosophyLean/KantCritiques.lean#L6756)
+推论　[`beginningOfSubstance`](../../PhilosophyLean/KantCritiques.lean#L6765)
 
 若现象中的每个实体都在一切时刻实存，则没有一个这样的实体会在较早时不存在而到较晚时存在。
 
@@ -3088,7 +3088,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0172
 
-概念与条件　[`inherenceInSubstance`](../../PhilosophyLean/KantCritiques.lean#L6551)
+概念与条件　[`inherenceInSubstance`](../../PhilosophyLean/KantCritiques.lean#L6560)
 
 若一个实体具有某一积极规定须以它当时实存为条件，那么在这个实体不实存时，它也没有这样的规定。
 
@@ -3100,7 +3100,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0173
 
-推论　[`successiveStates`](../../PhilosophyLean/KantCritiques.lean#L6561)
+推论　[`successiveStates`](../../PhilosophyLean/KantCritiques.lean#L6570)
 
 对同一对象，若较早的状态不具某一规定，较晚的状态具有这一规定，那么它的这两个相继的状态不同。
 
@@ -3120,7 +3120,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0174
 
-概念与条件　[`datedBeginning`](../../PhilosophyLean/KantCritiques.lean#L6571)
+概念与条件　[`datedBeginning`](../../PhilosophyLean/KantCritiques.lean#L6580)
 
 给定持存者和它先前不具有、后来具有的一项规定，两时有共同的在场者，且有一个在两时都在的承担者先无而后有该规定。
 
@@ -3152,7 +3152,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0176
 
-概念与条件　[`oneSubstratumThroughout`](../../PhilosophyLean/KantCritiques.lean#L1425)
+概念与条件　[`oneSubstratumThroughout`](../../PhilosophyLean/KantCritiques.lean#L1427)
 
 有一个基体在一切时刻都在，等价于能先取定一个基体，使它在任意两时都在。
 
@@ -3172,7 +3172,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0177
 
-辅助引理　[`referenceCriterion`](../../PhilosophyLean/KantCritiques.lean#L1438)
+辅助引理　[`referenceCriterion`](../../PhilosophyLean/KantCritiques.lean#L1440)
 
 设每一时刻与参照时刻都有共同在场者。一贯在场者存在，当且仅当参照时在场的项中有一个覆盖所有这些项各自在场的全部时刻。
 
@@ -3184,7 +3184,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0178
 
-辅助引理　[`oneAtReference`](../../PhilosophyLean/KantCritiques.lean#L1451)
+辅助引理　[`oneAtReference`](../../PhilosophyLean/KantCritiques.lean#L1453)
 
 若各时刻都能与参照时刻找到共同在场者，且参照时在场的任两项都相同，便有一项贯穿全部时刻。
 
@@ -3196,7 +3196,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0179
 
-辅助引理　[`oneTime`](../../PhilosophyLean/KantCritiques.lean#L2206)
+辅助引理　[`oneTime`](../../PhilosophyLean/KantCritiques.lean#L2209)
 
 若每一时刻都与基准时刻共享某项，且任意两次这种比较中充当共同项的总是同一项，则它在一切时刻都在。
 
@@ -3216,7 +3216,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0180
 
-辅助引理　[`lastAbsence`](../../PhilosophyLean/KantCritiques.lean#L2218)
+辅助引理　[`lastAbsence`](../../PhilosophyLean/KantCritiques.lean#L2221)
 
 设一项一旦缺席便一直缺席。若两项各在某时缺席，就有一个时刻，此后两项都缺席。
 
@@ -3228,7 +3228,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0181
 
-辅助引理　[`finiteAlternatives`](../../PhilosophyLean/KantCritiques.lean#L6452)
+辅助引理　[`finiteAlternatives`](../../PhilosophyLean/KantCritiques.lean#L6461)
 
 若每项一旦缺席就不再出现，且对每项都有恒在或有一次缺席的分支，则任给有限表，或表中有恒在者，或从某时起全表为空。
 
@@ -3240,7 +3240,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0182
 
-辅助引理　[`anchorWithFiniteCandidates`](../../PhilosophyLean/KantCritiques.lean#L6479)
+辅助引理　[`anchorWithFiniteCandidates`](../../PhilosophyLean/KantCritiques.lean#L6488)
 
 若有限表收全最初在场者，以后每时都有其中一项在场，最初者晚时在场保证此前在场，且有逐项的恒在或缺席分支，则至少有一项恒在。
 
@@ -3260,7 +3260,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0183
 
-概念与条件　[`noCreation`](../../PhilosophyLean/KantCritiques.lean#L1394)
+概念与条件　[`noCreation`](../../PhilosophyLean/KantCritiques.lean#L1396)
 
 给定任意状态记录，只要任一端是空值，前后就不满足这里的变易定义。
 
@@ -3272,7 +3272,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0184
 
-推论　[`persistenceToOrder`](../../PhilosophyLean/KantCritiques.lean#L1410)
+推论　[`persistenceToOrder`](../../PhilosophyLean/KantCritiques.lean#L1412)
 
 若各情形具备三重综合或统觉结构，有相应的知性和图型结构，又把相邻记录中同一主体相反的规定识别为事件，那么每处这样的变易都有一个按规则必须在先且次序不能颠倒的前项。
 
@@ -3280,7 +3280,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 ∀(W, R, S : 𝒰) (t : W → Stream(R, S)) (u : Π(w : W) . Understanding(t(w))) (k : Π(w : W) . Schema(u(w))) . (∀(w : W) . Nonempty(Threefold(t(w))) ∨ Nonempty(Apperception(t(w)))) ⟶ (∀(observed : W → ℕ → Option(𝔹)) . (∀(w : W) (n : ℕ) . changed(observed(w, n), observed(w, n + 1)) ⟶ event(u(w), n)) ⟶ Necessary(λ(w : W) . ∀(n : ℕ) . changed(observed(w, n), observed(w, n + 1)) ⟶ ObjectiveOrder(k(w), n)))
 ~~~
 
-**范围**　这一步联用前面的演绎、因果图型与变易定义。认作事件的条件由前提给出。结论只断定有一个前项，并未指明它就是紧邻的那份记录。
+**范围**　这一步联用前面的演绎、因果图型与变易定义。前提把第 n 项到第 n 加一项的变易记为表象流中第 n 项的事件。记录与表象流只由此条件联系。结论只断定有一个前项，并未指明它就是紧邻的那份记录。
 
 ## 房屋各部分的把握与船顺流而下的次序
 
@@ -3292,7 +3292,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0185
 
-例证　[`houseAndDownstreamShip`](../../PhilosophyLean/KantCritiques.lean#L2227)
+例证　[`houseAndDownstreamShip`](../../PhilosophyLean/KantCritiques.lean#L2230)
 
 有一种次序安排，房屋和船两例都可正向把握，房屋还可反向把握，船例不许可反向。仅就正向可行这一点相合，仍定不下反向是否被排除。
 
@@ -3346,13 +3346,13 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 辅助引理　[`changeAndPurity`](../../PhilosophyLean/KantCritiques.lean#L466)
 
-沿用上一项的知性、图型和综合条件，取族内任一情形为实际情形。若变易概念取自经验，就能构造一份给出事件客观次序的论证，其推理根据独立于经验，概念材料却不纯粹。
+沿用上一项的知性、图型和综合条件，取族内任一情形为实际情形。若以外加条件标记变易概念取自经验，就能构造一份给出事件客观次序的论证，其推理根据独立于经验，概念材料却不纯粹。
 
 ~~~text
 ∀(R, S, W : 𝒰) (t : W → Stream(R, S)) (u : Π(w : W) . Understanding(t(w))) (k : Π(w : W) . Schema(u(w))) . (∀(w : W) . Nonempty(Threefold(t(w))) ∨ Nonempty(Apperception(t(w)))) ⟶ (∀(actual : W) (borrowedChange : Prop) . borrowedChange ⟶ (∃(proof : Ground(actual, Necessary, λ(w : W) . ∀(n : ℕ) . event(u(w), n) ⟶ ObjectiveOrder(k(w), n))) . Independent(proof) ∧ ¬Pure(proof, borrowedChange)))
 ~~~
 
-**范围**　在这里的论证树中，已证在整族成立的命题可以直接充作原则。独立性的结论依赖这一许可。
+**范围**　这个标记用来判定纯粹性，事件谓词与变易概念的联系由解释给出。论证树中，已证在整族成立的命题可以直接充作原则。独立性的结论依赖这一许可。
 
 ## 观看房屋时可以颠倒的次序
 
@@ -3376,7 +3376,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0190
 
-辅助引理　[`onePassCannotDecide`](../../PhilosophyLean/KantCritiques.lean#L6580)
+辅助引理　[`onePassCannotDecide`](../../PhilosophyLean/KantCritiques.lean#L6589)
 
 房屋和船例中都许可正向把握。任添完全由正向可行这一点算出的细节，仍不能由这些细节判定反向是否不许可。
 
@@ -3396,7 +3396,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0191
 
-概念与条件　[`sufficientAt`](../../PhilosophyLean/KantCritiques.lean#L6596)
+概念与条件　[`sufficientAt`](../../PhilosophyLean/KantCritiques.lean#L6605)
 
 某例具有保证事件的前项标志，恰好当一切与该例前项描述相同的情形都发生这件事。
 
@@ -3408,7 +3408,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0192
 
-推论　[`allEventsRule`](../../PhilosophyLean/KantCritiques.lean#L6607)
+推论　[`allEventsRule`](../../PhilosophyLean/KantCritiques.lean#L6616)
 
 每个发生例都有这种充分标志，等价于有一个前项描述上的谓词，恰好在事件发生时成立。
 
@@ -3428,7 +3428,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0193
 
-推论　[`useBeforeClarification`](../../PhilosophyLean/KantCritiques.lean#L6648)
+推论　[`useBeforeClarification`](../../PhilosophyLean/KantCritiques.lean#L6657)
 
 若规则的逻辑明晰以此前在经验中的使用为前提，这条规则在那一经验里的使用又制约现象的综合统一，则对已经想清楚的规则，都可指出一项经验，在其中这条规则已经被使用并制约综合统一。
 
@@ -3436,7 +3436,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 ∀(R, E : 𝒰) (clear : R → Prop) (used, unifies : R → E → Prop) . (∀(r : R) . clear(r) ⟶ (∃(e : E) . used(r, e))) ⟶ (∀(r : R) (e : E) . used(r, e) ⟶ unifies(r, e)) ⟶ (∀(r : R) . clear(r) ⟶ (∃(e : E) . used(r, e) ∧ unifies(r, e)))
 ~~~
 
-**范围**　规则变量只及所讨论的因果规则。此前使用与作为统一的根据分列为前提。没有从时间上的先后推出先天性。
+**范围**　规则变量只及所讨论的因果规则。used 表示明晰前在经验中的使用。这项使用与作为统一的根据分列为前提。没有从时间上的先后推出先天性。
 
 ## 另加表象与表象联结的必然性
 
@@ -3448,7 +3448,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0194
 
-辅助引理　[`furtherRepresentations`](../../PhilosophyLean/KantCritiques.lean#L6659)
+辅助引理　[`furtherRepresentations`](../../PhilosophyLean/KantCritiques.lean#L6668)
 
 若初始记录不足以判定一项断言，任取迭代次数和逐步作用在当时记录上的更新函数，都有依它们生成的记录序列，到指定步仍不足以判定该断言。
 
@@ -3468,19 +3468,19 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0195
 
-概念与条件　[`fixedSequenceAndCondition`](../../PhilosophyLean/KantCritiques.lean#L6616)
+概念与条件　[`fixedSequenceAndCondition`](../../PhilosophyLean/KantCritiques.lean#L6625)
 
-若先后关系非对称，a 在 b 之前，且在本例 x 的先行描述中有保证这件事的充分标志，则 b 不能在 a 之前，并且与 x 有相同先行描述的每一情形都发生这件事。
+若先后关系非对称且 a 在 b 之前，便有 b 不在 a 之前。若 x 的先行描述给出了事件的充分条件，则具有相同描述的每一情形都发生该事件。
 
 ~~~text
 ∀(W, K, E : 𝒰) (prior : W → K) (event : W → Prop) (earlier : E → E → Prop) (a, b : E) (x : W) . (∀(i, j : E) . earlier(i, j) ⟶ ¬earlier(j, i)) ⟶ earlier(a, b) ⟶ HasGround(prior, event, x) ⟶ ¬earlier(b, a) ∧ (∀(y : W) . prior(x) = prior(y) ⟶ event(y))
 ~~~
 
-**范围**　第一项用先后的非对称性，第二项用先行条件的充分性。必然随之而来在这里用对同一描述下各情形的全称量化表示。
+**范围**　式中分别核对次序和充分条件。没有把第一项的 b 与第二项中的事件绑定。
 
 ### 0196
 
-辅助引理　[`refinePrior`](../../PhilosophyLean/KantCritiques.lean#L6626)
+辅助引理　[`refinePrior`](../../PhilosophyLean/KantCritiques.lean#L6635)
 
 若略去较细描述的一部分信息就得到较粗描述，且后者能为某例提供充分标志，则较细描述也能。
 
@@ -3492,7 +3492,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0197
 
-推论　[`conditionIndicatedByEvent`](../../PhilosophyLean/KantCritiques.lean#L6636)
+推论　[`conditionIndicatedByEvent`](../../PhilosophyLean/KantCritiques.lean#L6645)
 
 若每一发生例都指向其先行状态中的某一决定条件，且凡这样的条件出现时事件都发生，那么每一发生例的先行描述中都有一个充分标志。
 
@@ -3504,7 +3504,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0198
 
-辅助引理　[`determinedSeries`](../../PhilosophyLean/KantCritiques.lean#L6677)
+辅助引理　[`determinedSeries`](../../PhilosophyLean/KantCritiques.lean#L6686)
 
 若一步关系从同一起点出发至多通往一个后继，两列各步都服从该关系的状态只要起点相同，便逐项相同。
 
@@ -3524,7 +3524,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0199
 
-推论　[`cushionSequence`](../../PhilosophyLean/KantCritiques.lean#L6693)
+推论　[`cushionSequence`](../../PhilosophyLean/KantCritiques.lean#L6702)
 
 若平坦时无痕，在先前平坦的软垫上放球即有凹痕，且有这样一次放球，又有一处已有凹痕而未随之出现铅球，则放球的历程中有从无痕到放球时有痕的变化，而“有凹痕就会随之出现铅球”不普遍成立。
 
@@ -3536,7 +3536,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0200
 
-推论　[`waterInGlass`](../../PhilosophyLean/KantCritiques.lean#L6709)
+推论　[`waterInGlass`](../../PhilosophyLean/KantCritiques.lean#L6718)
 
 若先前水平的水面尚未内凹，后来用杯舀水，当时水面便内凹且杯的作用和直接效果同刻，又无一时刻早于它自身，就既有从未内凹到内凹的先后，又不能要求每一次作用都严格早于其直接效果。
 
@@ -3556,7 +3556,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0201
 
-推论　[`ultimateSubject`](../../PhilosophyLean/KantCritiques.lean#L6727)
+推论　[`ultimateSubject`](../../PhilosophyLean/KantCritiques.lean#L6736)
 
 设凡确有作用的项，一时在场而另一时不在场，就有某项施行某个使它改变的作用。若某项确有作用、曾经在场，没有任何项施行使它改变的作用，各时刻在场与否又可判，则它一直在场。
 
@@ -3576,7 +3576,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0202
 
-推论　[`actionAsAnEmpiricalCriterion`](../../PhilosophyLean/KantCritiques.lean#L6745)
+推论　[`actionAsAnEmpiricalCriterion`](../../PhilosophyLean/KantCritiques.lean#L6754)
 
 若作用的最后主体持存，又是变化所依的基底，而持存的基底就是实体，则这种主体既持存又是实体。
 
@@ -3596,7 +3596,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0203
 
-推论　[`uniformityOfTheStateOfMotion`](../../PhilosophyLean/KantCritiques.lean#L6766)
+推论　[`uniformityOfTheStateOfMotion`](../../PhilosophyLean/KantCritiques.lean#L6775)
 
 若匀速运动保持运动状态，加速或减速会改变该状态，则在加速或减速时运动状态改变，运动也就不再匀速。
 
@@ -3616,15 +3616,15 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0204
 
-推论　[`incrementOverBase`](../../PhilosophyLean/KantCritiques.lean#L6777)
+推论　[`incrementOverBase`](../../PhilosophyLean/KantCritiques.lean#L6786)
 
 若起量 a 为正，终量 b 更大，则起量相对自身的增量是零，后来增量为正，加回起量得终量，增量本身小于终量。
 
 ~~~text
-∀(a, b : ℕ) . 0 < a ⟶ a < b ⟶ a ∸ a = 0 ∧ 0 < b ∸ a ∧ a + (b ∸ a) = b ∧ b ∸ a ≠ b
+∀(a, b : ℕ) . 0 < a ⟶ a < b ⟶ a ∸ a = 0 ∧ 0 < b ∸ a ∧ a + (b ∸ a) = b ∧ b ∸ a < b
 ~~~
 
-**范围**　末项形式上写成不等于，由正起量及加回等式可读出严格较小。此处算的都是自然数。
+**范围**　由起量为正、终量更大，在自然数中直接证明最后的严格不等式。
 
 ## 从一个状态过渡到另一个状态的时间
 
@@ -3636,7 +3636,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0205
 
-推论　[`durationOfAChange`](../../PhilosophyLean/KantCritiques.lean#L6787)
+推论　[`durationOfAChange`](../../PhilosophyLean/KantCritiques.lean#L6794)
 
 若两状态的过渡有不同的起止时刻，不同的时刻之间总有时间，瞬间完成又排除这一间隔，过渡便有历时，不能在一个瞬间完成。
 
@@ -3656,9 +3656,9 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0206
 
-推论　[`actionThroughoutTheChange`](../../PhilosophyLean/KantCritiques.lean#L6798)
+推论　[`actionThroughoutTheChange`](../../PhilosophyLean/KantCritiques.lean#L6805)
 
-若变化有其历时，原因在这段时间内始终施行作用，且期间作用之际效果就在产生，则其中有作用和效果的产生同时进行的时刻。
+若变化期间至少有一个时刻，原因在这段时间内始终施行作用，且期间作用之际效果就在产生，则其中有作用和效果的产生同时进行的时刻。
 
 ~~~text
 ∀(Time : 𝒰) (during, causeActs, effectProduced : Time ⟶ Prop) . (∃(t : Time) . during(t)) ⟶ (∀(t : Time) . during(t) ⟶ causeActs(t)) ⟶ (∀(t : Time) . during(t) ⟶ causeActs(t) ⟶ effectProduced(t)) ⟶ ∃(t : Time) . during(t) ∧ causeActs(t) ∧ effectProduced(t)
@@ -3676,15 +3676,15 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0207
 
-推论　[`throughDegrees`](../../PhilosophyLean/KantCritiques.lean#L6817)
+推论　[`throughDegrees`](../../PhilosophyLean/KantCritiques.lean#L6824)
 
-若度具严格线序，时间每个非平凡初段都有左末或右首，历程严格递增，且凡高于目标度者还有更早的高于者，凡低于者还有更晚的低于者，便必达到夹在两端值间的目标度。
+若度具严格线序，时间每个非平凡初段都有左侧的极大元或右侧的极小元，历程严格递增，且凡高于目标度者还有更早的高于者，凡低于者还有更晚的低于者，则有某时刻取到夹在两值间的目标度。
 
 ~~~text
 ∀(T, D : 𝒰) (earlier : T → T → Prop) (lt : D → D → Prop) . (∀(x, y, z : D) . lt(x, y) ⟶ lt(y, z) ⟶ lt(x, z)) ⟶ (∀(x, y : D) . lt(x, y) ⟶ ¬lt(y, x)) ⟶ (∀(x, y : D) . lt(x, y) ∨ x = y ∨ lt(y, x)) ⟶ CutBoundary(earlier) ⟶ (∀(f : T → D) . (∀(x, y : T) . earlier(x, y) ⟶ lt(f(x), f(y))) ⟶ (∀(a, b : T) (d : D) . lt(f(a), d) ⟶ lt(d, f(b)) ⟶ (∀(t : T) . lt(d, f(t)) ⟶ (∃(u : T) . earlier(u, t) ∧ lt(d, f(u)))) ⟶ (∀(t : T) . lt(f(t), d) ⟶ (∃(u : T) . earlier(t, u) ∧ lt(f(u), d))) ⟶ (∃(t : T) . f(t) = d)))
 ~~~
 
-**范围**　切分条件和针对这一度的两条单侧条件由重构补入。证明排除分界两边各自跳过目标，未要求所有变化全程单调。
+**范围**　时间关系本身未假定为线序。切分条件和针对这一度的两条单侧条件由重构补入。证明排除分界两边各自跳过目标，未要求所有变化全程单调。
 
 ## 预期我们自己的把握
 
@@ -3696,7 +3696,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0208
 
-概念与条件　[`apprehensionToCourse`](../../PhilosophyLean/KantCritiques.lean#L6848)
+概念与条件　[`apprehensionToCourse`](../../PhilosophyLean/KantCritiques.lean#L6855)
 
 每次把握所取的值都在历程中某时达到，等价于凡有把握实例的度都有历程实例。
 
@@ -3716,7 +3716,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0209
 
-推论　[`anticipationOfApprehension`](../../PhilosophyLean/KantCritiques.lean#L6858)
+推论　[`anticipationOfApprehension`](../../PhilosophyLean/KantCritiques.lean#L6865)
 
 若把握的形式条件先于被给予的现象，这样的形式条件又能先天地被认识，那么它既先于现象的给予，也能先天地被认识。
 
@@ -3736,7 +3736,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0210
 
-推论　[`reverseSurvey`](../../PhilosophyLean/KantCritiques.lean#L6869)
+推论　[`reverseSurvey`](../../PhilosophyLean/KantCritiques.lean#L6876)
 
 若严格在先就排除反向巡看，则对彼此都能接着巡看的两项，标出的时刻相同。
 
@@ -3756,7 +3756,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0211
 
-推论　[`earthAndMoon`](../../PhilosophyLean/KantCritiques.lean#L6941)
+推论　[`earthAndMoon`](../../PhilosophyLean/KantCritiques.lean#L6948)
 
 若月球在先和地球在先两种知觉次序都可能就表示次序可逆，又以此为判断共在的根据，给定这两种可能便有可逆性和共在判断。
 
@@ -3788,7 +3788,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0213
 
-推论　[`groundedCoexistence`](../../PhilosophyLean/KantCritiques.lean#L6898)
+推论　[`groundedCoexistence`](../../PhilosophyLean/KantCritiques.lean#L6905)
 
 若已知共存要求双方相互作为定时根据，且每一这样的根据都要求一条作用链，则双方之间各有一条通向对方的作用链。
 
@@ -3808,7 +3808,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0214
 
-推论　[`lightBetweenEyeAndHeavenlyBodies`](../../PhilosophyLean/KantCritiques.lean#L6921)
+推论　[`lightBetweenEyeAndHeavenlyBodies`](../../PhilosophyLean/KantCritiques.lean#L6928)
 
 若光在眼睛与天体之间起中介作用，从而使我们与天体发生间接的共同作用，这一作用又使共在可被认识，则所举有这种光的情形兼有间接共同作用和认识共在的条件。
 
@@ -3828,7 +3828,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0215
 
-辅助引理　[`continuedInfluence`](../../PhilosophyLean/KantCritiques.lean#L6881)
+辅助引理　[`continuedInfluence`](../../PhilosophyLean/KantCritiques.lean#L6888)
 
 若从甲到乙、从乙到丙各有非空有限作用链，甲到丙也有。
 
@@ -3848,7 +3848,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0216
 
-推论　[`separationByEmptySpace`](../../PhilosophyLean/KantCritiques.lean#L6932)
+推论　[`separationByEmptySpace`](../../PhilosophyLean/KantCritiques.lean#L6939)
 
 若完全隔绝排除了相互影响，而共在能被经验地认识须有相互影响，则完全隔绝时既无这种影响，也不能经验地认识共在。
 
@@ -3868,7 +3868,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0217
 
-推论　[`noPassage`](../../PhilosophyLean/KantCritiques.lean#L6907)
+推论　[`noPassage`](../../PhilosophyLean/KantCritiques.lean#L6914)
 
 若从区域内部出发的每条直接边都留在内部，就没有从内部出发抵达外部的有限作用链。
 
@@ -3888,7 +3888,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0218
 
-推论　[`empiricalLawsAndThePossibilityOfNature`](../../PhilosophyLean/KantCritiques.lean#L6987)
+推论　[`empiricalLawsAndThePossibilityOfNature`](../../PhilosophyLean/KantCritiques.lean#L6994)
 
 若经验法则须经由经验发现，经验本身又以原初的法则为条件，则经验法则的发现既经由经验，也受那些原初法则制约。
 
@@ -3908,7 +3908,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0219
 
-推论　[`thirdTerm`](../../PhilosophyLean/KantCritiques.lean#L6999)
+推论　[`thirdTerm`](../../PhilosophyLean/KantCritiques.lean#L7006)
 
 若经验项都满足某法则，而仅具概念条件的项中有违例，就有这类项不是经验项，也找不到能从全部概念项推出再保证该法则的中项。
 
@@ -3928,7 +3928,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0220
 
-推论　[`wholeFromCommerce`](../../PhilosophyLean/KantCritiques.lean#L6951)
+推论　[`wholeFromCommerce`](../../PhilosophyLean/KantCritiques.lean#L6958)
 
 若任意不同项的共存都可知，且互定时间、作用链两项要求都成立，则任一非空而未穷尽全域的部分都无法把所有从内发出的直接作用留在内部。
 
@@ -3948,7 +3948,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0221
 
-推论　[`postulatesAtOpening`](../../PhilosophyLean/KantCritiques.lean#L7014)
+推论　[`postulatesAtOpening`](../../PhilosophyLean/KantCritiques.lean#L7021)
 
 若现实者满足形式许可，且每条规律在一切情形都让现实前件保证现实后件，那么有现实前件并循规律联系的后件，在本情形既现实也获许可。
 
@@ -3968,7 +3968,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0222
 
-推论　[`possibilityAndTheFormOfExperience`](../../PhilosophyLean/KantCritiques.lean#L7026)
+推论　[`possibilityAndTheFormOfExperience`](../../PhilosophyLean/KantCritiques.lean#L7033)
 
 若满足直观与概念两方面的条件便与经验的形式条件相合，而相合者是可能的，那么满足两方面条件的事物既符合形式条件，也是可能的。
 
@@ -3988,7 +3988,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0223
 
-推论　[`actualConforms`](../../PhilosophyLean/KantCritiques.lean#L7037)
+推论　[`actualConforms`](../../PhilosophyLean/KantCritiques.lean#L7044)
 
 若从任一具备感性形式的表象出发，沿许可的路径所及的表象也具备这些形式，则直接知觉或从知觉沿路径所及的现实者都有时间形式，属外表象时另有空间形式。
 
@@ -4010,13 +4010,13 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 推论　[`refutationB`](../../PhilosophyLean/KantCritiques.lean#L515)
 
-给出自身定时的意识，若它要求知觉到某一固定者，而每一如此知觉的固定者都属外，就有某现实者同时满足空间和时间形式。
+给出自身定时的意识。若定时要求知觉到某个持存者，每一如此知觉的持存者又都在外部，那么有一个被知觉的外在持存者，它是现实的，有空间和时间规定。
 
 ~~~text
-∀(R : 𝒰) (s : Sensibility(R)) (p : Perception(s)) (fixed : R → Prop) (datedSelf : Prop) . datedSelf ⟶ (datedSelf ⟶ (∃(x : R) . perceived(p, x) ∧ fixed(x))) ⟶ (∀(x : R) . perceived(p, x) ⟶ fixed(x) ⟶ outer(s, x)) ⟶ (∃(x : R) . Actual(p, x) ∧ spatial(s, x) ∧ temporal(s, x))
+∀(R : 𝒰) (s : Sensibility(R)) (p : Perception(s)) (fixed : R → Prop) (datedSelf : Prop) . datedSelf ⟶ (datedSelf ⟶ (∃(x : R) . perceived(p, x) ∧ fixed(x))) ⟶ (∀(x : R) . perceived(p, x) ⟶ fixed(x) ⟶ outer(s, x)) ⟶ (∃(x : R) . perceived(p, x) ∧ fixed(x) ∧ outer(s, x) ∧ Actual(p, x) ∧ spatial(s, x) ∧ temporal(s, x))
 ~~~
 
-**范围**　结论用直接知觉取得现实性。所需的固定者何以不能在我之内，已作为外在性前提交入。
+**范围**　由直接知觉取得现实性。这里将所需的持存者必在外部列作前提。第 12 项再按再版序注分析这个前提。
 
 ## 两条直线所围的图形
 
@@ -4028,7 +4028,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0225
 
-推论　[`figureEnclosedByTwoStraightLines`](../../PhilosophyLean/KantCritiques.lean#L9022)
+推论　[`figureEnclosedByTwoStraightLines`](../../PhilosophyLean/KantCritiques.lean#L9030)
 
 若两直线所围的图形要可能就必须能在空间中构造，而它不能如此构造，尽管相关概念中没有矛盾，图形仍然是不可能的。
 
@@ -4048,7 +4048,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0226
 
-推论　[`sharedSynthesis`](../../PhilosophyLean/KantCritiques.lean#L9032)
+推论　[`sharedSynthesis`](../../PhilosophyLean/KantCritiques.lean#L9040)
 
 若每一步作图都能作为把握的一步，任意有限步作图达到的终点也能从同一起点按同样步数把握到。
 
@@ -4068,7 +4068,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0227
 
-推论　[`mediated`](../../PhilosophyLean/KantCritiques.lean#L9042)
+推论　[`mediated`](../../PhilosophyLean/KantCritiques.lean#L9050)
 
 若许可路径都能分成非空有限作用链，直接所见确实存在，且每步都把有感性形式的存在者带到同样合格的存在者，则按现实性判据取到者确实存在且有相应形式。
 
@@ -4088,7 +4088,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0228
 
-推论　[`perceptionOfDrawnFilings`](../../PhilosophyLean/KantCritiques.lean#L9062)
+推论　[`perceptionOfDrawnFilings`](../../PhilosophyLean/KantCritiques.lean#L9070)
 
 若铁屑被吸动的知觉按经验类比给出所需联系，凭此联系可知磁性物质存在，便可既从铁屑受吸获知该物质存在，又未直接知觉它。
 
@@ -4108,7 +4108,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0229
 
-推论　[`coarsenessOfTheSenses`](../../PhilosophyLean/KantCritiques.lean#L9071)
+推论　[`coarsenessOfTheSenses`](../../PhilosophyLean/KantCritiques.lean#L9079)
 
 若感官较精细，依感性法则和同一经验中诸知觉的联系就能得到直接直观，则给定这些法则和联系，仍须在感官较精细这一假定下断言直接直观。
 
@@ -4128,7 +4128,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0230
 
-推论　[`representationOfSomethingPermanent`](../../PhilosophyLean/KantCritiques.lean#L9080)
+推论　[`representationOfSomethingPermanent`](../../PhilosophyLean/KantCritiques.lean#L9088)
 
 若有一个变换着的表象指向持存者，就不能一概由所指对象的持存推出其表象不变。
 
@@ -4148,7 +4148,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0231
 
-推论　[`innerExperienceAndOuterPerception`](../../PhilosophyLean/KantCritiques.lean#L9090)
+推论　[`innerExperienceAndOuterPerception`](../../PhilosophyLean/KantCritiques.lean#L9098)
 
 若已在知觉中给出了一个持存者，且这样的持存者不能在我之内，因而只能在我之外，就有一个处于我之外的被知觉的持存者。
 
@@ -4168,7 +4168,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0232
 
-推论　[`materialsOfADream`](../../PhilosophyLean/KantCritiques.lean#L9100)
+推论　[`materialsOfADream`](../../PhilosophyLean/KantCritiques.lean#L9108)
 
 若梦中的形象取材于先前的外知觉，这种来源又以外经验为条件，则梦中形象有此来源，也以外经验为条件。
 
@@ -4188,7 +4188,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0233
 
-推论　[`eventOnly`](../../PhilosophyLean/KantCritiques.lean#L9110)
+推论　[`eventOnly`](../../PhilosophyLean/KantCritiques.lean#L9118)
 
 若现实合乎形式许可、规律总保现实性，且每一规律后件都曾不在而后在，则有现实前件依法保证的后件在该情形现实、获许可，且不是一贯在场者。
 
@@ -4196,7 +4196,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 ∀(X, W : 𝒰) (real, allowed : W → X → Prop) (law : X → X → Prop) (present : ℕ → X → Prop) . (∀(w : W) (x : X) . real(w, x) ⟶ allowed(w, x)) ⟶ (∀(x, y : X) . law(x, y) ⟶ Necessary(λ(w : W) . real(w, x) ⟶ real(w, y))) ⟶ (∀(x, y : X) . law(x, y) ⟶ (∃(i, j : ℕ) . i < j ∧ ¬present(i, y) ∧ present(j, y))) ⟶ (∀(w : W) (y : X) . GivenNecessity(real, law, w, y) ⟶ real(w, y) ∧ allowed(w, y) ∧ ¬Lasts(present, y))
 ~~~
 
-**范围**　应用限于事件这点靠第三前提。它已规定每个后件曾有缺席时刻。
+**范围**　在场记录不随情形改变。应用限于事件这点靠第三前提。它已规定每个后件曾有缺席时刻。
 
 ## 有条件地必然与可能的范围
 
@@ -4208,7 +4208,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0234
 
-概念与条件　[`conversion`](../../PhilosophyLean/KantCritiques.lean#L9123)
+概念与条件　[`conversion`](../../PhilosophyLean/KantCritiques.lean#L9131)
 
 若现实者皆可能，则存在某既可能又现实的对象，恰好当存在某现实对象。
 
@@ -4220,7 +4220,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0235
 
-反例　[`equalFields`](../../PhilosophyLean/KantCritiques.lean#L9128)
+反例　[`equalFields`](../../PhilosophyLean/KantCritiques.lean#L9136)
 
 可令现实者皆可能且确有现实的可能者，同时找不到可能却不现实者。
 
@@ -4240,7 +4240,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0236
 
-推论　[`contingencyOfTheEarlierMotion`](../../PhilosophyLean/KantCritiques.lean#L9137)
+推论　[`contingencyOfTheEarlierMotion`](../../PhilosophyLean/KantCritiques.lean#L9145)
 
 若证明运动偶然须证当时本可静止，而这一点尚未证得，虽有先运动后静止的事实，运动的偶然性仍未由此证明。
 
@@ -4260,12 +4260,12 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0237
 
-例证　[`amphiboly`](../../PhilosophyLean/KantCritiques.lean#L525)
+例证　[`amphiboly`](../../PhilosophyLean/KantCritiques.lean#L527)
 
-给定同一组标志和两个相异位置，便能组成标志完全相同却不同的两项。
+给定同一组标志和两个相异位置，便能在这两个位置各给出一项，二者都具有所给标志，标志完全相同而两项相异。
 
 ~~~text
-∀(M, Place : 𝒰) (marks : M) (here, there : Place) . here ≠ there ⟶ (∃(x, y : M × Place) . π₁(x) = π₁(y) ∧ x ≠ y)
+∀(M, Place : 𝒰) (marks : M) (here, there : Place) . here ≠ there ⟶ (∃(x, y : M × Place) . π₁(x) = marks ∧ π₁(y) = marks ∧ π₂(x) = here ∧ π₂(y) = there ∧ π₁(x) = π₁(y) ∧ x ≠ y)
 ~~~
 
 **范围**　位置在有序对的第二坐标，时间按同一背景处理。结论限于这样给出的感性对象，未直接否定关于纯知性对象的同一原则。
@@ -4280,7 +4280,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0238
 
-推论　[`paralogism`](../../PhilosophyLean/KantCritiques.lean#L535)
+推论　[`paralogism`](../../PhilosophyLean/KantCritiques.lean#L537)
 
 若凡伴随表象的主体都未作为对象被直观，而某前段有统一主体，那就有同一主体陪伴此段每一项，却不满足认识它为实体的要求。
 
@@ -4320,7 +4320,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0240
 
-推论　[`theScepticalMethod`](../../PhilosophyLean/KantCritiques.lean#L9368)
+推论　[`theScepticalMethod`](../../PhilosophyLean/KantCritiques.lean#L9379)
 
 若怀疑的方法引起争执、考察争执的对象，而且目的并非替某一方作有利裁决，则这三项规定落实在同一个程序上。
 
@@ -4340,7 +4340,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0241
 
-推论　[`successionAndTheFirstThesis`](../../PhilosophyLean/KantCritiques.lean#L9259)
+推论　[`successionAndTheFirstThesis`](../../PhilosophyLean/KantCritiques.lean#L9269)
 
 若无开端就须已有无限系列流逝，流逝完毕又要求逐次综合完成，而无限系列不允许以逐次综合完成，就不能承认世界无开端。
 
@@ -4360,7 +4360,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0242
 
-推论　[`infinityOfASeries`](../../PhilosophyLean/KantCritiques.lean#L9268)
+推论　[`infinityOfASeries`](../../PhilosophyLean/KantCritiques.lean#L9278)
 
 若无限排除了逐次综合的可完成性，已经完成又以可完成为条件，则无限系列的这种综合不会已经完成。
 
@@ -4380,7 +4380,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0243
 
-推论　[`aWholeGivenThroughLimits`](../../PhilosophyLean/KantCritiques.lean#L9277)
+推论　[`aWholeGivenThroughLimits`](../../PhilosophyLean/KantCritiques.lean#L9287)
 
 若界限排除了超出界限而仍计入整体的部分，由此已能规定完整性，那么被界限所围的量便既排除了这类增加，也已确定完整性。
 
@@ -4400,7 +4400,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0244
 
-推论　[`theSpatialPartOfTheThesis`](../../PhilosophyLean/KantCritiques.lean#L9287)
+推论　[`theSpatialPartOfTheThesis`](../../PhilosophyLean/KantCritiques.lean#L9297)
 
 若要把无限集合当作给定整体就得表象综合完成，这一表象要求完成可能，无限性却排斥完成，那么无限集合便不能作为整体给出。
 
@@ -4420,7 +4420,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0245
 
-推论　[`temporalAntithesis`](../../PhilosophyLean/KantCritiques.lean#L9301)
+推论　[`temporalAntithesis`](../../PhilosophyLean/KantCritiques.lean#L9311)
 
 任取时刻 t，若此前世界始终不存在，t 的条件就和每个更早时刻相同。又设世界每次开始时都有依这些条件而定、足以保证它存在的标志。由此推出世界没有这样的开端。
 
@@ -4440,7 +4440,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0246
 
-推论　[`noDistinguishingConditionInEmptyTime`](../../PhilosophyLean/KantCritiques.lean#L9313)
+推论　[`noDistinguishingConditionInEmptyTime`](../../PhilosophyLean/KantCritiques.lean#L9323)
 
 若空时间各部分本身没有使存在优先于不存在的条件，而在某一部分开始又须有这种区别条件，就不能在空时间的任一部分如此开始。
 
@@ -4456,19 +4456,19 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 > darin das Ding nicht ist
 
-反题把开端解释为一种存在，在它之前有一段所论之物尚不存在的时间。用于世界整体，就会有世界尚不存在的空时间。康德仍允许世界中的事物系列有开端。
+反题把开端解释为一种存在，在它之前有一段所论之物尚不存在的时间。用于世界整体，就会有世界尚不存在的空时间。在空时间中，各部分没有任何使存在优于不存在的区别条件，因而无物能在其中发生。康德仍允许世界中的事物系列有开端。
 
 ### 0247
 
-推论　[`aBeginningOfTheWorld`](../../PhilosophyLean/KantCritiques.lean#L9322)
+推论　[`aBeginningOfTheWorld`](../../PhilosophyLean/KantCritiques.lean#L9333)
 
-若世界的开端以先有世界尚不存在的时间为条件，而这样的时间就是世界以前的空时间，则排除这样的空时间便排除了这种开端。
+若世界的开端要求先有世界尚不存在的时间，因而先有空时间，而空时间没有使某一部分适于发生的区别条件，世界的发生又需要这种条件，就推得世界没有时间上的开端。
 
 ~~~text
-∀(beginningOfWorld, precedingTimeWithoutWorld, emptyTimeBeforeWorld : Prop) . (beginningOfWorld ⟶ precedingTimeWithoutWorld) ⟶ (precedingTimeWithoutWorld ⟶ emptyTimeBeforeWorld) ⟶ (¬emptyTimeBeforeWorld) ⟶ ¬beginningOfWorld
+∀(beginningOfWorld, precedingTimeWithoutWorld, emptyTimeBeforeWorld, distinguishingCondition : Prop) . (beginningOfWorld ⟶ precedingTimeWithoutWorld) ⟶ (precedingTimeWithoutWorld ⟶ emptyTimeBeforeWorld) ⟶ (emptyTimeBeforeWorld ⟶ ¬distinguishingCondition) ⟶ (beginningOfWorld ⟶ distinguishingCondition) ⟶ ¬beginningOfWorld
 ~~~
 
-**范围**　排除世界以前的空时间单列为前提。所说的世界是整体。
+**范围**　第一组二律背反反题的时间论证。这里把空时间中不能发生的理由分为两项前提，结论所论的是世界整体。
 
 ## 外部界限、内部距离和世界运动
 
@@ -4480,7 +4480,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0248
 
-推论　[`externalLimit`](../../PhilosophyLean/KantCritiques.lean#L9331)
+推论　[`externalLimit`](../../PhilosophyLean/KantCritiques.lean#L9342)
 
 若能直观的都属于世界，凡能充当界限的又都须能直观，就不存在既在世界之外又能充当界限的项。
 
@@ -4500,7 +4500,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0249
 
-推论　[`emptySpaceWithinTheWorld`](../../PhilosophyLean/KantCritiques.lean#L9339)
+推论　[`emptySpaceWithinTheWorld`](../../PhilosophyLean/KantCritiques.lean#L9350)
 
 若世界内部的空处不与先验原理矛盾，由此可在这个限度内容许，则该设想既相容，也在这方面可被容许。
 
@@ -4520,7 +4520,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0250
 
-推论　[`motionRelativeToEmptySpace`](../../PhilosophyLean/KantCritiques.lean#L9349)
+推论　[`motionRelativeToEmptySpace`](../../PhilosophyLean/KantCritiques.lean#L9360)
 
 若这里所说世界的运动或静止都以无穷空空间为参照，而这样的关系不可能被知觉，那么无论取其中哪一规定，所取关系都以空空间为参照且不可知觉。
 
@@ -4540,7 +4540,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0251
 
-推论　[`theRegressFromAppearanceToAppearance`](../../PhilosophyLean/KantCritiques.lean#L9359)
+推论　[`theRegressFromAppearanceToAppearance`](../../PhilosophyLean/KantCritiques.lean#L9370)
 
 若命令永远追溯祖先就是命令在同类现象内无止境地推进，而原理并未下达这类命令，那么给定从现象到现象继续推进的要求，仍没有永远追溯祖先的要求。
 
@@ -4560,7 +4560,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0252
 
-推论　[`indefinite`](../../PhilosophyLean/KantCritiques.lean#L549)
+推论　[`indefinite`](../../PhilosophyLean/KantCritiques.lean#L551)
 
 若从起点任意有限步可达的项都能再回溯一步，则任给有限步数，都有走这么多步能达到的项。
 
@@ -4580,7 +4580,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0253
 
-推论　[`division`](../../PhilosophyLean/KantCritiques.lean#L560)
+推论　[`division`](../../PhilosophyLean/KantCritiques.lean#L562)
 
 若整体在所考察范围内，细分不越出该范围，且每个内部项都还有分项，那么任取步数都能从整体分到一个仍在内部、还可再分的项。
 
@@ -4600,7 +4600,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0254
 
-推论　[`natureAndFreedomInOneAction`](../../PhilosophyLean/KantCritiques.lean#L611)
+推论　[`natureAndFreedomInOneAction`](../../PhilosophyLean/KantCritiques.lean#L613)
 
 若同一行动在自然必然性之外可就另一类条件来考察就使自然法则不排斥自由，则给定一个能如此考察的行动，在这个行动上就兼有自然必然性、另一类条件的关联和自然法则对自由的不排斥。
 
@@ -4620,7 +4620,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0255
 
-推论　[`empiricalConditionsAndTheSeriesAsAWhole`](../../PhilosophyLean/KantCritiques.lean#L600)
+推论　[`empiricalConditionsAndTheSeriesAsAWhole`](../../PhilosophyLean/KantCritiques.lean#L602)
 
 若经验规则要求继续寻找条件，这一要求排除把系列中的一项立作绝对独立者，而规则又未排除整个系列以理知者为根据，三项限定就同时成立。
 
@@ -4640,7 +4640,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0256
 
-例证　[`chronologyModel`](../../PhilosophyLean/KantCritiques.lean#L667)
+例证　[`chronologyModel`](../../PhilosophyLean/KantCritiques.lean#L669)
 
 在给定倒排的记录中，每一项都有事件经验和客观次序，从任一项都可按规定回溯任意有限步。
 
@@ -4660,7 +4660,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0257
 
-推论　[`aHundredThalers`](../../PhilosophyLean/KantCritiques.lean#L680)
+推论　[`aHundredThalers`](../../PhilosophyLean/KantCritiques.lean#L682)
 
 若所思的一百塔勒另有概念没有的规定就表明概念不充分，则给定概念充分和财产增加两项事实，便可同时断定一百塔勒本身没有多出规定，财产状况却有增加。
 
@@ -4676,11 +4676,11 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 > per accidens umkehren
 
-从有某物存在上溯至绝对必然者，论证还要把必然者认作最实在者。康德考察「每个必然者都是最实在者」的换位，并把从特称再到全称所需的唯一性提出来。
+从有某物存在上溯至绝对必然者，论证还要把必然者认作最实在者。康德考察「每个必然者都是最实在者」的换位，继而说明，从有些最实在者推到全体，所据是彼此毫无区别。这里用唯一性重构这一步。
 
 ### 0258
 
-推论　[`cosmologicalConversion`](../../PhilosophyLean/KantCritiques.lean#L689)
+推论　[`cosmologicalConversion`](../../PhilosophyLean/KantCritiques.lean#L691)
 
 若存在必然者，必然者都是最实在者，且最实在者至多一个，那么任一最实在者都是必然者。
 
@@ -4700,7 +4700,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0259
 
-校读　[`architectLimit`](../../PhilosophyLean/KantCritiques.lean#L698)
+校读　[`architectLimit`](../../PhilosophyLean/KantCritiques.lean#L700)
 
 若已给一种未被制作的材料，且确有东西被赋形，就既有赋形的实例，又并非一切都被制作。
 
@@ -4720,7 +4720,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0260
 
-推论　[`polemic`](../../PhilosophyLean/KantCritiques.lean#L720)
+推论　[`polemic`](../../PhilosophyLean/KantCritiques.lean#L722)
 
 若所有基础命题在起点为真并沿给定关系保真，而从起点可及的两例对某主张一真一假，则从这些前提既推不出它也推不出它的否定。
 
@@ -4740,7 +4740,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0261
 
-校读　[`canon`](../../PhilosophyLean/KantCritiques.lean#L732)
+校读　[`canon`](../../PhilosophyLean/KantCritiques.lean#L734)
 
 若起点满足全部沿关系保真的基础前提，可及处有一个反例，另有给定的实践根据，则按模型属于信而不属于知。
 
@@ -4760,7 +4760,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0262
 
-推论　[`extentAndPositionInASystem`](../../PhilosophyLean/KantCritiques.lean#L743)
+推论　[`extentAndPositionInASystem`](../../PhilosophyLean/KantCritiques.lean#L745)
 
 若系统在一个理念下统一各种知识，该理念又先天地规定范围和部分间的位置，那么在这个系统里，理念下的统一、范围的规定和位置的规定一并成立。
 
@@ -4768,7 +4768,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 ∀(X : 𝒰) (system, underOneIdea, extentDetermined, positionsDetermined : X ⟶ Prop) . (∀(x : X) . system(x) ⟶ underOneIdea(x)) ⟶ (∀(x : X) . underOneIdea(x) ⟶ extentDetermined(x)) ⟶ (∀(x : X) . underOneIdea(x) ⟶ positionsDetermined(x)) ⟶ ∀(x : X) . system(x) ⟶ underOneIdea(x) ∧ extentDetermined(x) ∧ positionsDetermined(x)
 ~~~
 
-**范围**　范围与位置的规定按原文分别列入。
+**范围**　各谓词都就同一理念来读，规定范围和位置这两个谓词包含先天性，未另给理念变量和模态算子。
 
 ## 纯粹理性史末尾的批判道路
 
@@ -4780,7 +4780,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0263
 
-概念与条件　[`onlyCritical`](../../PhilosophyLean/KantCritiques.lean#L8315)
+概念与条件　[`onlyCritical`](../../PhilosophyLean/KantCritiques.lean#L8323)
 
 给定所试诸路皆已闭、至少一条批判之路可行，则凡可行者皆属批判，恰好当每一可行者都在已试或批判这两类之内。
 
@@ -4800,7 +4800,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0264
 
-概念与条件　[`leastExtension`](../../PhilosophyLean/KantCritiques.lean#L8076) · [C03](../../READINGS.md#c03)
+概念与条件　[`leastExtension`](../../PhilosophyLean/KantCritiques.lean#L8084) · [C03](../../READINGS.md#c03)
 
 从给定起点沿指定关系有限步到达的范围包括全部起点，随关系再走一步仍在里面，而且被任何同时满足这两项的范围包含。
 
@@ -4812,7 +4812,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0265
 
-推论　[`meetActual`](../../PhilosophyLean/KantCritiques.lean#L8091) · [C04](../../READINGS.md#c04)
+推论　[`meetActual`](../../PhilosophyLean/KantCritiques.lean#L8099) · [C04](../../READINGS.md#c04)
 
 若许可路径恰是指定关系上的有限步可达，那么按直接知觉或经路径规定的现实者，恰是从知觉项有限步可达的那些项。
 
@@ -4832,7 +4832,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0266
 
-推论　[`outerExperienceAndInnerDetermination`](../../PhilosophyLean/KantCritiques.lean#L8115)
+推论　[`outerExperienceAndInnerDetermination`](../../PhilosophyLean/KantCritiques.lean#L8123)
 
 若内经验须在时间中规定主体，而这种规定又要求外部对象，那么内经验就既要求时间规定，也要求外部对象。
 
@@ -4852,7 +4852,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0267
 
-推论　[`theIntellectualRepresentationI`](../../PhilosophyLean/KantCritiques.lean#L8124)
+推论　[`theIntellectualRepresentationI`](../../PhilosophyLean/KantCritiques.lean#L8132)
 
 若充当持存参照须有相应直观谓词，这又要求「我」的表象是直观，则给定该表象不是直观，它就既没有这种谓词，也不能充当所需的参照。
 
@@ -4872,7 +4872,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0268
 
-推论　[`criteriaOfActualExperience`](../../PhilosophyLean/KantCritiques.lean#L8134)
+推论　[`criteriaOfActualExperience`](../../PhilosophyLean/KantCritiques.lean#L8142)
 
 若判断某次经验须考察它的特殊规定，并与一切现实经验的标准相比，那么漏掉其中任一项，便还未满足这次判别的条件。
 
@@ -4892,7 +4892,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0269
 
-推论　[`comparativeApriority`](../../PhilosophyLean/KantCritiques.lean#L8105)
+推论　[`comparativeApriority`](../../PhilosophyLean/KantCritiques.lean#L8113)
 
 若在知觉该物之前认识它的存在须有经验类比所规定的联系，而这联系以现实知觉为起点，那么这种先行认识便兼有二者。
 
@@ -4912,7 +4912,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0270
 
-推论　[`conditionalEffects`](../../PhilosophyLean/KantCritiques.lean#L8145)
+推论　[`conditionalEffects`](../../PhilosophyLean/KantCritiques.lean#L8153)
 
 若现实均合许可，规律在各处都保全现实，规律的后件都属于发生者，实体本身又不属发生者，那么有现实前件依法保证的项在该处现实、获许可且不是实体。
 
@@ -4932,7 +4932,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0271
 
-推论　[`successionOfMotionAndRest`](../../PhilosophyLean/KantCritiques.lean#L8177)
+推论　[`successionOfMotionAndRest`](../../PhilosophyLean/KantCritiques.lean#L8185)
 
 若运动时不静止，给定一个先运动后静止的过程，就有先一时刻在运动而未静止，后一时刻静止。
 
@@ -4952,7 +4952,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0272
 
-推论　[`theParticularConverse`](../../PhilosophyLean/KantCritiques.lean#L8159)
+推论　[`theParticularConverse`](../../PhilosophyLean/KantCritiques.lean#L8167)
 
 若所有现实者都是可能的，而且确有一项现实者，则有的可能者是现实的。
 
@@ -4972,7 +4972,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0273
 
-推论　[`whatIsConnectedByEmpiricalLaws`](../../PhilosophyLean/KantCritiques.lean#L8168)
+推论　[`whatIsConnectedByEmpiricalLaws`](../../PhilosophyLean/KantCritiques.lean#L8176)
 
 若按经验法则同知觉相联就足以判为现实，那么与知觉如此相联却未被直接知觉的事物仍是现实的。
 
@@ -4992,7 +4992,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0274
 
-概念与条件　[`pairing`](../../PhilosophyLean/KantCritiques.lean#L8209)
+概念与条件　[`pairing`](../../PhilosophyLean/KantCritiques.lean#L8217)
 
 按给定表，从三个出发点经判断关系、范畴再映到理念，逐项等于直接取其完成项。
 
@@ -5012,7 +5012,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0275
 
-推论　[`unityOfTheSeriesOfConditions`](../../PhilosophyLean/KantCritiques.lean#L8214)
+推论　[`unityOfTheSeriesOfConditions`](../../PhilosophyLean/KantCritiques.lean#L8222)
 
 若第二类理念涉及现象的条件系列的绝对统一，而这样的统一指向作为现象总和的世界，那么这一类理念就兼有上述统一和对象规定。
 
@@ -5032,7 +5032,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0276
 
-推论　[`theHighestConditionOfWhatCanBeThought`](../../PhilosophyLean/KantCritiques.lean#L8224)
+推论　[`theHighestConditionOfWhatCanBeThought`](../../PhilosophyLean/KantCritiques.lean#L8232)
 
 若包含一切可思者的可能性的最高条件者就是一切存在者的存在者，后者又是神学的对象，那么这两项规定可同时用于前者。
 
@@ -5052,7 +5052,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0277
 
-推论　[`wordsOfAVerse`](../../PhilosophyLean/KantCritiques.lean#L8234)
+推论　[`wordsOfAVerse`](../../PhilosophyLean/KantCritiques.lean#L8242)
 
 若一句诗中每个词各有人想到，而每个主体都至少有一词未想到，那么各词虽都有人想到，却没有一个主体想到所有词。
 
@@ -5072,7 +5072,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0278
 
-推论　[`logicalUnityOfTheRepresentationI`](../../PhilosophyLean/KantCritiques.lean#L8245)
+推论　[`logicalUnityOfTheRepresentationI`](../../PhilosophyLean/KantCritiques.lean#L8253)
 
 若在统觉的直接表达中，「单纯」表示「我」这个表象内没有杂多，而这样的无杂多表示逻辑统一，则在这种读法下，这一表象既不含杂多，也有逻辑统一。
 
@@ -5092,7 +5092,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0279
 
-概念与条件　[`inheritsAll`](../../PhilosophyLean/KantCritiques.lean#L8259)
+概念与条件　[`inheritsAll`](../../PhilosophyLean/KantCritiques.lean#L8267)
 
 从零号记忆开始，每步继承先前全部并加入本次记忆，到 n 步所含恰是编号不大于 n 的记忆。
 
@@ -5112,7 +5112,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0280
 
-推论　[`transmissionOfConsciousness`](../../PhilosophyLean/KantCritiques.lean#L8272)
+推论　[`transmissionOfConsciousness`](../../PhilosophyLean/KantCritiques.lean#L8280)
 
 若不同主体相继而且意识随之传递使最后主体把先前状态意识为自己的，主体相异又排除始终为同一人格，则在这一设想中，最后主体有这样的意识，始终为同一人格却不成立。
 
@@ -5132,7 +5132,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0281
 
-推论　[`provenance`](../../PhilosophyLean/KantCritiques.lean#L8280)
+推论　[`provenance`](../../PhilosophyLean/KantCritiques.lean#L8288)
 
 若记录里每一条的来源都与当前来源相同，则截至当前所有时刻的来源一致。
 
@@ -5152,7 +5152,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0282
 
-推论　[`indirect`](../../PhilosophyLean/KantCritiques.lean#L8460)
+推论　[`indirect`](../../PhilosophyLean/KantCritiques.lean#L8468)
 
 若有已给整体就必有限或无限，而在同一前提下又能分别排除无限和有限，则须否定这个已给整体的前提。
 
@@ -5172,7 +5172,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0283
 
-推论　[`empiricalRegressAsARule`](../../PhilosophyLean/KantCritiques.lean#L8469)
+推论　[`empiricalRegressAsARule`](../../PhilosophyLean/KantCritiques.lean#L8477)
 
 若大小在回溯中才得到规定，预设已给的无限大小又须在此以前已经给出大小，那么在依规则向不定远处推进时，不得预设这样的已给无限。
 
@@ -5192,7 +5192,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0284
 
-反例　[`collective`](../../PhilosophyLean/KantCritiques.lean#L8479)
+反例　[`collective`](../../PhilosophyLean/KantCritiques.lean#L8487)
 
 可使每一种规定都由某个对象具备，却没有一个对象具备所有规定。
 
@@ -5212,7 +5212,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0285
 
-概念与条件　[`bestCandidate`](../../PhilosophyLean/KantCritiques.lean#L8484)
+概念与条件　[`bestCandidate`](../../PhilosophyLean/KantCritiques.lean#L8492)
 
 若能逐一决定是否完备，则不完备者都不必然，恰好等价于必然者都完备。
 
@@ -5232,7 +5232,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0286
 
-推论　[`conversionByAgreement`](../../PhilosophyLean/KantCritiques.lean#L8496)
+推论　[`conversionByAgreement`](../../PhilosophyLean/KantCritiques.lean#L8504)
 
 若有必然者且必然者都属最实在者，则一切最实在者在必然性上一致，等价于它们全都必然。
 
@@ -5252,7 +5252,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0287
 
-推论　[`trialOfARuleOnParticularCases`](../../PhilosophyLean/KantCritiques.lean#L8286)
+推论　[`trialOfARuleOnParticularCases`](../../PhilosophyLean/KantCritiques.lean#L8294)
 
 若所举个例全都能从规则推出，那么凡不能从规则推出的情形都不在已举的这些个例中。
 
@@ -5272,7 +5272,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0288
 
-推论　[`regulativeUseOfHypotheses`](../../PhilosophyLean/KantCritiques.lean#L8294)
+推论　[`regulativeUseOfHypotheses`](../../PhilosophyLean/KantCritiques.lean#L8302)
 
 若理性的假设用法具有调节作用，由此使特殊知识趋向统一，而这一用法还不能严格证明所假定的规则，则它使知识趋于统一的同时，规则的真仍未由此得到严格证明。
 
@@ -5292,7 +5292,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0289
 
-推论　[`homogeneityAndSpecification`](../../PhilosophyLean/KantCritiques.lean#L8338)
+推论　[`homogeneityAndSpecification`](../../PhilosophyLean/KantCritiques.lean#L8346)
 
 若第三条法则同时要求逐级过渡和寻求同质性，这两项又显示各分支间的亲缘关系，则三项可同属这条法则。
 
@@ -5312,7 +5312,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0290
 
-推论　[`interpolate`](../../PhilosophyLean/KantCritiques.lean#L8350)
+推论　[`interpolate`](../../PhilosophyLean/KantCritiques.lean#L8358)
 
 若每一次关系都可插一中项继续成立，则对已关联的两端，任给有限步数，都可以从首端走这么多步，仍留一段关系通向末端。
 
@@ -5332,7 +5332,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0291
 
-推论　[`projectedSystematicUnity`](../../PhilosophyLean/KantCritiques.lean#L8303)
+推论　[`projectedSystematicUnity`](../../PhilosophyLean/KantCritiques.lean#L8311)
 
 若作为理念的系统统一是投射的，这一投射的统一须作为任务而不可当作已给，那么系统统一作为理念也有这两项限定。
 
@@ -5352,7 +5352,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0292
 
-推论　[`ideaOfAGroundOfUnity`](../../PhilosophyLean/KantCritiques.lean#L8364)
+推论　[`ideaOfAGroundOfUnity`](../../PhilosophyLean/KantCritiques.lean#L8372)
 
 若思辨理性在此给出统一根据的理念，以原因来表象此理念所指者须借同实体的类比，而思辨理性在这里还不能证明概念的客观有效性，则理念、类比和这一认识限度并存。
 
@@ -5360,7 +5360,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 ∀(ideaOfGround, analogyWithSubstance, establishesObjectiveValidity, speculativeUse : Prop) . (speculativeUse ⟶ ideaOfGround) ⟶ (ideaOfGround ⟶ analogyWithSubstance) ⟶ (speculativeUse ⟶ ¬establishesObjectiveValidity) ⟶ speculativeUse ⟶ ideaOfGround ∧ analogyWithSubstance ∧ ¬establishesObjectiveValidity
 ~~~
 
-**范围**　类比限于把统一根据表象为原因的用法。
+**范围**　ideaOfGround 指把经验统一的根据表象为原因时所得的理念，类比限于这种用法。
 
 ## 解剖者对一个器官用途的误判
 
@@ -5372,7 +5372,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0293
 
-推论　[`theAnatomistsError`](../../PhilosophyLean/KantCritiques.lean#L8384)
+推论　[`theAnatomistsError`](../../PhilosophyLean/KantCritiques.lean#L8392)
 
 若解剖者给一器官指定了某个目的，而它不能使这一目的实现就足以表明此说错误，则给定目的落空，可以指出这项错误。同时按康德另给的限制，并未证明该构造全无目的。
 
@@ -5392,7 +5392,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0294
 
-推论　[`particularEnds`](../../PhilosophyLean/KantCritiques.lean#L8375)
+推论　[`particularEnds`](../../PhilosophyLean/KantCritiques.lean#L8383)
 
 若每一种候选用途各有一次失败的检验，就没有一种用途通过全部检验。
 
@@ -5412,7 +5412,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0295
 
-推论　[`presuppositionOfAnOrderingBeing`](../../PhilosophyLean/KantCritiques.lean#L8392)
+推论　[`presuppositionOfAnOrderingBeing`](../../PhilosophyLean/KantCritiques.lean#L8400)
 
 若论证先假定的最高安排者正是它要证明的，这就预设了结论，而预设结论会造成循环，则这样的论证预设结论且有循环。
 
@@ -5432,7 +5432,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0296
 
-推论　[`triangleAngles`](../../PhilosophyLean/KantCritiques.lean#L8404)
+推论　[`triangleAngles`](../../PhilosophyLean/KantCritiques.lean#L8412)
 
 若角的合并满足结合律，三角形一内角与它的补角合成两直角，且该补角可分成两角，分别等于另两个内角，则三内角合成两直角。
 
@@ -5452,7 +5452,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0297
 
-推论　[`sunlightWaxAndClay`](../../PhilosophyLean/KantCritiques.lean#L8414)
+推论　[`sunlightWaxAndClay`](../../PhilosophyLean/KantCritiques.lean#L8422)
 
 若蜡熔化就有某个使它按常则发生的前件，知道阳光对蜡和泥的这条具体法则又须从经验学习，那么给定蜡熔化与知道该法则，就有前件且此法则是从经验学来的。
 
@@ -5474,7 +5474,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0298
 
-推论　[`groundOfATranscendentalProof`](../../PhilosophyLean/KantCritiques.lean#L8423)
+推论　[`groundOfATranscendentalProof`](../../PhilosophyLean/KantCritiques.lean#L8431)
 
 若先验命题仅以一个概念规定对象，而这一点使证明根据只能有一个，那么对这样的命题，规定对象的概念和证明根据就各自唯一。
 
@@ -5494,7 +5494,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0299
 
-概念与条件　[`sameGround`](../../PhilosophyLean/KantCritiques.lean#L8431)
+概念与条件　[`sameGround`](../../PhilosophyLean/KantCritiques.lean#L8439)
 
 若至少有一种合格证明，则任意两种合格证明依据相同，恰好当有一个根据为所有合格证明共用。
 
@@ -5514,12 +5514,12 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0300
 
-推论　[`sharedPresupposition`](../../PhilosophyLean/KantCritiques.lean#L8444)
+推论　[`sharedPresupposition`](../../PhilosophyLean/KantCritiques.lean#L8452)
 
 当 p 可判定时，“由排除 g 与非 p 同立便可肯定 g 与 p 同立”这一整个推断成立，恰好当 g 成立。
 
 ~~~text
-∀(g, p : Prop) (inst : Decidable(p)) . ¬(g ∧ ¬p) ⟶ g ∧ p ↔ g
+∀(g, p : Prop) (inst : Decidable(p)) . (¬(g ∧ ¬p) ⟶ g ∧ p) ↔ g
 ~~~
 
 **范围**　双条件的左边包括整条蕴涵。由该推断取回 g 的证明用经典分情况，不能从排除一项就略去共同预设。
@@ -5534,15 +5534,15 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0301
 
-推论　[`moralWorldAsAPracticalIdea`](../../PhilosophyLean/KantCritiques.lean#L8508)
+推论　[`moralWorldAsAPracticalIdea`](../../PhilosophyLean/KantCritiques.lean#L8516)
 
 若道德世界的理念是实践的，作为这样的理念又能且应影响感性世界，那么实践性、能影响与应当影响三项同属这一理念。
 
 ~~~text
-∀(X : 𝒰) (moralWorldAsIdea, practicalIdea, canInfluenceSensibleWorld, oughtToInfluenceIt : X ⟶ Prop) . (∀(x : X) . moralWorldAsIdea(x) ⟶ practicalIdea(x)) ⟶ (∀(x : X) . practicalIdea(x) ⟶ canInfluenceSensibleWorld(x)) ⟶ (∀(x : X) . practicalIdea(x) ⟶ oughtToInfluenceIt(x)) ⟶ ∀(x : X) . moralWorldAsIdea(x) ⟶ practicalIdea(x) ∧ canInfluenceSensibleWorld(x) ∧ oughtToInfluenceIt(x)
+∀(X : 𝒰) (moralWorldAsIdea, practicalIdea, canInfluenceSensibleWorld, oughtToInfluenceIt : X ⟶ Prop) . (∀(x : X) . moralWorldAsIdea(x) ⟶ practicalIdea(x)) ⟶ (∀(x : X) . moralWorldAsIdea(x) ⟶ practicalIdea(x) ⟶ canInfluenceSensibleWorld(x)) ⟶ (∀(x : X) . moralWorldAsIdea(x) ⟶ practicalIdea(x) ⟶ oughtToInfluenceIt(x)) ⟶ ∀(x : X) . moralWorldAsIdea(x) ⟶ practicalIdea(x) ∧ canInfluenceSensibleWorld(x) ∧ oughtToInfluenceIt(x)
 ~~~
 
-**范围**　所说的影响指使感性世界尽可能与理念相符。
+**范围**　关于影响的两项前提都限于道德世界的理念。所说的影响指使感性世界尽可能与理念相符。
 
 ## 其他人未守法时个别行动的约束力
 
@@ -5554,7 +5554,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0302
 
-推论　[`obligationIfOthersFail`](../../PhilosophyLean/KantCritiques.lean#L8520)
+推论　[`obligationIfOthersFail`](../../PhilosophyLean/KantCritiques.lean#L8528)
 
 若道德本身获得报偿这一系统的实行要求人人遵行，他人的不遵行使这一条件落空，但个别行动仍受法则约束，那么在他人不遵行时，个别行动仍有此约束，该系统却未实行。
 
@@ -5574,7 +5574,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0303
 
-推论　[`oneSupremeWill`](../../PhilosophyLean/KantCritiques.lean#L8530)
+推论　[`oneSupremeWill`](../../PhilosophyLean/KantCritiques.lean#L8538)
 
 若要取得合乎道德统一的效果须有目的的完全统一，后者又要求一个最高意志，则给定前一要求便有对目的完全统一和对一个最高意志的要求。
 
@@ -5594,7 +5594,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0304
 
-推论　[`knowledgeOfTheInmostDisposition`](../../PhilosophyLean/KantCritiques.lean#L8539)
+推论　[`knowledgeOfTheInmostDisposition`](../../PhilosophyLean/KantCritiques.lean#L8547)
 
 若所求意志须认识内在意向及其道德价值、统辖整个自然，且前者要求全知、后者要求全能，那么对这一意志就有全知与全能两项要求。
 
@@ -5614,7 +5614,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0305
 
-推论　[`outwardTestOfConviction`](../../PhilosophyLean/KantCritiques.lean#L8550)
+推论　[`outwardTestOfConviction`](../../PhilosophyLean/KantCritiques.lean#L8558)
 
 若可以传达且对每个人的理性有效便符合这一外在检验，而符合检验使人可以推测有共同根据，那么两项条件具备时既符合检验，也可作此推测。
 
@@ -5634,7 +5634,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0306
 
-推论　[`believingAndAcknowledgingInsufficiency`](../../PhilosophyLean/KantCritiques.lean#L8563)
+推论　[`believingAndAcknowledgingInsufficiency`](../../PhilosophyLean/KantCritiques.lean#L8571)
 
 若信是主观上充分而且同时被看作客观上不充分的认定，那么凡属于这种信的认定，主体都把它看作客观上不充分。
 
@@ -5652,11 +5652,11 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 > Der Arzt muß bei einem Kranken
 
-病人处于危险中，医师必须采取行动，却不确知病因。他察看症状，由于没有更好的判断而认作痨病，自己也把这看作偶然的信。康德称这种用来实际采取手段的或然信念为实用的信。
+病人处于危险中，医师必须采取行动，却不知道所患何病。他察看症状，由于没有更好的判断而认作痨病，自己也把这看作偶然的信。康德称这种用来实际采取手段的或然信念为实用的信。
 
 ### 0307
 
-推论　[`pragmaticBeliefOfThePhysician`](../../PhilosophyLean/KantCritiques.lean#L8571)
+推论　[`pragmaticBeliefOfThePhysician`](../../PhilosophyLean/KantCritiques.lean#L8579)
 
 若一项偶然的信在行动中成为选用手段的根据就属于实用的信，则在这位医师暂作诊断、依据它行动而又不确知疾病的情形中，诊断属于实用的信，医师仍未确知疾病。
 
@@ -5676,7 +5676,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0308
 
-校读　[`moralBelief`](../../PhilosophyLean/KantCritiques.lean#L8584)
+校读　[`moralBelief`](../../PhilosophyLean/KantCritiques.lean#L8592)
 
 若各条基础前提都沿给定关系保真，且在起点全部成立，有一个从起点可达的情形不兼有两项信念内容，而主体已采纳道德准则，实践选项非空且全都要求两项内容，则在简式定义下为信而非知。
 
@@ -5696,7 +5696,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0309
 
-推论　[`learningTheWolffianSystem`](../../PhilosophyLean/KantCritiques.lean#L8597)
+推论　[`learningTheWolffianSystem`](../../PhilosophyLean/KantCritiques.lean#L8605)
 
 若按所举方式学得的知识只依所给内容判断，因而就学习者而言是历史知识，而这些知识在客观上来自理性，则所举学习成果同时具有这些规定。
 
@@ -5716,7 +5716,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0310
 
-推论　[`systematicProcedure`](../../PhilosophyLean/KantCritiques.lean#L8328)
+推论　[`systematicProcedure`](../../PhilosophyLean/KantCritiques.lean#L8336)
 
 若采取科学方法者在独断和怀疑方法之间有所选择，无论如何又有以系统方式进行的义务，那么就这些方法说，作何选择都带着这一义务。
 
@@ -5736,7 +5736,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0311
 
-概念与条件　[`neither`](../../PhilosophyLean/KantCritiques.lean#L8987) · [C05](../../READINGS.md#c05)
+概念与条件　[`neither`](../../PhilosophyLean/KantCritiques.lean#L8995) · [C05](../../READINGS.md#c05)
 
 若一边是具 D 且 P，另一边是具 D 且非 P，则两边都不成立恰好当 D 不成立。
 
@@ -5748,7 +5748,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0312
 
-推论　[`shift`](../../PhilosophyLean/KantCritiques.lean#L8993)
+推论　[`shift`](../../PhilosophyLean/KantCritiques.lean#L9001)
 
 给出一件没有 D 的东西，就既能驳倒“件件兼有 D 与 P”，又有一件不兼有二者的东西，同时该件也不具“有 D 而非 P”。
 
@@ -5760,7 +5760,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0313
 
-反例　[`counterexample`](../../PhilosophyLean/KantCritiques.lean#L8999)
+反例　[`counterexample`](../../PhilosophyLean/KantCritiques.lean#L9007)
 
 可以有兼具 D 与 P 的项，也有不兼具的项，却找不到有 D 而非 P 的项。
 
@@ -5780,7 +5780,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0314
 
-推论　[`magnitude`](../../PhilosophyLean/KantCritiques.lean#L9008) · [C06](../../READINGS.md#c06)
+推论　[`magnitude`](../../PhilosophyLean/KantCritiques.lean#L9016) · [C06](../../READINGS.md#c06)
 
 若无限等价于有这样的全体且具某规定，有限等价于有全体且无该规定，则同时否定无限与有限，恰等于否定这种全体。
 
@@ -5788,7 +5788,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 ∀(whole, infinite, finite, split : Prop) . (infinite ↔ whole ∧ split) ⟶ (finite ↔ whole ∧ ¬split) ⟶ (¬infinite ∧ ¬finite ↔ ¬whole)
 ~~~
 
-**范围**　两条释义是前提。用上一组共同条件的推理，未由两种量词本身证明世界究竟如何存在。
+**范围**　两条释义是前提。用上一组共同条件的推理，未由有限与无限两种规定本身证明世界究竟如何存在。
 
 ## 分析物体概念所得的标志
 
@@ -5896,7 +5896,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0321
 
-推论　[`causalRegress`](../../PhilosophyLean/KantCritiques.lean#L582)
+推论　[`causalRegress`](../../PhilosophyLean/KantCritiques.lean#L584)
 
 给出两种演绎途径中的一种，并要求每一事件所需的前项都能在记录中作为事件找到，则从任一事件可按前项关系回溯任意指定的有限步。
 
@@ -5910,13 +5910,13 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 [技术引理，参证明的训练 A782–794 及初版序，AA III 509–516、IV 7–8](<https://www.korpora.org/Kant/aa03/513.html>)
 
-> der apagogische
+> Einsicht in die Quellen derselben
 
 康德在先验证明的训练中要求考察论证根据。下列辅助证明另把规则限定为引用所给前提与肯定前件，检查推理树如何保存真值。
 
 ### 0322
 
-辅助引理　[`discipline`](../../PhilosophyLean/KantCritiques.lean#L711)
+辅助引理　[`discipline`](../../PhilosophyLean/KantCritiques.lean#L713)
 
 若起点满足全部基础前提，各前提又沿指定关系保真，则从它们按规则推出的结论在起点可及的每个情形都真。
 
@@ -5928,7 +5928,7 @@ aspect(substance) = order ∧ aspect(causality) = order ∧ aspect(community) = 
 
 ### 0323
 
-辅助引理　[`disputedGround`](../../PhilosophyLean/KantCritiques.lean#L1746)
+辅助引理　[`disputedGround`](../../PhilosophyLean/KantCritiques.lean#L1748)
 
 若所有基础前提在一例成立、结论有证明、另一例却否定结论，则至少有一条基础前提在前例真而在后例假。
 

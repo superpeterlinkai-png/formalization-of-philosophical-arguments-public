@@ -48,7 +48,27 @@
 
 ### 同一批命题的修订稿
 
-列出 209 项。在本组全部题目中，回译有 209 项调整，符号释义有 0 项调整。
+列出 210 项。在本组全部题目中，回译有 210 项调整，符号释义有 0 项调整。
+
+**[0108](notes/entries/01-KrV.md#0108)**
+
+~~~text
+∀(inItself, external, internal, appearance, independent, valid : Prop) . inItself ∨ appearance ⟶ (inItself ⟶ external ∨ internal) ⟶ (external ⟶ ¬independent) ⟶ (inItself ⟶ internal ⟶ ¬valid) ⟶ independent ⟶ valid ⟶ appearance
+~~~
+
+所读回译　设对象按自在之物或按现象来考虑。若按自在之物考虑，概念须取自对象或取自主体。取自对象就不独立于经验。若按自在之物考虑而概念取自主体，则仅凭主体所出的概念不能规定对象的性状。在这些假定下，兼有经验独立性与对象效力时就须按现象考虑。
+
+R05-018　一致　自在时取自对象会失去经验独立性，取自主体会失去对象效力，故兼有独立性与效力时只能取现象一项。
+
+R11-020　一致　经验独立性排除取自对象，对象效力排除自在物条件下取自主体，故原析取只余现象。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(inItself, external, internal, appearance, independent, valid : Prop) . inItself ∨ appearance ⟶ (inItself ⟶ external ∨ internal) ⟶ (inItself ⟶ external ⟶ ¬independent) ⟶ (inItself ⟶ internal ⟶ ¬valid) ⟶ independent ⟶ valid ⟶ appearance
+~~~
+
+现行回译　设对象按自在之物或按现象来考虑。若按自在之物考虑，概念须取自对象或取自主体。在这一考察下，取自对象就不独立于经验。若按自在之物考虑而概念取自主体，则仅凭主体所出的概念不能规定对象的性状。在这些假定下，兼有经验独立性与对象效力时就须按现象考虑。
 
 **[0125](notes/entries/01-KrV.md#0125)**
 
@@ -96,7 +116,7 @@ R04-009　一致　每一情形分别满足三重综合或统觉。任取实际�
 
 R11-077　一致　每一情形各自满足三重综合或统觉之一。任取实际情形，在变易概念来自经验时，同一论证独立却不纯粹。
 
-现行回译　沿用上一项的知性、图型和综合条件，取族内任一情形为实际情形。若变易概念取自经验，就能构造一份给出事件客观次序的论证，其推理根据独立于经验，概念材料却不纯粹。
+现行回译　沿用上一项的知性、图型和综合条件，取族内任一情形为实际情形。若以外加条件标记变易概念取自经验，就能构造一份给出事件客观次序的论证，其推理根据独立于经验，概念材料却不纯粹。
 
 **[0240](notes/entries/01-KrV.md#0240)**
 
@@ -333,7 +353,7 @@ R09-064　一致　终极目的没有任何所需条件，故排除必有所需�
 以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
 
 ~~~text
-∀(X : 𝒰) (requires : X → X → Prop) (natural : X → Prop) . (∀(x : X) . natural(x) ⟶ (∃(y : X) . requires(x, y))) ⟶ (∀(x : X) . FinalEnd(requires, x) ⟶ ¬natural(x))
+∀(X : 𝒰) (requires : X → X → Prop) (natural : X → Prop) . (∀(x : X) . natural(x) ⟶ (∃(y : X) . y ≠ x ∧ requires(x, y))) ⟶ (∀(x : X) . FinalEnd(requires, x) ⟶ ¬natural(x))
 ~~~
 
 现行回译　若作为自然中有条件的目的都以另一目的为条件，则终极目的不属于这类自然目的。
@@ -733,7 +753,7 @@ R09-028　一致　两张清单逐点覆盖同一标记，层次恰差一。细�
 以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
 
 ~~~text
-∀(u, k, n : ℕ) . 1 < k ⟶ 0 < n ⟶ measured(u · k,n) = measured(u,k · n) ∧ n < k · n
+∀(u, k, n : ℕ) . measured(u · k,n) = measured(u,k · n) ∧ (1 < k ⟶ 0 < n ⟶ n < k · n)
 ~~~
 
 现行回译　以 k 个旧单位作一个新单位，取 n 个新单位同取 k 乘 n 个旧单位所得相等。若 k 大于一且 n 为正，则用旧单位计的份数严格更多。
@@ -887,10 +907,10 @@ R11-026　一致　两处相互可达且可达范围相同，假位的规定在�
 以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
 
 ~~~text
-∀(S, C : 𝒰) (conclusion, beginning : S → C → Prop) (returnsToStart : C → S → Prop) . (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s)) ⟶ (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s) ⟶ (∃(t : S) . beginning(t,c))) ⟶ (∀(s : S) . (∃(c : C) . conclusion(s,c)) ⟶ (∃(c : C) (t : S) . conclusion(s,c) ∧ returnsToStart(c,s) ∧ beginning(t,c)))
+∀(S, C : 𝒰) (conclusion, beginning : S → C → Prop) (returnsToStart : C → S → Prop) . (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s)) ⟶ (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s) ⟶ (∃(t : S) . t ≠ s ∧ beginning(t,c))) ⟶ (∀(s : S) . (∃(c : C) . conclusion(s,c)) ⟶ (∃(c : C) (t : S) . t ≠ s ∧ conclusion(s,c) ∧ returnsToStart(c,s) ∧ beginning(t,c)))
 ~~~
 
-现行回译　若一门科学的结尾返回它自己的开端，又在这一返回中开出另一环节，那么能指出同一内容既收束这一门、回到它的开端，又开始后续的一门。
+现行回译　若一门科学的结尾返回它自己的开端，又在这一返回中开出另一环节，那么能指出同一内容既收束这一门、回到它的开端，又构成另一门科学的开端。
 
 **[1796](notes/entries/08-Frege.md#1796)**
 

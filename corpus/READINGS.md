@@ -40,7 +40,7 @@ At A115–117 Kant relates the functions of sense, imagination and apperception 
 
 **范围**　共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论，原公式则对任意主体要求它。结论说每个表象都能归于同一主体，并未要求同时意识到所有表象。
 
-[Lean · commonApperception](PhilosophyLean/KantCritiques.lean#L3546) · [Scope test](TranslationTests.lean#L16)
+[Lean · commonApperception](PhilosophyLean/KantCritiques.lean#L3548) · [Scope test](TranslationTests.lean#L16)
 
 ### C02
 
@@ -56,7 +56,7 @@ Kant relates original apperception to the form of inner sense. The manifold of e
 
 **范围**　把康德用来表述综合统一的法则列作前提。结论保留每一时间规定各有所属规则的范围。三条类比各自的内容由后文分别说明。
 
-[Lean · rulesOfTimeDetermination](PhilosophyLean/KantCritiques.lean#L6341)
+[Lean · rulesOfTimeDetermination](PhilosophyLean/KantCritiques.lean#L6350)
 
 ### C03
 
@@ -72,7 +72,7 @@ The second postulate connects actuality with the material conditions of experien
 
 **范围**　从起点到自身的零步也算。最小性只相对于所给起点与关系成立，不能据此决定哪些经验法则有资格把两项连起来。
 
-[Lean · leastExtension](PhilosophyLean/KantCritiques.lean#L8076)
+[Lean · leastExtension](PhilosophyLean/KantCritiques.lean#L8084)
 
 ### C04
 
@@ -88,7 +88,7 @@ Kant calls the warrant “comparatively a priori.” From the observed attractio
 
 **范围**　左边把直接知觉和从所知觉者经许可路径到达的情形合起来。右边用零步保留直接知觉。路径与有限链双向对应是前提，铁屑受吸引与磁性物质的联系须另由经验法则给出。
 
-[Lean · meetActual](PhilosophyLean/KantCritiques.lean#L8091)
+[Lean · meetActual](PhilosophyLean/KantCritiques.lean#L8099)
 
 ### C05
 
@@ -104,7 +104,7 @@ Kant first keeps the condition of having a smell in both descriptions. A body wi
 
 **范围**　式中固定一个物体，D 表示有气味，P 表示好闻。第二种描述把非 P 限在 D 成立时。否定整个第一种描述则连全无气味也包括在内。原段从每个物体说到有些物体，量词变化在此略去。
 
-[Lean · neither](PhilosophyLean/KantCritiques.lean#L8987)
+[Lean · neither](PhilosophyLean/KantCritiques.lean#L8995)
 
 ### C06
 
@@ -120,7 +120,7 @@ In applying the example to the world Kant asks what entitled us to treat the ser
 
 **范围**　两条释义都把世界当作大小已经确定的全体。否定无限本身尚未肯定有限，后者还肯定了这个全体。世界能否当作如此现成的全体，要回到二律背反的论证。
 
-[Lean · magnitude](PhilosophyLean/KantCritiques.lean#L9008)
+[Lean · magnitude](PhilosophyLean/KantCritiques.lean#L9016)
 
 ## Kant · Critique of Practical Reason
 
@@ -138,7 +138,7 @@ At AA 5:4 n. Kant calls freedom the ratio essendi of the moral law. Section 5 as
 
 **范围**　模型要求质料立法依赖一项可能缺席的欲求。因此普遍效力排除质料立法，再由形式不属显象推出消极意义的自由。定理取其逆否方向。它没有从自由推出道德律，也未把存在根据当成时间上在先的原因。
 
-[Lean · ratioEssendi](PhilosophyLean/KantCritiques.lean#L1548)
+[Lean · ratioEssendi](PhilosophyLean/KantCritiques.lean#L1550)
 
 ### C08
 
@@ -154,7 +154,7 @@ Kant calls the moral law the ground of our cognition of freedom. Even though fre
 
 **范围**　这里把康德的反事实判断写成条件前提。康德在括号里承认自由并不自相矛盾。证明只说明在给定条件下，这一点为何还不够。第 30 页的例子里，房前架起了绞刑架，纵欲后便会立即被绞死。此时克制欲望有利于保命。君主又以立即处死相威胁，要同一个人作伪证陷害一个正直的人。拒绝作伪证会危及性命。他意识到自己应当拒绝，因而判断自己能拒绝，尽管他也许不敢断言自己会怎样做。附证把这种迟疑列为假定，把从义务意识到能力判断的步骤列为前提。
 
-[Lean · groundsForAssumingFreedom](PhilosophyLean/KantCritiques.lean#L1555) · [threatenedWitness](Passages.lean#L24)
+[Lean · groundsForAssumingFreedom](PhilosophyLean/KantCritiques.lean#L1557) · [threatenedWitness](Passages.lean#L24)
 
 ### C09
 
@@ -170,7 +170,7 @@ In the note on AA V 6 Kant ascribes both freedom and natural mechanism to one hu
 
 **范围**　存在量词从前提到结论沿用同一主体。两种表象的规定都取自脚注。
 
-[Lean · oneSubjectOfBothCausalities](PhilosophyLean/KantCritiques.lean#L1581)
+[Lean · oneSubjectOfBothCausalities](PhilosophyLean/KantCritiques.lean#L1583)
 
 ## Kant · Critique of the Power of Judgment
 
@@ -188,7 +188,7 @@ Kant distinguishes seeking agreement through contention from settling a verdict 
 
 **范围**　论域限定为概念。正题、反题按 AA V 340 末至 341 首的改述分别给出。
 
-[Lean · conceptsInThesisAndAntithesis](PhilosophyLean/KantCritiques.lean#L1169) · [dispute](Passages.lean#L42)
+[Lean · conceptsInThesisAndAntithesis](PhilosophyLean/KantCritiques.lean#L1171) · [dispute](Passages.lean#L42)
 
 ### C11
 
@@ -204,7 +204,7 @@ Kant considers a confused concept of perfection to which a sensible intuition co
 
 **范围**　把假设完善概念时所用的推论推广到一切可由直观规定的概念根据，单列为前提。
 
-[Lean · determinationByIntuition](PhilosophyLean/KantCritiques.lean#L7812) · [dispute](Passages.lean#L42)
+[Lean · determinationByIntuition](PhilosophyLean/KantCritiques.lean#L7820) · [dispute](Passages.lean#L42)
 
 ### C12
 
@@ -220,7 +220,7 @@ Kant says that resolving the antinomy requires showing how both claims can stand
 
 **范围**　证明只须把所给概念列为根据。康德在 AA V 340–341 提出的超感性基底是他的具体解释。
 
-[Lean · compatibilityOfTheTwoClaims](PhilosophyLean/KantCritiques.lean#L7831) · [dispute](Passages.lean#L42)
+[Lean · compatibilityOfTheTwoClaims](PhilosophyLean/KantCritiques.lean#L7839) · [dispute](Passages.lean#L42)
 
 ## Hegel · Phenomenology of Spirit
 
@@ -438,7 +438,7 @@ In §88 Frege represents a concept defined by coordinate marks by the common par
 
 **范围**　将界点写为每个邻域内都有一点同本点的归属不同。若两项各在一个邻域中归属不变，它们在两个邻域的交内都不变，因而合取、析取也不变。逐层回推到原有标志。
 
-[Lean · boundaryFromConstituentMarks](PhilosophyLean/FregeRussellBooks.lean#L4465)
+[Lean · boundaryFromConstituentMarks](PhilosophyLean/FregeRussellBooks.lean#L4468)
 
 ### C26
 
@@ -454,7 +454,7 @@ Frege considers a universal affirmative in which the predicate concept might be 
 
 **范围**　把 §53 的存在说法用于 §88 提到的两种句式。第一句排除反例，第二句要有共同实例。由前一概念为空恢复全称肯定时使用经典推理。
 
-[Lean · universalAndExistentialJudgments](PhilosophyLean/FregeRussellBooks.lean#L12253)
+[Lean · universalAndExistentialJudgments](PhilosophyLean/FregeRussellBooks.lean#L12257)
 
 ### C27
 
@@ -470,7 +470,7 @@ The concept in the definition of immediate succession in §76 is quantified over
 
 **范围**　§76 给出的见证可以是另一个与 G 等数的概念。借配对把原来取出的对象移到 G 下，两端各去一项，余下的仍可配齐，才得到关于指定的 G 的说法。
 
-[Lean · successionByDeletingFromTheGivenConcept](PhilosophyLean/FregeRussellBooks.lean#L12236)
+[Lean · successionByDeletingFromTheGivenConcept](PhilosophyLean/FregeRussellBooks.lean#L12240)
 
 ### C28
 
@@ -486,7 +486,7 @@ Section 83 requires that no finite number follow itself. Frege says in §84 that
 
 **范围**　用同一个 F 占据紧接两端的概念位置，再由 §83 的无环性排除有限。反向只用自接。§84 说 ∞₁ 跟随自身。这里取「有限数」为 F，删去零，即可补出紧接自身这一步。
 
-[Lean · selfSuccessionAndInfinity](PhilosophyLean/FregeRussellBooks.lean#L12267)
+[Lean · selfSuccessionAndInfinity](PhilosophyLean/FregeRussellBooks.lean#L12271)
 
 ### C29
 
@@ -502,7 +502,7 @@ Frege cites the last numbered formula of the Begriffsschrift for the comparison 
 
 **范围**　§91 引式 133 说的是共同起点以后的两项可比较。这里用在从零起的列。若一项正是零，须另取 §81 允许相同的条款。其余情形由该式和跟随的传递得到包含。
 
-[Lean · nestedSegmentsOfFiniteNumbers](PhilosophyLean/FregeRussellBooks.lean#L12279)
+[Lean · nestedSegmentsOfFiniteNumbers](PhilosophyLean/FregeRussellBooks.lean#L12283)
 
 ## Russell · Introduction to Mathematical Philosophy
 
@@ -536,7 +536,7 @@ Russell distinguishes the simple interchange of two disjuncts in principle (3) f
 
 **范围**　前两项交换，末项不动。以非 p 和非 q 占前两处，就从 p 蕴涵（q 蕴涵 r）转到 q 蕴涵（p 蕴涵 r）。
 
-[Lean · fourth](PhilosophyLean/FregeRussellBooks.lean#L12374)
+[Lean · fourth](PhilosophyLean/FregeRussellBooks.lean#L12378)
 
 ### C32
 
@@ -552,7 +552,7 @@ The fifth principle holds one disjunct fixed as an implication changes the other
 
 **范围**　令 p₁、p₂、p₃ 依次表示 p 蕴涵 q、q 蕴涵 r、p 蕴涵 r。两处同添非 p，得到的 A 是 p₂ 蕴涵（p₁ 蕴涵 p₃）。
 
-[Lean · fifth](PhilosophyLean/FregeRussellBooks.lean#L12380)
+[Lean · fifth](PhilosophyLean/FregeRussellBooks.lean#L12384)
 
 ### C33
 
@@ -568,7 +568,7 @@ Russell gives this proof to explain two uses of a principle of deduction. The in
 
 **范围**　第四条的实例 B 以前一步 A 为前件，以 p₁ 蕴涵（p₂ 蕴涵 p₃）为后件。分离时真正交给规则的两项是 A 和 B。
 
-[Lean · ordered_chain](PhilosophyLean/FregeRussellBooks.lean#L12385)
+[Lean · ordered_chain](PhilosophyLean/FregeRussellBooks.lean#L12389)
 
 ### C34
 
@@ -602,7 +602,7 @@ At 4.011 a printed proposition hardly looks like a picture. Musical notation is 
 
 **范围**　读法只须在实际生成的记录上成功，其他输入可以不给结果。证明从产生同一记录的场合中任选一次作代表，取得这样的函数。音乐家读谱本有通则可循。附证从刻纹写成总谱，再从谱读回交响曲。
 
-[Lean · usableRule](PhilosophyLean/LanguageConstruction.lean#L10049) · [fromGroove](Passages.lean#L66)
+[Lean · usableRule](PhilosophyLean/LanguageConstruction.lean#L10051) · [fromGroove](Passages.lean#L66)
 
 ### C36
 
@@ -618,7 +618,7 @@ At 4.0141 the symphony can be derived both from the score and from the line on t
 
 **范围**　给定这两种记法，交响曲不同，谱必不同，刻纹也必不同。所以只需考察同一交响曲的各个场合。附证把总谱译成唱片的记法，再循刻纹经交响曲写回谱，说明来回之后仍能从谱读出原曲。
 
-[Lean · discAndScore](PhilosophyLean/LanguageConstruction.lean#L10065) · [returnToNotation](Passages.lean#L69)
+[Lean · discAndScore](PhilosophyLean/LanguageConstruction.lean#L10067) · [returnToNotation](Passages.lean#L69)
 
 ### C37
 
@@ -634,7 +634,7 @@ At 4.0141 the 1921 printing, p. 213, has only a reference to supplement no. 72. 
 
 **范围**　按指定的投射规则写成的谱可以直接由刻纹取得。因为读谱能读回乐曲，相同的谱也就给出相同的交响曲。附证再说明从谱出发走完一趟，重得原谱的充要条件是这份谱本来就能依该规则写出。
 
-[Lean · scoreFromTheSymphony](PhilosophyLean/LanguageConstruction.lean#L10077) · [exactOnProjected](Passages.lean#L75)
+[Lean · scoreFromTheSymphony](PhilosophyLean/LanguageConstruction.lean#L10079) · [exactOnProjected](Passages.lean#L75)
 
 ### C38
 
@@ -650,7 +650,7 @@ At 5.12 the 1922 German text makes all truth-grounds of the second proposition, 
 
 **范围**　依 1922 年版，令 q 真的每个赋值也令 p 真。参照 4.463，以被排除的赋值表示内容，包含方向便随取补而反转。5.12 用 wenn 引出一个条件，式中的充要关系来自对单前提推出与内容包含的定义。
 
-[Lean · senseInclusion](PhilosophyLean/LanguageConstruction.lean#L155)
+[Lean · senseInclusion](PhilosophyLean/LanguageConstruction.lean#L156)
 
 ### C39
 
@@ -666,7 +666,7 @@ By 5.124 a proposition affirms every proposition that follows from it. The conju
 
 **范围**　参照 4.46–4.463，把有意义（sinnvoll）落实为能真也能假。若有一个这样的句子同时肯定两者，从它取一个真例就得到共同根据。反过来用合取，拿共同根据作它的真例，再取 p 的一个假例作它的假例。
 
-[Lean · commonAssertion](PhilosophyLean/LanguageConstruction.lean#L2076)
+[Lean · commonAssertion](PhilosophyLean/LanguageConstruction.lean#L2077)
 
 ## Carnap · The Logical Structure of the World
 
@@ -684,7 +684,7 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **范围**　Reports 只把三个数分别定为 3、2、4。抵触来自另加的合计规则。附证把抵触当作前提，才得到算术句进入知识领域的结论。归入这一领域与断定句子为真分属两步。
 
-[Lean · apple_rule](PhilosophyLean/LanguageConstruction.lean#L9613) · [appleAdmission](Passages.lean#L92)
+[Lean · apple_rule](PhilosophyLean/LanguageConstruction.lean#L9615) · [appleAdmission](Passages.lean#L92)
 
 ### C41
 
@@ -700,7 +700,7 @@ We vary the convention used to count the apples. Counting one apple in both stoc
 
 **范围**　准许两人共同占有是这里增设的变例。分别计数时同一只苹果可能算了两遍，合计时只算一次。改变的是报告中合计的算法，三加二仍等于五。
 
-[Lean · apples](PhilosophyLean/LanguageConstruction.lean#L10530) · [appleAdmission](Passages.lean#L92)
+[Lean · apples](PhilosophyLean/LanguageConstruction.lean#L10532) · [appleAdmission](Passages.lean#L92)
 
 ### C42
 
@@ -716,7 +716,7 @@ Carnap proposes extending a shared field by confirmation or contradiction and th
 
 **范围**　R 可把一组材料与一项判断联系起来，材料不必只有一项，式中也未要求它有限。归纳用到每项根据均已在域内。判断是真是假、具体联系是否构成证实或抵触，仍须另查。
 
-[Lean · minimal](PhilosophyLean/LanguageConstruction.lean#L9588) · [extendByConflict](Passages.lean#L106)
+[Lean · minimal](PhilosophyLean/LanguageConstruction.lean#L9590) · [extendByConflict](Passages.lean#L106)
 
 ### C43
 
@@ -732,7 +732,7 @@ Carnap distinguishes holding a report or a revelation true from faith as an inne
 
 **范围**　这里直接假定 R 对整个起始范围和该判断成立。单说判断来自启示还没有给出证实或抵触关系。即使找到了这样的关系，判断进入知识领域，真假仍待考察。
 
-[Lean · contact](PhilosophyLean/LanguageConstruction.lean#L9606) · [extendByConflict](Passages.lean#L106)
+[Lean · contact](PhilosophyLean/LanguageConstruction.lean#L9608) · [extendByConflict](Passages.lean#L106)
 
 ### C44
 
@@ -748,7 +748,7 @@ Carnap compares the content of an ineffable vision to an island with no route fr
 
 **范围**　岛内各项起初都不在域中。此后每次要引入岛内一项都须先有岛内材料，这就截断了所有间接路线。仅仅同起点没有直接联系还不够。若用来解释不可言说的内容，仍须论证隔绝条件，区分体验状态和所称的内容。
 
-[Lean · island](PhilosophyLean/LanguageConstruction.lean#L9597) · [extendByConflict](Passages.lean#L106)
+[Lean · island](PhilosophyLean/LanguageConstruction.lean#L9599) · [extendByConflict](Passages.lean#L106)
 
 ## MacFarlane · Assessment Sensitivity: Relative Truth and Its Applications
 
@@ -866,7 +866,7 @@ The skilled player acts with the avatar. Beliefs and desires about the virtual w
 
 **范围**　这里取长时间使用同一化身、已经熟练的玩家。两处都指同一项意向。第二项前提采用第 14 页对身体行动的分析。
 
-[Lean · actingWithAvatar](PhilosophyLean/RelativityBooks.lean#L5737)
+[Lean · actingWithAvatar](PhilosophyLean/RelativityBooks.lean#L5742)
 
 ### C52
 
@@ -882,7 +882,7 @@ The musician in the suit gives Velleman his analogy for the acquisition of a tra
 
 **范围**　第 21 页从乐手穿上西装说到玩家，原文用 should。第二项前提写入这个类比所许可的预期。后文玩家说自己害羞，维勒曼用这句话印证推断。这里没有把所有玩家都已养成相应性情写进结论。
 
-[Lean · growingIntoTheSuit](PhilosophyLean/RelativityBooks.lean#L5750)
+[Lean · growingIntoTheSuit](PhilosophyLean/RelativityBooks.lean#L5755)
 
 ### C53
 
@@ -898,7 +898,7 @@ Velleman describes a hybrid of a fictional body and a real mind. This same mind 
 
 **范围**　x、y 在第 21 页分别指虚拟身体与真实心灵结合的生灵、生活在现实中的人。ofCreature 把每项构想的对象记为一个。两项构想即使所述性情相同，也能依对象区分。
 
-[Lean · selvesOfOneMind](PhilosophyLean/RelativityBooks.lean#L5763) · [indexAvowal](Passages.lean#L145)
+[Lean · selvesOfOneMind](PhilosophyLean/RelativityBooks.lean#L5768) · [indexAvowal](Passages.lean#L145)
 
 ## Weatherson · Knowledge: A Human Interest Story
 

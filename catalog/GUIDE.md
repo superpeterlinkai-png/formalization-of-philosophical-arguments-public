@@ -79,6 +79,7 @@
 
 | 范围 | 记录 |
 | --- | --- |
+| 原典与形式化 | [九组编号命题及相关文字的独立双评](../corpus/review/README.md) · [逐条记录](../corpus/data/source_pairs.jsonl) |
 | 基础库及论文案例 | [基础命题](../corpus/REVIEW.md) · [十七篇回译抽查](../corpus/SECOND_REVIEW.md) · [前提检验](../corpus/TranslationTests.lean) |
 | 编号命题和读本 | [逐条回译](../corpus/NUMBERED_REVIEW.md) · [读本回译](../corpus/READER_REVIEW.md) · [同题两次判读](../corpus/REPEATED_REVIEW.md) |
 | 复读及补证 | [编号命题复核](../corpus/RETAINED_REVIEW.md) · [校读证明](../corpus/COMPANION_REVIEW.md) · [后续判读](../corpus/FOLLOWUP_REVIEW.md) · [改动前提后的检验](../corpus/systems/VARIANTS.md) |

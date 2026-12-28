@@ -1,6 +1,6 @@
 # 罗素的蕴涵推理与尼科德的单一原始命题
 
-[罗素章](../systems/Russell.md) · [第十四章原有证明](../PhilosophyLean/FregeRussellBooks.lean#L12373) · [尼科德的推导](checks/Nicod.lean) · [蕴涵与情形](checks/Implication.lean)
+[罗素章](../systems/Russell.md) · [第十四章原有证明](../PhilosophyLean/FregeRussellBooks.lean#L12377) · [尼科德的推导](checks/Nicod.lean) · [蕴涵与情形](checks/Implication.lean)
 
 刘易斯在《严格蕴涵的演算》末尾写了一段教师对学生的答话。教师说定理是真的，自己已经证明过它。既然任何命题都蕴涵一个真的命题，学生的公设当然也就蕴涵他的定理。
 
@@ -14,7 +14,7 @@
 
 1. 第五条 (q ⊃ r) ⊃ ((p ∨ q) ⊃ (p ∨ r))。拿 ¬p 代 p，得到 A，即 **p₂ ⊃ (p₁ ⊃ p₃)**。
 2. 第四条 (x ∨ (y ∨ z)) ⊃ (y ∨ (x ∨ z))。给 x、y、z 分别代入 ¬p₂、¬p₁、p₃，得到 B，即 **A ⊃ (p₁ ⊃ (p₂ ⊃ p₃))**。
-3. [ordered_chain](../PhilosophyLean/FregeRussellBooks.lean#L12385)以第五条所得的 A 当作断定了的前提，把第四条所得的 B 用于从 A 到所需式的过渡。这里既检验结论的内容，也可以核对哪一式在这一步作什么用。
+3. [ordered_chain](../PhilosophyLean/FregeRussellBooks.lean#L12389)以第五条所得的 A 当作断定了的前提，把第四条所得的 B 用于从 A 到所需式的过渡。这里既检验结论的内容，也可以核对哪一式在这一步作什么用。
 
 [《数学原理》卷一第 100–101 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_100>)的号数是 ∗1·2 至 ∗1·6。∗1·5 叫 *Assoc.*，是上面这种把第一、二项对调的式子，光移动括号还拿不到它。这里引用的是原来列为原始命题的五条，未声称互相独立。
 
@@ -42,7 +42,7 @@
 
 注意 P 里 q 靠前，规则 II 里 q 在最后。已知 P，照规则能从 III 取得 Q。即使看得出 π 是自身蕴涵，这时尚不能径自取出 π。这时 π、Q 在同一式中出现，尚未取得把二者各自断定的许可。
 
-[原表里的 nicod 和 nicod_step](../PhilosophyLean/FregeRussellBooks.lean#L12391)验了 III 在 32 种真假组合下都真，也验了规则 II 保真。要做[第 36 页](<https://upload.wikimedia.org/wikipedia/commons/1/18/Proceedings_of_the_Cambridge_Philosophical_Society%2C_Mathematical_and_physical_sciences_%28IA_proceedingsofcam1920191721camb%29.pdf#page=50>)开头的推导，另设 `Form` 和 `Ded`。前一个生成树形的公式。后一个只许用 III 的代入例和规则 II 生成推导。`sound` 说明所有这样推得的式子在二值下都真。下面从头演绎不调用这个方向的逆命题。
+[原表里的 nicod 和 nicod_step](../PhilosophyLean/FregeRussellBooks.lean#L12395)验了 III 在 32 种真假组合下都真，也验了规则 II 保真。要做[第 36 页](<https://upload.wikimedia.org/wikipedia/commons/1/18/Proceedings_of_the_Cambridge_Philosophical_Society%2C_Mathematical_and_physical_sciences_%28IA_proceedingsofcam1920191721camb%29.pdf#page=50>)开头的推导，另设 `Form` 和 `Ded`。前一个生成树形的公式。后一个只许用 III 的代入例和规则 II 生成推导。`sound` 说明所有这样推得的式子在二值下都真。下面从头演绎不调用这个方向的逆命题。
 
 ## 从代入和分离第一次得到 π
 

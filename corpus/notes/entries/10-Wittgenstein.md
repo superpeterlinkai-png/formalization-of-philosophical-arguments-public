@@ -46,7 +46,7 @@
 
 ### 2889
 
-推论　[`possibilitiesFromForm`](../../PhilosophyLean/LanguageConstruction.lean#L1259) · [原书 2.0124](../Tractatus-lines.md#20124)
+推论　[`possibilitiesFromForm`](../../PhilosophyLean/LanguageConstruction.lean#L1260) · [原书 2.0124](../Tractatus-lines.md#20124)
 
 知道每件物作左项、作右项时分别有哪些结合方式可用，就能定出可能的对象对。反过来，知道所有可能的对象对，也能定出每件物作左项和作右项时是否有可能的搭档。
 
@@ -58,7 +58,7 @@
 
 ### 2890
 
-概念与条件　[`canFlipExactly`](../../PhilosophyLean/LanguageConstruction.lean#L1276) · [原书 2.014](../Tractatus-lines.md#2014)
+概念与条件　[`canFlipExactly`](../../PhilosophyLean/LanguageConstruction.lean#L1277) · [原书 2.014](../Tractatus-lines.md#2014)
 
 从一个容许的情形出发，一对对象能够结合，恰在可以只改变这一结合成立与否而仍得到容许的情形时。
 
@@ -78,7 +78,7 @@
 
 ### 2891
 
-推论　[`patchAndColour`](../../PhilosophyLean/LanguageConstruction.lean#L1298) · [原书 2.0131](../Tractatus-lines.md#20131)
+推论　[`patchAndColour`](../../PhilosophyLean/LanguageConstruction.lean#L1299) · [原书 2.0131](../Tractatus-lines.md#20131)
 
 设每个容许的情形中这块斑点都有颜色，却可以不红。它在某个容许的情形中就有一种异于红的颜色。可见有颜色还没定下它是红的。
 
@@ -110,9 +110,9 @@
 
 ### 2893
 
-概念与条件　[`senseDepends`](../../PhilosophyLean/LanguageConstruction.lean#L1328) · [原书 2.0211](../Tractatus-lines.md#20211)
+概念与条件　[`senseDepends`](../../PhilosophyLean/LanguageConstruction.lean#L1329) · [原书 2.0211](../Tractatus-lines.md#20211)
 
-设左边的名称须在 q 为真时才有所指，右边的名称总有所指。整句能够判真或判假，恰在 q 真时。
+设左边的名称恰在 q 为真时有所指，右边的名称总有所指。整句能够判真或判假，恰在 q 真时。
 
 ~~~text
 ∀(O, A, S : 𝒰) (obj : S → O) (req : S → Option(Formula(A))) (test : O → O → Formula(A)) (x, y : S) (q : Formula(A)) . req(x) = some(q) ⟶ req(y) = none ⟶ (∀(w : A → 𝔹) . (∃(b : 𝔹) . readPair(obj, req, test, x, y, w) = some(b)) ↔ Ground(q, w))
@@ -122,7 +122,7 @@
 
 ### 2894
 
-推论　[`flipReference`](../../PhilosophyLean/LanguageConstruction.lean#L1337) · [原书 2.0211](../Tractatus-lines.md#20211)
+推论　[`flipReference`](../../PhilosophyLean/LanguageConstruction.lean#L1338) · [原书 2.0211](../Tractatus-lines.md#20211)
 
 左名有所指以可能的结合 p 成立为条件，右名无此条件。能只改变 p 成立与否，使原先可判真假的句子无从比较，或者使原先无从比较的句子可以判真假。
 
@@ -134,7 +134,7 @@
 
 ### 2895
 
-推论　[`noUnconditionalPicture`](../../PhilosophyLean/LanguageConstruction.lean#L1354) · [原书 2.0212](../Tractatus-lines.md#20212)
+推论　[`noUnconditionalPicture`](../../PhilosophyLean/LanguageConstruction.lean#L1355) · [原书 2.0212](../Tractatus-lines.md#20212)
 
 若分析到末了，每个名称都依赖一个可能为假的命题，那么任给两个名称组成的图，总有一种情形使它无从与实情比较。
 
@@ -154,7 +154,7 @@
 
 ### 2896
 
-推论　[`componentsAndDescription`](../../PhilosophyLean/LanguageConstruction.lean#L1368) · [原书 2.0201](../Tractatus-lines.md#20201)
+推论　[`componentsAndDescription`](../../PhilosophyLean/LanguageConstruction.lean#L1369) · [原书 2.0201](../Tractatus-lines.md#20201)
 
 把一项肯定陈述分析为关于成分的陈述和一组描述。成分之说与每条描述都真，原句就真。只要有一条描述为假，原句就假。
 
@@ -162,11 +162,11 @@
 ∀(W, I : 𝒰) (assertion, constituents : W → Prop) (description : I → W → Prop) . (∀(w : W) . assertion(w) ↔ constituents(w) ∧ (∀(i : I) . description(i,w))) ⟶ (∀(w : W) . (constituents(w) ⟶ (∀(i : I) . description(i,w)) ⟶ assertion(w)) ∧ ((∃(i : I) . ¬description(i,w)) ⟶ ¬assertion(w)))
 ~~~
 
-**范围**　依 2.0201 把分解所得的诸句合取起来，描述可以不止一句。这里已能逐句判断真假。
+**范围**　依 2.0201 把分解所得的诸句合取起来，描述可以不止一句。这里只用各句在给定世界中的真值条件。
 
 ### 2897
 
-推论　[`failedDescription`](../../PhilosophyLean/LanguageConstruction.lean#L1380) · [原书 3.24](../Tractatus-lines.md#324)
+推论　[`failedDescription`](../../PhilosophyLean/LanguageConstruction.lean#L1381) · [原书 3.24](../Tractatus-lines.md#324)
 
 以 q 表示描述，以 p 表示关于成分的陈述。q 不真，q 与 p 的合取便假。
 
@@ -186,7 +186,7 @@
 
 ### 2898
 
-推论　[`unmarkedMeansDisagreement`](../../PhilosophyLean/LanguageConstruction.lean#L1909) · [原书 4.43](../Tractatus-lines.md#443)
+推论　[`unmarkedMeansDisagreement`](../../PhilosophyLean/LanguageConstruction.lean#L1910) · [原书 4.43](../Tractatus-lines.md#443)
 
 给定每行有没有标 W，就有唯一一列真假值，恰在标了 W 的行是真，余下每行都是假。
 
@@ -198,7 +198,7 @@
 
 ### 2899
 
-推论　[`noPartialTable`](../../PhilosophyLean/LanguageConstruction.lean#L1820) · [原书 2.0212](../Tractatus-lines.md#20212)
+推论　[`noPartialTable`](../../PhilosophyLean/LanguageConstruction.lean#L1821) · [原书 2.0212](../Tractatus-lines.md#20212)
 
 若每个末端名称都有可以落空的指称条件，给定一对这样的名称，便没有一列完整的真假值能在每个情形下如实写出比较结果。
 
@@ -218,7 +218,7 @@
 
 ### 2900
 
-概念与条件　[`unrestrictedOutside`](../../PhilosophyLean/LanguageConstruction.lean#L6319) · [原书 4.0641](../Tractatus-lines.md#40641)
+概念与条件　[`unrestrictedOutside`](../../PhilosophyLean/LanguageConstruction.lean#L6320) · [原书 4.0641](../Tractatus-lines.md#40641)
 
 若否定只把已有的真假倒转，那么它在整个逻辑空间里恰好在原句真域之外为真，等价于原句在每一处都能判真假。
 
@@ -230,7 +230,7 @@
 
 ### 2901
 
-概念与条件　[`relativeOutside`](../../PhilosophyLean/LanguageConstruction.lean#L6334) · [原书 4.064](../Tractatus-lines.md#4064)
+概念与条件　[`relativeOutside`](../../PhilosophyLean/LanguageConstruction.lean#L6335) · [原书 4.064](../Tractatus-lines.md#4064)
 
 在给定位置，否定真，恰在原句有真值且不真时。
 
@@ -242,7 +242,7 @@
 
 ### 2902
 
-概念与条件　[`pairCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L6347) · [原书 3.203](../Tractatus-lines.md#3203)
+概念与条件　[`pairCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L6348) · [原书 3.203](../Tractatus-lines.md#3203)
 
 按先取两个名称的所指再作比较的读法，处处可比较恰好要求两名各处都有所指。
 
@@ -254,7 +254,7 @@
 
 ### 2903
 
-推论　[`contingentEnds`](../../PhilosophyLean/LanguageConstruction.lean#L6371) · [原书 4.0641](../Tractatus-lines.md#40641)
+推论　[`contingentEnds`](../../PhilosophyLean/LanguageConstruction.lean#L6372) · [原书 4.0641](../Tractatus-lines.md#40641)
 
 设名称附有的条件各自可以落空。前述二元句的否定恰在整个空间中原句真域以外为真，当且仅当两名都无附加条件。
 
@@ -274,7 +274,7 @@
 
 ### 2904
 
-推论　[`theFixedAndTheChanging`](../../PhilosophyLean/LanguageConstruction.lean#L6387) · [原书 2.0271](../Tractatus-lines.md#20271)
+推论　[`theFixedAndTheChanging`](../../PhilosophyLean/LanguageConstruction.lean#L6388) · [原书 2.0271](../Tractatus-lines.md#20271)
 
 设每个设想的世界同现实共有那些对象。一项配置在一个世界里成立，在另一个里不成立。两世界所有的对象仍相同，成立的配置却不会全相同。
 
@@ -286,7 +286,7 @@
 
 ### 2905
 
-推论　[`objectsAndFixedForm`](../../PhilosophyLean/LanguageConstruction.lean#L8577) · [原书 2.026](../Tractatus-lines.md#2026)
+推论　[`objectsAndFixedForm`](../../PhilosophyLean/LanguageConstruction.lean#L8578) · [原书 2.026](../Tractatus-lines.md#2026)
 
 每个设想的世界都与现实有一个共同的固定形式。若只有存在对象才能有固定形式，现实和每个设想的世界便都得有对象。
 
@@ -298,7 +298,7 @@
 
 ### 2906
 
-推论　[`oneCatalogue`](../../PhilosophyLean/LanguageConstruction.lean#L8587) · [原书 2.022](../Tractatus-lines.md#2022)
+推论　[`oneCatalogue`](../../PhilosophyLean/LanguageConstruction.lean#L8588) · [原书 2.022](../Tractatus-lines.md#2022)
 
 若各世界同现实各有一个共同的形式，且凡表出现实形式的写法都给出相同的可能结构，便可选定一种写法，使每个世界都有一种写法同它逐项相合。
 
@@ -318,7 +318,7 @@
 
 ### 2907
 
-概念与条件　[`recoverDomain`](../../PhilosophyLean/LanguageConstruction.lean#L8611) · [原书 2.011](../Tractatus-lines.md#2011)
+概念与条件　[`recoverDomain`](../../PhilosophyLean/LanguageConstruction.lean#L8612) · [原书 2.011](../Tractatus-lines.md#2011)
 
 在只取二元结合的读法下，一物在对象域里，恰在它能占据某个可能的对象对中的一个位置时。
 
@@ -330,7 +330,7 @@
 
 ### 2908
 
-推论　[`emptySpaceOfPossibilities`](../../PhilosophyLean/LanguageConstruction.lean#L8677) · [原书 2.013](../Tractatus-lines.md#2013)
+推论　[`emptySpaceOfPossibilities`](../../PhilosophyLean/LanguageConstruction.lean#L8678) · [原书 2.013](../Tractatus-lines.md#2013)
 
 给定一个对象，即便一个结合都不成立，仍有这件物能够参与的结合。取这样一项结合，物在其中有位置，结合却不成立。
 
@@ -342,7 +342,7 @@
 
 ### 2909
 
-推论　[`domainTransfer`](../../PhilosophyLean/LanguageConstruction.lean#L8620) · [原书 2.0141](../Tractatus-lines.md#20141)
+推论　[`domainTransfer`](../../PhilosophyLean/LanguageConstruction.lean#L8621) · [原书 2.0141](../Tractatus-lines.md#20141)
 
 若一个满射在两个方向都保持各对能否结合不变，那么一项在原来对象域中，恰在它所对应的项在新对象域中时。
 
@@ -354,7 +354,7 @@
 
 ### 2910
 
-推论　[`fixedDomain`](../../PhilosophyLean/LanguageConstruction.lean#L8640) · [原书 2.023](../Tractatus-lines.md#2023)
+推论　[`fixedDomain`](../../PhilosophyLean/LanguageConstruction.lean#L8641) · [原书 2.023](../Tractatus-lines.md#2023)
 
 若各世界里可能的结合都同现实一样，则任意两个世界的对象域也相同。
 
@@ -366,9 +366,9 @@
 
 ### 2911
 
-推论　[`catalogueObjects`](../../PhilosophyLean/LanguageConstruction.lean#L8648) · [原书 2.023](../Tractatus-lines.md#2023)
+推论　[`catalogueObjects`](../../PhilosophyLean/LanguageConstruction.lean#L8649) · [原书 2.023](../Tractatus-lines.md#2023)
 
-若每个世界同现实共有的形式都能完整给出当地的可能结合，就能选定一种形式的表示来列出各世界的全部可能结合，各世界的对象域也相同。
+设每个世界都至少有一种形式同现实共有。再设对每个世界，它所具有的每一种形式都完整列出该世界可能的对象对。那么现实具有的一种形式可列出各世界全部可能的对象对，各世界的对象域也相同。
 
 ~~~text
 ∀(W, F, O : 𝒰) (d : W → Field(O)) (has : W → F → Prop) (permits : F → O × O → Prop) (actual : W) . (∀(w : W) . ∃(f : F) . has(actual, f) ∧ has(w, f)) ⟶ (∀(w : W) (f : F) . has(w, f) ⟶ (∀(p : O × O) . permits(f, p) ↔ possible(d(w), p))) ⟶ (∃(f : F) . has(actual, f) ∧ (∀(w : W) (p : O × O) . permits(f, p) ↔ possible(d(w), p))) ∧ (∀(u, v : W) (o : O) . present(d(u), o) ↔ present(d(v), o))
@@ -378,7 +378,7 @@
 
 ### 2912
 
-推论　[`knowingPossibleOccurrences`](../../PhilosophyLean/LanguageConstruction.lean#L8665) · [原书 2.0123](../Tractatus-lines.md#20123)
+推论　[`knowingPossibleOccurrences`](../../PhilosophyLean/LanguageConstruction.lean#L8666) · [原书 2.0123](../Tractatus-lines.md#20123)
 
 若认识对象须知道它的一切可能的出现方式，那么发现一种从前不知道的可能结合，就表明从前还谈不上这样认识该对象。
 
@@ -398,7 +398,7 @@
 
 ### 2913
 
-推论　[`formAndMaterialProperty`](../../PhilosophyLean/LanguageConstruction.lean#L8726) · [原书 2.0231](../Tractatus-lines.md#20231)
+推论　[`formAndMaterialProperty`](../../PhilosophyLean/LanguageConstruction.lean#L8727) · [原书 2.0231](../Tractatus-lines.md#20231)
 
 设一种性质恰在某个可能的配置成立时才有。给定任一容许的世界，仍能保持对象的形式不变，只改变这个配置成立与否，使该性质的有无也随之而变。
 
@@ -418,7 +418,7 @@
 
 ### 2914
 
-推论　[`twinBarrier`](../../PhilosophyLean/LanguageConstruction.lean#L1700) · [原书 2.02331](../Tractatus-lines.md#202331)
+推论　[`twinBarrier`](../../PhilosophyLean/LanguageConstruction.lean#L1701) · [原书 2.02331](../Tractatus-lines.md#202331)
 
 另有一物与所指的物有别，却在所有可用的性质上都相同。就不能用这些性质组成的真值函项单独挑出所指的物。
 
@@ -430,7 +430,7 @@
 
 ### 2915
 
-概念与条件　[`allMarks`](../../PhilosophyLean/LanguageConstruction.lean#L1710) · [原书 2.02331](../Tractatus-lines.md#202331)
+概念与条件　[`allMarks`](../../PhilosophyLean/LanguageConstruction.lean#L1711) · [原书 2.02331](../Tractatus-lines.md#202331)
 
 若容许按全部性质作任意判断，就能单独指出一物，当且仅当没有另一物具备同一整套性质。
 
@@ -442,7 +442,7 @@
 
 ### 2916
 
-辅助引理　[`bounded`](../../PhilosophyLean/LanguageConstruction.lean#L1721) · [原书 2.02331](../Tractatus-lines.md#202331)
+辅助引理　[`bounded`](../../PhilosophyLean/LanguageConstruction.lean#L1722) · [原书 2.02331](../Tractatus-lines.md#202331)
 
 把性质用自然数编号。每个有限真值公式都有一个上界，凡在界下各项相合的赋值，在这个公式上也相合。
 
@@ -454,7 +454,7 @@
 
 ### 2917
 
-例证　[`uniqueButNoFiniteDescription`](../../PhilosophyLean/LanguageConstruction.lean#L1745) · [原书 2.02331](../Tractatus-lines.md#202331)
+例证　[`uniqueButNoFiniteDescription`](../../PhilosophyLean/LanguageConstruction.lean#L1746) · [原书 2.02331](../Tractatus-lines.md#202331)
 
 让目标有全部性质，其余第 n 件物只缺第 n 项性质。用全部性质能指出目标，任何一个有限真值公式却都做不到。
 
@@ -474,7 +474,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2918
 
-推论　[`unchangingItem`](../../PhilosophyLean/LanguageConstruction.lean#L8691) · [原书 2.024](../Tractatus-lines.md#2024)
+推论　[`unchangingItem`](../../PhilosophyLean/LanguageConstruction.lean#L8692) · [原书 2.024](../Tractatus-lines.md#2024)
 
 若每个复合物的存在都有赖于某一特定的配置实际成立，则在一切容许的世界中都存在的项不能是复合物。
 
@@ -486,7 +486,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2919
 
-推论　[`separateFailure`](../../PhilosophyLean/LanguageConstruction.lean#L8703) · [原书 2.024](../Tractatus-lines.md#2024)
+推论　[`separateFailure`](../../PhilosophyLean/LanguageConstruction.lean#L8704) · [原书 2.024](../Tractatus-lines.md#2024)
 
 若每项条件各有一个容许的世界使之落空，那么处处存在的东西就不可能以其中某一项为存在的必要条件。
 
@@ -498,7 +498,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2920
 
-推论　[`whyObjectsAreSimple`](../../PhilosophyLean/LanguageConstruction.lean#L8714) · [原书 2.021](../Tractatus-lines.md#2021)
+推论　[`whyObjectsAreSimple`](../../PhilosophyLean/LanguageConstruction.lean#L8715) · [原书 2.021](../Tractatus-lines.md#2021)
 
 若每个对象都不依实情而存立，每个复合物的存在却离不开某项特定配置，且任一配置都可落空，那么对象不能是复合物。
 
@@ -518,7 +518,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2921
 
-概念与条件　[`negativeFromPositive`](../../PhilosophyLean/LanguageConstruction.lean#L8745) · [原书 2.05](../Tractatus-lines.md#205)
+概念与条件　[`negativeFromPositive`](../../PhilosophyLean/LanguageConstruction.lean#L8746) · [原书 2.05](../Tractatus-lines.md#205)
 
 若双方全部肯定事实相同，成立的事态在各自那里都可能，那么两边的否定事实也完全相同，恰在可能事态的范围相同时。
 
@@ -530,7 +530,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2922
 
-推论　[`anyTwo`](../../PhilosophyLean/LanguageConstruction.lean#L8767) · [原书 2.061](../Tractatus-lines.md#2061)
+推论　[`anyTwo`](../../PhilosophyLean/LanguageConstruction.lean#L8768) · [原书 2.061](../Tractatus-lines.md#2061)
 
 若已有一个容许的情形，并能只改任意一项，则不同的两个事态，任取它们各自成立或不成立的搭配，都能实现。
 
@@ -542,7 +542,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2923
 
-推论　[`noInferenceFromAnother`](../../PhilosophyLean/LanguageConstruction.lean#L8784) · [原书 2.062](../Tractatus-lines.md#2062)
+推论　[`noInferenceFromAnother`](../../PhilosophyLean/LanguageConstruction.lean#L8785) · [原书 2.062](../Tractatus-lines.md#2062)
 
 对两个不同的事态，给定前一个成立或不成立，都不能由此推出后一个成立，也不能推出它不成立。
 
@@ -554,7 +554,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2924
 
-推论　[`combinationsOfStates`](../../PhilosophyLean/LanguageConstruction.lean#L8794) · [原书 4.27](../Tractatus-lines.md#427)
+推论　[`combinationsOfStates`](../../PhilosophyLean/LanguageConstruction.lean#L8795) · [原书 4.27](../Tractatus-lines.md#427)
 
 给定一种容许的情形，若可单独改变任意一个事态，就能把有限列表中的各项改成指定的情形，列表以外仍全照旧。
 
@@ -586,7 +586,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2926
 
-推论　[`correlationsInAPicture`](../../PhilosophyLean/LanguageConstruction.lean#L8917) · [原书 2.1513](../Tractatus-lines.md#21513)
+推论　[`correlationsInAPicture`](../../PhilosophyLean/LanguageConstruction.lean#L8918) · [原书 2.1513](../Tractatus-lines.md#21513)
 
 固定图上各处的安排。按第一种配属同实情相合，改按另一种配属也相合，恰在图中每处两种配属所及的事态都同样成立或同样不成立时。
 
@@ -598,7 +598,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2927
 
-概念与条件　[`possiblePicture`](../../PhilosophyLean/LanguageConstruction.lean#L8831) · [原书 2.151](../Tractatus-lines.md#2151)
+概念与条件　[`possiblePicture`](../../PhilosophyLean/LanguageConstruction.lean#L8832) · [原书 2.151](../Tractatus-lines.md#2151)
 
 依同一配属，图中落在同一事态上的要求一致，并且凡画作成立的结合都可能，恰在有一种容许的情形能同整幅安排相合时。
 
@@ -610,15 +610,15 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2928
 
-推论　[`possibilityOfEachArrangement`](../../PhilosophyLean/LanguageConstruction.lean#L8856) · [原书 2.203](../Tractatus-lines.md#2203)
+推论　[`possibilityOfEachArrangement`](../../PhilosophyLean/LanguageConstruction.lean#L8857) · [原书 2.203](../Tractatus-lines.md#2203)
 
-若每处都对应一种可能的结合，同一结合上的要求也不冲突，就有同图相合的情形。图上任何一项画作没有成立的结合，还能单独改成成立，其余各项照旧。
+若每处都对应一种可能的结合，同一结合上的要求也不冲突，就有同图相合的情形。图上任何一项画作没有成立的结合，还能单独改成成立，所有不同于这一结合的结合照旧。
 
 ~~~text
 ∀(K, O, I : 𝒰) (_inst : DecidableEq(O)) (l, r : O → K → Prop) (π : I → O × O) (mark : I → 𝔹) . (∀(i : I) . fits(l,r,π(i))) ⟶ coherent(π,mark) ⟶ (∃(w : O × O → 𝔹) . legal(l,r,w) ∧ matchesAt(π,mark,w) ∧ (∀(i : I) . mark(i) = false ⟶ (∃(v : O × O → 𝔹) . legal(l,r,v) ∧ v(π(i)) = true ∧ (∀(p : O × O) . p ≠ π(i) ⟶ v(p) = w(p)))))
 ~~~
 
-**范围**　2.201 也说到事态不成立。这里把它当作某个可能结合的不成立，用 1.21 允许的单项变动和对象的可判等性。
+**范围**　图上若有几处表示同一结合，改动同时涉及这几处。2.201 也说到事态不成立。这里把它当作某个可能结合的不成立，用 1.21 允许的单项变动和对象的可判等性。
 
 ## 图像须同现实相比较
 
@@ -630,7 +630,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2929
 
-概念与条件　[`twoComparisons`](../../PhilosophyLean/LanguageConstruction.lean#L8875) · [原书 2.224](../Tractatus-lines.md#2224)
+概念与条件　[`twoComparisons`](../../PhilosophyLean/LanguageConstruction.lean#L8876) · [原书 2.224](../Tractatus-lines.md#2224)
 
 每处所画的结合都可能，对象可判等。指定其中一处，图中各项要求彼此一致，恰在有两个容许的世界，一个相合，一个不合，而且只在该处对应的事态上有别时。
 
@@ -642,7 +642,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2930
 
-概念与条件　[`comparisonNeeded`](../../PhilosophyLean/LanguageConstruction.lean#L8898) · [原书 2.223](../Tractatus-lines.md#2223)
+概念与条件　[`comparisonNeeded`](../../PhilosophyLean/LanguageConstruction.lean#L8899) · [原书 2.223](../Tractatus-lines.md#2223)
 
 若图中所示的结合都可能、标记一致、对象可判等，则知道一批结合成立与否足以确定这幅图的真假，恰在这批结合包含每处所画的结合时。
 
@@ -654,7 +654,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2931
 
-概念与条件　[`truePictures`](../../PhilosophyLean/LanguageConstruction.lean#L8926) · [原书 3.01](../Tractatus-lines.md#301)
+概念与条件　[`truePictures`](../../PhilosophyLean/LanguageConstruction.lean#L8927) · [原书 3.01](../Tractatus-lines.md#301)
 
 只取每次肯定一项结合的图。所有真图合起来足以确定世界，恰在每个可能的结合都有这样的图表示时。
 
@@ -666,7 +666,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2932
 
-推论　[`againstLaw`](../../PhilosophyLean/LanguageConstruction.lean#L8953) · [原书 3.0321](../Tractatus-lines.md#30321)
+推论　[`againstLaw`](../../PhilosophyLean/LanguageConstruction.lean#L8954) · [原书 3.0321](../Tractatus-lines.md#30321)
 
 若给定一个合乎结构条件却违反某条定律的情形，就能把它画出，使它同图相合，所有合乎该定律的容许情形都与图不合。
 
@@ -686,9 +686,9 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2933
 
-推论　[`signsInRelation`](../../PhilosophyLean/LanguageConstruction.lean#L84) · [原书 3.1432](../Tractatus-lines.md#31432)
+推论　[`signsInRelation`](../../PhilosophyLean/LanguageConstruction.lean#L85) · [原书 3.1432](../Tractatus-lines.md#31432)
 
-把两个名称所指的对象按名称在句子中的位置排列。若第一个对象与第二个有这种关系，反向却没有，那么按原排列得真，把两个记号调换位置就得假。
+把两个名称所指的对象按名称在句子中的位置排列。若第一个对象与第二个有这种关系，反向却没有，那么按原排列得真，把两个记号调换位置就得假，两个记号也有别。
 
 ~~~text
 ∀(O, S : 𝒰) (name : S → O) (a, b : S) (w : O × O → 𝔹) . w(⟨name(a),name(b)⟩) = true ⟶ w(⟨name(b),name(a)⟩) = false ⟶ Ground(Formula.atom(pairMap(name,⟨a,b⟩)),w) ∧ ¬Ground(Formula.atom(pairMap(name,⟨b,a⟩)),w) ∧ a ≠ b
@@ -698,7 +698,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2934
 
-推论　[`notesInATheme`](../../PhilosophyLean/LanguageConstruction.lean#L9530) · [原书 3.141](../Tractatus-lines.md#3141)
+推论　[`notesInATheme`](../../PhilosophyLean/LanguageConstruction.lean#L9532) · [原书 3.141](../Tractatus-lines.md#3141)
 
 两个音有别。若一种写法交换二音后仍旧一样，便不能凭这种写法读出它们按什么次序出现。
 
@@ -710,7 +710,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2935
 
-推论　[`projectionTruth`](../../PhilosophyLean/LanguageConstruction.lean#L103) · [原书 3.12](../Tractatus-lines.md#312)
+推论　[`projectionTruth`](../../PhilosophyLean/LanguageConstruction.lean#L104) · [原书 3.12](../Tractatus-lines.md#312)
 
 若按一种对应关系替换每个基本句，两边基本句在各自赋值下同真同假，那么每个复合句的真值也不变。
 
@@ -718,7 +718,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 ∀(A, B : 𝒰) (f : A → B) (w : B → 𝔹) (v : A → 𝔹) . (∀(a : A) . w(f(a)) = v(a)) ⟶ (∀(p : Formula(A)) . eval(w, recode(f, p)) = eval(v, p))
 ~~~
 
-**范围**　从已解释的基本句出发，按否定、析取和联合否定逐层传下去。这一步无须能从替换后的句子还原每个原句。
+**范围**　真值运算这一层另据 5 和 5.3。从已解释的基本句出发，按否定、析取和联合否定逐层传下去。这一步无须能从替换后的句子还原每个原句。
 
 ## 描述落空时否定的辖域
 
@@ -730,7 +730,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2936
 
-推论　[`scopeOfFailure`](../../PhilosophyLean/LanguageConstruction.lean#L9224) · [原书 3.24](../Tractatus-lines.md#324)
+推论　[`scopeOfFailure`](../../PhilosophyLean/LanguageConstruction.lean#L9225) · [原书 3.24](../Tractatus-lines.md#324)
 
 若描述 q 为假，否定「q 与 p 都真」就是真，肯定「q 真而 p 假」却是假。
 
@@ -750,7 +750,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2937
 
-辅助引理　[`tailStep`](../../PhilosophyLean/LanguageConstruction.lean#L1769) · [原书 5.521](../Tractatus-lines.md#5521)
+辅助引理　[`tailStep`](../../PhilosophyLean/LanguageConstruction.lean#L1770) · [原书 5.521](../Tractatus-lines.md#5521)
 
 从第 n 项起全真，恰在第 n 项真、从下一项起也全真时。
 
@@ -762,7 +762,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2938
 
-推论　[`greatestReading`](../../PhilosophyLean/LanguageConstruction.lean#L1780) · [原书 5.521](../Tractatus-lines.md#5521)
+推论　[`greatestReading`](../../PhilosophyLean/LanguageConstruction.lean#L1781) · [原书 5.521](../Tractatus-lines.md#5521)
 
 设在每一处，某项要求都可展开为此处真且下一处仍满足这项要求。若它在 n 处满足，则从 n 起各处都真。
 
@@ -774,7 +774,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2939
 
-推论　[`infiniteComplexity`](../../PhilosophyLean/LanguageConstruction.lean#L1794) · [原书 4.2211](../Tractatus-lines.md#42211)
+推论　[`infiniteComplexity`](../../PhilosophyLean/LanguageConstruction.lean#L1795) · [原书 4.2211](../Tractatus-lines.md#42211)
 
 若任何有限清单都列不尽一件事实所含的事态，任何一项这样的事态中所含的对象也都列不尽，那么给定两份有限清单，仍有清单外的一个事态，其中又有清单外的一个对象。
 
@@ -786,7 +786,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2940
 
-推论　[`noFiniteExpansion`](../../PhilosophyLean/LanguageConstruction.lean#L1806) · [原书 5.521](../Tractatus-lines.md#5521)
+推论　[`noFiniteExpansion`](../../PhilosophyLean/LanguageConstruction.lean#L1807) · [原书 5.521](../Tractatus-lines.md#5521)
 
 仅用编号的原子和有限次真值联结，写不出一个在一切赋值下恰好表示全列都真的公式。
 
@@ -806,7 +806,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2941
 
-推论　[`terminalBelow`](../../PhilosophyLean/LanguageConstruction.lean#L6405) · [原书 3.26](../Tractatus-lines.md#326)
+推论　[`terminalBelow`](../../PhilosophyLean/LanguageConstruction.lean#L6406) · [原书 3.26](../Tractatus-lines.md#326)
 
 若直接成分对整体的关系良基，便可从任一项经零步或若干步分解到没有直接成分的一项。
 
@@ -818,7 +818,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2942
 
-推论　[`readingUnique`](../../PhilosophyLean/LanguageConstruction.lean#L6417) · [原书 3.23](../Tractatus-lines.md#323)
+推论　[`readingUnique`](../../PhilosophyLean/LanguageConstruction.lean#L6418) · [原书 3.23](../Tractatus-lines.md#323)
 
 固定一种良基分解。若在任一处，两种读法在直接成分上一致就能使它们在该处也一致，那么两种读法处处相同。
 
@@ -830,7 +830,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2943
 
-推论　[`primitiveAtTheEnd`](../../PhilosophyLean/LanguageConstruction.lean#L6424) · [原书 3.263](../Tractatus-lines.md#3263)
+推论　[`primitiveAtTheEnd`](../../PhilosophyLean/LanguageConstruction.lean#L6425) · [原书 3.263](../Tractatus-lines.md#3263)
 
 若沿成分分解是良基的，不能再分的成分都是原始记号，并且这些记号已配到对象，则从每个待分析的表达式都能到达已有所指的原始记号。
 
@@ -850,7 +850,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2944
 
-辅助引理　[`concatenate`](../../PhilosophyLean/LanguageConstruction.lean#L8980) · [原书 3.25](../Tractatus-lines.md#325)
+辅助引理　[`concatenate`](../../PhilosophyLean/LanguageConstruction.lean#L8981) · [原书 3.25](../Tractatus-lines.md#325)
 
 能由丙展开到乙，又能从乙展开到甲，就能从丙展开到甲。
 
@@ -862,7 +862,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2945
 
-推论　[`necessaryJoin`](../../PhilosophyLean/LanguageConstruction.lean#L8988) · [原书 3.25](../Tractatus-lines.md#325)
+推论　[`necessaryJoin`](../../PhilosophyLean/LanguageConstruction.lean#L8989) · [原书 3.25](../Tractatus-lines.md#325)
 
 若每个表达式都有唯一一个可达的终式，那么同一表达式分出的两种第一步可以继续展开到同一个式子。
 
@@ -874,7 +874,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2946
 
-推论　[`joiningSuffices`](../../PhilosophyLean/LanguageConstruction.lean#L9000) · [原书 3.25](../Tractatus-lines.md#325)
+推论　[`joiningSuffices`](../../PhilosophyLean/LanguageConstruction.lean#L9001) · [原书 3.25](../Tractatus-lines.md#325)
 
 若展开关系良基，且每处的两种第一步都可继续汇合，那么每个表达式都有且只有一个可达的终式。
 
@@ -886,7 +886,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2947
 
-概念与条件　[`exactCondition`](../../PhilosophyLean/LanguageConstruction.lean#L9026) · [原书 3.25](../Tractatus-lines.md#325)
+概念与条件　[`exactCondition`](../../PhilosophyLean/LanguageConstruction.lean#L9027) · [原书 3.25](../Tractatus-lines.md#325)
 
 在展开关系良基的条件下，每个表达式有唯一终式，等价于每一处的两种第一步都可以继续汇合。
 
@@ -898,7 +898,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2948
 
-推论　[`terminalAfterExpansion`](../../PhilosophyLean/LanguageConstruction.lean#L9032) · [原书 3.25](../Tractatus-lines.md#325)
+推论　[`terminalAfterExpansion`](../../PhilosophyLean/LanguageConstruction.lean#L9033) · [原书 3.25](../Tractatus-lines.md#325)
 
 若每个表达式都有唯一的完全分析，那么把其中一个表达式按定义展开若干步，前后两式可以达到的终式完全相同。
 
@@ -918,7 +918,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2949
 
-辅助引理　[`expansionEnds`](../../PhilosophyLean/LanguageConstruction.lean#L9063) · [原书 3.261](../Tractatus-lines.md#3261)
+辅助引理　[`expansionEnds`](../../PhilosophyLean/LanguageConstruction.lean#L9064) · [原书 3.261](../Tractatus-lines.md#3261)
 
 给记号配自然数权重。若每次用定义式代替一个记号都使总重减小，那么任一位置的展开都满足良基性。
 
@@ -930,7 +930,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2950
 
-概念与条件　[`noDefinition`](../../PhilosophyLean/LanguageConstruction.lean#L9080) · [原书 3.26](../Tractatus-lines.md#326)
+概念与条件　[`noDefinition`](../../PhilosophyLean/LanguageConstruction.lean#L9081) · [原书 3.26](../Tractatus-lines.md#326)
 
 一个式子已经无从再展开，恰在每个末端记号都没有可用的定义时。
 
@@ -942,7 +942,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2951
 
-辅助引理　[`carryBelow`](../../PhilosophyLean/LanguageConstruction.lean#L9098) · [原书 3.3442](../Tractatus-lines.md#33442)
+辅助引理　[`carryBelow`](../../PhilosophyLean/LanguageConstruction.lean#L9099) · [原书 3.3442](../Tractatus-lines.md#33442)
 
 若一种变换保留每一步的展开关系，就也保留有限多步展开的关系。
 
@@ -954,7 +954,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2952
 
-概念与条件　[`allContexts`](../../PhilosophyLean/LanguageConstruction.lean#L9112) · [原书 3.3442](../Tractatus-lines.md#33442)
+概念与条件　[`allContexts`](../../PhilosophyLean/LanguageConstruction.lean#L9113) · [原书 3.3442](../Tractatus-lines.md#33442)
 
 在任何句子里，同一起点的两种第一步都可汇合，恰在同一记号的任意两个定义式都能继续展开到一个共同结果时。
 
@@ -966,7 +966,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2953
 
-概念与条件　[`analysisByEntries`](../../PhilosophyLean/LanguageConstruction.lean#L9145) · [原书 3.3442](../Tractatus-lines.md#33442)
+概念与条件　[`analysisByEntries`](../../PhilosophyLean/LanguageConstruction.lean#L9146) · [原书 3.3442](../Tractatus-lines.md#33442)
 
 若每次照定义展开都减重，那么所有表达式都有唯一终式，恰在同一记号的定义式彼此都可以汇合时。
 
@@ -978,7 +978,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2954
 
-推论　[`fixedDefinitions`](../../PhilosophyLean/LanguageConstruction.lean#L9152) · [原书 3.261](../Tractatus-lines.md#3261)
+推论　[`fixedDefinitions`](../../PhilosophyLean/LanguageConstruction.lean#L9153) · [原书 3.261](../Tractatus-lines.md#3261)
 
 若每次展开都减重，且每个记号至多有一个定义式，那么每个表达式都有唯一终式。
 
@@ -990,15 +990,15 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2955
 
-推论　[`definedThroughPrimitiveSigns`](../../PhilosophyLean/LanguageConstruction.lean#L9163) · [原书 3.261](../Tractatus-lines.md#3261)
+推论　[`definedThroughPrimitiveSigns`](../../PhilosophyLean/LanguageConstruction.lean#L9164) · [原书 3.261](../Tractatus-lines.md#3261)
 
-若分析终点唯一，任取同一记号所用的两个定义式，它们的终式都与该记号的终式一致，因而也彼此相同。
+若分析终点唯一，任取同一记号所用的两个定义式，它们的终式彼此相同。
 
 ~~~text
 ∀(S : 𝒰) (book : S → Phrase(S) → Prop) . uniqueAnalysis(Expand(book)) ⟶ (∀(s : S) (x, y : Phrase(S)) . book(s,x) ⟶ book(s,y) ⟶ (∀(z : Phrase(S)) . lastForm(Expand(book),x,z) ↔ lastForm(Expand(book),y,z)))
 ~~~
 
-**范围**　把 2948 用在依定义展开一个记号的那一步。定义式里的记号仍可继续分析。
+**范围**　证明先把两个终式分别同这个记号的终式认同。把 2948 用在依定义展开记号的那一步。定义式里的记号仍可继续分析。
 
 ## 分解的终点和名称所指的对象
 
@@ -1010,7 +1010,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2956
 
-概念与条件　[`projectionAtEnd`](../../PhilosophyLean/LanguageConstruction.lean#L9209) · [原书 3.203](../Tractatus-lines.md#3203)
+概念与条件　[`projectionAtEnd`](../../PhilosophyLean/LanguageConstruction.lean#L9210) · [原书 3.203](../Tractatus-lines.md#3203)
 
 所有能达到的终式中，每个末端记号都有所指，恰在任一没有可用定义的记号都已配到一个对象时。
 
@@ -1030,9 +1030,9 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2958
 
-推论　[`varyingTheExpressions`](../../PhilosophyLean/LanguageConstruction.lean#L9276) · [原书 3.312](../Tractatus-lines.md#3312)
+推论　[`varyingTheExpressions`](../../PhilosophyLean/LanguageConstruction.lean#L9277) · [原书 3.312](../Tractatus-lines.md#3312)
 
-取一种容纳两个表达式的句子形式。先只让第二项变动，所得全在两项都变时取得的句子中。若可给第一项换上一个有别的表达式，且每个句子中第一项都能辨明，就有两项都变时能得到、固定第一项时得不到的句子。
+取一种容纳两个表达式的句子形式。先只让第二项变动，所得全在两项都变时取得的句子中。若给定一个第二项表达式，可给第一项换上一个有别的表达式，且每个句子中第一项都能辨明，就有两项都变时能得到、固定第一项时得不到的句子。
 
 ~~~text
 ∀(A, B, S : 𝒰) (form : A → B → S) (fixed : A) . (∀(s : S) . (∃(b : B) . form(fixed,b) = s) ⟶ (∃(a : A) (b : B) . form(a,b) = s)) ∧ ((∀(a, c : A) (b, d : B) . form(a,b) = form(c,d) ⟶ a = c) ⟶ (∀(other : A) (_value : B) . other ≠ fixed ⟶ (∃(s : S) . (∃(a : A) (b : B) . form(a,b) = s) ∧ ¬(∃(b : B) . form(fixed,b) = s))))
@@ -1042,7 +1042,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2959
 
-概念与条件　[`rangeOfVariable`](../../PhilosophyLean/LanguageConstruction.lean#L9236) · [原书 3.315](../Tractatus-lines.md#3315)
+概念与条件　[`rangeOfVariable`](../../PhilosophyLean/LanguageConstruction.lean#L9237) · [原书 3.315](../Tractatus-lines.md#3315)
 
 各个位置上的真假值能由给变项赋值而来，恰在同一变项各次出现取值一致时。
 
@@ -1054,7 +1054,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2960
 
-概念与条件　[`variablePattern`](../../PhilosophyLean/LanguageConstruction.lean#L9254) · [原书 3.315](../Tractatus-lines.md#3315)
+概念与条件　[`variablePattern`](../../PhilosophyLean/LanguageConstruction.lean#L9255) · [原书 3.315](../Tractatus-lines.md#3315)
 
 若能判定各式中变项是否相同，那么两种安排许可的真假填法全相同，恰在同一批位置公式经两种代入后同样有效或同样无效时。
 
@@ -1074,7 +1074,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2961
 
-例证　[`greenNameAndAdjective`](../../PhilosophyLean/LanguageConstruction.lean#L6442) · [原书 3.323](../Tractatus-lines.md#3323)
+例证　[`greenNameAndAdjective`](../../PhilosophyLean/LanguageConstruction.lean#L6443) · [原书 3.323](../Tractatus-lines.md#3323)
 
 若句首与句末的两个符号读音相同，一个用作人名，一个用作形容词，它们就是不同的符号，且没有一种仅依读音配给句法作用的办法能处处配对。
 
@@ -1094,7 +1094,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2962
 
-推论　[`argumentPrototype`](../../PhilosophyLean/LanguageConstruction.lean#L6484) · [原书 3.333](../Tractatus-lines.md#3333)
+推论　[`argumentPrototype`](../../PhilosophyLean/LanguageConstruction.lean#L6485) · [原书 3.333](../Tractatus-lines.md#3333)
 
 给有限的自变量原型逐次加上取自变量的形式，加 k 层，高度增加 k。加上正数层以后，所得原型和原来的不同。
 
@@ -1106,7 +1106,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2963
 
-例证　[`repeatedLetter`](../../PhilosophyLean/LanguageConstruction.lean#L6497) · [原书 5.251](../Tractatus-lines.md#5251)
+例证　[`repeatedLetter`](../../PhilosophyLean/LanguageConstruction.lean#L6498) · [原书 5.251](../Tractatus-lines.md#5251)
 
 否定两次与原句在一切赋值下同真同假。两次否定的笔画数却与一次否定的不同。
 
@@ -1118,7 +1118,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2964
 
-概念与条件　[`expansionValue`](../../PhilosophyLean/LanguageConstruction.lean#L9298) · [原书 3.333](../Tractatus-lines.md#3333)
+概念与条件　[`expansionValue`](../../PhilosophyLean/LanguageConstruction.lean#L9299) · [原书 3.333](../Tractatus-lines.md#3333)
 
 带量词的改写成立，恰在外层条件对于 f 在 u 处的值成立、又有量词范围中的函数在这里取得这个值时。
 
@@ -1130,7 +1130,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2965
 
-概念与条件　[`substitutionRange`](../../PhilosophyLean/LanguageConstruction.lean#L9310) · [原书 3.333](../Tractatus-lines.md#3333)
+概念与条件　[`substitutionRange`](../../PhilosophyLean/LanguageConstruction.lean#L9311) · [原书 3.333](../Tractatus-lines.md#3333)
 
 在 u 处，对每一种外层条件，改写都和直接代入等价，恰在量词范围中有函数在 u 处取得 f 在这里的值时。
 
@@ -1142,7 +1142,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2966
 
-推论　[`ownInstance`](../../PhilosophyLean/LanguageConstruction.lean#L9321) · [原书 3.333](../Tractatus-lines.md#3333)
+推论　[`ownInstance`](../../PhilosophyLean/LanguageConstruction.lean#L9322) · [原书 3.333](../Tractatus-lines.md#3333)
 
 若 f 自己就在量词范围里，那么任取自变量和外层条件，带量词的写法都与直接代入等价。
 
@@ -1154,19 +1154,19 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2967
 
-推论　[`quantifyingByPrototype`](../../PhilosophyLean/LanguageConstruction.lean#L9328) · [原书 3.333](../Tractatus-lines.md#3333)
+推论　[`quantifyingByPrototype`](../../PhilosophyLean/LanguageConstruction.lean#L9330) · [原书 3.333](../Tractatus-lines.md#3333)
 
-若规定 φ 遍取与内层 f 同原型的函数，改写就保留直接代入的结果。原型高一层的外层函数不在这个范围中。
+若规定 φ 遍取与内层 f 同原型的函数，改写就保留直接代入的结果。另给一个原型高一层的候选 g，它不在这个范围中。
 
 ~~~text
 ∀(K, A, B : 𝒰) (shape : K → Shape) (app : K → A → B) (f, g : K) (u : A) (outer : B → Prop) . shape(g) = Shape.takes(shape(f)) ⟶ (expanded(λ(h : K) . shape(h) = shape(f), app, outer, f, u) ↔ outer(app(f,u))) ∧ shape(g) ≠ shape(f)
 ~~~
 
-**范围**　2966 说明 f 可以代入，2962 说明加一层以后原型有别。按原型划定量词范围是这里对改写的解释。
+**范围**　g 与作用于代入结果的外层条件分别给出。2966 说明 f 可以代入，2962 说明加一层以后原型有别。按原型划定量词范围是这里对改写的解释。
 
 ### 2968
 
-概念与条件　[`looksOnlyHere`](../../PhilosophyLean/LanguageConstruction.lean#L9338) · [原书 3.333](../Tractatus-lines.md#3333)
+概念与条件　[`looksOnlyHere`](../../PhilosophyLean/LanguageConstruction.lean#L9340) · [原书 3.333](../Tractatus-lines.md#3333)
 
 对每个 f，「有 φ 满足一项条件且在 u 处与 f 同值」都等价于「f 满足这项条件」，恰在 u 处同值的函数必同样满足或同样不满足这项条件时。
 
@@ -1178,7 +1178,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2969
 
-概念与条件　[`throughArgumentValue`](../../PhilosophyLean/LanguageConstruction.lean#L9349) · [原书 3.333](../Tractatus-lines.md#3333)
+概念与条件　[`throughArgumentValue`](../../PhilosophyLean/LanguageConstruction.lean#L9351) · [原书 3.333](../Tractatus-lines.md#3333)
 
 上一条的存在式对每个 f 都等价于直接把条件用于 f，恰在该条件可写成关于 f 在 u 处所得之值的条件时。
 
@@ -1190,7 +1190,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2970
 
-概念与条件　[`exchangeTest`](../../PhilosophyLean/LanguageConstruction.lean#L9364) · [原书 3.333](../Tractatus-lines.md#3333)
+概念与条件　[`exchangeTest`](../../PhilosophyLean/LanguageConstruction.lean#L9366) · [原书 6.23](../Tractatus-lines.md#623)
 
 两式在一切单变项的真值语境和一切赋值下可互换而不改真值，恰在每一项赋值下两式同值时。
 
@@ -1202,7 +1202,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2971
 
-概念与条件　[`diagonalTest`](../../PhilosophyLean/LanguageConstruction.lean#L9373) · [原书 3.333](../Tractatus-lines.md#3333)
+概念与条件　[`diagonalTest`](../../PhilosophyLean/LanguageConstruction.lean#L9375) · [原书 3.333](../Tractatus-lines.md#3333)
 
 在同一论域的二元关系里，不存在这样一行，对每一项 x，这一行在 x 处成立都恰好等于 x 与自身没有该关系。
 
@@ -1214,7 +1214,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2972
 
-推论　[`typedApplication`](../../PhilosophyLean/LanguageConstruction.lean#L9381) · [原书 3.332](../Tractatus-lines.md#3332)
+推论　[`typedApplication`](../../PhilosophyLean/LanguageConstruction.lean#L9383) · [原书 3.333](../Tractatus-lines.md#3333)
 
 若每个符号有一个有限原型，每次应用都比自变量高一层，那么只要 f 可用于 x，f 就不能用于 f，x 也不能反过来用于 f。
 
@@ -1234,7 +1234,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2973
 
-推论　[`translate`](../../PhilosophyLean/LanguageConstruction.lean#L9410) · [原书 3.3441](../Tractatus-lines.md#33441)
+推论　[`translate`](../../PhilosophyLean/LanguageConstruction.lean#L9412) · [原书 3.3441](../Tractatus-lines.md#33441)
 
 把每个联合否定换成对析取的否定，所得式只用原子、否定与析取，保留原子出现的次序，也在每次赋值下保真。
 
@@ -1246,7 +1246,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2974
 
-推论　[`notationForTables`](../../PhilosophyLean/LanguageConstruction.lean#L9422) · [原书 3.3441](../Tractatus-lines.md#33441)
+推论　[`notationForTables`](../../PhilosophyLean/LanguageConstruction.lean#L9424) · [原书 3.3441](../Tractatus-lines.md#33441)
 
 若有一个起始原子、一张列尽所有原子的有限表，且原子可判等，就能把表上任一真值函数写成仅用否定和析取联结的公式。
 
@@ -1258,7 +1258,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2975
 
-推论　[`analyseInCombination`](../../PhilosophyLean/LanguageConstruction.lean#L9175) · [原书 3.3442](../Tractatus-lines.md#33442)
+推论　[`analyseInCombination`](../../PhilosophyLean/LanguageConstruction.lean#L9176) · [原书 3.3442](../Tractatus-lines.md#33442)
 
 在同一套定义下，若甲、乙分别可完全展开为丙、丁，那么甲乙合成的式子可完全展开为丙丁合成的式子。
 
@@ -1270,7 +1270,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2976
 
-推论　[`sameAnalysisInEachPlace`](../../PhilosophyLean/LanguageConstruction.lean#L9186) · [原书 3.3442](../Tractatus-lines.md#33442)
+推论　[`sameAnalysisInEachPlace`](../../PhilosophyLean/LanguageConstruction.lean#L9187) · [原书 3.3442](../Tractatus-lines.md#33442)
 
 假定完全分析唯一。同一记号在一个组合中居左，在另一个组合中居右，那么两个组合完全展开以后，原来这两个位置上都有该记号的同一个完全分析。
 
@@ -1290,7 +1290,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2977
 
-推论　[`sameLogicalSpace`](../../PhilosophyLean/LanguageConstruction.lean#L9432) · [原书 3.42](../Tractatus-lines.md#342)
+推论　[`sameLogicalSpace`](../../PhilosophyLean/LanguageConstruction.lean#L9434) · [原书 3.42](../Tractatus-lines.md#342)
 
 在原有的赋值全体上，否定句的真值根据是原句真值根据的补集，逻辑和取两者的并集，逻辑积取交集。
 
@@ -1310,7 +1310,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2957
 
-概念与条件　[`twoWays`](../../PhilosophyLean/LanguageConstruction.lean#L9492) · [原书 4.0141](../Tractatus-lines.md#40141)
+概念与条件　[`twoWays`](../../PhilosophyLean/LanguageConstruction.lean#L9494) · [原书 4.0141](../Tractatus-lines.md#40141)
 
 从谱能读出刻纹、从刻纹也能读出谱，恰在任意两次按规则作出的记录中，刻纹相同和谱相同互为充要条件时。
 
@@ -1322,7 +1322,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2978
 
-概念与条件　[`usableRule`](../../PhilosophyLean/LanguageConstruction.lean#L10049) · [C35](../../READINGS.md#c35) · [原书 4.0141](../Tractatus-lines.md#40141)
+概念与条件　[`usableRule`](../../PhilosophyLean/LanguageConstruction.lean#L10051) · [C35](../../READINGS.md#c35) · [原书 4.0141](../Tractatus-lines.md#40141)
 
 要有一种读法能从实际产生的每份记录读出所记的内容，充要条件是只要记录一样，所记的内容也一样。
 
@@ -1334,7 +1334,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2979
 
-推论　[`discAndScore`](../../PhilosophyLean/LanguageConstruction.lean#L10065) · [C36](../../READINGS.md#c36) · [原书 4.0141](../Tractatus-lines.md#40141)
+推论　[`discAndScore`](../../PhilosophyLean/LanguageConstruction.lean#L10067) · [C36](../../READINGS.md#c36) · [原书 4.0141](../Tractatus-lines.md#40141)
 
 若从刻纹和谱都能读出交响曲，那么两者可相互读出，恰在记录同一交响曲的各个场合中，刻纹相同等价于谱相同时。
 
@@ -1346,7 +1346,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2980
 
-推论　[`scoreFromTheSymphony`](../../PhilosophyLean/LanguageConstruction.lean#L10077) · [C37](../../READINGS.md#c37) · [原书 4.0141](../Tractatus-lines.md#40141)
+推论　[`scoreFromTheSymphony`](../../PhilosophyLean/LanguageConstruction.lean#L10079) · [C37](../../READINGS.md#c37) · [原书 4.0141](../Tractatus-lines.md#40141)
 
 设循刻纹能得到所录的交响曲，依投射规则写成的谱又能读回所写的交响曲。于是从刻纹就能得到按这条规则写成的总谱。读这份谱，所得与循刻纹所得相同。两份这样的谱相同，恰在交响曲相同时。
 
@@ -1358,7 +1358,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 3182
 
-辅助引理　[`criterion`](../../PhilosophyLean/LanguageConstruction.lean#L9475) · [原书 4.0141](../Tractatus-lines.md#40141)
+辅助引理　[`criterion`](../../PhilosophyLean/LanguageConstruction.lean#L9477) · [原书 4.0141](../Tractatus-lines.md#40141)
 
 从刻纹可读出指定的谱，恰在刻纹相同总能保证谱也相同时。
 
@@ -1370,7 +1370,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 3183
 
-推论　[`translateNotationIntoRecord`](../../PhilosophyLean/LanguageConstruction.lean#L9499) · [原书 4.0141](../Tractatus-lines.md#40141)
+推论　[`translateNotationIntoRecord`](../../PhilosophyLean/LanguageConstruction.lean#L9501) · [原书 4.0141](../Tractatus-lines.md#40141)
 
 设乐曲依规则写成谱、录成唱片后，循两种记法各自都能读回。则谱和刻纹可相互读出。把所写成的谱读成乐曲再录，就得到按规则录下的那份刻纹。
 
@@ -1390,7 +1390,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2981
 
-例证　[`falseAntecedent`](../../PhilosophyLean/LanguageConstruction.lean#L10175) · [原书 4.023](../Tractatus-lines.md#4023)
+例证　[`falseAntecedent`](../../PhilosophyLean/LanguageConstruction.lean#L10177) · [原书 4.023](../Tractatus-lines.md#4023)
 
 由合取能推出第一项。取两个独立的基本命题作合取，合取为假时，第一项真和第一项假各有实例。
 
@@ -1402,7 +1402,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 3184
 
-推论　[`knowingTheCondition`](../../PhilosophyLean/LanguageConstruction.lean#L9513) · [原书 4.024](../Tractatus-lines.md#4024)
+推论　[`knowingTheCondition`](../../PhilosophyLean/LanguageConstruction.lean#L9515) · [原书 4.024](../Tractatus-lines.md#4024)
 
 若已经给出使 p 为真的全部情形 C，且有的情形在其中，有的在其外，那么 p 的后果恰是那些在 C 内处处真的式子。此时仍有使 p 真的赋值，也有使它假的赋值。
 
@@ -1422,7 +1422,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2982
 
-概念与条件　[`compareAtComponents`](../../PhilosophyLean/LanguageConstruction.lean#L10095) · [原书 4.025](../Tractatus-lines.md#4025)
+概念与条件　[`compareAtComponents`](../../PhilosophyLean/LanguageConstruction.lean#L10097) · [原书 4.025](../Tractatus-lines.md#4025)
 
 在各世界，两种译法给所有译成的句子相同的真值，恰在给每个译成的基本句相同的真值时。
 
@@ -1434,7 +1434,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2983
 
-推论　[`dictionaryComposition`](../../PhilosophyLean/LanguageConstruction.lean#L10104) · [原书 4.025](../Tractatus-lines.md#4025)
+推论　[`dictionaryComposition`](../../PhilosophyLean/LanguageConstruction.lean#L10106) · [原书 4.025](../Tractatus-lines.md#4025)
 
 先后按两部词典翻译一个式子，和直接按两部词典合成的对应关系翻译它的成分，所得式子相同。
 
@@ -1446,7 +1446,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2984
 
-推论　[`namesInThePicture`](../../PhilosophyLean/LanguageConstruction.lean#L10113) · [原书 4.0311](../Tractatus-lines.md#40311)
+推论　[`namesInThePicture`](../../PhilosophyLean/LanguageConstruction.lean#L10115) · [原书 4.0311](../Tractatus-lines.md#40311)
 
 若译出的每个名称都仍代表原物，那么在由两个名称依次联结的句子里，所代表的对象对不变。把这样的句子作基本句，所得的一切真值复合句在两种投射下也同值。
 
@@ -1458,7 +1458,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2985
 
-推论　[`translateConnectives`](../../PhilosophyLean/LanguageConstruction.lean#L10143) · [原书 4.025](../Tractatus-lines.md#4025)
+推论　[`translateConnectives`](../../PhilosophyLean/LanguageConstruction.lean#L10145) · [原书 4.025](../Tractatus-lines.md#4025)
 
 若词典所译的名称保持所指，谓词用于各物时保持原有真假条件，连词所表的真值函数也相同，那么在这套语法里逐一翻译这些成分，所有句子的真值都不变。
 
@@ -1470,7 +1470,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2986
 
-例证　[`newSenseWithOldExpressions`](../../PhilosophyLean/LanguageConstruction.lean#L10157) · [原书 4.03](../Tractatus-lines.md#403)
+例证　[`newSenseWithOldExpressions`](../../PhilosophyLean/LanguageConstruction.lean#L10159) · [原书 4.03](../Tractatus-lines.md#403)
 
 若 p、q 可以同真，又各能在另一项为假时为真，那么合取有真有假，可以推出每一项，单独一项却都推不出这个合取。
 
@@ -1502,7 +1502,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2987
 
-推论　[`stemAndEndingContribute`](../../PhilosophyLean/LanguageConstruction.lean#L10187) · [原书 4.032](../Tractatus-lines.md#4032)
+推论　[`stemAndEndingContribute`](../../PhilosophyLean/LanguageConstruction.lean#L10189) · [原书 4.032](../Tractatus-lines.md#4032)
 
 在 ambulo 中，若保留词干改词尾就改变意思，保留词尾改词干也改变意思，那么只凭词干定不出这些句子的意思，只凭词尾也定不出。
 
@@ -1514,7 +1514,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2988
 
-概念与条件　[`whatTheQuantifierMarks`](../../PhilosophyLean/LanguageConstruction.lean#L10202) · [原书 4.0411](../Tractatus-lines.md#40411)
+概念与条件　[`whatTheQuantifierMarks`](../../PhilosophyLean/LanguageConstruction.lean#L10204) · [原书 4.0411](../Tractatus-lines.md#40411)
 
 从记法中能认出概括的对象、范围和变项同一的分布，恰在写法相同总保证概括的对象和范围相同，并且任意两个位置是否是同一个变项也相同时。
 
@@ -1526,7 +1526,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2989
 
-概念与条件　[`enoughMarks`](../../PhilosophyLean/LanguageConstruction.lean#L10224) · [原书 4.0411](../Tractatus-lines.md#40411)
+概念与条件　[`enoughMarks`](../../PhilosophyLean/LanguageConstruction.lean#L10226) · [原书 4.0411](../Tractatus-lines.md#40411)
 
 若变项可判等，两种安排对真假填法上的一切条件作全称概括结果都相同，恰在各位置上写出的公式经两种代入后同为有效或同为无效时。
 
@@ -1546,7 +1546,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2990
 
-例证　[`newUsage`](../../PhilosophyLean/LanguageConstruction.lean#L10247) · [原书 4.062](../Tractatus-lines.md#4062)
+例证　[`newUsage`](../../PhilosophyLean/LanguageConstruction.lean#L10249) · [原书 4.062](../Tractatus-lines.md#4062)
 
 把非 p 代入单变项语境，等于给该变项配上 p 原来的反值。非 p 真恰在 p 不真时，再否定一次就回到原值。
 
@@ -1558,7 +1558,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2991
 
-推论　[`placeOutside`](../../PhilosophyLean/LanguageConstruction.lean#L10258) · [原书 4.0641](../Tractatus-lines.md#40641)
+推论　[`placeOutside`](../../PhilosophyLean/LanguageConstruction.lean#L10260) · [原书 4.0641](../Tractatus-lines.md#40641)
 
 否定句恰在原句的真值根据之外为真。凡恰在这些外部情形中为真的句子，都和否定句处处同值。再否定这样的句子，得到的正是原句的真值根据。
 
@@ -1578,7 +1578,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2992
 
-推论　[`fixedCondition`](../../PhilosophyLean/LanguageConstruction.lean#L2348) · [原书 4.124](../Tractatus-lines.md#4124)
+推论　[`fixedCondition`](../../PhilosophyLean/LanguageConstruction.lean#L2349) · [原书 4.124](../Tractatus-lines.md#4124)
 
 若一个条件在一切赋值下成立，且某式为真恰与这个条件相合，那么这个式子有效，它和它的否定都不能既可真又可假。
 
@@ -1590,7 +1590,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2993
 
-推论　[`relationInThePicture`](../../PhilosophyLean/LanguageConstruction.lean#L2362) · [原书 4.125](../Tractatus-lines.md#4125)
+推论　[`relationInThePicture`](../../PhilosophyLean/LanguageConstruction.lean#L2363) · [原书 4.125](../Tractatus-lines.md#4125)
 
 设记号之间的关系恰好表出所画色调的明暗关系。任取两套表示这两种蓝的记号，所显的关系都相同。若这层明暗关系确实成立，就没有一个能真能假的式子与它在各处同真同假。
 
@@ -1610,7 +1610,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2994
 
-概念与条件　[`showsCoincidence`](../../PhilosophyLean/LanguageConstruction.lean#L6511) · [原书 5.134](../Tractatus-lines.md#5134)
+概念与条件　[`showsCoincidence`](../../PhilosophyLean/LanguageConstruction.lean#L6512) · [原书 5.134](../Tractatus-lines.md#5134)
 
 若基本命题可判等，两个位置间的蕴涵式经指派后恒真，恰在两处成为同一基本命题时。
 
@@ -1622,7 +1622,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2995
 
-例证　[`sharedArgument`](../../PhilosophyLean/LanguageConstruction.lean#L6526) · [原书 4.1211](../Tractatus-lines.md#41211)
+例证　[`sharedArgument`](../../PhilosophyLean/LanguageConstruction.lean#L6527) · [原书 4.1211](../Tractatus-lines.md#41211)
 
 对象可判等，对谓词和对象配成的各项独立赋值。用两个不同谓词时，fa 和 gb 可以取任意一对真假值。保持谓词 f 时，fa 蕴涵 fb 恒真恰在两名同指时。
 
@@ -1634,7 +1634,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2996
 
-概念与条件　[`inferenceShownInStructure`](../../PhilosophyLean/LanguageConstruction.lean#L9448) · [原书 4.1211](../Tractatus-lines.md#41211)
+概念与条件　[`inferenceShownInStructure`](../../PhilosophyLean/LanguageConstruction.lean#L9450) · [原书 4.1211](../Tractatus-lines.md#41211)
 
 由 p 推得 q，恰在 p 蕴涵 q 的式子恒真时。p 和 q 不可能同真，恰在 p 蕴涵非 q 的式子恒真时。
 
@@ -1650,11 +1650,11 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 > so nenne ich b einen Nachfolger von a
 
-4.1252 先列 aRb，再列中间有一个 x 的式子，再列中间有 x、y 的式子。b 和 a 只要有其中一种关系，b 就叫 a 的后继。4.1273 说这个系列的项是形式概念。给出首项和由上一句产生下一句的运算的一般形式，就能规定一般项。
+4.1252 先列 aRb，再列中间有一个 x 的式子，再列中间有 x、y 的式子。b 和 a 只要有其中一种关系，b 就叫 a 的后继。4.1273 说“这个系列的项”这一概念是形式概念。给出首项和由上一句产生下一句的运算的一般形式，就能规定一般项。
 
 ### 2997
 
-辅助引理　[`seriesJoin`](../../PhilosophyLean/LanguageConstruction.lean#L1836) · [原书 4.1252](../Tractatus-lines.md#41252)
+辅助引理　[`seriesJoin`](../../PhilosophyLean/LanguageConstruction.lean#L1837) · [原书 4.1252](../Tractatus-lines.md#41252)
 
 若从 a 到 b 符合第 m 项，从 b 到 c 符合第 n 项，那么从 a 到 c 符合第 n 加一再加 m 项。
 
@@ -1666,7 +1666,7 @@ Singles(λ(x : Option(ℕ)) . ∀(i : ℕ) . marks(x, i) = true, none) ∧ (∀(
 
 ### 2998
 
-概念与条件　[`seriesLeast`](../../PhilosophyLean/LanguageConstruction.lean#L1848) · [原书 4.1252](../Tractatus-lines.md#41252)
+概念与条件　[`seriesLeast`](../../PhilosophyLean/LanguageConstruction.lean#L1849) · [原书 4.1252](../Tractatus-lines.md#41252)
 
 a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 接到 b 时。
 
@@ -1686,7 +1686,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 2999
 
-校读　[`printedEnglish`](../../PhilosophyLean/LanguageConstruction.lean#L1867) · [原书 4.1252](../Tractatus-lines.md#41252)
+校读　[`printedEnglish`](../../PhilosophyLean/LanguageConstruction.lean#L1868) · [原书 4.1252](../Tractatus-lines.md#41252)
 
 若 x 和 y 可同值，1922 年英译第三式能同时满足 aRx、aRy、yRb，恰在原系列第二式能满足时。
 
@@ -1698,7 +1698,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3000
 
-校读　[`differentThird`](../../PhilosophyLean/LanguageConstruction.lean#L1876) · [原书 4.1252](../Tractatus-lines.md#41252)
+校读　[`differentThird`](../../PhilosophyLean/LanguageConstruction.lean#L1877) · [原书 4.1252](../Tractatus-lines.md#41252)
 
 以自然数的加一为 R，从零经一、二可到三。依 aRy 的印法却不能从零到三。
 
@@ -1710,7 +1710,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3001
 
-校读　[`separateVariables`](../../PhilosophyLean/LanguageConstruction.lean#L1928) · [原书 4.1252](../Tractatus-lines.md#41252)
+校读　[`separateVariables`](../../PhilosophyLean/LanguageConstruction.lean#L1929) · [原书 4.1252](../Tractatus-lines.md#41252)
 
 取加一关系，零走两步到二。此时没有相异的 x 和 y 能满足 aRy 的第三式。依 xRy 的印法，仍有相异的两个中间项把零接到三。
 
@@ -1730,7 +1730,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3002
 
-辅助引理　[`after_occurrence`](../../PhilosophyLean/LanguageConstruction.lean#L1952) · [原书 4.1273](../Tractatus-lines.md#41273)
+辅助引理　[`after_occurrence`](../../PhilosophyLean/LanguageConstruction.lean#L1953) · [原书 4.1273](../Tractatus-lines.md#41273)
 
 在一条中间项互异的链中，若 x 已作中间项，就有从 x 接到末项的一段链，其中间项仍互异且不再含 x。
 
@@ -1742,7 +1742,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3003
 
-概念与条件　[`series_without_repeats`](../../PhilosophyLean/LanguageConstruction.lean#L1965) · [原书 4.1273](../Tractatus-lines.md#41273)
+概念与条件　[`series_without_repeats`](../../PhilosophyLean/LanguageConstruction.lean#L1966) · [原书 4.1273](../Tractatus-lines.md#41273)
 
 有一条中间项互异的链把两端接起来，恰在不限制异同时原系列中有一项能把两端接起来。
 
@@ -1754,7 +1754,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3004
 
-概念与条件　[`distinct_series_least`](../../PhilosophyLean/LanguageConstruction.lean#L1987) · [原书 4.1273](../Tractatus-lines.md#41273)
+概念与条件　[`distinct_series_least`](../../PhilosophyLean/LanguageConstruction.lean#L1988) · [原书 4.1273](../Tractatus-lines.md#41273)
 
 存在一条中间项互异的链，恰在每个包含 R 的传递关系都包含这一对首尾时。
 
@@ -1766,7 +1766,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3005
 
-概念与条件　[`repeatedMiddleInThirdTerm`](../../PhilosophyLean/LanguageConstruction.lean#L1995) · [原书 4.1252](../Tractatus-lines.md#41252)
+概念与条件　[`repeatedMiddleInThirdTerm`](../../PhilosophyLean/LanguageConstruction.lean#L1996) · [原书 4.1252](../Tractatus-lines.md#41252)
 
 第三式容许 x 与 y 同值时，首尾可由该式相连，恰在有一条中间项互异的三步链，或有一条两步链且其中间项与自己有 R 关系时。
 
@@ -1778,7 +1778,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3006
 
-辅助引理　[`stopFirst`](../../PhilosophyLean/LanguageConstruction.lean#L2107) · [原书 4.1273](../Tractatus-lines.md#41273)
+辅助引理　[`stopFirst`](../../PhilosophyLean/LanguageConstruction.lean#L2108) · [原书 4.1273](../Tractatus-lines.md#41273)
 
 可将一条中间项互异的链换成首尾相同的另一条，中间项仍互异，都来自原链的中间项，且不含终点 b。
 
@@ -1790,7 +1790,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3007
 
-概念与条件　[`avoidEndpoints`](../../PhilosophyLean/LanguageConstruction.lean#L2124) · [原书 4.1273](../Tractatus-lines.md#41273)
+概念与条件　[`avoidEndpoints`](../../PhilosophyLean/LanguageConstruction.lean#L2125) · [原书 4.1273](../Tractatus-lines.md#41273)
 
 存在一条中间项互异且都异于两端的正步数通路，恰在原系列的某一项中能到达时。
 
@@ -1810,7 +1810,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3008
 
-推论　[`allSentencesDetermined`](../../PhilosophyLean/LanguageConstruction.lean#L111) · [原书 4.26](../Tractatus-lines.md#426)
+推论　[`allSentencesDetermined`](../../PhilosophyLean/LanguageConstruction.lean#L112) · [原书 4.26](../Tractatus-lines.md#426)
 
 若两次赋值下为真的基本命题完全相同，那么它们构成的每个真值复合句在两次赋值下都同真同假。
 
@@ -1822,7 +1822,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3019
 
-辅助引理　[`rowCount`](../../PhilosophyLean/LanguageConstruction.lean#L2388) · [原书 4.27](../Tractatus-lines.md#427)
+辅助引理　[`rowCount`](../../PhilosophyLean/LanguageConstruction.lean#L2389) · [原书 4.27](../Tractatus-lines.md#427)
 
 原子可判等时，按 n 项原子依次排表，所得行数为二的 n 次方。
 
@@ -1834,7 +1834,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3020
 
-推论　[`coversRows`](../../PhilosophyLean/LanguageConstruction.lean#L2402) · [原书 4.31](../Tractatus-lines.md#431)
+推论　[`coversRows`](../../PhilosophyLean/LanguageConstruction.lean#L2403) · [原书 4.31](../Tractatus-lines.md#431)
 
 原子可判等时，任给一次赋值，在生成的表中总有一行与它在所列各项上一致。
 
@@ -1854,7 +1854,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3009
 
-例证　[`fourthTable`](../../PhilosophyLean/LanguageConstruction.lean#L1887) · [原书 4.442](../Tractatus-lines.md#4442)
+例证　[`fourthTable`](../../PhilosophyLean/LanguageConstruction.lean#L1888) · [原书 4.442](../Tractatus-lines.md#4442)
 
 按真真、假真、真假、假假的次序，非 p 或 q 的真值列为真、真、假、真。
 
@@ -1866,7 +1866,7 @@ a 与 b 符合系列中某一项，恰在一切包含 R 的传递关系都把 a 
 
 ### 3022
 
-辅助引理　[`twoRows`](../../PhilosophyLean/LanguageConstruction.lean#L2435) · [原书 4.31](../Tractatus-lines.md#431)
+辅助引理　[`twoRows`](../../PhilosophyLean/LanguageConstruction.lean#L2436) · [原书 4.31](../Tractatus-lines.md#431)
 
 用通用排法给 p、q 两项排表，逐行读得的有序值对与书里的二元表次序相同。
 
@@ -1886,7 +1886,7 @@ map(λ(w : 𝔹 → 𝔹) . ⟨w(false), w(true)⟩, rows(false ∷ true ∷ [])
 
 ### 3010
 
-例证　[`extremes`](../../PhilosophyLean/LanguageConstruction.lean#L132) · [原书 4.461](../Tractatus-lines.md#4461)
+例证　[`extremes`](../../PhilosophyLean/LanguageConstruction.lean#L133) · [原书 4.461](../Tractatus-lines.md#4461)
 
 任一句子与它的否定作析取就恒真，作合取就不可能真。
 
@@ -1898,7 +1898,7 @@ map(λ(w : 𝔹 → 𝔹) . ⟨w(false), w(true)⟩, rows(false ∷ true ∷ [])
 
 ### 3011
 
-概念与条件　[`distinguishesWorlds`](../../PhilosophyLean/LanguageConstruction.lean#L6713) · [原书 4.463](../Tractatus-lines.md#4463)
+概念与条件　[`distinguishesWorlds`](../../PhilosophyLean/LanguageConstruction.lean#L6714) · [原书 4.463](../Tractatus-lines.md#4463)
 
 一个式子既能真又能假，恰在有两次赋值给它不同的真值时。
 
@@ -1910,7 +1910,7 @@ map(λ(w : 𝔹 → 𝔹) . ⟨w(false), w(true)⟩, rows(false ∷ true ∷ [])
 
 ### 3012
 
-概念与条件　[`failedRow`](../../PhilosophyLean/LanguageConstruction.lean#L6639) · [原书 4.46](../Tractatus-lines.md#446)
+概念与条件　[`failedRow`](../../PhilosophyLean/LanguageConstruction.lean#L6640) · [原书 4.46](../Tractatus-lines.md#446)
 
 原子可判等时，查表所得并非恒真，恰在有赋值使该式为假时。
 
@@ -1922,7 +1922,7 @@ map(λ(w : 𝔹 → 𝔹) . ⟨w(false), w(true)⟩, rows(false ∷ true ∷ [])
 
 ### 3013
 
-概念与条件　[`inspectBipolar`](../../PhilosophyLean/LanguageConstruction.lean#L6657) · [原书 4.46](../Tractatus-lines.md#446)
+概念与条件　[`inspectBipolar`](../../PhilosophyLean/LanguageConstruction.lean#L6658) · [原书 4.46](../Tractatus-lines.md#446)
 
 目标原子可判等时，原式和它的否定都得到「不恒真」这个结果，恰在原式可解释成一个可真可假的式子时。
 
@@ -1934,9 +1934,9 @@ map(λ(w : 𝔹 → 𝔹) . ⟨w(false), w(true)⟩, rows(false ∷ true ∷ [])
 
 ### 3014
 
-概念与条件　[`inspectExtremes`](../../PhilosophyLean/LanguageConstruction.lean#L6672) · [原书 4.4611](../Tractatus-lines.md#44611)
+概念与条件　[`inspectExtremes`](../../PhilosophyLean/LanguageConstruction.lean#L6673) · [原书 4.4611](../Tractatus-lines.md#44611)
 
-目标原子可判等时，仅原式恒真，恰在有使原式有效的解释时。仅否定式恒真，恰在有使原式不可能真的解释时。两者不能同时恒真。
+给定记号的指派，目标原子可判等。检验只报原式恒真，恰在依此指派可得到解释且所得的式子有效时。只报否定式恒真，恰在依此指派可得到解释且所得的式子不可能真时。检验不会同时报两式恒真。
 
 ~~~text
 ∀(I, A : 𝒰) (inst : DecidableEq(A)) (a : I → Option(A)) (p : Formula(I)) . (inspect(a, p) = some(⟨true, false⟩) ↔ (∃(q : Formula(A)) . interpret(a, p) = some(q) ∧ Valid(q))) ∧ (inspect(a, p) = some(⟨false, true⟩) ↔ (∃(q : Formula(A)) . interpret(a, p) = some(q) ∧ Impossible(q))) ∧ inspect(a, p) ≠ some(⟨true, true⟩)
@@ -1946,7 +1946,7 @@ map(λ(w : 𝔹 → 𝔹) . ⟨w(false), w(true)⟩, rows(false ∷ true ∷ [])
 
 ### 3015
 
-概念与条件　[`neutralExactly`](../../PhilosophyLean/LanguageConstruction.lean#L1895) · [原书 4.465](../Tractatus-lines.md#4465)
+概念与条件　[`neutralExactly`](../../PhilosophyLean/LanguageConstruction.lean#L1896) · [原书 4.465](../Tractatus-lines.md#4465)
 
 一个式子恒真，恰在把它与任一式合取都在每次赋值下保持后者的真值时。
 
@@ -1966,7 +1966,7 @@ p、q 先按四种可能排成固定次序，各行末尾又总能取 W 或 F。
 
 ### 3016
 
-校读　[`allPrinted`](../../PhilosophyLean/LanguageConstruction.lean#L2047) · [原书 5.101](../Tractatus-lines.md#5101)
+校读　[`allPrinted`](../../PhilosophyLean/LanguageConstruction.lean#L2048) · [原书 5.101](../Tractatus-lines.md#5101)
 
 逐一计算目录中的公式，得到的各列与依德文次序录入的十六列全相同。
 
@@ -1978,7 +1978,7 @@ map(col, catalogue) = printed
 
 ### 3017
 
-推论　[`exhaust`](../../PhilosophyLean/LanguageConstruction.lean#L2051) · [原书 5.101](../Tractatus-lines.md#5101)
+推论　[`exhaust`](../../PhilosophyLean/LanguageConstruction.lean#L2052) · [原书 5.101](../Tractatus-lines.md#5101)
 
 四个位置分别任取真假，排成的一列总能在印出的十六列里找到。
 
@@ -1990,7 +1990,7 @@ map(col, catalogue) = printed
 
 ### 3018
 
-推论　[`fullTable`](../../PhilosophyLean/LanguageConstruction.lean#L2056) · [原书 5.101](../Tractatus-lines.md#5101)
+推论　[`fullTable`](../../PhilosophyLean/LanguageConstruction.lean#L2057) · [原书 5.101](../Tractatus-lines.md#5101)
 
 给两个原子上的任一真值函数，目录中都有一个公式在每个赋值上给出该函数的值。
 
@@ -2002,7 +2002,7 @@ map(col, catalogue) = printed
 
 ### 3021
 
-推论　[`sameOnRows`](../../PhilosophyLean/LanguageConstruction.lean#L2421) · [原书 4.31](../Tractatus-lines.md#431)
+推论　[`sameOnRows`](../../PhilosophyLean/LanguageConstruction.lean#L2422) · [原书 4.31](../Tractatus-lines.md#431)
 
 若原子可判等且有限清单已列尽原子，那么两个真值函数在排出的各行都相同，恰在它们是同一函数时。
 
@@ -2034,7 +2034,7 @@ map(col, catalogue) = printed
 
 ### 3024
 
-概念与条件　[`senseInclusion`](../../PhilosophyLean/LanguageConstruction.lean#L155) · [C38](../../READINGS.md#c38) · [原书 5.122](../Tractatus-lines.md#5122)
+概念与条件　[`senseInclusion`](../../PhilosophyLean/LanguageConstruction.lean#L156) · [C38](../../READINGS.md#c38) · [原书 5.122](../Tractatus-lines.md#5122)
 
 以句子排除的可能表示它的内容，从 q 推出 p，恰在 p 的内容包含于 q 的内容中时。
 
@@ -2054,7 +2054,7 @@ map(col, catalogue) = printed
 
 ### 3186
 
-概念与条件　[`bothGround`](../../PhilosophyLean/LanguageConstruction.lean#L124) · [原书 5.1241](../Tractatus-lines.md#51241)
+概念与条件　[`bothGround`](../../PhilosophyLean/LanguageConstruction.lean#L125) · [原书 5.1241](../Tractatus-lines.md#51241)
 
 一个赋值是合取的真值根据，恰在它是两项共有的真值根据时。
 
@@ -2066,7 +2066,7 @@ map(col, catalogue) = printed
 
 ### 3025
 
-概念与条件　[`conjunctionContent`](../../PhilosophyLean/LanguageConstruction.lean#L171) · [原书 5.1241](../Tractatus-lines.md#51241)
+概念与条件　[`conjunctionContent`](../../PhilosophyLean/LanguageConstruction.lean#L172) · [原书 5.1241](../Tractatus-lines.md#51241)
 
 合取排除一个赋值，恰在至少有一项排除它时。
 
@@ -2078,7 +2078,7 @@ map(col, catalogue) = printed
 
 ### 3023
 
-概念与条件　[`commonAssertion`](../../PhilosophyLean/LanguageConstruction.lean#L2076) · [C39](../../READINGS.md#c39) · [原书 5.1241](../Tractatus-lines.md#51241)
+概念与条件　[`commonAssertion`](../../PhilosophyLean/LanguageConstruction.lean#L2077) · [C39](../../READINGS.md#c39) · [原书 5.1241](../Tractatus-lines.md#51241)
 
 若 p 能真也能假，就有一个能真能假的句子同时推出 p、q，当且仅当 p、q 有共同的真值根据。
 
@@ -2158,7 +2158,7 @@ map(col, catalogue) = printed
 
 ### 3026
 
-推论　[`generalToInstance`](../../PhilosophyLean/LanguageConstruction.lean#L263) · [原书 5.1311](../Tractatus-lines.md#51311)
+推论　[`generalToInstance`](../../PhilosophyLean/LanguageConstruction.lean#L264) · [原书 5.1311](../Tractatus-lines.md#51311)
 
 在给定赋值下，若把一切实例的否定联合否定所得为真，任取一个实例就都为真。
 
@@ -2178,7 +2178,7 @@ map(col, catalogue) = printed
 
 ### 3027
 
-推论　[`distinctAtoms`](../../PhilosophyLean/LanguageConstruction.lean#L179) · [原书 5.134](../Tractatus-lines.md#5134)
+推论　[`distinctAtoms`](../../PhilosophyLean/LanguageConstruction.lean#L180) · [原书 5.134](../Tractatus-lines.md#5134)
 
 若两个基本命题彼此有别且能判等，就不能从前一个推出后一个。
 
@@ -2190,7 +2190,7 @@ map(col, catalogue) = printed
 
 ### 3187
 
-推论　[`reciprocal`](../../PhilosophyLean/LanguageConstruction.lean#L189) · [原书 5.141](../Tractatus-lines.md#5141)
+推论　[`reciprocal`](../../PhilosophyLean/LanguageConstruction.lean#L190) · [原书 5.141](../Tractatus-lines.md#5141)
 
 若 p 从 q 推出，q 又从 p 推出，两者就在每次赋值下同值。
 
@@ -2210,7 +2210,7 @@ r 给 s 的概率，按 5.151 用两者同真的行数比 r 的真行数。5.152
 
 ### 3028
 
-推论　[`certaintyCount`](../../PhilosophyLean/LanguageConstruction.lean#L200) · [原书 5.152](../Tractatus-lines.md#5152)
+推论　[`certaintyCount`](../../PhilosophyLean/LanguageConstruction.lean#L201) · [原书 5.152](../Tractatus-lines.md#5152)
 
 若 q 推出 p，则任何行表中 q、p 的共同真行数都等于 q 的真行数。
 
@@ -2222,7 +2222,7 @@ r 给 s 的概率，按 5.151 用两者同真的行数比 r 的真行数。5.152
 
 ### 3029
 
-例证　[`ratios`](../../PhilosophyLean/LanguageConstruction.lean#L2091) · [原书 5.151](../Tractatus-lines.md#5151)
+例证　[`ratios`](../../PhilosophyLean/LanguageConstruction.lean#L2092) · [原书 5.151](../Tractatus-lines.md#5151)
 
 令 r 为 p 或 q。在二元表上，r 给 p 的概率是二比三，反过来 p 给 r 的概率是二比二。
 
@@ -2234,7 +2234,7 @@ r 给 s 的概率，按 5.151 用两者同真的行数比 r 的真行数。5.152
 
 ### 3188
 
-例证　[`independentHalf`](../../PhilosophyLean/LanguageConstruction.lean#L221) · [原书 5.152](../Tractatus-lines.md#5152)
+例证　[`independentHalf`](../../PhilosophyLean/LanguageConstruction.lean#L222) · [原书 5.152](../Tractatus-lines.md#5152)
 
 两个基本命题的四行表中，二者同真有一行，第一项真有两行。
 
@@ -2246,7 +2246,7 @@ countTrue(both(atom(false), atom(true)), pairRows) = 1 ∧ countTrue(atom(false)
 
 ### 3030
 
-校读　[`disjointComposite`](../../PhilosophyLean/LanguageConstruction.lean#L245) · [原书 5.152](../Tractatus-lines.md#5152)
+校读　[`disjointComposite`](../../PhilosophyLean/LanguageConstruction.lean#L246) · [原书 5.152](../Tractatus-lines.md#5152)
 
 三个基本命题的八种赋值中，第一项真有四行，其中又使后两项的析取为真的有三行。
 
@@ -2266,7 +2266,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3031
 
-概念与条件　[`leastSeries`](../../PhilosophyLean/LanguageConstruction.lean#L2443) · [原书 5.2522](../Tractatus-lines.md#52522)
+概念与条件　[`leastSeries`](../../PhilosophyLean/LanguageConstruction.lean#L2444) · [原书 5.2522](../Tractatus-lines.md#52522)
 
 从首项起有限次施行运算能得到 x，恰在凡是首项具有、又由运算保持的性质，x 也具有时。
 
@@ -2278,15 +2278,15 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3032
 
-推论　[`cancellation`](../../PhilosophyLean/LanguageConstruction.lean#L2462) · [原书 5.254](../Tractatus-lines.md#5254)
+推论　[`cancellation`](../../PhilosophyLean/LanguageConstruction.lean#L2463) · [原书 5.254](../Tractatus-lines.md#5254)
 
-连续加 n 次否定，笔画数增加 n。添偶数次否定与原式同值，添奇数次与一次否定同值。
+连续加 n 次否定，原式最外层连续否定号的数目增加 n。添偶数次否定与原式同值，添奇数次与一次否定同值。
 
 ~~~text
 ∀(A : 𝒰) (p : Formula(A)) (n : ℕ) (w : A → 𝔹) . strokes(iterate(neg, n, p)) = strokes(p) + n ∧ eval(w, iterate(neg, 2 · n, p)) = eval(w, p) ∧ eval(w, iterate(neg, 2 · n + 1, p)) = eval(w, neg(p))
 ~~~
 
-**范围**　5.254 说运算可以消失。表上的值已复原，写下的否定号仍逐个数得出来。
+**范围**　5.254 说运算可以消失。表上的值已复原，写下的否定号在最外层逐个数，遇到析取等记号就停。
 
 ## 把已有结构的句子放到表中
 
@@ -2298,7 +2298,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3033
 
-推论　[`plugTruth`](../../PhilosophyLean/LanguageConstruction.lean#L2490) · [原书 5.3](../Tractatus-lines.md#53)
+推论　[`plugTruth`](../../PhilosophyLean/LanguageConstruction.lean#L2491) · [原书 5.3](../Tractatus-lines.md#53)
 
 把各个句子代进一个式子再求值，等于先求这些句子的值，再把所得的值逐个配给原来的位置来求值。
 
@@ -2310,7 +2310,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3035
 
-例证　[`wwfwWithCompoundInputs`](../../PhilosophyLean/LanguageConstruction.lean#L2510) · [原书 5.31](../Tractatus-lines.md#531)
+例证　[`wwfwWithCompoundInputs`](../../PhilosophyLean/LanguageConstruction.lean#L2511) · [原书 5.31](../Tractatus-lines.md#531)
 
 在 WWFW 的两个位置上代入任意式 p、q。所得句为假恰在 p 真 q 假时。它恒真恰在由 p 能推出 q 时。
 
@@ -2322,7 +2322,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3034
 
-推论　[`combinedOperation`](../../PhilosophyLean/LanguageConstruction.lean#L2500) · [原书 5.3](../Tractatus-lines.md#53)
+推论　[`combinedOperation`](../../PhilosophyLean/LanguageConstruction.lean#L2501) · [原书 5.3](../Tractatus-lines.md#53)
 
 若外层各位置可判等，有起始项又有穷尽各位置的有限表，那么任一真值函数作用于给定诸句的值，都能用原来基本命题上的二元联合否定树表示。
 
@@ -2342,7 +2342,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3036
 
-推论　[`crossDefinition`](../../PhilosophyLean/LanguageConstruction.lean#L2530) · [原书 5.42](../Tractatus-lines.md#542)
+推论　[`crossDefinition`](../../PhilosophyLean/LanguageConstruction.lean#L2531) · [原书 5.42](../Tractatus-lines.md#542)
 
 非 p 蕴涵 q 与 p 或 q 同值。把前件写成双重否定的 p，所得又与 p 蕴涵 q 同值。
 
@@ -2354,7 +2354,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3037
 
-推论　[`inContext`](../../PhilosophyLean/LanguageConstruction.lean#L2537) · [原书 5.41](../Tractatus-lines.md#541)
+推论　[`inContext`](../../PhilosophyLean/LanguageConstruction.lean#L2538) · [原书 5.41](../Tractatus-lines.md#541)
 
 若两套代入的句子在每个位置都处处同值，那么把它们分别填入任一真值语境，所得两式在每次赋值下也同值。
 
@@ -2366,7 +2366,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3038
 
-概念与条件　[`equalityInstance`](../../PhilosophyLean/LanguageConstruction.lean#L2545) · [原书 5.441](../Tractatus-lines.md#5441)
+概念与条件　[`equalityInstance`](../../PhilosophyLean/LanguageConstruction.lean#L2546) · [原书 5.441](../Tractatus-lines.md#5441)
 
 有 x 满足 F 且等于 a，恰在 a 满足 F 时。
 
@@ -2378,7 +2378,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3039
 
-概念与条件　[`universalByDenial`](../../PhilosophyLean/LanguageConstruction.lean#L2553) · [原书 5.441](../Tractatus-lines.md#5441)
+概念与条件　[`universalByDenial`](../../PhilosophyLean/LanguageConstruction.lean#L2554) · [原书 5.441](../Tractatus-lines.md#5441)
 
 在任一赋值下，把一切实例的否定联合否定，恰在各个实例都真时为真。
 
@@ -2398,7 +2398,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3040
 
-例证　[`negationOfTheCombination`](../../PhilosophyLean/LanguageConstruction.lean#L2563) · [原书 5.46](../Tractatus-lines.md#546)
+例证　[`negationOfTheCombination`](../../PhilosophyLean/LanguageConstruction.lean#L2564) · [原书 5.46](../Tractatus-lines.md#546)
 
 给定否定和析取的读法，非（p 或非 q）恰在 p 假 q 真时为真，逐行同于联合否定 p 与非 q。
 
@@ -2418,7 +2418,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3041
 
-例证　[`missingAdjective`](../../PhilosophyLean/LanguageConstruction.lean#L6455) · [原书 5.4733](../Tractatus-lines.md#54733)
+例证　[`missingAdjective`](../../PhilosophyLean/LanguageConstruction.lean#L6456) · [原书 5.4733](../Tractatus-lines.md#54733)
 
 若同一记号用作等号时已有解释，用作形容词时尚无解释，就不能只按记号给解释而得到这两个结果。任给形容词一种读法，可以只在这一处补上，同时保留其余解释。
 
@@ -2430,7 +2430,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3042
 
-概念与条件　[`inspectMissing`](../../PhilosophyLean/LanguageConstruction.lean#L6691) · [原书 5.4733](../Tractatus-lines.md#54733)
+概念与条件　[`inspectMissing`](../../PhilosophyLean/LanguageConstruction.lean#L6692) · [原书 5.4733](../Tractatus-lines.md#54733)
 
 目标原子可判等时，先解释一个式子，再按真值表分类，两步合起来没有结果，恰在式中至少有一个原子还未配到解释时。
 
@@ -2442,15 +2442,15 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3043
 
-推论　[`futureAgreement`](../../PhilosophyLean/LanguageConstruction.lean#L6699) · [原书 5.4733](../Tractatus-lines.md#54733)
+推论　[`futureAgreement`](../../PhilosophyLean/LanguageConstruction.lean#L6700) · [原书 5.4733](../Tractatus-lines.md#54733)
 
-若 p 中有原子缺解释，非 p 和 p 蕴涵 p 都仍缺解释。只要有目标原子，就能保留旧表项补足其余表项。任何完整的改写都会使后一个式子恒真。
+设目标原子可判等，给定其中一个作为默认值。若 p 中有原子缺解释，非 p 和 p 蕴涵 p 都仍缺解释。利用它就能保留旧表项补足其余表项。任何完整的改写都会使后一个式子恒真。
 
 ~~~text
 ∀(I, A : 𝒰) (inst : DecidableEq(A)) (a : I → Option(A)) (p : Formula(I)) . (∃(i : I) . i ∈ letters(p) ∧ a(i) = none) ⟶ (∀(defaultValue : A) . inspect(a, neg(p)) = none ∧ inspect(a, arrow(p, p)) = none ∧ (∃(f : I → A) . ∀(i : I) (x : A) . a(i) = some(x) ⟶ f(i) = x) ∧ (∀(f : I → A) . Valid(recode(f, arrow(p, p)))))
 ~~~
 
-**范围**　4.064 说，否定的正是原句已有的意思。即使补全以后的整张真值表一律为真，也仍须给构成原句的记号以解释。
+**范围**　默认值的量词管到整个结论，目标域为空时本式没有给出检验结果。4.064 说，否定的正是原句已有的意思。即使补全以后的整张真值表一律为真，也仍须给构成原句的记号以解释。
 
 ## 规定句子变项的值与联合否定
 
@@ -2462,7 +2462,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3044
 
-推论　[`successiveN`](../../PhilosophyLean/LanguageConstruction.lean#L299) · [原书 5.5](../Tractatus-lines.md#55)
+推论　[`successiveN`](../../PhilosophyLean/LanguageConstruction.lean#L300) · [原书 5.5](../Tractatus-lines.md#55)
 
 把这里的任一公式改写为只用二元联合否定联结的树，再读作公式，在每个赋值下都保留原值。
 
@@ -2474,7 +2474,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3045
 
-推论　[`finiteDenial`](../../PhilosophyLean/LanguageConstruction.lean#L2581) · [原书 5.501](../Tractatus-lines.md#5501)
+推论　[`finiteDenial`](../../PhilosophyLean/LanguageConstruction.lean#L2582) · [原书 5.501](../Tractatus-lines.md#5501)
 
 给一份有限的句子表和一个起始句，可构造一棵二元联合否定树，它为真，恰在表中没有一句为真时。
 
@@ -2486,7 +2486,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3046
 
-推论　[`sameRange`](../../PhilosophyLean/LanguageConstruction.lean#L2595) · [原书 5.502](../Tractatus-lines.md#5502)
+推论　[`sameRange`](../../PhilosophyLean/LanguageConstruction.lean#L2596) · [原书 5.502](../Tractatus-lines.md#5502)
 
 若两种给法中每个句子都能在另一种给法中找到，那么它们的联合否定在每一赋值下都同真同假。
 
@@ -2498,7 +2498,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3047
 
-例证　[`evenSeries`](../../PhilosophyLean/LanguageConstruction.lean#L2610) · [原书 5.501](../Tractatus-lines.md#5501)
+例证　[`evenSeries`](../../PhilosophyLean/LanguageConstruction.lean#L2611) · [原书 5.501](../Tractatus-lines.md#5501)
 
 从 p 开始，每次再添两重否定，把整列联合否定，所得与非 p 同真同假。
 
@@ -2510,7 +2510,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3048
 
-推论　[`noTreeForAll`](../../PhilosophyLean/LanguageConstruction.lean#L2619) · [原书 5.501](../Tractatus-lines.md#5501)
+推论　[`noTreeForAll`](../../PhilosophyLean/LanguageConstruction.lean#L2620) · [原书 5.501](../Tractatus-lines.md#5501)
 
 以自然数给独立的基本命题编号。把每项先否定，再对全体作联合否定，所得没有一棵有限二元树能在一切赋值下表示。
 
@@ -2530,7 +2530,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3081
 
-推论　[`finiteCycle`](../../PhilosophyLean/LanguageConstruction.lean#L3217) · [原书 5.501](../Tractatus-lines.md#5501)
+推论　[`finiteCycle`](../../PhilosophyLean/LanguageConstruction.lean#L3218) · [原书 5.501](../Tractatus-lines.md#5501)
 
 若运算把同表的两式仍送到同表的两式，且第 r 项和第 r 加 d 项同表，d 为正，则全列的联合否定等价于从零数起前 r 加 d 项的联合否定。
 
@@ -2542,7 +2542,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3082
 
-例证　[`noDenialOfOrbit`](../../PhilosophyLean/LanguageConstruction.lean#L3248) · [原书 5.51](../Tractatus-lines.md#551)
+例证　[`noDenialOfOrbit`](../../PhilosophyLean/LanguageConstruction.lean#L3249) · [原书 5.51](../Tractatus-lines.md#551)
 
 从 p 起每次否定一遍，把所得全列联合否定，没有赋值能使它为真。
 
@@ -2554,7 +2554,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3083
 
-例证　[`commonNegationRule`](../../PhilosophyLean/LanguageConstruction.lean#L3261) · [原书 5.512](../Tractatus-lines.md#5512)
+例证　[`commonNegationRule`](../../PhilosophyLean/LanguageConstruction.lean#L3262) · [原书 5.512](../Tractatus-lines.md#5512)
 
 三次否定 p，把非 p 与非 p 作析取，或把它们作合取，每一式都同非 p 同值，恰在 p 假时为真。
 
@@ -2574,7 +2574,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3049
 
-概念与条件　[`affirmingBothOrEither`](../../PhilosophyLean/LanguageConstruction.lean#L2634) · [原书 5.513](../Tractatus-lines.md#5513)
+概念与条件　[`affirmingBothOrEither`](../../PhilosophyLean/LanguageConstruction.lean#L2635) · [原书 5.513](../Tractatus-lines.md#5513)
 
 一句话推出合取，恰在它推出两项各自时。析取推出一句话，恰在两项各自都推出那句话时。
 
@@ -2586,7 +2586,7 @@ countTrue(both(atom(first), disj(atom(second), atom(third))), tripleRows) = 3 �
 
 ### 3050
 
-概念与条件　[`complementCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L2651) · [原书 5.513](../Tractatus-lines.md#5513)
+概念与条件　[`complementCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L2652) · [原书 5.513](../Tractatus-lines.md#5513)
 
 q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出 q，恰在 q 和非 p 的真值根据完全相同时。
 
@@ -2606,7 +2606,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3051
 
-概念与条件　[`noInstance`](../../PhilosophyLean/LanguageConstruction.lean#L256) · [原书 5.52](../Tractatus-lines.md#552)
+概念与条件　[`noInstance`](../../PhilosophyLean/LanguageConstruction.lean#L257) · [原书 5.52](../Tractatus-lines.md#552)
 
 在一个赋值下，一族句子的联合否定为真，恰在没有一个实例为真时。
 
@@ -2618,7 +2618,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3052
 
-例证　[`possibleInstancesAndExistence`](../../PhilosophyLean/LanguageConstruction.lean#L2677) · [原书 5.525](../Tractatus-lines.md#5525)
+例证　[`possibleInstancesAndExistence`](../../PhilosophyLean/LanguageConstruction.lean#L2678) · [原书 5.525](../Tractatus-lines.md#5525)
 
 若 fx 给出一族非空的基本命题，那么每个实例都能真也能假。仍有给出真实例的赋值，也有使全部实例为假的赋值。
 
@@ -2638,7 +2638,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3053
 
-推论　[`thisObjectIsA`](../../PhilosophyLean/LanguageConstruction.lean#L2689) · [原书 5.526](../Tractatus-lines.md#5526)
+推论　[`thisObjectIsA`](../../PhilosophyLean/LanguageConstruction.lean#L2690) · [原书 5.526](../Tractatus-lines.md#5526)
 
 若有且只有一个对象满足 F，则 F 唯一确定的正是 a，恰在 a 满足 F 时。此时说「有满足 F 的是 G」也就等于说「a 是 G」。
 
@@ -2658,7 +2658,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3054
 
-推论　[`splitWitnesses`](../../PhilosophyLean/LanguageConstruction.lean#L2702) · [原书 5.532](../Tractatus-lines.md#5532)
+推论　[`splitWitnesses`](../../PhilosophyLean/LanguageConstruction.lean#L2703) · [原书 5.532](../Tractatus-lines.md#5532)
 
 有 x 和 y 使 F(x,y) 成立，恰在有两个不同对象满足这个关系，或一个对象同自己满足这个关系时。
 
@@ -2670,7 +2670,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3055
 
-概念与条件　[`onlyA`](../../PhilosophyLean/LanguageConstruction.lean#L2721) · [原书 5.5321](../Tractatus-lines.md#55321)
+概念与条件　[`onlyA`](../../PhilosophyLean/LanguageConstruction.lean#L2722) · [原书 5.5321](../Tractatus-lines.md#55321)
 
 凡满足 F 的对象都等于 a，恰在有对象满足 F 就有 a 满足 F，且没有两个不同的对象满足 F 时。
 
@@ -2682,7 +2682,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3056
 
-概念与条件　[`uniqueByExclusion`](../../PhilosophyLean/LanguageConstruction.lean#L2737) · [原书 5.5321](../Tractatus-lines.md#55321)
+概念与条件　[`uniqueByExclusion`](../../PhilosophyLean/LanguageConstruction.lean#L2738) · [原书 5.5321](../Tractatus-lines.md#55321)
 
 有且只有一个对象满足 F，恰在至少有一个满足、又没有两个不同的对象都满足时。
 
@@ -2702,7 +2702,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3057
 
-概念与条件　[`guardNoTest`](../../PhilosophyLean/LanguageConstruction.lean#L2754) · [原书 5.5351](../Tractatus-lines.md#55351)
+概念与条件　[`guardNoTest`](../../PhilosophyLean/LanguageConstruction.lean#L2755) · [原书 5.5351](../Tractatus-lines.md#55351)
 
 自蕴涵为真恰在输入本来已有真值时。它永远不给出假值。
 
@@ -2714,7 +2714,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3058
 
-概念与条件　[`classOfPropositions`](../../PhilosophyLean/LanguageConstruction.lean#L2770) · [原书 5.5351](../Tractatus-lines.md#55351)
+概念与条件　[`classOfPropositions`](../../PhilosophyLean/LanguageConstruction.lean#L2771) · [原书 5.5351](../Tractatus-lines.md#55351)
 
 设 k 的成员都是命题。按罗素的读法，对一切 x，若 x 蕴涵 x 则「x 属于 k」蕴涵 x，等价于 k 的成员全真。按两项都有值才计算蕴涵的读法，加上前件各处都不改变结果。若 x 不是命题，罗素的两个从属蕴涵都假，后一读法的整个条件句则没有值。
 
@@ -2734,7 +2734,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3059
 
-概念与条件　[`coordinatingTheConstituents`](../../PhilosophyLean/LanguageConstruction.lean#L2802) · [原书 5.542](../Tractatus-lines.md#5542)
+概念与条件　[`coordinatingTheConstituents`](../../PhilosophyLean/LanguageConstruction.lean#L2803) · [原书 5.542](../Tractatus-lines.md#5542)
 
 给一份可有空项的指派。有一个对象配置与记号的配置逐处对应，恰在每个用到的记号都有所指时。这样的配置一旦有，就是唯一的。
 
@@ -2746,7 +2746,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3060
 
-概念与条件　[`reportingMap`](../../PhilosophyLean/LanguageConstruction.lean#L2819) · [原书 5.542](../Tractatus-lines.md#5542)
+概念与条件　[`reportingMap`](../../PhilosophyLean/LanguageConstruction.lean#L2820) · [原书 5.542](../Tractatus-lines.md#5542)
 
 给定改写和两边的赋值，改写前后每个复合式和原子式都同值，恰在每个原子都按对应关系同值时。
 
@@ -2766,7 +2766,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3061
 
-例证　[`cubeAmbiguity`](../../PhilosophyLean/LanguageConstruction.lean#L2835) · [原书 5.5423](../Tractatus-lines.md#55423)
+例证　[`cubeAmbiguity`](../../PhilosophyLean/LanguageConstruction.lean#L2836) · [原书 5.5423](../Tractatus-lines.md#55423)
 
 把立方体各顶点的前后位置对调，每个点的深度位置都变了，每对点原来相邻与否则都保留。
 
@@ -2786,7 +2786,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3062
 
-概念与条件　[`namesOfDifferentMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L2843) · [原书 5.5541](../Tractatus-lines.md#55541)
+概念与条件　[`namesOfDifferentMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L2844) · [原书 5.5541](../Tractatus-lines.md#55541)
 
 给定名称的指派。能用所指互异的名称填 n 个位置，恰在能给出 n 个互异的对象，且各有名称指称它时。
 
@@ -2806,7 +2806,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3063
 
-概念与条件　[`limitsOfVocabulary`](../../PhilosophyLean/LanguageConstruction.lean#L273) · [原书 5.6](../Tractatus-lines.md#56)
+概念与条件　[`limitsOfVocabulary`](../../PhilosophyLean/LanguageConstruction.lean#L274) · [原书 5.6](../Tractatus-lines.md#56)
 
 两次赋值使这套词汇能表达的每个式子同真同假，恰在它们对这套词汇所及的每个基本位置都同值时。
 
@@ -2818,7 +2818,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3064
 
-推论　[`hiddenCoordinate`](../../PhilosophyLean/LanguageConstruction.lean#L2859) · [原书 5.61](../Tractatus-lines.md#561)
+推论　[`hiddenCoordinate`](../../PhilosophyLean/LanguageConstruction.lean#L2860) · [原书 5.61](../Tractatus-lines.md#561)
 
 基本位置可判等时，能改变某处的值而使这套词汇中的一切句子同值，恰在该处无一基本表达式与之相配时。
 
@@ -2838,7 +2838,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3189
 
-辅助引理　[`tableCorrect`](../../PhilosophyLean/LanguageConstruction.lean#L321) · [原书 6.001](../Tractatus-lines.md#6001)
+辅助引理　[`tableCorrect`](../../PhilosophyLean/LanguageConstruction.lean#L322) · [原书 6.001](../Tractatus-lines.md#6001)
 
 给定一份原子表和一个起始原子，原子可判等。若初值在表外与赋值 w 一致，那么按表造出的公式在 w 上的值，就是原真值函数在 w 上的值。
 
@@ -2850,7 +2850,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3065
 
-推论　[`everyFiniteTruthFunction`](../../PhilosophyLean/LanguageConstruction.lean#L344) · [原书 6](../Tractatus-lines.md#6)
+推论　[`everyFiniteTruthFunction`](../../PhilosophyLean/LanguageConstruction.lean#L345) · [原书 6](../Tractatus-lines.md#6)
 
 有一个原子可用，原子可判等且有一份有限表全列出来时，每个真值函数都能用一棵二元联合否定树逐行表示。
 
@@ -2862,7 +2862,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3066
 
-推论　[`transition`](../../PhilosophyLean/LanguageConstruction.lean#L3078) · [原书 6.01](../Tractatus-lines.md#601)
+推论　[`transition`](../../PhilosophyLean/LanguageConstruction.lean#L3079) · [原书 6.01](../Tractatus-lines.md#601)
 
 在二元联合否定树的每个末端接上相应的基础树再求值，等于先把各基础树的值给末端再计算外层树。
 
@@ -2874,7 +2874,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3067
 
-推论　[`finiteTransition`](../../PhilosophyLean/LanguageConstruction.lean#L3086) · [原书 6.01](../Tractatus-lines.md#601)
+推论　[`finiteTransition`](../../PhilosophyLean/LanguageConstruction.lean#L3087) · [原书 6.01](../Tractatus-lines.md#601)
 
 若外层各位置可判等，有起始项也有穷尽各位置的有限表，那么给定基础树和任一外层真值函数，都能造一棵式样树，接上各基础树后就表示这个函数。
 
@@ -2894,7 +2894,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3068
 
-例证　[`expandedCount`](../../PhilosophyLean/LanguageConstruction.lean#L3102) · [原书 6.02](../Tractatus-lines.md#602)
+例证　[`expandedCount`](../../PhilosophyLean/LanguageConstruction.lean#L3103) · [原书 6.02](../Tractatus-lines.md#602)
 
 把上一棵树同时放入联合否定的两个位置，施行 n 次后，N 出现的次数加一等于原来的次数加一再乘二的 n 次方。
 
@@ -2906,7 +2906,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3069
 
-例证　[`returnTable`](../../PhilosophyLean/LanguageConstruction.lean#L3113) · [原书 6.02](../Tractatus-lines.md#602)
+例证　[`returnTable`](../../PhilosophyLean/LanguageConstruction.lean#L3114) · [原书 6.02](../Tractatus-lines.md#602)
 
 任取一步，在那以后再做两次，真值表回到原来那一步的值，展开式中 N 出现的次数却严格增加。
 
@@ -2918,7 +2918,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3070
 
-推论　[`iterationsAdd`](../../PhilosophyLean/LanguageConstruction.lean#L359) · [原书 6.02](../Tractatus-lines.md#602)
+推论　[`iterationsAdd`](../../PhilosophyLean/LanguageConstruction.lean#L360) · [原书 6.02](../Tractatus-lines.md#602)
 
 施行 m 加 n 次等于先施行 m 次，再把同一运算施于所得结果 n 次。
 
@@ -2930,7 +2930,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3074
 
-推论　[`repeatedTail`](../../PhilosophyLean/LanguageConstruction.lean#L3191) · [原书 6.02](../Tractatus-lines.md#602)
+推论　[`repeatedTail`](../../PhilosophyLean/LanguageConstruction.lean#L3192) · [原书 6.02](../Tractatus-lines.md#602)
 
 若第 r 加 d 项与第 r 项相等，分别从这两项再做 k 步，所得仍相等。
 
@@ -2950,7 +2950,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3071
 
-概念与条件　[`recoverCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L3135) · [原书 6.021](../Tractatus-lines.md#6021)
+概念与条件　[`recoverCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L3136) · [原书 6.021](../Tractatus-lines.md#6021)
 
 若以系列中的项表示指数，两项相等一定有相等的指数，恰在首项在这列中没有前项，且系列中两项的后继相等就有这两项相等时。
 
@@ -2962,7 +2962,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3072
 
-例证　[`recoverSyntax`](../../PhilosophyLean/LanguageConstruction.lean#L3159) · [原书 6.021](../Tractatus-lines.md#6021)
+例证　[`recoverSyntax`](../../PhilosophyLean/LanguageConstruction.lean#L3160) · [原书 6.021](../Tractatus-lines.md#6021)
 
 从任一棵二元联合否定树出发，每次把它同时放在两个输入位置。所得树形完全相同，便有指数相同。
 
@@ -2974,7 +2974,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3073
 
-概念与条件　[`powerByTheSignRules`](../../PhilosophyLean/LanguageConstruction.lean#L3177) · [原书 6.02](../Tractatus-lines.md#602)
+概念与条件　[`powerByTheSignRules`](../../PhilosophyLean/LanguageConstruction.lean#L3178) · [原书 6.02](../Tractatus-lines.md#602)
 
 一列式子逐项等于从 x 起依指数施行同一运算所得的结果，恰在第零项为 x，后一项总由前一项再施行一次运算得到时。
 
@@ -2986,7 +2986,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3075
 
-概念与条件　[`exponentTest`](../../PhilosophyLean/LanguageConstruction.lean#L3198) · [原书 6.022](../Tractatus-lines.md#6022)
+概念与条件　[`exponentTest`](../../PhilosophyLean/LanguageConstruction.lean#L3199) · [原书 6.022](../Tractatus-lines.md#6022)
 
 在每个自然数上的一元运算和每个起点，两个指数都给相同的结果，恰在两数相等时。
 
@@ -3006,7 +3006,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3076
 
-推论　[`termPosition`](../../PhilosophyLean/LanguageConstruction.lean#L6764) · [原书 6.022](../Tractatus-lines.md#6022)
+推论　[`termPosition`](../../PhilosophyLean/LanguageConstruction.lean#L6765) · [原书 6.022](../Tractatus-lines.md#6022)
 
 若每个变项在系列里都取与给定指数相应的那一项，那么直接计算任一项，等于先算它的指数，再照这个指数施行运算。
 
@@ -3018,7 +3018,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3077
 
-推论　[`eliminateClasses`](../../PhilosophyLean/LanguageConstruction.lean#L6775) · [原书 6.031](../Tractatus-lines.md#6031)
+推论　[`eliminateClasses`](../../PhilosophyLean/LanguageConstruction.lean#L6776) · [原书 6.031](../Tractatus-lines.md#6031)
 
 在两份对应的指派下，先用一切包含首项、又对后继封闭的类来限定取值范围，与直接遍取自然数指数，对每个句子的解释相同。
 
@@ -3030,7 +3030,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3078
 
-概念与条件　[`arithmeticExactly`](../../PhilosophyLean/LanguageConstruction.lean#L6805) · [原书 6.03](../Tractatus-lines.md#603)
+概念与条件　[`arithmeticExactly`](../../PhilosophyLean/LanguageConstruction.lean#L6806) · [原书 6.03](../Tractatus-lines.md#603)
 
 对所有指数指派和句式，按指数所得的项相比较与直接比较自然数，结果全相同，恰在相等的迭代项必有相同指数时。
 
@@ -3042,7 +3042,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3079
 
-推论　[`zeroAndSuccessor`](../../PhilosophyLean/LanguageConstruction.lean#L6820) · [原书 6.03](../Tractatus-lines.md#603)
+推论　[`zeroAndSuccessor`](../../PhilosophyLean/LanguageConstruction.lean#L6821) · [原书 6.03](../Tractatus-lines.md#603)
 
 在零起逐次添一的系列上，用封闭类、用指数遍取两种办法解释句式，都与直接按自然数计算同真同假。
 
@@ -3054,7 +3054,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3080
 
-例证　[`exponentsInWrittenSeries`](../../PhilosophyLean/LanguageConstruction.lean#L6833) · [原书 6.021](../Tractatus-lines.md#6021)
+例证　[`exponentsInWrittenSeries`](../../PhilosophyLean/LanguageConstruction.lean#L6834) · [原书 6.021](../Tractatus-lines.md#6021)
 
 从任一联合否定树出发，在两个位置重写上一项。用封闭类限定这列展开式所得的句子解释，与直接在指数上作算术解释等价。
 
@@ -3074,7 +3074,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3085
 
-推论　[`usesLetters`](../../PhilosophyLean/LanguageConstruction.lean#L3278) · [原书 6.113](../Tractatus-lines.md#6113)
+推论　[`usesLetters`](../../PhilosophyLean/LanguageConstruction.lean#L3279) · [原书 6.113](../Tractatus-lines.md#6113)
 
 两个赋值在一个式子用到的所有字母上一致，这个式子的真值就相同。
 
@@ -3086,7 +3086,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3086
 
-推论　[`testExactly`](../../PhilosophyLean/LanguageConstruction.lean#L3293) · [原书 6.113](../Tractatus-lines.md#6113)
+推论　[`testExactly`](../../PhilosophyLean/LanguageConstruction.lean#L3294) · [原书 6.113](../Tractatus-lines.md#6113)
 
 字母可判等时，对有限式所用的字母列出各行，逐行算出全真，恰在这个式子有效时。
 
@@ -3098,7 +3098,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3089
 
-校读　[`bracketsAndStrokes`](../../PhilosophyLean/LanguageConstruction.lean#L3350) · [原书 6.1203](../Tractatus-lines.md#61203)
+校读　[`bracketsAndStrokes`](../../PhilosophyLean/LanguageConstruction.lean#L3351) · [原书 6.1203](../Tractatus-lines.md#61203)
 
 依 WW、FW、WF、FF 的行序，蕴涵得 WWFW，它的否定得 FFWF，合取得 WFFF。依末图把左边的非 q 和右边的 p 合取再否定，得 WWFW。以 p 代 q 后得 WWWW。
 
@@ -3118,7 +3118,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3087
 
-例证　[`threeExamples`](../../PhilosophyLean/LanguageConstruction.lean#L3328) · [原书 6.1201](../Tractatus-lines.md#61201)
+例证　[`threeExamples`](../../PhilosophyLean/LanguageConstruction.lean#L3329) · [原书 6.1201](../Tractatus-lines.md#61201)
 
 「¬(p ∧ ¬p)」与「若 p 蕴涵 q 且 p，那么 q」都有效。又在任一赋值下，若各实例的否定受到联合否定，便有指定的实例成立。
 
@@ -3130,7 +3130,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3088
 
-推论　[`counterRows`](../../PhilosophyLean/LanguageConstruction.lean#L3314) · [原书 6.1202](../Tractatus-lines.md#61202)
+推论　[`counterRows`](../../PhilosophyLean/LanguageConstruction.lean#L3315) · [原书 6.1202](../Tractatus-lines.md#61202)
 
 由 p 推出 q，恰在 p 和非 q 的合取不可能为真时。
 
@@ -3142,7 +3142,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3084
 
-推论　[`consequenceAsTautology`](../../PhilosophyLean/LanguageConstruction.lean#L375) · [原书 6.1221](../Tractatus-lines.md#61221)
+推论　[`consequenceAsTautology`](../../PhilosophyLean/LanguageConstruction.lean#L376) · [原书 6.1221](../Tractatus-lines.md#61221)
 
 由 q 推出 p，恰在「非 q 或 p」有效时。
 
@@ -3162,7 +3162,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3090
 
-推论　[`certaintyBeforeAndAfter`](../../PhilosophyLean/LanguageConstruction.lean#L3304) · [原书 6.1222](../Tractatus-lines.md#61222)
+推论　[`certaintyBeforeAndAfter`](../../PhilosophyLean/LanguageConstruction.lean#L3305) · [原书 6.1222](../Tractatus-lines.md#61222)
 
 若 t 是重言式，在任意一张表上，t 与 r 同真的行数等于 r 为真的行数。再加上条件 e，t 与 r ∧ e 同真的行数也等于 r ∧ e 为真的行数。
 
@@ -3182,7 +3182,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3091
 
-例证　[`forAllAtOneWorld`](../../PhilosophyLean/LanguageConstruction.lean#L3363) · [原书 6.1232](../Tractatus-lines.md#61232)
+例证　[`forAllAtOneWorld`](../../PhilosophyLean/LanguageConstruction.lean#L3364) · [原书 6.1232](../Tractatus-lines.md#61232)
 
 域中至少有一项时，所有项都有所说的性质，这可以成立也可以不成立。若对每项说它有这个性质或没有，则无论怎样赋值都成立。
 
@@ -3202,7 +3202,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3092
 
-辅助引理　[`liftWorld`](../../PhilosophyLean/LanguageConstruction.lean#L6538) · [原书 6.124](../Tractatus-lines.md#6124)
+辅助引理　[`liftWorld`](../../PhilosophyLean/LanguageConstruction.lean#L6539) · [原书 6.124](../Tractatus-lines.md#6124)
 
 设 ρ 合并的每对位置 π 也合并。任取 π 所配到的语言的一个赋值，总有 ρ 所配到的语言的一个赋值，使每个式子经两种改写后取值相同。
 
@@ -3214,7 +3214,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3093
 
-概念与条件　[`sameLogicalPatterns`](../../PhilosophyLean/LanguageConstruction.lean#L6556) · [原书 6.124](../Tractatus-lines.md#6124)
+概念与条件　[`sameLogicalPatterns`](../../PhilosophyLean/LanguageConstruction.lean#L6557) · [原书 6.124](../Tractatus-lines.md#6124)
 
 两边的目标字母都可判等时，两种配法使同一批式样有效，恰在两种配法合并的位置对完全相同时。
 
@@ -3226,7 +3226,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3094
 
-推论　[`independentProjection`](../../PhilosophyLean/LanguageConstruction.lean#L6573) · [原书 6.124](../Tractatus-lines.md#6124)
+推论　[`independentProjection`](../../PhilosophyLean/LanguageConstruction.lean#L6574) · [原书 6.124](../Tractatus-lines.md#6124)
 
 原字母和目标字母各可判等时，所有式样改写后的有效性都与原式列出的表是否全真相符，恰在配法不合并任何不同字母时。
 
@@ -3238,7 +3238,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3095
 
-推论　[`interpretedTautology`](../../PhilosophyLean/LanguageConstruction.lean#L6585) · [原书 6.124](../Tractatus-lines.md#6124)
+推论　[`interpretedTautology`](../../PhilosophyLean/LanguageConstruction.lean#L6586) · [原书 6.124](../Tractatus-lines.md#6124)
 
 给字母部分指派基本命题。一个有效式样能解释成一个有效句子，恰在式中出现的字母都已有指派时。
 
@@ -3258,7 +3258,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3096
 
-推论　[`proofPreserves`](../../PhilosophyLean/LanguageConstruction.lean#L3382) · [原书 6.126](../Tractatus-lines.md#6126)
+推论　[`proofPreserves`](../../PhilosophyLean/LanguageConstruction.lean#L3383) · [原书 6.126](../Tractatus-lines.md#6126)
 
 若起点全都有效，且每一步从一个式子走到它的一个逻辑后果，那么由此导出的式子全都有效。
 
@@ -3270,7 +3270,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3097
 
-辅助引理　[`branchMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L6850) · [原书 6.126](../Tractatus-lines.md#6126)
+辅助引理　[`branchMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L6851) · [原书 6.126](../Tractatus-lines.md#6126)
 
 字母可判等时，给定初值，沿一张字母表分枝计算都得真，恰在所有与初值在表外一致的赋值都使式子为真时。
 
@@ -3282,7 +3282,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3098
 
-推论　[`checkFromSign`](../../PhilosophyLean/LanguageConstruction.lean#L6887) · [原书 6.126](../Tractatus-lines.md#6126)
+推论　[`checkFromSign`](../../PhilosophyLean/LanguageConstruction.lean#L6888) · [原书 6.126](../Tractatus-lines.md#6126)
 
 字母可判等时，就式子出现的全部字母分枝算得全真，恰在式子有效时。
 
@@ -3294,7 +3294,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3099
 
-推论　[`processAndResult`](../../PhilosophyLean/LanguageConstruction.lean#L6899) · [原书 6.1261](../Tractatus-lines.md#61261)
+推论　[`processAndResult`](../../PhilosophyLean/LanguageConstruction.lean#L6900) · [原书 6.1261](../Tractatus-lines.md#61261)
 
 字母可判等时，逐枝算得全真与列出各行算得全真等价。
 
@@ -3314,7 +3314,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3100
 
-推论　[`proofSound`](../../PhilosophyLean/LanguageConstruction.lean#L6913) · [原书 6.1263](../Tractatus-lines.md#61263)
+推论　[`proofSound`](../../PhilosophyLean/LanguageConstruction.lean#L6914) · [原书 6.1263](../Tractatus-lines.md#61263)
 
 在字母可判等的语言中，按所列规则从一张前提表证明的结论，都是这张前提表的逻辑后果。
 
@@ -3326,7 +3326,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3105
 
-推论　[`consequenceProof`](../../PhilosophyLean/LanguageConstruction.lean#L6949) · [原书 6.1263](../Tractatus-lines.md#61263)
+推论　[`consequenceProof`](../../PhilosophyLean/LanguageConstruction.lean#L6950) · [原书 6.1263](../Tractatus-lines.md#61263)
 
 字母可判等时，按所列规则可从有限的前提表证明，恰在结论是这些前提的逻辑后果时。
 
@@ -3338,7 +3338,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3101
 
-概念与条件　[`proofInLogic`](../../PhilosophyLean/LanguageConstruction.lean#L6968) · [原书 6.1265](../Tractatus-lines.md#61265)
+概念与条件　[`proofInLogic`](../../PhilosophyLean/LanguageConstruction.lean#L6969) · [原书 6.1265](../Tractatus-lines.md#61265)
 
 字母可判等时，一个式子无前提可证恰在它自身的分枝计算全真时。由 p 蕴涵 q 和 p 可以证明 q。若 q 可真可假，它便没有无前提的证明。
 
@@ -3358,7 +3358,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3102
 
-辅助引理　[`productGround`](../../PhilosophyLean/LanguageConstruction.lean#L3397) · [原书 6.1271](../Tractatus-lines.md#61271)
+辅助引理　[`productGround`](../../PhilosophyLean/LanguageConstruction.lean#L3398) · [原书 6.1271](../Tractatus-lines.md#61271)
 
 依给定的起始句造出列表的合取。它在某个赋值下为真，恰在列表中的句子在该赋值下全真时。
 
@@ -3370,7 +3370,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3103
 
-推论　[`onePremise`](../../PhilosophyLean/LanguageConstruction.lean#L3406) · [原书 6.1271](../Tractatus-lines.md#61271)
+推论　[`onePremise`](../../PhilosophyLean/LanguageConstruction.lean#L3407) · [原书 6.1271](../Tractatus-lines.md#61271)
 
 有限表和由它以任一起始句作成的合取有完全相同的逻辑后果。
 
@@ -3382,7 +3382,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3104
 
-推论　[`packProof`](../../PhilosophyLean/LanguageConstruction.lean#L6932) · [原书 6.1271](../Tractatus-lines.md#61271)
+推论　[`packProof`](../../PhilosophyLean/LanguageConstruction.lean#L6933) · [原书 6.1271](../Tractatus-lines.md#61271)
 
 字母可判等时，由给定前提可证一张表的合取，恰在由相同前提可证表内每项时。
 
@@ -3394,7 +3394,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3106
 
-推论　[`oneStartingFormula`](../../PhilosophyLean/LanguageConstruction.lean#L6961) · [原书 6.1271](../Tractatus-lines.md#61271)
+推论　[`oneStartingFormula`](../../PhilosophyLean/LanguageConstruction.lean#L6962) · [原书 6.1271](../Tractatus-lines.md#61271)
 
 字母可判等时，一个式子可由有限表证明，恰在它可由该表的合取单独证明时。
 
@@ -3414,7 +3414,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3108
 
-推论　[`normalize`](../../PhilosophyLean/LanguageConstruction.lean#L3435) · [原书 6.23](../Tractatus-lines.md#623)
+推论　[`normalize`](../../PhilosophyLean/LanguageConstruction.lean#L3436) · [原书 6.23](../Tractatus-lines.md#623)
 
 给定一个运算和起点，依式子执行所得的结果，等于按式子算出的指数从该起点施行这个运算所得的结果。
 
@@ -3426,7 +3426,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3109
 
-推论　[`sameAmount`](../../PhilosophyLean/LanguageConstruction.lean#L3461) · [原书 6.23](../Tractatus-lines.md#623)
+推论　[`sameAmount`](../../PhilosophyLean/LanguageConstruction.lean#L3462) · [原书 6.23](../Tractatus-lines.md#623)
 
 两式的指数相等，分别填入由接写和重复构成的任一个空位，两个整式的指数仍相等。
 
@@ -3438,7 +3438,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3110
 
-概念与条件　[`interchangeable`](../../PhilosophyLean/LanguageConstruction.lean#L3469) · [原书 6.23](../Tractatus-lines.md#623)
+概念与条件　[`interchangeable`](../../PhilosophyLean/LanguageConstruction.lean#L3470) · [原书 6.23](../Tractatus-lines.md#623)
 
 两式在任一所述上下文、任何自然数上的一元运算和任何起点都给出相同结果，恰在它们的指数相等时。
 
@@ -3450,7 +3450,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3111
 
-推论　[`appliedEquality`](../../PhilosophyLean/LanguageConstruction.lean#L3483) · [原书 6.211](../Tractatus-lines.md#6211)
+推论　[`appliedEquality`](../../PhilosophyLean/LanguageConstruction.lean#L3484) · [原书 6.211](../Tractatus-lines.md#6211)
 
 若指数相等，任取一个域、一处空位、一个运算和一个输入，两式填入后所得的结果满足同样的性质。
 
@@ -3470,7 +3470,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3112
 
-推论　[`calculationPreservesExponent`](../../PhilosophyLean/LanguageConstruction.lean#L6998) · [原书 6.24](../Tractatus-lines.md#624)
+推论　[`calculationPreservesExponent`](../../PhilosophyLean/LanguageConstruction.lean#L6999) · [原书 6.24](../Tractatus-lines.md#624)
 
 依所列替换规则能得到的每个等式，两边算出的指数相同。
 
@@ -3482,7 +3482,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3113
 
-辅助引理　[`adjoiningStrokes`](../../PhilosophyLean/LanguageConstruction.lean#L7012) · [原书 6.24](../Tractatus-lines.md#624)
+辅助引理　[`adjoiningStrokes`](../../PhilosophyLean/LanguageConstruction.lean#L7013) · [原书 6.24](../Tractatus-lines.md#624)
 
 把展开写成的 m 次和 n 次相接，依这些等式可化为展开写成的 m 加 n 次。
 
@@ -3494,7 +3494,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3114
 
-辅助引理　[`powersOfStrokes`](../../PhilosophyLean/LanguageConstruction.lean#L7022) · [原书 6.24](../Tractatus-lines.md#624)
+辅助引理　[`powersOfStrokes`](../../PhilosophyLean/LanguageConstruction.lean#L7023) · [原书 6.24](../Tractatus-lines.md#624)
 
 把展开写成的 n 次再重复 k 次，依这些等式可化为展开写成的 n 乘 k 次。
 
@@ -3506,7 +3506,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3115
 
-推论　[`expandBySubstitution`](../../PhilosophyLean/LanguageConstruction.lean#L7033) · [原书 6.24](../Tractatus-lines.md#624)
+推论　[`expandBySubstitution`](../../PhilosophyLean/LanguageConstruction.lean#L7034) · [原书 6.24](../Tractatus-lines.md#624)
 
 对这套记法里的任一式子，都有一串等式把它化成照指数逐次接写的展开式。
 
@@ -3518,7 +3518,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3116
 
-概念与条件　[`equationsAndFacts`](../../PhilosophyLean/LanguageConstruction.lean#L7048) · [原书 6.2321](../Tractatus-lines.md#62321)
+概念与条件　[`equationsAndFacts`](../../PhilosophyLean/LanguageConstruction.lean#L7049) · [原书 6.2321](../Tractatus-lines.md#62321)
 
 在这套演算中可得两式的等式，恰在指数相等时。也没有一个可真可假的句子能在各个赋值下恰好以这两个既定指数相等为真值条件。
 
@@ -3530,7 +3530,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3118
 
-例证　[`groupingFour`](../../PhilosophyLean/LanguageConstruction.lean#L7069) · [原书 6.231](../Tractatus-lines.md#6231)
+例证　[`groupingFour`](../../PhilosophyLean/LanguageConstruction.lean#L7070) · [原书 6.231](../Tractatus-lines.md#6231)
 
 依这些等式，四个一从左到右相接等于两个一加两个一。放到任一所述空位也可代换。
 
@@ -3550,7 +3550,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3117
 
-推论　[`compareTheScripts`](../../PhilosophyLean/LanguageConstruction.lean#L7062) · [原书 6.2331](../Tractatus-lines.md#62331)
+推论　[`compareTheScripts`](../../PhilosophyLean/LanguageConstruction.lean#L7063) · [原书 6.2331](../Tractatus-lines.md#62331)
 
 算出两式的指数相等，恰在两式用于所述每种上下文、每个自然数上的一元运算和每个起点都给出相同结果时。
 
@@ -3562,7 +3562,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3107
 
-推论　[`iterationsMultiply`](../../PhilosophyLean/LanguageConstruction.lean#L367) · [原书 6.241](../Tractatus-lines.md#6241)
+推论　[`iterationsMultiply`](../../PhilosophyLean/LanguageConstruction.lean#L368) · [原书 6.241](../Tractatus-lines.md#6241)
 
 把做 m 次当作一次，从给定的起点做 n 次，等于从这个起点施行原来的运算 m 乘 n 次。
 
@@ -3574,7 +3574,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3119
 
-例证　[`twoByTwo`](../../PhilosophyLean/LanguageConstruction.lean#L3491) · [原书 6.241](../Tractatus-lines.md#6241)
+例证　[`twoByTwo`](../../PhilosophyLean/LanguageConstruction.lean#L3492) · [原书 6.241](../Tractatus-lines.md#6241)
 
 任一起点上做二乘二次，等于把二次重复二次，等于两段各两次相接，等于依次四次相接，等于施行四次幂。
 
@@ -3586,7 +3586,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3120
 
-例证　[`fixedOperationFails`](../../PhilosophyLean/LanguageConstruction.lean#L3504) · [原书 6.231](../Tractatus-lines.md#6231)
+例证　[`fixedOperationFails`](../../PhilosophyLean/LanguageConstruction.lean#L3505) · [原书 6.231](../Tractatus-lines.md#6231)
 
 零次和两次的指数不同。以否定作运算，两式放进所列任一上下文，对任一真值所得都相同。
 
@@ -3606,7 +3606,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3121
 
-概念与条件　[`significantLaw`](../../PhilosophyLean/LanguageConstruction.lean#L4304) · [原书 6.31](../Tractatus-lines.md#631)
+概念与条件　[`significantLaw`](../../PhilosophyLean/LanguageConstruction.lean#L4305) · [原书 6.31](../Tractatus-lines.md#631)
 
 一个可真可假的句子既非有效式，也非矛盾式。若先天的律都有效，它也就不属先天的律。
 
@@ -3618,7 +3618,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3122
 
-概念与条件　[`minimumLaw`](../../PhilosophyLean/LanguageConstruction.lean#L4317) · [原书 6.321](../Tractatus-lines.md#6321)
+概念与条件　[`minimumLaw`](../../PhilosophyLean/LanguageConstruction.lean#L4318) · [原书 6.321](../Tractatus-lines.md#6321)
 
 把作用量的比较取作自反且反对称。容许的每条路径都使作用量最小，恰在作用量对所有这些路径都相同时。
 
@@ -3630,7 +3630,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3123
 
-概念与条件　[`formOfConservation`](../../PhilosophyLean/LanguageConstruction.lean#L4337) · [原书 6.33](../Tractatus-lines.md#633)
+概念与条件　[`formOfConservation`](../../PhilosophyLean/LanguageConstruction.lean#L4338) · [原书 6.33](../Tractatus-lines.md#633)
 
 给定一个随状态而定的量，时间中至少有两个不同的时刻。任意给各时刻指派状态，这个量总守恒，恰在它在一切状态上取同一值时。
 
@@ -3650,7 +3650,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3124
 
-概念与条件　[`meshExact`](../../PhilosophyLean/LanguageConstruction.lean#L393) · [原书 6.342](../Tractatus-lines.md#6342)
+概念与条件　[`meshExact`](../../PhilosophyLean/LanguageConstruction.lean#L394) · [原书 6.342](../Tractatus-lines.md#6342)
 
 若每一格都给定本格中的一个代表点，可以逐格着色而与原图逐点相合，恰在原图每格中的点都同色时。
 
@@ -3662,7 +3662,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3130
 
-概念与条件　[`finerExactly`](../../PhilosophyLean/LanguageConstruction.lean#L4356) · [原书 6.341](../Tractatus-lines.md#6341)
+概念与条件　[`finerExactly`](../../PhilosophyLean/LanguageConstruction.lean#L4357) · [原书 6.341](../Tractatus-lines.md#6341)
 
 若 b 的格子可判等，c 每格有代表点，一切能由 b 画准的图都能由 c 画准，恰在 c 每格都落在 b 的某一格内时。
 
@@ -3674,7 +3674,7 @@ q 和 p 没有共同真值根据，且每个与 p 不能同真的句子都推出
 
 ### 3131
 
-例证　[`triangularAndSquare`](../../PhilosophyLean/LanguageConstruction.lean#L4391) · [原书 6.341](../Tractatus-lines.md#6341)
+例证　[`triangularAndSquare`](../../PhilosophyLean/LanguageConstruction.lean#L4392) · [原书 6.341](../Tractatus-lines.md#6341)
 
 沿单位方形的对角线分两格，正能画准下三角。方格网每边二分一次或更多次时，都能画准一幅用那两格画不准的图。
 
@@ -3694,7 +3694,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3125
 
-辅助引理　[`coarserSquare`](../../PhilosophyLean/LanguageConstruction.lean#L4411) · [原书 6.341](../Tractatus-lines.md#6341)
+辅助引理　[`coarserSquare`](../../PhilosophyLean/LanguageConstruction.lean#L4412) · [原书 6.341](../Tractatus-lines.md#6341)
 
 若 m 不大于 n，由第 n 层的代表点读出第 m 层方格，与直接读原点所在的第 m 层方格相同。
 
@@ -3706,7 +3706,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3126
 
-概念与条件　[`exactAtScale`](../../PhilosophyLean/LanguageConstruction.lean#L4424) · [原书 6.342](../Tractatus-lines.md#6342)
+概念与条件　[`exactAtScale`](../../PhilosophyLean/LanguageConstruction.lean#L4425) · [原书 6.342](../Tractatus-lines.md#6342)
 
 一幅图在第 n 层能画准，恰在每点都与本格代表点同色时。若能画准，此后每一层更细的方格网也都能画准。
 
@@ -3718,7 +3718,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3127
 
-推论　[`approximationBySquares`](../../PhilosophyLean/LanguageConstruction.lean#L4450) · [原书 6.341](../Tractatus-lines.md#6341)
+推论　[`approximationBySquares`](../../PhilosophyLean/LanguageConstruction.lean#L4451) · [原书 6.341](../Tractatus-lines.md#6341)
 
 任取一幅黑白图和任一层 n，都可给下一层的细方格着色，使得在每个第 n 层方格内，两图中一图出现的每种颜色在另一图里也出现。
 
@@ -3730,7 +3730,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3128
 
-推论　[`preciseAwayFromEdges`](../../PhilosophyLean/LanguageConstruction.lean#L4529) · [原书 6.341](../Tractatus-lines.md#6341)
+推论　[`preciseAwayFromEdges`](../../PhilosophyLean/LanguageConstruction.lean#L4530) · [原书 6.341](../Tractatus-lines.md#6341)
 
 若各层各有上述近似图，且一点所在的第 m 层方格中原图只有一种颜色，那么任何 n 不小于 m 时，第 n 层精度的摹图都把此点画准。
 
@@ -3742,7 +3742,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3129
 
-例证　[`triangleAtEveryScale`](../../PhilosophyLean/LanguageConstruction.lean#L4483) · [原书 6.341](../Tractatus-lines.md#6341)
+例证　[`triangleAtEveryScale`](../../PhilosophyLean/LanguageConstruction.lean#L4484) · [原书 6.341](../Tractatus-lines.md#6341)
 
 把下三角涂黑，任取精度总能用方格按上述办法逼近，却没有一层方格能把它完整画准。
 
@@ -3762,7 +3762,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3132
 
-推论　[`generalRenaming`](../../PhilosophyLean/LanguageConstruction.lean#L4506) · [原书 6.3432](../Tractatus-lines.md#63432)
+推论　[`generalRenaming`](../../PhilosophyLean/LanguageConstruction.lean#L4507) · [原书 6.3432](../Tractatus-lines.md#63432)
 
 给一族句子，用任一映满原指标的配法重编。在每一赋值上，改编前后的全称条件等价。
 
@@ -3774,7 +3774,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3133
 
-例证　[`generalStillExcludes`](../../PhilosophyLean/LanguageConstruction.lean#L4519) · [原书 6.3431](../Tractatus-lines.md#63431)
+例证　[`generalStillExcludes`](../../PhilosophyLean/LanguageConstruction.lean#L4520) · [原书 6.3431](../Tractatus-lines.md#63431)
 
 已给一个指标，且指标可判等，就有只在该处不同的两个赋值，使全体原子都真的条件在前者成立，在后者落空。
 
@@ -3794,7 +3794,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3134
 
-概念与条件　[`formOfMesh`](../../PhilosophyLean/LanguageConstruction.lean#L4541) · [原书 6.35](../Tractatus-lines.md#635)
+概念与条件　[`formOfMesh`](../../PhilosophyLean/LanguageConstruction.lean#L4542) · [原书 6.35](../Tractatus-lines.md#635)
 
 以各点颜色作基本命题，不存在一个可真可假的式子，恰好在每层精度都能用方格近似描画时为真。
 
@@ -3806,7 +3806,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3135
 
-例证　[`describesThisPicture`](../../PhilosophyLean/LanguageConstruction.lean#L4550) · [原书 6.342](../Tractatus-lines.md#6342)
+例证　[`describesThisPicture`](../../PhilosophyLean/LanguageConstruction.lean#L4551) · [原书 6.342](../Tractatus-lines.md#6342)
 
 对任一既定层数，都有些图能用该层的方格画准，也有些不能。
 
@@ -3826,7 +3826,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3136
 
-概念与条件　[`comparisonByClock`](../../PhilosophyLean/LanguageConstruction.lean#L4559) · [原书 6.3611](../Tractatus-lines.md#63611)
+概念与条件　[`comparisonByClock`](../../PhilosophyLean/LanguageConstruction.lean#L4560) · [原书 6.3611](../Tractatus-lines.md#63611)
 
 事件的先后能用另一个过程的读数之间的关系来描述，恰在把两个事件各换成读数相同的事件后，原先的先后关系总能保持的情形下。
 
@@ -3838,7 +3838,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3137
 
-概念与条件　[`markedAlternative`](../../PhilosophyLean/LanguageConstruction.lean#L4576) · [原书 6.3611](../Tractatus-lines.md#63611)
+概念与条件　[`markedAlternative`](../../PhilosophyLean/LanguageConstruction.lean#L4577) · [原书 6.3611](../Tractatus-lines.md#63611)
 
 给两个互斥事件各配一个可判等的特征。能依特征单独描述其中之一，恰在两特征不同时。
 
@@ -3854,11 +3854,11 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 > rechten und linken Hand
 
-图 a 是左圈右叉，图 b 是左叉右圈。给圈配圈，给叉配叉，在一维空间中要把两图重合，困难同康德说到的左右手一样。维特根斯坦接着设想把右手套在四维空间翻转。
+依 1922 年德文版，图 a 是左圈右叉，图 b 是左叉右圈。给圈配圈，给叉配叉，在一维空间中要把两图重合，困难同康德说到的左右手一样。维特根斯坦接着设想把右手套在四维空间翻转。
 
 ### 3138
 
-例证　[`oppositeSegments`](../../PhilosophyLean/LanguageConstruction.lean#L4600) · [原书 6.36111](../Tractatus-lines.md#636111)
+例证　[`oppositeSegments`](../../PhilosophyLean/LanguageConstruction.lean#L4601) · [原书 6.36111](../Tractatus-lines.md#636111)
 
 正整数 d 给出线段的长度。从 b 到 b 减 d 的线段也长 d。没有一次平移能同时把零移到 b、把 d 移到 b 减 d。在平面中转两个直角再平移可以对准两端。
 
@@ -3866,7 +3866,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 ∀(b, d : ℤ) . 0 < d ⟶ b − (b − d) = d ∧ ¬(∃(t : ℤ) . 0 + t = b ∧ d + t = b − d) ∧ move(b, turn(turn(⟨0, 0⟩))) = ⟨b, 0⟩ ∧ move(b, turn(turn(⟨d, 0⟩))) = ⟨b − d, 0⟩
 ~~~
 
-**范围**　照书图让圈与圈、叉与叉对应。用整数坐标记录移动前后的端点。
+**范围**　按 1922 年图让圈与圈、叉与叉对应。用整数坐标记录移动前后的端点。
 
 ## 可描述的事和逻辑的不可能
 
@@ -3878,7 +3878,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3139
 
-概念与条件　[`exclusionByNecessity`](../../PhilosophyLean/LanguageConstruction.lean#L4615) · [原书 6.362](../Tractatus-lines.md#6362)
+概念与条件　[`exclusionByNecessity`](../../PhilosophyLean/LanguageConstruction.lean#L4616) · [原书 6.362](../Tractatus-lines.md#6362)
 
 若一条律有效，它同一句话的合取不可能，恰在这句话自身不可能时。因此凡可真可假的句子都同这条律有共同的真值根据。
 
@@ -3898,7 +3898,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3140
 
-例证　[`noInduction`](../../PhilosophyLean/LanguageConstruction.lean#L404) · [原书 6.36311](../Tractatus-lines.md#636311)
+例证　[`noInduction`](../../PhilosophyLean/LanguageConstruction.lean#L405) · [原书 6.36311](../Tractatus-lines.md#636311)
 
 无论把哪一天定为明天，都有一个赋值，使此前每天日出而明天不出。
 
@@ -3910,7 +3910,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3141
 
-概念与条件　[`simplestCompatible`](../../PhilosophyLean/LanguageConstruction.lean#L4638) · [原书 6.363](../Tractatus-lines.md#6363)
+概念与条件　[`simplestCompatible`](../../PhilosophyLean/LanguageConstruction.lean#L4639) · [原书 6.363](../Tractatus-lines.md#6363)
 
 一条律在能和经验相合的律中最简单，恰在有一段符合观察的历程满足它，且比它简单的每一条律在所有符合观察的历程中都不成立时。
 
@@ -3922,7 +3922,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3142
 
-推论　[`lawAndExperience`](../../PhilosophyLean/LanguageConstruction.lean#L4653) · [原书 6.363](../Tractatus-lines.md#6363)
+推论　[`lawAndExperience`](../../PhilosophyLean/LanguageConstruction.lean#L4654) · [原书 6.363](../Tractatus-lines.md#6363)
 
 已从能和观察相合的律中采纳最简单的一条。增加观察，候选的律和简繁关系不变。它仍属最简单的相合律，恰在它仍能与观察相合时。
 
@@ -3934,7 +3934,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3143
 
-推论　[`forecastAndPossibility`](../../PhilosophyLean/LanguageConstruction.lean#L4668) · [原书 6.3631](../Tractatus-lines.md#63631)
+推论　[`forecastAndPossibility`](../../PhilosophyLean/LanguageConstruction.lean#L4669) · [原书 6.3631](../Tractatus-lines.md#63631)
 
 若所取的最简单的相合律推出一件事，这件事便能与观察相合。若另有符合观察而它不发生的历程，那么观察本身既推不出这件事，也推不出这条律。
 
@@ -3946,7 +3946,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3144
 
-例证　[`sunriseHypothesis`](../../PhilosophyLean/LanguageConstruction.lean#L4683) · [原书 6.36311](../Tractatus-lines.md#636311)
+例证　[`sunriseHypothesis`](../../PhilosophyLean/LanguageConstruction.lean#L4684) · [原书 6.36311](../Tractatus-lines.md#636311)
 
 把此前每日日出作为观察。若所取的最简单的相合律推出明天日出，那么明天出与不出都可同观察相合。观察本身既推不出这条律，也推不出明天日出。
 
@@ -3966,7 +3966,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3145
 
-例证　[`conditionalNexus`](../../PhilosophyLean/LanguageConstruction.lean#L4698) · [原书 6.374](../Tractatus-lines.md#6374)
+例证　[`conditionalNexus`](../../PhilosophyLean/LanguageConstruction.lean#L4699) · [原书 6.374](../Tractatus-lines.md#6374)
 
 两个可判等的不同原子 p、q，从 p 与「若 p 则 q」能推出 q。只从 p 推不出 q，也推不出这个蕴涵式。
 
@@ -3986,7 +3986,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3146
 
-反例　[`colourExclusion`](../../PhilosophyLean/LanguageConstruction.lean#L415) · [原书 6.3751](../Tractatus-lines.md#63751)
+反例　[`colourExclusion`](../../PhilosophyLean/LanguageConstruction.lean#L416) · [原书 6.3751](../Tractatus-lines.md#63751)
 
 若把两个颜色陈述各当作基本命题，又要求二者的合取不可能真，就会得到矛盾。
 
@@ -3998,7 +3998,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3147
 
-推论　[`elementaryPair`](../../PhilosophyLean/LanguageConstruction.lean#L4716) · [原书 6.3751](../Tractatus-lines.md#63751)
+推论　[`elementaryPair`](../../PhilosophyLean/LanguageConstruction.lean#L4717) · [原书 6.3751](../Tractatus-lines.md#63751)
 
 任意两个基本命题的合取都有真例和假例。
 
@@ -4010,7 +4010,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3148
 
-概念与条件　[`oneColourAtThePoint`](../../PhilosophyLean/LanguageConstruction.lean#L4722) · [原书 6.3751](../Tractatus-lines.md#63751)
+概念与条件　[`oneColourAtThePoint`](../../PhilosophyLean/LanguageConstruction.lean#L4723) · [原书 6.3751](../Tractatus-lines.md#63751)
 
 固定一个点和一个时刻。每个赋值下恰有一个颜色式成立，恰在每个赋值下总有一色且任意两种不同颜色的合取不可能为真时。
 
@@ -4022,7 +4022,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3149
 
-辅助引理　[`dependsOnArguments`](../../PhilosophyLean/LanguageConstruction.lean#L4749) · [原书 6.3751](../Tractatus-lines.md#63751)
+辅助引理　[`dependsOnArguments`](../../PhilosophyLean/LanguageConstruction.lean#L4750) · [原书 6.3751](../Tractatus-lines.md#63751)
 
 若两个赋值在所有单独改变就可能使整式变值的位置上一致，整式在两赋值下取值相同。
 
@@ -4034,7 +4034,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3150
 
-推论　[`commonTruthArgument`](../../PhilosophyLean/LanguageConstruction.lean#L4785) · [原书 6.3751](../Tractatus-lines.md#63751)
+推论　[`commonTruthArgument`](../../PhilosophyLean/LanguageConstruction.lean#L4786) · [原书 6.3751](../Tractatus-lines.md#63751)
 
 若 p 与 q 各有真例而合取不可能真，则有一个基本位置，单独改变它可能使 p 变值，也可能使 q 变值。
 
@@ -4054,7 +4054,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3151
 
-概念与条件　[`differentPlaces`](../../PhilosophyLean/LanguageConstruction.lean#L4802) · [原书 6.3751](../Tractatus-lines.md#63751)
+概念与条件　[`differentPlaces`](../../PhilosophyLean/LanguageConstruction.lean#L4803) · [原书 6.3751](../Tractatus-lines.md#63751)
 
 固定一个时刻。每个粒子至多在一处，等价于处在不同位置的粒子必定不是同一个。
 
@@ -4066,7 +4066,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3152
 
-概念与条件　[`velocityFromThePath`](../../PhilosophyLean/LanguageConstruction.lean#L4813) · [原书 6.3751](../Tractatus-lines.md#63751)
+概念与条件　[`velocityFromThePath`](../../PhilosophyLean/LanguageConstruction.lean#L4814) · [原书 6.3751](../Tractatus-lines.md#63751)
 
 若每个时刻每个粒子至多在一处，且一条轨迹在所问的时刻至多给出一个速度，那么按各时刻的位置取得轨迹、再由轨迹取得的速度，对每个粒子也至多一个。
 
@@ -4086,7 +4086,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3153
 
-辅助引理　[`invariantNotBipolar`](../../PhilosophyLean/LanguageConstruction.lean#L421) · [原书 6.41](../Tractatus-lines.md#641)
+辅助引理　[`invariantNotBipolar`](../../PhilosophyLean/LanguageConstruction.lean#L422) · [原书 6.41](../Tractatus-lines.md#641)
 
 若一个式子在任意两份赋值上都取同一真值，就不能既有真例又有假例。
 
@@ -4098,7 +4098,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3154
 
-概念与条件　[`noFactualExpression`](../../PhilosophyLean/LanguageConstruction.lean#L4826) · [原书 6.42](../Tractatus-lines.md#642)
+概念与条件　[`noFactualExpression`](../../PhilosophyLean/LanguageConstruction.lean#L4827) · [原书 6.42](../Tractatus-lines.md#642)
 
 设每份事实赋值都对应有一个可能世界。若世界如何不影响某一条件是否成立，就没有一个可真可假的句子能在各世界表达这个条件。
 
@@ -4114,11 +4114,11 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 > in der Handlung selbst
 
-面对「你应当……」，6.422 写出最先浮现的问题，「那么，我不这样做会怎样？」原文先把通常的赏罚撇开，接着承认这样发问总有一点道理。若有所谓伦理的赏罚，它就须在行动自身中。以下从这一句里取出它不随事后事件改变的意思。
+面对「你应当……」，6.422 写出最先浮现的问题，「那么，我不这样做会怎样？」原文先把通常的赏罚撇开，接着承认这样发问总有一点道理。须有某种伦理的赏罚，且它们须在行动自身中。以下从这一句里取出它不随事后事件改变的意思。
 
 ### 3155
 
-概念与条件　[`inTheDeed`](../../PhilosophyLean/LanguageConstruction.lean#L4840) · [原书 6.422](../Tractatus-lines.md#6422)
+概念与条件　[`inTheDeed`](../../PhilosophyLean/LanguageConstruction.lean#L4841) · [原书 6.422](../Tractatus-lines.md#6422)
 
 后事有可取的情形时，一个按行动和后事给出的结果可以只由行动给出，恰在固定行动而任意改变后事都不改变它时。
 
@@ -4126,7 +4126,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 ∀(A, B, C : 𝒰) (result : A → B → C) (sample : B) . (∃(intrinsic : A → C) . ∀(a : A) (b : B) . result(a, b) = intrinsic(a)) ↔ (∀(a : A) (b, c : B) . result(a, b) = result(a, c))
 ~~~
 
-**范围**　这是对「在行动自身中」的一种读法。为表明是否随事后事件而异，形式上让行动和后事可分别指定。
+**范围**　这里取后半句作形式化，给出的等价式是对「在行动自身中」的一种读法。为表明是否随事后事件而异，形式上让行动和后事可分别指定。
 
 ## 世界的界限与生命的终止
 
@@ -4134,11 +4134,11 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 > Grenzen der Welt
 
-6.43 有一个「若」字。善的或恶的意愿若改变世界，只能改变世界的界限，语言能表达的事实仍旧不变。6.431 紧接着写死亡，世界到此终止。6.4311 说死亡不属于生命中的事件。后面用无时间性解释永恒，又把生命的无尽比作视野的无界。
+6.43 有一个「若」字。善的或恶的意愿若改变世界，只能改变世界的界限，语言能表达的事实仍旧不变。6.431 紧接着写死亡，世界到此终止。6.4311 说死亡不属于生命中的事件。后面说，若以无时间性来理解永恒，活在当下的人便永远活着，又把生命的无尽比作视野的无界。
 
 ### 3156
 
-概念与条件　[`factsAndLimits`](../../PhilosophyLean/LanguageConstruction.lean#L4851) · [原书 6.43](../Tractatus-lines.md#643)
+概念与条件　[`factsAndLimits`](../../PhilosophyLean/LanguageConstruction.lean#L4852) · [原书 6.43](../Tractatus-lines.md#643)
 
 若两个世界中成立的基本事实相同，而世界的界限有别，所写的一切真值函数在两边取值相同，也不存在仅由事实赋值就能在每个世界给出其界限的函数。
 
@@ -4150,7 +4150,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3157
 
-概念与条件　[`deathNotLivedThrough`](../../PhilosophyLean/LanguageConstruction.lean#L4864) · [原书 6.4311](../Tractatus-lines.md#64311)
+概念与条件　[`deathNotLivedThrough`](../../PhilosophyLean/LanguageConstruction.lean#L4865) · [原书 6.4311](../Tractatus-lines.md#64311)
 
 若所经历的事都属于生命中的事件，而死亡本身不属于生命中的事件，就不会经历死亡本身。
 
@@ -4170,7 +4170,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3158
 
-辅助引理　[`yesOrNo`](../../PhilosophyLean/LanguageConstruction.lean#L428) · [原书 6.5](../Tractatus-lines.md#65)
+辅助引理　[`yesOrNo`](../../PhilosophyLean/LanguageConstruction.lean#L429) · [原书 6.5](../Tractatus-lines.md#65)
 
 给定式子和赋值，原式或原式的否定为真。
 
@@ -4182,7 +4182,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3159
 
-推论　[`expressibleAnswer`](../../PhilosophyLean/LanguageConstruction.lean#L4872) · [原书 6.5](../Tractatus-lines.md#65)
+推论　[`expressibleAnswer`](../../PhilosophyLean/LanguageConstruction.lean#L4873) · [原书 6.5](../Tractatus-lines.md#65)
 
 若 p 可真可假，任一赋值下在 p 与非 p 之间都有一个真的答复，且用来回答的这句话也可真可假。
 
@@ -4194,7 +4194,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3160
 
-概念与条件　[`conditionsOfDoubt`](../../PhilosophyLean/LanguageConstruction.lean#L4886) · [原书 6.51](../Tractatus-lines.md#651)
+概念与条件　[`conditionsOfDoubt`](../../PhilosophyLean/LanguageConstruction.lean#L4887) · [原书 6.51](../Tractatus-lines.md#651)
 
 若能怀疑须有问题，能发问须有可给的回答，回答须有可说的内容，那么怀疑就意味着有能说出的回答。若无此种回答，便既不能发问也不能怀疑。
 
@@ -4214,7 +4214,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3161
 
-概念与条件　[`allFactualAnswers`](../../PhilosophyLean/LanguageConstruction.lean#L4903) · [原书 6.52](../Tractatus-lines.md#652)
+概念与条件　[`allFactualAnswers`](../../PhilosophyLean/LanguageConstruction.lean#L4904) · [原书 6.52](../Tractatus-lines.md#652)
 
 在两份赋值上，成立的有意义句子完全相同，恰在成立的基本命题完全相同时。
 
@@ -4226,7 +4226,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3162
 
-概念与条件　[`noQuestionLeft`](../../PhilosophyLean/LanguageConstruction.lean#L4917) · [原书 6.52](../Tractatus-lines.md#652)
+概念与条件　[`noQuestionLeft`](../../PhilosophyLean/LanguageConstruction.lean#L4918) · [原书 6.52](../Tractatus-lines.md#652)
 
 若每个能提出的问题都有可以说的回答，有这种回答的问题都算科学问题，那么一旦科学问题全部得到回答，能提出的问题就没有尚未回答的了。
 
@@ -4246,7 +4246,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3164
 
-概念与条件　[`missingSign`](../../PhilosophyLean/LanguageConstruction.lean#L4943) · [原书 6.53](../Tractatus-lines.md#653)
+概念与条件　[`missingSign`](../../PhilosophyLean/LanguageConstruction.lean#L4944) · [原书 6.53](../Tractatus-lines.md#653)
 
 在一份部分指派下，整式得不到解释，恰在它有一个出现过的字母尚无指派时。
 
@@ -4258,7 +4258,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3165
 
-推论　[`preservesReading`](../../PhilosophyLean/LanguageConstruction.lean#L4976) · [原书 6.53](../Tractatus-lines.md#653)
+推论　[`preservesReading`](../../PhilosophyLean/LanguageConstruction.lean#L4977) · [原书 6.53](../Tractatus-lines.md#653)
 
 补给原来未定的字母指派，保留已经给出的指派，已经解释出的句子就都仍按原来的方式解释。
 
@@ -4270,7 +4270,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3166
 
-推论　[`pointOutTheSign`](../../PhilosophyLean/LanguageConstruction.lean#L7208) · [原书 6.53](../Tractatus-lines.md#653)
+推论　[`pointOutTheSign`](../../PhilosophyLean/LanguageConstruction.lean#L7209) · [原书 6.53](../Tractatus-lines.md#653)
 
 整式取不到解释，就可指出一个在式中出现而没有指派的字母。凡仍让这处空着的指派，都不能解释原式，也不能解释它的否定。
 
@@ -4282,7 +4282,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3179
 
-推论　[`totalityOfTruePropositions`](../../PhilosophyLean/LanguageConstruction.lean#L7191) · [原书 4.11](../Tractatus-lines.md#411)
+推论　[`totalityOfTruePropositions`](../../PhilosophyLean/LanguageConstruction.lean#L7192) · [原书 4.11](../Tractatus-lines.md#411)
 
 若在一个赋值上为真的每个有意义句子在另一个赋值上也真，则两赋值在每个原子上相同，一切式子的真值也相同。
 
@@ -4302,7 +4302,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3167
 
-例证　[`missingIsNotExtreme`](../../PhilosophyLean/LanguageConstruction.lean#L5001) · [原书 4.461](../Tractatus-lines.md#4461)
+例证　[`missingIsNotExtreme`](../../PhilosophyLean/LanguageConstruction.lean#L5002) · [原书 4.461](../Tractatus-lines.md#4461)
 
 原来没有作任何指派，依一个给定字母造出的排中式和矛盾式都取不到解释。给该字母指派一个基本位置，前一个式子解释成重言式，后一个解释成矛盾式。
 
@@ -4314,7 +4314,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3168
 
-概念与条件　[`signsInElucidations`](../../PhilosophyLean/LanguageConstruction.lean#L5013) · [原书 3.263](../Tractatus-lines.md#3263)
+概念与条件　[`signsInElucidations`](../../PhilosophyLean/LanguageConstruction.lean#L5014) · [原书 3.263](../Tractatus-lines.md#3263)
 
 依这套部分指派，一句阐明能得到解释，恰在其中出现的每个字母都已有指派时。
 
@@ -4326,7 +4326,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3169
 
-推论　[`noLossByExtension`](../../PhilosophyLean/LanguageConstruction.lean#L7154) · [原书 3.263](../Tractatus-lines.md#3263)
+推论　[`noLossByExtension`](../../PhilosophyLean/LanguageConstruction.lean#L7155) · [原书 3.263](../Tractatus-lines.md#3263)
 
 若补给指派时保留原有指派，原来已有解释的阐明句所用的字母，在补给以后没有一处空缺。
 
@@ -4346,7 +4346,7 @@ Exact(belowDiagonal,belowDiagonal) ∧ (∀(n : ℕ) . 0 < n ⟶ (∃(ink : Poin
 
 ### 3170
 
-概念与条件　[`hypothesisHasAnArgument`](../../PhilosophyLean/LanguageConstruction.lean#L7079) · [原书 5.5351](../Tractatus-lines.md#55351)
+概念与条件　[`hypothesisHasAnArgument`](../../PhilosophyLean/LanguageConstruction.lean#L7080) · [原书 5.5351](../Tractatus-lines.md#55351)
 
 p ⊃ p 得不到解释恰在 p 得不到解释时。若 p 解释成 q，则这个前提解释成 q ⊃ q，且它是重言式。
 
@@ -4358,7 +4358,7 @@ p ⊃ p 得不到解释恰在 p 得不到解释时。若 p 解释成 q，则这�
 
 ### 3171
 
-推论　[`argumentAlreadyNeeded`](../../PhilosophyLean/LanguageConstruction.lean#L7094) · [原书 5.5351](../Tractatus-lines.md#55351)
+推论　[`argumentAlreadyNeeded`](../../PhilosophyLean/LanguageConstruction.lean#L7095) · [原书 5.5351](../Tractatus-lines.md#55351)
 
 若 p 中出现的每个字母也在较大的式子 r 中出现，且 p 取不到解释，那么添在前头的 p ⊃ p 和 r 本身都取不到解释。
 
@@ -4370,7 +4370,7 @@ p ⊃ p 得不到解释恰在 p 得不到解释时。若 p 解释成 q，则这�
 
 ### 3172
 
-推论　[`hypothesisAndConclusion`](../../PhilosophyLean/LanguageConstruction.lean#L7104) · [原书 5.5351](../Tractatus-lines.md#55351)
+推论　[`hypothesisAndConclusion`](../../PhilosophyLean/LanguageConstruction.lean#L7105) · [原书 5.5351](../Tractatus-lines.md#55351)
 
 若 p、r 各已解释成 q、s，把 p ⊃ p 作为前件写成 (p ⊃ p) ⊃ r，所得解释是 (q ⊃ q) ⊃ s。它同 s 的真值根据完全相同。
 
@@ -4390,7 +4390,7 @@ p ⊃ p 得不到解释恰在 p 得不到解释时。若 p 解释成 q，则这�
 
 ### 3173
 
-例证　[`booksAsAPredicate`](../../PhilosophyLean/LanguageConstruction.lean#L7121) · [原书 4.1272](../Tractatus-lines.md#41272)
+例证　[`booksAsAPredicate`](../../PhilosophyLean/LanguageConstruction.lean#L7122) · [原书 4.1272](../Tractatus-lines.md#41272)
 
 域中有一项时，让「是书」这个谓词的外延变化，则有书和没有书都有相应的赋值。
 
@@ -4402,7 +4402,7 @@ p ⊃ p 得不到解释恰在 p 得不到解释时。若 p 解释成 q，则这�
 
 ### 3174
 
-概念与条件　[`twoObjectsWhich`](../../PhilosophyLean/LanguageConstruction.lean#L7129) · [原书 4.1272](../Tractatus-lines.md#41272)
+概念与条件　[`twoObjectsWhich`](../../PhilosophyLean/LanguageConstruction.lean#L7130) · [原书 4.1272](../Tractatus-lines.md#41272)
 
 不同变名取不同值时，有两个对象满足所说条件，恰在有实例而没有一项是唯一的实例时。
 
@@ -4414,7 +4414,7 @@ p ⊃ p 得不到解释恰在 p 得不到解释时。若 p 解释成 q，则这�
 
 ### 3175
 
-概念与条件　[`numberOfAllObjects`](../../PhilosophyLean/LanguageConstruction.lean#L7145) · [原书 4.1272](../Tractatus-lines.md#41272)
+概念与条件　[`numberOfAllObjects`](../../PhilosophyLean/LanguageConstruction.lean#L7146) · [原书 4.1272](../Tractatus-lines.md#41272)
 
 若对象域固定，就没有可真可假的句子，能把一百个位置同全域有双射作为自己的真值条件。
 
@@ -4434,7 +4434,7 @@ p ⊃ p 得不到解释恰在 p 得不到解释时。若 p 解释成 q，则这�
 
 ### 3163
 
-概念与条件　[`onlyWhatCanBeSaid`](../../PhilosophyLean/LanguageConstruction.lean#L437) · [原书 7](../Tractatus-lines.md#7)
+概念与条件　[`onlyWhatCanBeSaid`](../../PhilosophyLean/LanguageConstruction.lean#L438) · [原书 7](../Tractatus-lines.md#7)
 
 若所断言的都限于能说的，那么凡没有能说的话涉及的事，也没有对它作出的断言。
 
@@ -4446,7 +4446,7 @@ p ⊃ p 得不到解释恰在 p 得不到解释时。若 p 解释成 q，则这�
 
 ### 3176
 
-概念与条件　[`thinkableAndSayable`](../../PhilosophyLean/LanguageConstruction.lean#L5036) · [原书 7](../Tractatus-lines.md#7)
+概念与条件　[`thinkableAndSayable`](../../PhilosophyLean/LanguageConstruction.lean#L5037) · [原书 7](../Tractatus-lines.md#7)
 
 若能说的内容都可思，所断言的都限于能说的，则无从断言一个不可思的内容。
 
@@ -4458,7 +4458,7 @@ p ⊃ p 得不到解释恰在 p 得不到解释时。若 p 解释成 q，则这�
 
 ### 3177
 
-例证　[`showingConsequence`](../../PhilosophyLean/LanguageConstruction.lean#L7167) · [原书 4.1212](../Tractatus-lines.md#41212)
+例证　[`showingConsequence`](../../PhilosophyLean/LanguageConstruction.lean#L7168) · [原书 4.1212](../Tractatus-lines.md#41212)
 
 p ⊃ q 是重言式，恰在 q 从 p 推出时。对给定的 p、q，不能再用一个可真可假的句子把这种后承关系成立作为自己的真值条件。
 
@@ -4470,7 +4470,7 @@ p ⊃ q 是重言式，恰在 q 从 p 推出时。对给定的 p、q，不能再
 
 ### 3178
 
-概念与条件　[`elucidationAtTheEnd`](../../PhilosophyLean/LanguageConstruction.lean#L7178) · [原书 6.54](../Tractatus-lines.md#654)
+概念与条件　[`elucidationAtTheEnd`](../../PhilosophyLean/LanguageConstruction.lean#L7179) · [原书 6.54](../Tractatus-lines.md#654)
 
 对于最后认出为 unsinnig 的话，若既不能把它读作可真可假的句子，也不能读作重言式或矛盾式，那么这种给定解释的真值函数语言中就没有式子能充当它的读法。
 
@@ -4482,15 +4482,15 @@ p ⊃ q 是重言式，恰在 q 从 p 推出时。对给定的 p、q，不能再
 
 ## 罗素导言中的语言层次
 
-[罗素导言印本第 18–19 页，参 4.121–4.1212、6.45、6.54](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=20>)
+[罗素导言，古腾堡重排本第 18–19 页，1922 年版第 22–23 页，参 4.121–4.1212、6.45、6.54](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=20>)
 
 > hierarchy of languages
 
-罗素说维特根斯坦竟能就不可说的说许多话。由全称句 fx 的全部实例和 x 的全部可能值，他想到另一种语言或许能谈第一种语言的结构，层次也许无尽。他还设想作者会把原来的说法用于整个语言总体。以下以 4.1211 中 fa 和 ga 共用名称 a 为例，写出怎样在后一种语言里谈前一种的结构。
+罗素说维特根斯坦竟能就不可说的说许多话。由形如 fx 的全部命题和 x 的一切可能值，他想到另一种语言或许能谈第一种语言的结构，层次也许无尽。他还设想作者会把原来的说法用于整个语言总体。以下以 4.1211 中 fa 和 ga 共用名称 a 为例，写出怎样在后一种语言里谈前一种的结构。
 
 ### 3180
 
-概念与条件　[`namesInTwoPropositions`](../../PhilosophyLean/LanguageConstruction.lean#L7226) · [原书 4.1211](../Tractatus-lines.md#41211)
+概念与条件　[`namesInTwoPropositions`](../../PhilosophyLean/LanguageConstruction.lean#L7227) · [原书 4.1211](../Tractatus-lines.md#41211)
 
 把各谓词的自变量位置填上名称。若一种填法在两处用同名，另一种用异名，就没有只用所得基本命题作成的真值函数能在每种填法和赋值下都报告这两处是否同名。
 
@@ -4502,7 +4502,7 @@ p ⊃ q 是重言式，恰在 q 从 p 推出时。对给定的 p、q，不能再
 
 ### 3181
 
-概念与条件　[`languageForTheStructure`](../../PhilosophyLean/LanguageConstruction.lean#L7249) · [原书 4.1211](../Tractatus-lines.md#41211)
+概念与条件　[`languageForTheStructure`](../../PhilosophyLean/LanguageConstruction.lean#L7250) · [原书 4.1211](../Tractatus-lines.md#41211)
 
 若名称可判等，扩充的语言有句子说出前一种语言两处所用的名称是否相同。嵌入后的每个原句都保留按原来填法所得的真值。
 

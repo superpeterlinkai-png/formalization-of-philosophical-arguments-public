@@ -22,7 +22,7 @@ def hasFact {p : P} : ProofTree S p → Prop
   | .define _ l r => hasFact l ∨ hasFact r
   | .infer _ l r => hasFact l ∨ hasFact r
 
--- @1789 沿一份证明的各条支路查到个别事实，恰好就是所引的初始真理中至少有一项记作个别事实。|由末步回查时，用以说明一项定义可以成立的证明也有一条支路。
+-- @1789 沿一份证明的支路回查，至少有一条能查到个别事实，恰好就是所引的初始真理中至少有一项记作个别事实。|由末步回查时，用以说明一项定义可以成立的证明也有一条支路。
 theorem factInTrace (t : ProofTree S p) :
     hasFact t ↔ ∃ q, cited t q ∧ S.initial q = some Origin.fact := by
   induction t with
@@ -74,7 +74,7 @@ theorem translation (f : Int → Int → Int) :
     rw [h a (b+1), h a b]
     omega
 
--- @1796 整数上的二元运算 f 逐项等于整数加法，当且仅当任意 a、b 都满足 f(a,b+1)=f(a,b)+1，且任意 a 都有 f(a,1)=a+1。|以标准整数列作模型，给出存在性与唯一性。第 15 条给递推式，单位条件在第 8 条。存在和唯一是这里补的证明。
+-- @1796 整数上的二元运算 f 逐项等于整数加法，当且仅当任意 a、b 都满足 f(a,b+1)=f(a,b)+1，且任意 a 都有 f(a,1)=a+1。|以标准整数列作模型，给出存在性与唯一性。第 3 页在「8–9. Erklärung」下列式 (8) b＝a＋e，规定加正单位就是取紧邻后项。第 15 条用前进一个单位给出一般加法的递推式。这里令 e 表示 1。存在和唯一是这里补的证明。
 theorem unitFixes (f : Int → Int → Int) :
     (moves f ∧ ∀ a, f a 1 = a+1) ↔ f = fun a b => a+b := by
   constructor
@@ -329,7 +329,7 @@ namespace Recheck.Frege
 open PhilosophyLean.Frege.Book.Original133
 open PhilosophyLean.Frege.Book.Begriffsschrift
 
--- @2165 一种性质 q 沿 r 遗传，恰当对每个已有 q 的 d，从 d 经一步 r 所到的每个 a 也有 q。|初印第 60 页第 75 式的两个凹处据第 69 式读为外 d、内 a。由遗传性到任给的 d 用第 70 式，反过来用校读的第 75 式。
+-- @2165 一种性质 q 沿 r 遗传，恰当对每个已有 q 的 d，从 d 经一步 r 所到的每个 a 也有 q。|初印第 60 页第 75 式的两处凹口印作外 a、内 d，据第 69 式读为外 d、内 a。由遗传性到任给的 d 用第 70 式，反过来用校读的第 75 式。
 theorem scopeOf75 {X : Type} (r : X → X → Prop) (q : X → Prop) :
     H r q ↔ ∀ d, q d → ∀ a, r d a → q a :=
   ⟨fun h d => sound (n70 (x := d)) h, sound n75⟩
@@ -339,7 +339,7 @@ theorem closeBoth {X : Type} (r : X → X → Prop) (q : X → Prop) :
     (∀ a d, q d → r d a → q a) ↔ H r q :=
   ⟨fun h d p a => h a d p, fun h a d p => h d p a⟩
 
--- @2171 第 74 式给定 x、q(x) 和遗传性后，直接接在 x 后的每一项都有 q。第 80 式据此推出跟随 x 的每个 y 都有 q。|第 64 页第 81 式上方的小图从第 74 式取 y 作概括，终项据第 60 页读 q(y)。与同一行的 r(x,y) 一起把 y 换成受约束的字母。
+-- @2171 第 74 式给定 x、q(x) 和遗传性后，直接接在 x 后的每一项都有 q。用这一结果补足第 80 式所需的条件，得到第 81 式，跟随 x 的每个 y 都有 q。|第 81 式初见于第 63 页下端。第 64 页首行的小图说明怎样概括第 74 式中的 y。图中终项印作 F(x)，对照第 60 页读作 F(y)，同 f(x,y) 中的 y 一起换成受约束的字母。
 theorem generalizing74 {X : Type} (r : X → X → Prop) (q : X → Prop) (x : X) :
     (q x → H r q → Y r x q) ∧ (∀ y, q x → H r q → S r x y → q y) := by
   have first : q x → H r q → Y r x q := fun p h a => sound n74 p h
@@ -413,7 +413,7 @@ theorem modulus (a : A) (t l : A → A → A)
   exact ⟨fun x => ⟨eq x,eq' x⟩, fun b => right _ _ b ((one b b).trans (eq' b).symm),
     fun n e => (eq' n).symm.trans (e (l a a))⟩
 
--- @1959 承认第 1–3 式，且 Θ 固定第一项时可消去它。若 n 满足 Θ(a,n)=a，则每个 c 都满足 Θ(n,c)=c、λ(c,n)=c、λ(c,c)=n。|第 23 页第 7–10 式。这里由作者所设的右单位出发。第 29 页用加减重写时，n 就写成 0。
+-- @1959 承认第 1–3 式，且 Θ 固定第一项时可消去它。若对每个 a 都有 Θ(a,n)=a，则每个 c 都满足 Θ(n,c)=c、λ(c,n)=c、λ(c,c)=n。|第 23 页第 7–10 式。这里由作者所设的右单位出发。第 29 页用加减重写时，n 就写成 0。
 theorem consequencesOfModulus (t l : A → A → A) (n : A)
     (one : ∀ a b, t (l a b) b = a) (two : ∀ a b, l (t a b) b = a)
     (assoc : ∀ a b c, t a (t b c) = t (t a b) c)

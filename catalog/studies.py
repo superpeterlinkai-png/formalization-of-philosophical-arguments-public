@@ -86,6 +86,28 @@ CREATE TABLE revision (
   prior_formula TEXT NOT NULL, current_formula TEXT NOT NULL, locator TEXT NOT NULL,
   UNIQUE(prior_target,current_target), CHECK (prior_formula != current_formula)
 );
+CREATE TABLE source_review (
+  unit TEXT PRIMARY KEY, corpus_group TEXT NOT NULL,
+  entry TEXT REFERENCES commentary, path TEXT NOT NULL, locator TEXT NOT NULL,
+  edited_layers TEXT NOT NULL, note TEXT NOT NULL,
+  before_digest TEXT NOT NULL, after_digest TEXT NOT NULL
+);
+CREATE TABLE source_verdict (
+  unit TEXT REFERENCES source_review, reader TEXT CHECK(reader IN ('A','B','C')),
+  source TEXT NOT NULL CHECK (source IN ('E','Q','D','U','N')),
+  wording TEXT NOT NULL CHECK (wording IN ('E','Q','D','U','N')),
+  lean TEXT NOT NULL CHECK (lean IN ('E','Q','D','U','N')),
+  reason TEXT NOT NULL, proposal TEXT, PRIMARY KEY(unit,reader)
+) WITHOUT ROWID;
+CREATE VIEW source_agreement AS
+ SELECT r.*, a.reader AS first_reader, b.reader AS second_reader,
+        CASE WHEN a.source<>'N' AND b.source<>'N' THEN a.source=b.source END AS source_same, CASE WHEN a.wording<>'N' AND b.wording<>'N' THEN a.wording=b.wording END AS wording_same,
+        CASE WHEN a.lean<>'N' AND b.lean<>'N' THEN a.lean=b.lean END AS lean_same,
+        CASE WHEN a.source<>'N' AND b.source<>'N' THEN a.source='E' AND b.source='E' END AS source_both_e,
+        CASE WHEN a.wording<>'N' AND b.wording<>'N' THEN a.wording='E' AND b.wording='E' END AS wording_both_e,
+        CASE WHEN a.lean<>'N' AND b.lean<>'N' THEN a.lean='E' AND b.lean='E' END AS lean_both_e
+ FROM source_review r JOIN source_verdict a USING(unit)
+ JOIN source_verdict b USING(unit) WHERE a.reader < b.reader;
 CREATE TABLE paired_review (
   version TEXT NOT NULL CHECK (version IN ('before','after','retained','chapter','reading','control','supplement','followup')),
   target TEXT NOT NULL,
@@ -206,6 +228,22 @@ def compiled_links(db):
     for n, p, i in db.execute("SELECT name, path, line FROM supplementary_proof"):
         if (p, i) != ("corpus/" + ix[n]["path"], ix[n]["line"]):
             raise ValueError(("Source location", n, p, i))
+
+
+def source_records(db):
+    from source_pairs import DATA, REV, jl, audit
+    rows = jl(DATA)
+    audit(rows)
+    for row in rows:
+        k = row["id"]
+        db.execute("INSERT INTO source_review VALUES (?,?,?,?,?,?,?,?,?)", (
+            k, row["group"], k if k.isdigit() else None, row["path"], row["reference"],
+            json.dumps(row["edits"], ensure_ascii=False), row["note"], row["before"], row["after"]))
+        for reader, (verdict, reason, proposal) in row["reviews"].items():
+            db.execute("INSERT INTO source_verdict VALUES (?,?,?,?,?,?,?)", (
+                k, reader, *verdict, reason, None if proposal == "-" else proposal))
+    if db.execute("SELECT count(*) FROM source_agreement").fetchone() != (len(rows),):
+        raise ValueError("Incomplete paired review for " + REV)
 
 
 def paired_records(db):
@@ -397,9 +435,11 @@ def fill(db):
     compiled_links(db)
     review_records(db)
     paired_records(db)
+    source_records(db)
     if db.execute("PRAGMA foreign_key_check").fetchone() or db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
         raise ValueError("Database integrity check failed")
     for table in ("commentary", "essay_paragraph", "essay_reference", "reconstruction", "scope_test",
                   "tractatus", "tractatus_entry", "begriffsschrift", "begriffsschrift_use", "supplementary_proof", "review_trial",
-                  "lean_declaration", "lean_link", "variant_proof", "paired_review", "paired_verdict"):
+                  "lean_declaration", "lean_link", "variant_proof", "paired_review", "paired_verdict",
+                  "source_review", "source_verdict"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])

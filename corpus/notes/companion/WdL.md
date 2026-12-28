@@ -26,7 +26,7 @@
 
 `Recheck.WdL.vanishingInTheOther`　[Lean 声明与证明](../checks/WdL.lean#L18) · [原条 1452](../entries/07-WdL.md#1452)
 
-若纯有与纯无在所列规定上相同，而每一项都立即消逝在自己的对方之中，那么从任一项看，消逝所至的对方都与它同样无规定。
+给定纯有与纯无彼此有别，各自都没有规定，又都已消逝在对方之中。从任一项出发，都有一个与它有别的对方，它已消逝在其中，双方的内容同样空无规定。
 
 **范围**　第 44 页分别给出双方的无规定性和彼此消逝。证明从两句共同出发，保留「对方」所含的区别。
 
@@ -46,7 +46,7 @@
 
 `Recheck.WdL.immediacyOfTheUnity`　[Lean 声明与证明](../checks/WdL.lean#L30) · [原条 1469](../entries/07-WdL.md#1469)
 
-若扬弃使环节失去其原有的直接性而保存它，那么有、无一同被扬弃时，新的统一虽有直接性，两环节都保存在内，却已各失其独立的直接性。
+若扬弃使环节失去其原有的直接性而保存它，有、无又一同被扬弃，且所得的统一本身具有直接性，则这一统一既有直接性，又保存两个环节，而两环节各自原有的独立直接性都已失去。
 
 **范围**　按第 57 页末和第 58 页附注，把结果的直接性系于统一，把曾经独立的直接性系于各个环节。
 
@@ -128,7 +128,7 @@
 
 第十度、第二十度各是一个度。若把十和二十写成相应个数的单位，列出的单位总数各不同于指明一个度时所数的项数。
 
-**范围**　按第 133 页区别用以说出某度的数和同时数出几个度。
+**范围**　第 133 页以第十度和第二十度说明怎样用数指明一个度。此处先任取一个度，分别数单项表和单位表中的项数。阶次与该度的对应由读法给定。
 
 ~~~text
 ∀ {X F : Type} (degree : X) (u : F) (n : Nat), n = 10 ∨ n = 20 → [degree].length = 1 ∧ (List.replicate n u).length = n ∧ [degree].length < (List.replicate n u).length
@@ -506,25 +506,25 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 `Recheck.WdL.commonSeriesThroughActualSeparations`　[Lean 声明与证明](../checks/WdL.lean#L392) · [原条 1643](../entries/07-WdL.md#1643)
 
-取若干可以把各列接起来的列对。每一对上若任意两行都有一次分离，且各次都给出完全换配的两条中和等式，正数表的任两行就在全体列上成比例。
+取若干可以把各列接起来的列对。每一对上若任意不同的两行都有一次以正量发生的分离，且各次都给出完全换配的两条中和等式，正数表的任两行就在全体列上成比例。
 
-**范围**　第 213 页原有「若发生分离」的限制。此处把实际分离的范围列作条件，先用同一次分离推出比例，再经共同列传递。
+**范围**　第 213 页原有「若发生分离」的限制。同一行与自身的比例由乘法等式直接给出。此处把不同行实际分离的范围列作条件，先用同一次分离推出比例，再经共同列传递。
 
 ~~~text
-∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), 0 < t i j) → ∀ (cols : B → B → Prop), Recheck.WdL.spanning cols → ∀ (separates : A → A → B → B → Nat → Nat → Prop), (∀ (i k : A) (j l : B) (u v : Nat), separates i k j l u v → t i j * u = t i l * v ∧ t k l * v = t k j * u) → (∀ (j l : B), cols j l → ∀ (i k : A), ∃ (u : Nat), ∃ (v : Nat), 0 < u ∧ 0 < v ∧ separates i k j l u v) → PhilosophyLean.HegelLogic.RealMeasure.commonSeries t
+∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), 0 < t i j) → ∀ (cols : B → B → Prop), Recheck.WdL.spanning cols → ∀ (separates : A → A → B → B → Nat → Nat → Prop), (∀ (i k : A) (j l : B) (u v : Nat), separates i k j l u v → t i j * u = t i l * v ∧ t k l * v = t k j * u) → (∀ (j l : B), cols j l → ∀ (i k : A), i ≠ k → ∃ (u : Nat), ∃ (v : Nat), 0 < u ∧ 0 < v ∧ separates i k j l u v) → PhilosophyLean.HegelLogic.RealMeasure.commonSeries t
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), @LT.lt Nat instLTNat 0 (t i j)) → ∀ (cols : B → B → Prop), @Recheck.WdL.spanning B cols → ∀ (separates : A → A → B → B → Nat → Nat → Prop), (∀ (i k : A) (j l : B) (u v : Nat), separates i k j l u v → And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t i j) u) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t i l) v)) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t k l) v) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t k j) u))) → (∀ (j l : B), cols j l → ∀ (i k : A), @Exists Nat fun (u : Nat) => @Exists Nat fun (v : Nat) => And (@LT.lt Nat instLTNat 0 u) (And (@LT.lt Nat instLTNat 0 v) (separates i k j l u v))) → @PhilosophyLean.HegelLogic.RealMeasure.commonSeries A B t
+∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), @LT.lt Nat instLTNat 0 (t i j)) → ∀ (cols : B → B → Prop), @Recheck.WdL.spanning B cols → ∀ (separates : A → A → B → B → Nat → Nat → Prop), (∀ (i k : A) (j l : B) (u v : Nat), separates i k j l u v → And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t i j) u) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t i l) v)) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t k l) v) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t k j) u))) → (∀ (j l : B), cols j l → ∀ (i k : A), @Ne A i k → @Exists Nat fun (u : Nat) => @Exists Nat fun (v : Nat) => And (@LT.lt Nat instLTNat 0 u) (And (@LT.lt Nat instLTNat 0 v) (separates i k j l u v))) → @PhilosophyLean.HegelLogic.RealMeasure.commonSeries A B t
 ~~~
 
 </details>
 
 ## S27
 
-`Recheck.WdL.twoLists`　[Lean 声明与证明](../checks/WdL.lean#L409) · [原条 1639](../entries/07-WdL.md#1639)
+`Recheck.WdL.twoLists`　[Lean 声明与证明](../checks/WdL.lean#L412) · [原条 1639](../entries/07-WdL.md#1639)
 
 有基准行列的正整数表处处成比例，恰在可以给每行一个正数、每列一个正数和一个公共正倍数，让每格乘该倍数等于相应行列两数相乘时。
 
@@ -544,7 +544,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S28
 
-`Recheck.WdL.fourthEntry`　[Lean 声明与证明](../checks/WdL.lean#L426) · [原条 1642](../entries/07-WdL.md#1642)
+`Recheck.WdL.fourthEntry`　[Lean 声明与证明](../checks/WdL.lean#L429) · [原条 1642](../entries/07-WdL.md#1642)
 
 任给正自然数 a、b、c，(bc,a) 表示正比。自然数对 (d,e) 与它等比当且仅当 ad=bce。存在自然数 d 使 ad=bc，当且仅当 a 整除 bc，且任意两个满足此式的自然数都相等。
 
@@ -564,7 +564,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S29
 
-`Recheck.WdL.entriesDiffer`　[Lean 声明与证明](../checks/WdL.lean#L441) · [原条 1639](../entries/07-WdL.md#1639)
+`Recheck.WdL.entriesDiffer`　[Lean 声明与证明](../checks/WdL.lean#L444) · [原条 1639](../entries/07-WdL.md#1639)
 
 碱列八项，德本和法本的酸列各十三项，三列各项皆为正。两份酸列前十一项相同，第十二项德本为 1583、法本为 1683，其余项相同。
 
@@ -584,7 +584,7 @@ And (@Eq Nat (@List.length Nat Recheck.WdL.baseColumn) 8) (And (@Eq Nat (@List.l
 
 ## S30
 
-`Recheck.WdL.columnRatio`　[Lean 声明与证明](../checks/WdL.lean#L450) · [原条 1639](../entries/07-WdL.md#1639)
+`Recheck.WdL.columnRatio`　[Lean 声明与证明](../checks/WdL.lean#L453) · [原条 1639](../entries/07-WdL.md#1639)
 
 对任意正自然数 a、b、c、d，(ad)/(ba) 和 (cd)/(bc) 都是正比，二者相等，且前一个等于 d/b。
 
@@ -604,7 +604,7 @@ And (@Eq Nat (@List.length Nat Recheck.WdL.baseColumn) 8) (And (@Eq Nat (@List.l
 
 ## S31
 
-`Recheck.WdL.sameCheckDistinctReadings`　[Lean 声明与证明](../checks/WdL.lean#L458) · [原条 1639](../entries/07-WdL.md#1639)
+`Recheck.WdL.sameCheckDistinctReadings`　[Lean 声明与证明](../checks/WdL.lean#L461) · [原条 1639](../entries/07-WdL.md#1639)
 
 两个版本都能给出 859 比 1605。逐格比较时，任何正的碱列数为分母，1583 与 1683 所给的值都不同，法文本的读数较大。
 
@@ -624,11 +624,11 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S32
 
-`Recheck.WdL.theNegativeItPositsAndSublates`　[Lean 声明与证明](../checks/WdL.lean#L469) · [原条 1683](../entries/07-WdL.md#1683)
+`Recheck.WdL.theNegativeItPositsAndSublates`　[Lean 声明与证明](../checks/WdL.lean#L472) · [原条 1683](../entries/07-WdL.md#1683)
 
-在排除中被设为否定者的正是反思自己的规定。若扬弃这种被设定性就是返回自身，则能指出一个既由排除所设、又在同一反思中被扬弃的规定。
+给定发生排除的反思。若它在排除中总设定某个否定者，又扬弃所设的这个否定者，且这样的设定和扬弃使它返回自身，则能指出同一规定既被设定又被扬弃，并得出这一反思返回自身。
 
-**范围**　取 GW 11 第 281 页「它设定自己为否定者」与「这个否定者正是它所扬弃的」两处的同一指称。
+**范围**　取 GW 11 第 281 页「它设定自己为否定者」与「这个否定者正是它所扬弃的」两处的同一指称。模型只跟踪这两项关系中的同一规定。
 
 ~~~text
 ∀ {X F : Type} (excluding : X → Prop) (positsAsNegative cancels : X → F → Prop) (returns : X → Prop), (∀ (x : X), excluding x → ∃ (d : F), positsAsNegative x d) → (∀ (x : X) (d : F), excluding x → positsAsNegative x d → cancels x d) → (∀ (x : X) (d : F), positsAsNegative x d → cancels x d → returns x) → ∀ (x : X), excluding x → (∃ (d : F), positsAsNegative x d ∧ cancels x d) ∧ returns x
@@ -644,7 +644,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S33
 
-`Recheck.WdL.bothDeterminationsInTheReturnToGround`　[Lean 声明与证明](../checks/WdL.lean#L482) · [原条 1683](../entries/07-WdL.md#1683)
+`Recheck.WdL.bothDeterminationsInTheReturnToGround`　[Lean 声明与证明](../checks/WdL.lean#L485) · [原条 1683](../entries/07-WdL.md#1683)
 
 若对立的两项在反思中都降为被设定的规定，彼此分离的独立性也就各自失效。若这种回到自身的统一是根据，便有同一个根据以这两项为被扬弃的环节。
 
@@ -664,9 +664,9 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S34
 
-`Recheck.WdL.aboveAndBelowInOneRelation`　[Lean 声明与证明](../checks/WdL.lean#L494) · [原条 1684](../entries/07-WdL.md#1684)
+`Recheck.WdL.aboveAndBelowInOneRelation`　[Lean 声明与证明](../checks/WdL.lean#L497) · [原条 1684](../entries/07-WdL.md#1684)
 
-若上与下是同一关系相反两端，且两端彼此有别，则有上位就有与它相对的下位，有下位也就有与它相对的上位。
+设上与下互为逆关系，且一项在另一项之上就排除反向也在上。从上位可得一个与它有别的下位，后者不在前者之上。从下位也可得一个与它有别的上位，后者不在前者之下。
 
 **范围**　第 288 页先说上与下，继而说父与子。各项先作为一个位置出现，角色在关系中定出。
 
@@ -684,9 +684,9 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S35
 
-`Recheck.WdL.theImplementBearsTheMechanicalAction`　[Lean 声明与证明](../checks/WdL.lean#L508) · [原条 1709](../entries/07-WdL.md#1709)
+`Recheck.WdL.theImplementBearsTheMechanicalAction`　[Lean 声明与证明](../checks/WdL.lean#L511) · [原条 1709](../entries/07-WdL.md#1709)
 
-目的让工具代为承受外在的作用。若由直接投入这一过程才有相应的磨损，则目的本身可以保存在工具之后，承受磨损的是作手段的客体。
+目的在自己与对象之间置入工具，工具据此进入机械过程，目的本身免于直接承受机械的作用。若工具一经工作就承受磨损，则目的不直接受力，并有同一工具被置入、工作且承受磨损。
 
 **范围**　GW 12 第 166 页的「机巧」先涉及谁进入机械过程。此处按这次劳动分别标出目的和客体的位置。
 
@@ -704,29 +704,29 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S36
 
-`Recheck.WdL.finishedPurposeServingAFurtherPurpose`　[Lean 声明与证明](../checks/WdL.lean#L520) · [原条 1709](../entries/07-WdL.md#1709)
+`Recheck.WdL.finishedPurposeServingAFurtherPurpose`　[Lean 声明与证明](../checks/WdL.lean#L523) · [原条 1709](../entries/07-WdL.md#1709)
 
-若制成的房屋和钟表要在使用中才实现规定，使用又把成品作为手段，那么就同一个已制成的对象说，它已经是制作的目的，同时又是使用中的手段。
+给定为某一目的制成且实现了自身规定的成品。若它只有经使用和磨损才实现规定，使用又把它作为手段，则可以指出同一成品为某一目的制成，已实现规定，且在使用中既承受磨损又充当手段。
 
-**范围**　据第 168–169 页，分开工具所针对的制作和成品的使用。成品的两种地位以不同的目的为参照。
+**范围**　据第 168–169 页，分开工具所针对的制作和成品的使用。黑格尔举房屋和钟表，写到石料、梁木、轮轴所受的压力或摩擦。式中分别记制作所向和使用所向，未要求两者相异。
 
 ~~~text
-∀ {X F : Type} (producedFor usedFor meansFor : X → F → Prop), (∀ (x : X) (p : F), producedFor x p → ∃ (q : F), usedFor x q) → (∀ (x : X) (q : F), usedFor x q → meansFor x q) → ∀ (p : F), (∃ (x : X), producedFor x p) → ∃ (x : X), ∃ (q : F), producedFor x p ∧ usedFor x q ∧ meansFor x q
+∀ {X F : Type} (producedFor usedFor meansFor : X → F → Prop) (fulfils wearsDown : X → Prop), (∀ (x : X), fulfils x → ∃ (q : F), usedFor x q ∧ wearsDown x) → (∀ (x : X) (q : F), usedFor x q → meansFor x q) → ∀ (p : F), (∃ (x : X), producedFor x p ∧ fulfils x) → ∃ (x : X), ∃ (q : F), producedFor x p ∧ fulfils x ∧ usedFor x q ∧ wearsDown x ∧ meansFor x q
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X F : Type} (producedFor usedFor meansFor : X → F → Prop), (∀ (x : X) (p : F), producedFor x p → @Exists F fun (q : F) => usedFor x q) → (∀ (x : X) (q : F), usedFor x q → meansFor x q) → ∀ (p : F), (@Exists X fun (x : X) => producedFor x p) → @Exists X fun (x : X) => @Exists F fun (q : F) => And (producedFor x p) (And (usedFor x q) (meansFor x q))
+∀ {X F : Type} (producedFor usedFor meansFor : X → F → Prop) (fulfils wearsDown : X → Prop), (∀ (x : X), fulfils x → @Exists F fun (q : F) => And (usedFor x q) (wearsDown x)) → (∀ (x : X) (q : F), usedFor x q → meansFor x q) → ∀ (p : F), (@Exists X fun (x : X) => And (producedFor x p) (fulfils x)) → @Exists X fun (x : X) => @Exists F fun (q : F) => And (producedFor x p) (And (fulfils x) (And (usedFor x q) (And (wearsDown x) (meansFor x q))))
 ~~~
 
 </details>
 
 ## S37
 
-`Recheck.WdL.appropriationTransformsTheObject`　[Lean 声明与证明](../checks/WdL.lean#L531) · [原条 1710](../entries/07-WdL.md#1710)
+`Recheck.WdL.appropriationTransformsTheObject`　[Lean 声明与证明](../checks/WdL.lean#L535) · [原条 1710](../entries/07-WdL.md#1710)
 
-活物把外物变为自己的手段，同时剥去外物原有的特殊性。若原有的规定已经消失，被同化的正是先前占有的这一外物。
+若活物占有外物就把它同化、用作手段，同化又使外物失去原有的特殊规定，则活物占有一件原有这类规定的外物时，既同化它又用它作手段，并能指出它失去的一项规定。
 
 **范围**　第 189 页关于占有和同化的同一主词与宾词。特取外物在此过程中丧失的规定。
 
@@ -744,31 +744,31 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S38
 
-`Recheck.WdL.externalConflictInTheInternalProcess`　[Lean 声明与证明](../checks/WdL.lean#L543) · [原条 1710](../entries/07-WdL.md#1710)
+`Recheck.WdL.externalConflictInTheInternalProcess`　[Lean 声明与证明](../checks/WdL.lean#L547) · [原条 1710](../entries/07-WdL.md#1710)
 
-若有机体同外物的机械和化学作用进入它自己的内部过程，产物又由这个生命规定，则它既同外物发生这些作用，又通过其产物维持自己的个体性。
+设有机体与外物的作用进入它的内部过程，这次作用的产物由该个体规定，凡由它这样规定的产物都维持这个体。给定这种作用及其产物，即可指出有机体同外物发生作用、规定此次作用的产物并借之维持自身。
 
-**范围**　第 189 页把肢体与外物的冲突称为再生产的客观环节，产物所归的个体就是起初活动的个体。
+**范围**　第 189 页把肢体与外物的冲突称为再生产的客观环节，把产物系于起初活动的个体。由规定产物达到维持自身，在式中另列为前提。
 
 ~~~text
-∀ {X F I : Type} (interacts incorporates : X → F → Prop) (productOf : F → I → Prop) (determines maintains : X → I → Prop), (∀ (l : X) (o : F), interacts l o → incorporates l o) → (∀ (l : X) (o : F) (p : I), incorporates l o → productOf o p → determines l p) → (∀ (l : X) (p : I), determines l p → maintains l p) → ∀ (l : X), (∃ (o : F), ∃ (p : I), interacts l o ∧ productOf o p) → ∃ (o : F), ∃ (p : I), interacts l o ∧ productOf o p ∧ determines l p ∧ maintains l p
+∀ {X F I : Type} (interacts incorporates : X → F → Prop) (productOf : X → F → I → Prop) (determines maintains : X → I → Prop), (∀ (l : X) (o : F), interacts l o → incorporates l o) → (∀ (l : X) (o : F) (p : I), incorporates l o → productOf l o p → determines l p) → (∀ (l : X) (p : I), determines l p → maintains l p) → ∀ (l : X), (∃ (o : F), ∃ (p : I), interacts l o ∧ productOf l o p) → ∃ (o : F), ∃ (p : I), interacts l o ∧ productOf l o p ∧ determines l p ∧ maintains l p
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X F I : Type} (interacts incorporates : X → F → Prop) (productOf : F → I → Prop) (determines maintains : X → I → Prop), (∀ (l : X) (o : F), interacts l o → incorporates l o) → (∀ (l : X) (o : F) (p : I), incorporates l o → productOf o p → determines l p) → (∀ (l : X) (p : I), determines l p → maintains l p) → ∀ (l : X), (@Exists F fun (o : F) => @Exists I fun (p : I) => And (interacts l o) (productOf o p)) → @Exists F fun (o : F) => @Exists I fun (p : I) => And (interacts l o) (And (productOf o p) (And (determines l p) (maintains l p)))
+∀ {X F I : Type} (interacts incorporates : X → F → Prop) (productOf : X → F → I → Prop) (determines maintains : X → I → Prop), (∀ (l : X) (o : F), interacts l o → incorporates l o) → (∀ (l : X) (o : F) (p : I), incorporates l o → productOf l o p → determines l p) → (∀ (l : X) (p : I), determines l p → maintains l p) → ∀ (l : X), (@Exists F fun (o : F) => @Exists I fun (p : I) => And (interacts l o) (productOf l o p)) → @Exists F fun (o : F) => @Exists I fun (p : I) => And (interacts l o) (And (productOf l o p) (And (determines l p) (maintains l p)))
 ~~~
 
 </details>
 
 ## S39
 
-`Recheck.WdL.anotherLivingIndividualAsObject`　[Lean 声明与证明](../checks/WdL.lean#L556) · [原条 1710](../entries/07-WdL.md#1710)
+`Recheck.WdL.anotherLivingIndividualAsObject`　[Lean 声明与证明](../checks/WdL.lean#L560) · [原条 1710](../entries/07-WdL.md#1710)
 
-同一活物先同外在对象相对，再使自己的外在性取另一活的个体的形式。若这一对方属于同一类并保持独立，个体便在同类者的独立存在中同自己相联系。
+若作对方的个体同属一类，独立于某个体又要求与它有别，那么给定一个独立于这个体的对方，就有一个与它有别、与它同类且独立于它的对方。
 
-**范围**　据第 189–190 页，从自我维持接到类的关系。两者属于同一类并相互独立是后一步新加的规定。
+**范围**　据第 189–190 页，从自我维持接到类的关系。这里只写对方独立于该个体这一方向。第 190 页所说在另一独立个体中与自己相联系，尚未在此表达。
 
 ~~~text
 ∀ {X F : Type} (kind : X → F) (other independentOf : X → X → Prop), (∀ (x y : X), other x y → kind y = kind x) → (∀ (x y : X), independentOf y x → y ≠ x) → ∀ (x : X), (∃ (y : X), other x y ∧ independentOf y x) → ∃ (y : X), y ≠ x ∧ kind y = kind x ∧ other x y ∧ independentOf y x
@@ -784,7 +784,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S40
 
-`Recheck.WdL.properSome`　[Lean 声明与证明](../checks/WdL.lean#L566) · [原条 1742](../entries/07-WdL.md#1742)
+`Recheck.WdL.properSome`　[Lean 声明与证明](../checks/WdL.lean#L570) · [原条 1742](../entries/07-WdL.md#1742)
 
 仍把「人」限定在原来的论域内。既有幸福者又有不幸福者，恰等于有人幸福且并非人人都幸福。
 
@@ -804,7 +804,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S41
 
-`Recheck.WdL.twoSubjects`　[Lean 声明与证明](../checks/WdL.lean#L577) · [原条 1742](../entries/07-WdL.md#1742)
+`Recheck.WdL.twoSubjects`　[Lean 声明与证明](../checks/WdL.lean#L581) · [原条 1742](../entries/07-WdL.md#1742)
 
 给定一位幸福者，存在一位不幸福的人恰在能够列出他和另一位有别于他的、不幸福的人时。
 
@@ -824,7 +824,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S42
 
-`Recheck.WdL.qualification`　[Lean 声明与证明](../checks/WdL.lean#L584) · [原条 1749](../entries/07-WdL.md#1749)
+`Recheck.WdL.qualification`　[Lean 声明与证明](../checks/WdL.lean#L588) · [原条 1749](../entries/07-WdL.md#1749)
 
 若小类全在人中，另一类与小类不交，则属于小类等价于是人且在小类中。对后一类逐项由不属「在小类中的人」推得不是人，当且仅当后一类本已与人不交。
 
@@ -844,7 +844,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S43
 
-`Recheck.WdL.firstMissing`　[Lean 声明与证明](../checks/WdL.lean#L593) · [原条 1742](../entries/07-WdL.md#1742)
+`Recheck.WdL.firstMissing`　[Lean 声明与证明](../checks/WdL.lean#L597) · [原条 1742](../entries/07-WdL.md#1742)
 
 人按零起编号排好，每人是否符合都可判定。若前 n 位并非人人都符合，就能找到在这 n 人中第一位不符合者。
 
@@ -864,7 +864,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S44
 
-`Recheck.WdL.strengthOfWitness`　[Lean 声明与证明](../checks/WdL.lean#L614) · [原条 1742](../entries/07-WdL.md#1742)
+`Recheck.WdL.strengthOfWitness`　[Lean 声明与证明](../checks/WdL.lean#L618) · [原条 1742](../entries/07-WdL.md#1742)
 
 若对任意两项的任意谓词都可由否定全称举出反例，就能对任一命题给出「其否定或其双重否定」。
 
@@ -884,7 +884,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S45
 
-`Recheck.WdL.theRestOfTheNeutralProduct`　[Lean 声明与证明](../checks/WdL.lean#L624) · [原条 1781](../entries/07-WdL.md#1781)
+`Recheck.WdL.theRestOfTheNeutralProduct`　[Lean 声明与证明](../checks/WdL.lean#L628) · [原条 1781](../entries/07-WdL.md#1781)
 
 化学过程消失在中性产物中。若中性产物的静止只表示过程中尚缺的一环，过程在其中保存自身的静止又须包含这一环，就不能把产物的静止直接当作过程的自我维持。
 
@@ -904,7 +904,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S46
 
-`Recheck.WdL.oppositionPreservedInRest`　[Lean 声明与证明](../checks/WdL.lean#L632) · [原条 1781](../entries/07-WdL.md#1781)
+`Recheck.WdL.oppositionPreservedInRest`　[Lean 声明与证明](../checks/WdL.lean#L636) · [原条 1781](../entries/07-WdL.md#1781)
 
 若过程中的规定在静止中仍被保存，并保有相互对立的力量，那么同一个规定既被保存又仍能参与运动。
 
@@ -924,7 +924,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S47
 
-`Recheck.WdL.returnWithinTheOrganicShape`　[Lean 声明与证明](../checks/WdL.lean#L643) · [原条 1781](../entries/07-WdL.md#1781)
+`Recheck.WdL.returnWithinTheOrganicShape`　[Lean 声明与证明](../checks/WdL.lean#L647) · [原条 1781](../entries/07-WdL.md#1781)
 
 当有机体向外的活动包含机械和化学过程，而它同这些过程的关系又是返回自身时，便有一种自我维持的活动包含这些过程。
 
@@ -944,7 +944,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S48
 
-`Recheck.WdL.constantAtDoubleRoot`　[Lean 声明与证明](../checks/WdL.lean#L658)
+`Recheck.WdL.constantAtDoubleRoot`　[Lean 声明与证明](../checks/WdL.lean#L662)
 
 给定整数 a、b、x，设 2x−a＝0。此时 x²＝ax＋b 等价于 b＝−x²。若 b＝−x²，则对每个整数 t，t²＝at＋b 当且仅当 t＝x。
 
@@ -964,7 +964,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S49
 
-`Recheck.WdL.constantExample`　[Lean 声明与证明](../checks/WdL.lean#L677)
+`Recheck.WdL.constantExample`　[Lean 声明与证明](../checks/WdL.lean#L681)
 
 对每个整数 t，t²＝6t−9 恰当 t＝3，t²＝6t−8 恰当 t＝2 或 t＝4。2×3−6＝0，3² 却不等于 6×3−8。
 

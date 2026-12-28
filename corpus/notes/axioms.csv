@@ -1147,7 +1147,7 @@ checks/WdL.lean,Recheck.WdL.linkedTests,propext
 checks/WdL.lean,Recheck.WdL.exactlyEnough,"propext, Classical.choice, Quot.sound"
 checks/WdL.lean,Recheck.WdL.oneBalance,propext
 checks/WdL.lean,Recheck.WdL.spanningChains,
-checks/WdL.lean,Recheck.WdL.commonSeriesThroughActualSeparations,propext
+checks/WdL.lean,Recheck.WdL.commonSeriesThroughActualSeparations,"propext, Classical.choice, Quot.sound"
 checks/WdL.lean,Recheck.WdL.twoLists,propext
 checks/WdL.lean,Recheck.WdL.fourthEntry,propext
 checks/WdL.lean,Recheck.WdL.entriesDiffer,

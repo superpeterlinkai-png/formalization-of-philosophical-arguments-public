@@ -233,7 +233,7 @@ theorem repair (q : Serial Q) (l : Approached Q a) (r : Approached (rev Q) a)
     fun t => ⟨sameOnSide (fun x h => (u x h).symm) t.1,
       sameOnSide (fun x h => (v x h).symm) t.2⟩⟩
 
--- @2624 时间、位置各成严格全序，时刻 a 两侧都可逼近，f 从左趋于 b，位置 c 是内点。只把 a 时的位置改定为 c，所得函数在 a 连续，当且仅当 c 等于 b 且 f 从右也趋于 b。|给定左极限就能限定当时可取的位置。另有相同的右极限，才足以使给定的位置恢复连续。
+-- @2624 时间、位置各成严格全序，时刻 a 两侧均无紧邻项，f 从左趋于 b，位置 c 是内点。只把 a 时的位置改定为 c，所得函数在 a 连续，当且仅当 c 等于 b 且 f 从右也趋于 b。|每侧的条件都是，若有这一侧的项，则它和 a 之间还有一项。该侧为空时条件也成立。给定左极限就能限定当时可取的位置。另有相同的右极限，才足以使给定的位置恢复连续。
 theorem positionWithLeftLimit (q : Serial Q) (p : Serial P) (l : Approached Q a)
     (r : Approached (rev Q) a) {c : B} (j : Interior P c) (h : Side Q P f a b) :
     ContinuousAt Q P (setAt f a c) a ↔ c = b ∧ Side (rev Q) P f a b :=

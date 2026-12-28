@@ -5,7 +5,7 @@ open PhilosophyLean.KantCritiques
 open PhilosophyLean.KantCritiques.KU
 open Proportion Finality
 
--- @536 若观看者对宫殿的表象满意而无意得到它，便不能从他的满意推出他想得到宫殿。|AA V 204–205。此处的观看者既满意又无意获得宫殿，两项均列作条件。
+-- @536 若观看者对宫殿的表象满意而无意得到它，便不能从他的满意推出他想得到宫殿。|AA V 204–205。康德论及对象存在与否，取得宫殿只取这一例中的一面。此处的观看者既满意又无意获得宫殿，两项均列作条件。
 theorem palaceAndPossession (delighted seeksPossession : Prop)
     (looks : delighted) (indifferent : ¬seeksPossession) :
     ¬ (delighted → seeksPossession) := fun h => indifferent (h looks)
@@ -33,14 +33,14 @@ theorem sampleSize (lo hi m n : Nat) :
     | succ n => rw [Nat.zero_add]; exact Nat.succ_pos _
     | zero => exact False.elim (Nat.noConfusion (unique 0 1 (empty 0) (empty 1)))
 
--- @581 若有一种最有利于一般认识的调谐，每种这样的调谐又只能由感受确定，就有一种能由感受确定的最有利的调谐。|AA V 238–239。存在由康德给出。下项另以等级重建最适条件。
+-- @581 若有一种最有利于一般认识的调谐，每种这样的调谐又只能由感受确定，就有一种能由感受确定的最有利的调谐。|AA V 238–239。byFeeling 在这里指只由感受、无须借助概念来确定。康德断定有这种调谐。下项另以等级重建最适条件。
 theorem attunementByFeeling {S : Type} (optimal byFeeling : S → Prop)
     (attuned : ∃ s, optimal s) (mode : ∀ s, optimal s → byFeeling s) :
     ∃ s, optimal s ∧ byFeeling s := by
   obtain ⟨s,b⟩ := attuned
   exact ⟨s,b,mode s b⟩
 
--- @581 若有一个人人最优的配合，且对每个人来说各自所有最优项都给他相同感受，那么所选最优项上的人际一致，恰好取决于那一个共同最优项上的人际一致。|只在一个共同位置比较人与人，允许别处各人感受不同。共同最优可用第 579 项的次序条件取得。
+-- @581 若有一个人人最优的配合，且对每个人来说各自所有最优项都给他相同感受，那么所选最优项上的人际一致，恰好取决于那一个共同最优项上的人际一致。|这里只比较各人是否有指定的感受。只在一个共同位置比较人与人，允许别处各人感受不同。共同最优可用第 579 项的次序条件取得。
 theorem comparisonAtOnePoint {S A : Type} (fit : A → S → Prop) (rank : A → S → Nat)
     (felt : A → S → Prop) (chosen : A → S) (common : S)
     (picked : ∀ a, Best (fit a) (rank a) (chosen a))
@@ -52,7 +52,7 @@ theorem comparisonAtOnePoint {S A : Type} (fit : A → S → Prop) (rank : A →
   exact ⟨fun h a b => (k a).symm.trans ((h a b).trans (k b)),
     fun h a b => (k a).trans ((h a b).trans (k b).symm)⟩
 
--- @614 若觉察感性尺度不足引起不快，这种不快唤起超感性使命之感，而据此觉察不足又合目的而令人愉快，则这里既有不快也有愉快。|AA V 258 第 4–9 行。不快与愉快所据关系各有前提。
+-- @614 若觉察感性尺度不足引起不快，这种不快唤起超感性使命之感，而据此觉察不足又合目的而令人愉快，则在已觉察这种不足时，既有不快也有愉快。|AA V 258 第 4–9 行。不快与愉快所据关系各有前提。
 theorem vocationAndPleasure (seen discomfort vocation pleasure : Prop)
     (pain : seen → discomfort) (awakens : discomfort → vocation)
     (purpose : seen → vocation → pleasure) (perceived : seen) :

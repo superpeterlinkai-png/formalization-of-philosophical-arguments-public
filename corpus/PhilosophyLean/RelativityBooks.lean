@@ -2363,17 +2363,17 @@ theorem choiceRequiresMore {can : A → Prop} {x y : A} (cx : can x) (cy : can y
 这仅表示答案的适用条件，不主张不满足它就一定要执行另一行动。 -/
 def FixedIn (domain p : W → Prop) := ∀ w, domain w → p w
 
-/-- Ch. 3, pp. 74–75. The advice is a premise about deliberation with a given diagnosis.
-Fixing the diagnosis is represented by restricting the possibilities. What to do before that
-restriction is left open. -/
+/-- Ch. 3, pp. 74–75. The advice is a premise about deliberation with a given diagnosis on a
+nonempty range of cases. Fixing the diagnosis is represented by restricting the possibilities.
+What to do before that restriction is left open. -/
 theorem adviceOnSupposition :
     ∀ (W : Type) (openCases hepatitis : W → Prop) (recommendX : (W → Prop) → Prop) (actual other :
       W), (openCases actual) → (hepatitis actual) → (openCases other) → ¬hepatitis other → (∀ (d :
-      W → Prop), (FixedIn d hepatitis) → (recommendX d)) → ¬FixedIn openCases hepatitis ∧ (∃ (w :
+      W → Prop), (∃ w, d w) → (FixedIn d hepatitis) → (recommendX d)) → ¬FixedIn openCases hepatitis ∧ (∃ (w :
       W), (openCases w) ∧ (hepatitis w)) ∧ (recommendX (fun (w : W) => (openCases w) ∧ (hepatitis
       w))) := by
   intro W openCases hepatitis recommendX actual other live sick alt well advice
-  exact ⟨fun h => well (h other alt),⟨_,live,sick⟩,advice _ (fun _ h => h.2)⟩
+  exact ⟨fun h => well (h other alt),⟨_,live,sick⟩,advice _ ⟨actual,live,sick⟩ (fun _ h => h.2)⟩
 
 /-! §3.7，书页 75–76。旧说枚举关心的真值条件 A 和数量题 Q。
 keep 是设 A 后所答，add 是再设 p 后所答，权数 yes、no 共用分母。
@@ -2896,13 +2896,16 @@ theorem limitedProblem :
 page 174. Relative frequencies of right and wrong unaided answers and a common reward scale
 are supplied to spell out the long-run comparison. -/
 theorem payToCompute :
-    ∀ (reward fee right wrong : Nat), 0 < fee → 0 < right + wrong → (right + wrong) * fee < wrong
-      * reward → (netBetter reward 0 reward fee) ∧ (netBetter ((right + wrong) * reward) ((right +
+    ∀ (reward fee right wrong : Nat), (0 < fee → netBetter reward 0 reward fee) ∧
+      (0 < right + wrong → (right + wrong) * fee < wrong * reward → netBetter ((right + wrong) * reward) ((right +
       wrong) * fee) (right * reward) 0) := by
-  intro reward fee right wrong cost _ worth
+  intro reward fee right wrong
   unfold netBetter
-  rw [Nat.add_mul right wrong reward]
-  omega
+  constructor
+  · omega
+  · intro _ worth
+    rw [Nat.add_mul right wrong reward]
+    omega
 
 /-! §6.7，书页 176–178。在简化的表上每列都已满足 p 时，加入 p
 不会改变任何逐列最优判断。这里只证明这一类答复稳定，不代替所有
@@ -2980,8 +2983,8 @@ theorem buildingWithoutEntailment :
   exact ⟨builds actual here,fun h => hk (h w ⟨ht,hr,hb⟩)⟩
 
 /-- Ch. 7, p. 192. Weatherson describes a network of university towns and the prospect of a
-shift of interest to nearby suburbs. We take one suburb newly within easy reach. Other places
-may drop out. -/
+shift of interest to nearby suburbs. We take one suburb where he could now easily find himself.
+Other places may drop out. -/
 theorem placesWithinReach :
     ∀ (I P : Type) (easy environment : I → P → Prop) (earlier later : I), (∀ (i : I) (p : P),
       (environment i p) ↔ (easy i p)) → (∃ (p : P), (easy later p) ∧ ¬easy earlier p) → (∃ (p :
@@ -3437,11 +3440,12 @@ true 代表信封和原赌约，false 代表日期和更换信封后的又一次
 theorem dateAndEnvelope :
     ∃ role source : Bool → Bool → Prop,
       Diagnosis role source (fun _ => True) (fun p => p = false) ∧
-      role false true ∧ role true true ∧ role false false ∧
+      role false true ∧ role true true ∧ role false false ∧ ¬ role true false ∧
+      source true true ∧ (∀ p, ¬ source p false) ∧
       Attributed role source (fun _ => True) true ∧
       ¬ Attributed role source (fun _ => True) false := by
   refine ⟨fun p d => p = false ∨ d = true, fun p d => p = true ∧ d = true,
-    ?_,Or.inl rfl,Or.inr rfl,Or.inl rfl,⟨true,Or.inr rfl,trivial,rfl,rfl⟩,?_⟩
+    ?_,Or.inl rfl,Or.inr rfl,Or.inl rfl,by decide,⟨rfl,rfl⟩,by decide,⟨true,Or.inr rfl,trivial,rfl,rfl⟩,?_⟩
   · rintro p ⟨_,_,_,hp,_⟩ hx
     exact Bool.noConfusion (hx.symm.trans hp)
   · rintro ⟨_,_,_,h,_⟩
@@ -3870,7 +3874,8 @@ def boxes (one prediction : Bool) : Nat :=
 def predictionScore (one prediction : Bool) : Nat := if one == prediction then 1 else 0
 
 theorem newcombGame (one prediction : Bool) :
-    Games.mutualBest boxes predictionScore one prediction ↔ one = false ∧ prediction = false := by
+    boxes false prediction = boxes true prediction + 1 ∧
+    (Games.mutualBest boxes predictionScore one prediction ↔ one = false ∧ prediction = false) := by
   unfold Games.mutualBest
   cases one <;> cases prediction <;> decide
 

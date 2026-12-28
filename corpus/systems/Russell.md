@@ -40,9 +40,9 @@
 
 [〈论指称〉1905 年开头](<https://www2.lawrence.edu/fast/ryckmant/On%20Denoting.pdf>) 以短语的形式来认定它是不是指称短语。「当今法国国王」没有所指，仍属此类。太阳系在某一时刻的质心有确定的位置，我们又能说出许多关于它的事，却未必同这一点有亲知。罗素要说明思想怎样能从我们亲知的东西出发，谈到未曾亲知的东西。
 
-他的做法是给出含这类短语的整句话的解释。「我遇到一个人」说的是「我遇到 x 而且 x 是人」并非对所有的 x 都假。同一个 x 贯穿两处。分开说有人、我也遇到过某物，见到的可能恰好不是人，见 [common_argument](../PhilosophyLean/FregeRussellBooks.lean#L12401)。即使知道琼斯是人，这句话也没说我遇到的就是琼斯，见 [encounter](../PhilosophyLean/FregeRussellBooks.lean#L12405)。
+他的做法是给出含这类短语的整句话的解释。「我遇到一个人」说的是「我遇到 x 而且 x 是人」并非对所有的 x 都假。同一个 x 贯穿两处。分开说有人、我也遇到过某物，见到的可能恰好不是人，见 [common_argument](../PhilosophyLean/FregeRussellBooks.lean#L12405)。即使知道琼斯是人，这句话也没说我遇到的就是琼斯，见 [encounter](../PhilosophyLean/FregeRussellBooks.lean#L12409)。
 
-碰上「那个」，就添了唯一性。说斯科特是《威弗利》的作者，要有一位写了它的人，所有写了它的人都同他相同，他又是斯科特。这个分析也见于[《数学哲学导论》第 176–178 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=188>)。在那里，罗素用「当今法国国王就是当今法国国王」说明，把描述放进原来填名字的位置，连同一式都会添上存在要求。[self_description](../PhilosophyLean/FregeRussellBooks.lean#L12410) 让末一项只说此人同自身相同，剩下的仍是存在与唯一。已有数的定义，[descriptionByNumber](../PhilosophyLean/FregeRussellBooks.lean#L1196) 还可把这两项合写成与给定单元类等数，再合上一条对所有符合描述者的断言。
+碰上「那个」，就添了唯一性。说斯科特是《威弗利》的作者，要有一位写了它的人，所有写了它的人都同他相同，他又是斯科特。这个分析也见于[《数学哲学导论》第 176–178 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=188>)。在那里，罗素用「当今法国国王就是当今法国国王」说明，把描述放进原来填名字的位置，连同一式都会添上存在要求。[self_description](../PhilosophyLean/FregeRussellBooks.lean#L12414) 让末一项只说此人同自身相同，剩下的仍是存在与唯一。已有数的定义，[descriptionByNumber](../PhilosophyLean/FregeRussellBooks.lean#L1196) 还可把这两项合写成与给定单元类等数，再合上一条对所有符合描述者的断言。
 
 罗素先检视自己所理解的迈农和弗雷格。若承认「圆的方形」是个对象，他担心从它既是圆的又是方的会推出矛盾。若区分意义和所指，遇到没有所指的情形，可以另作约定，给描述补上所指。罗素觉得这仍说不清日常使用的句子何以有意义。[第 486–488 页](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=9>) 又拿「格雷《挽歌》的第一行」来试。问这一行的意义，通常问的是诗句的意义。要谈「格雷《挽歌》的第一行」这个描述的意义，用引号引出描述，便又须交代这一次所用的表达怎样指到那个意义。仅凭指到了同一句诗，也倒推不出原用的是哪一个描述。
 
@@ -64,7 +64,7 @@
 
 先看函数能以什么作自变量。要求填入个体的地方若填入这个函数本身，已不合类型。即使两个函数都以个体作自变量，还须看量词遍及何物。[第 56 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_56>) 把自变量和受量词约束的表观变项合在一起，按其中最高的一阶再升一阶，便得[函数的阶](arguments/Russell.lean#L61)。谓词性函数取得单凭自变量就要求的最低阶。这样，表观变项可以有许多，只要其中没有一项高过最高阶的自变量，函数仍是谓词性的。此时一定能在自变量中找出一项，只比函数低一阶。反过来看，以个体和一阶函数作自变量的二阶函数原是谓词性的。把一阶函数全改作表观变项，所得函数仍是二阶的，留下的自变量却只有个体了。
 
-这样分得越细，过去用到「一切性质」的证明越值得回头查。[第 58–63 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_58>) 提出可化归公理。给一个函数，要有一个合适的谓词性函数在每个自变量处与它同真同假。[separates_but_not_reducible](../PhilosophyLean/FregeRussellBooks.lean#L12439) 给两个对象配一套检查，能把两个对象认开，却表不出每个条件。区分任意两个对象和能代表任意一类对象，要求差得很远。两位作者没有把公理说成自明。要评价它，还要算它能使哪些原来有理由信赖的推论成立，以及能否另求一条根据。
+这样分得越细，过去用到「一切性质」的证明越值得回头查。[第 58–63 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_58>) 提出可化归公理。给一个函数，要有一个合适的谓词性函数在每个自变量处与它同真同假。[separates_but_not_reducible](../PhilosophyLean/FregeRussellBooks.lean#L12443) 给两个对象配一套检查，能把两个对象认开，却表不出每个条件。区分任意两个对象和能代表任意一类对象，要求差得很远。两位作者没有把公理说成自明。要评价它，还要算它能使哪些原来有理由信赖的推论成立，以及能否另求一条根据。
 
 [第 59 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_59>) 举出「拿破仑具有造就一位伟大将领的一切品性」。把这些品性理解为谓词，句中便有一个遍及谓词的量词。两位作者另外提出，伟大的将领人数有限，每人有一种他人没有的特征，譬如他出生的准确时刻。把各人特有的谓词一一列出，合成一个析取式，它所选中的恰是名单上的人。这里还用到伟大将领的名单同具备全部所需品性的人恰好相合。这样，说拿破仑具有全部所需品性，才可以换成说他满足这个析取式。
 
@@ -90,11 +90,11 @@
 
 在任选的一套解释里，从首项开始按后继一步步走。[termInj](../PhilosophyLean/FregeRussellBooks.lean#L864) 表明两次走到同一项，步数必相同。证明用到后继可消去，且首项不能是后继。[termOnto](../PhilosophyLean/FregeRussellBooks.lean#L876) 借归纳条件证明每一项都能走到。[progressionsSimilar](../PhilosophyLean/FregeRussellBooks.lean#L892) 由此把任意两套解释按步数配对，来回保存相邻关系。这里以 Lean 的自然数标记步数，是从外面比较已给的进列。现在还要说明手指这个类和第十次走到的那一项有什么关系。
 
-罗素在[第二章开头](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=23>) 明问「数是什么？」他把自己的回答追溯到弗雷格 1884 年的《算术基础》。一对眼睛和一对别的东西是两个不同的类，数却都是二。要说明这些类在哪一点上相同，[第 15–19 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=27>) 从一一对应说起。按罗素所设的婚配关系，每位丈夫只配一位妻子，每位妻子也只配一位丈夫。纵然不知道两边各有几人，已知道两边一样多。[similarByDomains](../PhilosophyLean/FregeRussellBooks.lean#L1940) 写出这样的关系怎样把两类逐项配尽。[第 16–17 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=28>) 说，计数时用到的数词，从一开始，到最后报出的数为止，恰同所数的东西配尽。[countedCollection](../PhilosophyLean/FregeRussellBooks.lean#L2127) 只为这 n 个位置配上互异的数词，再从这次配对得到所数的类的数。计数已经用到两类相似。相似本身无须先给双方的成员排出次序。
+罗素在[第二章开头](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=23>) 明问「数是什么？」他把自己的回答追溯到弗雷格 1884 年的《算术基础》。一对眼睛和一对别的东西是两个不同的类，数却都是二。要说明这些类在哪一点上相同，[第 15–19 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=27>) 从一一对应说起。按罗素所设的婚配关系，每位丈夫只配一位妻子，每位妻子也只配一位丈夫。纵然不知道两边各有几人，已知道两边一样多。[similarByDomains](../PhilosophyLean/FregeRussellBooks.lean#L1943) 写出这样的关系怎样把两类逐项配尽。[第 16–17 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=28>) 说，计数时用到的数词，从一开始，到最后报出的数为止，恰同所数的东西配尽。[countedCollection](../PhilosophyLean/FregeRussellBooks.lean#L2130) 只为这 n 个位置配上互异的数词，再从这次配对得到所数的类的数。计数已经用到两类相似。相似本身无须先给双方的成员排出次序。
 
 罗素把同一个给定的类相似的所有类收在一起，称为这个类的数。二就是所有成对的类所组成的类。他的理由是，我们有办法指明这批类，也能查它们是否具有算术中所要求的性质。若再找一个由这些类共同具有的独立的二，他说很难断定这对象存在，更难断定我们找到了它。先定义「某类的数」，再规定凡是某类的数都叫作数，就没有在第一步借用一般的数概念。
 
-这里两种说法的衔接还需要一个条件。罗素说，一个数收进的诸类彼此相似，凡与其中一类相似的也都在内。空类族也会满足这两句。依[第 19 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=31>) 紧接着的「某个类的数」补上确有成员这一条，才有 [numberByBundle](../PhilosophyLean/FregeRussellBooks.lean#L1977) 的等价。两个数只要有一个共同成员，[overlapIsEquality](../PhilosophyLean/FregeRussellBooks.lean#L602) 就能借这个共同成员证出它们相同。零也有成员。[zeroClass](../PhilosophyLean/FregeRussellBooks.lean#L625) 说，一个类属于零，当且仅当它没有成员。于是空类属于零，零与空类族有别。
+这里两种说法的衔接还需要一个条件。罗素说，一个数收进的诸类彼此相似，凡与其中一类相似的也都在内。空类族也会满足这两句。依[第 19 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=31>) 紧接着的「某个类的数」补上确有成员这一条，才有 [numberByBundle](../PhilosophyLean/FregeRussellBooks.lean#L1980) 的等价。两个数只要有一个共同成员，[overlapIsEquality](../PhilosophyLean/FregeRussellBooks.lean#L602) 就能借这个共同成员证出它们相同。零也有成员。[zeroClass](../PhilosophyLean/FregeRussellBooks.lean#L625) 说，一个类属于零，当且仅当它没有成员。于是空类属于零，零与空类族有别。
 
 [皮亚诺 1898 年《数学公式集》第二卷 §2 第 1–2 页](<https://www.asut.unito.it/peano/pdf/opere/1898f.pdf#page=5>) 所列五条的次序同罗素第一章相合。他还说明怎样试验一条能不能去掉。给记号另作解释，让别条都真而这条不真。钟上的二十三点后面是零点。任取一个时刻，都能从零点走到。此例中零成了某一项的后继。若只取零和一，从零到一，以后每回还到一，失效的是另一条，两个不同的项有了同一后继。
 
@@ -102,11 +102,11 @@
 
 ## 从归纳原则到后继的构造
 
-[第三章第 20–22 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=32>) 要说明从零到一、二、三「如此等等」中的「等等」。若解释为重复有限次，就先用到了要定义的有限数。罗素转用归纳原则。凡一个类收零又对后继封闭，叫它归纳类。把每个归纳类都收进的项称作零的后裔，用以定义自然数。这样，零是自然数和归纳原则都随定义得出。罗素特意说，原来逐步到达的想法还很含混，不能拿来同明定的后裔概念作精确证明。[posteritySteps](../PhilosophyLean/FregeRussellBooks.lean#L2012) 能证明两者相合，是因为这里先用已有的自然数为步数下了定义。
+[第三章第 20–22 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=32>) 要说明从零到一、二、三「如此等等」中的「等等」。若解释为重复有限次，就先用到了要定义的有限数。罗素转用归纳原则。凡一个类收零又对后继封闭，叫它归纳类。把每个归纳类都收进的项称作零的后裔，用以定义自然数。这样，零是自然数和归纳原则都随定义得出。罗素特意说，原来逐步到达的想法还很含混，不能拿来同明定的后裔概念作精确证明。[posteritySteps](../PhilosophyLean/FregeRussellBooks.lean#L2015) 能证明两者相合，是因为这里先用已有的自然数为步数下了定义。
 
 [第 23 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=35>) 从一个类 F 的数转到后继，举的做法是取 F 以外的一项添进去，再取新类的数。外面还有一项时，[incrementRealized](../PhilosophyLean/FregeRussellBooks.lean#L650) 证明这和[第十三章第 132 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=144>) 的删项定义相合。按后一说法，凡能拿掉一个成员、使余下的类属于原来那个数的类，都属于后继。这个定义即使在没有一个类可供添加时，也给出了确定的类族。
 
-现在只剩皮亚诺的第三条最费事。假定世界总共十个个体。十个全用上后，找不到十一元类。[tenIndividuals](../PhilosophyLean/FregeRussellBooks.lean#L2026) 把罗素[第 24 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=36>) 的例子算到十二。按删项条件，第十一次和第十二次所得都是空类族，第十次所得却有成员。这样，十和它的后继有同一个后继。回看第二章，按这个办法取得的「十一」已经不满足「某个类的数」的条件了。
+现在只剩皮亚诺的第三条最费事。假定世界总共十个个体。十个全用上后，找不到十一元类。[tenIndividuals](../PhilosophyLean/FregeRussellBooks.lean#L2029) 把罗素[第 24 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=36>) 的例子算到十二。按删项条件，第十一次和第十二次所得都是空类族，第十次所得却有成员。这样，十和它的后继有同一个后继。回看第二章，按这个办法取得的「十一」已经不满足「某个类的数」的条件了。
 
 [第 25–27 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=37>) 进而把「后裔」用于任一关系 R。起点须在这个关系的某一端实际出现。凡包含起点又能沿 R 传下去的类都含有的项，算它的后裔。这样起点本身也在内。下一章从逐项相接的关系转到先后关系时，要用到除去零步的那一种祖先关系。
 
@@ -116,7 +116,7 @@
 
 ## 从比较两类到比较两种关系
 
-第四章[第 29–34 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=41>) 把奇数全放在偶数前面。数一个没少，一却到了零前面。[sameFieldReverse](../PhilosophyLean/FregeRussellBooks.lean#L2564) 证明两种排列的关系域都包括全部项，至少有一对项的次序相反。罗素据此把序列认作使这些项成序的关系。没有一项在自己以前，先于能够传递，域中相异的两项总能比出先后。
+第四章[第 29–34 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=41>) 把奇数全放在偶数前面。数一个没少，一却到了零前面。[sameFieldReverse](../PhilosophyLean/FregeRussellBooks.lean#L2567) 证明两种排列的关系域都包括全部项，至少有一对项的次序相反。罗素据此把序列认作使这些项成序的关系。没有一项在自己以前，先于能够传递，域中相异的两项总能比出先后。
 
 从一项接一项的办法入手，只能处理其中一些序列。[第 35–37 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=47>) 的十二位邻座，若从每位走到他的左邻，十二步后就回到本人。这时走一步或更多步能到达的关系会把本人放在本人以前。分数则有另一层困难。任意两个分数之间还有它们的算术平均数，连一对相邻项也找不到。于是罗素转到几何中的「介于」，看先后还可以从怎样的关系中读出来。
 
@@ -128,13 +128,13 @@
 
 [第五章第 42–47 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=54>) 从关系的两端说起。把「大于」与「小于」合在一起，所得「不等」在两端对换后依然成立。从不等本身便认不回哪一个较大。再看父亲关系，x 是 y 的父亲，给出 y 至多有一个 x，给出 x 却可能有好几个 y。罗素把这类关系叫作 one-many。取 y 作自变量，只有它确在这关系的右端出现过，才有相应的函数值 x。第十六章分析「y 的父亲富有」时还要用到这项存在要求。
 
-[第六章第 52–54 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=64>) 以地图说明两种关系相似。地方要和图上的点逐一配尽，一个地方在另一个以北，图上相应的点也须在上，反过来同样成立。[fieldBridge](../PhilosophyLean/FregeRussellBooks.lean#L4722) 把这套条件写成两个关系域之间的双射，逐对保存和反映关系。这里的域只包括真正出现在关系任一端的项。以两个空关系为例，[isolatedMatter](../PhilosophyLean/FregeRussellBooks.lean#L4875) 证明它们相似，尽管一边的背景中有一个对象，另一边有两个。
+[第六章第 52–54 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=64>) 以地图说明两种关系相似。地方要和图上的点逐一配尽，一个地方在另一个以北，图上相应的点也须在上，反过来同样成立。[fieldBridge](../PhilosophyLean/FregeRussellBooks.lean#L4725) 把这套条件写成两个关系域之间的双射，逐对保存和反映关系。这里的域只包括真正出现在关系任一端的项。以两个空关系为例，[isolatedMatter](../PhilosophyLean/FregeRussellBooks.lean#L4878) 证明它们相似，尽管一边的背景中有一个对象，另一边有两个。
 
-如同把与一个类相似的类合成它的数，[第 56 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=68>) 把与一个关系相似的关系合成它的关系数。罗素在[第 60–61 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=72>) 用这个概念解释「结构」。图二有五点七箭，从 a 出发一步能到 b、c、d，到 e 得再走一步。照书里的提议添上 a 到 e 这一箭，五个点原封未动。在[重画的两图](../notes/arrows.svg)中，添箭后才有一点能直达其余各点。[sourceInTheTwoMaps](../PhilosophyLean/FregeRussellBooks.lean#L5342) 把这一点写成不用字母指名任何点的句子，检验它在两图中的真假。
+如同把与一个类相似的类合成它的数，[第 56 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=68>) 把与一个关系相似的关系合成它的关系数。罗素在[第 60–61 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=72>) 用这个概念解释「结构」。图二有五点七箭，从 a 出发一步能到 b、c、d，到 e 得再走一步。照书里的提议添上 a 到 e 这一箭，五个点原封未动。在[重画的两图](../notes/arrows.svg)中，添箭后才有一点能直达其余各点。[sourceInTheTwoMaps](../PhilosophyLean/FregeRussellBooks.lean#L5345) 把这一点写成不用字母指名任何点的句子，检验它在两图中的真假。
 
 [第 55 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=67>) 罗素明确提出一项语言上的问题。对于只知文法、句法而不懂词汇的语句，要列出它的可能意义，再确定怎样解释那些词能使这句话为真。他以自然律为例，说明我们有时只知道很可能有某种解释使一条律近似为真。[第 61–62 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=73>) 讨论承认现象有客观对应项的学说。罗素认为，照这些假说，两边结构相同，凡对现象成立而能用抽象词项说出的命题，都可推到客观对应项上去。他还提到维数和欧几里得几何。
 
-[第 53–54 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=65>) 规定关系相似时，配对的两边是各关系中实际出现的项。[translationOnFields](../PhilosophyLean/FregeRussellBooks.lean#L5375) 先将每一边限于这些项，再用给定的一一对应逐项传译。这里的公式只用同一、一种二项关系、否定、合取和全称量词。定义中关系在对应下双向保持，因而公式的真假也保持。把两个关系各自在整个类型上作解释的版本见 [translation](../PhilosophyLean/FregeRussellBooks.lean#L4816)。
+[第 53–54 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=65>) 规定关系相似时，配对的两边是各关系中实际出现的项。[translationOnFields](../PhilosophyLean/FregeRussellBooks.lean#L5378) 先将每一边限于这些项，再用给定的一一对应逐项传译。这里的公式只用同一、一种二项关系、否定、合取和全称量词。定义中关系在对应下双向保持，因而公式的真假也保持。把两个关系各自在整个类型上作解释的版本见 [translation](../PhilosophyLean/FregeRussellBooks.lean#L4819)。
 
 ### 量的相等、叠加与比
 
@@ -172,7 +172,7 @@
 
 ### 序列数与良序
 
-[第九章第 89–90 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=101>) 再做奇偶数的试验。这回列式从一开始。把二移到末尾，前面一列仍无尽头，后面跟着一个孤单的二。再移四，列尾便有二、四。第 n 次之后，前面一列接上 n 个位置，见 [finiteMove](../PhilosophyLean/FregeRussellBooks.lean#L8795)。若把所有奇数都排到偶数前面，末尾接上的又是一整条进列，见 [allMoves](../PhilosophyLean/FregeRussellBooks.lean#L8822)。
+[第九章第 89–90 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=101>) 再做奇偶数的试验。这回列式从一开始。把二移到末尾，前面一列仍无尽头，后面跟着一个孤单的二。再移四，列尾便有二、四。第 n 次之后，前面一列接上 n 个位置，见 [finiteMove](../PhilosophyLean/FregeRussellBooks.lean#L8798)。若把所有奇数都排到偶数前面，末尾接上的又是一整条进列，见 [allMoves](../PhilosophyLean/FregeRussellBooks.lean#L8825)。
 
 [第 91 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=103>) 给出了目标次序的关系式。异组时奇在偶前，同组时小在大前。要理解他所谓「最后」达到这种排列，先固定待比较的两个数。等移过的偶数连这两个数中较大的都赶上或越过，它们的相对位置便已同目标次序一致。若事先只报一个有限阶段 n，取 2n＋2 与 2n＋3，偶数还排在这奇数之前。[换算下标与补证](../notes/Frege-editions.md) 把这两个量词次序分开写，顺着同一张表还可以读到弗雷格问全体奇数之后第一项的来处。
 
@@ -186,9 +186,9 @@
 
 ### 序列的极限和连续性
 
-[第 97 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=109>) 取最小无穷基数 ℵ₀ 为例。有限基数无论多大，与它的数量之差依然是无穷的。在按大小排的基数列里，ℵ₀ 紧接在全部有限数之后，因而是它们的极限。罗素还用两条直线相交来说明稠密序列可能留有缺口。若直线上的点依有理数排布，两线可能在空隙中相交，找不到一个共有的点。[第 104 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=116>) 要求每个子类有边界，还要有一个可列无穷的中介类，使任意两项之间都夹着这个类中的一项。有理数在实数中就能担此职务，[rationalMedian](../PhilosophyLean/FregeRussellBooks.lean#L9555) 检查在两个分割之间怎样找有理数。罗素以这两项合起来表述康托尔连续性。[cantorTest](../PhilosophyLean/FregeRussellBooks.lean#L9705) 对照他先前的完美性说法，逐项考察每一点能否由一条上行或下行的进列逼近，这些进列的极限是否都在原序列中。
+[第 97 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=109>) 取最小无穷基数 ℵ₀ 为例。有限基数无论多大，与它的数量之差依然是无穷的。在按大小排的基数列里，ℵ₀ 紧接在全部有限数之后，因而是它们的极限。[第 101 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=113>)还用两条直线相交来说明稠密序列可能留有缺口。若直线上的点依有理数排布，两线可能在空隙中相交，找不到一个共有的点。[第 104 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=116>) 要求每个子类有边界，还要有一个可列无穷的中介类，使任意两项之间都夹着这个类中的一项。有理数在实数中就能担此职务，[rationalMedian](../PhilosophyLean/FregeRussellBooks.lean#L9558) 检查在两个分割之间怎样找有理数。罗素以这两项合起来表述康托尔连续性。此处的模型把空类和全域都算进须有边界的子类中，因而连序列的端点也在考察之列。[cantorTest](../PhilosophyLean/FregeRussellBooks.lean#L9708) 对照他先前的完美性说法，逐项考察每一点能否由一条上行或下行的进列逼近，这些进列的极限是否都在原序列中。
 
-「上极限」在[第七章第 70 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=82>) 已按先后次序说明。到[第十章第 98 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=110>)，罗素把定义推广到一般关系。先取在原类各项之后的全部关系域成员，再从中取极小项。原类没有极大项时，这些极小项就是它的上极限。若各项已经成序，所得上极限还满足第七章的条件，早于极限的每一项都在原类某项之前。[两种说法的适用范围](../notes/Continuity.md)列明这一步所用的可比性。
+「上极限」在[第七章第 70 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=82>) 已按先后次序说明。罗素在这里就已注明，极限和极大项的定义并不要求关系成序。到[第十章第 98 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=110>)，罗素改用共同后项中的极小项来表述。先把原类同关系域相交，取在交集各项之后的全部关系域成员，再从中取极小项。原类没有极大项时，这些极小项就是它的上极限。若各项已经成序，所得上极限还满足第七章的条件，早于极限的每一项都在原类某项之前。[两种说法的适用范围](../notes/Continuity.md)列明这一步所用的可比性。
 
 还有一个影响结论的细节。按[第 101 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=113>) 每个子类都有上边界的措辞，空类要有首项作界，全类要有末项作界。若只要求有上界的非空类有边界，无端点的实直线也能通过，就不能一概断定所有合格的序列同序。康托尔所刻画的是含两端点的实数区间。
 
@@ -218,23 +218,23 @@
 
 ## 函数的极限与连续性
 
-[第十一章开头](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=119>)罗素忽然点名莱布尼茨和黑格尔。他要说明微积分不必取一个比任何有限正量都小、却仍有大小的间隔。将一英寸对半再对半，报出任何一个有限步数，算出的那段都还有一个正比作长度。[finiteHalves](../PhilosophyLean/FregeRussellBooks.lean#L11728) 又证了，指给我任一正比，总能在后面把长度取得更小。这两句话合在一起也没有选出一个能比所有正比都小的正比。
+[第十一章开头](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=119>)罗素忽然点名莱布尼茨和黑格尔。他要说明微积分不必取一个比任何有限正量都小、却仍有大小的间隔。将一英寸对半再对半，报出任何一个有限步数，算出的那段都还有一个正比作长度。[finiteHalves](../PhilosophyLean/FregeRussellBooks.lean#L11732) 又证了，指给我任一正比，总能在后面把长度取得更小。这两句话合在一起也没有选出一个能比所有正比都小的正比。
 
 数学定义做不做得到，和那两位究竟怎样使用微分记号，各有要查的地方。[莱布尼茨写给瓦里尼翁的信](<https://monadica.org/t/4699-leibniz-to-pierre-varignon-hanover-14-april>)允许把无限和无穷小当成有根据的虚构，[黑格尔《逻辑学》第一卷](<https://www.hegel-system.de/de/werke/05/05-01.htm#A592>)则正在问，dx、dy 各自若已不再表示定量，它们在关系中怎样还有确定意义。罗素没有在这里引出两人的句子。要核对他所批评的见解同这几段接得上多少，可以回到[莱布尼茨的误差](Leibniz.md)和[黑格尔的比](Hegel.md)。
 
-[第十一章第 108 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=120>)说不连续函数还多得多。[moreDiscontinuous](../PhilosophyLean/FregeRussellBooks.lean#L11920) 限在所构造的两有理分割之间的开区间，拿区间到自身的函数比较。处处连续时，一族稠密样点上的取值已经大有用处。不要求处处连续，就有余地把区间上任一子集编进去。证明分别给出与区间、与区间上全体条件的逐项对应，再说明两者不同大。这里「不连续」只要求有地方不连续。
+[第十一章第 108 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=120>)说不连续函数还多得多。[moreDiscontinuous](../PhilosophyLean/FregeRussellBooks.lean#L11924) 限在所构造的两有理分割之间的开区间，拿区间到自身的函数比较。处处连续时，一族稠密样点上的取值已经大有用处。不要求处处连续，就有余地把区间上任一子集编进去。证明分别给出与区间、与区间上全体条件的逐项对应，再说明两者不同大。这里「不连续」只要求有地方不连续。
 
 [第 109–110 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=121>) 先在实数上写出一点的连续性。给定正数 σ，要求函数值与 f(a) 的差的绝对值小于 σ。须能找到正数 ε，使每一个离 a 不到 ε 的自变量都满足要求。值的容许误差先定，自变量所能活动的范围随它定下。
 
-[第 110–113 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=122>) 考察从左面逼近 a 时的函数值，沿用[《数学原理》卷二第 724 页](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=750>) 所引的狄尼。任给 y < a，若从 y 起到 a 以前既能取到不小于 z 的值，又能取到不大于 z 的值，就把 z 列入最终振荡。两次取值可以在不同位置。罗素借 sin(1/x) 的振荡说明这点，又说当最终振荡为空时有一定的左极限。[狄尼的意大利文、德译本与两部书](../notes/Limits.md)列出这一推断所用的条件。狄尼事先让值落在两个有限数之间。若在无端点的实数列中让函数值最终超过每个给定的实数，最终振荡也为空，却没有实数可以充当左极限。
+[第 110–113 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=122>) 考察从左面逼近 a 时的函数值。[《数学原理》卷二第 724 页](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=750>) 所引的狄尼给出连续的定义。下面考察最终振荡，参看同卷 ∗231–232。任给 y < a，若从 y 起到 a 以前既能取到不小于 z 的值，又能取到不大于 z 的值，就把 z 列入最终振荡。两次取值可以在不同位置。罗素借 sin(1/x) 的振荡说明这点，又说当最终振荡为空时有一定的左极限。[狄尼的意大利文、德译本与两部书](../notes/Limits.md)列出这一推断所用的条件。狄尼事先让值落在两个有限数之间。若在无端点的实数列中让函数值最终超过每个给定的实数，最终振荡也为空，却没有实数可以充当左极限。
 
 [第 113 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=125>) 还给出四个条件。凡比 f(a) 低的界线，函数值从左挨近 a 时终须全在界线上方。凡比 f(a) 高的界线，函数值终须全在其下。从右挨近时再各作一次。这样直接用 f(a) 限定两侧的值，便将两侧各有极限、彼此相同、又同 f(a) 相同这几步都包括进来。
 
-[第 114 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=126>) 把发话时刻写作 t₀。在罗素转述的故事中，主人公出声时警察突然从眼前消失。令 f(t) 是警察在 t 时的位置。当 t 从左趋于 t₀，警察位置的极限是和主人公接触的位置。写到 f(t₀) 时，罗素留了一道破折号。[威尔斯原作](<https://en.wikisource.org/wiki/The_Works_of_H._G._Wells_(Atlantic_Edition)/The_Man_Who_Could_Work_Miracles#pageindex_380>) 则叙述了温奇被命令去冥府、随后又被移到旧金山的经过。[positionAtTheInstant](../PhilosophyLean/FregeRussellBooks.lean#L11594) 取 f(t₀) 为位置序列的内点。只要这个位置与左极限不同，开区间连续条件就已经失效。另作[单点改值的推演](../notes/checks/Limits.lean#L237)时，才要核对右侧是否也趋于同一位置。
+[第 114 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=126>) 把发话时刻写作 t₀。在罗素转述的故事中，主人公出声时警察突然从眼前消失。令 f(t) 是警察在 t 时的位置。当 t 从左趋于 t₀，警察位置的极限是和主人公接触的位置。写到 f(t₀) 时，罗素留了一道破折号。[威尔斯原作](<https://en.wikisource.org/wiki/The_Works_of_H._G._Wells_(Atlantic_Edition)/The_Man_Who_Could_Work_Miracles#pageindex_380>) 则叙述了温奇被命令去冥府、随后又被移到旧金山的经过。[positionAtTheInstant](../PhilosophyLean/FregeRussellBooks.lean#L11598) 取 f(t₀) 为位置序列的内点。只要这个位置与左极限不同，开区间连续条件就已经失效。另作[单点改值的推演](../notes/checks/Limits.lean#L237)时，才要核对右侧是否也趋于同一位置。
 
 ### 选取与乘法公理
 
-[第十二章](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=129>) 先从同一个基数与自身相加说起。罗素把原来的一项放进单元类，与空类排成有序对。单元类在左给出一份，在右给出另一份。[orderedClassPairs](../PhilosophyLean/FregeRussellBooks.lean#L12582) 核对这两类有序对的并，逐一配尽原来的两份。转到乘法，推广定义的困难在因子可以有无穷多个。罗素在[第 119–120 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=131>) 介绍怀特海的办法。设各选区的选民互不重叠，每区须从本区选民中选一人入议会。选区有限时，将各区的选民人数相乘，就得到可能组成多少届成员不同的议会。把全部可能的议会数定作这个积，选区无穷多时也有了定义。
+[第十二章](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=129>) 先从同一个基数与自身相加说起。罗素把原来的一项放进单元类，与空类排成有序对。单元类在左给出一份，在右给出另一份。[orderedClassPairs](../PhilosophyLean/FregeRussellBooks.lean#L12586) 核对这两类有序对的并，逐一配尽原来的两份。转到乘法，推广定义的困难在因子可以有无穷多个。罗素在[第 119–120 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=131>) 介绍怀特海的办法。设各选区的选民互不重叠，每区须从本区选民中选一人入议会。选区有限时，将各区的选民人数相乘，就得到可能组成多少届成员不同的议会。把全部可能的议会数定作这个积，选区无穷多时也有了定义。
 
 若选区可以重叠，同一张议员名单还可能由几种不同的推选办法产生。于是要把谁代表哪个区一起记下，数的是满足条件的关系有多少种。有空选区就一定选不出议会。若每区都有人，选区的数目有限，依次选取就可得到一份名单。罗素在[第 122 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=134>) 先以各类互不重叠的形式写下乘法公理。任给一族互不重叠的非空类，总有一个类同其中每一类恰好共有一项。
 
@@ -244,13 +244,13 @@
 
 [第 123–124 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=135>) 从给定集合的每个非空子类取定一个代表，先取全体的代表，删去它后再取余部的代表。依次取出整条进列后，还可以对余部照办。罗素称这只是策梅洛证明的提示。策梅洛考察所有按同一规则取出的良序，把它们接在一起，证明这样能取遍原来的集合。[从互斥的选区到基数的比较](../notes/WellOrder.md) 对读策梅洛的证明和哈托格斯后来从基数可比性导出良序的证明。
 
-[第 126–127 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=138>) 的财主每买一双靴子，就买一双袜子，积下可列无穷多双。逐只给靴子编号时，每双都可先左后右。袜子没有这个标记。罗素还提出一种利用空间位置的办法，取定一点，使每双中两只袜子的质心离这个点距离不同。每双都取离它较近的那只，就有了选择的规则。
+[第 126–127 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=138>) 的财主每买一双靴子，就买一双袜子，积下可列无穷多双。逐只给靴子编号时，每双都可先左后右。袜子没有这个标记。罗素还提出一种利用空间位置的办法，取定一点，使每双中两只袜子的质心离这个点距离不同。每双都取离它较近的那只，就有了选择的规则。罗素说，像袜子这样的空间对象总能找到某种选择办法，但没有理论理由保证在一般情形中也总能这样选择。
 
-[sockNumbers](../PhilosophyLean/FregeRussellBooks.lean#L12723) 同时走两遍。有了选择，各双的选中者在先，另一只在后。若每一只已经有互异的自然数编号，反过来每双可取编号较小的一只。这里给袜子保留所属那双的标签，且证明使用 Lean 的经典选择来取得已规定的见证。因而这份证明所能检查的是两个条件的关联。另一个小试验 [sock_symmetry](../PhilosophyLean/FregeRussellBooks.lean#L12324) 只翻转某一双的两只，任何已经给定的选法都会改变。无从靠现有的对称关系偏向哪只，与根本没有选法，还是两件事。
+[sockNumbers](../PhilosophyLean/FregeRussellBooks.lean#L12727) 同时走两遍。有了选择，各双的选中者在先，另一只在后。若每一只已经有互异的自然数编号，反过来每双可取编号较小的一只。这里给袜子保留所属那双的标签，且证明使用 Lean 的经典选择来取得已规定的见证。因而这份证明所能检查的是两个条件的关联。另一个小试验 [sock_symmetry](../PhilosophyLean/FregeRussellBooks.lean#L12328) 只翻转某一双的两只，任何已经给定的选法都会改变。无从靠现有的对称关系偏向哪只，与根本没有选法，还是两件事。
 
 [第 127–129 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=139>) 回到第八章对非归纳类的讨论。对每个归纳数 n，都可以在原类里找到 n 项子类。把所有这样的子类收成一族，按 n 从零起排列各族，得到一条进列。进列的第一项是只有空类这个成员的族。想在原类的成员中得到一条进列，罗素接着用了两次选择。
 
-第一次略去零对应的那一族，从余下每族各选一个子类。罗素取 α₁ 只有 x₁，α₂ 只有 x₂、x₃ 的情形，说明 α₃ 恰可由这三个旧成员组成。这时 α₄ 就得带来新成员。一般地，前 n 个子类总共至多含 1＋2＋…＋n 个不同的成员。一旦子类的大小超过这个数，必有成员在前 n 批之后首次出现。删去没有新成员的各批，再从留下的各批剔除旧项。第二次选择给每批新成员取一名代表。[newRepresentatives](../PhilosophyLean/FregeRussellBooks.lean#L12345) 证明每名代表都来自相应的批次，且各批代表互不相同。让它们各向后移一位，其余成员都配给自己，便得到全类同遗漏首项的真部分之间的一一对应。
+第一次略去零对应的那一族，从余下每族各选一个子类。罗素取 α₁ 只有 x₁，α₂ 只有 x₂、x₃ 的情形，说明 α₃ 恰可由这三个旧成员组成。这时 α₄ 就得带来新成员。一般地，前 n 个子类总共至多含 1＋2＋…＋n 个不同的成员。一旦子类的大小超过这个数，必有成员在前 n 批之后首次出现。删去没有新成员的各批，再从留下的各批剔除旧项。第二次选择给每批新成员取一名代表。[newRepresentatives](../PhilosophyLean/FregeRussellBooks.lean#L12349) 证明每名代表都来自相应的批次，且各批代表互不相同。让它们各向后移一位，其余成员都配给自己，便得到全类同遗漏首项的真部分之间的一一对应。
 
 [第 129–130 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=141>) 在得出结果后再看刚才究竟用了多少选择。两次都只涉及可列多的候选类。[分步复核](../notes/Selections.md) 在证明中也只列出这两项选择条件和排中律，另把袜子编号的两个方向用关系重做了一次。这样才接上第八章留下的反向推论。在这两次选取都可行的条件下，非归纳的类能与自己的真部分配尽。
 
@@ -258,9 +258,9 @@
 
 [第十三章第 131 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=143>) 规定无穷公理。对任意归纳基数 n，至少有一个类恰有 n 个个体。若如此，个体的总数就超过每个归纳数。归纳基数本身组成一条进列，因而至少有 ℵ₀ 个类的类。从中取得 ℵ₀ 个个体，罗素却要沿用上一章的选取条件。
 
-[第 132–133 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=144>) 回到皮亚诺的第三条原始命题。罗素假定世界上只有九个个体，把个体的各个类按项数分栏。连一个个体也不收的那一类归零栏。九栏里放着全体个体这一类。十栏头一回没东西放了。按栏里有什么来辨认各栏，连这个空栏在内，刚好十一种。以后的栏也都空着。[nineIndividuals](../PhilosophyLean/FregeRussellBooks.lean#L1138) 把第九栏与第十栏的后继算出，所得都是空类族。
+[第 132–133 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=144>) 回到皮亚诺的第三条原始命题。罗素假定世界上只有九个个体，把个体的各个类按项数分栏。连一个个体也不收的那一类归零栏。九栏里放着全体个体这一类。十栏头一回没东西放了。按栏里有什么来辨认各栏，连这个空栏在内，刚好十一种。以后的栏也都空着。[nineIndividuals](../PhilosophyLean/FregeRussellBooks.lean#L1138) 把第九栏与第十栏的后继算出，所得都是空类族。这里用到 [failureAtCapacity](../PhilosophyLean/FregeRussellBooks.lean#L1123)，其中 exhausted 给出超过个体总数的一栏为空。
 
-改数个体的类，九个个体有 512 个子类，头一回空缺便推到 513。罗素的办法是，做一次有限运算，可以先选够用的层次。[levels](../PhilosophyLean/FregeRussellBooks.lean#L12363) 证明，每次从有限项转到它们的所有子类，总能满足事先报出的有限需要。若先定一个有限层次，却总有大到在这里无法实现的数。[第 135–137 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=147>) 还考察把每一层的项都凑在一起的办法。若凡可数为一项的东西都在这个总类里，它的每个子类也都要算在它的成员中。可第八章已经证明，全体子类比成员多。罗素回忆，1901 年正是想检验康托尔的证明在这样的总类上哪里出了错，才发现了由不属于自身的那些类引起的矛盾。他如今把错误追到混合类型的那一步。按他的分析，有 n 个个体、2 的 n 次幂个个体的类，仍不能把两者加起来作同一个类的成员。到第十七章，这个限制要用含类名的句子怎样译成含命题函数的句子来说明。
+改数个体的类，九个个体有 512 个子类，头一回空缺便推到 513。罗素的办法是，做一次有限运算，可以先选够用的层次。[levels](../PhilosophyLean/FregeRussellBooks.lean#L12367) 证明，每次从有限项转到它们的所有子类，总能满足事先报出的有限需要。若先定一个有限层次，却总有大到在这里无法实现的数。[第 135–137 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=147>) 还考察把每一层的项都凑在一起的办法。若凡可数为一项的东西都在这个总类里，它的每个子类也都要算在它的成员中。可第八章已经证明，全体子类比成员多。罗素回忆，1901 年正是想检验康托尔的证明在这样的总类上哪里出了错，才发现了由不属于自身的那些类引起的矛盾。他如今把错误追到混合类型的那一步。按他的分析，有 n 个个体、2 的 n 次幂个个体的类，仍不能把两者加起来作同一个类的成员。到第十七章，这个限制要用含类名的句子怎样译成含命题函数的句子来说明。
 
 [differentWorlds](../PhilosophyLean/FregeRussellBooks.lean#L1275) 在两个个体域分别检查后继能否消去。同一句话没有点名任何人，仍可因个体有多少而有不同的真假。
 
@@ -276,7 +276,7 @@ C. I. 刘易斯在[1914 年第 247 页](<https://archive.org/download/sim_mind_1
 
 往前翻两页，能看见他怎样从一条公式走到另一条。[第 151 页脚注，电子本注 36](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=163>) 指出《数学原理》和尼科德论文都漏说了一条规则，准许在原始命题里代入任一命题式。尼科德的方案把五条减到一条。[从同一笔画重做推导](../notes/Deduction.md)先把反复需要的「每一式蕴涵自己」单独推出来，再取得换位，最后由一条原式恢复五条。删掉代入，连第一步也走不动。
 
-[incompatibilityBasis](../PhilosophyLean/FregeRussellBooks.lean#L1154) 从两个判断不能同真造出一组常用联结词，检查的是给定真假如何组合。[ordered_chain](../PhilosophyLean/FregeRussellBooks.lean#L12385) 则拿书中列出的两条原理连成一条有次序的蕴涵式。
+[incompatibilityBasis](../PhilosophyLean/FregeRussellBooks.lean#L1154) 从两个判断不能同真造出一组常用联结词，检查的是给定真假如何组合。[ordered_chain](../PhilosophyLean/FregeRussellBooks.lean#L12389) 则拿书中列出的两条原理连成一条有次序的蕴涵式。
 
 ## 命题函数、存在与描述
 

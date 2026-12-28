@@ -4,7 +4,7 @@ import PhilosophyLean.KantPracticalJudgment
 namespace Recheck.KpV
 open PhilosophyLean.KantCritiques.KpV
 
--- @343 若为免晚年匮乏而须自己预备，就有年轻时工作储蓄的劝告。劝告以此目的和条件为限，有别的财源而无须自备时，不能沿用这项理由。|AA V 20–21、25。advised 限于以须自备为由的这项劝告。
+-- @343 把这项劝告的适用范围规定为同时具有免于晚年匮乏的目的和须自己预备的条件。二者具备时便适用年轻时工作储蓄的劝告。无须自备时就不能沿用这项理由。|AA V 20–21、25。advised 限于以须自备为由的这项劝告。
 theorem adviceAndMeans {A : Type} (aim mustProvide advised : A → Prop)
     (scope : ∀ a, advised a ↔ aim a ∧ mustProvide a) :
     (∀ a, aim a → mustProvide a → advised a) ∧
@@ -20,7 +20,7 @@ theorem expectationOfReturn {D : Type} (entrusted unprovable mayDeny expects : D
   rintro ⟨d,g,u⟩
   exact effect d (rule d u) (condition d g)
 
--- @354 康德所举寄存使增加财产的准则在这里取得一项可用的手段。若普遍化使这种手段的使用条件消失，就不能既保留使用条件，又把该准则当作普遍法则。|AA V 27。这里只检验这种以寄存为条件的手段。
+-- @354 康德所举寄存使增加财产的准则在这里取得一项可用的手段。若普遍化使这种手段的使用条件消失，就不能既实际使用这项手段，又把该准则当作普遍法则。|AA V 27。这里只检验这种以寄存为条件的手段。
 theorem meansPresupposeDeposit (usesDeposit depositViable asLaw : Prop)
     (useRequires : usesDeposit → depositViable) (destroys : asLaw → ¬depositViable) :
     ¬(usesDeposit ∧ asLaw) := fun h => destroys h.2 (useRequires h.1)

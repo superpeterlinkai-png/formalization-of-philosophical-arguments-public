@@ -3255,7 +3255,7 @@ import PhilosophyLean
 #print axioms PhilosophyLean.KantCritiques.KpV.Readings.admirationAndSeekingVirtue
 #print axioms PhilosophyLean.KantCritiques.KU.Teleology.commonConstruction
 #print axioms PhilosophyLean.KantCritiques.KU.Teleology.requiredMeans
-#print axioms PhilosophyLean.KantCritiques.KU.Teleology.sandAndFir
+#print axioms PhilosophyLean.KantCritiques.KU.Teleology.sandAndSpruce
 #print axioms PhilosophyLean.KantCritiques.KU.Teleology.separated
 #print axioms PhilosophyLean.KantCritiques.KU.Teleology.strengthened
 #print axioms PhilosophyLean.KantCritiques.KU.Teleology.circular

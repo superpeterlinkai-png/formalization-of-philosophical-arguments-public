@@ -516,15 +516,17 @@ theorem refutationB {s : Sensibility R} (p : Perception s) (fixed : R → Prop)
     {datedSelf : Prop} (self : datedSelf)
     (persistence : datedSelf → ∃ x, p.perceived x ∧ fixed x)
     (outside : ∀ x, p.perceived x → fixed x → s.outer x) :
-    ∃ x, Actual p x ∧ s.spatial x ∧ s.temporal x := by
+    ∃ x, p.perceived x ∧ fixed x ∧ s.outer x ∧ Actual p x ∧ s.spatial x ∧ s.temporal x := by
   obtain ⟨x,seen,stable⟩ := persistence self
-  exact externalA p ⟨x,seen,outside x seen stable⟩
+  have out := outside x seen stable
+  have f := forms s (p.receives x seen)
+  exact ⟨x,seen,stable,out,Or.inl seen,f.2 out,f.1⟩
 
 /- A260–264，反思概念的歧义。抽掉位置后水滴的其余所给标志
 都相同，同一时刻的两个位置仍足以区分它们。 -/
 theorem amphiboly {M Place : Type} (marks : M) {here there : Place} (diff : here ≠ there) :
-    ∃ x y : M × Place, x.1 = y.1 ∧ x ≠ y :=
-  ⟨(marks,here),(marks,there),rfl,fun e => diff (congrArg Prod.snd e)⟩
+    ∃ x y : M × Place, x.1 = marks ∧ y.1 = marks ∧ x.2 = here ∧ y.2 = there ∧ x.1 = y.1 ∧ x ≠ y :=
+  ⟨(marks,here),(marks,there),rfl,rfl,rfl,rfl,rfl,fun e => diff (congrArg Prod.snd e)⟩
 
 /- A235–260、348–350，B 谬误推理章 10769–10776 行。
 思维的主词与作为对象被直观的主词分开记。范畴之对象性使用要求直观。
@@ -1279,13 +1281,13 @@ theorem continuedMechanism :
   exact ⟨q,q.mechanism,result.2.1,result.2.2,watchIsNotOrganized.2.2.2⟩
 
 /- AA V 434。requires 记以另一目的为条件。 -/
-def FinalEnd (requires : X → X → Prop) (x : X) := ¬ ∃ y, requires x y
+def FinalEnd (requires : X → X → Prop) (x : X) := ¬ ∃ y, y ≠ x ∧ requires x y
 
 /-- AA V 431, 434–436. If ends considered in nature require another end as condition, an
 unconditioned final end cannot be one of them. -/
 theorem finalEndUnconditioned :
     ∀ (X : Type) (requires : X → X → Prop) (natural : X → Prop), (∀ (x : X), (natural x) → (∃ (y :
-      X), (requires x y))) → (∀ (x : X), (FinalEnd requires x) → ¬natural x) := by
+      X), y ≠ x ∧ (requires x y))) → (∀ (x : X), (FinalEnd requires x) → ¬natural x) := by
   intro X requires natural h x e n
   exact e (h x n)
 
@@ -1479,14 +1481,14 @@ theorem bodilyMotion :
   intro X bodilyMotion hasExternalCause hasCause h j x a
   exact ⟨h x a,j x (h x a)⟩
 
-/-- AA V 181–182. Given the empirical concept of body and an a priori determination of it
-requiring no further experience, the concept is empirical and no further experience is needed
-for that determination. -/
+/-- AA V 181–182. If the further determination of body is knowable a priori and such knowledge
+requires no further experience, this need for no further experience coexists with the empirical
+origin of the given concept of body. -/
 theorem priorConcept :
-    ∀ (furtherDetermination needsNoFurtherExperience conceptEmpirical : Prop),
-      (furtherDetermination → needsNoFurtherExperience) → furtherDetermination → conceptEmpirical
+    ∀ (furtherDeterminationKnowableAPriori needsNoFurtherExperience conceptEmpirical : Prop),
+      (furtherDeterminationKnowableAPriori → needsNoFurtherExperience) → furtherDeterminationKnowableAPriori → conceptEmpirical
       → conceptEmpirical ∧ needsNoFurtherExperience := by
-  intro furtherDetermination needsNoFurtherExperience conceptEmpirical h a c
+  intro furtherDeterminationKnowableAPriori needsNoFurtherExperience conceptEmpirical h a c
   exact ⟨c,h a⟩
 
 end PhilosophyLean.KantCritiques.KU.Cause
@@ -2128,7 +2130,7 @@ theorem derivedConcepts :
   obtain ⟨c,dc,gap⟩ := missing
   exact ⟨fun full => gap (required full c dc), c,dc,gap,fun h => gap (principles c h)⟩
 
-/-- AA IV 11–12. The claim that the grounds at A92–93 suffice on their own is Kant's.
+/-- AA IV 11–12. The claim that the grounds at A92–93 may suffice on their own is Kant's.
 Conditional on such an argument, each use of a premise survives a change in the reader's
 assessment of the subjective deduction if those grounds remain available. -/
 theorem objectiveGrounds :
@@ -2158,7 +2160,8 @@ theorem permanenceForDating :
     ∀ (R : Type) (s : (Sensibility R)) (p : (Perception s)) (standard inner representation : R →
       Prop) (dated : Prop), dated → (dated → (∃ (x : R), (perceived p x) ∧ (standard x))) → (∀ (x
       : R), (standard x) → (inner x) ∨ (outer s x)) → (∀ (x : R), (inner x) → (representation x))
-      → (∀ (x : R), (standard x) → ¬representation x) → (∃ (x : R), (Actual p x) ∧ (spatial s x) ∧
+      → (∀ (x : R), (standard x) → ¬representation x) → (∃ (x : R), (perceived p x) ∧ (standard x) ∧
+      (outer s x) ∧ (Actual p x) ∧ (spatial s x) ∧
       (temporal s x)) := by
   intro R s p standard inner representation dated time need casesOf mental apart
   apply refutationB p standard time need
@@ -2409,9 +2412,8 @@ theorem interestInGood :
   intro X judgmentOfGood involvesWilling involvesInterest h j x a
   exact ⟨h x a,j x (h x a)⟩
 
-/-- AA V 211–213. Given a presumed common ground warranting an expectation of others’
-satisfaction, a judgment made without a concept carries that expectation without conceptual
-determination. -/
+/-- AA V 211–213. On the presumption of common grounds the judge takes a claim to similar
+satisfaction from everyone to be warranted, without relying on a concept of the object. -/
 theorem subjectiveUniversality :
     ∀ (assumesCommonGround expectsOthersToLike reliesOnConcept : Prop), (assumesCommonGround →
       expectsOthersToLike) → assumesCommonGround → (¬reliesOnConcept) → expectsOthersToLike ∧
@@ -2465,14 +2467,14 @@ theorem artAndItsEnd :
 /- §§46–47，AA V 307、309–310。taught 限于可教的充分制作程序。transfer
 把这种程序连到判美准则。split 另加来源穷尽。训练所得的工艺在同一作品
 中仍可与禀赋协作。若把 taught 扩及一切可学步骤，便误读了 §47。 -/
-theorem sourceOfRule {R : Type} (constitutes taught natural test : R → Prop)
+theorem sourceOfRule {R : Type} (constitutes teachable natural test : R → Prop)
     (needed : ∃ r, constitutes r)
-    (split : ∀ r, constitutes r → taught r ∨ natural r)
-    (transfer : ∀ r, constitutes r → taught r → test r)
+    (split : ∀ r, constitutes r → teachable r ∨ natural r)
+    (transfer : ∀ r, constitutes r → teachable r → test r)
     (noTest : ¬ ∃ r, test r) :
-    ∃ r, constitutes r ∧ natural r ∧ ¬ taught r := by
+    ∃ r, constitutes r ∧ natural r ∧ ¬ teachable r := by
   obtain ⟨r,h⟩ := needed
-  have no : ¬ taught r := fun a => noTest ⟨r,transfer r h a⟩
+  have no : ¬ teachable r := fun a => noTest ⟨r,transfer r h a⟩
   exact ⟨r,h,(split r h).resolve_left no,no⟩
 
 end PhilosophyLean.KantCritiques.KU.Geniality
@@ -3491,10 +3493,10 @@ availability is assumed. The statement models presentation under that rule. -/
 theorem triangleByRule :
     ∀ (O I : Type) (occasion : O → Prop) (construct : O → I) (byRule triangle : I → Prop), (∀ (o :
       O), (occasion o) → (byRule ((construct o)))) → (∀ (i : I), (byRule i) → (triangle i)) → (∀
-      (o : O), (occasion o) → (∃ (i : I), (byRule i) ∧ (triangle i))) := by
+      (o : O), (occasion o) → (∃ (i : I), i = construct o ∧ (byRule i) ∧ (triangle i))) := by
   intro O I occasion construct byRule triangle can result o h
   have made := can o h
-  exact ⟨construct o,made,result _ made⟩
+  exact ⟨construct o,rfl,made,result _ made⟩
 
 /- AA IV 81–82。共同归属的充分条件见 sameOwner。 -/
 def Together {R S : Type} (t : Stream R S) :=
@@ -3599,11 +3601,11 @@ theorem particularEmpiricalLaw :
    对显象的积极证明仍须机能关联、统一性与不可替代性等前件。 -/
 theorem soleGround {inItself external internal appearance independent valid : Prop}
     (domain : inItself ∨ appearance) (sources : inItself → external ∨ internal)
-    (received : external → ¬ independent) (unbridged : inItself → internal → ¬ valid)
+    (received : inItself → external → ¬ independent) (unbridged : inItself → internal → ¬ valid)
     (apriori : independent) (effective : valid) : appearance := by
   rcases domain with own | a
   · rcases sources own with o | s
-    · exact False.elim (received o apriori)
+    · exact False.elim (received own o apriori)
     · exact False.elim (unbridged own s effective)
   · exact a
 
@@ -3765,14 +3767,15 @@ namespace PhilosophyLean.KantCritiques.KpV.PracticalObject
 
 variable {A I X W : Type}
 
-/-- AA V 57–58. The second premise treats having the requisite power as sufficient for
-executability. Execution itself is left open. -/
+/-- AA V 57–58. The law of the will determines whether we may will an action directed at the
+object, supposing it within our power. The formula starts after a favourable judgment. The
+executability condition is additional. -/
 theorem willingAnActionWithinOurPower :
-    ∀ (X : Type) (purePracticalObject mayWillAction withinPower executable : X → Prop), (∀ (x :
-      X), (purePracticalObject x) → (mayWillAction x)) → (∀ (x : X), (mayWillAction x) →
-      (withinPower x) → (executable x)) → ∀ (x : X), (purePracticalObject x) → (mayWillAction x) ∧
+    ∀ (X : Type) (judgedGoodUnderLaw mayWillAction withinPower executable : X → Prop), (∀ (x :
+      X), (judgedGoodUnderLaw x) → (mayWillAction x)) → (∀ (x : X), (mayWillAction x) →
+      (withinPower x) → (executable x)) → ∀ (x : X), (judgedGoodUnderLaw x) → (mayWillAction x) ∧
       ((withinPower x) → (executable x)) := by
-  intro X purePracticalObject mayWillAction withinPower executable will execute x h
+  intro X judgedGoodUnderLaw mayWillAction withinPower executable will execute x h
   have b := will x h
   exact ⟨b,execute x b⟩
 
@@ -3842,13 +3845,14 @@ theorem actionsUnderCategoriesOfFreedom :
   have b := appears x h
   exact ⟨b,conditions x b⟩
 
-/-- AA V 67. The text assigns the initial introduction to modality and the subsequent
-determination to the moral law. -/
+/-- AA V 67. Modality introduces the transition from practical to moral principles only
+problematically. The moral principles can subsequently be presented dogmatically through the
+moral law. -/
 theorem transitionThroughModality :
-    ∀ (transitionIntroduced tentative settledByTable settledThroughLaw : Prop),
-      (transitionIntroduced → tentative) → (tentative → ¬settledByTable) → transitionIntroduced →
-      settledThroughLaw → ¬settledByTable ∧ settledThroughLaw := by
-  intro transitionIntroduced tentative settledByTable settledThroughLaw mode scope intro1 law
+    ∀ (transitionIntroduced tentative principlesDeterminedByTable principlesCanBeDeterminedThroughLaw : Prop),
+      (transitionIntroduced → tentative) → (tentative → ¬principlesDeterminedByTable) → transitionIntroduced →
+      principlesCanBeDeterminedThroughLaw → ¬principlesDeterminedByTable ∧ principlesCanBeDeterminedThroughLaw := by
+  intro transitionIntroduced tentative principlesDeterminedByTable principlesCanBeDeterminedThroughLaw mode scope intro1 law
   exact ⟨scope (mode intro1),law⟩
 
 end PhilosophyLean.KantCritiques.KpV.PracticalObject
@@ -4003,12 +4007,14 @@ theorem skillRegardedAsMerit :
   have b := merit x h
   exact ⟨b,effect x b⟩
 
-/-- AA V 85. The requirement governs the presentation of the deed to a learner. -/
+/-- AA V 85. Kant first requires signs that deeds involving great sacrifice were done wholly out
+of respect for duty. The inference concerns the motive to invoke when presenting such deeds for
+imitation. -/
 theorem examplesForImitation :
-    ∀ (X : Type) (proposedForImitation requiresRespect appealsOnlyToEnthusiasm : X → Prop), (∀ (x
-      : X), (proposedForImitation x) → (requiresRespect x)) → (∀ (x : X), (appealsOnlyToEnthusiasm
-      x) → ¬requiresRespect x) → ∀ (x : X), (appealsOnlyToEnthusiasm x) → ¬proposedForImitation x := by
-  intro X proposedForImitation requiresRespect appealsOnlyToEnthusiasm duty fervour x c a
+    ∀ (X : Type) (fitForPresentationAsExample requiresRespect appealsOnlyToEnthusiasm : X → Prop), (∀ (x
+      : X), (fitForPresentationAsExample x) → (requiresRespect x)) → (∀ (x : X), (appealsOnlyToEnthusiasm
+      x) → ¬requiresRespect x) → ∀ (x : X), (appealsOnlyToEnthusiasm x) → ¬fitForPresentationAsExample x := by
+  intro X fitForPresentationAsExample requiresRespect appealsOnlyToEnthusiasm duty fervour x c a
   exact fervour x c (duty x a)
 
 /- 第 145–150 页。把出于命令能做的行动，与能按照命令立即产生的
@@ -4148,10 +4154,10 @@ theorem subjectiveEnd :
 /-- AA V 221. If an objective end grounds judgment only through a determining concept of the
 object and pure taste excludes that determination, it excludes such an end as ground. -/
 theorem objectiveEnd :
-    ∀ (X : Type) (objectiveEnd presupposesObjectConcept pureTaste : X → Prop), (∀ (x : X),
-      (objectiveEnd x) → (presupposesObjectConcept x)) → (∀ (x : X), (pureTaste x) →
-      ¬presupposesObjectConcept x) → ∀ (x : X), (pureTaste x) → ¬objectiveEnd x := by
-  intro X objectiveEnd presupposesObjectConcept pureTaste h j x c a
+    ∀ (X : Type) (objectiveEnd takesObjectConceptAsDeterminingGround pureTaste : X → Prop), (∀ (x : X),
+      (objectiveEnd x) → (takesObjectConceptAsDeterminingGround x)) → (∀ (x : X), (pureTaste x) →
+      ¬takesObjectConceptAsDeterminingGround x) → ∀ (x : X), (pureTaste x) → ¬objectiveEnd x := by
+  intro X objectiveEnd takesObjectConceptAsDeterminingGround pureTaste h j x c a
   exact j x c (h x a)
 
 /-- AA V 218, 221–222. If identity of the state with feeling excludes a distinct causal
@@ -4312,21 +4318,22 @@ theorem ruleForBeauty :
   intro X ruleByConcept settlesByConcept pureTaste h j x c a
   exact j x c (h x a)
 
-/-- AA V 231–232. If showing taste in imitation requires judging the model, which in turn
-requires judging for oneself, both capacities are required. -/
+/-- AA V 231–232. If showing taste in imitation requires the ability to judge the model and this
+ability requires being able to judge for oneself, both capacities are necessary. -/
 theorem judgingTheModel :
-    ∀ (X : Type) (showsTaste judgesModel judgesForOneself : X → Prop), (∀ (x : X), (showsTaste x)
-      → (judgesModel x)) → (∀ (x : X), (judgesModel x) → (judgesForOneself x)) → ∀ (x : X),
-      (showsTaste x) → (judgesModel x) ∧ (judgesForOneself x) := by
-  intro X showsTaste judgesModel judgesForOneself h j x a
+    ∀ (X : Type) (showsTaste canJudgeModel canJudgeForOneself : X → Prop), (∀ (x : X), (showsTaste x)
+      → (canJudgeModel x)) → (∀ (x : X), (canJudgeModel x) → (canJudgeForOneself x)) → ∀ (x : X),
+      (showsTaste x) → (canJudgeModel x) ∧ (canJudgeForOneself x) := by
+  intro X showsTaste canJudgeModel canJudgeForOneself h j x a
   exact ⟨h x a,j x (h x a)⟩
 
-/-- AA V 231–232. If showing taste requires judging the model and accurate copying shows
-skill, accurate copying without that capacity shows skill without showing taste. -/
+/-- AA V 231–232. If showing taste requires the ability to judge the model and successful
+copying shows skill, a successful copy made without that ability shows skill but fails to show
+taste. -/
 theorem skillInImitation :
-    ∀ (showsTaste judgesModel successfulCopy skill : Prop), (showsTaste → judgesModel) →
-      (successfulCopy → skill) → successfulCopy → (¬judgesModel) → skill ∧ ¬showsTaste := by
-  intro showsTaste judgesModel successfulCopy skill h j c n
+    ∀ (showsTaste canJudgeModel successfulCopy skill : Prop), (showsTaste → canJudgeModel) →
+      (successfulCopy → skill) → successfulCopy → (¬canJudgeModel) → skill ∧ ¬showsTaste := by
+  intro showsTaste canJudgeModel successfulCopy skill h j c n
   exact ⟨j c,fun a => n (h a)⟩
 
 /- §17 第 56–58 页。机械比较只取一个维度。交叉相乘定义精确均数，
@@ -4363,15 +4370,16 @@ theorem thousandMeasurements :
   intro s m n h j
   exact Nat.eq_of_mul_eq_mul_left (by decide : 0 < 1000) (h.symm.trans j)
 
-/-- AA V 234–236. Given moral expression and positive universal satisfaction as requirements
-of the human ideal, every instance of the ideal must meet both. -/
+/-- AA V 234–236. If the human ideal requires positive universal satisfaction and such
+satisfaction requires the expression of morality, an instance of the ideal meets both
+requirements. -/
 theorem moralExpression :
     ∀ (X : Type) (humanIdeal expressionOfMorality positiveUniversalLiking : X → Prop), (∀ (x : X),
-      (humanIdeal x) → (expressionOfMorality x)) → (∀ (x : X), (humanIdeal x) →
+      (positiveUniversalLiking x) → (expressionOfMorality x)) → (∀ (x : X), (humanIdeal x) →
       (positiveUniversalLiking x)) → ∀ (x : X), (humanIdeal x) → (expressionOfMorality x) ∧
       (positiveUniversalLiking x) := by
   intro X humanIdeal expressionOfMorality positiveUniversalLiking h j x a
-  exact ⟨h x a,j x a⟩
+  exact ⟨h x (j x a),j x a⟩
 
 /-- AA V 236. Given Kant’s appraisal of the tulip and his two qualifications, purposiveness is
 perceived without reference to an end. -/
@@ -4388,14 +4396,14 @@ namespace PhilosophyLean.KantCritiques.KU.Proportion
 
 variable {A X C S : Type}
 
-/-- AA V 236–238. If the necessity claimed in taste requires everyone’s assent and treats the
-judgment as an example of an unspecified rule, it carries both features. -/
+/-- AA V 236–238. If the necessity claimed in taste calls for everyone’s assent and treats the
+judgment as an example of a general rule one cannot specify, it has both features. -/
 theorem exemplaryNecessity :
-    ∀ (X : Type) (tasteNecessity requiresAssent exemplarOfUnstatedRule : X → Prop), (∀ (x : X),
+    ∀ (X : Type) (tasteNecessity requiresAssent exemplarOfRuleOneCannotSpecify : X → Prop), (∀ (x : X),
       (tasteNecessity x) → (requiresAssent x)) → (∀ (x : X), (tasteNecessity x) →
-      (exemplarOfUnstatedRule x)) → ∀ (x : X), (tasteNecessity x) → (requiresAssent x) ∧
-      (exemplarOfUnstatedRule x) := by
-  intro X tasteNecessity requiresAssent exemplarOfUnstatedRule h j x a
+      (exemplarOfRuleOneCannotSpecify x)) → ∀ (x : X), (tasteNecessity x) → (requiresAssent x) ∧
+      (exemplarOfRuleOneCannotSpecify x) := by
+  intro X tasteNecessity requiresAssent exemplarOfRuleOneCannotSpecify h j x a
   exact ⟨h x a,j x a⟩
 
 /- §20 第 63–64 页。三分法由重建者写成条件。它排除了没有原则
@@ -5317,13 +5325,14 @@ theorem anIllusionOfInnerSense :
   obtain ⟨x,a,b⟩ := ex
   exact ⟨x,order x a b⟩
 
-/-- AA V 117–118. The independence concerns what determines the will. -/
+/-- AA V 117–118. The consciousness of freedom here accompanies adherence to one’s moral maxims.
+Independence concerns what determines the will. -/
 theorem intellectualContentment :
-    ∀ (X : Type) (consciousOfFreedom independentInDetermination contentWithOneself : X → Prop), (∀
-      (x : X), (consciousOfFreedom x) → (independentInDetermination x)) → (∀ (x : X),
-      (consciousOfFreedom x) → (independentInDetermination x) → (contentWithOneself x)) → ∀ (x :
-      X), (consciousOfFreedom x) → (independentInDetermination x) ∧ (contentWithOneself x) := by
-  intro X consciousOfFreedom independentInDetermination contentWithOneself free content x a
+    ∀ (X : Type) (awareOfFreedomInObservingMoralMaxims independentInDetermination contentWithOneself : X → Prop), (∀
+      (x : X), (awareOfFreedomInObservingMoralMaxims x) → (independentInDetermination x)) → (∀ (x : X),
+      (awareOfFreedomInObservingMoralMaxims x) → (independentInDetermination x) → (contentWithOneself x)) → ∀ (x :
+      X), (awareOfFreedomInObservingMoralMaxims x) → (independentInDetermination x) ∧ (contentWithOneself x) := by
+  intro X awareOfFreedomInObservingMoralMaxims independentInDetermination contentWithOneself free content x a
   have b := free x a
   exact ⟨b,content x a b⟩
 
@@ -6130,13 +6139,13 @@ theorem purposesOfLimbs :
 
 /- 第 119–122 页。两种心境都能被审美地判为崇高，一者因激情
    阻碍审思而不获理性赞同，另一者坚定遵循准则并获赞同。 -/
-theorem enthusiasmAndConstancy {sublime reflective rational : W → Prop}
+theorem enthusiasmAndConstancy {sublime reflective approvedByReason : W → Prop}
     {ardent calm : W} (first : sublime ardent) (second : sublime calm)
-    (blind : ¬ reflective ardent) (needed : ∀ w, rational w → reflective w)
-    (yes : rational calm) :
-    ¬ KrV.Settled (fun u v => sublime u ↔ sublime v) rational ∧
-    ¬ (∀ w, sublime w → rational w) := by
-  have no : ¬ rational ardent := fun h => blind (needed _ h)
+    (blind : ¬ reflective ardent) (needed : ∀ w, approvedByReason w → reflective w)
+    (yes : approvedByReason calm) :
+    ¬ KrV.Settled (fun u v => sublime u ↔ sublime v) approvedByReason ∧
+    ¬ (∀ w, sublime w → approvedByReason w) := by
+  have no : ¬ approvedByReason ardent := fun h => blind (needed _ h)
   exact ⟨KrV.separates (u := calm) (v := ardent)
     ⟨fun _ => first,fun _ => second⟩ yes no,fun h => no (h _ first)⟩
 
@@ -6269,14 +6278,14 @@ theorem discoveryOfArtifice :
   intro immediateNaturalInterest believedNatural deceptionDiscovered h j c a
   exact j c (h a)
 
-/-- AA V 296–302. Given Kant’s criterion, habitual interest joined to contemplation indicates
-a disposition favourable to moral feeling. -/
+/-- AA V 296–302. Given Kant’s criterion, habitual interest willingly joined to the
+contemplation of nature indicates a disposition favourable to moral feeling. -/
 theorem favourableDisposition :
-    ∀ (X : Type) (habitualInterest connectedWithContemplation indicatesFavourableDisposition : X →
-      Prop), (∀ (x : X), (habitualInterest x) → (connectedWithContemplation x) →
+    ∀ (X : Type) (habitualInterest willinglyJoinedToContemplation indicatesFavourableDisposition : X →
+      Prop), (∀ (x : X), (habitualInterest x) → (willinglyJoinedToContemplation x) →
       (indicatesFavourableDisposition x)) → ∀ (x : X), (habitualInterest x) ∧
-      (connectedWithContemplation x) → (indicatesFavourableDisposition x) := by
-  intro X habitualInterest connectedWithContemplation indicatesFavourableDisposition h x p
+      (willinglyJoinedToContemplation x) → (indicatesFavourableDisposition x) := by
+  intro X habitualInterest willinglyJoinedToContemplation indicatesFavourableDisposition h x p
   exact h x p.1 p.2
 
 /-- AA V 296–302. If direct interest gives reason to presume a good moral predisposition, that
@@ -6775,12 +6784,10 @@ theorem uniformityOfTheStateOfMotion :
 /- A207–208。若 b 大于 a，前一状态中为零的是新增的 b−a。
    既有量 a 无须为零。自然数示例只复核记账，不表示连续度域。 -/
 theorem incrementOverBase {a b : Nat} (positive : 0 < a) (rise : a < b) :
-    a - a = 0 ∧ 0 < b - a ∧ a + (b - a) = b ∧ b - a ≠ b := by
+    a - a = 0 ∧ 0 < b - a ∧ a + (b - a) = b ∧ b - a < b := by
   have eq := Nat.add_sub_of_le (Nat.le_of_lt rise)
   refine ⟨Nat.sub_self _,Nat.sub_pos_of_lt rise,eq,?_⟩
-  intro h
-  rw [h] at eq
-  exact Nat.ne_of_gt positive (Nat.add_right_cancel (eq.trans (Nat.zero_add b).symm))
+  exact Nat.sub_lt (Nat.lt_trans positive rise) positive
 
 /-- AA IV 139. The transition from state a to state b occupies time. The claim concerns the
 transition as a whole. -/
@@ -7464,13 +7471,14 @@ theorem methodAndThePreventionOfError :
   intro discerned canPreventRawError canPreventSpeculativePromises first second h
   exact ⟨first h,second h⟩
 
-/-- AA V 163. Kant defines the doctrine here in terms of guidance for teachers. -/
+/-- AA V 163. The doctrine of wisdom includes guidance for teachers. Science, pursued critically
+and introduced methodically, leads to this doctrine. -/
 theorem philosophyAndTheDoctrineOfWisdom :
-    ∀ (X : Type) (scienceAsDescribed guidesTeachers preservedByPhilosophy : X → Prop), (∀ (x : X),
-      (scienceAsDescribed x) → (guidesTeachers x)) → (∀ (x : X), (scienceAsDescribed x) →
-      (preservedByPhilosophy x)) → ∀ (x : X), (scienceAsDescribed x) → (guidesTeachers x) ∧
+    ∀ (X : Type) (scienceAsDescribed leadsToDoctrineGuidingTeachers preservedByPhilosophy : X → Prop), (∀ (x : X),
+      (scienceAsDescribed x) → (leadsToDoctrineGuidingTeachers x)) → (∀ (x : X), (scienceAsDescribed x) →
+      (preservedByPhilosophy x)) → ∀ (x : X), (scienceAsDescribed x) → (leadsToDoctrineGuidingTeachers x) ∧
       (preservedByPhilosophy x) := by
-  intro X scienceAsDescribed guidesTeachers preservedByPhilosophy teaching keeping x h
+  intro X scienceAsDescribed leadsToDoctrineGuidingTeachers preservedByPhilosophy teaching keeping x h
   exact ⟨teaching x h,keeping x h⟩
 
 end PhilosophyLean.KantCritiques.KpV.Conclusion
@@ -7552,14 +7560,14 @@ theorem expressiveTalent :
   intro X genius findsIdeas findsExpression h j x a
   exact ⟨h x a,j x a⟩
 
-/-- AA V 314–317. If feeling the unnameable enlivens the faculties and their enlivening lends
-spirit to language, both follow from that feeling. -/
+/-- AA V 314–317. The feeling of what cannot be named both enlivens the cognitive faculties and
+brings spirit to language. Given these two effects, the feeling has both together. -/
 theorem spiritInExpression :
     ∀ (feltUnnameable facultiesEnlivened languageGivenSpirit : Prop), (feltUnnameable →
-      facultiesEnlivened) → (facultiesEnlivened → languageGivenSpirit) → feltUnnameable →
+      facultiesEnlivened) → (feltUnnameable → languageGivenSpirit) → feltUnnameable →
       facultiesEnlivened ∧ languageGivenSpirit := by
   intro feltUnnameable facultiesEnlivened languageGivenSpirit h j a
-  exact ⟨h a,j (h a)⟩
+  exact ⟨h a,j a⟩
 
 /-- AA V 317–319. If the example awakens another genius’s originality and originality enables
 free use of the powers, the example brings both. -/
@@ -7796,14 +7804,14 @@ namespace PhilosophyLean.KantCritiques.KU.Dispute
 
 variable {G X A C W : Type}
 
-/-- AA V 337–339. If contestability calls for hope of agreement and such hope for grounds
-beyond private validity, contestability requires both. -/
+/-- AA V 337–339. If contestability requires hope of agreement and such hope requires being able
+to count on grounds beyond private validity, contestability requires both. -/
 theorem hopeOfAgreement :
-    ∀ (X : Type) (disputable hopeOfAgreement groundsBeyondPrivateValidity : X → Prop), (∀ (x : X),
-      (disputable x) → (hopeOfAgreement x)) → (∀ (x : X), (hopeOfAgreement x) →
-      (groundsBeyondPrivateValidity x)) → ∀ (x : X), (disputable x) → (hopeOfAgreement x) ∧
-      (groundsBeyondPrivateValidity x) := by
-  intro X disputable hopeOfAgreement groundsBeyondPrivateValidity h j x a
+    ∀ (X : Type) (contestable hopeOfAgreement canExpectGroundsBeyondPrivateValidity : X → Prop), (∀ (x : X),
+      (contestable x) → (hopeOfAgreement x)) → (∀ (x : X), (hopeOfAgreement x) →
+      (canExpectGroundsBeyondPrivateValidity x)) → ∀ (x : X), (contestable x) → (hopeOfAgreement x) ∧
+      (canExpectGroundsBeyondPrivateValidity x) := by
+  intro X contestable hopeOfAgreement canExpectGroundsBeyondPrivateValidity h j x a
   exact ⟨h x a,j x (h x a)⟩
 
 /-- AA V 338–341. If some concept grounds the judgment, every ground determinable by intuition
@@ -8507,13 +8515,13 @@ theorem conversionByAgreement {X : Type} {real necessary : X → Prop}
 as far as possible into conformity with the idea. -/
 theorem moralWorldAsAPracticalIdea :
     ∀ (X : Type) (moralWorldAsIdea practicalIdea canInfluenceSensibleWorld oughtToInfluenceIt : X
-      → Prop), (∀ (x : X), (moralWorldAsIdea x) → (practicalIdea x)) → (∀ (x : X), (practicalIdea
-      x) → (canInfluenceSensibleWorld x)) → (∀ (x : X), (practicalIdea x) → (oughtToInfluenceIt
+      → Prop), (∀ (x : X), (moralWorldAsIdea x) → (practicalIdea x)) → (∀ (x : X), moralWorldAsIdea x → (practicalIdea
+      x) → (canInfluenceSensibleWorld x)) → (∀ (x : X), moralWorldAsIdea x → (practicalIdea x) → (oughtToInfluenceIt
       x)) → ∀ (x : X), (moralWorldAsIdea x) → (practicalIdea x) ∧ (canInfluenceSensibleWorld x) ∧
       (oughtToInfluenceIt x) := by
   intro X moralWorldAsIdea practicalIdea canInfluenceSensibleWorld oughtToInfluenceIt practical can ought x h
   have i := practical x h
-  exact ⟨i,can x i,ought x i⟩
+  exact ⟨i,can x h i,ought x h i⟩
 
 /-- AA III 525–526. The persistence of individual obligation is a premise distinct from the
 condition for realizing the system. -/
@@ -8710,16 +8718,16 @@ theorem requiredMeans {X W : Type} {use : X → X → Prop} (present : W → X �
   | beginAt => exact fun _ h => h
   | more _ edge ih => exact fun w h => ih w (necessary _ _ edge w h)
 
-/-- AA V 367–368. If purposeful provision of sand for firs requires their necessary existence,
-denying that necessity leaves the ancient sea’s deposit and its benefit intact while excluding
-such provision on this reading. -/
-theorem sandAndFir :
-    ∀ (seaLeftSand benefitsFirTrees existenceOfFirTreesRequired purposefulProvisionForFirs :
-      Prop), (purposefulProvisionForFirs → existenceOfFirTreesRequired) → seaLeftSand →
-      benefitsFirTrees → (¬existenceOfFirTreesRequired) → seaLeftSand ∧ benefitsFirTrees ∧
-      ¬purposefulProvisionForFirs := by
-  intro seaLeftSand benefitsFirTrees existenceOfFirTreesRequired purposefulProvisionForFirs h a b n
-  exact ⟨a,b,fun v => n (h v)⟩
+/-- AA V 367–368. The receding sea left sand favourable to spruce trees. Given the rule that
+assuming these forests to be an end of nature entails judging the sand a relative end, making
+that assumption adds this relative judgment to the two facts. -/
+theorem sandAndSpruce :
+    ∀ (seaLeftSand benefitsSpruceTrees spruceForestsAssumedAsEnd sandJudgedRelativeEnd :
+      Prop), (spruceForestsAssumedAsEnd → sandJudgedRelativeEnd) → seaLeftSand →
+      benefitsSpruceTrees → spruceForestsAssumedAsEnd → seaLeftSand ∧ benefitsSpruceTrees ∧
+      sandJudgedRelativeEnd := by
+  intro seaLeftSand benefitsSpruceTrees spruceForestsAssumedAsEnd sandJudgedRelativeEnd h a b n
+  exact ⟨a,b,h n⟩
 
 /- §§64–67。前文的 Organized 对任一部分只要求存在另一部分与之互成。
    检验能否由此断定每个部分的形成均在同一网络里。 -/
@@ -8834,9 +8842,9 @@ theorem noWatchAncestor (generation : Product Bool → Product Bool → Prop)
 /- §§82–84。反向观察食物链。若两个成员互为手段，
    链内无一能仅凭这一对关系成为不再有所依赖的终极目的。 -/
 theorem reversal {X : Type} (requires : X → X → Prop)
-    {x y} (xy : requires x y) (yx : requires y x) :
+    {x y} (ne : x ≠ y) (xy : requires x y) (yx : requires y x) :
     ¬ FinalEnd requires x ∧ ¬ FinalEnd requires y :=
-  ⟨fun h => h ⟨y,xy⟩,fun h => h ⟨x,yx⟩⟩
+  ⟨fun h => h ⟨y,Ne.symm ne,xy⟩,fun h => h ⟨x,ne,yx⟩⟩
 
 /-- AA V 430–436. If discipline frees the will from domination by desires and that removes an
 obstacle to choosing ends, discipline supplies both release and scope for choice. -/
@@ -8851,7 +8859,7 @@ theorem disciplineOfDesire :
 /-- AA V 430–436. If culture requires a further end while a given final end requires none,
 culture fails the final-end condition and differs from that end. -/
 theorem cultureAndFinalEnd :
-    ∀ (X : Type) (requires : X → X → Prop) (culture finalPurpose : X), (∃ (y : X), (requires
+    ∀ (X : Type) (requires : X → X → Prop) (culture finalPurpose : X), (∃ (y : X), y ≠ culture ∧ (requires
       culture y)) → (FinalEnd requires finalPurpose) → ¬FinalEnd requires culture ∧ culture ≠
       finalPurpose := by
   intro X requires culture finalPurpose cond uncond
@@ -9198,14 +9206,16 @@ theorem neededAlong {X W : Type} (existsAt : W → X → Prop) (needs : X → X 
   | beginAt => exact fun _ h => h
   | more _ e ih => exact fun w h => required _ _ e w (ih w h)
 
-/-- AA V 367–368. If judging a means a natural end from its usefulness requires a necessary
-beneficiary, a merely contingent beneficiary precludes that judgment on this basis. -/
+/-- AA V 367–368. An absolute teleological judgment based on usefulness would require
+establishing that the beneficiary’s existence is itself an end of nature. If mere study of
+nature cannot establish this, it cannot warrant that absolute judgment on the basis of
+usefulness. -/
 theorem necessityOfBeneficiary :
-    ∀ (X : Type) (takenAsNaturalEnd beneficiaryNecessary beneficiaryMerelyContingent : X → Prop),
-      (∀ (x : X), (takenAsNaturalEnd x) → (beneficiaryNecessary x)) → (∀ (x : X),
-      (beneficiaryMerelyContingent x) → ¬beneficiaryNecessary x) → ∀ (x : X),
-      (beneficiaryMerelyContingent x) → ¬takenAsNaturalEnd x := by
-  intro X takenAsNaturalEnd beneficiaryNecessary beneficiaryMerelyContingent h j x c a
+    ∀ (X : Type) (absoluteJudgmentWarranted beneficiaryEstablishedAsEnd mereStudyOfNature : X → Prop),
+      (∀ (x : X), (absoluteJudgmentWarranted x) → (beneficiaryEstablishedAsEnd x)) → (∀ (x : X),
+      (mereStudyOfNature x) → ¬beneficiaryEstablishedAsEnd x) → ∀ (x : X),
+      (mereStudyOfNature x) → ¬absoluteJudgmentWarranted x := by
+  intro X absoluteJudgmentWarranted beneficiaryEstablishedAsEnd mereStudyOfNature h j x c a
   exact j x c (h x a)
 
 /- §§64–65。种的延续可以有严格的生成次序。由同种不能得到同一个体。 -/
@@ -9317,14 +9327,15 @@ theorem noDistinguishingConditionInEmptyTime :
   intro X partOfEmptyTime distinguishesExistence beginningHere empty required t h start
   exact empty t h (required t start)
 
-/-- AA III 295. The argument treats a beginning of the world as a whole. It leaves room for
-series of things to begin in the world. -/
+/-- AA III 295. In the antithesis of the first antinomy, no part of empty time offers a
+condition favouring existence over nonexistence. The argument concerns the world as a whole and
+allows series to begin within it. -/
 theorem aBeginningOfTheWorld :
-    ∀ (beginningOfWorld precedingTimeWithoutWorld emptyTimeBeforeWorld : Prop), (beginningOfWorld
+    ∀ (beginningOfWorld precedingTimeWithoutWorld emptyTimeBeforeWorld distinguishingCondition : Prop), (beginningOfWorld
       → precedingTimeWithoutWorld) → (precedingTimeWithoutWorld → emptyTimeBeforeWorld) →
-      (¬emptyTimeBeforeWorld) → ¬beginningOfWorld := by
-  intro beginningOfWorld precedingTimeWithoutWorld emptyTimeBeforeWorld definition empty impossible h
-  exact impossible (empty (definition h))
+      (emptyTimeBeforeWorld → ¬distinguishingCondition) → (beginningOfWorld → distinguishingCondition) → ¬beginningOfWorld := by
+  intro beginningOfWorld precedingTimeWithoutWorld emptyTimeBeforeWorld distinguishingCondition definition empty uniform need h
+  exact uniform (empty (definition h)) (need h)
 
 /- A427、429、431、433。为使世界整体与外面的空处发生实在的
    界定关系，须有可直观的界定项。该项作为外物又不能不属世界。 -/
