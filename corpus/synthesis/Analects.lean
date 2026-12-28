@@ -512,6 +512,175 @@ theorem conditionsOfRemembrance (sorrow adequate fitting : Mourning → Prop)
   exact ⟨fun u => n (first ⟨h.1,u⟩),fun v => m (second ⟨h.1,v⟩),
     fun t => (followingTheDeparted other lack miss heart t).2.2 r,d,p⟩
 
+theorem whatMayBeOffered {meal fresh live seat taste cook offer kill : Prop}
+    (e : meal → seat ∧ taste ∧ ¬ offer) (r : fresh → cook ∧ offer)
+    (l : live → ¬ kill) :
+    (meal → taste ∧ ¬ offer) ∧ (fresh → cook ∧ offer ∧ ¬ meal) ∧ (live → ¬ kill) :=
+  ⟨fun h => (e h).2, fun h => ⟨(r h).1,(r h).2,fun a => (e a).2.2 (r h).2⟩,l⟩
+
+theorem tastingForTheRuler {serving guest offer first : Prop}
+    (place : serving → ¬ guest) (deed : serving ∧ ¬ guest → ¬ offer ∧ first) :
+    serving → ¬ guest ∧ first ∧ ¬ offer := by
+  intro h
+  obtain ⟨n,f⟩ := deed ⟨h,place h⟩
+  exact ⟨place h,f,n⟩
+
+theorem robesInIllness {Y : Type} (against forbid act : Fin 4 → Y → Prop) (i : Fin 4)
+    (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
+    {visit east dress cover belt : Prop} (x : Y)
+    (ill : visit → east ∧ ¬ dress ∧ against i x)
+    (arrange : visit ∧ ¬ dress ∧ ¬ act i x → cover ∧ belt) :
+    visit → east ∧ ¬ act i x ∧ cover ∧ belt := by
+  intro h
+  obtain ⟨e,n,b⟩ := ill h
+  have no : ¬ act i x := fun a => fourPractices against forbid act rule kept i x a b
+  exact ⟨e,no,arrange ⟨h,n,no⟩⟩
+
+theorem kinglySacrifice {Y : Type} (king celebrates entitled : Y → Prop)
+    (r : Y) {gift : Prop} (given : gift) (use : gift → celebrates r)
+    (rank : ¬ king r) (only : ∀ x, entitled x → king x) :
+    celebrates r ∧ ¬ entitled r ∧ ¬ ∀ x, celebrates x → entitled x :=
+  ⟨use given,fun a => rank (only r a),fun all => rank (only r (all r (use given)))⟩
+
+theorem afterLibation {Y : Type} (king celebrates entitled : Y → Prop)
+    (r : Y) {gift : Prop} (given : gift) (use : gift → celebrates r)
+    (rank : ¬ king r) (only : ∀ x, entitled x → king x)
+    {sincere slack early late : Prop} (course : celebrates r → sincere ∧ slack)
+    (first : sincere → early) (after : slack → ¬ late) :
+    ¬ entitled r ∧ early ∧ ¬ late := by
+  obtain ⟨done,n,_⟩ := kinglySacrifice king celebrates entitled r given use rank only
+  exact ⟨n,first (course done).1,after (course done).2⟩
+
+theorem understandingDi {know light reaches easy participate complete : Prop}
+    (grasp : know → light ∧ reaches) (govern : light ∧ reaches → easy)
+    (needed : participate → complete) :
+    (know → light ∧ easy) ∧ (¬ complete → ¬ participate) :=
+  ⟨fun k => ⟨(grasp k).1,govern (grasp k)⟩,fun n p => n (needed p)⟩
+
+theorem rememberingWithinOnesDue {Y : Type} (due done : Y → Prop) (x : Y)
+    {filial king rites sincerity last far self transformed people : Prop}
+    (omit : ∀ y, due y ∧ ¬ done y → ¬ filial)
+    (exceed : ∀ y, ¬ due y ∧ done y → ¬ filial)
+    (endRites : rites → last) (ancestry : sincerity → far)
+    (own : last ∧ far → self) (shared : transformed → people) (only : due x → king) :
+    rites ∧ sincerity ∧ filial → far ∧ self ∧ (transformed → people) ∧ (done x → king) := by
+  rintro ⟨a,b,c⟩
+  have h := (depthOfVirtue endRites ancestry own shared ⟨a,b⟩).2
+  exact ⟨h.1,h.2.1,h.2.2,fun d => only ((properService due done omit exceed c x).mpr d)⟩
+
+theorem dressInMourning {Y : Type} (against forbid act : Fin 4 → Y → Prop) (i : Fin 4)
+    (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
+    {mourn taste sound rest stage : Prop} (x : Y)
+    (experience : mourn → taste ∧ sound ∧ rest)
+    (forgo : taste ∧ sound ∧ rest → ¬ act i x) (time : stage → against i x) :
+    (stage ∨ mourn → ¬ act i x) ∧ (mourn → sound) := by
+  have h := mourningInConduct experience forgo
+  exact ⟨fun q => q.elim (fun t d => fourPractices against forbid act rule kept i x d (time t))
+    (fun j => (h j).2),fun j => (h j).1⟩
+
+theorem dutiesAtTheEnd (sorrow adequate fitting : Mourning → Prop)
+    (empty : ¬ sorrow .formal) (real : sorrow .grieved)
+    (short : ¬ adequate .grieved) (both : ∀ x, fitting x → sorrow x ∧ adequate x)
+    {proxy held absent sincere asIfNot recall rites sincerity last self transformed people e g : Prop}
+    (other : proxy → held ∧ absent) (lack : absent → ¬ sincere)
+    (miss : held ∧ ¬ sincere → asIfNot) (heart : recall → sincere)
+    (endRites : rites → last) (ancestry : sincerity → recall)
+    (own : last ∧ recall → self) (shared : transformed → people)
+    (first : rites ∧ e → fitting .formal) (second : rites ∧ g → fitting .grieved)
+    {Y : Type} {filial : Prop} (due done : Y → Prop) (x : Y)
+    (omit : ∀ y, due y ∧ ¬ done y → ¬ filial)
+    (exceed : ∀ y, ¬ due y ∧ done y → ¬ filial) :
+    rites ∧ sincerity ∧ filial ∧ due x → done x ∧ ¬ e ∧ ¬ g ∧ ¬ proxy ∧ self := by
+  rintro ⟨a,b,c,d⟩
+  obtain ⟨f,k,n,h,_⟩ := conditionsOfRemembrance sorrow adequate fitting empty real short both
+    other lack miss heart endRites ancestry own shared first second ⟨a,b⟩
+  exact ⟨(properService due done omit exceed c x).mp d,f,k,n,h⟩
+
+theorem howRitesAreUsed {Person : Type} (x : Person)
+    (ren lost intend rite music participate complete : Person → Prop)
+    (heart : ∀ y, ¬ ren y → lost y)
+    (use : ∀ y, lost y → intend y → ¬ rite y ∧ ¬ music y)
+    (need : participate x → complete x) (part : complete x → ren x) :
+    ¬ ren x → ¬ participate x ∧ (intend x → ¬ rite x ∧ ¬ music x) :=
+  fun n => ⟨fun p => n (part (need p)),renAndTheRites x ren lost intend rite music n heart use⟩
+
+theorem nameOfTheRite {attend sheep known restore moon robed name possible : Prop}
+    (stopped : ¬ attend) (kept : sheep) (trace : sheep → known) (can : known → restore)
+    (court : moon → robed) (remains : sheep → name)
+    (revive : sheep ∧ name → possible) :
+    moon → robed ∧ restore ∧ name ∧ possible ∧ ¬ (possible → attend) := by
+  intro m
+  obtain ⟨c,n,_,r⟩ := newMoon stopped kept trace can court m
+  have p := revive ⟨kept,remains kept⟩
+  exact ⟨c,r,remains kept,p,fun h => n (h p)⟩
+
+theorem bronzeAndJade {join blend distinct connected harmony clear continuous complete : Prop}
+    (mix : blend → harmony) (sound : distinct → clear) (thread : connected → continuous)
+    (finish : join ∧ harmony ∧ clear ∧ continuous → complete)
+    (b s e q : Nat) {full whole : Prop} (beginning : b < s)
+    (close : complete → s < e ∧ e < q) (unite : b < s ∧ e < q ∧ full → whole) :
+    join ∧ blend ∧ distinct ∧ connected → complete ∧ b < e ∧ s < q ∧ (full → whole) := by
+  intro h
+  have t := orderInMusic mix sound thread finish h
+  obtain ⟨a,z⟩ := close t
+  exact ⟨t,Nat.lt_trans beginning a,Nat.lt_trans a z,fun u => unite ⟨beginning,z,u⟩⟩
+
+theorem capacityForGovernment (beautiful good : Dance → Prop)
+    (shao : beautiful .shao ∧ good .shao) (wu : beautiful .wu ∧ ¬ good .wu)
+    {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
+    (xia : ∀ x, basis x → observes 0 x)
+    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x)
+    (carry : Dynasty → Dance → Prop) (d : Dynasty) (m : Dance)
+    {able : Prop} (take : carry d m → newYear d = .yin ∧ beautiful m ∧ good m)
+    (requiresAbility : carry .xia .shao → able) :
+    carry d m → d = .xia ∧ m = .shao ∧ able := by
+  intro h
+  obtain ⟨j,a,z⟩ := take h
+  have cal := ((selectingTheCalendar basis observes xia transmit).2 d).mp j
+  have song := ((musicForGovernment beautiful good shao wu).2 m).mp ⟨a,z⟩
+  exact ⟨cal,song,requiresAbility (cal ▸ song ▸ h)⟩
+
+theorem fourRanksAtTheOffering (position : Rank) (actual : Nat)
+    (ji : position = .minister) (eight : actual = 8)
+    {Y : Type} (against forbid act : Fin 4 → Y → Prop)
+    (i : Fin 4) (x : Y) (excess : actual > rows position → against i x)
+    (rule : ∀ j y, against j y → forbid j y) (did : act i x)
+    {Person : Type} (j : Person) (ren lost : Person → Prop)
+    (intend rite music : Nat → Person → Prop)
+    (judgement : ¬ ren j) (heart : ∀ a, ¬ ren a → lost a)
+    (use : ∀ a, lost a → intend 4 a → ¬ rite 4 a ∧ ¬ music 4 a) :
+    against i x ∧ rows position = 4 ∧ (intend 4 j → ¬ rite 4 j ∧ ¬ music 4 j) := by
+  have bad := (illicitDance position actual ji eight against forbid act i x excess rule did).1
+  have count : rows position = 4 := by rw [ji]; rfl
+  exact ⟨bad,count,renAndTheRites j ren lost (intend 4) (rite 4) (music 4) judgement heart use⟩
+
+theorem toPutMusicToUse {Person : Type}
+    (ren lost intend rite music : Person → Prop)
+    (heart : ∀ x, ¬ ren x → lost x)
+    (use : ∀ x, lost x → intend x → ¬ rite x ∧ ¬ music x) :
+    ∀ x, intend x ∧ music x → ren x := by
+  intro x h
+  exact Classical.byContradiction fun n =>
+    (renAndTheRites x ren lost intend rite music n heart use h.1).2 h.2
+
+theorem enactingTheFourTraditions (beautiful good : Dance → Prop)
+    (shao : beautiful .shao ∧ good .shao) (wu : beautiful .wu ∧ ¬ good .wu)
+    {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
+    (xia : ∀ x, basis x → observes 0 x)
+    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x)
+    (carry : Dynasty → Dance → Prop) (d : Dynasty) (m : Dance)
+    {able : Prop} (take : carry d m → newYear d = .yin ∧ beautiful m ∧ good m)
+    (requiresAbility : carry .xia .shao → able)
+    {Person : Type} (x : Person) (ren lost intend rite music : Person → Prop)
+    (heart : ∀ y, ¬ ren y → lost y)
+    (use : ∀ y, lost y → intend y → ¬ rite y ∧ ¬ music y)
+    (enacted : carry .xia .shao → intend x ∧ music x) :
+    carry d m → d = .xia ∧ m = .shao ∧ able ∧ ren x := by
+  intro h
+  obtain ⟨c,s,b⟩ := capacityForGovernment beautiful good shao wu basis observes xia transmit
+    carry d m take requiresAbility h
+  exact ⟨c,s,b,toPutMusicToUse ren lost intend rite music heart use x (enacted (c ▸ s ▸ h))⟩
+
 theorem reviewedLesson (s : Study X)
     (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x)
     (review : X → Prop)

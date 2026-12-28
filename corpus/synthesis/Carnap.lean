@@ -472,6 +472,178 @@ theorem parallelColour {F : Type} (p : T × Space → F) (f : Space → F)
   obtain ⟨_,a,b,e⟩ := lineColours v inside (fun _ => s) c ok p fixed h miss
   exact ⟨a,b,e.trans (fit t h)⟩
 
+-- Aufbau §126(6–11). Move along the same assigned rays.
+structure Choice (v : Views p T Space Ray Angle) where
+  point : E → ClassOf E → Ray → T × Space
+  along : ∀ x a r, v.given x a r → v.carries r (point x a r)
+  curves : (T → Space) → Prop
+  cont : ∀ w, curves w → v.continuous w
+
+def placed (z : Choice v) : Views p T Space Ray Angle :=
+  { v with spot := z.point, onRay := z.along }
+
+theorem moveAlongRay (z : Choice v) (strict : ∀ t u : T, t < u → ¬ u < t)
+    {x y : E} {a b : ClassOf E} {r s : Ray} (first : v.given x a r)
+    (second : v.given y b s) :
+    v.carries r (z.point x a r) ∧ seenSpot (placed v z) (z.point x a r) ∧
+    v.angle r = v.angle s ∧ (v.origin r = v.origin s ↔ x = y) :=
+  ⟨z.along x a r first,⟨x,a,r,first,rfl⟩,(assignedOrigins v strict first second).1,
+    (assignedOrigins v strict first second).2.1⟩
+
+def permits (z : Choice v) :=
+  dim (fill (placed v z) z.curves) ∧ pointCheck (placed v z) inside z.curves
+
+theorem hiddenRecomputed (z : Choice v) :
+    permits v inside dim z ↔
+    dim (fill (placed v z) z.curves) ∧ admissible (placed v z) inside (fill (placed v z) z.curves) :=
+  and_congr Iff.rfl (compatibleFill (placed v z) inside z.curves).symm
+
+theorem obstructedAfterMove (z : Choice v) {w : T → Space} (hw : z.curves w)
+    (t : T) (miss : ¬seenSpot (placed v z) (t,w t))
+    {x : E} {a : ClassOf E} {r : Ray} (assigned : v.given x a r)
+    (blocks : inside (v.origin r) (t,w t) (z.point x a r)) :
+    ¬permits v inside dim z := by
+  intro ok
+  have h := ((hiddenRecomputed v inside dim z).mp ok).2
+  exact h (t,w t) ⟨⟨w,hw,rfl⟩,miss⟩ ⟨x,a,r,assigned,blocks⟩
+
+def linkedAt (z : Choice v) (x : E) (a : ClassOf E) (r : Ray) :=
+  v.given x a r ∧ traces z.curves (z.point x a r)
+
+theorem movingPoint (z : Choice v) (ok : permits v inside dim z)
+    {x : E} {a : ClassOf E} {r : Ray} (joined : linkedAt v z x a r) :
+    ∃ w, z.curves w ∧ (v.continuous w ∧ covered (placed v z) (fill (placed v z) z.curves) w) ∧
+      w (z.point x a r).1 = (z.point x a r).2 :=
+  (completeLines (placed v z) inside dim z.curves ok.1 ok.2 z.cont).2.2 _
+    ⟨x,a,r,joined.1,rfl⟩ joined.2
+
+-- Inclusion of attained requirements, without a numerical utility.
+inductive Aim where
+  | colour | bend | inclination | proximity | parallelism
+
+structure Survey (v : Views p T Space Ray Angle) where
+  Test : Aim → Type
+  meets : ∀ i, Test i → Choice v → Prop
+
+def retains (b : Survey v) (z y : Choice v) :=
+  (∀ x a r, linkedAt v z x a r → linkedAt v y x a r) ∧
+    ∀ i j, b.meets i j z → b.meets i j y
+
+def improves (b : Survey v) (y z : Choice v) :=
+  retains v b z y ∧ ¬retains v b y z
+
+theorem retentionChain (b : Survey v) {x y z : Choice v}
+    (xy : retains v b x y) (yz : retains v b y z) : retains v b x z :=
+  ⟨fun i j k h => yz.1 i j k (xy.1 i j k h),fun i j h => yz.2 i j (xy.2 i j h)⟩
+
+theorem noTradeOff (b : Survey v) {x y : Choice v} (i j : Aim)
+    (p : b.Test i) (q : b.Test j)
+    (left : b.meets i p x) (loss : ¬b.meets i p y)
+    (right : b.meets j q y) (cost : ¬b.meets j q x) :
+    ¬improves v b x y ∧ ¬improves v b y x :=
+  ⟨fun h => cost (h.1.2 j q right),fun h => loss (h.1.2 i p left)⟩
+
+theorem keepImprovements (b : Survey v) (z : Choice v) (ok : permits v inside dim z)
+    (ls : List (Choice v)) :
+    ∃ y, y ∈ z::ls ∧ permits v inside dim y ∧ retains v b z y ∧
+      ∀ x ∈ ls, permits v inside dim x → ¬improves v b x y := by
+  have refl : ∀ y, retains v b y y :=
+    fun _ => ⟨fun _ _ _ h => h,fun _ _ h => h⟩
+  induction ls with
+  | nil => exact ⟨z,by simp,ok,refl _,by simp⟩
+  | cons a l ih =>
+    obtain ⟨y,mem,fit,old,maximal⟩ := ih
+    by_cases yes : permits v inside dim a ∧ improves v b a y
+    · refine ⟨a,by simp,yes.1,retentionChain v b old yes.2.1,?_⟩
+      intro x hx hx' better
+      rcases List.mem_cons.mp hx with rfl|m
+      · exact better.2 (refl _)
+      · exact maximal x m hx' ⟨retentionChain v b yes.2.1 better.1,
+          fun h => better.2 (retentionChain v b h yes.2.1)⟩
+    · refine ⟨y,?_,fit,old,?_⟩
+      · simp only [List.mem_cons] at mem ⊢
+        exact mem.imp_right Or.inr
+      intro x hx hp hi
+      rcases List.mem_cons.mp hx with rfl|m
+      · exact yes ⟨hp,hi⟩
+      · exact maximal x m hp hi
+
+theorem coverageAfterRevision (b : Survey v) (z : Choice v) (ok : permits v inside dim z)
+    (ls : List (Choice v)) :
+    ∃ y, y ∈ z::ls ∧ permits v inside dim y ∧
+      (∀ x ∈ ls, permits v inside dim x → ¬improves v b x y) ∧
+      ∀ x a r, linkedAt v z x a r → ∃ w, y.curves w ∧
+        (v.continuous w ∧ covered (placed v y) (fill (placed v y) y.curves) w) ∧
+        w (y.point x a r).1 = (y.point x a r).2 := by
+  obtain ⟨y,mem,g,h,k⟩ := keepImprovements v inside dim b z ok ls
+  exact ⟨y,mem,g,k,fun x a r j => movingPoint v inside dim y g (h.1 x a r j)⟩
+
+-- Along a common line or through finitely many meetings of lines.
+inductive Journey (L : (T → Space) → Prop) : T × Space → T × Space → Prop where
+  | same (x) : Journey L x x
+  | more {x y t} {w : T → Space} : Journey L x y → L w →
+      w y.1 = y.2 → Journey L x (t, w t)
+
+variable {L : (T → Space) → Prop}
+theorem joinedPaths {x y z : T × Space}
+    (a : Journey L x y) (b : Journey L y z) : Journey L x z := by
+  induction b with
+  | same => exact a
+  | more _ hw atY ih => exact .more ih hw atY
+
+theorem lineBack {x y : T × Space} (a : Journey L x y) : Journey L y x := by
+  induction a with
+  | same => exact .same _
+  | @more y t w _ hw atY ih =>
+    have back : Journey L (t,w t) (y.1,w y.1) := .more (.same _) hw rfl
+    rw [atY] at back
+    exact joinedPaths back ih
+
+def steady {F : Type} (p : T × Space → F) (L : (T → Space) → Prop) :=
+  ∀ w, L w → ∀ t u, p (t,w t) = p (u,w u)
+
+theorem oneColourOnJourney {F : Type} {paint : T × Space → F}
+    (fixed : steady paint L) {x y : T × Space} (walk : Journey L x y) :
+    paint x = paint y := by
+  induction walk with
+  | same => rfl
+  | @more y t w _ h atY ih =>
+    have step := fixed w h y.1 t
+    rw [atY] at step
+    exact ih.trans step
+
+theorem constantAssignment {F : Type} (z : Choice v) (observed : T × Space → F)
+    (anchor : ∀ w, z.curves w → ∃ t, seenSpot (placed v z) (t,w t)) :
+    (∃ paint, steady paint z.curves ∧
+      ∀ x, seenSpot (placed v z) x → paint x = observed x) ↔
+    ∀ x y, seenSpot (placed v z) x → seenSpot (placed v z) y →
+      Journey z.curves x y → observed x = observed y := by
+  constructor
+  · rintro ⟨p,f,g⟩ x y hx hy walk
+    rw [←g x hx,←g y hy]
+    exact oneColourOnJourney f walk
+  · intro same
+    let _ := Classical.propDecidable
+    let S := seenSpot (placed v z)
+    let R := Journey z.curves
+    let choose := fun x => if h : ∃ y, S y ∧ R x y then Classical.choose h else x
+    have good : ∀ x, (∃ y, S y ∧ R x y) → S (choose x) ∧ R x (choose x) := by
+      intro x h
+      simp only [choose,dif_pos h]
+      exact Classical.choose_spec h
+    have onLine : ∀ w, z.curves w → ∀ t, S (choose (t,w t)) ∧ R (t,w t) (choose (t,w t)) := by
+      intro w hw t
+      obtain ⟨u,g⟩ := anchor w hw
+      exact good _ ⟨(u,w u),g,Journey.more (.same _) hw rfl⟩
+    refine ⟨fun x => observed (choose x),?_,?_⟩
+    · intro w hw t u
+      obtain ⟨a,b⟩ := onLine w hw t
+      obtain ⟨c,d⟩ := onLine w hw u
+      exact same _ _ a c (joinedPaths (lineBack b) (joinedPaths (.more (.same _) hw rfl) d))
+    · intro x seen
+      obtain ⟨a,b⟩ := good x ⟨x,seen,Journey.same x⟩
+      exact same _ _ a seen (lineBack b)
+
 end World
 
 theorem identifyingTheBasis (p : Rel E) (fund : ClassOf (Rel E))
@@ -736,6 +908,166 @@ theorem groupResults {L : Type} {obs ready : L → Prop} {use : Batch L → L �
       exact n ((rules i hi x).1 a b)
   have s := (factualContent _ _).mp ⟨val p,h⟩
   exact ⟨m,groupConfirmation m,fun x => ⟨s x,separateConditions h x⟩⟩
+
+-- Testability and Meaning §§6–9, 12–14. The argument of all atoms
+-- in a definition is fixed. Negation and conjunction suffice.
+inductive Molecular (L : Type) where
+  | atom (p : L)
+  | neg (f : Molecular L)
+  | both (f g : Molecular L)
+
+variable {L : Type}
+
+def meaning (val : L → Prop) : Molecular L → Prop
+  | .atom p => val p
+  | .neg f => ¬meaning val f
+  | .both f g => meaning val f ∧ meaning val g
+
+def namesIn : Molecular L → List L
+  | .atom p => [p]
+  | .neg f => namesIn f
+  | .both f g => namesIn f ++ namesIn g
+
+def signed (val : L → Prop) (t : Bool × L) := if t.1 then val t.2 else ¬val t.2
+
+def succeeds (val : L → Prop) (rows : List (List (Bool × L))) :=
+  ∃ row ∈ rows, ∀ x ∈ row, signed val x
+
+def combine (u v : List (List (Bool × L))) := u.bind fun a => v.map (fun b => a ++ b)
+theorem eitherRow {Y : Type} {a : Y} {u v : List Y} :
+    a ∈ u ++ v ↔ a ∈ u ∨ a ∈ v := by
+  induction u with
+  | nil => simp
+  | cons b l ih => simp only [List.cons_append,List.mem_cons,ih,or_assoc]
+
+theorem rowPairs {Y W : Type} {l : List Y} {f : Y → List W} {x : W} :
+    x ∈ l.bind f ↔ ∃ y ∈ l, x ∈ f y := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    change x ∈ f a ++ l.bind f ↔ _
+    rw [eitherRow,ih]
+    constructor
+    · rintro (k|⟨b,m,z⟩)
+      · exact ⟨a,.head _,k⟩
+      · exact ⟨b,.tail _ m,z⟩
+    · rintro ⟨b,h,z⟩
+      rcases List.mem_cons.mp h with rfl|m
+      · exact .inl z
+      · exact .inr ⟨b,m,z⟩
+
+
+theorem joinRows (val : L → Prop) (u v : List (List (Bool × L))) :
+    (succeeds val (u++v) ↔ succeeds val u ∨ succeeds val v) ∧
+    (succeeds val (combine u v) ↔ succeeds val u ∧ succeeds val v) := by
+  constructor
+  · constructor
+    · rintro ⟨a,h,r⟩
+      exact (eitherRow.mp h).elim (fun k => .inl ⟨a,k,r⟩) (fun k => .inr ⟨a,k,r⟩)
+    · rintro (⟨a,h,r⟩|⟨a,h,r⟩)
+      · exact ⟨a,eitherRow.mpr (.inl h),r⟩
+      · exact ⟨a,eitherRow.mpr (.inr h),r⟩
+  · constructor
+    · rintro ⟨l,h,r⟩
+      obtain ⟨a,ha,k⟩ := rowPairs.mp h
+      obtain ⟨b,hb,rfl⟩ := List.mem_map.mp k
+      exact ⟨⟨a,ha,fun i m => r i (eitherRow.mpr (.inl m))⟩,
+        ⟨b,hb,fun i m => r i (eitherRow.mpr (.inr m))⟩⟩
+    · rintro ⟨⟨a,ha,r⟩,⟨b,hb,s⟩⟩
+      exact ⟨a++b,rowPairs.mpr ⟨a,ha,List.mem_map.mpr ⟨b,hb,rfl⟩⟩,
+        fun i m => (eitherRow.mp m).elim (r i) (s i)⟩
+
+def rowsFor : Molecular L → Bool → List (List (Bool × L))
+  | .atom p, i => [[(i,p)]]
+  | .neg f, i => rowsFor f (!i)
+  | .both f g, true => combine (rowsFor f true) (rowsFor g true)
+  | .both f g, false => rowsFor f false ++ rowsFor g false
+
+theorem molecularForms (val : L → Prop) (f : Molecular L) :
+    (succeeds val (rowsFor f true) ↔ meaning val f) ∧
+    (succeeds val (rowsFor f false) ↔ ¬meaning val f) := by
+  induction f with
+  | atom p => simp [rowsFor,succeeds,signed,meaning]
+  | neg f ih =>
+    simp only [rowsFor,meaning,Bool.not_true,Bool.not_false,ih.1,ih.2]
+    simp
+  | both f g a b =>
+    simp only [rowsFor,meaning,(joinRows _ _ _).1,(joinRows _ _ _).2,a.1,a.2,b.1,b.2]
+    exact ⟨trivial,⟨fun h z => h.elim (fun n => n z.1) (fun n => n z.2),
+      fun h => (Classical.em _).elim (fun x => .inr (fun y => h ⟨x,y⟩)) Or.inl⟩⟩
+
+def definitionStep (f : Molecular L) : Batch L where
+  prior p := p ∈ namesIn f
+  tests _ := False
+
+def Licensed (val : L → X → Prop) (possible : TestPair L → Prop)
+    (g : Batch L) (p : L) :=
+  (∃ f, g = definitionStep f ∧ ∀ x, val p x ↔ meaning (fun a => val a x) f) ∨
+  ∃ (i : TestPair L) (ls : List (TestPair L)), g = packet (i::ls) ∧
+    ∀ j ∈ i::ls, possible j ∧ ∀ x, (val j.a x → val j.b x → val p x) ∧
+      (val j.c x → val j.d x → ¬val p x)
+
+def eligible (models : X → Prop) (test : L → X → Prop) (i : TestPair L) :=
+  ¬∀ x, models x → ¬((test i.a x ∧ test i.b x) ∨ (test i.c x ∧ test i.d x))
+
+theorem possiblePair (models : X → Prop) (test : L → X → Prop) (i : TestPair L) :
+    eligible models test i ↔
+    ∃ x, models x ∧ ((test i.a x ∧ test i.b x) ∨ (test i.c x ∧ test i.d x)) := by
+  constructor
+  · intro h
+    exact Classical.byContradiction fun n => h (fun x ok pos => n ⟨x,ok,pos⟩)
+  · rintro ⟨x,k,m⟩ h
+    exact h x k m
+
+inductive InChain (obs ready : L → Prop) (permit : Batch L → L → Prop) :
+    List L → Prop where
+  | start : InChain obs ready permit []
+  | add {p g ls} : InChain obs ready permit ls → ¬obs p → p ∉ ls →
+      permit g p → (∀ a, g.prior a → obs a ∨ a ∈ ls) →
+      (∀ a, g.tests a → ready a) → InChain obs ready permit (p::ls)
+
+variable {obs ready : L → Prop} (val : L → X → Prop) (poss : TestPair L → Prop)
+
+theorem moleculeInChain {ls : List L}
+    (built : InChain obs ready (Licensed val poss) ls) :
+    ∀ a, obs a ∨ a ∈ ls → GroupChain obs ready (Licensed val poss) a := by
+  induction built with
+  | start =>
+    intro a h
+    exact .base (h.resolve_right (by simp))
+  | @add p g ls _ _ _ ok prior can ih =>
+    rintro a (seen|later)
+    · exact .base seen
+    rcases List.mem_cons.mp later with rfl|inLs
+    · exact .via ok (fun x h => ih x (prior x h)) can
+    · exact ih a (.inr inLs)
+
+theorem molecularConfirmation {ls : List L}
+    (built : InChain obs ready (Licensed val poss) ls) (f : Molecular L)
+    (all : ∀ a ∈ namesIn f, obs a ∨ a ∈ ls) (x : X) :
+    (∀ a ∈ namesIn f, GroupChain obs ready (Licensed val poss) a ∧
+      GroupChain obs (fun _ => True) (Licensed val poss) a) ∧
+    (succeeds (fun a => val a x) (rowsFor f true) ↔ meaning (fun a => val a x) f) ∧
+    (succeeds (fun a => val a x) (rowsFor f false) ↔ ¬meaning (fun a => val a x) f) := by
+  refine ⟨?_,molecularForms _ _⟩
+  intro a ha
+  have h := moleculeInChain val poss built a (all a ha)
+  exact ⟨h,groupConfirmation h⟩
+
+theorem molecularPacket {ls : List L} (built : InChain obs ready (Licensed val poss) ls)
+    (i : TestPair L) (rs : List (TestPair L)) (p : L) (fresh : ¬obs p) (new : p ∉ ls)
+    (old : ∀ a, (packet (i::rs)).prior a → obs a ∨ a ∈ ls)
+    (can : ∀ a, (packet (i::rs)).tests a → ready a)
+    (allowed : ∀ j ∈ i::rs, poss j ∧ ∀ x, (val j.a x → val j.b x → val p x) ∧
+      (val j.c x → val j.d x → ¬val p x)) :
+    InChain obs ready (Licensed val poss) (p::ls) ∧
+    ∀ x, ¬ (posTest val (i::rs) x ∧ negTest val (i::rs) x) ∧
+      ((posTest val (i::rs) x ∨ negTest val (i::rs) x) ↔
+        ∀ q, reductions (posTest val (i::rs)) (negTest val (i::rs)) q → (val p x ↔ q x)) := by
+  have step : Licensed val poss (packet (i::rs)) p := .inr ⟨i,rs,rfl,allowed⟩
+  have h := groupResults val (i::rs) step
+    (fun a ha => moleculeInChain val poss built a (old a ha)) can (fun j hj => (allowed j hj).2)
+  exact ⟨.add built fresh new step old can,h.2.2⟩
 
 theorem colourElimination (context : (Rel E → Prop) → Prop) :
     context (fun r => dim 3 (colourGraph mode c r five)) ↔

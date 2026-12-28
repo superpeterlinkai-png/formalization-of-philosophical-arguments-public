@@ -277,6 +277,47 @@ theorem joinedPerfections (q : Power m) (med : Meditation m A)
   obtain ⟨p,lack⟩ := defect _ bad
   exact lack (full p)
 
+-- Replies I and IV. Causation in the strict sense is distinguished
+-- from a reason drawn from the essence of what exists through itself.
+structure Causality (C : Type) where
+  produces : C → C → Prop
+  other : ∀ x y, produces y x → y ≠ x
+  needs : C → Prop
+  nature : C → Prop
+  positive : C → Prop
+  finite : C → Prop
+  reason : ∀ x, nature x → positive x ∧ ¬needs x
+  limited : ∀ x, finite x → needs x
+
+theorem efficientAndFormal (r : Causality C) (x : C) (own : r.nature x) :
+    r.positive x ∧ ¬r.needs x ∧ ¬r.finite x ∧ ¬r.produces x x := by
+  obtain ⟨p,n⟩ := r.reason x own
+  exact ⟨p,n,fun h => n (r.limited _ h),fun h => r.other x x h rfl⟩
+
+theorem natureAndExistence (r : Causality C) (q : Power m)
+    (immensity : ∀ x, q.infinitePower x → q.ownForce x → r.nature x) :
+    m.actual q.g ∧ q.always q.g ∧ r.positive q.g ∧ ¬r.needs q.g ∧
+      ¬r.finite q.g ∧ ¬r.produces q.g q.g := by
+  obtain ⟨_,own,t,e⟩ := byItsPower m q
+  exact ⟨e,t,efficientAndFormal r q.g (immensity _ q.supreme own)⟩
+
+theorem producingMe (med : Meditation m A) (r : Causality C)
+    (byAnother : ∀ x y, chain.prior y x → r.produces y x) :
+    ∃ y, r.produces y m.ego ∧ y ≠ m.ego ∧ m.actual y ∧ chain.thinksOfGod y := by
+  obtain ⟨_,_,y,h,a,b⟩ := sustainedNow m chain med
+  have eff := byAnother _ _ h
+  exact ⟨y,eff,r.other _ _ eff,a,b⟩
+
+theorem sourceAndConservation (med : Meditation m A) (terminates : Acc chain.prior m.ego)
+    (r : Causality C)
+    (reasonForBeing : ∀ x, chain.independent x → r.nature x)
+    (defect : ∀ c, m.deceives c → ∃ p, ¬ m.has c p) :
+    ∃ z, Upstream chain.prior z m.ego ∧ m.actual z ∧
+      ¬ m.deceives z ∧ r.positive z ∧ ¬r.needs z ∧ ¬r.produces z z := by
+  obtain ⟨z,h,e,own,_,trueTo⟩ := noDeceitInPreserving m chain med terminates defect
+  obtain ⟨p,n,_,neg⟩ := efficientAndFormal r z (reasonForBeing _ own)
+  exact ⟨z,h,e,trueTo,p,n,neg⟩
+
 -- Objection IV. Strict priority concerns the justification required,
 -- not clock time or the order in which two paragraphs were written.
 theorem arnauldOrder {I : Type} (before : I → I → Prop)
@@ -342,6 +383,57 @@ theorem realDistinction {W : Type} (comparison : Comparison m) (origin : m.actua
       (∃ w, possible w body ∧ ¬ possible w m.ego) := by
   obtain ⟨c, _, real, _, perfect⟩ := originalOfUnity m comparison origin adequate
   exact separateSubstances apart possible m.ego body (power c real perfect) thought extension
+
+-- Arnauld and Replies IV. The created knower's assurance of adequacy
+-- is distinct from adequacy. Revelation is set aside explicitly.
+theorem assuranceOfAdequacy (revealed knows equalPower required : Prop)
+    (test : knows → revealed ∨ equalPower) (limit : ¬equalPower)
+    (order : required → knows) (ordinary : ¬revealed) :
+    ¬knows ∧ ¬required := by
+  have no := fun h => limit ((test h).resolve_left ordinary)
+  exact ⟨no,fun h => no (order h)⟩
+
+theorem unaffirmedAttribute {F : Type} (property seen : F → Prop)
+    (p : F) (has : property p) (miss : ¬seen p) :
+    ¬ (∀ a, property a → seen a) :=
+  fun all => miss (all p has)
+
+theorem rightTriangle {F K : Type} (property : F → Prop) (view : K → F → Prop) (k : K) (angle squares : F)
+    (right : view k angle) (equation : property squares) (overlooked : ¬view k squares)
+    (reverse : ∀ j, view j squares → view j angle)
+    (denial : F → Prop) (reject : ∀ p, denial p → ¬property p) :
+    view k angle ∧ ¬(∀ a, property a → view k a) ∧ ¬denial squares ∧
+      ¬∃ j, view j squares ∧ ¬view j angle := by
+  refine ⟨right,unaffirmedAttribute property (view k) squares equation overlooked,
+    fun h => reject _ h equation,?_⟩
+  rintro ⟨k,h,neg⟩
+  exact neg (reverse k h)
+
+theorem completeThing {F : Type} (recognized : C → F → Prop)
+    (sufficient : F → C → Prop) (whole : C → Prop)
+    (criterion : ∀ x a, recognized x a → sufficient a x → whole x)
+    (x : C) (a : F) (has : recognized x a) (mark : sufficient a x) :
+    whole x ∧ ¬(∀ p, ¬recognized x p) :=
+  ⟨criterion _ _ has mark,fun bare => bare a has⟩
+
+theorem twoCompleteThings {F W : Type} (comparison : Comparison m)
+    (origin : m.actual m.ego → (∀ p, m.represents p) → ∃ c, m.original c)
+    (adequate : Adequate m) (possible : W → C → Prop)
+    (recognized : C → F → Prop) (sufficient : F → C → Prop) (whole : C → Prop)
+    (criterion : ∀ x a, recognized x a → sufficient a x → whole x)
+    (thought extension : F) (b : C)
+    (mental : recognized m.ego thought ∧ sufficient thought m.ego)
+    (bodily : recognized b extension ∧ sufficient extension b)
+    (without : C → C → Prop) (one : without m.ego b) (two : without b m.ego)
+    (power : ∀ c, m.actual c → (∀ p, m.has c p) →
+      ∀ x y, whole x ∧ without x y → ∃ w, possible w x ∧ ¬possible w y) :
+    whole m.ego ∧ whole b ∧ m.ego ≠ b ∧
+      (∃ w, possible w m.ego ∧ ¬possible w b) ∧
+      (∃ w, possible w b ∧ ¬possible w m.ego) := by
+  have mind := (completeThing recognized sufficient whole criterion _ _ mental.1 mental.2).1
+  have body := (completeThing recognized sufficient whole criterion _ _ bodily.1 bodily.2).1
+  exact ⟨mind,body,realDistinction m comparison origin adequate
+    (fun x y => whole x ∧ without x y) possible b power ⟨mind,one⟩ ⟨body,two⟩⟩
 
 theorem sensoryCause (med : Meditation m A) (p : Principles m)
     (makes bodily : C → Prop) (intellect cooperation tendency remedy : Prop)

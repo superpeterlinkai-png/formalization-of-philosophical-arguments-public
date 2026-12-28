@@ -103,6 +103,36 @@ theorem singerAndListener {music mild tuned heard simple calm quiet released
   obtain ⟨a,q,r⟩ := musicInTheListener sound move desire restless ⟨m,h⟩
   exact ⟨q,r,custom ⟨listen ⟨a,h⟩,sing w⟩⟩
 
+theorem autumnAndRestraint {growth autumn excess strife restrain ruin : Prop}
+    (season : growth ∧ ¬ autumn → excess) (harm : strife ∧ ¬ restrain → ruin) :
+    (growth ∧ ¬ excess → autumn) ∧ (strife ∧ ¬ ruin → restrain) :=
+  ⟨fun h => Classical.byContradiction fun n => h.2 (season ⟨h.1,n⟩),
+   fun h => Classical.byContradiction fun n => h.2 (harm ⟨h.1,n⟩)⟩
+
+theorem inChargeOfJustice {growth autumn excess strife restrain ruin
+    middle clear decide govern : Prop}
+    (season : growth ∧ ¬ autumn → excess) (harm : strife ∧ ¬ restrain → ruin)
+    (need : ¬ (middle ∧ clear ∧ decide) → ¬ govern) :
+    strife ∧ ¬ ruin ∧ govern → restrain ∧ middle ∧ clear ∧ decide :=
+  fun h => ⟨(autumnAndRestraint season harm).2 ⟨h.1,h.2.1⟩,
+    Classical.byContradiction fun n => need n h.2.2⟩
+
+theorem aTeacherAndTheCourt {ask instruct school people court peace : Prop}
+    (root : W → V ∧ D) (light : V → M) (reach : M → T)
+    (teach : M ∧ ask ∧ instruct → school) (more : school → people)
+    (right : people → court) (order : court → peace) :
+    W ∧ ask ∧ instruct → school ∧ people ∧ court ∧ peace := by
+  rintro ⟨w,h,e⟩
+  have s := teach ⟨(inStillness root light reach w).1,h,e⟩
+  have c := right (more s)
+  exact ⟨s,more s,c,order c⟩
+
+theorem propagationOfTeaching {fine love spread worthy learn shame teachable : Prop}
+    (read : fine → love) (pass : love → spread) (study : spread ∧ worthy → learn)
+    (ready : shame → teachable) :
+    fine ∧ worthy ∧ shame → spread ∧ learn ∧ teachable :=
+  fun h => ⟨pass (read h.1),study ⟨pass (read h.1),h.2.1⟩,ready h.2.2⟩
+
 structure Taihe where
   qi : Nat → Prop
   things : Nat → Prop
@@ -306,6 +336,27 @@ theorem seeingAllAsOnesOwn {balanced restored present fulfilled heavenly sage fr
   obtain ⟨k,a⟩ := (kinInDistress kin vulnerable alone family condition).1 x v
   exact ⟨k,a,see ⟨s,h,f⟩ (p x)⟩
 
+theorem toMakeOnesOwn {Y : Type} (knows byRite owns : Y → Prop)
+    (lack : ∀ x, knows x ∧ ¬ byRite x → ¬ owns x) :
+    ∀ x, knows x ∧ owns x → byRite x :=
+  fun x h => Classical.byContradiction fun n => lack x ⟨h.1,n⟩ h.2
+
+theorem howTheWayComesForth {completed lasting right constant : Prop}
+    (keep : completed → lasting) (out : lasting → right) (persist : completed → constant) :
+    completed → lasting ∧ right ∧ constant :=
+  fun h => ⟨keep h,out (keep h),persist h⟩
+
+theorem continuityOfConduct {Y : Type} (knows byRite owns : Y → Prop)
+    (lack : ∀ x, knows x ∧ ¬ byRite x → ¬ owns x) (x : Y)
+    {completed lasting right constant fitting ready : Prop}
+    (keep : completed → lasting) (out : lasting → right) (persist : completed → constant)
+    (ease : completed → fitting ∧ ready) :
+    knows x ∧ owns x → byRite x ∧ (completed → right ∧ constant ∧ fitting ∧ ready) := by
+  intro h
+  refine ⟨toMakeOnesOwn knows byRite owns lack x h,fun c => ?_⟩
+  have a := howTheWayComesForth keep out persist c
+  exact ⟨a.2.1,a.2.2,ease c⟩
+
 theorem movementInTheRound {Time : Type} (before : Time → Time → Prop)
     (move rest : Time → Prop)
     (stillFirst : ∀ t, move t → ∃ u, before u t ∧ rest u)
@@ -340,6 +391,33 @@ theorem formationAndEndowment {Thing : Type} {change elements interact life : Pr
   intro h
   obtain ⟨e,l⟩ := twoAndFive generate produce h
   exact ⟨e,fun x => ⟨formed l x,(principleInQi qi li first second x).mp (formed l x)⟩⟩
+
+theorem yangInTheRound {Time : Type} (before : Time → Time → Prop)
+    (move rest yang : Time → Prop)
+    (stillFirst : ∀ t, move t → ∃ u, before u t ∧ rest u)
+    (moveFirst : ∀ u, rest u → ∃ v, before v u ∧ move v)
+    (earlier : ∀ v u t, before v u ∧ before u t → before v t)
+    (isYang : ∀ t, yang t ↔ move t) :
+    ¬ ∃ t, yang t ∧ ¬ ∃ v, before v t ∧ yang v := by
+  rintro ⟨t,y,n⟩
+  apply noFirstMovement before move rest stillFirst moveFirst earlier
+  exact ⟨t,(isYang t).mp y,fun ⟨v,b,m⟩ => n ⟨v,b,(isYang v).mpr m⟩⟩
+
+theorem lifeInTheRound {Time Thing : Type} (before : Time → Time → Prop)
+    (move rest yang : Time → Prop)
+    (stillFirst : ∀ t, move t → ∃ u, before u t ∧ rest u)
+    (moveFirst : ∀ u, rest u → ∃ v, before v u ∧ move v)
+    (earlier : ∀ v u t, before v u ∧ before u t → before v t)
+    (isYang : ∀ t, yang t ↔ move t) (t : Time)
+    {change elements interact life : Prop}
+    (generate : change → elements) (produce : interact ∧ elements → life)
+    (qi li : Thing → Prop) (formed : life → ∀ x, qi x)
+    (first : ¬ ∃ x, qi x ∧ ¬ li x) (second : ¬ ∃ x, li x ∧ ¬ qi x) :
+    yang t ∧ change ∧ interact → (∃ v, before v t ∧ yang v) ∧ elements ∧ ∀ x, qi x ∧ li x := by
+  rintro ⟨y,h⟩
+  have n := yangInTheRound before move rest yang stillFirst moveFirst earlier isYang
+  exact ⟨Classical.byContradiction fun none => n ⟨t,y,none⟩,
+         formationAndEndowment generate produce qi li formed first second h⟩
 
 theorem natureInItsConstitution {Thing : Type} {change elements interact life : Prop}
     (generate : change → elements) (produce : interact ∧ elements → life)
@@ -404,6 +482,27 @@ theorem positionAndGrowth {guarded watched centre harmony place growth settled t
   have p := order (quiet h.1)
   have g := nurture (respond h.2)
   exact ⟨p,abide p,g,live g⟩
+
+theorem whereToFindTheCentre {still nature impartial centre timely root : Prop}
+    (unexpressed : still → nature ∧ impartial) (middle : still ∧ impartial → centre)
+    (needed : timely → centre) (ground : centre → root)
+    {Occasion : Type} (j : Occasion) (measure : Occasion → Nat) (apt : Occasion → Prop)
+    (given : measure j = 3 ∨ measure j = 4 ∨ measure j = 7 ∨ measure j = 8)
+    (due : apt j → measure j = 5) (atRest : still) :
+    impartial ∧ root ∧ ¬ ∀ i, apt i :=
+  ⟨(unexpressed atRest).2,
+   ((beforeExpression unexpressed middle needed ground).1 atRest).2,
+   measureInEachResponse j measure apt given due⟩
+
+theorem careThroughout {Time : Type} (still stir alone guard extra nurture inspect : Time → Prop)
+    (always : ∀ t, guard t) (particular : ∀ t, alone t → extra t)
+    (both : ∀ t, nurture t ∧ inspect t) (t u : Time) :
+    still t ∧ stir u ∧ alone u →
+    (guard t ∧ nurture t ∧ inspect t) ∧ (guard u ∧ nurture u ∧ inspect u ∧ extra u) := by
+  rintro ⟨h,q⟩
+  have check := guardingInBoth still stir alone guard extra always particular
+  obtain ⟨g,m⟩ := (check u).2 q
+  exact ⟨⟨(check t).1 h,both t⟩,g,(both u).1,(both u).2,m⟩
 
 structure Learning (S : Type) where
   longWork : Prop
@@ -854,5 +953,26 @@ theorem seasonalPractice (intention principle : Duty → Prop)
   have acts := careInThisIntention atWork good bad done removed heart thing
     source occasion means work duties ⟨x s,picked⟩ scope
   exact ⟨l,q s n,acts.2 (x s) picked⟩
+
+theorem thisActOfSeeing {Time : Type} (before looking still bright : Time → Prop)
+    (t u : Time) {knows : Prop} (quiet : before t → still t)
+    (colour : looking u → bright u) (learn : still t ∧ bright u → knows)
+    (heart : I → Prop) (thing : X → Prop) (source : ∀ i, heart i)
+    (occasion : ∀ i, ∃ x, atWork i x) (means : ∀ x, thing x ↔ attended atWork x)
+    (x : X) (i : I) (early : before t) (now : looking u) (sight : atWork i x) :
+    bright u ∧ knows ∧ thing x ∧ ∃ j, heart j ∧ atWork j x := by
+  obtain ⟨_,m,k⟩ := seeingTheFlower before looking still bright t u quiet colour learn ⟨early,now⟩
+  have w := (means x).mpr ⟨i,sight⟩
+  exact ⟨m,k,w,(intentionFromTheHeart atWork heart thing source occasion means).2 x w⟩
+
+theorem theRootOfCare (care unity clear : Relation → Prop)
+    (onlyThroughCare : ∀ i, unity i → care i)
+    (onlyInUnity : ∀ i, clear i → unity i)
+    {Person : Type} (father : Person) (parent attends : Person → Prop)
+    (unfoldCare : care .father → attends father ∧ ∀ x, parent x → attends x) :
+    clear .father → attends father ∧ ¬ ∃ x, parent x ∧ ¬ attends x := by
+  intro c
+  obtain ⟨one,all⟩ := unfoldCare ((extendingCare care unity clear onlyThroughCare onlyInUnity .father c).2)
+  exact ⟨one,fun ⟨x,a,n⟩ => n (all x a)⟩
 
 end Synthesis.SongMing

@@ -8,7 +8,7 @@
 
 以下沿用 3.1432 的二元记号 aRb。只取一种已定的关系形式，按位置给名字配属对象，考察由这些基本句做成的有限真值函数。在这个解释里，对象对的取值范围给出了容许的结合。这个范围不涉及书中对简单对象的论证。第 5 节关于推论的说法在这里能接上图与实在的比较。无论实情如何，只要它同前提相合就已同结论相合，这一步可由记号自身显示。
 
-《逻辑哲学论》6.3751 说，同一时刻视野中同一点有两种颜色是矛盾。1929 年《论逻辑形式的几点意见》重写了这个例子的真值表，修正了自己对原子命题的判断。《哲学研究》§46 则明指旧著中的「对象」。接下来的彩色方格游戏写出了名字与要素如何逐项配属，也写了学习、使用和查表的过程。三处各有自己的论证，后两处须重新说明表里的一项代表什么。《哲学研究》还把列在表里的规则放回教和学的过程。接着以续写数列为线索，沿《逻辑哲学论》的运算记法，算到《哲学研究》§185 的学生和教师开始写出不同数目的那一步。练习中可以指出需要纠正的一步。到了 §258 日记里的「记得对」，这项条件又被提起。日记前后关于疼痛的段落，从孩子学会表达，写到别人知道他痛，安慰他，以及他能指出痛在何处。
+《逻辑哲学论》6.3751 说，同一时刻视野中同一点有两种颜色是矛盾。1929 年《论逻辑形式的几点意见》重写了这个例子的真值表，修正了自己对原子命题的判断。《哲学研究》§46 则明指旧著中的「对象」。接下来的彩色方格游戏写出了名字与要素如何逐项配属，也写了学习、使用和查表的过程。三处各有自己的论证，后两处须重新说明表里的一项代表什么。《哲学研究》还把列在表里的规则放回教和学的过程。接着以续写数列为线索，沿《逻辑哲学论》的运算记法，算到《哲学研究》§185 的学生和教师开始写出不同数目的那一步。练习中可以指出需要纠正的一步。到了 §258 日记里的「记得对」，这项条件又被提起。日记前后关于疼痛的段落，从孩子学会表达，写到别人知道他痛，安慰他，以及他能指出痛在何处。维特根斯坦还把一次词义说明、痛者和听者的一来一答、叶面可使人疼痛的斑点放回各自的使用场合。
 
 <!-- generated -->
 <details>
@@ -68,6 +68,14 @@ flowchart TD
   s49["活人和玩偶"]
   s50["我在手上感到痛"]
   s51["疼痛表现和有痛无痛"]
+  s52["词义说明以后的使用"]
+  s53["觉得懂了与用错的场合"]
+  s54["说已经懂得这个词以后"]
+  s55["去掉疼痛表现以后所需的同一判准"]
+  s56["不凭判准重认时仍使用同一个说法"]
+  s57["以自然声音和手势代替一来一答"]
+  s58["只凭私下演示所缺的辨认"]
+  s59["叶面引起疼痛的斑点"]
   s0 --> s1
   s0 --> s2
   s0 --> s3
@@ -132,6 +140,11 @@ flowchart TD
   s47 --> s48
   s41 --> s50
   s45 --> s51
+  s45 --> s53
+  s52 --> s53
+  s40 --> s54
+  s38 --> s56
+  s38 --> s57
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -590,7 +603,7 @@ flowchart TD
 `N(w)，E(w)，¬D(w)，N(w) → U(w)，私人(w) → ¬U(w) ⊢ E(w) ∧ ¬D(w) ∧ U(w) ∧ ¬私人(w)`
 
 <!-- generated -->
-[Lean](Wittgenstein.lean#L392)
+用于 [不凭判准重认时仍使用同一个说法](#不凭判准重认时仍使用同一个说法)、[以自然声音和手势代替一来一答](#以自然声音和手势代替一来一答)　·　[Lean](Wittgenstein.lean#L392)
 <!-- /generated -->
 
 ### 给牙痛取名所需的位置
@@ -612,7 +625,7 @@ flowchart TD
 `a≠s，K(a,s)，D(a,s)，¬D(s,s) ⊢ ¬∀b [K(b,s) → b=s] ∧ ∃b [D(b,s) ∧ ¬D(s,s)]`
 
 <!-- generated -->
-[Lean](Wittgenstein.lean#L403)
+用于 [说已经懂得这个词以后](#说已经懂得这个词以后)　·　[Lean](Wittgenstein.lean#L403)
 <!-- /generated -->
 
 ### 在同一处痛和是同一个痛
@@ -667,7 +680,7 @@ flowchart TD
 `∃t (S(t) ∧ ¬C(t)) ⊢ ¬∀t (S(t) → C(t))`
 
 <!-- generated -->
-取用 [日记里重写 E](#日记里重写-e)　·　用于 [疼痛表现和有痛无痛](#疼痛表现和有痛无痛)　·　[Lean](Wittgenstein.lean#L452)
+取用 [日记里重写 E](#日记里重写-e)　·　用于 [疼痛表现和有痛无痛](#疼痛表现和有痛无痛)、[觉得懂了与用错的场合](#觉得懂了与用错的场合)　·　[Lean](Wittgenstein.lean#L452)
 <!-- /generated -->
 
 ### 借 E 报告血压上升
@@ -736,4 +749,102 @@ flowchart TD
 
 <!-- generated -->
 取用 [以为懂了而仍能指明错误](#以为懂了而仍能指明错误)　·　[Lean](Wittgenstein.lean#L493)
+<!-- /generated -->
+
+## 说痛、应答和指给人看
+
+### 词义说明以后的使用
+<!-- step:understandingInUse -->
+
+[§288](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=167>)从身体僵成石头、疼痛仍在继续的设想，转到日常听见「我不知道我现在这是不是疼痛」的情形。我们会想到说话者还不懂德语里这个词。维特根斯坦举了用手势和用针刺的解释方法。听者可能懂对了，懂错了，或根本没懂。他怎么懂的，往后在使用中会显出来。
+
+[§288 续段](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=168>)的三种情形以 u、v 为下标，M 记对词义说明的领会，G 记足以看出他怎样领会的用法表现。在表现已经能看出领会结果的范围，G 的同一保证 M 同一。取领会相异的两种情形，便知这些表现也须有别。这里没有规定看哪一个动作即可判断。
+
+`M∈{懂对，懂错，未懂}，∀i j (G(i)=G(j) → M(i)=M(j))，M(u)≠M(v) ⊢ G(u)≠G(v)`
+
+<!-- generated -->
+用于 [觉得懂了与用错的场合](#觉得懂了与用错的场合)　·　[Lean](Wittgenstein.lean#L502)
+<!-- /generated -->
+
+### 觉得懂了与用错的场合
+<!-- step:mistakenUse -->
+
+[§269](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=161>)列过觉得懂而用错的情形。把上式用于这个词已有这种用法证据的场合。以 u 记这个场合，v 取懂对的一种可能，S 记自以为懂。于是 u 既给出了推翻「凡自以为懂就算懂」所需的实例，又可借助使用上的区别指明领会不同的地方。
+
+`沿上述 G 与 M 的关系，S(u)，M(u)=懂错，M(v)=懂对 ⊢ G(u)≠G(v) ∧ ¬∀i [S(i) → M(i)=懂对]`
+
+<!-- generated -->
+取用 [以为懂了而仍能指明错误](#以为懂了而仍能指明错误)、[词义说明以后的使用](#词义说明以后的使用)　·　[Lean](Wittgenstein.lean#L506)
+<!-- /generated -->
+
+### 说已经懂得这个词以后
+<!-- step:questionOfUse -->
+
+[§288](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=168>)接着让说话者特意说自己知道「痛」是什么意思，拿不准的是现在这个感觉算不算痛。听者此刻只好摇头，对这种反应无从接续。前面[§246](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=152>)已经说过，在平常用法里，旁人对我是否痛可以有疑，这里的说法却难以安放。
+
+沿用前文的 D、K。以 U 记自己现在是否痛的疑语在这一游戏中有用处。若有这样的用处，便可以说这项怀疑有意义。式中保留另一人处的可能，也只在这里的游戏中排除 U。
+
+`a≠s，K(a,s)，D(a,s)，¬D(s,s)，U → D(s,s) ⊢ (∃b D(b,s)) ∧ ¬U`
+
+<!-- generated -->
+取用 [别人知道我痛与别人拿不准](#别人知道我痛与别人拿不准)　·　[Lean](Wittgenstein.lean#L514)
+<!-- /generated -->
+
+### 去掉疼痛表现以后所需的同一判准
+<!-- step:identityAfterRemoval -->
+
+[§288 末段](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=168>)又指出，倘若在思想中把感觉的表现和人的举止一并去掉，就需要为所说的感觉另找同一性的判准，那时也就有了弄错的可能。记这种撤去平常游戏的设想为 A，需要判准为 C，可能出错为 M。这是维特根斯坦对自己所受诱惑的说明。将第一句和末句连起来，并没有给前一段的谈话添加一个判断步骤。
+
+`A → C，A ∧ C → M ⊢ A → C ∧ M`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L521)
+<!-- /generated -->
+
+### 不凭判准重认时仍使用同一个说法
+<!-- step:expressionBegins -->
+
+[§289](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=168>)说不经辩明地使用一个词不等于用得不当。[§290](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=169>)随即说，我并不凭判准来辨认我的感觉，我使用同一个表达，语言游戏从这里开始。沿[§244](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=151>)已经写出的学法，在接替叫喊的说法 w 上取 §290 这次使用。记用同一表达为 S，凭判准辨认为 I，语言游戏从这里开始为 B。这次使用能表达疼痛，旁人也可理解它。以此为例足以看出，表达痛的每次使用都先经凭判准的辨认这一要求在此行不通。
+
+`依前文替代叫喊的用法，S(w)，¬I(w)，S(w) → B(w) ⊢ B(w) ∧ E(w) ∧ 可理解(w) ∧ ¬∀v [E(v) → I(v)]`
+
+<!-- generated -->
+取用 [孩子学会的一种新的疼痛表现](#孩子学会的一种新的疼痛表现)　·　[Lean](Wittgenstein.lean#L526)
+<!-- /generated -->
+
+### 以自然声音和手势代替一来一答
+<!-- step:answerInGestures -->
+
+[§310](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=175>)写一人说自己痛，听者可能相信、不信、起疑。他取「不会那么厉害吧」作回答，让我们把两句话都换成自然的声音和手势。在这段替换中，痛者的发声和听者的回应各有自己的位置。本文把发声或说话在这次交谈中所起的作用记为 f，把听者的反应记为 g。仅就能按维特根斯坦所说替换两句话的情形写式。w、r 为两句话，n、m 为相应的声音和手势。
+
+先依 §244 认出 w 在这里接替的表现，再分别作 §310 所说的两处替换。凡只取决于这一表现和回应的判断，都可以在换过以后保留。要由答话推知听者还相信在表现后面有什么，已经超出这里所记录的两项。
+
+`依 §244，f(w)=f(n)，g(r)=g(m) ⊢ E(w) ∧ ∀J [J(f(w),g(r)) ↔ J(f(n),g(m))]`
+
+<!-- generated -->
+取用 [孩子学会的一种新的疼痛表现](#孩子学会的一种新的疼痛表现)　·　[Lean](Wittgenstein.lean#L536)
+<!-- /generated -->
+
+### 只凭私下演示所缺的辨认
+<!-- step:privateShowing -->
+
+[§311](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=175>)把指给人看断牙，和想在私下向自己演示疼痛，放在一处考察。后一种演示连实际引出疼痛都用不着。想象时略微皱脸就够了。维特根斯坦问的是，在演示以前怎样知道要向自己演示什么。他说这种私下演示是一种幻觉。下式按本篇对这一问法的理解，写出其中涉及的次序。在这里以 C 记能够照着意图做这种演示，K 记事先知道所要演示的是什么。若把 K 的首次取得归给这个演示本身，就得在尚无 K 时已经能够 C。
+
+`C → K ⊢ ¬(¬K ∧ C)`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L545)
+<!-- /generated -->
+
+### 叶面引起疼痛的斑点
+<!-- step:patches -->
+
+[§312](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=176>)先用看见牙齿时的视觉感觉同痛觉相较，随后让周遭石头、植物的表面有些地方一碰就使皮肤痛。叶上的疼痛斑也可像红斑一样指出。维特根斯坦还设想，察看这些斑的形状对判断事物的重要性质有用。
+
+把叶面各处在这种接触中引起疼痛的范围记为 P。现限于能按 P 指出斑点的场合，故指出的范围 M 与 P 逐处相符。形状 F 取决于这个范围，I 表示由形状进行的一项推断。对同一叶面，按接触所得或按所指范围去作这项推断，结果相同。具体推断哪项性质，原文没有指定。[§313](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=176>)就从这里接回日常所谓指给人看。
+
+`∀x [M(x) ↔ P(x)] ⊢ F(M)=F(P) ∧ [I(F(M)) ↔ I(F(P))]`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L548)
 <!-- /generated -->

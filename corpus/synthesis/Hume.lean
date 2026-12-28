@@ -508,6 +508,112 @@ theorem approbation (a : Association X) (r : Passage a) (x y : X)
   have proceeds : r.passes y .pride .love := (circuitOfPassions q).2.1.mp pair ▸ transfer
   exact ⟨first,stops,proceeds,fun h => stops (h.symm ▸ proceeds)⟩
 
+-- T 2.2.6. The attending desire is indexed to a particular occasion
+-- of imagining the fortune of the person already loved or hated.
+structure Desire (a : Association X) (T : Type) where
+  considers : X → T → Feeling → Prop
+  wants : X → T → Feeling → Prop
+  avoids : X → T → Feeling → Prop
+  love : ∀ x t, a.occasions x .love → considers x t .delight → wants x t .delight
+  kindness : ∀ x t, a.occasions x .love → considers x t .unease → avoids x t .unease
+  hatred : ∀ x t, a.occasions x .hatred → considers x t .unease → wants x t .unease
+  anger : ∀ x t, a.occasions x .hatred → considers x t .delight → avoids x t .delight
+
+theorem affectionAndDesire (a : Association X) (d : Desire a T)
+    (x : X) (fit : a.suitable x) (kin : a.related x .companion)
+    (t : T) :
+    (a.impression x .delight → (d.considers x t .delight → d.wants x t .delight) ∧
+      (d.considers x t .unease → d.avoids x t .unease)) ∧
+    (a.impression x .unease → (d.considers x t .unease → d.wants x t .unease) ∧
+      (d.considers x t .delight → d.avoids x t .delight)) := by
+  obtain ⟨love,hate⟩ := kinAndAffection a x fit kin
+  exact ⟨fun h => ⟨d.love x t (love h),d.kindness x t (love h)⟩,
+    fun h => ⟨d.hatred x t (hate h),d.anger x t (hate h)⟩⟩
+
+theorem persistenceOfPassion (passion considers desires : T → Prop)
+    (needs : ∀ t, desires t → considers t)
+    (duration : ∃ t, passion t ∧ ¬considers t) :
+    (∃ t, passion t ∧ ¬desires t) ∧ ¬∀ t, passion t → desires t := by
+  obtain ⟨t,h,n⟩ := duration
+  have neg := fun d => n (needs t d)
+  exact ⟨⟨t,h,neg⟩,fun all => neg (all t h)⟩
+
+structure Communication (X : Type) where
+  misery : X → Prop
+  related : X → Prop
+  lively : X → Prop
+  feels : X → Prop
+  human : ∀ x, misery x → related x
+  force : ∀ x, misery x → related x → lively x
+  sympathy : ∀ x, lively x → feels x
+
+theorem sufferingBySympathy (c : Communication X) :
+    ∀ x, c.misery x → c.feels x :=
+  fun x h => c.sympathy x (c.force x h (c.human x h))
+
+theorem pityOfStrangers (c : Communication X) (friend pity : X → Prop)
+    (x : X) (pain : c.misery x) (stranger : ¬friend x)
+    (concern : ∀ y, ¬friend y → c.feels y → pity y) :
+    pity x ∧ ¬∀ y, pity y → friend y := by
+  have p := concern x stranger (sufferingBySympathy c x pain)
+  exact ⟨p,fun all => stranger (all x p)⟩
+
+theorem patience (condition usual imagines suffers felt : Prop)
+    (association : condition → usual) (fancy : usual → imagines)
+    (passage : imagines → felt) (unmoved : ¬suffers) (adversity : condition) :
+    felt ∧ ¬suffers ∧ ¬(felt → suffers) :=
+  have h := passage (fancy (association adversity))
+  ⟨h,unmoved,fun rule => unmoved (rule h)⟩
+
+theorem comparingFortunes (c : Communication X)
+    (estimate brighter pleasure : X → Prop)
+    (compareSelf : ∀ x, c.misery x → estimate x → brighter x)
+    (satisfaction : ∀ x, brighter x → pleasure x) (x : X) (h : c.misery x) :
+    c.feels x ∧ (estimate x → pleasure x) :=
+  ⟨sufferingBySympathy c x h,fun e => satisfaction x (compareSelf x h e)⟩
+
+theorem maliciousAim (c : Communication X)
+    (estimate brighter pleasure purpose wrong malice : X → Prop)
+    (compareSelf : ∀ x, c.misery x → estimate x → brighter x)
+    (satisfaction : ∀ x, brighter x → pleasure x)
+    (unprovoked : ∀ x, purpose x → ¬wrong x → malice x)
+    (x : X) (aim : purpose x) (noInjury : ¬wrong x) :
+    malice x ∧ (c.misery x → estimate x → pleasure x) :=
+  ⟨unprovoked _ aim noInjury,
+    fun h => (comparingFortunes c estimate brighter pleasure compareSelf satisfaction x h).2⟩
+
+inductive Impulse where
+  | pity | malice | benevolence | anger
+
+def aimsAt : Impulse → Feeling
+  | .pity | .benevolence => .delight
+  | .malice | .anger => .unease
+
+def avoidsWhat : Impulse → Feeling
+  | .pity | .benevolence => .unease
+  | .malice | .anger => .delight
+
+def parallelImpulse (i j : Impulse) := aimsAt i = aimsAt j ∧ avoidsWhat i = avoidsWhat j
+
+theorem similarDirection :
+    parallelImpulse .pity .benevolence ∧ parallelImpulse .malice .anger :=
+  ⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
+
+theorem throughDirection (link : Impulse → Passion → Prop)
+    (related : Impulse → Passion → Prop)
+    (first : link .benevolence .love) (second : link .anger .hatred)
+    (indirect : ∀ i j v, parallelImpulse i j → link j v → related i v) :
+    related .pity .love ∧ related .malice .hatred :=
+  ⟨indirect _ _ _ similarDirection.1 first,indirect _ _ _ similarDirection.2 second⟩
+
+theorem extendedSympathy (strong weak prospect sharesBoth parallel : Prop)
+    (transfer : strong → prospect) (narrow : weak → ¬prospect)
+    (two : strong → prospect → sharesBoth) (needs : sharesBoth → prospect)
+    (sufficient : sharesBoth → parallel) (necessary : parallel → sharesBoth) :
+    (strong → sharesBoth ∧ parallel) ∧ (weak → ¬parallel) :=
+  ⟨fun h => ⟨two h (transfer h),sufficient (two h (transfer h))⟩,
+    fun h p => narrow h (needs (necessary p))⟩
+
 -- T 3.2.2.24. The actions here are contemplated in the general survey.
 theorem remoteInjustice (remote harmful uneasy vicious : X → Prop)
     (injury : ∀ x, remote x → harmful x)
@@ -517,6 +623,12 @@ theorem remoteInjustice (remote harmful uneasy vicious : X → Prop)
   intro x h
   have felt := sympathy x (injury x h)
   exact ⟨felt,survey x felt⟩
+
+theorem sympathyAndCensure (c : Communication X) (remote vicious : X → Prop)
+    (harm : ∀ x, remote x → c.misery x)
+    (survey : ∀ x, c.feels x → vicious x) :
+    ∀ x, remote x → c.feels x ∧ vicious x :=
+  remoteInjustice remote c.misery c.feels vicious harm (sufferingBySympathy c) survey
 
 -- The uneasiness here is precisely on account of the harm to others.
 theorem publicConcern (remote harmful uneasy vicious : X → Prop)
@@ -617,6 +729,32 @@ theorem ancientManners (innocent admissible lessMoving : X → Prop) (x : X)
     (allow : ∀ y, innocent y → admissible y) :
     admissible x ∧ ¬∀ y, admissible y → ¬lessMoving y :=
   ⟨allow x custom,fun rule => rule x (allow x custom) distance⟩
+
+inductive Play where | andria | clitia
+inductive Audience where | french | english
+
+theorem comedyAbroad (offstage : Play → Prop)
+    (foreignTo enjoys sheds : Audience → Play → Prop)
+    (reserve : ∀ x, offstage x) (difference : ∀ a x, offstage x → foreignTo a x)
+    (custom : ∀ a x, foreignTo a x → ¬sheds a x)
+    (relish : ∀ a x, foreignTo a x → enjoys a x → sheds a x) :
+    ∀ a x, offstage x ∧ ¬enjoys a x :=
+  fun a x => ⟨reserve x,fun h => custom a x (difference a x (reserve x)) (relish a x (difference a x (reserve x)) h)⟩
+
+theorem allowanceAndTaste (offstage innocent admissible lessMoving : Play → Prop)
+    (foreignTo enjoys sheds : Audience → Play → Prop)
+    (reserve : ∀ x, offstage x) (difference : ∀ a x, offstage x → foreignTo a x)
+    (custom : ∀ a x, foreignTo a x → ¬sheds a x)
+    (relish : ∀ a x, foreignTo a x → enjoys a x → sheds a x)
+    (reserveInnocent : ∀ x, offstage x → innocent x)
+    (touchesLess : ∀ a x, ¬enjoys a x → lessMoving x)
+    (allow : ∀ x, innocent x → admissible x) (a : Audience) (x : Play) :
+    admissible x ∧ ¬enjoys a x ∧ ¬∀ p, admissible p → ¬lessMoving p := by
+  obtain ⟨stage,neg⟩ := comedyAbroad offstage foreignTo enjoys sheds reserve difference custom relish a x
+  obtain ⟨good,test⟩ :=
+    ancientManners innocent admissible lessMoving x (reserveInnocent x stage)
+      (touchesLess a x neg) allow
+  exact ⟨good,neg,test⟩
 
 -- ST 32. The predicates concern the very feature under consideration.
 theorem unmarkedVice (vice censured blemish admissible : X → Prop)

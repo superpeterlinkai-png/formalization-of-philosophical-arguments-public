@@ -692,4 +692,129 @@ theorem whenCompassionPrevails {kind battle pity win guard firm courage
   exact ⟨p,w,mourn w,sourceOfAchievement orders act complete abandon reside lose
     injunction kept work good rely failSource⟩
 
+theorem divisionAndRule {office names ought relying loss stop safe
+    separate different use rank : Prop}
+    (set : office → names) (limit : names → ought)
+    (misuse : relying → loss) (done : stop → safe)
+    (scatter : separate → different) (appoint : use ∧ different → office)
+    (distinguish : names → rank) :
+    separate ∧ use → office ∧ rank ∧ ought ∧ (stop → safe) ∧ (¬ loss → ¬ relying) := by
+  rintro ⟨s,a⟩
+  have c := appoint ⟨a,scatter s⟩
+  obtain ⟨n,z,f,g⟩ := namesAndStopping set limit misuse done c
+  exact ⟨c,distinguish n,z,f,g⟩
+
+theorem teacherAndResource (good teach aid use reject : X → Prop)
+    {change together : Prop} (guide : ∀ x, good x → teach x)
+    (learn : ∀ x, ¬ good x → aid x) (each : ∀ x, teach x ∨ aid x → use x)
+    (keep : ∀ x, use x → ¬ reject x) (alter : (∀ x, teach x ∨ aid x) → change)
+    (one : change → together) :
+    (∀ x, use x) ∧ ¬ (∃ x, reject x) ∧ together := by
+  have both : ∀ x, teach x ∨ aid x :=
+    fun x => (Classical.em (good x)).imp (guide x) (learn x)
+  have all := fun x => each x (both x)
+  exact ⟨all,fun ⟨x,r⟩ => keep x (all x) r,one (alter both)⟩
+
+theorem serviceThroughDeference (good teach aid use reject lower served strong heavy : X → Prop)
+    {change together : Prop} (guide : ∀ x, good x → teach x)
+    (learn : ∀ x, ¬ good x → aid x) (each : ∀ x, teach x ∨ aid x → use x)
+    (keep : ∀ x, use x → ¬ reject x) (alter : (∀ x, teach x ∨ aid x) → change)
+    (one : change → together) (lost : ∀ x, use x ∧ ¬ lower x → ¬ served x)
+    (fit : ∀ x, strong x → heavy x) :
+    ∀ x, strong x ∧ served x → heavy x ∧ use x ∧ lower x := by
+  rintro x ⟨h,s⟩
+  have u := (teacherAndResource good teach aid use reject guide learn each keep alter one).1 x
+  have oneUse := usingOthers (fun y => y = x ∧ use y) lower served
+    (fun y k => lost y ⟨k.1.2,k.2⟩) (fun y k => k.1.symm ▸ s)
+  exact ⟨fit x h,u,Classical.byContradiction fun n => oneUse ⟨x,⟨rfl,u⟩,n⟩⟩
+
+theorem skillAndStrength {Y : Type} (acts can : X → Y → Prop)
+    (able : ∀ x y, acts x y → can x y) :
+    ¬ ∃ x y, acts x y ∧ ¬ can x y :=
+  fun ⟨x,y,a,n⟩ => n (able x y a)
+
+theorem whereTheRiversGo {low flow king call : Prop} (place : low)
+    (streams : low → flow) (beneath : low → king) (unbidden : ¬ call) :
+    flow ∧ king ∧ ¬ (flow → call) :=
+  ⟨streams place,beneath place,fun h => unbidden (h (streams place))⟩
+
+theorem theReachOfTheSmall {quiet able low defer gather join yieldSmall admit
+    getsAll keepsSelf drawsAll : Prop}
+    (capacity : quiet → able) (flow : low → gather) (follow : defer → join)
+    (receive : yieldSmall → admit) (large : defer → getsAll)
+    (small : yieldSmall → keepsSelf ∧ ¬ drawsAll) :
+    quiet ∧ low ∧ defer ∧ yieldSmall → join ∧ admit ∧ getsAll ∧ keepsSelf ∧ ¬ drawsAll := by
+  intro h
+  obtain ⟨_,_,j,a⟩ := receivingTheSmall capacity flow follow receive h
+  exact ⟨j,a,large h.2.2.1,small h.2.2.2⟩
+
+inductive Below where
+  | sea
+  | greatState
+
+theorem gatheringBelow (low gather : Below → Prop) (sea : low .sea → gather .sea)
+    (great : low .greatState → gather .greatState) : ∀ t, low t → gather t := by
+  intro t
+  cases t with
+  | sea => exact sea
+  | greatState => exact great
+
+theorem tributariesAndStates (low gather : Below → Prop)
+    (sea : low .sea → gather .sea) (great : low .greatState → gather .greatState)
+    {king call quiet able defer join yieldSmall admit : Prop} (place : low .sea)
+    (beneath : low .sea → king) (unbidden : ¬ call)
+    (capacity : quiet → able) (follow : defer → join) (receive : yieldSmall → admit) :
+    gather .sea ∧ king ∧ ¬ (gather .sea → call) ∧
+    (quiet ∧ low .greatState ∧ defer ∧ yieldSmall → able ∧ gather .greatState ∧ join ∧ admit) := by
+  have flows := gatheringBelow low gather sea great
+  obtain ⟨water,k,no⟩ := whereTheRiversGo place (flows .sea) beneath unbidden
+  exact ⟨water,k,no,receivingTheSmall capacity (flows .greatState) follow receive⟩
+
+theorem fromTheValleys {low flow king call wishAbove wishFirst words behind above first light safe glad : Prop}
+    (place : low) (streams : low → flow) (beneath : low → king) (unbidden : ¬ call)
+    (lesson : low ∧ king → (wishAbove → words) ∧ (wishFirst → behind))
+    (burden : words ∧ above → light) (harm : behind ∧ first → safe)
+    (welcome : light ∧ safe → glad) :
+    wishAbove ∧ wishFirst → words ∧ behind ∧ (above ∧ first → glad) := by
+  have k := (whereTheRiversGo place streams beneath unbidden).2.1
+  exact lowerWordsAndPerson (lesson ⟨place,k⟩).1 (lesson ⟨place,k⟩).2 burden harm welcome
+
+theorem theTaxAndThePeople {tax work life hunger difficult death : Prop}
+    (food : tax → hunger) (rule : work → difficult) (risk : life → death) :
+    (¬ hunger → ¬ tax) ∧ (¬ difficult → ¬ work) ∧ (¬ death → ¬ life) :=
+  ⟨fun n t => n (food t),fun n w => n (rule w),fun n l => n (risk l)⟩
+
+theorem tricksAndEvasions {incite prevent know stirred evade subtle increase many hard : Prop}
+    (move : incite → stirred) (escape : stirred ∧ prevent ∧ know → evade)
+    (plan : evade → subtle) (grow : subtle → increase) (rule : many → hard) :
+    incite ∧ prevent ∧ know → evade ∧ increase ∧ (many → hard) := by
+  rintro ⟨a,b,c⟩
+  have e := escape ⟨move a,b,c⟩
+  exact ⟨e,grow (plan e),rule⟩
+
+theorem whatCunningStirs {incite prevent know stirred evade subtle increase many hard
+    tax work life hunger death tricks evil : Prop}
+    (move : incite → stirred) (escape : stirred ∧ prevent ∧ know → evade)
+    (plan : evade → subtle) (grow : subtle → increase) (rule : many → hard)
+    (food : tax → hunger) (burden : work → hard) (risk : life → death)
+    (classify : increase → tricks) (follows : tricks → evil) (action : incite → work) :
+    (incite ∧ prevent ∧ know → evil) ∧ (¬ hard → ¬ incite) :=
+  ⟨fun h => follows (classify ((tricksAndEvasions move escape plan grow rule h).2.1)),
+   fun n i => (theTaxAndThePeople food burden risk).2.1 n (action i)⟩
+
+theorem closingTheSource {close free without guard rule rich : Prop}
+    (still : close → free) (secure : close → without) (keep : without → guard)
+    (take : free → rule) (prosper : free → rich) :
+    close → guard ∧ rule ∧ rich :=
+  fun b => ⟨keep (secure b),withoutAffairs take prosper (still b)⟩
+
+theorem theConstantPattern {know virtue deep far returnTrue accord : Prop}
+    (name : know → virtue) (reach : virtue → deep ∧ far ∧ returnTrue)
+    (order : returnTrue → accord) :
+    know → virtue ∧ deep ∧ far ∧ accord := by
+  intro k
+  have v := name k
+  obtain ⟨d,f,r⟩ := reach v
+  exact ⟨v,d,f,order r⟩
+
 end Synthesis.Daodejing

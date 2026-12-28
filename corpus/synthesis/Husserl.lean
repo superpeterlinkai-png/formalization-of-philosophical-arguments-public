@@ -451,6 +451,118 @@ theorem determinateThroughAnother (e : Encounter c u w d z k p) (a b : J) (m n :
   obtain ⟨_,f,_,absent⟩ := sharedDetermination c u w h g a b m n i v seen missing
   exact ⟨f,absent,jointConfirmation r c u i y v own f left right⟩
 
+-- Fifth Meditation §55. Availability in a given layer can differ.
+theorem missingLayer (enc : Encounter c u w d z k p) (a b : J) (m n : Nat)
+    (i : I) (v : V) (seen : ((c.view w).line b).content n i v)
+    (lacks : ∀ y, ¬ fieldContent (c.view u) i y) :
+    objectAt c u a m = objectAt c w b n ∧ throughAnother c u i v ∧
+    fieldContent (c.view u) ≠ fieldContent (c.view w) := by
+  obtain ⟨h,g,_,_,eq⟩ := naturalIdentity c u w d z k p enc a b m n
+  have missing : ¬ shows (c.view u) a m i v := fun f => lacks v ⟨a,m,f⟩
+  have fromW := (sharedDetermination c u w h g a b m n i v seen missing).2.1
+  have there : fieldContent (c.view w) i v :=
+    ⟨b,n,((oneCenter (c.view w) b n).2 i v).mpr seen⟩
+  exact ⟨eq,fromW,fun same => lacks v (same.symm ▸ there)⟩
+
+theorem layerWithoutOpposition (i : I) (v : V) (report : throughAnother c u i v)
+    (lacks : ∀ y, ¬ fieldContent (c.view u) i y) :
+    throughAnother c u i v ∧ ¬ ∃ y, fieldContent (c.view u) i y ∧ y ≠ v :=
+  ⟨report,fun ⟨y,h,_⟩ => lacks y h⟩
+
+theorem normalBasis {W : Type} (unusual normal animal : W → Prop) (varies : W → W → Prop)
+    (reference : ∀ x, unusual x → ∃ y, normal y ∧ varies x y)
+    (asVariant : ∀ x, animal x → unusual x)
+    (x : W) (experienced : animal x) :
+    unusual x ∧ ∃ y, normal y ∧ varies x y :=
+  ⟨asVariant x experienced,reference x (asVariant x experienced)⟩
+
+-- Keep both records of an incompatible pair apart from a later
+-- corrected, concordant content. No choice of a culprit is made.
+theorem revisingConflict (i : I) (v y : V)
+    (own : fieldContent (c.view u) i v) (other : throughAnother c u i y) (diff : v ≠ y)
+    (a b : I → V → Prop)
+    (left : incorporates r a) (right : incorporates r b) :
+    (¬ ∃ l : Line X I V, incorporates l (fieldContent (c.view u)) ∧
+      incorporates l (throughAnother c u)) ∧ ¬(a i v ∧ b i y) := by
+  refine ⟨conflictOfReadings c u i v y own other diff,?_⟩
+  exact fun h => diff (coherent r i v y (left _ _ h.1) (right _ _ h.2))
+
+-- §56. Mutual presence in the two perceptual fields, when actual.
+theorem otherForEach (ours : c.empathy u w) (theirs : c.empathy w u) :
+    (c.body u w ∧ c.body w u) ∧ (c.given u w ∧ c.given w u) ∧
+      (¬ c.original u w ∧ ¬ c.original w u) := by
+  obtain ⟨a,b,g⟩ := experienceOfAnother c u w ours
+  obtain ⟨x,y,z'⟩ := experienceOfAnother c w u theirs
+  exact ⟨⟨a,x⟩,⟨b,y⟩,g,z'⟩
+
+-- §58. A communicative act goes from an I to a Thou.
+structure Social (P A : Type) where
+  addresses : A → P → P → Prop
+  communicates : P → P → Prop
+  medium : ∀ i j, communicates i j → ∃ a, addresses a i j
+
+variable {Acts : Type} (soc : Social People Acts)
+
+theorem intentionalAddress
+    (requires : ∀ a i j, soc.addresses a i j → c.empathy i j)
+    (communicate : soc.communicates u w) :
+    (∃ a, soc.addresses a u w) ∧ c.body u w ∧ c.given u w ∧ ¬ c.original u w := by
+  obtain ⟨a,h⟩ := soc.medium u w communicate
+  exact ⟨⟨a,h⟩,experienceOfAnother c u w (requires _ _ _ h)⟩
+
+theorem reciprocalCommunication
+    (requires : ∀ a i j, soc.addresses a i j → c.empathy i j)
+    (going : soc.communicates u w) (coming : soc.communicates w u) :
+    (∃ a b, soc.addresses a u w ∧ soc.addresses b w u) ∧
+    (c.given u w ∧ c.given w u) ∧ (¬ c.original u w ∧ ¬ c.original w u) := by
+  obtain ⟨⟨a,h⟩,_⟩ := intentionalAddress c u w soc requires going
+  obtain ⟨⟨b,k'⟩,_⟩ := intentionalAddress c w u soc requires coming
+  exact ⟨⟨a,b,h,k'⟩,(otherForEach c u w (requires _ _ _ h) (requires _ _ _ k')).2⟩
+
+theorem higherPerson {G : Type} (group : G) (higher community spiritual : G → Prop)
+    (special : ∀ g, higher g → community g)
+    (objectivity : ∀ g, community g → spiritual g) (given : higher group) :
+    community group ∧ spiritual group :=
+  ⟨special _ given,objectivity _ (special _ given)⟩
+
+-- §58. The same nature can underlie different cultural environments.
+theorem severalCultures {Environment World : Type}
+    (milieu : People → Environment) (nature : People → World)
+    (common : ∀ a b, nature a = nature b)
+    (different : milieu u ≠ milieu w) :
+    nature u = nature w ∧ ¬ ∃ f : World → Environment, ∀ a, f (nature a) = milieu a := by
+  refine ⟨common u w,?_⟩
+  rintro ⟨f,h⟩
+  exact different ((h u).symm.trans ((congrArg f (common u w)).trans (h w)))
+
+theorem historicalAccess {G : Type} (g : G)
+    (member immediate canDeepen : People → G → Prop)
+    (native : ∀ a, member a g → canDeepen a g)
+    (specific : ∀ a, immediate a g → member a g)
+    (inGroup : member u g) (outside : ¬ member w g) :
+    canDeepen u g ∧ ¬ immediate w g ∧ u ≠ w :=
+  ⟨native _ inGroup,fun h => outside (specific _ h),fun eq => outside (eq ▸ inGroup)⟩
+
+theorem accessByStages (understands advance : Nat → Prop)
+    (first : understands 0)
+    (progress : ∀ i, understands i → advance i → understands (i+1))
+    (n : Nat) (work : ∀ i, i < n → advance i) :
+    understands n := by
+  induction n with
+  | zero => exact first
+  | succ n ih =>
+    exact progress n (ih (fun i h => work i (Nat.lt_trans h (Nat.lt_succ_self n))))
+      (work n (Nat.lt_succ_self n))
+
+theorem presentThroughPast (understands advance : Nat → Prop)
+    (first : understands 0)
+    (progress : ∀ i, understands i → advance i → understands (i+1))
+    (n : Nat) (work : ∀ i, i < n → advance i)
+    (past easier : Prop) (renew : understands n → past → easier) (reached : past) :
+    understands n ∧ easier := by
+  have h := accessByStages understands advance first progress n work
+  exact ⟨h,renew h reached⟩
+
 -- VI.8, 11–12, 16. Conditions on the content of a possible synthesis.
 -- The fulfilment of the identifying part is given separately; it
 -- cannot be inferred from equality in the type of poles.

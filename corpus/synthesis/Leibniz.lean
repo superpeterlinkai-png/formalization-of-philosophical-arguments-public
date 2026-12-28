@@ -254,6 +254,63 @@ theorem subordinateLives {B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.u
   obtain ⟨s,sub,there,ne⟩ := o.members w r h.1 h.2.2
   exact ⟨r,s,path,sub,h,every s there,ne,mirror _ _ h.1 there ne.symm⟩
 
+-- §§65–68. A material portion can contain living beings without
+-- itself counting as one of the living things that it contains.
+structure Portion (F B : Type) where
+  part : F → F → Prop
+  movement : F → Prop
+  divides : ∀ f, ∃ q, part q f ∧ movement q
+  contains : F → B → Prop
+  life : ∀ f, ∃ y, contains f y
+
+theorem subsistingDivision {B : Type} (p : Portion F B) (f : F) (n : Nat) :
+    ∃ r q y, LivingDepth p.part f n r ∧ p.part q r ∧ p.movement q ∧ p.contains q y := by
+  have layer : ∃ r, LivingDepth p.part f n r := by
+    induction n with
+    | zero => exact ⟨f,.start⟩
+    | succ n ih =>
+      obtain ⟨u,h⟩ := ih
+      obtain ⟨r,a,_⟩ := p.divides u
+      exact ⟨r,.within h a⟩
+  obtain ⟨r,h⟩ := layer
+  obtain ⟨q,a,b⟩ := p.divides r
+  obtain ⟨y,l⟩ := p.life q
+  exact ⟨r,q,y,h,a,b,l⟩
+
+theorem waterBetweenFish {B : Type} (p : Portion F B) (water : F)
+    (fish : F → Prop) (liquid : ¬fish water) (n : Nat) :
+    ¬fish water ∧ ∃ r q y, LivingDepth p.part water n r ∧ p.part q r ∧
+      p.movement q ∧ p.contains q y :=
+  ⟨liquid,subsistingDivision p water n⟩
+
+theorem inEveryDrop {B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
+    (here : ∀ z w, c.makes z w → HasComposite a d w) (o : Organism a B)
+    (p : Portion F B) (drop : B → F → Prop) :
+    ∃ z w b, Realized c z w ∧ ∀ n, ∃ r s, LivingDepth o.within b n r ∧
+      o.within s r ∧ o.lead s ≠ o.lead r ∧ Organized o w s ∧
+      ∀ f, drop s f → ∀ j, ∃ u q y, LivingDepth p.part f j u ∧ p.part q u ∧
+        p.movement q ∧ p.contains q y := by
+  obtain ⟨z,w,b,h,_,layers⟩ := subordinateLives g wholeHasGround c a d here o
+  refine ⟨z,w,b,h,?_⟩
+  intro n
+  obtain ⟨r,s,path,memb,_,organized,diff,_⟩ := layers n
+  exact ⟨r,s,path,memb,diff,organized,fun f _ j => subsistingDivision p f j⟩
+
+theorem confusedShoal {B : Type} (p : Portion F B) (pond : F)
+    (fish seen : B → Prop) (existsFish : ∃ y, p.contains pond y ∧ fish y) (stir : Prop) (appearance : stir)
+    (distance : ∀ y, p.contains pond y → fish y → ¬seen y) :
+    stir ∧ (∃ y, p.contains pond y ∧ fish y ∧ ¬seen y) ∧ ¬∀ y, p.contains pond y → fish y → seen y := by
+  obtain ⟨y,h,f⟩ := existsFish
+  exact ⟨appearance,⟨y,h,f,distance y h f⟩,fun discern => distance y h f (discern y h f)⟩
+
+theorem senseAndMemory (gathered stronger distinctTrace echo sensation : Prop)
+    (union : gathered → stronger) (adjustment : stronger → distinctTrace)
+    (sense : sensation ↔ distinctTrace ∧ echo) (rays : gathered) :
+    distinctTrace ∧ (sensation ↔ echo) :=
+  have h := adjustment (union rays)
+  ⟨h,fun s => (sense.mp s).2,fun e => sense.mpr ⟨h,e⟩⟩
+
 -- §§71–72. The indices are successive partial alterations. The overlap
 -- of neighbouring stages gives no fixed organ for all subsequent stages.
 structure Changes (B O : Type) where
@@ -519,6 +576,83 @@ theorem equalTimesForCE (t : Nat) (positive : 0 < t) :
   have late := combine (actionAndTime 2 _ 1 t rfl).1 (actionAndTime 1 _ 14 t rfl).1
   exact early.trans ((Nat.add_mul _ _ t).symm.trans
     (((forceAndInterval _ _ t positive).mpr total).trans ((Nat.add_mul _ _ t).trans late.symm)))
+
+-- Essay de dynamique, absorption in soft bodies. Effects accounted
+-- for by the small parts are excluded from the motion of the masses.
+theorem absorbedForce (a b v y x z loss : Int)
+    (balance : a*(v*v) + b*(y*y) = a*(x*x) + b*(z*z) + loss)
+    (absorbed : 0 < loss) (progress : a*v+b*y = a*x+b*z) :
+    a*(x*x) + b*(z*z) < a*(v*v) + b*(y*y) ∧ v-y ≠ z-x := by
+  refine ⟨by omega,fun rel => ?_⟩
+  have same := forceInCollision a b v y x z rel progress
+  omega
+
+theorem commonSpeed (a b v y c : Int) (mass : 0 < a+b)
+    (progress : a*v+b*y = a*c+b*c) :
+    (a+b)*c = a*v+b*y ∧ ∀ d, a*v+b*y = a*d+b*d → d = c := by
+  rw [←Int.add_mul] at progress
+  refine ⟨progress.symm,?_⟩
+  intro d eq
+  rw [←Int.add_mul] at eq
+  exact Int.eq_of_mul_eq_mul_left (by omega : a+b ≠ 0) (eq.symm.trans progress)
+
+theorem aroundCenter (a v c : Int) :
+    a*((v-c)*(v-c)) = a*(v*v) - (a*v)*c - (a*v)*c + (a*c)*c := by
+  rw [Int.sub_mul,Int.mul_sub v,Int.mul_sub c,Int.mul_comm c v,
+    Int.mul_sub,Int.mul_sub,Int.mul_sub,Int.mul_assoc a v,Int.mul_assoc a c]
+  omega
+
+theorem lossInClay (a b v y c : Int) (mass : 0 < a+b)
+    (progress : a*v+b*y = a*c+b*c) :
+    a*(v*v)+b*(y*y) = (a*c+b*c)*c + (a*((v-c)*(v-c)) + b*((y-c)*(y-c))) := by
+  have h := congrArg (fun s => s*c) (commonSpeed a b v y c mass progress).1
+  dsimp at h
+  rw [Int.add_mul,Int.add_mul,Int.add_mul] at h
+  rw [aroundCenter,aroundCenter,Int.add_mul]
+  omega
+
+theorem squareOfDeviation (a v c : Int) (mass : 0 < a) :
+    0 ≤ a*((v-c)*(v-c)) ∧ (v ≠ c → 0 < a*((v-c)*(v-c))) := by
+  have pos : v ≠ c → 0 < a*((v-c)*(v-c)) := by
+    intro ne
+    apply Int.mul_pos mass
+    by_cases h : v > c
+    · exact Int.mul_pos (by omega) (by omega)
+    · have p : 0 < -(v-c) := by omega
+      have sq := Int.mul_pos p p
+      rwa [Int.neg_mul_neg] at sq
+  refine ⟨?_,pos⟩
+  by_cases e : v = c
+  · simp [e]
+  · have := pos e
+    omega
+
+theorem clayTogether (a b v y c : Int) (ma : 0 < a) (mb : 0 < b)
+    (approach : y < v) (progress : a*v+b*y = a*c+b*c) :
+    let loss := a*((v-c)*(v-c)) + b*((y-c)*(y-c))
+    0 < loss ∧ a*(v*v)+b*(y*y) = a*(c*c)+b*(c*c)+loss ∧
+      a*(c*c)+b*(c*c) < a*(v*v)+b*(y*y) ∧ v-y ≠ c-c := by
+  intro loss
+  have eq := lossInClay a b v y c (by omega) progress
+  rw [Int.add_mul,Int.mul_assoc a c,Int.mul_assoc b c] at eq
+  obtain ⟨u,q⟩ := squareOfDeviation a v c ma
+  obtain ⟨w,r⟩ := squareOfDeviation b y c mb
+  have h : 0 < loss := by
+    change 0 < a*((v-c)*(v-c)) + b*((y-c)*(y-c))
+    by_cases e : v = c
+    · have := r (by omega)
+      omega
+    · have := q e
+      omega
+  exact ⟨h,eq,absorbedForce a b v y c c loss eq h progress⟩
+
+theorem hiddenAction (a b v y c : Int) (ma : 0 < a) (mb : 0 < b)
+    (approach : y < v) (progress : a*v+b*y = a*c+b*c) (t : Nat) (duration : 0 < t) :
+    ∃ l : Int, 0 < l*t ∧
+      a*(v*v)*t+b*(y*y)*t = a*(c*c)*t+b*(c*c)*t+l*t := by
+  obtain ⟨h,eq,_⟩ := clayTogether a b v y c ma mb approach progress
+  refine ⟨_,Int.mul_pos h (by omega : (0:Int) < t),?_⟩
+  rw [←Int.add_mul,eq,Int.add_mul,Int.add_mul]
 
 -- An isolated elastic encounter is a special case of the bodily history.
 theorem preparedMotion {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)

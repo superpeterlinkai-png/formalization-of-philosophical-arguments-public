@@ -348,6 +348,119 @@ theorem measuredBuilding (r : Reckoning T M)
   obtain ⟨i,j,count⟩ := inTime t h
   exact ⟨act,n,i,j,(r.marks t i j count).1,(r.number i j).mpr ⟨t,count⟩,count⟩
 
+-- Physics VI.1. The putative constituents of a continuum must meet.
+theorem partlessLimits (limit proper : Prop) (distinct : limit → proper)
+    (partless : ¬ proper) : ¬ limit :=
+  fun h => partless (distinct h)
+
+theorem noPointSum (composed join touch limit proper whole apart : Prop)
+    (meet : composed → join ∨ touch) (one : join → limit)
+    (distinct : limit → proper) (partless : ¬ proper)
+    (contact : touch → proper ∨ whole) (overlap : whole → ¬ apart)
+    (parts : composed → apart) : ¬ composed := by
+  intro h
+  have no := partlessLimits limit proper distinct partless
+  cases meet h with
+  | inl j => exact no (one j)
+  | inr t => exact (contact t).elim partless (fun a => overlap a (parts h))
+
+-- VI.2. Each time is available to a slower mover. Re-use the
+-- same pair over the shorter distance covered in the shorter time.
+structure Race (r : Reckoning T M) (D : Type) where
+  slow : T → T → D → Prop
+  fast : T → T → D → Prop
+  less : D → D → Prop
+  available : ∀ i j, r.elapses i j → ∃ d, slow i j d
+  comparison : ∀ i j d, slow i j d → ∃ u, fast i u d ∧ r.elapses i u ∧
+    (r.elapses u j ∨ u = j ∨ r.elapses j u)
+  ahead : ∀ i u d, fast i u d → ∃ e, slow i u e ∧ less e d
+  excluded : ∀ i j u d e, slow i j d → slow i u e →
+    (u = j ∨ r.elapses j u) → ¬ less e d
+
+section
+variable {D : Type} (r : Reckoning T M) (q : Race r D)
+
+theorem earlierArrival (i j : T) (d : D) (run : q.slow i j d) :
+    ∃ u e, r.elapses i u ∧ r.elapses u j ∧ q.fast i u d ∧ q.slow i u e ∧ q.less e d := by
+  obtain ⟨u,h,time,ord⟩ := q.comparison i j d run
+  obtain ⟨e,sl,lt⟩ := q.ahead i u d h
+  exact ⟨u,e,time,ord.resolve_right (fun bad => q.excluded i j u d e run sl bad lt),h,sl,lt⟩
+
+def Further (i : T) : Nat → T → D → Prop
+  | 0,j,d => q.slow i j d
+  | n+1,j,d => q.slow i j d ∧ ∃ u e, r.elapses i u ∧ r.elapses u j ∧
+      q.fast i u d ∧ q.less e d ∧ Further i n u e
+
+theorem alternateCuts (i j : T) (d : D) (run : q.slow i j d) (n : Nat) :
+    Further r q i n j d := by
+  induction n generalizing j d with
+  | zero => exact run
+  | succ n ih =>
+    obtain ⟨u,e,a,b,h,sl,lt⟩ := earlierArrival r q i j d run
+    exact ⟨run,u,e,a,b,h,lt,ih u e sl⟩
+
+-- The two resulting durations can themselves be taken for division.
+def Divisions {S : Type} (span : S → S → Prop) : Nat → S → S → Prop
+  | 0,i,j => span i j
+  | n+1,i,j => ∃ u, Divisions span n i u ∧ Divisions span n u j
+
+theorem measuredParts (i j : T) (span : r.elapses i j) (q' : Race r D) :
+    ∃ u, r.elapses i u ∧ r.elapses u j ∧ r.earlier i u ∧ r.earlier u j := by
+  obtain ⟨d,h⟩ := q'.available _ _ span
+  obtain ⟨u,_,a,b,_⟩ := earlierArrival r q' i j d h
+  exact ⟨u,a,b,(numberedChange r i u a).1,(numberedChange r u j b).1⟩
+
+theorem timeContinuous (q' : Race r D) (i j : T) (span : r.elapses i j) (n : Nat) :
+    Divisions r.elapses n i j := by
+  induction n generalizing i j with
+  | zero => exact span
+  | succ n ih =>
+    obtain ⟨u,h,g,_⟩ := measuredParts r i j span q'
+    exact ⟨u,ih _ _ h,ih _ _ g⟩
+
+theorem noLeastDuration (q' : Race r D) (i j : T) (span : r.elapses i j) :
+    ¬ (∀ u, r.elapses i u → ¬ r.elapses u j) := by
+  obtain ⟨u,h,g⟩ : ∃ u, r.elapses i u ∧ r.elapses u j := timeContinuous r q' i j span 1
+  exact fun least => least u h g
+
+-- VI.4. A single uninterrupted motion, indexed by its bounds.
+theorem motionByTime (q' : Race r D) (i j : T) (m : M) (act : r.counted m i j)
+    (restrict : ∀ a b u, r.counted m a b → r.elapses a u → r.elapses u b →
+      r.counted m a u ∧ r.counted m u b) (n : Nat) :
+    Divisions (r.counted m) n i j := by
+  induction n generalizing i j with
+  | zero => exact act
+  | succ n ih =>
+    have time := (r.number i j).mpr ⟨m,act⟩
+    obtain ⟨u,l,h,_⟩ := measuredParts r i j time q'
+    obtain ⟨a,b⟩ := restrict _ _ u act l h
+    exact ⟨u,ih _ _ a,ih _ _ b⟩
+
+theorem boundedPassage (q' : Race r D) (i j : T) (d : D) (run : q'.slow i j d)
+    (span : r.elapses i j) (finiteEnds : T → T → Prop) (ends : finiteEnds i j) :
+    finiteEnds i j ∧ (∀ n, Further r q' i n j d) ∧
+    (∀ n, Divisions r.elapses n i j) :=
+  ⟨ends,alternateCuts r q' i j d run,timeContinuous r q' i j span⟩
+
+theorem distanceByTime {X : Type} (q' : Race r D) (i j : T) (m : M)
+    (act : r.counted m i j)
+    (restrict : ∀ a b u, r.counted m a b → r.elapses a u → r.elapses u b →
+      r.counted m a u ∧ r.counted m u b)
+    (atPlace : T → X) (length : X → X → Prop)
+    (cross : ∀ a b, r.counted m a b → length (atPlace a) (atPlace b))
+    (n : Nat) : Divisions length n (atPlace i) (atPlace j) := by
+  have transfer : ∀ k a b, Divisions (r.counted m) k a b →
+      Divisions length k (atPlace a) (atPlace b) := by
+    intro k
+    induction k with
+    | zero => exact cross
+    | succ k ih =>
+      intro a b h
+      obtain ⟨u,l,g⟩ := h
+      exact ⟨atPlace u,ih a u l,ih u b g⟩
+  exact transfer n i j (motionByTime r q' i j m act restrict n)
+end
+
 -- VIII.1. Each now is a limit on both sides.
 def TwoSided (r : Reckoning T M) : Prop :=
   ∀ t, (∃ i, r.elapses i t) ∧ ∃ j, r.elapses t j
@@ -687,6 +800,57 @@ theorem constitutionalShift (inclinesPopular inclinesRich pullsBack polityRevers
     (opposite : pullsBack → toDemocracy) (other : polityReverses → toOligarchy) :
     (inclinesPopular ∨ pullsBack → toDemocracy) ∧ (inclinesRich ∨ polityReverses → toOligarchy) :=
   ⟨fun x => x.elim popular opposite,fun x => x.elim wealthy other⟩
+
+-- V.3. Relative change in the sizes of two parts.
+theorem wartimeLoss (a b c d : Nat) (relative : b * c < a * d)
+    (balanced : Prop) (proportion : balanced → shares a b c d) :
+    ¬ shares a b c d ∧ ¬ balanced := by
+  have fail : ¬ shares a b c d := fun eq => Nat.ne_of_lt relative eq.symm
+  exact ⟨fail,fun h => fail (proportion h)⟩
+
+-- V.7, V.8. Only the property condition of an office is tested.
+def admitted (threshold wealth : Nat) := threshold ≤ wealth
+
+theorem lowerAssessment {before after : Nat} (lower : after < before) :
+    (∀ w, admitted before w → admitted after w) ∧
+    ∃ w, admitted after w ∧ ¬ admitted before w :=
+  ⟨fun _ h => Nat.le_trans (Nat.le_of_lt lower) h,
+   after,Nat.le_refl _,Nat.not_le.mpr lower⟩
+
+theorem repeatedCommand {elapsed interval : Nat} (early : elapsed < interval)
+    (permitted newLaw : Prop) (change : newLaw) (newRule : newLaw → permitted) :
+    ¬ interval ≤ elapsed ∧ permitted :=
+  ⟨Nat.not_le.mpr early,newRule change⟩
+
+theorem thuriiCouncillors {elapsed : Nat} (early : elapsed < 5)
+    (allowed repeal further intact : Prop) (agreed : repeal)
+    (removed : repeal → allowed) (more : further) (altered : further → ¬ intact) :
+    (¬ 5 ≤ elapsed ∧ allowed) ∧ ¬ (repeal → intact) :=
+  ⟨repeatedCommand early allowed repeal agreed removed,fun h => altered more (h agreed)⟩
+
+theorem repeatedExpense (unit bound : Nat) (positive : 0 < unit) (small : unit < bound) :
+    unit < bound ∧ ∃ times, ¬ times * unit < bound := by
+  have h := Nat.mul_le_mul_left bound (show 1 ≤ unit from positive)
+  rw [Nat.mul_one] at h
+  exact ⟨small,bound,Nat.not_lt.mpr h⟩
+
+theorem assessmentRatio (old total factor : Nat) (growth : 1 < factor) :
+    shares total (factor * total) old (factor * old) ∧
+    (∀ w, admitted (factor * old) (factor * w) ↔ admitted old w) := by
+  have positive := Nat.lt_trans Nat.zero_lt_one growth
+  constructor
+  · unfold shares
+    rw [Nat.mul_left_comm, Nat.mul_assoc]
+  · intro w
+    exact ⟨fun h => Nat.le_of_mul_le_mul_left h positive,Nat.mul_le_mul_left factor⟩
+
+theorem unalteredAssessment (old total factor : Nat)
+    (growth : 1 < factor) (threshold : 0 < old) :
+    (∃ w, admitted old w ∧ ¬ admitted (factor * old) w) ∧
+    (∀ w, admitted (factor * old) (factor * w) ↔ admitted old w) := by
+  have larger : old < factor * old := by
+    simpa using Nat.mul_lt_mul_of_pos_right growth threshold
+  exact ⟨(lowerAssessment larger).2,(assessmentRatio old total factor growth).2⟩
 
 theorem moderateKingship {C : Type} (common correct : C → Prop)
     (rules : C → Rulers) (kind : C → Constitution → Prop)

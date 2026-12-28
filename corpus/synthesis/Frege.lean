@@ -438,4 +438,105 @@ theorem countAtException (vb : diagonalReturn e) :
     rw [← same] at s
     exact noReturn r hn (firstStep s)
 
+-- GGA I §11 and the calculations of the Nachwort, 263–265.
+def sole (a x : A) := a = x
+def one := num r (fun x => x = zero r)
+variable (det : A → A)
+def sixth := ∀ a, det (e (sole a)) = a
+
+theorem oneByDescription (six : sixth e det) :
+    (∀ a b, e (sole a) = e (sole b) ↔ a = b) ∧
+    ∀ t f, e (sole t) = t ∧ e (sole f) = f → det t = t ∧ det f = f := by
+  have fixed := fun x (h : e (sole x) = x) => (congrArg det h.symm).trans (six x)
+  refine ⟨fun a b => ⟨fun h => ?_,fun h => congrArg (fun x => e (sole x)) h⟩,
+    fun t f h => ⟨fixed t h.1,fixed f h.2⟩⟩
+  exact (six a).symm.trans ((congrArg det h).trans (six b))
+
+variable (P : A → Prop)
+
+theorem emptyDescription (empty : ∀ x, ¬P x)
+    (test : courseTest P (sole (e P)) (e P) (e (sole (e P)))) (six : sixth e det) :
+    e P = e (sole (e P)) ∧ det (e P) = e P ∧ ∀ a, e (sole a) = e P → a = e P := by
+  have eq := test.mpr fun x n => propext
+    ⟨fun hx => (empty x hx).elim,fun h => (n.1 (Eq.symm h)).elim⟩
+  exact ⟨eq,(congrArg det eq).trans (six (e P)),
+    fun a h => ((oneByDescription e det six).1 a (e P)).mp (h.trans eq)⟩
+
+theorem ownOnly (own : ∀ x, P x ↔ e P = x)
+    (test : courseTest P (sole (e P)) (e P) (e (sole (e P)))) (six : sixth e det) :
+    det (e P) = e P ∧ num r P = one r ∧ num r (retrieved e P) = zero r := by
+  have eq := forwardCourse test (fun x => propext (own x))
+  exact ⟨(congrArg det eq).trans (six (e P)),
+    (oneObject r P).mpr ⟨e P,(own _).mpr rfl,fun x h => ((own x).mp h).symm⟩,
+    (countZero r _).mpr fun x h => h.2 ((own x).mp h.1).symm⟩
+
+theorem otherOnly (a : A) (ne : a ≠ e P)
+    (other : ∀ x, x ≠ e P → (P x ↔ a = x))
+    (test : courseTest P (sole a) (e P) (e (sole a))) (six : sixth e det) :
+    e P = e (sole a) ∧ det (e P) = a ∧ num r (retrieved e P) = one r := by
+  have eq := test.mpr fun x n => propext (other x n.1)
+  exact ⟨eq,(congrArg det eq).trans (six a),
+    (oneObject r _).mpr ⟨a,⟨(other a ne).mpr rfl,ne⟩,fun x h => ((other x h.2).mp h.1).symm⟩⟩
+
+theorem withOrWithoutCourse (a : A) (ne : a ≠ e P)
+    (other : ∀ x, x ≠ e P → (P x ↔ a = x))
+    (test : courseTest P (sole a) (e P) (e (sole a))) (six : sixth e det) :
+    det (e P) = a ∧ num r (retrieved e P) = one r ∧
+    (P (e P) → step r (one r) (num r P)) ∧ (¬ P (e P) → num r P = one r) := by
+  obtain ⟨_,w,n⟩ := otherOnly r e det P a ne other test six
+  refine ⟨w,n,fun h => ⟨P,e P,h,n,rfl⟩,fun h => ?_⟩
+  have all : P = retrieved e P := funext fun x => propext
+    ⟨fun hx => ⟨hx,fun eq => h (eq ▸ hx)⟩,fun hx => hx.1⟩
+  exact (congrArg (num r) all).trans n
+
+theorem manyOutside {a b : A} (ne : a ≠ b) (ha : retrieved e P a) (hb : retrieved e P b)
+    (test : ∀ c, courseTest P (sole c) (e P) (e (sole c)))
+    (defaultVal : (¬∃ c, e (sole c) = e P) → det (e P) = e P) :
+    (¬∃ c, e (sole c) = e P) ∧ det (e P) = e P ∧ num r (retrieved e P) ≠ one r := by
+  have no : ¬∃ c, e (sole c) = e P := by
+    rintro ⟨c,h⟩
+    have same := fun x => (twoReturns (test c) h.symm x).1
+    have ca : c = a := (Iff.of_eq (same a ha.2)).mp ha.1
+    have cb : c = b := (Iff.of_eq (same b hb.2)).mp hb.1
+    exact ne (ca.symm.trans cb)
+  refine ⟨no,defaultVal no,fun eq => ?_⟩
+  obtain ⟨_,_,unique⟩ := (oneObject r _).mp eq
+  exact ne ((unique a ha).trans (unique b hb).symm)
+
+theorem substitutionInReturn {x : A} (ne : x ≠ e P) :
+    ∀ F : Prop → Prop, F (P x) ↔ F (retrieved e P x) := by
+  have self : courseTest P P (e P) (e P) := ⟨fun _ _ _ => rfl,fun _ => rfl⟩
+  have h := (recapturedArgument e self rfl).2 x ne
+  exact fun F => sameArgument (propext h.symm) F
+
+variable (read : A → A → Prop)
+def opposite (x : A) := ¬read x x
+def atCourse (x : A) := read x (e (opposite read))
+
+theorem blockedSubstitution
+    (ret : ∀ x, atCourse e read x ↔ retrieved e (opposite read) x) :
+    let h := e (opposite read)
+    opposite read h ∧ ¬atCourse e read h ∧
+    ∀ x, (opposite read x ∧ ¬atCourse e read x) ↔ x = h := by
+  intro h
+  have neg : ¬atCourse e read h := fun r => ((ret h).mp r).2 rfl
+  refine ⟨neg,neg,fun x => ⟨fun hyp => ?_,?_⟩⟩
+  · apply Classical.byContradiction
+    intro nx
+    exact hyp.2 ((ret x).mpr ((substitutionInReturn e (opposite read) nx id).mp hyp.1))
+  · rintro rfl
+    exact ⟨neg,neg⟩
+
+theorem diagonalNumber
+    (ret : ∀ x, atCourse e read x ↔ retrieved e (opposite read) x) :
+    step r (num r (atCourse e read)) (num r (opposite read)) ∧
+    (natural r (num r (atCourse e read)) → num r (atCourse e read) ≠ num r (opposite read)) := by
+  have edge : step r (num r (atCourse e read)) (num r (opposite read)) :=
+    ⟨opposite read,e (opposite read),(blockedSubstitution e read ret).1,
+      congrArg (num r) (show retrieved e (opposite read) = atCourse e read from
+        funext fun x => propext (ret x).symm),rfl⟩
+  refine ⟨edge,fun n eq => ?_⟩
+  rw [← eq] at edge
+  exact noReturn r n (firstStep edge)
+
 end Synthesis.Frege

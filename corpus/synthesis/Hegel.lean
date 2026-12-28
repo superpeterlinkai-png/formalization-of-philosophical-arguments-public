@@ -485,6 +485,62 @@ theorem injuryToThePublic (f : j.first offence) (r : j.againstRight offence)
   exact ⟨hurt,publicProsecution j offence reply f r c court privateAct punishment
     impartial penalty (office hurt takenUp)⟩
 
+-- §214. The two numbers are Hegel's own illustration of the limit.
+theorem neighbouringMeasures (within : Nat → Prop)
+    (a : within 40) (b : within 39) :
+    ¬ ∃ n, ∀ m, within m ↔ m = n := by
+  rintro ⟨n,h⟩
+  exact (by decide : (40 : Nat) ≠ 39) (((h 40).mp a).trans ((h 39).mp b).symm)
+
+theorem definiteSentence (within decided : Nat → Prop)
+    (a : within 40) (b : within 39) (chosen : ∃ n, decided n)
+    (bounds : ∀ n, decided n → within n)
+    (one : ∀ m n, decided m → decided n → m = n) :
+    ∃ n, decided n ∧ within n ∧ ¬ ∀ m, within m → decided m := by
+  obtain ⟨n,h⟩ := chosen
+  refine ⟨n,h,bounds n h,fun all => neighbouringMeasures within a b ?_⟩
+  exact ⟨n,fun m => ⟨fun k => one m n (all m k) h,fun e => e.symm ▸ bounds n h⟩⟩
+
+-- §§222,225–227. Preparation and submission of a particular case.
+structure Hearing (A : Type) where
+  evidence : A → Prop
+  found : A → Prop
+  qualified : A → Prop
+  ready : A → Prop
+  applyLaw : A → Prop
+  decision : A → Prop
+  proof : ∀ x, found x → evidence x
+  prepare : ∀ x, found x → qualified x → ready x
+  application : ∀ x, decision x → ready x ∧ applyLaw x
+
+variable (hearing : Hearing Act)
+
+theorem findingTheCase (fact : hearing.found offence) (kind : hearing.qualified offence) :
+    hearing.evidence offence ∧ hearing.ready offence ∧
+      (¬hearing.applyLaw offence → ¬hearing.decision offence) :=
+  ⟨hearing.proof offence fact,hearing.prepare offence fact kind,
+    fun absent h => absent (hearing.application offence h).2⟩
+
+theorem caseUnderLaw (fact : hearing.found offence) (kind : hearing.qualified offence)
+    (f : j.first offence) (r : j.againstRight offence) (c : j.cancels reply offence)
+    (court privateAct punishment : Act → Prop)
+    (impartial : ∀ a, court a → ¬ privateAct a)
+    (penalty : ∀ a b, j.restored a → j.cancels b a → court b → punishment b)
+    (judge : hearing.ready offence → hearing.applyLaw offence → court reply)
+    (applyNow : hearing.applyLaw offence) :
+    hearing.evidence offence ∧ punishment reply ∧ ¬privateAct reply ∧
+    j.equivalent offence reply := by
+  obtain ⟨e,p,_⟩ := findingTheCase offence hearing fact kind
+  exact ⟨e,publicProsecution j offence reply f r c court privateAct punishment
+    impartial penalty (judge p applyNow)⟩
+
+-- §§224,228. Each protection is tied to the relevant act.
+theorem publicProcedure (known openCourt confidence law application facts : Prop)
+    (text : known → law) (access : openCourt → application)
+    (judges : confidence → facts) (k : known) (o : openCourt) :
+    law ∧ application ∧ (confidence → facts) :=
+  ⟨text k,access o,judges⟩
+
 -- §§158, 175, 177. Recognition at majority concerns standing and
 -- capacity. Ownership by contract requires its own determinations.
 structure Family (A : Type) where
@@ -603,6 +659,46 @@ theorem mediatingEstates (aware legislative twoSided : Prop)
     (notHeard : ¬aware ∨ ¬legislative) : ¬twoSided := by
   intro h
   exact notHeard.elim (fun n => n (required h).1) (fun n => n (required h).2)
+
+-- §§275,279–280. The final act and the person in whom it exists.
+structure Crown (A : Type) where
+  last : A → Prop
+  individual : A → Prop
+  natural : A → Prop
+  birth : A → Prop
+  actor : ∃ x, last x
+  subject : ∀ x, last x → individual x
+  immediate : ∀ x, individual x → natural x
+  succession : ∀ x, natural x → birth x
+
+variable {Office : Type} (king : Crown Office)
+
+theorem monarchByBirth :
+    ∃ x, king.last x ∧ king.individual x ∧ king.natural x ∧ king.birth x := by
+  obtain ⟨x,h⟩ := king.actor
+  have a := king.subject x h
+  have b := king.immediate x a
+  exact ⟨x,h,a,b,king.succession x b⟩
+
+theorem groundsAndDecision (advises grounds answerable : Office → Prop)
+    (council : ∃ a, advises a)
+    (presents : ∀ a, advises a → grounds a)
+    (account : ∀ a, advises a → grounds a → answerable a)
+    (exempt : ∀ x, king.last x → ¬ answerable x) :
+    ∃ x a, king.last x ∧ king.birth x ∧ grounds a ∧ answerable a ∧ x ≠ a := by
+  obtain ⟨x,h,_,_,b⟩ := monarchByBirth king
+  obtain ⟨a,c⟩ := council
+  have g := presents a c
+  have r := account a c g
+  exact ⟨x,a,h,b,g,r,fun e => exempt x h (e.symm ▸ r)⟩
+
+theorem legislativeMoments (whole finalAct advice estates aware legislative : Prop)
+    (assembly : whole → finalAct ∧ advice ∧ estates)
+    (both : estates → aware ∧ legislative) :
+    (whole → finalAct ∧ advice ∧ aware ∧ legislative) ∧
+    (¬aware ∨ ¬legislative → ¬whole) := by
+  exact ⟨fun h => ⟨(assembly h).1,(assembly h).2.1,both (assembly h).2.2⟩,
+    fun lost h => mediatingEstates aware legislative estates both lost (assembly h).2.2⟩
 
 -- Phenomenology §§788, 798, 805 and Science of Logic, GW 11:33.
 -- The argument tracks a content through changes of form.
@@ -761,6 +857,20 @@ theorem resonance {Body : Type} (negated restored alternating sounding : Body �
   have a := vibration x h r
   exact ⟨r,a,tone x a⟩
 
+-- §§302–303. Hegel's conceptual transition, not a rate law.
+theorem heatInSound {Body : Type}
+    (negated restored alternating sounding realLoss heat expands : Body → Prop)
+    (elastic : ∀ x, negated x → restored x)
+    (vibration : ∀ x, negated x → restored x → alternating x)
+    (tone : ∀ x, alternating x → sounding x)
+    (transition : ∀ x, alternating x → realLoss x)
+    (warmth : ∀ x, realLoss x → heat x)
+    (space : ∀ x, heat x → expands x) (x : Body) (h : negated x) :
+    sounding x ∧ heat x ∧ expands x := by
+  obtain ⟨_,a,s⟩ := resonance negated restored alternating sounding elastic vibration tone x h
+  have w := warmth x (transition x a)
+  exact ⟨s,w,space x w⟩
+
 theorem livingReturn (n : Nature) (external reproduced kind : Prop)
     (assimilation : external → reproduced)
     (self : reproduced → n.returnToSelf)
@@ -770,6 +880,57 @@ theorem livingReturn (n : Nature) (external reproduced kind : Prop)
   have r := assimilation work
   obtain ⟨m,p,l⟩ := stagesOfNature n form (self r)
   exact ⟨m,p,l,genus r⟩
+
+-- §§366,369–370. The result of reproduction is itself individual.
+theorem genusInAnother (n : Nature) (external reproduced kind need : Prop)
+    (assimilation : external → reproduced) (self : reproduced → n.returnToSelf)
+    (genus : reproduced → kind) (form : n.determinedFromWithin) (work : external)
+    (inadequate lack drive : Prop)
+    (felt : kind → inadequate → need) (tension : need → lack)
+    (impulse : lack → drive) (one : inadequate)
+    : n.life ∧ need ∧ drive := by
+  obtain ⟨_,_,l,g⟩ := livingReturn n external reproduced kind assimilation self genus form work
+  exact ⟨l,felt g one,impulse (tension (felt g one))⟩
+
+theorem productOfGenus {A : Type} (offspring : A → A → Prop)
+    (individual transient : A → Prop)
+    (product : ∀ x y, offspring x y → individual y)
+    (development : ∀ y, individual y → transient y)
+    (x y : A) (h : offspring x y) :
+    individual y ∧ transient y := ⟨product _ _ h,development _ (product _ _ h)⟩
+
+theorem recurringFinitude {A : Type} (offspring : A → A → Prop)
+    (individual transient : A → Prop)
+    (product : ∀ x y, offspring x y → individual y)
+    (development : ∀ y, individual y → transient y)
+    (line : Nat → A) (n : Nat)
+    (produced : ∀ k, k < n → offspring (line k) (line (k+1))) :
+    ∀ k, k < n → transient (line (k+1)) ∧ individual (line (k+1)) := by
+  intro k h
+  obtain ⟨a,b⟩ := productOfGenus offspring individual transient product development
+    _ _ (produced k h)
+  exact ⟨b,a⟩
+
+-- §§371–374. Only organs of the given organism are quantified over.
+theorem fixedActivity {O : Type} (affected persists hampers : O → Prop) (ill : Prop)
+    (blocks : ∀ x, affected x → persists x → hampers x)
+    (condition : (∃ x, affected x ∧ persists x ∧ hampers x) → ill)
+    (w : ∃ x, affected x ∧ persists x) :
+    ill ∧ ∃ x, hampers x := by
+  obtain ⟨x,a,p⟩ := w
+  have h := blocks x a p
+  exact ⟨condition ⟨x,a,p,h⟩,x,h⟩
+
+theorem recoveryBegun {O : Type} (affected persists hampers : O → Prop)
+    (ill fever beginning overcome succumb : Prop)
+    (blocks : ∀ x, affected x → persists x → hampers x)
+    (condition : (∃ x, affected x ∧ persists x ∧ hampers x) → ill)
+    (w : ∃ x, affected x ∧ persists x)
+    (response : ill → fever → beginning)
+    (finite : ill → overcome ∧ succumb) (sign : fever) :
+    beginning ∧ overcome ∧ succumb := by
+  have disease := (fixedActivity affected persists hampers ill blocks condition w).1
+  exact ⟨response disease sign,finite disease⟩
 
 -- §§376, 381, 575–576. The middle of the first syllogism is
 -- presupposed by spirit in the second.

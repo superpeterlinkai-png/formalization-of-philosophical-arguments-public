@@ -127,6 +127,74 @@ theorem sourceOfMode (base : P1Base m) (five : SameAttribute m)
   · exact .inl direct
   · exact .inr ⟨y,immediately z a y (stays a attrOf) h,k⟩
 
+-- I.28. Distinguish the absolute attribute, the attribute under an
+-- infinite modification, and the case still left to be determined.
+structure Particulars (m : P1Lang X A E) (z : Consequence X A) where
+  fixed : X → Prop
+  actual : ∀ x, fixed x → m.actual x
+  limited : ∀ x, fixed x → z.finiteInKind x
+  alternatives : ∀ x, fixed x → m.causes m.god x →
+    ∃ a, m.attr m.god a ∧
+      (z.fromSource a none x ∨ ∃ y, z.fromSource a (some y) x ∧
+        (Unbounded z y ∨ (fixed y ∧ y ≠ x)))
+  absolute : ∀ a, m.attr m.god a → ∀ t, z.existsAt a none t
+  mediated : ∀ a y, Unbounded z y → ∀ t, z.existsAt a (some y) t
+
+def determines (m : P1Lang X A E) (z : Consequence X A) (y x : X) :=
+  y ≠ x ∧ ∃ a, m.attr m.god a ∧ z.fromSource a (some y) x
+
+variable {z : Consequence X A}
+
+theorem excludedSources (s : Particulars m z) (x : X) (h : s.fixed x)
+    (a : A) (attr : m.attr m.god a) :
+    ¬z.fromSource a none x ∧
+      ∀ y, z.fromSource a (some y) x → ¬Unbounded z y :=
+  ⟨fun q => (immediately z a x (s.absolute a attr) q).1 (s.limited x h),
+   fun y q mode =>
+    (byModification z a x y (s.mediated a y) q mode).1 (s.limited x h)⟩
+
+theorem particularCause (base : P1Base m) (five : SameAttribute m)
+    (prod : Production m) (s : Particulars m z) (x : X) (h : s.fixed x) :
+    ∃ y, s.fixed y ∧ determines m z y x := by
+  have g := ((immanentCause base five prod).1 x (s.actual x h)).2
+  obtain ⟨a,attr,step⟩ := s.alternatives x h g
+  obtain ⟨direct,mediated⟩ := excludedSources s x h a attr
+  obtain ⟨y,q,alt⟩ := step.resolve_left direct
+  obtain ⟨bound,distinct⟩ := alt.resolve_left (mediated y q)
+  exact ⟨y,bound,distinct,a,attr,q⟩
+
+-- The count is the number of determinations traced, without a time index.
+inductive Traced {U : Type} (p : U → Prop) (r : U → U → Prop)
+    (x : U) : Nat → U → Prop
+  | beginAt (h : p x) : Traced p r x 0 x
+  | next {n y w} : Traced p r x n y → p w → r w y → Traced p r x (n+1) w
+
+theorem repeatedDetermination {U : Type} (p : U → Prop) (r : U → U → Prop)
+    (repeatable : ∀ x, p x → ∃ y, p y ∧ r y x)
+    (x : U) (h : p x) (n : Nat) :
+    ∃ y, Traced p r x n y ∧ p y ∧ ∃ w, p w ∧ r w y := by
+  induction n with
+  | zero => exact ⟨x,.beginAt h,h,repeatable x h⟩
+  | succ n ih =>
+    obtain ⟨y,path,_,w,pw,a⟩ := ih
+    exact ⟨w,.next path pw a,pw,repeatable w pw⟩
+
+theorem finiteSeries (base : P1Base m) (five : SameAttribute m) (prod : Production m)
+    (s : Particulars m z) (x : X) (h : s.fixed x) (n : Nat) :
+    ∃ y, Traced s.fixed (determines m z) x n y ∧ s.fixed y ∧
+      ∃ w, s.fixed w ∧ determines m z w y :=
+  repeatedDetermination _ _ (particularCause base five prod s) x h n
+
+theorem neverRemote (base : P1Base m) (five : SameAttribute m) (prod : Production m)
+    (s : Particulars m z) (remote : X → X → Prop)
+    (disjoined : ∀ y x, remote y x → ¬m.inOf x y)
+    (x : X) (h : s.fixed x) (n : Nat) :
+    ∃ y, Traced s.fixed (determines m z) x n y ∧ ¬remote m.god y ∧
+     m.causes m.god y ∧ ∃ w, s.fixed w ∧ determines m z w y := by
+  obtain ⟨y,path,part,further⟩ := finiteSeries base five prod s x h n
+  obtain ⟨inside,cause⟩ := (immanentCause base five prod).1 _ (s.actual y part)
+  exact ⟨y,path,fun rem => disjoined _ _ rem inside,cause,further⟩
+
 -- TTP VI. L ranges over universal laws. A happening is considered as a
 -- determination of nature, not as the narrator's interpretation of it.
 structure Order (m : P1Lang X A E) (L : Type) where
@@ -493,6 +561,42 @@ theorem intellectAndImagination {S : Type} (e : Eternity f u)
   obtain ⟨eq,h⟩ := morePerfect perfect real acts suffers six three back intellect imagination
   have above := eq.mpr (contrast i part et)
   exact ⟨above,h above⟩
+
+-- V.40s. The modes under consideration are eternal, without an
+-- attribution of infinity to each of them separately.
+structure ThoughtModes (e : Eternity f u) (S : Type) where
+  understands : S
+  mode : S → Prop
+  fixes : S → S → Prop
+  intellect : S → Prop
+  aspect : ∀ i, e.belongs i u.mind → e.eternal i → mode understands
+  further : ∀ x, mode x → ∃ y, mode y ∧ y ≠ x ∧ fixes y x
+  together : ∀ x, intellect x ↔ mode x
+
+theorem understandingMode {S : Type} (e : Eternity f u) (a : ThoughtModes e S) :
+    a.mode a.understands ∧ a.intellect a.understands := by
+  obtain ⟨i,_,part,et,_⟩ := eternalInMind e
+  have h := a.aspect i part et
+  exact ⟨h,(a.together _).mpr h⟩
+
+theorem infiniteIntellectOfGod {S : Type} (e : Eternity f u) (a : ThoughtModes e S)
+    (n : Nat) :
+    ∃ y, Traced a.mode (fun v u => v ≠ u ∧ a.fixes v u) a.understands n y ∧ a.intellect y ∧
+      ∃ w, a.intellect w ∧ w ≠ y ∧ a.fixes w y := by
+  obtain ⟨y,path,hy,w,hw,d⟩ :=
+    repeatedDetermination a.mode (fun v u => v ≠ u ∧ a.fixes v u) a.further _ (understandingMode e a).1 n
+  exact ⟨y,path,(a.together _).mpr hy,w,(a.together _).mpr hw,d⟩
+
+theorem wholeAndSeries {S : Type} (e : Eternity f u) (a : ThoughtModes e S)
+    (members : S → Prop)
+    (collected : ∀ y, members y ↔ ∃ n, Traced a.mode (fun v u => v ≠ u ∧ a.fixes v u) a.understands n y) :
+    ∀ y, members y → a.intellect y := by
+  intro y h
+  obtain ⟨_,path⟩ := (collected _).mp h
+  apply (a.together _).mpr
+  cases path with
+  | beginAt first => exact first
+  | next _ part _ => exact part
 
 -- Vp32c goes from an exercise of intuitive cognition to love. Vp42
 -- invokes the origin of this love in such cognition. This does not

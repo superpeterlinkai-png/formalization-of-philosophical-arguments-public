@@ -496,4 +496,60 @@ theorem feigning {I : Type} (expression pain circumstance pretend : I → Prop)
     ¬(∀ u, expression u → pain u) ∧ ¬pretend t :=
   ⟨apparentUnderstanding expression pain ⟨t,cry,painless⟩,fun h => absent (context h)⟩
 
+inductive Uptake where
+  | right | wrong | none
+
+theorem understandingInUse {I G : Type} (use : I → G) (takes : I → Uptake)
+    (shows : ∀ i j, use i = use j → takes i = takes j) (u v : I)
+    (diff : takes u ≠ takes v) : use u ≠ use v := fun eq => diff (shows u v eq)
+
+theorem mistakenUse {I G : Type} (use : I → G) (takes : I → Uptake)
+    (shows : ∀ i j, use i = use j → takes i = takes j) (u v : I)
+    (seems : I → Prop) (looks : seems u) (bad : takes u = .wrong) (good : takes v = .right) :
+    use u ≠ use v ∧ ¬∀ i, seems i → takes i = .right := by
+  have wrong : takes u ≠ .right := by rw [bad]; intro h; cases h
+  exact ⟨understandingInUse use takes shows u v (fun eq => wrong (eq.trans good)),
+    apparentUnderstanding seems (fun i => takes i = .right) ⟨u,looks,wrong⟩⟩
+
+theorem questionOfUse {P : Type} (a s : P) (knows doubt : P → P → Prop)
+    (other : a ≠ s) (seen : knows a s) (sense : doubt a s) (self : ¬doubt s s)
+    {hasUse : Prop} (meaning : hasUse → doubt s s) :
+    (∃ b, doubt b s) ∧ ¬hasUse := by
+  obtain ⟨b,h,n⟩ := (othersCanKnow a s knows doubt other seen sense self).2
+  exact ⟨⟨b,h⟩,fun use => n (meaning use)⟩
+
+theorem identityAfterRemoval {removed criterion mistakePossible : Prop}
+    (need : removed → criterion) (opens : removed ∧ criterion → mistakePossible) :
+    removed → criterion ∧ mistakePossible :=
+  fun m => ⟨need m,opens ⟨m,need m⟩⟩
+
+theorem expressionBegins {W : Type} (w : W) (natural expresses describes intelligible privateUse : W → Prop)
+    (linked : natural w) (exclamation : expresses w) (report : ¬describes w)
+    (access : natural w → intelligible w) (only : privateUse w → ¬intelligible w)
+    (same identify starts : W → Prop) (again : same w) (no : ¬identify w)
+    (start : same w → starts w) :
+    starts w ∧ expresses w ∧ intelligible w ∧ ¬∀ v, expresses v → identify v := by
+  obtain ⟨e,_,i,_⟩ := cryAndWords w natural expresses describes intelligible privateUse
+    linked exclamation report access only
+  exact ⟨start again,e,i,fun h => no (h w e)⟩
+
+theorem answerInGestures {W F G : Type} (w : W) (natural expresses describes intelligible privateUse : W → Prop)
+    (linked : natural w) (exclamation : expresses w) (report : ¬describes w)
+    (access : natural w → intelligible w) (only : privateUse w → ¬intelligible w)
+    (f : W → F) (g : W → G) (r n m : W) (cry : f w = f n) (reaction : g r = g m) :
+    expresses w ∧ ∀ J : F → G → Prop, J (f w) (g r) ↔ J (f n) (g m) := by
+  have e := cryAndWords w natural expresses describes intelligible privateUse
+    linked exclamation report access only
+  exact ⟨e.1,fun _ => by rw [cry,reaction]⟩
+
+theorem privateShowing {showing prior : Prop} (before : showing → prior) :
+    ¬(¬prior ∧ showing) := fun h => h.1 (before h.2)
+
+theorem patches {L T : Type} (marks contact : L → Prop) (shape : (L → Prop) → T)
+    (inferFrom : T → Prop) (known : ∀ x, marks x ↔ contact x) :
+    shape marks = shape contact ∧ (inferFrom (shape marks) ↔ inferFrom (shape contact)) := by
+  have eq : marks = contact := funext fun x => propext (known x)
+  rw [eq]
+  exact ⟨rfl,Iff.rfl⟩
+
 end Synthesis.Wittgenstein

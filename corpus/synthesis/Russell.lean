@@ -526,6 +526,187 @@ theorem arithmeticInFunctions {sat : D → A → Prop} (red : Reducible sat) :
     obtain ⟨d,t⟩ := h n hn
     exact ⟨sat d,t⟩
 
+-- Principia I, Introduction II pp. 50–56. Typed variable places in
+-- matrices. Binders retain their own place under simultaneous substitution.
+inductive Tier where
+  | object
+  | predicate (args : List Tier)
+
+mutual
+def rank : Tier → Nat
+  | .object => 0
+  | .predicate args => greatestOrder (domains args) + 1
+def domains : List Tier → List Nat
+  | [] => []
+  | a::l => rank a :: domains l
+end
+
+theorem domainBound (args : List Tier) (t : Tier) (arg : t ∈ args) :
+    rank t < rank (.predicate args) := by
+  have member : rank t ∈ domains args := by
+    induction args with
+    | nil => cases arg
+    | cons a l ih =>
+      rw [domains, List.mem_cons]
+      exact (List.mem_cons.mp arg).elim (fun h => .inl (congrArg rank h)) (fun h => .inr (ih h))
+  rw [rank]
+  exact ((ordersInside _ _).mp (Nat.lt_succ_self _)).2 _ member
+
+theorem noSelfArgument (args : List Tier) : Tier.predicate args ∉ args :=
+  fun h => Nat.lt_irrefl _ (domainBound args _ h)
+
+def functionRank (free bound : List Tier) :=
+  greatestOrder (domains bound ++ domains free) + 1
+
+theorem quantifyingPredicate :
+    let p := Tier.predicate [.object]
+    functionRank [.object] [p] = 2 ∧ rank (.predicate [.object]) = 1 ∧
+    rank (.predicate [.object]) < functionRank [.object] [p] := by
+  have h := highestBound 1 [0] [0] (by simp) (by decide) (by simp)
+  exact ⟨h.1,rfl,h.2⟩
+
+inductive Slot : List Tier → Tier → Type where
+  | here {t Γ} : Slot (t::Γ) t
+  | past {t s Γ} : Slot Γ t → Slot (s::Γ) t
+
+variable {V : Tier → Type} {Γ Δ : List Tier} {t s : Tier}
+
+inductive Argument (V : Tier → Type) (Γ : List Tier) (t : Tier) where
+  | var (i : Slot Γ t)
+  | value (a : V t)
+
+inductive TypedFormula (V : Tier → Type) : List Tier → Type where
+  | atom {Γ} (l : List Tier) (f : Argument V Γ (.predicate l))
+      (a : ∀ i : Fin l.length, Argument V Γ (l.get i)) : TypedFormula V Γ
+  | neg {Γ} (m : TypedFormula V Γ) : TypedFormula V Γ
+  | disj {Γ} (m n : TypedFormula V Γ) : TypedFormula V Γ
+  | all {Γ} (s : Tier) (m : TypedFormula V (s::Γ)) : TypedFormula V Γ
+  | some {Γ} (s : Tier) (m : TypedFormula V (s::Γ)) : TypedFormula V Γ
+
+abbrev Change (V : Tier → Type) (Γ Δ : List Tier) :=
+  ∀ {t}, Slot Γ t → Argument V Δ t
+abbrev Env (V : Tier → Type) (Γ : List Tier) := ∀ t, Slot Γ t → V t
+
+def skip (s : Tier) : Argument V Γ t → Argument V (s::Γ) t
+  | .var i => .var (.past i)
+  | .value a => .value a
+
+def extendChange (σ : Change V Γ Δ) (s : Tier) : Change V (s::Γ) (s::Δ)
+  | _, .here => .var .here
+  | _, .past i => skip s (σ i)
+
+def extendEnv (ρ : Env V Δ) (a : V s) : Env V (s::Δ)
+  | _, .here => a
+  | _, .past i => ρ _ i
+
+def assign (ρ : Env V Γ) : Argument V Γ t → V t
+  | .var i => ρ _ i
+  | .value a => a
+
+def replaceArg (σ : Change V Γ Δ) : Argument V Γ t → Argument V Δ t
+  | .var i => σ i
+  | .value a => .value a
+
+def substTypedFormula : {Γ Δ : List Tier} → Change V Γ Δ → TypedFormula V Γ → TypedFormula V Δ
+  | _, _, σ, .atom l f a => .atom l (replaceArg σ f) (fun i => replaceArg σ (a i))
+  | _, _, σ, .neg m => .neg (substTypedFormula σ m)
+  | _, _, σ, .disj m n => .disj (substTypedFormula σ m) (substTypedFormula σ n)
+  | _, _, σ, .all k m => .all k (substTypedFormula (extendChange σ k) m)
+  | _, _, σ, .some k m => .some k (substTypedFormula (extendChange σ k) m)
+
+abbrev Appraisal (V : Tier → Type) :=
+  ∀ l : List Tier, V (.predicate l) → (∀ i : Fin l.length, V (l.get i)) → Prop
+variable (Z : Appraisal V)
+
+def satisfied : {Γ : List Tier} → Env V Γ → TypedFormula V Γ → Prop
+  | _, ρ, .atom l f a => Z l (assign ρ f) (fun i => assign ρ (a i))
+  | _, ρ, .neg m => ¬satisfied ρ m
+  | _, ρ, .disj m n => satisfied ρ m ∨ satisfied ρ n
+  | _, ρ, .all k m => ∀ a : V k, satisfied (extendEnv ρ a) m
+  | _, ρ, .some k m => ∃ a : V k, satisfied (extendEnv ρ a) m
+
+def substituteEnv (σ : Change V Γ Δ) (ρ : Env V Δ) : Env V Γ :=
+  fun _ i => assign ρ (σ i)
+
+theorem argumentMeaning (σ : Change V Γ Δ) (ρ : Env V Δ) (x : Argument V Γ t) :
+    assign ρ (replaceArg σ x) = assign (substituteEnv σ ρ) x := by cases x <;> rfl
+
+theorem avoidCapture (σ : Change V Γ Δ) (ρ : Env V Δ) (a : V s) :
+    substituteEnv (extendChange σ s) (extendEnv ρ a) =
+      extendEnv (substituteEnv σ ρ) a := by
+  funext t i
+  cases i with
+  | here => rfl
+  | past j =>
+    change assign (extendEnv ρ a) (skip s (σ j)) = assign ρ (σ j)
+    cases σ j <;> rfl
+
+theorem substitutionLaw (m : TypedFormula V Γ) (σ : Change V Γ Δ) (ρ : Env V Δ) :
+    satisfied Z ρ (substTypedFormula σ m) ↔ satisfied Z (substituteEnv σ ρ) m := by
+  induction m generalizing Δ with
+  | atom l f a =>
+    simp only [substTypedFormula,satisfied,argumentMeaning]
+  | neg m ih => simp only [substTypedFormula,satisfied,ih]
+  | disj m n p q => simp only [substTypedFormula,satisfied,p,q]
+  | all k m ih => simp only [substTypedFormula,satisfied,ih,avoidCapture]
+  | some k m ih => simp only [substTypedFormula,satisfied,ih,avoidCapture]
+
+def predSlot := Tier.predicate [.object]
+
+def unaryArgs (u : Tier → Type) (a : u .object) :
+    ∀ i : Fin [Tier.object].length, u ([Tier.object].get i)
+  | ⟨0,_⟩ => a
+  | ⟨n+1,h⟩ => nomatch Nat.not_lt_zero n (Nat.lt_of_succ_lt_succ h)
+
+def unaryVal (d : V predSlot) (a : V .object) := Z [.object] d (unaryArgs V a)
+
+def instanceAt (d : Argument V Γ predSlot) (x : Argument V Γ .object) : TypedFormula V Γ :=
+  .atom [.object] d (unaryArgs (Argument V Γ) x)
+
+theorem unaryMeaning (d : Argument V Γ predSlot) (x : Argument V Γ .object) (ρ : Env V Γ) :
+    satisfied Z ρ (instanceAt d x) ↔ unaryVal Z (assign ρ d) (assign ρ x) := by
+  simp only [instanceAt, satisfied, unaryVal]
+  have eq : (fun i : Fin [Tier.object].length => assign ρ (unaryArgs (Argument V Γ) x i)) =
+      unaryArgs V (assign ρ x) := by
+    funext i
+    obtain ⟨i,h⟩ := i
+    cases i with
+    | zero => rfl
+    | succ n => cases Nat.not_lt_zero n (Nat.lt_of_succ_lt_succ h)
+  rw [eq]
+
+def eqSentence (V : Tier → Type) : TypedFormula V [.object,.object] :=
+  .all predSlot (.disj
+    (.neg (instanceAt (.var .here) (.var (.past .here))))
+    (instanceAt (.var .here) (.var (.past (.past .here)))))
+
+theorem identitySentence (red : Reducible (unaryVal Z)) (ρ : Env V [.object,.object]) :
+    satisfied Z ρ (eqSentence V) ↔ ρ _ .here = ρ _ (.past .here) := by
+  rw [← predicateIdentity red]
+  change (∀ a : V predSlot, ¬satisfied Z (extendEnv ρ a) (instanceAt (.var .here) (.var (.past .here))) ∨
+    satisfied Z (extendEnv ρ a) (instanceAt (.var .here) (.var (.past (.past .here))))) ↔ _
+  simp only [unaryMeaning, assign, extendEnv, Classical.or_iff_not_imp_left]
+  simp
+
+theorem substitutedIdentity (red : Reducible (unaryVal Z))
+    (σ : Change V [.object,.object] Δ) (ρ : Env V Δ) :
+    satisfied Z ρ (substTypedFormula σ (eqSentence V)) ↔
+      assign ρ (σ .here) = assign ρ (σ (.past .here)) :=
+  (substitutionLaw Z _ _ _).trans (identitySentence Z red _)
+
+
+def twoNames (x y : V .object) : Change V [.object,.object] []
+  | _,.here => .value x
+  | _,.past .here => .value y
+
+theorem nameAndDescription (red : Reducible (unaryVal Z))
+    (ρ : Env V []) (F : V .object → Prop) (a : V .object) :
+    says F (fun x => x = a) ↔
+    F a ∧ ∀ x, F x → satisfied Z ρ (substTypedFormula (twoNames x a) (eqSentence V)) := by
+  rw [authorIdentity]
+  exact and_congr Iff.rfl (forall_congr' fun x => imp_congr_right fun _ =>
+    (substitutedIdentity Z red (twoNames x a) ρ).symm)
+
 theorem variationOfDomain : peanoAt Nat ∧ ¬ peanoAt (Fin 9) := by
   exact ⟨(arithmeticExactly _).mpr (existenceNeeded differentWorlds.1),
     fun h => differentWorlds.2 (cancellation ((arithmeticExactly _).mp h))⟩
