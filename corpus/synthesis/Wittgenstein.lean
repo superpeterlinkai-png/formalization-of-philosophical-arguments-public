@@ -184,4 +184,110 @@ theorem invariantCondition (H : Row S → Prop)
   obtain ⟨v,u,hv,hu,a,b⟩ := (drawADistinction name p).mp hp
   exact b ((states u hu).mpr ((indifferent v u hv hu).mp ((states v hv).mp a)))
 
+theorem productCanHold {s t : S × S} (h : pairMap name s ≠ pairMap name t) :
+    ∃ w, Ground (project name (both (.atom s) (.atom t))) w := by
+  obtain ⟨v,ok,hs,ht⟩ := independentValues name h true true
+  obtain ⟨w,hw⟩ := (realizable name v).mpr ok
+  have e : row name w = v := funext hw
+  refine ⟨w,?_⟩
+  unfold Ground
+  rw [truthFunction,e]
+  exact (bothGround _ _ _).mpr ⟨hs,ht⟩
+
+/-- Two columns at one place and time. 'other' groups all cases of F,F. -/
+inductive AtPT where
+  | R | B | other
+
+def columns : AtPT → Bool × Bool
+  | .R => (true,false)
+  | .B => (false,true)
+  | .other => (false,false)
+
+theorem possiblePairs (a b : Bool) :
+    (∃ c, columns c = (a,b)) ↔ ¬ (a = true ∧ b = true) := by
+  constructor
+  · rintro ⟨c,h⟩ ⟨rfl,rfl⟩
+    cases c <;> contradiction
+  · intro h
+    cases a <;> cases b
+    · exact ⟨.other,rfl⟩
+    · exact ⟨.B,rfl⟩
+    · exact ⟨.R,rfl⟩
+    · exact (h ⟨rfl,rfl⟩).elim
+
+theorem bothAbsent :
+    (∃ c, columns c = (false,false)) ∧ ¬ ∃ c, columns c = (true,true) :=
+  ⟨(possiblePairs _ _).mpr (fun h => Bool.false_ne_true h.1),
+    fun h => (possiblePairs _ _).mp h ⟨rfl,rfl⟩⟩
+
+theorem independentRowsTooMany {s t : S × S} (h : pairMap name s ≠ pairMap name t) :
+    ¬ ∀ v, coherent name v → ∃ c, columns c = (v s,v t) := by
+  intro all
+  obtain ⟨w,g⟩ := productCanHold name h
+  unfold Ground at g
+  rw [truthFunction] at g
+  have ok := (realizable name _).mp ⟨w,fun i => elementary name i w⟩
+  exact (possiblePairs _ _).mp (all _ ok) ((bothGround _ _ _).mp g)
+
+inductive Sign where | R | G | W | S
+inductive Hue where | red | green | white | black
+
+def lookup : Sign → Hue
+  | .R => .red
+  | .G => .green
+  | .W => .white
+  | .S => .black
+
+def writeSign : Hue → Sign
+  | .red => .R
+  | .green => .G
+  | .white => .W
+  | .black => .S
+
+def fits {I : Type} (text : I → Sign) (tile : I → Hue) :=
+  ∀ i, lookup (text i) = tile i
+
+def example48 : Fin 9 → Sign
+  | 0 | 1 | 6 => .R
+  | 2 => .S
+  | 3 | 4 | 5 => .G
+  | _ => .W
+
+theorem repeatedSign {tile : Fin 9 → Hue} (h : fits example48 tile) :
+    tile 0 = .red ∧ tile 1 = .red ∧ tile 6 = .red ∧ (0 : Fin 9) ≠ 1 :=
+  ⟨(h 0).symm,(h 1).symm,(h 6).symm,by decide⟩
+
+theorem oneSquare (x : Hue) :
+    fits (fun _ : Unit => Sign.R) (fun _ => x) ↔ x = .red :=
+  ⟨fun h => (h ()).symm,fun h _ => h.symm⟩
+
+theorem errorAtSquare {I : Type} {text : I → Sign} {tile : I → Hue} (i : I)
+    (r : text i = .R) (b : tile i = .black) : ¬ fits text tile := by
+  intro h
+  have e := h i
+  rw [r,b] at e
+  contradiction
+
+theorem readWrite (c : Hue) (s : Sign) :
+    lookup (writeSign c) = c ∧ writeSign (lookup s) = s := by
+  cases c <;> cases s <;> exact ⟨rfl,rfl⟩
+
+theorem tableInUse {I : Type} (tile : I → Hue) (text : I → Sign) :
+    fits text tile ↔ text = fun i => writeSign (tile i) := by
+  constructor
+  · intro h
+    funext i
+    rw [← h i]
+    exact (readWrite .red _).2.symm
+  · intro h i
+    rw [h]
+    exact (readWrite _ .R).1
+
+theorem reconstruct {I : Type} {text : I → Sign} {tile other : I → Hue}
+    (h : fits text tile) (k : fits text other) : tile = other := by
+  have e := ((tableInUse tile text).mp h).symm.trans ((tableInUse other text).mp k)
+  funext i
+  exact ((readWrite (tile i) .R).1.symm.trans
+    (congrArg lookup (congrFun e i))).trans (readWrite (other i) .R).1
+
 end Synthesis.Wittgenstein

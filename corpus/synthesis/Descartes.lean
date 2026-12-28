@@ -122,6 +122,25 @@ theorem retainedDemonstration (med : Meditation m A) (p : Principles m)
     ∀ x, recall x → j.right x :=
   fun x h => evidence m med p j link x (faithful x h)
 
+-- Principia I.43–44. The judgment is considered at the time when
+-- the supposed evidence was available, not merely while one recalls it.
+theorem mistakenMemory (med : Meditation m A) (p : Principles m)
+    (j : Judgment J) (link : Attribution m j)
+    (recall : J → Prop) (faithful : ∀ x, recall x → Illuminated j x)
+    (assumed : J → Prop) (x : J) (presumed : assumed x) (error : ¬ j.right x) :
+    assumed x ∧ ¬ recall x ∧ ¬ Illuminated j x :=
+  ⟨presumed,fun h => error (retainedDemonstration m med p j link recall faithful x h),
+   fun h => error (evidence m med p j link x h)⟩
+
+theorem assentBeyondLight (med : Meditation m A) (p : Principles m)
+    (j : Judgment J) (link : Attribution m j)
+    (recall : J → Prop) (faithful : ∀ x, recall x → Illuminated j x)
+    (assumed : J → Prop) (x : J) (presumed : assumed x) (error : ¬ j.right x)
+    (consent : j.assent x) :
+    ¬ recall x ∧ ¬ (∀ y, ¬ Illuminated j y → ¬ j.assent y) := by
+  have absent := (mistakenMemory m med p j link recall faithful assumed x presumed error).2.1
+  exact ⟨absent,fun hold => exerciseOfWill m med p j link hold ⟨x,consent,error⟩⟩
+
 theorem realDistinction {W : Type} (comparison : Comparison m) (origin : m.actual m.ego → (∀ p, m.represents p) → ∃ c, m.original c)
     (adequate : Adequate m)
     (apart : C → C → Prop) (possible : W → C → Prop) (body : C)
@@ -190,5 +209,65 @@ theorem closingExamination {W : Type} (med : Meditation m A) (p : Principles m)
   obtain ⟨loc,awake⟩ := wakingEpisode v w atPlace linked
   exact ⟨awake,Classical.byContradiction fun wrong =>
     honest (failure c w (given c orig) loc awake all agree wrong)⟩
+
+-- Passions I.30–31. Local predominance is not an exclusive location.
+theorem wholeBody {E R : Type} (injury pain : E → Prop) (united : Prop)
+    (detached : ¬united → ∀ e, injury e → ¬pain e)
+    (felt : ∃ e, injury e ∧ pain e) (whole : Prop) (exclusive : R → Prop)
+    (assembly : united → whole)
+    (together : whole → ∀ r, ¬exclusive r) :
+    whole ∧ ¬∃ r, exclusive r := by
+  have allBody := assembly (feltInjury injury pain united detached felt)
+  exact ⟨allBody,fun ⟨r,h⟩ => together allBody r h⟩
+
+theorem specialFunction {E R : Type} (injury pain : E → Prop) (united : Prop)
+    (detached : ¬united → ∀ e, injury e → ¬pain e)
+    (felt : ∃ e, injury e ∧ pain e) (whole : Prop) (exclusive special : R → Prop)
+    (assembly : united → whole) (together : whole → ∀ r, ¬exclusive r)
+    (gland : R) (office : special gland) :
+    whole ∧ special gland ∧ ¬exclusive gland := by
+  obtain ⟨w,noPart⟩ := wholeBody injury pain united detached felt whole exclusive assembly together
+  exact ⟨w,office,fun h => noPart ⟨gland,h⟩⟩
+
+-- Discours III and Passions II.146. The predicate is what reason
+-- prescribes before setting out, not a prediction about the journey.
+theorem roadToTake {R : Type} (prudent prescribed : R → Prop)
+    (maxim : ∀ r, prudent r → prescribed r) (safer : R) (habitual : prudent safer) :
+    prescribed safer :=
+  maxim safer habitual
+
+theorem endOfDesire {R : Type} (prudent prescribed : R → Prop)
+    (maxim : ∀ r, prudent r → prescribed r) (safer : R) (habitual : prudent safer)
+    (follows oughtToRest : R → Prop)
+    (limit : ∀ r, prescribed r → follows r → oughtToRest r)
+    (chosen : follows safer) : prescribed safer ∧ oughtToRest safer := by
+  have right := roadToTake prudent prescribed maxim safer habitual
+  exact ⟨right,limit safer right chosen⟩
+
+-- Passions III.153–156. K includes the acknowledged grounds for praise.
+def Generous {B : Type} (knows resolved : B → Prop) (x : B) := knows x ∧ resolved x
+
+theorem noContempt {B : Type} (knows resolved : B → Prop)
+    (allows contempt : B → B → Prop)
+    (shared : ∀ x y, x ≠ y → knows x → resolved x → allows x y)
+    (regard : ∀ x y, Generous knows resolved x → allows x y → ¬ contempt x y)
+    (x : B) (g : Generous knows resolved x) :
+    ∀ y, x ≠ y → allows x y ∧ ¬contempt x y := by
+  intro y other
+  have h := shared x y other g.1 g.2
+  exact ⟨h,regard x y g h⟩
+
+theorem conductToOthers {B : Type} (knows resolved : B → Prop)
+    (allows contempt : B → B → Prop)
+    (shared : ∀ x y, x ≠ y → knows x → resolved x → allows x y)
+    (regard : ∀ x y, Generous knows resolved x → allows x y → ¬ contempt x y)
+    (helpHighest helpful : B → Prop)
+    (values : ∀ x, Generous knows resolved x → helpHighest x)
+    (service : ∀ x, Generous knows resolved x → helpHighest x → helpful x)
+    (x : B) (g : Generous knows resolved x) :
+    helpful x ∧ ¬ ∃ y, x ≠ y ∧ contempt x y := by
+  refine ⟨service x g (values x g),?_⟩
+  rintro ⟨y,diff,c⟩
+  exact (noContempt knows resolved allows contempt shared regard x g y diff).2 c
 
 end Synthesis.Descartes

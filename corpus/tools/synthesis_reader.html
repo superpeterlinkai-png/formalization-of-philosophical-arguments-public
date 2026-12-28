@@ -27,6 +27,10 @@ h2{font:700 26px/1.55 var(--font);margin:2em 0 .7em;padding-top:1.25em;border-to
 h3{font:700 21px/1.65 var(--font);margin:0 0 .6em;text-wrap:pretty}
 p{font:17px/2.05 var(--font);margin:0 0 .95em;overflow-wrap:anywhere}
 #opening p:first-child{font-size:19px;line-height:1.95}
+#pathGuide{font-size:15px;line-height:1.95;background:var(--mist);padding:.9rem 1.2rem;margin-bottom:1.5rem;border-left:3px solid var(--pine)}
+#pathGuide strong{display:block;letter-spacing:.08em;font:700 16px/1.8 var(--font);margin-bottom:.35em}
+#pathGuide button{display:inline;text-align:left;text-decoration:underline;text-underline-offset:.22em;max-width:100%}
+.compact #pathGuide{display:none}
 code,pre{font-family:"SFMono-Regular",Consolas,monospace}
 article{position:relative;margin:2.1rem 0 2.6rem}
 article.active:before{content:"";height:28px;border-left:3px solid var(--seal);position:absolute;left:-16px;top:3px}
@@ -92,6 +96,7 @@ blockquote{font-size:16px;padding:.8em}.foot{gap:1rem}
 <button id="fullText" aria-pressed="true">原典与推导</button>
 <button id="formulas" aria-pressed="false">连读逻辑式</button>
 </div><div id="notice" hidden></div>
+<nav id="pathGuide" aria-label="跨著作联读" hidden></nav>
 <div id="opening"></div><div id="chapters"></div>
 <h2>形式化全文</h2>
 <details id="source"><summary>展开本篇的定义、前提与 Lean 证明</summary><pre id="lean"></pre></details>
@@ -118,7 +123,7 @@ for (const x of books){
     group.label=groups.get(x.book);
     $('books').append(group);
   }
-  const label=({Analects:'《论语》',SongMing:'宋明理学'})[x.book]||x.author;
+  const label=({Daodejing:'《道德经》',Analects:'《论语》',SongMing:'宋明理学'})[x.book]||x.author;
   group.append(new Option(label,x.book));
 }
 function ancestors(i,seen=new Set()){
@@ -142,6 +147,7 @@ function tab(proof){
 function prose(){
   const visible=limit===null?null:ancestors(limit);
   $('notice').hidden=!visible;
+  $('pathGuide').hidden=!!visible||!b.readingPath;
   if(visible)$('notice').innerHTML='推至「'+esc(b.rows[limit].title)+'」的 '+visible.size+' 步<button data-reset>阅读全文</button>';
   let body='',toc='',section=-1;
   b.rows.forEach((r,i)=>{
@@ -209,12 +215,21 @@ function load(book){
   document.title=b.author+' · '+b.title;
   $('title').textContent=b.title;
   $('opening').innerHTML=b.opening;
+  $('pathGuide').innerHTML=b.readingPath?'<strong>跨著作联读</strong>'+b.readingPath:'';
   $('more').href=b.context;
   $('lean').textContent=b.code;
   $('source').open=false;
-  prose();showSide(false);draw(b.rows.length-1);window.scrollTo(0,0);
+  prose();showSide(false);draw(b.initial);window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
+  // Open links between two included essays even when working offline.
+  const link=e.target.closest('a[href*="/synthesis/"]');
+  if(link && !(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)){
+    const url=new URL(link.href);
+    const next=books.find(item=>url.pathname.endsWith('/synthesis/'+item.book+'.md'));
+    const i=next?next.rows.findIndex(r=>r.anchor===decodeURIComponent(url.hash.slice(1))):-1;
+    if(i>=0){e.preventDefault();load(next.book);go(i);return}
+  }
   const d=e.target.dataset;
   if('go' in d)go(+d.go);
   if('focus' in d){draw(+d.focus);showSide(true)}

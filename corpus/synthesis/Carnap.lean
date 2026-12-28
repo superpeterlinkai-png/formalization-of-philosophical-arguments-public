@@ -33,6 +33,16 @@ theorem qualityClasses (p : Rel E) (k : ClassOf E) :
     obtain ⟨l,h,u,v⟩ := exclude x hx
     exact ⟨l,(ring _).mpr h,u,v⟩
 
+theorem outsideSuffices (p : Rel E) (k : ClassOf E) (member : ∃ x, k x)
+    (outside : ∃ x, ¬ k x) :
+    QualityTest mode c (Ae p) k ↔ rawCandidate mode c p k := by
+  rw [← qualityClasses]
+  constructor
+  · intro h
+    exact ⟨⟨k,member,h,coverOfOutsider h outside⟩,rfl⟩
+  · rintro ⟨q,rfl⟩
+    exact q.test
+
 theorem sharingAQuality (p : Rel E) (x y : E) :
     Gl mode c (Ae p) x y ↔ ∃ k, rawCandidate mode c p k ∧ k x ∧ k y := by
   constructor
@@ -262,4 +272,82 @@ theorem reversalTest (p : Rel E) (fund : ClassOf (Rel E))
   obtain ⟨x,y,h,k⟩ := asym
   exact k (Eq.mpr (congrFun (congrFun eq x) y) h)
 
+section Reduction
+
+variable {X T : Type}
+
+def conditionalList (test result : T → Prop) := ∀ t, test t → result t
+
+theorem vacantConditions {test : T → Prop} (result : T → Prop)
+    (none : ∀ t, ¬ test t) : conditionalList test result :=
+  fun t h => (none t h).elim
+
+theorem burntMatch {test : T → Prop} (result : T → Prop)
+    (none : ∀ t, ¬ test t) {soluble : Prop}
+    (d : soluble ↔ conditionalList test result) : soluble :=
+  d.mpr (vacantConditions result none)
+
+def trial (test result : T → Prop) (property : Prop) :=
+  ∀ t, test t → (property ↔ result t)
+
+theorem opposedTests (test result : T → Prop) (property : Prop) :
+    trial test result property ↔
+    (∀ t, test t → result t → property) ∧
+    (∀ t, test t → ¬ result t → ¬ property) := by
+  constructor
+  · exact fun h => ⟨fun t a => (h t a).mpr,fun t a n p => n ((h t a).mp p)⟩
+  · rintro ⟨positive,negative⟩ t a
+    exact ⟨fun p => Classical.byContradiction (fun n => negative t a n p),positive t a⟩
+
+theorem undetermined {test : T → Prop} (result : T → Prop) (none : ∀ t, ¬ test t) :
+    trial test result True ∧ trial test result False :=
+  ⟨vacantConditions (fun t => True ↔ result t) none,
+   vacantConditions (fun t => False ↔ result t) none⟩
+
+theorem transferResult {test result : T → Prop} {sample matchSoluble : Prop}
+    (h : trial test result sample) (sameSubstanceLaw : sample ↔ matchSoluble)
+    {t : T} (a : test t) (n : ¬ result t) : ¬ matchSoluble :=
+  fun p => ((opposedTests _ _ _).mp h).2 t a n (sameSubstanceLaw.mpr p)
+
+def bilateral (a b p : X → Prop) := ∀ x, a x → (p x ↔ b x)
+
+theorem twoMethods {a b c d p : X → Prop}
+    (h : bilateral a b p) (k : bilateral c d p) :
+    ∀ x, a x → c x → (b x ↔ d x) :=
+  fun x u v => (h x u).symm.trans (k x v)
+
+theorem commonPredicate (a b c d : X → Prop) :
+    (∃ p, bilateral a b p ∧ bilateral c d p) ↔
+    ∀ x, a x → c x → (b x ↔ d x) := by
+  constructor
+  · rintro ⟨_,h,k⟩
+    exact twoMethods h k
+  · intro compat
+    refine ⟨fun x => (a x ∧ b x) ∨ (c x ∧ d x),?_,?_⟩
+    · exact fun x u => ⟨fun t => t.elim And.right
+        (fun q => (compat x u q.1).mpr q.2),fun y => Or.inl ⟨u,y⟩⟩
+    · exact fun x v => ⟨fun t => t.elim
+        (fun q => (compat x q.1 v).mp q.2) And.right,fun y => Or.inr ⟨v,y⟩⟩
+
+theorem unconditional {a b p : X → Prop} (h : bilateral a b p)
+    (every : ∀ x, a x) : p = b :=
+  funext fun x => propext (h x (every x))
+
+theorem colourElimination (context : (Rel E → Prop) → Prop) :
+    context (fun r => dim 3 (colourGraph mode c r five)) ↔
+    context (fun r => expressionFive mode c r five dim) := by
+  have h : bilateral (fun _ : Rel E => True)
+      (fun r => expressionFive mode c r five dim)
+      (fun r => dim 3 (colourGraph mode c r five)) :=
+    fun r _ => translateLaw mode c five dim r
+  rw [unconditional h (fun _ => trivial)]
+
+theorem noObservers {condition : X → T → Prop} (perception : X → T → Prop)
+    (vacant : ∀ x t, ¬ condition x t) {table : Prop} (empty : ¬ table) :
+    (∀ x, conditionalList (condition x) (perception x)) ∧
+    ¬ (table ↔ ∀ x, conditionalList (condition x) (perception x)) := by
+  have h := fun x => vacantConditions (perception x) (vacant x)
+  exact ⟨h,fun eq => empty (eq.mpr h)⟩
+
+end Reduction
 end Synthesis.Carnap

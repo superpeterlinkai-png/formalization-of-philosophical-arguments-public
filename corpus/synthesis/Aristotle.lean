@@ -121,6 +121,47 @@ theorem endsAndMeans (c : Choice X)
   exact ⟨v,p,aim x justly v,means x justly p,
     (practicalSuccess c rightDesire trueThought sameObject goodChoice x justly).2.2⟩
 
+-- EN III.3, De anima III.10 and De motu animalium 7.
+-- The predicates record what is sought in this deliberation, not material
+-- implication from being one possible means to being the only means.
+structure Search (M : Type) where
+  wanted : M → Prop
+  considered : M → Prop
+  needs : M → M → Prop
+  last : M → Prop
+  firstToDo : M → Prop
+  start : ∀ x, wanted x → considered x
+  back : ∀ x y, considered x → needs x y → considered y
+  turn : ∀ y, considered y → last y → firstToDo y
+
+variable {M : Type}
+theorem orderOfInquiry (s : Search M) (z b a : M) (zGoal : s.wanted z)
+    (zb : s.needs z b) (ba : s.needs b a) :
+    s.considered z ∧ s.considered b ∧ s.considered a := by
+  have first := s.start z zGoal
+  have second := s.back z b first zb
+  exact ⟨first,second,s.back b a second ba⟩
+
+theorem firstInAction (s : Search M) (z b a : M) (h : s.wanted z)
+    (zb : s.needs z b) (ba : s.needs b a) (last : s.last a) :
+    s.considered a ∧ s.firstToDo a := by
+  have seen := (orderOfInquiry s z b a h zb ba).2.2
+  exact ⟨seen,s.turn a seen last⟩
+
+theorem makingTheCloak (s : Search M) (cloak b a : M)
+    (coverNeed cloakCovers cloakNeed : Prop)
+    (need : coverNeed) (covers : cloakCovers)
+    (specify : coverNeed → cloakCovers → cloakNeed)
+    (makeWhatIsNeeded : cloakNeed → s.wanted cloak)
+    (toB : s.needs cloak b) (toA : s.needs b a) (last : s.last a)
+    (free acts : M → Prop) (possible : free a)
+    (proceeds : ∀ u, s.firstToDo u → free u → acts u) :
+    cloakNeed ∧ s.wanted cloak ∧ s.firstToDo a ∧ acts a := by
+  have garment := specify need covers
+  have endGoal := makeWhatIsNeeded garment
+  have beginWith := (firstInAction s cloak b a endGoal toB toA last).2
+  exact ⟨garment,endGoal,beginWith,proceeds a beginWith possible⟩
+
 -- VIII.2–3. L indexes the lives of the persons in the argument.
 structure Fellowship (L : Type) where
   friends : L → L → Prop
@@ -234,5 +275,88 @@ theorem conditionsOfContemplation (e : Ends E) (a : FunctionAccount e L V)
     a.whole l ∧ contemplates l ∧ health l ∧ provision l := by
   obtain ⟨whole,study⟩ := contemplation e a intellectual contemplates highest activity l happy
   exact ⟨whole,study,human l study⟩
+
+-- Metaphysics XII.7 and the argument by taking away modes of activity in EN X.8.
+theorem livingIntellect {U : Type} (intellect alive active : U → Prop)
+    (asLife : ∀ u, intellect u → alive u)
+    (awake : ∀ u, intellect u → active u) (u : U) (act : intellect u) :
+    alive u ∧ active u := ⟨asLife u act,awake u act⟩
+
+theorem divineStudy {U : Type} (intellect alive active : U → Prop)
+    (asLife : ∀ u, intellect u → alive u) (awake : ∀ u, intellect u → active u)
+    (acts makes studies : U → Prop)
+    (remaining : ∀ u, alive u → active u → ¬ acts u → ¬ makes u → studies u)
+    (u : U) (act : intellect u) (noBusiness : ¬ acts u) (noMaking : ¬ makes u) :
+    alive u ∧ studies u := by
+  obtain ⟨life,activity⟩ := livingIntellect intellect alive active asLife awake u act
+  exact ⟨life,remaining u life activity noBusiness noMaking⟩
+
+theorem humanKinship (e : Ends E) (a : FunctionAccount e L V)
+    (intellectual : V → Prop) (contemplates : L → Prop)
+    (highest : ∀ v, a.best v → intellectual v)
+    (activity : ∀ l v, intellectual v → a.acts l .reason v → contemplates l)
+    (l : L) (happy : a.attains l e.happiness)
+    {U : Type} (intellect alive active : U → Prop)
+    (asLife : ∀ u, intellect u → alive u) (awake : ∀ u, intellect u → active u)
+    (acts makes studies : U → Prop)
+    (remaining : ∀ u, alive u → active u → ¬ acts u → ¬ makes u → studies u)
+    (u : U) (act : intellect u) (noBusiness : ¬ acts u) (noMaking : ¬ makes u)
+    (akin : L → U → Prop)
+    (likeness : ∀ l u, contemplates l → studies u → akin l u) :
+    a.whole l ∧ contemplates l ∧ studies u ∧ akin l u := by
+  obtain ⟨life,human⟩ := contemplation e a intellectual contemplates highest activity l happy
+  have divine := (divineStudy intellect alive active asLife awake acts makes studies
+    remaining u act noBusiness noMaking).2
+  exact ⟨life,human,divine,likeness l u human divine⟩
+
+
+-- Politics VII.1–2 speaks of the same good. The exercise of virtue
+-- is attributed to a city in its own right. The types stay distinct.
+structure Civic (C P : Type) where
+  happy : C → Prop
+  actsWell : C → Prop
+  virtuous : C → Prop
+  wise : C → Prop
+  citizen : C → P → Prop
+  governs : C → P → Prop
+  good : P → Prop
+  exercise : ∀ c, happy c → actsWell c
+  prerequisites : ∀ c, actsWell c → virtuous c ∧ wise c
+
+variable {C P : Type}
+theorem civicActivity (z : Civic C P) (c : C) (h : z.happy c) :
+    z.actsWell c ∧ z.virtuous c ∧ z.wise c :=
+  ⟨z.exercise c h,z.prerequisites c (z.exercise c h)⟩
+
+-- VII.13. In the polity considered all citizens participate.
+-- The collective attribution follows from the distributive one.
+theorem eachCitizen (z : Civic C P) (c : C)
+    (participants : ∀ p, z.citizen c p → z.governs c p → z.good p)
+    (allShare : ∀ p, z.citizen c p → z.governs c p)
+    (together : (∀ p, z.citizen c p → z.good p) → z.virtuous c) :
+    (∀ p, z.citizen c p → z.good p) ∧ z.virtuous c := by
+  have each := fun p h => participants p h (allShare p h)
+  exact ⟨each,together each⟩
+
+theorem formation (z : Civic C P) (c : C)
+    (participants : ∀ p, z.citizen c p → z.governs c p → z.good p)
+    (allShare : ∀ p, z.citizen c p → z.governs c p)
+    (together : (∀ p, z.citizen c p → z.good p) → z.virtuous c)
+    (inAccord habituated : P → Prop)
+    (harmony : ∀ p, z.good p → inAccord p)
+    (training : ∀ p, z.good p → habituated p) :
+    ∀ p, z.citizen c p → inAccord p ∧ habituated p := by
+  intro p member
+  have good := (eachCitizen z c participants allShare together).1 p member
+  exact ⟨harmony p good,training p good⟩
+
+-- VIII.1: normative requirements are kept in the predicates.
+theorem commonEducation {C : Type}
+    (oneEnd commonTraining publicCare : C → Prop)
+    (common : ∀ c, oneEnd c → commonTraining c)
+    (publicWork : ∀ c, oneEnd c → publicCare c)
+    (c : C) (aim : oneEnd c) : commonTraining c ∧ publicCare c :=
+  ⟨common c aim,publicWork c aim⟩
+
 
 end Synthesis.Aristotle

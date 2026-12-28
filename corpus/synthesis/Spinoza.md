@@ -1,4 +1,4 @@
-# 斯宾诺莎　《伦理学》从实体唯一到共同的善与幸福
+# 斯宾诺莎　从实体与自存的努力到共同的善、幸福与公民生活
 
 <!-- generated -->
 [作品论证总目](README.md)　·　[作者与著作](../systems/Spinoza.md)　·　[完整证明](Spinoza.lean)
@@ -9,6 +9,8 @@
 第三部还从个别事物对神的能力的特定表现，说明它保持自身存在的努力。第四部把同一努力用在人身上，说明依理性而行时追求的是理解。至此第二部关于人人可有的认识便有了伦理上的意义。
 
 第五部再次用到第一部的依存关系。由身体的变状可以想到神。心灵还能从对神的某些属性的充分观念进到对个别事物本质的认识。斯宾诺莎沿着后一条路说明从认识生出的喜悦、对神的理智之爱和这种爱在节制欲望中所起的作用。以下用第一部的两项规定贯穿这些推导。各部的其他命题和相互引据可查[《伦理学》五部](../../catalog/ETHICA.md)。
+
+第三部命题 6 还通向另外两本书。《神学政治论》第十六章援用各物力求保持自身状态的法则来说明自然权利。《政治论》把力量的尺度用在联合起来的众人身上。下文引《政治论》据 Émile Saisset 法译本。下文从《伦理学》的第三部再走一遍这条路，最后回到《神学政治论》所写的公民向国家提议废法的行动。这里依论证的联系安排次序。
 
 <!-- generated -->
 <details>
@@ -35,6 +37,14 @@ flowchart TD
   s16["幸福在心灵的活动本身"]
   s17["享有这种爱时心灵对情感的能力"]
   s18["享有幸福增进节制欲望的能力"]
+  s19["尽其所能保持自身"]
+  s20["欲求在个体身上发生效力"]
+  s21["合力所及的权利"]
+  s22["以共同权利组织行动"]
+  s23["许诺与威吓所能促成的事"]
+  s24["判断能力的保留"]
+  s25["表达所见并遵行法令"]
+  s26["指出法律有违健全理性"]
   s0 --> s1
   s1 --> s2
   s2 --> s3
@@ -51,6 +61,11 @@ flowchart TD
   s14 --> s15
   s15 --> s16
   s17 --> s18
+  s6 --> s19
+  s19 --> s20
+  s21 --> s22
+  s23 --> s24
+  s25 --> s26
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -74,7 +89,7 @@ flowchart TD
 
 ### 每一实体所具的属性也属于神
 <!-- step:onlySubstance -->
-[命题 14](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit375>)取神为绝对无限的实体 g。上一证明首先给出神实存。若给出任一实体 x，从它借以说明自身的属性中取出 a。依定义 6，凡表达实体本质的属性都不能从神那里排除。所以 x 和 g 共有 a。这时用到[命题 5](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit84>)的结论，同一属性的两个实体不能相异。这里直接以这条命题为起点，写作 U。证明它时由属性差异转到共有一项属性的困难，见[分章证明与解释](../../catalog/texts/Spinoza.md#spn-005)。
+[命题 14](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit375>)取神为绝对无限的实体 g。上一证明适用于任一实体。先对 g 用一次，得到神实存，再对给定的实体 x 用一次，得到 x 也实存。从 x 借以说明自身的属性中取出 a。依定义 6，凡表达实体本质的属性都不能从神那里排除。所以 x 和 g 共有 a。这时用到[命题 5](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit84>)的结论，共有同一属性的两个实存实体不能相异。下式以 U 记这一限定下的命题 5。证明它时由属性差异转到共有一项属性的困难，见[分章证明与解释](../../catalog/texts/Spinoza.md#spn-005)。
 
 `I, S(g), ∀x(S(x) → ∃a A(x,a)), ∀xa((S(x) ∧ A(x,a)) → A(g,a)), U ⊢ E(g) ∧ ∀x(S(x) → x = g)`
 
@@ -137,7 +152,7 @@ flowchart TD
 `P，∀d [D(d) → ¬T(d)]，∀d [(P ∧ D(d) ∧ ¬T(d)) → O(d)] ⊢ P ∧ ∀d [D(d) → O(d)]`
 
 <!-- generated -->
-取用 [能毁灭一物者与它相反](#能毁灭一物者与它相反)　·　用于 [德性以保存自己的努力为基础](#德性以保存自己的努力为基础)　·　[Lean](Spinoza.lean#L98)
+取用 [能毁灭一物者与它相反](#能毁灭一物者与它相反)　·　用于 [德性以保存自己的努力为基础](#德性以保存自己的努力为基础)、[尽其所能保持自身](#尽其所能保持自身)　·　[Lean](Spinoza.lean#L98)
 <!-- /generated -->
 
 ## 第四部　从保存自身到努力理解
@@ -200,7 +215,7 @@ flowchart TD
 ### 追求德性的人也愿他人理解
 <!-- step:understandingForOthers -->
 
-[命题 37](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit6324>) 第一个证明又加入关于人对人的用处的论据。命题 35 绎理一说，就人依理性而生活而言，人最有益于人。记这种益处为 B(h)。依命题 19，受理性引导而追求对自己有益的事物，便会努力使他人也依理性而生活，记为 W(h)。再以命题 26 对理性所追求的善的规定解释 W，就得到愿他人理解的 Y(h)。这样，自己所求的 Q 又成了自己愿他人获得的东西。命题后半还论到这份欲望随对神的认识而增长。
+[命题 37](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit6324>) 第一个证明又加入关于人对人的用处的论据。命题 35 绎理一说，就人依理性而生活而言，人最有益于人。h 遍历其余的人，B(h) 记 h 在依理性而生活时对我的益处。依命题 19，受理性引导而追求对自己有益的事物，便会努力使他人也依理性而生活，记为 W(h)。再以命题 26 对理性所追求的善的规定解释 W，就得到愿他人理解的 Y(h)。这样，自己所求的 Q 又成了自己愿他人获得的东西。命题后半还论到这份欲望随对神的认识而增长。
 
 `V → R₀ ∧ Q，∀h B(h)，∀h [(R₀ ∧ B(h)) → W(h)]，∀h [W(h) → Y(h)] ⊢ V → Q ∧ ∀h Y(h)`
 
@@ -275,4 +290,98 @@ flowchart TD
 
 <!-- generated -->
 取用 [享有这种爱时心灵对情感的能力](#享有这种爱时心灵对情感的能力)　·　[Lean](Spinoza.lean#L225)
+<!-- /generated -->
+
+## 自然权利的范围
+
+### 尽其所能保持自身
+<!-- step:naturalEffort -->
+
+[《神学政治论》第十六章](<https://la.wikisource.org/wiki/Tractatus_theologico-politicus/Caput_XVI#:~:text=Et%20quia%20lex%20summa%20naturae>)从自然全体的能力说到各个体以确定方式存在和行动的能力。书中把全自然的能力归于所有个体合在一起的能力，又写道，每一物都尽其所能力求保持自身的状态。把这个说法与[《伦理学》第三部命题 6](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit3436>)合读，沿用前面从个物的能力和对毁灭的抵抗所得的 S₀。固定这个个体，C(b) 指其自然能力所及，R(b) 指其自然权利所及，e 指它实际作出的保存自身的努力。结论说这份努力在它的权利范围内。能否继续生存还受外因影响。
+
+`S₀, ∀b(R(b) ↔ C(b)), S₀ → C(e) ⊢ S₀ ∧ R(e)`
+
+<!-- generated -->
+取用 [个物以确定的方式表现神的能力](#个物以确定的方式表现神的能力)　·　用于 [欲求在个体身上发生效力](#欲求在个体身上发生效力)　·　[Lean](Spinoza.lean#L238)
+<!-- /generated -->
+
+### 欲求在个体身上发生效力
+<!-- step:appetiteAndRight -->
+
+[《政治论》第二章 §§2–5](<https://fr.wikisource.org/wiki/Trait%C3%A9_politique/Du_Droit_naturel#:~:text=par%20tout%20app%C3%A9tit>)把自然事物得以存在和行动的力量追到神的能力。§5 讨论受盲目欲求推动的情形。D(b) 限于欲求实际上决定这一个体作出的事。即使欲求另有理性之外的起因，它所引起的行为也表现这个体力求保存自己的自然能力。前文第四部命题 24 从充分观念说明依德性而行，这里判定行为属于自然权利，只用到它由个体的自然能力产生。
+
+`S₀, ∀b(R(b) ↔ C(b)), S₀ → C(e), ∀b((S₀ ∧ D(b)) → C(b)) ⊢ R(e) ∧ ∀b(D(b) → R(b))`
+
+<!-- generated -->
+取用 [尽其所能保持自身](#尽其所能保持自身)　·　[Lean](Spinoza.lean#L245)
+<!-- /generated -->
+
+## 联合起来的众人的力量
+
+### 合力所及的权利
+<!-- step:allies -->
+
+[《政治论》第二章 §§4、13](<https://fr.wikisource.org/wiki/Trait%C3%A9_politique/Du_Droit_naturel#:~:text=Si%20deux%20individus>)把权利与能力同范围的规定用在力量的比较上。记 P、R 为能力与自然权利的尺度，≺ 只记录原文给出的强弱。x、y 联合力量构成 j，记为 A。联合起来的能力大于各自单独的能力，是 §13 给出的根据。依同一尺度替换，得到的是全体合起来的权利。
+
+`∀u(R(u) = P(u)), A → (P(x) ≺ P(j) ∧ P(y) ≺ P(j)), A ⊢ R(x) ≺ R(j) ∧ R(y) ≺ R(j)`
+
+<!-- generated -->
+用于 [以共同权利组织行动](#以共同权利组织行动)　·　[Lean](Spinoza.lean#L255)
+<!-- /generated -->
+
+### 以共同权利组织行动
+<!-- step:civilExtent -->
+
+[第二章 §§15–17](<https://fr.wikisource.org/wiki/Trait%C3%A9_politique/Du_Droit_naturel#:~:text=des%20droits%20communs>)写到相互救助、共同支配土地和抵御侵害。[第三章 §2](<https://fr.wikisource.org/wiki/Trait%C3%A9_politique/Du_droit_des_pouvoirs_souverains#:~:text=la%20puissance%20de%20la%20multitude>)把国家的权利落实到众人仿佛由一个心灵引导时所具有的力量。现在取上一步中合力的众人 j，另取他们已有共同权利并如此行动的情形 M。Z 是这里所说的国家权利的尺度。以 H 合记上一式的三项前提。x、y 仍按单独时计，式中保留了从各自单独到共同体的比较。
+
+`H, M → Z = R(j), M ⊢ Z = P(j) ∧ R(x) ≺ Z ∧ R(y) ≺ Z`
+
+<!-- generated -->
+取用 [合力所及的权利](#合力所及的权利)　·　[Lean](Spinoza.lean#L264)
+<!-- /generated -->
+
+### 许诺与威吓所能促成的事
+<!-- step:outsideCommand -->
+
+[第三章 §8](<https://fr.wikisource.org/wiki/Trait%C3%A9_politique/Du_droit_des_pouvoirs_souverains#:~:text=tous%20les%20actes>)具体说明，臣民受国家支配的程度取决于国家能在多大程度上通过希望和恐惧使他们行动。记 J(a) 为命令某种行为 a 落在国家的权利之内，M(x,a) 为许诺或威吓能让 x 做到 a。取原文论及一般人性的最低必要条件。若无人可受驱使做到某事，命令这种行为便超出了国家权利的范围。某一臣民拒绝服从还不足以满足这个全称条件。
+
+`∀a(J(a) → ∃x M(x,a)) ⊢ ∀a((∀x ¬M(x,a)) → ¬J(a))`
+
+<!-- generated -->
+用于 [判断能力的保留](#判断能力的保留)　·　[Lean](Spinoza.lean#L275)
+<!-- /generated -->
+
+### 判断能力的保留
+<!-- step:judgmentKept -->
+
+[第三章 §8](<https://fr.wikisource.org/wiki/Trait%C3%A9_politique/Du_droit_des_pouvoirs_souverains#:~:text=Personne%2C%20par%20exemple%2C%20ne%20peut%20se%20dessaisir>)以使人放弃判断能力 c 为例，举到使人相信整体并不大于部分。[《神学政治论》第二十章开头](<https://la.wikisource.org/wiki/Tractatus_theologico-politicus/Caput_XX#:~:text=quippe%20nemo%20jus%20suum%20naturale>)还说，即使愿意，也无人能够把自由推理和判断的能力全然转交别人，记这种完全转交为 T。斯宾诺莎随即承认，别人的话对实际判断能有极大影响。下式中自愿转交的限制单独取自第二十章。
+
+`∀a(J(a) → ∃x M(x,a)), ∀x ¬M(x,c), ∀x ¬T(x) ⊢ ¬J(c) ∧ ¬∃x T(x)`
+
+<!-- generated -->
+取用 [许诺与威吓所能促成的事](#许诺与威吓所能促成的事)　·　[Lean](Spinoza.lean#L283)
+<!-- /generated -->
+
+## 公民提出废法意见
+
+### 表达所见并遵行法令
+<!-- step:reasonedSpeech -->
+
+[《神学政治论》第二十章](<https://la.wikisource.org/wiki/Tractatus_theologico-politicus/Caput_XX#:~:text=modo%20simpliciter%20tantum%20dicat>)接下来细列可以在保持公共和平的情况下表达意见的条件。固定一次发言，A 表示只凭理由表达和论证，排除欺诈、愤怒、仇恨和自行发布决定的意图。S 表示把行动的裁决留给最高权力，O 表示行动遵守其法令，F 表示可以这样表达意见。这几项限制取自第二十章，单凭判断能力仍然保留，推不出这项具体的言论自由。
+
+`(A ∧ S ∧ O) → F, A, S, O ⊢ F ∧ O`
+
+<!-- generated -->
+用于 [指出法律有违健全理性](#指出法律有违健全理性)　·　[Lean](Spinoza.lean#L302)
+<!-- /generated -->
+
+### 指出法律有违健全理性
+<!-- step:repealProposal -->
+
+[第二十章的废法例](<https://la.wikisource.org/wiki/Tractatus_theologico-politicus/Caput_XX#:~:text=siquis%20legem%20aliquam>)保留刚才的发言方式。公民说明一条法律有违健全理性，因而主张废除它，记为 P。他将意见提交有权立法和废法的机关裁断，期间仍遵行这条法律。斯宾诺莎称这样的公民有功于国家，记为 B。下式把这个评价同前面关于表达意见的许可合在一起，评价所依据的行为包括法令未改时仍然遵行这一项。
+
+`(A ∧ S ∧ O) → F, (A ∧ P ∧ S ∧ O) → B, A, P, S, O ⊢ F ∧ B`
+
+<!-- generated -->
+取用 [表达所见并遵行法令](#表达所见并遵行法令)　·　[Lean](Spinoza.lean#L306)
 <!-- /generated -->

@@ -2,9 +2,9 @@
 
 [简体中文](README.md)　·　[English](README.en.md)
 
-這十六篇文章順著原典的論證，從起初的幾項主張讀到後文的推論。每篇都列出原文出處，用邏輯公式和 Lean 4 證明呈現前後各步的關係，並在引入新根據或採用特定解釋時說明理由。
+十四篇文章沿著原典追蹤同一論證在不同著作中的展開和修訂，另收康德、馬克思兩個專題。各篇把原文出處、中文解讀、邏輯式和 Lean 4 證明放在一起。篇首的推導圖標出後文實際用到的前文結論。
 
-**[作品與論證導讀](corpus/synthesis/README.md)**　·　[離線讀本](corpus/synthesis/Reader.html)
+**[跨著作聯讀目錄](corpus/synthesis/README.md)**　·　[離線讀本](corpus/synthesis/Reader.html)
 
 ## 著作與論證
 
@@ -14,30 +14,30 @@
 
 | 作者或注家 | 著作 | 論證主線 |
 | --- | --- | --- |
-| [亞里斯多德](corpus/systems/Aristotle.md) | [《尼各馬可倫理學》](corpus/synthesis/Aristotle.md) | 目的的次序、人的特有工作與合乎德性的活動 |
-| [笛卡兒](corpus/systems/Descartes.md) | [《第一哲學沉思集》](corpus/synthesis/Descartes.md) | 懷疑中的我、上帝的觀念與清楚分明的判斷 |
-| [斯賓諾莎](corpus/systems/Spinoza.md) | [《倫理學》](corpus/synthesis/Spinoza.md) | 實體的唯一性、人人可有的最高善與理智之愛 |
-| [萊布尼茲](corpus/systems/Leibniz.md) | [《單子論》](corpus/synthesis/Leibniz.md) | 單子的內在變化、世界的選擇與靈魂和身體的相應 |
-| [休謨](corpus/systems/Hume.md) | [《人類理解研究》](corpus/synthesis/Hume.md) | 習慣所生的期待、必然聯繫與證言的分量 |
-| [黑格爾](corpus/systems/Hegel.md) | [《邏輯學》](corpus/synthesis/Hegel.md) | 從開端的純有到經過中介而重得的直接性 |
+| [亞里斯多德](corpus/systems/Aristotle.md) | [《倫理學》《論靈魂》《政治學》等](corpus/synthesis/Aristotle.md) | 目的與審議、沉思的生活與公民的養成 |
+| [笛卡兒](corpus/systems/Descartes.md) | [《沉思集》《哲學原理》《論靈魂的激情》等](corpus/synthesis/Descartes.md) | 判斷的根據、心身結合與意志的運用 |
+| [斯賓諾莎](corpus/systems/Spinoza.md) | [《倫理學》《神學政治論》《政治論》](corpus/synthesis/Spinoza.md) | 自存的努力、共同的善與公民生活 |
+| [萊布尼茲](corpus/systems/Leibniz.md) | [《單子論》《形而上學談》《新體系》等](corpus/synthesis/Leibniz.md) | 個體概念、世界的選擇、身心相應與上帝之城 |
+| [休謨](corpus/systems/Hume.md) | [《人類理解研究》《人性論》《道德原則研究》](corpus/synthesis/Hume.md) | 因果推斷、行動的動機與正義規則的形成 |
+| [黑格爾](corpus/systems/Hegel.md) | [《精神現象學》《邏輯學》《法哲學原理》《百科全書》](corpus/synthesis/Hegel.md) | 意識的經驗、科學的開端與體系中的中介 |
 
 ### 弗雷格至卡爾納普
 
 | 作者或注家 | 著作 | 論證主線 |
 | --- | --- | --- |
-| [弗雷格](corpus/systems/Frege.md) | [《算術基礎》](corpus/synthesis/Frege.md) | 由概念的等數關係到全體有限數的數 |
-| [胡塞爾](corpus/systems/Husserl.md) | [《觀念》第一卷](corpus/synthesis/Husserl.md) | 同一事物在知覺中的顯現與充分給予的理念 |
-| [羅素](corpus/systems/Russell.md) | [《數學哲學導論》](corpus/synthesis/Russell.md) | 計數、後繼與類名的消去 |
-| [維根斯坦](corpus/systems/Wittgenstein.md) | [《邏輯哲學論》](corpus/synthesis/Wittgenstein.md) | 圖像的配屬、命題的真值條件與推論的顯示 |
-| [卡爾納普](corpus/systems/Carnap.md) | [《世界的邏輯構造》](corpus/synthesis/Carnap.md) | 從相似回憶構造視覺，再將色體的三維性譯回基本關係 |
+| [弗雷格](corpus/systems/Frege.md) | [《概念文字》《算術基礎》《函數與概念》等](corpus/synthesis/Frege.md) | 沿關係傳遞的性質、數與真值 |
+| [胡塞爾](corpus/systems/Husserl.md) | [《觀念》第一卷、《邏輯研究》第六研究](corpus/synthesis/Husserl.md) | 同一對象的顯現、意指的充實與充分給予 |
+| [羅素](corpus/systems/Russell.md) | [《數學哲學導論》《論指稱》《數學原理》](corpus/synthesis/Russell.md) | 計數、進列、摹狀詞與類名的消去 |
+| [維根斯坦](corpus/systems/Wittgenstein.md) | [《邏輯哲學論》《論邏輯形式的幾點意見》《哲學研究》](corpus/synthesis/Wittgenstein.md) | 圖的配屬、真值表與顏色記號的用法 |
+| [卡爾納普](corpus/systems/Carnap.md) | [《世界的邏輯構造》《可檢驗性與意義》](corpus/synthesis/Carnap.md) | 色體的構造、定義與有條件的還原 |
 
 ### 中國哲學
 
 | 作者或注家 | 著作 | 論證主線 |
 | --- | --- | --- |
-| [王弼](catalog/texts/Daodejing.md) | [《道德經》與王弼注](corpus/synthesis/Daodejing.md) | 道生德畜、萬物歸根與自化 |
-| [孔子與弟子](catalog/texts/Analects.md) | [《論語》](corpus/synthesis/Analects.md) | 慎言慎行、行仁與正名章中為政的次序 |
-| [周敦頤、張載、朱熹、王守仁](catalog/texts/SongMing.md) | [《通書》《正蒙》《大學章句》《大學問》](corpus/synthesis/SongMing.md) | 學聖、氣的聚散與格物致知的工夫 |
+| [王弼](catalog/texts/Daodejing.md) | [《道德經》及王弼注、《老子指略》](corpus/synthesis/Daodejing.md) | 生養與玄德、知常與守母 |
+| [孔子、弟子與朱熹](catalog/texts/Analects.md) | [《論語》與朱熹《四書章句集注》](corpus/synthesis/Analects.md) | 時習、推己、正名與絜矩 |
+| [周敦頤、張載、朱熹、王守仁](catalog/texts/SongMing.md) | [《通書》《正蒙》《大學章句》《大學問》等](corpus/synthesis/SongMing.md) | 主靜、知化、格物致知與知行 |
 
 ### 康德與馬克思專題
 

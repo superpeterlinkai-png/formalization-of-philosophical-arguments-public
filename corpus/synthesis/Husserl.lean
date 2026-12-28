@@ -197,4 +197,118 @@ theorem fieldAndAct :
     obtain ⟨m,i,v,_,_,miss,keep⟩ := lawfulExtension p j n
     exact ⟨i,v,⟨j,m,keep m (Nat.le_refl _)⟩,miss v⟩
 
+-- VI.8, 11–12, 16. Conditions on the content of a possible synthesis.
+-- The fulfilment of the identifying part is given separately; it
+-- cannot be inferred from equality in the type of poles.
+variable {A : Type}
+structure Intention (A X I V : Type) where
+  obj : A → X
+  means : A → I → V → Prop
+  identifies : A → Nat → Prop
+
+variable (s : Intention A X I V) (a : A)
+def directed (n : Nat) :=
+  s.identifies a n ∧ s.obj a = r.pole n
+
+def accord (n : Nat) (i : I) (v : V) :=
+  directed r s a n ∧ s.means a i v ∧ r.content n i v
+
+def opposed (n : Nat) (i : I) (v : V) :=
+  directed r s a n ∧ s.means a i v ∧ ∃ w, r.content n i w ∧ v ≠ w
+
+theorem identifyingPart (n : Nat) (h : directed r s a n) :
+    s.identifies a n ∧ s.obj a = r.pole 0 :=
+  ⟨h.1,h.2.trans (samePole r n)⟩
+
+theorem intendedAsGiven (n : Nat) (i : I) (v : V) (h : accord r s a n i v) :
+    s.identifies a n ∧ s.means a i v ∧
+    licensed r n (.description (s.obj a) i v) := by
+  obtain ⟨id,eq⟩ := identifyingPart r s a n h.1
+  refine ⟨id,h.2.1,?_⟩
+  rw [eq]
+  exact (givenAsSuch r n i v).mpr h.2.2
+
+theorem incompatibleValue (n : Nat) (i : I) (v : V)
+    (h : opposed r s a n i v) :
+    s.identifies a n ∧ s.obj a = r.pole 0 ∧ s.means a i v ∧
+      ∃ w, v ≠ w ∧ licensed r n (.description (s.obj a) i w) ∧
+        ¬ along r i v := by
+  obtain ⟨id,eq⟩ := identifyingPart r s a n h.1
+  obtain ⟨mean,w,actual,diff⟩ := h.2
+  refine ⟨id,eq,mean,w,diff,?_,fun present =>
+    diff (coherent r i v w present ⟨n,actual⟩)⟩
+  rw [eq]
+  exact (givenAsSuch r n i w).mpr actual
+
+theorem pendingAndOpposed (n : Nat) (i : I) (h : pending r n i) (v : V) :
+    ¬ accord r s a n i v ∧ ¬ opposed r s a n i v := by
+  have missing := (noSpecificValue r n i).mp h
+  constructor
+  · exact fun fit => missing v fit.2.2
+  · rintro ⟨_,_,w,given,_⟩
+    exact missing w given
+
+theorem newlyShown (n : Nat) :
+    ∃ m i v, n < m ∧ pending r n i ∧
+      (∀ u, ¬ accord r s a n i u ∧ ¬ opposed r s a n i u) ∧
+      (directed r s a m → s.means a i v → accord r s a m i v) ∧
+      (∀ u, directed r s a m → s.means a i u → u ≠ v → opposed r s a m i u) := by
+  obtain ⟨m,i,v,lt,_,openAt,shown,_⟩ := moreDeterminate r n
+  have seen := (givenAsSuch r m i v).mp shown
+  exact ⟨m,i,v,lt,openAt,pendingAndOpposed r s a n i openAt,
+    fun d h => ⟨d,h,seen⟩,fun _ d h ne => ⟨d,h,v,seen,ne⟩⟩
+
+theorem fitOfDescription (n : Nat) (id : directed r s a n) :
+    takes r n (s.means a) ↔ ∀ i v, s.means a i v →
+      accord r s a n i v := by
+  constructor
+  · intro h i v k
+    exact ⟨id,k,(givenAsSuch r n i v).mp (h i v k)⟩
+  · intro h i v k
+    have g := (intendedAsGiven r s a n i v (h i v k)).2.2
+    rw [(identifyingPart r s a n id).2] at g
+    exact g
+
+theorem partialConflict (n : Nat) (i j : I) (v w : V)
+    (fit : accord r s a n i v) (miss : opposed r s a n j w) :
+    licensed r n (.description (s.obj a) i v) ∧
+    ¬ takes r n (s.means a) := by
+  obtain ⟨_,_,meaning,_,_,_,absent⟩ := incompatibleValue r s a n j w miss
+  exact ⟨(intendedAsGiven r s a n i v fit).2.2,
+    fun h => absent ⟨n,((fitOfDescription r s a n fit.1).mp h j w meaning).2.2⟩⟩
+
+-- VI.37, Ideen I §§143–144. Fit of a description at one step;
+-- a determination not yet given along this line or in that description.
+theorem fitAndHorizon (n : Nat) (id : directed r s a n)
+    (fit : ∀ i v, s.means a i v → accord r s a n i v) :
+    takes r n (s.means a) ∧ ¬ takes r n (along r) ∧
+      ∃ m i v, n < m ∧ r.content m i v ∧ ¬ r.content n i v ∧ ¬ s.means a i v := by
+  have covers := (fitOfDescription r s a n id).mpr fit
+  obtain ⟨m,i,v,lt,_,shown,absent⟩ := stillOpen r n
+  exact ⟨covers,noFinalDisplay r n,m,i,v,lt,shown,absent v,
+    fun h => absent v ((givenAsSuch r n i v).mp (covers i v h))⟩
+
+
+-- VI.37. A determination may be meant without being displayed
+-- by this intuition. Current givenness is a separate input.
+def currentFit (G K : I → V → Prop) := ∀ i v, K i v → G i v
+
+theorem absentFromIntuition (G K : I → V → Prop) (i : I) (v : V)
+    (meant : K i v) (absent : ¬ G i v) : ¬ currentFit G K :=
+  fun h => absent (h i v meant)
+
+theorem currentFitAndHorizon (n : Nat) (id : directed r s a n)
+    (G : I → V → Prop) (recorded : ∀ i v, G i v → r.content n i v)
+    (fit : currentFit G (s.means a)) :
+    takes r n (s.means a) ∧ ¬ takes r n (along r) ∧
+      ∃ m i v, n < m ∧ r.content m i v ∧ ¬ r.content n i v ∧
+        ¬ G i v ∧ ¬ s.means a i v := by
+  have agreement : ∀ i v, s.means a i v → accord r s a n i v :=
+    fun i v h => ⟨id,h,recorded i v (fit i v h)⟩
+  obtain ⟨ok,incomplete,m,i,v,lt,shown,missing,_⟩ :=
+    fitAndHorizon r s a n id agreement
+  have absent : ¬ G i v := fun h => missing (recorded i v h)
+  exact ⟨ok,incomplete,m,i,v,lt,shown,missing,absent,
+    fun h => absentFromIntuition G (s.means a) i v h absent fit⟩
+
 end Synthesis.Husserl

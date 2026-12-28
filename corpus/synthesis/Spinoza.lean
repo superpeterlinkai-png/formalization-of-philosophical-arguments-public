@@ -233,4 +233,79 @@ theorem powerOverAppetites {S : Type}
   obtain ⟨u,p,l⟩ := strengthOfRestraint enjoy understand command sufferLess insight power less x y h
   exact ⟨u,application x y p l⟩
 
+-- TTP XVI and TP II.2–5. The act is indexed by the natural individual
+-- whose determinate power is in view. No success of preservation is inferred.
+theorem naturalEffort {D : Type} (p : Preservation D) {B : Type}
+    (can right : B → Prop) (extent : ∀ b, right b ↔ can b)
+    (e : B) (expression : Strives p → can e) :
+    Strives p ∧ right e := by
+  have effort := perseverance p
+  exact ⟨effort,(extent e).mpr (expression effort)⟩
+
+theorem appetiteAndRight {D : Type} (p : Preservation D) {B : Type}
+    (can right : B → Prop) (extent : ∀ b, right b ↔ can b)
+    (e : B) (expression : Strives p → can e)
+    (driven : B → Prop) (effect : ∀ b, Strives p → driven b → can b) :
+    right e ∧ ∀ b, driven b → right b := by
+  obtain ⟨effort,own⟩ := naturalEffort p can right extent e expression
+  exact ⟨own,fun b d => (extent b).mpr (effect b effort d)⟩
+
+-- TP II.13,16–17 and III.2. The comparison only transports an order.
+-- The increase in the power of the allies is TP's own claim.
+theorem allies {B L : Type} (power right : B → L) (lt : L → L → Prop)
+    (measure : ∀ x, right x = power x)
+    (x y joint : B) (allied : Prop)
+    (increase : allied → lt (power x) (power joint) ∧ lt (power y) (power joint))
+    (formed : allied) :
+    lt (right x) (right joint) ∧ lt (right y) (right joint) := by
+  rw [measure x,measure y,measure joint]
+  exact increase formed
+
+theorem civilExtent {B L : Type} (power right : B → L) (lt : L → L → Prop)
+    (measure : ∀ x, right x = power x)
+    (x y joint : B) (allied : Prop)
+    (increase : allied → lt (power x) (power joint) ∧ lt (power y) (power joint))
+    (formed : allied) (oneMind : Prop) (civil : L)
+    (definition : oneMind → civil = right joint) (united : oneMind) :
+    civil = power joint ∧ lt (right x) civil ∧ lt (right y) civil := by
+  rw [definition united]
+  exact ⟨measure joint,allies power right lt measure x y joint allied increase formed⟩
+
+-- TP III.8. The important quantifier is "no one", not one objector.
+theorem outsideCommand {Person Act : Type}
+    (subject : Act → Prop) (moved : Person → Act → Prop)
+    (means : ∀ a, subject a → ∃ x, moved x a) :
+    ∀ a, (∀ x, ¬ moved x a) → ¬subject a := by
+  intro a none claimed
+  obtain ⟨x,h⟩ := means a claimed
+  exact none x h
+
+theorem judgmentKept {Person Act : Type}
+    (subject : Act → Prop) (moved : Person → Act → Prop)
+    (means : ∀ a, subject a → ∃ x, moved x a)
+    (cede : Act) (cannot : ∀ x, ¬moved x cede) (transfer : Person → Prop)
+    (inherent : ∀ x, ¬transfer x) :
+    ¬subject cede ∧ ¬∃ x, transfer x :=
+  ⟨outsideCommand subject moved means cede cannot,fun ⟨x,h⟩ => inherent x h⟩
+
+-- TTP XX. Keep the conditions on both the manner of speaking and conduct.
+structure Repeal where
+  reasoned : Prop
+  proposes : Prop
+  submits : Prop
+  obeys : Prop
+  maySpeak : Prop
+  serves : Prop
+  liberty : reasoned → submits → obeys → maySpeak
+  service : reasoned → proposes → submits → obeys → serves
+
+theorem reasonedSpeech (r : Repeal) (a : r.reasoned) (s : r.submits) (o : r.obeys) :
+    r.maySpeak ∧ r.obeys :=
+  ⟨r.liberty a s o,o⟩
+
+theorem repealProposal (r : Repeal) (a : r.reasoned) (p : r.proposes)
+    (s : r.submits) (o : r.obeys) : r.maySpeak ∧ r.serves := by
+  obtain ⟨say,obedience⟩ := reasonedSpeech r a s o
+  exact ⟨say,r.service a p s obedience⟩
+
 end Synthesis.Spinoza

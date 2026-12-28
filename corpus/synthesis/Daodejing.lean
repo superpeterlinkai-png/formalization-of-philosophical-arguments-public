@@ -208,4 +208,85 @@ theorem responsesOfThePeople {wuWei changes : Prop} (transform : wuWei → chang
   obtain ⟨able,rich⟩ := withoutAffairs take prosper f
   exact ⟨able,transform h,rectify q,rich,follow d,simplicity (follow d)⟩
 
+structure Sound where
+  sounds : Fin 5 → Prop
+  partialTone : Fin 5 → Prop
+  unifies : Fin 5 → Prop
+  great : Fin 5 → Prop
+  split : ∀ s, sounds s → partialTone s
+  limited : ∀ s, partialTone s → ¬ unifies s
+  embraces : ∀ s, great s → unifies s
+
+variable (t : Sound)
+
+theorem particularSound :
+    ∀ s, t.sounds s → ¬ t.unifies s ∧ ¬ t.great s := by
+  intro s h
+  have n := t.limited s (t.split s h)
+  exact ⟨n,fun g => n (t.embraces s g)⟩
+
+theorem heardInTheFive {arrives impartial : Prop}
+    (silent : (∀ s, ¬ t.sounds s) → ¬ arrives)
+    (heard : (∀ s, t.sounds s) ∧ impartial → arrives) :
+    (arrives → ¬ ∀ s, ¬ t.sounds s) ∧
+    ((∀ s, t.sounds s) ∧ impartial → arrives ∧ ∀ s, ¬ t.great s) :=
+  ⟨fun a n => silent n a,fun h => ⟨heard h,fun s => (particularSound t s (h.1 s)).2⟩⟩
+
+theorem customThroughSound {arrives impartial useGreat changes unmarked : Prop}
+    (silent : (∀ s, ¬ t.sounds s) → ¬ arrives)
+    (heard : (∀ s, t.sounds s) ∧ impartial → arrives)
+    (use : useGreat → changes)
+    (indistinct : arrives ∧ changes → unmarked) :
+    (∀ s, t.sounds s) ∧ impartial ∧ useGreat →
+      (∀ s, ¬ t.great s) ∧ arrives ∧ changes ∧ unmarked := by
+  rintro ⟨each,attention,used⟩
+  obtain ⟨here,none⟩ := (heardInTheFive t silent heard).2 ⟨each,attention⟩
+  have changed := use used
+  exact ⟨none,here,changed,indistinct ⟨here,changed⟩⟩
+
+
+variable (shaped divided great : Fin 4 → Prop) {noMaster manifest : Prop}
+
+theorem manifestInTheFour
+    (split : ∀ i, shaped i → divided i)
+    (limited : ∀ i, shaped i → ¬ great i)
+    (showing : (∀ i, shaped i) ∧ noMaster → manifest) :
+    (∀ i, shaped i) ∧ noMaster → manifest ∧ ∀ i, divided i ∧ ¬ great i :=
+  fun h => ⟨showing h,fun i => ⟨split i (h.1 i),limited i (h.1 i)⟩⟩
+
+theorem holdingTheImage {holds go stay : Prop}
+    (split : ∀ i, shaped i → divided i)
+    (limited : ∀ i, shaped i → ¬ great i)
+    (showing : (∀ i, shaped i) ∧ noMaster → manifest)
+    (draws : holds → go) (remains : manifest ∧ go → stay) :
+    (∀ i, shaped i) ∧ noMaster ∧ holds → go ∧ stay := by
+  rintro ⟨all,n,h⟩
+  have m := manifestInTheFour shaped divided great split limited showing ⟨all,n⟩
+  exact ⟨draws h,remains ⟨m.1,draws h⟩⟩
+
+def withoutMastery (x : X) := ¬ a.credit x ∧ ¬ a.relies x ∧ ¬ a.mastered x
+
+theorem mysteriousVirtue (c : Course X) (unowned deep : X → Prop)
+    (giving : ∀ x, c.born x → ¬ a.blocks x)
+    (caring : ∀ x, c.nourished x → ¬ a.constrains x)
+    (birth : ∀ x, ¬ a.blocks x → a.arises x)
+    (sustenance : ∀ x, ¬ a.constrains x → a.fares x)
+    (own : ∀ x, a.arises x → ¬ a.credit x)
+    (rely : ∀ x, a.fares x → ¬ a.relies x)
+    (grow : ∀ x, a.matures x → ¬ a.mastered x)
+    (sense : ∀ x, withoutMastery a x → unowned x ∧ deep x) (x : X) :
+    c.finished x ∧ a.matures x → c.shaped x ∧ withoutMastery a x ∧ unowned x ∧ deep x := by
+  intro h
+  obtain ⟨f,⟨_,b⟩,⟨_,r'⟩,_,m⟩ :=
+    careThroughCompletion a c giving caring birth sustenance own rely grow x h
+  have clauses : withoutMastery a x := ⟨b,r',m⟩
+  exact ⟨f,clauses,sense x clauses⟩
+
+theorem keepingSourceAndEffects {M C K safe aim : Prop}
+    (know : M → C) (keeps : C ∧ K → safe) (purpose : K → aim) :
+    M → C ∧ (K → safe ∧ aim) := by
+  intro h
+  obtain ⟨c,s⟩ := guardingTheMother know keeps h
+  exact ⟨c,fun k => ⟨s k,purpose k⟩⟩
+
 end Synthesis.Daodejing

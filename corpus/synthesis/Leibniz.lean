@@ -176,6 +176,68 @@ theorem conformity {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultim
     mental physical (first z w made mirror) (harmony z w made)⟩
 
 -- §§83–86. The capacities ascribed to spirits concern a particular creation.
+-- Discours §§8,13. The scope here is predicates truly said of one subject.
+structure Notion (F : Type) where
+  holds : F → Prop
+  explicitIn : F → Prop
+  virtualIn : F → Prop
+  whenImplicit : ∀ p, holds p → ¬explicitIn p → virtualIn p
+
+def Contains (n : Notion F) (p : F) := n.explicitIn p ∨ n.virtualIn p
+
+theorem truePredicate (n : Notion F) : ∀ p, n.holds p → Contains n p := by
+  intro p h
+  by_cases e : n.explicitIn p
+  · exact .inl e
+  · exact .inr (n.whenImplicit p h e)
+
+theorem individualNotion (n : Notion F) (king : F → Prop)
+    (incomplete : ∃ p, n.holds p ∧ ¬king p) :
+    ∃ p, n.holds p ∧ Contains n p ∧ ¬king p := by
+  obtain ⟨p,h,no⟩ := incomplete
+  exact ⟨p,h,truePredicate n p h,no⟩
+
+theorem caesar (n : Notion F) (p : F) (event : n.holds p)
+    (presupposes certain opposite necessary : Prop)
+    (series : Contains n p → presupposes)
+    (decrees : presupposes → certain ∧ opposite)
+    (absolute : necessary → ¬opposite) :
+    Contains n p ∧ certain ∧ opposite ∧ ¬necessary := by
+  have member := truePredicate n p event
+  obtain ⟨yes,possible⟩ := decrees (series member)
+  exact ⟨member,yes,possible,fun must => absolute must possible⟩
+
+-- The comparison quantifies over possible plans, as in Monadologie §53.
+theorem lesserPlan (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) :
+    ∃ z w, Realized c z w ∧ ∀ v, ¬c.atLeast v w → v ≠ w ∧ ¬c.chosen z v := by
+  obtain ⟨z,w,best⟩ := actualOptimum g wholeHasGround c
+  refine ⟨z,w,best,?_⟩
+  intro v less
+  constructor
+  · rintro rfl
+    exact less (best.2.2.2 v)
+  · exact fun h => less (c.wisdom z v best.1 best.2.1 h w)
+
+-- Système nouveau §§14–15. Each series is ordered by its own law;
+-- its correspondence at each observation is the extra claim of §14.
+theorem regulatedAppearance {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
+    (here : ∀ z w, c.makes z w → HasComposite a d w)
+    (soul : Nat → S) (body : Nat → B)
+    (ends : S → S) (motions : B → B) (agree : W → S → B → Prop)
+    (mental : ∀ n, soul (n+1) = ends (soul n))
+    (physical : ∀ n, body (n+1) = motions (body n))
+    (first : ∀ z w, c.makes z w → Mirrors a w → agree w (soul 0) (body 0))
+    (harmony : ∀ z w, c.makes z w → ∀ s b, agree w s b → agree w (ends s) (motions b))
+    (wills : S → Prop) (ready : B → Prop)
+    (organism : ∀ w s b, agree w s b → wills s → ready b) :
+    ∃ z w, Realized c z w ∧ ∀ n, wills (soul n) → agree w (soul n) (body n) ∧ ready (body n) := by
+  obtain ⟨z,w,best,accord⟩ := conformity g wholeHasGround c a d here soul body ends motions
+    agree mental physical first harmony
+  refine ⟨z,w,best,?_⟩
+  exact fun n wants => ⟨accord n,organism _ _ _ (accord n) wants⟩
+
 structure City {g : Grounds G} {c : Choice g W} (a : Accommodation c X) (r : Reflection X) where
   image : G → X → Prop
   canStudy : W → X → Prop
@@ -226,5 +288,30 @@ theorem naturalMeans {D T : Type} {g : Grounds G} {c : Choice g W}
       ∃ t, natural w x d t ∧ realized w x d t := by
   intro x d member act
   exact harmony x d (law x d member (imageOfMaker city made x member).2 act)
+
+-- Principes de la nature et de la grâce §§15–18.
+theorem loveAndPleasure {g : Grounds G} {c : Choice g W} {a : Accommodation c X}
+    {r : Reflection X} (city : City a r) {z : G} {w : W} (made : c.makes z w)
+    (x : X) (member : Citizen a r w x) (pure joy : X → G → Prop)
+    (perfect : G → Prop) (supreme : perfect z)
+    (delight : ∀ y u, pure y u → perfect u → joy y u)
+    (loves : pure x z) : city.canAssociate z x ∧ joy x z :=
+  ⟨(imageOfMaker city made x member).2,delight x z loves supreme⟩
+
+theorem tranquillity (love trust peace : Prop)
+    (confidence : love → trust) (quiet : trust → peace) :
+    love → trust ∧ peace :=
+  fun h => ⟨confidence h,quiet (confidence h)⟩
+
+theorem progressOfHappiness {Stage : Type} (infinite : Prop) (limitless : infinite)
+    (happy complete fulfilled : Stage → Prop) (further : Stage → Stage → Prop)
+    (finite : infinite → ∀ s, ¬complete s)
+    (full : ∀ s, fulfilled s → complete s)
+    (progress : ∀ s, happy s → ∃ t, happy t ∧ further s t) :
+    ∀ s, happy s → ¬fulfilled s ∧ ∃ t, happy t ∧ further s t ∧ ¬fulfilled t := by
+  have more : ∀ s, ¬fulfilled s := fun s all => finite limitless s (full s all)
+  intro s h
+  obtain ⟨t,k,later⟩ := progress s h
+  exact ⟨more s,t,k,later,more t⟩
 
 end Synthesis.Leibniz

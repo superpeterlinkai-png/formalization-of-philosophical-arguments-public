@@ -142,6 +142,9 @@ def read_book(book):
             key = 'Synthesis.'+book+'.'+m[2]
             formulas = FORM.findall(body)
             require(len(formulas)==1 and LINK.search(body), key+' needs a formula and a passage')
+            if book not in {'Kant', 'Marx'}:
+                require(any((ref['angle'] or ref['bare']).startswith('https://')
+                            for ref in LINK.finditer(body)), key+' needs a source URL')
             rows.append(dict(title=m[1],key=key,step=m[2],line=starts[m[2]],section=current,
                              body=body,formula=formulas[0]))
     require(len(rows)==len(steps),book+' steps outside sections')
@@ -201,6 +204,30 @@ def collect_definitions(gui,info):
         gui['defs'][name] = dict(file=path.relative_to(ROOT.parent).as_posix(),line=i+1,code='\\n'.join(lines[i:j]))
     return names
 
+def reading_path(book):
+    """Resolve the guide's chapter links to local buttons in the offline reader."""
+    name = book['book']
+    if name in {'Kant', 'Marx'}:
+        return ''
+    lines = (OUT/'README.md').read_text().splitlines()
+    cells = [s.split('|')[2].strip() for s in lines
+             if s.startswith('| [') and f']({name}.md) |' in s]
+    require(len(cells) == 1, 'One guide entry required for '+name)
+    positions = {slug(r['title']): i for i, r in enumerate(book['rows'])}
+    text = cells[0]
+    start, parts, targets = 0, [], set()
+    for m in LINK.finditer(text):
+        path, _, fragment = (m['angle'] or m['bare']).partition('#')
+        require(path == name+'.md' and fragment in positions, 'Invalid guide link '+m[0])
+        targets.add(fragment)
+        parts.append(html.escape(text[start:m.start()]))
+        parts.append(f'<button data-go="{positions[fragment]}">'+html.escape(m['label'])+'</button>')
+        start = m.end()
+    require(len(targets) > 1, 'Missing guide links for '+name)
+    return ''.join(parts)+html.escape(text[start:])
+
+
+
 def generate(book, records):
     b = book['book']
     rows = book['rows']
@@ -229,6 +256,10 @@ def generate(book, records):
     gui['defs'] = {}
     gui['context'] = urljoin(URL,essay(b))
     gui['opening'] = paragraphs(book['opening'])
+    gui['readingPath'] = reading_path(book)
+    # Open a substantial chain even when the essay closes with a short corollary.
+    gui['initial'] = (max(range(len(rows)), key=lambda i: (depth[i], i))
+                      if gui['readingPath'] else len(rows) - 1)
     gui['parts'] = [dict(title=p['title'],intro=paragraphs(p['intro'])) for p in book['parts']]
     gui['rows'] = []
     data = dict(book=b,author=book['author'],title=book['title'],steps=[],
@@ -246,6 +277,7 @@ def generate(book, records):
         tags.append(marked('　·　'.join(pointers+[lean])))
         left,right = FORM.split(r['body'])[::2]
         gui['rows'].append(dict(title=r['title'],step=r['step'],section=r['section'],
+            anchor=slug(r['title']),
             line=r['line'],uses=r['uses'],later=later,formula=r['formula'],
             before=paragraphs(left),after=paragraphs(right),signature=info['type'],
             definitions=collect_definitions(gui,info)))

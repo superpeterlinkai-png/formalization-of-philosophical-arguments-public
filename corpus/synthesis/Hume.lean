@@ -172,4 +172,96 @@ theorem returnOfBelief (r : Reasons J X) (h : Habit T) (t : T)
   obtain ⟨belief,limits⟩ := groundsAndExpectation r h t event habit
   exact ⟨limits,fun suspension => suspension t belief⟩
 
+-- T 3.2.1.2–3: the failure to act was initially taken to show disregard.
+theorem impededMotive (r : Imputation X) (blocked esteemed : X → Prop)
+    (wrongSign : ∀ x, blocked x → ¬r.indication x)
+    (regard : ∀ x, blocked x → esteemed x) :
+    ∀ x, blocked x → ¬r.blamed x ∧ esteemed x :=
+  fun x obstacle =>
+    ⟨fun blame => wrongSign x obstacle (durableOrigin r x blame).1,regard x obstacle⟩
+
+-- T 3.2.1.4–8. Priority is order of explanation for this kind of action.
+structure Priority (M : Type) where
+  initial : M → Prop
+  regard : M → Prop
+  before : M → M → Prop
+  merit : M
+  ground : ∀ m, initial m → before m merit
+  requires : ∀ m, regard m → before merit m
+  noCircle : ∀ a b, before a b → ¬before b a
+
+theorem firstGround {M : Type} (r : Priority M) :
+    ∀ m, r.initial m → ¬r.regard m :=
+  fun m h regard => r.noCircle m r.merit (r.ground m h) (r.requires m regard)
+
+theorem dutyInPractice {M : Type} (r : Priority M)
+    (possible : M → Prop) (duty : Prop)
+    (source : duty → ∃ m, r.initial m ∧ possible m) :
+    duty → ∃ m, possible m ∧ ¬r.regard m := by
+  intro act
+  obtain ⟨m,h,p⟩ := source act
+  exact ⟨m,p,firstGround r m h⟩
+
+-- T 3.2.2.9–11,22. Fix the society, the relevant rule and the stage
+-- where each member has grounds for expecting concurrence.
+structure Convention (X T : Type) where
+  habits : X → Habit T
+  occasion : X → T
+  present : ∀ x, (habits x).presented (occasion x)
+  learned : ∀ x, (habits x).accustomed (occasion x)
+  common : Prop
+  abstains : X → Prop
+  stable : X → Prop
+  justice : Prop
+  property : Prop
+  resolution : ∀ x, common → (habits x).believes (occasion x) → abstains x
+  security : common → (∀ x, abstains x) → ∀ x, stable x
+  concepts : common → (∀ x, abstains x) → (∀ x, stable x) → justice ∧ property
+
+theorem expectOthers (r : Convention X T) :
+    ∀ x, (r.habits x).passes (r.occasion x) ∧ (r.habits x).believes (r.occasion x) :=
+  fun x => experiencedBelief (r.habits x) (r.occasion x) (r.present x) (r.learned x)
+
+theorem mutualRestraint (r : Convention X T) (interest : r.common) :
+    ∀ x, r.abstains x :=
+  fun x => r.resolution x interest (expectOthers r x).2
+
+theorem stablePossession (r : Convention X T) (interest : r.common) :
+    (∀ x, r.stable x) ∧ r.justice ∧ r.property := by
+  have abstain := mutualRestraint r interest
+  have secure := r.security interest abstain
+  exact ⟨secure,r.concepts interest abstain secure⟩
+
+-- T 3.2.2.24. The actions here are contemplated in the general survey.
+theorem remoteInjustice (remote harmful uneasy vicious : X → Prop)
+    (injury : ∀ x, remote x → harmful x)
+    (sympathy : ∀ x, harmful x → uneasy x)
+    (survey : ∀ x, uneasy x → vicious x) :
+    ∀ x, remote x → uneasy x ∧ vicious x := by
+  intro x h
+  have felt := sympathy x (injury x h)
+  exact ⟨felt,survey x felt⟩
+
+-- EPM App. III.3,6. The scope of the judgment of utility is the scheme.
+theorem inheritance (application harms : X → Prop) (advantageous : Prop)
+    (whole : advantageous) (legacy : X) (exampleOf : application legacy)
+    (mischief : harms legacy) :
+    advantageous ∧ ¬∀ x, application x → ¬harms x :=
+  ⟨whole,fun safe => safe legacy exampleOf mischief⟩
+
+theorem generalRules (application harms : X → Prop) (advantageous : Prop)
+    (whole : advantageous) (legacy : X) (exampleOf : application legacy)
+    (mischief : harms legacy) (embraces expects considers : Prop)
+    (systematic : (¬∀ x, application x → ¬harms x) → embraces → considers ∧ expects)
+    (adopted : embraces) :
+    advantageous ∧ considers ∧ expects := by
+  obtain ⟨benefit,risk⟩ := inheritance application harms advantageous whole legacy exampleOf mischief
+  exact ⟨benefit,systematic risk adopted⟩
+
+theorem rowing (coordinated convention promise : X → Prop) (boat : X)
+    (common : ∀ x, coordinated x → convention x)
+    (together : coordinated boat) (unpledged : ¬promise boat) :
+    (∃ x, convention x ∧ ¬promise x) ∧ ¬∀ x, convention x → promise x :=
+  ⟨⟨boat,common boat together,unpledged⟩,fun rule => unpledged (rule boat (common boat together))⟩
+
 end Synthesis.Hume

@@ -2,9 +2,9 @@
 
 [简体中文](README.md)　·　[繁體中文](README.zh-TW.md)
 
-Sixteen essays in Chinese trace arguments through philosophical works. Each follows the text from its starting claims to later conclusions, showing where the author returns to an earlier result or introduces a new premise. Formulas and Lean 4 proofs make those dependencies explicit. The essays identify the assumptions behind each formal interpretation.
+Fourteen essays in Chinese trace arguments across works, including the revisions authors made to earlier claims. Two further studies cover Kant and Marx. Each essay places source references, commentary, formulas and Lean 4 proofs together. The opening diagram shows which earlier results each proof uses.
 
-**[Guide to the arguments](corpus/synthesis/README.md)** · [Offline reader](corpus/synthesis/Reader.html)
+**[Guide to arguments across works](corpus/synthesis/README.md)** · [Offline reader](corpus/synthesis/Reader.html)
 
 ## Works and arguments
 
@@ -14,30 +14,30 @@ Select a title for the argument. The first column links to broader studies and s
 
 | Author or commentator | Work | Argument |
 | --- | --- | --- |
-| [Aristotle](corpus/systems/Aristotle.md) | [Nicomachean Ethics](corpus/synthesis/Aristotle.md) | The human good, virtuous activity and contemplation |
-| [Descartes](corpus/systems/Descartes.md) | [Meditations on First Philosophy](corpus/synthesis/Descartes.md) | The doubting self, the idea of God and the grounds of judgment |
-| [Spinoza](corpus/systems/Spinoza.md) | [Ethics](corpus/synthesis/Spinoza.md) | One substance, a good common to all and the intellectual love of God |
-| [Leibniz](corpus/systems/Leibniz.md) | [Monadology](corpus/synthesis/Leibniz.md) | Change within the monad, the choice of a world and the harmony of soul and body |
-| [Hume](corpus/systems/Hume.md) | [An Enquiry concerning Human Understanding](corpus/synthesis/Hume.md) | Custom, necessary connection and the weight of testimony |
-| [Hegel](corpus/systems/Hegel.md) | [Science of Logic](corpus/synthesis/Hegel.md) | Pure being at the beginning and the immediacy attained through mediation |
+| [Aristotle](corpus/systems/Aristotle.md) | [Ethics, On the Soul and Politics](corpus/synthesis/Aristotle.md) | Deliberation, contemplation and the education of citizens |
+| [Descartes](corpus/systems/Descartes.md) | [Meditations, Principles and Passions of the Soul](corpus/synthesis/Descartes.md) | Judgment, the union of mind and body and the exercise of the will |
+| [Spinoza](corpus/systems/Spinoza.md) | [Ethics and the two political treatises](corpus/synthesis/Spinoza.md) | Striving, the common good and civil life |
+| [Leibniz](corpus/systems/Leibniz.md) | [Monadology, Discourse on Metaphysics and New System](corpus/synthesis/Leibniz.md) | Individual concepts, the choice of a world, harmony and the city of God |
+| [Hume](corpus/systems/Hume.md) | [A Treatise of Human Nature and the two Enquiries](corpus/synthesis/Hume.md) | Causal inference, motives for action and the formation of rules of justice |
+| [Hegel](corpus/systems/Hegel.md) | [Phenomenology, Logic, Philosophy of Right and Encyclopaedia](corpus/synthesis/Hegel.md) | Experience, the beginning of science and the forms of mediation |
 
 ### Frege through Carnap
 
 | Author or commentator | Work | Argument |
 | --- | --- | --- |
-| [Frege](corpus/systems/Frege.md) | [The Foundations of Arithmetic](corpus/synthesis/Frege.md) | From equinumerosity to the number of finite numbers |
-| [Husserl](corpus/systems/Husserl.md) | [Ideas I](corpus/synthesis/Husserl.md) | The appearances of one thing and the idea of adequate givenness |
-| [Russell](corpus/systems/Russell.md) | [Introduction to Mathematical Philosophy](corpus/synthesis/Russell.md) | Counting, succession and the elimination of class names |
-| [Wittgenstein](corpus/systems/Wittgenstein.md) | [Tractatus Logico-Philosophicus](corpus/synthesis/Wittgenstein.md) | Pictorial correlation, truth conditions and the expression of inference |
-| [Carnap](corpus/systems/Carnap.md) | [The Logical Structure of the World](corpus/synthesis/Carnap.md) | Recollection of similarity and the three dimensions of the colour solid |
+| [Frege](corpus/systems/Frege.md) | [Begriffsschrift, Foundations of Arithmetic and Function and Concept](corpus/synthesis/Frege.md) | Hereditary properties, number and truth values |
+| [Husserl](corpus/systems/Husserl.md) | [Ideas I and the Sixth Logical Investigation](corpus/synthesis/Husserl.md) | Appearances of one object, fulfilment and adequate givenness |
+| [Russell](corpus/systems/Russell.md) | [Introduction to Mathematical Philosophy, On Denoting and Principia Mathematica](corpus/synthesis/Russell.md) | Counting, progressions, descriptions and the elimination of class names |
+| [Wittgenstein](corpus/systems/Wittgenstein.md) | [Tractatus, Some Remarks on Logical Form and Philosophical Investigations](corpus/synthesis/Wittgenstein.md) | Pictorial correlation, truth tables and the use of colour signs |
+| [Carnap](corpus/systems/Carnap.md) | [The Logical Structure of the World and Testability and Meaning](corpus/synthesis/Carnap.md) | The colour solid, definition and conditional reduction |
 
 ### Chinese philosophy
 
 | Author or commentator | Work | Argument |
 | --- | --- | --- |
-| [Wang Bi](catalog/texts/Daodejing.md) | [Daodejing with Wang Bi’s commentary](corpus/synthesis/Daodejing.md) | Generation, nurture, return to the root and spontaneous transformation |
-| [Confucius and his disciples](catalog/texts/Analects.md) | [Analects](corpus/synthesis/Analects.md) | Care in speech and action, benevolence and the rectification of names |
-| [Zhou Dunyi, Zhang Zai, Zhu Xi and Wang Shouren](catalog/texts/SongMing.md) | [Tongshu, Zhengmeng, Daxue zhangju and Daxue wen](corpus/synthesis/SongMing.md) | Sagehood, the gathering and dispersal of qi, and the investigation of things |
+| [Wang Bi](catalog/texts/Daodejing.md) | [Daodejing, Wang Bi’s commentary and Laozi zhilüe](corpus/synthesis/Daodejing.md) | Nurture, profound virtue, constancy and keeping to the mother |
+| [Confucius, his disciples and Zhu Xi](catalog/texts/Analects.md) | [Analects and Zhu Xi’s commentaries on the Four Books](corpus/synthesis/Analects.md) | Practice, reciprocity, the rectification of names and the measuring square |
+| [Zhou Dunyi, Zhang Zai, Zhu Xi and Wang Shouren](catalog/texts/SongMing.md) | [Tongshu, Zhengmeng, Daxue zhangju and Daxue wen](corpus/synthesis/SongMing.md) | Stillness, transformation, the investigation of things, knowledge and conduct |
 
 ### Studies on Kant and Marx
 

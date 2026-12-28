@@ -191,4 +191,82 @@ theorem standing {Poetry Study Speak Stand Know : Prop}
   have h := fatherAndSon poems rites
   exact ⟨h.1,fun t => ⟨h.2 t,Classical.byContradiction fun n => knowledge n t⟩⟩
 
+variable {X : Type}
+
+theorem reviewedLesson (s : Study X)
+    (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x)
+    (review : X → Prop)
+    (meaning : ∀ x, review x ↔ s.learned x ∧ s.rehearsed x) :
+    ∀ x, review x → s.own x ∧ s.fluent x ∧ s.glad x :=
+  fun x h => oneOwnLearning s mastery x ((meaning x).mp h)
+
+theorem studyAndTeaching (s : Study X)
+    (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x)
+    (review : X → Prop)
+    (meaning : ∀ x, review x ↔ s.learned x ∧ s.rehearsed x)
+    (recurrent : (X → Prop) → Prop)
+    {answer teach immerse newTruth preserve extend : Prop}
+    (allOld : ∀ x, review x)
+    (fresh : newInReview s recurrent)
+    (response : (∀ x, s.own x) ∧ newInReview s recurrent → answer)
+    (canTeach : answer → teach)
+    (keep : immerse → preserve) (learn : newTruth → extend) :
+    immerse ∧ newTruth → answer ∧ teach ∧ preserve ∧ extend := by
+  rintro ⟨i,n⟩
+  have old := fun x => (meaning x).mp (allOld x)
+  have result := oldAndNew s mastery recurrent old fresh response canTeach
+  exact ⟨result.2.1,result.2.2,keep i,learn n⟩
+
+structure Dealings (Person X T : Type) where
+  self : Person
+  unwelcome : T → X → Prop
+  unwanted : T → X → Prop
+  forbid : T → Person → X → Prop
+  act : T → Person → X → Prop
+  readAs : ∀ t x, unwelcome t x → unwanted t x
+  rule : ∀ t b x, b ≠ self → unwanted t x → forbid t b x
+  kept : ∀ t b x, forbid t b x → ¬ act t b x
+
+variable {Person T : Type} (r : Dealings Person X T)
+
+theorem turnedBackOnOneself :
+    ¬ ∃ t b x, b ≠ r.self ∧ r.unwelcome t x ∧ r.act t b x := by
+  rintro ⟨t,b,x,other,h,did⟩
+  exact forLife r.self r.unwanted r.forbid r.act r.rule r.kept
+    ⟨t,b,x,other,r.readAs t x h,did⟩
+
+theorem measureDownwards (below : Person) (rudeness : X) (other : below ≠ r.self) :
+    ∀ t, r.unwelcome t rudeness → ¬ r.act t below rudeness :=
+  fun t h did => turnedBackOnOneself r ⟨t,below,rudeness,other,h,did⟩
+
+inductive Side where
+  | above | below | ahead | behind | right | left
+
+def across : Side → Side
+  | .above => .below
+  | .below => .above
+  | .ahead => .behind
+  | .behind => .ahead
+  | .left => .right
+  | .right => .left
+
+theorem measureAllSides (resent forbid act : Side → X → Prop)
+    (rule : ∀ d x, resent d x → forbid (across d) x)
+    (kept : ∀ d x, forbid d x → ¬ act d x) :
+    ¬ ∃ d x, resent d x ∧ act (across d) x := by
+  rintro ⟨d,x,h,did⟩
+  exact respectingTheBan (resent d) (forbid (across d)) (act (across d))
+    (rule d) (kept (across d)) ⟨x,h,did⟩
+
+theorem sharedLikes (resent forbid act : Side → X → Prop)
+    (rule : ∀ d x, resent d x → forbid (across d) x)
+    (kept : ∀ d x, forbid d x → ¬ act d x)
+    {shared asChildren asParents noMonopoly proper peace : Prop}
+    (asFamily : (¬ ∃ d x, resent d x ∧ act (across d) x) ∧ shared → asChildren ∧ asParents)
+    (endOfChapter : shared ∧ noMonopoly → proper ∧ peace) :
+    shared → asChildren ∧ asParents ∧ (noMonopoly → proper ∧ peace) := by
+  intro h
+  obtain ⟨c,p⟩ := asFamily ⟨measureAllSides resent forbid act rule kept,h⟩
+  exact ⟨c,p,fun n => endOfChapter ⟨h,n⟩⟩
+
 end Synthesis.Analects

@@ -4,6 +4,40 @@ namespace Synthesis.Hegel
 open PhilosophyLean.HegelLogic
 open PhilosophyLean.HegelLogic.Mediation
 
+/- In the Introduction to the Phenomenology a change is indexed by
+   the test that yields it. Objects here are objects for consciousness. -/
+structure Trial (T : Type) where
+  fails : T → Prop
+  altersKnowing : T → Prop
+  altersObject : T → Prop
+  altersMeasure : T → Prop
+  successor : T → T → Prop
+  containsLoss : T → T → Prop
+  reconsider : ∀ t, fails t → altersKnowing t
+  together : ∀ t, altersKnowing t → altersObject t
+  criterion : ∀ t, fails t → altersObject t → altersMeasure t
+  arises : ∀ t, fails t → altersKnowing t → altersObject t → ∃ u, successor t u
+  negative : ∀ t u, successor t u → containsLoss u t
+
+variable {T : Type}
+theorem revisedTest (s : Trial T) (t : T) (h : s.fails t) :
+    s.altersKnowing t ∧ s.altersObject t ∧ s.altersMeasure t := by
+  have k := s.reconsider t h
+  have o := s.together t k
+  exact ⟨k,o,s.criterion t h o⟩
+
+theorem experiencedObject (s : Trial T) (t : T) (h : s.fails t) :
+    s.altersMeasure t ∧ ∃ u, s.successor t u ∧ s.containsLoss u t := by
+  obtain ⟨k,o,c⟩ := revisedTest s t h
+  obtain ⟨u,r⟩ := s.arises t h k o
+  exact ⟨c,u,r,s.negative t u r⟩
+
+-- GW 11, 33 takes the outcome of the whole course as given.
+theorem pureKnowing (attained pure simple : Prop) (endOfCourse : attained)
+    (outcome : attained → pure) (unity : pure → simple) :
+    pure ∧ simple := ⟨outcome endOfCourse,unity (outcome endOfCourse)⟩
+
+
 /- GW 11, 33–44. Only determinations admitted in the initial presentation
    count as marks. Equality of these tests does not supply a transition. -/
 variable {D : Type} {being nothing : D → Prop}
@@ -156,10 +190,10 @@ theorem actualityAndContent (part : D → Prop) (has relevant : I → D → Prop
     (fits : ∀ i d, required i → has i d → relevant i d → part d)
     (A B : Prop) (major : A → B) (middle : A ↔ ∀ i, required i → present i)
     (minor : ∀ i, required i → present i) :
-    B ∧ ∀ d, part d → ∃ i, required i ∧ present i ∧ has i d ∧ relevant i d := by
+    B ∧ ∀ d, part d ↔ ∃ i, required i ∧ present i ∧ has i d ∧ relevant i d := by
   obtain ⟨a,b⟩ := hypothetical required present A B major middle minor
   have all := dispersedContent required present part has relevant covered fits (middle.mp a)
-  exact ⟨b,fun d => (all d).mp⟩
+  exact ⟨b,all⟩
 
 /- GW 12, 80–83, 123–126, 215–219. -/
 variable {X S : Type} {genus : X → Prop} {species : S → X → Prop}
@@ -241,5 +275,97 @@ theorem resultAndBeginning (a b r : X) (one : m.negates b a) (two : m.negates r 
   have back := m.grounding a r d next ref
   refine ⟨again,ha,different,d,h,firstContent opening start d,ref,back,?_⟩
   exact fun study bare => firstContent study bare d h
+
+structure Labour (P : Type) where
+  earns : P → Prop
+  linked : P → Prop
+  contributes : P → Prop
+  sustains : P → Prop
+  tied : ∀ p, earns p → linked p
+  exchange : ∀ p, linked p → earns p → contributes p
+  stock : ∀ p, earns p → contributes p → sustains p
+
+variable {P : Type}
+theorem ownAndOthers (s : Labour P) (p : P) (h : s.earns p) :
+    s.linked p ∧ s.contributes p :=
+  ⟨s.tied p h,s.exchange p (s.tied p h) h⟩
+
+theorem commonResources (s : Labour P) (p : P) (h : s.earns p) :
+    s.linked p ∧ s.contributes p ∧ s.sustains p := by
+  obtain ⟨dep,give⟩ := ownAndOthers s p h
+  exact ⟨dep,give,s.stock p h give⟩
+
+-- Enz. §§525–526. Mechanisation here is a possibility.
+theorem divisionOfLabour (singled divided uniform increased restricted dependent
+    mechanical replaceable : Prop) (h : singled)
+    (partition : singled → divided) (abstraction : divided → uniform)
+    (effect : uniform → increased ∧ restricted)
+    (dependence : restricted → dependent)
+    (mechanism : restricted → mechanical)
+    (possible : mechanical → replaceable) :
+    divided ∧ increased ∧ dependent ∧ replaceable := by
+  have d := partition h
+  obtain ⟨more,limited⟩ := effect (abstraction d)
+  exact ⟨d,more,dependence limited,possible (mechanism limited)⟩
+
+-- A first presentation and the determination reached at the end are
+-- compared for the role they occupy, not identified as contents.
+theorem circleOfScience (a b r : X) (one : m.negates b a) (two : m.negates r b)
+    (opening : Analysis (m.content a)) (start : Unmediated opening)
+    (standpoint : X → T) (returnToStart : standpoint r = standpoint a) :
+    standpoint r = standpoint a ∧ r ≠ a ∧ m.opens r ∧
+      ∃ d, m.grounds d a ∧ m.content r d ∧ ¬ m.content a d := by
+  obtain ⟨op,_,diff,d,here,there,_,ground,_⟩ :=
+    resultAndBeginning m a b r one two opening start
+  exact ⟨returnToStart,diff,op,d,ground,here,there⟩
+
+-- §§244, 381, 575–577. Each edge is an occurrence of a passage
+-- in this exposition. The third middle is reason knowing itself.
+structure Figures (Y : Type) where
+  logic : Y
+  nature : Y
+  spirit : Y
+  reason : Y
+  passes : Y → Y → Prop
+  presupposes : Y → Y → Prop
+  joins : Y → Y → Y → Prop
+  manifests : Y → Y → Y → Y → Prop
+  release : passes logic nature
+  returnFrom : passes nature spirit
+  reflection : presupposes spirit nature ∧ joins nature spirit logic
+  first : passes logic nature → passes nature spirit → joins logic nature spirit
+  third : joins spirit reason nature
+  prior : joins logic nature spirit → manifests reason logic nature spirit
+  latter : joins nature spirit logic → manifests reason nature spirit logic
+
+variable {Y : Type}
+theorem natureInTheMiddle (f : Figures Y) :
+    f.passes f.logic f.nature ∧ f.passes f.nature f.spirit ∧
+    f.joins f.logic f.nature f.spirit :=
+  ⟨f.release,f.returnFrom,f.first f.release f.returnFrom⟩
+
+theorem spiritualReflection (f : Figures Y) :
+    f.joins f.logic f.nature f.spirit ∧ f.presupposes f.spirit f.nature ∧
+    f.joins f.nature f.spirit f.logic :=
+  ⟨(natureInTheMiddle f).2.2,f.reflection⟩
+
+theorem knowingReason (f : Figures Y) :
+    f.joins f.spirit f.reason f.nature ∧
+    f.manifests f.reason f.logic f.nature f.spirit ∧
+    f.manifests f.reason f.nature f.spirit f.logic := by
+  obtain ⟨one,_,two⟩ := spiritualReflection f
+  exact ⟨f.third,f.prior one,f.latter two⟩
+
+def middleOf (f : Figures Y) (y : Y) := ∃ x z, f.joins x y z
+
+theorem allMiddles (f : Figures Y) :
+    ∀ y, y = f.nature ∨ y = f.spirit ∨ y = f.reason → middleOf f y := by
+  obtain ⟨one,_,two⟩ := spiritualReflection f
+  obtain ⟨three,_,_⟩ := knowingReason f
+  intro y h
+  rcases h with rfl|rfl|rfl
+  · exact ⟨_,_,one⟩
+  · exact ⟨_,_,two⟩
+  · exact ⟨_,_,three⟩
 
 end Synthesis.Hegel

@@ -161,6 +161,64 @@ theorem individualsNotInductive (h : peanoAt A) :
   have back := (inductiveRigid ind).2 _ _ rest full (fun _ _ => trivial)
   exact (back a trivial).2 rfl
 
+def denotes (F : A → Prop) := ∃ c, ∀ x, F x ↔ x = c
+
+def says (F P : A → Prop) := ∃ c, (∀ x, F x ↔ x = c) ∧ P c
+
+theorem denotesIff (F : A → Prop) :
+    denotes F ↔ (∃ x, F x) ∧ ∀ x y, F x → F y → x = y := by
+  constructor
+  · rintro ⟨c,h⟩
+    exact ⟨⟨c,(h c).mpr rfl⟩,fun x y fx fy => ((h x).mp fx).trans ((h y).mp fy).symm⟩
+  · rintro ⟨⟨c,h⟩,u⟩
+    exact ⟨c,fun x => ⟨fun f => u x c f h,fun e => e.symm ▸ h⟩⟩
+
+theorem descriptionIff (F P : A → Prop) :
+    says F P ↔ denotes F ∧ ∀ x, F x → P x := by
+  constructor
+  · rintro ⟨c,h,p⟩
+    exact ⟨⟨c,h⟩,fun x f => ((h x).mp f).symm ▸ p⟩
+  · rintro ⟨⟨c,h⟩,p⟩
+    exact ⟨c,h,p c ((h c).mpr rfl)⟩
+
+theorem negatedPredicate (F P : A → Prop) :
+    says F (fun x => ¬ P x) ↔ denotes F ∧ ¬ says F P := by
+  rw [descriptionIff,descriptionIff]
+  constructor
+  · rintro ⟨d,h⟩
+    obtain ⟨⟨x,f⟩,_⟩ := (denotesIff F).mp d
+    exact ⟨d,fun y => h x f (y.2 x f)⟩
+  · rintro ⟨d,h⟩
+    have u := ((denotesIff F).mp d).2
+    exact ⟨d,fun x f p => h ⟨d,fun y g => u x y f g ▸ p⟩⟩
+
+theorem implicationScopes (F P : A → Prop) (q : Prop) (missing : ¬ denotes F) :
+    (says F P → q) ∧ ¬ says F (fun x => P x → q) :=
+  ⟨fun h => (missing ((descriptionIff F P).mp h).1).elim,
+    fun h => missing ((descriptionIff F _).mp h).1⟩
+
+theorem unitClass (F : A → Prop) :
+    denotes F ↔ increment (nilNumber A) F := by
+  constructor
+  · rintro ⟨c,h⟩
+    exact ⟨c,(h c).mpr rfl,(zeroClass _).mpr (fun x f => f.2 ((h x).mp f.1))⟩
+  · rintro ⟨c,f,h⟩
+    exact ⟨c,fun x => ⟨fun g => Classical.byContradiction
+      (fun ne => (zeroClass _).mp h x ⟨g,ne⟩),fun e => e.symm ▸ f⟩⟩
+
+theorem exactlyOne (F : A → Prop) :
+    denotes F ↔ numberExtension F = increment (nilNumber A) := by
+  rw [unitClass]
+  constructor
+  · exact memberDeterminesNumber (inductiveStep (fun _ z _ => z)) F
+  · intro h
+    rw [← h]
+    exact (bySimilarity F F).mpr rfl
+
+theorem countDescription (F P : A → Prop) :
+    says F P ↔ numberExtension F = increment (nilNumber A) ∧ ∀ x, F x → P x := by
+  rw [descriptionIff,exactlyOne]
+
 theorem atPredicateLevel {sat : D → A → Prop} (red : Reducible sat)
     {n : Bundle A} (G : A → Prop) :
     ClassPred sat (fun d => n (sat d)) G ↔ n G := by
@@ -174,6 +232,12 @@ theorem atPredicateLevel {sat : D → A → Prop} (red : Reducible sat)
     change n (sat d)
     rw [show sat d = G from funext fun x => propext (eq x)]
     exact h
+
+theorem unitAtPredicateLevel {sat : D → A → Prop} (red : Reducible sat)
+    (F P : A → Prop) :
+    says F P ↔ ClassPred sat (fun d => increment (nilNumber A) (sat d)) F ∧
+      ∀ x, F x → P x := by
+  rw [atPredicateLevel red (n := increment (nilNumber A)),← unitClass,descriptionIff]
 
 theorem arithmeticInFunctions {sat : D → A → Prop} (red : Reducible sat) :
     peanoAt A ↔ ∀ n : Bundle A, InductiveNumber n → ∃ d, n (sat d) := by

@@ -40,6 +40,23 @@ theorem fairToOthers {self other able : Prop}
     fun a => Classical.byContradiction fun h => never ⟨h,a⟩
   exact ⟨⟨outward,fun o => needed (actual o)⟩,needed⟩
 
+theorem twoAndFive {change elements interact life : Prop}
+    (generate : change → elements) (produce : interact ∧ elements → life) :
+    change ∧ interact → elements ∧ life :=
+  fun h => ⟨generate h.1,produce ⟨h.2,generate h.1⟩⟩
+
+theorem standardForHumanLife {move distinguish affairs still fix centre standard accord : Prop}
+    (stir : move → distinguish ∧ affairs) (quietly : W → still)
+    (root : W → V ∧ D) (light : V → M) (reach : M → T)
+    (fair : D → G) (extend : G → P) (near : (M ∧ T) ∧ (G ∧ P) → N)
+    (setStandard : fix ∧ centre → standard) (joinHeaven : standard → accord) :
+    move ∧ W ∧ fix ∧ centre → distinguish ∧ affairs ∧ still ∧ (M ∧ T) ∧ (G ∧ P) ∧
+      standard ∧ accord := by
+  rintro ⟨m,w,f⟩
+  obtain ⟨d,s⟩ := stir m
+  obtain ⟨b,c,_⟩ := approaching root light reach fair extend near w
+  exact ⟨d,s,quietly w,b,c,setStandard f,joinHeaven (setStandard f)⟩
+
 /- Zhang Zai, Zhengmeng, Taihe. The index marks succession only. -/
 structure Taihe where
   qi : Nat → Prop
@@ -92,6 +109,37 @@ theorem oneProcess (showing : ∀ j, z.things j → z.visible j)
     ∃ k j, k < j ∧ phase k ∧ ¬ z.visible k ∧ phase j ∧ z.visible j := by
   obtain ⟨k,j,_,⟨d,_,h⟩,lt,g,p⟩ := visibleAgain z showing i start 0
   exact ⟨k,j,lt,scattered k d,h,gathered j g,p⟩
+
+theorem unseenButPresent (showing : ∀ j, z.things j → z.visible j)
+    (i : Nat) (start : z.qi i) (li : Nat → Prop) (byLight : ∀ j, z.visible j → li j) :
+    (¬ ∀ k, ¬ z.visible k → ¬ z.qi k) ∧
+    ∀ n, ∃ k j, i + n < k ∧ (z.dispersed k ∧ z.qi k ∧ ¬ z.visible k) ∧
+      k < j ∧ z.visible j ∧ li j := by
+  constructor
+  · intro gone
+    obtain ⟨k,_,_,q,h⟩ := inTheFormless z i start
+    exact gone k h q
+  · intro n
+    obtain ⟨k,j,h,d,lt,_,v⟩ := visibleAgain z showing i start n
+    exact ⟨k,j,h,d,lt,v,byLight j v⟩
+
+theorem preparedForAction {subtle ready effective secure nourish : Prop}
+    (prepare : subtle → ready) (applyWell : ready → effective)
+    (settle : effective → secure) (sustain : secure → nourish) :
+    subtle → effective ∧ secure ∧ nourish := by
+  intro h
+  have e := applyWell (prepare h)
+  exact ⟨e,settle e,sustain (settle e)⟩
+
+theorem continuingTheirWork {subtle ready effective secure nourish mature shen hua deed will : Prop}
+    (prepare : subtle → ready) (applyWell : ready → effective)
+    (settle : effective → secure) (sustain : secure → nourish)
+    (ripen : mature → shen ∧ hua) (tell : hua → deed) (inherit : shen → will) :
+    subtle → nourish ∧ (mature → deed ∧ will) := by
+  intro h
+  refine ⟨(preparedForAction prepare applyWell settle sustain h).2.2,?_⟩
+  intro m
+  exact ⟨tell (ripen m).2, inherit (ripen m).1⟩
 
 /- Zhu Xi, supplement to Daxue zhangju V, and glosses on the classic. -/
 structure Learning (S : Type) where
@@ -173,6 +221,20 @@ theorem rootAndBranches {cultivate able home country world : Prop}
     fun h => Classical.byContradiction fun bad => root bad (effective h)
   exact ⟨needed,fun c => needed (family c),fun w => needed (family (realm w))⟩
 
+theorem keepingTheMind (work : u.longWork) (achieved preserved : S → Prop)
+    (finish : ∀ t, u.complete t → achieved t)
+    (condition : ∀ t, ¬ preserved t → ¬ achieved t) :
+    ∃ t, u.complete t ∧ knowsEnd t ∧ fixed t ∧ preserved t := by
+  obtain ⟨t,_,c,k,f⟩ := knowingTheEnd u knowsEnd fixed recognise direct work
+  exact ⟨t,c,k,f,Classical.byContradiction fun n => condition t n (finish t c)⟩
+
+theorem knownToOneself {Moment : Type} (knows real deceives alone watch : Moment → Prop)
+    (selfDeception : ∀ x, knows x ∧ ¬ real x → deceives x)
+    (care : ∀ x, alone x → watch x) :
+    ∀ x, alone x ∧ knows x ∧ ¬ deceives x → watch x ∧ real x := by
+  rintro x ⟨a',k,n⟩
+  exact ⟨care x a',Classical.byContradiction fun f => n (selfDeception x ⟨k,f⟩)⟩
+
 -- The four indices stand for the four encounters in the opening reply.
 theorem fourResponses {openHeart : Prop} (seen moved one : Fin 4 → Prop)
     (respond : ∀ i, openHeart ∧ seen i → moved i)
@@ -232,11 +294,9 @@ def extendsTo (duties : Relation → X → Prop) (performed : X → Prop) (i : R
 theorem practisingCare (work : practice atWork good bad done removed)
     (duties : Relation → X → Prop) (unity clear : Relation → Prop)
     (onlyThroughCare : ∀ i, unity i → extendsTo duties done i)
-    (onlyInUnity : ∀ i, clear i → unity i)
-    -- Additional reading of completed practice in 親民乃所以眀其眀徳也.
-    (exercise : ∀ i, extendsTo duties done i → unity i ∧ clear i) :
+    (onlyInUnity : ∀ i, clear i → unity i) :
     ∀ i, (extendsTo duties (fun x => attended atWork x ∧ good x) i →
-      extendsTo duties done i ∧ unity i ∧ clear i) ∧
+      extendsTo duties done i) ∧
       (clear i → ∃ x, duties i x ∧ done x) := by
   intro i
   constructor
@@ -244,7 +304,7 @@ theorem practisingCare (work : practice atWork good bad done removed)
     have allDone := (noMatterOmitted atWork good bad done removed work).1
     have care : extendsTo duties done i :=
       ⟨someDuty,fun x h => allDone x (scope x h).1 (scope x h).2⟩
-    exact ⟨care,exercise i care⟩
+    exact care
   · intro manifest
     obtain ⟨⟨x,duty⟩,allDone⟩ :=
       (extendingCare (extendsTo duties done) unity clear onlyThroughCare onlyInUnity i manifest).2
@@ -262,5 +322,35 @@ theorem completeInPractice (right : X → Prop) {full content honest sincere : P
   have c := satisfied f
   have h := truthful c
   exact ⟨r,f,c,h,real h⟩
+
+theorem unfinishedMatter {want avoid performed eliminated right love hate : Prop}
+    (unperformed : want ∧ ¬ performed → ¬ right ∧ ¬ love)
+    (unremoved : avoid ∧ ¬ eliminated → ¬ right ∧ ¬ hate) :
+    right → (want → performed) ∧ (avoid → eliminated) :=
+  fun r => ⟨fun w => Classical.byContradiction fun n => (unperformed ⟨w,n⟩).1 r,
+    fun h => Classical.byContradiction fun n => (unremoved ⟨h,n⟩).1 r⟩
+
+theorem fulfilThisIntention (right love hate : X → Prop)
+    (occasion : ∀ i, ∃ x, atWork i x)
+    (unperformed : ∀ x, good x ∧ ¬ done x → ¬ right x ∧ ¬ love x)
+    (unremoved : ∀ x, bad x ∧ ¬ removed x → ¬ right x ∧ ¬ hate x) :
+    ∀ i, ∃ x, atWork i x ∧ attended atWork x ∧
+      (right x → (good x → done x) ∧ (bad x → removed x)) := by
+  intro i
+  obtain ⟨x,h⟩ := occasion i
+  exact ⟨x,h,⟨i,h⟩,unfinishedMatter (unperformed x) (unremoved x)⟩
+
+theorem knowledgeInConduct (duties : Relation → X → Prop)
+    (unity clear knows : Relation → Prop)
+    (onlyThroughCare : ∀ i, unity i → extendsTo duties done i)
+    (onlyInUnity : ∀ i, clear i → unity i)
+    (once : ∀ i, knows i → ∃ x, duties i x ∧ done x) :
+    ∀ i, knows i ∨ clear i → ∃ x, duties i x ∧ done x := by
+  intro i either
+  rcases either with k | h
+  · exact once i k
+  · obtain ⟨⟨x,duty⟩,fulfilled⟩ :=
+      (extendingCare (extendsTo duties done) unity clear onlyThroughCare onlyInUnity i h).2
+    exact ⟨x,duty,fulfilled x duty⟩
 
 end Synthesis.SongMing
