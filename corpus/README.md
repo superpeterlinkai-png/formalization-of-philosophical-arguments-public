@@ -1,6 +1,6 @@
 # Philosophical arguments in Lean 4
 
-[项目首页](../README.md) · [全库目录](../catalog/GUIDE.md) · [作者与著作](systems/README.md) · [逐条核读](notes/README.md) · [中国哲学三章](../catalog/CHINESE.md)
+[作品与论证导读](synthesis/README.md) · [项目首页](../README.md) · [全库目录](../catalog/GUIDE.md) · [作者与著作](systems/README.md) · [逐条核读](notes/README.md) · [中国哲学三章](../catalog/CHINESE.md)
 
 ## Reading the works
 

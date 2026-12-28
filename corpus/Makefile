@@ -32,10 +32,15 @@ verify: index
 	$(PYTHON) -B tools/followup_review.py
 	$(PYTHON) -B tools/revisions.py
 	$(PYTHON) -B tools/source_pairs.py
+	$(PYTHON) -B tools/synthesis.py
 	$(PYTHON) chapters/check.py
 	$(PYTHON) -B tools/audit_counts.py
 	$(PYTHON) ethics/index.py
 	$(PYTHON) -B tools/check_links.py
+
+.PHONY: synthesis
+synthesis:
+	$(PYTHON) -B tools/synthesis.py
 
 epub:
 	$(PYTHON) -B tools/epub.py systems/Reader.epub

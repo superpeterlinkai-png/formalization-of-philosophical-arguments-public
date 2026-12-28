@@ -1,6 +1,6 @@
 # 哲学原典与形式重构　十七位哲学家的著作与论证
 
-[离线读本](Reader.zip) · [逐条核读与版本校记](../notes/README.md) · [回译与检验记录](../SEMANTICS.md) · [数据库](../../catalog/README.md)
+[作品与论证导读](../synthesis/README.md) · [离线读本](Reader.zip) · [逐条核读与版本校记](../notes/README.md) · [回译与检验记录](../SEMANTICS.md) · [数据库](../../catalog/README.md)
 
 ## 各篇
 

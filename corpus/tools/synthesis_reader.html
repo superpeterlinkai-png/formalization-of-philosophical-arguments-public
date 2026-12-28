@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哲学原典形式化 · 作品与推导</title>
+<style>
+:root{--paper:#faf9f4;--ink:#202f2c;--sub:#566861;--pine:#145c50;--dust:#d8ddd3;--mist:#edf1e9;--seal:#984127;--font:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;font-family:system-ui,"Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:100px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,blockquote{margin:0}
+a,button,summary,select{color:var(--pine);cursor:pointer;text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover,summary:hover,button:hover{color:var(--seal)}
+button,select{background:transparent;border:0;font:inherit;padding:0}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--dust)}
+.bar,main{width:min(1170px,92%);margin:auto}
+.bar{display:flex;align-items:center;gap:1.25rem;height:72px}
+.brand{font:700 20px var(--font);letter-spacing:.08em;white-space:nowrap;display:flex;align-items:center;gap:.5rem}
+.brand svg{color:var(--seal);width:30px}
+label,.small{font-size:14px;color:var(--sub)}
+#books{max-width:35vw;border-bottom:1px solid var(--dust);padding:.45em;font-size:15px}
+.spacer{flex:1}
+.topbar{font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:1.25rem}
+main{display:grid;grid-template-columns:minmax(0,740px) minmax(267px,1fr);gap:clamp(32px,6.2vw,104px);padding:3.4rem 0 28vh}
+#author{font-size:16px;letter-spacing:.13em;color:var(--seal);margin-bottom:.65em;font-weight:550}
+h1{font:700 clamp(28px,3.1vw,42px)/1.45 var(--font);letter-spacing:.015em;margin-bottom:.7em;text-wrap:balance}
+h2{font:700 26px/1.55 var(--font);margin:2em 0 .7em;padding-top:1.25em;border-top:1px solid var(--ink);color:var(--pine)}
+h3{font:700 21px/1.65 var(--font);margin:0 0 .6em;text-wrap:pretty}
+p{font:17px/2.05 var(--font);margin:0 0 .95em;overflow-wrap:anywhere}
+#opening p:first-child{font-size:19px;line-height:1.95}
+code,pre{font-family:"SFMono-Regular",Consolas,monospace}
+article{position:relative;margin:2.1rem 0 2.6rem}
+article.active:before{content:"";height:28px;border-left:3px solid var(--seal);position:absolute;left:-16px;top:3px}
+blockquote{font:17px/1.95 "Cambria Math","STIX Two Math","Noto Serif CJK SC",serif;overflow-wrap:anywhere;background:var(--mist);padding:1em 1.2em;border-left:2px solid #688e79;color:#133f37;margin:.85em 0}
+details{margin:.7em 0;min-width:0}
+summary{font-size:14px;overflow-wrap:anywhere}
+#mode{margin:0 auto 1.75em 0;color:var(--pine);border:1px solid var(--dust);border-radius:5px;display:table;padding:3px}
+#mode button{font-size:14px;border-radius:3px;padding:.38em .9em}
+#mode button[aria-pressed=true]{background:var(--pine);color:white}
+.compact #opening,.compact #chapters p,.routein{display:none}
+.compact .routein{margin:0 0 .65em;display:block;font-size:14px;color:var(--sub);line-height:1.75}
+.routein button{text-align:left;text-decoration:underline;text-underline-offset:.25em}
+.compact article{margin:1.8em 0}
+.compact h3{font-size:18px;margin:.25em 0}
+.compact h2{margin-top:1em;font-size:21px}
+.compact blockquote{margin:.5em 0;padding:.6em 1em}
+.compact .foot{display:inline-flex;margin-right:1em}
+.compact article>details:not([open]){display:inline-block}
+.compact article>details{vertical-align:baseline}
+.compact article>details summary{max-width:100%}
+
+pre{margin:1em 0;white-space:pre-wrap;overflow-wrap:anywhere;background:#ecede9;color:#153c35;font-size:14px;line-height:1.72;padding:1.1em;tab-size:2}
+.foot{display:flex;align-items:baseline;gap:1.5rem;flex-wrap:wrap;font-size:14px}
+aside{position:sticky;top:101px;max-height:calc(100vh - 125px);align-self:start;overflow:auto;padding:0 .6rem 1rem 0;scrollbar-width:thin}
+.dock{display:flex;align-items:center;gap:1.3em;border-bottom:1px solid var(--dust);margin-bottom:1rem;font-size:15px}
+.dock button{padding:.7em 0;border-bottom:2px solid transparent}
+.dock button[aria-pressed=true]{color:var(--seal);border-color:var(--seal)}
+#outline strong{font:700 17px/1.55 var(--font);display:block;margin:.8em 0 .45em}
+#outline button,.edge{font-size:15px;display:block;text-align:left;line-height:1.6;padding:.38em .65em;width:100%}
+#outline button.active{background:var(--mist);font-weight:600}
+.edge{background:var(--mist);padding:.75em .85em;margin:.42em 0;border-radius:3px}
+.edge.focus{font:700 17px/1.65 var(--font);color:white;background:#215c51}
+.caption{font-size:13px;color:var(--sub);margin:1em 0 .45em;letter-spacing:.05em}
+.action{padding:.65em .9em;border:1px solid var(--pine);font-size:14px;color:var(--pine);border-radius:4px}
+.action:hover{background:var(--mist)}
+#trace{width:100%;margin-top:1rem}
+#info{font-size:13px;line-height:1.85;color:var(--sub);margin-top:1.1rem}
+#notice{background:#f6eee4;padding:.95rem;color:var(--seal);font-size:15px;margin:1rem 0}
+#notice button{text-decoration:underline;margin-left:1em}
+#mobile,#dismiss{display:none}
+[hidden]{display:none!important}
+@media(max-width:875px){
+.bar,main{width:min(91%,690px)}.bar{height:64px;gap:.75rem}.brand{font-size:17px;letter-spacing:0}.brand svg,.large,.topbar{display:none}
+#books{font-size:14px;max-width:36vw}
+main{display:block;padding-top:2rem}#mobile,#dismiss{display:block;font-size:14px}#dismiss{margin-left:auto}
+aside{display:none}aside.open{display:block;background:var(--paper);position:fixed;z-index:4;inset:64px 0 0 auto;width:min(100%,420px);max-height:none;padding:1em 1.3em 4em;box-shadow:-12px 10px 40px #132c2720}
+article.active:before{left:-10px}p,#opening p:first-child{font-size:17px}h2{font-size:23px}h3{font-size:20px}
+blockquote{font-size:16px;padding:.8em}.foot{gap:1rem}
+}
+@media(max-width:460px){.brand{font-size:15px}#books{max-width:34vw;padding:.4em .1em}.bar{gap:.4em}}
+@media print{header,aside,.foot,.action,summary,#notice{display:none}main{display:block;width:100%;padding:0}article{break-inside:avoid}a{text-decoration:none;color:inherit}article.active:before{display:none}}
+</style>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10l3 3 3-3h10v19H19l-3 2-3-2H3zM16 11v17M7 13h5m-5 5h5m8-5h5m-5 5h5"/></svg>哲学原典形式化</div>
+<span class="spacer"></span><label for="books" class="large">作品</label><select id="books" aria-label="选择作者或原典"></select>
+<div class="topbar"><button id="start">篇首</button><button id="print">打印</button></div>
+<button id="mobile" aria-controls="side" aria-expanded="false">目录与推导</button>
+</div></header>
+<main>
+<div id="reading">
+<div id="author"></div><h1 id="title"></h1>
+<div id="mode" role="group" aria-label="阅读方式">
+<button id="fullText" aria-pressed="true">原典与推导</button>
+<button id="formulas" aria-pressed="false">连读逻辑式</button>
+</div><div id="notice" hidden></div>
+<div id="opening"></div><div id="chapters"></div>
+<h2>形式化全文</h2>
+<details id="source"><summary>展开本篇的定义、前提与 Lean 证明</summary><pre id="lean"></pre></details>
+<a target="_blank" rel="noopener" id="more">同篇原文与研究资料 ↗</a>
+</div>
+<aside id="side" aria-label="本篇目录与证明依赖">
+<div class="dock"><button id="byProof" aria-pressed="true">推导关系</button><button id="byPart" aria-pressed="false">全篇目录</button><button id="dismiss">关闭</button></div>
+<div id="route"><div id="connections"></div><button id="trace" class="action"></button>
+<div id="info">箭头指向直接取用前一步的证明。选择正文下方的“查看推导”可更换这里的结论。原典链接需联网打开。</div></div>
+<nav id="outline" hidden></nav>
+</aside>
+</main>
+<script>
+'use strict';
+const books=/*BOOKS*/;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let b,active,limit=null;
+books.forEach(x=>$('books').add(new Option(x.author,x.book)));
+function ancestors(i,seen=new Set()){
+  if(!seen.has(i)){
+    seen.add(i);
+    b.rows[i].uses.forEach(j=>ancestors(j,seen));
+  }
+  return seen;
+}
+function showSide(on){
+  $('side').classList.toggle('open',on);
+  $('mobile').setAttribute('aria-expanded',String(on));
+}
+function tab(proof){
+  $('byProof').setAttribute('aria-pressed',String(proof));
+  $('byPart').setAttribute('aria-pressed',String(!proof));
+  $('route').hidden=!proof;
+  $('outline').hidden=proof;
+  $('side').scrollTop=0;
+}
+function prose(){
+  const visible=limit===null?null:ancestors(limit);
+  $('notice').hidden=!visible;
+  if(visible)$('notice').innerHTML='推至「'+esc(b.rows[limit].title)+'」的 '+visible.size+' 步<button data-reset>阅读全文</button>';
+  let body='',toc='',section=-1;
+  b.rows.forEach((r,i)=>{
+    const p=b.parts[r.section];
+    if(!i||r.section!==b.rows[i-1].section)toc+='<strong>'+esc(p.title)+'</strong>';
+    toc+='<button data-go="'+i+'">'+esc(r.title)+'</button>';
+    if(visible&&!visible.has(i))return;
+    if(section!==r.section){
+      section=r.section;
+      body+='<h2>'+esc(p.title)+'</h2>'+p.intro;
+    }
+    const code=b.code.split('\n').slice(r.line-1).join('\n').split(/\n(?=[^\s])/)[0].trim();
+    const defs=r.definitions.map(k=>{
+      const d=b.defs[k];
+      return '<details><summary>'+esc(k)+' · '+esc(d.file)+' L'+d.line+'</summary><pre>'+esc(d.code)+'</pre></details>';
+    }).join('');
+    const from=r.uses.length?'<div class="routein">取用 '+r.uses.map(j=>'<button data-go="'+j+'">'+esc(b.rows[j].title)+'</button>').join('、')+'</div>':'';
+    body+='<article id="row'+i+'"><h3>'+esc(r.title)+'</h3>'+from+r.before+
+      '<blockquote>'+esc(r.formula)+'</blockquote>'+r.after+
+      '<div class="foot"><button data-focus="'+i+'">查看推导</button><button data-path="'+i+'">从头推至此处</button></div>'+
+      '<details><summary>Lean 命题、证明与相关定义</summary><pre>'+esc(r.signature)+'</pre><pre>'+esc(code)+'</pre>'+defs+'<button class="small" data-code>查阅本篇定义和全部证明</button></details></article>';
+  });
+  $('chapters').innerHTML=body;
+  $('outline').innerHTML=toc;
+}
+function draw(i){
+  active=i;
+  const r=b.rows[i];
+  const box=(j,label='')=>'<button data-go="'+j+'" class="edge '+label+'">'+esc(b.rows[j].title)+'</button>';
+  let s=r.uses.length?'<div class="caption">取用前文</div>'+r.uses.map(j=>box(j)).join('')+'<div class="caption">↓　推出</div>':'<div class="caption">本篇从此处起推</div>';
+  s+=box(i,'focus');
+  if(r.later.length)s+='<div class="caption">↓　后文用在</div>'+r.later.map(j=>box(j)).join('');
+  $('connections').innerHTML=s;
+  $('trace').textContent=limit===null?'从头推至此处 · '+ancestors(i).size+' 步':'返回全文';
+  document.querySelectorAll('.active').forEach(n=>n.classList.remove('active'));
+  $('row'+i).classList.add('active');
+  $('outline').querySelector('[data-go="'+i+'"]').classList.add('active');
+  tab(true);
+}
+function go(i){
+  showSide(false);
+  if(!$('row'+i)){limit=null;prose()}
+  draw(i);$('row'+i).scrollIntoView();
+}
+function subset(i){
+  limit=i;
+  prose();showSide(false);draw(i);
+  $('mode').scrollIntoView();
+}
+function reset(){
+  limit=null;prose();go(active);
+}
+function mode(formulas){
+  $('reading').classList.toggle('compact',formulas);
+  $('formulas').setAttribute('aria-pressed',String(formulas));
+  $('fullText').setAttribute('aria-pressed',String(!formulas));
+}
+$('formulas').onclick=()=>mode(true);
+$('fullText').onclick=()=>mode(false);
+function load(book){
+  b=books.find(x=>x.book===book);
+  limit=null;
+  $('books').value=b.book;
+  $('author').textContent=b.author;
+  document.title=b.author+' · '+b.title;
+  $('title').textContent=b.title;
+  $('opening').innerHTML=b.opening;
+  $('more').href=b.context;
+  $('lean').textContent=b.code;
+  $('source').open=false;
+  prose();showSide(false);draw(b.rows.length-1);window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const d=e.target.dataset;
+  if('go' in d)go(+d.go);
+  if('focus' in d){draw(+d.focus);showSide(true)}
+  if('path' in d)subset(+d.path);
+  if('reset' in d)reset();
+  if('code' in d){$('source').open=true;$('source').scrollIntoView()}
+});
+$('books').onchange=e=>load(e.target.value);
+$('byProof').onclick=()=>tab(true);
+$('byPart').onclick=()=>tab(false);
+$('trace').onclick=()=>limit===null?subset(active):reset();
+$('start').onclick=()=>{mode(false);load(b.book)};
+$('mobile').onclick=()=>showSide(!$('side').classList.contains('open'));
+$('dismiss').onclick=()=>showSide(false);
+$('print').onclick=()=>window.print();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showSide(false)});
+load('Kant');
+</script>
+</html>
