@@ -32,7 +32,7 @@
 | [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 214 |
 | [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 191 |
 | [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 150 |
-| [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 66 |
+| [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 210 |
 | [亚里士多德](notes/entries/16-Aristotle.md) | 50 | 50 | 0 | 0 | 0 |
 | [笛卡尔](notes/entries/17-Descartes.md) | 44 | 44 | 0 | 0 | 0 |
 | [斯宾诺莎](notes/entries/18-Spinoza.md) | 134 | 134 | 0 | 0 | 8 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 1,606 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 1,750 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 
@@ -1757,7 +1757,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G23-190　有差异**　漏了每张许可表上所有逐列最优选项都须合理的全称约束。仅列红真合理和蓝真不合理无法保证此条件。
 
-**现行回译**　可使知识在红蓝均真的实际情形全为真，蓝句一直为已知，起初基本，入局后不再基本。局内一项命题已知且基本，当且仅当有一张非空许可表只留它为真的列。每张许可表上逐列最优的选项都合理。在这组安排中，选红真合理，选蓝真不合理。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(Q, P : 𝒰) (known, basic, evidence : Q → P → Prop) (history, reliability : Q) (report : P) . (∀(q : Q) (p : P) . evidence(q, p) ↔ known(q, p) ∧ basic(q, p)) ⟶ evidence(history, report) ⟶ ¬evidence(reliability, report) ⟶ known(history, report) ∧ basic(history, report) ∧ (known(reliability, report) ⟶ ¬basic(reliability, report))
+~~~
+
+**现行回译**　若证据恰是可作基本理由的知识，且史书所载的一件事在研究历史时算证据、考察这本书的可靠性时不算，前一项考察中就知道它且可直接以它为理由。后一项考察中，若还知道它，它便不再是基本理由。
 
 ### 4188
 
@@ -1771,7 +1777,7 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G23-273　有差异**　还须给出v<h，即预取为真后的单张估值严格提高。若h=v，只预取第一张仍同分，回译的不过关就不成立。
 
-**现行回译**　设两张钞票原先同值 v，通常条件已满足，预取一张真会使该张估值升到 h＞v。只查是否仍同分，预取两张都真能过关，只预取第一张真便过不了关。对合取再查答复途径，也过不了关。
+**现行回译**　取两张钞票，原先同得 v，给定真钞时相应一张得 h，且 v 小于 h。若一般条件满足，只看是否同分，给定全真能过关，只给定第一张真就过不了关。对全真再核对得出平局的方法，也过不了关。
 
 ### 4245
 
@@ -1785,7 +1791,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G23-059　有差异**　公式另以might成立为前提，即玛丽已承认可能落空。回译只在结论中出现它，使归信看似还会推出这一承认。
 
-**现行回译**　设门槛不超过 999，相信这项落空的预报就会犯错，玛丽没有犯错，且已承认预报可能落空。则达到门槛不能保证她相信预报。若仍假定达到门槛即相信，就会把相信预报和承认它可能落空一起归给她。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(believesEvent, saysMightFail, believesMightFail : Prop) (threshold : ℕ) . threshold ≤ 999 ⟶ (threshold ≤ 999 ⟶ believesEvent) ⟶ saysMightFail ⟶ (saysMightFail ⟶ believesMightFail) ⟶ believesEvent ∧ believesMightFail
+~~~
+
+**现行回译**　假定门槛至多为千分之九百九十九，达到它就算相信事情会发生。若玛丽真诚地说事情可能不发生，且凭这句答复能归给她对这种可能的信念，就会把事情会发生和事情可能不发生两项信念一同归给她。
 
 ### 4284
 
@@ -1813,4 +1825,4 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G23-218　有差异**　两组互为最佳回应的组合相符，但人方各格的数值是原下注表的16倍，仅解释者逐格相等。回译须标明人方的单位换算。
 
-**现行回译**　任给整数 L＞9，取 k＝L＋1、x＝16(L−9)。在这个 x 上，解释者逐格得分等于原表，人方逐格收益为下注表的十六倍。人的切换点 16k 与恒纳入、切换点 0 与恒排除，这两组在容许的信号和状态范围内都互为最佳回应。
+**现行回译**　取整数 L＞9，令 k＝L＋1，x＝16(L−9)。在这个 x 上解释者四格的得分与配合表相同，人的收益逐格等于赌注收益的十六倍。恒计入 p 配以人的切换点 16k、恒排除 p 配以切换点零，在指定的信号和状态范围内都相互构成最佳回应。

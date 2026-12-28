@@ -136,17 +136,17 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C51 | [Acting with an avatar](texts/Corpus.md#c51) | II, pp. 11–14 | [`actingWithAvatar`](../corpus/PhilosophyLean/RelativityBooks.lean#L5630) |
-| C52 | [Growing into the part](texts/Corpus.md#c52) | II, pp. 19–21 | [`growingIntoTheSuit`](../corpus/PhilosophyLean/RelativityBooks.lean#L5643) |
-| C53 | [One mind and two conceptions of self](texts/Corpus.md#c53) | II, p. 21 | [`selvesOfOneMind`](../corpus/PhilosophyLean/RelativityBooks.lean#L5656) |
+| C51 | [Acting with an avatar](texts/Corpus.md#c51) | II, pp. 11–14 | [`actingWithAvatar`](../corpus/PhilosophyLean/RelativityBooks.lean#L5737) |
+| C52 | [Growing into the part](texts/Corpus.md#c52) | II, pp. 19–21 | [`growingIntoTheSuit`](../corpus/PhilosophyLean/RelativityBooks.lean#L5750) |
+| C53 | [One mind and two conceptions of self](texts/Corpus.md#c53) | II, p. 21 | [`selvesOfOneMind`](../corpus/PhilosophyLean/RelativityBooks.lean#L5763) |
 
 ## Weatherson · Knowledge: A Human Interest Story
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C54 | [From three miles to five in two extrapolations](texts/Corpus.md#c54) | §9.6, pp. 234–237, especially the third inference on p. 236 | [`marginBreaksCut`](../corpus/PhilosophyLean/RelativityBooks.lean#L1103) |
-| C55 | [When cut holds for a fixed extrapolation margin](texts/Corpus.md#c55) | §9.6, the limit of the margin model | [`cutBoundary`](../corpus/PhilosophyLean/RelativityBooks.lean#L1120) |
-| C56 | [Inferred knowledge as fresh evidence](texts/Corpus.md#c56) | §§9.6–9.7, pp. 237–241, reusing a conclusion and forgetting its source | [`inferredNotBasic`](../corpus/PhilosophyLean/RelativityBooks.lean#L1541) |
+| C54 | [From three miles to five in two extrapolations](texts/Corpus.md#c54) | §9.6, pp. 234–237, especially the third inference on p. 236 | [`marginBreaksCut`](../corpus/PhilosophyLean/RelativityBooks.lean#L1107) |
+| C55 | [When cut holds for a fixed extrapolation margin](texts/Corpus.md#c55) | §9.6, the limit of the margin model | [`cutBoundary`](../corpus/PhilosophyLean/RelativityBooks.lean#L1124) |
+| C56 | [Inferred knowledge as fresh evidence](texts/Corpus.md#c56) | §§9.6–9.7, pp. 237–241, reusing a conclusion and forgetting its source | [`inferredNotBasic`](../corpus/PhilosophyLean/RelativityBooks.lean#L1533) |
 
 ## G. W. Leibniz · Discours de métaphysique
 

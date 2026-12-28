@@ -1365,42 +1365,42 @@ PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histori
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:51]{\textbf{51.}}\quad\textit{Acting with an avatar}\phantomsection\label{type:51}\par}
-{\footnotesize RelativityBooks.lean, line 5630\par}
+{\footnotesize RelativityBooks.lean, line 5737\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}VirtualSelves.\allowbreak{}actingWithAvatar\par\smallskip
 ∀ (I A : Type) (ownMotive : I → Prop) (directs : I → A → Prop) (withAvatar bodilyAgency : A → Prop), (∀ (a : A), withAvatar a → ∃ i, ownMotive i ∧ directs i a) → (∀ (i : I) (a : A), ownMotive i → directs i a → bodilyAgency a) → ∀ (a : A), withAvatar a → bodilyAgency a\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:52]{\textbf{52.}}\quad\textit{Growing into the part}\phantomsection\label{type:52}\par}
-{\footnotesize RelativityBooks.lean, line 5643\par}
+{\footnotesize RelativityBooks.lean, line 5750\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}VirtualSelves.\allowbreak{}growingIntoTheSuit\par\smallskip
 ∀ (T : Type) (fits enacted expectAcquisition expectToGuide : T → Prop), (∃ t, fits t ∧ enacted t) → (∀ (t : T), fits t → enacted t → expectAcquisition t) → (∀ (t : T), expectAcquisition t → expectToGuide t) → ∃ t, fits t ∧ enacted t ∧ expectAcquisition t ∧ expectToGuide t\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:53]{\textbf{53.}}\quad\textit{One mind and two conceptions of self}\phantomsection\label{type:53}\par}
-{\footnotesize RelativityBooks.lean, line 5656\par}
+{\footnotesize RelativityBooks.lean, line 5763\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}VirtualSelves.\allowbreak{}selvesOfOneMind\par\smallskip
 ∀ (M C V : Type) (mind : C → M) (ofCreature : V → C) (holds : M → V → Prop) (x y : C), x ≠ y → mind x = mind y → (∀ (z : C), z = x ∨ z = y → ∃ v, holds (mind z) v ∧ ofCreature v = z) → ∃ m v w, holds m v ∧ holds m w ∧ ofCreature v = x ∧ ofCreature w = y ∧ v ≠ w\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:54]{\textbf{54.}}\quad\textit{From three miles to five in two extrapolations}\phantomsection\label{type:54}\par}
-{\footnotesize RelativityBooks.lean, line 1103\par}
+{\footnotesize RelativityBooks.lean, line 1107\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Weatherson.\allowbreak{}marginBreaksCut\par\smallskip
 ∀ (d m : Nat), 0 < m → suggests m d (d + m) ∧ suggests m (max d d) (d + m) ∧ suggests m (max (d + m) d) (d + m + m) ∧ ¬suggests m (max d d) (d + m + m)\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:55]{\textbf{55.}}\quad\textit{When cut holds for a fixed extrapolation margin}\phantomsection\label{type:55}\par}
-{\footnotesize RelativityBooks.lean, line 1120\par}
+{\footnotesize RelativityBooks.lean, line 1124\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Weatherson.\allowbreak{}cutBoundary\par\smallskip
 ∀ (m : Nat), CutFor (suggests m) ↔ m = 0\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:56]{\textbf{56.}}\quad\textit{Inferred knowledge as fresh evidence}\phantomsection\label{type:56}\par}
-{\footnotesize RelativityBooks.lean, line 1541\par}
+{\footnotesize RelativityBooks.lean, line 1533\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Weatherson.\allowbreak{}inferredNotBasic\par\smallskip
 ∀ (d m : Nat), 0 < m → ∀ (known evidence : Nat → Prop), known (d + m) → (∀ (a b : Nat), evidence a → suggests m a b → suggests m d b) → (¬∀ (a : Nat), known a → evidence a) ∧ ¬evidence (d + m) ∧ ¬suggests m d (d + m + m) ∧ suggests m (d + m) (d + m + m)\par}

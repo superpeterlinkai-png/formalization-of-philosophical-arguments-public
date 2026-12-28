@@ -1625,6 +1625,8 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B69　原样　一致**　给定项仅是两份报告，分别采信才能取得杰克上山和吉尔同行两项依据，推出吉尔上山恰以两者为条件。
 
+**现行回译**　第一位报告杰克上山，第二位报告吉尔和杰克做了同一件事。只给这两份报告，在这组规则中，能推出吉尔上山恰好要两份都能采信。
+
 ### 4230
 
 [对读与证明](notes/entries/15-Weatherson.md#4230)
@@ -1638,6 +1640,14 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 **A21　原样　一致**　只要求向下这一列的保留与不受向上弱支配等价，结论对任一保留集合都排除了这种等价。
 
 **B28　原样　一致**　保留 false 当且仅当在所保留的列上 true 不弱支配 false，式子对每一组保留列都由此推出矛盾。
+
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(live, rational : 𝔹 → Prop) . (∀(b : 𝔹) . live(b) ⟶ rational(b)) ⟶ (∀(b : 𝔹) . rational(b) ⟶ b = true) ⟶ ¬live(false) ∧ Best(arrow, live, false) ∧ ¬WeaklyBeats(arrow, live, true, false)
+~~~
+
+**现行回译**　若保留的各列中对手都理性，且理性要求他出向上，就排除了他出向下的那列。自己出向下便在余下各列同样最优，向上也就不再弱支配向下。
 
 ### Read.Weatherson.win
 

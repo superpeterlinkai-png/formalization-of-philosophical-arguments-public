@@ -48,7 +48,7 @@
 
 ### 同一批命题的修订稿
 
-列出 32 项。在本组全部题目中，回译有 32 项调整，符号释义有 0 项调整。
+列出 36 项。在本组全部题目中，回译有 36 项调整，符号释义有 0 项调整。
 
 **[0397](notes/entries/02-KpV.md#0397)**
 
@@ -665,6 +665,74 @@ R07-070　一致　两种记录共用同一投入历程，一种曾认出但从�
 ~~~
 
 现行回译　发言者得知议案已经通过，在这段发言里始终记着所知的结果，得知以后还有支持这项议案的话说出口。那么有一个晚于得知的时刻，他既在发言，也知道议案已经通过。
+
+**[4125](notes/entries/15-Weatherson.md#4125)**
+
+~~~text
+∃(k : (Pair → Prop) → Prop) (basic : 𝔹 → (Pair → Prop) → Prop) (allowed : (Pair → Prop) → Prop) (rat : Pair → Prop) . (∀(p : Pair → Prop) . k(p) ⟶ p(⟨true, true⟩)) ∧ k(blueFixed) ∧ basic(false, blueFixed) ∧ ¬basic(true, blueFixed) ∧ (∀(p : Pair → Prop) . k(p) ∧ basic(true, p) ↔ permitsExclusion(allowed, p)) ∧ (∀(d : Pair → Prop) (a : Pair) . allowed(d) ⟶ Best(prize, d, a) ⟶ rat(a)) ∧ rat(redTrue) ∧ ¬rat(blueTrue)
+~~~
+
+所读回译　可使知识在红蓝均真的实际情形全为真，蓝句一直为已知，起初基本，入局后不再基本。局内一项命题已知且基本，当且仅当有一张非空许可表只留它为真的列。每张许可表上逐列最优的选项都合理。在这组安排中，选红真合理，选蓝真不合理。
+
+R05-016　一致　蓝句保持已知而失去基本性，非空许可表刻画局内已知且基本，逐列最优推出合理，红蓝选择的判断俱全。
+
+R08-090　一致　蓝句保持已知而基本性改变，非空许可表刻画局内已知且基本，逐列最优足保合理，红真与蓝真的评价相反。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(Q, P : 𝒰) (known, basic, evidence : Q → P → Prop) (history, reliability : Q) (report : P) . (∀(q : Q) (p : P) . evidence(q, p) ↔ known(q, p) ∧ basic(q, p)) ⟶ evidence(history, report) ⟶ ¬evidence(reliability, report) ⟶ known(history, report) ∧ basic(history, report) ∧ (known(reliability, report) ⟶ ¬basic(reliability, report))
+~~~
+
+现行回译　若证据恰是可作基本理由的知识，且史书所载的一件事在研究历史时算证据、考察这本书的可靠性时不算，前一项考察中就知道它且可直接以它为理由。后一项考察中，若还知道它，它便不再是基本理由。
+
+**[4188](notes/entries/15-Weatherson.md#4188)**
+
+~~~text
+∀(base : Prop) (v, h : ℕ) . base ⟶ v < h ⟶ verdict(base, v, h, h) ∧ ¬verdict(base, v, h, v) ∧ ¬sameRoute(base, v, h, h)
+~~~
+
+所读回译　设两张钞票原先同值 v，通常条件已满足，预取一张真会使该张估值升到 h＞v。只查是否仍同分，预取两张都真能过关，只预取第一张真便过不了关。对合取再查答复途径，也过不了关。
+
+R04-073　一致　两估值同时升高仍同分，单升第一张则不同分。再比答复所经途径时，即使同分也不相同。
+
+R07-050　一致　两张同升至 h 保持同分，只有第一张升高便失去同分。即便同分，预取和比较风险的答复途径仍异。
+
+现行回译　取两张钞票，原先同得 v，给定真钞时相应一张得 h，且 v 小于 h。若一般条件满足，只看是否同分，给定全真能过关，只给定第一张真就过不了关。对全真再核对得出平局的方法，也过不了关。
+
+**[4245](notes/entries/15-Weatherson.md#4245)**
+
+~~~text
+∀(b, mistake, might : Prop) (threshold : ℕ) . threshold ≤ 999 ⟶ (b ⟶ mistake) ⟶ ¬mistake ⟶ might ⟶ ¬(threshold ≤ 999 ⟶ b) ∧ ((threshold ≤ 999 ⟶ b) ⟶ b ∧ might)
+~~~
+
+所读回译　设门槛不超过 999，相信这项落空的预报就会犯错，玛丽没有犯错，且已承认预报可能落空。则达到门槛不能保证她相信预报。若仍假定达到门槛即相信，就会把相信预报和承认它可能落空一起归给她。
+
+R03-045　一致　相信会犯错，未犯错即未信，故达标不足以保证相信。另假定达标就信，才会同时归给她两项态度。
+
+R11-015　一致　门槛已达，信则错而未错，故可否定达标即信的规则。再假设该规则便同时得到相信和承认可能落空。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(believesEvent, saysMightFail, believesMightFail : Prop) (threshold : ℕ) . threshold ≤ 999 ⟶ (threshold ≤ 999 ⟶ believesEvent) ⟶ saysMightFail ⟶ (saysMightFail ⟶ believesMightFail) ⟶ believesEvent ∧ believesMightFail
+~~~
+
+现行回译　假定门槛至多为千分之九百九十九，达到它就算相信事情会发生。若玛丽真诚地说事情可能不发生，且凭这句答复能归给她对这种可能的信念，就会把事情会发生和事情可能不发生两项信念一同归给她。
+
+**[4309](notes/entries/15-Weatherson.md#4309)**
+
+~~~text
+∀(loss : ℤ) . 9 < loss ⟶ ([k : ℤ ≔ loss + 1] [x : ℤ ≔ 16 · (loss − 9)] (∀(a, e : 𝔹) . rationalizes(k, x, a, e) = interpreter(a, e)) ∧ (∀(a, e : 𝔹) . take(k, x, a, e) = 16 · betReturn(loss, a, e)) ∧ mutualReplies(k, 16 · k, true) ∧ mutualReplies(k, 0, false))
+~~~
+
+所读回译　任给整数 L＞9，取 k＝L＋1、x＝16(L−9)。在这个 x 上，解释者逐格得分等于原表，人方逐格收益为下注表的十六倍。人的切换点 16k 与恒纳入、切换点 0 与恒排除，这两组在容许的信号和状态范围内都互为最佳回应。
+
+R02-003　一致　两项逐格等式共用同一 k 和 x，两组切换点与恒定回应的配对及容许范围也相符。
+
+R12-048　一致　两表的逐格等式都在 x＝16(L−9) 处成立，另两组最佳回应分别取 16k 配纳入、零配排除。
+
+现行回译　取整数 L＞9，令 k＝L＋1，x＝16(L−9)。在这个 x 上解释者四格的得分与配合表相同，人的收益逐格等于赌注收益的十六倍。恒计入 p 配以人的切换点 16k、恒排除 p 配以切换点零，在指定的信号和状态范围内都相互构成最佳回应。
 
 ### 《老子》《论语》与宋明三章
 

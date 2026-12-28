@@ -14,7 +14,7 @@
 
 ### 3951
 
-推论　[`extrinsic_motives_insufficient`](../../PhilosophyLean/RelativityBooks.lean#L820)
+推论　[`extrinsic_motives_insufficient`](../../PhilosophyLean/RelativityBooks.lean#L843)
 
 若要求约束全体成员，而成员中有既不怕制裁也不求合群者，「受约束的成员总有这两种动机之一」便不成立。
 
@@ -38,7 +38,7 @@
 
 ### 3953
 
-推论　[`shared_theme_without_clash`](../../PhilosophyLean/RelativityBooks.lean#L832)
+推论　[`shared_theme_without_clash`](../../PhilosophyLean/RelativityBooks.lean#L855)
 
 设对一项选择已有意见和有根据形成意见，都要求能想到所涉的每种做法。q 与 r 属同一题材，对 r 已有意见，q 却涉及未曾想到的 a。于是同题材中有已有意见的事项，q 与 r 相异，对 q 既没有意见，也没有形成意见的根据。
 
@@ -58,7 +58,7 @@
 
 ### 3954
 
-推论　[`woundNeedsSettlement`](../../PhilosophyLean/RelativityBooks.lean#L845)
+推论　[`woundNeedsSettlement`](../../PhilosophyLean/RelativityBooks.lean#L868)
 
 若伤势确定须有约定或相应表演，而孩子曾比划了一刀，既未约定伤势也未作相应表演，就有比划了一刀而伤势未定的场合，故不能由每一次比划都推出伤势已定。
 
@@ -90,7 +90,7 @@
 
 ### 3956
 
-推论　[`deliberationOnScreen`](../../PhilosophyLean/RelativityBooks.lean#L858)
+推论　[`deliberationOnScreen`](../../PhilosophyLean/RelativityBooks.lean#L881)
 
 若有一幕显出盘算而还不显得真在想，又有一幕显得真在想且像是觉察到自己的状态，则显出盘算尚不足以使角色显得真在想。可取相异的两幕，一幕显出盘算，另一幕显得真在想且有这份自觉。
 
@@ -102,7 +102,7 @@
 
 ### 3957
 
-推论　[`adaptingWhatIsSaid`](../../PhilosophyLean/RelativityBooks.lean#L4348)
+推论　[`adaptingWhatIsSaid`](../../PhilosophyLean/RelativityBooks.lean#L4455)
 
 设在相互迁就的交谈中，乙的来信 b 显出他把甲的前信 a 读作 r，甲答 b 的信 c 便照顾到 r，也显出甲怎样读 b。若 b 显出某种读法而甲作了这种回复，则 c 显出甲怎样读 b，也有一种 b 所显出的对 a 的读法为 c 所照顾。
 
@@ -122,7 +122,7 @@
 
 ### 3959
 
-推论　[`lookingAroundCorner`](../../PhilosophyLean/RelativityBooks.lean#L4307)
+推论　[`lookingAroundCorner`](../../PhilosophyLean/RelativityBooks.lean#L4414)
 
 若看见拐角那边须有化身转身去看的动作，化身这样转又须玩家给出能促成该动作的输入，则凡玩家得以看见的这类场合，都有一次转身和玩家促成它的输入。
 
@@ -134,7 +134,7 @@
 
 ### 3960
 
-推论　[`skilledManipulation`](../../PhilosophyLean/RelativityBooks.lean#L4320)
+推论　[`skilledManipulation`](../../PhilosophyLean/RelativityBooks.lean#L4427)
 
 设熟练运用化身时意在游戏中有所作为，仍要用到手上的动作，这些细部动作已不逐项列入明确意向。只要有这种熟练操作，就有一次行动是有意做的，所用的某个手上动作却不曾明确打算。并非凡有意为之的行动都要逐项打算用到的动作。
 
@@ -146,7 +146,7 @@
 
 ### 3961
 
-推论　[`firstPersonReference`](../../PhilosophyLean/RelativityBooks.lean#L4335)
+推论　[`firstPersonReference`](../../PhilosophyLean/RelativityBooks.lean#L4442)
 
 设此类指着说「那就是我」的话，按具身的读法为真，恰当所指是说话者自己的身体。若 b 是 p 的身体，p 以这句话指向 b，这句话依此读法为真。
 
@@ -166,7 +166,7 @@
 
 ### 4087
 
-推论　[`actingWithAvatar`](../../PhilosophyLean/RelativityBooks.lean#L5630) · [C51](../../READINGS.md#c51)
+推论　[`actingWithAvatar`](../../PhilosophyLean/RelativityBooks.lean#L5737) · [C51](../../READINGS.md#c51)
 
 若在所取的每次化身行动中，都有一项由玩家自己的信念和欲望促成的意向直接支配它，而这样的支配足以使动作具有身体行动中有关施事的特征，则所取的每次化身行动都具有这一特征。
 
@@ -178,7 +178,7 @@
 
 ### 3958
 
-推论　[`growingIntoTheSuit`](../../PhilosophyLean/RelativityBooks.lean#L5643) · [C52](../../READINGS.md#c52)
+推论　[`growingIntoTheSuit`](../../PhilosophyLean/RelativityBooks.lean#L5750) · [C52](../../READINGS.md#c52)
 
 若有一种性情与化身的外表相称，且已在举止中表现出来，若据此可以预期玩家会养成相应性情，进而可以预期它会引导后来的行动，就有这样一种性情，与外表相称，见于举止，两项预期也都关乎它。
 
@@ -190,7 +190,7 @@
 
 ### 4088
 
-推论　[`selvesOfOneMind`](../../PhilosophyLean/RelativityBooks.lean#L5656) · [C53](../../READINGS.md#c53)
+推论　[`selvesOfOneMind`](../../PhilosophyLean/RelativityBooks.lean#L5763) · [C53](../../READINGS.md#c53)
 
 若 x 与 y 是不同的生灵，同属一个心灵，这心灵对每一位都有以其为对象的自我构想，而每项构想都指向特定的一位，则有同一心灵持有相异的两项构想，分别关于 x 与 y。
 
@@ -210,7 +210,7 @@
 
 ### 3962
 
-推论　[`continuingToLiveTogether`](../../PhilosophyLean/RelativityBooks.lean#L1138)
+推论　[`continuingToLiveTogether`](../../PhilosophyLean/RelativityBooks.lean#L1142)
 
 若长久留下罪犯的名目会使当事人被隔开，而在双方还得共居的地方，隔开一方的处理办法行不通，那么须继续共居时，行得通的处理就不能给一方留下这样的名目。
 
@@ -230,7 +230,7 @@
 
 ### 3964
 
-推论　[`northFromHere`](../../PhilosophyLean/RelativityBooks.lean#L1160)
+推论　[`northFromHere`](../../PhilosophyLean/RelativityBooks.lean#L1164)
 
 若 B 在 A 之北，此处即 A，且去北边的目的地可以按身体所辨认出的北向走，那么一旦辨出了北向，便有一个方向既是所辨认的北向，又是从这里去 B 的走法。
 
@@ -250,7 +250,7 @@
 
 ### 3963
 
-推论　[`reasonsWithAllFacts`](../../PhilosophyLean/RelativityBooks.lean#L1148)
+推论　[`reasonsWithAllFacts`](../../PhilosophyLean/RelativityBooks.lean#L1152)
 
 若全部事实 f 在某个视角下构成反对做 a 的压倒性理由，在另一视角下却不构成，就没有一条只取事实和行动类型为参数的规则能逐项给出这样的理由判断。
 
@@ -270,7 +270,7 @@
 
 ### 3965
 
-推论　[`potentialBasisOfAnAction`](../../PhilosophyLean/RelativityBooks.lean#L4361)
+推论　[`potentialBasisOfAnAction`](../../PhilosophyLean/RelativityBooks.lean#L4468)
 
 设每一理由都有可能成为行事的根据，成为所据的考虑便是作为理由而促成这一行为，这样促成的行为就是行动。那么对每一理由，都有一种可能的场合，行动者据此而行，它以理由的身份促成该行为，行为也是行动。
 
@@ -290,7 +290,7 @@
 
 ### 3966
 
-推论　[`proposalForAnyAgent`](../../PhilosophyLean/RelativityBooks.lean#L4399)
+推论　[`proposalForAnyAgent`](../../PhilosophyLean/RelativityBooks.lean#L4506)
 
 设一项欲望合格须有所说行动有助于满足它，也须能照章中所说一致地提出它作充分理由。若按这项提议，任何理性行动者都能认出它有这样的资格，那么欲望合格时，该行动有助于满足它，也没有哪位理性行动者认不出这份提议所说的理由资格。
 
@@ -302,7 +302,7 @@
 
 ### 3967
 
-推论　[`respectBlocksTheDesire`](../../PhilosophyLean/RelativityBooks.lean#L4424)
+推论　[`respectBlocksTheDesire`](../../PhilosophyLean/RelativityBooks.lean#L4531)
 
 设在所取的反事实场合中，欲望不合理由条件时，敬重自主便会制止该欲望起作用，而受到制止的欲望不能促成所论举动。那么在每一个这样的场合，欲望不合条件就不会由它促成该举动。
 
@@ -314,7 +314,7 @@
 
 ### 3968
 
-推论　[`agencyWithoutThisConception`](../../PhilosophyLean/RelativityBooks.lean#L4412)
+推论　[`agencyWithoutThisConception`](../../PhilosophyLean/RelativityBooks.lean#L4519)
 
 若行动者都依某种对行动的理解而行，且有一位行动者并不依这里的康德式理解而行，就有行动者依另一种理解而行，因而并非行动者全都依这种康德式理解行事。
 
@@ -358,7 +358,7 @@
 
 ### 3973
 
-推论　[`enactingTheInjuredRole`](../../PhilosophyLean/RelativityBooks.lean#L1172)
+推论　[`enactingTheInjuredRole`](../../PhilosophyLean/RelativityBooks.lean#L1176)
 
 若履行角色须有角色规定的举动，且部分出于承担该角色的承诺，在所举情形中又把向众人求助列作受损者的举动，那么这样履行受损者的角色，就既有求助的举动，也有对同一角色的承诺在起作用。
 
@@ -378,7 +378,7 @@
 
 ### 3969
 
-推论　[`guidanceInFirstPerson`](../../PhilosophyLean/RelativityBooks.lean#L4434)
+推论　[`guidanceInFirstPerson`](../../PhilosophyLean/RelativityBooks.lean#L4541)
 
 若把关于某种行动者的说明用于持此理解的自己，就得到怎样行动的指引，而要按这种理解行动的承诺使该指引对自己有约束力，则这样理解自己并作出相应承诺的行动者，在有所说说明时既有指引，也受其约束。
 
@@ -390,7 +390,7 @@
 
 ### 3970
 
-推论　[`proposingLawAsAnUndertaking`](../../PhilosophyLean/RelativityBooks.lean#L4446)
+推论　[`proposingLawAsAnUndertaking`](../../PhilosophyLean/RelativityBooks.lean#L4553)
 
 沿用前条从自我理解到指引、从承诺到约束两项条件。设有关普遍法则之提议的行动说明成立，且持这种理解者决意使举动出于自己时，便决意按这种理解行事。那么决意使举动出于自己又持这种理解者，就得照相应的指引去做。
 
@@ -402,7 +402,7 @@
 
 ### 3971
 
-推论　[`perspectiveOfShould`](../../PhilosophyLean/RelativityBooks.lean#L4458)
+推论　[`perspectiveOfShould`](../../PhilosophyLean/RelativityBooks.lean#L4565)
 
 若「应当」只有从某一立场出发才有约束力，而撇开一切立场提出的要求不借助任何立场，那么以后一种方式提出的要求没有所说的约束力。
 
@@ -422,7 +422,7 @@
 
 ### 3974
 
-概念与条件　[`commitmentInTheRole`](../../PhilosophyLean/RelativityBooks.lean#L4468)
+概念与条件　[`commitmentInTheRole`](../../PhilosophyLean/RelativityBooks.lean#L4575)
 
 若角色 r 所规定的承诺对象就是 r，那么对每次举动，既合于 r 又部分出于对所指角色的承诺，恰好就是既合于 r 又部分出于对 r 的承诺。
 
@@ -434,7 +434,7 @@
 
 ### 3975
 
-概念与条件　[`beingAWaiterHereby`](../../PhilosophyLean/RelativityBooks.lean#L4487)
+概念与条件　[`beingAWaiterHereby`](../../PhilosophyLean/RelativityBooks.lean#L4594)
 
 服务员角色若指回本身，且真正履行这一角色就是按其规定行事，又部分地出于承担所指角色的承诺，那么在已经有了规定的举动时，真正履行角色就取决于对服务员角色的这份承诺是否参与促成举动。
 
@@ -446,7 +446,7 @@
 
 ### 3976
 
-推论　[`autonomyOutOfCommitment`](../../PhilosophyLean/RelativityBooks.lean#L4477)
+推论　[`autonomyOutOfCommitment`](../../PhilosophyLean/RelativityBooks.lean#L4584)
 
 设自主的构想指回自身。若所取的这一番实践使举动受普遍法则的提议约束，部分地也正出于对自主的承诺，那么举动和承诺的作用都合于这一构想所指的要求。
 
@@ -466,7 +466,7 @@
 
 ### 3977
 
-推论　[`forceOutsideRome`](../../PhilosophyLean/RelativityBooks.lean#L1579)
+推论　[`forceOutsideRome`](../../PhilosophyLean/RelativityBooks.lean#L1571)
 
 若「在罗马时照罗马人的做法行事」这项要求只在罗马有效，且有罗马以外的地方，就不能在任何地方都对每一处规定，到了那一处便须依当地习俗行事。
 
@@ -486,7 +486,7 @@
 
 ### 4094
 
-推论　[`languageHereAndThere`](../../PhilosophyLean/RelativityBooks.lean#L1568)
+推论　[`languageHereAndThere`](../../PhilosophyLean/RelativityBooks.lean#L1560)
 
 若「这里」指发话地，某处讲西班牙语这句话的真假在任何评定地点都由该处讲不讲西班牙语而定，又有 Quintopino 讲西班牙语、Podunk 不讲，那么在两处说「这里讲西班牙语」所指不同。无论在哪儿评定，前一处说出的命题都真，后一处说出的命题都假。
 
@@ -498,7 +498,7 @@
 
 ### 3978
 
-推论　[`locatingAConversation`](../../PhilosophyLean/RelativityBooks.lean#L1589)
+推论　[`locatingAConversation`](../../PhilosophyLean/RelativityBooks.lean#L1581)
 
 若 Quintopino 讲西班牙语，此处便是 Quintopino，那么所指的语言只要是西班牙语，就在此处通行。
 
@@ -510,7 +510,7 @@
 
 ### 4095
 
-推论　[`languageOfInterlocutors`](../../PhilosophyLean/RelativityBooks.lean#L1599)
+推论　[`languageOfInterlocutors`](../../PhilosophyLean/RelativityBooks.lean#L1591)
 
 若 Quintopino 讲西班牙语，眼下就在当地，而想让这里的听者听懂就得讲他们的语言，那么要使他们听懂，就得讲西班牙语。
 
@@ -522,7 +522,7 @@
 
 ### 3979
 
-推论　[`languageAlongEncounters`](../../PhilosophyLean/RelativityBooks.lean#L1609)
+推论　[`languageAlongEncounters`](../../PhilosophyLean/RelativityBooks.lean#L1601)
 
 若每人至多会一种语言，交谈成功的双方又有共同语言，那么在两场有同一人参加的交谈里，所涉及的人就有一种都会的语言。
 
@@ -542,7 +542,7 @@
 
 ### 3981
 
-推论　[`readingALectureWell`](../../PhilosophyLean/RelativityBooks.lean#L1636)
+推论　[`readingALectureWell`](../../PhilosophyLean/RelativityBooks.lean#L1628)
 
 就维勒曼这一次讲课而言，若他想把某项活动做好时，也想把为此安排的各项工作做好，讲课要先撰稿再朗读，朗读又要说得清楚而有精神，那么他想讲好这一课，就也想写好、念好，并把话说得清楚而有精神。
 
@@ -554,7 +554,7 @@
 
 ### 3980
 
-推论　[`entertainingOnCourt`](../../PhilosophyLean/RelativityBooks.lean#L1623)
+推论　[`entertainingOnCourt`](../../PhilosophyLean/RelativityBooks.lean#L1615)
 
 若按这次想做好的事来说明所做的活动，想做差一件事又排除了想把同一件事做好，那么故意把球打差而想把孩子逗好的大人，依此是在逗孩子，打网球并非这样认出的活动，两项所指也不同。
 
@@ -574,7 +574,7 @@
 
 ### 3985
 
-推论　[`interpretingAndMakingInterpretable`](../../PhilosophyLean/RelativityBooks.lean#L4520)
+推论　[`interpretingAndMakingInterpretable`](../../PhilosophyLean/RelativityBooks.lean#L4627)
 
 设同用一套图式的人能照它把自己的举动做得让对方能懂，也能照它解读对方。凡有共用图式的双方，就有同一套图式，能供每一方向对方表明所做的事，也能供对方解读。
 
@@ -586,7 +586,7 @@
 
 ### 3986
 
-推论　[`intendingToBeUnintelligible`](../../PhilosophyLean/RelativityBooks.lean#L4534)
+推论　[`intendingToBeUnintelligible`](../../PhilosophyLean/RelativityBooks.lean#L4641)
 
 若在所论情形中，要显得危险得让人看不懂自己的举动，而有意使人看不懂又得预想别人会怎样试着解读，便是要显得危险也仍须作此预想。
 
@@ -606,7 +606,7 @@
 
 ### 3983
 
-推论　[`tellingWhatIsBeingDone`](../../PhilosophyLean/RelativityBooks.lean#L4498)
+推论　[`tellingWhatIsBeingDone`](../../PhilosophyLean/RelativityBooks.lean#L4605)
 
 若依行动者想把什么做好来辨认活动，需要看的人也懂得怎样算做好，那么不懂怎样算把孩子逗好的人，便不能据此在球场上辨认出大人这一次是在逗孩子。
 
@@ -618,7 +618,7 @@
 
 ### 3984
 
-推论　[`sharedDistinctionAndCommitment`](../../PhilosophyLean/RelativityBooks.lean#L4508)
+推论　[`sharedDistinctionAndCommitment`](../../PhilosophyLean/RelativityBooks.lean#L4615)
 
 设用来把举动做成自己的行动的这项共同区分，在这种行动理解下不可缺，而不可缺的区分会因行动者的承诺而有约束力。那么已有这份承诺且依这样的区分行事者，有一项他切实依据而又对他有约束力的区分。
 
@@ -630,7 +630,7 @@
 
 ### 3982
 
-概念与条件　[`anticipated_uptake`](../../PhilosophyLean/RelativityBooks.lean#L1647)
+概念与条件　[`anticipated_uptake`](../../PhilosophyLean/RelativityBooks.lean#L1639)
 
 设图式 s 对每一项依它作出的表现，预想的读法都符合对方实际的读法。则 s 能逐项读回本意，恰好在对方从每项表现都能认出原来行动时成立。
 
@@ -654,7 +654,7 @@
 
 ### 4096
 
-推论　[`private_collapse_breaks_interpretation`](../../PhilosophyLean/RelativityBooks.lean#L1660)
+推论　[`private_collapse_breaks_interpretation`](../../PhilosophyLean/RelativityBooks.lean#L1652)
 
 同样要求读回时，若事先区分做得好与做得差，却又让两者的表现相同，就会矛盾。
 
@@ -674,7 +674,7 @@
 
 ### 4108
 
-辅助引理　[`before_twice`](../../PhilosophyLean/RelativityBooks.lean#L4547)
+辅助引理　[`before_twice`](../../PhilosophyLean/RelativityBooks.lean#L4654)
 
 某时之前已有甲，且每一次甲之前都有乙，则该时之前已有乙。
 
@@ -686,7 +686,7 @@
 
 ### 4109
 
-辅助引理　[`no_first`](../../PhilosophyLean/RelativityBooks.lean#L4553)
+辅助引理　[`no_first`](../../PhilosophyLean/RelativityBooks.lean#L4660)
 
 若某事每次发生都须在更早时已发生过，则它在任何时点都不发生。
 
@@ -698,7 +698,7 @@
 
 ### 3987
 
-推论　[`explicit_only`](../../PhilosophyLean/RelativityBooks.lean#L4579)
+推论　[`explicit_only`](../../PhilosophyLean/RelativityBooks.lean#L4686)
 
 设先有行动经验才有明确观念，先有观念才有承诺。每次行动若还须先有明确承诺，则从未有行动。
 
@@ -710,7 +710,7 @@
 
 ### 3988
 
-推论　[`firstDeedAndIdea`](../../PhilosophyLean/RelativityBooks.lean#L4586)
+推论　[`firstDeedAndIdea`](../../PhilosophyLean/RelativityBooks.lean#L4693)
 
 若形成明确观念以前须有行动经验，明确承诺以前又须有这项观念，那么在首次行动以前，既未有这样的明确观念，也未有这样的明确承诺。
 
@@ -722,7 +722,7 @@
 
 ### 3989
 
-推论　[`actingByASharedSchema`](../../PhilosophyLean/RelativityBooks.lean#L4596)
+推论　[`actingByASharedSchema`](../../PhilosophyLean/RelativityBooks.lean#L4703)
 
 保留前述形成明确观念的次序，另设先已有从解释者的位置看自己的能力和共有图式，继而以符合图式为目标，便成了行动者。若在这样做以前还没有行动，就有这次行动，先前却没有把成为行动者明说为目标的承诺。
 
@@ -734,7 +734,7 @@
 
 ### 3990
 
-推论　[`purposeOfTheSchema`](../../PhilosophyLean/RelativityBooks.lean#L4607)
+推论　[`purposeOfTheSchema`](../../PhilosophyLean/RelativityBooks.lean#L4714)
 
 设原来用来互相解读的图式一经人们用作塑造举止的目标，就成为对如何行动的理解。若已有一套这样使用的共有图式，那么同一图式既曾供人彼此解读，也已成为对行动的理解，并在塑造行为。
 
@@ -746,7 +746,7 @@
 
 ### 3991
 
-推论　[`directionsFromWhereOneIs`](../../PhilosophyLean/RelativityBooks.lean#L1668)
+推论　[`directionsFromWhereOneIs`](../../PhilosophyLean/RelativityBooks.lean#L1660)
 
 从 A 往 B 的路线指定 A 为起点。若一套指路的话照原样使用，须从它所指定的地点出发，而 C 与 A 有别，那么这条路线虽通往 B，在 C 却不能照它原样走。
 
@@ -766,7 +766,7 @@
 
 ### 3993
 
-推论　[`aUsualEvening`](../../PhilosophyLean/RelativityBooks.lean#L1799)
+推论　[`aUsualEvening`](../../PhilosophyLean/RelativityBooks.lean#L1761)
 
 按萨克斯在这里的说法，照自己熟知的通常办法过这样的晚间，算是在做一个平常人所做的事。若知道过寻常晚间的办法是打开电视，也照做了，便是在这样过一个寻常的晚间，而且确有自己熟知又实行了的做法。
 
@@ -786,7 +786,7 @@
 
 ### 3995
 
-推论　[`enactingADescription`](../../PhilosophyLean/RelativityBooks.lean#L1825)
+推论　[`enactingADescription`](../../PhilosophyLean/RelativityBooks.lean#L1787)
 
 若采取一项行动要实行某种行动描述，而实行的描述须是行动者能够采用的，那么每次采取行动都有一种当事人能用并实际照着做的描述。
 
@@ -798,7 +798,7 @@
 
 ### 3997
 
-推论　[`typificationsForPlansAndUptake`](../../PhilosophyLean/RelativityBooks.lean#L1836)
+推论　[`typificationsForPlansAndUptake`](../../PhilosophyLean/RelativityBooks.lean#L1798)
 
 依舒茨的说明，同一群体的成员理解同伴的举动时要用群体接受的典型化系统，打算使同伴明白自己时也要用它。若一位成员对同伴既有这样的理解又有这样的打算，就有同一系统用在解读和计划两处。
 
@@ -818,7 +818,7 @@
 
 ### 3999
 
-推论　[`aSingleVerb`](../../PhilosophyLean/RelativityBooks.lean#L1847)
+推论　[`aSingleVerb`](../../PhilosophyLean/RelativityBooks.lean#L1809)
 
 就维勒曼举出的吃和喝，若两者有别却共用一个动词，仅由这个动词读出行动的办法，在吃的场合读出吃，便不能同时在喝的场合读出喝。
 
@@ -830,7 +830,7 @@
 
 ### 3998
 
-推论　[`aHandAndAnArmGrip`](../../PhilosophyLean/RelativityBooks.lean#L1857)
+推论　[`aHandAndAnArmGrip`](../../PhilosophyLean/RelativityBooks.lean#L1819)
 
 若照阿德纳引文，对握手和握臂，英语的分类分作两种问候，伊博的分类归入同一种问候，那么只凭后一种分类中所得的问候种类，没有一种对应能把这两项各自还原为英语所分的种类。
 
@@ -850,7 +850,7 @@
 
 ### 4000
 
-推论　[`reportingAndDenying`](../../PhilosophyLean/RelativityBooks.lean#L1868)
+推论　[`reportingAndDenying`](../../PhilosophyLean/RelativityBooks.lean#L1830)
 
 依维勒曼对出猎一例的说明，用传闻式说过以后，可以接着否认所说的内容，甚至说自己知道这件事不真，直接用没人这样说过来反驳却不切题。若英语中表示可能的说法不容接着否认内容，而明说听人说的说法又容许这项来源反驳，那么传闻式的这套用法与二者都有别，且可接上知道其不真的话。
 
@@ -870,7 +870,7 @@
 
 ### 4001
 
-推论　[`tusInTheReportedUse`](../../PhilosophyLean/RelativityBooks.lean#L1878)
+推论　[`tusInTheReportedUse`](../../PhilosophyLean/RelativityBooks.lean#L1840)
 
 在所引记述内，若称作 tus 只随话语被看作真还是假而定，一句话被看作不实，称作 tus，另一句即使只是复述别人的话，只要也被看作不实，便同样称作 tus。
 
@@ -890,7 +890,7 @@
 
 ### 3994
 
-推论　[`gaze_needs_context`](../../PhilosophyLean/RelativityBooks.lean#L1813)
+推论　[`gaze_needs_context`](../../PhilosophyLean/RelativityBooks.lean#L1775)
 
 设解读者 t 能从 s 的每种表现认出原来的行动。若两种不同行动 a、b 表现出来的目光朝向相同，就没有仅凭朝向的函数能对 s 的所有表现给出 t 的读法。
 
@@ -922,7 +922,7 @@
 
 ### 4002
 
-推论　[`leavingOneAnotherAlone`](../../PhilosophyLean/RelativityBooks.lean#L1906)
+推论　[`leavingOneAnotherAlone`](../../PhilosophyLean/RelativityBooks.lean#L1868)
 
 两位行人都有互不打扰的意向，每一份意向都以对方有那另一份意向为条件。那么从其中任一份意向出发，它所指向的那份意向也是要互不打扰，又以先说的这份意向为条件。
 
@@ -934,7 +934,7 @@
 
 ### 4006
 
-推论　[`implicitSignalsOnTheStreet`](../../PhilosophyLean/RelativityBooks.lean#L5744)
+推论　[`implicitSignalsOnTheStreet`](../../PhilosophyLean/RelativityBooks.lean#L5851)
 
 这次街头相遇中，各人都有举动示意愿意互不打扰，谁也没有把这份意向明说出来。那么就各人而言，都有一种他用来示意的举动，同时他没有作那项口头表示。
 
@@ -946,7 +946,7 @@
 
 ### 4007
 
-推论　[`justifiedConfidenceOnTheStreet`](../../PhilosophyLean/RelativityBooks.lean#L5765)
+推论　[`justifiedConfidenceOnTheStreet`](../../PhilosophyLean/RelativityBooks.lean#L5872)
 
 每位行人都把一项意向归给对方。照这一段的描述，他们对此颇有信心，信心也有根据，却没有十足的把握。因而各人对他所归给对方的同一项意向，既有根据地抱有信心，也还未到确信无疑的地步。
 
@@ -966,7 +966,7 @@
 
 ### 4003
 
-推论　[`bothKnowTheIntentions`](../../PhilosophyLean/RelativityBooks.lean#L4627)
+推论　[`bothKnowTheIntentions`](../../PhilosophyLean/RelativityBooks.lean#L4734)
 
 若两人的有条件意向一同是共同知识，那么各人都知道第一人的意向，也都知道第二人的意向。
 
@@ -978,7 +978,7 @@
 
 ### 4004
 
-推论　[`knowingThatTheOtherKnows`](../../PhilosophyLean/RelativityBooks.lean#L4636)
+推论　[`knowingThatTheOtherKnows`](../../PhilosophyLean/RelativityBooks.lean#L4743)
 
 若这些意向是共同知识，那么双方都知道双方知道这些意向。
 
@@ -990,7 +990,7 @@
 
 ### 4097
 
-辅助引理　[`common_transfer`](../../PhilosophyLean/RelativityBooks.lean#L1898)
+辅助引理　[`common_transfer`](../../PhilosophyLean/RelativityBooks.lean#L1860)
 
 若每一情形下甲都推出乙，且甲在此为共同知识，则乙在此真，双方各自知道乙，乙也为共同知识。
 
@@ -1002,7 +1002,7 @@
 
 ### 4005
 
-推论　[`knownDoablesForAJointIntention`](../../PhilosophyLean/RelativityBooks.lean#L1919)
+推论　[`knownDoablesForAJointIntention`](../../PhilosophyLean/RelativityBooks.lean#L1881)
 
 若双方相互理解的那一对意向是共同知识，而在所考察的每一处境中这样理解它们都须共用有关行动分类，那么双方共用这套分类，各自知道共用它，共用它也是共同知识。
 
@@ -1022,7 +1022,7 @@
 
 ### 4008
 
-推论　[`vindicatedInTheEvent`](../../PhilosophyLean/RelativityBooks.lean#L5755)
+推论　[`vindicatedInTheEvent`](../../PhilosophyLean/RelativityBooks.lean#L5862)
 
 依维勒曼在此所说，行人有根据的信心若得到事态印证，就构成对彼此意向的共同知识。在这次相遇中，给定这种信心及其得到印证，彼此的意向便是共同知识，也满足每一有限层的相互知晓。
 
@@ -1034,7 +1034,7 @@
 
 ### 4009
 
-推论　[`sharingTheClassification`](../../PhilosophyLean/RelativityBooks.lean#L5778)
+推论　[`sharingTheClassification`](../../PhilosophyLean/RelativityBooks.lean#L5885)
 
 依街头一例，若有根据的信心得到印证就构成对彼此意向的共同知识，且相互理解这些意向须共用有关行动分类，那么给定这种信心及其印证，在每一有限层上，彼此的意向和共用这套分类都为双方所知。
 
@@ -1054,7 +1054,7 @@
 
 ### 4010
 
-推论　[`restaurantAndDirections`](../../PhilosophyLean/RelativityBooks.lean#L5791)
+推论　[`restaurantAndDirections`](../../PhilosophyLean/RelativityBooks.lean#L5898)
 
 限于原段提到的做法，进餐馆办成这件事，或已熟悉在餐馆用餐的一套程序，或开口请人指点，开口求助也要知道求助的程序。那么原先不懂用餐程序而照此行事的顾客，开口请人指点，也懂得怎样求助。
 
@@ -1066,7 +1066,7 @@
 
 ### 4011
 
-推论　[`aMenuAndAnOrder`](../../PhilosophyLean/RelativityBooks.lean#L5802)
+推论　[`aMenuAndAnOrder`](../../PhilosophyLean/RelativityBooks.lean#L5909)
 
 在这段用餐程序中，点菜前有一段考虑，考虑以前店家递上菜单、口头报上能点的菜，或两者都做。若先后次序可传递，点菜以前就至少已有一种这样的告知。
 
@@ -1078,7 +1078,7 @@
 
 ### 4012
 
-推论　[`handingOverTheWallet`](../../PhilosophyLean/RelativityBooks.lean#L5816)
+推论　[`handingOverTheWallet`](../../PhilosophyLean/RelativityBooks.lean#L5923)
 
 在这次劫财的遭遇中，受害者交出钱包，劫匪接过它。若这两项举动合在一起构成该次交接，就有两名有别的参与者，交出和接过的是同一只钱包，共同完成的是这次交接。
 
@@ -1098,7 +1098,7 @@
 
 ### 4098
 
-推论　[`threePreferencesInACircle`](../../PhilosophyLean/RelativityBooks.lean#L1946)
+推论　[`threePreferencesInACircle`](../../PhilosophyLean/RelativityBooks.lean#L1908)
 
 若严格偏好是非对称的，观光胜过登山，登山胜过留在家里，留在家里又胜过观光，那么这个偏好关系不传递。
 
@@ -1110,7 +1110,7 @@
 
 ### 4013
 
-推论　[`splitting_rationalizes`](../../PhilosophyLean/RelativityBooks.lean#L1938)
+推论　[`splitting_rationalizes`](../../PhilosophyLean/RelativityBooks.lean#L1900)
 
 对任一非对称偏好，把所选与放弃项配对，以原先能胜过所弃项的对排在不能的对之前。新关系非对称且传递，比较正反两对重现原偏好。
 
@@ -1122,7 +1122,7 @@
 
 ### 4014
 
-例证　[`broomeSubdividesTheOutings`](../../PhilosophyLean/RelativityBooks.lean#L1965)
+例证　[`broomeSubdividesTheOutings`](../../PhilosophyLean/RelativityBooks.lean#L1927)
 
 布鲁姆列出的偏好不传递。把所做和所弃一起写进描述以后，有一种非对称而传递的关系，逐对重现原来的选择。
 
@@ -1166,7 +1166,7 @@
 
 ### 4015
 
-推论　[`consideringARelocation`](../../PhilosophyLean/RelativityBooks.lean#L3109)
+推论　[`consideringARelocation`](../../PhilosophyLean/RelativityBooks.lean#L3123)
 
 若考虑移居须在某种行动描述下考虑，而且所用描述须在现居的共同体中可用，那么居民考虑移往另一地时，就有一种当前居处能用、自己也用来考虑这次迁移的描述。
 
@@ -1178,7 +1178,7 @@
 
 ### 4018
 
-概念与条件　[`understanding_and_local_dispute`](../../PhilosophyLean/RelativityBooks.lean#L1981)
+概念与条件　[`understanding_and_local_dispute`](../../PhilosophyLean/RelativityBooks.lean#L1943)
 
 设已理解当地每一种可选做法。固定被批评的行动和批评所援引的替代做法，则在当地可选范围内存在这样的异议，恰当在当地可选且已被理解的范围内存在这样的异议。
 
@@ -1198,7 +1198,7 @@
 
 ### 4019
 
-推论　[`theReferenceOfUs`](../../PhilosophyLean/RelativityBooks.lean#L3011)
+推论　[`theReferenceOfUs`](../../PhilosophyLean/RelativityBooks.lean#L3025)
 
 若同一做法在第一个共同体中许可，在第二个共同体中不许可，那么两份这样说的真实报告里，「我们」指的共同体有别。
 
@@ -1210,7 +1210,7 @@
 
 ### 4020
 
-推论　[`differentFactsAndPracticalDisagreement`](../../PhilosophyLean/RelativityBooks.lean#L3020)
+推论　[`differentFactsAndPracticalDisagreement`](../../PhilosophyLean/RelativityBooks.lean#L3034)
 
 若一项做法对前一共同体许可、对后一共同体不许可，双方在实践上有分歧，那么把共同体和做法合起来看，两个判断所涉及的组合不同，实践分歧仍在，也没有一个共同体在同一许可关系下对这件事既许可又不许可。
 
@@ -1230,7 +1230,7 @@
 
 ### 4021
 
-推论　[`theNamedPedestrianAndTheTime`](../../PhilosophyLean/RelativityBooks.lean#L904)
+推论　[`theNamedPedestrianAndTheTime`](../../PhilosophyLean/RelativityBooks.lean#L927)
 
 若华盛顿广场在指明的那个人于指明时刻的正前方，问路人又能认出那就是自己、那个时刻就是现在，便可推得广场在自己眼下的正前方。
 
@@ -1302,7 +1302,7 @@
 
 ### 4022
 
-推论　[`beingUnderstoodOnTheFly`](../../PhilosophyLean/RelativityBooks.lean#L872)
+推论　[`beingUnderstoodOnTheFly`](../../PhilosophyLean/RelativityBooks.lean#L895)
 
 在以自己的态度来理解对方的场合，若一次切合的初步解读用了某项态度，而对方确有这项态度，解读所据的态度又是解读者自己持有的，那么这次解读所用的态度就是双方共有的。
 
@@ -1334,7 +1334,7 @@
 
 ### 4023
 
-推论　[`whenSeriousnessIsRecognized`](../../PhilosophyLean/RelativityBooks.lean#L883)
+推论　[`whenSeriousnessIsRecognized`](../../PhilosophyLean/RelativityBooks.lean#L906)
 
 若说自己是认真的，须这句话本身被当真才能起到说明作用，那么说了这句话而听者没听出认真时，便起不到这项作用。
 
@@ -1354,7 +1354,7 @@
 
 ### 4025
 
-推论　[`theDissenterOnWealth`](../../PhilosophyLean/RelativityBooks.lean#L892)
+推论　[`theDissenterOnWealth`](../../PhilosophyLean/RelativityBooks.lean#L915)
 
 依持异议者所举的事例，若有富而不受大家钦佩的，也有穷而受大家钦佩的，而穷人不算富人，那么凡是富人都受大家钦佩和凡是受大家钦佩的都是富人，这两句话都说不通。
 
@@ -1366,7 +1366,7 @@
 
 ### 4026
 
-推论　[`whereAnExplanationOfDissentLeads`](../../PhilosophyLean/RelativityBooks.lean#L1183)
+推论　[`whereAnExplanationOfDissentLeads`](../../PhilosophyLean/RelativityBooks.lean#L1187)
 
 按维勒曼的说明，异议者的辩护须最终引到在某种意义上寻常的态度。若沿着这番说明所能找到的态度都不具备这一点，这番辩护就没有成立。
 
@@ -1398,7 +1398,7 @@
 
 ### 4027
 
-推论　[`referenceFrameAndReason`](../../PhilosophyLean/RelativityBooks.lean#L1194)
+推论　[`referenceFrameAndReason`](../../PhilosophyLean/RelativityBooks.lean#L1198)
 
 若平常钦佩学者这一点在此构成参照背景，本身没有给出钦佩他们的理由，而学问给出了理由，那么这两项考虑有别，其中前一项提供背景，在这里并不充当那条理由。
 
@@ -1418,7 +1418,7 @@
 
 ### 4028
 
-推论　[`interpretingTheWhole`](../../PhilosophyLean/RelativityBooks.lean#L3031)
+推论　[`interpretingTheWhole`](../../PhilosophyLean/RelativityBooks.lean#L3045)
 
 若有整套描述最切合当事人以往和眼下的行为，且每套这样的描述都说明他持怎样的态度、做什么事，那么可以从同一套切合这些行为的解释中，找出一项归给他的态度和一种行动描述。
 
@@ -1430,7 +1430,7 @@
 
 ### 4029
 
-推论　[`actingByConvention`](../../PhilosophyLean/RelativityBooks.lean#L3044)
+推论　[`actingByConvention`](../../PhilosophyLean/RelativityBooks.lean#L3058)
 
 在照惯例行事的场合，若从处境就能读出所做之事，而两次处境依惯例都指向同一行动描述，那么在这两次照办的场合中所做的事也同属这一描述。
 
@@ -1442,7 +1442,7 @@
 
 ### 4030
 
-推论　[`accountingForADeparture`](../../PhilosophyLean/RelativityBooks.lean#L3053)
+推论　[`accountingForADeparture`](../../PhilosophyLean/RelativityBooks.lean#L3067)
 
 若同伴要看得懂偏离惯例的举动，须能理解当事人何以有强烈的动机这样做，那么在找不到一项他们能理解的强烈动机时，他们就看不懂这次偏离。
 
@@ -1454,7 +1454,7 @@
 
 ### 4031
 
-推论　[`keepingASecret`](../../PhilosophyLean/RelativityBooks.lean#L3064)
+推论　[`keepingASecret`](../../PhilosophyLean/RelativityBooks.lean#L3078)
 
 依维勒曼的解释，若有强烈的动机要隐瞒，忽略这个动机自己就无法理解自己的举动，这个动机便给人隐瞒的理由。遇到具备这些条件的情形，便有同一项动机，既催人隐瞒，又给出隐瞒的理由。
 
@@ -1474,7 +1474,7 @@
 
 ### 4033
 
-推论　[`addingSageToTheStew`](../../PhilosophyLean/RelativityBooks.lean#L4385)
+推论　[`addingSageToTheStew`](../../PhilosophyLean/RelativityBooks.lean#L4492)
 
 把想让味道变好和相信鼠尾草会改善味道都当作添香料的理由。若理由是态度，又都能成为据以行动的理由，那么分别就这两项内容而言，各有一种以它为内容的态度，能成为当事人据以行动的理由。
 
@@ -1486,7 +1486,7 @@
 
 ### 4032
 
-推论　[`possibleReasonForActing`](../../PhilosophyLean/RelativityBooks.lean#L4374)
+推论　[`possibleReasonForActing`](../../PhilosophyLean/RelativityBooks.lean#L4481)
 
 若一项行动理由必须能够成为当事人据以行动的理由，那么在所有可能场合都不可能据以这样做的考虑，就不能是这样做的理由。
 
@@ -1506,7 +1506,7 @@
 
 ### 4103
 
-推论　[`otherMoresWithinTheSameWayOfLife`](../../PhilosophyLean/RelativityBooks.lean#L3076)
+推论　[`otherMoresWithinTheSameWayOfLife`](../../PhilosophyLean/RelativityBooks.lean#L3090)
 
 设当地另一些风习在受到这项做法违反时会给人废除它的理由。若确有一项这样的本地风习受到违反，就有一项本地风习给出废除这项做法的理由。
 
@@ -1518,7 +1518,7 @@
 
 ### 4044
 
-推论　[`drawingAttentionToThoseReasons`](../../PhilosophyLean/RelativityBooks.lean#L3087)
+推论　[`drawingAttentionToThoseReasons`](../../PhilosophyLean/RelativityBooks.lean#L3101)
 
 若做法与当地另一些风习抵触时这些风习给出废除它的理由，又能把这类理由指给当地的成员看，那么在确有抵触时，就有一项本地的考虑，既是废除理由，也可以指给当事人看。
 
@@ -1530,7 +1530,7 @@
 
 ### 4045
 
-推论　[`aConversationMayEndWithoutAgreement`](../../PhilosophyLean/RelativityBooks.lean#L3100)
+推论　[`aConversationMayEndWithoutAgreement`](../../PhilosophyLean/RelativityBooks.lean#L3114)
 
 若容许带着希望去交谈，想找到共同根据，谈到最后却仍找不到的可能，交谈和这份希望合起来便不能保证找到共同根据。
 
@@ -1562,7 +1562,7 @@
 
 ### 4035
 
-推论　[`noMoralNormOfThatStatus`](../../PhilosophyLean/RelativityBooks.lean#L3234)
+推论　[`noMoralNormOfThatStatus`](../../PhilosophyLean/RelativityBooks.lean#L3248)
 
 若没有哪一项道德规范必定在每种实践视角内起作用，而这项解释原则在每一种可能的实践视角内都起作用，那么按这里的划分它不在那些道德规范之列。
 
@@ -1582,7 +1582,7 @@
 
 ### 4040
 
-推论　[`theRoleOfAdmiration`](../../PhilosophyLean/RelativityBooks.lean#L3198)
+推论　[`theRoleOfAdmiration`](../../PhilosophyLean/RelativityBooks.lean#L3212)
 
 若钦佩使我们倾向于听从、效法被钦佩者并赞同他的言论，而我们所钦佩的人说出一项我们平常不赞成的意见，那么除了倾向于听从和效法他，还有一项我们平常不赞成的意见，因为由他说出而使我们有了赞同的倾向。
 
@@ -1594,7 +1594,7 @@
 
 ### 4041
 
-推论　[`harmonizingWithOtherAttitudes`](../../PhilosophyLean/RelativityBooks.lean#L3211)
+推论　[`harmonizingWithOtherAttitudes`](../../PhilosophyLean/RelativityBooks.lean#L3225)
 
 就维勒曼所写的这类人，若平常不赞成他们的意见、鄙弃他们的志趣、厌恶与他们相像的人，合在一起使共同钦佩他们同其余态度难以相合，而这样的不合又妨碍相互理解，那么共同钦佩他们就无助于相互理解。
 
@@ -1614,7 +1614,7 @@
 
 ### 4037
 
-推论　[`travellingByRowboat`](../../PhilosophyLean/RelativityBooks.lean#L913)
+推论　[`travellingByRowboat`](../../PhilosophyLean/RelativityBooks.lean#L936)
 
 在一人一支桨的情形，若两边出力不等船就打转，而船顺利前行时没有打转，那么要这样前行，两人须出力相等。
 
@@ -1626,7 +1626,7 @@
 
 ### 4038
 
-推论　[`liftingTheSofa`](../../PhilosophyLean/RelativityBooks.lean#L3254)
+推论　[`liftingTheSofa`](../../PhilosophyLean/RelativityBooks.lean#L3268)
 
 若两人各抬沙发一头，这样抬起来须两头同样快、同样高，那么把抬升速度和高度合起来记，两端的记录也相同。
 
@@ -1658,7 +1658,7 @@
 
 ### 4036
 
-概念与条件　[`recognizablyMoralWaysOfLife`](../../PhilosophyLean/RelativityBooks.lean#L3244)
+概念与条件　[`recognizablyMoralWaysOfLife`](../../PhilosophyLean/RelativityBooks.lean#L3258)
 
 若每个可能的共同体都体现了某种我们认得出的道德规范，又没有哪项特定的道德规范必定在所有可能的共同体都体现出来，那么每处都有这样的道德规范，却不存在一项必须处处体现出来的道德规范。
 
@@ -1678,7 +1678,7 @@
 
 ### 4042
 
-推论　[`theSocialAimOfWaysOfLife`](../../PhilosophyLean/RelativityBooks.lean#L3223)
+推论　[`theSocialAimOfWaysOfLife`](../../PhilosophyLean/RelativityBooks.lean#L3237)
 
 若所比的生活方式都要使人能相互理解，在共有的用途上做得更好便算在这一点上发展得更远，那么比较之下更能促成相互理解的生活方式就在这方面发展得更远。
 
@@ -1710,7 +1710,7 @@
 
 ### 4104
 
-推论　[`eachRevisionFromWhereItStarts`](../../PhilosophyLean/RelativityBooks.lean#L3126)
+推论　[`eachRevisionFromWhereItStarts`](../../PhilosophyLean/RelativityBooks.lean#L3140)
 
 若给出改变理由的情形都使成员能从已有的生活理解这项改变，那么在一连串各有根据的改变中，每一步都能保留原来所据的情形，并且从该步的出发处理解它。
 
@@ -1722,7 +1722,7 @@
 
 ### 4046
 
-推论　[`theFirstReasonForChange`](../../PhilosophyLean/RelativityBooks.lean#L3138)
+推论　[`theFirstReasonForChange`](../../PhilosophyLean/RelativityBooks.lean#L3152)
 
 若每次改变都能从给出理由的情形来理解，那么循理由而有一次或多次改变时，从原来的生活方式出发，至少有一项改变，在原处就有理由也能据此理解。
 
@@ -1734,7 +1734,7 @@
 
 ### 4105
 
-推论　[`howTheLastChangeIsUnderstood`](../../PhilosophyLean/RelativityBooks.lean#L3151)
+推论　[`howTheLastChangeIsUnderstood`](../../PhilosophyLean/RelativityBooks.lean#L3165)
 
 若每次依理由所作的改变都能据其理由来理解，那么在这样一段经过的末次改变以前，有一种生活方式，或者就是起初那种，或者经先前的改变而来，末次改变在这里有理由也可理解。
 
@@ -1754,7 +1754,7 @@
 
 ### 4047
 
-推论　[`aWayOfLifeBecomingGlobal`](../../PhilosophyLean/RelativityBooks.lean#L3163)
+推论　[`aWayOfLifeBecomingGlobal`](../../PhilosophyLean/RelativityBooks.lean#L3177)
 
 设以后有一种生活方式通行于世界，人们有什么理由仍取决于自己身在其中的生活。那么届时任何人有的这类理由，都在实际通行于世界的那一种生活方式里有根据。
 
@@ -1774,7 +1774,7 @@
 
 ### 4048
 
-概念与条件　[`articulatingOurSelfUnderstanding`](../../PhilosophyLean/RelativityBooks.lean#L3173)
+概念与条件　[`articulatingOurSelfUnderstanding`](../../PhilosophyLean/RelativityBooks.lean#L3187)
 
 在维勒曼建议的这种交谈里，一方作出说明，是说出自己怎样理解自己，由对方听取。若双方都这样交谈，便有各自的说明，就每一方而言，自己说出的由对方听取，自己听取的由对方说出。
 
@@ -1786,7 +1786,7 @@
 
 ### 4049
 
-推论　[`learningByLivingDifferently`](../../PhilosophyLean/RelativityBooks.lean#L3186)
+推论　[`learningByLivingDifferently`](../../PhilosophyLean/RelativityBooks.lean#L3200)
 
 若听取对方的说明，回去试着改变生活，由此所得能增进对自己的理解，那么在听取之后确有这样一项尝试并且确实有所学时，就有一项自己试过而能更好理解自己的改变。
 
@@ -1806,7 +1806,7 @@
 
 ### 4066
 
-概念与条件　[`absenceOfMoralDistinctions`](../../PhilosophyLean/RelativityBooks.lean#L2163)
+概念与条件　[`absenceOfMoralDistinctions`](../../PhilosophyLean/RelativityBooks.lean#L2125)
 
 在一种生活中，找不到一件事可在能认作道德的意义上说成许可或禁止，恰好是每一件事都既无这样的许可地位也无这样的禁止地位。
 
@@ -1818,7 +1818,7 @@
 
 ### 4069
 
-推论　[`permittingAnUnsavoryPractice`](../../PhilosophyLean/RelativityBooks.lean#L3276)
+推论　[`permittingAnUnsavoryPractice`](../../PhilosophyLean/RelativityBooks.lean#L3290)
 
 若有一项令人反感的做法在这种生活中确实得到道德上的许可，那么就不能说这种生活中每件事都既无可辨的道德许可地位也无可辨的道德禁止地位。
 
@@ -1838,7 +1838,7 @@
 
 ### 4050
 
-概念与条件　[`referenceToThisVeryThought`](../../PhilosophyLean/RelativityBooks.lean#L4645)
+概念与条件　[`referenceToThisVeryThought`](../../PhilosophyLean/RelativityBooks.lean#L4752)
 
 若一种思想把自己的主体表象为怀有这一思想的人，那么有一人既是其主体，又被它表象为怀有这一思想的人。凡与主体相同的人都可以代入，而所指的仍是这一思想。
 
@@ -1850,7 +1850,7 @@
 
 ### 4051
 
-推论　[`whatFunctionsManifest`](../../PhilosophyLean/RelativityBooks.lean#L4655)
+推论　[`whatFunctionsManifest`](../../PhilosophyLean/RelativityBooks.lean#L4762)
 
 设本章所选活动在实际进行时都显出客观的自我构想，而显出这种构想须有相应能力。那么只要确实从事其中某项活动，就有这种能力。
 
@@ -1862,7 +1862,7 @@
 
 ### 4052
 
-推论　[`higherApesConditional`](../../PhilosophyLean/RelativityBooks.lean#L4666)
+推论　[`higherApesConditional`](../../PhilosophyLean/RelativityBooks.lean#L4773)
 
 若有客观的自我构想便具有人格，又若有高等猿类具有这种构想，那就有高等猿类具有人格。
 
@@ -1882,7 +1882,7 @@
 
 ### 4099
 
-推论　[`hangingTogether`](../../PhilosophyLean/RelativityBooks.lean#L2003)
+推论　[`hangingTogether`](../../PhilosophyLean/RelativityBooks.lean#L1965)
 
 你我有别，计划 p 是你我一起挂画。若每个一起挂画的计划都把共同挂画的各方列为挂画者，p 就把我列入，也把一位有别于我的人列入，因而也包含有人挂画。
 
@@ -1894,7 +1894,7 @@
 
 ### 4053
 
-推论　[`planGuidesFuture`](../../PhilosophyLean/RelativityBooks.lean#L2016)
+推论　[`planGuidesFuture`](../../PhilosophyLean/RelativityBooks.lean#L1978)
 
 挂画和卖画的计划表象了不同的未来。若各计划都能引导行动而实现所表象的未来，这种可能性又容许该计划的表象为真，则各自都有可能为真，不存在一个未来是一切可能为真的计划都须表象的。
 
@@ -1906,7 +1906,7 @@
 
 ### 4054
 
-推论　[`tellingRecognised`](../../PhilosophyLean/RelativityBooks.lean#L2032)
+推论　[`tellingRecognised`](../../PhilosophyLean/RelativityBooks.lean#L1994)
 
 若告知须有让听者通过认出该意向而相信所告之事的意向，这种意向中既表象自己是说话者，又表象这项意向本身，而前一层须有客观的自我构想，则告知时有这种构想，也有一项包括其自身在内的上述意向。
 
@@ -1926,7 +1926,7 @@
 
 ### 4055
 
-推论　[`likewiseInJointIntention`](../../PhilosophyLean/RelativityBooks.lean#L2097)
+推论　[`likewiseInJointIntention`](../../PhilosophyLean/RelativityBooks.lean#L2059)
 
 若对我这一意向而言，换了人称以后相应的是你的意向，对你那一意向而言相应的又是我的，而这样的意向在内容上有赖于相应的意向，那么两者的内容彼此相依，从我的意向沿此关系取两次又回到我的意向。
 
@@ -1938,7 +1938,7 @@
 
 ### 4100
 
-推论　[`uponResale`](../../PhilosophyLean/RelativityBooks.lean#L2072)
+推论　[`uponResale`](../../PhilosophyLean/RelativityBooks.lean#L2034)
 
 若首位购买者受该条件约束，受约束者每次按规定转手时又把相似条件加给下一位购买者，那么不论转手多少次，只要到这一回为止次次按规定转手，受让者就也受这类条件约束。
 
@@ -1950,7 +1950,7 @@
 
 ### 4059
 
-推论　[`passingOnTheCondition`](../../PhilosophyLean/RelativityBooks.lean#L2086)
+推论　[`passingOnTheCondition`](../../PhilosophyLean/RelativityBooks.lean#L2048)
 
 沿用购买者所受条件与合规转手的规定，在任何一段有限的合规转手之后，现有购买者仍受这类条件约束。他再按规定转手，下一位就也受约束。
 
@@ -1970,7 +1970,7 @@
 
 ### 4056
 
-概念与条件　[`all_depths`](../../PhilosophyLean/RelativityBooks.lean#L2051)
+概念与条件　[`all_depths`](../../PhilosophyLean/RelativityBooks.lean#L2013)
 
 从当前事实起，每层再要求双方各自可达处具备上一层。每个有限层都成立，等价于沿任何有限换位路径都保持该事实。
 
@@ -2014,7 +2014,7 @@
 
 ### 4101
 
-推论　[`lookingAway`](../../PhilosophyLean/RelativityBooks.lean#L2111)
+推论　[`lookingAway`](../../PhilosophyLean/RelativityBooks.lean#L2073)
 
 若共同看画时，所见内容包含这幅画正由彼此同看，同伴移开目光时所见便不再包含这一层，那么从共同观看到同伴移开目光，经验所表象的内容有了改变。
 
@@ -2026,7 +2026,7 @@
 
 ### 4060
 
-推论　[`coloursAndShapes`](../../PhilosophyLean/RelativityBooks.lean#L2124)
+推论　[`coloursAndShapes`](../../PhilosophyLean/RelativityBooks.lean#L2086)
 
 沿用同伴移开目光前后共同观看在所见内容中的变化。若这时视野的色形排列保持不变，便不能用一个只依这种排列而定的函数给出各时刻经验所表象的内容。
 
@@ -2046,7 +2046,7 @@
 
 ### 4061
 
-推论　[`attentionOnTheSunset`](../../PhilosophyLean/RelativityBooks.lean#L2138)
+推论　[`attentionOnTheSunset`](../../PhilosophyLean/RelativityBooks.lean#L2100)
 
 若在独处中看落日须觉察到自己独自在此，而又有可能在这样看落日时不专注于自己，那么这种觉察可以伴着全未放在自己身上的注意。不能说有这种觉察就必定在注意自己。
 
@@ -2058,7 +2058,7 @@
 
 ### 4062
 
-推论　[`valuingWhatEnables`](../../PhilosophyLean/RelativityBooks.lean#L2151)
+推论　[`valuingWhatEnables`](../../PhilosophyLean/RelativityBooks.lean#L2113)
 
 设本章所举的各项活动都以形成客观自我构想的能力为所依。再依维勒曼的主张，珍视这类活动也就理当珍视其中显出的那项能力。那么珍视其中一项活动者也就理当珍视这种能力。
 
@@ -2078,7 +2078,7 @@
 
 ### 4063
 
-推论　[`wonderAtThePerson`](../../PhilosophyLean/RelativityBooks.lean#L4676)
+推论　[`wonderAtThePerson`](../../PhilosophyLean/RelativityBooks.lean#L4783)
 
 若留意到某人身上这层张力就有了崇高的体验，且这一体验是爱的一种成分，那么在此人身上察觉到这层张力时，便既有这种体验，也已有对他的爱中的这一成分。
 
@@ -2090,7 +2090,7 @@
 
 ### 4064
 
-推论　[`companyWithAStranger`](../../PhilosophyLean/RelativityBooks.lean#L4687)
+推论　[`companyWithAStranger`](../../PhilosophyLean/RelativityBooks.lean#L4794)
 
 若陌生人与看画者原来没有私人交情，而有可能看重一位可相伴的陌生人身上使相伴成为可能的那份人格，那么在可相伴者身上看重这项能力，并不一概须有原来的交情。
 
@@ -2110,7 +2110,7 @@
 
 ### 4065
 
-推论　[`longingForCompany`](../../PhilosophyLean/RelativityBooks.lean#L4698)
+推论　[`longingForCompany`](../../PhilosophyLean/RelativityBooks.lean#L4805)
 
 若感到只有自己作伴已经不够的孤寂会使人盼望有更多陪伴，而这份盼望既让人珍视他人的人格，又让人珍视自己尚未实现的可能，那么在这种孤寂中就有这份盼望及其所及的两项珍视。
 
@@ -2122,7 +2122,7 @@
 
 ### 4067
 
-推论　[`friendshipWithTheBeloved`](../../PhilosophyLean/RelativityBooks.lean#L2178)
+推论　[`friendshipWithTheBeloved`](../../PhilosophyLean/RelativityBooks.lean#L2140)
 
 若爱某人增进同他的友谊，也增进与他的相伴之情，那么对有所爱者，可以指出同一位所爱之人，这两种增益都关乎与他的关系。
 
@@ -2142,7 +2142,7 @@
 
 ### 4068
 
-推论　[`freeConvergence`](../../PhilosophyLean/RelativityBooks.lean#L3265)
+推论　[`freeConvergence`](../../PhilosophyLean/RelativityBooks.lean#L3279)
 
 若社群自发协调时所倾向的生活方式适合人们照日常的方式珍视人格，而在这样的生活中，完全没有可辨道德区分的情形不大可能，那么在社群得以自发协调时所偏向的生活里，完全没有这类区分也就不大可能。
 
@@ -2174,7 +2174,7 @@
 
 ### 4070
 
-推论　[`lastingFromNow`](../../PhilosophyLean/RelativityBooks.lean#L2195)
+推论　[`lastingFromNow`](../../PhilosophyLean/RelativityBooks.lean#L2157)
 
 若现在和百万年后是不同的时间，文章一直有人读这一事实既涉及现在又涉及百万年后，而所论事实中关涉现在的在当下就有分量，那么文章的持久流传关涉远期，在当下就有分量，所关涉的时间也不限于百万年后。
 
@@ -2194,7 +2194,7 @@
 
 ### 4078
 
-推论　[`takingAspirin`](../../PhilosophyLean/RelativityBooks.lean#L2270)
+推论　[`takingAspirin`](../../PhilosophyLean/RelativityBooks.lean#L2232)
 
 若服阿司匹林为的是缓解头痛，缓解不适在这里已足以说明服药有道理，而照顾自己的舒适本身又是可以追问的，那么这次服药有它的根据，而且用来说明它的目的本身正可以追问。
 
@@ -2206,7 +2206,7 @@
 
 ### 4079
 
-推论　[`theMouseRemainsAMouse`](../../PhilosophyLean/RelativityBooks.lean#L2281)
+推论　[`theMouseRemainsAMouse`](../../PhilosophyLean/RelativityBooks.lean#L2243)
 
 在纳格尔的设想中，老鼠有了自我意识，仍得继续过老鼠的生活。有了这种意识便有无法解答的疑虑，继续这种生活又有放不下的目的。于是有一项疑虑和一项目的，同一只老鼠回到自己的生活时，既解答不了这项疑虑，也放不下这项目的。
 
@@ -2226,7 +2226,7 @@
 
 ### 4071
 
-推论　[`stillSpeakingAware`](../../PhilosophyLean/RelativityBooks.lean#L2211)
+推论　[`stillSpeakingAware`](../../PhilosophyLean/RelativityBooks.lean#L2173)
 
 发言者得知议案已经通过，在这段发言里始终记着所知的结果，得知以后还有支持这项议案的话说出口。那么有一个晚于得知的时刻，他既在发言，也知道议案已经通过。
 
@@ -2238,7 +2238,7 @@
 
 ### 4106
 
-推论　[`theRecordedVoice`](../../PhilosophyLean/RelativityBooks.lean#L3298)
+推论　[`theRecordedVoice`](../../PhilosophyLean/RelativityBooks.lean#L3312)
 
 在通话中，听出是录音以后一直知道这是录音。若听出以后还在求婚，就有一个仍在求婚且知道这是录音的时刻，并有一个更早的时刻已经辨认出录音。
 
@@ -2258,7 +2258,7 @@
 
 ### 4072
 
-推论　[`noCorrectNumber`](../../PhilosophyLean/RelativityBooks.lean#L2234)
+推论　[`noCorrectNumber`](../../PhilosophyLean/RelativityBooks.lean#L2196)
 
 从一到十任挑一个数，在此范围内没有哪一个数才对的标准。若要求说明为何偏挑这个数须有这种标准，而这里的可疑之处以存在这种要求为前提，那么在范围内任挑一个数，既无须给出这样的理由，也不会因此留下可疑之处。
 
@@ -2270,7 +2270,7 @@
 
 ### 4073
 
-推论　[`atTheEndOfReasons`](../../PhilosophyLean/RelativityBooks.lean#L2222)
+推论　[`atTheEndOfReasons`](../../PhilosophyLean/RelativityBooks.lean#L2184)
 
 依纳格尔的说明，理由到了由人的构造决定的止处，人们便已满足，看不出再找理由的必要。若维勒曼此处说的可疑须有这样的要求，那么到了这里，人们已满足，无须再找理由，也没有这一层可疑。
 
@@ -2290,7 +2290,7 @@
 
 ### 4074
 
-推论　[`fromAParticularStandpoint`](../../PhilosophyLean/RelativityBooks.lean#L2245)
+推论　[`fromAParticularStandpoint`](../../PhilosophyLean/RelativityBooks.lean#L2207)
 
 就纳格尔所比的陌生仪式而言，若其中有它特有的细节，而这类细节使这里的外人觉得奇特，那么这里的外人各自都会遇到一个觉得奇特的、这个仪式特有的细节。
 
@@ -2302,7 +2302,7 @@
 
 ### 4075
 
-推论　[`theReachOfTheAspiration`](../../PhilosophyLean/RelativityBooks.lean#L2257)
+推论　[`theReachOfTheAspiration`](../../PhilosophyLean/RelativityBooks.lean#L2219)
 
 若这里所说的冲突须有超出自身特殊性的志向，又怀疑这件事能否办到，还须无法相应地调低这份志向，那么确信能够办到而没有这种疑虑的人，或能够相应调低志向的人，都没有这里所说的冲突。
 
@@ -2314,7 +2314,7 @@
 
 ### 4102
 
-推论　[`beingThisParticularPerson`](../../PhilosophyLean/RelativityBooks.lean#L2296)
+推论　[`beingThisParticularPerson`](../../PhilosophyLean/RelativityBooks.lean#L2258)
 
 若维勒曼知道自己的生活有它的特殊之处，并不想成为代表所有人的 Everyman，而这层认识同认真之间的冲突须有这种志向，那么他既知道自己生活的特殊之处，也没有这里说的冲突。
 
@@ -2334,7 +2334,7 @@
 
 ### 4080
 
-推论　[`theReductioHeReports`](../../PhilosophyLean/RelativityBooks.lean#L2306)
+推论　[`theReductioHeReports`](../../PhilosophyLean/RelativityBooks.lean#L2268)
 
 若认真对待道德就有一项要求，须确信它有超出当地的效力，而相信只有地方效力的人没有这种确信，再假定有这项要求却无相应的确信会发生文中所说的冲突，那么坚持认真的相对主义者便有这项要求、无相应的确信，因而有这种冲突。
 
@@ -2346,7 +2346,7 @@
 
 ### 4081
 
-推论　[`theBeliefThatSuffices`](../../PhilosophyLean/RelativityBooks.lean#L2319)
+推论　[`theBeliefThatSuffices`](../../PhilosophyLean/RelativityBooks.lean#L2281)
 
 依维勒曼在此提出的充分条件，只要有一套自己所持的道德，而自己相信这套道德还有进步的可能，便足以认真对待道德。
 
@@ -2366,7 +2366,7 @@
 
 ### 4107
 
-推论　[`theQuestionOfAFunction`](../../PhilosophyLean/RelativityBooks.lean#L3310)
+推论　[`theQuestionOfAFunction`](../../PhilosophyLean/RelativityBooks.lean#L3324)
 
 若有一种作用构成把这些生活规范都称作道德的根据，因而凡在这个名称所及之列的都起着这样的作用，就有一项作用是这些道德共有的。
 
@@ -2390,7 +2390,7 @@
 
 ### 4085
 
-推论　[`developingWithoutConvergence`](../../PhilosophyLean/RelativityBooks.lean#L3346)
+推论　[`developingWithoutConvergence`](../../PhilosophyLean/RelativityBooks.lean#L3360)
 
 若各道德共同起一种作用，又各能从自身发展得更能发挥这种作用，同时还保有本地的特点，那么逐一看来，前后的道德起着同一作用，后者既有改进，又仍可以是当地特有的。
 
@@ -2410,7 +2410,7 @@
 
 ### 4083
 
-推论　[`aFunctionAndItsValue`](../../PhilosophyLean/RelativityBooks.lean#L3336)
+推论　[`aFunctionAndItsValue`](../../PhilosophyLean/RelativityBooks.lean#L3350)
 
 若用道德所起的这种作用本身的价值说明各地为何都应如此改进，须给这种价值以超越各地界限的效力，那么不承认有这份超越效力时，就不能这样说明改进。
 
@@ -2422,7 +2422,7 @@
 
 ### 4084
 
-推论　[`normsInACommunity`](../../PhilosophyLean/RelativityBooks.lean#L3321)
+推论　[`normsInACommunity`](../../PhilosophyLean/RelativityBooks.lean#L3335)
 
 若人们结成共同体，这样的共同体有共同的价值和规范，而这些价值和规范表现人性的某些方面，那么从结成共同体的人们出发，可以指出他们结成的共同体、共有的规范与价值，及其所表现的人性中的某一方面。
 
@@ -2442,7 +2442,7 @@
 
 ### 4082
 
-推论　[`aspiringToProgress`](../../PhilosophyLean/RelativityBooks.lean#L3286)
+推论　[`aspiringToProgress`](../../PhilosophyLean/RelativityBooks.lean#L3300)
 
 若把本地道德看作迄今进步的体现，又立志继续改进，就足以认真对待道德，那么对同一套道德既有这两种态度又知道它为本地所特有的人，认真对待道德，同时知道自己还望改进的这套道德有其地方性。
 
@@ -2454,7 +2454,7 @@
 
 ### 4086
 
-推论　[`seriousnessWithLocalValidity`](../../PhilosophyLean/RelativityBooks.lean#L3366)
+推论　[`seriousnessWithLocalValidity`](../../PhilosophyLean/RelativityBooks.lean#L3380)
 
 若相信自己的道德能够改进足以认真对待道德，且容许有人有这种信念而没有超出地方效力的确信，那么就可以有认真对待道德而没有那种确信的情形。因而，具有那种确信并非认真的必要条件。
 

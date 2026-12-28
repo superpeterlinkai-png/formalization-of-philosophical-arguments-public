@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "f5a295668cb8d606ed13a7ad95b19cc39cee349cea1188ac9804763a6042a284", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "8933568e2da077673094a9f6f4b40419a361734266a6ab95e313e0820842b048", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")

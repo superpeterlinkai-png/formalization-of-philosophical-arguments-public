@@ -1166,155 +1166,228 @@
 | 3949 | 《从经验主义到表达主义》Ch. 1, p. 69 | [一个反项同时等于两个彼此不同的对象](notes/entries/13-Brandom.md#3949) | [`identicalWithBoth`](PhilosophyLean/Brandom.lean#L788) |
 | 3950 | 《从经验主义到表达主义》Ch. 3, pp. 127–128 | [没有转动和切开时的实质条件句](notes/entries/13-Brandom.md#3950) | [`turningAndCuttingNotPerformed`](PhilosophyLean/Brandom.lean#L1241) |
 | 3952 | 《道德相对主义的基础》I, p. 2 | [从未想到的做法与形成意见的条件](notes/entries/14-Velleman.md#3952) | [`unimagined_option`](PhilosophyLean/RelativityBooks.lean#L27) |
-| 3953 | 《道德相对主义的基础》I, pp. 2–3 | [同一题材下能否对具体事项形成意见](notes/entries/14-Velleman.md#3953) | [`shared_theme_without_clash`](PhilosophyLean/RelativityBooks.lean#L832) |
-| 3954 | 《道德相对主义的基础》II, pp. 7–9 and n. 3 | [扮海盗时伤势何时才算确定](notes/entries/14-Velleman.md#3954) | [`woundNeedsSettlement`](PhilosophyLean/RelativityBooks.lean#L845) |
+| 3953 | 《道德相对主义的基础》I, pp. 2–3 | [同一题材下能否对具体事项形成意见](notes/entries/14-Velleman.md#3953) | [`shared_theme_without_clash`](PhilosophyLean/RelativityBooks.lean#L855) |
+| 3954 | 《道德相对主义的基础》II, pp. 7–9 and n. 3 | [扮海盗时伤势何时才算确定](notes/entries/14-Velleman.md#3954) | [`woundNeedsSettlement`](PhilosophyLean/RelativityBooks.lean#L868) |
 | 3955 | 《道德相对主义的基础》II, pp. 19–20 | [垃圾消息的可懂性](notes/entries/14-Velleman.md#3955) | [`intelligibleSpam`](PhilosophyLean/RelativityBooks.lean#L45) |
-| 3956 | 《道德相对主义的基础》II, pp. 17–18 | [动画中表现出的盘算与自觉](notes/entries/14-Velleman.md#3956) | [`deliberationOnScreen`](PhilosophyLean/RelativityBooks.lean#L858) |
-| 3957 | 《道德相对主义的基础》II, p. 20 | [回信接续对方的解读](notes/entries/14-Velleman.md#3957) | [`adaptingWhatIsSaid`](PhilosophyLean/RelativityBooks.lean#L4348) |
-| 3958 | 《道德相对主义的基础》II, pp. 19–21 | [从合乎外表的举止推到性情的养成](notes/entries/14-Velleman.md#3958) | [`growingIntoTheSuit`](PhilosophyLean/RelativityBooks.lean#L5643) |
-| 3959 | 《道德相对主义的基础》II, pp. 8–9 and 11, nn. 5, 7 | [转过街角所需的动作](notes/entries/14-Velleman.md#3959) | [`lookingAroundCorner`](PhilosophyLean/RelativityBooks.lean#L4307) |
-| 3960 | 《道德相对主义的基础》II, pp. 12–14 and n. 8 | [熟练操作中的意向和手段](notes/entries/14-Velleman.md#3960) | [`skilledManipulation`](PhilosophyLean/RelativityBooks.lean#L4320) |
-| 3961 | 《道德相对主义的基础》II, pp. 14–15 | [玩家指着化身说「那就是我」](notes/entries/14-Velleman.md#3961) | [`firstPersonReference`](PhilosophyLean/RelativityBooks.lean#L4335) |
-| 3962 | 《道德相对主义的基础》III.1, pp. 23–27, nn. 1–4, 13–15 | [和解以后还得比邻而居](notes/entries/14-Velleman.md#3962) | [`continuingToLiveTogether`](PhilosophyLean/RelativityBooks.lean#L1138) |
-| 3963 | 《道德相对主义的基础》III.1, pp. 28–31 and n. 19 | [相同的全部事实与行动的理由](notes/entries/14-Velleman.md#3963) | [`reasonsWithAllFacts`](PhilosophyLean/RelativityBooks.lean#L1148) |
-| 3964 | 《道德相对主义的基础》III.1, p. 29 and n. 18 | [由「在 A 之北」到从这里往北去](notes/entries/14-Velleman.md#3964) | [`northFromHere`](PhilosophyLean/RelativityBooks.lean#L1160) |
-| 3965 | 《道德相对主义的基础》III.1, p. 31 | [理由能成为行动所据的考虑](notes/entries/14-Velleman.md#3965) | [`potentialBasisOfAnAction`](PhilosophyLean/RelativityBooks.lean#L4361) |
-| 3966 | 《道德相对主义的基础》III.1, p. 32 and n. 20 | [一项欲望能否作为充分的理由提出](notes/entries/14-Velleman.md#3966) | [`proposalForAnyAgent`](PhilosophyLean/RelativityBooks.lean#L4399) |
-| 3967 | 《道德相对主义的基础》III.1, p. 32 and n. 20 | [敬重自主怎样约束欲望的作用](notes/entries/14-Velleman.md#3967) | [`respectBlocksTheDesire`](PhilosophyLean/RelativityBooks.lean#L4424) |
-| 3968 | 《道德相对主义的基础》III.1, pp. 32–33 and n. 20 | [夏尔巴人作为行动者在论证中的位置](notes/entries/14-Velleman.md#3968) | [`agencyWithoutThisConception`](PhilosophyLean/RelativityBooks.lean#L4412) |
-| 3969 | 《道德相对主义的基础》III.1, pp. 29, 34–35 | [用第一人称表述怎样成为行动者](notes/entries/14-Velleman.md#3969) | [`guidanceInFirstPerson`](PhilosophyLean/RelativityBooks.lean#L4434) |
-| 3970 | 《道德相对主义的基础》III.1, pp. 34–35 | [依普遍法则的提议来决定自己的行为](notes/entries/14-Velleman.md#3970) | [`proposingLawAsAnUndertaking`](PhilosophyLean/RelativityBooks.lean#L4446) |
-| 3971 | 《道德相对主义的基础》III.1, p. 35 n. 23 | [「应当」的约束力所从出的立场](notes/entries/14-Velleman.md#3971) | [`perspectiveOfShould`](PhilosophyLean/RelativityBooks.lean#L4458) |
+| 3956 | 《道德相对主义的基础》II, pp. 17–18 | [动画中表现出的盘算与自觉](notes/entries/14-Velleman.md#3956) | [`deliberationOnScreen`](PhilosophyLean/RelativityBooks.lean#L881) |
+| 3957 | 《道德相对主义的基础》II, p. 20 | [回信接续对方的解读](notes/entries/14-Velleman.md#3957) | [`adaptingWhatIsSaid`](PhilosophyLean/RelativityBooks.lean#L4455) |
+| 3958 | 《道德相对主义的基础》II, pp. 19–21 | [从合乎外表的举止推到性情的养成](notes/entries/14-Velleman.md#3958) | [`growingIntoTheSuit`](PhilosophyLean/RelativityBooks.lean#L5750) |
+| 3959 | 《道德相对主义的基础》II, pp. 8–9 and 11, nn. 5, 7 | [转过街角所需的动作](notes/entries/14-Velleman.md#3959) | [`lookingAroundCorner`](PhilosophyLean/RelativityBooks.lean#L4414) |
+| 3960 | 《道德相对主义的基础》II, pp. 12–14 and n. 8 | [熟练操作中的意向和手段](notes/entries/14-Velleman.md#3960) | [`skilledManipulation`](PhilosophyLean/RelativityBooks.lean#L4427) |
+| 3961 | 《道德相对主义的基础》II, pp. 14–15 | [玩家指着化身说「那就是我」](notes/entries/14-Velleman.md#3961) | [`firstPersonReference`](PhilosophyLean/RelativityBooks.lean#L4442) |
+| 3962 | 《道德相对主义的基础》III.1, pp. 23–27, nn. 1–4, 13–15 | [和解以后还得比邻而居](notes/entries/14-Velleman.md#3962) | [`continuingToLiveTogether`](PhilosophyLean/RelativityBooks.lean#L1142) |
+| 3963 | 《道德相对主义的基础》III.1, pp. 28–31 and n. 19 | [相同的全部事实与行动的理由](notes/entries/14-Velleman.md#3963) | [`reasonsWithAllFacts`](PhilosophyLean/RelativityBooks.lean#L1152) |
+| 3964 | 《道德相对主义的基础》III.1, p. 29 and n. 18 | [由「在 A 之北」到从这里往北去](notes/entries/14-Velleman.md#3964) | [`northFromHere`](PhilosophyLean/RelativityBooks.lean#L1164) |
+| 3965 | 《道德相对主义的基础》III.1, p. 31 | [理由能成为行动所据的考虑](notes/entries/14-Velleman.md#3965) | [`potentialBasisOfAnAction`](PhilosophyLean/RelativityBooks.lean#L4468) |
+| 3966 | 《道德相对主义的基础》III.1, p. 32 and n. 20 | [一项欲望能否作为充分的理由提出](notes/entries/14-Velleman.md#3966) | [`proposalForAnyAgent`](PhilosophyLean/RelativityBooks.lean#L4506) |
+| 3967 | 《道德相对主义的基础》III.1, p. 32 and n. 20 | [敬重自主怎样约束欲望的作用](notes/entries/14-Velleman.md#3967) | [`respectBlocksTheDesire`](PhilosophyLean/RelativityBooks.lean#L4531) |
+| 3968 | 《道德相对主义的基础》III.1, pp. 32–33 and n. 20 | [夏尔巴人作为行动者在论证中的位置](notes/entries/14-Velleman.md#3968) | [`agencyWithoutThisConception`](PhilosophyLean/RelativityBooks.lean#L4519) |
+| 3969 | 《道德相对主义的基础》III.1, pp. 29, 34–35 | [用第一人称表述怎样成为行动者](notes/entries/14-Velleman.md#3969) | [`guidanceInFirstPerson`](PhilosophyLean/RelativityBooks.lean#L4541) |
+| 3970 | 《道德相对主义的基础》III.1, pp. 34–35 | [依普遍法则的提议来决定自己的行为](notes/entries/14-Velleman.md#3970) | [`proposingLawAsAnUndertaking`](PhilosophyLean/RelativityBooks.lean#L4553) |
+| 3971 | 《道德相对主义的基础》III.1, p. 35 n. 23 | [「应当」的约束力所从出的立场](notes/entries/14-Velleman.md#3971) | [`perspectiveOfShould`](PhilosophyLean/RelativityBooks.lean#L4565) |
 | 3972 | 《道德相对主义的基础》III.1, p. 33 and n. 21 | [在长屋内外跺脚陈说所受的损失](notes/entries/14-Velleman.md#3972) | [`angerAfterLoss`](PhilosophyLean/RelativityBooks.lean#L84) |
-| 3973 | 《道德相对主义的基础》III.1, pp. 33, 35–36 | [受损者依所承担的角色行事](notes/entries/14-Velleman.md#3973) | [`enactingTheInjuredRole`](PhilosophyLean/RelativityBooks.lean#L1172) |
-| 3974 | 《道德相对主义的基础》III.1, pp. 35–36 | [指回本角色的承诺和规定的举动](notes/entries/14-Velleman.md#3974) | [`commitmentInTheRole`](PhilosophyLean/RelativityBooks.lean#L4468) |
-| 3975 | 《道德相对主义的基础》III.1, p. 36 | [服务员由承担这一角色而成为服务员](notes/entries/14-Velleman.md#3975) | [`beingAWaiterHereby`](PhilosophyLean/RelativityBooks.lean#L4487) |
-| 3976 | 《道德相对主义的基础》III.1, p. 36, cf. III.2, p. 48 | [出于对自主的承诺而自主](notes/entries/14-Velleman.md#3976) | [`autonomyOutOfCommitment`](PhilosophyLean/RelativityBooks.lean#L4477) |
-| 3977 | 《道德相对主义的基础》III.2, pp. 37, 39 | [「在罗马时依当地习俗行事」的适用范围](notes/entries/14-Velleman.md#3977) | [`forceOutsideRome`](PhilosophyLean/RelativityBooks.lean#L1579) |
-| 3978 | 《道德相对主义的基础》III.2, pp. 37–38 | [由地名说到正在交谈的这里](notes/entries/14-Velleman.md#3978) | [`locatingAConversation`](PhilosophyLean/RelativityBooks.lean#L1589) |
-| 3979 | 《道德相对主义的基础》III.2, p. 40 | [从相遇交谈到在语言上趋同](notes/entries/14-Velleman.md#3979) | [`languageAlongEncounters`](PhilosophyLean/RelativityBooks.lean#L1609) |
-| 3980 | 《道德相对主义的基础》III.2, pp. 42–43 and n. 24 | [在球场上想做好的事](notes/entries/14-Velleman.md#3980) | [`entertainingOnCourt`](PhilosophyLean/RelativityBooks.lean#L1623) |
-| 3981 | 《道德相对主义的基础》III.2, pp. 41–42 | [讲课、撰写讲稿和朗读时所下的工夫](notes/entries/14-Velleman.md#3981) | [`readingALectureWell`](PhilosophyLean/RelativityBooks.lean#L1636) |
-| 3982 | 《道德相对主义的基础》III, pp. 49–50 | [预想解释者读法的条件](notes/entries/14-Velleman.md#3982) | [`anticipated_uptake`](PhilosophyLean/RelativityBooks.lean#L1647) |
-| 3983 | 《道德相对主义的基础》III.2, pp. 43, 49–50 | [看懂球场上的举动](notes/entries/14-Velleman.md#3983) | [`tellingWhatIsBeingDone`](PhilosophyLean/RelativityBooks.lean#L4498) |
-| 3984 | 《道德相对主义的基础》III.2, pp. 49–50 | [学来的分寸何以能约束行动](notes/entries/14-Velleman.md#3984) | [`sharedDistinctionAndCommitment`](PhilosophyLean/RelativityBooks.lean#L4508) |
-| 3985 | 《道德相对主义的基础》III.2, pp. 49–50 | [借同一图式理解别人和安排自己的举动](notes/entries/14-Velleman.md#3985) | [`interpretingAndMakingInterpretable`](PhilosophyLean/RelativityBooks.lean#L4520) |
-| 3986 | 《道德相对主义的基础》III.2, p. 49 | [要让举止显得难以理解](notes/entries/14-Velleman.md#3986) | [`intendingToBeUnintelligible`](PhilosophyLean/RelativityBooks.lean#L4534) |
-| 3988 | 《道德相对主义的基础》III.2, p. 50 | [第一次行动以前能否已有明确观念](notes/entries/14-Velleman.md#3988) | [`firstDeedAndIdea`](PhilosophyLean/RelativityBooks.lean#L4586) |
-| 3989 | 《道德相对主义的基础》III.2, pp. 50–51 | [按共有图式来塑造行为](notes/entries/14-Velleman.md#3989) | [`actingByASharedSchema`](PhilosophyLean/RelativityBooks.lean#L4596) |
-| 3990 | 《道德相对主义的基础》III.2, pp. 50–51 | [图式的原初用途与后来成为行动者的理解](notes/entries/14-Velleman.md#3990) | [`purposeOfTheSchema`](PhilosophyLean/RelativityBooks.lean#L4607) |
-| 3991 | 《道德相对主义的基础》III.2, p. 51 | [从出发地读去往目的地的路线](notes/entries/14-Velleman.md#3991) | [`directionsFromWhereOneIs`](PhilosophyLean/RelativityBooks.lean#L1668) |
-| 3993 | 《道德相对主义的基础》IV, pp. 53–54 | [萨克斯写开电视过寻常的晚间](notes/entries/14-Velleman.md#3993) | [`aUsualEvening`](PhilosophyLean/RelativityBooks.lean#L1799) |
-| 3994 | 《道德相对主义的基础》IV, pp. 68–69 | [目光的方向与被注意的先后](notes/entries/14-Velleman.md#3994) | [`gaze_needs_context`](PhilosophyLean/RelativityBooks.lean#L1813) |
-| 3995 | 《道德相对主义的基础》IV, p. 57 | [行动意向里可用的描述](notes/entries/14-Velleman.md#3995) | [`enactingADescription`](PhilosophyLean/RelativityBooks.lean#L1825) |
+| 3973 | 《道德相对主义的基础》III.1, pp. 33, 35–36 | [受损者依所承担的角色行事](notes/entries/14-Velleman.md#3973) | [`enactingTheInjuredRole`](PhilosophyLean/RelativityBooks.lean#L1176) |
+| 3974 | 《道德相对主义的基础》III.1, pp. 35–36 | [指回本角色的承诺和规定的举动](notes/entries/14-Velleman.md#3974) | [`commitmentInTheRole`](PhilosophyLean/RelativityBooks.lean#L4575) |
+| 3975 | 《道德相对主义的基础》III.1, p. 36 | [服务员由承担这一角色而成为服务员](notes/entries/14-Velleman.md#3975) | [`beingAWaiterHereby`](PhilosophyLean/RelativityBooks.lean#L4594) |
+| 3976 | 《道德相对主义的基础》III.1, p. 36, cf. III.2, p. 48 | [出于对自主的承诺而自主](notes/entries/14-Velleman.md#3976) | [`autonomyOutOfCommitment`](PhilosophyLean/RelativityBooks.lean#L4584) |
+| 3977 | 《道德相对主义的基础》III.2, pp. 37, 39 | [「在罗马时依当地习俗行事」的适用范围](notes/entries/14-Velleman.md#3977) | [`forceOutsideRome`](PhilosophyLean/RelativityBooks.lean#L1571) |
+| 3978 | 《道德相对主义的基础》III.2, pp. 37–38 | [由地名说到正在交谈的这里](notes/entries/14-Velleman.md#3978) | [`locatingAConversation`](PhilosophyLean/RelativityBooks.lean#L1581) |
+| 3979 | 《道德相对主义的基础》III.2, p. 40 | [从相遇交谈到在语言上趋同](notes/entries/14-Velleman.md#3979) | [`languageAlongEncounters`](PhilosophyLean/RelativityBooks.lean#L1601) |
+| 3980 | 《道德相对主义的基础》III.2, pp. 42–43 and n. 24 | [在球场上想做好的事](notes/entries/14-Velleman.md#3980) | [`entertainingOnCourt`](PhilosophyLean/RelativityBooks.lean#L1615) |
+| 3981 | 《道德相对主义的基础》III.2, pp. 41–42 | [讲课、撰写讲稿和朗读时所下的工夫](notes/entries/14-Velleman.md#3981) | [`readingALectureWell`](PhilosophyLean/RelativityBooks.lean#L1628) |
+| 3982 | 《道德相对主义的基础》III, pp. 49–50 | [预想解释者读法的条件](notes/entries/14-Velleman.md#3982) | [`anticipated_uptake`](PhilosophyLean/RelativityBooks.lean#L1639) |
+| 3983 | 《道德相对主义的基础》III.2, pp. 43, 49–50 | [看懂球场上的举动](notes/entries/14-Velleman.md#3983) | [`tellingWhatIsBeingDone`](PhilosophyLean/RelativityBooks.lean#L4605) |
+| 3984 | 《道德相对主义的基础》III.2, pp. 49–50 | [学来的分寸何以能约束行动](notes/entries/14-Velleman.md#3984) | [`sharedDistinctionAndCommitment`](PhilosophyLean/RelativityBooks.lean#L4615) |
+| 3985 | 《道德相对主义的基础》III.2, pp. 49–50 | [借同一图式理解别人和安排自己的举动](notes/entries/14-Velleman.md#3985) | [`interpretingAndMakingInterpretable`](PhilosophyLean/RelativityBooks.lean#L4627) |
+| 3986 | 《道德相对主义的基础》III.2, p. 49 | [要让举止显得难以理解](notes/entries/14-Velleman.md#3986) | [`intendingToBeUnintelligible`](PhilosophyLean/RelativityBooks.lean#L4641) |
+| 3988 | 《道德相对主义的基础》III.2, p. 50 | [第一次行动以前能否已有明确观念](notes/entries/14-Velleman.md#3988) | [`firstDeedAndIdea`](PhilosophyLean/RelativityBooks.lean#L4693) |
+| 3989 | 《道德相对主义的基础》III.2, pp. 50–51 | [按共有图式来塑造行为](notes/entries/14-Velleman.md#3989) | [`actingByASharedSchema`](PhilosophyLean/RelativityBooks.lean#L4703) |
+| 3990 | 《道德相对主义的基础》III.2, pp. 50–51 | [图式的原初用途与后来成为行动者的理解](notes/entries/14-Velleman.md#3990) | [`purposeOfTheSchema`](PhilosophyLean/RelativityBooks.lean#L4714) |
+| 3991 | 《道德相对主义的基础》III.2, p. 51 | [从出发地读去往目的地的路线](notes/entries/14-Velleman.md#3991) | [`directionsFromWhereOneIs`](PhilosophyLean/RelativityBooks.lean#L1660) |
+| 3993 | 《道德相对主义的基础》IV, pp. 53–54 | [萨克斯写开电视过寻常的晚间](notes/entries/14-Velleman.md#3993) | [`aUsualEvening`](PhilosophyLean/RelativityBooks.lean#L1761) |
+| 3994 | 《道德相对主义的基础》IV, pp. 68–69 | [目光的方向与被注意的先后](notes/entries/14-Velleman.md#3994) | [`gaze_needs_context`](PhilosophyLean/RelativityBooks.lean#L1775) |
+| 3995 | 《道德相对主义的基础》IV, p. 57 | [行动意向里可用的描述](notes/entries/14-Velleman.md#3995) | [`enactingADescription`](PhilosophyLean/RelativityBooks.lean#L1787) |
 | 3996 | 《道德相对主义的基础》IV, pp. 68–69 | [表现的辨识条件](notes/entries/14-Velleman.md#3996) | [`ambiguous_signal`](PhilosophyLean/RelativityBooks.lean#L103) |
-| 3997 | 《道德相对主义的基础》IV, pp. 57–58 | [舒茨所说同一套典型化的两种用法](notes/entries/14-Velleman.md#3997) | [`typificationsForPlansAndUptake`](PhilosophyLean/RelativityBooks.lean#L1836) |
-| 3998 | 《道德相对主义的基础》IV, pp. 58–59 | [阿德纳所记的握手与握臂](notes/entries/14-Velleman.md#3998) | [`aHandAndAnArmGrip`](PhilosophyLean/RelativityBooks.lean#L1857) |
-| 3999 | 《道德相对主义的基础》IV, p. 58 and nn. 8–9 | [吃喝共用一个动词](notes/entries/14-Velleman.md#3999) | [`aSingleVerb`](PhilosophyLean/RelativityBooks.lean#L1847) |
-| 4000 | 《道德相对主义的基础》IV, pp. 61–63, esp. p. 62 | [传闻式与说话者接下来的否认](notes/entries/14-Velleman.md#4000) | [`reportingAndDenying`](PhilosophyLean/RelativityBooks.lean#L1868) |
-| 4001 | 《道德相对主义的基础》IV, p. 65 and n. 27 | [莫潘语材料中对复述也可用 tus](notes/entries/14-Velleman.md#4001) | [`tusInTheReportedUse`](PhilosophyLean/RelativityBooks.lean#L1878) |
-| 4002 | 《道德相对主义的基础》IV, pp. 69–70 | [每份意向都以对方也有这样的意向为条件](notes/entries/14-Velleman.md#4002) | [`leavingOneAnotherAlone`](PhilosophyLean/RelativityBooks.lean#L1906) |
-| 4003 | 《道德相对主义的基础》IV, pp. 69–70 | [双方知道彼此的意向](notes/entries/14-Velleman.md#4003) | [`bothKnowTheIntentions`](PhilosophyLean/RelativityBooks.lean#L4627) |
-| 4004 | 《道德相对主义的基础》IV, pp. 69–70 | [各自还知道对方知道](notes/entries/14-Velleman.md#4004) | [`knowingThatTheOtherKnows`](PhilosophyLean/RelativityBooks.lean#L4636) |
-| 4005 | 《道德相对主义的基础》IV, p. 70 | [共同意向中知道彼此用哪些行动概念](notes/entries/14-Velleman.md#4005) | [`knownDoablesForAJointIntention`](PhilosophyLean/RelativityBooks.lean#L1919) |
-| 4006 | 《道德相对主义的基础》IV, pp. 69–70 | [行人用举止示意](notes/entries/14-Velleman.md#4006) | [`implicitSignalsOnTheStreet`](PhilosophyLean/RelativityBooks.lean#L5744) |
-| 4007 | 《道德相对主义的基础》IV, p. 70 | [对同行者的意向有根据地抱有信心](notes/entries/14-Velleman.md#4007) | [`justifiedConfidenceOnTheStreet`](PhilosophyLean/RelativityBooks.lean#L5765) |
-| 4008 | 《道德相对主义的基础》IV, p. 70 | [事情印证行人对彼此意向的信心](notes/entries/14-Velleman.md#4008) | [`vindicatedInTheEvent`](PhilosophyLean/RelativityBooks.lean#L5755) |
-| 4009 | 《道德相对主义的基础》IV, pp. 69–70 | [从知道彼此的意向到知道共用的行动分类](notes/entries/14-Velleman.md#4009) | [`sharingTheClassification`](PhilosophyLean/RelativityBooks.lean#L5778) |
-| 4010 | 《道德相对主义的基础》IV, pp. 70–71 | [进餐馆与求教各有一套做法](notes/entries/14-Velleman.md#4010) | [`restaurantAndDirections`](PhilosophyLean/RelativityBooks.lean#L5791) |
-| 4011 | 《道德相对主义的基础》IV, p. 71 | [告知菜单、考虑和点菜](notes/entries/14-Velleman.md#4011) | [`aMenuAndAnOrder`](PhilosophyLean/RelativityBooks.lean#L5802) |
-| 4012 | 《道德相对主义的基础》IV, p. 71 | [钱包的递交和接取](notes/entries/14-Velleman.md#4012) | [`handingOverTheWallet`](PhilosophyLean/RelativityBooks.lean#L5816) |
-| 4014 | 《道德相对主义的基础》IV, pp. 72–73 | [把放弃的做法写进三次选择](notes/entries/14-Velleman.md#4014) | [`broomeSubdividesTheOutings`](PhilosophyLean/RelativityBooks.lean#L1965) |
-| 4015 | 《道德相对主义的基础》IV, p. 74 | [在本地可用的描述下考虑移居](notes/entries/14-Velleman.md#4015) | [`consideringARelocation`](PhilosophyLean/RelativityBooks.lean#L3109) |
+| 3997 | 《道德相对主义的基础》IV, pp. 57–58 | [舒茨所说同一套典型化的两种用法](notes/entries/14-Velleman.md#3997) | [`typificationsForPlansAndUptake`](PhilosophyLean/RelativityBooks.lean#L1798) |
+| 3998 | 《道德相对主义的基础》IV, pp. 58–59 | [阿德纳所记的握手与握臂](notes/entries/14-Velleman.md#3998) | [`aHandAndAnArmGrip`](PhilosophyLean/RelativityBooks.lean#L1819) |
+| 3999 | 《道德相对主义的基础》IV, p. 58 and nn. 8–9 | [吃喝共用一个动词](notes/entries/14-Velleman.md#3999) | [`aSingleVerb`](PhilosophyLean/RelativityBooks.lean#L1809) |
+| 4000 | 《道德相对主义的基础》IV, pp. 61–63, esp. p. 62 | [传闻式与说话者接下来的否认](notes/entries/14-Velleman.md#4000) | [`reportingAndDenying`](PhilosophyLean/RelativityBooks.lean#L1830) |
+| 4001 | 《道德相对主义的基础》IV, p. 65 and n. 27 | [莫潘语材料中对复述也可用 tus](notes/entries/14-Velleman.md#4001) | [`tusInTheReportedUse`](PhilosophyLean/RelativityBooks.lean#L1840) |
+| 4002 | 《道德相对主义的基础》IV, pp. 69–70 | [每份意向都以对方也有这样的意向为条件](notes/entries/14-Velleman.md#4002) | [`leavingOneAnotherAlone`](PhilosophyLean/RelativityBooks.lean#L1868) |
+| 4003 | 《道德相对主义的基础》IV, pp. 69–70 | [双方知道彼此的意向](notes/entries/14-Velleman.md#4003) | [`bothKnowTheIntentions`](PhilosophyLean/RelativityBooks.lean#L4734) |
+| 4004 | 《道德相对主义的基础》IV, pp. 69–70 | [各自还知道对方知道](notes/entries/14-Velleman.md#4004) | [`knowingThatTheOtherKnows`](PhilosophyLean/RelativityBooks.lean#L4743) |
+| 4005 | 《道德相对主义的基础》IV, p. 70 | [共同意向中知道彼此用哪些行动概念](notes/entries/14-Velleman.md#4005) | [`knownDoablesForAJointIntention`](PhilosophyLean/RelativityBooks.lean#L1881) |
+| 4006 | 《道德相对主义的基础》IV, pp. 69–70 | [行人用举止示意](notes/entries/14-Velleman.md#4006) | [`implicitSignalsOnTheStreet`](PhilosophyLean/RelativityBooks.lean#L5851) |
+| 4007 | 《道德相对主义的基础》IV, p. 70 | [对同行者的意向有根据地抱有信心](notes/entries/14-Velleman.md#4007) | [`justifiedConfidenceOnTheStreet`](PhilosophyLean/RelativityBooks.lean#L5872) |
+| 4008 | 《道德相对主义的基础》IV, p. 70 | [事情印证行人对彼此意向的信心](notes/entries/14-Velleman.md#4008) | [`vindicatedInTheEvent`](PhilosophyLean/RelativityBooks.lean#L5862) |
+| 4009 | 《道德相对主义的基础》IV, pp. 69–70 | [从知道彼此的意向到知道共用的行动分类](notes/entries/14-Velleman.md#4009) | [`sharingTheClassification`](PhilosophyLean/RelativityBooks.lean#L5885) |
+| 4010 | 《道德相对主义的基础》IV, pp. 70–71 | [进餐馆与求教各有一套做法](notes/entries/14-Velleman.md#4010) | [`restaurantAndDirections`](PhilosophyLean/RelativityBooks.lean#L5898) |
+| 4011 | 《道德相对主义的基础》IV, p. 71 | [告知菜单、考虑和点菜](notes/entries/14-Velleman.md#4011) | [`aMenuAndAnOrder`](PhilosophyLean/RelativityBooks.lean#L5909) |
+| 4012 | 《道德相对主义的基础》IV, p. 71 | [钱包的递交和接取](notes/entries/14-Velleman.md#4012) | [`handingOverTheWallet`](PhilosophyLean/RelativityBooks.lean#L5923) |
+| 4014 | 《道德相对主义的基础》IV, pp. 72–73 | [把放弃的做法写进三次选择](notes/entries/14-Velleman.md#4014) | [`broomeSubdividesTheOutings`](PhilosophyLean/RelativityBooks.lean#L1927) |
+| 4015 | 《道德相对主义的基础》IV, p. 74 | [在本地可用的描述下考虑移居](notes/entries/14-Velleman.md#4015) | [`consideringARelocation`](PhilosophyLean/RelativityBooks.lean#L3123) |
 | 4016 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [一项做法尚不可选时的行动描述](notes/entries/14-Velleman.md#4016) | [`missing_alternative`](PhilosophyLean/RelativityBooks.lean#L115) |
 | 4017 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [发明怎样改变可用的行动描述](notes/entries/14-Velleman.md#4017) | [`invention_changes_frame`](PhilosophyLean/RelativityBooks.lean#L122) |
-| 4018 | 《道德相对主义的基础》IV, p. 74 | [理解当地实践与提出异议](notes/entries/14-Velleman.md#4018) | [`understanding_and_local_dispute`](PhilosophyLean/RelativityBooks.lean#L1981) |
-| 4019 | 《道德相对主义的基础》V, pp. 76–77, 79 | [许可判断中「我们」的所指](notes/entries/14-Velleman.md#4019) | [`theReferenceOfUs`](PhilosophyLean/RelativityBooks.lean#L3011) |
-| 4020 | 《道德相对主义的基础》V, pp. 76–77, 79 | [实践分歧同两份报告各自说到的事实](notes/entries/14-Velleman.md#4020) | [`differentFactsAndPracticalDisagreement`](PhilosophyLean/RelativityBooks.lean#L3020) |
-| 4021 | 《道德相对主义的基础》V, pp. 77–79 | [第五大道问路的人和时间](notes/entries/14-Velleman.md#4021) | [`theNamedPedestrianAndTheTime`](PhilosophyLean/RelativityBooks.lean#L904) |
-| 4022 | 《道德相对主义的基础》V, pp. 84–85 | [在交往中来得及理解彼此](notes/entries/14-Velleman.md#4022) | [`beingUnderstoodOnTheFly`](PhilosophyLean/RelativityBooks.lean#L872) |
-| 4023 | 《道德相对主义的基础》V, pp. 86–87 | [说自己是认真的](notes/entries/14-Velleman.md#4023) | [`whenSeriousnessIsRecognized`](PhilosophyLean/RelativityBooks.lean#L883) |
+| 4018 | 《道德相对主义的基础》IV, p. 74 | [理解当地实践与提出异议](notes/entries/14-Velleman.md#4018) | [`understanding_and_local_dispute`](PhilosophyLean/RelativityBooks.lean#L1943) |
+| 4019 | 《道德相对主义的基础》V, pp. 76–77, 79 | [许可判断中「我们」的所指](notes/entries/14-Velleman.md#4019) | [`theReferenceOfUs`](PhilosophyLean/RelativityBooks.lean#L3025) |
+| 4020 | 《道德相对主义的基础》V, pp. 76–77, 79 | [实践分歧同两份报告各自说到的事实](notes/entries/14-Velleman.md#4020) | [`differentFactsAndPracticalDisagreement`](PhilosophyLean/RelativityBooks.lean#L3034) |
+| 4021 | 《道德相对主义的基础》V, pp. 77–79 | [第五大道问路的人和时间](notes/entries/14-Velleman.md#4021) | [`theNamedPedestrianAndTheTime`](PhilosophyLean/RelativityBooks.lean#L927) |
+| 4022 | 《道德相对主义的基础》V, pp. 84–85 | [在交往中来得及理解彼此](notes/entries/14-Velleman.md#4022) | [`beingUnderstoodOnTheFly`](PhilosophyLean/RelativityBooks.lean#L895) |
+| 4023 | 《道德相对主义的基础》V, pp. 86–87 | [说自己是认真的](notes/entries/14-Velleman.md#4023) | [`whenSeriousnessIsRecognized`](PhilosophyLean/RelativityBooks.lean#L906) |
 | 4024 | 《道德相对主义的基础》V, pp. 88–89 | [阿伦特与安斯康姆受人钦佩的理由](notes/entries/14-Velleman.md#4024) | [`widelyCitedScholars`](PhilosophyLean/RelativityBooks.lean#L135) |
-| 4025 | 《道德相对主义的基础》V, pp. 87–88 | [举出富而不受钦佩者与受钦佩的穷人](notes/entries/14-Velleman.md#4025) | [`theDissenterOnWealth`](PhilosophyLean/RelativityBooks.lean#L892) |
-| 4026 | 《道德相对主义的基础》V, pp. 87–88 | [异议者怎样说明自己的态度](notes/entries/14-Velleman.md#4026) | [`whereAnExplanationOfDissentLeads`](PhilosophyLean/RelativityBooks.lean#L1183) |
-| 4027 | 《道德相对主义的基础》V, pp. 88–90 | [钦佩学者的风习与用来说明钦佩的考虑](notes/entries/14-Velleman.md#4027) | [`referenceFrameAndReason`](PhilosophyLean/RelativityBooks.lean#L1194) |
-| 4028 | 《道德相对主义的基础》V, pp. 90–91 and n. 14 | [把眼下和以往的行为合起来理解](notes/entries/14-Velleman.md#4028) | [`interpretingTheWhole`](PhilosophyLean/RelativityBooks.lean#L3031) |
-| 4029 | 《道德相对主义的基础》V, pp. 90–91 | [在熟悉的场合照惯例做](notes/entries/14-Velleman.md#4029) | [`actingByConvention`](PhilosophyLean/RelativityBooks.lean#L3044) |
-| 4030 | 《道德相对主义的基础》V, p. 91 | [看得懂偏离惯例的举动](notes/entries/14-Velleman.md#4030) | [`accountingForADeparture`](PhilosophyLean/RelativityBooks.lean#L3053) |
-| 4031 | 《道德相对主义的基础》V, p. 91 and n. 16 | [保守秘密的动机](notes/entries/14-Velleman.md#4031) | [`keepingASecret`](PhilosophyLean/RelativityBooks.lean#L3064) |
-| 4032 | 《道德相对主义的基础》V, p. 91 n. 15, cf. III.1, p. 31 | [行动的理由能成为据以行动的理由](notes/entries/14-Velleman.md#4032) | [`possibleReasonForActing`](PhilosophyLean/RelativityBooks.lean#L4374) |
-| 4033 | 《道德相对主义的基础》V, p. 91 n. 15 | [炖菜时添鼠尾草](notes/entries/14-Velleman.md#4033) | [`addingSageToTheStew`](PhilosophyLean/RelativityBooks.lean#L4385) |
+| 4025 | 《道德相对主义的基础》V, pp. 87–88 | [举出富而不受钦佩者与受钦佩的穷人](notes/entries/14-Velleman.md#4025) | [`theDissenterOnWealth`](PhilosophyLean/RelativityBooks.lean#L915) |
+| 4026 | 《道德相对主义的基础》V, pp. 87–88 | [异议者怎样说明自己的态度](notes/entries/14-Velleman.md#4026) | [`whereAnExplanationOfDissentLeads`](PhilosophyLean/RelativityBooks.lean#L1187) |
+| 4027 | 《道德相对主义的基础》V, pp. 88–90 | [钦佩学者的风习与用来说明钦佩的考虑](notes/entries/14-Velleman.md#4027) | [`referenceFrameAndReason`](PhilosophyLean/RelativityBooks.lean#L1198) |
+| 4028 | 《道德相对主义的基础》V, pp. 90–91 and n. 14 | [把眼下和以往的行为合起来理解](notes/entries/14-Velleman.md#4028) | [`interpretingTheWhole`](PhilosophyLean/RelativityBooks.lean#L3045) |
+| 4029 | 《道德相对主义的基础》V, pp. 90–91 | [在熟悉的场合照惯例做](notes/entries/14-Velleman.md#4029) | [`actingByConvention`](PhilosophyLean/RelativityBooks.lean#L3058) |
+| 4030 | 《道德相对主义的基础》V, p. 91 | [看得懂偏离惯例的举动](notes/entries/14-Velleman.md#4030) | [`accountingForADeparture`](PhilosophyLean/RelativityBooks.lean#L3067) |
+| 4031 | 《道德相对主义的基础》V, p. 91 and n. 16 | [保守秘密的动机](notes/entries/14-Velleman.md#4031) | [`keepingASecret`](PhilosophyLean/RelativityBooks.lean#L3078) |
+| 4032 | 《道德相对主义的基础》V, p. 91 n. 15, cf. III.1, p. 31 | [行动的理由能成为据以行动的理由](notes/entries/14-Velleman.md#4032) | [`possibleReasonForActing`](PhilosophyLean/RelativityBooks.lean#L4481) |
+| 4033 | 《道德相对主义的基础》V, p. 91 n. 15 | [炖菜时添鼠尾草](notes/entries/14-Velleman.md#4033) | [`addingSageToTheStew`](PhilosophyLean/RelativityBooks.lean#L4492) |
 | 4034 | 《道德相对主义的基础》V, pp. 93–94 and nn. 17–19 | [善意和回应善意在每种实践视角内起作用](notes/entries/14-Velleman.md#4034) | [`normsOperativeWithinEachPerspective`](PhilosophyLean/RelativityBooks.lean#L145) |
-| 4035 | 《道德相对主义的基础》V, pp. 93–94 | [必然处处起作用的解释要求](notes/entries/14-Velleman.md#4035) | [`noMoralNormOfThatStatus`](PhilosophyLean/RelativityBooks.lean#L3234) |
-| 4036 | 《道德相对主义的基础》V, pp. 94–96 | [各处有可辨认的道德生活](notes/entries/14-Velleman.md#4036) | [`recognizablyMoralWaysOfLife`](PhilosophyLean/RelativityBooks.lean#L3244) |
-| 4037 | 《道德相对主义的基础》V, p. 95 and nn. 20–21 | [一人一支桨时怎样使船前行](notes/entries/14-Velleman.md#4037) | [`travellingByRowboat`](PhilosophyLean/RelativityBooks.lean#L913) |
-| 4038 | 《道德相对主义的基础》V, p. 96 | [抬起沙发时速度和高度的配合](notes/entries/14-Velleman.md#4038) | [`liftingTheSofa`](PhilosophyLean/RelativityBooks.lean#L3254) |
+| 4035 | 《道德相对主义的基础》V, pp. 93–94 | [必然处处起作用的解释要求](notes/entries/14-Velleman.md#4035) | [`noMoralNormOfThatStatus`](PhilosophyLean/RelativityBooks.lean#L3248) |
+| 4036 | 《道德相对主义的基础》V, pp. 94–96 | [各处有可辨认的道德生活](notes/entries/14-Velleman.md#4036) | [`recognizablyMoralWaysOfLife`](PhilosophyLean/RelativityBooks.lean#L3258) |
+| 4037 | 《道德相对主义的基础》V, p. 95 and nn. 20–21 | [一人一支桨时怎样使船前行](notes/entries/14-Velleman.md#4037) | [`travellingByRowboat`](PhilosophyLean/RelativityBooks.lean#L936) |
+| 4038 | 《道德相对主义的基础》V, p. 96 | [抬起沙发时速度和高度的配合](notes/entries/14-Velleman.md#4038) | [`liftingTheSofa`](PhilosophyLean/RelativityBooks.lean#L3268) |
 | 4039 | 《道德相对主义的基础》V, pp. 95–96 | [双方都看得出的合宜用力程度](notes/entries/14-Velleman.md#4039) | [`aSalientLevelOfEffort`](PhilosophyLean/RelativityBooks.lean#L168) |
-| 4040 | 《道德相对主义的基础》V, pp. 94–95 | [钦佩和赞同他人言行的倾向](notes/entries/14-Velleman.md#4040) | [`theRoleOfAdmiration`](PhilosophyLean/RelativityBooks.lean#L3198) |
-| 4041 | 《道德相对主义的基础》V, p. 95 | [钦佩与平日所持态度的联系](notes/entries/14-Velleman.md#4041) | [`harmonizingWithOtherAttitudes`](PhilosophyLean/RelativityBooks.lean#L3211) |
-| 4042 | 《道德相对主义的基础》V, pp. 97–98 and n. 23 | [依共同生活原有的用途作比较](notes/entries/14-Velleman.md#4042) | [`theSocialAimOfWaysOfLife`](PhilosophyLean/RelativityBooks.lean#L3223) |
+| 4040 | 《道德相对主义的基础》V, pp. 94–95 | [钦佩和赞同他人言行的倾向](notes/entries/14-Velleman.md#4040) | [`theRoleOfAdmiration`](PhilosophyLean/RelativityBooks.lean#L3212) |
+| 4041 | 《道德相对主义的基础》V, p. 95 | [钦佩与平日所持态度的联系](notes/entries/14-Velleman.md#4041) | [`harmonizingWithOtherAttitudes`](PhilosophyLean/RelativityBooks.lean#L3225) |
+| 4042 | 《道德相对主义的基础》V, pp. 97–98 and n. 23 | [依共同生活原有的用途作比较](notes/entries/14-Velleman.md#4042) | [`theSocialAimOfWaysOfLife`](PhilosophyLean/RelativityBooks.lean#L3237) |
 | 4043 | 《道德相对主义的基础》V, p. 98 and n. 24 | [从已有的生活中可以理解的改变](notes/entries/14-Velleman.md#4043) | [`interpretableFromTheStart`](PhilosophyLean/RelativityBooks.lean#L218) |
-| 4044 | 《道德相对主义的基础》V, p. 92 | [指出能在当地起指引作用的考虑](notes/entries/14-Velleman.md#4044) | [`drawingAttentionToThoseReasons`](PhilosophyLean/RelativityBooks.lean#L3087) |
-| 4045 | 《道德相对主义的基础》V, p. 92 | [交谈之后仍可能没有共同根据](notes/entries/14-Velleman.md#4045) | [`aConversationMayEndWithoutAgreement`](PhilosophyLean/RelativityBooks.lean#L3100) |
-| 4046 | 《道德相对主义的基础》V, p. 98 | [第一次改变的理由仍落在出发处](notes/entries/14-Velleman.md#4046) | [`theFirstReasonForChange`](PhilosophyLean/RelativityBooks.lean#L3138) |
-| 4047 | 《道德相对主义的基础》V, pp. 98–99 | [一种生活方式通行于世界以后](notes/entries/14-Velleman.md#4047) | [`aWayOfLifeBecomingGlobal`](PhilosophyLean/RelativityBooks.lean#L3163) |
-| 4048 | 《道德相对主义的基础》V, p. 99 | [说出各自对自己的理解并听取对方](notes/entries/14-Velleman.md#4048) | [`articulatingOurSelfUnderstanding`](PhilosophyLean/RelativityBooks.lean#L3173) |
-| 4049 | 《道德相对主义的基础》V, p. 99 | [回到各自生活中试着改变](notes/entries/14-Velleman.md#4049) | [`learningByLivingDifferently`](PhilosophyLean/RelativityBooks.lean#L3186) |
-| 4050 | 《道德相对主义的基础》VI, p. 103 and n. 4 | [这一思想表象自己的主体也指回这一思想](notes/entries/14-Velleman.md#4050) | [`referenceToThisVeryThought`](PhilosophyLean/RelativityBooks.lean#L4645) |
-| 4051 | 《道德相对主义的基础》VI, pp. 103–104, 111 | [计划、交谈和独处所显出的自我构想](notes/entries/14-Velleman.md#4051) | [`whatFunctionsManifest`](PhilosophyLean/RelativityBooks.lean#L4655) |
-| 4052 | 《道德相对主义的基础》VI, p. 103 and n. 5 | [注五中关于高等猿类的条件](notes/entries/14-Velleman.md#4052) | [`higherApesConditional`](PhilosophyLean/RelativityBooks.lean#L4666) |
-| 4053 | 《道德相对主义的基础》VI, p. 105 and n. 8 | [因计划而挂画或卖画](notes/entries/14-Velleman.md#4053) | [`planGuidesFuture`](PhilosophyLean/RelativityBooks.lean#L2016) |
-| 4054 | 《道德相对主义的基础》VI, p. 106 and nn. 12–13 | [告知意向中的说话者](notes/entries/14-Velleman.md#4054) | [`tellingRecognised`](PhilosophyLean/RelativityBooks.lean#L2032) |
-| 4055 | 《道德相对主义的基础》VI, p. 108 | [共同意向中「也这样打算」的回指](notes/entries/14-Velleman.md#4055) | [`likewiseInJointIntention`](PhilosophyLean/RelativityBooks.lean#L2097) |
+| 4044 | 《道德相对主义的基础》V, p. 92 | [指出能在当地起指引作用的考虑](notes/entries/14-Velleman.md#4044) | [`drawingAttentionToThoseReasons`](PhilosophyLean/RelativityBooks.lean#L3101) |
+| 4045 | 《道德相对主义的基础》V, p. 92 | [交谈之后仍可能没有共同根据](notes/entries/14-Velleman.md#4045) | [`aConversationMayEndWithoutAgreement`](PhilosophyLean/RelativityBooks.lean#L3114) |
+| 4046 | 《道德相对主义的基础》V, p. 98 | [第一次改变的理由仍落在出发处](notes/entries/14-Velleman.md#4046) | [`theFirstReasonForChange`](PhilosophyLean/RelativityBooks.lean#L3152) |
+| 4047 | 《道德相对主义的基础》V, pp. 98–99 | [一种生活方式通行于世界以后](notes/entries/14-Velleman.md#4047) | [`aWayOfLifeBecomingGlobal`](PhilosophyLean/RelativityBooks.lean#L3177) |
+| 4048 | 《道德相对主义的基础》V, p. 99 | [说出各自对自己的理解并听取对方](notes/entries/14-Velleman.md#4048) | [`articulatingOurSelfUnderstanding`](PhilosophyLean/RelativityBooks.lean#L3187) |
+| 4049 | 《道德相对主义的基础》V, p. 99 | [回到各自生活中试着改变](notes/entries/14-Velleman.md#4049) | [`learningByLivingDifferently`](PhilosophyLean/RelativityBooks.lean#L3200) |
+| 4050 | 《道德相对主义的基础》VI, p. 103 and n. 4 | [这一思想表象自己的主体也指回这一思想](notes/entries/14-Velleman.md#4050) | [`referenceToThisVeryThought`](PhilosophyLean/RelativityBooks.lean#L4752) |
+| 4051 | 《道德相对主义的基础》VI, pp. 103–104, 111 | [计划、交谈和独处所显出的自我构想](notes/entries/14-Velleman.md#4051) | [`whatFunctionsManifest`](PhilosophyLean/RelativityBooks.lean#L4762) |
+| 4052 | 《道德相对主义的基础》VI, p. 103 and n. 5 | [注五中关于高等猿类的条件](notes/entries/14-Velleman.md#4052) | [`higherApesConditional`](PhilosophyLean/RelativityBooks.lean#L4773) |
+| 4053 | 《道德相对主义的基础》VI, p. 105 and n. 8 | [因计划而挂画或卖画](notes/entries/14-Velleman.md#4053) | [`planGuidesFuture`](PhilosophyLean/RelativityBooks.lean#L1978) |
+| 4054 | 《道德相对主义的基础》VI, p. 106 and nn. 12–13 | [告知意向中的说话者](notes/entries/14-Velleman.md#4054) | [`tellingRecognised`](PhilosophyLean/RelativityBooks.lean#L1994) |
+| 4055 | 《道德相对主义的基础》VI, p. 108 | [共同意向中「也这样打算」的回指](notes/entries/14-Velleman.md#4055) | [`likewiseInJointIntention`](PhilosophyLean/RelativityBooks.lean#L2059) |
 | 4057 | 《道德相对主义的基础》VI, p. 109 | [共同看画时彼此在对方所见之中](notes/entries/14-Velleman.md#4057) | [`sharingTheView`](PhilosophyLean/RelativityBooks.lean#L241) |
 | 4058 | 《道德相对主义的基础》VI, p. 109 | [分不清身旁的人在看画还是读说明](notes/entries/14-Velleman.md#4058) | [`readingTheLabel`](PhilosophyLean/RelativityBooks.lean#L252) |
-| 4059 | 《道德相对主义的基础》VI, p. 108 and n. 15 | [每位后来购买者的条件中仍含传递的规定](notes/entries/14-Velleman.md#4059) | [`passingOnTheCondition`](PhilosophyLean/RelativityBooks.lean#L2086) |
-| 4060 | 《道德相对主义的基础》VI, p. 109 n. 16 | [色形保持时仍能变动的共同观看](notes/entries/14-Velleman.md#4060) | [`coloursAndShapes`](PhilosophyLean/RelativityBooks.lean#L2124) |
-| 4061 | 《道德相对主义的基础》VI, pp. 107, 110–111 | [专注于落日时仍觉察自己在独处](notes/entries/14-Velleman.md#4061) | [`attentionOnTheSunset`](PhilosophyLean/RelativityBooks.lean#L2138) |
-| 4062 | 《道德相对主义的基础》VI, pp. 103–104, 111, 117 | [从珍视相伴等活动说到珍视使之可能的能力](notes/entries/14-Velleman.md#4062) | [`valuingWhatEnables`](PhilosophyLean/RelativityBooks.lean#L2151) |
-| 4063 | 《道德相对主义的基础》VI, pp. 112–115 | [在具体的人身上体会无尽的自我指涉](notes/entries/14-Velleman.md#4063) | [`wonderAtThePerson`](PhilosophyLean/RelativityBooks.lean#L4676) |
-| 4064 | 《道德相对主义的基础》VI, pp. 115–116 | [与素不相识的人一同看画](notes/entries/14-Velleman.md#4064) | [`companyWithAStranger`](PhilosophyLean/RelativityBooks.lean#L4687) |
-| 4065 | 《道德相对主义的基础》VI, pp. 116–117 | [孤寂中所愿扩大的相伴](notes/entries/14-Velleman.md#4065) | [`longingForCompany`](PhilosophyLean/RelativityBooks.lean#L4698) |
-| 4066 | 《道德相对主义的基础》VI, p. 101 | [一种生活中全无可辨认的道德区分](notes/entries/14-Velleman.md#4066) | [`absenceOfMoralDistinctions`](PhilosophyLean/RelativityBooks.lean#L2163) |
-| 4067 | 《道德相对主义的基础》VI, pp. 116–117 | [爱、友谊与相伴中的同一人](notes/entries/14-Velleman.md#4067) | [`friendshipWithTheBeloved`](PhilosophyLean/RelativityBooks.lean#L2178) |
-| 4068 | 《道德相对主义的基础》VI, p. 117, cf. V, p. 96 | [自发协调时偏好的生活](notes/entries/14-Velleman.md#4068) | [`freeConvergence`](PhilosophyLean/RelativityBooks.lean#L3265) |
-| 4069 | 《道德相对主义的基础》VI, p. 101 | [某件令人反感的事仍被道德所许可](notes/entries/14-Velleman.md#4069) | [`permittingAnUnsavoryPractice`](PhilosophyLean/RelativityBooks.lean#L3276) |
-| 4070 | 《道德相对主义的基础》VII, pp. 119–120 | [从现在开始持久的事实](notes/entries/14-Velleman.md#4070) | [`lastingFromNow`](PhilosophyLean/RelativityBooks.lean#L2195) |
-| 4071 | 《道德相对主义的基础》VII, pp. 121–122 | [发言者已经得知议案通过而仍然发言](notes/entries/14-Velleman.md#4071) | [`stillSpeakingAware`](PhilosophyLean/RelativityBooks.lean#L2211) |
-| 4072 | 《道德相对主义的基础》VII, p. 122 | [从一到十任挑一个数](notes/entries/14-Velleman.md#4072) | [`noCorrectNumber`](PhilosophyLean/RelativityBooks.lean#L2234) |
-| 4073 | 《道德相对主义的基础》VII, pp. 123–124 | [理由到人们依其构造已经满足的地方为止](notes/entries/14-Velleman.md#4073) | [`atTheEndOfReasons`](PhilosophyLean/RelativityBooks.lean#L2222) |
-| 4074 | 《道德相对主义的基础》VII, pp. 124–125 | [陌生宗教的仪式在外人看来奇异](notes/entries/14-Velleman.md#4074) | [`fromAParticularStandpoint`](PhilosophyLean/RelativityBooks.lean#L2245) |
-| 4075 | 《道德相对主义的基础》VII, pp. 125–126 | [超出自身特殊性的愿望](notes/entries/14-Velleman.md#4075) | [`theReachOfTheAspiration`](PhilosophyLean/RelativityBooks.lean#L2257) |
+| 4059 | 《道德相对主义的基础》VI, p. 108 and n. 15 | [每位后来购买者的条件中仍含传递的规定](notes/entries/14-Velleman.md#4059) | [`passingOnTheCondition`](PhilosophyLean/RelativityBooks.lean#L2048) |
+| 4060 | 《道德相对主义的基础》VI, p. 109 n. 16 | [色形保持时仍能变动的共同观看](notes/entries/14-Velleman.md#4060) | [`coloursAndShapes`](PhilosophyLean/RelativityBooks.lean#L2086) |
+| 4061 | 《道德相对主义的基础》VI, pp. 107, 110–111 | [专注于落日时仍觉察自己在独处](notes/entries/14-Velleman.md#4061) | [`attentionOnTheSunset`](PhilosophyLean/RelativityBooks.lean#L2100) |
+| 4062 | 《道德相对主义的基础》VI, pp. 103–104, 111, 117 | [从珍视相伴等活动说到珍视使之可能的能力](notes/entries/14-Velleman.md#4062) | [`valuingWhatEnables`](PhilosophyLean/RelativityBooks.lean#L2113) |
+| 4063 | 《道德相对主义的基础》VI, pp. 112–115 | [在具体的人身上体会无尽的自我指涉](notes/entries/14-Velleman.md#4063) | [`wonderAtThePerson`](PhilosophyLean/RelativityBooks.lean#L4783) |
+| 4064 | 《道德相对主义的基础》VI, pp. 115–116 | [与素不相识的人一同看画](notes/entries/14-Velleman.md#4064) | [`companyWithAStranger`](PhilosophyLean/RelativityBooks.lean#L4794) |
+| 4065 | 《道德相对主义的基础》VI, pp. 116–117 | [孤寂中所愿扩大的相伴](notes/entries/14-Velleman.md#4065) | [`longingForCompany`](PhilosophyLean/RelativityBooks.lean#L4805) |
+| 4066 | 《道德相对主义的基础》VI, p. 101 | [一种生活中全无可辨认的道德区分](notes/entries/14-Velleman.md#4066) | [`absenceOfMoralDistinctions`](PhilosophyLean/RelativityBooks.lean#L2125) |
+| 4067 | 《道德相对主义的基础》VI, pp. 116–117 | [爱、友谊与相伴中的同一人](notes/entries/14-Velleman.md#4067) | [`friendshipWithTheBeloved`](PhilosophyLean/RelativityBooks.lean#L2140) |
+| 4068 | 《道德相对主义的基础》VI, p. 117, cf. V, p. 96 | [自发协调时偏好的生活](notes/entries/14-Velleman.md#4068) | [`freeConvergence`](PhilosophyLean/RelativityBooks.lean#L3279) |
+| 4069 | 《道德相对主义的基础》VI, p. 101 | [某件令人反感的事仍被道德所许可](notes/entries/14-Velleman.md#4069) | [`permittingAnUnsavoryPractice`](PhilosophyLean/RelativityBooks.lean#L3290) |
+| 4070 | 《道德相对主义的基础》VII, pp. 119–120 | [从现在开始持久的事实](notes/entries/14-Velleman.md#4070) | [`lastingFromNow`](PhilosophyLean/RelativityBooks.lean#L2157) |
+| 4071 | 《道德相对主义的基础》VII, pp. 121–122 | [发言者已经得知议案通过而仍然发言](notes/entries/14-Velleman.md#4071) | [`stillSpeakingAware`](PhilosophyLean/RelativityBooks.lean#L2173) |
+| 4072 | 《道德相对主义的基础》VII, p. 122 | [从一到十任挑一个数](notes/entries/14-Velleman.md#4072) | [`noCorrectNumber`](PhilosophyLean/RelativityBooks.lean#L2196) |
+| 4073 | 《道德相对主义的基础》VII, pp. 123–124 | [理由到人们依其构造已经满足的地方为止](notes/entries/14-Velleman.md#4073) | [`atTheEndOfReasons`](PhilosophyLean/RelativityBooks.lean#L2184) |
+| 4074 | 《道德相对主义的基础》VII, pp. 124–125 | [陌生宗教的仪式在外人看来奇异](notes/entries/14-Velleman.md#4074) | [`fromAParticularStandpoint`](PhilosophyLean/RelativityBooks.lean#L2207) |
+| 4075 | 《道德相对主义的基础》VII, pp. 125–126 | [超出自身特殊性的愿望](notes/entries/14-Velleman.md#4075) | [`theReachOfTheAspiration`](PhilosophyLean/RelativityBooks.lean#L2219) |
 | 4076 | 《道德相对主义的基础》VII, p. 127 | [各自从已经形成的道德出发](notes/entries/14-Velleman.md#4076) | [`fromEachExistingMorality`](PhilosophyLean/RelativityBooks.lean#L266) |
 | 4077 | 《道德相对主义的基础》VII, p. 119 | [麦克白所说的故事和讲故事的尝试](notes/entries/14-Velleman.md#4077) | [`theTaleAndItsTelling`](PhilosophyLean/RelativityBooks.lean#L229) |
-| 4078 | 《道德相对主义的基础》VII, pp. 120–121 | [为缓解头痛而服药](notes/entries/14-Velleman.md#4078) | [`takingAspirin`](PhilosophyLean/RelativityBooks.lean#L2270) |
-| 4079 | 《道德相对主义的基础》VII, p. 121 | [有了自我意识的老鼠仍旧过老鼠的生活](notes/entries/14-Velleman.md#4079) | [`theMouseRemainsAMouse`](PhilosophyLean/RelativityBooks.lean#L2281) |
-| 4080 | 《道德相对主义的基础》VII, pp. 126–127 | [末段所转述的归谬论证](notes/entries/14-Velleman.md#4080) | [`theReductioHeReports`](PhilosophyLean/RelativityBooks.lean#L2306) |
-| 4081 | 《道德相对主义的基础》VII, p. 127 | [相信道德进步是可能的](notes/entries/14-Velleman.md#4081) | [`theBeliefThatSuffices`](PhilosophyLean/RelativityBooks.lean#L2319) |
-| 4082 | 《道德相对主义的基础》VII, p. 127 | [从已经取得的进步继续](notes/entries/14-Velleman.md#4082) | [`aspiringToProgress`](PhilosophyLean/RelativityBooks.lean#L3286) |
-| 4083 | 《道德相对主义的基础》VII, p. 127 | [由道德的共同作用说到这种作用的价值](notes/entries/14-Velleman.md#4083) | [`aFunctionAndItsValue`](PhilosophyLean/RelativityBooks.lean#L3336) |
-| 4084 | 《道德相对主义的基础》VII, p. 127 | [结成共同体所共有的规范和价值](notes/entries/14-Velleman.md#4084) | [`normsInACommunity`](PhilosophyLean/RelativityBooks.lean#L3321) |
-| 4085 | 《道德相对主义的基础》VII, p. 127, cf. V, pp. 98–99 | [从共同作用到各自发展时仍有的地方性](notes/entries/14-Velleman.md#4085) | [`developingWithoutConvergence`](PhilosophyLean/RelativityBooks.lean#L3346) |
-| 4086 | 《道德相对主义的基础》VII, pp. 126–127 | [归谬所需的要求在何处落空](notes/entries/14-Velleman.md#4086) | [`seriousnessWithLocalValidity`](PhilosophyLean/RelativityBooks.lean#L3366) |
-| 4087 | 《道德相对主义的基础》II, pp. 11–14 | [玩家通过化身行动](notes/entries/14-Velleman.md#4087) | [`actingWithAvatar`](PhilosophyLean/RelativityBooks.lean#L5630) |
-| 4088 | 《道德相对主义的基础》II, p. 21 | [同一心灵的两种自我构想](notes/entries/14-Velleman.md#4088) | [`selvesOfOneMind`](PhilosophyLean/RelativityBooks.lean#L5656) |
+| 4078 | 《道德相对主义的基础》VII, pp. 120–121 | [为缓解头痛而服药](notes/entries/14-Velleman.md#4078) | [`takingAspirin`](PhilosophyLean/RelativityBooks.lean#L2232) |
+| 4079 | 《道德相对主义的基础》VII, p. 121 | [有了自我意识的老鼠仍旧过老鼠的生活](notes/entries/14-Velleman.md#4079) | [`theMouseRemainsAMouse`](PhilosophyLean/RelativityBooks.lean#L2243) |
+| 4080 | 《道德相对主义的基础》VII, pp. 126–127 | [末段所转述的归谬论证](notes/entries/14-Velleman.md#4080) | [`theReductioHeReports`](PhilosophyLean/RelativityBooks.lean#L2268) |
+| 4081 | 《道德相对主义的基础》VII, p. 127 | [相信道德进步是可能的](notes/entries/14-Velleman.md#4081) | [`theBeliefThatSuffices`](PhilosophyLean/RelativityBooks.lean#L2281) |
+| 4082 | 《道德相对主义的基础》VII, p. 127 | [从已经取得的进步继续](notes/entries/14-Velleman.md#4082) | [`aspiringToProgress`](PhilosophyLean/RelativityBooks.lean#L3300) |
+| 4083 | 《道德相对主义的基础》VII, p. 127 | [由道德的共同作用说到这种作用的价值](notes/entries/14-Velleman.md#4083) | [`aFunctionAndItsValue`](PhilosophyLean/RelativityBooks.lean#L3350) |
+| 4084 | 《道德相对主义的基础》VII, p. 127 | [结成共同体所共有的规范和价值](notes/entries/14-Velleman.md#4084) | [`normsInACommunity`](PhilosophyLean/RelativityBooks.lean#L3335) |
+| 4085 | 《道德相对主义的基础》VII, p. 127, cf. V, pp. 98–99 | [从共同作用到各自发展时仍有的地方性](notes/entries/14-Velleman.md#4085) | [`developingWithoutConvergence`](PhilosophyLean/RelativityBooks.lean#L3360) |
+| 4086 | 《道德相对主义的基础》VII, pp. 126–127 | [归谬所需的要求在何处落空](notes/entries/14-Velleman.md#4086) | [`seriousnessWithLocalValidity`](PhilosophyLean/RelativityBooks.lean#L3380) |
+| 4087 | 《道德相对主义的基础》II, pp. 11–14 | [玩家通过化身行动](notes/entries/14-Velleman.md#4087) | [`actingWithAvatar`](PhilosophyLean/RelativityBooks.lean#L5737) |
+| 4088 | 《道德相对主义的基础》II, p. 21 | [同一心灵的两种自我构想](notes/entries/14-Velleman.md#4088) | [`selvesOfOneMind`](PhilosophyLean/RelativityBooks.lean#L5763) |
 | 4089 | 《道德相对主义的基础》III.1, p. 33 n. 21 | [互惠关系中受损者所能期待的补偿](notes/entries/14-Velleman.md#4089) | [`claimInReciprocity`](PhilosophyLean/RelativityBooks.lean#L73) |
 | 4090 | 《道德相对主义的基础》V, pp. 79–81 | [同一项需要怎样成为不同做法的理由](notes/entries/14-Velleman.md#4090) | [`needingShelter`](PhilosophyLean/RelativityBooks.lean#L158) |
 | 4091 | 《道德相对主义的基础》V, pp. 81–83 | [从所处视角考虑理由](notes/entries/14-Velleman.md#4091) | [`guidedFromAPerspective`](PhilosophyLean/RelativityBooks.lean#L184) |
 | 4092 | 《道德相对主义的基础》V, pp. 83–85 | [交往所需的相互理解](notes/entries/14-Velleman.md#4092) | [`socialityAndInterpretation`](PhilosophyLean/RelativityBooks.lean#L196) |
 | 4093 | 《道德相对主义的基础》V, pp. 84–85, 93–94 | [解读他人与使他人能够解读自己](notes/entries/14-Velleman.md#4093) | [`charityAndGenerosity`](PhilosophyLean/RelativityBooks.lean#L206) |
-| 4094 | 《道德相对主义的基础》III.2, pp. 37–38 | [「我们这里讲西班牙语」随地点所说的事](notes/entries/14-Velleman.md#4094) | [`languageHereAndThere`](PhilosophyLean/RelativityBooks.lean#L1568) |
-| 4095 | 《道德相对主义的基础》III.2, pp. 37–40 | [要让当地听者听懂时的语言指引](notes/entries/14-Velleman.md#4095) | [`languageOfInterlocutors`](PhilosophyLean/RelativityBooks.lean#L1599) |
-| 4098 | 《道德相对主义的基础》IV, p. 72 | [观光、登山和居家三项偏好的次序](notes/entries/14-Velleman.md#4098) | [`threePreferencesInACircle`](PhilosophyLean/RelativityBooks.lean#L1946) |
-| 4099 | 《道德相对主义的基础》VI, pp. 104–105 | [挂画计划里的施事者](notes/entries/14-Velleman.md#4099) | [`hangingTogether`](PhilosophyLean/RelativityBooks.lean#L2003) |
-| 4100 | 《道德相对主义的基础》VI, p. 108 and n. 15 | [一本书再转手时随之传下的条件](notes/entries/14-Velleman.md#4100) | [`uponResale`](PhilosophyLean/RelativityBooks.lean#L2072) |
-| 4101 | 《道德相对主义的基础》VI, pp. 109–110, n. 16 | [同伴移开目光时观看经验中的变化](notes/entries/14-Velleman.md#4101) | [`lookingAway`](PhilosophyLean/RelativityBooks.lean#L2111) |
-| 4102 | 《道德相对主义的基础》VII, p. 126, cf. pp. 124–125 | [维勒曼说做大卫·维勒曼便足够](notes/entries/14-Velleman.md#4102) | [`beingThisParticularPerson`](PhilosophyLean/RelativityBooks.lean#L2296) |
-| 4103 | 《道德相对主义的基础》V, p. 92 | [同一生活中的其他风习](notes/entries/14-Velleman.md#4103) | [`otherMoresWithinTheSameWayOfLife`](PhilosophyLean/RelativityBooks.lean#L3076) |
-| 4104 | 《道德相对主义的基础》V, p. 98 and n. 24 | [逐次改变各有当时的根据](notes/entries/14-Velleman.md#4104) | [`eachRevisionFromWhereItStarts`](PhilosophyLean/RelativityBooks.lean#L3126) |
-| 4105 | 《道德相对主义的基础》V, p. 98 | [最后一次改变所据的生活方式](notes/entries/14-Velleman.md#4105) | [`howTheLastChangeIsUnderstood`](PhilosophyLean/RelativityBooks.lean#L3151) |
-| 4106 | 《道德相对主义的基础》VII, pp. 119, 121–122 | [已经听出是录音后还在求婚](notes/entries/14-Velleman.md#4106) | [`theRecordedVoice`](PhilosophyLean/RelativityBooks.lean#L3298) |
-| 4107 | 《道德相对主义的基础》VII, p. 127, cf. I, p. 3 | [多种道德共同起的作用](notes/entries/14-Velleman.md#4107) | [`theQuestionOfAFunction`](PhilosophyLean/RelativityBooks.lean#L3310) |
+| 4094 | 《道德相对主义的基础》III.2, pp. 37–38 | [「我们这里讲西班牙语」随地点所说的事](notes/entries/14-Velleman.md#4094) | [`languageHereAndThere`](PhilosophyLean/RelativityBooks.lean#L1560) |
+| 4095 | 《道德相对主义的基础》III.2, pp. 37–40 | [要让当地听者听懂时的语言指引](notes/entries/14-Velleman.md#4095) | [`languageOfInterlocutors`](PhilosophyLean/RelativityBooks.lean#L1591) |
+| 4098 | 《道德相对主义的基础》IV, p. 72 | [观光、登山和居家三项偏好的次序](notes/entries/14-Velleman.md#4098) | [`threePreferencesInACircle`](PhilosophyLean/RelativityBooks.lean#L1908) |
+| 4099 | 《道德相对主义的基础》VI, pp. 104–105 | [挂画计划里的施事者](notes/entries/14-Velleman.md#4099) | [`hangingTogether`](PhilosophyLean/RelativityBooks.lean#L1965) |
+| 4100 | 《道德相对主义的基础》VI, p. 108 and n. 15 | [一本书再转手时随之传下的条件](notes/entries/14-Velleman.md#4100) | [`uponResale`](PhilosophyLean/RelativityBooks.lean#L2034) |
+| 4101 | 《道德相对主义的基础》VI, pp. 109–110, n. 16 | [同伴移开目光时观看经验中的变化](notes/entries/14-Velleman.md#4101) | [`lookingAway`](PhilosophyLean/RelativityBooks.lean#L2073) |
+| 4102 | 《道德相对主义的基础》VII, p. 126, cf. pp. 124–125 | [维勒曼说做大卫·维勒曼便足够](notes/entries/14-Velleman.md#4102) | [`beingThisParticularPerson`](PhilosophyLean/RelativityBooks.lean#L2258) |
+| 4103 | 《道德相对主义的基础》V, p. 92 | [同一生活中的其他风习](notes/entries/14-Velleman.md#4103) | [`otherMoresWithinTheSameWayOfLife`](PhilosophyLean/RelativityBooks.lean#L3090) |
+| 4104 | 《道德相对主义的基础》V, p. 98 and n. 24 | [逐次改变各有当时的根据](notes/entries/14-Velleman.md#4104) | [`eachRevisionFromWhereItStarts`](PhilosophyLean/RelativityBooks.lean#L3140) |
+| 4105 | 《道德相对主义的基础》V, p. 98 | [最后一次改变所据的生活方式](notes/entries/14-Velleman.md#4105) | [`howTheLastChangeIsUnderstood`](PhilosophyLean/RelativityBooks.lean#L3165) |
+| 4106 | 《道德相对主义的基础》VII, pp. 119, 121–122 | [已经听出是录音后还在求婚](notes/entries/14-Velleman.md#4106) | [`theRecordedVoice`](PhilosophyLean/RelativityBooks.lean#L3312) |
+| 4107 | 《道德相对主义的基础》VII, p. 127, cf. I, p. 3 | [多种道德共同起的作用](notes/entries/14-Velleman.md#4107) | [`theQuestionOfAFunction`](PhilosophyLean/RelativityBooks.lean#L3324) |
+| 4112 | 《知识与人的关切》Ch. 1, p. 14 | [已知年份的把握和对找猫的用处](notes/entries/15-Weatherson.md#4112) | [`hannibalAndTheCat`](PhilosophyLean/RelativityBooks.lean#L950) |
+| 4113 | 《知识与人的关切》Ch. 1, pp. 7, 19–20 | [晚餐的准备和低于确定性的门槛](notes/entries/15-Weatherson.md#4113) | [`startingWithAnAllergyJudgment`](PhilosophyLean/RelativityBooks.lean#L960) |
+| 4114 | 《知识与人的关切》Ch. 1, p. 20 | [估计 p 的概率时取 p 为已定](notes/entries/15-Weatherson.md#4114) | [`inquiringIntoTheProbability`](PhilosophyLean/RelativityBooks.lean#L972) |
+| 4118 | 《知识与人的关切》Ch. 2, pp. 34–35 | [最后一答在所考察的说法中应有的地位](notes/entries/15-Weatherson.md#4118) | [`chamariLastAssent`](PhilosophyLean/RelativityBooks.lean#L1212) |
+| 4119 | 《知识与人的关切》Ch. 2, pp. 36–38 | [拒赌的说明和先前闲谈中的断言](notes/entries/15-Weatherson.md#4119) | [`contextualistAssertion`](PhilosophyLean/RelativityBooks.lean#L1222) |
+| 4121 | 《知识与人的关切》Ch. 2, p. 43 | [给正确计算一列权重一](notes/entries/15-Weatherson.md#4121) | [`arithmeticBlueUnitWeight`](PhilosophyLean/RelativityBooks.lean#L1242) |
+| 4122 | 《知识与人的关切》Ch. 2, pp. 44–45 | [按证据概率不足解释时对平常证据的影响](notes/entries/15-Weatherson.md#4122) | [`parveenEvidence`](PhilosophyLean/RelativityBooks.lean#L1254) |
+| 4124 | 《知识与人的关切》Ch. 2, pp. 47–48 | [费用多低时先查更合算](notes/entries/15-Weatherson.md#4124) | [`cheapSearch`](PhilosophyLean/RelativityBooks.lean#L370) |
+| 4125 | 《知识与人的关切》Ch. 2, p. 51, cf. Ch. 9, pp. 238–239 | [史书记载在两项考察中所起的作用](notes/entries/15-Weatherson.md#4125) | [`historyAndTheBook`](PhilosophyLean/RelativityBooks.lean#L1266) |
+| 4126 | 《知识与人的关切》Ch. 2, pp. 47–48 | [直接作答多得、少得和打平的条件](notes/entries/15-Weatherson.md#4126) | [`darjaPayoffs`](PhilosophyLean/RelativityBooks.lean#L1277) |
+| 4127 | 《知识与人的关切》Ch. 2, pp. 52–53 | [两项必要条件放在一起](notes/entries/15-Weatherson.md#4127) | [`attributionRequirements`](PhilosophyLean/RelativityBooks.lean#L1291) |
+| 4128 | 《知识与人的关切》Ch. 2, pp. 49–50 | [阿妮莎考虑假如参赛会怎么选](notes/entries/15-Weatherson.md#4128) | [`anisaMusing`](PhilosophyLean/RelativityBooks.lean#L1306) |
+| 4129 | 《知识与人的关切》Ch. 3, pp. 55, 62–65 | [表 3.1 的支配关系用到了哪一年的事实](notes/entries/15-Weatherson.md#4129) | [`sullyTableAndTheYear`](PhilosophyLean/RelativityBooks.lean#L1680) |
+| 4130 | 《知识与人的关切》Ch. 3, pp. 55–56, 58–60 | [同一件事在两项探究中是否被当作已定](notes/entries/15-Weatherson.md#4130) | [`mapsAndBeliefs`](PhilosophyLean/RelativityBooks.lean#L1696) |
+| 4131 | 《知识与人的关切》Ch. 3, pp. 59–62 | [徒步用图的要求和斯塔比所做的事](notes/entries/15-Weatherson.md#4131) | [`stubbornHiker`](PhilosophyLean/RelativityBooks.lean#L1706) |
+| 4132 | 《知识与人的关切》Ch. 3, pp. 62–65 | [本季两列都肯定往届夺冠](notes/entries/15-Weatherson.md#4132) | [`sullyColumns`](PhilosophyLean/RelativityBooks.lean#L1722) |
+| 4133 | 《知识与人的关切》Ch. 3, pp. 66–67 | [答数同为二时的作答根据](notes/entries/15-Weatherson.md#4133) | [`answerAndGrounds`](PhilosophyLean/RelativityBooks.lean#L1738) |
+| 4135 | 《知识与人的关切》Ch. 3, pp. 70–71 | [问话相同而所要的精度有别](notes/entries/15-Weatherson.md#4135) | [`questionsAndAnswers`](PhilosophyLean/RelativityBooks.lean#L2327) |
+| 4138 | 《知识与人的关切》Ch. 3, pp. 74–75 | [在给定诊断的条件下采用答复](notes/entries/15-Weatherson.md#4138) | [`adviceOnSupposition`](PhilosophyLean/RelativityBooks.lean#L2369) |
+| 4139 | 《知识与人的关切》Ch. 3, pp. 65–69 | [当前考虑的题目和对蓝字答真的判断](notes/entries/15-Weatherson.md#4139) | [`anisaConditionalAnswer`](PhilosophyLean/RelativityBooks.lean#L408) |
+| 4140 | 《知识与人的关切》Ch. 3, pp. 75–76 | [在旧说中代入恒真式](notes/entries/15-Weatherson.md#4140) | [`emptyAntecedent`](PhilosophyLean/RelativityBooks.lean#L2388) |
+| 4142 | 《知识与人的关切》Ch. 3, p. 77 | [实况也是可能发生的情形](notes/entries/15-Weatherson.md#4142) | [`actualityAndPossibility`](PhilosophyLean/RelativityBooks.lean#L2404) |
+| 4148 | 《知识与人的关切》Ch. 3, p. 83 | [保留一个零权重的可能时](notes/entries/15-Weatherson.md#4148) | [`zeroWeightComparison`](PhilosophyLean/RelativityBooks.lean#L2512) |
+| 4152 | 《知识与人的关切》Ch. 4, pp. 89–90 | [从正确相信到正当地采用](notes/entries/15-Weatherson.md#4152) | [`correctnessInInquiry`](PhilosophyLean/RelativityBooks.lean#L2558) |
+| 4158 | 《知识与人的关切》Ch. 4, pp. 94–98 | [双方分别根据自己所知作推理](notes/entries/15-Weatherson.md#4158) | [`mutualExclusion`](PhilosophyLean/RelativityBooks.lean#L1033) |
+| 4159 | 《知识与人的关切》Ch. 4, pp. 99–100, cf. Ch. 9, pp. 238–239 | [证据的变化和基本理由](notes/entries/15-Weatherson.md#4159) | [`evidenceAndExclusion`](PhilosophyLean/RelativityBooks.lean#L1057) |
+| 4162 | 《知识与人的关切》Ch. 4, pp. 98–99 | [在合写的一栏中区分聚会的后果](notes/entries/15-Weatherson.md#4162) | [`unlistedWinner`](PhilosophyLean/RelativityBooks.lean#L1074) |
+| 4163 | 《知识与人的关切》Ch. 4, pp. 102–103 | [表 4.4 中选蓝答真的优势](notes/entries/15-Weatherson.md#4163) | [`blueOnTableFour`](PhilosophyLean/RelativityBooks.lean#L1084) |
+| 4164 | 《知识与人的关切》Ch. 4, pp. 104–105 | [在同一项探究里比较可信程度](notes/entries/15-Weatherson.md#4164) | [`inquiryAndLikelihood`](PhilosophyLean/RelativityBooks.lean#L473) |
+| 4165 | 《知识与人的关切》Ch. 4, pp. 108–110 | [推理中的预设](notes/entries/15-Weatherson.md#4165) | [`adaInference`](PhilosophyLean/RelativityBooks.lean#L1317) |
+| 4166 | 《知识与人的关切》Ch. 4, pp. 111–112, 117–118 | [用两张表分开记录各自的许可](notes/entries/15-Weatherson.md#4166) | [`separateUses`](PhilosophyLean/RelativityBooks.lean#L488) |
+| 4167 | 《知识与人的关切》Ch. 4, pp. 115–117, 123 | [从同一张非空表保留逐列后果](notes/entries/15-Weatherson.md#4167) | [`sharedConsequence`](PhilosophyLean/RelativityBooks.lean#L500) |
+| 4170 | 《知识与人的关切》Ch. 4, pp. 118–123 | [能分别用却不能合用](notes/entries/15-Weatherson.md#4170) | [`mortenJointLimit`](PhilosophyLean/RelativityBooks.lean#L1370) |
+| 4172 | 《知识与人的关切》Ch. 5, p. 130 | [只经由《卫报》得知报道](notes/entries/15-Weatherson.md#4172) | [`reportingAndChecking`](PhilosophyLean/RelativityBooks.lean#L2618) |
+| 4174 | 《知识与人的关切》Ch. 5, pp. 133–135 | [科学讨论中还要找的数据](notes/entries/15-Weatherson.md#4174) | [`publicEvidence`](PhilosophyLean/RelativityBooks.lean#L2637) |
+| 4175 | 《知识与人的关切》Ch. 5, p. 135, cf. Ch. 9, pp. 235–237 | [三英里、四英里和五英里](notes/entries/15-Weatherson.md#4175) | [`additionalEvidence`](PhilosophyLean/RelativityBooks.lean#L2649) |
+| 4179 | 《知识与人的关切》Ch. 5, pp. 138–140 | [只作小改动时](notes/entries/15-Weatherson.md#4179) | [`locallySettled`](PhilosophyLean/RelativityBooks.lean#L2680) |
+| 4181 | 《知识与人的关切》Ch. 5, pp. 141–143 | [查记忆差错和再查十六次误读](notes/entries/15-Weatherson.md#4181) | [`checkingTheChart`](PhilosophyLean/RelativityBooks.lean#L2705) |
+| 4190 | 《知识与人的关切》Ch. 6, pp. 155, 157 | [纸钞与第八张的期望收益](notes/entries/15-Weatherson.md#4190) | [`plasticAndPaper`](PhilosophyLean/RelativityBooks.lean#L2816) |
+| 4194 | 《知识与人的关切》Ch. 6, pp. 165–166 | [同一组间次序下改换办法的结果](notes/entries/15-Weatherson.md#4194) | [`switchingProcedure`](PhilosophyLean/RelativityBooks.lean#L2847) |
+| 4196 | 《知识与人的关切》Ch. 6, pp. 171–172 | [观察资料齐备时尚未知道的路线](notes/entries/15-Weatherson.md#4196) | [`observationsAndRoute`](PhilosophyLean/RelativityBooks.lean#L2875) |
+| 4197 | 《知识与人的关切》Ch. 6, pp. 171–175 | [以两种起点表示同一个问题](notes/entries/15-Weatherson.md#4197) | [`limitedProblem`](PhilosophyLean/RelativityBooks.lean#L2886) |
+| 4198 | 《知识与人的关切》Ch. 6, pp. 173–174 | [正确作答的奖额和判定费](notes/entries/15-Weatherson.md#4198) | [`payToCompute`](PhilosophyLean/RelativityBooks.lean#L2898) |
+| 4200 | 《知识与人的关切》Ch. 6, pp. 159–161, 176–178 | [损失相同时计入可查出的风险和检查代价](notes/entries/15-Weatherson.md#4200) | [`costsOfChecking`](PhilosophyLean/RelativityBooks.lean#L590) |
+| 4207 | 《知识与人的关切》Ch. 7, pp. 188–190 | [在一处完整说明知识而不处处蕴涵知识](notes/entries/15-Weatherson.md#4207) | [`buildingWithoutEntailment`](PhilosophyLean/RelativityBooks.lean#L2972) |
+| 4208 | 《知识与人的关切》Ch. 7, p. 192 | [关切改变所容易到达的地方](notes/entries/15-Weatherson.md#4208) | [`placesWithinReach`](PhilosophyLean/RelativityBooks.lean#L2985) |
+| 4209 | 《知识与人的关切》Ch. 7, pp. 192–193 | [当次正确而方法在环境中常出错](notes/entries/15-Weatherson.md#4209) | [`frequentErrorInAnEnvironment`](PhilosophyLean/RelativityBooks.lean#L2999) |
+| 4214 | 《知识与人的关切》Ch. 8, pp. 197–199 | [信封在不同选择中的作用](notes/entries/15-Weatherson.md#4214) | [`envelopeAcrossDecisions`](PhilosophyLean/RelativityBooks.lean#L3453) |
+| 4215 | 《知识与人的关切》Ch. 8, pp. 198–199 | [正确判断金额时仍会接受](notes/entries/15-Weatherson.md#4215) | [`failingToReconsider`](PhilosophyLean/RelativityBooks.lean#L3483) |
+| 4216 | 《知识与人的关切》Ch. 5, pp. 145–146, cf. Ch. 8, pp. 196–197, 199–200, 216 | [误判赌约与对年份的归知](notes/entries/15-Weatherson.md#4216) | [`dateBeliefAndRisk`](PhilosophyLean/RelativityBooks.lean#L3495) |
+| 4220 | 《知识与人的关切》Ch. 8, pp. 201–202 | [押 A 对押 B 的弱支配](notes/entries/15-Weatherson.md#4220) | [`anyOutcomeAndAHead`](PhilosophyLean/RelativityBooks.lean#L3581) |
+| 4221 | 《知识与人的关切》Ch. 8, pp. 201–202 | [信度已满时尚须加入的可能性前提](notes/entries/15-Weatherson.md#4221) | [`takingTheExceptionAsPossible`](PhilosophyLean/RelativityBooks.lean#L3593) |
+| 4230 | 《知识与人的关切》Ch. 8, pp. 206–208 | [从已知的理性排除严格多得的那一列](notes/entries/15-Weatherson.md#4230) | [`whenRationalityFixesTheMove`](PhilosophyLean/RelativityBooks.lean#L3764) |
+| 4239 | 《知识与人的关切》Ch. 8, pp. 208–209 | [观察者赋予正权的一次向下选择](notes/entries/15-Weatherson.md#4239) | [`witnessForTheObserver`](PhilosophyLean/RelativityBooks.lean#L6073) |
+| 4240 | 《知识与人的关切》Ch. 8, pp. 206, 208–209 | [B 也给 A 向下正权时的选择](notes/entries/15-Weatherson.md#4240) | [`agreeingWithAnObserver`](PhilosophyLean/RelativityBooks.lean#L6103) |
+| 4241 | 《知识与人的关切》Ch. 8, pp. 208–209 | [不排除 B 同自己有相同信度的条件](notes/entries/15-Weatherson.md#4241) | [`probabilityOfAgreement`](PhilosophyLean/RelativityBooks.lean#L6116) |
+| 4245 | 《知识与人的关切》Ch. 8, pp. 212–213 | [由信度归信与由答复归信](notes/entries/15-Weatherson.md#4245) | [`bothAttitudesUnderTheThreshold`](PhilosophyLean/RelativityBooks.lean#L3801) |
+| 4246 | 《知识与人的关切》Ch. 8, p. 212 | [事情落空时的机会报告与信念](notes/entries/15-Weatherson.md#4246) | [`anAccurateChanceReport`](PhilosophyLean/RelativityBooks.lean#L3811) |
+| 4248 | 《知识与人的关切》Ch. 8, pp. 213–214 | [保持反思认可的条件逐例移用门槛](notes/entries/15-Weatherson.md#4248) | [`strictCrossingsTransfer`](PhilosophyLean/RelativityBooks.lean#L3830) |
+| 4261 | 《知识与人的关切》Ch. 9, pp. 221–222, 232 | [书中两种输额各自通过的配合](notes/entries/15-Weatherson.md#4261) | [`changingTheLoss`](PhilosophyLean/RelativityBooks.lean#L736) |
+| 4269 | 《知识与人的关切》Ch. 9, pp. 221, 225 | [表 9.2 中当事人不能同时报准的数](notes/entries/15-Weatherson.md#4269) | [`theUnsettledBetValue`](PhilosophyLean/RelativityBooks.lean#L3969) |
+| 4298 | 《知识与人的关切》Ch. 9, pp. 224, 227, 232 | [经由共有信号到达取兔收益为负的状态](notes/entries/15-Weatherson.md#4298) | [`sharedSignalAndDominance`](PhilosophyLean/RelativityBooks.lean#L4183) |
+| 4310 | 《知识与人的关切》Ch. 9, pp. 239–241 | [保留 p、记得出处与另求印证](notes/entries/15-Weatherson.md#4310) | [`jaidynAfterTheReport`](PhilosophyLean/RelativityBooks.lean#L4226) |
+| 4324 | 《知识与人的关切》Ch. 9, pp. 237–239 | [把仍记得的各项与 C 合用](notes/entries/15-Weatherson.md#4324) | [`birdAndCurrentStartingPoints`](PhilosophyLean/RelativityBooks.lean#L4245) |
+| 4326 | 《知识与人的关切》Ch. 9, pp. 238–239 | [同一记载的来历与两次使用](notes/entries/15-Weatherson.md#4326) | [`dependenceOnTheUse`](PhilosophyLean/RelativityBooks.lean#L4273) |
+| 4329 | 《知识与人的关切》Ch. 9, pp. 243–244 | [以同一种书面形式传来的内容能有不同的直接作用](notes/entries/15-Weatherson.md#4329) | [`usesOfWrittenTestimony`](PhilosophyLean/RelativityBooks.lean#L4306) |
+| 4332 | 《知识与人的关切》Ch. 10, p. 247 | [密码 220348 和可照着做的方法](notes/entries/15-Weatherson.md#4332) | [`enteringThePasscode`](PhilosophyLean/RelativityBooks.lean#L4348) |
+| 4334 | 《知识与人的关切》Ch. 10, pp. 247–248 | [达到目的的唯一手段](notes/entries/15-Weatherson.md#4334) | [`meansAndIntention`](PhilosophyLean/RelativityBooks.lean#L791) |
+| 4335 | 《知识与人的关切》Ch. 10, pp. 248–249 | [把行动不改变分列的条件用于比较](notes/entries/15-Weatherson.md#4335) | [`partitionAndPreference`](PhilosophyLean/RelativityBooks.lean#L810) |
+| 4337 | 《知识与人的关切》Ch. 10, pp. 248–250 | [证据强度的两项要求怎样衔接](notes/entries/15-Weatherson.md#4337) | [`ascriptionAcrossStrengths`](PhilosophyLean/RelativityBooks.lean#L4366) |
+| 4338 | 《知识与人的关切》Ch. 4, pp. 95–97, cf. Ch. 10, pp. 248–249 | [容许相差一份销量时的第二轮](notes/entries/15-Weatherson.md#4338) | [`oneSaleInTheSecondTable`](PhilosophyLean/RelativityBooks.lean#L4380) |
+| 4357 | 《知识与人的关切》Ch. 8, pp. 202, 215 | [排除那一列时条件答复改变](notes/entries/15-Weatherson.md#4357) | [`dominanceQuestionOnTheCoins`](PhilosophyLean/RelativityBooks.lean#L3565) |
+| 4363 | 《知识与人的关切》Ch. 9, p. 231 | [先定偏差与先定轮数](notes/entries/15-Weatherson.md#4363) | [`individualAndUniformRounds`](PhilosophyLean/RelativityBooks.lean#L4136) |
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [承认中尚缺的两项行动](systems/VARIANTS.md#v6) | [`missingActs`](systems/Transitions.lean#L99) |
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [各自对自己和对方的行动](systems/VARIANTS.md#v7) | [`requiredActs`](systems/Transitions.lean#L106) |
 | 正文附证 | 《从经验主义到表达主义》第二章第 107–108 页 | [日光下复查同一条领带](systems/VARIANTS.md#v22) | [`correctingJohn`](systems/Practice.lean#L74) |

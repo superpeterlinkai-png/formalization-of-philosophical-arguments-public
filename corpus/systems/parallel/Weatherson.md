@@ -666,7 +666,7 @@ Change Evidentialism 限定原来的态度合理。把某一命题的正反证�
 
 ### units
 
-[《答评论者》2026 年稿 §2.1，星号式](<https://brian.weatherson.org/quarto/posts/kahis-symposium/reply.html>) · [正文第 267 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L267) · [Lean 第 364 行](../arguments/Weatherson.lean#L364)
+[《答评论者》2026 年稿 §2.1，星号式](<https://brian.weatherson.org/quarto/posts/kahis-symposium/reply.html>) · [正文第 275 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L275) · [Lean 第 364 行](../arguments/Weatherson.lean#L364)
 
 > two (salient) options
 
@@ -684,7 +684,7 @@ Change Evidentialism 限定原来的态度合理。把某一命题的正反证�
 
 ### exposure
 
-[《答评论者》§2.1，得失比例](<https://brian.weatherson.org/quarto/posts/kahis-symposium/reply.html>) · [正文第 269 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L269) · [Lean 第 373 行](../arguments/Weatherson.lean#L373)
+[《答评论者》§2.1，得失比例](<https://brian.weatherson.org/quarto/posts/kahis-symposium/reply.html>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L277) · [Lean 第 373 行](../arguments/Weatherson.lean#L373)
 
 > how much one might lose
 
@@ -704,7 +704,7 @@ Change Evidentialism 限定原来的态度合理。把某一命题的正反证�
 
 ### roles
 
-[《答评论者》§1.1，手电、档案与同事](<https://brian.weatherson.org/quarto/posts/kahis-symposium/reply.html>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L287) · [Lean 第 388 行](../arguments/Weatherson.lean#L388)
+[《答评论者》§1.1，手电、档案与同事](<https://brian.weatherson.org/quarto/posts/kahis-symposium/reply.html>) · [正文第 307 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L307) · [Lean 第 388 行](../arguments/Weatherson.lean#L388)
 
 > checking and finding out
 
@@ -722,7 +722,7 @@ Change Evidentialism 限定原来的态度合理。把某一命题的正反证�
 
 ### separate
 
-[《答评论者》§1.1 的 KS、KP 和 §2.2 的复核](<https://brian.weatherson.org/quarto/posts/kahis-symposium/reply.html>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L287) · [Lean 第 407 行](../arguments/Weatherson.lean#L407)
+[《答评论者》§1.1 的 KS、KP 和 §2.2 的复核](<https://brian.weatherson.org/quarto/posts/kahis-symposium/reply.html>) · [正文第 307 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L307) · [Lean 第 407 行](../arguments/Weatherson.lean#L407)
 
 > accept KP-FIND, and reject KP-CHECK
 
@@ -742,7 +742,7 @@ Change Evidentialism 限定原来的态度合理。把某一命题的正反证�
 
 ### runs
 
-[《知识与人的关切》§8.2 页 201–202，B 与 C 的概率](<https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=210>) · [正文第 299 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L299) · [Lean 第 318 行](../arguments/Weatherson.lean#L318)
+[《知识与人的关切》§8.2 页 201–202，B 与 C 的概率](<https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=210>) · [正文第 331 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L331) · [Lean 第 318 行](../arguments/Weatherson.lean#L318)
 
 > It will be tossed repeatedly until it lands heads twice
 
@@ -760,7 +760,7 @@ A、B、C 依次为有一次正面或反面、有一次正面、第一次以后�
 
 ### actualToss
 
-[《知识与人的关切》§8.5.1 页 215，回述页 201 的例子](<https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=224>) · [正文第 301 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L301) · [Lean 第 332 行](../arguments/Weatherson.lean#L332)
+[《知识与人的关切》§8.5.1 页 215，回述页 201 的例子](<https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=224>) · [正文第 333 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L333) · [Lean 第 332 行](../arguments/Weatherson.lean#L332)
 
 > after the second will land heads
 
@@ -780,7 +780,7 @@ A、B、C 依次为有一次正面或反面、有一次正面、第一次以后�
 
 ### cutoff
 
-[《知识与人的关切》§9.4.2 页 231，收益上界](<https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=240>) · [正文第 313 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L313) · [Lean 第 347 行](../arguments/Weatherson.lean#L347)
+[《知识与人的关切》§9.4.2 页 231，收益上界](<https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=240>) · [正文第 371 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L371) · [Lean 第 347 行](../arguments/Weatherson.lean#L347)
 
 > an upper bound on that expected return
 
@@ -798,7 +798,7 @@ A、B、C 依次为有一次正面或反面、有一次正面、第一次以后�
 
 ### moveTowardTwo
 
-[《知识与人的关切》§9.4.2 页 231，下一轮上界](<https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=240>) · [正文第 313 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L313) · [Lean 第 354 行](../arguments/Weatherson.lean#L354)
+[《知识与人的关切》§9.4.2 页 231，下一轮上界](<https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=240>) · [正文第 371 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L371) · [Lean 第 354 行](../arguments/Weatherson.lean#L354)
 
 > which is lower still
 
@@ -818,7 +818,7 @@ A、B、C 依次为有一次正面或反面、有一次正面、第一次以后�
 
 ### vocabulary
 
-[《哲学期刊史》§1.8 表 1.4–1.6，rational 一行](<https://public.websites.umich.edu/weath/lda/the-output.html>) · [正文第 341 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L341) · [Lean 第 308 行](../arguments/Weatherson.lean#L308)
+[《哲学期刊史》§1.8 表 1.4–1.6，rational 一行](<https://public.websites.umich.edu/weath/lda/the-output.html>) · [正文第 419 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L419) · [Lean 第 308 行](../arguments/Weatherson.lean#L308)
 
 > weighted means of these columns
 
@@ -838,7 +838,7 @@ listedWeight = 9738 ∧ 129 * (listedWeight * 10 ^ 35) < 20000 * rationalMass �
 
 ### peter
 
-[《为欲望即信念说回应反驳》§2 表 1，两位姑妈](<https://brian.weatherson.org/quarto/posts/aadab/aadab.html>) · [正文第 353 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L353) · [Lean 第 716 行](../arguments/Weatherson.lean#L716)
+[《为欲望即信念说回应反驳》§2 表 1，两位姑妈](<https://brian.weatherson.org/quarto/posts/aadab/aadab.html>) · [正文第 431 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L431) · [Lean 第 716 行](../arguments/Weatherson.lean#L716)
 
 > Auntie’s credence
 
@@ -856,7 +856,7 @@ listedWeight = 9738 ∧ 129 * (listedWeight * 10 ^ 35) < 20000 * rationalMass �
 
 ### secondGame
 
-[《为欲望即信念说回应反驳》§4 表 2，第二次选择](<https://brian.weatherson.org/quarto/posts/aadab/aadab.html#sec-auntie-c>) · [正文第 359 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L359) · [Lean 第 723 行](../arguments/Weatherson.lean#L723)
+[《为欲望即信念说回应反驳》§4 表 2，第二次选择](<https://brian.weatherson.org/quarto/posts/aadab/aadab.html#sec-auntie-c>) · [正文第 437 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L437) · [Lean 第 723 行](../arguments/Weatherson.lean#L723)
 
 > Peter’s second choice
 
@@ -876,7 +876,7 @@ listedWeight = 9738 ∧ 129 * (listedWeight * 10 ^ 35) < 20000 * rationalMass �
 
 ### chicken
 
-[《认识论宽容论与对称博弈》§2 表 1，迎面行车](<https://brian.weatherson.org/quarto/posts/symmetric-permissivism/permissivism-and-symmetric-games.html>) · [正文第 363 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L363) · [Lean 第 735 行](../arguments/Weatherson.lean#L735)
+[《认识论宽容论与对称博弈》§2 表 1，迎面行车](<https://brian.weatherson.org/quarto/posts/symmetric-permissivism/permissivism-and-symmetric-games.html>) · [正文第 441 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L441) · [Lean 第 735 行](../arguments/Weatherson.lean#L735)
 
 > indifferent between Stay and Swerve
 
@@ -894,7 +894,7 @@ listedWeight = 9738 ∧ 129 * (listedWeight * 10 ^ 35) < 20000 * rationalMass �
 
 ### oneShot
 
-[《认识论宽容论与对称博弈》§2，转向概率](<https://brian.weatherson.org/quarto/posts/symmetric-permissivism/permissivism-and-symmetric-games.html>) · [正文第 365 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L365) · [Lean 第 743 行](../arguments/Weatherson.lean#L743)
+[《认识论宽容论与对称博弈》§2，转向概率](<https://brian.weatherson.org/quarto/posts/symmetric-permissivism/permissivism-and-symmetric-games.html>) · [正文第 443 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L443) · [Lean 第 743 行](../arguments/Weatherson.lean#L743)
 
 > one-shot version of Chicken
 
@@ -914,7 +914,7 @@ listedWeight = 9738 ∧ 129 * (listedWeight * 10 ^ 35) < 20000 * rationalMass �
 
 ### mix
 
-[《服从与无限框架》§1，得知两项报告以后](<https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-gallow>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L379) · [Lean 第 761 行](../arguments/Weatherson.lean#L761)
+[《服从与无限框架》§1，得知两项报告以后](<https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-gallow>) · [正文第 457 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L457) · [Lean 第 761 行](../arguments/Weatherson.lean#L761)
 
 > strictly between a and b
 
@@ -932,7 +932,7 @@ listedWeight = 9738 ∧ 129 * (listedWeight * 10 ^ 35) < 20000 * rationalMass �
 
 ### sameFactor
 
-[《服从与无限框架》§1，页 4，两个联合密度](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=4>) · [正文第 381 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L381) · [Lean 第 755 行](../arguments/Weatherson.lean#L755)
+[《服从与无限框架》§1，页 4，两个联合密度](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=4>) · [正文第 459 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L459) · [Lean 第 755 行](../arguments/Weatherson.lean#L755)
 
 > joint density function for A and B
 
@@ -952,7 +952,7 @@ A 与 B 的联合密度函数
 
 ### lessEvidence
 
-[《服从与无限框架》§2，页 9，三点上的两次实验](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9>) · [正文第 389 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L389) · [Lean 第 808 行](../arguments/Weatherson.lean#L808)
+[《服从与无限框架》§2，页 9，三点上的两次实验](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9>) · [正文第 467 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L467) · [Lean 第 808 行](../arguments/Weatherson.lean#L808)
 
 > expected return
 
@@ -970,7 +970,7 @@ A 与 B 的联合密度函数
 
 ### threeStates
 
-[《服从与无限框架》§2，页 8–9，传递性与三点例](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9>) · [正文第 391 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L391) · [Lean 第 794 行](../arguments/Weatherson.lean#L794)
+[《服从与无限框架》§2，页 8–9，传递性与三点例](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9>) · [正文第 469 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L469) · [Lean 第 794 行](../arguments/Weatherson.lean#L794)
 
 > more refined experiments do not necessarily have higher expected value
 
@@ -988,7 +988,7 @@ A 与 B 的联合密度函数
 
 ### endpoints
 
-[《服从与无限框架》§2，页 9，连续区间例](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9>) · [正文第 393 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L393) · [Lean 第 821 行](../arguments/Weatherson.lean#L821)
+[《服从与无限框架》§2，页 9，连续区间例](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9>) · [正文第 471 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L471) · [Lean 第 821 行](../arguments/Weatherson.lean#L821)
 
 > guaranteed return of -1
 
@@ -1006,7 +1006,7 @@ A 与 B 的联合密度函数
 
 ### bestThreshold
 
-[《服从与无限框架》§2，页 9–10，改读后验算](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9>) · [正文第 395 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L395) · [Lean 第 827 行](../arguments/Weatherson.lean#L827)
+[《服从与无限框架》§2，页 9–10，改读后验算](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9>) · [正文第 473 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L473) · [Lean 第 827 行](../arguments/Weatherson.lean#L827)
 
 > higher than all the alternatives
 
@@ -1026,7 +1026,7 @@ A 与 B 的联合密度函数
 
 ### coinBet
 
-[《服从与无限框架》§3，页 11，Coin 的固定赌注](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=11>) · [正文第 403 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L403) · [Lean 第 849 行](../arguments/Weatherson.lean#L849)
+[《服从与无限框架》§3，页 11，Coin 的固定赌注](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=11>) · [正文第 481 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L481) · [Lean 第 849 行](../arguments/Weatherson.lean#L849)
 
 > For any positive integer
 
@@ -1044,7 +1044,7 @@ A 与 B 的联合密度函数
 
 ### conditionalBet
 
-[《服从与无限框架》§3，页 11，Coin 的条件收益](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=11>) · [正文第 405 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L405) · [Lean 第 902 行](../arguments/Weatherson.lean#L902)
+[《服从与无限框架》§3，页 11，Coin 的条件收益](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=11>) · [正文第 483 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L483) · [Lean 第 902 行](../arguments/Weatherson.lean#L902)
 
 > A fair coin will be flipped repeatedly
 
@@ -1062,7 +1062,7 @@ A 与 B 的联合密度函数
 
 ### coinRule
 
-[《服从与无限框架》§3，页 11，Coin 的推荐策略](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=11>) · [正文第 407 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L407) · [Lean 第 863 行](../arguments/Weatherson.lean#L863)
+[《服从与无限框架》§3，页 11，Coin 的推荐策略](<https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=11>) · [正文第 485 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L485) · [Lean 第 863 行](../arguments/Weatherson.lean#L863)
 
 > is recommended, as can be easily checked
 
@@ -1080,7 +1080,7 @@ A 与 B 的联合密度函数
 
 ### prefixSum
 
-[《服从与无限框架》§3，Bentham 的有限前段](<https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-dorst>) · [正文第 411 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L411) · [Lean 第 885 行](../arguments/Weatherson.lean#L885)
+[《服从与无限框架》§3，Bentham 的有限前段](<https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-dorst>) · [正文第 489 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L489) · [Lean 第 885 行](../arguments/Weatherson.lean#L885)
 
 > for all finite n
 
@@ -1098,7 +1098,7 @@ A 与 B 的联合密度函数
 
 ### bentham
 
-[《服从与无限框架》§3，Bentham 的三分之二门槛](<https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-dorst>) · [正文第 411 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L411) · [Lean 第 895 行](../arguments/Weatherson.lean#L895)
+[《服从与无限框架》§3，Bentham 的三分之二门槛](<https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-dorst>) · [正文第 489 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L489) · [Lean 第 895 行](../arguments/Weatherson.lean#L895)
 
 > The only world w where
 
@@ -1116,7 +1116,7 @@ A 与 B 的联合密度函数
 
 ### zeroEvent
 
-[《服从与无限框架》§3，Bentham 中永不出反面的情形](<https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-dorst>) · [正文第 413 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L413) · [Lean 第 933 行](../arguments/Weatherson.lean#L933)
+[《服从与无限框架》§3，Bentham 中永不出反面的情形](<https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-dorst>) · [正文第 491 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L491) · [Lean 第 933 行](../arguments/Weatherson.lean#L933)
 
 > If it never lands Tails, which has probability 0
 
@@ -1136,7 +1136,7 @@ A 与 B 的联合密度函数
 
 ### exitAvailable
 
-[《选择是二元的吗？》§15 表 5](<https://brian.weatherson.org/quarto/posts/binary-choice/binary-choice.html>) · [正文第 429 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L429) · [Lean 第 426 行](../arguments/Weatherson.lean#L426)
+[《选择是二元的吗？》§15 表 5](<https://brian.weatherson.org/quarto/posts/binary-choice/binary-choice.html>) · [正文第 507 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L507) · [Lean 第 426 行](../arguments/Weatherson.lean#L426)
 
 > Exit is not choiceworthy
 
@@ -1154,7 +1154,7 @@ A 与 B 的联合密度函数
 
 ### unionMenu
 
-[《选择是二元的吗？》关于 γ 的讨论和 §15](<https://brian.weatherson.org/quarto/posts/binary-choice/binary-choice.html>) · [正文第 429 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L429) · [Lean 第 441 行](../arguments/Weatherson.lean#L441)
+[《选择是二元的吗？》关于 γ 的讨论和 §15](<https://brian.weatherson.org/quarto/posts/binary-choice/binary-choice.html>) · [正文第 507 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L507) · [Lean 第 441 行](../arguments/Weatherson.lean#L441)
 
 > counterexample to γ
 
@@ -1174,7 +1174,7 @@ A 与 B 的联合密度函数
 
 ### score
 
-[《猜中较不可能的答案》§1 表 3，六种次序](<https://brian.weatherson.org/quarto/posts/guessing/lessprob.html>) · [正文第 437 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L437) · [Lean 第 458 行](../arguments/Weatherson.lean#L458)
+[《猜中较不可能的答案》§1 表 3，六种次序](<https://brian.weatherson.org/quarto/posts/guessing/lessprob.html>) · [正文第 515 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Weatherson.md?plain=1#L515) · [Lean 第 458 行](../arguments/Weatherson.lean#L458)
 
 > Expected pairs Expected places
 

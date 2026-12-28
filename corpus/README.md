@@ -6,7 +6,7 @@
 
 ## Reading the works
 
-The [Chinese essays](systems/README.md) trace the roles of examples and arguments in seventeen bodies of writing. The [commentary](notes/README.md) places each of the 4,737 numbered claims in a passage or a mathematical construction. Its 2,320 groups share local context. The [parallel readings](systems/README.md) give a separate set of 548 tests from the essays. Each distinguishes the words at the cited place, the proposed reading, the symbolic claim, its back-translation and the limits of the model. The linked proof includes its assumptions. The [supplementary notes](notes/README.md#从原段到补充证明) examine further passages and the assumptions of their proofs. Unzip [Reader.zip](systems/Reader.zip) and open `Reader.html` to search the essays and all 4,970 numbered entries, including the [233 Chinese philosophy readings](../catalog/CHINESE.md).
+The [Chinese essays](systems/README.md) trace the roles of examples and arguments in seventeen bodies of writing. The [commentary](notes/README.md) places each of the 4,737 numbered claims in a passage or a mathematical construction. Its 2,418 groups share local context. The [parallel readings](systems/README.md) give a separate set of 548 tests from the essays. Each distinguishes the words at the cited place, the proposed reading, the symbolic claim, its back-translation and the limits of the model. The linked proof includes its assumptions. The [supplementary notes](notes/README.md#从原段到补充证明) examine further passages and the assumptions of their proofs. Unzip [Reader.zip](systems/Reader.zip) and open `Reader.html` to search the essays and all 4,970 numbered entries, including the [233 Chinese philosophy readings](../catalog/CHINESE.md).
 
 Follow the [numbered propositions in the *Tractatus*](notes/Tractatus-lines.md) through the 1921, 1922 and 1933 editions, or compare [Hegel's account of orbital motion](systems/Hegel.md) with Newton's construction. The [editorial note](EDITORIAL.md) describes changes to both text and proof. [Semantic review](SEMANTICS.md) records the denominators and the wording used in each reading exercise.
 
@@ -82,13 +82,13 @@ The second command builds the base library. The third re-elaborates the separate
 
 | Scope | Named theorems | No reported axioms | Only standard axioms used |
 | --- | ---: | ---: | ---: |
-| Base corpus, 17 modules | 4,391 | 2,865 | 1,526 |
+| Base corpus, 17 modules | 4,391 | 2,866 | 1,525 |
 | Article module, including helper results | 37 | 9 | 28 |
 | [Chapters](chapters/axioms.csv), including four related results | 583 | 449 | 134 |
 | [Companion proofs and readings](notes/COMPANION.md) | 1,219 | 546 | 673 |
 | [Essay proofs](systems/axioms.csv), including both tests for each of 35 alterations | 618 | 356 | 262 |
 
-These rows report individual audits. The 56 cases belong to the base count. Run `make verify` to include the separate passage, back-translation, replay, commentary, essay and link checks. The [Makefile](Makefile) gives each command. The Kant study has its own audit. [proofs.csv](proofs.csv) lists the standard axioms and project dependencies for each base theorem. Its 4,868 directed edges run from a theorem to the next named theorems reached through definitions and proof terms. [research.csv](research.csv) lists the paper module’s axioms separately. The checks reject proof placeholders, added axioms and disagreement with the committed inventories. The allowed standard axioms are `propext`, `Quot.sound` and `Classical.choice`. An absence of reported axioms is relative to the Lean kernel.
+These rows report individual audits. The 56 cases belong to the base count. Run `make verify` to include the separate passage, back-translation, replay, commentary, essay and link checks. The [Makefile](Makefile) gives each command. The Kant study has its own audit. [proofs.csv](proofs.csv) lists the standard axioms and project dependencies for each base theorem. Its 4,848 directed edges run from a theorem to the next named theorems reached through definitions and proof terms. [research.csv](research.csv) lists the paper module’s axioms separately. The checks reject proof placeholders, added axioms and disagreement with the committed inventories. The allowed standard axioms are `propext`, `Quot.sound` and `Classical.choice`. An absence of reported axioms is relative to the Lean kernel.
 
 ## Typeset the papers
 

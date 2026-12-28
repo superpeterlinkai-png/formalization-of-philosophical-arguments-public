@@ -1947,7 +1947,7 @@ directs(i,a))) ⟶ (∀(i : I) (a : A) . ownMotive(i) ⟶ directs(i,a) ⟶ bodil
 
 这里取长时间使用同一化身、已经熟练的玩家。两处都指同一项意向。第二项前提采用第 14 页对身体行动的分析。
 
-[Lean 4 · actingWithAvatar](../../corpus/PhilosophyLean/RelativityBooks.lean#L5630)
+[Lean 4 · actingWithAvatar](../../corpus/PhilosophyLean/RelativityBooks.lean#L5737)
 
 ```lean
 ∀ (I A : Type) (ownMotive : I → Prop) (directs : I → A → Prop) (withAvatar bodilyAgency : A → Prop),
@@ -1984,7 +1984,7 @@ enacted(t) ∧ expectAcquisition(t) ∧ expectToGuide(t))
 
 第 21 页从乐手穿上西装说到玩家，原文用 should。第二项前提写入这个类比所许可的预期。后文玩家说自己害羞，维勒曼用这句话印证推断。这里没有把所有玩家都已养成相应性情写进结论。
 
-[Lean 4 · growingIntoTheSuit](../../corpus/PhilosophyLean/RelativityBooks.lean#L5643)
+[Lean 4 · growingIntoTheSuit](../../corpus/PhilosophyLean/RelativityBooks.lean#L5750)
 
 ```lean
 ∀ (T : Type) (fits enacted expectAcquisition expectToGuide : T → Prop),
@@ -2023,7 +2023,7 @@ holds(m,w) ∧ ofCreature(v) = x ∧ ofCreature(w) = y ∧ v ≠ w)
 
 x、y 在第 21 页分别指虚拟身体与真实心灵结合的生灵、生活在现实中的人。ofCreature 把每项构想的对象记为一个。两项构想即使所述性情相同，也能依对象区分。
 
-[Lean 4 · selvesOfOneMind](../../corpus/PhilosophyLean/RelativityBooks.lean#L5656)
+[Lean 4 · selvesOfOneMind](../../corpus/PhilosophyLean/RelativityBooks.lean#L5763)
 
 ```lean
 ∀ (M C V : Type) (mind : C → M) (ofCreature : V → C) (holds : M → V → Prop) (x y : C),
@@ -2060,7 +2060,7 @@ suggests(m, max(d + m, d), (d + m) + m) ∧ ¬suggests(m, max(d, d), (d + m) + m
 
 式中用累积覆盖的半径表示原文的环带接在已有观察之后所得的范围。两份材料从同一中心向外而没有空隙，合并便取较大半径。把推得的覆盖也当成新依据，第二步才能再用同样的正余量。
 
-[Lean 4 · marginBreaksCut](../../corpus/PhilosophyLean/RelativityBooks.lean#L1103)
+[Lean 4 · marginBreaksCut](../../corpus/PhilosophyLean/RelativityBooks.lean#L1107)
 
 ```lean
 ∀ (d m : Nat),
@@ -2097,7 +2097,7 @@ The fixed allowance is an idealisation of a short inductive step in a space of s
 
 切规则允许从 Γ 推到 A、再由 A 和 Δ 推到 B 后，直接从 Γ 和 Δ 推到 B。这里只用同心连续覆盖，合并取较大半径，余量固定。余量为零时只能保持或缩小范围。第 235 页注 6 另提到按比例放大距离。
 
-[Lean 4 · cutBoundary](../../corpus/PhilosophyLean/RelativityBooks.lean#L1120)
+[Lean 4 · cutBoundary](../../corpus/PhilosophyLean/RelativityBooks.lean#L1124)
 
 ```lean
 ∀ (m : Nat), PhilosophyLean.Weatherson.CutFor (PhilosophyLean.Weatherson.suggests m) ↔ m = 0
@@ -2132,7 +2132,7 @@ evidence(a)) ∧ ¬evidence(d + m) ∧ ¬suggests(m, d, (d + m) + m) ∧ suggest
 
 当前证据所许可的外推都不得超过原观察的余量。这项前提使刚推得的边界虽已知却不能充作新证据。第一项附证另要求 A、B 中至少一项是基本根据，忘掉 A 后便只剩 B 可作见证。第二项只要求有某个基本根据支持 B，因而只能保证有一个异于 A 的根据。
 
-[Lean 4 · inferredNotBasic](../../corpus/PhilosophyLean/RelativityBooks.lean#L1541)
+[Lean 4 · inferredNotBasic](../../corpus/PhilosophyLean/RelativityBooks.lean#L1533)
 
 ```lean
 ∀ (d m : Nat),

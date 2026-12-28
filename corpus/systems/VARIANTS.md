@@ -508,7 +508,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V26
 
-`SystemPractice.Inquiry.extraQuestion`　[韦瑟森正文第 277 行](Weatherson.md#L277) · [Lean 声明与证明](../systems/Practice.lean#L132)
+`SystemPractice.Inquiry.extraQuestion`　[韦瑟森正文第 291 行](Weatherson.md#L291) · [Lean 声明与证明](../systems/Practice.lean#L132)
 
 把 q 也列为必问的问题后，p 对所有当前或必问的问题免于风险，当且仅当 p 在原来免于这类风险，且 q 对 p 不构成风险。
 
@@ -528,7 +528,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V27
 
-`SystemPractice.Inquiry.neglectedQuestion`　[韦瑟森正文第 277 行](Weatherson.md#L277) · [Lean 声明与证明](../systems/Practice.lean#L148)
+`SystemPractice.Inquiry.neglectedQuestion`　[韦瑟森正文第 291 行](Weatherson.md#L291) · [Lean 声明与证明](../systems/Practice.lean#L148)
 
 可以用自然数标问题，只给一个命题。零号问题在当前或必问之列，一号问题未被实际考虑。这个命题原先免于风险，增列一号为必问后失去这种豁免。
 
