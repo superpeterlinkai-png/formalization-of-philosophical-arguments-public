@@ -390,4 +390,170 @@ theorem absenceOfTheft {wuWei changes quiet correct free rule prosperous
     responsesOfThePeople transform rectify take prosper follow simplicity h
   exact ⟨c,z,f,b,without p⟩
 
+theorem softGrip {soft grip quiet gentle grows : Prop} (harms : X → Prop)
+    (hold : soft → grip) (rest : quiet → gentle)
+    (safe : gentle → ¬ ∃ x, harms x) (whole : (¬ ∃ x, harms x) → grows) :
+    soft ∧ quiet → grip ∧ grows :=
+  fun h => ⟨hold h.1,whole (safe (rest h.2))⟩
+
+theorem infantAndNurture {soft grip quiet gentle : Prop} (c : X) (harms : X → Prop)
+    (hold : soft → grip) (rest : quiet → gentle)
+    (safe : gentle → ¬ ∃ x, harms x) (whole : (¬ ∃ x, harms x) → a.matures c)
+    (birth : ∀ x, ¬ a.blocks x → a.arises x)
+    (sustenance : ∀ x, ¬ a.constrains x → a.fares x)
+    (own : ∀ x, a.arises x → ¬ a.credit x)
+    (rely : ∀ x, a.fares x → ¬ a.relies x)
+    (grow : ∀ x, a.matures x → ¬ a.mastered x) :
+    unhindered a c ∧ soft ∧ quiet → grip ∧ threeClauses a c := by
+  rintro ⟨u,s,q⟩
+  obtain ⟨g,m⟩ := softGrip harms hold rest safe whole ⟨s,q⟩
+  exact ⟨g,growthWithoutMastery a birth sustenance own rely grow c u m⟩
+
+theorem harmonyOfCrying {soft grip quiet gentle grows cries calm clear harmony : Prop}
+    (harms : X → Prop) (hold : soft → grip) (rest : quiet → gentle)
+    (safe : gentle → ¬ ∃ x, harms x) (whole : (¬ ∃ x, harms x) → grows)
+    (voice : cries ∧ calm → clear) (sign : cries ∧ clear → harmony) :
+    soft ∧ quiet ∧ cries ∧ calm → grip ∧ grows ∧ harmony := by
+  rintro ⟨s,q,c,a⟩
+  obtain ⟨g,t⟩ := softGrip harms hold rest safe whole ⟨s,q⟩
+  exact ⟨g,t,sign ⟨c,voice ⟨c,a⟩⟩⟩
+
+theorem harmonyAndConstancy {Zed K F W H D L M : Prop} (allows : X → Prop)
+    (includes : K → ∀ x, r.constant x → allows x)
+    (fair : (∀ x, allows x) → F) (whole : F → W) (heaven : W → H)
+    (way : H → D) (lasts : D → L) (clear : K → M) (known : Zed → K) :
+    Zed → M ∧ (¬ ∃ x, ¬ allows x) ∧ F ∧ L := by
+  intro z
+  have k := known z
+  exact ⟨clear k,reachOfImpartiality r allows includes fair whole heaven way lasts k⟩
+
+theorem returnAndHoldSoft {M C K safe aim small clear soft strong : Prop}
+    (know : M → C) (keeps : C ∧ K → safe) (purpose : K → aim)
+    (see : small → clear) (guard : soft → strong) :
+    M ∧ K ∧ small ∧ soft → C ∧ safe ∧ aim ∧ clear ∧ strong := by
+  rintro ⟨m,k,x,s⟩
+  obtain ⟨c,f⟩ := keepingSourceAndEffects know keeps purpose m
+  exact ⟨c,(f k).1,(f k).2,see x,guard s⟩
+
+theorem gentlePassage {endless intact benefit : Prop} (passes : X → Prop)
+    (all : ∀ x, passes x) (reach : endless) (unbroken : intact)
+    (infer : (¬ ∃ x, ¬ passes x) ∧ endless ∧ intact → benefit) :
+    benefit :=
+  infer ⟨fun ⟨x,n⟩ => n (all x),reach,unbroken⟩
+
+theorem upholdingRule (one achieved abandon reside lost : X → Prop)
+    (obtainBy : ∀ x, one x → achieved x)
+    (rely : ∀ x, achieved x ∧ abandon x → reside x)
+    (loss : ∀ x, reside x → lost x) (king : X) (h : one king)
+    {status risk : Prop} (alone : status → abandon king)
+    (fear : abandon king → risk) :
+    achieved king ∧ (status → lost king ∧ risk) := by
+  obtain ⟨upright,ifLeft⟩ :=
+    losingTheSource one achieved abandon reside lost obtainBy rely loss king h
+  exact ⟨upright,fun s => ⟨ifLeft (alone s), fear (alone s)⟩⟩
+
+theorem waterAndLowGround {low shunned helps yields near : Prop}
+    (place : low) (avoided : low → shunned) (benefit : helps) (peace : yields)
+    (close : helps ∧ yields ∧ shunned → near)
+    (replace : X → Prop) (unique : ∀ x, ¬ replace x) :
+    near ∧ ¬ ∃ x, replace x :=
+  ⟨close ⟨benefit,peace,avoided place⟩,fun ⟨x,h⟩ => unique x h⟩
+
+theorem loweringTheGreat {quiet able low defer gather join : Prop}
+    (capacity : quiet → able) (flow : low → gather) (follow : defer → join) :
+    quiet → able ∧ (low ∧ defer → gather ∧ join) :=
+  fun q => ⟨capacity q,fun h => ⟨flow h.1,follow h.2⟩⟩
+
+theorem receivingTheSmall {quiet able low defer gather join yieldSmall admit : Prop}
+    (capacity : quiet → able) (flow : low → gather) (follow : defer → join)
+    (receive : yieldSmall → admit) :
+    quiet ∧ low ∧ defer ∧ yieldSmall → able ∧ gather ∧ join ∧ admit := by
+  rintro ⟨q,l,d,s⟩
+  obtain ⟨ability,both⟩ := loweringTheGreat capacity flow follow q
+  exact ⟨ability,(both ⟨l,d⟩).1,(both ⟨l,d⟩).2,receive s⟩
+
+theorem lowerWordsAndPerson {wishAbove wishFirst words behind above first light safe glad : Prop}
+    (speak : wishAbove → words) (stay : wishFirst → behind)
+    (burden : words ∧ above → light) (harm : behind ∧ first → safe)
+    (welcome : light ∧ safe → glad) :
+    wishAbove ∧ wishFirst → words ∧ behind ∧ (above ∧ first → glad) :=
+  fun h => ⟨speak h.1,stay h.2,fun p =>
+    welcome ⟨burden ⟨speak h.1,p.1⟩,harm ⟨stay h.2,p.2⟩⟩⟩
+
+theorem behindAndInFront {wishAbove wishFirst words behind above first light safe glad : Prop}
+    (speak : wishAbove → words) (stay : wishFirst → behind)
+    (burden : words ∧ above → light) (harm : behind ∧ first → safe)
+    (welcome : light ∧ safe → glad) (ahead : behind → first) :
+    wishAbove ∧ wishFirst → words ∧ behind ∧ first ∧ (above → glad) := by
+  intro h
+  obtain ⟨l,b,w⟩ := lowerWordsAndPerson speak stay burden harm welcome h
+  exact ⟨l,b,ahead b,fun a => w ⟨a,ahead b⟩⟩
+
+theorem usingOthers (employ lower served : X → Prop)
+    (lost : ∀ x, employ x ∧ ¬ lower x → ¬ served x) :
+    (∀ x, employ x → served x) → ¬ ∃ x, employ x ∧ ¬ lower x :=
+  fun all ⟨x,h⟩ => lost x h (all x h.1)
+
+theorem lawsAndArms {free rule prosperous laws tactics : Prop}
+    (take : free → rule) (prosper : free → prosperous)
+    (fallsShort : laws → ¬ rule) (arms : laws → tactics) :
+    (laws → tactics ∧ ¬ free) ∧ (free → prosperous ∧ ¬ laws) := by
+  have both := withoutAffairs take prosper
+  exact ⟨fun j => ⟨arms j,fun f => fallsShort j (both f).1⟩,
+    fun f => ⟨(both f).2,fun j => fallsShort j (both f).1⟩⟩
+
+theorem penaltiesAndForce {free rule prosperous laws tactics display lost : Prop}
+    (take : free → rule) (prosper : free → prosperous)
+    (fallsShort : laws → ¬ rule) (arms : laws → tactics) (harm : display → lost) :
+    display ∧ laws → lost ∧ tactics ∧ ¬ free :=
+  fun h => ⟨harm h.1,(lawsAndArms take prosper fallsShort arms).1 h.2⟩
+
+theorem forceAndDecay {force abrupt astray ends hated win : Prop}
+    (surge : force → abrupt) (loss : abrupt → astray) (stop : astray → ends)
+    (aversion : force → hated) (fail : hated → ¬ win) :
+    force → astray ∧ ends ∧ ¬ win :=
+  fun f => ⟨loss (surge f),stop (loss (surge f)),fail (aversion f)⟩
+
+theorem compassionAndGuard {kind battle pity win guard firm courage : Prop}
+    (sharePain : kind ∧ battle → pity) (prevail : battle ∧ pity → win)
+    (stand : kind ∧ guard → firm)
+    (both : (battle → win) ∧ (guard → firm) → courage) :
+    kind → (battle → pity ∧ win) ∧ (guard → firm) ∧ courage := by
+  intro k
+  have atWar := fun t => prevail ⟨t,sharePain ⟨k,t⟩⟩
+  have atGuard := fun g => stand ⟨k,g⟩
+  exact ⟨fun t => ⟨sharePain ⟨k,t⟩,atWar t⟩,atGuard,both ⟨atWar,atGuard⟩⟩
+
+inductive Boast where
+  | pride | brag | arrogance
+
+theorem aidWithoutBoasting {aid credit lasting : Prop} (stop act : Boast → Prop)
+    (injunction : ∀ i, aid → stop i) (kept : ∀ i, stop i → ¬ act i)
+    (work : ¬ act .brag → credit) (good : ¬ act .pride → lasting) :
+    aid → (∀ i, ¬ act i) ∧ credit ∧ lasting := by
+  intro done
+  have none := fun i => kept i (injunction i done)
+  exact ⟨none,work (none .brag),good (none .pride)⟩
+
+theorem compassionInBattle {force abrupt astray ends hated win clash sorrow care : Prop}
+    (surge : force → abrupt) (loss : abrupt → astray) (stop : astray → ends)
+    (aversion : force → hated) (fail : hated → ¬ win)
+    (pity : clash ∧ sorrow → care) (prevail : clash ∧ care → win) :
+    clash ∧ sorrow → care ∧ win ∧ ¬ force := by
+  intro h
+  have w := prevail ⟨h.1,pity h⟩
+  exact ⟨pity h,w,fun f => (forceAndDecay surge loss stop aversion fail f).2.2 w⟩
+
+theorem mourningAfterBattle {force abrupt astray ends hated win clash sorrow care
+    ritual praise delight attain : Prop}
+    (surge : force → abrupt) (loss : abrupt → astray) (stop : astray → ends)
+    (aversion : force → hated) (fail : hated → ¬ win)
+    (pity : clash ∧ sorrow → care) (prevail : clash ∧ care → win)
+    (mourn : win → ritual) (rejoice : win ∧ praise → delight)
+    (limit : delight → ¬ attain) :
+    clash ∧ sorrow → win ∧ ¬ force ∧ ritual ∧ (praise → ¬ attain) := by
+  intro h
+  obtain ⟨_,w,n⟩ := compassionInBattle surge loss stop aversion fail pity prevail h
+  exact ⟨w,n,mourn w,fun p => limit (rejoice ⟨w,p⟩)⟩
+
 end Synthesis.Daodejing

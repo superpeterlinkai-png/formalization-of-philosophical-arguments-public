@@ -257,6 +257,50 @@ theorem sharedSubject {F G : A → Prop}
     ⟨describedJudgement ((authorIdentity F b).mpr ⟨h,fun x a => u x b a h⟩) P,
      describedJudgement ((authorIdentity G b).mpr ⟨k,fun x a => v x b a k⟩) P⟩⟩
 
+section Judging
+variable {P : Type} (understand : P → Prop) (part : P → A → Prop)
+    (know : A → Prop)
+
+def constituents := ∀ q x, understand q → part q x → know x
+
+theorem knownConstituents (rule : constituents understand part know)
+    {p : P} (up : understand p) {b : A} (unseen : ¬know b)
+    {F : A → Prop} (h : says F (fun x => x = b)) (Q : A → Prop) :
+    (∀ t, part p t → know t) ∧ ¬part p b ∧ (says F Q ↔ Q b) :=
+  ⟨fun t => rule p t up,fun c => unseen (rule p b up c),describedJudgement h Q⟩
+
+def derived (direct : P → Prop) (arises inferable : P → P → Prop) (p : P) :=
+  ∃ i, direct i ∧ arises i p ∧ inferable i p
+
+theorem readingTestimony (rule : constituents understand part know)
+    {direct : P → Prop} {arises inferable : P → P → Prop} {i p : P}
+    (seen : direct i) (actual : arises i p) (valid : inferable i p) (up : understand p) :
+    derived direct arises inferable p ∧ ∀ t, part p t → know t :=
+  ⟨⟨i,seen,actual,valid⟩,fun t => rule p t up⟩
+
+variable {Mind Rel : Type} (belief : Mind → A → Rel → A → Prop)
+    (holds : Rel → A → A → Prop) {s : Mind} {a b : A} {r : Rel}
+
+def veridical (s : Mind) (a : A) (r : Rel) (b : A) :=
+  belief s a r b ∧ holds r a b
+
+def mistaken (s : Mind) (a : A) (r : Rel) (b : A) :=
+  belief s a r b ∧ ¬holds r a b
+
+theorem orderedBelief (act : belief s a r b) :
+    (veridical belief holds s a r b ∨ mistaken belief holds s a r b) ∧
+    ¬ (veridical belief holds s a r b ∧ mistaken belief holds s a r b) := by
+  refine ⟨?_,fun h => h.2.2 h.1.2⟩
+  exact (Classical.em (holds r a b)).imp (And.intro act) (And.intro act)
+
+theorem describedRelation (act : belief s a r b) {F G : A → Prop}
+    (ha : says F (fun x => x = a)) (hb : says G (fun y => y = b)) :
+    veridical belief holds s a r b ↔ says F (fun x => says G (holds r x)) := by
+  rw [describedJudgement ha,describedJudgement hb]
+  exact ⟨And.right,And.intro act⟩
+
+end Judging
+
 theorem atPredicateLevel {sat : D → A → Prop} (red : Reducible sat)
     {n : Bundle A} (G : A → Prop) :
     ClassPred sat (fun d => n (sat d)) G ↔ n G := by
@@ -271,11 +315,104 @@ theorem atPredicateLevel {sat : D → A → Prop} (red : Reducible sat)
     rw [show sat d = G from funext fun x => propext (eq x)]
     exact h
 
+theorem boundFunction {sat : D → A → Prop} (red : Reducible sat) (M : D → A → Prop) :
+    ∃ u v, ∀ x, (sat u x ↔ ∀ d, M d x) ∧ (sat v x ↔ ∃ d, M d x) := by
+  obtain ⟨u,hu⟩ := red (fun x => ∀ d, M d x)
+  obtain ⟨v,hv⟩ := red (fun x => ∃ d, M d x)
+  exact ⟨u,v,fun x => ⟨hu x,hv x⟩⟩
+
+theorem predicateIdentity {sat : D → A → Prop} (red : Reducible sat) (x y : A) :
+    (∀ d, sat d x → sat d y) ↔ x = y := by
+  obtain ⟨u,h⟩ := red (fun z => x = z)
+  exact ⟨fun f => (h y).mp (f u ((h x).mpr rfl)),fun e _ p => e ▸ p⟩
+
+theorem predicateIdentification {sat : D → A → Prop} (red : Reducible sat)
+    (F : A → Prop) (a : A) :
+    says F (fun x => x = a) ↔ F a ∧ ∀ x, F x → ∀ d, sat d x → sat d a := by
+  rw [authorIdentity]
+  exact ⟨fun h => ⟨h.1,fun x fx => (predicateIdentity red x a).mpr (h.2 x fx)⟩,
+         fun h => ⟨h.1,fun x fx => (predicateIdentity red x a).mp (h.2 x fx)⟩⟩
+
+theorem twoPredicateLevels {E : Type} {sat : D → A → Prop} {next : E → D → Prop}
+    (first : Reducible sat) (second : Reducible next) (n : Bundle A) :
+    ∃ e, (∀ d, next e d ↔ n (sat d)) ∧
+      ∀ G, n G ↔ ∃ d, sat d = G ∧ next e d := by
+  obtain ⟨e,h⟩ := second (fun d => n (sat d))
+  refine ⟨e,h,?_⟩
+  intro G
+  rw [← atPredicateLevel first (n := n) G]
+  constructor
+  · rintro ⟨d,s,t⟩
+    exact ⟨d,funext fun x => propext (s x),(h d).mpr t⟩
+  · rintro ⟨d,s,t⟩
+    exact ⟨d,fun x => iff_of_eq (congrFun s x),(h d).mp t⟩
+
+def classesAt (X : Type) : Nat → Type
+  | 0 => X
+  | n+1 => classesAt X n → Prop
+
+section Levels
+variable (L : Nat → Type) (eval : ∀ n, L (n+1) → L n → Prop)
+
+def represents : (n : Nat) → L n → classesAt (L 0) n → Prop
+  | 0 => fun x y => x = y
+  | n+1 => fun d f => ∀ e g, represents n e g → (eval n d e ↔ f g)
+
+theorem allFiniteLevels (red : ∀ n, Reducible (eval n)) (n : Nat) :
+    (∀ f, ∃ d, represents L eval n d f) ∧
+    (∀ d f g, represents L eval n d f → represents L eval n d g → f = g) := by
+  induction n with
+  | zero =>
+    exact ⟨fun f => ⟨f,rfl⟩,fun _ _ _ hf hg => Eq.trans (Eq.symm hf) hg⟩
+  | succ n prev =>
+    constructor
+    · intro f
+      obtain ⟨d,hd⟩ := red n (fun e => ∃ g, represents L eval n e g ∧ f g)
+      refine ⟨d,?_⟩
+      rw [represents]
+      intro e g rep
+      apply (hd e).trans
+      constructor
+      · rintro ⟨h,r,t⟩
+        rw [prev.2 e g h rep r]
+        exact t
+      · exact fun t => ⟨g,rep,t⟩
+    · intro d f g a b
+      rw [represents] at a b
+      funext x
+      obtain ⟨e,r⟩ := prev.1 x
+      exact propext ((a e x r).symm.trans (b e x r))
+
+theorem membershipAtLevel (red : ∀ n, Reducible (eval n)) (n : Nat)
+    (d : L (n+1)) (f : classesAt (L 0) (n+1)) (rep : represents L eval (n+1) d f)
+    (x : classesAt (L 0) n) :
+    f x ↔ ∃ e, represents L eval n e x ∧ eval n d e := by
+  rw [represents] at rep
+  constructor
+  · intro h
+    obtain ⟨e,r⟩ := (allFiniteLevels L eval red n).1 x
+    exact ⟨e,r,(rep e x r).mpr h⟩
+  · rintro ⟨e,r,h⟩
+    exact (rep e x r).mp h
+
+end Levels
+
 theorem unitAtPredicateLevel {sat : D → A → Prop} (red : Reducible sat)
     (F P : A → Prop) :
     says F P ↔ ClassPred sat (fun d => increment (nilNumber A) (sat d)) F ∧
       ∀ x, F x → P x := by
   rw [atPredicateLevel red (n := increment (nilNumber A)),← unitClass,descriptionIff]
+
+theorem unitClassAtSecondLevel (L : Nat → Type) (eval : ∀ n, L (n+1) → L n → Prop)
+    (red : ∀ n, Reducible (eval n)) :
+    ∃ d, represents L eval 2 d (increment (nilNumber (L 0))) ∧
+      ∀ F P : L 0 → Prop, says F P ↔ (∃ e, represents L eval 1 e F ∧ eval 1 d e) ∧
+        ∀ x, F x → P x := by
+  obtain ⟨d,rep⟩ := (allFiniteLevels L eval red 2).1 (increment (nilNumber (L 0)))
+  refine ⟨d,rep,?_⟩
+  intro F P
+  rw [descriptionIff,unitClass]
+  exact and_congr (membershipAtLevel L eval red 1 d _ rep F) Iff.rfl
 
 theorem arithmeticInFunctions {sat : D → A → Prop} (red : Reducible sat) :
     peanoAt A ↔ ∀ n : Bundle A, InductiveNumber n → ∃ d, n (sat d) := by

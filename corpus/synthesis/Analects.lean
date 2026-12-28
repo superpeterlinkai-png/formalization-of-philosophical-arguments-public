@@ -193,6 +193,177 @@ theorem standing {Poetry Study Speak Stand Know : Prop}
 
 variable {X : Type}
 
+theorem steadfastThroughRites {Poetry Study Speak Stand Know Firm Stable : Prop}
+    (poems : ¬ Poetry → ¬ Speak) (rites : ¬ Study → ¬ Stand)
+    (knowledge : ¬ Know → ¬ Stand) (sense : Firm → Stand ∧ Stable) :
+    Firm → Study ∧ Know ∧ Stable := by
+  intro h
+  obtain ⟨s,k⟩ := (standing poems rites knowledge).2 (sense h).1
+  exact ⟨s,k,(sense h).2⟩
+
+theorem orderInMusic {join blend distinct connected harmony clear continuous complete : Prop}
+    (mix : blend → harmony) (sound : distinct → clear) (thread : connected → continuous)
+    (finish : join ∧ harmony ∧ clear ∧ continuous → complete) :
+    join ∧ blend ∧ distinct ∧ connected → complete :=
+  fun h => finish ⟨h.1,mix h.2.1,sound h.2.2.1,thread h.2.2.2⟩
+
+theorem learningThroughMusic {Poetry Study Speak Stand Know Firm Stable Mature L M : Prop}
+    (poems : ¬ Poetry → ¬ Speak) (rites : ¬ Study → ¬ Stand)
+    (knowledge : ¬ Know → ¬ Stand) (sense : Firm → Stand ∧ Stable)
+    (source : Firm → L) (endOfStudy : Mature → M) :
+    Firm ∧ Mature → Study ∧ Know ∧ L ∧ M := by
+  rintro ⟨s,m⟩
+  obtain ⟨a,b,_⟩ := steadfastThroughRites poems rites knowledge sense s
+  exact ⟨a,b,source s,endOfStudy m⟩
+
+inductive Dance where
+  | shao | wu
+
+theorem musicForGovernment (beautiful good : Dance → Prop)
+    (shao : beautiful .shao ∧ good .shao) (wu : beautiful .wu ∧ ¬ good .wu) :
+    (∀ x, beautiful x) ∧ ∀ x, (beautiful x ∧ good x) ↔ x = .shao := by
+  constructor
+  · intro x
+    cases x with
+    | shao => exact shao.1
+    | wu => exact wu.1
+  · intro x
+    cases x with
+    | shao => exact ⟨fun _ => rfl,fun _ => shao⟩
+    | wu => exact ⟨fun h => False.elim (wu.2 h.2),fun h => by cases h⟩
+
+theorem orderAndHarmony {disorder discord err : Prop}
+    (word : ¬ N → ¬ W) (work : ¬ W → ¬ A)
+    (damaged : ¬ A → disorder ∧ discord) (lost : disorder ∧ discord → ¬ L)
+    (politics : ¬ L → err) (punish : err → ¬ P) :
+    ¬ N → ¬ A ∧ ¬ L ∧ ¬ P :=
+  ritesAndPenalties word work (fun f => lost (damaged f)) (fun l => punish (politics l))
+
+inductive Rank where
+  | king | lord | minister | officer
+
+def rows : Rank → Nat
+  | .king => 8
+  | .lord => 6
+  | .minister => 4
+  | .officer => 2
+
+theorem rowsOfDancers (position : Rank) (actual : Nat)
+    (ji : position = .minister) (eight : actual = 8) :
+    actual > rows position ∧ ∀ r, rows r = actual ↔ r = .king := by
+  subst position
+  subst actual
+  constructor
+  · decide
+  · intro r
+    cases r with
+    | king => exact ⟨fun _ => rfl,fun _ => rfl⟩
+    | lord | minister | officer =>
+      exact ⟨fun h => False.elim (by contradiction),fun h => by contradiction⟩
+
+theorem illicitDance (position : Rank) (actual : Nat)
+    (ji : position = .minister) (eight : actual = 8)
+    {Y : Type} (against forbid act : Fin 4 → Y → Prop)
+    (i : Fin 4) (x : Y) (excess : actual > rows position → against i x)
+    (rule : ∀ j y, against j y → forbid j y) (did : act i x) :
+    against i x ∧ ¬ (∀ j y, forbid j y → ¬ act j y) := by
+  have bad := excess (rowsOfDancers position actual ji eight).1
+  exact ⟨bad,fun kept => fourPractices against forbid act rule kept i x did bad⟩
+
+theorem hymnAtRemoval (fits occasion sings : Fin 3 → Prop)
+    (words : ∀ h, fits h → occasion h)
+    (houses : ∀ h, sings h ∧ ¬ occasion h) :
+    ∀ h, sings h ∧ ¬ fits h :=
+  fun h => ⟨(houses h).1,fun f => (houses h).2 (words h f)⟩
+
+theorem properService {Y : Type} {filial : Prop} (due done : Y → Prop)
+    (omit : ∀ x, due x ∧ ¬ done x → ¬ filial)
+    (exceed : ∀ x, ¬ due x ∧ done x → ¬ filial) :
+    filial → ∀ x, due x ↔ done x :=
+  fun h x => ⟨fun d => Classical.byContradiction (fun n => omit x ⟨d,n⟩ h),
+             fun a => Classical.byContradiction (fun n => exceed x ⟨n,a⟩ h)⟩
+
+theorem sacrificeWithinOnePlace {Y : Type} {filial : Prop} (due offer : Y → Prop)
+    (omit : ∀ x, due x ∧ ¬ offer x → ¬ filial)
+    (exceed : ∀ x, ¬ due x ∧ offer x → ¬ filial)
+    (h : filial) :
+    (∀ x, due x → offer x) ∧ ¬ ∃ x, ¬ due x ∧ offer x := by
+  have both := properService due offer omit exceed h
+  exact ⟨fun x => (both x).mp,fun ⟨x,n,a⟩ => n ((both x).mpr a)⟩
+
+theorem atMountTai {minister offer due usurps accepted flatter : Prop}
+    (ji : minister) (performed : offer) (rank : minister → ¬ due)
+    (over : ¬ due ∧ offer → usurps) (reject : usurps → ¬ accepted)
+    (seek : ¬ due ∧ offer → flatter) :
+    usurps ∧ ¬ accepted ∧ flatter := by
+  have out := And.intro (rank ji) performed
+  exact ⟨over out,reject (over out),seek out⟩
+
+theorem stoppingTheOffering {minister due usurps accepted flatter : Prop}
+    {Y : Type} (against forbid act : Fin 4 → Y → Prop) (i : Fin 4) (x : Y)
+    (ji : minister) (performed : act i x) (rank : minister → ¬ due)
+    (over : ¬ due ∧ act i x → usurps) (reject : usurps → ¬ accepted)
+    (seek : ¬ due ∧ act i x → flatter) (breach : usurps → against i x)
+    (rule : ∀ j y, against j y → forbid j y) :
+    forbid i x ∧ ¬ accepted ∧ ¬ (∀ j y, forbid j y → ¬ act j y) := by
+  obtain ⟨u,n,_⟩ := atMountTai ji performed rank over reject seek
+  have bad := breach u
+  exact ⟨rule i x bad,n,fun kept => fourPractices against forbid act rule kept i x performed bad⟩
+
+theorem offeringInPerson {proxy held absent sincere asIfNot : Prop}
+    (other : proxy → held ∧ absent) (lack : absent → ¬ sincere)
+    (miss : held ∧ ¬ sincere → asIfNot) :
+    proxy → held ∧ ¬ sincere ∧ asIfNot := by
+  intro h
+  obtain ⟨a,b⟩ := other h
+  exact ⟨a,lack b,miss ⟨a,lack b⟩⟩
+
+theorem preservingTheRite {attend sheep known restore : Prop}
+    (stopped : ¬ attend) (kept : sheep) (trace : sheep → known) (can : known → restore) :
+    ¬ attend ∧ known ∧ restore :=
+  ⟨stopped,trace kept,can (trace kept)⟩
+
+inductive Mourning where
+  | formal | grieved
+
+theorem substanceOfGrief (sorrow adequate fitting : Mourning → Prop)
+    (empty : ¬ sorrow .formal) (real : sorrow .grieved)
+    (short : ¬ adequate .grieved) (both : ∀ x, fitting x → sorrow x ∧ adequate x) :
+    sorrow .grieved ∧ ¬ fitting .formal ∧ ¬ fitting .grieved :=
+  ⟨real,fun f => empty (both _ f).1,fun f => short (both _ f).2⟩
+
+theorem zaiWoOnPractice {neglectRites neglectMusic ruin decline : Prop}
+    (ritual : neglectRites → ruin) (music : neglectMusic → decline) :
+    ¬ ruin ∧ ¬ decline → ¬ neglectRites ∧ ¬ neglectMusic :=
+  fun h => ⟨fun r => h.1 (ritual r),fun m => h.2 (music m)⟩
+
+theorem mourningInConduct {mourn taste sound rest resume : Prop}
+    (experience : mourn → taste ∧ sound ∧ rest)
+    (forgo : taste ∧ sound ∧ rest → ¬ resume) :
+    mourn → sound ∧ ¬ resume :=
+  fun h => ⟨(experience h).2.1,forgo (experience h)⟩
+
+theorem renAndTheRites {Person : Type} (yu : Person)
+    (ren lost intend rite music : Person → Prop)
+    (judgement : ¬ ren yu) (heart : ∀ x, ¬ ren x → lost x)
+    (use : ∀ x, lost x → intend x → ¬ rite x ∧ ¬ music x) :
+    intend yu → ¬ rite yu ∧ ¬ music yu :=
+  use yu (heart yu judgement)
+
+theorem followingTheDeparted {proxy held absent sincere asIfNot recall : Prop}
+    (other : proxy → held ∧ absent) (lack : absent → ¬ sincere)
+    (miss : held ∧ ¬ sincere → asIfNot) (heart : recall → sincere) :
+    proxy → held ∧ asIfNot ∧ ¬ recall := by
+  intro p
+  obtain ⟨a,n,r⟩ := offeringInPerson other lack miss p
+  exact ⟨a,r,fun h => n (heart h)⟩
+
+theorem depthOfVirtue {rites sincerity last far self transformed people : Prop}
+    (endRites : rites → last) (ancestry : sincerity → far)
+    (own : last ∧ far → self) (shared : transformed → people) :
+    rites ∧ sincerity → last ∧ far ∧ self ∧ (transformed → people) :=
+  fun h => ⟨endRites h.1,ancestry h.2,own ⟨endRites h.1,ancestry h.2⟩,shared⟩
+
 theorem reviewedLesson (s : Study X)
     (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x)
     (review : X → Prop)

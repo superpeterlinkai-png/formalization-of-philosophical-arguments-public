@@ -291,6 +291,13 @@ theorem reconstruct {I : Type} {text : I → Sign} {tile other : I → Hue}
     (congrArg lookup (congrFun e i))).trans (readWrite (other i) .R).1
 
 
+theorem correctedSquare {I : Type} {t : I → Sign} {g : I → Hue} (i : I)
+    (r : t i = .R) (b : g i = .black) :
+    ¬ fits t g ∧ ∃ u, fits u g ∧ u i = .S ∧ ∀ v, fits v g → v = u := by
+  refine ⟨errorAtSquare i r b,fun j => writeSign (g j),
+    (tableInUse g _).mpr rfl,?_,fun v => (tableInUse g v).mp⟩
+  exact congrArg writeSign b
+
 def repeatOp {X : Type} (f : X → X) : Nat → X → X
   | 0, x => x
   | n+1, x => f (repeatOp f n x)
@@ -346,5 +353,94 @@ theorem recordLimit :
   intro h
   have e := continuation.2.1.symm.trans ((h pupil teacher practiceRange).trans continuation.1)
   exact (by decide : (1004 : Nat) ≠ 1002) e
+
+
+theorem guidedSteps (a : Nat → Nat) (n : Nat) (start : a 0 = 0)
+    (step : ∀ k, k < n → a (k+1) = teacher (a k)) :
+    ∀ k, k ≤ n → a k = 2*k := by
+  intro k hk
+  rw [← ordinarySeries]
+  induction k with
+  | zero => exact start
+  | succ k ih =>
+    rw [step k hk,ih (Nat.le_of_succ_le hk)]
+    rfl
+
+theorem placeOfCorrection :
+    (∀ k, k < 500 → repeatOp pupil (k+1) 0 = teacher (repeatOp pupil k 0)) ∧
+    teacher (repeatOp pupil 500 0) = 1002 ∧
+    repeatOp pupil 501 0 ≠ teacher (repeatOp pupil 500 0) := by
+  have first : ∀ k, k < 500 → repeatOp pupil (k+1) 0 = teacher (repeatOp pupil k 0) := by
+    intro k hk
+    rw [practiceRange (k+1) hk,practiceRange k (Nat.le_of_lt hk)]
+    rfl
+  have atEnd := guidedSteps (fun k => repeatOp pupil k 0) 500 rfl first 500 (Nat.le_refl _)
+  have next : teacher (repeatOp pupil 500 0) = 1002 := congrArg teacher atEnd
+  exact ⟨first,next,fun h => (by decide : (1004 : Nat) ≠ 1002)
+    (continuation.2.1.symm.trans (h.trans next))⟩
+
+def compatibleNext (y : Nat) :=
+  ∃ f, (∀ k, k ≤ 500 → repeatOp f k 0 = repeatOp teacher k 0) ∧ repeatOp f 501 0 = y
+
+theorem interpretations :
+    compatibleNext 1002 ∧ compatibleNext 1004 ∧ (1002 : Nat) ≠ 1004 :=
+  ⟨⟨teacher,fun _ _ => rfl,continuation.1⟩,
+   ⟨pupil,practiceRange,continuation.2.1⟩,by decide⟩
+
+theorem diaryCheck {I : Type} (seems correct : I → Prop) :
+    (∀ t, seems t → correct t) ↔ ¬ ∃ t, seems t ∧ ¬ correct t := by
+  constructor
+  · rintro h ⟨t,s,k⟩
+    exact k (h t s)
+  · exact fun h t s => Classical.byContradiction (fun k => h ⟨t,s,k⟩)
+
+theorem copiesOfTable {J I X : Type} (one : J) (m u : I → X) (copy : J → I → X)
+    (h : ∀ j i, copy j i = m i) :
+    ((∃ j i, copy j i ≠ u i) ↔ ∃ i, m i ≠ u i) ∧ ¬ ∃ j i, copy j i ≠ m i := by
+  constructor
+  · constructor
+    · rintro ⟨j,i,k⟩
+      exact ⟨i,fun e => k ((h j i).trans e)⟩
+    · rintro ⟨i,k⟩
+      exact ⟨one,i,fun e => k ((h one i).symm.trans e)⟩
+  · rintro ⟨j,i,k⟩
+    exact k (h j i)
+
+theorem checkAgainstChart {J I : Type} (one : J) (t : I → Sign) (g : I → Hue)
+    (copy : J → I → Sign) (h : ∀ j i, copy j i = t i) :
+    (∃ i, (∀ j, copy j i = t i) ∧ lookup (t i) ≠ g i) ↔
+      ∃ j i, copy j i ≠ writeSign (g i) := by
+  rw [(copiesOfTable one t (fun i => writeSign (g i)) copy h).1]
+  have check := diaryCheck (fun i => ∀ j, copy j i = t i) (fun i => lookup (t i) = g i)
+  constructor
+  · intro bad
+    apply Classical.byContradiction
+    intro none
+    have eq : t = fun i => writeSign (g i) :=
+      funext fun i => Classical.byContradiction fun ne => none ⟨i,ne⟩
+    exact check.mp (fun i _ => (tableInUse g t).mpr eq i) bad
+  · rintro ⟨i,ne⟩
+    apply Classical.byContradiction
+    intro none
+    have ok : fits t g := fun k => (check.mpr none) k (fun j => h j k)
+    exact ne (congrFun ((tableInUse g t).mp ok) i)
+
+theorem pressureUse {I : Type} (entry rises : I → Prop)
+    (h : ∀ t, entry t → rises t) : ∀ J : I → Prop,
+    (¬ ∃ t, entry t ∧ J t ∧ ¬ rises t) ∧ (¬ ∃ t, entry t ∧ ¬ J t ∧ ¬ rises t) := by
+  have check := (diaryCheck entry rises).mp h
+  intro J
+  constructor
+  · rintro ⟨t,e,_,r⟩
+    exact check ⟨t,e,r⟩
+  · rintro ⟨t,e,_,r⟩
+    exact check ⟨t,e,r⟩
+
+theorem boxCancellation {M I X : Type} (P : M → (I → Option X) → Prop) :
+    (∀ m b c, P m b ↔ P m c) ↔ ∃ Q : M → Prop, ∀ m b, P m b ↔ Q m := by
+  constructor
+  · exact fun h => ⟨fun m => P m (fun _ => none),fun m b => h m b _⟩
+  · rintro ⟨Q,h⟩ m b c
+    exact (h m b).trans (h m c).symm
 
 end Synthesis.Wittgenstein

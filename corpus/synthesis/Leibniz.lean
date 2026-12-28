@@ -195,6 +195,65 @@ theorem commonUniverse (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
   intro s t hs ht ne
   exact a.mirror w s t (a.order z w best.2.2.1 s t hs ht ne)
 
+-- Monadology §§62–70. B indexes living bodies, X their entelechies.
+structure Organism {g : Grounds G} {c : Choice g W}
+    (a : Accommodation c X) (B : Type) where
+  lead : B → X
+  organic : B → Prop
+  ordered : X → Prop
+  within : B → B → Prop
+  own : ∀ w x, a.belongs w x → ∃ b, lead b = x
+  order : ∀ z w, c.makes z w → ∀ x, a.belongs w x →
+    (∀ y, a.belongs w y → x ≠ y → a.expresses w x y) → ordered x
+  machine : ∀ b, ordered (lead b) → organic b
+  members : ∀ w b, a.belongs w (lead b) → organic b →
+    ∃ r, within r b ∧ a.belongs w (lead r) ∧ lead r ≠ lead b
+
+def Organized {g : Grounds G} {c : Choice g W} {a : Accommodation c X}
+    {B : Type} (o : Organism a B) (w : W) (b : B) :=
+  a.belongs w (o.lead b) ∧ o.ordered (o.lead b) ∧ o.organic b
+
+theorem dominant {B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
+    (here : ∀ z w, c.makes z w → HasComposite a d w) (o : Organism a B) :
+    ∃ z w, Realized c z w ∧ Mirrors a w ∧
+      (∃ b, Organized o w b ∧ FromWithin d (o.lead b)) ∧
+      ∀ r, a.belongs w (o.lead r) → Organized o w r := by
+  obtain ⟨z,w,best,mirror,y,there,inner⟩ := commonUniverse g wholeHasGround c a d here
+  have every : ∀ r, a.belongs w (o.lead r) → Organized o w r := by
+    intro r h
+    have order := o.order z w best.2.2.1 _ h (fun t ht => mirror _ t h ht)
+    exact ⟨h,order,o.machine r order⟩
+  obtain ⟨b,own⟩ := o.own w y there
+  subst y
+  exact ⟨z,w,best,mirror,⟨b,every b there,inner⟩,every⟩
+
+inductive LivingDepth {B : Type} (step : B → B → Prop) : B → Nat → B → Prop
+  | start {b} : LivingDepth step b 0 b
+  | within {b n r s} : LivingDepth step b n r → step s r → LivingDepth step b (n+1) s
+
+theorem subordinateLives {B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
+    (here : ∀ z w, c.makes z w → HasComposite a d w) (o : Organism a B) :
+    ∃ z w b, Realized c z w ∧ FromWithin d (o.lead b) ∧
+    ∀ n, ∃ r s, LivingDepth o.within b n r ∧ o.within s r ∧
+      Organized o w r ∧ Organized o w s ∧ o.lead s ≠ o.lead r ∧
+      a.expresses w (o.lead r) (o.lead s) := by
+  obtain ⟨z,w,best,mirror,⟨b,org,inner⟩,every⟩ :=
+    dominant g wholeHasGround c a d here o
+  have layers (n : Nat) : ∃ r, LivingDepth o.within b n r ∧ Organized o w r := by
+    induction n with
+    | zero => exact ⟨b,.start,org⟩
+    | succ n ih =>
+      obtain ⟨r,path,h⟩ := ih
+      obtain ⟨s,sub,there,_⟩ := o.members w r h.1 h.2.2
+      exact ⟨s,.within path sub,every s there⟩
+  refine ⟨z,w,b,best,inner,?_⟩
+  intro n
+  obtain ⟨r,path,h⟩ := layers n
+  obtain ⟨s,sub,there,ne⟩ := o.members w r h.1 h.2.2
+  exact ⟨r,s,path,sub,h,every s there,ne,mirror _ _ h.1 there ne.symm⟩
+
 -- Each finite observation index is covered. Time itself may be continuous.
 theorem conformity {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
     (c : Choice g W) (a : Accommodation c X) (d : Created X K)
@@ -289,6 +348,85 @@ theorem regulatedAppearance {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z
     agree mental physical first harmony
   refine ⟨z,w,best,?_⟩
   exact fun n wants => ⟨accord n,organism _ _ _ (accord n) wants⟩
+
+-- Discours §17. Use lifting ability to calibrate the two falls.
+theorem liftAndForce (lift : Nat → Nat → Nat)
+    (returns : ∀ m v, lift m v = m*(v*v)) :
+    lift 1 2 = lift 4 1 ∧ (1*2 : Nat) ≠ 4*1 ∧
+      ¬∃ measure : Nat → Nat, ∀ m v, measure (lift m v) = m*v := by
+  have equal : lift 1 2 = lift 4 1 := by
+    rw [returns,returns]
+  have ne := equalLiftUnequalMotion.2
+  refine ⟨equal,ne,?_⟩
+  rintro ⟨measure,rule⟩
+  exact ne ((rule 1 2).symm.trans ((congrArg measure equal).trans (rule 4 1)))
+
+theorem forceInCollision (a b v y x z : Int) (relative : v-y = z-x)
+    (progress : a*v+b*y = a*x+b*z) :
+    a*(v*v) + b*(y*y) = a*(x*x) + b*(z*z) := by
+  have squares (r s : Int) : (r-s)*(r+s) = r*r-s*s := by
+    rw [Int.sub_mul, Int.mul_add, Int.mul_add, Int.mul_comm s r]
+    omega
+  have sums : v+x = z+y := by omega
+  have diff : a*(v-x) = b*(z-y) := by
+    rw [Int.mul_sub, Int.mul_sub]
+    omega
+  have prod : a*(v-x)*(v+x) = b*(z-y)*(z+y) := by rw [diff,sums]
+  rw [Int.mul_assoc, Int.mul_assoc b, squares, squares, Int.mul_sub, Int.mul_sub] at prod
+  omega
+
+theorem rebound :
+    (2 : Int)*(9*9) + 1*((-6)*(-6)) = 2*((-1)*(-1)) + 1*(14*14) ∧
+    (2 : Int)*9 + 1*6 ≠ 2*1 + 1*14 :=
+  ⟨forceInCollision 2 1 9 (-6) (-1) 14 (by decide) (by decide),by decide⟩
+
+-- u and r are speeds at the two ends of a transition. Passage through
+-- intermediate speeds is required, without assuming equal time intervals.
+theorem hardGlobes {V : Type} (rest v x z : V)
+    (force : V → V → Nat) (initial : force v rest ≠ force rest rest)
+    (preserve : force v rest = force x z)
+    (passes : V → V → Prop) (continuity : ∀ u r, u ≠ r → passes u r)
+    (cannotCross : z = rest → x ≠ rest → x ≠ v) :
+    (x ≠ rest ∨ z ≠ rest) ∧
+    ¬(¬passes rest z ∧ ¬passes v x) := by
+  constructor
+  · by_cases hx : x = rest
+    · exact .inr fun hz => initial (by rw [preserve,hx,hz])
+    · exact .inl hx
+  · rintro ⟨sudden,reverse⟩
+    by_cases hz : z = rest
+    · have rebounding : x ≠ rest := fun hx => initial (by rw [preserve,hx,hz])
+      exact reverse (continuity v x (cannotCross hz rebounding).symm)
+    · exact sudden (continuity rest z (Ne.symm hz))
+
+-- An isolated elastic encounter is a special case of the bodily history.
+theorem preparedMotion {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
+    (here : ∀ z w, c.makes z w → HasComposite a d w)
+    (soul : Nat → S) (body : Nat → B)
+    (ends : S → S) (motions : B → B) (agree : W → S → B → Prop)
+    (mental : ∀ n, soul (n+1) = ends (soul n))
+    (physical : ∀ n, body (n+1) = motions (body n))
+    (first : ∀ z w, c.makes z w → Mirrors a w → agree w (soul 0) (body 0))
+    (harmony : ∀ z w, c.makes z w → ∀ s b, agree w s b → agree w (ends s) (motions b))
+    (wills : S → Prop) (ready : B → Prop)
+    (organism : ∀ w s b, agree w s b → wills s → ready b)
+    (encounter : B → Prop) (u t : B → Int) (mass other : Int)
+    (relative : ∀ b, ready b → encounter b → u b - t b = t (motions b) - u (motions b))
+    (progress : ∀ b, ready b → encounter b → mass*u b + other*t b =
+      mass*u (motions b) + other*t (motions b)) :
+    ∃ z w, Realized c z w ∧ ∀ n, wills (soul n) → encounter (body n) →
+      agree w (soul n) (body n) ∧
+      mass*(u (body n)*u (body n)) + other*(t (body n)*t (body n)) =
+      mass*(u (body (n+1))*u (body (n+1))) + other*(t (body (n+1))*t (body (n+1))) := by
+  obtain ⟨z,w,best,steps⟩ := regulatedAppearance g wholeHasGround c a d here
+    soul body ends motions agree mental physical first harmony wills ready organism
+  refine ⟨z,w,best,?_⟩
+  intro n intent hit
+  obtain ⟨same,prepared⟩ := steps n intent
+  refine ⟨same,?_⟩
+  rw [physical]
+  exact forceInCollision _ _ _ _ _ _ (relative _ prepared hit) (progress _ prepared hit)
 
 structure City {g : Grounds G} {c : Choice g W} (a : Accommodation c X) (r : Reflection X) where
   image : G → X → Prop

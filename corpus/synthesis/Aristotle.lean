@@ -279,6 +279,63 @@ theorem ownLife (b : Awareness e a) (x : L) (h : a.attains x e.happiness)
   have pleasant := b.pleasure x good live
   exact ⟨pleasant,b.desirable x good pleasant⟩
 
+-- Metaphysics H.6, De anima II.1. The two maps identify the
+-- concrete bearer under descriptions in different types.
+variable {Body Soul : Type}
+structure Embodiment (Body Soul L : Type) where
+  asMatter : Body → L
+  asForm : Soul → L
+  proximate : Body → Soul → Prop
+  first : Body → Soul → Prop
+  unity : ∀ m f, proximate m f → asMatter m = asForm f
+  organized : ∀ m f, first m f → proximate m f
+
+theorem livingWhole (u : Embodiment Body Soul L) (m : Body) (f : Soul)
+    (soul : u.first m f) :
+    u.asMatter m = u.asForm f ∧ ∀ Q : L → Prop, Q (u.asMatter m) ↔ Q (u.asForm f) := by
+  have same := u.unity m f (u.organized m f soul)
+  exact ⟨same,fun Q => by rw [same]⟩
+
+theorem subjectOfAwareness (b : Awareness e a) (u : Embodiment Body Soul L)
+    (m : Body) (f : Soul) (soul : u.first m f)
+    (life : a.attains (u.asMatter m) e.happiness) :
+    ∃ v, a.acts (u.asMatter m) .reason v ∧ b.aware (u.asForm f) v ∧
+      b.awareOfLiving (u.asForm f) := by
+  obtain ⟨v,h,k,r⟩ := awareOfActivity b _ life
+  have transfer := (livingWhole u m f soul).2
+  exact ⟨v,h,(transfer (fun x => b.aware x v)).mp k,(transfer _).mp r⟩
+
+-- Physics III.1. Fix the material and one building project.
+theorem actualityOfBuilding {Stage : Type}
+    (working available building house moves : Stage → Prop)
+    (subject : ∀ t, working t → available t)
+    (eitherWay : ∀ t, working t → building t ∨ house t)
+    (ends : ∀ t, house t → ¬ available t)
+    (motion : ∀ t, building t → moves t)
+    (t : Stage) (underway : working t) :
+    building t ∧ moves t ∧ ¬ house t := by
+  have n : ¬ house t := fun h => ends t h (subject t underway)
+  have act := (eitherWay t underway).resolve_right n
+  exact ⟨act,motion t act,n⟩
+
+-- EN X.4. Intervals are taken within the activity in question.
+theorem wholeAtEveryTime {I : Type} (wholeAt : I → Prop) (movement : Prop)
+    (unfinished : movement → ∃ i, ¬wholeAt i) (all : ∀ i, wholeAt i) :
+    ¬movement := by
+  rintro h
+  obtain ⟨i,miss⟩ := unfinished h
+  exact miss (all i)
+
+theorem pleasureInLiving {I : Type} (b : Awareness e a)
+    (completeAt : L → I → Prop) (process : L → Prop)
+    (pleasure : ∀ x, b.enjoysLiving x → ∀ i, completeAt x i)
+    (parts : ∀ x, process x → ∃ i, ¬completeAt x i)
+    (x : L) (life : a.attains x e.happiness) (fine : b.fineLife x) :
+    b.prizesLiving x ∧ (∀ i, completeAt x i) ∧ ¬ process x := by
+  obtain ⟨joy,prized⟩ := ownLife b x life fine
+  have all := pleasure x joy
+  exact ⟨prized,all,wholeAtEveryTime _ _ (parts x) all⟩
+
 -- IX.9. A desirable good is specified by its kind. No friend is selected
 -- or assumed to exist until the argument from lack is applied.
 structure Needs (f : Fellowship L) (b : Awareness e a) (G : Type) where
@@ -390,8 +447,72 @@ theorem humanKinship (e : Ends E) (a : FunctionAccount e L V)
   exact ⟨life,human,divine,likeness l u human divine⟩
 
 
+-- EN V.3, Politics III.9. m and n give weights under the assessment
+-- under consideration, u and v the corresponding shares.
+def shares (m n u v : Nat) := m * v = n * u
+
+theorem equalShares {m n u v : Nat} (prop : shares m n u v) (pos : 0 < m)
+    (equal : m = n) : u = v := by
+  subst n
+  exact (Nat.eq_of_mul_eq_mul_left pos prop).symm
+
+theorem greaterShare {m n u v : Nat} (prop : shares m n u v)
+    (more : n < m) (someShare : 0 < v) : v < u := by
+  have step := Nat.mul_lt_mul_of_pos_right more someShare
+  rw [show m * v = n * u from prop] at step
+  exact Nat.lt_of_mul_lt_mul_left step
+
+theorem distinctAssessments {f g m n u v : Nat}
+    (free : f = g) (positive : 0 < f) (differ : n < m) (given : 0 < v) :
+    (shares m n u v → v < u) ∧ ¬(shares f g u v ∧ shares m n u v) := by
+  have larger := fun p : shares m n u v => greaterShare p differ given
+  exact ⟨larger,fun h => Nat.ne_of_lt (larger h.2) (equalShares h.1 positive free).symm⟩
+
+-- III.6–8. The classification of correct constitutions is made only
+-- once regard for common benefit has been established.
+inductive Rulers where | one | few | many
+inductive Constitution where | kingship | aristocracy | polity
+
+def formOfRule : Rulers → Constitution
+  | .one => .kingship
+  | .few => .aristocracy
+  | .many => .polity
+
+theorem correctForms {C : Type} (common correct : C → Prop)
+    (rules : C → Rulers) (kind : C → Constitution → Prop)
+    (criterion : ∀ c, common c → correct c)
+    (names : ∀ c, common c → kind c (formOfRule (rules c)))
+    (c : C) (aim : common c) :
+    correct c ∧ ((rules c = .one → kind c .kingship) ∧
+      (rules c = .few → kind c .aristocracy) ∧ (rules c = .many → kind c .polity)) := by
+  have h := names c aim
+  refine ⟨criterion c aim,?_,?_,?_⟩ <;> intro eq <;> rw [eq] at h <;> exact h
+
+-- III.9, 1281a4–8 gives the comparison without any numerical measure.
+theorem claimOfFreedom {f g u v : Nat}
+    (status : f = g) (positive : 0 < f) (contribution : v < u) :
+    ¬shares f g u v :=
+  fun p => Nat.ne_of_lt contribution (equalShares p positive status).symm
+
+theorem oneMina {u v : Nat} (division : shares 99 1 u v) (positive : 0 < v) :
+    v < u ∧ ¬ shares 1 1 u v := by
+  have more := greaterShare division (by decide) positive
+  exact ⟨more,claimOfFreedom rfl (by decide) more⟩
+
 -- Politics VII.1–2 speaks of the same good. The exercise of virtue
 -- is attributed to a city in its own right. The types stay distinct.
+-- EN V.5, 1134a1–6. The allocation may be to two other people.
+-- The beneficiary's claim is kept distinct from the agent's choice.
+theorem justDistributor (c : Choice X) (x : X)
+    {m n u v : Nat} (isDistribution : X → Prop)
+    (criterion : c.well x → isDistribution x → shares m n u v)
+    (acted : c.well x) (distributed : isDistribution x)
+    (more : n < m) (positive : 0 < v) :
+    c.chooses x ∧ c.forItself x ∧ c.deliberated x ∧ v < u ∧ ¬shares 1 1 u v := by
+  obtain ⟨_,chosen,own,_,_,thought,_⟩ := doingJustly c x acted
+  have larger := greaterShare (criterion acted distributed) more positive
+  exact ⟨chosen,own,thought,larger,claimOfFreedom rfl (by decide) larger⟩
+
 structure Civic (C P : Type) where
   happy : C → Prop
   actsWell : C → Prop
@@ -429,6 +550,18 @@ theorem formation (z : Civic C P) (c : C)
   intro p member
   have good := (eachCitizen z c participants allShare together).1 p member
   exact ⟨harmony p good,training p good⟩
+
+-- VII.13, in the case preferred by Aristotle.
+theorem citizensOfHappyCity (z : Civic C P) (c : C) (life : z.happy c)
+    (participants : z.virtuous c → ∀ p, z.citizen c p → z.governs c p → z.good p)
+    (allShare : ∀ p, z.citizen c p → z.governs c p)
+    (together : (∀ p, z.citizen c p → z.good p) → z.virtuous c)
+    (inAccord habituated : P → Prop)
+    (harmony : ∀ p, z.good p → inAccord p)
+    (training : ∀ p, z.good p → habituated p) :
+    ∀ p, z.citizen c p → inAccord p ∧ habituated p :=
+  formation z c (participants (civicActivity z c life).2.1)
+    allShare together inAccord habituated harmony training
 
 -- VIII.1: normative requirements are kept in the predicates.
 theorem commonEducation {C : Type}

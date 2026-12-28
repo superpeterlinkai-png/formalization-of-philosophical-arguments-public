@@ -272,6 +272,126 @@ theorem angleAtAssignedRays (p : Rel E) (X Y : ClassOf (ClassOf E))
   subst v
   exact ⟨test,Iff.rfl⟩
 
+section World
+variable {T Space Ray Angle : Type} [LT T] {p : Rel E}
+
+/-- The parameter for continuity belongs to the interpretation of §125's
+coordinate space. Rays are half-lines, with origin and inclination to the
+negative time direction. Only rays actually assigned figure here. -/
+structure Views (p : Rel E) (T Space Ray Angle : Type) [LT T] where
+  continuous : (T → Space) → Prop
+  eye : T → Space
+  continuousPath : continuous eye
+  time : E → T
+  order : placesTime p time
+  unique : ∀ x y, (time x,eye (time x)) = (time y,eye (time y)) → x = y
+  origin : Ray → T × Space
+  angle : Ray → Angle
+  gamma : Angle
+  given : E → ClassOf E → Ray → Prop
+  fromEye : ∀ x a r, given x a r → origin r = (time x,eye (time x))
+  inclination : ∀ x a r, given x a r → angle r = gamma
+  carries : Ray → (T × Space) → Prop
+  spot : E → ClassOf E → Ray → (T × Space)
+  onRay : ∀ x a r, given x a r → carries r (spot x a r)
+
+variable (v : Views p T Space Ray Angle)
+
+theorem pointsOfView (strict : ∀ t u : T, t < u → ¬ u < t) {x y : E} :
+    (v.time x = v.time y ↔ x = y) ∧ (Chain p x y → v.time x ≠ v.time y ∧ ¬Chain p y x) := by
+  constructor
+  · exact ⟨fun h => v.unique x y (congrArg (fun t => (t,v.eye t)) h),congrArg v.time⟩
+  · intro h
+    have back := (timePlacement strict p v.time v.order).2 x y h
+    exact ⟨fun eq => back ((v.unique x y (congrArg (fun t => (t,v.eye t)) eq)) ▸ h),back⟩
+
+theorem assignedOrigins (strict : ∀ t u : T, t < u → ¬ u < t)
+    {x y : E} {a b : ClassOf E} {r s : Ray} (first : v.given x a r)
+    (second : v.given y b s) :
+    v.angle r = v.angle s ∧ (v.origin r = v.origin s ↔ x = y) ∧
+    (Chain p x y → r ≠ s) := by
+  have orig : v.origin r = v.origin s ↔ x = y := by
+    rw [v.fromEye x a r first,v.fromEye y b s second]
+    exact ⟨v.unique x y,fun h => h ▸ rfl⟩
+  exact ⟨(v.inclination _ _ _ first).trans (v.inclination _ _ _ second).symm,orig,
+    fun h eq => ((pointsOfView v strict).2 h).1 (congrArg v.time
+      (orig.mp (congrArg v.origin eq)))⟩
+
+def seenSpot (q : T × Space) :=
+  ∃ x a r, v.given x a r ∧ v.spot x a r = q
+
+theorem seenColour {x : E} {r : Ray} {a b : ClassOf E}
+    {X Y K : ClassOf (ClassOf E)} (hs : positions (visualByQuality mode c five p) X)
+    (ht : positions (visual mode c five p) Y) (sa : X a) (ta : Y a) (tb : Y b)
+    (ax : a x) (bx : b x) (ray : v.given x a r)
+    (paint : (T × Space) → ClassOf (ClassOf E))
+    (atPoint : paint (v.spot x a r) = K)
+    (colour : colours (highEdge mode c p) (visualByQuality mode c five p) K) (ka : K a) :
+    X = Y ∧ v.given x b r ∧ colours (rawEdge mode c p) (visual mode c five p) K ∧
+    K b ∧ paint (v.spot x b r) = K ∧ v.carries r (v.spot x b r) ∧ seenSpot v (v.spot x b r) := by
+  obtain ⟨eq1,eq2⟩ := oneSight mode c five p hs ht sa ta tb ax bx
+  rw [colourClasses] at colour
+  subst b
+  exact ⟨eq1,ray,colour,ka,atPoint,v.onRay _ _ _ ray,x,a,r,ray,rfl⟩
+
+variable (inside : (T × Space) → (T × Space) → (T × Space) → Prop)
+
+def inFront (q : T × Space) :=
+  ∃ x a r, v.given x a r ∧ inside (v.origin r) q (v.spot x a r)
+
+def admissible (hidden : (T × Space) → Prop) :=
+  ∀ q, hidden q → ¬ inFront v inside q
+
+theorem openSegment {hidden : (T × Space) → Prop} (h : admissible v inside hidden)
+    (q : T × Space) :
+    admissible v inside (fun u => hidden u ∨ u = q) ↔ ¬ inFront v inside q := by
+  constructor
+  · exact fun a => a q (Or.inr rfl)
+  · rintro free u (hu|rfl)
+    · exact h u hu
+    · exact free
+
+variable {hidden : (T × Space) → Prop}
+
+def covered (hidden : (T × Space) → Prop) (w : T → Space) :=
+  ∀ t, seenSpot v (t,w t) ∨ hidden (t,w t)
+
+theorem missingPart (w : T → Space) (all : covered v hidden w)
+    (openView : admissible v inside hidden) (t : T) :
+    (¬seenSpot v (t,w t) → hidden (t,w t) ∧ ¬inFront v inside (t,w t)) ∧
+    (inFront v inside (t,w t) → seenSpot v (t,w t)) := by
+  constructor
+  · intro n
+    have u := (all t).resolve_left n
+    exact ⟨u,openView _ u⟩
+  · exact fun h => (all t).resolve_right (fun u => openView _ u h)
+
+theorem lineColours {F : Type} (w : T → Space) (all : covered v hidden w)
+    (openView : admissible v inside hidden) (colour : T × Space → F)
+    (constant : ∀ t u, colour (t,w t) = colour (u,w u)) {t u : T}
+    (seen : seenSpot v (t,w t)) (miss : ¬ seenSpot v (u,w u)) :
+    t ≠ u ∧ hidden (u,w u) ∧ ¬inFront v inside (u,w u) ∧
+      colour (u,w u) = colour (t,w t) := by
+  obtain ⟨unseen,free⟩ := (missingPart v inside w all openView u).1 miss
+  exact ⟨fun e => miss (e ▸ seen),unseen,free,constant u t⟩
+
+theorem colourAlongLine (w : T → Space) (all : covered v hidden w)
+    (openView : admissible v inside hidden) (paint : T × Space → ClassOf (ClassOf E))
+    (constant : ∀ t u, paint (t,w t) = paint (u,w u)) {t u : T} {x : E} {a : ClassOf E}
+    {r : Ray} {K : ClassOf (ClassOf E)} (ray : v.given x a r)
+    (source : v.spot x a r = (t,w t)) (atPoint : paint (v.spot x a r) = K)
+    (colour : colours (highEdge mode c p) (visualByQuality mode c five p) K) (ka : K a)
+    (miss : ¬ seenSpot v (u,w u)) :
+    hidden (u,w u) ∧ ¬inFront v inside (u,w u) ∧ paint (u,w u) = K ∧
+    colours (rawEdge mode c p) (visual mode c five p) K ∧ K a := by
+  have seen : seenSpot v (t,w t) := ⟨x,a,r,ray,source⟩
+  obtain ⟨_,h,k,eq⟩ := lineColours v inside w all openView paint constant seen miss
+  rw [source] at atPoint
+  rw [colourClasses] at colour
+  exact ⟨h,k,eq.trans atPoint,colour,ka⟩
+
+end World
+
 theorem identifyingTheBasis (p : Rel E) (fund : ClassOf (Rel E))
     (unique : Describes (fun s => fund s ∧ expressionFive mode c s five dim) p) :
     ∀ q, fund q → Ae q = Ae p → q = p := by
@@ -392,6 +512,66 @@ theorem completeReduction {u v p : X → Prop} (h : reductions u v p)
 theorem unconditional {a b p : X → Prop} (h : bilateral a b p)
     (every : ∀ x, a x) : p = b :=
   funext fun x => propext (h x (every x))
+
+theorem testEvidence {a b p : X → Prop} (r : bilateral a b p) (x : X) :
+    ((a x ∧ b x) → p x) ∧ ((a x ∧ ¬b x) → ¬p x) ∧
+    (a x ↔ ∀ f g, bilateral a b f → bilateral a b g → (f x ↔ g x)) := by
+  let u := fun y => a y ∧ b y
+  let v := fun y => a y ∧ ¬ b y
+  have rephrase (f : X → Prop) : bilateral a b f ↔ reductions u v f := by
+    constructor
+    · intro h
+      exact ⟨fun y t => (h y t.1).mpr t.2,fun y t s => t.2 ((h y t.1).mp s)⟩
+    · exact fun h y cond => ⟨fun s => Classical.byContradiction
+        (fun n => h.2 y ⟨cond,n⟩ s),fun k => h.1 y ⟨cond,k⟩⟩
+  have R := (rephrase p).mp r
+  refine ⟨R.1 x,R.2 x,?_⟩
+  have det := determinedRange ⟨p,R⟩ x
+  constructor
+  · exact fun h f g hf hg => (hf x h).trans (hg x h).symm
+  · intro h
+    have t := det.mpr (fun f g hf hg => h f g ((rephrase f).mpr hf) ((rephrase g).mpr hg))
+    exact t.elim And.left And.left
+
+theorem degreeInTest {W D : Type} (a b p : W → X → Prop) (law : ∀ w, bilateral (a w) (b w) (p w))
+    (degree : (W → Prop) → D) (atLeast : D → D → Prop)
+    (bound : ∀ f g, (∀ w, f w → g w) → atLeast (degree g) (degree f)) (x : X) :
+    atLeast (degree (fun w => p w x)) (degree (fun w => a w x ∧ b w x)) ∧
+    atLeast (degree (fun w => ¬p w x)) (degree (fun w => a w x ∧ ¬b w x)) :=
+  ⟨bound _ _ (fun w => (testEvidence (law w) x).1),
+   bound _ _ (fun w => (testEvidence (law w) x).2.1)⟩
+
+/-- A finite chain fragment with only bilateral introductions. A predicate
+is a label. An extension at one point cannot replace that label here. -/
+inductive Introduced {L : Type} (observe ready : L → Prop)
+    (rule : L → L → L → Prop) : L → Prop where
+  | base {p} : observe p → Introduced observe ready rule p
+  | via {a b p} : Introduced observe ready rule a →
+      Introduced observe ready rule b → rule a b p → ready a →
+      Introduced observe ready rule p
+
+theorem methodToConfirmation {L : Type} {observe ready : L → Prop} {rule : L → L → L → Prop}
+    {p : L} (h : Introduced observe ready rule p) :
+    Introduced observe (fun _ => True) rule p := by
+  induction h with
+  | base obs => exact .base obs
+  | via _ _ r _ ia ib => exact .via ia ib r trivial
+
+theorem testOutput {L : Type} {obs ready : L → Prop} {rule : L → L → L → Prop}
+    (value : L → X → Prop)
+    (valid : ∀ a b p, rule a b p → bilateral (value a) (value b) (value p))
+    {a b p : L} (ca : Introduced obs ready rule a) (cb : Introduced obs ready rule b)
+    (last : rule a b p) (can : ready a) :
+    Introduced obs ready rule p ∧ Introduced obs (fun _ => True) rule p ∧
+      ∀ x, (value a x ∧ value b x → value p x) ∧ (value a x ∧ ¬value b x → ¬value p x) := by
+  have t := Introduced.via ca cb last can
+  exact ⟨t, methodToConfirmation t, fun x =>
+    ⟨(testEvidence (valid a b p last) x).1,(testEvidence (valid a b p last) x).2.1⟩⟩
+
+theorem furtherLaw {a b p q : X → Prop} (r : bilateral a b p)
+    (law : ∀ x, p x ↔ q x) : (∀ x, a x → (q x ↔ b x)) ∧ ∀ x, (q x → p x) ∧ (¬q x → ¬p x) := by
+  refine ⟨fun x h => (law x).symm.trans (r x h),?_⟩
+  exact fun x => ⟨(law x).mpr,fun n s => n ((law x).mp s)⟩
 
 theorem colourElimination (context : (Rel E → Prop) → Prop) :
     context (fun r => dim 3 (colourGraph mode c r five)) ↔

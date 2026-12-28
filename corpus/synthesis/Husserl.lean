@@ -197,6 +197,132 @@ theorem fieldAndAct :
     obtain ⟨m,i,v,_,_,miss,keep⟩ := lawfulExtension p j n
     exact ⟨i,v,⟨j,m,keep m (Nat.le_refl _)⟩,miss v⟩
 
+-- Lectures §§11–13, 39. A finite record of modifications of one
+-- phase within a continuous passage. No unit of clock time is fixed.
+inductive Trace (A : Type) where
+  | impression : A → Trace A
+  | retained : Trace A → Trace A
+
+namespace Trace
+variable {A : Type}
+
+def origin : Trace A → A
+  | .impression x => x
+  | .retained t => t.origin
+
+def previous : Trace A → Option (Trace A)
+  | .impression _ => none
+  | .retained t => some t
+
+def modify (s : Trace A) : Nat → Trace A
+  | 0 => s
+  | n+1 => .retained (modify s n)
+
+end Trace
+
+variable {Phase : Type} (t : Trace Phase)
+
+theorem retainedPhase :
+    (Trace.retained t).origin = t.origin ∧
+    (Trace.retained t).previous = some t ∧
+    ∀ z, Trace.retained t ≠ Trace.impression z := by
+  exact ⟨rfl,rfl,fun _ h => by cases h⟩
+
+theorem modification (n : Nat) :
+    (t.modify n).origin = t.origin ∧ (t.modify (n+1)).previous = some (t.modify n) := by
+  induction n with
+  | zero => exact ⟨rfl,rfl⟩
+  | succ n ih => exact ⟨(retainedPhase (t.modify n)).1.trans ih.1,rfl⟩
+
+theorem earlierImpression :
+    ∃ n, t = (Trace.impression t.origin).modify n := by
+  induction t with
+  | impression x => exact ⟨0,rfl⟩
+  | retained s ih =>
+    obtain ⟨n,h⟩ := ih
+    exact ⟨n+1,congrArg Trace.retained h⟩
+
+theorem twoIntentionalities (z : Phase) (n : Nat) :
+    ∃ s : Trace Phase, s.origin = z ∧ s.previous = some ((Trace.impression z).modify n) ∧
+      s ≠ Trace.impression z := by
+  let i := Trace.impression z
+  have k := modification i (n+1)
+  exact ⟨i.modify (n+1),k.1,(modification i n).2,(retainedPhase (i.modify n)).2.2 z⟩
+
+-- The temporally identified phase belongs to one of the perceptual
+-- acts. Content previously fulfilled stays available by concordance.
+theorem retainedPerception (k n : Nat) (i : I) (v : V) (seen : r.content n i v) :
+    let e := Trace.impression n
+    (e.modify (k+1)).origin = n ∧ (e.modify (k+1)).previous = some (e.modify k) ∧
+    r.pole (n+(k+1)) = r.pole n ∧
+    licensed r (n+(k+1)) (.description (r.pole n) i v) := by
+  intro e
+  have eq := samePole r n
+  refine ⟨(modification e (k+1)).1,(modification e k).2,
+    (samePole r _).trans eq.symm,?_⟩
+  rw [eq]
+  exact canReturn r (Nat.le_add_right n (k+1)) i v seen
+
+-- Ideen I §§1, 29, 151. A local field for each subject. Shared
+-- identification is mediated; sameness of perspective is never required.
+structure Community (People J X Y I V : Type) where
+  view : People → FieldOfAppearance J X I V
+  identify : People → X → Y
+  body : People → People → Prop
+  empathy : People → People → Prop
+  given : People → People → Prop
+  original : People → People → Prop
+  agreement : People → People → Prop
+  mediated : ∀ a b, empathy a b → body a b ∧ given a b ∧ ¬ original a b
+  common : ∀ a b, empathy a b → agreement a b →
+    identify a (view a).center = identify b (view b).center
+
+variable {People Y : Type} (c : Community People J X Y I V) (u w : People)
+
+theorem experienceOfAnother (h : c.empathy u w) :
+    c.body u w ∧ c.given u w ∧ ¬ c.original u w := c.mediated u w h
+
+def objectAt (j : J) (n : Nat) :=
+  c.identify u (((c.view u).line j).pole n)
+
+theorem acrossPerspectives (h : c.empathy u w) (agree : c.agreement u w)
+    (j k : J) (n m : Nat) :
+    c.given u w ∧ ¬ c.original u w ∧ objectAt c u j n = objectAt c w k m := by
+  obtain ⟨_,given,nonorig⟩ := experienceOfAnother c u w h
+  unfold objectAt
+  rw [(oneCenter (c.view u) j n).1,(oneCenter (c.view w) k m).1]
+  exact ⟨given,nonorig,c.common u w h agree⟩
+
+def throughAnother (i : I) (v : V) := ∃ b, c.empathy u b ∧ c.agreement u b ∧
+    fieldContent (c.view b) i v
+
+theorem sharedDetermination (h : c.empathy u w) (agree : c.agreement u w)
+    (j k : J) (n m : Nat) (i : I) (v : V)
+    (seen : ((c.view w).line k).content m i v)
+    (missing : ¬ shows (c.view u) j n i v) :
+    objectAt c u j n = objectAt c w k m ∧ throughAnother c u i v ∧
+    (c.view w).allowed i v ∧ ¬ shows (c.view u) j n i v := by
+  have f : fieldContent (c.view w) i v :=
+    ⟨k,m,((oneCenter (c.view w) k m).2 i v).mpr seen⟩
+  exact ⟨(acrossPerspectives c u w h agree j k n m).2.2,⟨w,h,agree,f⟩,
+    (fieldAndAct (c.view w)).1 i v f,missing⟩
+
+def incorporates (K : I → V → Prop) :=
+  ∀ i v, K i v → along r i v
+
+theorem jointConfirmation (i : I) (v z : V)
+    (own : fieldContent (c.view u) i v) (other : throughAnother c u i z)
+    (left : incorporates r (fieldContent (c.view u)))
+    (right : incorporates r (throughAnother c u)) : v = z :=
+  coherent r i v z (left i v own) (right i z other)
+
+theorem conflictOfReadings (i : I) (v z : V)
+    (own : fieldContent (c.view u) i v) (other : throughAnother c u i z) (diff : v ≠ z) :
+    ¬ ∃ r : Line X I V, incorporates r (fieldContent (c.view u)) ∧
+      incorporates r (throughAnother c u) := by
+  rintro ⟨q,a,b⟩
+  exact diff (jointConfirmation q c u i v z own other a b)
+
 -- VI.8, 11–12, 16. Conditions on the content of a possible synthesis.
 -- The fulfilment of the identifying part is given separately; it
 -- cannot be inferred from equality in the type of poles.

@@ -250,6 +250,49 @@ theorem indirectReplacement {Clause Thought : Type} (T : Clause → Thought)
     (B : Thought → Prop) {p q : Clause} (h : T p = T q) :
     B (T p) ↔ B (T q) := sameArgument h B
 
+theorem graspedContent {Clause Thought : Type} (T : Clause → Thought)
+    (grasp judge : Thought → Prop) {p q : Clause} (same : T q = T p)
+    (g : grasp (T q)) (j : judge (T p)) : grasp (T q) ∧ judge (T q) :=
+  ⟨g,(indirectReplacement T judge same).mpr j⟩
+
+structure Composition (T : Type) where
+  val : T → Prop
+  pair : T → T → T
+  deny : T → T
+  conjunction : ∀ a b, val (pair a b) ↔ val a ∧ val b
+  negative : ∀ a, val (deny a) ↔ ¬ val a
+
+variable {T : Type} (c : Composition T)
+
+theorem negativeAnswer (a b : T) (h : c.val a) :
+    c.val (c.deny (c.pair a b)) ↔ ¬ c.val b := by
+  rw [c.negative, c.conjunction]
+  exact ⟨fun n hb => n ⟨h,hb⟩, fun n h' => n h'.2⟩
+
+def hyp (a b : T) := c.deny (c.pair (c.deny a) b)
+
+theorem hypotheticalTruth (a b : T) : c.val (hyp c a b) ↔ (c.val b → c.val a) := by
+  unfold hyp
+  rw [c.negative, c.conjunction, c.negative]
+  exact ⟨fun n hb => Classical.byContradiction fun ha => n ⟨ha,hb⟩,
+         fun f h => h.1 (f h.2)⟩
+
+theorem hypotheticalChain {a b u : T} (first : c.val (hyp c b u))
+    (second : c.val (hyp c a b)) : c.val (hyp c a u) ∧ (c.val u → c.val a) := by
+  have f : c.val u → c.val a :=
+    fun hu => (hypotheticalTruth c a b).mp second ((hypotheticalTruth c b u).mp first hu)
+  exact ⟨(hypotheticalTruth c a u).mpr f,f⟩
+
+theorem inheritedConditional (thought : A → T) {a b : A}
+    (each : ∀ x y, step r x y → c.val (hyp c (thought y) (thought x)))
+    (path : Reach (step r) a b) :
+    c.val (hyp c (thought b) (thought a)) ∧ (c.val (thought a) → c.val (thought b)) := by
+  have hereditary : Hereditary (step r) (fun x => c.val (thought x)) :=
+    fun x y hx s => (hypotheticalTruth c _ _).mp (each x y s) hx
+  have whole : c.val (thought a) → c.val (thought b) :=
+    fun h => transmission r _ h hereditary path
+  exact ⟨(hypotheticalTruth c _ _).mpr whole,whole⟩
+
 theorem numberMembership {F G : A → Prop} (h : num r F = num r G) :
     ∀ H, Equinumerous H F ↔ Equinumerous H G := by
   intro H
@@ -274,5 +317,56 @@ theorem failureOfVb :
     ¬∀ P Q, e P = e Q → ∀ x, P x ↔ Q x := by
   obtain ⟨G,h,hD,hG⟩ := exceptionAtExtension e
   exact fun vb => hG ((vb G (diagonal e) h (d e)).mpr hD)
+
+
+def localReturn (P Q : A → Prop) :=
+  ∀ x, x ≠ e P → (P x ↔ Q x)
+
+def diagonalReturn :=
+  ∀ G, e G = d e → ¬ G (d e) → localReturn e (diagonal e) G
+
+theorem revisedDifference (vb : diagonalReturn e) :
+    ∃ G, e G = d e ∧ ¬ G (d e) ∧ G = without (diagonal e) (d e) ∧
+      step r (num r G) (num r (diagonal e)) := by
+  obtain ⟨G,h,hd,hg⟩ := exceptionAtExtension e
+  have eq : G = without (diagonal e) (d e) := by
+    funext x
+    apply propext
+    constructor
+    · intro gx
+      have ne : x ≠ d e := fun he => hg (he ▸ gx)
+      exact ⟨(vb G h hg x ne).mpr gx,ne⟩
+    · exact fun hx => (vb G h hg x hx.2).mp hx.1
+  exact ⟨G,h,hg,eq,diagonal e,d e,hd,congrArg (num r) eq.symm,rfl⟩
+
+def retrieved (P : A → Prop) := without P (e P)
+
+theorem revisedCount {P Q : A → Prop} (vb : localReturn e P Q) (h : e P = e Q) :
+    retrieved e P = retrieved e Q ∧ num r (retrieved e P) = num r (retrieved e Q) ∧
+    ∀ H, Equinumerous H (retrieved e P) ↔ Equinumerous H (retrieved e Q) := by
+  have eq : retrieved e P = retrieved e Q := by
+    funext x
+    apply propext
+    exact ⟨fun hx => ⟨(vb x hx.2).mp hx.1,h ▸ hx.2⟩,
+           fun hx => ⟨(vb x (h.symm ▸ hx.2)).mpr hx.1,h.symm ▸ hx.2⟩⟩
+  have equal := congrArg (num r) eq
+  exact ⟨eq,equal,numberMembership r equal⟩
+
+theorem countAtException (vb : diagonalReturn e) :
+    ∃ G, e G = d e ∧ num r (retrieved e (diagonal e)) = num r G ∧
+      num r (retrieved e G) = num r G ∧
+      step r (num r (retrieved e (diagonal e))) (num r (diagonal e)) ∧
+      (natural r (num r (retrieved e (diagonal e))) →
+       num r (retrieved e (diagonal e)) ≠ num r (diagonal e)) := by
+  obtain ⟨G,h,hg,g,s⟩ := revisedDifference r e vb
+  have eq : num r (retrieved e (diagonal e)) = num r G := congrArg (num r) g.symm
+  have both := (revisedCount r e (vb G h hg) h.symm).2.1.symm
+  refine ⟨G,h,eq,both.trans eq,?_,?_⟩
+  · rw [eq]
+    exact s
+  · rw [eq]
+    intro hn same
+    rw [← same] at s
+    exact noReturn r hn (firstStep s)
 
 end Synthesis.Frege

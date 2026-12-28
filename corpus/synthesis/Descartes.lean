@@ -179,6 +179,48 @@ theorem exerciseOfWill (med : Meditation m A) (p : Principles m)
     ¬ ∃ x, j.assent x ∧ ¬ j.right x :=
   restraint j (evidence m med p j link) hold
 
+-- V. A term of C names a candidate, hence supplies no proof of actual existence.
+structure Essence where
+  supreme : C
+  existence : P
+  belongs : C → P → Prop
+  immutable : C → Prop
+  nature : immutable supreme
+  seen : ∀ p, m.represents p → belongs supreme p
+  force : ∀ x, immutable x → belongs x existence → m.actual x
+  realized : ∀ x, m.actual x → ∀ p, belongs x p → m.has x p
+
+theorem allPerfections (med : Meditation m A) (g : C) (belongs : C → P → Prop)
+    (seen : ∀ p, m.represents p → belongs g p) :
+    (∀ p, belongs g p) ∧ ∃ p, ¬m.has m.ego p := by
+  obtain ⟨_,content,missing⟩ := thoughtAndLack m med.mine med.doubts med.thinks
+    med.d med.act med.bearer med.idea med.knowledge med.full
+  exact ⟨fun p => seen p (content p),missing⟩
+
+theorem fromEssence (med : Meditation m A) (v : Essence m) :
+    v.belongs v.supreme v.existence ∧ m.actual v.supreme ∧
+    v.supreme ≠ m.ego ∧ ∀ p, m.has v.supreme p := by
+  obtain ⟨all,p,lack⟩ := allPerfections m med v.supreme v.belongs v.seen
+  have inclusion := all v.existence
+  have real := v.force _ v.nature inclusion
+  have complete := fun q => v.realized _ real q (all q)
+  exact ⟨inclusion,real,fun eq => lack (eq ▸ complete p),complete⟩
+
+theorem fifthAndRecall (med : Meditation m A) (v : Essence m)
+    (defect : ∀ c, m.deceives c → ∃ p, ¬m.has c p)
+    (j : Judgment J) (giver : C → Prop)
+    (gift : ∀ c, m.actual c → (∀ p, m.has c p) → giver c)
+    (fault : ∀ c x, giver c → Illuminated j x → ¬j.right x → m.deceives c)
+    (recall : J → Prop) (faithful : ∀ x, recall x → Illuminated j x) :
+    ¬m.deceives v.supreme ∧ ∀ x, recall x → j.right x := by
+  obtain ⟨_,real,_,all⟩ := fromEssence m med v
+  have honest : ¬m.deceives v.supreme := by
+    intro h
+    obtain ⟨p,missing⟩ := defect _ h
+    exact missing (all p)
+  exact ⟨honest, fun x memory => Classical.byContradiction fun bad =>
+    honest (fault _ x (gift _ real all) (faithful x memory) bad)⟩
+
 theorem retainedDemonstration (med : Meditation m A) (p : Principles m)
     (j : Judgment J) (link : Attribution m j)
     (recall : J → Prop) (faithful : ∀ x, recall x → Illuminated j x) :
@@ -247,6 +289,37 @@ theorem referredPain {W B S : Type} (brain : W → B) (sensation : B → S)
     ¬ ∃ test : S → Prop, ∀ w, test (sensation (brain w)) ↔ foot w :=
   ⟨congrArg sensation same,misleadingPain brain sensation foot a b same wound elsewhere⟩
 
+-- VI. The same nervous transmission can be elicited in opposite conditions.
+structure Thirst (W B S : Type) where
+  brain : W → B
+  sense : B → S
+  sign : S → Prop
+  benefits : W → Prop
+  well : W
+  ill : W
+  dry : brain well = brain ill
+  signal : sign (sense (brain well))
+  useful : benefits well
+  injurious : ¬benefits ill
+
+theorem dropsy {W B S : Type} (t : Thirst W B S) :
+    t.sign (t.sense (t.brain t.ill)) ∧ ¬t.benefits t.ill ∧
+    ¬∃ test : S → Prop, ∀ w, test (t.sense (t.brain w)) ↔ t.benefits w := by
+  obtain ⟨eq,limit⟩ := referredPain t.brain t.sense t.benefits t.well t.ill
+    t.dry t.useful t.injurious
+  exact ⟨eq ▸ t.signal,t.injurious,limit⟩
+
+theorem ordinaryThirst {W B S : Type} (t : Thirst W B S)
+    (replacement : S → Prop) (avoids : ¬replacement (t.sense (t.brain t.ill))) :
+    (t.sign (t.sense (t.brain t.ill)) ∧ ¬t.benefits t.ill) ∧
+    ∀ w, t.brain w = t.brain t.well → t.benefits w →
+      t.sign (t.sense (t.brain w)) ∧ ¬replacement (t.sense (t.brain w)) := by
+  obtain ⟨urged,wrong,_⟩ := dropsy t
+  refine ⟨⟨urged,wrong⟩,?_⟩
+  intro w same _
+  rw [same,t.dry]
+  exact ⟨urged,avoids⟩
+
 structure Scrutiny (W : Type) where
   joined : W → Prop
   located : W → Prop
@@ -272,6 +345,20 @@ theorem closingExamination {W : Type} (med : Meditation m A) (p : Principles m)
   obtain ⟨loc,awake⟩ := wakingEpisode v w atPlace linked
   exact ⟨awake,Classical.byContradiction fun wrong =>
     honest (failure c w (given c orig) loc awake all agree wrong)⟩
+
+theorem checkingThirst {W B S : Type} (t : Thirst W B S) (med : Meditation m A)
+    (p : Principles m) (v : Scrutiny W) (gift : C → Prop)
+    (given : ∀ c, PerfectOrigin m c → gift c)
+    (failure : ∀ c w, gift c → v.located w → ¬ v.dream w → v.consulted w →
+      ¬ v.conflict w → ¬ v.correct w → m.deceives c)
+    (test : ∀ w, v.correct w → t.sign (t.sense (t.brain w)) → t.benefits w)
+    (place : v.located t.ill) (link : v.joined t.ill) :
+    ¬v.dream t.ill ∧ ¬(v.consulted t.ill ∧ ¬v.conflict t.ill) := by
+  obtain ⟨urge,harm,_⟩ := dropsy t
+  refine ⟨(wakingEpisode v _ place link).2,?_⟩
+  rintro ⟨consulted,agree⟩
+  have checked := closingExamination m med p v gift given failure _ place link consulted agree
+  exact harm (test _ checked.2 urge)
 
 -- Passions I.30–31. Local predominance is not an exclusive location.
 theorem wholeBody {E R : Type} (injury pain : E → Prop) (united : Prop)

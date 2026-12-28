@@ -34,9 +34,22 @@ theorem inAndThrough (base : P1Base m) (five : SameAttribute m) :
   · exact (only x sub) ▸ (show m.inOf x x ∧ m.through x x from ⟨sub.1,sub.2.1⟩)
   · exact (only y sy) ▸ (show m.inOf x y ∧ m.through x y from ⟨inside,via⟩)
 
--- Ip16c1 is used as in the demonstration of Ip18.
-structure Production (m : P1Lang X A E) : Prop where
-  efficient : ∀ x, m.actual x → m.inOf x m.god → m.causes m.god x
+abbrev Production (m : P1Lang X A E) := P1Flow m
+
+-- Ip16. 'property' indexes what a definition yields under a given attribute.
+theorem infiniteWays (f : P1Flow m)
+    (many : ∀ as' : List A, ∃ a, m.attr m.god a ∧ a ∉ as')
+    (rich : ∀ a, m.attr m.god a → ∀ xs : List X, ∃ x, f.property a x ∧ x ∉ xs) :
+    ∀ (as' : List A) (xs : List X), ∃ a x, m.attr m.god a ∧ a ∉ as' ∧
+      f.property a x ∧ x ∉ xs ∧ f.follows x := by
+  intro attrs xs
+  obtain ⟨a,attr,fresh⟩ := many attrs
+  obtain ⟨x,prop,new⟩ := rich a attr xs
+  exact ⟨a,x,attr,fresh,prop,new,f.deduction a x attr prop⟩
+
+theorem infiniteIntellect (f : P1Flow m) :
+    ∀ x, f.field x → f.follows x ∧ m.causes m.god x :=
+  fun _ hx => p1Consequence f hx
 
 theorem immanentCause (base : P1Base m) (five : SameAttribute m) (prod : Production m) :
     (∀ x, m.actual x → m.inOf x m.god ∧ m.causes m.god x) ∧
@@ -44,7 +57,7 @@ theorem immanentCause (base : P1Base m) (five : SameAttribute m) (prod : Product
   constructor
   · intro x h
     have inside := (inAndThrough base five x (.inl h)).1
-    exact ⟨inside, prod.efficient x h inside⟩
+    exact ⟨inside, (infiniteIntellect prod x (prod.included x h)).2⟩
   · exact fun ⟨x,s,d⟩ => d ((onlySubstance base five).2 x s)
 
 -- TTP VI. L ranges over universal laws. A happening is considered as a
@@ -97,6 +110,44 @@ theorem ideaOfSingular (base : P1Base m) (five : SameAttribute m)
   have via := (inAndThrough base five x (.inl real)).2
   obtain ⟨attr, cause⟩ := b.localCause x a mode via
   exact b.expression i a (b.causeIdea i x a presents cause) attr
+
+-- IIp13. Keep the effect of a proposed additional object distinct from
+-- the affections of the body already felt.
+structure Embodiment (b : Ideas m I H) (D : Type) where
+  body : X
+  mind : I
+  affection : D → Prop
+  perceived : D → Prop
+  effect : X → D → Prop
+  felt : ∃ d, affection d ∧ perceived d
+  absent : ¬b.ofThing mind body → ∀ d, affection d → ¬perceived d
+  produces : ∀ x, m.actual x → ∃ d, effect x d
+  aware : ∀ x d, b.ofThing mind x → effect x d → perceived d
+  other : ∀ x d, b.ofThing mind x → x ≠ body → effect x d → ¬perceived d
+  individual : I → X
+  extended : X → Prop
+  mode : extended body
+  expression : ∀ i x, b.ofThing i x → extended x → individual i = x
+
+variable {D : Type} {b : Ideas m I H}
+
+theorem objectOfMind (u : Embodiment b D) :
+    b.ofThing u.mind u.body ∧ m.actual u.body ∧
+    ∀ x, b.ofThing u.mind x → x = u.body := by
+  obtain ⟨d,change,known⟩ := u.felt
+  have body : b.ofThing u.mind u.body := Classical.byContradiction
+    fun missing => u.absent missing d change known
+  refine ⟨body,(b.content _ _ body).1,?_⟩
+  intro x obj
+  obtain ⟨e,result⟩ := u.produces x (b.content _ _ obj).1
+  exact Classical.byContradiction fun ne => u.other x e obj ne result (u.aware x e obj result)
+
+theorem oneIndividual (base : P1Base m) (five : SameAttribute m) (u : Embodiment b D) :
+    u.individual u.mind = u.body ∧ b.essence u.mind m.god ∧
+    ∀ x, b.ofThing u.mind x → u.individual u.mind = x := by
+  obtain ⟨obj,_,only⟩ := objectOfMind u
+  have eq := u.expression _ _ obj u.mode
+  exact ⟨eq,ideaOfSingular base five b _ _ obj,fun x other => eq.trans (only x other).symm⟩
 
 structure Common (b : Ideas m I H) : Prop where
   perceives : ∀ h, ∃ i x, b.inMind h i ∧ b.ofThing i x
@@ -211,6 +262,48 @@ theorem referImages (base : P1Base m) (five : SameAttribute m)
   have through := (inAndThrough base five x (.inr (conceivable x i form))).2
   exact refer x i m.god form through
 
+-- Vp22–23. An idea of the body's essence is distinguished from the
+-- idea of its existence as durational. Neither is a temporal index.
+structure Eternity (f : P1Flow m) (u : Embodiment b D) where
+  nature : X → X
+  conceived : X → X → Prop
+  expresses : I → X → Prop
+  belongs : I → I → Prop
+  eternal : I → Prop
+  temporal : I → Prop
+  scope : ∀ x, m.actual x → f.field (nature x)
+  dependence : ∀ x, m.causes m.god x → conceived x m.god
+  idea : ∀ x, f.follows x → ∃ i, expresses i x
+  part : ∀ i x, b.ofThing u.mind x → expresses i (nature x) → belongs i u.mind
+  necessary : ∀ i x, expresses i x → conceived x m.god → f.follows x → eternal i
+  noTime : ∀ i, eternal i → ¬temporal i
+
+variable {f : P1Flow m} {u : Embodiment b D}
+
+theorem essenceOfBody (e : Eternity f u) :
+    ∃ i, e.expresses i (e.nature u.body) ∧
+      e.conceived (e.nature u.body) m.god ∧ f.follows (e.nature u.body) := by
+  obtain ⟨necessary,cause⟩ := infiniteIntellect f _ (e.scope _ (objectOfMind u).2.1)
+  obtain ⟨i,rep⟩ := e.idea _ necessary
+  exact ⟨i,rep,e.dependence _ cause,necessary⟩
+
+theorem eternalInMind (e : Eternity f u) :
+    ∃ i, e.expresses i (e.nature u.body) ∧ e.belongs i u.mind ∧
+      e.eternal i ∧ ¬e.temporal i := by
+  obtain ⟨i,rep,via,necessary⟩ := essenceOfBody e
+  have et := e.necessary _ _ rep via necessary
+  exact ⟨i,rep,e.part _ _ (objectOfMind u).1 rep,et,e.noTime i et⟩
+
+theorem knowledgeOfBody (base : P1Base m) (five : SameAttribute m)
+    (e : Eternity f u) (knows : I → X → Prop)
+    (reflects : ∀ i, e.belongs i u.mind → e.expresses i (e.nature u.body) →
+      e.eternal i → b.essence u.mind m.god → knows i m.god) :
+    ∃ i, e.belongs i u.mind ∧ e.eternal i ∧
+      e.expresses i (e.nature (u.individual u.mind)) ∧ knows i m.god := by
+  obtain ⟨same,involves,_⟩ := oneIndividual base five u
+  obtain ⟨i,rep,part,et,_⟩ := eternalInMind e
+  exact ⟨i,part,et,same.symm ▸ rep,reflects _ part rep et involves⟩
+
 -- Vp25–32. "third" is an exercise of intuition, not the mere availability of its starting point.
 structure Intuition (v : Value m) where
   third : Prop
@@ -235,6 +328,26 @@ theorem loveFromKnowledge (base : P1Base m) (five : SameAttribute m)
   intro third
   obtain ⟨joy, self⟩ := satisfaction base five v t third
   exact t.definition.mpr ⟨joy,t.cause third self⟩
+
+-- Vp33 invokes Ia3 twice. The relation is restricted to consequences
+-- of a determinate cause considered under the same aspect.
+theorem eternalLove {Y : Type} (base : P1Base m) (five : SameAttribute m)
+    (v : Value m) (t : Intuition v) (e : Eternity f u) (knows : I → X → Prop)
+    (reflects : ∀ i, e.belongs i u.mind → e.expresses i (e.nature u.body) →
+      e.eternal i → b.essence u.mind m.god → knows i m.god)
+    (aspect : I → Y) (cognition affection : Y) (eternal : Y → Prop)
+    (follows : Y → Y → Prop)
+    (mind : ∀ i, e.eternal i → eternal (aspect i))
+    (formal : ∀ i, e.belongs i u.mind → e.expresses i (e.nature (u.individual u.mind)) →
+      knows i m.god → e.eternal i → t.third → follows (aspect i) cognition)
+    (arises : t.third → t.love → follows cognition affection)
+    (effect : ∀ x y, follows x y → eternal x → eternal y) :
+    t.third → t.love ∧ eternal affection := by
+  intro third
+  obtain ⟨i,part,et,rep,know⟩ := knowledgeOfBody base five e knows reflects
+  have source := effect _ _ (formal i part rep know et third) (mind i et)
+  have love := loveFromKnowledge base five v t third
+  exact ⟨love,effect _ _ (arises third love) source⟩
 
 -- Vp32c goes from an exercise of intuitive cognition to love. Vp42
 -- invokes the origin of this love in such cognition. This does not

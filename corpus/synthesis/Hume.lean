@@ -86,6 +86,68 @@ inductive Train {I : Type} (link : I → I → Prop) : I → I → Prop where
   | direct {i j : I} : link i j → Train link i j
   | more {i j k : I} : Train link i j → link j k → Train link i k
 
+-- T 1.4.6.2–4. The supposed unchanging self and the successive
+-- perceptions are kept separate in the copy test.
+theorem noConstantImpression (appears : X → T → Prop) (self : Prop)
+    (source : self → ∃ p, ∀ t, appears p t)
+    (varies : ∀ p, ∃ t, ¬appears p t) :
+    ¬(∃ p, ∀ t, appears p t) ∧ ¬self := by
+  have none : ¬∃ p, ∀ t, appears p t := by
+    rintro ⟨p,always⟩
+    obtain ⟨t,absent⟩ := varies p
+    exact absent (always t)
+  exact ⟨none,fun known => none (source known)⟩
+
+-- R and C describe links in the train as surveyed in thought.
+structure Recall (X : Type) where
+  image : X → X → Prop
+  resemblance : X → X → Prop
+  cause : X → X → Prop
+  easy : X → X → Prop
+  attributed : X → X → Prop
+  remembers : X → Prop
+  resembles : ∀ i j, image i j → resemblance i j
+  likeness : ∀ i j, resemblance i j → easy i j
+  habit : Habit (X × X)
+  traces : ∀ i j, cause i j → habit.presented (i,j) ∧ habit.accustomed (i,j)
+  ease : ∀ i j, habit.passes (i,j) → easy i j
+  confusion : ∀ i j, Train easy i j → attributed i j
+
+theorem trainOfPerceptions (r : Recall X) (p q : X)
+    (chain : Train (fun i j => r.image i j ∨ r.cause i j) p q) :
+    Train r.easy p q ∧ r.attributed p q := by
+  have induced (i j : X) (cause : r.cause i j) : r.easy i j := by
+    obtain ⟨cue,trained⟩ := r.traces i j cause
+    exact r.ease i j (experiencedBelief r.habit (i,j) cue trained).1
+  have step (i j : X) (edge : r.image i j ∨ r.cause i j) : r.easy i j :=
+    edge.elim (fun h => r.likeness i j (r.resembles i j h)) (induced i j)
+  have links : Train r.easy p q := by
+    induction chain with
+    | direct h => exact .direct (step _ _ h)
+    | more _ h ih => exact .more ih (step _ _ h)
+  exact ⟨links,r.confusion p q links⟩
+
+theorem beyondMemory (r : Recall X) (p q : X) (lost : ¬r.remembers p)
+    (traced : Train r.cause p q) :
+    r.attributed p q ∧ ¬(∀ i, r.attributed i q → r.remembers i) := by
+  have chain : Train (fun i j => r.image i j ∨ r.cause i j) p q := by
+    induction traced with
+    | direct h => exact .direct (.inr h)
+    | more _ h ih => exact .more ih (.inr h)
+  have same := (trainOfPerceptions r p q chain).2
+  exact ⟨same,fun all => lost (all p same)⟩
+
+theorem appendixOnIdentity (r : Recall X) (p q : X) (distinct : p ≠ q)
+    (chain : Train (fun i j => r.image i j ∨ r.cause i j) p q)
+    (separate observes : X → X → Prop)
+    (existences : ∀ i j, i ≠ j → separate i j)
+    (noBond : ∀ i j, separate i j → ¬observes i j) :
+    Train r.easy p q ∧ r.attributed p q ∧ separate p q ∧
+      ¬(∀ i j, r.attributed i j → observes i j) := by
+  obtain ⟨path,same⟩ := trainOfPerceptions r p q chain
+  have diff := existences p q distinct
+  exact ⟨path,same,diff,fun rule => noBond p q diff (rule p q same)⟩
+
 theorem connectedReasoning {I : Type} (human natural : I → I → Prop)
     (believes : I → Prop)
     (conduct : ∀ x y, human x y → believes x → believes y)
@@ -293,6 +355,74 @@ theorem stablePossession (r : Convention X T) (interest : r.common) :
   have secure := r.security interest abstain
   exact ⟨secure,r.concepts interest abstain secure⟩
 
+-- T 2.2.2 experiments 1–4. A passion is selected by the object and
+-- the kind of impression. The restrictions in T 2.1.6 remain explicit.
+inductive Person where
+  | self | companion
+
+inductive Feeling where
+  | delight | unease
+
+inductive Passion where
+  | pride | humility | love | hatred
+
+def towards : Passion → Person
+  | .pride | .humility => .self
+  | .love | .hatred => .companion
+
+def tone : Passion → Feeling
+  | .pride | .love => .delight
+  | .humility | .hatred => .unease
+
+def Double (p : Passion) (x : Person) (f : Feeling) :=
+  towards p = x ∧ tone p = f
+
+theorem circuitOfPassions (p : Passion) :
+    (Double p .self .delight ↔ p = .pride) ∧
+    (Double p .companion .delight ↔ p = .love) ∧
+    (Double p .companion .unease ↔ p = .hatred) ∧
+    (Double p .self .unease ↔ p = .humility) := by
+  cases p <;> simp [Double,towards,tone]
+
+structure Association (X : Type) where
+  related : X → Person → Prop
+  impression : X → Feeling → Prop
+  occasions : X → Passion → Prop
+  suitable : X → Prop
+  requires : ∀ x p, occasions x p → related x (towards p) ∧ impression x (tone p)
+  transfer : ∀ x i f, suitable x → related x i → impression x f →
+    ∃ p, occasions x p ∧ Double p i f
+
+theorem prideAndItsCause (a : Association X) (x : X) (fit : a.suitable x) :
+    a.occasions x .pride ↔ a.related x .self ∧ a.impression x .delight := by
+  refine ⟨a.requires x .pride,?_⟩
+  rintro ⟨idea,pleasant⟩
+  obtain ⟨p,passion,pair⟩ := a.transfer x _ _ fit idea pleasant
+  exact (circuitOfPassions p).1.mp pair ▸ passion
+
+theorem houseAndOwner {B : Type} (r : Convention X T) (interest : r.common)
+    (a : Association B) (x : X) (house : B) (owns : X → B → Prop)
+    (title : r.property → r.stable x → owns x house)
+    (toSelf : owns x house → a.related house .self)
+    (fit : a.suitable house) :
+    owns x house ∧ (a.occasions house .pride ↔ a.impression house .delight) := by
+  obtain ⟨secure,_,concept⟩ := stablePossession r interest
+  have his := title concept (secure x)
+  exact ⟨his, (prideAndItsCause a house fit).trans
+    ⟨And.right,fun h => ⟨toSelf his,h⟩⟩⟩
+
+theorem securityOfTheColumn {B : Type} (r : Convention X T) (interest : r.common)
+    (a : Association B) (x : X) (house : B) (owns : X → B → Prop)
+    (title : r.property → r.stable x → owns x house)
+    (toSelf : owns x house → a.related house .self)
+    (fit : a.suitable house) (narrow safe : B → Prop)
+    (form : narrow house) (architectural : ∀ b, narrow b → safe b)
+    (pleasant : ∀ b, safe b → a.impression b .delight) :
+    owns x house ∧ safe house ∧ a.occasions house .pride := by
+  obtain ⟨his,criterion⟩ := houseAndOwner r interest a x house owns title toSelf fit
+  have security := architectural house form
+  exact ⟨his,security,criterion.mpr (pleasant house security)⟩
+
 -- T 3.2.2.24. The actions here are contemplated in the general survey.
 theorem remoteInjustice (remote harmful uneasy vicious : X → Prop)
     (injury : ∀ x, remote x → harmful x)
@@ -335,5 +465,65 @@ theorem rowing (coordinated convention promise : X → Prop) (boat : X)
     (together : coordinated boat) (unpledged : ¬promise boat) :
     (∃ x, convention x ∧ ¬promise x) ∧ ¬∀ x, convention x → promise x :=
   ⟨⟨boat,common boat together,unpledged⟩,fun rule => unpledged (rule boat (common boat together))⟩
+
+-- Of the Standard of Taste §§15–16. The quality may be isolated
+-- in an exemplar and almost lost among others in the work at hand.
+structure Criticism (J X : Type) where
+  marked : X → Prop
+  present : X → Prop
+  responds : J → X → Prop
+  sense : J → Prop
+  fine : J → Prop
+  practiced : J → Prop
+  compares : J → Prop
+  impartial : J → Prop
+  detects : ∀ j x, fine j → marked x → present x → responds j x
+
+def Qualified (c : Criticism J X) (j : J) :=
+  c.sense j ∧ c.fine j ∧ c.practiced j ∧ c.compares j ∧ c.impartial j
+
+theorem testOfDelicacy (c : Criticism J X) (j : J) (x : X)
+    (model : c.marked x) (occurs : c.present x) (missed : ¬c.responds j x) :
+    ¬c.fine j ∧ ¬Qualified c j := by
+  have fails := fun fine => missed (c.detects j x fine model occurs)
+  exact ⟨fails,fun good => fails good.2.1⟩
+
+theorem ownersTaste {B : Type} (r : Convention X T) (interest : r.common)
+    (a : Association B) (x : X) (house : B) (owns : X → B → Prop)
+    (title : r.property → r.stable x → owns x house)
+    (toSelf : owns x house → a.related house .self)
+    (fit : a.suitable house) (c : Criticism X B)
+    (model : c.marked house) (detail : c.present house)
+    (pleasant : c.responds x house → a.impression house .delight) :
+    owns x house ∧ (Qualified c x → c.responds x house ∧ a.occasions house .pride) := by
+  obtain ⟨his,criterion⟩ := houseAndOwner r interest a x house owns title toSelf fit
+  refine ⟨his,?_⟩
+  intro trained
+  have notices : c.responds x house := Classical.byContradiction fun no =>
+    (testOfDelicacy c x house model detail no).2 trained
+  exact ⟨notices,criterion.mpr (pleasant notices)⟩
+
+def Joint (c : Criticism J X) (vote : J → Prop) :=
+  (∃ j, Qualified c j) ∧ ∀ j, Qualified c j → vote j
+
+theorem jointVerdict (c : Criticism J X) (x : X) (model : c.marked x)
+    (occurs : c.present x) (judges : ∃ j, Qualified c j)
+    (vote : J → Prop) (concur : ∀ j, Qualified c j → c.responds j x → vote j) :
+    Joint c vote ∧ ∀ j, ¬vote j → ¬Qualified c j := by
+  have all : ∀ j, Qualified c j → vote j := by
+    intro j good
+    exact concur j good (Classical.byContradiction fun missed =>
+      (testOfDelicacy c j x model occurs missed).2 good)
+  exact ⟨⟨judges,all⟩,fun j no good => no (all j good)⟩
+
+theorem preferenceAndVerdict {B : Type} (c : Criticism J X) (x : X)
+    (model : c.marked x) (occurs : c.present x)
+    (vote : J → Prop) (concur : ∀ j, Qualified c j → c.responds j x → vote j)
+    (choose : J → B) (p q : J) (one : Qualified c p) (two : Qualified c q)
+    (different : choose p ≠ choose q) :
+    Joint c vote ∧ ¬∀ i j, Qualified c i → Qualified c j →
+      vote i → vote j → choose i = choose j := by
+  have joint := (jointVerdict c x model occurs ⟨p,one⟩ vote concur).1
+  exact ⟨joint,fun unique => different (unique p q one two (joint.2 _ one) (joint.2 _ two))⟩
 
 end Synthesis.Hume

@@ -335,6 +335,72 @@ theorem pendingPerformance (x y : Person) (t : Thing)
   exact ⟨g,a,p,b,pending⟩
 
 
+-- §§79, 81. The two moments belong to the same parties.
+theorem particularWills (x y : Person) (t : Thing)
+    (particular : Person → Prop)
+    (individuals : ∀ a b v, tr.contract a b v → particular a ∧ particular b)
+    (agreement : tr.agreed x y t) (pending : ¬ tr.performance x y t) :
+    particular x ∧ particular y ∧ tr.bound x y t ∧ ¬ tr.performance x y t := by
+  obtain ⟨a,b⟩ := individuals x y t (tr.expression x y t agreement)
+  obtain ⟨_,_,_,d,n⟩ := pendingPerformance tr x y t agreement pending
+  exact ⟨a,b,d,n⟩
+
+-- §135. The nonexistence of property has no internal contradiction.
+-- No domain of all possible moral maxims is added here.
+theorem contentOfContradiction (excludedByForm internallyContradictory respect theft conflict : Prop)
+    (noProperty : ¬internallyContradictory)
+    (requires : excludedByForm → internallyContradictory)
+    (positive : respect → theft → conflict) :
+    ¬excludedByForm ∧ (respect → theft → conflict) :=
+  ⟨fun h => noProperty (requires h),positive⟩
+
+-- §§141–148. The concrete identity is the result stated in §141.
+structure Ethical (D : Type) where
+  concrete : Prop
+  enacted : Prop
+  groundOfAction : Prop
+  substance : D → Prop
+  fixedContent : D → Prop
+  relation : D → Prop
+  obligation : D → Prop
+  livingGood : concrete → enacted ∧ groundOfAction
+  objective : ∀ d, concrete → substance d → fixedContent d
+  binds : ∀ d, fixedContent d → relation d → obligation d
+
+variable {Determination : Type}
+theorem needsOfTheGood (good conscience determines universal objective : Prop)
+    (first : good → determines) (other : conscience → universal ∧ objective)
+    (both : good ∧ conscience) : determines ∧ universal ∧ objective :=
+  ⟨first both.1,other both.2⟩
+
+theorem livingGood (eth : Ethical Determination) (same : eth.concrete)
+    (d : Determination) (objective : eth.substance d) :
+    eth.enacted ∧ eth.groundOfAction ∧ eth.fixedContent d :=
+  ⟨(eth.livingGood same).1,(eth.livingGood same).2,eth.objective d same objective⟩
+
+theorem ethicalDuty (eth : Ethical Determination) (same : eth.concrete)
+    (d : Determination) (objective : eth.substance d) (forMe : eth.relation d) :
+    eth.fixedContent d ∧ eth.obligation d := by
+  have h := (livingGood eth same d objective).2.2
+  exact ⟨h,eth.binds d h forMe⟩
+
+-- §§158, 175, 177. Recognition at majority concerns standing and
+-- capacity. Ownership by contract requires its own determinations.
+structure Family (A : Type) where
+  adult : A → Prop
+  legal : A → Prop
+  ableToOwn : A → Prop
+  ableToFound : A → Prop
+  release : ∀ x, adult x → legal x ∧ ableToOwn x ∧ ableToFound x
+
+theorem independentPerson (u : Family Person) (x : Person) (h : u.adult x) :
+    u.legal x ∧ u.ableToOwn x ∧ u.ableToFound x ∧
+    ∀ y t, tr.contract x y t → tr.owner y x ∧ tr.person y x := by
+  obtain ⟨a,b,c⟩ := u.release x h
+  refine ⟨a,b,c,?_⟩
+  intro y t contract
+  exact ((partiesToContract tr x y t contract).1.2).symm
+
 structure Labour (P : Type) where
   earns : P → Prop
   linked : P → Prop
@@ -366,6 +432,57 @@ theorem divisionOfLabour (singled divided uniform increased restricted dependent
   have d := partition h
   obtain ⟨more,limited⟩ := effect (abstraction d)
   exact ⟨d,more,dependence limited,possible (mechanism limited)⟩
+
+-- §§251–255. This is the case of a recognized member who also
+-- earns a living through the system of needs.
+structure Guild (P : Type) where
+  member : P → Prop
+  commonEnd : P → Prop
+  acknowledged : P → Prop
+  supported : P → Prop
+  shared : ∀ p, member p → commonEnd p
+  family : ∀ p, member p → acknowledged p ∧ supported p
+
+theorem corporateMember (s : Labour P) (u : Guild P)
+    (p : P) (h : s.earns p) (member : u.member p) :
+    s.linked p ∧ s.sustains p ∧ u.commonEnd p ∧ u.acknowledged p ∧ u.supported p := by
+  obtain ⟨link,_,stock⟩ := commonResources s p h
+  exact ⟨link,stock,u.shared p member,u.family p member⟩
+
+-- §256. Only the order between these determinations varies.
+inductive OrderOfPresentation where | concept | actuality
+
+theorem stateAsGround {C : Type} (first : OrderOfPresentation → C → Prop)
+    (state : C) (result : ¬ first .concept state) (ground : first .actuality state) :
+    ¬ ∃ fixed : C → Prop, ∀ r, first r state ↔ fixed state :=
+  varyingRespect first state ⟨.actuality,.concept,ground,result⟩
+
+-- §§257, 260. Keep the universal end the same in both conclusions.
+theorem publicEnd (eth : Ethical Determination) (state : Prop)
+    (realizes : state → eth.concrete)
+    (d : Determination) (objective : eth.substance d) (forMe : eth.relation d)
+    (particular recognized works : Prop)
+    (freedom : state → particular ∧ recognized ∧ works)
+    (h : state) :
+    eth.obligation d ∧ particular ∧ recognized ∧ works :=
+  ⟨(ethicalDuty eth (realizes h) d objective forMe).2,freedom h⟩
+
+-- §§150, 155, 255, 261, 264. Fix the individual p throughout.
+-- A right is obtained in this relation, not a right with the duty's content.
+theorem activityInCorporation (s : Labour P) (u : Guild P)
+    (p : P) (h : s.earns p) (member : u.member p)
+    (eth : Ethical Determination) (state : Prop) (realizes : state → eth.concrete)
+    (d : Determination) (objective : eth.substance d)
+    (inOffice : u.member p → u.commonEnd p → eth.relation d)
+    (particular recognized works right : Prop)
+    (freedom : state → particular ∧ recognized ∧ works)
+    (unity : state → eth.obligation d → right)
+    (actual : state) :
+    s.sustains p ∧ u.supported p ∧ eth.obligation d ∧ right ∧ works := by
+  obtain ⟨_,stock,shared,_,family⟩ := corporateMember s u p h member
+  obtain ⟨duty,_,_,acts⟩ := publicEnd eth state realizes d objective
+    (inOffice member shared) particular recognized works freedom actual
+  exact ⟨stock,family,duty,unity actual duty,acts⟩
 
 -- Phenomenology §§788, 798, 805 and Science of Logic, GW 11:33.
 -- The argument tracks a content through changes of form.
@@ -462,5 +579,51 @@ theorem allMiddles (f : Figures Y) :
   · exact ⟨_,_,one⟩
   · exact ⟨_,_,two⟩
   · exact ⟨_,_,three⟩
+
+-- §§249, 252, 271. Succession here belongs to the exposition.
+inductive Stage where | mechanics | physics | organics
+structure Nature where
+  determinedFromWithin : Prop
+  qualified : Prop
+  proceeds : Stage → Stage → Prop
+  mechanicalResult : determinedFromWithin → qualified
+  physics : qualified → proceeds .mechanics .physics
+  returnToSelf : Prop
+  life : Prop
+  organicResult : returnToSelf → life
+  organics : life → proceeds .physics .organics
+
+theorem qualifiedMatter (n : Nature) (form : n.determinedFromWithin) :
+    n.qualified ∧ n.proceeds .mechanics .physics :=
+  ⟨n.mechanicalResult form,n.physics (n.mechanicalResult form)⟩
+
+-- §336. A condition that occurs as a product at another stage
+-- has a different status as an immediate presupposition there.
+theorem chemicalRoles {R C : Type} (prior result : R → C → Prop) (r t : R) (c : C)
+    (h : prior r c) (k : result t c)
+    (derived : ∀ i x, result i x → ¬ prior i x) :
+    r ≠ t ∧ ¬ ∃ fixed : C → Prop, ∀ i, prior i c ↔ fixed c := by
+  have miss := derived t c k
+  exact ⟨fun eq => miss (eq ▸ h),varyingRespect prior c ⟨r,t,h,miss⟩⟩
+
+theorem stagesOfNature (n : Nature) (form : n.determinedFromWithin)
+    (process : n.returnToSelf) :
+    n.proceeds .mechanics .physics ∧ n.proceeds .physics .organics ∧ n.life := by
+  have l := n.organicResult process
+  exact ⟨(qualifiedMatter n form).2,n.organics l,l⟩
+
+-- §§376, 381, 575–576. The middle of the first syllogism is
+-- presupposed by spirit in the second.
+
+theorem natureAndSpirit (f : Figures Y) (account : Y → Nature)
+    (form : (account f.nature).determinedFromWithin)
+    (process : (account f.nature).returnToSelf) :
+    ∃ y, f.joins f.logic y f.spirit ∧
+      (account y).proceeds .mechanics .physics ∧
+      (account y).proceeds .physics .organics ∧ (account y).life ∧
+      f.presupposes f.spirit y ∧ f.joins y f.spirit f.logic := by
+  obtain ⟨a,b,l⟩ := stagesOfNature (account f.nature) form process
+  obtain ⟨j,h,k⟩ := spiritualReflection f
+  exact ⟨f.nature,j,a,b,l,h,k⟩
 
 end Synthesis.Hegel
