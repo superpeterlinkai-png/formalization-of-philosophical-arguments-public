@@ -227,6 +227,92 @@ theorem retainedDemonstration (med : Meditation m A) (p : Principles m)
     ∀ x, recall x → j.right x :=
   fun x h => evidence m med p j link x (faithful x h)
 
+-- Responsiones I: the existence considered possible, and the power
+-- to exist of oneself, are distinct stages in the author's argument.
+theorem possibleInIdea (distinct possible necessary : C → Prop) (g : C)
+    (atLeast : ∀ x, distinct x → possible x)
+    (only : ∀ x, necessary x → x = g) (x : C)
+    (light : distinct x) (other : x ≠ g) :
+    possible x ∧ ¬necessary x :=
+  ⟨atLeast x light,fun req => other (only x req)⟩
+
+theorem divisionOfIdea {I : Type} (made divides : I → Prop)
+    (test : ∀ i, made i → divides i) (angle lion : I)
+    (refusal : ¬divides angle) (apart : divides lion) :
+    ¬made angle ∧ angle ≠ lion :=
+  ⟨fun fiction => refusal (test _ fiction),fun eq => refusal (eq.symm ▸ apart)⟩
+
+structure Power (m : Origin C P) where
+  g : C
+  distinct : C → Prop
+  possible : C → Prop
+  infinitePower : C → Prop
+  ownForce : C → Prop
+  always : C → Prop
+  light : distinct g
+  supreme : infinitePower g
+  atLeast : ∀ x, distinct x → possible x
+  able : ∀ x, possible x → infinitePower x → ownForce x
+  naturalLight : ∀ x, ownForce x → always x
+  now : ∀ x, always x → m.actual x
+
+theorem byItsPower (q : Power m) :
+    q.possible q.g ∧ q.ownForce q.g ∧ q.always q.g ∧ m.actual q.g := by
+  have can := q.atLeast _ q.light
+  have fromItself := q.able _ can q.supreme
+  have ever := q.naturalLight _ fromItself
+  exact ⟨can,fromItself,ever,q.now _ ever⟩
+
+theorem joinedPerfections (q : Power m) (med : Meditation m A)
+    (belongs : C → P → Prop)
+    (seen : ∀ p, m.represents p → belongs q.g p)
+    (realized : ∀ p, m.actual q.g → belongs q.g p → m.has q.g p)
+    (defect : ∀ c, m.deceives c → ∃ p, ¬m.has c p) :
+    q.always q.g ∧ m.actual q.g ∧ q.g ≠ m.ego ∧ ¬m.deceives q.g := by
+  obtain ⟨_,_,always,actual⟩ := byItsPower m q
+  obtain ⟨all,k,missing⟩ := allPerfections m med q.g belongs seen
+  have full := fun p => realized p actual (all p)
+  refine ⟨always,actual,fun eq => missing (eq ▸ full k),?_⟩
+  intro bad
+  obtain ⟨p,lack⟩ := defect _ bad
+  exact lack (full p)
+
+-- Objection IV. Strict priority concerns the justification required,
+-- not clock time or the order in which two paragraphs were written.
+theorem arnauldOrder {I : Type} (before : I → I → Prop)
+    (strict : ∀ a b, before a b → ¬before b a)
+    (god rule : I) (usesGod : before god rule) :
+    ¬before rule god :=
+  strict _ _ usesGod
+
+-- Reply II. The geometrical example is conditional.
+theorem geometryWithoutScience (clear doubts science : J → Prop)
+    (triangle : J) (now : clear triangle) (exposed : doubts triangle)
+    (stable : ∀ x, science x → ¬doubts x) :
+    clear triangle ∧ ¬science triangle ∧ ¬∀ x, clear x → science x :=
+  ⟨now,fun s => stable _ s exposed,fun h => stable _ (h _ now) exposed⟩
+
+-- Reply IV. An index records what justifies assurance on each occasion.
+theorem orderOfAttention {I : Type} (before : I → I → Prop)
+    (strict : ∀ a b, before a b → ¬before b a)
+    (attend god recall : I)
+    (first : before attend god) (later : before god recall) :
+    ¬before recall god ∧ attend ≠ recall := by
+  have no := arnauldOrder before strict god recall later
+  exact ⟨no,fun eq => no (eq ▸ first)⟩
+
+theorem recalledAssurance (med : Meditation m A) (p : Principles m)
+    (j : Judgment J) (link : Attribution m j)
+    (recall certain : J → Prop) (faithful : ∀ x, recall x → Illuminated j x)
+    (knows : C → Prop)
+    (attention : ∀ c, PerfectOrigin m c → ¬m.deceives c → knows c)
+    (later : ∀ c, knows c → ∀ x, recall x → certain x) :
+    ∃ c, PerfectOrigin m c ∧ knows c ∧ ∀ x, recall x → certain x ∧ j.right x := by
+  obtain ⟨c,source,honest⟩ := reliableSource m med p
+  have now := attention c source honest
+  exact ⟨c,source,now,fun x h => ⟨later c now x h,
+    retainedDemonstration m med p j link recall faithful x h⟩⟩
+
 -- Principia I.43–44. The judgment is considered at the time when
 -- the supposed evidence was available, not merely while one recalls it.
 theorem mistakenMemory (med : Meditation m A) (p : Principles m)

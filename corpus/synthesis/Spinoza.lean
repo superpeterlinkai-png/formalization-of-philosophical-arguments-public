@@ -60,6 +60,73 @@ theorem immanentCause (base : P1Base m) (five : SameAttribute m) (prod : Product
     exact ⟨inside, (infiniteIntellect prod x (prod.included x h)).2⟩
   · exact fun ⟨x,s,d⟩ => d ((onlySubstance base five).2 x s)
 
+-- Ip21: in both arguments the alleged limit would leave the attribute
+-- given without what was to follow necessarily from it.
+theorem excludedLimit {Case : Type} (given contains : Case → Prop)
+    (always : ∀ t, given t) (follows : ∀ t, given t → contains t)
+    (bounded : Prop) (beyond : bounded → ∃ t, ¬contains t) :
+    ¬bounded := by
+  intro h
+  obtain ⟨t,without⟩ := beyond h
+  exact without (follows t (always t))
+
+structure Consequence (X A : Type) where
+  fromSource : A → Option X → X → Prop
+  finiteInKind : X → Prop
+  limitedDuration : X → Prop
+  lasting : X → Prop
+  aspect : Type
+  time : Type
+  given : A → Option X → aspect → Prop
+  existsAt : A → Option X → time → Prop
+  contains : aspect → X → Prop
+  present : time → X → Prop
+  inherited : ∀ a k x, fromSource a k x → ∀ r, given a k r → contains r x
+  persisting : ∀ a k x, fromSource a k x → ∀ t, existsAt a k t → present t x
+  sameKind : ∀ a k x, fromSource a k x → finiteInKind x →
+    ∃ r, given a k r ∧ ¬ contains r x
+  beyond : ∀ x, limitedDuration x → ∃ t, ¬present t x
+  eternal : ∀ a k x, fromSource a k x → ¬limitedDuration x → lasting x
+
+def Unbounded (z : Consequence X A) (x : X) :=
+  ¬z.finiteInKind x ∧ z.lasting x
+
+theorem limitsOfConsequence (z : Consequence X A) (a : A) (k : Option X) (x : X)
+    (follows : z.fromSource a k x) (stays : ∀ t, z.existsAt a k t) :
+    Unbounded z x := by
+  refine ⟨?_,z.eternal a k x follows ?_⟩
+  · intro finite
+    obtain ⟨r,h,n⟩ := z.sameKind a k x follows finite
+    exact n (z.inherited a k x follows r h)
+  · exact excludedLimit _ _ stays (z.persisting a k x follows) _ (z.beyond x)
+
+theorem immediately (z : Consequence X A) (a : A) (x : X)
+    (stays : ∀ t, z.existsAt a none t)
+    (direct : z.fromSource a none x) : Unbounded z x :=
+  limitsOfConsequence z a none x direct stays
+
+theorem byModification (z : Consequence X A) (a : A) (x y : X)
+    (stays : Unbounded z y → ∀ t, z.existsAt a (some y) t)
+    (through : z.fromSource a (some y) x)
+    (mode : Unbounded z y) : Unbounded z x :=
+  limitsOfConsequence z a (some y) x through (stays mode)
+
+theorem sourceOfMode (base : P1Base m) (five : SameAttribute m)
+    (z : Consequence X A) (x : X)
+    (existsMode : m.actual x) (unbounded : Unbounded z x)
+    (expressed : m.through x m.god → Unbounded z x →
+      ∃ a, m.attr m.god a ∧ (z.fromSource a none x ∨
+        ∃ y, z.fromSource a none y ∧ z.fromSource a (some y) x))
+    (stays : ∀ a, m.attr m.god a → ∀ t, z.existsAt a none t) :
+    ∃ a, m.attr m.god a ∧ (z.fromSource a none x ∨
+      ∃ y, Unbounded z y ∧ z.fromSource a (some y) x) := by
+  obtain ⟨a,attrOf,origin⟩ :=
+    expressed (inAndThrough base five x (.inl existsMode)).2 unbounded
+  refine ⟨a,attrOf,?_⟩
+  rcases origin with direct | ⟨y,h,k⟩
+  · exact .inl direct
+  · exact .inr ⟨y,immediately z a y (stays a attrOf) h,k⟩
+
 -- TTP VI. L ranges over universal laws. A happening is considered as a
 -- determination of nature, not as the narrator's interpretation of it.
 structure Order (m : P1Lang X A E) (L : Type) where
@@ -84,6 +151,22 @@ theorem miracleReport {L R : Type} (base : P1Base m) (five : SameAttribute m)
     ∀ r x, m.actual x → miracle r x →
       ¬familiarAccount r x ∧ ∀ l, ¬o.opposes x l :=
   fun r x hx story => ⟨sense r x story, universalLaws base five prod o x hx⟩
+
+-- IIp3: the same idea extends to all the consequences identified in Ip16.
+theorem inexhaustibleIdea (base : P1Base m) (five : SameAttribute m)
+    (prod : P1Flow m)
+    (many : ∀ as' : List A, ∃ a, m.attr m.god a ∧ a ∉ as')
+    (rich : ∀ a, m.attr m.god a → ∀ xs : List X, ∃ x, prod.property a x ∧ x ∉ xs)
+    (idea : X) (inPower : X → Prop) (ofThing : X → X → Prop)
+    (thought : inPower idea ∧ ofThing idea m.god ∧ ∀ x, prod.follows x → ofThing idea x)
+    (realized : ∀ i, inPower i → m.actual i) :
+    m.inOf idea m.god ∧ ofThing idea m.god ∧ ∀ (l : List A) (k : List X),
+      ∃ a x, m.attr m.god a ∧ a ∉ l ∧ prod.property a x ∧ x ∉ k ∧
+        m.causes m.god x ∧ ofThing idea x := by
+  refine ⟨(inAndThrough base five idea (.inl (realized _ thought.1))).1,thought.2.1,?_⟩
+  intro l k
+  obtain ⟨a,x,att,fresh,p,new,h⟩ := infiniteWays prod many rich l k
+  exact ⟨a,x,att,fresh,p,new,prod.efficient _ h,thought.2.2 _ h⟩
 
 -- The domain of "ofThing" is restricted to ideas of actual singulars.
 structure Ideas (m : P1Lang X A E) (I H : Type) where
@@ -348,6 +431,68 @@ theorem eternalLove {Y : Type} (base : P1Base m) (five : SameAttribute m)
   have source := effect _ _ (formal i part rep know et third) (mind i et)
   have love := loveFromKnowledge base five v t third
   exact ⟨love,effect _ _ (arises third love) source⟩
+
+-- Vp38. No numerical measure of a part of a mind is introduced.
+theorem lessExposed {S : Type} (understands remains unharmed suffers fears : S → S → Prop)
+    (essence : ∀ x y, understands x y → remains x y)
+    (immune : ∀ x y, remains x y → unharmed x y)
+    (passion : ∀ x y, unharmed x y → suffers x y)
+    (death : ∀ x y, unharmed x y → fears x y)
+    (x y : S) (more : understands x y) :
+    remains x y ∧ unharmed x y ∧ suffers x y ∧ fears x y := by
+  have r := essence _ _ more
+  have a := immune _ _ r
+  exact ⟨r,a,passion x y a,death x y a⟩
+
+-- Vp39. Arranging the affections and being able to refer each image.
+theorem aptBody (base : P1Base m) (five : SameAttribute m)
+    (image : X → Prop) (canForm : X → I → Prop) (canRefer : X → X → Prop)
+    (fit little order : Prop)
+    (four : fit → little) (ten : little → order)
+    (partialClear : order → ∀ x, image x → ∃ i, canForm x i)
+    (conceivable : ∀ x i, canForm x i → m.conceivable x)
+    (refer : ∀ x i z, canForm x i → m.through x z → canRefer x z)
+    (able : fit) : order ∧ ∀ x, image x → canRefer x m.god := by
+  have h := ten (four able)
+  exact ⟨h,referImages base five image canForm canRefer (partialClear h) conceivable refer⟩
+
+theorem largestPart (base : P1Base m) (five : SameAttribute m)
+    (image : X → Prop) (canForm : X → I → Prop) (canRefer : X → X → Prop)
+    (fit little order love occupies most : Prop)
+    (four : fit → little) (ten : little → order)
+    (partialClear : order → ∀ x, image x → ∃ i, canForm x i)
+    (conceivable : ∀ x i, canForm x i → m.conceivable x)
+    (refer : ∀ x i z, canForm x i → m.through x z → canRefer x z)
+    (fifteen : order → (∀ x, image x → canRefer x m.god) → love)
+    (sixteen : love → occupies)
+    (thirtyThree : love → occupies → most)
+    (able : fit) : love ∧ occupies ∧ most := by
+  obtain ⟨arrange,all⟩ := aptBody base five image canForm canRefer fit little order
+    four ten partialClear conceivable refer able
+  have loves := fifteen arrange all
+  have full := sixteen loves
+  exact ⟨loves,full,thirtyThree loves full⟩
+
+theorem morePerfect {S : Type} (perfect real acts suffers : S → S → Prop)
+    (six : ∀ x y, perfect x y ↔ real x y)
+    (three : ∀ x y, real x y → acts x y ∧ suffers x y)
+    (back : ∀ x y, acts x y → real x y)
+    (x y : S) : (perfect x y ↔ acts x y) ∧ (perfect x y → suffers x y) :=
+  ⟨⟨fun h => (three _ _ ((six _ _).mp h)).1,fun h => (six _ _).mpr (back _ _ h)⟩,
+   fun h => (three _ _ ((six _ _).mp h)).2⟩
+
+theorem intellectAndImagination {S : Type} (e : Eternity f u)
+    (perfect real acts suffers : S → S → Prop)
+    (six : ∀ x y, perfect x y ↔ real x y)
+    (three : ∀ x y, real x y → acts x y ∧ suffers x y)
+    (back : ∀ x y, acts x y → real x y)
+    (intellect imagination : S)
+    (contrast : ∀ i, e.belongs i u.mind → e.eternal i → acts intellect imagination) :
+    perfect intellect imagination ∧ suffers intellect imagination := by
+  obtain ⟨i,_,part,et,_⟩ := eternalInMind e
+  obtain ⟨eq,h⟩ := morePerfect perfect real acts suffers six three back intellect imagination
+  have above := eq.mpr (contrast i part et)
+  exact ⟨above,h above⟩
 
 -- Vp32c goes from an exercise of intuitive cognition to love. Vp42
 -- invokes the origin of this love in such cognition. This does not

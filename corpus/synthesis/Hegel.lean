@@ -345,6 +345,68 @@ theorem particularWills (x y : Person) (t : Thing)
   obtain ⟨_,_,_,d,n⟩ := pendingPerformance tr x y t agreement pending
   exact ⟨a,b,d,n⟩
 
+-- Right §§92–101. The same injury a is answered by b.
+structure Penal (X : Type) where
+  first : X → Prop
+  againstRight : X → Prop
+  crime : X → Prop
+  cancels : X → X → Prop
+  second : X → Prop
+  required : X → Prop
+  voidInItself : X → Prop
+  restored : X → Prop
+  equivalent : X → X → Prop
+  breach : ∀ a, first a → againstRight a → crime a
+  secondForce : ∀ b a, first a → cancels b a → second b
+  necessary : ∀ b, second b → required b
+  nullity : ∀ a, crime a → voidInItself a
+  manifestation : ∀ a b, voidInItself a → cancels b a → restored a
+  measure : ∀ a b, crime a → cancels b a → equivalent a b
+
+variable {Act : Type} (j : Penal Act) (offence reply : Act)
+
+theorem secondCoercion (f : j.first offence) (r : j.againstRight offence)
+    (c : j.cancels reply offence) :
+    j.crime offence ∧ j.second reply ∧ j.required reply := by
+  have h := j.secondForce reply offence f c
+  exact ⟨j.breach offence f r,h,j.necessary reply h⟩
+
+theorem restorationOfRight (f : j.first offence) (r : j.againstRight offence)
+    (c : j.cancels reply offence) :
+    j.required reply ∧ j.restored offence ∧ j.equivalent offence reply := by
+  obtain ⟨v,_,need⟩ := secondCoercion j offence reply f r c
+  exact ⟨need,j.manifestation offence reply (j.nullity offence v) c,j.measure offence reply v c⟩
+
+theorem lawInTheAct {Rule : Type} (sets accepts mayApply : Act → Rule → Prop)
+    (rational : Act → Prop)
+    (legislates : ∀ a, j.crime a → rational a → ∃ l, sets a l ∧ accepts a l)
+    (subsumption : ∀ a l, sets a l → accepts a l → mayApply a l)
+    (f : j.first offence) (r : j.againstRight offence) (a : rational offence) :
+    ∃ l, sets offence l ∧ accepts offence l ∧ mayApply offence l := by
+  obtain ⟨l,h,k⟩ := legislates offence (j.breach offence f r) a
+  exact ⟨l,h,k,subsumption _ _ h k⟩
+
+-- §102. Each additional step is conditional on a further private response.
+theorem renewalOfInjury (injury privateAct : Act → Prop)
+    (again : ∀ b a, injury a → j.cancels b a → privateAct b → injury b)
+    (acts : Nat → Act) (initial : injury (acts 0)) (n : Nat)
+    (steps : ∀ k, k < n → j.cancels (acts (k+1)) (acts k) ∧ privateAct (acts (k+1))) :
+    injury (acts n) := by
+  induction n with
+  | zero => exact initial
+  | succ n ih =>
+    obtain ⟨h,p⟩ := steps n (Nat.lt_succ_self n)
+    exact again _ _ (ih (fun k l => steps k (Nat.lt_trans l (Nat.lt_succ_self n)))) h p
+
+theorem publicProsecution (f : j.first offence) (r : j.againstRight offence)
+    (c : j.cancels reply offence) (court privateAct punishment : Act → Prop)
+    (impartial : ∀ a, court a → ¬ privateAct a)
+    (penalty : ∀ a b, j.restored a → j.cancels b a → court b → punishment b)
+    (heard : court reply) :
+    punishment reply ∧ ¬ privateAct reply ∧ j.equivalent offence reply := by
+  obtain ⟨_,restored,measure⟩ := restorationOfRight j offence reply f r c
+  exact ⟨penalty offence reply restored c heard,impartial reply heard,measure⟩
+
 -- §135. The nonexistence of property has no internal contradiction.
 -- No domain of all possible moral maxims is added here.
 theorem contentOfContradiction (excludedByForm internallyContradictory respect theft conflict : Prop)
@@ -383,6 +445,45 @@ theorem ethicalDuty (eth : Ethical Determination) (same : eth.concrete)
     eth.fixedContent d ∧ eth.obligation d := by
   have h := (livingGood eth same d objective).2.2
   exact ⟨h,eth.binds d h forMe⟩
+
+-- §135 read with §§71, 217. Keep the formality at civil law explicit.
+theorem propertyInJudgment (x y : Person) (t : Thing) (deal : tr.contract x y t)
+    (forms respect theft conflict noPropertyExcluded contradiction : Prop)
+    (civil : tr.contract x y t → forms → respect)
+    (valid : forms) (consistent : ¬contradiction)
+    (formal : noPropertyExcluded → contradiction)
+    (wrong : respect → theft → conflict) :
+    tr.owner x y ∧ tr.owner y x ∧ ¬noPropertyExcluded ∧ (theft → conflict) := by
+  have both := (partiesToContract tr x y t deal).1
+  have h := contentOfContradiction noPropertyExcluded contradiction respect theft conflict
+    consistent formal wrong
+  exact ⟨both.1.2,both.2.2,h.1,h.2 (civil deal valid)⟩
+
+-- §§141–148. Need and completion of a determination remain distinct.
+theorem fromGoodToDuty (good conscience determines universal objective : Prop)
+    (first : good → determines) (other : conscience → universal ∧ objective)
+    (both : good ∧ conscience)
+    (eth : Ethical Determination) (identity : eth.concrete)
+    (d : Determination) (law : eth.substance d) (relation : eth.relation d) :
+    (determines ∧ universal ∧ objective) ∧
+      eth.enacted ∧ eth.fixedContent d ∧ eth.obligation d := by
+  have demand := needsOfTheGood good conscience determines universal objective first other both
+  have duty := ethicalDuty eth identity d law relation
+  exact ⟨demand,(livingGood eth identity d law).1,duty⟩
+
+-- §218 specifies the party injured. §220 refers explicitly back to §102.
+theorem injuryToThePublic (f : j.first offence) (r : j.againstRight offence)
+    (c : j.cancels reply offence) (court privateAct punishment : Act → Prop)
+    (impartial : ∀ a, court a → ¬ privateAct a)
+    (penalty : ∀ a b, j.restored a → j.cancels b a → court b → punishment b)
+    (inLaw publicInjury prosecution : Prop)
+    (standing : inLaw → j.crime offence → publicInjury)
+    (office : publicInjury → prosecution → court reply)
+    (valid : inLaw) (takenUp : prosecution) :
+    publicInjury ∧ punishment reply ∧ ¬privateAct reply ∧ j.equivalent offence reply := by
+  have hurt := standing valid (secondCoercion j offence reply f r c).1
+  exact ⟨hurt,publicProsecution j offence reply f r c court privateAct punishment
+    impartial penalty (office hurt takenUp)⟩
 
 -- §§158, 175, 177. Recognition at majority concerns standing and
 -- capacity. Ownership by contract requires its own determinations.
@@ -483,6 +584,25 @@ theorem activityInCorporation (s : Labour P) (u : Guild P)
   obtain ⟨duty,_,_,acts⟩ := publicEnd eth state realizes d objective
     (inOffice member shared) particular recognized works freedom actual
   exact ⟨stock,family,duty,unity actual duty,acts⟩
+
+-- §§302, 308–311: the office's two requirements concern the same representative.
+theorem membersInTheEstates (s : Labour P) (u : Guild P)
+    (p : P) (earns : s.earns p) (member : u.member p)
+    (deputed familiar universal mandated political : P → Prop)
+    (elected : deputed p)
+    (seat : ∀ q, u.member q → deputed q → political q)
+    (localKnowledge : ∀ q, political q → familiar q)
+    (charge : ∀ q, deputed q → universal q ∧ ¬ mandated q) :
+    s.sustains p ∧ u.commonEnd p ∧ political p ∧ familiar p ∧ universal p ∧ ¬mandated p := by
+  obtain ⟨_,stock,aim,_⟩ := corporateMember s u p earns member
+  have place := seat p member elected
+  exact ⟨stock,aim,place,localKnowledge p place,charge p elected⟩
+
+theorem mediatingEstates (aware legislative twoSided : Prop)
+    (required : twoSided → aware ∧ legislative)
+    (notHeard : ¬aware ∨ ¬legislative) : ¬twoSided := by
+  intro h
+  exact notHeard.elim (fun n => n (required h).1) (fun n => n (required h).2)
 
 -- Phenomenology §§788, 798, 805 and Science of Logic, GW 11:33.
 -- The argument tracks a content through changes of form.
@@ -611,6 +731,45 @@ theorem stagesOfNature (n : Nature) (form : n.determinedFromWithin)
     n.proceeds .mechanics .physics ∧ n.proceeds .physics .organics ∧ n.life := by
   have l := n.organicResult process
   exact ⟨(qualifiedMatter n form).2,n.organics l,l⟩
+
+-- Encyclopaedia §261: place as spatial now, movement, matter.
+theorem placeAndMatter (spatial temporal exchange movement unity matter : Prop)
+    (vanishes : spatial ∧ temporal → exchange)
+    (passage : exchange → movement)
+    (returns : movement → unity) (actual : unity → matter)
+    (here : spatial ∧ temporal) : movement ∧ unity ∧ matter := by
+  have h := passage (vanishes here)
+  exact ⟨h,returns h,actual (returns h)⟩
+
+theorem systemOfBodies (n : Nature) (gravity distinctBodies system : Prop)
+    (difference : gravity → distinctBodies)
+    (unity : gravity → distinctBodies → system)
+    (totality : system → n.determinedFromWithin)
+    (realized : gravity) :
+    distinctBodies ∧ system ∧ n.qualified ∧ n.proceeds .mechanics .physics := by
+  have d := difference realized
+  have s := unity realized d
+  exact ⟨d,s,qualifiedMatter n (totality s)⟩
+
+-- §§298–299. Restoration of cohesion belongs to the same body.
+theorem resonance {Body : Type} (negated restored alternating sounding : Body → Prop)
+    (elastic : ∀ x, negated x → restored x)
+    (vibration : ∀ x, negated x → restored x → alternating x)
+    (tone : ∀ x, alternating x → sounding x) (x : Body) (h : negated x) :
+    restored x ∧ alternating x ∧ sounding x := by
+  have r := elastic x h
+  have a := vibration x h r
+  exact ⟨r,a,tone x a⟩
+
+theorem livingReturn (n : Nature) (external reproduced kind : Prop)
+    (assimilation : external → reproduced)
+    (self : reproduced → n.returnToSelf)
+    (genus : reproduced → kind)
+    (form : n.determinedFromWithin) (work : external) :
+    n.proceeds .mechanics .physics ∧ n.proceeds .physics .organics ∧ n.life ∧ kind := by
+  have r := assimilation work
+  obtain ⟨m,p,l⟩ := stagesOfNature n form (self r)
+  exact ⟨m,p,l,genus r⟩
 
 -- §§376, 381, 575–576. The middle of the first syllogism is
 -- presupposed by spirit in the second.

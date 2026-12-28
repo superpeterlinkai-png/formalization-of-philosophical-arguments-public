@@ -255,6 +255,30 @@ theorem graspedContent {Clause Thought : Type} (T : Clause → Thought)
     (g : grasp (T q)) (j : judge (T p)) : grasp (T q) ∧ judge (T q) :=
   ⟨g,(indirectReplacement T judge same).mpr j⟩
 
+-- Der Gedanke 64, 76. D fixes the other circumstances of the utterance.
+theorem dayOfUtterance {T : Type} (D : Int → T) (d : Int) :
+    D d = D (d+1-1) ∧ ∀ B : T → Prop, B (D d) ↔ B (D (d+1-1)) := by
+  have same : D d = D (d+1-1) := congrArg D (by omega)
+  exact ⟨same,fun B => indirectReplacement D B same⟩
+
+theorem leavesInSeason {T : Type} (D : Int → T) (d t : Int) (V : T → Prop)
+    (green : V (D d)) (later : ¬V (D t)) :
+    V (D (d+1-1)) ∧ D t ≠ D d :=
+  ⟨((dayOfUtterance D d).2 V).mp green,fun h => later (h.symm ▸ green)⟩
+
+theorem lingens {T : Type} {p q i : T} {K R : Prop}
+    (common : p = q) (understands : K) (recognize : K ∧ i = q → R) (miss : ¬R) :
+    i ≠ p ∧ i ≠ q := by
+  have ne : i ≠ q := fun h => miss (recognize ⟨understands,h⟩)
+  exact ⟨fun h => ne (h.trans common),ne⟩
+
+theorem lauben {T : Type} {p q i r : T} {K R : Prop}
+    (common : p = q) (understands : K) (recognize : K ∧ i = q → R) (miss : ¬R)
+    (grasp : T → Prop) (shared : grasp i) (own : ¬grasp r) :
+    i ≠ r ∧ i ≠ p :=
+  ⟨fun eq => own ((sameArgument eq grasp).mp shared),
+    (lingens common understands recognize miss).1⟩
+
 structure Composition (T : Type) where
   val : T → Prop
   pair : T → T → T
@@ -273,9 +297,11 @@ def hyp (a b : T) := c.deny (c.pair (c.deny a) b)
 
 theorem hypotheticalTruth (a b : T) : c.val (hyp c a b) ↔ (c.val b → c.val a) := by
   unfold hyp
-  rw [c.negative, c.conjunction, c.negative]
-  exact ⟨fun n hb => Classical.byContradiction fun ha => n ⟨ha,hb⟩,
-         fun f h => h.1 (f h.2)⟩
+  by_cases ha : c.val a
+  · exact ⟨fun _ _ => ha,fun _ => (c.negative _).mpr (fun both =>
+      (c.negative _).mp ((c.conjunction _ _).mp both).1 ha)⟩
+  · rw [negativeAnswer c _ _ ((c.negative a).mpr ha)]
+    exact ⟨fun n hb => False.elim (n hb),fun f hb => ha (f hb)⟩
 
 theorem hypotheticalChain {a b u : T} (first : c.val (hyp c b u))
     (second : c.val (hyp c a b)) : c.val (hyp c a u) ∧ (c.val u → c.val a) := by
@@ -319,6 +345,24 @@ theorem failureOfVb :
   exact fun vb => hG ((vb G (diagonal e) h (d e)).mpr hD)
 
 
+-- Nachwort 262. Use a single pair of functions and their given courses.
+def courseTest {Y : Type} (f g : A → Y) (α β : A) :=
+  α = β ↔ ∀ x, x ≠ α ∧ x ≠ β → f x = g x
+
+theorem forwardCourse {Y : Type} {f g : A → Y} {α β : A}
+    (test : courseTest f g α β) (same : ∀ x, f x = g x) : α = β :=
+  test.mpr (fun x _ => same x)
+
+theorem twoReturns {Y : Type} {f g : A → Y} {α β : A}
+    (test : courseTest f g α β) (same : α = β) (x : A) :
+    (x ≠ α → f x = g x) ∧ (x ≠ β → f x = g x) ∧
+    (f x ≠ g x → x = α ∧ x = β) := by
+  have first : x ≠ α → f x = g x := fun n => test.mp same x ⟨n,same ▸ n⟩
+  have second : x ≠ β → f x = g x := fun n => first (same.symm ▸ n)
+  exact ⟨first,second,fun bad =>
+    ⟨Classical.byContradiction (fun n => bad (first n)),
+     Classical.byContradiction (fun n => bad (second n))⟩⟩
+
 def localReturn (P Q : A → Prop) :=
   ∀ x, x ≠ e P → (P x ↔ Q x)
 
@@ -341,16 +385,41 @@ theorem revisedDifference (vb : diagonalReturn e) :
 
 def retrieved (P : A → Prop) := without P (e P)
 
-theorem revisedCount {P Q : A → Prop} (vb : localReturn e P Q) (h : e P = e Q) :
-    retrieved e P = retrieved e Q ∧ num r (retrieved e P) = num r (retrieved e Q) ∧
-    ∀ H, Equinumerous H (retrieved e P) ↔ Equinumerous H (retrieved e Q) := by
+theorem sameRetrieval {P Q : A → Prop} (vb : localReturn e P Q) (h : e P = e Q) :
+    retrieved e P = retrieved e Q := by
   have eq : retrieved e P = retrieved e Q := by
     funext x
     apply propext
     exact ⟨fun hx => ⟨(vb x hx.2).mp hx.1,h ▸ hx.2⟩,
            fun hx => ⟨(vb x (h.symm ▸ hx.2)).mpr hx.1,h.symm ▸ hx.2⟩⟩
+  exact eq
+
+theorem revisedCount {P Q : A → Prop} (vb : localReturn e P Q) (h : e P = e Q) :
+    retrieved e P = retrieved e Q ∧ num r (retrieved e P) = num r (retrieved e Q) ∧
+    ∀ H, Equinumerous H (retrieved e P) ↔ Equinumerous H (retrieved e Q) := by
+  have eq := sameRetrieval e vb h
   have equal := congrArg (num r) eq
   exact ⟨eq,equal,numberMembership r equal⟩
+
+theorem comparisonOfRetrieved {P Q : A → Prop}
+    (test : courseTest P Q (e P) (e Q)) :
+    e P = e Q ↔ retrieved e P = retrieved e Q := by
+  constructor
+  · intro h
+    have vb : localReturn e P Q := fun x n => Iff.of_eq ((twoReturns test h x).1 n)
+    exact sameRetrieval e vb h
+  · intro same
+    apply test.mpr
+    intro x ne
+    have eq : retrieved e P x = retrieved e Q x := congrFun same x
+    exact propext ⟨fun hp => (Iff.of_eq eq |>.mp ⟨hp,ne.1⟩).1,
+      fun hq => (Iff.of_eq eq |>.mpr ⟨hq,ne.2⟩).1⟩
+
+theorem recapturedArgument {P Q : A → Prop}
+    (test : courseTest P Q (e P) (e Q)) (same : e P = e Q) :
+    ¬retrieved e Q (e P) ∧ ∀ x, x ≠ e P → (retrieved e Q x ↔ P x) := by
+  rw [← (comparisonOfRetrieved e test).mp same]
+  exact ⟨fun h => h.2 rfl,fun _ ne => ⟨fun h => h.1,fun p => ⟨p,ne⟩⟩⟩
 
 theorem countAtException (vb : diagonalReturn e) :
     ∃ G, e G = d e ∧ num r (retrieved e (diagonal e)) = num r G ∧

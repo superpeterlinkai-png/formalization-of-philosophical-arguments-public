@@ -254,6 +254,56 @@ theorem subordinateLives {B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.u
   obtain ⟨s,sub,there,ne⟩ := o.members w r h.1 h.2.2
   exact ⟨r,s,path,sub,h,every s there,ne,mirror _ _ h.1 there ne.symm⟩
 
+-- §§71–72. The indices are successive partial alterations. The overlap
+-- of neighbouring stages gives no fixed organ for all subsequent stages.
+structure Changes (B O : Type) where
+  organ : B → Nat → O → Prop
+  wholeLoss : B → Nat → Prop
+  forsaken : B → Nat → Prop
+  gradual : ∀ b n, ¬wholeLoss b n
+  test : ∀ b n, (∀ r, organ b n r → ¬organ b (n+1) r) → wholeLoss b n
+  separation : ∀ b n, forsaken b n → wholeLoss b n
+
+theorem overlapOfOrgans {B O : Type} (c : Changes B O) (b : B) (n : Nat) :
+    (∃ r, c.organ b n r ∧ c.organ b (n+1) r) ∧ ¬c.forsaken b n := by
+  refine ⟨?_,fun split => c.gradual b n (c.separation b n split)⟩
+  apply Classical.byContradiction
+  intro none
+  exact c.gradual b n (c.test b n fun r l h => none ⟨r,l,h⟩)
+
+theorem partsInFlux {B O : Type} (c : Changes B O) (b : B)
+    (material : B → Nat → O → Prop) (n : Nat)
+    (lost : ∃ r, material b n r ∧ ¬material b (n+1) r)
+    (added : ∃ r, ¬material b n r ∧ material b (n+1) r) :
+    material b n ≠ material b (n+1) ∧
+    (∃ r s, r ≠ s ∧ material b n r ∧ material b (n+1) s) ∧
+    ∃ r, c.organ b n r ∧ c.organ b (n+1) r := by
+  obtain ⟨r,has,gone⟩ := lost
+  obtain ⟨s,new,arrived⟩ := added
+  exact ⟨fun eq => gone (eq ▸ has),⟨r,s,fun h => new (h ▸ has),has,arrived⟩,
+    (overlapOfOrgans c b n).1⟩
+
+theorem organismsInChange {B O : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
+    (here : ∀ z w, c.makes z w → HasComposite a d w)
+    (o : Organism a B) (q : Changes B O) :
+    ∃ z w b, Realized c z w ∧ FromWithin d (o.lead b) ∧
+    ∀ k n, ∃ r s, LivingDepth o.within b k r ∧ o.within s r ∧
+      o.lead s ≠ o.lead r ∧ ¬q.forsaken s n ∧
+      ∃ i, q.organ s n i ∧ q.organ s (n+1) i := by
+  obtain ⟨z,w,b,best,inner,levels⟩ := subordinateLives g wholeHasGround c a d here o
+  refine ⟨z,w,b,best,inner,?_⟩
+  intro k n
+  obtain ⟨r,s,path,member,_,_,ne,_⟩ := levels k
+  have step := overlapOfOrgans q s n
+  exact ⟨r,s,path,member,ne,step.2,step.1⟩
+
+theorem survivalOfTheAnimal {B O : Type} (q : Changes B O) (b : B) (n : Nat)
+    (preformed begins ends : Prop) (prior : preformed)
+    (growth : preformed → ¬begins) (order : ¬begins → ¬ends) :
+    ¬begins ∧ ¬ends ∧ ¬q.forsaken b n :=
+  ⟨growth prior,order (growth prior),(overlapOfOrgans q b n).2⟩
+
 -- Each finite observation index is covered. Time itself may be continuous.
 theorem conformity {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
     (c : Choice g W) (a : Accommodation c X) (d : Created X K)
@@ -398,6 +448,77 @@ theorem hardGlobes {V : Type} (rest v x z : V)
     · have rebounding : x ≠ rest := fun hx => initial (by rw [preserve,hx,hz])
       exact reverse (continuity v x (cannotCross hz rebounding).symm)
     · exact sudden (continuity rest z (Ne.symm hz))
+
+-- Essay de dynamique. Constant motion, lengths and speeds in fixed
+-- common units. Time times the action equals mass times distance squared.
+def formalEffect (m s : Nat) := m*s
+def action (m s v : Nat) := formalEffect m s * v
+
+theorem actionAndTime (m s v t : Nat) (uniform : s = v*t) :
+    action m s v = m*(v*v)*t ∧ action m s v*t = m*(s*s) := by
+  constructor
+  · unfold action formalEffect
+    rw [uniform,Nat.mul_assoc m,Nat.mul_assoc v t v,Nat.mul_comm t v]
+    simp only [Nat.mul_assoc]
+  · unfold action formalEffect
+    rw [Nat.mul_assoc (m*s) v t,←uniform,Nat.mul_assoc]
+
+theorem sameLoad (m s v w t u : Nat)
+    (first : s = v*t) (second : s = w*u) :
+    action m s v * t = action m s w * u := by
+  rw [(actionAndTime m s v t first).2,(actionAndTime m s w u second).2]
+
+theorem hundredPounds :
+    action 100 2 2 = 2 * action 100 2 1 := by
+  have h := sameLoad 100 2 2 1 1 2 rfl rfl
+  rw [Nat.mul_one,Nat.mul_comm _ 2] at h
+  exact h
+
+theorem actionAndLift (lift : Nat → Nat → Nat)
+    (returns : ∀ m v, lift m v = m*(v*v)) (t : Nat) :
+    action 1 (2*t) 2 = action 4 (1*t) 1 ∧
+      ¬∃ measure : Nat → Nat, ∀ m v, measure (action m (v*t) v) = m*v := by
+  obtain ⟨equal,ne,_⟩ := liftAndForce lift returns
+  have same : action 1 (2*t) 2 = action 4 (1*t) 1 := by
+    have force := ((returns 1 2).symm.trans equal).trans (returns 4 1)
+    exact ((actionAndTime 1 _ 2 t rfl).1.trans (congrArg (fun f => f*t) force)).trans
+      (actionAndTime 4 _ 1 t rfl).1.symm
+  refine ⟨same,?_⟩
+  rintro ⟨measure,rule⟩
+  exact ne ((rule 1 2).symm.trans ((congrArg measure same).trans (rule 4 1)))
+
+theorem forceAndInterval (f g t : Nat) (positive : 0 < t) : f*t = g*t ↔ f = g :=
+  ⟨Nat.eq_of_mul_eq_mul_right positive,fun h => h ▸ rfl⟩
+
+theorem motionWithoutJumps {V : Type} (rest v x z : V)
+    (force : V → V → Nat) (initial : force v rest ≠ force rest rest)
+    (t : Nat) (positive : 0 < t) (preserve : force v rest*t = force x z*t)
+    (passes : V → V → Prop) (continuity : ∀ u r, u ≠ r → passes u r)
+    (cannotCross : z = rest → x ≠ rest → x ≠ v) :
+    (x ≠ rest ∨ z ≠ rest) ∧ (passes rest z ∨ passes v x) := by
+  obtain ⟨one,both⟩ := hardGlobes rest v x z force initial
+    ((forceAndInterval _ _ t positive).mp preserve) passes continuity cannotCross
+  refine ⟨one,?_⟩
+  by_cases h : passes rest z
+  · exact .inl h
+  · exact .inr (Classical.byContradiction fun n => both ⟨h,n⟩)
+
+-- Signed products give the same action when direction is reversed.
+theorem actionOfThePair (a b v y x z : Int) (t : Nat) (relative : v-y = z-x)
+    (progress : a*v+b*y = a*x+b*z) :
+    a*(v*v)*t + b*(y*y)*t = a*(x*x)*t + b*(z*z)*t := by
+  rw [←Int.add_mul,←Int.add_mul,forceInCollision a b v y x z relative progress]
+
+theorem equalTimesForCE (t : Nat) (positive : 0 < t) :
+    action 2 (9*t) 9 + action 1 (6*t) 6 =
+      action 2 (1*t) 1 + action 1 (14*t) 14 := by
+  have total : 2*(9*9)+1*(6*6) = (2*(1*1) + 1*(14*14) : Nat) :=
+    congrArg Int.toNat rebound.1
+  have combine {a b c d : Nat} (x : a = b) (y : c = d) : a+c = b+d := by rw [x,y]
+  have early := combine (actionAndTime 2 _ 9 t rfl).1 (actionAndTime 1 _ 6 t rfl).1
+  have late := combine (actionAndTime 2 _ 1 t rfl).1 (actionAndTime 1 _ 14 t rfl).1
+  exact early.trans ((Nat.add_mul _ _ t).symm.trans
+    (((forceAndInterval _ _ t positive).mpr total).trans ((Nat.add_mul _ _ t).trans late.symm)))
 
 -- An isolated elastic encounter is a special case of the bodily history.
 theorem preparedMotion {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)

@@ -148,6 +148,17 @@ theorem appendixOnIdentity (r : Recall X) (p q : X) (distinct : p ≠ q)
   have diff := existences p q distinct
   exact ⟨path,same,diff,fun rule => noBond p q diff (rule p q same)⟩
 
+-- T 1.4.6.2–6,20. The two uses of 'identity' concern the same life.
+theorem attributionThroughChange (r : Recall X) (p q : X) (lost : ¬r.remembers p)
+    (traced : Train r.cause p q) (appears : X → T → Prop) (self : Prop)
+    (source : self → ∃ i, ∀ t, appears i t)
+    (varies : ∀ i, ∃ t, ¬appears i t) :
+    r.attributed p q ∧ ¬r.remembers p ∧ ¬self ∧
+      ¬(∀ i, r.attributed i q → ∃ j, ∀ t, appears j t) := by
+  have assigned := (beyondMemory r p q lost traced).1
+  obtain ⟨none,negative⟩ := noConstantImpression appears self source varies
+  exact ⟨assigned,lost,negative,fun rule => none (rule p assigned)⟩
+
 theorem connectedReasoning {I : Type} (human natural : I → I → Prop)
     (believes : I → Prop)
     (conduct : ∀ x y, human x y → believes x → believes y)
@@ -423,6 +434,80 @@ theorem securityOfTheColumn {B : Type} (r : Convention X T) (interest : r.common
   have security := architectural house form
   exact ⟨his,security,criterion.mpr (pleasant house security)⟩
 
+-- T 2.2.2.11–13. The immediate impression precedes the further transition.
+theorem kinAndAffection (a : Association X) (x : X) (fit : a.suitable x)
+    (kin : a.related x .companion) :
+    (a.impression x .delight → a.occasions x .love) ∧
+    (a.impression x .unease → a.occasions x .hatred) := by
+  constructor
+  · intro h
+    obtain ⟨p,given,pair⟩ := a.transfer x _ _ fit kin h
+    exact (circuitOfPassions p).2.1.mp pair ▸ given
+  · intro h
+    obtain ⟨p,given,pair⟩ := a.transfer x _ _ fit kin h
+    exact (circuitOfPassions p).2.2.1.mp pair ▸ given
+
+-- Only effective movements of thought in the specified experiments count here.
+structure Passage (a : Association X) where
+  turns : X → Person → Person → Prop
+  passes : X → Passion → Passion → Prop
+  necessary : ∀ x p q, passes x p q → turns x (towards p) (towards q)
+  assisted : ∀ x p i, a.occasions x p → turns x (towards p) i →
+    ∃ q, passes x p q ∧ Double q i (tone p)
+
+theorem backToSelf (a : Association X) (r : Passage a) (x : X) (fit : a.suitable x)
+    (kin : a.related x .companion) (turn : r.turns x .companion .self) :
+    (a.impression x .delight → r.passes x .love .pride) ∧
+    (a.impression x .unease → r.passes x .hatred .humility) := by
+  obtain ⟨happy,unhappy⟩ := kinAndAffection a x fit kin
+  constructor
+  · intro h
+    obtain ⟨q,follows,pair⟩ := r.assisted x _ _ (happy h) turn
+    exact (circuitOfPassions q).1.mp pair ▸ follows
+  · intro h
+    obtain ⟨q,follows,pair⟩ := r.assisted x _ _ (unhappy h) turn
+    exact (circuitOfPassions q).2.2.2.mp pair ▸ follows
+
+theorem attentionOnSelf (a : Association X) (r : Passage a) (x : X)
+    (fit : a.suitable x) (own : a.related x .self) (pleasure : a.impression x .delight)
+    (fixed : ¬r.turns x .self .companion) :
+    a.occasions x .pride ∧ ¬r.passes x .pride .love := by
+  exact ⟨(prideAndItsCause a x fit).2 ⟨own,pleasure⟩,
+    fun h => fixed (r.necessary _ _ _ h)⟩
+
+-- T 2.2.2.18–26. a and b name objects ordered by importance in our eyes.
+theorem unequalAffections (important stronger smallerChange easier : X → X → Prop)
+    (a b : X) (order : important a b)
+    (degree : ∀ i j, important i j → stronger i j)
+    (united : ∀ i j, stronger i j → smallerChange i j)
+    (facility : ∀ i j, smallerChange i j → easier i j) :
+    stronger a b ∧ smallerChange a b ∧ easier a b := by
+  have strong := degree a b order
+  have change := united a b strong
+  exact ⟨strong,change,facility a b change⟩
+
+theorem nearness (important stronger smallerChange easier : X → X → Prop)
+    (a b : X) (order : important a b)
+    (degree : ∀ i j, important i j → stronger i j)
+    (united : ∀ i j, stronger i j → smallerChange i j)
+    (facility : ∀ i j, smallerChange i j → easier i j)
+    (near resistance openWay : Prop) (present : near)
+    (offset : near → ¬resistance) (room : easier a b → ¬resistance → openWay) :
+    ¬resistance ∧ openWay := by
+  have bias := (unequalAffections important stronger smallerChange easier
+    a b order degree united facility).2.2
+  exact ⟨offset present,room bias (offset present)⟩
+
+theorem approbation (a : Association X) (r : Passage a) (x y : X)
+    (fit : a.suitable x) (own : a.related x .self) (pleasure : a.impression x .delight)
+    (fixed : ¬r.turns x .self .companion)
+    (pleased : a.occasions y .pride) (returning : r.turns y .self .companion) :
+    a.occasions x .pride ∧ ¬r.passes x .pride .love ∧ r.passes y .pride .love ∧ x ≠ y := by
+  obtain ⟨first,stops⟩ := attentionOnSelf a r x fit own pleasure fixed
+  obtain ⟨q,transfer,pair⟩ := r.assisted y _ _ pleased returning
+  have proceeds : r.passes y .pride .love := (circuitOfPassions q).2.1.mp pair ▸ transfer
+  exact ⟨first,stops,proceeds,fun h => stops (h.symm ▸ proceeds)⟩
+
 -- T 3.2.2.24. The actions here are contemplated in the general survey.
 theorem remoteInjustice (remote harmful uneasy vicious : X → Prop)
     (injury : ∀ x, remote x → harmful x)
@@ -525,5 +610,67 @@ theorem preferenceAndVerdict {B : Type} (c : Criticism J X) (x : X)
       vote i → vote j → choose i = choose j := by
   have joint := (jointVerdict c x model occurs ⟨p,one⟩ vote concur).1
   exact ⟨joint,fun unique => different (unique p q one two (joint.2 _ one) (joint.2 _ two))⟩
+
+-- ST 31–32. Admitting a custom and the degree to which it moves us.
+theorem ancientManners (innocent admissible lessMoving : X → Prop) (x : X)
+    (custom : innocent x) (distance : lessMoving x)
+    (allow : ∀ y, innocent y → admissible y) :
+    admissible x ∧ ¬∀ y, admissible y → ¬lessMoving y :=
+  ⟨allow x custom,fun rule => rule x (allow x custom) distance⟩
+
+-- ST 32. The predicates concern the very feature under consideration.
+theorem unmarkedVice (vice censured blemish admissible : X → Prop)
+    (disfigure : ∀ i, vice i → ¬censured i → blemish i)
+    (admitted : ∀ i, admissible i → ¬blemish i)
+    (x : X) (bad : vice x) (silence : ¬censured x) :
+    blemish x ∧ ¬admissible x := by
+  have fault := disfigure x bad silence
+  exact ⟨fault,fun pardon => admitted x pardon fault⟩
+
+theorem allowanceForManners (innocent lessMoving vice censured blemish admissible : X → Prop)
+    (allow : ∀ i, innocent i → admissible i)
+    (disfigure : ∀ i, vice i → ¬censured i → blemish i)
+    (admitted : ∀ i, admissible i → ¬blemish i)
+    (x y : X) (custom : innocent x) (distance : lessMoving x)
+    (bad : vice y) (silence : ¬censured y) :
+    (∃ i, lessMoving i ∧ ¬blemish i) ∧ blemish y ∧ ¬innocent y := by
+  have fine := (ancientManners innocent admissible lessMoving x custom distance allow).1
+  have fault := unmarkedVice vice censured blemish admissible disfigure admitted y bad silence
+  exact ⟨⟨x,distance,admitted x fine⟩,fault.1,fun harmless => fault.2 (allow y harmless)⟩
+
+theorem excuseForPoet (vice censured blemish admissible excuse : X → Prop)
+    (disfigure : ∀ i, vice i → ¬censured i → blemish i)
+    (admitted : ∀ i, admissible i → ¬blemish i)
+    (x : X) (bad : vice x) (silence : ¬censured x) (age : excuse x) :
+    blemish x ∧ ¬∀ i, excuse i → admissible i := by
+  have h := unmarkedVice vice censured blemish admissible disfigure admitted x bad silence
+  exact ⟨h.1,fun rule => h.2 (rule x age)⟩
+
+theorem mereDoctrine (admissible blemish doctrine : X → Prop)
+    (admitted : ∀ i, admissible i → ¬blemish i)
+    (indulge : ∀ i, doctrine i → admissible i) :
+    ∀ i, blemish i → ¬doctrine i :=
+  fun i fault mere => admitted i (indulge i mere) fault
+
+-- ST 34–35. When blameworthy zeal itself receives heroic praise.
+theorem heroicZeal (vice censured blemish admissible doctrine hero : X → Prop)
+    (disfigure : ∀ i, vice i → ¬censured i → blemish i)
+    (admitted : ∀ i, admissible i → ¬blemish i)
+    (indulge : ∀ i, doctrine i → admissible i)
+    (praise : ∀ i, hero i → ¬censured i)
+    (x : X) (bigotry : vice x) (honored : hero x) :
+    blemish x ∧ ¬doctrine x := by
+  have h := unmarkedVice vice censured blemish admissible disfigure admitted x bigotry
+    (praise x honored)
+  exact ⟨h.1,mereDoctrine admissible blemish doctrine admitted indulge x h.1⟩
+
+-- ST 36. Intrusion is an additional ground for censure.
+theorem ceremony (admissible blemish doctrine intrusive : X → Prop)
+    (admitted : ∀ i, admissible i → ¬blemish i)
+    (indulge : ∀ i, doctrine i → admissible i)
+    (intrusion : ∀ i, intrusive i → blemish i)
+    (x : X) (custom : intrusive x) :
+    blemish x ∧ ¬doctrine x :=
+  ⟨intrusion x custom,mereDoctrine admissible blemish doctrine admitted indulge x (intrusion x custom)⟩
 
 end Synthesis.Hume

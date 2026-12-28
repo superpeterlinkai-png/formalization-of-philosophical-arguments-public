@@ -151,13 +151,18 @@ theorem constancyAndSafety {K F W H D L M useWu S : Prop} (allows : X → Prop)
   obtain ⟨_,f,l⟩ := reachOfImpartiality r allows includes fair whole heaven way lasts knows
   exact ⟨clear knows,f,l,safety applies⟩
 
+theorem whenTheWorkIsDone {complete abandon reside lose : Prop}
+    (rely : complete ∧ abandon → reside) (loss : reside → lose) :
+    complete → abandon → lose :=
+  fun c a => loss (rely ⟨c,a⟩)
+
 -- Each instance in chapter 39 has its own achievement.
 theorem losingTheSource (one achieved abandon reside lost : X → Prop)
     (obtainBy : ∀ x, one x → achieved x)
     (rely : ∀ x, achieved x ∧ abandon x → reside x)
     (loss : ∀ x, reside x → lost x) :
     ∀ x, one x → achieved x ∧ (abandon x → lost x) :=
-  fun x h => ⟨obtainBy x h,fun a => loss x (rely x ⟨obtainBy x h,a⟩)⟩
+  fun x h => ⟨obtainBy x h,whenTheWorkIsDone (rely x) (loss x) (obtainBy x h)⟩
 
 theorem clarityOfHeaven (one achieved abandon reside lost : X → Prop)
     (obtainBy : ∀ x, one x → achieved x)
@@ -555,5 +560,136 @@ theorem mourningAfterBattle {force abrupt astray ends hated win clash sorrow car
   intro h
   obtain ⟨_,w,n⟩ := compassionInBattle surge loss stop aversion fail pity prevail h
   exact ⟨w,n,mourn w,fun p => limit (rejoice ⟨w,p⟩)⟩
+
+theorem lossInStoring {cherish store withheld hoarded attacks trouble cost loss : Prop}
+    (close : cherish → withheld) (heap : store → hoarded)
+    (crowd : withheld ∧ hoarded → attacks) (harm : attacks → trouble)
+    (result : trouble → cost ∧ loss) :
+    cherish ∧ store → (withheld ∧ hoarded) ∧ trouble ∧ cost ∧ loss := by
+  intro h
+  have p := And.intro (close h.1) (heap h.2)
+  have r := harm (crowd p)
+  exact ⟨p,r,result r⟩
+
+theorem knowingEnough {enough stop retain rich honour safe lasting : Prop}
+    (preserve : enough → retain) (wealth : retain → rich)
+    (noShame : enough → honour) (secure : stop → safe)
+    (last : honour ∧ safe → lasting) :
+    enough ∧ stop → rich ∧ honour ∧ safe ∧ lasting :=
+  fun h => ⟨wealth (preserve h.1),noShame h.1,secure h.2,last ⟨noShame h.1,secure h.2⟩⟩
+
+theorem horsesInTheFields {enough stop retain rich honour safe lasting ordered
+    exterior inner farm disordered neglect war : Prop}
+    (preserve : enough → retain) (wealth : retain → rich)
+    (noShame : enough → honour) (secure : stop → safe)
+    (last : honour ∧ safe → lasting)
+    (order : ordered → enough ∧ stop ∧ ¬ exterior ∧ inner)
+    (returning : ¬ exterior ∧ inner → farm)
+    (lack : disordered → exterior ∧ neglect) (breeding : exterior ∧ neglect → war) :
+    (ordered → rich ∧ lasting ∧ farm) ∧ (disordered → war) := by
+  refine ⟨?_,fun h => breeding (lack h)⟩
+  intro h
+  obtain ⟨k,s,n,i⟩ := order h
+  obtain ⟨r,_,_,l⟩ := knowingEnough preserve wealth noShame secure last ⟨k,s⟩
+  exact ⟨r,l,returning ⟨n,i⟩⟩
+
+theorem namesAndStopping {office names ought relying loss stop safe : Prop}
+    (set : office → names) (limit : names → ought)
+    (misuse : relying → loss) (done : stop → safe) :
+    office → names ∧ ought ∧ (stop → safe) ∧ (¬ loss → ¬ relying) :=
+  fun h => ⟨set h,limit (set h),done,fun keep wrong => keep (misuse wrong)⟩
+
+theorem toolsAndTravelling {tools body free home life stay : Prop}
+    (care : tools → body ∧ free) (settle : body ∧ free → home ∧ life ∧ stay) :
+    tools → free ∧ home ∧ life ∧ stay :=
+  fun h => ⟨(care h).2,settle (care h)⟩
+
+theorem knotsAndNeighbours {tools body free home life stay knots goods visible remain : Prop}
+    (care : tools → body ∧ free) (settle : body ∧ free → home ∧ life ∧ stay)
+    (village : tools ∧ knots ∧ goods) (near : visible) (visits : remain) :
+    knots ∧ home ∧ goods ∧ stay ∧ visible ∧ remain := by
+  obtain ⟨_,h,_,s⟩ := toolsAndTravelling care settle village.1
+  exact ⟨village.2.1,h,village.2.2,s,near,visits⟩
+
+theorem goodsAndDesire {wuWei changes quiet correct free rule prosperous
+    noDesire people plain reward theft theftForReward resolve cheap : Prop}
+    (transform : wuWei → changes) (rectify : quiet → correct) (take : free → rule)
+    (prosper : free → prosperous) (follow : noDesire → people)
+    (simplicity : people → plain) (without : people → reward → ¬ theftForReward)
+    (wish : resolve → noDesire ∧ cheap) (avoid : cheap → ¬ theft) :
+    wuWei ∧ quiet ∧ free ∧ resolve → plain ∧ ¬ theft ∧ (reward → ¬ theftForReward) := by
+  rintro ⟨w,q,f,r⟩
+  obtain ⟨p,c⟩ := wish r
+  obtain ⟨_,_,_,b,n⟩ := absenceOfTheft transform rectify take prosper follow simplicity without ⟨w,q,f,p⟩
+  exact ⟨b,avoid c,n⟩
+
+theorem villageAndSimplicity {tools body free home life stayHome knots goods
+    wantless people plain near remain reward theft : Prop}
+    (care : tools → body ∧ free) (settle : body ∧ free → home ∧ life ∧ stayHome)
+    (follow : wantless → people) (simplicity : people → plain)
+    (stay : people ∧ near → remain) (without : people → reward → ¬ theft) :
+    (tools ∧ knots ∧ goods) ∧ wantless ∧ near → knots ∧ home ∧ plain ∧ remain ∧
+      (reward → ¬ theft) := by
+  rintro ⟨a,w,v⟩
+  have p := follow w
+  obtain ⟨j,h,_,_,_,n⟩ := knotsAndNeighbours care settle a v (stay ⟨p,v⟩)
+  exact ⟨j,h,simplicity p,n,without p⟩
+
+theorem sourceOfPrecedence {wishAbove wishFirst words behind above first light safe glad
+    known keep lasting preserve : Prop}
+    (speak : wishAbove → words) (stay : wishFirst → behind)
+    (burden : words ∧ above → light) (harm : behind ∧ first → safe)
+    (welcome : light ∧ safe → glad) (ahead : behind → first)
+    (know : behind → known) (keeps : known ∧ keep → lasting) (purpose : keep → preserve) :
+    wishAbove ∧ wishFirst → behind ∧ first ∧ known ∧
+      (above → glad) ∧ (keep → lasting ∧ preserve) := by
+  intro h
+  obtain ⟨_,b,f,g⟩ := behindAndInFront speak stay burden harm welcome ahead h
+  obtain ⟨c,p⟩ := keepingSourceAndEffects know keeps purpose b
+  exact ⟨b,f,c,g,p⟩
+
+theorem sourceOfAchievement {aid lasting : Prop} (stop act : Boast → Prop)
+    (complete abandon reside lose : Prop)
+    (injunction : ∀ i, aid → stop i) (kept : ∀ i, stop i → ¬ act i)
+    (work : ¬ act .brag → complete) (good : ¬ act .pride → lasting)
+    (rely : complete ∧ abandon → reside) (loss : reside → lose) :
+    aid → complete ∧ (abandon → lose) := by
+  intro h
+  have c := (aidWithoutBoasting stop act injunction kept work good h).2.1
+  exact ⟨c,whenTheWorkIsDone rely loss c⟩
+
+theorem victoryAndAid {force abrupt astray ends hated win clash sorrow care
+    ritual praise delight attain aid lasting : Prop}
+    (surge : force → abrupt) (loss : abrupt → astray) (stop : astray → ends)
+    (aversion : force → hated) (fail : hated → ¬ win)
+    (pity : clash ∧ sorrow → care) (prevail : clash ∧ care → win)
+    (mourn : win → ritual) (rejoice : win ∧ praise → delight)
+    (limit : delight → ¬ attain)
+    (orders act : Boast → Prop) (complete abandon reside lose : Prop)
+    (injunction : ∀ i, aid → orders i) (kept : ∀ i, orders i → ¬ act i)
+    (work : ¬ act .brag → complete) (good : ¬ act .pride → lasting)
+    (rely : complete ∧ abandon → reside) (failSource : reside → lose)
+    (both : clash ∧ sorrow) :
+    win ∧ ¬ force ∧ ritual ∧ (aid → complete ∧ (abandon → lose)) := by
+  obtain ⟨w,n,r,_⟩ :=
+    mourningAfterBattle surge loss stop aversion fail pity prevail mourn rejoice limit both
+  exact ⟨w,n,r,sourceOfAchievement orders act complete abandon reside lose
+    injunction kept work good rely failSource⟩
+
+theorem whenCompassionPrevails {kind battle pity win guard firm courage
+    ritual aid lasting : Prop}
+    (sharePain : kind ∧ battle → pity) (prevail : battle ∧ pity → win)
+    (stand : kind ∧ guard → firm)
+    (both : (battle → win) ∧ (guard → firm) → courage)
+    (mourn : win → ritual) (orders act : Boast → Prop)
+    (complete abandon reside lose : Prop)
+    (injunction : ∀ i, aid → orders i) (kept : ∀ i, orders i → ¬ act i)
+    (work : ¬ act .brag → complete) (good : ¬ act .pride → lasting)
+    (rely : complete ∧ abandon → reside) (failSource : reside → lose)
+    (h : kind ∧ battle) :
+    pity ∧ win ∧ ritual ∧ (aid → complete ∧ (abandon → lose)) := by
+  obtain ⟨p,w⟩ := (compassionAndGuard sharePain prevail stand both h.1).1 h.2
+  exact ⟨p,w,mourn w,sourceOfAchievement orders act complete abandon reside lose
+    injunction kept work good rely failSource⟩
 
 end Synthesis.Daodejing

@@ -364,6 +364,154 @@ theorem depthOfVirtue {rites sincerity last far self transformed people : Prop}
     rites ∧ sincerity → last ∧ far ∧ self ∧ (transformed → people) :=
   fun h => ⟨endRites h.1,ancestry h.2,own ⟨endRites h.1,ancestry h.2⟩,shared⟩
 
+theorem ascendingInCourt (p a d b r : Nat) (reverent relaxed : Nat → Prop)
+    (up : p < a) (down : a < d) (endSteps : d < b) (back : b < r)
+    (emptyPlace : reverent p) (ease : relaxed d) (ownPlace : reverent r) :
+    p < d ∧ d < r ∧ reverent p ∧ relaxed d ∧ reverent r :=
+  ⟨Nat.lt_trans up down,Nat.lt_trans endSteps back,emptyPlace,ease,ownPlace⟩
+
+theorem atTheGate {Y : Type} (against forbid act : Fin 4 → Y → Prop) (i : Fin 4)
+    (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
+    (trespass heedless : Y → Prop) (x y : Y) (centre : trespass x) (step : heedless y)
+    (improper : ∀ z, trespass z ∨ heedless z → against i z) :
+    ¬ act i x ∧ ¬ act i y := by
+  have h := fourPractices against forbid act rule kept i
+  exact ⟨fun a => h x a (improper x (.inl centre)),fun a => h y a (improper y (.inr step))⟩
+
+theorem hostingAndVisiting (a b c p q r : Nat) (report ease cheerful : Nat → Prop)
+    (bow : a < b) (gone : b < c) (jade : p < q) (gifts : q < r)
+    (answer : report c) (present : ease q) (privateVisit : cheerful r) :
+    (a < c ∧ report c) ∧ p < r ∧ ease q ∧ cheerful r :=
+  ⟨⟨Nat.lt_trans bow gone,answer⟩,Nat.lt_trans jade gifts,present,privateVisit⟩
+
+inductive Fur where | lamb | fawn | fox
+inductive Garment where | dark | plain | yellow
+inductive CoatColour where | black | white | yellow
+
+def worn : Fur → Garment
+  | .lamb => .dark
+  | .fawn => .plain
+  | .fox => .yellow
+
+def furTone : Fur → CoatColour
+  | .lamb => .black
+  | .fawn => .white
+  | .fox => .yellow
+
+def garmentTone : Garment → CoatColour
+  | .dark => .black
+  | .plain => .white
+  | .yellow => .yellow
+
+theorem clothesForTheFur (x : Fur) (y : Garment) :
+    garmentTone y = furTone x ↔ worn x = y := by
+  cases x <;> cases y <;> simp [worn, garmentTone, furTone]
+
+theorem newMoon {attend sheep known restore moon robed : Prop}
+    (stopped : ¬ attend) (kept : sheep) (trace : sheep → known) (can : known → restore)
+    (court : moon → robed) :
+    moon → robed ∧ ¬ attend ∧ known ∧ restore :=
+  fun h => ⟨court h,preservingTheRite stopped kept trace can⟩
+
+theorem eatingAndOffering {food honour worship gift ancestors bow : Prop}
+    (little : food → worship) (respect : worship → honour)
+    (meat : gift → ancestors) (salute : ancestors → bow) :
+    food ∧ gift → honour ∧ bow :=
+  fun h => ⟨respect (little h.1),salute (meat h.2)⟩
+
+theorem ritualInTheHouse {Y : Type} (fits occasion sings : Fin 3 → Prop)
+    (words : ∀ h, fits h → occasion h) (houses : ∀ h, sings h ∧ ¬ occasion h)
+    (ritual : Fin 3 → Y) (due : Fin 3 → Y → Prop)
+    (done : Fin 3 → Fin 4 → Y → Prop) (i : Fin 4) (filial : Fin 3 → Prop)
+    (omit : ∀ h x, due h x ∧ ¬ done h i x → ¬ filial h)
+    (exceed : ∀ h x, ¬ due h x ∧ done h i x → ¬ filial h)
+    (used : ∀ h, sings h → done h i (ritual h)) (limit : ∀ h, ¬ fits h → ¬ due h (ritual h))
+    (against forbid : Fin 3 → Fin 4 → Y → Prop)
+    (improper : ∀ h, ¬ due h (ritual h) → against h i (ritual h))
+    (rule : ∀ h j x, against h j x → forbid h j x) :
+    ∀ h, done h i (ritual h) ∧ forbid h i (ritual h) ∧ ¬ filial h ∧
+      ¬ (∀ j y, forbid h j y → ¬ done h j y) := by
+  intro h
+  obtain ⟨song,no⟩ := hymnAtRemoval fits occasion sings words houses h
+  have did := used h song
+  refine ⟨did,rule h i _ (improper h (limit h no)),?_,?_⟩
+  · intro p
+    exact (sacrificeWithinOnePlace (due h) (done h i) (omit h) (exceed h) p).2
+      ⟨_,limit h no,did⟩
+  · intro kept
+    exact fourPractices (against h) (forbid h) (done h) (rule h) kept i _ did
+      (improper h (limit h no))
+
+theorem inheritedRites {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
+    (xia : ∀ x, basis x → observes 0 x)
+    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x) :
+    ∀ n x, basis x → observes n x := by
+  intro n x b
+  induction n with
+  | zero => exact xia x b
+  | succ n ih => exact transmit n x ⟨b,ih⟩
+
+inductive Dynasty where | xia | shang | zhou
+inductive FirstMonth where | yin | chou | zi
+def newYear : Dynasty → FirstMonth
+  | .xia => .yin
+  | .shang => .chou
+  | .zhou => .zi
+
+theorem selectingTheCalendar {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
+    (xia : ∀ x, basis x → observes 0 x)
+    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x) :
+    (∀ x, basis x → observes 2 x) ∧ ∀ d, newYear d = .yin ↔ d = .xia := by
+  refine ⟨inheritedRites basis observes xia transmit 2,?_⟩
+  intro d
+  cases d <;> simp [newYear]
+
+theorem chariotCapAndDance (beautiful good : Dance → Prop)
+    (shao : beautiful .shao ∧ good .shao) (wu : beautiful .wu ∧ ¬ good .wu)
+    {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
+    (xia : ∀ x, basis x → observes 0 x)
+    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x)
+    {solid ranks elegant measured chariot cap : Prop}
+    (wood : solid ∧ ranks → chariot) (crown : elegant ∧ measured → cap) :
+    solid ∧ ranks ∧ elegant ∧ measured → chariot ∧ cap ∧
+      ∀ d m, (newYear d = .yin ∧ beautiful m ∧ good m) ↔ d = .xia ∧ m = .shao := by
+  rintro ⟨s,r,e,h⟩
+  have first := (selectingTheCalendar basis observes xia transmit).2
+  exact ⟨wood ⟨s,r⟩,crown ⟨e,h⟩,fun d m =>
+    and_congr (first d) ((musicForGovernment beautiful good shao wu).2 m)⟩
+
+theorem mourningAndProportion (sorrow adequate fitting excess pare supply : Mourning → Prop)
+    (empty : ¬ sorrow .formal) (real : sorrow .grieved)
+    (short : ¬ adequate .grieved) (both : ∀ x, fitting x → sorrow x ∧ adequate x)
+    (tooMuch : excess .formal) (reduce : ∀ x, excess x → pare x)
+    (fill : ∀ x, ¬ adequate x → supply x) :
+    ¬ fitting .formal ∧ pare .formal ∧ sorrow .grieved ∧ ¬ fitting .grieved ∧ supply .grieved := by
+  obtain ⟨a,e,g⟩ := substanceOfGrief sorrow adequate fitting empty real short both
+  exact ⟨e,reduce _ tooMuch,a,g,fill _ short⟩
+
+inductive Usage where | silk | upper
+theorem capAndBowing (allowed harms : Usage → Prop)
+    (silk : ¬ harms .silk) (proper : ∀ x, ¬ harms x → allowed x)
+    (rule : ∀ x, harms x → ¬ allowed x) (pride : harms .upper) :
+    allowed .silk ∧ ¬ allowed .upper :=
+  ⟨proper _ silk,rule _ pride⟩
+
+theorem conditionsOfRemembrance (sorrow adequate fitting : Mourning → Prop)
+    (empty : ¬ sorrow .formal) (real : sorrow .grieved)
+    (short : ¬ adequate .grieved) (both : ∀ x, fitting x → sorrow x ∧ adequate x)
+    {proxy held absent sincere asIfNot recall rites sincerity last self transformed people e g : Prop}
+    (other : proxy → held ∧ absent) (lack : absent → ¬ sincere)
+    (miss : held ∧ ¬ sincere → asIfNot) (heart : recall → sincere)
+    (endRites : rites → last) (ancestry : sincerity → recall)
+    (own : last ∧ recall → self) (shared : transformed → people)
+    (first : rites ∧ e → fitting .formal) (second : rites ∧ g → fitting .grieved) :
+    rites ∧ sincerity → ¬ e ∧ ¬ g ∧ ¬ proxy ∧ self ∧ (transformed → people) := by
+  intro h
+  obtain ⟨_,r,d,p⟩ := depthOfVirtue endRites ancestry own shared h
+  obtain ⟨_,n,m⟩ := substanceOfGrief sorrow adequate fitting empty real short both
+  exact ⟨fun u => n (first ⟨h.1,u⟩),fun v => m (second ⟨h.1,v⟩),
+    fun t => (followingTheDeparted other lack miss heart t).2.2 r,d,p⟩
+
 theorem reviewedLesson (s : Study X)
     (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x)
     (review : X → Prop)

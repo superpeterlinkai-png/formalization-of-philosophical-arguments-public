@@ -387,6 +387,30 @@ theorem interpretations :
   ⟨⟨teacher,fun _ _ => rfl,continuation.1⟩,
    ⟨pupil,practiceRange,continuation.2.1⟩,by decide⟩
 
+-- PI §§243–246, 253, 256–257. Propositions of intelligibility concern
+-- whether the linguistic move is possible, not whether it was made.
+theorem cryAndWords {W : Type} (w : W) (natural expresses describes intelligible privateUse : W → Prop)
+    (linked : natural w) (exclamation : expresses w) (report : ¬describes w)
+    (access : natural w → intelligible w) (only : privateUse w → ¬intelligible w) :
+    expresses w ∧ ¬describes w ∧ intelligible w ∧ ¬privateUse w :=
+  ⟨exclamation,report,access linked,fun p => only p (access linked)⟩
+
+theorem preparedUse {W : Type} (w : W) (invent understood naming grammar : W → Prop)
+    (new : invent w) (fails : ¬understood w) (place : ∀ x, naming x → grammar x) :
+    ¬(∀ x, invent x → understood x) ∧ (naming w → grammar w) :=
+  ⟨fun h => fails (h w new),place w⟩
+
+theorem othersCanKnow {P : Type} (a s : P) (knows doubt : P → P → Prop)
+    (other : a ≠ s) (seen : knows a s) (sense : doubt a s) (self : ¬doubt s s) :
+    ¬(∀ b, knows b s → b = s) ∧ ∃ b, doubt b s ∧ ¬doubt s s :=
+  ⟨fun h => other (h a seen),a,sense,self⟩
+
+theorem placeShared {P L : Type} (atPlace : P → L → Prop)
+    (x y : P) (l : L) (apart : x ≠ y) (left : atPlace x l) (right : atPlace y l) :
+    ¬∃ f : L → P, ∀ p q, atPlace p q → f q = p := by
+  rintro ⟨f,h⟩
+  exact apart ((h x l left).symm.trans (h y l right))
+
 theorem diaryCheck {I : Type} (seems correct : I → Prop) :
     (∀ t, seems t → correct t) ↔ ¬ ∃ t, seems t ∧ ¬ correct t := by
   constructor
@@ -425,6 +449,10 @@ theorem checkAgainstChart {J I : Type} (one : J) (t : I → Sign) (g : I → Hue
     have ok : fits t g := fun k => (check.mpr none) k (fun j => h j k)
     exact ne (congrFun ((tableInUse g t).mp ok) i)
 
+theorem apparentUnderstanding {I : Type} (seems correct : I → Prop)
+    (bad : ∃ t, seems t ∧ ¬correct t) : ¬∀ t, seems t → correct t :=
+  fun h => (diaryCheck seems correct).mp h bad
+
 theorem pressureUse {I : Type} (entry rises : I → Prop)
     (h : ∀ t, entry t → rises t) : ∀ J : I → Prop,
     (¬ ∃ t, entry t ∧ J t ∧ ¬ rises t) ∧ (¬ ∃ t, entry t ∧ ¬ J t ∧ ¬ rises t) := by
@@ -442,5 +470,30 @@ theorem boxCancellation {M I X : Type} (P : M → (I → Option X) → Prop) :
   · exact fun h => ⟨fun m => P m (fun _ => none),fun m b => h m b _⟩
   · rintro ⟨Q,h⟩ m b c
     exact (h m b).trans (h m c).symm
+
+theorem unchangedReport {I A X : Type} (entry rises : I → Prop)
+    (label : (A → Option X) → I → Prop) (h : ∀ t, entry t → rises t) :
+    ∃ Q : I → Prop, (∀ t b, (entry t ∧ label b t ∧ ¬rises t) ↔ Q t) ∧ ¬∃ t, Q t := by
+  have no : ∀ t b, ¬(entry t ∧ label b t ∧ ¬rises t) :=
+    fun t b bad => (pressureUse entry rises h (label b)).1 ⟨t,bad⟩
+  obtain ⟨Q,eq⟩ := (boxCancellation (fun t b => entry t ∧ label b t ∧ ¬rises t)).mp
+    (fun t b c => iff_of_false (no t b) (no t c))
+  exact ⟨Q,eq,fun ⟨t,q⟩ => no t (fun _ => none) ((eq t _).mpr q)⟩
+
+theorem ordinarySubject {X : Type} (ordinary living game : X → Prop) (d : X)
+    (scope : ∀ x, ordinary x → living x) (play : game d) (still : ¬living d) :
+    game d ∧ ¬ordinary d ∧ ¬∀ x, game x → ordinary x :=
+  ⟨play,fun h => still (scope d h),fun h => still (scope d (h d play))⟩
+
+theorem expressingPerson {P L : Type} (atPlace : P → L → Prop) (x y : P) (l : L)
+    (apart : x ≠ y) (left : atPlace x l) (right : atPlace y l) :
+    (¬∃ f : L → P, ∀ p q, atPlace p q → f q = p) ∧ ∀ k : L, (x,k) ≠ (y,l) :=
+  ⟨placeShared atPlace x y l apart left right,fun _ h => apart (congrArg Prod.fst h)⟩
+
+theorem feigning {I : Type} (expression pain circumstance pretend : I → Prop)
+    (t : I) (cry : expression t) (painless : ¬pain t)
+    (absent : ¬circumstance t) (context : pretend t → circumstance t) :
+    ¬(∀ u, expression u → pain u) ∧ ¬pretend t :=
+  ⟨apparentUnderstanding expression pain ⟨t,cry,painless⟩,fun h => absent (context h)⟩
 
 end Synthesis.Wittgenstein

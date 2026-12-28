@@ -8,7 +8,7 @@
 
 以下沿用 3.1432 的二元记号 aRb。只取一种已定的关系形式，按位置给名字配属对象，考察由这些基本句做成的有限真值函数。在这个解释里，对象对的取值范围给出了容许的结合。这个范围不涉及书中对简单对象的论证。第 5 节关于推论的说法在这里能接上图与实在的比较。无论实情如何，只要它同前提相合就已同结论相合，这一步可由记号自身显示。
 
-《逻辑哲学论》6.3751 说，同一时刻视野中同一点有两种颜色是矛盾。1929 年《论逻辑形式的几点意见》重写了这个例子的真值表，修正了自己对原子命题的判断。《哲学研究》§46 则明指旧著中的「对象」。接下来的彩色方格游戏写出了名字与要素如何逐项配属，也写了学习、使用和查表的过程。三处各有自己的论证，后两处须重新说明表里的一项代表什么。《哲学研究》还把列在表里的规则放回教和学的过程。接着以续写数列为线索，沿《逻辑哲学论》的运算记法，算到《哲学研究》§185 的学生和教师开始写出不同数目的那一步。教师怎样纠正，学生怎样反应，后来又同 §258 日记中「记得对」的用法连在一起。
+《逻辑哲学论》6.3751 说，同一时刻视野中同一点有两种颜色是矛盾。1929 年《论逻辑形式的几点意见》重写了这个例子的真值表，修正了自己对原子命题的判断。《哲学研究》§46 则明指旧著中的「对象」。接下来的彩色方格游戏写出了名字与要素如何逐项配属，也写了学习、使用和查表的过程。三处各有自己的论证，后两处须重新说明表里的一项代表什么。《哲学研究》还把列在表里的规则放回教和学的过程。接着以续写数列为线索，沿《逻辑哲学论》的运算记法，算到《哲学研究》§185 的学生和教师开始写出不同数目的那一步。练习中可以指出需要纠正的一步。到了 §258 日记里的「记得对」，这项条件又被提起。日记前后关于疼痛的段落，从孩子学会表达，写到别人知道他痛，安慰他，以及他能指出痛在何处。
 
 <!-- generated -->
 <details>
@@ -54,11 +54,20 @@ flowchart TD
   s35["从示范到学生自己续写"]
   s36["纠正落在从哪一项到哪一项"]
   s37["共同的做法与接连更换的解释"]
-  s38["日记里重写 E"]
-  s39["复查记忆所用的表"]
-  s40["把记录与方格图逐格核对"]
-  s41["借 E 报告血压上升"]
-  s42["甲虫的盒子"]
+  s38["孩子学会的一种新的疼痛表现"]
+  s39["给牙痛取名所需的位置"]
+  s40["别人知道我痛与别人拿不准"]
+  s41["在同一处痛和是同一个痛"]
+  s42["日记里重写 E"]
+  s43["复查记忆所用的表"]
+  s44["把记录与方格图逐格核对"]
+  s45["以为懂了而仍能指明错误"]
+  s46["借 E 报告血压上升"]
+  s47["甲虫的盒子"]
+  s48["将甲虫一节的约去用回压力计"]
+  s49["活人和玩偶"]
+  s50["我在手上感到痛"]
+  s51["疼痛表现和有痛无痛"]
   s0 --> s1
   s0 --> s2
   s0 --> s3
@@ -114,10 +123,15 @@ flowchart TD
   s35 --> s36
   s32 --> s37
   s33 --> s37
-  s26 --> s40
-  s38 --> s40
-  s39 --> s40
-  s38 --> s41
+  s26 --> s44
+  s42 --> s44
+  s43 --> s44
+  s42 --> s45
+  s42 --> s46
+  s46 --> s48
+  s47 --> s48
+  s41 --> s50
+  s45 --> s51
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -568,6 +582,50 @@ flowchart TD
 
 [§§243–244](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=151>)允许旁听者逐渐译懂伴随行动的独白。接着所说的私人语言有更强的规定，别的人根本不能懂那些只指说话者自己能知道的感觉的词。维特根斯坦先写孩子受伤后哭叫，大人教给他感叹词，后来又教他句子。这样的言语可以接替哭叫，成为新的疼痛表现。[§§256–257](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=156>)从这里转到撇开一切自然表现之后单给感觉命名的做法。通常能给疼痛取名，已有「疼痛」的语法给这个名称留出位置。
 
+### 孩子学会的一种新的疼痛表现
+<!-- step:cryAndWords -->
+
+[§244](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=151>)在这里明说这是一种可能的学法。记孩子新学的言语为 w。N 记言语和自然表现相联，E 记在疼痛时作一种表现，D 记描述哭叫。成人教的感叹词和句子在此接替哭叫，这一用法仍然是疼痛的表现。把[§256](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=156>)的说法用于这里，旁人也可能学懂这种用法 U。按 §243 对「私人」的限定，若它是私人的，旁人就根本不能懂。式中 U 保留这种可能性。
+
+`N(w)，E(w)，¬D(w)，N(w) → U(w)，私人(w) → ¬U(w) ⊢ E(w) ∧ ¬D(w) ∧ U(w) ∧ ¬私人(w)`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L392)
+<!-- /generated -->
+
+### 给牙痛取名所需的位置
+<!-- step:preparedUse -->
+
+[§257](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=156>)暂且设想连呻吟、皱眉这些表现也没有，一个极聪明的孩子却自己发明了名称。这里孩子用这名称无法让人明白。作者随后说，谈到一个词已经是疼痛的名称，语言中就得有相应的准备，疼痛一词的语法标出了它能放进去的位置。令 F 记发明名称，U₁ 记能用它让人明白，M 记「已给疼痛命名」在此有意义，G 记语法已准备出位置。下式把 §257 许下的发明和谈得上命名所需的条件分别保留。
+
+`F(w)，¬U₁(w)，∀x [M(x) → G(x)] ⊢ ¬∀x [F(x) → U₁(x)] ∧ (M(w) → G(w))`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L398)
+<!-- /generated -->
+
+### 别人知道我痛与别人拿不准
+<!-- step:othersCanKnow -->
+
+[§246](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=152>)说，按「知道」平常的用法，别人很常知道我痛。取这些场合中的一次，s 是痛者，a 是知道他痛的人，K(a,s) 记此项知道。下式只排除凡知道 s 痛的只能是 s。另以 D(a,s) 记在这里谈 a 拿不准 s 是否痛有意义。别人有这样的怀疑说得通，套到自己正感到的痛上则没有这样的用法。「拿不准」有意义并未说 a 这一次的确拿不准。
+
+`a≠s，K(a,s)，D(a,s)，¬D(s,s) ⊢ ¬∀b [K(b,s) → b=s] ∧ ∃b [D(b,s) ∧ ¬D(s,s)]`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L403)
+<!-- /generated -->
+
+### 在同一处痛和是同一个痛
+<!-- step:placeShared -->
+
+[§253](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=154>)举连体双胞胎的情形，允许两人在同一处痛，连部位都可以是同一个。取这一可能情形，x、y 是两人，l 是痛处。只凭 l 便不能唯一指定是谁痛。作者又说，着重说「这个」给不出同一判准。下式只核对位置在例中能决定的范围，两人的痛在某种说法下算不算相同，仍留给所用的判准。
+
+`x≠y，A(x,l)，A(y,l) ⊢ ¬∃f ∀p q [A(p,q) → f(q)=p]`
+
+<!-- generated -->
+用于 [我在手上感到痛](#我在手上感到痛)　·　[Lean](Wittgenstein.lean#L408)
+<!-- /generated -->
+
 ### 日记里重写 E
 <!-- step:diaryCheck -->
 
@@ -576,7 +634,7 @@ flowchart TD
 `(∀t (S(t) → C(t))) ↔ ¬∃t (S(t) ∧ ¬C(t))`
 
 <!-- generated -->
-用于 [把记录与方格图逐格核对](#把记录与方格图逐格核对)、[借 E 报告血压上升](#借-e-报告血压上升)　·　[Lean](Wittgenstein.lean#L390)
+用于 [把记录与方格图逐格核对](#把记录与方格图逐格核对)、[以为懂了而仍能指明错误](#以为懂了而仍能指明错误)、[借 E 报告血压上升](#借-e-报告血压上升)　·　[Lean](Wittgenstein.lean#L414)
 <!-- /generated -->
 
 ### 复查记忆所用的表
@@ -587,7 +645,7 @@ flowchart TD
 `J 非空，∀j i (mⱼ(i) = m(i)) ⊢ ((∃j i (mⱼ(i) ≠ u(i))) ↔ ∃i (m(i) ≠ u(i))) ∧ ¬∃j i (mⱼ(i) ≠ m(i))`
 
 <!-- generated -->
-用于 [把记录与方格图逐格核对](#把记录与方格图逐格核对)　·　[Lean](Wittgenstein.lean#L397)
+用于 [把记录与方格图逐格核对](#把记录与方格图逐格核对)　·　[Lean](Wittgenstein.lean#L421)
 <!-- /generated -->
 
 ### 把记录与方格图逐格核对
@@ -598,7 +656,18 @@ flowchart TD
 `J 非空，∀j i (tⱼ(i)=t(i)) ⊢ (∃i ((∀j tⱼ(i)=t(i)) ∧ λ(t(i)) ≠ g(i))) ↔ ∃j i (tⱼ(i) ≠ ρ(g(i)))`
 
 <!-- generated -->
-取用 [逐格从颜色查到整列记号](#逐格从颜色查到整列记号)、[日记里重写 E](#日记里重写-e)、[复查记忆所用的表](#复查记忆所用的表)　·　[Lean](Wittgenstein.lean#L409)
+取用 [逐格从颜色查到整列记号](#逐格从颜色查到整列记号)、[日记里重写 E](#日记里重写-e)、[复查记忆所用的表](#复查记忆所用的表)　·　[Lean](Wittgenstein.lean#L433)
+<!-- /generated -->
+
+### 以为懂了而仍能指明错误
+<!-- step:apparentUnderstanding -->
+
+[§269](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=161>)列举行为中的判准。其中有一种场合，使用者觉得懂了，给这个词配上了一个意思，却用错了。若能指出这样的 t，便可以把[§258](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=157>)日记一段的形式用回来。S 指觉得懂了，C 指按所说的判准正确理解。这里的错误一经指出，凡觉得懂就算懂的说法便不能维持。
+
+`∃t (S(t) ∧ ¬C(t)) ⊢ ¬∀t (S(t) → C(t))`
+
+<!-- generated -->
+取用 [日记里重写 E](#日记里重写-e)　·　用于 [疼痛表现和有痛无痛](#疼痛表现和有痛无痛)　·　[Lean](Wittgenstein.lean#L452)
 <!-- /generated -->
 
 ### 借 E 报告血压上升
@@ -609,7 +678,7 @@ flowchart TD
 `∀t (E(t) → B(t)) ⊢ ∀J (¬∃t (E(t) ∧ J(t) ∧ ¬B(t))) ∧ (¬∃t (E(t) ∧ ¬J(t) ∧ ¬B(t)))`
 
 <!-- generated -->
-取用 [日记里重写 E](#日记里重写-e)　·　[Lean](Wittgenstein.lean#L428)
+取用 [日记里重写 E](#日记里重写-e)　·　用于 [将甲虫一节的约去用回压力计](#将甲虫一节的约去用回压力计)　·　[Lean](Wittgenstein.lean#L456)
 <!-- /generated -->
 
 ### 甲虫的盒子
@@ -620,5 +689,51 @@ flowchart TD
 `(∀m b c (P(m,b) ↔ P(m,c))) ↔ ∃Q ∀m b (P(m,b) ↔ Q(m))`
 
 <!-- generated -->
-[Lean](Wittgenstein.lean#L439)
+用于 [将甲虫一节的约去用回压力计](#将甲虫一节的约去用回压力计)　·　[Lean](Wittgenstein.lean#L467)
+<!-- /generated -->
+
+### 将甲虫一节的约去用回压力计
+<!-- step:unchangedReport -->
+
+[§270](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=161>)把辨认一再出错的设想比作一枚没有接上机器的旋钮。[§293](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=169>)把更换盒中物、甚至盒子空着的情况都算进去。沿用上一步的写法，考察压力计例子中是否有一次 E 报错。让每种安排 b 都给出一种对辨认是否正确的划分 Jᵦ。即使不断改变这个划分，落入 Jᵦ 一侧而报告出错的场合仍然不存在。这里用 §270 的相合条件说明这个结果，再用 §293 的等价式把安排 b 从这个判断中约去，所约去的范围限于此项判断。
+
+`P(t,b) ≔ E(t) ∧ Jᵦ(t) ∧ ¬B(t)，∀t [E(t) → B(t)] ⊢ ∃Q [(∀t b (P(t,b) ↔ Q(t))) ∧ ¬∃t Q(t)]`
+
+<!-- generated -->
+取用 [借 E 报告血压上升](#借-e-报告血压上升)、[甲虫的盒子](#甲虫的盒子)　·　[Lean](Wittgenstein.lean#L474)
+<!-- /generated -->
+
+## 谁痛和痛在何处
+
+### 活人和玩偶
+<!-- step:ordinarySubject -->
+
+[§§281–282](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=164>)先限定通常能说有感觉的对象是活人或行为与之相似者，随即说和玩偶游戏时也会说玩偶痛，把后面这种用法称作次生的。以 O 记在通常用法中能这样说，L 记活人或与其行为相似者，S 记游戏中的用法。在玩偶作为无生命的物件而不具 L 的场合，两种用法的范围已有区别。式子谈的是话用在什么对象上。
+
+`∀x (O(x) → L(x))，S(d)，¬L(d) ⊢ S(d) ∧ ¬O(d) ∧ ¬∀x (S(x) → O(x))`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L483)
+<!-- /generated -->
+
+### 我在手上感到痛
+<!-- step:expressingPerson -->
+
+[§286](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=167>)写到手痛时，安慰是给受苦者的，人们看着他的眼睛。[§302](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=172>)再分开从手到臂的部位变化与从自己的痛想到别人的痛。以 (s,l) 记人和部位。改变第二项，仍由 s 感到痛。若要说到另一人 a 所感到的痛，就算想到的是 a 身上同一处，也得改变第一项。这个结论在 §253 所举二人痛处重合的情形下仍然成立。
+
+`x≠y，A(x,l)，A(y,l) ⊢ (¬∃f ∀p q [A(p,q) → f(q)=p]) ∧ ∀k ((x,k)≠(y,l))`
+
+<!-- generated -->
+取用 [在同一处痛和是同一个痛](#在同一处痛和是同一个痛)　·　[Lean](Wittgenstein.lean#L488)
+<!-- /generated -->
+
+### 疼痛表现和有痛无痛
+<!-- step:feigning -->
+
+[§250](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=153>)说也许能教狗在某种场合像痛时那样叫而其实不痛，但是真正装痛还缺适当的情境。[§304](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=173>)明说，有痛的疼痛表现与无痛的疼痛表现区别很大。只在 §250 所设可能情形中，记狗所学的叫为表现 E，痛为 P，适当情境为 S，装痛为 H。它给出了一个带表现而无痛的位置，由此还不能判为装痛。盒中物可从前面特定的用法约去，疼痛表现本身仍留下 §304 所说的分别。
+
+`E(t)，¬P(t)，¬S(t)，H(t) → S(t) ⊢ ¬∀u [E(u) → P(u)] ∧ ¬H(t)`
+
+<!-- generated -->
+取用 [以为懂了而仍能指明错误](#以为懂了而仍能指明错误)　·　[Lean](Wittgenstein.lean#L493)
 <!-- /generated -->

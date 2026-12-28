@@ -278,6 +278,17 @@ theorem readingTestimony (rule : constituents understand part know)
     derived direct arises inferable p ∧ ∀ t, part p t → know t :=
   ⟨⟨i,seen,actual,valid⟩,fun t => rule p t up⟩
 
+theorem understoodReport (rule : constituents understand part know)
+    {direct : P → Prop} {arises inferable : P → P → Prop} {i p q : P}
+    (seen : direct i) (actual : arises i p) (valid : inferable i p)
+    (up : understand p) (uq : understand q) {b : A} (unseen : ¬know b)
+    {F : A → Prop} (h : says F (fun x => x = b)) (Q : A → Prop) :
+    derived direct arises inferable p ∧ ¬part p b ∧ ¬part q b ∧
+      (says F Q ↔ Q b) := by
+  obtain ⟨read,access⟩ := readingTestimony understand part know rule seen actual valid up
+  exact ⟨read,fun member => unseen (access b member),
+    (knownConstituents understand part know rule uq unseen h Q).2⟩
+
 variable {Mind Rel : Type} (belief : Mind → A → Rel → A → Prop)
     (holds : Rel → A → A → Prop) {s : Mind} {a b : A} {r : Rel}
 
@@ -298,6 +309,17 @@ theorem describedRelation (act : belief s a r b) {F G : A → Prop}
     veridical belief holds s a r b ↔ says F (fun x => says G (holds r x)) := by
   rw [describedJudgement ha,describedJudgement hb]
   exact ⟨And.right,And.intro act⟩
+
+theorem mistakenRelation (act : belief s a r b) {F G : A → Prop}
+    (ha : says F (fun x => x = a)) (hb : says G (fun y => y = b)) :
+    (mistaken belief holds s a r b ↔ ¬says F (fun x => says G (holds r x))) ∧
+    (mistaken belief holds s a r b ↔ says F (fun x => says G (fun y => ¬holds r x y))) := by
+  obtain ⟨cases,exclusive⟩ := orderedBelief belief holds act
+  constructor
+  · rw [← describedRelation belief holds act ha hb]
+    exact ⟨fun m t => exclusive ⟨t,m⟩,fun nt => cases.resolve_left nt⟩
+  · rw [describedJudgement ha,describedJudgement hb]
+    exact ⟨And.right,And.intro act⟩
 
 end Judging
 
@@ -321,6 +343,31 @@ theorem boundFunction {sat : D → A → Prop} (red : Reducible sat) (M : D → 
   obtain ⟨v,hv⟩ := red (fun x => ∃ d, M d x)
   exact ⟨u,v,fun x => ⟨hu x,hv x⟩⟩
 
+-- Introduction II, p.56. Finite lists record the orders of occurrences.
+def greatestOrder : List Nat → Nat
+  | [] => 0
+  | i::rest => max i (greatestOrder rest)
+
+theorem ordersInside (l : List Nat) (n : Nat) :
+    greatestOrder l < n ↔ 0 < n ∧ ∀ i ∈ l, i < n := by
+  induction l with
+  | nil => simp [greatestOrder]
+  | cons i rest ih =>
+    simp only [greatestOrder, Nat.max_lt, ih, List.mem_cons]
+    constructor
+    · rintro ⟨small,pos,tail⟩
+      exact ⟨pos,fun j h => h.elim (fun eq => eq.symm ▸ small) (tail j)⟩
+    · rintro ⟨pos,all⟩
+      exact ⟨all i (.inl rfl),pos,fun j h => all j (.inr h)⟩
+
+theorem highestBound (k : Nat) (l v : List Nat)
+    (top : ∀ i ∈ l, i ≤ k) (pos : 0 < k) (lower : ∀ i ∈ v, i < k) :
+    greatestOrder (k::l) + 1 = k+1 ∧ greatestOrder v + 1 < greatestOrder (k::l) + 1 := by
+  have a := (ordersInside l (k+1)).mpr ⟨by omega,fun i h => Nat.lt_succ_of_le (top i h)⟩
+  have b := (ordersInside v k).mpr ⟨pos,lower⟩
+  rw [greatestOrder,Nat.max_eq_left (Nat.le_of_lt_succ a)]
+  exact ⟨rfl, Nat.succ_lt_succ b⟩
+
 theorem predicateIdentity {sat : D → A → Prop} (red : Reducible sat) (x y : A) :
     (∀ d, sat d x → sat d y) ↔ x = y := by
   obtain ⟨u,h⟩ := red (fun z => x = z)
@@ -332,6 +379,59 @@ theorem predicateIdentification {sat : D → A → Prop} (red : Reducible sat)
   rw [authorIdentity]
   exact ⟨fun h => ⟨h.1,fun x fx => (predicateIdentity red x a).mpr (h.2 x fx)⟩,
          fun h => ⟨h.1,fun x fx => (predicateIdentity red x a).mp (h.2 x fx)⟩⟩
+
+theorem oneIdentityPredicate {sat : D → A → Prop} (red : Reducible sat) (x : A) :
+    ∃ u, (∀ y, sat u y ↔ x = y) ∧ ∀ F, says F (fun z => z = x) ↔
+      F x ∧ ∀ y, F y → sat u y := by
+  obtain ⟨u,_,p⟩ := boundFunction red (fun d y => sat d x → sat d y)
+  have eq := fun y => (p y).1.trans (predicateIdentity red x y)
+  refine ⟨u,eq,fun F => ?_⟩
+  rw [authorIdentity]
+  exact and_congr Iff.rfl (forall_congr' fun y => imp_congr_right fun _ =>
+    eq_comm.trans (eq y).symm)
+
+theorem intensionalCase (sat : D → A → Prop) (u v : D)
+    (mortal : A → Prop) (B : D → Prop)
+    (agree : ∀ x, sat u x ↔ sat v x) (believes : B u) (notThought : ¬B v) :
+    ((∀ x, sat u x → mortal x) ↔ ∀ x, sat v x → mortal x) ∧
+      ClassPred sat B (sat v) ∧ ¬B v :=
+  ⟨⟨fun h x w => h x ((agree x).mpr w),fun h x w => h x ((agree x).mp w)⟩,
+    ⟨u,agree,believes⟩,notThought⟩
+
+theorem derivedExtension (sat : D → A → Prop) (B : D → Prop) :
+    (∀ u v, (∀ x, sat u x ↔ sat v x) → (B u ↔ B v)) ↔
+      ∀ v, ClassPred sat B (sat v) ↔ B v := by
+  constructor
+  · intro ext v
+    exact ⟨fun ⟨d,r,h⟩ => (ext d v r).mp h,fun h => ⟨v,fun _ => Iff.rfl,h⟩⟩
+  · intro eq u v same
+    rw [←eq u,←eq v]
+    exact classInvariant sat B same
+
+def representsRel (Z : D → A → A → Prop) (H : A → A → Prop) (d : D) :=
+  ∀ x y, Z d x y ↔ H x y
+
+theorem relationExtension (Z : D → A → A → Prop)
+    (red : ∀ H, ∃ d, representsRel Z H d) (H : A → A → Prop) (a b : A) :
+    H a b ↔ ∃ d, representsRel Z H d ∧ Z d a b := by
+  obtain ⟨d,r⟩ := red H
+  exact ⟨fun h => ⟨d,r,(r a b).mpr h⟩,fun ⟨_,p,t⟩ => (p a b).mp t⟩
+
+theorem relationOfDescribed {Mind Rel : Type} (belief : Mind → A → Rel → A → Prop)
+    (holds : Rel → A → A → Prop) {s : Mind} {a b : A} {r : Rel}
+    (Z : D → A → A → Prop) (red : ∀ H, ∃ d, representsRel Z H d)
+    (act : belief s a r b) {F G : A → Prop}
+    (ha : says F (fun x => x = a)) (hb : says G (fun y => y = b)) :
+    veridical belief holds s a r b ↔
+      ∃ d, representsRel Z (holds r) d ∧ says F (fun x => says G (Z d x)) := by
+  rw [describedRelation belief holds act ha hb,describedJudgement ha,describedJudgement hb]
+  apply (relationExtension Z red (holds r) a b).trans
+  exact exists_congr fun d => and_congr Iff.rfl (by
+    rw [describedJudgement ha,describedJudgement hb])
+
+theorem manyPlaces (n : Nat) (F G : (Fin n → A) → Prop)
+    (first : ∀ t, F t) (rule : ∀ t, F t → G t) : ∀ t, G t :=
+  fun t => rule t (first t)
 
 theorem twoPredicateLevels {E : Type} {sat : D → A → Prop} {next : E → D → Prop}
     (first : Reducible sat) (second : Reducible next) (n : Bundle A) :

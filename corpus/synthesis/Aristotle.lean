@@ -318,6 +318,103 @@ theorem actualityOfBuilding {Stage : Type}
   have act := (eitherWay t underway).resolve_right n
   exact ⟨act,motion t act,n⟩
 
+-- Phys. IV.11 and IV.12. Order is discerned in a change.
+structure Reckoning (T M : Type) where
+  earlier : T → T → Prop
+  counted : M → T → T → Prop
+  elapses : T → T → Prop
+  motion : M → Prop
+  marks : ∀ m i j, counted m i j → earlier i j ∧ motion m
+  number : ∀ i j, elapses i j ↔ ∃ m, counted m i j
+
+variable {T M : Type}
+
+theorem numberedChange (r : Reckoning T M) (i j : T) (span : r.elapses i j) :
+    r.earlier i j ∧ ∃ m, r.motion m ∧ r.counted m i j := by
+  obtain ⟨m,h⟩ := (r.number i j).mp span
+  exact ⟨(r.marks m i j h).1,m,(r.marks m i j h).2,h⟩
+
+theorem measuredBuilding (r : Reckoning T M)
+    (working available building house : M → Prop)
+    (subject : ∀ t, working t → available t)
+    (eitherWay : ∀ t, working t → building t ∨ house t)
+    (ends : ∀ t, house t → ¬ available t)
+    (motion : ∀ t, building t → r.motion t)
+    (inTime : ∀ t, r.motion t → ∃ i j, r.counted t i j)
+    (t : M) (underway : working t) :
+    building t ∧ ¬ house t ∧ ∃ i j, r.earlier i j ∧ r.elapses i j ∧ r.counted t i j := by
+  obtain ⟨act,h,n⟩ := actualityOfBuilding working available building house r.motion
+    subject eitherWay ends motion t underway
+  obtain ⟨i,j,count⟩ := inTime t h
+  exact ⟨act,n,i,j,(r.marks t i j count).1,(r.number i j).mpr ⟨t,count⟩,count⟩
+
+-- VIII.1. Each now is a limit on both sides.
+def TwoSided (r : Reckoning T M) : Prop :=
+  ∀ t, (∃ i, r.elapses i t) ∧ ∃ j, r.elapses t j
+
+def ChangeOnBothSides (r : Reckoning T M) : Prop :=
+  ∀ t, ∃ i j m n, r.earlier i t ∧ r.earlier t j ∧ r.motion m ∧ r.motion n ∧
+    r.counted m i t ∧ r.counted n t j
+
+theorem bothSidesOfNow (r : Reckoning T M) (boundary : TwoSided r) :
+    ChangeOnBothSides r := by
+  intro t
+  obtain ⟨⟨i,left⟩,j,right⟩ := boundary t
+  obtain ⟨a,m,hm,hm'⟩ := numberedChange r i t left
+  obtain ⟨b,n,hn,hn'⟩ := numberedChange r t j right
+  exact ⟨i,j,m,n,a,b,hm,hn,hm',hn'⟩
+
+theorem noFirstNow (r : Reckoning T M) (boundary : TwoSided r) :
+    ¬∃ t, (¬∃ i, r.earlier i t) ∨ ¬∃ j, r.earlier t j := by
+  rintro ⟨t,h⟩
+  obtain ⟨i,j,_,_,a,b,_⟩ := bothSidesOfNow r boundary t
+  exact h.elim (fun n => n ⟨i,a⟩) (fun n => n ⟨j,b⟩)
+
+-- VIII.5. R describes the derivative mover's dependence here and now.
+structure Movers (U : Type) where
+  via : U → U → Prop
+  drives : U → Prop
+  movedByOther : U → Prop
+  moved : U → Prop
+  selfMoves : U → Prop
+  higher : ∀ x, drives x → movedByOther x → ∃ y, via y x ∧ drives y
+  division : ∀ x, drives x → moved x → ¬ movedByOther x → selfMoves x
+  component : ∀ x, selfMoves x → ∃ u, drives u ∧ ¬ moved u
+
+variable {U : Type}
+
+theorem firstInSeries (d : Movers U) (x : U) (start : d.drives x)
+    (termination : Acc d.via x) :
+    ∃ y, d.drives y ∧ ¬ d.movedByOther y := by
+  induction termination with
+  | intro y _ ih =>
+    by_cases h : d.movedByOther y
+    · obtain ⟨z,before,acts⟩ := d.higher y start h
+      exact ih z before acts
+    · exact ⟨y,start,h⟩
+
+theorem unmovedPrinciple (d : Movers U) (x : U) (start : d.drives x)
+    (termination : Acc d.via x) :
+    ∃ u, d.drives u ∧ ¬ d.moved u := by
+  obtain ⟨y,acts,first⟩ := firstInSeries d x start termination
+  by_cases h : d.moved y
+  · exact d.component y (d.division y acts h first)
+  · exact ⟨y,acts,h⟩
+
+-- VIII.6, 259a13–20. The continuity argument is an additional step.
+theorem enduringSource (r : Reckoning T M) (boundary : TwoSided r)
+    (d : Movers U) (unbroken continuous successive : Prop) (constant : U → Prop)
+    (together : ChangeOnBothSides r → unbroken → continuous)
+    (one : continuous → ∃ x, d.drives x ∧ Acc d.via x)
+    (replacement : ∀ y, d.drives y → ¬d.moved y → ¬constant y → successive)
+    (apart : successive → ¬continuous) (noGap : unbroken) :
+    ∃ y, d.drives y ∧ ¬ d.moved y ∧ constant y := by
+  have c := together (bothSidesOfNow r boundary) noGap
+  obtain ⟨x,h,a⟩ := one c
+  obtain ⟨u,acts,first⟩ := unmovedPrinciple d x h a
+  exact ⟨u,acts,first,Classical.byContradiction fun n =>
+    apart (replacement u acts first n) c⟩
+
 -- EN X.4. Intervals are taken within the activity in question.
 theorem wholeAtEveryTime {I : Type} (wholeAt : I → Prop) (movement : Prop)
     (unfinished : movement → ∃ i, ¬wholeAt i) (all : ∀ i, wholeAt i) :
@@ -325,6 +422,27 @@ theorem wholeAtEveryTime {I : Type} (wholeAt : I → Prop) (movement : Prop)
   rintro h
   obtain ⟨i,miss⟩ := unfinished h
   exact miss (all i)
+
+theorem incompleteWork (r : Reckoning T M)
+    (working available building house : M → Prop)
+    (subject : ∀ t, working t → available t)
+    (eitherWay : ∀ t, working t → building t ∨ house t)
+    (ends : ∀ t, house t → ¬ available t)
+    (motion : ∀ t, building t → r.motion t)
+    (inTime : ∀ t, r.motion t → ∃ i j, r.counted t i j)
+    (t : M) (underway : working t)
+    (complete : T → T → Prop)
+    (parts : r.motion t → ∃ i j, r.counted t i j ∧ ¬ complete i j) :
+    (∃ i j, r.elapses i j ∧ r.counted t i j) ∧
+    ¬(∀ i j, r.counted t i j → complete i j) := by
+  obtain ⟨act,_,i,j,_,span,c⟩ :=
+    measuredBuilding r working available building house subject eitherWay ends motion inTime t underway
+  refine ⟨⟨i,j,span,c⟩,fun all => ?_⟩
+  apply wholeAtEveryTime (fun q : T × T => r.counted t q.1 q.2 → complete q.1 q.2)
+    (r.motion t) _ (fun q => all q.1 q.2) (motion t act)
+  intro h
+  obtain ⟨a,b,chosen,n⟩ := parts h
+  exact ⟨(a,b),fun k => n (k chosen)⟩
 
 theorem pleasureInLiving {I : Type} (b : Awareness e a)
     (completeAt : L → I → Prop) (process : L → Prop)
@@ -419,6 +537,20 @@ theorem livingIntellect {U : Type} (intellect alive active : U → Prop)
     (awake : ∀ u, intellect u → active u) (u : U) (act : intellect u) :
     alive u ∧ active u := ⟨asLife u act,awake u act⟩
 
+theorem activityOfFirstHeavenMover (r : Reckoning T M) (boundary : TwoSided r)
+    (d : Movers U) (unbroken continuous successive : Prop) (constant : U → Prop)
+    (together : ChangeOnBothSides r → unbroken → continuous)
+    (one : continuous → ∃ x, d.drives x ∧ Acc d.via x)
+    (replacement : ∀ y, d.drives y → ¬d.moved y → ¬constant y → successive)
+    (apart : successive → ¬continuous) (noGap : unbroken)
+    (intellect alive active : U → Prop)
+    (asLife : ∀ u, intellect u → alive u) (awake : ∀ u, intellect u → active u)
+    (lambda : ∀ u, d.drives u → ¬d.moved u → constant u → intellect u) :
+    ∃ u, d.drives u ∧ ¬d.moved u ∧ constant u ∧ alive u ∧ active u := by
+  obtain ⟨u,h,n,c⟩ := enduringSource r boundary d unbroken continuous successive constant
+    together one replacement apart noGap
+  exact ⟨u,h,n,c,livingIntellect intellect alive active asLife awake u (lambda u h n c)⟩
+
 theorem divineStudy {U : Type} (intellect alive active : U → Prop)
     (asLife : ∀ u, intellect u → alive u) (awake : ∀ u, intellect u → active u)
     (acts makes studies : U → Prop)
@@ -499,8 +631,6 @@ theorem oneMina {u v : Nat} (division : shares 99 1 u v) (positive : 0 < v) :
   have more := greaterShare division (by decide) positive
   exact ⟨more,claimOfFreedom rfl (by decide) more⟩
 
--- Politics VII.1–2 speaks of the same good. The exercise of virtue
--- is attributed to a city in its own right. The types stay distinct.
 -- EN V.5, 1134a1–6. The allocation may be to two other people.
 -- The beneficiary's claim is kept distinct from the agent's choice.
 theorem justDistributor (c : Choice X) (x : X)
@@ -513,6 +643,66 @@ theorem justDistributor (c : Choice X) (x : X)
   have larger := greaterShare (criterion acted distributed) more positive
   exact ⟨chosen,own,thought,larger,claimOfFreedom rfl (by decide) larger⟩
 
+-- Pol. V.1. Two assessments of the very same allocation.
+theorem rivalClaims {f g m n u v : Nat}
+    (free : f = g) (positive : 0 < f) (wealth : n < m) (given : 0 < v)
+    (equalParty wealthyParty : Prop)
+    (equalClaim : ¬shares f g u v → equalParty)
+    (unequalClaim : ¬shares m n u v → wealthyParty) :
+    (shares m n u v → equalParty) ∧ (shares f g u v → wealthyParty) := by
+  have h := (distinctAssessments (u := u) free positive wealth given).2
+  exact ⟨fun w => equalClaim (fun a => h ⟨a,w⟩),
+         fun a => unequalClaim (fun w => h ⟨a,w⟩)⟩
+
+-- III.12–13, V.1. Contesting one's share in a correct constitution.
+theorem disputedShare {C : Type} (common correct : C → Prop)
+    (rules : C → Rulers) (kind : C → Constitution → Prop)
+    (criterion : ∀ c, common c → correct c)
+    (names : ∀ c, common c → kind c (formOfRule (rules c)))
+    (c : C) (aim : common c) (onlyFreedom protest : Prop)
+    (deviation : onlyFreedom → ¬ correct c) {f g u v : Nat}
+    (status : f = g) (positive : 0 < f) (contribution : v < u)
+    (challenge : ¬ shares f g u v → protest) :
+    protest ∧ ¬ onlyFreedom :=
+  ⟨challenge (claimOfFreedom status positive contribution),
+    fun h => deviation h (correctForms common correct rules kind criterion names c aim).1⟩
+
+-- Pol. V.7. A change in the direction of the dominant element.
+theorem turnOfTheMixture {C : Type} (common correct : C → Prop)
+    (rules : C → Rulers) (kind : C → Constitution → Prop)
+    (criterion : ∀ c, common c → correct c)
+    (names : ∀ c, common c → kind c (formOfRule (rules c)))
+    (c : C) (aim : common c)
+    (mixtureAtFault endangered : Prop)
+    (arist : kind c .aristocracy → mixtureAtFault → endangered)
+    (pol : kind c .polity → mixtureAtFault → endangered)
+    (several : rules c = .few ∨ rules c = .many) (fault : mixtureAtFault) :
+    correct c ∧ endangered := by
+  obtain ⟨right,_,few,many⟩ := correctForms common correct rules kind criterion names c aim
+  exact ⟨right,several.elim (fun f => arist (few f) fault) (fun m => pol (many m) fault)⟩
+
+theorem constitutionalShift (inclinesPopular inclinesRich pullsBack polityReverses toDemocracy toOligarchy : Prop)
+    (popular : inclinesPopular → toDemocracy)
+    (wealthy : inclinesRich → toOligarchy)
+    (opposite : pullsBack → toDemocracy) (other : polityReverses → toOligarchy) :
+    (inclinesPopular ∨ pullsBack → toDemocracy) ∧ (inclinesRich ∨ polityReverses → toOligarchy) :=
+  ⟨fun x => x.elim popular opposite,fun x => x.elim wealthy other⟩
+
+theorem moderateKingship {C : Type} (common correct : C → Prop)
+    (rules : C → Rulers) (kind : C → Constitution → Prop)
+    (criterion : ∀ c, common c → correct c)
+    (names : ∀ c, common c → kind c (formOfRule (rules c)))
+    (c : C) (aim : common c) (single : rules c = .one)
+    (limited milder lessEnvy longer : Prop)
+    (temper : kind c .kingship → limited → milder ∧ lessEnvy)
+    (duration : kind c .kingship → milder → lessEnvy → longer)
+    (less : limited) : kind c .kingship ∧ milder ∧ lessEnvy ∧ longer := by
+  have king := (correctForms common correct rules kind criterion names c aim).2.1 single
+  obtain ⟨a,b⟩ := temper king less
+  exact ⟨king,a,b,duration king a b⟩
+
+-- Politics VII.1–2 speaks of the same good. The exercise of virtue
+-- is attributed to a city in its own right. The types stay distinct.
 structure Civic (C P : Type) where
   happy : C → Prop
   actsWell : C → Prop
@@ -571,5 +761,18 @@ theorem commonEducation {C : Type}
     (c : C) (aim : oneEnd c) : commonTraining c ∧ publicCare c :=
   ⟨common c aim,publicWork c aim⟩
 
+
+theorem lawsAndHabits {C : Type} (oneEnd commonTraining publicCare : C → Prop)
+    (common : ∀ c, oneEnd c → commonTraining c)
+    (publicWork : ∀ c, oneEnd c → publicCare c)
+    (c : C) (aim : oneEnd c)
+    (effective trained capable : Prop)
+    (useless : ¬trained → ¬effective)
+    (learning : trained → capable)
+    (benefit : effective) :
+    commonTraining c ∧ publicCare c ∧ trained ∧ capable := by
+  obtain ⟨a,b⟩ := commonEducation oneEnd commonTraining publicCare common publicWork c aim
+  have h := Classical.byContradiction fun n => useless n benefit
+  exact ⟨a,b,h,learning h⟩
 
 end Synthesis.Aristotle

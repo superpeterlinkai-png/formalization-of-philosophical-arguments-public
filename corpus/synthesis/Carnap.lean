@@ -390,6 +390,88 @@ theorem colourAlongLine (w : T → Space) (all : covered v hidden w)
   rw [colourClasses] at colour
   exact ⟨h,k,eq.trans atPoint,colour,ka⟩
 
+def traces (L : (T → Space) → Prop) (q : T × Space) :=
+  ∃ w, L w ∧ w q.1 = q.2
+
+def fill (L : (T → Space) → Prop) (q : T × Space) :=
+  traces L q ∧ ¬seenSpot v q
+
+theorem leastFill (L : (T → Space) → Prop) :
+    (∀ w, L w → covered v (fill v L) w) ∧
+      ∀ U, (∀ w, L w → covered v U w) → ∀ q, fill v L q → U q := by
+  constructor
+  · intro w hw t
+    exact (Classical.em (seenSpot v (t,w t))).imp_right fun n => ⟨⟨w,hw,rfl⟩,n⟩
+  · rintro U all ⟨t,x⟩ ⟨⟨w,hw,e⟩,n⟩
+    change w t = x at e
+    subst x
+    exact (all w hw t).resolve_left n
+
+def pointCheck (L : (T → Space) → Prop) :=
+  ∀ w, L w → ∀ t, ¬seenSpot v (t,w t) →
+    admissible v inside (fun q => False ∨ q = (t,w t))
+
+theorem compatibleFill (L : (T → Space) → Prop) :
+    admissible v inside (fill v L) ↔ pointCheck v inside L := by
+  have single := openSegment v inside (hidden := fun _ => False) (fun _ h => h.elim)
+  constructor
+  · intro h w hw t m
+    exact (single _).mpr ((missingPart v inside w ((leastFill v L).1 w hw) h t).1 m).2
+  · rintro checks ⟨t,x⟩ ⟨⟨w,hw,e⟩,n⟩
+    change w t = x at e
+    subst x
+    exact (single _).mp (checks w hw t n)
+
+variable (dim : ((T × Space) → Prop) → Prop)
+
+theorem completeLines (L : (T → Space) → Prop)
+    (area : dim (fill v L)) (check : pointCheck v inside L)
+    (cont : ∀ w, L w → v.continuous w) :
+    dim (fill v L) ∧ admissible v inside (fill v L) ∧
+      ∀ q, seenSpot v q → traces L q →
+        ∃ w, L w ∧ (v.continuous w ∧ covered v (fill v L) w) ∧ w q.1 = q.2 := by
+  refine ⟨area,(compatibleFill v inside L).mpr check,?_⟩
+  rintro q _ ⟨w,hw,e⟩
+  exact ⟨w,hw,⟨cont w hw,(leastFill v L).1 w hw⟩,e⟩
+
+def places (s : Space) := ∃ t, seenSpot v (t,s)
+def stationary (w : T → Space) := ∃ s, places v s ∧ w = fun _ => s
+
+theorem parallelBundle (straight : ∀ s, v.continuous (fun _ => s))
+    (area : dim (fill v (stationary v)))
+    (free : ∀ s, places v s → ∀ t, ¬seenSpot v (t,s) → ¬inFront v inside (t,s)) :
+    admissible v inside (fill v (stationary v)) ∧ dim (fill v (stationary v)) ∧
+    (∀ s, places v s → v.continuous (fun _ => s) ∧ covered v (fill v (stationary v)) (fun _ => s)) ∧
+    ∀ t s, (seenSpot v (t,s) ∨ fill v (stationary v) (t,s)) ↔ places v s := by
+  have check : pointCheck v inside (stationary v) := by
+    rintro _ ⟨s,hs,rfl⟩ t m
+    exact (openSegment v inside (hidden := fun _ => False) (fun _ h => h.elim) _).mpr (free s hs t m)
+  obtain ⟨d,ok,lines⟩ := completeLines v inside dim (stationary v) area check
+    (by rintro _ ⟨s,_,rfl⟩; exact straight s)
+  have all : ∀ s, places v s → v.continuous (fun _ => s) ∧
+      covered v (fill v (stationary v)) (fun _ => s) := by
+    intro s hs
+    obtain ⟨t,h⟩ := hs
+    obtain ⟨_,⟨x,_,rfl⟩,k,e⟩ := lines (t,s) h ⟨_,⟨s,⟨t,h⟩,rfl⟩,rfl⟩
+    change x = s at e
+    exact e ▸ k
+  refine ⟨ok,d,all,fun t s => ⟨?_,fun hs => (all s hs).2 t⟩⟩
+  rintro (h|⟨⟨_,⟨x,hx,rfl⟩,e⟩,_⟩)
+  · exact ⟨t,h⟩
+  · change x = s at e
+    exact e ▸ hx
+
+theorem parallelColour {F : Type} (p : T × Space → F) (f : Space → F)
+    (ok : admissible v inside (fill v (stationary v)))
+    {u : T} {s : Space} (hs : places v s) (miss : ¬seenSpot v (u,s))
+    (fit : ∀ t, seenSpot v (t,s) → p (t,s) = f s)
+    (fixed : ∀ t r, p (t,s) = p (r,s)) :
+    fill v (stationary v) (u,s) ∧ ¬inFront v inside (u,s) ∧ p (u,s) = f s := by
+  have c := (leastFill v (stationary v)).1 (fun _ => s) ⟨s,hs,rfl⟩
+  obtain ⟨t,h⟩ := hs
+  obtain ⟨_,a,b,e⟩ := lineColours v inside (fun _ => s) c ok p fixed h miss
+  exact ⟨a,b,e.trans (fit t h)⟩
+
 end World
 
 theorem identifyingTheBasis (p : Rel E) (fund : ClassOf (Rel E))
@@ -572,6 +654,88 @@ theorem furtherLaw {a b p q : X → Prop} (r : bilateral a b p)
     (law : ∀ x, p x ↔ q x) : (∀ x, a x → (q x ↔ b x)) ∧ ∀ x, (q x → p x) ∧ (¬q x → ¬p x) := by
   refine ⟨fun x h => (law x).symm.trans (r x h),?_⟩
   exact fun x => ⟨(law x).mpr,fun n s => n ((law x).mp s)⟩
+
+theorem additionalTest {a b c d p q : X → Prop} (r : bilateral a b p)
+    (law : ∀ x, p x ↔ q x) (t : bilateral c d q) :
+    bilateral c d p ∧ ∀ x, a x → c x → (b x ↔ d x) := by
+  obtain ⟨old,transfer⟩ := furtherLaw r law
+  refine ⟨fun x h => ⟨fun k => ?_,fun k => ?_⟩,twoMethods old t⟩
+  · exact (t x h).mp (Classical.byContradiction fun n => (transfer x).2 n k)
+  · exact (transfer x).1 ((t x h).mpr k)
+
+theorem clauses (u v p z : X → Prop) :
+    (∀ x, (p x ∨ ¬u x) ∧ (¬p x ∨ ¬v x) ∧ (p x ∨ ¬p x ∨ z x)) ↔ reductions u v p := by
+  constructor
+  · intro h
+    exact ⟨fun x a => (h x).1.resolve_right (fun k => k a),
+      fun x a => (h x).2.1.resolve_right (fun k => k a)⟩
+  · intro h x
+    exact ⟨(Classical.em (u x)).imp_left (h.1 x),
+      (Classical.em (v x)).imp_left (h.2 x),
+      (Classical.em (p x)).imp_right Or.inl⟩
+
+theorem separateConditions {u v p : X → Prop}
+    (h : reductions u v p) (x : X) :
+    (u x ∨ v x) ↔ ∀ q, reductions u v q → (p x ↔ q x) := by
+  have t := determinedRange ⟨p,h⟩ x
+  exact ⟨fun k q r => t.mp k p q h r, fun k =>
+    t.mpr fun q s i j => (k q i).symm.trans (k s j)⟩
+
+structure Batch (L : Type) where
+  prior : L → Prop
+  tests : L → Prop
+
+inductive GroupChain {L : Type} (obs ready : L → Prop) (use : Batch L → L → Prop) : L → Prop
+  | base {p} : obs p → GroupChain obs ready use p
+  | via {g p} : use g p → (∀ a, g.prior a → GroupChain obs ready use a) →
+    (∀ a, g.tests a → ready a) → GroupChain obs ready use p
+
+theorem groupConfirmation {L : Type} {obs ready : L → Prop} {use : Batch L → L → Prop}
+    {p : L} (h : GroupChain obs ready use p) : GroupChain obs (fun _ => True) use p := by
+  induction h with
+  | base h => exact .base h
+  | via u _ _ ih => exact .via u ih (fun _ _ => trivial)
+
+structure TestPair (L : Type) where
+  a : L
+  b : L
+  c : L
+  d : L
+
+def packet {L : Type} (rs : List (TestPair L)) : Batch L where
+  prior x := ∃ i, i ∈ rs ∧ (x = i.a ∨ x = i.b ∨ x = i.c ∨ x = i.d)
+  tests x := ∃ i, i ∈ rs ∧ (x = i.a ∨ x = i.c)
+
+def posTest {L : Type} (val : L → X → Prop) (rs : List (TestPair L)) (x : X) :=
+  ∃ i, i ∈ rs ∧ val i.a x ∧ val i.b x
+
+def negTest {L : Type} (val : L → X → Prop) (rs : List (TestPair L)) (x : X) :=
+  ∃ i, i ∈ rs ∧ val i.c x ∧ val i.d x
+
+theorem groupResults {L : Type} {obs ready : L → Prop} {use : Batch L → L → Prop}
+    (val : L → X → Prop) {p : L} (rs : List (TestPair L))
+    (admitStep : use (packet rs) p)
+    (old : ∀ a, (packet rs).prior a → GroupChain obs ready use a)
+    (can : ∀ a, (packet rs).tests a → ready a)
+    (rules : ∀ i, i ∈ rs → ∀ x, (val i.a x → val i.b x → val p x) ∧
+      (val i.c x → val i.d x → ¬val p x)) :
+    GroupChain obs ready use p ∧ GroupChain obs (fun _ => True) use p ∧
+    ∀ x, ¬ (posTest val rs x ∧ negTest val rs x) ∧
+      ((posTest val rs x ∨ negTest val rs x) ↔
+        ∀ q, reductions (posTest val rs) (negTest val rs) q → (val p x ↔ q x)) := by
+  have m := GroupChain.via admitStep old can
+  have h : reductions (posTest val rs) (negTest val rs) (val p) := by
+    apply (clauses _ _ _ (fun _ => False)).mp
+    intro x
+    rcases Classical.em (val p x) with y | n
+    · refine ⟨.inl y,.inr ?_,.inl y⟩
+      rintro ⟨i,hi,c,d⟩
+      exact (rules i hi x).2 c d y
+    · refine ⟨.inr ?_,.inl n,.inr (.inl n)⟩
+      rintro ⟨i,hi,a,b⟩
+      exact n ((rules i hi x).1 a b)
+  have s := (factualContent _ _).mp ⟨val p,h⟩
+  exact ⟨m,groupConfirmation m,fun x => ⟨s x,separateConditions h x⟩⟩
 
 theorem colourElimination (context : (Rel E → Prop) → Prop) :
     context (fun r => dim 3 (colourGraph mode c r five)) ↔

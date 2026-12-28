@@ -68,6 +68,41 @@ theorem personAndHousehold {turn free honest root model harmony : Prop}
   ⟨fun p => kin.mp p.2,fun k => ⟨trueRoot (returnFromError back sincere h).2,kin.mpr k⟩⟩
 
 /- Zhang Zai, Zhengmeng, Taihe. The index marks succession only. -/
+theorem kinAndTheirRoles {turn free honest root model harmony : Prop}
+    (back : turn → free) (sincere : free → honest)
+    (trueRoot : honest → root) (kin : model ↔ harmony)
+    (due : Fin 3 → Prop) (order : harmony → ∀ i, due i) :
+    turn ∧ model → root ∧ ∀ i, due i :=
+  fun h => ⟨((personAndHousehold back sincere trueRoot kin h.1).mpr (kin.mp h.2)).1,order (kin.mp h.2)⟩
+
+theorem makingMusic {rule peace minds music reach sky things gods beasts : Prop}
+    (base : rule ∧ peace → minds) (declare : minds ∧ music → reach)
+    (answer : reach → sky) (follow : sky → things) (result : things → gods ∧ beasts) :
+    rule ∧ peace ∧ music → minds ∧ sky ∧ things ∧ gods ∧ beasts := by
+  rintro ⟨r,p,m⟩
+  have h := base ⟨r,p⟩
+  have s := answer (declare ⟨h,m⟩)
+  exact ⟨h,s,follow s,result (follow s)⟩
+
+theorem musicInTheListener {music mild tuned heard simple calm quiet released : Prop}
+    (sound : music → mild ∧ tuned) (move : mild ∧ tuned ∧ heard → simple ∧ calm)
+    (desire : simple → quiet) (restless : calm → released) :
+    music ∧ heard → mild ∧ quiet ∧ released := by
+  rintro ⟨m,h⟩
+  obtain ⟨a,b⟩ := sound m
+  obtain ⟨d,p⟩ := move ⟨a,b,h⟩
+  exact ⟨a,desire d,restless p⟩
+
+theorem singerAndListener {music mild tuned heard simple calm quiet released
+    words level admire change : Prop}
+    (sound : music → mild ∧ tuned) (move : mild ∧ tuned ∧ heard → simple ∧ calm)
+    (desire : simple → quiet) (restless : calm → released)
+    (listen : mild ∧ heard → level) (sing : words → admire) (custom : level ∧ admire → change) :
+    music ∧ heard ∧ words → quiet ∧ released ∧ change := by
+  rintro ⟨m,h,w⟩
+  obtain ⟨a,q,r⟩ := musicInTheListener sound move desire restless ⟨m,h⟩
+  exact ⟨q,r,custom ⟨listen ⟨a,h⟩,sing w⟩⟩
+
 structure Taihe where
   qi : Nat → Prop
   things : Nat → Prop
@@ -222,6 +257,55 @@ theorem kinAndTheReachOfHeart {Thing Person : Type} (asThing : Person → Thing)
   obtain ⟨k,c⟩ := (kinInDistress kin vulnerable alone family condition).1 x h
   exact ⟨k,c,theReachOfHeart embrace limit heaven a (asThing x)⟩
 
+theorem gradualAndUnfathomed {both united hidden gradual shen hua : Prop}
+    (unfathomed : both → hidden) (one : united ∧ hidden → shen) (phases : gradual → hua) :
+    both ∧ united ∧ gradual → shen ∧ hua :=
+  fun h => ⟨one ⟨h.2.1,unfathomed h.1⟩,phases h.2.2⟩
+
+theorem speechAboutChange {both united hidden gradual shen hua slow fast express grasp : Prop}
+    (unfathomed : both → hidden) (one : united ∧ hidden → shen) (phases : gradual → hua)
+    (late : shen ∧ slow → ¬ express) (soon : hua ∧ fast → ¬ grasp) :
+    both ∧ united ∧ gradual → (express → ¬ slow) ∧ (grasp → ¬ fast) := by
+  intro h
+  obtain ⟨s,c⟩ := gradualAndUnfathomed unfathomed one phases h
+  exact ⟨fun e l => late ⟨s,l⟩ e,fun g f => soon ⟨c,f⟩ g⟩
+
+theorem knowingAndUsing {subtle ready effective secure nourish notice know full : Prop}
+    (prepare : subtle → ready) (applyWell : ready → effective)
+    (settle : effective → secure) (sustain : secure → nourish)
+    (clear : notice → know) (both : know ∧ effective → full) :
+    notice ∧ subtle → full ∧ secure ∧ nourish := by
+  rintro ⟨n,h⟩
+  obtain ⟨e,s,d⟩ := preparedForAction prepare applyWell settle sustain h
+  exact ⟨both ⟨clear n,e⟩,s,d⟩
+
+theorem fulfillingTheNatureOfOthers {balanced restored present fulfilled heavenly birth death
+    sincere understand nature mandate others : Prop}
+    (back : balanced → restored) (kept : restored → present)
+    (whole : balanced → fulfilled ∧ heavenly)
+    (born : fulfilled → birth) (dying : birth → death)
+    (light : sincere ∧ fulfilled → understand)
+    (both : understand ∧ fulfilled → nature ∧ mandate)
+    (extend : fulfilled → others) :
+    balanced → fulfilled ∧ others ∧ birth ∧ death ∧ (sincere → understand ∧ nature ∧ mandate) := by
+  intro h
+  have f := (returnToBalance back kept whole h).2.1
+  obtain ⟨_,b,d⟩ := lifeAndDeath back kept whole born dying h
+  exact ⟨f,extend f,b,d,fun c => (natureAndPrinciples back kept whole light both ⟨h,c⟩).2⟩
+
+theorem seeingAllAsOnesOwn {balanced restored present fulfilled heavenly sage free : Prop}
+    (back : balanced → restored) (kept : restored → present)
+    (whole : balanced → fulfilled ∧ heavenly)
+    {Person Thing : Type} (p : Person → Thing) (own : Thing → Prop)
+    (kin vulnerable alone : Person → Prop)
+    (family : ∀ x, kin x) (condition : ∀ x, vulnerable x → alone x)
+    (see : sage ∧ fulfilled ∧ free → ∀ y, own y) :
+    balanced ∧ sage ∧ free → ∀ x, vulnerable x → kin x ∧ alone x ∧ own (p x) := by
+  rintro ⟨b,s,f⟩ x v
+  have h := (returnToBalance back kept whole b).2.1
+  obtain ⟨k,a⟩ := (kinInDistress kin vulnerable alone family condition).1 x v
+  exact ⟨k,a,see ⟨s,h,f⟩ (p x)⟩
+
 theorem movementInTheRound {Time : Type} (before : Time → Time → Prop)
     (move rest : Time → Prop)
     (stillFirst : ∀ t, move t → ∃ u, before u t ∧ rest u)
@@ -278,6 +362,49 @@ theorem everydayWay {Person Act Principle : Type}
   exact ⟨r,h,heart x s r h⟩
 
 /- Zhu Xi, supplement to Daxue zhangju V, and glosses on the classic. -/
+theorem beforeExpression {still nature impartial centre timely root : Prop}
+    (unexpressed : still → nature ∧ impartial) (middle : still ∧ impartial → centre)
+    (needed : timely → centre) (ground : centre → root) :
+    (still → nature ∧ root) ∧ (timely → root) :=
+  ⟨fun h => ⟨(unexpressed h).1,ground (middle ⟨h,(unexpressed h).2⟩)⟩,
+    fun t => ground (needed t)⟩
+
+theorem measureInEachResponse {Occasion : Type} (j : Occasion)
+    (measure : Occasion → Nat) (apt : Occasion → Prop)
+    (given : measure j = 3 ∨ measure j = 4 ∨ measure j = 7 ∨ measure j = 8)
+    (due : apt j → measure j = 5) :
+    ¬ ∀ i, apt i := by
+  intro every
+  have := due (every j)
+  omega
+
+theorem harmonyAndTheWay {Person Act Principle Occasion : Type}
+    (follow : Person → Prop) (due : Person → Act → Principle → Prop)
+    (has : Person → Principle → Prop)
+    (way : ∀ x, follow x → ∀ s, ∃ r, due x s r)
+    (heart : ∀ x s r, due x s r → has x r)
+    (felt apt : Person → Occasion → Prop) (harmony : Person → Prop)
+    (even : ∀ x, (∃ i, felt x i) ∧ (∀ i, felt x i → apt x i) → harmony x)
+    (common : ∀ x, harmony x → follow x) :
+    ∀ x, (∃ i, felt x i) ∧ (∀ i, felt x i → apt x i) →
+      harmony x ∧ ∀ s, ∃ r, due x s r ∧ has x r :=
+  fun x h => ⟨even x h,everydayWay follow due has way heart x (common x (even x h))⟩
+
+theorem guardingInBoth {Time : Type} (still stir alone guard extra : Time → Prop)
+    (always : ∀ t, guard t) (particular : ∀ t, alone t → extra t) :
+    ∀ t, (still t → guard t) ∧ (stir t ∧ alone t → guard t ∧ extra t) :=
+  fun t => ⟨fun _ => always t,fun h => ⟨always t,particular t h.2⟩⟩
+
+theorem positionAndGrowth {guarded watched centre harmony place growth settled thrive : Prop}
+    (quiet : guarded → centre) (respond : watched → harmony)
+    (order : centre → place) (nurture : harmony → growth)
+    (abide : place → settled) (live : growth → thrive) :
+    guarded ∧ watched → place ∧ settled ∧ growth ∧ thrive := by
+  intro h
+  have p := order (quiet h.1)
+  have g := nurture (respond h.2)
+  exact ⟨p,abide p,g,live g⟩
+
 structure Learning (S : Type) where
   longWork : Prop
   sees : S → Prop
@@ -672,5 +799,60 @@ theorem unitedWithPlants (conscience being : Fin 2 → Prop)
       ∀ i, (i = 2 ∨ i = 3) → seen i → moved i ∧ one i :=
   fun h => ⟨conscienceForThings conscience being without 0 h.1,
     fun i _ => fourResponses seen moved one respond shown h.2 i⟩
+
+theorem plantsAndBirds {openHeart feed bear : Prop} (seen moved one love : Fin 4 → Prop)
+    (respond : ∀ i, openHeart ∧ seen i → moved i)
+    (shown : ∀ i, openHeart ∧ moved i → one i)
+    (both : love 1 ∧ love 2) (permit : feed → bear) :
+    openHeart ∧ seen 1 ∧ seen 2 ∧ feed → bear ∧
+      ∀ i, (i = 1 ∨ i = 2) → love i ∧ moved i ∧ one i := by
+  rintro ⟨h,b,p,f⟩
+  have each := fourResponses seen moved one respond shown h
+  refine ⟨permit f,?_⟩
+  rintro i (rfl | rfl)
+  · exact ⟨both.1,each _ b⟩
+  · exact ⟨both.2,each _ p⟩
+
+inductive Recipient where | kin | passerBy
+
+theorem oneBowl {stakes both : Prop} (love prefer : Recipient → Prop)
+    (care : love .kin ∧ love .passerBy)
+    (choice : stakes ∧ ¬ both → prefer .kin ∧ ¬ prefer .passerBy) :
+    stakes ∧ ¬ both → love .kin ∧ prefer .kin ∧ ∃ x, love x ∧ ¬ prefer x :=
+  fun h => ⟨care.1,(choice h).1,.passerBy,care.2,(choice h).2⟩
+
+theorem orderOfCare {stakes both rite wisdom trust : Prop} (love prefer : Recipient → Prop)
+    (care : love .kin ∧ love .passerBy)
+    (choice : stakes ∧ ¬ both → prefer .kin ∧ ¬ prefer .passerBy)
+    (follow know keep : (Recipient → Prop) → Prop)
+    (li : follow prefer → rite) (zhi : know prefer → wisdom) (xin : keep prefer → trust) :
+    stakes ∧ ¬ both → (∃ y, love y ∧ ¬ prefer y) ∧
+      (follow prefer ∧ know prefer ∧ keep prefer → rite ∧ wisdom ∧ trust) :=
+  fun h => ⟨(oneBowl love prefer care choice h).2.2,
+    fun f => ⟨li f.1,zhi f.2.1,xin f.2.2⟩⟩
+
+theorem seasonalPractice (intention principle : Duty → Prop)
+    (present : ∀ r, intention r → principle r)
+    (absent : ∀ r, ¬ intention r → ¬ principle r)
+    {filial : Prop} (sincere : filial → intention .filial)
+    (now consider seek branch : Season → Prop)
+    (notice : ∀ s, filial ∧ now s → consider s)
+    (care : ∀ s, filial ∧ consider s → seek s)
+    (root : ∀ s, branch s → filial)
+    (heart : I → Prop) (thing : X → Prop)
+    (source : ∀ i, heart i) (occasion : ∀ i, ∃ x, atWork i x)
+    (means : ∀ x, thing x ↔ attended atWork x)
+    (work : practice atWork good bad done removed) (duties : Relation → X → Prop)
+    (s : Season) (x : Season → X) (here : ∀ t, seek t → duties .father (x t))
+    (scope : ∀ y, duties .father y → thing y ∧ good y) :
+    (∃ t, branch t) ∧ now s → principle .filial ∧ seek s ∧
+       ∃ i, heart i ∧ atWork i (x s) ∧ done (x s) := by
+  rintro ⟨b,n⟩
+  obtain ⟨l,q⟩ := rootAndBranchesOfCare intention principle present absent sincere
+    now consider seek branch notice care root b
+  have picked := here s (q s n)
+  have acts := careInThisIntention atWork good bad done removed heart thing
+    source occasion means work duties ⟨x s,picked⟩ scope
+  exact ⟨l,q s n,acts.2 (x s) picked⟩
 
 end Synthesis.SongMing

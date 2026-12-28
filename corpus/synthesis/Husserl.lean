@@ -263,6 +263,15 @@ theorem retainedPerception (k n : Nat) (i : I) (v : V) (seen : r.content n i v) 
   rw [eq]
   exact canReturn r (Nat.le_add_right n (k+1)) i v seen
 
+theorem fromRetainedRecord (s : Trace Nat) (i : I) (v : V) (seen : r.content s.origin i v) :
+    ∃ k, s = (Trace.impression s.origin).modify k ∧
+      ((Trace.impression s.origin).modify (k+1)).previous = some s ∧
+      r.pole (s.origin+(k+1)) = r.pole s.origin ∧
+      licensed r (s.origin+(k+1)) (.description (r.pole s.origin) i v) := by
+  obtain ⟨k,h⟩ := earlierImpression s
+  obtain ⟨_,prev,pole,desc⟩ := retainedPerception r k s.origin i v seen
+  exact ⟨k,h,prev.trans (congrArg some h.symm),pole,desc⟩
+
 -- Ideen I §§1, 29, 151. A local field for each subject. Shared
 -- identification is mediated; sameness of perspective is never required.
 structure Community (People J X Y I V : Type) where
@@ -322,6 +331,125 @@ theorem conflictOfReadings (i : I) (v z : V)
       incorporates r (throughAnother c u) := by
   rintro ⟨q,a,b⟩
   exact diff (jointConfirmation q c u i v z own other a b)
+
+-- Fifth Meditation §§44, 47, 50–55. One encounter.
+structure Pair (B : Type) where
+  own : B
+  there : B
+  remains : B → Prop
+  immediate : B → Prop
+  here : remains own
+  control : immediate own
+  only : ∀ b, remains b → immediate b → b = own
+  appears : remains there
+  apart : there ≠ own
+  alike : Prop
+  paired : Prop
+  transferred : Prop
+  association : remains own → remains there → alike → paired
+  awakening : immediate own → paired → transferred
+
+variable {B : Type} (d : Pair B)
+
+theorem distinctiveBody :
+    d.remains d.own ∧ d.immediate d.own ∧ d.remains d.there ∧ ¬ d.immediate d.there :=
+  ⟨d.here,d.control,d.appears,fun h => d.apart (d.only _ d.appears h)⟩
+
+theorem pairedBodies (sim : d.alike) :
+    d.paired ∧ d.transferred ∧ ¬ d.immediate d.there := by
+  obtain ⟨a,b,g,h⟩ := distinctiveBody d
+  have p := d.association a g sim
+  exact ⟨p,d.awakening b p,h⟩
+
+structure Signs where
+  behavior : Nat → Prop
+  indicates : Nat → Prop
+  fits : Nat → Prop
+  manifest : ∀ n, behavior n → indicates n
+
+def consistentSigns (z : Signs) (k : Nat) := ∀ n, n ≤ k → z.indicates n ∧ z.fits n
+
+theorem stagesOfBehavior (z : Signs) (k : Nat)
+    (seen : ∀ n, n ≤ k → z.behavior n) (fits : ∀ n, n ≤ k → z.fits n) :
+    consistentSigns z k :=
+  fun n h => ⟨z.manifest n (seen n h),fits n h⟩
+
+theorem breakInBehavior (z : Signs) (n k : Nat) (le : n ≤ k) (fail : ¬ z.fits n) :
+    ¬ consistentSigns z k ∧ ¬ ((∀ i, i ≤ k → z.behavior i) ∧ (∀ i, i ≤ k → z.fits i)) := by
+  have neg : ¬ consistentSigns z k := fun h => fail (h n le).2
+  exact ⟨neg, fun h => neg (stagesOfBehavior z k h.1 h.2)⟩
+
+variable (z : Signs) (k : Nat)
+
+theorem verifiedAppresentation (sim : d.alike)
+    (seen : ∀ n, n ≤ k → z.behavior n) (fits : ∀ n, n ≤ k → z.fits n)
+    (confirm : d.transferred → consistentSigns z k → c.empathy u w) :
+    c.empathy u w ∧ c.body u w ∧ c.given u w ∧ ¬ c.original u w := by
+  have h := confirm (pairedBodies d sim).2.1 (stagesOfBehavior z k seen fits)
+  exact ⟨h,experienceOfAnother c u w h⟩
+
+theorem noOriginalAccess (belongs : Prop)
+    (originalOwn : c.original u w → belongs) (foreign : ¬ belongs) :
+    ¬ c.original u w := fun h => foreign (originalOwn h)
+
+structure Place (L : Type) where
+  here : L
+  there : L
+  different : here ≠ there
+  canMove : L → Prop
+  possibleHere : L → Prop
+  shift : ∀ l, canMove l → possibleHere l
+  canGo : canMove there
+
+variable {L : Type} (p : Place L)
+
+theorem changeOfPlace :
+    p.possibleHere p.there ∧ p.there ≠ p.here :=
+  ⟨p.shift _ p.canGo,Ne.symm p.different⟩
+
+theorem otherHere (hisHere : L → Prop) (sim : d.alike)
+    (overlap : d.transferred → p.possibleHere p.there → hisHere p.there) :
+    hisHere p.there ∧ p.there ≠ p.here ∧ ¬ d.immediate d.there := by
+  obtain ⟨_,transfer,neg⟩ := pairedBodies d sim
+  obtain ⟨can,ne⟩ := changeOfPlace p
+  exact ⟨overlap transfer can,ne,neg⟩
+
+theorem sameOrganism (hisHere : L → Prop) (sim : d.alike)
+    (overlap : d.transferred → p.possibleHere p.there → hisHere p.there)
+    (asHis : L → B) (given : c.given u w)
+    (fusion : c.given u w → hisHere p.there → d.there = asHis p.there) :
+    d.there = asHis p.there ∧ ¬ d.immediate (asHis p.there) := by
+  obtain ⟨h,_,neg⟩ := otherHere d p hisHere sim overlap
+  have eq := fusion given h
+  exact ⟨eq,eq ▸ neg⟩
+
+structure Encounter where
+  sim : d.alike
+  seen : ∀ n, n ≤ k → z.behavior n
+  fits : ∀ n, n ≤ k → z.fits n
+  confirm : d.transferred → consistentSigns z k → c.empathy u w
+  hisHere : L → Prop
+  overlap : d.transferred → p.possibleHere p.there → hisHere p.there
+  asHis : L → B
+  fusion : c.given u w → hisHere p.there → d.there = asHis p.there
+  correspond : c.agreement u w
+
+theorem naturalIdentity (e : Encounter c u w d z k p) (a b : J) (m n : Nat) :
+    c.empathy u w ∧ c.agreement u w ∧ ¬ c.original u w ∧ d.there = e.asHis p.there ∧
+    objectAt c u a m = objectAt c w b n := by
+  obtain ⟨h,_,g,no⟩ := verifiedAppresentation c u w d z k e.sim e.seen e.fits e.confirm
+  have organ := (sameOrganism c u w d p e.hisHere e.sim e.overlap e.asHis g e.fusion).1
+  exact ⟨h,e.correspond,no,organ,(acrossPerspectives c u w h e.correspond a b m n).2.2⟩
+
+theorem determinateThroughAnother (e : Encounter c u w d z k p) (a b : J) (m n : Nat)
+    (i : I) (v y : V) (seen : ((c.view w).line b).content n i v)
+    (missing : ¬ shows (c.view u) a m i v) (own : fieldContent (c.view u) i y)
+    (left : incorporates r (fieldContent (c.view u)))
+    (right : incorporates r (throughAnother c u)) :
+    throughAnother c u i v ∧ ¬ shows (c.view u) a m i v ∧ y = v := by
+  obtain ⟨h,g,_,_,_⟩ := naturalIdentity c u w d z k p e a b m n
+  obtain ⟨_,f,_,absent⟩ := sharedDetermination c u w h g a b m n i v seen missing
+  exact ⟨f,absent,jointConfirmation r c u i y v own f left right⟩
 
 -- VI.8, 11–12, 16. Conditions on the content of a possible synthesis.
 -- The fulfilment of the identifying part is given separately; it
