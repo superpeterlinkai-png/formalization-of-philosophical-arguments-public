@@ -99,6 +99,68 @@ theorem arithmeticExactly (A : Type) : peanoAt A ↔ infinityAt A := by
             (fun k pair => ⟨inductiveStep pair.1,s k pair.1 pair.2⟩)).2 }
     exact ⟨P,rfl,rfl,rfl⟩
 
+abbrev SeqEdge (A : Type) (x y : Subtype (@InductiveNumber A)) :=
+  increment x.val = y.val
+
+theorem allPositions {B : Type} (H : Arithmetic B) (x : Subtype H.numbers) :
+    ∃ i, H.term i = x.val ∧ ∀ j, H.term j = x.val → j = i := by
+  obtain ⟨i,h⟩ := H.termOnto x.val x.property
+  exact ⟨i,h,fun j g => H.termInj (g.trans h.symm)⟩
+
+theorem positionMap {B : Type} (H : Arithmetic B) :
+    Nonempty (Correlator (fun i j : Nat => i+1 = j) H.adjacency) := by
+  have unique {i j : Nat} (h : H.term i = H.term j) : i = j := by
+    obtain ⟨k,_,only⟩ := allPositions H ⟨H.term j,H.termNumber j⟩
+    exact (only i h).trans (only j rfl).symm
+  refine ⟨{ map := fun i => ⟨H.term i,H.termNumber i⟩
+            inj := fun e => unique (congrArg Subtype.val e)
+            onto := ?_
+            respects := fun i j => ⟨fun e => congrArg H.term e,
+              fun h => unique (i:=i+1) (j:=j) h⟩ }⟩
+  intro x
+  obtain ⟨i,h,_⟩ := allPositions H x
+  exact ⟨i,subEquality h⟩
+
+theorem anyProgression {B : Type} (H : Arithmetic B) (inf : infinityAt A) :
+    Nonempty (Correlator (SeqEdge A) H.adjacency) := by
+  obtain ⟨K,num,_,s⟩ := (arithmeticExactly A).mpr inf
+  obtain ⟨c⟩ := positionMap K
+  obtain ⟨d⟩ := positionMap H
+  have same := c.reverse.compose d
+  unfold Arithmetic.adjacency at same
+  rw [num,s] at same
+  exact ⟨same⟩
+
+theorem sameCardinal (inf : infinityAt A) (H : Arithmetic (Bundle A)) :
+    numberExtension (@InductiveNumber A) = numberExtension H.numbers := by
+  obtain ⟨c⟩ := anyProgression H inf
+  have h : Equinumerous (@InductiveNumber A) H.numbers := ⟨graph c.map c.inj c.onto⟩
+  exact (bySimilarity _ _).mp h
+
+theorem sequenceReflects (inf : infinityAt A) :
+    Equinumerous (@InductiveNumber A) (without (@InductiveNumber A) (nilNumber A)) := by
+  obtain ⟨K,num,first,_⟩ := (arithmeticExactly A).mpr inf
+  have h := K.reflexiveClass
+  rw [num,first] at h
+  exact h
+
+theorem sequenceNotInductive (inf : infinityAt A) :
+    ¬ InductiveNumber (numberExtension (@InductiveNumber A)) := by
+  intro ind
+  obtain ⟨m⟩ := sequenceReflects inf
+  have full := (bySimilarity (@InductiveNumber A) _).mpr rfl
+  have back := (inductiveRigid ind).2 _ _ ⟨m.reverse⟩ full (fun _ h => h.1)
+  exact (back (nilNumber A) (fun _ z _ => z)).2 rfl
+
+theorem individualsNotInductive (h : peanoAt A) :
+    ¬ InductiveNumber (numberExtension (fun _ : A => True)) := by
+  intro ind
+  have inf := (arithmeticExactly A).mp h
+  obtain ⟨G,a,_,rest⟩ := inf _ (inductiveStep ind)
+  have full := (bySimilarity (fun _ : A => True) _).mpr rfl
+  have back := (inductiveRigid ind).2 _ _ rest full (fun _ _ => trivial)
+  exact (back a trivial).2 rfl
+
 theorem atPredicateLevel {sat : D → A → Prop} (red : Reducible sat)
     {n : Bundle A} (G : A → Prop) :
     ClassPred sat (fun d => n (sat d)) G ↔ n G := by

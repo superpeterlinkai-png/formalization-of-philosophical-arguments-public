@@ -11,6 +11,33 @@ theorem beginningAndMother {Role Source : Type} (begin mother : Role) (dark : So
     (∃ o, fromOrigin begin o ∧ fromOrigin mother o) ∧ begin ≠ mother :=
   oneOriginDifferentOffices Role Source begin mother dark fromOrigin atStart a b first later
 
+structure Course (X : Type) where
+  born : X → Prop
+  nourished : X → Prop
+  shaped : X → Prop
+  finished : X → Prop
+  fromShape : ∀ x, finished x → shaped x
+  fromCare : ∀ x, shaped x → nourished x
+  fromBirth : ∀ x, nourished x → born x
+
+theorem orderOfGrowth {X : Type} (c : Course X) :
+    ∀ x, c.finished x → c.born x ∧ c.nourished x ∧ c.shaped x := by
+  intro x done
+  have f := c.fromShape x done
+  have n := c.fromCare x f
+  exact ⟨c.fromBirth x n,n,f⟩
+
+theorem sourceOfGrowth {X Y : Type} (c : Course X)
+    (birthFrom completionFrom : X → Y → Prop) (birthInDao completionInDao : X → Prop)
+    (born : ∀ x, c.born x → ∃ y, birthFrom x y)
+    (done : ∀ x, c.finished x → ∃ z, completionFrom x z)
+    (first : ∀ x, (∃ y, birthFrom x y) → birthInDao x)
+    (last : ∀ x, (∃ z, completionFrom x z) → completionInDao x) :
+    ∀ x, c.finished x → birthInDao x ∧ completionInDao x := by
+  intro x h
+  have b := (orderOfGrowth c x h).1
+  exact ⟨first x (born x b),last x (done x h)⟩
+
 /- Wang Bi, chapters 10 and 51. Each predicate keeps its argument x,
    the same thing through generating, sustaining and growing. -/
 structure Nurture (X : Type) where
@@ -59,6 +86,22 @@ theorem growthWithoutMastery
   obtain ⟨first, second⟩ := noClaim a birth sustenance own rely x free
   exact ⟨first,second,mature,grow x mature⟩
 
+-- The first two hypotheses specify Wang Bi's construal in chapter 10
+-- when it is used for the repeated wording in chapter 51.
+theorem careThroughCompletion (c : Course X)
+    (giving : ∀ x, c.born x → ¬ a.blocks x)
+    (caring : ∀ x, c.nourished x → ¬ a.constrains x)
+    (birth : ∀ x, ¬ a.blocks x → a.arises x)
+    (sustenance : ∀ x, ¬ a.constrains x → a.fares x)
+    (own : ∀ x, a.arises x → ¬ a.credit x)
+    (rely : ∀ x, a.fares x → ¬ a.relies x)
+    (grow : ∀ x, a.matures x → ¬ a.mastered x) :
+    ∀ x, c.finished x ∧ a.matures x → c.shaped x ∧ threeClauses a x := by
+  rintro x ⟨done,mature⟩
+  obtain ⟨born,nursed,shape⟩ := orderOfGrowth c x done
+  have free : unhindered a x := fun bad => bad.elim (giving x born) (caring x nursed)
+  exact ⟨shape,growthWithoutMastery a birth sustenance own rely grow x free mature⟩
+
 /- Chapter 16: what returns, and what the observer grasps. -/
 structure Return (X Root : Type) where
   toRoot : X → Root → Prop
@@ -99,6 +142,36 @@ theorem reachOfImpartiality {K F W H D L : Prop} (allows : X → Prop)
   exact ⟨fun ⟨x,miss⟩ => miss (all k x), knowingConstancy K (∀ x, allows x) F W H D L all fair
     whole heaven way lasts k⟩
 
+theorem constancyAndSafety {K F W H D L M useWu S : Prop} (allows : X → Prop)
+    (includes : K → ∀ x, r.constant x → allows x)
+    (fair : (∀ x, allows x) → F) (whole : F → W) (heaven : W → H)
+    (way : H → D) (lasts : D → L) (clear : K → M) (safety : useWu → S) :
+    K ∧ useWu → M ∧ F ∧ L ∧ S := by
+  rintro ⟨knows,applies⟩
+  obtain ⟨_,f,l⟩ := reachOfImpartiality r allows includes fair whole heaven way lasts knows
+  exact ⟨clear knows,f,l,safety applies⟩
+
+-- Each instance in chapter 39 has its own achievement.
+theorem losingTheSource (one achieved abandon reside lost : X → Prop)
+    (obtainBy : ∀ x, one x → achieved x)
+    (rely : ∀ x, achieved x ∧ abandon x → reside x)
+    (loss : ∀ x, reside x → lost x) :
+    ∀ x, one x → achieved x ∧ (abandon x → lost x) :=
+  fun x h => ⟨obtainBy x h,fun a => loss x (rely x ⟨obtainBy x h,a⟩)⟩
+
+theorem clarityOfHeaven (one achieved abandon reside lost : X → Prop)
+    (obtainBy : ∀ x, one x → achieved x)
+    (rely : ∀ x, achieved x ∧ abandon x → reside x)
+    (loss : ∀ x, reside x → lost x) (sky : X) (h : one sky)
+    {keep retain risk : Prop} (guard : keep → retain) (fear : abandon sky → risk) :
+    achieved sky ∧ (keep → retain) ∧ (abandon sky → lost sky ∧ risk) := by
+  obtain ⟨clear,ifLeft⟩ := losingTheSource one achieved abandon reside lost obtainBy rely loss sky h
+  exact ⟨clear,guard,fun a => ⟨ifLeft a,fear a⟩⟩
+
+theorem guardingTheMother {M C K S : Prop}
+    (know : M → C) (safe : C ∧ K → S) :
+    M → C ∧ (K → S) := fun m => ⟨know m,fun k => safe ⟨know m,k⟩⟩
+
 /- The answer to an incipient desire in 37 applies inside that branch. -/
 theorem plainnessWhenDesireStirs {G : Type} (guard changes wants stills : G → Prop)
     (transform : ∀ g, guard g → changes g)
@@ -120,5 +193,19 @@ theorem settledOfItself {G : Type} (guard changes wants stills calm quiet settle
   have c := plain g p
   have q := peace g c
   exact ⟨p,c,q,order g q⟩
+
+theorem withoutAffairs {free rule prosperous : Prop}
+    (take : free → rule) (prosper : free → prosperous) :
+    free → rule ∧ prosperous := fun h => ⟨take h,prosper h⟩
+
+theorem responsesOfThePeople {wuWei changes : Prop} (transform : wuWei → changes)
+    {quiet correct free rule prosperous noDesire people plain : Prop}
+    (rectify : quiet → correct) (take : free → rule) (prosper : free → prosperous)
+    (follow : noDesire → people) (simplicity : people → plain) :
+    wuWei ∧ quiet ∧ free ∧ noDesire → rule ∧ changes ∧ correct ∧ prosperous ∧ people ∧ plain := by
+  rintro ⟨h,q,f,d⟩
+
+  obtain ⟨able,rich⟩ := withoutAffairs take prosper f
+  exact ⟨able,transform h,rectify q,rich,follow d,simplicity (follow d)⟩
 
 end Synthesis.Daodejing

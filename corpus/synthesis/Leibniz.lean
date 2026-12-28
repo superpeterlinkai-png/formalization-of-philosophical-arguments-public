@@ -76,6 +76,24 @@ theorem perceptionBeforeReturn {T : Type} (perceives aware : T → Prop)
   have now := includes u returned
   exact ⟨natural t u prior now,faint,now⟩
 
+-- §§29–30. 'knows' abbreviates the cognition of necessary and eternal truths.
+structure Reflection (X : Type) where
+  knows : X → Prop
+  spirit : X → Prop
+  abstracts : X → Prop
+  reflects : X → Prop
+  self : X → Prop
+  objects : X → Prop
+  rational : ∀ x, knows x → spirit x
+  rise : ∀ x, knows x → abstracts x → reflects x
+  ego : ∀ x, reflects x → self x
+  supplies : ∀ x, reflects x → objects x
+
+theorem subjectsOfReason (r : Reflection X) (x : X) (h : r.knows x) (abs : r.abstracts x) :
+    r.spirit x ∧ r.self x ∧ r.objects x := by
+  have act := r.rise x h abs
+  exact ⟨r.rational x h,r.ego x act,r.supplies x act⟩
+
 -- The reason for the series and the local reasons of its members have different scope.
 structure Grounds (G : Type) where
   ultimate : G → Prop
@@ -156,5 +174,57 @@ theorem conformity {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultim
   have made := best.2.2.1
   exact ⟨z,w,best,concordantPaths soul body ends motions (agree w)
     mental physical (first z w made mirror) (harmony z w made)⟩
+
+-- §§83–86. The capacities ascribed to spirits concern a particular creation.
+structure City {g : Grounds G} {c : Choice g W} (a : Accommodation c X) (r : Reflection X) where
+  image : G → X → Prop
+  canStudy : W → X → Prop
+  canImitate : W → X → Prop
+  canAssociate : G → X → Prop
+  divine : ∀ z w x, c.makes z w → a.belongs w x → r.spirit x →
+    image z x ∧ canStudy w x ∧ canImitate w x
+  relation : ∀ z w x, image z x → canStudy w x → canImitate w x → canAssociate z x
+
+def Citizen {g : Grounds G} {c : Choice g W} (a : Accommodation c X) (r : Reflection X)
+    (w : W) (x : X) := a.belongs w x ∧ r.spirit x
+
+theorem imageOfMaker {g : Grounds G} {c : Choice g W} {a : Accommodation c X}
+    {r : Reflection X} (city : City a r) {z : G} {w : W} (made : c.makes z w)
+    (x : X) (member : Citizen a r w x) :
+    city.image z x ∧ city.canAssociate z x := by
+  obtain ⟨im,know,imitate⟩ := city.divine z w x made member.1 member.2
+  exact ⟨im,city.relation z w x im know imitate⟩
+
+theorem reflectiveMember {g : Grounds G} {c : Choice g W} {a : Accommodation c X}
+    {r : Reflection X} (city : City a r) {z : G} {w : W} (made : c.makes z w)
+    (x : X) (here : a.belongs w x) (h : r.knows x) (abs : r.abstracts x) :
+    Citizen a r w x ∧ r.self x ∧ r.objects x ∧ city.canAssociate z x := by
+  obtain ⟨spirit,self,objects⟩ := subjectsOfReason r x h abs
+  have member : Citizen a r w x := ⟨here,spirit⟩
+  exact ⟨member,self,objects,(imageOfMaker city made x member).2⟩
+
+theorem spiritsInNature (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
+    (here : ∀ z w, c.makes z w → HasComposite a d w)
+    (r : Reflection X) (city : City a r) :
+    ∃ z w, Realized c z w ∧ ∀ x, Citizen a r w x →
+      (∀ y, a.belongs w y → x ≠ y → a.expresses w x y) ∧
+      city.image z x ∧ city.canAssociate z x := by
+  obtain ⟨z,w,best,mirrors,_⟩ := commonUniverse g wholeHasGround c a d here
+  exact ⟨z,w,best,fun x m => ⟨fun y => mirrors x y m.1,imageOfMaker city best.2.2.1 x m⟩⟩
+
+-- The second harmony in §87 is an additional claim. The witnesses below
+-- express occurrence by natural means without assigning an immediate date.
+theorem naturalMeans {D T : Type} {g : Grounds G} {c : Choice g W}
+    {a : Accommodation c X} {r : Reflection X} (city : City a r)
+    {z : G} {w : W} (made : c.makes z w)
+    (good bad : X → D → Prop) (due : G → X → D → Prop)
+    (natural realized : W → X → D → T → Prop)
+    (law : ∀ x d, Citizen a r w x → city.canAssociate z x → good x d ∨ bad x d → due z x d)
+    (harmony : ∀ x d, due z x d → ∃ t, natural w x d t ∧ realized w x d t) :
+    ∀ x d, Citizen a r w x → good x d ∨ bad x d →
+      ∃ t, natural w x d t ∧ realized w x d t := by
+  intro x d member act
+  exact harmony x d (law x d member (imageOfMaker city made x member).2 act)
 
 end Synthesis.Leibniz

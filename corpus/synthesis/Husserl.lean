@@ -106,4 +106,95 @@ theorem adequateAsIdea :
   intro i v h
   exact (givenAsSuch r n i v).mpr ((rule _).mp all i v h)
 
+-- §§130–131. Only the more precise value is open. That this is a
+-- determination intended in advance has to be supplied separately.
+def pending (n : Nat) (i : I) :=
+  ∀ v, ¬ licensed r n (.description (r.pole 0) i v)
+
+theorem noSpecificValue (n : Nat) (i : I) :
+    pending r n i ↔ ∀ v, ¬ r.content n i v := by
+  constructor
+  · exact fun h v hv => h v ((givenAsSuch r n i v).mpr hv)
+  · exact fun h v hv => h v ((givenAsSuch r n i v).mp hv)
+
+theorem moreDeterminate (n : Nat) :
+    ∃ m i v, n < m ∧ r.pole m = r.pole n ∧ pending r n i ∧
+      licensed r m (.description (r.pole 0) i v) ∧
+      ∀ k, m ≤ k → licensed r k (.description (r.pole 0) i v) := by
+  obtain ⟨m,i,v,l,eq,now,notYet⟩ := stillOpen r n
+  exact ⟨m,i,v,l,eq,(noSpecificValue r n i).mpr notYet,
+    (givenAsSuch r m i v).mpr now,fun _ le => canReturn r le i v now⟩
+
+-- §§142–144. A family of discrete samples. The index J does not
+-- assert that every possible trajectory is exhausted by the samples.
+variable {J : Type}
+
+structure FieldOfAppearance (J X I V : Type) where
+  line : J → Line X I V
+  center : X
+  common : ∀ j, (line j).pole 0 = center
+  allowed : I → V → Prop
+  rule : ∀ j n i v, (line j).content n i v → allowed i v
+
+variable (p : FieldOfAppearance J X I V)
+
+def shows (j : J) (n : Nat) (i : I) (v : V) :=
+  licensed (p.line j) n (.description p.center i v)
+
+def fieldContent (i : I) (v : V) := ∃ j n, shows p j n i v
+
+theorem oneCenter (j : J) (n : Nat) :
+    (p.line j).pole n = p.center ∧
+    ∀ i v, shows p j n i v ↔ (p.line j).content n i v := by
+  refine ⟨(samePole (p.line j) n).trans (p.common j),?_⟩
+  intro i v
+  unfold shows
+  rw [← p.common j]
+  exact givenAsSuch (p.line j) n i v
+
+theorem lawfulExtension (j : J) (n : Nat) :
+    ∃ m i v, n < m ∧ p.allowed i v ∧ (∀ u, ¬ shows p j n i u) ∧
+      ∀ k, m ≤ k → shows p j k i v := by
+  obtain ⟨m,i,v,l,_,notYet,now,keep⟩ := moreDeterminate (p.line j) n
+  have h := (givenAsSuch (p.line j) m i v).mp now
+  refine ⟨m,i,v,l,p.rule j m i v h,?_,?_⟩
+  · intro u
+    unfold shows
+    rw [← p.common j]
+    exact notYet u
+  · intro k le
+    unfold shows
+    rw [← p.common j]
+    exact keep k le
+
+-- Compatibility across lines is claimed only for segments whose
+-- determinations are together exhibited on a concordant line.
+theorem connectedReadings (j k u : J) (n m : Nat)
+    (left : ∀ i v, shows p j n i v → along (p.line u) i v)
+    (right : ∀ i v, shows p k m i v → along (p.line u) i v)
+    (i : I) (v w : V) (a : (p.line j).content n i v)
+    (b : (p.line k).content m i w) : v = w :=
+  coherent (p.line u) i v w (left i v (((oneCenter p j n).2 i v).mpr a))
+    (right i w (((oneCenter p k m).2 i w).mpr b))
+
+theorem collectedLines (K : I → V → Prop) :
+    (∀ j, ∀ i v, along (p.line j) i v → K i v) ↔
+      (∀ i v, fieldContent p i v → K i v) := by
+  constructor
+  · rintro h i v ⟨j,n,a⟩
+    exact (adequateAsIdea (p.line j)).1 K |>.mpr (h j) n i v (((oneCenter p j n).2 i v).mp a)
+  · intro h j
+    apply ((adequateAsIdea (p.line j)).1 K).mp
+    exact fun n i v a => h i v ⟨j,n,((oneCenter p j n).2 i v).mpr a⟩
+
+theorem fieldAndAct :
+    (∀ i v, fieldContent p i v → p.allowed i v) ∧
+    (∀ j n, ∃ i v, fieldContent p i v ∧ ¬ shows p j n i v) := by
+  refine ⟨(collectedLines p p.allowed).mp ?_,?_⟩
+  · rintro j i v ⟨n,a⟩
+    exact p.rule j n i v a
+  · intro j n
+    obtain ⟨m,i,v,_,_,miss,keep⟩ := lawfulExtension p j n
+    exact ⟨i,v,⟨j,m,keep m (Nat.le_refl _)⟩,miss v⟩
+
 end Synthesis.Husserl

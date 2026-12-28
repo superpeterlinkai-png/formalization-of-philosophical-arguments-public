@@ -9,14 +9,34 @@ variable {A C P J : Type} (m : Origin C P)
 -- All predicates in this first argument refer to one occasion of meditation.
 def Doubting (mine doubts : A → Prop) := ∃ a, mine a ∧ doubts a
 
+theorem thoughtPresent (mine thinks : A → Prop)
+    (bearer : ¬ m.actual m.ego → ∀ a, thinks a → ¬ mine a)
+    (activity : ∃ a, mine a ∧ thinks a) : m.actual m.ego := by
+  obtain ⟨a,own,act⟩ := activity
+  exact Classical.byContradiction fun absent => bearer absent a act own
+
 theorem thinkerPresent (mine doubts thinks : A → Prop)
     (d : Doubting mine doubts)
     (act : ∀ a, doubts a → thinks a)
     (bearer : ¬ m.actual m.ego → ∀ a, thinks a → ¬ mine a) :
     m.actual m.ego := by
   obtain ⟨a, own, question⟩ := d
-  exact thinkingNow (fun x _ => mine x) (fun x _ => thinks x) (fun _ => m.actual m.ego)
-    (fun _ => bearer) () ⟨a, own, act a question⟩
+  exact thoughtPresent m mine thinks bearer ⟨a,own,act a question⟩
+
+theorem waxAndItsAppearances {T X S : Type} (piece : T → X) (profile : T → S)
+    (cold hot : T) (same : piece cold = piece hot) (change : profile cold ≠ profile hot)
+    (possible pictured : S → Prop) (beyond : ∃ s, possible s ∧ ¬ pictured s) :
+    ¬ (∀ t u, piece t = piece u → profile t = profile u) ∧
+    ¬ (∀ s, possible s → pictured s) := by
+  obtain ⟨⟨t,u,h,diff⟩,gap⟩ := waxProfiles piece profile cold hot same change possible pictured beyond
+  exact ⟨fun fixed => diff (fixed t u h),gap⟩
+
+theorem judgmentOfWax (mine thinks judges : A → Prop)
+    (bearer : ¬ m.actual m.ego → ∀ a, thinks a → ¬ mine a)
+    (counts : ∀ a, judges a → thinks a) (now : ∃ a, mine a ∧ judges a) :
+    m.actual m.ego ∧ ∃ a, mine a ∧ judges a ∧ thinks a := by
+  obtain ⟨a,own,j⟩ := now
+  exact ⟨thoughtPresent m mine thinks bearer ⟨a,own,counts a j⟩,a,own,j,counts a j⟩
 
 -- III, pp. 48–50. P ranges over what I clearly grasp as perfections.
 -- Descartes expressly allows that innumerable others may be unknown to me.
@@ -132,5 +152,43 @@ theorem sensoryCause (med : Meditation m A) (p : Principles m)
     Classical.byContradiction (fun no => honest (misled c (creator c causeOfIdea) inclined blind other no))
   obtain ⟨x, cause, ne, body⟩ := source
   exact ⟨x, cause, existsCause x cause, body, ne⟩
+
+theorem feltInjury {E : Type} (injury pain : E → Prop) (united : Prop)
+    (detached : ¬united → ∀ e, injury e → ¬pain e)
+    (felt : ∃ e, injury e ∧ pain e) : united :=
+  Classical.byContradiction (moreThanPilot injury pain (¬ united) detached felt)
+
+theorem referredPain {W B S : Type} (brain : W → B) (sensation : B → S)
+    (foot : W → Prop) (a b : W) (same : brain a = brain b)
+    (wound : foot a) (elsewhere : ¬ foot b) :
+    sensation (brain a) = sensation (brain b) ∧
+    ¬ ∃ test : S → Prop, ∀ w, test (sensation (brain w)) ↔ foot w :=
+  ⟨congrArg sensation same,misleadingPain brain sensation foot a b same wound elsewhere⟩
+
+structure Scrutiny (W : Type) where
+  joined : W → Prop
+  located : W → Prop
+  dream : W → Prop
+  consulted : W → Prop
+  conflict : W → Prop
+  correct : W → Prop
+  broken : ∀ w, dream w → ¬ joined w
+
+theorem wakingEpisode {W : Type} (v : Scrutiny W) :
+    ∀ w, v.located w → v.joined w → v.located w ∧ ¬ v.dream w :=
+  fun w whereFrom linked => ⟨whereFrom,fun asleep => v.broken w asleep linked⟩
+
+theorem closingExamination {W : Type} (med : Meditation m A) (p : Principles m)
+    (v : Scrutiny W) (gift : C → Prop)
+    (given : ∀ c, PerfectOrigin m c → gift c)
+    (failure : ∀ c w, gift c → v.located w → ¬ v.dream w → v.consulted w →
+      ¬ v.conflict w → ¬ v.correct w → m.deceives c) :
+    ∀ w, v.located w → v.joined w → v.consulted w → ¬ v.conflict w →
+      ¬ v.dream w ∧ v.correct w := by
+  obtain ⟨c,orig,honest⟩ := reliableSource m med p
+  intro w atPlace linked all agree
+  obtain ⟨loc,awake⟩ := wakingEpisode v w atPlace linked
+  exact ⟨awake,Classical.byContradiction fun wrong =>
+    honest (failure c w (given c orig) loc awake all agree wrong)⟩
 
 end Synthesis.Descartes

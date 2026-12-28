@@ -20,8 +20,8 @@ from check_links import LINK, slug
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'synthesis'
 URL = 'https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/synthesis/'
-BOOKS = """Aristotle Descartes Spinoza Leibniz Hume Kant Hegel Marx Frege Husserl
-Russell Wittgenstein Carnap MacFarlane Brandom Velleman Weatherson Daodejing Analects SongMing""".split()
+BOOKS = """Aristotle Descartes Spinoza Leibniz Hume Hegel Frege Husserl
+Russell Wittgenstein Carnap Daodejing Analects SongMing Kant Marx""".split()
 KANT = "KantActivity KantTree Cuts Alternatives Origin Critiques".split()
 EXTRACT = """
 import Lean

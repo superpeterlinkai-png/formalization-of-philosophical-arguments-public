@@ -93,14 +93,79 @@ theorem vision (p : Rel E) :
   rw [senses,comparisonOfQualities]
   rfl
 
+def visualByQuality (p : Rel E) :=
+  pickVision five (highEdge mode c p) (senseFamily mode c p)
+
+def positions (v : ClassOf (ClassOf E)) := seats (Circle (visualFre v))
+
+theorem positionClasses (p : Rel E) :
+    positions (visualByQuality mode c five p) = positions (visual mode c five p) := by
+  unfold visualByQuality
+  rw [vision]
+
+theorem onePosition (p : Rel E) {x y : ClassOf (ClassOf E)}
+    (hx : positions (visualByQuality mode c five p) x)
+    (hy : positions (visual mode c five p) y)
+    {a : ClassOf E} (xa : x a) (ya : y a) : x = y := by
+  rw [positionClasses] at hx
+  obtain ⟨_,k,_,rfl⟩ := hx
+  obtain ⟨_,l,hl,rfl⟩ := hy
+  have eq : l = k := Classical.byContradiction (fun ne => xa.2 ⟨l,hl,ne,ya.1⟩)
+  rw [eq]
+
+def nearSeats (q : Rel (ClassOf E)) (v : ClassOf (ClassOf E)) :=
+  adjacency q (positions v)
+
+theorem visualField (p : Rel E) :
+    nearSeats (highEdge mode c p) (visualByQuality mode c five p) =
+    nearSeats (rawEdge mode c p) (visual mode c five p) := by
+  unfold nearSeats
+  rw [positionClasses,comparisonOfQualities]
+
+theorem fieldLaw (p : Rel E) :
+    dim 2 (nearSeats (highEdge mode c p) (visualByQuality mode c five p)) ↔
+    dim 2 (nearSeats (rawEdge mode c p) (visual mode c five p)) := by
+  rw [visualField]
+
+theorem commonNeighbour (q : Rel (ClassOf E)) (v : ClassOf (ClassOf E)) (a b : ClassOf E) :
+    localByClasses q (Circle (visualFre v)) a b ↔
+    ∃ x y z, nearSeats q v x y ∧ nearSeats q v x z ∧ nearSeats q v y z ∧
+      x a ∧ y b ∧ ∀ d, z d → (q d a ↔ q d b) := by
+  constructor
+  · rintro ⟨x,y,z,s,t,u,xy,xz,yz,h,k,g⟩
+    exact ⟨x,y,z,⟨s,t,xy⟩,⟨s,u,xz⟩,⟨t,u,yz⟩,h,k,g⟩
+  · rintro ⟨x,y,z,⟨s,t,xy⟩,⟨_,u,xz⟩,⟨_,_,yz⟩,h,k,g⟩
+    exact ⟨x,y,z,s,t,u,xy,xz,yz,h,k,g⟩
+
+theorem localComparison (p : Rel E) :
+    localByClasses (highEdge mode c p) (Circle (visualFre (visualByQuality mode c five p))) =
+    localByClasses (rawEdge mode c p) (Circle (visualFre (visual mode c five p))) := by
+  funext a b
+  apply propext
+  rw [commonNeighbour,commonNeighbour,visualField]
+  unfold nearSeats
+  rw [comparisonOfQualities]
+
+def colours (q : Rel (ClassOf E)) (v : ClassOf (ClassOf E)) :=
+  colourGroups v (localByClasses q (Circle (visualFre v)))
+
+theorem colourClasses (p : Rel E) :
+    colours (highEdge mode c p) (visualByQuality mode c five p) =
+    colours (rawEdge mode c p) (visual mode c five p) := by
+  unfold colours
+  rw [localComparison]
+  change colourGroups (pickVision five (highEdge mode c p) (senseFamily mode c p)) _ = _
+  rw [vision]
+
 def neighbours (q : Rel (ClassOf E)) (vis : ClassOf (ClassOf E)) :=
   adjacency q (colourGroups vis (localByClasses q (Circle (visualFre vis))))
 
 theorem colourOrder (p : Rel E) :
     colourGraph mode c p five = neighbours (rawEdge mode c p) (visual mode c five p) := by
-  change neighbours (highEdge mode c p)
-    (pickVision five (highEdge mode c p) (senseFamily mode c p)) = _
-  rw [vision,comparisonOfQualities]
+  change adjacency (highEdge mode c p)
+    (colours (highEdge mode c p) (visualByQuality mode c five p)) = _
+  rw [colourClasses,comparisonOfQualities]
+  rfl
 
 theorem translateLaw (p : Rel E) :
     dim 3 (colourGraph mode c p five) ↔ expressionFive mode c p five dim := by
@@ -119,6 +184,67 @@ theorem factorsThroughSimilarity {p q : Rel E} (same : Ae p = Ae q) :
   rw [← translateLaw,← translateLaw,colourOrder,colourOrder]
   unfold visual
   rw [edge]
+
+theorem earlierInTime (p : Rel E) (acyclic : ∀ x, ¬ Chain p x x) :
+    (∀ x y z, Chain p x y → Chain p y z → Chain p x z) ∧
+      ∀ x y, Chain p x y → ¬ Chain p y x :=
+  ⟨fun _ _ _ a b => Chain.join a b,(noLoop p).mp acyclic⟩
+
+-- §120. The existence of a gap is a separate claim about Er.
+def seriesOn (before : Rel E) :=
+  (∀ x y z, before x y → before y z → before x z) ∧
+  (∀ x, ¬ before x x) ∧
+  (∀ x y, x ≠ y → before x y ∨ before y x)
+
+theorem provisionalOrder (p : Rel E) (acyclic : ∀ x, ¬ Chain p x x)
+    (gap : ∃ x y, x ≠ y ∧ ¬ Chain p x y ∧ ¬ Chain p y x) :
+    (∀ x y z, Chain p x y → Chain p y z → Chain p x z) ∧
+    (∀ x y, Chain p x y → ¬ Chain p y x) ∧ ¬ seriesOn (Chain p) := by
+  obtain ⟨trans,asym⟩ := earlierInTime p acyclic
+  refine ⟨trans,asym,?_⟩
+  obtain ⟨x,y,ne,noForward,noBack⟩ := gap
+  exact fun order => (order.2.2 x y ne).elim noForward noBack
+
+theorem reversedTime (p : Rel E) {x y : E} (h : Chain p x y) :
+    Chain (converse p) y x := by
+  induction h with
+  | one e => exact .one e
+  | join _ _ l r => exact .join r l
+
+theorem sameLawDifferentTime (p : Rel E) (acyclic : ∀ x, ¬ Chain p x x)
+    {x y : E} (e : p x y) :
+    (expressionFive mode c p five dim ↔ expressionFive mode c (converse p) five dim) ∧
+    Chain p x y ∧ ¬ Chain (converse p) x y := by
+  have link : Chain p x y := .one e
+  have different := (earlierInTime p acyclic).2 x y link
+  exact ⟨factorsThroughSimilarity mode c five dim (sameAeConverse p),link,
+    fun h => different (reversedTime (converse p) h)⟩
+
+theorem singleSensation (p : Rel E) {x : E} {s : ClassOf (ClassOf E)}
+    (h : positions (visual mode c five p) s) {a b : ClassOf E}
+    (sa : s a) (sb : s b) (ax : a x) (bx : b x) : a = b := by
+  rw [← positionClasses] at h
+  obtain ⟨_,_,ring,rfl⟩ := h
+  rcases (ring.paired _ _ sa.1 sb.1).2.2 with eq|exclusive
+  · exact eq
+  · exact False.elim (exclusive x ax bx)
+
+theorem oneSight (p : Rel E) {x : E} {s t : ClassOf (ClassOf E)}
+    (hs : positions (visualByQuality mode c five p) s)
+    (ht : positions (visual mode c five p) t)
+    {a b : ClassOf E} (sa : s a) (ta : t a) (tb : t b) (ax : a x) (bx : b x) :
+    s = t ∧ a = b :=
+  ⟨onePosition mode c five p hs ht sa ta,singleSensation mode c five p ht ta tb ax bx⟩
+
+theorem angleAtAssignedRays (p : Rel E) (X Y : ClassOf (ClassOf E))
+    {Angle : Type} (small : Angle → Prop) (u v : Angle)
+    (test : nearSeats (highEdge mode c p) (visualByQuality mode c five p) X Y ↔ small u)
+    (constant : u = v) :
+    (nearSeats (rawEdge mode c p) (visual mode c five p) X Y ↔ small v) ∧
+    (small u ↔ small v) := by
+  rw [visualField] at test
+  subst v
+  exact ⟨test,Iff.rfl⟩
 
 theorem identifyingTheBasis (p : Rel E) (fund : ClassOf (Rel E))
     (unique : Describes (fun s => fund s ∧ expressionFive mode c s five dim) p) :

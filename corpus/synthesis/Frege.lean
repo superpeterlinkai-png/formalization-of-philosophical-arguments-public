@@ -56,13 +56,64 @@ theorem twoDirections {a b c : A} :
     exact (numberIdentity r _ _).mpr
       (cancelPoint hx hy ((numberIdentity r F G).mp (fx.trans gy.symm)))
 
+theorem oneObject (F : A → Prop) :
+    num r F = num r (fun x => x = zero r) ↔
+      ∃ a, F a ∧ ∀ x, F x → x = a := by
+  have one := (startsAtZero r).2
+  constructor
+  · intro eq
+    have nonempty : ∃ a, F a := by
+      apply Classical.byContradiction
+      intro empty
+      have h := (countZero r F).mpr (fun x hx => empty ⟨x,hx⟩)
+      exact (startsAtZero r).1 _ ((eq.symm.trans h) ▸ one)
+    obtain ⟨a,ha⟩ := nonempty
+    have s : step r (num r (without F a)) (num r (fun x => x = zero r)) :=
+      ⟨F,a,ha,rfl,eq⟩
+    have h := (countZero r _).mp ((twoDirections r).2 s one)
+    exact ⟨a,ha,fun x hx => Classical.byContradiction (fun ne => h x ⟨hx,ne⟩)⟩
+  · rintro ⟨a,ha,only⟩
+    have empty := (countZero r (without F a)).mpr (fun x h => h.2 (only x h.1))
+    exact (twoDirections r).1 ⟨F,a,ha,empty,rfl⟩ one
+
+theorem earlierNumber (F : A → Prop) :
+    num r F ≠ zero r ↔ ∃ m, step r m (num r F) := by
+  constructor
+  · intro ne
+    apply Classical.byContradiction
+    intro none
+    exact ne ((countZero r F).mpr (fun a h => none ⟨_,F,a,h,rfl,rfl⟩))
+  · rintro ⟨m,s⟩ eq
+    exact (startsAtZero r).1 m (eq ▸ s)
+
+theorem transmission (P : A → Prop) {a b : A}
+    (p : P a) (her : Hereditary (step r) P) (path : Reach (step r) a b) : P b := by
+  rcases path with eq|f
+  · exact eq ▸ p
+  · exact f P (fun z h => her a z p h) her
+
+theorem fromZero (P : A → Prop) (base : P (zero r))
+    (her : Hereditary (step r) P) : ∀ n, natural r n → P n :=
+  fun _ path => transmission r P base her path
+
+theorem finalLink {a b : A} :
+    Follows (step r) a b ↔ ∃ d, Reach (step r) a d ∧ step r d b := by
+  constructor
+  · intro h
+    apply h (fun y => ∃ d, Reach (step r) a d ∧ step r d y)
+    · exact fun _ e => ⟨a,Or.inl rfl,e⟩
+    · rintro _ _ ⟨d,p,e⟩ f
+      exact ⟨_,Or.inr (reachStep p e),f⟩
+  · rintro ⟨d,p,e⟩
+    exact reachStep p e
+
 theorem noReturn {a : A} (h : natural r a) : ¬ Follows (step r) a a := by
-  apply reachInduction h (fun x => ¬ Follows (step r) x x)
+  refine fromZero r (fun x => ¬ Follows (step r) x x) ?_ ?_ a h
   · intro cycle
-    obtain ⟨x,_,s⟩ := lastEdge cycle
+    obtain ⟨x,_,s⟩ := (finalLink r).mp cycle
     exact (startsAtZero r).1 x s
   · intro d t ih e cycle
-    obtain ⟨k,path,s⟩ := lastEdge cycle
+    obtain ⟨k,path,s⟩ := (finalLink r).mp cycle
     have eq := (twoDirections r).2 e s
     subst k
     exact ih (prepend e path)
@@ -73,7 +124,7 @@ theorem deleteLast {d a : A} (ha : natural r a) (e : step r d a) :
   apply propext
   constructor
   · rintro ⟨path,ne⟩
-    obtain ⟨y,part,last⟩ := lastEdge (path.resolve_left ne)
+    obtain ⟨y,part,last⟩ := (finalLink r).mp (path.resolve_left ne)
     have eq := (twoDirections r).2 last e
     exact eq ▸ part
   · intro path
@@ -85,15 +136,16 @@ theorem deleteLast {d a : A} (ha : natural r a) (e : step r d a) :
 theorem countSegment {n : A} (hn : natural r n) :
     step r n (num r (initial r n)) := by
   suffices natural r n ∧ step r n (num r (initial r n)) from this.2
-  apply reachInduction hn (fun a => natural r a ∧ step r a (num r (initial r a)))
+  refine fromZero r (fun a => natural r a ∧ step r a (num r (initial r a))) ?_ ?_ n hn
   · have eq : initial r (zero r) = (fun a => a = zero r) := by
       funext x
       apply propext
       refine ⟨?_,Or.inl⟩
       rintro (same|path)
       · exact same
-      · obtain ⟨y,_,s⟩ := lastEdge path
+      · obtain ⟨y,_,s⟩ := (finalLink r).mp path
         exact ((startsAtZero r).1 y s).elim
+    dsimp only
     rw [eq]
     exact ⟨Or.inl rfl,(startsAtZero r).2⟩
   · intro d a ih e
@@ -101,6 +153,16 @@ theorem countSegment {n : A} (hn : natural r n) :
     refine ⟨ha,initial r a,a,Or.inl rfl,?_,rfl⟩
     rw [deleteLast r ha e]
     exact (twoDirections r).1 ih.2 e
+
+theorem finiteSuccessor {n : A} (h : natural r n) :
+    natural r (num r (initial r n)) ∧ num r (initial r n) ≠ n ∧
+    ∀ x, step r n x ↔ x = num r (initial r n) := by
+  have s := countSegment r h
+  refine ⟨Or.inr (reachStep h s),?_,?_⟩
+  · intro eq
+    rw [eq] at s
+    exact noReturn r h (edge s)
+  exact fun x => ⟨fun t => (twoDirections r).1 t s,fun eq => eq.symm ▸ s⟩
 
 theorem moveOnePlace :
     Equinumerous (natural r) (without (natural r) (zero r)) := by
@@ -110,11 +172,12 @@ theorem moveOnePlace :
             uniqueRight := fun s t => subEquality ((twoDirections r).1 s t)
             uniqueLeft := fun s t => subEquality ((twoDirections r).2 s t) }⟩
   · intro x
-    have s := countSegment r x.property
-    exact ⟨⟨_,Or.inr (reachStep x.property s),fun e =>
+    obtain ⟨h,_,unique⟩ := finiteSuccessor r x.property
+    have s := (unique _).mpr rfl
+    exact ⟨⟨_,h,fun e =>
       (startsAtZero r).1 _ (e ▸ s)⟩,s⟩
   · intro y
-    obtain ⟨d,p,s⟩ := lastEdge (y.property.1.resolve_left (Ne.symm y.property.2))
+    obtain ⟨d,p,s⟩ := (finalLink r).mp (y.property.1.resolve_left (Ne.symm y.property.2))
     exact ⟨⟨d,p⟩,s⟩
 
 theorem numberOfFinite :
@@ -124,5 +187,13 @@ theorem numberOfFinite :
   have s : step r (num r (natural r)) (num r (natural r)) :=
     ⟨natural r,zero r,Or.inl rfl,eq.symm,rfl⟩
   exact ⟨s,fun h => noReturn r h (edge s)⟩
+
+theorem recognizeInfinite (F : A → Prop) :
+    (num r F = num r (natural r) ↔ Equinumerous F (natural r)) ∧
+    (Equinumerous F (natural r) → ¬ natural r (num r F)) := by
+  have e := numberIdentity r F (natural r)
+  refine ⟨e,fun h => ?_⟩
+  rw [e.mpr h]
+  exact (numberOfFinite r).2
 
 end Synthesis.Frege

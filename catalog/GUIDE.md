@@ -4,7 +4,7 @@
 
 ## 按作品阅读
 
-[二十篇作品论证](../corpus/synthesis/README.md)依原典的次序展开主要推理。各篇的推导图和公式可直接通往所用的前文结论与相应的 Lean 证明。下载[离线推导读本](../corpus/synthesis/Reader.html)后，用浏览器打开，选择“从头推至此处”可沿任一结论读到它所需的各步。
+[十六篇作品论证](../corpus/synthesis/README.md)依原典的次序展开主要推理。各篇的推导图和公式可直接通往所用的前文结论与相应的 Lean 证明。下载[离线推导读本](../corpus/synthesis/Reader.html)后，用浏览器打开，选择“从头推至此处”可沿任一结论读到它所需的各步。
 
 ## 查找一条论证
 
@@ -38,10 +38,6 @@
 | [罗素](../corpus/systems/Russell.md) | [关系、次序与经验知识的构成](../corpus/systems/parallel/Russell.md) | [528 条](../corpus/notes/entries/09-Russell.md) | [补证](../corpus/notes/RussellOrder.md) |
 | [维特根斯坦](../corpus/systems/Wittgenstein.md) | [图像、语法与判断的实践](../corpus/systems/parallel/Wittgenstein.md) | [309 条](../corpus/notes/entries/10-Wittgenstein.md) | [补证](../corpus/notes/WittgensteinStudy.md) |
 | [卡尔纳普](../corpus/systems/Carnap.md) | [概念的构造、科学语言与归纳逻辑](../corpus/systems/parallel/Carnap.md) | [348 条](../corpus/notes/entries/11-Carnap.md) | [补证](../corpus/notes/CarnapExamples.md) |
-| [麦克法兰](../corpus/systems/MacFarlane.md) | [逻辑的形式性、评估敏感性与用词计划](../corpus/systems/parallel/MacFarlane.md) | [216 条](../corpus/notes/entries/12-MacFarlane.md) | [补证](../corpus/notes/MacFarlaneStudy.md) |
-| [布兰顿](../corpus/systems/Brandom.md) | [断言、推论与概念内容的社会实践](../corpus/systems/parallel/Brandom.md) | [191 条](../corpus/notes/entries/13-Brandom.md) | [补证](../corpus/notes/BrandomStudy.md) |
-| [维勒曼](../corpus/systems/Velleman.md) | [认识自己的行动与理解同伴](../corpus/systems/parallel/Velleman.md) | [159 条](../corpus/notes/entries/14-Velleman.md) | [补证](../corpus/notes/VellemanStudy.md) |
-| [韦瑟森](../corpus/systems/Weatherson.md) | [选择的理由、信念与探究的起点](../corpus/systems/parallel/Weatherson.md) | [282 条](../corpus/notes/entries/15-Weatherson.md) | [补证](../corpus/notes/WeathersonStudy.md) |
 
 ### 中国哲学
 
@@ -59,6 +55,7 @@
 
 | 作者及专题 | 材料 |
 | --- | --- |
+| 逻辑与语言 | [弗雷格、罗素、维特根斯坦与卡尔纳普](../corpus/LANGUAGE.md) |
 | 斯宾诺莎《伦理学》 | [五部对照](ETHICA.md)收 259 个命题及 111 个基础条目。另见[论证重构](texts/Spinoza.md)与[形式检验](../corpus/ethics/README.md) |
 | 康德 | [三部《批判》](../corpus/KANT.md) · [初版、再版及校记](../corpus/notes/Kant-editions.md) · [补充推导](../corpus/RevisitKant.lean) |
 | 黑格尔 | [四部著作](../corpus/HEGEL.md) · [版本校记](../corpus/notes/Hegel-editions.md) · [补充推导](../corpus/RevisitHegel.lean) |
@@ -67,7 +64,6 @@
 | 罗素的数理逻辑与物理哲学 | [次序与基数](../corpus/notes/Powers.md) · [分割](../corpus/notes/Cuts.md) · [稠密次序](../corpus/notes/Continuity.md) · [极限与连续性](../corpus/notes/Limits.md) · [时刻](../corpus/notes/Instants.md) · [事件组与点](../corpus/notes/Points.md) |
 | 维特根斯坦 | [《逻辑哲学论》526 个编号](../corpus/notes/Tractatus-lines.md) · [版本异文](../corpus/notes/Tractatus.md) |
 | 卡尔纳普 | [《世界的逻辑构造》](../corpus/notes/Aufbau.md) · [外延记号](../corpus/notes/ExtensionSigns.md) |
-| 语言与实践 | [专题导读](../corpus/LANGUAGE.md) · [麦克法兰](../corpus/notes/Assess.md) · [布兰顿](../corpus/notes/Brandom.md) · [维勒曼与韦瑟森的分篇校读](../corpus/notes/Inquiry.md) |
 
 ## 论文
 

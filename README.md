@@ -2,13 +2,15 @@
 
 [繁體中文](README.zh-TW.md)　·　[English](README.en.md)
 
-这二十篇文章顺着原典的论证，写出作者从哪些规定出发，先前所得的结论怎样参与后面的推理。每篇把这条思路写成一组相互衔接的逻辑式，用 Lean 4 证明各步推论。文字中注明原典出处、采用的读法和推演所需的条件。
+这十六篇文章顺着原典的论证，写出作者从哪些规定出发，先前所得的结论怎样参与后面的推理。每篇把这条思路写成一组相互衔接的逻辑式，用 Lean 4 证明各步推论。文字中注明原典出处、采用的读法和推演所需的条件。
 
 **[作品与论证导读](corpus/synthesis/README.md)**　·　[离线推导读本](corpus/synthesis/Reader.html)　·　[全库目录](catalog/GUIDE.md)
 
 ## 著作与论证
 
 点书名读正文，展开篇首的推导图可看全篇。点作者名可查阅相关著述和原文材料。
+
+### 亚里士多德至黑格尔
 
 | 作者或注家 | 著作 | 论证主线 |
 | --- | --- | --- |
@@ -17,21 +19,32 @@
 | [斯宾诺莎](corpus/systems/Spinoza.md) | [《伦理学》](corpus/synthesis/Spinoza.md) | 实体的唯一性、人人可以享有的最高善与理智之爱 |
 | [莱布尼茨](corpus/systems/Leibniz.md) | [《单子论》](corpus/synthesis/Leibniz.md) | 单子的内在变化、世界的选择与身心的相应 |
 | [休谟](corpus/systems/Hume.md) | [《人类理解研究》](corpus/synthesis/Hume.md) | 习惯形成的期待、必然联系与证言的分量 |
-| [康德](corpus/systems/Kant.md) | [三大批判](corpus/synthesis/Kant.md) | 经验的条件、自由的实践实在性与自然的合目的性 |
 | [黑格尔](corpus/systems/Hegel.md) | [《逻辑学》](corpus/synthesis/Hegel.md) | 从开端的纯有到经过中介而重得的直接性 |
-| [马克思](corpus/systems/Marx.md) | [《资本论》第一卷](corpus/synthesis/Marx.md) | 价值的表现与增殖、剩余价值的积累和资本关系的再生产 |
+
+### 弗雷格至卡尔纳普
+
+| 作者或注家 | 著作 | 论证主线 |
+| --- | --- | --- |
 | [弗雷格](corpus/systems/Frege.md) | [《算术基础》](corpus/synthesis/Frege.md) | 从等数关系到全体有限数的数 |
 | [胡塞尔](corpus/systems/Husserl.md) | [《观念》第一卷](corpus/synthesis/Husserl.md) | 同一事物在各侧面的显现与充分给予的理念 |
 | [罗素](corpus/systems/Russell.md) | [《数学哲学导论》](corpus/synthesis/Russell.md) | 数、后继关系和类名的消去 |
 | [维特根斯坦](corpus/systems/Wittgenstein.md) | [《逻辑哲学论》](corpus/synthesis/Wittgenstein.md) | 图的配属、命题的真值条件与推论的显示 |
 | [卡尔纳普](corpus/systems/Carnap.md) | [《世界的逻辑构造》](corpus/synthesis/Carnap.md) | 从相似回忆构造视觉，再将色体的三维性译回基本关系 |
-| [麦克法兰](corpus/systems/MacFarlane.md) | [《评估敏感性》](corpus/synthesis/MacFarlane.md) | 评估语境中的真值与撤回断言的条件 |
-| [布兰顿](corpus/systems/Brandom.md) | [《使之明晰》](corpus/synthesis/Brandom.md) | 断言的推论后果、承诺与知识归属 |
-| [维勒曼](corpus/systems/Velleman.md) | [《实践理性的可能性》](corpus/synthesis/Velleman.md) | 自我理解、欲望与行动者对动机的支持 |
-| [韦瑟森](corpus/systems/Weatherson.md) | [《知识》](corpus/synthesis/Weatherson.md) | 决策中可排除的情形、探究的起点与归纳证据 |
+
+### 中国哲学
+
+| 作者或注家 | 著作 | 论证主线 |
+| --- | --- | --- |
 | [王弼](catalog/texts/Daodejing.md) | [《道德经》与王弼注](corpus/synthesis/Daodejing.md) | 道生德畜、万物归根与自化 |
 | [孔子与弟子](catalog/texts/Analects.md) | [《论语》](corpus/synthesis/Analects.md) | 慎言慎行、行仁与正名章论政的次序 |
 | [周敦颐、张载、朱熹、王守仁](catalog/texts/SongMing.md) | [《通书》《正蒙》《大学章句》《大学问》](corpus/synthesis/SongMing.md) | 学圣、气的聚散与格物致知的工夫 |
+
+### 康德与马克思专题
+
+| 作者或注家 | 著作 | 论证主线 |
+| --- | --- | --- |
+| [康德](corpus/systems/Kant.md) | [三大批判](corpus/synthesis/Kant.md) | 经验的条件、自由的实践实在性与自然的合目的性 |
+| [马克思](corpus/systems/Marx.md) | [《资本论》第一卷](corpus/synthesis/Marx.md) | 价值的表现与增殖、剩余价值的积累和资本关系的再生产 |
 
 ## 专题与论文
 

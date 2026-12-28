@@ -44,6 +44,13 @@ theorem realizable (v : Row S) :
       rintro ⟨t,e,k⟩
       exact Bool.false_ne_true (h.symm.trans ((agree _ _ e.symm).trans k))
 
+theorem independentValues {s t : S × S} (h : pairMap name s ≠ pairMap name t)
+    (a b : Bool) : ∃ v, coherent name v ∧ v s = a ∧ v t = b := by
+  letI := Classical.propDecidable
+  let w : Row O := fun o => if o = pairMap name s then a else b
+  have ok := (realizable name (row name w)).mp ⟨w,fun i => elementary name i w⟩
+  exact ⟨_,ok,if_pos rfl,if_neg (Ne.symm h)⟩
+
 theorem truthFunction (p : Sentence S) (w : Row O) :
     eval w (project name p) = eval (row name w) p := by
   unfold project
@@ -72,6 +79,64 @@ theorem includedGrounds (p q : Sentence S) :
     unfold Ground at *
     rw [truthFunction] at hp ⊢
     exact h _ ((realizable name _).mp ⟨w,fun s => elementary name s w⟩) hp
+
+theorem atomicConsequence (s t : S × S) :
+    Consequence [project name (.atom s)] (project name (.atom t)) ↔
+    pairMap name s = pairMap name t := by
+  rw [includedGrounds]
+  constructor
+  · intro infer
+    apply Classical.byContradiction
+    intro ne
+    obtain ⟨v,h,yes,no⟩ := independentValues name ne true false
+    exact Bool.false_ne_true (no.symm.trans (infer v h yes))
+  · exact fun eq v h yes => (h _ _ eq).symm.trans yes
+
+theorem combinedPremises (p q z : Sentence S) :
+    Consequence [project name (both p q)] (project name z) ↔
+    ∀ v, coherent name v → Ground p v → Ground q v → Ground z v := by
+  rw [includedGrounds]
+  exact ⟨fun h v ok hp hq => h v ok ((bothGround _ _ _).mpr ⟨hp,hq⟩),
+    fun h v ok pair => (bothGround _ _ _).mp pair |>.elim (h v ok)⟩
+
+theorem conjunctAlreadyAffirms (p q : Sentence S) :
+    Consequence [project name (both p q)] (project name p) ∧
+    Consequence [project name (both p q)] (project name q) :=
+  ⟨(combinedPremises name _ _ _).mpr (fun _ _ h _ => h),
+   (combinedPremises name _ _ _).mpr (fun _ _ _ h => h)⟩
+
+theorem sameColumn (p q : Sentence S) :
+    (Consequence [project name p] (project name q) ∧
+      Consequence [project name q] (project name p)) ↔
+    ∀ v, coherent name v → (Ground p v ↔ Ground q v) := by
+  rw [includedGrounds,includedGrounds]
+  exact ⟨fun h v ok => ⟨h.1 v ok,h.2 v ok⟩,
+    fun h => ⟨fun v ok => (h v ok).mp,fun v ok => (h v ok).mpr⟩⟩
+
+theorem denialEquivalent [DecidableEq (S × S)] (first : S × S)
+    (items : List (S × S)) (all : ∀ i, i ∈ items) (p : Sentence S) :
+    ∃ t : NTree (S × S), Consequence [project name p] (project name (readN t)) ∧
+        Consequence [project name (readN t)] (project name p) := by
+  obtain ⟨t,e⟩ := commonDenial name first items all (fun v => eval v p)
+  refine ⟨t,(sameColumn name p _).mpr ?_⟩
+  intro v ok
+  obtain ⟨w,hw⟩ := (realizable name v).mpr ok
+  have rowEq : row name w = v := funext hw
+  subst v
+  unfold Ground
+  rw [←truthFunction name (readN t) w,e]
+
+theorem followsFromAll (q : Sentence S) :
+    Valid (project name q) ↔ ∀ p, Consequence [project name p] (project name q) := by
+  refine ⟨fun val p => (single_iff_inclusion _ _).mpr (fun w _ => val w),?_⟩
+  intro h w
+  have ok := (realizable name _).mp ⟨w,fun s => elementary name s w⟩
+  have taut : Ground (.disj q (.neg q)) (row name w) := by
+    unfold Ground
+    simp only [eval]
+    cases eval (row name w) q <;> rfl
+  exact (truthFunction name q w).trans
+    ((includedGrounds name _ _).mp (h (.disj q (.neg q))) _ ok taut)
 
 theorem excludedRows (p q : Sentence S) :
     Consequence [project name p] (project name q) ↔

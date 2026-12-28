@@ -112,6 +112,44 @@ theorem prisonersExpectation {I : Type} (human natural : I → I → Prop)
     (.more (.more (.more (.more (.direct (.inl sentence)) (.inr axe)) (.inr wound))
       (.inr effect)) (.inr last)) (guards (experiencedBelief h now escort fidelity).2)
 
+-- VIII. A class of comparable motives and circumstances, with the corresponding act.
+theorem influenceOfMotives (h : Habit T) (a : X) (like follow : X → Prop)
+    (event : follow a) (trained : ∀ t, h.presented t → h.accustomed t)
+    (pattern : ∀ x, like x → follow x) :
+    regular a like follow ∧ customary a follow h.presented h.passes :=
+  (circumstancesOfNecessity h a like follow event trained).mpr pattern
+
+-- This is the direction from imputing an act to the evidence it supplies.
+structure Imputation (X : Type) where
+  blamed : X → Prop
+  indication : X → Prop
+  rooted : X → Prop
+  necessitated : X → Prop
+  forced : X → Prop
+  temporary : X → Prop
+  evidence : ∀ x, blamed x → indication x
+  character : ∀ x, indication x → rooted x
+  cause : ∀ x, rooted x → necessitated x
+  violence : ∀ x, forced x → ¬ rooted x
+  momentary : ∀ x, temporary x → ¬ rooted x
+
+theorem durableOrigin (r : Imputation X) (x : X) (charge : r.blamed x) :
+    r.indication x ∧ r.rooted x ∧ r.necessitated x := by
+  have sign := r.evidence x charge
+  have source := r.character x sign
+  exact ⟨sign,source,r.cause x source⟩
+
+theorem momentOrForce (r : Imputation X) :
+    ∀ x, r.temporary x ∨ r.forced x → ¬ r.blamed x := by
+  intro x circumstance charge
+  have root := (durableOrigin r x charge).2.1
+  exact circumstance.elim (fun h => r.momentary x h root) (fun h => r.violence x h root)
+
+theorem reformation (r : Imputation X) (changed : X → Prop)
+    (lost : ∀ x, changed x → ¬ r.indication x) :
+    ∀ x, changed x → ¬ r.blamed x :=
+  fun x reform charge => lost x reform (durableOrigin r x charge).1
+
 -- X. The two sides are weights of contrary arguments, not rates of supernatural events.
 theorem survivingEvidence (testimony experience : Nat) :
     (0 < testimony - experience ↔ experience < testimony) ∧
@@ -122,5 +160,16 @@ theorem survivingEvidence (testimony experience : Nat) :
   intro positive
   have stronger := Nat.le_of_lt (boundary.mp positive)
   exact ⟨loss stronger,Nat.sub_eq_zero_of_le stronger⟩
+
+theorem noExcess (f m : Nat) (against : f ≤ m) : f - m = 0 := by
+  have boundary := (survivingEvidence f m).1
+  exact Nat.eq_zero_of_not_pos (fun positive => Nat.not_lt_of_le against (boundary.mp positive))
+
+-- XII. A single customary belief excludes universal and lasting suspension.
+theorem returnOfBelief (r : Reasons J X) (h : Habit T) (t : T)
+    (event : h.presented t) (habit : h.accustomed t) :
+    (¬ ∃ j, ¬ r.presupposes j) ∧ ¬ (∀ u, ¬ h.believes u) := by
+  obtain ⟨belief,limits⟩ := groundsAndExpectation r h t event habit
+  exact ⟨limits,fun suspension => suspension t belief⟩
 
 end Synthesis.Hume

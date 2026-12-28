@@ -121,6 +121,99 @@ theorem endsAndMeans (c : Choice X)
   exact ⟨v,p,aim x justly v,means x justly p,
     (practicalSuccess c rightDesire trueThought sameObject goodChoice x justly).2.2⟩
 
+-- VIII.2–3. L indexes the lives of the persons in the argument.
+structure Fellowship (L : Type) where
+  friends : L → L → Prop
+  excellent : L → L → Prop
+  wishesGood : L → L → Prop
+  onAccountOfOther : L → L → Prop
+  awareOfReturn : L → L → Prop
+  personal : ∀ x y, excellent x y → friends x y ∧
+    onAccountOfOther x y ∧ onAccountOfOther y x
+  reciprocity : ∀ x y, friends x y → wishesGood x y ∧ wishesGood y x ∧
+    awareOfReturn x y ∧ awareOfReturn y x
+
+theorem reciprocalCare (f : Fellowship L) (x y : L) (h : f.excellent x y) :
+    (f.wishesGood x y ∧ f.onAccountOfOther x y ∧ f.awareOfReturn x y) ∧
+    (f.wishesGood y x ∧ f.onAccountOfOther y x ∧ f.awareOfReturn y x) := by
+  obtain ⟨friends,xy,yx⟩ := f.personal x y h
+  obtain ⟨a,b,c,d⟩ := f.reciprocity x y friends
+  exact ⟨⟨a,xy,c⟩,b,yx,d⟩
+
+-- IX.9, 1170a. Restrict the argument about awareness to the perceptual
+-- and thinking activity presently exercised, not the entirety of a life.
+structure Awareness (e : Ends E) (a : FunctionAccount e L V) where
+  thinksOrPerceives : L → V → Prop
+  aware : L → V → Prop
+  awareOfLiving : L → Prop
+  fineLife : L → Prop
+  enjoysLiving : L → Prop
+  prizesLiving : L → Prop
+  exercise : ∀ x v, a.acts x .reason v → a.best v → thinksOrPerceives x v
+  reflexive : ∀ x v, thinksOrPerceives x v → aware x v
+  living : ∀ x v, thinksOrPerceives x v → aware x v → awareOfLiving x
+  pleasure : ∀ x, fineLife x → awareOfLiving x → enjoysLiving x
+  desirable : ∀ x, fineLife x → enjoysLiving x → prizesLiving x
+
+variable {e : Ends E} {a : FunctionAccount e L V}
+
+theorem awareOfActivity (b : Awareness e a) (x : L) (h : a.attains x e.happiness) :
+    ∃ v, a.acts x .reason v ∧ b.aware x v ∧ b.awareOfLiving x := by
+  obtain ⟨_,v,act,best⟩ := excellentActivity e a x h
+  have occurs := b.exercise x v act best
+  have own := b.reflexive x v occurs
+  exact ⟨v,act,own,b.living x v occurs own⟩
+
+theorem ownLife (b : Awareness e a) (x : L) (h : a.attains x e.happiness)
+    (good : b.fineLife x) : b.enjoysLiving x ∧ b.prizesLiving x := by
+  obtain ⟨_,_,_,live⟩ := awareOfActivity b x h
+  have pleasant := b.pleasure x good live
+  exact ⟨pleasant,b.desirable x good pleasant⟩
+
+-- IX.9. A desirable good is specified by its kind. No friend is selected
+-- or assumed to exist until the argument from lack is applied.
+structure Needs (f : Fellowship L) (b : Awareness e a) (G : Type) where
+  goodFriends : G
+  wanted : L → G → Prop
+  has : L → G → Prop
+  lacks : L → G → Prop
+  friendAsSelf : ∀ x, b.fineLife x → b.prizesLiving x → wanted x goodFriends
+  deficiency : ∀ x g, wanted x g → ¬ has x g → lacks x g
+  sufficient : ∀ x g, a.attains x e.happiness → ¬ lacks x g
+  friendsPresent : ∀ x, has x goodFriends ↔ ∃ y, y ≠ x ∧ f.excellent x y
+
+variable {f : Fellowship L} {b : Awareness e a} {G : Type}
+
+theorem needsFriends (n : Needs f b G) (x : L)
+    (h : a.attains x e.happiness) (good : b.fineLife x) :
+    n.wanted x n.goodFriends ∧ ∃ y, y ≠ x ∧ f.excellent x y := by
+  have wish := n.friendAsSelf x good (ownLife b x h good).2
+  refine ⟨wish,(n.friendsPresent x).mp ?_⟩
+  exact Classical.byContradiction fun missing =>
+    n.sufficient x _ h (n.deficiency x _ wish missing)
+
+-- IX.12 states an aim. Actual sharing is treated separately in IX.9.
+theorem seekSharedLife (n : Needs f b G)
+    (wantsAwareness seeksCompany : L → L → Prop)
+    (asSelf : ∀ x y, f.excellent x y → b.prizesLiving x → wantsAwareness x y)
+    (joint : ∀ x y, wantsAwareness x y → seeksCompany x y)
+    (x : L) (h : a.attains x e.happiness) (good : b.fineLife x) :
+    ∃ y, y ≠ x ∧ f.excellent x y ∧ f.onAccountOfOther x y ∧ f.onAccountOfOther y x ∧
+      wantsAwareness x y ∧ seeksCompany x y := by
+  obtain ⟨_,y,diff,friend⟩ := needsFriends n x h good
+  obtain ⟨⟨_,xy,_⟩,_,yx,_⟩ := reciprocalCare f x y friend
+  have wish := asSelf x y friend (ownLife b x h good).2
+  exact ⟨y,diff,friend,xy,yx,wish,joint x y wish⟩
+
+theorem sharingThought (f : Fellowship L)
+    (livesWith sharesSpeech sharesThought : L → L → Prop)
+    (human : ∀ x y, livesWith x y → sharesSpeech x y ∧ sharesThought x y)
+    (x y : L) (h : f.excellent x y) (together : livesWith x y) :
+    f.awareOfReturn x y ∧ f.awareOfReturn y x ∧ sharesSpeech x y ∧ sharesThought x y := by
+  obtain ⟨⟨_,_,xy⟩,_,_,yx⟩ := reciprocalCare f x y h
+  exact ⟨xy,yx,human x y together⟩
+
+
 -- Book X. Only the reading of complete happiness invoking the highest excellence.
 theorem contemplation (e : Ends E) (a : FunctionAccount e L V)
     (intellectual : V → Prop) (contemplates : L → Prop)

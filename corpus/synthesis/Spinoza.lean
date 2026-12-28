@@ -72,6 +72,64 @@ theorem knowledgeInEach (base : P1Base m) (five : SameAttribute m)
   have allIdeas := ideaOfSingular base five b
   exact common.parts m.god allIdeas h i x own ix (allIdeas i x ix)
 
+-- IIIp4–6, fixing one singular thing. 'together' is inherence in one subject.
+structure Preservation (D : Type) where
+  affirmed : Prop
+  inside : D → Prop
+  destroys : D → Prop
+  together : D → Prop
+  power : Prop
+  opposes : D → Prop
+  definition : affirmed
+  excludes : ∀ d, inside d → destroys d → ¬ affirmed
+  contained : ∀ d, together d → inside d
+  expression : power
+  opposition : ∀ d, power → destroys d → ¬ together d → opposes d
+
+theorem incompatible {D : Type} (p : Preservation D) :
+    ∀ d, p.destroys d → ¬ p.inside d ∧ ¬ p.together d := by
+  intro d h
+  have ext := p3External p.inside p.destroys p.affirmed p.definition p.excludes d h
+  exact ⟨ext,fun common => ext (p.contained d common)⟩
+
+def Strives {D : Type} (p : Preservation D) :=
+  p.power ∧ ∀ d, p.destroys d → p.opposes d
+
+theorem perseverance {D : Type} (p : Preservation D) : Strives p :=
+  ⟨p.expression,fun d h => p.opposition d p.expression h (incompatible p d h).2⟩
+
+-- IVp22 applies IIIp7 to the very essence expressed by virtue (IVd8).
+theorem noEarlierVirtue {D Y : Type} (p : Preservation D)
+    (effort essence : Y) (virtue : Y → Prop) (before : Y → Y → Prop)
+    (actual : Strives p → effort = essence)
+    (d8 : ∀ v, virtue v → v = essence)
+    (irreflexive : ¬ before essence essence) :
+    effort = essence ∧ ¬ ∃ v, virtue v ∧ before v effort := by
+  have same := actual (perseverance p)
+  refine ⟨same,?_⟩
+  rintro ⟨v,h,prior⟩
+  rw [same,d8 v h] at prior
+  exact irreflexive prior
+
+-- One activity of one mind, considered in just the respect specified.
+structure RationalAction where
+  a : P4Motive
+  reason : Prop
+  ownGood : Prop
+  seek : Prop
+  rational : reason ↔ a.adequate
+  basis : a.virtue → ownGood
+  aim : reason → seek
+
+theorem byReason (r : RationalAction) : r.a.virtue ↔ r.reason ∧ r.ownGood :=
+  p4reason r.a r.reason r.ownGood r.rational r.basis
+
+theorem seeksUnderstanding (r : RationalAction) :
+    r.a.virtue → r.reason ∧ r.seek := by
+  intro v
+  have h := ((byReason r).mp v).1
+  exact ⟨h,r.aim h⟩
+
 def Highest (m : P1Lang X A E) (le : X → X → Prop) (y : X) :=
   m.conceivable y ∧ ∀ x, m.conceivable x → le x y
 
@@ -90,6 +148,17 @@ theorem commonGood (base : P1Base m) (five : SameAttribute m)
     (b : Ideas m I H) (common : Common b) (v : Value m) :
     ∃ y, Highest m v.le y ∧ ∀ h, b.adequate h y :=
   ⟨m.god, highestKnowledge base five v, knowledgeInEach base five b common⟩
+
+-- IVp37. What benefits an agent, and willing for others, have a separate argument.
+theorem understandingForOthers (r : RationalAction)
+    (benefit wantReason wantInsight : H → Prop)
+    (useful : ∀ h, benefit h)
+    (pursuit : ∀ h, r.reason → benefit h → wantReason h)
+    (goal : ∀ h, wantReason h → wantInsight h) :
+    r.a.virtue → r.seek ∧ ∀ h, wantInsight h := by
+  intro virt
+  obtain ⟨rational,aim⟩ := seeksUnderstanding r virt
+  exact ⟨aim,fun h => goal h (pursuit h rational (useful h))⟩
 
 -- Vp14. The mind can form some clear and distinct concept of each
 -- affection. It is the affection itself to which Ip15 is applied.

@@ -110,7 +110,17 @@ const books=/*BOOKS*/;
 const $=id=>document.getElementById(id);
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let b,active,limit=null;
-books.forEach(x=>$('books').add(new Option(x.author,x.book)));
+const groups=new Map([['Aristotle','亚里士多德至黑格尔'],['Frege','弗雷格至卡尔纳普'],['Daodejing','中国哲学'],['Kant','康德与马克思专题']]);
+let group;
+for (const x of books){
+  if(groups.has(x.book)){
+    group=document.createElement('optgroup');
+    group.label=groups.get(x.book);
+    $('books').append(group);
+  }
+  const label=({Analects:'《论语》',SongMing:'宋明理学'})[x.book]||x.author;
+  group.append(new Option(label,x.book));
+}
 function ancestors(i,seen=new Set()){
   if(!seen.has(i)){
     seen.add(i);
@@ -221,6 +231,6 @@ $('mobile').onclick=()=>showSide(!$('side').classList.contains('open'));
 $('dismiss').onclick=()=>showSide(false);
 $('print').onclick=()=>window.print();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')showSide(false)});
-load('Kant');
+load(books[0].book);
 </script>
 </html>

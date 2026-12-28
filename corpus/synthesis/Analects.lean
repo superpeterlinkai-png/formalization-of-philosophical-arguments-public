@@ -3,6 +3,41 @@ import chapters.Analects
 namespace Synthesis.Analects
 open Roundtrip.Analects
 
+-- The interpretive steps are taken from the notes to 1.1 and 2.11.
+structure Study (X : Type) where
+  learned : X → Prop
+  rehearsed : X → Prop
+  fluent : X → Prop
+  glad : X → Prop
+  own : X → Prop
+  fluency : ∀ x, learned x ∧ rehearsed x → fluent x
+  pleasure : ∀ x, fluent x → glad x
+
+theorem practiseWhatWasLearned {X : Type} (s : Study X) :
+    ∀ x, s.learned x ∧ s.rehearsed x → s.fluent x ∧ s.glad x :=
+  fun x h => ⟨s.fluency x h,s.pleasure x (s.fluency x h)⟩
+
+theorem oneOwnLearning {X : Type} (s : Study X)
+    (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x) :
+    ∀ x, s.learned x ∧ s.rehearsed x → s.own x ∧ s.fluent x ∧ s.glad x :=
+  fun x h => ⟨mastery x h,practiseWhatWasLearned s x h⟩
+
+-- Zhu Xi's 每有新得 concerns the renewed study of these particular old lessons.
+def newInReview {X : Type} (s : Study X) (recurrent : (X → Prop) → Prop) :=
+  (∃ x, s.learned x ∧ s.rehearsed x) ∧ recurrent (fun x => s.learned x ∧ s.rehearsed x)
+
+theorem oldAndNew {X : Type} (s : Study X)
+    (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x)
+    (recurrent : (X → Prop) → Prop) {answer teach : Prop}
+    (old : ∀ x, s.learned x ∧ s.rehearsed x)
+    (fresh : newInReview s recurrent)
+    (response : (∀ x, s.own x) ∧ newInReview s recurrent → answer)
+    (canTeach : answer → teach) :
+    (∀ x, s.own x ∧ s.fluent x ∧ s.glad x) ∧ answer ∧ teach := by
+  have gained := fun x => oneOwnLearning s mastery x (old x)
+  have ample := response ⟨fun x => (gained x).1,fresh⟩
+  exact ⟨gained,ample,canTeach ample⟩
+
 /- The two occurrences of 其餘 in 2.18 have different domains. -/
 def Remainder {X : Type} (encountered setAside careful : X → Prop) :=
   ∀ x, encountered x ∧ ¬ setAside x → careful x
@@ -51,6 +86,28 @@ theorem toAnother {P X : Type} (a : P) (unwanted : X → Prop) (forbid act : P �
   exact respectingTheBan unwanted (forbid b) (act b)
     (fun y => rule b y other) (kept b) ⟨x,h,did⟩
 
+inductive Aim where
+  | stand
+  | attain
+
+theorem enableAnother {ren : Prop} (want help : Aim → Prop)
+    (stand : ren → want .stand → help .stand)
+    (attain : ren → want .attain → help .attain) :
+    ren → ∀ i, want i → help i := by
+  intro h i
+  cases i with
+  | stand => exact stand h
+  | attain => exact attain h
+
+theorem conductTowardsOthers {ren : Prop} (want help : Aim → Prop)
+    (stand : ren → want .stand → help .stand)
+    (attain : ren → want .attain → help .attain)
+    {P X : Type} (a : P) (unwanted : X → Prop) (forbid act : P → X → Prop)
+    (rule : ∀ b x, b ≠ a → unwanted x → forbid b x)
+    (kept : ∀ b x, forbid b x → ¬ act b x) (h : ren) :
+    (∀ i, want i → help i) ∧ ¬ ∃ b x, b ≠ a ∧ unwanted x ∧ act b x :=
+  ⟨enableAnother want help stand attain h,toAnother a unwanted forbid act rule kept⟩
+
 /- Analects 13.3. Each conditional is local to the reply to Zilu. -/
 variable {N W A L P D : Prop}
 
@@ -79,6 +136,39 @@ theorem namedAndPracticable {X : Type} (named sayable said feasible : X → Prop
     (doable : ∀ x, said x → feasible x) :
     ∀ x, named x → sayable x ∧ (said x → feasible x) :=
   fun x h => ⟨speak x h,doable x⟩
+
+theorem appointments {upright assent influence : Prop}
+    (ai : upright → assent) (fan : upright → influence) :
+    upright → assent ∧ influence := fun h => ⟨ai h,fan h⟩
+
+theorem orderOfAppointment {upright assent influence reverse : Prop}
+    (ai : upright → assent) (fan : upright → influence) (loss : reverse → ¬ assent) :
+    upright → influence ∧ ¬ reverse := by
+  intro h
+  obtain ⟨accept,rectify⟩ := appointments ai fan h
+  exact ⟨rectify, fun r => loss r accept⟩
+
+-- The options in Zigong's exchange are the three items named in 12.7.
+inductive Item where
+  | food
+  | arms
+  | trust
+
+def afterArms (x : Item) := x ≠ .arms
+def afterFood (x : Item) := afterArms x ∧ x ≠ .food
+
+theorem setAsideArms : ∀ x, afterArms x ↔ x = .food ∨ x = .trust := by
+  intro x
+  cases x <;> simp [afterArms]
+
+theorem remainingTrust {trusted stand : Prop} (loss : ¬ trusted → ¬ stand) :
+    (∀ x, afterFood x ↔ x = .trust) ∧ (stand → trusted) := by
+  constructor
+  · intro x
+    unfold afterFood
+    rw [setAsideArms x]
+    cases x <;> simp
+  · exact fun h => Classical.byContradiction fun missing => loss missing h
 
 theorem forLife {Person X T : Type} (a : Person)
     (unwanted : T → X → Prop) (forbid act : T → Person → X → Prop)

@@ -41,6 +41,92 @@ theorem momentsOfBecoming (a : Analysis being) (start : Unmediated a)
     exact vanishes x y h
   exact ⟨same,fun x => (each x).1, fun ⟨x,h⟩ => (each x).2 h⟩
 
+-- GW 11, 57–59. The continued subsistence of the distinction is not
+-- the inequality between two names for the moments.
+structure Resolution where
+  passes : Pole → Pole → Prop
+  movement : BothWays passes
+  belongs : Pole → Prop
+  apart : Pole → Prop
+  vanishes : ∀ x y, passes x y → belongs x ∧ ¬ apart x
+  abidingDifference : Prop
+  becomingStands : Prop
+  needsDifference : becomingStands → abidingDifference
+  losingDifference : ¬ abidingDifference
+  atRest : Prop
+  subsides : ¬ becomingStands → atRest
+  retained : Pole → Prop
+  keeps : ∀ x, atRest → belongs x → ¬ apart x → retained x
+  immediateForm : Prop
+  simplicity : atRest → retained .being → retained .nothing → immediateForm
+
+theorem vanishingOfVanishing (w : Resolution) :
+    ¬ w.becomingStands ∧ w.atRest := by
+  have h : ¬ w.becomingStands := fun rests => w.losingDifference (w.needsDifference rests)
+  exact ⟨h,w.subsides h⟩
+
+theorem retainedInResult (a : Analysis being) (start : Unmediated a)
+    (n : EmptyContent nothing) (w : Resolution) :
+    ∀ x, w.retained x ∧ ¬ w.apart x := by
+  obtain ⟨_,present,noApart⟩ := momentsOfBecoming a start n w.passes w.movement
+    w.belongs w.apart w.vanishes
+  intro x
+  have neg : ¬ w.apart x := fun h => noApart ⟨x,h⟩
+  exact ⟨w.keeps x (vanishingOfVanishing w).2 (present x) neg,neg⟩
+
+def Dasein (w : Resolution) := w.immediateForm ∧ w.retained .being ∧ w.retained .nothing
+
+theorem determinateBeing (a : Analysis being) (start : Unmediated a)
+    (n : EmptyContent nothing) (w : Resolution) : Dasein w := by
+  have keep := retainedInResult a start n w
+  have b := (keep .being).1
+  have z := (keep .nothing).1
+  exact ⟨w.simplicity (vanishingOfVanishing w).2 b z,b,z⟩
+
+theorem determinacyOfResult (a : Analysis being) (start : Unmediated a)
+    (n : EmptyContent nothing) (w : Resolution) (content : D → Prop)
+    (quality : Dasein w → ∃ d, content d) :
+    w.immediateForm ∧ ∃ d, content d ∧ ¬ being d ∧
+      ∀ study : Analysis content, ¬ Unmediated study := by
+  have result := determinateBeing a start n w
+  obtain ⟨d,h⟩ := quality result
+  exact ⟨result.1,d,h,firstContent a start d,fun study plain => firstContent study plain d h⟩
+
+-- GW 11, 245–249. The distinction of essential and unessential within
+-- determinate being is indexed by the respect of the distinction.
+theorem varyingRespect {R C : Type} (essential : R → C → Prop) (c : C)
+    (variation : ∃ r s, essential r c ∧ ¬ essential s c) :
+    ¬ ∃ fixed : C → Prop, ∀ r, essential r c ↔ fixed c := by
+  rintro ⟨fixed,h⟩
+  obtain ⟨r,s,pos,neg⟩ := variation
+  exact neg ((h s).mpr ((h r).mp pos))
+
+-- The two identifications at GW 11, 247–248 are inputs from the text.
+-- Only the specified determinations of semblance are quantified over.
+structure Semblance (T : Type) where
+  appears : T → Prop
+  nullity : T → Prop
+  direct : T → Prop
+  negativity : T → Prop
+  selfEquality : T → Prop
+  ofEssence : T → Prop
+  account : ∀ t, appears t → nullity t ∨ direct t
+  negative : ∀ t, nullity t → negativity t
+  reflected : ∀ t, direct t → selfEquality t
+  internal : ∀ t, negativity t ∨ selfEquality t → ofEssence t
+
+theorem reflectedImmediacy {T : Type} (s : Semblance T) (t : T) (h : s.appears t) :
+    s.negativity t ∨ s.selfEquality t :=
+  (s.account t h).imp (s.negative t) (s.reflected t)
+
+theorem withinEssence {T : Type} (s : Semblance T) :
+    (∀ t, s.appears t → s.ofEssence t) ∧ ¬ ∃ t, s.appears t ∧ ¬ s.ofEssence t := by
+  have inside := fun t h => s.internal t (reflectedImmediacy s t h)
+  refine ⟨inside,?_⟩
+  rintro ⟨t,h,outside⟩
+  exact outside (inside t h)
+
+
 /- GW 11, 317–320 and 386–388. Relevant content in the conditions,
    then presence of the entire set of conditions. -/
 variable {I : Type} (required present : I → Prop)
