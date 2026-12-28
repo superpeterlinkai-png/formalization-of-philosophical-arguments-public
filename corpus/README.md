@@ -1,8 +1,6 @@
 # Philosophical arguments in Lean 4
 
-[中國哲學 · 233 entries](../catalog/CHINESE.md) · [道德經](../catalog/texts/Daodejing.md) · [論語](../catalog/texts/Analects.md) · [宋明理學](../catalog/texts/SongMing.md)
-
-[十七位哲学家的著作与论证](systems/README.md) · [4,737 条逐条核读](notes/README.md) · [校读证明逐条读法](notes/COMPANION.md) · [校读证明的复核](COMPANION_REVIEW.md) · [按条目合并的两轮判读](FOLLOWUP_REVIEW.md) · [正文检验与附证](systems/VARIANTS.md) · [离线读本](systems/Reader.zip) · [编号命题初读](NUMBERED_REVIEW.md) · [4,737 条回译复核](RETAINED_REVIEW.md) · [读本回译评阅](READER_REVIEW.md) · [同题两次判读](REPEATED_REVIEW.md)
+[项目首页](../README.md) · [全库目录](../catalog/GUIDE.md) · [作者与著作](systems/README.md) · [逐条核读](notes/README.md) · [中国哲学三章](../catalog/CHINESE.md)
 
 ## Reading the works
 
