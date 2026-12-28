@@ -6,11 +6,11 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 415 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 451 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 415 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 451 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 30 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 18 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -30,9 +30,9 @@
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 15 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [Enz](notes/companion/Enz.md) | 23 | 16（69.6%） | 5 | 0 | 2 | 21/23（91.3%） | 18 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [GPR](notes/companion/GPR.md) | 17 | 14（82.4%） | 3 | 0 | 0 | 17/17（100.0%） | 17 |
-| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [WdL](notes/companion/WdL.md) | 47 | 31（66.0%） | 14 | 0 | 2 | 45/47（95.7%） | 16 |
-| [弗雷格　概念的外延、证明的转写与反射构图](notes/FregeStudy.md) · [FregeStudy](notes/companion/FregeStudy.md) | 14 | 14（100.0%） | 0 | 0 | 0 | 14/14（100.0%） | 0 |
-| [《算术基础》引文校读　加法、数列和复数的相等](notes/Frege-editions.md) · [Frege](notes/companion/Frege.md) | 51 | 36（70.6%） | 10 | 2 | 3 | 48/51（94.1%） | 15 |
+| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [WdL](notes/companion/WdL.md) | 47 | 31（66.0%） | 14 | 0 | 2 | 45/47（95.7%） | 32 |
+| [弗雷格　概念的外延、证明的转写与反射构图](notes/FregeStudy.md) · [FregeStudy](notes/companion/FregeStudy.md) | 14 | 14（100.0%） | 0 | 0 | 0 | 14/14（100.0%） | 5 |
+| [《算术基础》引文校读　加法、数列和复数的相等](notes/Frege-editions.md) · [Frege](notes/companion/Frege.md) | 51 | 36（70.6%） | 10 | 2 | 3 | 48/51（94.1%） | 29 |
 | [弗雷格的量域与关系合成的交换律](notes/Magnitudes.md) · [Magnitudes](notes/companion/Magnitudes.md) | 93 | 93（100.0%） | 0 | 0 | 0 | 93/93（100.0%） | 0 |
 | [罗素　记号与先后关系](notes/RussellOrder.md) · [RussellOrder](notes/companion/RussellOrder.md) | 3 | 3（100.0%） | 0 | 0 | 0 | 3/3（100.0%） | 0 |
 | [罗素《数学哲学导论》与所引原书的公式校读](notes/Russell-editions.md) · [Russell](notes/companion/Russell.md) | 74 | 48（64.9%） | 14 | 0 | 12 | 62/74（83.8%） | 26 |
@@ -51,7 +51,7 @@
 | [罗素的归纳证明与命题函数的范围](notes/Functions.md) · [Functions](notes/companion/Functions.md) | 63 | 41（65.1%） | 18 | 0 | 4 | 59/63（93.7%） | 22 |
 | [《物的分析》中的事件组与点](notes/Points.md) · [Points](notes/companion/Points.md) | 42 | 42（100.0%） | 0 | 0 | 0 | 42/42（100.0%） | 0 |
 | [维特根斯坦　两格的译法与查表的箭头](notes/WittgensteinStudy.md) · [WittgensteinStudy](notes/companion/WittgensteinStudy.md) | 9 | 9（100.0%） | 0 | 0 | 0 | 9/9（100.0%） | 0 |
-| [《逻辑哲学论》　字母、真值根据和连线的几处异文](notes/Tractatus.md) · [Tractatus](notes/companion/Tractatus.md) | 32 | 32（100.0%） | 0 | 0 | 0 | 32/32（100.0%） | 0 |
+| [《逻辑哲学论》　字母、真值根据和连线的几处异文](notes/Tractatus.md) · [Tractatus](notes/companion/Tractatus.md) | 32 | 32（100.0%） | 0 | 0 | 0 | 32/32（100.0%） | 1 |
 | [卡尔纳普　从物理条件到感觉、从测量到推论](notes/CarnapExamples.md) · [CarnapExamples](notes/companion/CarnapExamples.md) | 4 | 4（100.0%） | 0 | 0 | 0 | 4/4（100.0%） | 0 |
 | [卡尔纳普的相似圈、质类和视野位置](notes/Aufbau.md) · [Aufbau](notes/companion/Aufbau.md) | 15 | 15（100.0%） | 0 | 0 | 0 | 15/15（100.0%） | 0 |
 | [麦克法兰　预言中的历史、身高的门槛与说话的人](notes/MacFarlaneStudy.md) · [MacFarlaneStudy](notes/companion/MacFarlaneStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -1007,6 +1007,8 @@ C17-107　一致　二值指标函数的两个取值可配成有序对，关系�
 
 ### Frege
 
+原题 `Recheck.Frege.CrossTerms.orderMatters` 的命题已更换。见[对照表](REVISIONS.md)。
+
 **[Recheck.Frege.CrossTerms.orderTest](notes/companion/Frege.md#s42)**
 
 ~~~text
@@ -1035,33 +1037,11 @@ C20-009　有差异　公式预设标量运算律、编码保乘法及同码可�
 
 现行回译　给定标量规则，另设右乘单位元不变，且连续两次用零减去所得数可复原。若编码 f 把有序对的乘积送到两码的运算结果，且同码的第一坐标相同，则同码当且仅当两坐标都相同，并且 p 与实数副本 a 同码当且仅当 p 的第一坐标是 a、第二坐标为零。
 
-**[Recheck.Frege.Hankel.empty](notes/companion/Frege.md#s34)**
+原题 `Recheck.Frege.Hankel.empty` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-let t := fun (x x_1 : Empty) => x; (∀ (x b : Empty), t (t x b) b = x) ∧ (∀ (x y z : Empty), t (t x y) z = t x (t y z)) ∧ (∀ (x y z : Empty), t x y = t x z → y = z) ∧ ¬∃ (n : Empty), Recheck.Frege.Hankel.neutral t n
-~~~
+原题 `Recheck.Frege.Hankel.law` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　外域可以空，两式、结合律与消去律都真，却没有单位。
-
-C07-026　存疑　除结合律、消去律外只见重复右乘 b 还原 x 的一式，所称「两式」在释义中没有指明。
-
-C16-054　存疑　空域、结合律、左消去和无双侧单位都能核对。另有一式 t(t(x,b),b)=x，释义未说明中文“两式”具体指什么。
-
-现行回译　在空域令 t(x,b)=x。则 t(t(x,b),b)=x 普遍成立，t 可结合，同一第一参数下可消去它来确定第二参数，且没有双侧单位元。
-
-**[Recheck.Frege.Hankel.lopsided](notes/companion/Frege.md#s35)**
-
-~~~text
-let t := fun (x x_1 : Bool) => x; (∀ (x b : Bool), t (t x b) b = x) ∧ (∀ (x y z : Bool), t (t x y) z = t x (t y z)) ∧ (∀ (n x : Bool), t x n = x) ∧ ¬∃ (n : Bool), Recheck.Frege.Hankel.neutral t n
-~~~
-
-所读回译　在二元域只取第一项，两式和结合律照旧成立，每项都是右单位，却没有双侧单位。
-
-C09-053　存疑　可核实第一投影满足 t(t(x,b),b)＝x、结合律及所述单位性质。释义未标出“两式”各指何式，无法逐一对应。
-
-C14-091　存疑　取首项满足 t(t(x,b),b)＝x 和结合律，任一项为右单位且无双侧单位。释义未指明「两式」具体是哪两式。
-
-现行回译　在布尔域取 t(x,b)=x。则 t(t(x,b),b)=x，t 可结合，每项都是右单位，但没有双侧单位元。
+原题 `Recheck.Frege.Hankel.lopsided` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.Frege.Hankel.modulus](notes/companion/Frege.md#s33)**
 
@@ -1077,19 +1057,11 @@ C20-040　有差异　公式除双侧单位及任意右单位等于它外，还�
 
 现行回译　给定 a。若对任意 x、b 有 t(l(x,b),b)=x 和 l(t(x,b),b)=x，且 t 可结合，固定第一项时可由结果确定第二项，则 l(a,a) 是双侧单位元，对每个 b 都有 l(b,b)=l(a,a)，每个右单位也都等于 l(a,a)。
 
-**[Recheck.Frege.Hankel.sharedZero](notes/companion/Frege.md#s38)**
+原题 `Recheck.Frege.Hankel.sharedZero` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-PhilosophyLean.Frege.Book.Other.additionTest Int.add ∧ PhilosophyLean.Frege.Book.Other.additionTest Recheck.Frege.Hankel.changed ∧ Recheck.Frege.Hankel.neutral Int.add 0 ∧ Recheck.Frege.Hankel.neutral Recheck.Frege.Hankel.changed 0 ∧ Recheck.Frege.Hankel.changed 1 1 = 2 ∧ Recheck.Frege.Hankel.changed 1 2 = 3 ∧ Int.add 2 3 = 5 ∧ Recheck.Frege.Hankel.changed 2 3 = 6 ∧ Recheck.Frege.Hankel.changed 4 1 ≠ 5
-~~~
+原题 `Recheck.Frege.Hankel.twice` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　即使两种运算保留同一零、1 加 1 和 1 加 2，仍可分别算出 2 加 3 为五和六。
-
-C06-061　有差异　还断言两种运算均结合、交换且方程唯一可解，并指出改造运算的 4 加 1 不等于 5，中文漏列这些合取项。
-
-C17-070　有差异　公式还断言两运算都满足结合、交换及方程唯一可解的检验，且新运算下 4 加 1 不得 5，中文未述。
-
-现行回译　通常的整数加法和改过的运算 changed 都可结合、可交换、能唯一逆求第一项，都以零为双侧单位元。按 changed 算，1 加 1 得 2，1 加 2 得 3，2 加 3 得 6，4 加 1 不等于 5。按通常加法 2 加 3 得 5。
+原题 `Recheck.Frege.Hankel.twoTables` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.Frege.Kossak.swap](notes/companion/Frege.md#s39)**
 
@@ -1119,6 +1091,20 @@ C17-051　有差异　公式要求第二个输入每加一输出也加一，且 
 
 现行回译　若整数运算满足 f(a,b+1)=f(a,b)+1，且 f(a,1)=a+1，则对任意整数 a 有 f(a,0)=a 和 f(a,−1)=a−1。对任意自然数 a、b，把正整数写成下标加一，就有 f(a+1,b+1)=(a+1+b)+1。
 
+**[Recheck.Frege.closeBoth](notes/companion/Frege.md#s26)**
+
+~~~text
+∀ {X : Type} (r : X → X → Prop) (q : X → Prop), (∀ (a d : X), q d → r d a → q a) ↔ PhilosophyLean.Frege.Book.Original133.H r q
+~~~
+
+所读回译　把两个全称全移到前面、又把两处 d 一起约束，所得判断和第 69 式规定的遗传性等价。
+
+C01-102　一致　展开 H 和 Y，就是每个满足 q 的 d 都使各个与它有 r 关系的后项 a 满足 q，前移两全称没有拆开 d。
+
+C15-044　一致　展开 H 和 Y 得由 q d 与 r d a 推出 q a，交换两个全称的位置仍让两处 d 共用同一量词。
+
+现行回译　若把两个全称移到句首，仍让两处 d 受同一全称约束，所得判断同第 69 式规定的遗传性等价。
+
 **[Recheck.Frege.detachedLabel](notes/companion/Frege.md#s18)**
 
 ~~~text
@@ -1132,6 +1118,30 @@ C05-031　有差异　偶数条件和上界约束的是 i＋1，移走的编号 
 C18-098　一致　编号 i 从零起，对应数值 i+1。偶性和上界 2n 都约束这个正数，而非约束编号本身。
 
 现行回译　从零起编号时，第 n 步把第 i 号对象移到末段，当且仅当它的标号 i+1 为偶数且不超过 2n。
+
+**[Recheck.Frege.extensionalShortcut](notes/companion/Frege.md#s24)**
+
+~~~text
+∀ (p : Prop), PhilosophyLean.Frege.Book.Original133.D p ↔ p
+~~~
+
+所读回译　旧的 D 标在 Lean 命题上。允许从外部用命题外延性改写时，D p 与 p 等价。
+
+C07-051　一致　D 的参数是命题，全称式断定每个 D p 与 p 互推，命题外延性说明所用的外部改写。
+
+C14-085　一致　旧 D 直接作用于 Lean 的命题，双向断言遍及所有 p。中文把命题外延性放在外部改写层次，与此相容。
+
+现行回译　以命题为参数的 D 若容许从外部用命题外延性改写，就有 D p 与 p 等价。
+
+原题 `Recheck.Frege.extraLine` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Frege.factRequired` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Frege.factTest` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Frege.mismatchedEndpoint` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Frege.noBridge` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.Frege.noEnumeration](notes/companion/Frege.md#s16)**
 
@@ -1147,19 +1157,9 @@ C20-034　有差异　公式兼顾从零和从一开始的序，分别以零和�
 
 现行回译　从 k（零或一）起，取开头两数中的偶数 t。所有不小于 k 的数按奇数在前、偶数在后、同类按大小排列。没有从自然数到自然数的函数既列尽这些数，又使指标的严格先后和相应函数值的新次序双向相符。
 
-**[Recheck.Frege.noneOut](notes/companion/Frege.md#s30)**
+原题 `Recheck.Frege.noneOut` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-let r := fun (x x : Bool) => False; PhilosophyLean.Frege.Book.Original133.U r ∧ (∀ (x : Bool), ¬∃ (y : Bool), r x y) ∧ ∀ (x y : Bool), ¬PhilosophyLean.Frege.Book.Original133.S r x y
-~~~
-
-所读回译　可以有单值关系，在每个输入处都没有输出。
-
-C09-078　有差异　空关系的确单值且处处无输出，公式还逐对断言严格后继关系 S 也不成立，中文漏掉了最后一项。
-
-C11-106　有差异　中文保留单值和所有输入都无输出，漏了空关系还使任意 x、y 之间的派生关系 S 都不成立。
-
-现行回译　在两个布尔值上恒假的关系 r 是单值的。每个输入都没有输出，且任意 x、y 都不满足由 r 定义的严格后继关系 S。
+原题 `Recheck.Frege.outsideHollow` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.Frege.straight](notes/companion/Frege.md#s11)**
 
@@ -1175,33 +1175,11 @@ C12-038　有差异　公式另以所有平面三角形的内角和为 180 度�
 
 现行回译　在给定的计数规则下，设平面三角形的三角和为 180 度，平面等边三角形的三个角都相等。则平面等边三角形中至少有一个角为 90 度的个数是零。
 
-**[Recheck.Frege.threePictures](notes/companion/Frege.md#s14)**
+原题 `Recheck.Frege.threePictures` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∀ (i : Nat → Bool) (j : Unit → Bool), ¬∀ (p : PhilosophyLean.Frege.Book.Context.Sentence Nat Unit), PhilosophyLean.Frege.Book.Context.truth id (fun (x : Unit) => 0) p ↔ PhilosophyLean.Frege.Book.Context.truth i j p
-~~~
+原题 `Recheck.Frege.twoWays` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　只用两种图像，不可能让三个异指项在全部句子中保持原有真值。
-
-C03-069　有差异　原式比较所有自然数项和一个指向零的名称在全部句中的真值，中文把异指项缩为三个。
-
-C15-096　有差异　公式令全部自然数由恒等映射指称，另有一个指向零的名字。中文只谈三个异指项，缩小了检验全部句子的范围。
-
-现行回译　第一组名字以自然数为标记且各指自身，第二组只有一个名字，指零。若改让两组名字都只在两个布尔值中取所指，则无论分别怎样取，都不能保持每一个句子的原有真值。
-
-**[Recheck.Frege.twoWays](notes/companion/Frege.md#s29)**
-
-~~~text
-PhilosophyLean.Frege.Book.Original133.U Recheck.Frege.flip ∧ PhilosophyLean.Frege.Book.Original133.S Recheck.Frege.flip false true ∧ PhilosophyLean.Frege.Book.Original133.S Recheck.Frege.flip false false ∧ PhilosophyLean.Frege.Book.Original133.S Recheck.Frege.flip true false ∧ true ≠ false ∧ PhilosophyLean.Frege.Book.Original133.C Recheck.Frege.flip true false
-~~~
-
-所读回译　单值的两点环上，两个不同的跟随者可以相互在后。
-
-C06-022　一致　flip 单值，true 与 false 都跟随 false 且彼此跟随，反向跟随已使比较条件 C 成立。
-
-C19-108　有差异　中文概括了两点彼此跟随，未明说公式还断定假跟随自身，并另列条件 C 在真、假这对点上成立。
-
-现行回译　真与假互换的关系是单值的。真跟随假，假跟随自身，也跟随真。真与假有别，并满足如下条件，若彼此均不跟随对方，假就等于真。
+原题 `Recheck.Frege.unchecked` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.Frege.unitFixes](notes/companion/Frege.md#s5)**
 
@@ -1216,6 +1194,20 @@ C06-013　有差异　中文只明说 f(a,1)＝a＋1，漏掉第二自变量每�
 C16-086　有差异　公式同时要求第二变元加一时结果增一，以及 f(a,1)=a+1。中文只说明后一条，未指明所说的另一条递推要求。
 
 现行回译　整数上的二元运算 f 逐项等于整数加法，当且仅当任意 a、b 都满足 f(a,b+1)=f(a,b)+1，且任意 a 都有 f(a,1)=a+1。
+
+原题 `Recheck.Frege.wrongArgument` 的命题已更换。见[对照表](REVISIONS.md)。
+
+### FregeStudy
+
+原题 `Recheck.FregeStudy.beforeEquality` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.FregeStudy.comparison` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.FregeStudy.nonparallel` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.FregeStudy.twice` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.FregeStudy.twoRepresentatives` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### Functions
 
@@ -4129,7 +4121,17 @@ C16-118　一致　Rounds 每增加一轮都要沿 R 走到聚与散两个状态
 
 原题 `Recheck.SpinozaStudy.distinctOccasions` 的命题已更换。见[对照表](REVISIONS.md)。
 
+### Tractatus
+
+原题 `Recheck.Tractatus.sufficientOnly` 的命题已更换。见[对照表](REVISIONS.md)。
+
 ### WdL
+
+原题 `Recheck.WdL.anyAlphabet` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.WdL.arbitraryLengths` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.WdL.checkingNeighbours` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.WdL.columnRatio](notes/companion/WdL.md#s30)**
 
@@ -4144,6 +4146,8 @@ C08-031　有差异　公式要求四数均正，并断言所得两比均合法�
 C19-118　有差异　中文只说两行的比相同且换数不变，公式还明确给出共同比为 d 比 b，并要求两组比的前后项均正。
 
 现行回译　对任意正自然数 a、b、c、d，(ad)/(ba) 和 (cd)/(bc) 都是正比，二者相等，且前一个等于 d/b。
+
+原题 `Recheck.WdL.countedWear` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.WdL.differentRemainders](notes/companion/WdL.md#s20)**
 
@@ -4187,19 +4191,9 @@ C18-071　有差异　两版仅第十二项不同及各列长度、正性都相�
 
 现行回译　碱列八项，德本和法本的酸列各十三项，三列各项皆为正。两份酸列前十一项相同，第十二项德本为 1583、法本为 1683，其余项相同。
 
-**[Recheck.WdL.fallibleUse](notes/companion/WdL.md#s36)**
+原题 `Recheck.WdL.fallibleUse` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (r : Bool → Bool → Prop), ∃ (s : Bool → Bool → Prop), ∃ (p : Bool → Prop), ∃ (m : Bool → Prop), ∃ (g : Bool → Prop), PhilosophyLean.HegelLogic.Enabled r p ∧ PhilosophyLean.HegelLogic.Carries r p m ∧ PhilosophyLean.HegelLogic.Enabled s m ∧ (∀ (x : Bool), p x → ∃ (y : Bool), ∃ (z : Bool), r x y ∧ m y ∧ s y z ∧ g z) ∧ (∃ (x : Bool), ∃ (y : Bool), ∃ (z : Bool), ∃ (u : Bool), p x ∧ r x y ∧ m y ∧ s y z ∧ s y u ∧ g z ∧ ¬g u) ∧ ¬PhilosophyLean.HegelLogic.Means r s p m g
-~~~
-
-所读回译　若只要求每个起点都能找到合用且成功的一条路径，可以同时有失败路径，不能恢复原来的手段条件。
-
-C01-013　有差异　公式保留手段的前三项条件，且同一合用中项能通向成败两端。中文仅说各有成功路径并可有失败路径。
-
-C19-097　有差异　公式还要求每次准备都合用、每种工具可用，且成功和失败从同一中间项分出。中文只说两种路径并存。
-
-现行回译　在两个值上可选取两步关系及起点、合用中项和目标条件，使每个起点都能迈出第一步，所得中项都合用，每个合用中项都能继续。每个起点都有一条经合用中项到目标的路，却有一个起点能经同一个合用中项既到达目标又走到目标之外，因而不满足手段的全部条件。
+原题 `Recheck.WdL.finiteOrOpenRank` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.WdL.fourthEntry](notes/companion/WdL.md#s28)**
 
@@ -4215,6 +4209,8 @@ C15-112　有差异　公式给出具体代表 (bc,a)、任意 (d,e) 同比的�
 
 现行回译　任给正自然数 a、b、c，(bc,a) 表示正比。自然数对 (d,e) 与它等比当且仅当 ad=bce。存在自然数 d 使 ad=bc，当且仅当 a 整除 bc，且任意两个满足此式的自然数都相等。
 
+原题 `Recheck.WdL.laterExhaustion` 的命题已更换。见[对照表](REVISIONS.md)。
+
 **[Recheck.WdL.nearNarrowEnd](notes/companion/WdL.md#s16)**
 
 ~~~text
@@ -4229,19 +4225,11 @@ C20-061　有差异　公式给出统一的起点，此后每对 m 小于 n 都�
 
 现行回译　任给自然数 k，都可取 N，使对每一对 N ≤ m \< n，m²+1 和 n²+1 都大于 64k，且有正整数 p、q，使第 m 条射线的间距大于 p/q，第 n 条的间距却不大于它。
 
-**[Recheck.WdL.normalizedScale](notes/companion/WdL.md#s6)**
+原题 `Recheck.WdL.noEndlessRoute` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∀ {X : Type} (d e : X → Nat), (∀ (n : Nat), ∃ (x : X), d x = n) → (∀ (x y z : X), d z = d x + d y → e z = e x + e y) → ∀ (u : X), d u = 1 → e u = 1 → ∀ (x : X), d x = e x
-~~~
+原题 `Recheck.WdL.noFailure` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　即便保留大小和相加关系读数仍可加倍。若每一个自然数都能作为第一套读数出现、相加关系保持且某一单位在两套中同为一，那么每一处读数都相同。
-
-C06-046　有差异　共同单位下读数相同与公式相符，但首句另称保持大小和加法仍可加倍，题式没有这项存在断言。
-
-C12-001　有差异　公式只证明满射、保加法且单位相同就逐点相等。开头另称保大小和加法仍可加倍，公式未作这项断言。
-
-现行回译　若第一套自然数读数 d 取遍所有自然数，每个在 d 下成立的加法关系在读数 e 下也成立，且有一项在两套读数中同为一，则两套读数逐项相等。
+原题 `Recheck.WdL.normalizedScale` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.WdL.oneBalance](notes/companion/WdL.md#s24)**
 
@@ -4257,19 +4245,7 @@ C16-101　有差异　全称与存在的等价要求表中各项皆正，中文�
 
 现行回译　若系数表各项都是正自然数，则固定任意两行两列，该交叉满足交换的全称条件，当且仅当能找到同一对正自然数用量，使两行各自配平。
 
-**[Recheck.WdL.otherEndpoint](notes/companion/WdL.md#s32)**
-
-~~~text
-∀ {X : Type} {r : X → X → Prop} {p q : X → Prop}, PhilosophyLean.HegelLogic.Relational r p q → PhilosophyLean.HegelLogic.Excludes p q → ∀ (y : X), q y → ∃ (x : X), p x ∧ x ≠ y ∧ r x y
-~~~
-
-所读回译　从第二端 q 的一个实例出发，也能找到不同于它的第一端实例，仍是从第一端指向第二端的同一关系。
-
-C10-042　有差异　公式要求两端由 r 互相刻画且彼此排斥，单有 q 的实例不能保证在 p 中找到与它不同的前项。
-
-C14-025　有差异　关系方向确为 r x y，但须先有两端互相规定且互斥。中文未交代这两项，单凭 q y 无法保证不同的 x。
-
-现行回译　若 p 恰由经 r 通到 q 的项组成，q 恰由 p 经 r 通到的项组成，且两类相斥，则对每个属于 q 的 y，都有异于 y 的 x 属于 p 且 r(x,y) 成立。
+原题 `Recheck.WdL.otherEndpoint` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.WdL.productBoundary](notes/companion/WdL.md#s18)**
 
@@ -4313,19 +4289,23 @@ C13-020　有差异　中文说明了后一类上推论有效的充要条件，�
 
 现行回译　若小类全在人中，另一类与小类不交，则属于小类等价于是人且在小类中。对后一类逐项由不属「在小类中的人」推得不是人，当且仅当后一类本已与人不交。
 
-**[Recheck.WdL.twoCompletions](notes/companion/WdL.md#s2)**
+原题 `Recheck.WdL.restartEverywhere` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∀ {F : Type} (v : PhilosophyLean.HegelLogic.Pole → F → Prop), PhilosophyLean.HegelLogic.SameContent (v PhilosophyLean.HegelLogic.Pole.being) (v PhilosophyLean.HegelLogic.Pole.nothing) → let ok := fun (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) => (∀ (x : PhilosophyLean.HegelLogic.Pole), ∃ (y : PhilosophyLean.HegelLogic.Pole), r x y ∧ ∀ (z : PhilosophyLean.HegelLogic.Pole), r x z → z = y) ∧ ∀ (x y : PhilosophyLean.HegelLogic.Pole), r x y → PhilosophyLean.HegelLogic.SameContent (v x) (v y); ∃ (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop), ∃ (s : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop), ok r ∧ ok s ∧ PhilosophyLean.HegelLogic.BothWays r ∧ ¬PhilosophyLean.HegelLogic.BothWays s
-~~~
+原题 `Recheck.WdL.retainingExactly` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　即使每个出发项都恰有一个去处，且每一步保全全部已列规定，仍可有一图双向互过，另一图只回到原位。
+原题 `Recheck.WdL.reversedPair` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C02-015　有差异　中文漏了有与无的规定相同这一前提。公式对第二图仅要求不双向互过，单看这一条件也推不出只回原位。
+原题 `Recheck.WdL.selectedLinks` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C18-002　有差异　保全规定和单值性没有代替两极内容相同的前提。若两极规定有别，双向互过便无法保全规定，中文漏了这一条件。
+原题 `Recheck.WdL.silenceAtAnyDepth` 的命题已更换。见[对照表](REVISIONS.md)。
 
-现行回译　若有与无在已列规定上相同，则可作两幅图。两图都使每个出发项恰有一个去处，每一步都保全已列规定，其中一图让有与无双向互过，另一图不满足双向互过。
+原题 `Recheck.WdL.someFamilies` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.WdL.standstill` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.WdL.survives` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.WdL.twoCompletions` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.WdL.widthBounds](notes/companion/WdL.md#s12)**
 

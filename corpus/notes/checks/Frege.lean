@@ -2,42 +2,43 @@ import PhilosophyLean.FregeRussellBooks
 
 namespace Recheck.Frege
 open PhilosophyLean.Frege PhilosophyLean.Frege.Book
-open PhilosophyLean.Frege.Book.Admission
-
-def permissive : Calculus Bool := { twoSources with
-  licenses := fun p q => p = true ∧ q = false }
-
--- @1788 只在旧演算增许从第一判断转写成第二判断，第二判断就获得分析证明，原演算里没有。|两处的逻辑原理、专门律和事实表都相同。此处专门用一条未经审查的许可试探分类。
-theorem unchecked :
-    Analytic permissive false ∧ ¬Analytic twoSources false :=
-  ⟨⟨.define (p := true) ⟨rfl,rfl⟩ (.logic rfl), True.intro⟩, Discovery.stimulusTest.2.2.2.2⟩
-
 universe u
 variable {P : Type u} {S : Calculus P} {p : P}
 
-def hasFact {p : P} : ProofTree S p → Prop
-  | .logic _ | .special _ => False
-  | .observed _ => True
-  | .define _ t => hasFact t
-  | .infer _ t w => hasFact t ∨ hasFact w
-
--- @1789 一棵证明树可作先天证明，恰好当它的所有支路都不含个别事实叶。|旧演算以外的许可理由须先写进证明树，才会接受这项检查。
-theorem factTest (t : ProofTree S p) : GeneralProof false t ↔ ¬hasFact t := by
+-- @1788 一份证明的每个起点都真，推理和按定义转写都保持真，结论就真。|《算术基础》§3 的追溯从已成立的推理出发。这里将保真列作前提。转写时还须给出定义本身所需的根据。
+theorem fromInitialTruths (holds : P → Prop)
+    (definition : ∀ b w a, S.introduces b w a → holds b → holds w → holds a)
+    (inference : ∀ b c a, S.combines b c a → holds b → holds c → holds a)
+    (t : ProofTree S p) (h : restsOn holds t) : holds p := by
   induction t with
-  | logic _ | special _ | observed _ => simp [GeneralProof, hasFact]
-  | define _ _ ih => exact ih
-  | infer _ _ _ ih jh => simp only [GeneralProof, hasFact, ih, jh, not_or]
+  | root _ => exact h _ rfl
+  | define e _ _ ih jh =>
+    exact definition _ _ _ e (ih fun x c => h x (Or.inl c)) (jh fun x c => h x (Or.inr c))
+  | infer e _ _ ih jh =>
+    exact inference _ _ _ e (ih fun x c => h x (Or.inl c)) (jh fun x c => h x (Or.inr c))
 
--- @1789 对已有证明的判断，先天性失败恰好要求每一棵证明树用到个别事实。|从双重否定回到肯定用了经典逻辑。有证明的限制用于避免把无证明者误读成后天真理。
-theorem factRequired (_t : ProofTree S p) :
-    ¬Apriori S p ↔ ∀ t : ProofTree S p, hasFact t := by
-  constructor
-  · intro h t
-    exact Classical.byContradiction fun h' => h ⟨t,(factTest t).mpr h'⟩
-  · rintro h ⟨t, ht⟩
-    exact (factTest t).mp ht (h t)
+def hasFact {p : P} : ProofTree S p → Prop
+  | .root (k := k) _ => k = Origin.fact
+  | .define _ l r => hasFact l ∨ hasFact r
+  | .infer _ l r => hasFact l ∨ hasFact r
 
-/- 格拉斯曼《算术教本》柏林 1861 年本 3–5 页第 7–17 条。
+-- @1789 沿一份证明的各条支路查到个别事实，恰好就是所引的初始真理中至少有一项记作个别事实。|由末步回查时，用以说明一项定义可以成立的证明也有一条支路。
+theorem factInTrace (t : ProofTree S p) :
+    hasFact t ↔ ∃ q, cited t q ∧ S.initial q = some Origin.fact := by
+  induction t with
+  | @root p k e =>
+    change k = Origin.fact ↔ ∃ q, q = p ∧ S.initial q = some Origin.fact
+    simp only [exists_eq_left,e,Option.some.injEq]
+  | define _ _ _ ih jh | infer _ _ _ ih jh =>
+    simp only [hasFact, cited, ih, jh, or_and_right, exists_or]
+
+-- @1789 按这里所记的分类，一个判断是后天真理，恰好在它有证明且每一份证明都能沿某条支路查到个别事实时。|§3 第 3–4 页所说「不能」不用个别事实，涉及这个判断可有的各个证明。不同证明所用的个别事实可以不同。
+theorem factsOnEachRoute :
+    Aposteriori S p ↔ Nonempty (ProofTree S p) ∧ ∀ t : ProofTree S p, hasFact t := by
+  exact ⟨fun h => ⟨h.1,fun t => (factInTrace t).mpr (h.2 t)⟩,
+    fun h => ⟨h.1,fun t => (factInTrace t).mp (h.2 t)⟩⟩
+
+/- 格拉斯曼《算术教本》柏林 1861 年本 2–5 页第 7–17 条。
    以整数及独立给定的后继实现双向基本列，e 对应 1。-/
 def moves (f : Int → Int → Int) := ∀ a b, f a (b+1) = f a b + 1
 
@@ -73,7 +74,7 @@ theorem translation (f : Int → Int → Int) :
     rw [h a (b+1), h a b]
     omega
 
--- @1796 整数上的二元运算 f 逐项等于整数加法，当且仅当任意 a、b 都满足 f(a,b+1)=f(a,b)+1，且任意 a 都有 f(a,1)=a+1。|以标准整数列作模型，给出存在性与唯一性。从这一重建不能断定作者在第 15 条已经写下证明。
+-- @1796 整数上的二元运算 f 逐项等于整数加法，当且仅当任意 a、b 都满足 f(a,b+1)=f(a,b)+1，且任意 a 都有 f(a,1)=a+1。|以标准整数列作模型，给出存在性与唯一性。第 15 条给递推式，单位条件在第 8 条。存在和唯一是这里补的证明。
 theorem unitFixes (f : Int → Int → Int) :
     (moves f ∧ ∀ a, f a 1 = a+1) ↔ f = fun a b => a+b := by
   constructor
@@ -85,7 +86,7 @@ theorem unitFixes (f : Int → Int → Int) :
     rw [e]
     exact ⟨fun a b => (Int.add_assoc a b 1).symm, fun _ => rfl⟩
 
--- @1796 若整数运算满足 f(a,b+1)=f(a,b)+1，且 f(a,1)=a+1，则对任意整数 a 有 f(a,0)=a 和 f(a,−1)=a−1。对任意自然数 a、b，把正整数写成下标加一，就有 f(a+1,b+1)=(a+1+b)+1。|此处的 0 是整数零，旧式中的下标 0 对应正单位。
+-- @1796 若整数运算满足 f(a,b+1)=f(a,b)+1，且 f(a,1)=a+1，则对任意整数 a 有 f(a,0)=a 和 f(a,−1)=a−1。对任意自然数 a、b，把正整数写成下标加一，就有 f(a+1,b+1)=(a+1+b)+1。|此处的 0 是整数零，正文正数段中的下标 0 对应正单位。
 theorem bothDirections (f : Int → Int → Int) (h : moves f) (u : ∀ a, f a 1 = a+1) :
     (∀ a, f a 0 = a ∧ f a (-1) = a-1) ∧
     (∀ a b : Nat, f (a+1) (b+1) = ↑(a+1+b : Nat) + 1) := by
@@ -110,28 +111,15 @@ theorem lineUnique {A : Type u} {s : A → A} {e : A}
   rw [hf, hg]
   exact ⟨congrArg s, inj _ _⟩
 
--- @1796 两列并排，各自向前向后都无尽头。两种运算同意单位、后继和递推，在另一列上可以不同。|这一改动撤去从一个单位生成全列的条件。格拉斯曼第 7 条按生成过程只取一列。
-theorem extraLine :
-    let s : Bool × Int → Bool × Int := fun x => (x.1,x.2+1)
-    let e : Bool × Int := (true,1)
-    (∀ x y, s x = s y → x = y) ∧ (∀ x, ∃ y, s y = x) ∧
-    ∃ f g : Bool × Int → Bool × Int → Bool × Int,
-      (∀ x, f x e = s x) ∧ (∀ x, g x e = s x) ∧
-      (∀ x y, f x (s y) = s (f x y)) ∧ (∀ x y, g x (s y) = s (g x y)) ∧ f ≠ g := by
-  refine ⟨?_,?_,(fun x y => (x.1,x.2+y.2)),(fun x y => (if y.1 then x.1 else !x.1,x.2+y.2)),
-    fun _ => rfl,fun _ => rfl,?_,?_,?_⟩
-  · intro x y h
-    have c := congrArg Prod.fst h
-    have d := congrArg Prod.snd h
-    dsimp only at c d
-    exact Prod.ext c (by omega)
-  · rintro ⟨b,x⟩
-    exact ⟨(b,x-1),Prod.ext rfl (show x - 1 + 1 = x by omega)⟩
-  · exact fun x y => Prod.ext rfl (Int.add_assoc _ _ _).symm
-  · exact fun x y => Prod.ext rfl (Int.add_assoc _ _ _).symm
-  · intro h
-    have eq := congrFun (congrFun h (true,0)) (false,0)
-    exact Bool.false_ne_true (congrArg Prod.fst eq.symm)
+-- @1796 前进后退两步彼此抵消。若给第二个加项加正单位，同给和加正单位所得相同，那么给第二个加项加负单位，也同给和加负单位所得相同。|格拉斯曼 1861 年本第 5 页第 17 条。先照第 13 条在和后添前进一步和后退一步，再用第 15 条把前进的一步移入第二加项，最后用第 14 条。
+theorem addingNegativeUnit {A : Type u} (next prev : A → A) (add : A → A → A)
+    (back : ∀ x, prev (next x) = x) (forward : ∀ x, next (prev x) = x)
+    (step : ∀ a b, add a (next b) = next (add a b)) (a b : A) :
+    add a (prev b) = prev (add a b) := by
+  calc
+    add a (prev b) = prev (next (add a (prev b))) := (back _).symm
+    _ = prev (add a (next (prev b))) := congrArg prev (step a (prev b)).symm
+    _ = prev (add a b) := by rw [forward]
 
 open PhilosophyLean.Frege.Book.Concepts
 open PhilosophyLean.Frege.Book.Context
@@ -169,16 +157,20 @@ theorem straight {A B : Type u} (C : Counting A B) (plane equilateral : A → Pr
   have a := angles x t eq
   omega
 
--- @1841 只给角和而不给等边与等角的关系，给一例贴上等边标签仍可令三角为九十、六十、三十度。|反例只试孤立谓词的效力，不把这些角的三角形当作欧氏等边三角形。
-theorem noBridge :
-    ∃ (E : Unit → Prop) (p q r : Unit → Nat), (∀ x, p x + q x + r x = 180) ∧
-      ∃ x, E x ∧ p x = 90 ∧ p x ≠ q x :=
-  ⟨fun _ => True,fun _ => 90,fun _ => 60,fun _ => 30,fun _ => rfl,(),True.intro,rfl,by decide⟩
+-- @1841 落在「直角三角形」概念下的每个三角形都是直角的。「直角、直线边、等边三角形」这整个概念所得为零，恰当每个直线边的等边三角形都没有直角。|§53 第 64 页先举直角为标志，随即把零述说于合起来的概念。此式展开所说的两件事。上一式另列了使后一句成立的几何根据。
+theorem rightAngleAndZero {A B : Type u} (C : Counting A B)
+    (triangle right straightSides equilateral : A → Prop) :
+    (∀ x, triangle x ∧ right x → right x) ∧
+    (C.count (fun x => triangle x ∧ right x ∧ straightSides x ∧ equilateral x) = C.zero ↔
+      ∀ x, triangle x → straightSides x → equilateral x → ¬right x) := by
+  refine ⟨fun _ h => h.2,?_⟩
+  rw [C.zeroIff]
+  exact ⟨fun h x t s e r => h x ⟨t,r,s,e⟩,fun h x k => h x k.1 k.2.2.1 k.2.2.2 k.2.1⟩
 
 def markAt (i : Fin 4) : Fin 4 → Prop := fun j => j = i
 def marks : (Fin 4 → Prop) → Prop := fun F => ∃ i, F = markAt i
 
--- @1846 把 Zahl 的四个字母位置各自成组，依次删去所指的四组，按第 55 节的整句规则能说四。|在已有「两个划分都覆盖全词而字母组不数为一」之外，明确给出四个不同的见证。没有假定字形等同于位置。
+-- @1846 把 Zahl 的四个字母位置各自成组，依次删去所指的四组，按第 55 节的整句规则能说四。|§54 第 66 页用词与字母说明所数的单位。这里按四个位置逐一给出只含该处的一组。
 theorem fourMarks : says 4 marks := by
   have ne (i j : Fin 4) (h : i ≠ j) : markAt i ≠ markAt j := by
     intro e
@@ -196,15 +188,28 @@ theorem fourMarks : says 4 marks := by
 
 open PhilosophyLean.Frege.Book.Series
 
--- @1857 第一组名字以自然数为标记且各指自身，第二组只有一个名字，指零。若改让两组名字都只在两个布尔值中取所指，则无论分别怎样取，都不能保持每一个句子的原有真值。|证明只用第一组里零、一、二的相等句，第二组的赋值任意。
-theorem threePictures (i : Nat → Bool) (j : Unit → Bool) :
-    ¬ ∀ p : Sentence Nat Unit, truth id (fun _ => 0) p ↔ truth i j p := by
-  intro h
-  have inj (a b : Nat) (e : i a = i b) : a = b := (h (.eq (.inl a) (.inl b))).mpr e
-  have p : i 0 ≠ i 1 := fun h => Nat.zero_ne_one (inj _ _ h)
-  have q : i 0 ≠ i 2 := fun h => (by decide : 0 ≠ (2 : Nat)) (inj _ _ h)
-  have r : i 1 ≠ i 2 := fun h => (by decide : 1 ≠ (2 : Nat)) (inj _ _ h)
-  cases a : i 0 <;> cases b : i 1 <;> cases c : i 2 <;> simp_all
+-- @1856 「Gold」的字母数是四，骰子有四点的一面上每一点都能和一个字母配对，每个字母也恰有一点相配。|§58 第 70 页把这两个例子接连举出。这里用 §72 所讲的对应把它们联起来，依次取 G、o、l、d，四个字形在这个词里各出现一次。
+theorem goldAndFourPips :
+    says 4 (Concepts.entries "Gold".toList) ∧
+    ∃ letter : Fin 4 → Char, (∀ i j, letter i = letter j → i = j) ∧
+      (∀ c, Concepts.entries "Gold".toList c ↔ ∃ i, letter i = c) := by
+  let letter (i : Fin 4) := ['G','o','l','d'].get i
+  have cases4 (i : Fin 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
+  refine ⟨fourLettersInGold.2.2,letter,?_,?_⟩
+  · intro i j
+    rcases cases4 i with rfl|rfl|rfl|rfl <;> rcases cases4 j with rfl|rfl|rfl|rfl <;> dsimp only [letter] <;> decide
+  · intro c
+    change Concepts.entries ['G','o','l','d'] c ↔ _
+    constructor
+    · rintro (rfl|rfl|rfl|rfl|e)
+      · exact ⟨0,rfl⟩
+      · exact ⟨1,rfl⟩
+      · exact ⟨2,rfl⟩
+      · exact ⟨3,rfl⟩
+      · exact e.elim
+    · rintro ⟨i,rfl⟩
+      rcases cases4 i with rfl|rfl|rfl|rfl <;>
+        simp only [Concepts.entries,letter] <;> decide
 
 -- @1890 把条件放宽到正分母、任意整数分子，只要分数小于一，就能找出仍小于一而更大的分数。|分子分母各加一，比较按交叉相乘。连零和负数也准许代入。
 theorem allBelowOne (a b : Int) (hb : 0 < b) (h : a < b) :
@@ -311,7 +316,7 @@ theorem wellOrderedDifference :
   rintro ⟨m⟩
   exact noEnumeration 0 0 (by decide) (Nat.le_refl _) rfl (by decide) ⟨m.map,fun x _ => m.onto x,m.respects⟩
 
--- @1931 旧的 D 标在 Lean 命题上。允许从外部用命题外延性改写时，D p 与 p 等价。|这不说明书中各式用了这条捷径，只说明由结论的类型本身读不出推演历史。另见 Replay.lean 逐行重演。
+-- @1931 以命题为参数的 D 若容许从外部用命题外延性改写，就有 D p 与 p 等价。|由结论的类型本身读不出推演历史。另见 Replay.lean 以构式逐行重演。
 theorem extensionalShortcut (p : Prop) : Original133.D p ↔ p := by
   refine ⟨Original133.sound,?_⟩
   intro hp
@@ -324,58 +329,43 @@ namespace Recheck.Frege
 open PhilosophyLean.Frege.Book.Original133
 open PhilosophyLean.Frege.Book.Begriffsschrift
 
-def painted (x : Bool) : Prop := x = true
-def wipe (_ y : Bool) : Prop := y = false
-def dot (x y : Bool) : Prop := x = false ∧ y = false
+-- @2165 一种性质 q 沿 r 遗传，恰当对每个已有 q 的 d，从 d 经一步 r 所到的每个 a 也有 q。|初印第 60 页第 75 式的两个凹处据第 69 式读为外 d、内 a。由遗传性到任给的 d 用第 70 式，反过来用校读的第 75 式。
+theorem scopeOf75 {X : Type} (r : X → X → Prop) (q : X → Prop) :
+    H r q ↔ ∀ d, q d → ∀ a, r d a → q a :=
+  ⟨fun h d => sound (n70 (x := d)) h, sound n75⟩
 
--- @2165 若硬把外置的 d 当作另给的参数，75 印本条件可以成立，而遗传性失败。|原来的德文字母离开辖域本无此用法。这里用二元小模型检查把它另当参数的后果。
-theorem outsideHollow :
-    ∃ t : Bool, (∀ a, painted t → ∀ d, wipe d a → painted a) ∧ ¬H wipe painted := by
-  refine ⟨false, ?_, ?_⟩
-  · intro _ h
-    exact False.elim (Bool.false_ne_true h)
-  · intro h
-    exact Bool.false_ne_true (h true rfl false rfl)
-
--- @2165 把两个全称全移到前面、又把两处 d 一起约束，所得判断和第 69 式规定的遗传性等价。|这是带有辖域改动的另一种修补。不能凭全称交换解释原图中游离的 d。
+-- @2165 若把两个全称移到句首，仍让两处 d 受同一全称约束，所得判断同第 69 式规定的遗传性等价。|将上式改写为全称在前的形式，所以在这里可以先取 a，再取 d。初印凹处的位置见上式。
 theorem closeBoth {X : Type} (r : X → X → Prop) (q : X → Prop) :
     (∀ a d, q d → r d a → q a) ↔ H r q :=
   ⟨fun h d p a => h a d p, fun h a d p => h d p a⟩
 
--- @2171 若把 74 的末项误抄为 F(x)，只取末一段概括，所得断定可真而第一层不满足 F。|这里单独检查 64 页正文所指的子式。前面完整判断另有遗传性条件。
-theorem wrongArgument :
-    (∀ y, wipe true y → painted true) ∧ ¬Y wipe true painted :=
-  ⟨fun _ _ => rfl, fun h => Bool.false_ne_true (h false rfl)⟩
+-- @2171 第 74 式给定 x、q(x) 和遗传性后，直接接在 x 后的每一项都有 q。第 80 式据此推出跟随 x 的每个 y 都有 q。|第 64 页第 81 式上方的小图从第 74 式取 y 作概括，终项据第 60 页读 q(y)。与同一行的 r(x,y) 一起把 y 换成受约束的字母。
+theorem generalizing74 {X : Type} (r : X → X → Prop) (q : X → Prop) (x : X) :
+    (q x → H r q → Y r x q) ∧ (∀ y, q x → H r q → S r x y → q y) := by
+  have first : q x → H r q → Y r x q := fun p h a => sound n74 p h
+  exact ⟨first,fun _ => sound n80 first⟩
 
--- @2195 若 106 的换字实例上支用 v 下支用 y，y 跟随 z 无法保证 v 属于始于 z 的系列。|取只有从假回到假的一条边。印本 74 页旁注的换字和 107 所用的条件都要求这两处同为 v。
-theorem mismatchedEndpoint :
-    S dot false false ∧ ¬ W dot false true := by
-  refine ⟨sound n91 ⟨rfl,rfl⟩,?_⟩
-  intro h
-  have neg : ¬ S dot false true := by
-    intro step
-    have hit := step (fun z => z = false) (fun _ _ _ e => e.2) (fun _ e => e.2)
-    exact Bool.false_ne_true hit.symm
-  exact Bool.false_ne_true (h neg).symm
+-- @2195 若 v 跟随 z，v 就属于始于 z 的系列。若 y 已属于这个系列，r 又把 y 一步引到 v，则 v 跟随 z，也属于这个系列。|第 74 页将第 106 式换字后，上下两支都须落在 v。第 107 式以第 102 式的判断为条件，y 仍作中间一项。
+theorem endpointOf107 {X : Type} (r : X → X → Prop) (z y v : X) :
+    (S r z v → W r z v) ∧ (W r z y → r y v → S r z v ∧ W r z v) :=
+  ⟨sound n106,fun h e => ⟨sound n102 h e,sound n107 (sound n102) h e⟩⟩
 
-def flip (a b : Bool) := b = !a
+-- @1941 在单值关系中，若 x 一步到 y 且两者不同，x 跟随自身恰好在 y 跟随 x 而且 x 也跟随 y 时成立。|初印第 62 页注把成环回转列入系列的可能情形。这里取有一条从 x 到另一项的边，以第 124 式将环上起点移至 y，再用第 98 式合接两段。
+theorem cycleThroughNext {X : Type} (r : X → X → Prop) (x y : X)
+    (u : U r) (edge : r x y) (diff : x ≠ y) :
+    S r x x ↔ S r x y ∧ S r y x := by
+  refine ⟨fun self => ⟨sound n91 edge,?_⟩,fun h => sound n98 h.1 h.2⟩
+  have h : W r y x := sound n124 u edge self
+  exact Classical.byContradiction fun n => diff (sound n100 h n)
 
--- @1941 真与假互换的关系是单值的。真跟随假，假跟随自身，也跟随真。真与假有别，并满足如下条件，若彼此均不跟随对方，假就等于真。|末一条件 C 在这里由已经成立的跟随关系保证。由单值性推到严格的先后次序，仍需排除这类环。
-theorem twoWays :
-    U flip ∧ S flip false true ∧ S flip false false ∧ S flip true false ∧
-    true ≠ false ∧ C flip true false := by
-  have u : U flip := fun _ _ h _ e => e.trans h.symm
-  have ab : S flip false true := sound n91 rfl
-  have ba : S flip true false := sound n91 rfl
-  have aa : S flip false false := sound n98 ab ba
-  exact ⟨u,ab,aa,ba,Ne.symm Bool.false_ne_true,sound n133 u ab aa⟩
-
--- @2202 在两个布尔值上恒假的关系 r 是单值的。每个输入都没有输出，且任意 x、y 都不满足由 r 定义的严格后继关系 S。|同时给出没有一步可走就没有任何跟随者的证明。全称式 115 没有给出总性。
-theorem noneOut :
-    let r := fun (_ _ : Bool) => False
-    U r ∧ (∀ x, ¬∃ y, r x y) ∧ ∀ x y, ¬ S r x y :=
-  ⟨fun _ _ h => False.elim h, fun _ h => h.elim fun _ p => p,
-   fun _ _ h => h (fun _ => False) (fun _ p => False.elim p) (fun _ p => p)⟩
+-- @2202 任给关系 r，若从 x 出发连一步都走不出，便没有任何项跟随 x，反过来也成立。|第 115 式的单值性只比较给出的两项结果。这里直用第 76 式的定义和第 91 式。没有第一步时，「没有对象满足」的性质既遗传又及于全部直接后项。
+theorem noFirstStep {X : Type} (r : X → X → Prop) (x : X) :
+    (¬∃ y, r x y) ↔ ¬∃ y, S r x y := by
+  constructor
+  · rintro h ⟨_,s⟩
+    exact s (fun _ => False) (fun _ p => p.elim) (fun z e => h ⟨z,e⟩)
+  · rintro h ⟨y,e⟩
+    exact h ⟨y,sound n91 e⟩
 
 end Recheck.Frege
 
@@ -384,12 +374,18 @@ open PhilosophyLean.Frege.Book PhilosophyLean.Frege.Book.Other
 universe u
 variable {A : Type u}
 
-/- 1867 年第 18–19 页。把两种「总是可能且单义」理解为两张全函数表。 -/
--- @1959 表一给自变量加一，表二取前驱。先作表一再作表二处处还原，颠倒次序就在零处失败。|这里单看汉克尔式 (1) 加上全域单值。若「单义」已指每道逆问题恰有一解，就得改用紧接的加强读法。
-theorem twoTables :
-    (∀ a _b : Nat, Nat.pred (Nat.succ a) = a) ∧
-    ¬(∀ a _b : Nat, Nat.succ (Nat.pred a) = a) :=
-  ⟨fun _ _ => rfl,fun h => Nat.noConfusion (h 0 0)⟩
+/- 汉克尔 1867 年 §4，18–23 页。t、l 分别记 Θ、λ。 -/
+-- @1959 设 Θ(λ(x,b),b)=x。固定 b，由 λ(a,b)=λ(c,b) 可得 a=c。方程 λ(x,b)=a 的每个解都等于 Θ(a,b)，故这方程有解当且仅当 λ(Θ(a,b),b)=a。|汉克尔第 19 页按第 1 式解方程。把唯一可能的值代回方程成立，恰好说该方程有解。末项把这一条件同第 2 式的关系写明。
+theorem solutionOfLambda (t l : A → A → A) (one : ∀ x b, t (l x b) b = x) :
+    (∀ a c b, l a b = l c b → a = c) ∧ (∀ x a b, l x b = a → x = t a b) ∧
+    (∀ a b, (∃ x, l x b = a) ↔ l (t a b) b = a) := by
+  have solve (x a b : A) (e : l x b = a) : x = t a b :=
+    (one x b).symm.trans (congrArg (fun y => t y b) e)
+  refine ⟨fun a c b e => ?_,solve,fun a b => ⟨?_,fun h => ⟨t a b,h⟩⟩⟩
+  · exact (solve _ _ _ e).trans (one c b)
+  · rintro ⟨x, h⟩
+    exact (congrArg (fun z => l z b) (solve _ _ _ h)).symm.trans h
+
 
 -- @1959 已有第一式，第二式恰好等价于固定第二项时正运算对第一项单射。|补上的是逆问题的唯一性，不能只说选定的一张逆运算表给出一个答案。
 theorem secondLaw (t l : A → A → A) (one : ∀ a b, t (l a b) b = a) :
@@ -401,7 +397,7 @@ theorem secondLaw (t l : A → A → A) (one : ∀ a b, t (l a b) b = a) :
 
 def neutral (t : A → A → A) (n : A) := ∀ a, t a n = a ∧ t n a = a
 
--- @1959 给定 a。若对任意 x、b 有 t(l(x,b),b)=x 和 l(t(x,b),b)=x，且 t 可结合，固定第一项时可由结果确定第二项，则 l(a,a) 是双侧单位元，对每个 b 都有 l(b,b)=l(a,a)，每个右单位也都等于 l(a,a)。|汉克尔 23 页另设一个单位。这里从更早给出的两式与「完全单义」读法补出存在和唯一，完全没有用交换律。
+-- @1959 给定 a。若对任意 x、b 有 t(l(x,b),b)=x 和 l(t(x,b),b)=x，且 t 可结合，固定第一项时可由结果确定第二项，则 l(a,a) 是双侧单位元，对每个 b 都有 l(b,b)=l(a,a)，每个右单位也都等于 l(a,a)。|汉克尔 23 页另设一个单位。这里用前文的两式、结合律和「完全单义」补出存在和唯一。给定 a 保证域非空。
 theorem modulus (a : A) (t l : A → A → A)
     (one : ∀ x b, t (l x b) b = x)
     (two : ∀ x b, l (t x b) b = x)
@@ -417,56 +413,56 @@ theorem modulus (a : A) (t l : A → A → A)
   exact ⟨fun x => ⟨eq x,eq' x⟩, fun b => right _ _ b ((one b b).trans (eq' b).symm),
     fun n e => (eq' n).symm.trans (e (l a a))⟩
 
--- @1959 在空域令 t(x,b)=x。则 t(t(x,b),b)=x 普遍成立，t 可结合，同一第一参数下可消去它来确定第二参数，且没有双侧单位元。|上条至少取出一个 a 确有用处。
-theorem empty :
-    let t := fun (x _ : Empty) => x
-    (∀ x b, t (t x b) b = x) ∧ (∀ x y z, t (t x y) z = t x (t y z)) ∧
-    (∀ x y z, t x y = t x z → y = z) ∧ ¬∃ n, neutral t n :=
-  ⟨fun _ _ => rfl, fun _ _ _ => rfl, (fun x => nomatch x), fun ⟨x,_⟩ => nomatch x⟩
+-- @1959 承认第 1–3 式，且 Θ 固定第一项时可消去它。若 n 满足 Θ(a,n)=a，则每个 c 都满足 Θ(n,c)=c、λ(c,n)=c、λ(c,c)=n。|第 23 页第 7–10 式。这里由作者所设的右单位出发。第 29 页用加减重写时，n 就写成 0。
+theorem consequencesOfModulus (t l : A → A → A) (n : A)
+    (one : ∀ a b, t (l a b) b = a) (two : ∀ a b, l (t a b) b = a)
+    (assoc : ∀ a b c, t a (t b c) = t (t a b) c)
+    (cancel : ∀ a b c, t a b = t a c → b = c) (seven : ∀ a, t a n = a) (c : A) :
+    t n c = c ∧ l c n = c ∧ l c c = n := by
+  have eight : t n c = c := cancel c _ _ (by rw [assoc,seven])
+  have nine : l c n = c := (seven (l c n)).symm.trans (one c n)
+  have ten := two n c
+  rw [eight] at ten
+  exact ⟨eight,nine,ten⟩
 
--- @1959 在布尔域取 t(x,b)=x。则 t(t(x,b),b)=x，t 可结合，每项都是右单位，但没有双侧单位元。|少了汉克尔 22–23 页对第二位置的要求，不能直接从第一位置移过去。
-theorem lopsided :
-    let t := fun (x _ : Bool) => x
-    (∀ x b, t (t x b) b = x) ∧ (∀ x y z, t (t x y) z = t x (t y z)) ∧
-    (∀ n x, t x n = x) ∧ ¬∃ n, neutral t n :=
-  ⟨fun _ _ => rfl, fun _ _ _ => rfl, fun _ _ => rfl, fun ⟨_,p⟩ =>
-    Bool.false_ne_true ((p false).2.symm.trans (p true).2)⟩
+-- @1959 乘零总得零，故若有一个数 u 不为零，便没有能给所有乘积解出第一因子的全域逆运算。积为 u 时无解，积为零时每个数都是解。|第 20 页从乘法的这个例外说明逆求的单义性何时失效。这里把存在和唯一分开验算。
+theorem zeroMultiplier (times : A → A → A) (z u : A) (nz : u ≠ z)
+    (absorb : ∀ a, times a z = z) :
+    (¬∃ l : A → A → A, ∀ a b, times (l a b) b = a) ∧
+    (¬∃ a, times a z = u) ∧ (∀ a, times a z = z) ∧
+    (∃ a b, a ≠ b ∧ times a z = times b z) := by
+  refine ⟨?_,?_,absorb,u,z,nz,(absorb u).trans (absorb z).symm⟩
+  · rintro ⟨l,h⟩
+    exact nz ((h u z).symm.trans (absorb _))
+  · rintro ⟨a,h⟩
+    exact nz (h.symm.trans (absorb a))
 
-def swap56 (n : Int) := if n = 5 then 6 else if n = 6 then 5 else n
-theorem twice (n : Int) : swap56 (swap56 n) = n := by
-  by_cases a : n = 5
-  · rw [a]; rfl
-  by_cases b : n = 6
-  · rw [b]; rfl
-  simp [swap56,a,b]
-def changed (x y : Int) := swap56 (swap56 x + swap56 y)
-theorem law (x y : Int) : swap56 (changed x y) = swap56 x + swap56 y := twice _
+/-- §4 第 4 式，21–22 页。给两项再同配 c，按第 3、1 式求值，再用第 2 式。 -/
+theorem addDifference (t l : A → A → A)
+    (one : ∀ a b, t (l a b) b = a) (two : ∀ a b, l (t a b) b = a)
+    (assoc : ∀ a b c, t a (t b c) = t (t a b) c) (a b c : A) :
+    t a (l b c) = l (t a b) c := by
+  let x := t a (l b c)
+  have h : t x c = t a b := by dsimp only [x]; rw [← assoc,one]
+  exact (two x c).symm.trans (congrArg (fun y => l y c) h)
 
--- @1959 通常的整数加法和改过的运算 changed 都可结合、可交换、能唯一逆求第一项，都以零为双侧单位元。按 changed 算，1 加 1 得 2，1 加 2 得 3，2 加 3 得 6，4 加 1 不等于 5。按通常加法 2 加 3 得 5。|第二张表由对调 5、6 搬运而来。若要求每项加一都给旧后继，这张表就不合格。
-theorem sharedZero :
-    additionTest Int.add ∧ additionTest changed ∧ neutral Int.add 0 ∧ neutral changed 0 ∧
-    changed 1 1 = 2 ∧ changed 1 2 = 3 ∧ Int.add 2 3 = 5 ∧ changed 2 3 = 6 ∧
-    changed 4 1 ≠ 5 := by
-  refine ⟨?_,⟨?_,?_,?_⟩,?_,?_,rfl,rfl,rfl,rfl,by decide⟩
-  · exact ⟨Int.add_assoc,Int.add_comm,fun b c => ⟨c-b,by change c-b+b=c; omega,
-      fun y h => by change y+b=c at h; omega⟩⟩
-  · intro a b c
-    change swap56 (swap56 (changed a b) + swap56 c) = swap56 (swap56 a + swap56 (changed b c))
-    rw [law,law,Int.add_assoc]
-  · intro a b
-    unfold changed
-    rw [Int.add_comm]
-  · intro b c
-    refine ⟨swap56 (swap56 c - swap56 b),?_,?_⟩
-    · simp [changed,twice]
-    · intro y h
-      have e := law y b
-      rw [h] at e
-      have a : swap56 c - swap56 b = swap56 y := by omega
-      rw [a,twice]
-  · exact fun x => ⟨Int.add_zero _,Int.zero_add _⟩
-  · intro x
-    simp [changed, show swap56 0 = 0 from rfl,twice]
+/-- §4 第 5 式。两次逆求对应的正运算先配 c，再配 b。 -/
+theorem successiveDifferences (t l : A → A → A)
+    (one : ∀ a b, t (l a b) b = a) (two : ∀ a b, l (t a b) b = a)
+    (assoc : ∀ a b c, t a (t b c) = t (t a b) c) (a b c : A) :
+    l (l a b) c = l a (t c b) := by
+  let x := l (l a b) c
+  have h : t x (t c b) = a := by dsimp only [x]; rw [assoc,one,one]
+  exact (two x (t c b)).symm.trans (congrArg (fun y => l y (t c b)) h)
+
+-- @1959 承认两式互逆且 Θ 可结合，所得第 6 式用加减号写就是 a−(b−c)=(a+c)−b。|第 22 页先取右边的值，依次用第 1、2、4 式得出它与 b−c 合起来得 a。再用第 2 式。第 29 页沿用原编号，未调换任何因子的次序。
+theorem subtractDifference (t l : A → A → A)
+    (one : ∀ a b, t (l a b) b = a) (two : ∀ a b, l (t a b) b = a)
+    (assoc : ∀ a b c, t a (t b c) = t (t a b) c) (a b c : A) :
+    l a (l b c) = l (t a c) b := by
+  let x := l (t a c) b
+  have h : t x (l b c) = a := by rw [addDifference t l one two assoc]; dsimp only [x]; rw [one,two]
+  exact (congrArg (fun y => l y (l b c)) h).symm.trans (two x (l b c))
 
 end Recheck.Frege.Hankel
 
@@ -549,7 +545,7 @@ namespace Recheck.Frege.CrossTerms
 open PhilosophyLean.Russell.Book.Expansion PhilosophyLean.Frege.Book.NewNumbers
 variable {A B : Type} (D : ScalarRules A)
 
--- @1961 在所列标量运算规则下，若零是加法左单位，则两种有序对乘积对任意输入都相等，当且仅当标量乘法可交换。|前一方向不要求这个额外的加法条件。后一方向取纯虚数乘纯实数。
+-- @1961 在所列标量运算规则下，若零是加法左单位，则两种有序对乘积对任意输入都相等，当且仅当标量乘法可交换。|由两式相等推出交换律，取纯虚数乘纯实数，需用加法左单位。由交换律推出两式相等时只须调换两个因子。
 theorem orderTest (zero : ∀ a, D.add D.zero a = a) :
     (∀ p q, fregeProduct D p q = pairProduct D p q) ↔ ∀ a b, D.mul a b = D.mul b a := by
   constructor
@@ -560,7 +556,7 @@ theorem orderTest (zero : ∀ a, D.add D.zero a = a) :
     unfold fregeProduct pairProduct
     rw [comm p.2 q.1]
 
--- @1961 给定标量规则，另设右乘单位元不变，且连续两次用零减去所得数可复原。若编码 f 把有序对的乘积送到两码的运算结果，且同码的第一坐标相同，则同码当且仅当两坐标都相同，并且 p 与实数副本 a 同码当且仅当 p 的第一坐标是 a、第二坐标为零。|验证保留旧证的条件。证明只取右乘 i 后的第一项，不能由此声称两种乘法在任意这类标量上一样。
+-- @1961 给定标量规则，另设右乘单位元不变，且连续两次用零减去所得数可复原。若编码 f 把有序对的乘积送到两码的运算结果，且同码的第一坐标相同，则同码当且仅当两坐标都相同，并且 p 与实数副本 a 同码当且仅当 p 的第一坐标是 a、第二坐标为零。|改依罗素的次序，右乘 i 后的第一项仍为零减去原来的虚部。两种写法的差异只出现在第二项。
 theorem russellOrder (right : ∀ x, D.mul x D.unit = x)
     (neg : ∀ x, D.sub D.zero (D.sub D.zero x) = x)
     (f : A × A → B) (m : B → B → B)
@@ -577,26 +573,11 @@ theorem russellOrder (right : ∀ x, D.mul x D.unit = x)
     fun p a => ⟨fun e => ⟨congrArg Prod.fst (both _ _ e),congrArg Prod.snd (both _ _ e)⟩,
       fun e => congrArg f (Prod.ext e.1 e.2)⟩⟩
 
-def skew : ScalarRules Int where
-  zero := 0
-  unit := 1
-  add := Int.add
-  sub := (· - ·)
-  mul := fun x y => if y = 0 then 0 else x
-  zeroSum := rfl
-  subZero := Int.sub_zero
-  mulZero := fun _ => rfl
-  zeroMul := by intro y; simp
-  unitSq := rfl
-
--- @1961 即便再有右单位、负负还原和乘法结合律，(0,2) 乘 (3,0) 在两式下也能分别算出 (0,2) 和 (0,3)。|乘法在第二项非零时只取第一项。模型用来检查未要求交换的抽象版本。两位作者实际使用的实数都不会这样算。
-theorem orderMatters :
-    (∀ x, skew.mul x skew.unit = x) ∧ (∀ x, skew.sub skew.zero (skew.sub skew.zero x) = x) ∧
-    (∀ x y z, skew.mul (skew.mul x y) z = skew.mul x (skew.mul y z)) ∧
-    fregeProduct skew (0,2) (3,0) = (0,2) ∧ pairProduct skew (0,2) (3,0) = (0,3) := by
-  refine ⟨fun _ => rfl,?_,?_,rfl,rfl⟩
-  · intro x; change (0:Int) - (0 - x) = x; omega
-  · intro x y z; by_cases e : z = 0 <;> simp [skew,e]
+-- @1961 取两纯虚数相乘，按弗雷格和罗素各自的次序，结果都在实轴上，坐标为 (0−bd,0)。|《算术基础》§100 第 111 页与《数学哲学导论》第七章第 75 页。第二坐标中的两项各有一个零因子。这次代入只用零的运算律。
+theorem twoImaginaryFactors (b d : A) :
+    fregeProduct D (imagCopy D b) (imagCopy D d) = realCopy D (D.sub D.zero (D.mul b d)) ∧
+    pairProduct D (imagCopy D b) (imagCopy D d) = realCopy D (D.sub D.zero (D.mul b d)) := by
+  simp only [fregeProduct,pairProduct,imagCopy,realCopy,D.mulZero,D.zeroMul,D.zeroSum,and_self]
 
 end Recheck.Frege.CrossTerms
 

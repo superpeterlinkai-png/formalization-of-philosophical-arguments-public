@@ -1,6 +1,6 @@
 # 维勒曼　医生的预告、护士的传记与合作的起点
 
-## 护士听见怎样的预告会照办
+## 医生的预告与护士愿意照办的范围
 
 [〈认识上的自由〉第 50 页注 6](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=57>)既有化验室，也有放扫帚的壁橱。前一处医生说了，护士大概就会去。后一处他说了也要落空。[nurse](../systems/arguments/Velleman.lean#L295) 把手术室和化验室都列在护士愿意照办的范围内。即使先行条件使医生只会说手术室，他若改说化验室，按这个假定仍能说准。第 50 页注 6 说护士听到化验室大概会照办，医生在事前还得靠他对护士的了解来判断。下面把他已有的根据逐项写出。
 
@@ -18,7 +18,7 @@
 
 [earlierBelief](checks/VellemanStudy.lean#L89) 把医生前一天相信的「不会去化验室」固定下来。将后来的两条去向分别代进去，只有去手术室时这句话才真。[第 59–61 页](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=66>)借此说明，改换今天的假设，不必连昨晚相信过什么也换掉。这里只查信念的真假，信赖传记的根据另由故事交代。
 
-## 合作怎样开始
+## 双方都要对方先行动的约定
 
 [〈决定怎样决定〉附录第 234 页](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=241>)说，若两人都要对方先做，合作就无从开始。[第 236 页注 35](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=243>)又提到各自把行动系在对方的行动上。[mirror](../systems/arguments/Velleman.lean#L404) 只取两人各自那一次行动。若阿方斯先等加斯东动手才肯行动，加斯东又先等阿方斯动手才肯行动，一有谁动了手，就会要求两次行动都严格早于对方。
 

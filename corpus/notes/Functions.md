@@ -1,6 +1,6 @@
 # 罗素的归纳证明与命题函数的范围
 
-[罗素章](../systems/Russell.md) · [九个个体与无穷公理](Infinity.md) · [基本命题](../PhilosophyLean/FregeRussellBooks.lean#L1151) · [补证与反例](checks/Functions.lean)
+[罗素章](../systems/Russell.md) · [九个个体与无穷公理](Infinity.md) · [基本命题](../PhilosophyLean/FregeRussellBooks.lean#L1214) · [补证与反例](checks/Functions.lean)
 
 [《数学哲学导论》第 185 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=197>)重新用到零的后裔。一个数要在其中，就得属于每一个含零且对后继封闭的类。规定这些类的命题函数容许取到哪一层，直接影响归纳能用到的性质。
 
@@ -10,11 +10,11 @@
 
 ## 同外延的代表与函数的层次
 
-[第 187 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=199>)把「K 适用于表达式 P」改成「有一个与 P 处处等值的表达式 d，K 适用于 d」。同外延的 P 和 Q 有完全一样的代表。原来我信一个表述，未必相信另一表述，改问后就同得一个回答。[`least`](../PhilosophyLean/FregeRussellBooks.lean#L12088) 证明若输入和代表在同一范围内，这是把 K 扩到可自由作同外延替换所须的最小一步。
+[第 187 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=199>)把「K 适用于表达式 P」改成「有一个与 P 处处等值的表达式 d，K 适用于 d」。同外延的 P 和 Q 有完全一样的代表。原来我信一个表述，未必相信另一表述，改问后就同得一个回答。[`least`](../PhilosophyLean/FregeRussellBooks.lean#L12278) 证明若输入和代表在同一范围内，这是把 K 扩到可自由作同外延替换所须的最小一步。
 
 现在要给 d 一个范围。同一个人 a，可以问他是军人吗，可以问他是否具备某一整批品性。用遍及一批函数的断言来造关于 a 的新函数，会再升一层。[第 190–191 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=202>)说把范围开到第 n 层也只能应付有限多层。罗素要求选定某一层 τ，往后无论给来哪一个关于 a 的函数，都有 τ 层里的一个与它形式等值。这里「有一个层次」放在「任意函数」外面。若可每次另选一层，把函数自己交回去固然容易，却没有给先前那个 d 找到统一范围。
 
-在 [`Reducible`](../PhilosophyLean/FregeRussellBooks.lean#L1152) 中已给代表集 D 和满足关系 sat。要检验的是
+在 [`Reducible`](../PhilosophyLean/FregeRussellBooks.lean#L1215) 中已给代表集 D 和满足关系 sat。要检验的是
 
 > 对每个 P，都有某个 d 属于 D，使得对每个 x，sat(d,x) 当且仅当 P(x)。
 

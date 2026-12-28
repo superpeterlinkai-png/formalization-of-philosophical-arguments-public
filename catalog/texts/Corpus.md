@@ -45,7 +45,7 @@ s)) ⟶ (∀(r : R) (e : E) (s : S) . canEnter(r, e) ⟶ belongs(e, s) ⟶ canOw
 
 共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论，原公式则对任意主体要求它。结论说每个表象都能归于同一主体，并未要求同时意识到所有表象。
 
-[Lean 4 · commonApperception](../../corpus/PhilosophyLean/KantCritiques.lean#L3961)
+[Lean 4 · commonApperception](../../corpus/PhilosophyLean/KantCritiques.lean#L3882)
 
 ```lean
 ∀ {R E S : Type} (canEnter : R → E → Prop) (belongs : E → S → Prop) (canOwn : S → R → Prop),
@@ -81,7 +81,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 同一主体可以伴随记录中的各项。只要给零号与一号的标记相同，任何只读标记的判据都会把两者同等对待。经验类比中规定时间关系的各条规则还须分别论证。
 
-[Lean 4 · unitedYetUndetermined](../../corpus/PhilosophyLean/KantCritiques.lean#L7322)
+[Lean 4 · unitedYetUndetermined](../../corpus/PhilosophyLean/KantCritiques.lean#L7243)
 
 ```lean
 PhilosophyLean.KantCritiques.KrV.APath1781.Together PhilosophyLean.KantCritiques.KrV.recordOfPast ∧
@@ -118,7 +118,7 @@ reached(start, edge, y)) ∧ (∀(q : X → Prop) . (∀(x : X) . start(x) ⟶ q
 
 从起点到自身的零步也算。最小性只相对于所给起点与关系成立，不能据此决定哪些经验法则有资格把两项连起来。
 
-[Lean 4 · leastExtension](../../corpus/PhilosophyLean/KantCritiques.lean#L9588)
+[Lean 4 · leastExtension](../../corpus/PhilosophyLean/KantCritiques.lean#L9509)
 
 ```lean
 ∀ {X : Type} (start : X → Prop) (edge : X → X → Prop),
@@ -159,7 +159,7 @@ reached(perceived(p), edge, x))
 
 左边把直接知觉和从所知觉者经许可路径到达的情形合起来。右边用零步保留直接知觉。路径与有限链双向对应是前提，铁屑受吸引与磁性物质的联系须另由经验法则给出。
 
-[Lean 4 · meetActual](../../corpus/PhilosophyLean/KantCritiques.lean#L9603)
+[Lean 4 · meetActual](../../corpus/PhilosophyLean/KantCritiques.lean#L9524)
 
 ```lean
 ∀ {X : Type} {s : PhilosophyLean.KantCritiques.KrV.Sensibility X} (p : PhilosophyLean.KantCritiques.KrV.Perception s)
@@ -195,7 +195,7 @@ Kant first keeps the condition of having a smell in both descriptions. A body wi
 
 式中固定一个物体，D 表示有气味，P 表示好闻。第二种描述把非 P 限在 D 成立时。否定整个第一种描述则连全无气味也包括在内。原段从每个物体说到有些物体，量词变化在此略去。
 
-[Lean 4 · neither](../../corpus/PhilosophyLean/KantCritiques.lean#L10556)
+[Lean 4 · neither](../../corpus/PhilosophyLean/KantCritiques.lean#L10477)
 
 ```lean
 ∀ (D P : Prop), ¬(D ∧ P) ∧ ¬(D ∧ ¬P) ↔ ¬D
@@ -228,7 +228,7 @@ whole ∧ ¬split) ⟶ (¬infinite ∧ ¬finite ↔ ¬whole)
 
 两条释义都把世界当作大小已经确定的全体。否定无限本身尚未肯定有限，后者还肯定了这个全体。世界能否当作如此现成的全体，要回到二律背反的论证。
 
-[Lean 4 · magnitude](../../corpus/PhilosophyLean/KantCritiques.lean#L10577)
+[Lean 4 · magnitude](../../corpus/PhilosophyLean/KantCritiques.lean#L10498)
 
 ```lean
 ∀ (whole infinite finite split : Prop), (infinite ↔ whole ∧ split) → (finite ↔ whole ∧ ¬split) → (¬infinite ∧ ¬finite ↔ ¬whole)
@@ -261,7 +261,7 @@ At AA 5:4 n. Kant calls freedom the ratio essendi of the moral law. Section 5 as
 
 模型要求质料立法依赖一项可能缺席的欲求。因此普遍效力排除质料立法，再由形式不属显象推出消极意义的自由。定理取其逆否方向。它没有从自由推出道德律，也未把存在根据当成时间上在先的原因。
 
-[Lean 4 · ratioEssendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1641)
+[Lean 4 · ratioEssendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1605)
 
 ```lean
 ∀ {A I X : Type} (c : PhilosophyLean.KantCritiques.KpV.Preface.Account A I X),
@@ -298,7 +298,7 @@ allowed(w) ∧ Free(c(w))) ∧ ¬Warrant(c, allowed) ∧ Warrant(c, WithLaw(c, a
 
 一种许可解释满足普遍效力，因而符合消极自由的条件。另一种许可解释不自由。按普遍效力筛选以后留下的解释至少有一种，而且每一种都符合自由条件。这是重构中对认识根据的理解。附证所说的证人即使不敢预言自己会拒作伪证，也得承认能够拒绝。
 
-[Lean 4 · ratioCognoscendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1654)
+[Lean 4 · ratioCognoscendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1618)
 
 ```lean
 ∀ {A I X W : Type} (c : W → PhilosophyLean.KantCritiques.KpV.Preface.Account A I X) (allowed : W → Prop),
@@ -338,7 +338,7 @@ antecedent(c(true), x) ↔ antecedent(c(false), x)) ∧ (∃(w : 𝔹) . Free(c(
 
 两例的自然前因谓词逐项相同，立法根据分别取形式和质料。前一种解释满足消极自由，后一种不满足。保留普遍有效者以后，前一种仍在。这项构造未穷尽关于同一行动的解释。
 
-[Lean 4 · sameHistory](../../corpus/PhilosophyLean/KantCritiques.lean#L1698)
+[Lean 4 · sameHistory](../../corpus/PhilosophyLean/KantCritiques.lean#L1662)
 
 ```lean
 let c := fun b => PhilosophyLean.KantCritiques.KpV.Preface.casesOfWill b False;
@@ -378,7 +378,7 @@ determinate(g) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g) ∧ ¬determin
 
 快感的说明先列出魅力、目的、概念和协调四种解释。纯粹性排除前三种，由协调连同共同条件得到应当赞同。再由普遍要求引进某一根据。式中尚未要求这项根据就是概念，也未由未确定推出不可规定。
 
-[Lean 4 · antinomyOfTaste](../../corpus/PhilosophyLean/KantCritiques.lean#L1196)
+[Lean 4 · antinomyOfTaste](../../corpus/PhilosophyLean/KantCritiques.lean#L1175)
 
 ```lean
 ∀ {X A C : Type} {t : PhilosophyLean.KantCritiques.KU.Taste A X C} {a : A} {x : X},
@@ -422,7 +422,7 @@ grounds(g) ⟶ clarifies(g, w) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g
 
 这里给澄清加了两个条件。可规定的候选项在某种情形下能得到澄清。再假定一个根据只要在任一情形下得到澄清，就会使当前判断由概念决定。凭这条跨情形的联系，才从此刻未确定推进到原则上不可规定。
 
-[Lean 4 · indeterminable](../../corpus/PhilosophyLean/KantCritiques.lean#L9253)
+[Lean 4 · indeterminable](../../corpus/PhilosophyLean/KantCritiques.lean#L9174)
 
 ```lean
 ∀ {G X A C W : Type} {t : PhilosophyLean.KantCritiques.KU.Taste A X C} {a : A} {x : X},
@@ -465,7 +465,7 @@ g))
 
 两个场合分别用不同的候选项作根据。另有一项可规定，却不在任一场合充当根据。因此各有不可规定的根据尚不足以认出同一个根据。康德在第 57 节对超感性基底的说明须另读。
 
-[Lean 4 · resolutionWithoutIdentification](../../corpus/PhilosophyLean/KantCritiques.lean#L9279)
+[Lean 4 · resolutionWithoutIdentification](../../corpus/PhilosophyLean/KantCritiques.lean#L9200)
 
 ```lean
 ∃ grounds canSpecify,
@@ -626,7 +626,7 @@ opening(p) ⟶ (∃(c : C) . immediateAtFirst(p) ∧ lastResult(p) ∧ confirmed
 
 第 17 节所说的立场是思维以自身为对象。这里把第 574 节所说逻辑的东西读成这一要求的实现。起初直接和终点得到证实各有其时。
 
-[Lean 4 · theStandpointRecoveredInScience](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1571)
+[Lean 4 · theStandpointRecoveredInScience](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1634)
 
 ```lean
 ∀ (P C : Type) (opening immediateAtFirst lastResult : P → Prop) (confirmedIn : P → C → Prop),
@@ -664,7 +664,7 @@ secondPremise(f))) ⟶ ∀(j : MediatingFigure) . included(j)
 
 各前提按所联的两项来记。第 189 节说中介的完成还只是在自身中，表现为相互预设的中介所成的圆圈。这里追踪各格的依存关系。
 
-[Lean 4 · theCircleOfMediations](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1584)
+[Lean 4 · theCircleOfMediations](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1647)
 
 ```lean
 ∀ (included : PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.MediatingFigure → Prop),
@@ -713,7 +713,7 @@ s) ∧ middle(three, r) ∧ manifestation(one, r) ∧ manifestation(two, r))
 
 one、two、three 指原文的三次推论。前两次也就是末节回指的两种显现。每个称谓的所指沿用到下一次推论。末项所用的是第 577 节的自知理性。
 
-[Lean 4 · natureAndSpiritInTheThreeSyllogisms](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1603)
+[Lean 4 · natureAndSpiritInTheThreeSyllogisms](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1666)
 
 ```lean
 ∀ (S T : Type) (middle presupposed universalEnd manifestation : S → T → Prop) (one two three : S)
@@ -847,13 +847,13 @@ lessIndustry(p))) ↔ (∃(p : P) (g : G) . seeksAmong(p) ∧ inSurplus(g) ∧ l
 
 ## C22
 
-**Why an absolute beginning cannot already be determinate**
+**Determination and mediation at the absolute beginning**
 
-Hegel · Science of Logic · [GW 11, 33, 36–38, the argument from the absolute beginning](<https://hegel.idealismedition.com/text.html?work=gw-11>)
+Hegel · Science of Logic · [GW 11, 33, 36–38](<https://hegel.idealismedition.com/text?work=gw-11>)
 
 [逐条核读](../../corpus/notes/entries/07-WdL.md#1447) · [本章](../../corpus/systems/Hegel.md)
 
-An analysis of the representation of a beginning can turn up a relation between what is already there and what is yet to be. Taking this concrete unity as the immediate beginning would presuppose the mediation that produced it. At GW 11, 38 Hegel says that the beginning is to be no result.
+On page 33 Hegel considers a determination relative to something else and a distinction within the beginning itself. Each would relate different terms, introducing mediation. On pages 36–38 he considers an analysis of the familiar representation of a beginning. The concrete unity disclosed by the analysis already presupposes a movement of mediation.
 
 [Further reading and proofs](../../corpus/READINGS.md#c22)
 
@@ -869,9 +869,9 @@ An analysis of the representation of a beginning can turn up a relation between 
 
 **Scope of the reconstruction**
 
-分析把规定所作的区分分为对外的区别与内部差别，要求每项规定至少占一种，每种区分都须有相应中介。附证放开分类的数目，仍要求对每项规定都能找出一项需要中介的区分。
+每一规定都须引入对外或内部的区别，每一种区别都涉及中介。在排除这些中介的条件下，开端没有任何这样的规定。附证 beginningWithOpenModes 将这一步推广到任意多种区别。
 
-[Lean 4 · unmediatedBeginning](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L92)
+[Lean 4 · unmediatedBeginning](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L93)
 
 ```lean
 ∀ {F : Type} {p : F → Prop} (a : PhilosophyLean.HegelLogic.Analysis p),
@@ -880,13 +880,13 @@ An analysis of the representation of a beginning can turn up a relation between 
 
 ## C23
 
-**How pure being and pure nothing agree in content**
+**Pure being and pure nothing in empty intuition and thought**
 
-Hegel · Science of Logic · [GW 11, 33, 43–45, from the absolute beginning to sameness of content](<https://hegel.idealismedition.com/text.html?work=gw-11>)
+Hegel · Science of Logic · [GW 11, 33, 43–44](<https://hegel.idealismedition.com/text?work=gw-11>)
 
 [逐条核读](../../corpus/notes/entries/07-WdL.md#1450) · [本章](../../corpus/systems/Hegel.md)
 
-The descriptions of pure being and pure nothing each withhold determinate content. Agreement on the recorded marks follows. The names still occupy different places in the exposition.
+Section A describes pure being as empty intuition and empty thought. Section B says that intuiting or thinking nothing has a meaning. It identifies this very intuition or thinking as empty, just as in the account of pure being. The proof takes the absence of any determinate content in pure nothing as a premise from section B.
 
 [Further reading and proofs](../../corpus/READINGS.md#c23)
 
@@ -903,9 +903,9 @@ EmptyContent(nothing) ⟶ SameContent(being, nothing) ∧ ¬Difference(nothing, 
 
 **Scope of the reconstruction**
 
-纯有的内容为空是从开端分析和无中介推出的。纯无的内容为空另列作前提，依据是纯无段对空的直观与思维的说明。逐一比对规定还未涉及过渡。
+纯有的无规定性由第 33 页的开端论证得到，纯无的无规定性另从第 44 页取作前提。两者在逐项比较所列规定时相同。
 
-[Lean 4 · fromOpeningToSameness](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L124)
+[Lean 4 · fromOpeningToSameness](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L129)
 
 ```lean
 ∀ {F : Type} {being nothing : F → Prop} (a : PhilosophyLean.HegelLogic.Analysis being),
@@ -916,13 +916,13 @@ EmptyContent(nothing) ⟶ SameContent(being, nothing) ∧ ¬Difference(nothing, 
 
 ## C24
 
-**Why sameness of content leaves transition open**
+**The transition into the other and its representation by a relation**
 
-Hegel · Science of Logic · [GW 11, 44–45, sameness of content and transition](<https://hegel.idealismedition.com/text.html?work=gw-11>)
+Hegel · Science of Logic · [GW 11, 44, 49–51](<https://hegel.idealismedition.com/text?work=gw-11>)
 
 [逐条核读](../../corpus/notes/entries/07-WdL.md#1452) · [本章](../../corpus/systems/Hegel.md)
 
-At GW 11, 44–45 Hegel says that being and nothing have each already passed into the other. He insists on their absolute distinction and the immediate vanishing of each in its opposite. The test asks what can be inferred from agreement on a list of determinations when no rule connects that list to the transition relation.
+Hegel writes that each has already passed into the other. Each vanishes immediately in its opposite, and their truth is this movement. On page 49 he treats the proposition expressing sameness as containing both determinations in their distinction. The formal test fixes a list of marks and varies an independently supplied relation on two positions.
 
 [Further reading and proofs](../../corpus/READINGS.md#c24)
 
@@ -939,9 +939,9 @@ Prop) . BothWays(r) ∧ ¬BothWays(s))
 
 **Scope of the reconstruction**
 
-公式中第二种关系只须并非两向同时成立。证明选的是两个方向都不通的见证，还把两处内容取空。范围检验改用相同的非空内容。若只剩两个位置，另要求处处有去处且不得停在原位，附证已能推出双向通达，无须比较内容。
+两处同具空的内容。证明另给两种关系，分别联系内容相同而位置有别的两项和内容相同且位置相同的两项。由此一项双向通达，另一项并不双向通达。黑格尔在第 44 页正面写出各自立即消逝在对方中，补证 vanishingInTheOther 直接取这一句为前提。
 
-[Lean 4 · transitionUnderdetermined](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L153)
+[Lean 4 · transitionUnderdetermined](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L161)
 
 ```lean
 ∃ v,
@@ -951,186 +951,188 @@ Prop) . BothWays(r) ∧ ¬BothWays(s))
 
 ## C25
 
-**Marks that distinguish zero from one**
+**Parts of the boundaries already drawn**
 
-Frege · The Foundations of Arithmetic · [§88, pp. 100–101, especially p. 100 n. ** (Gutenberg n. 103). Compare §§74–78](<https://www.gutenberg.org/ebooks/48312>)
+Frege · The Foundations of Arithmetic · [§88, pp. 99–101, especially p. 100 n. ** (Gutenberg n. 103)](<https://www.gutenberg.org/ebooks/48312>)
 
 [逐条核读](../../corpus/notes/entries/08-Frege.md#1917) · [本章](../../corpus/systems/Frege.md)
 
-Frege questions the idea that an analytic judgment merely extracts a mark from a subject concept. His geometrical comparison concerns the boundaries drawn by definitions. The footnote also covers disjunction. The test with zero and one uses earlier definitions to illustrate that argument.
+In §88 Frege represents a concept defined by coordinate marks by the common part of their regions. The double-asterisk note on p. 100 also covers disjunction. In the local reconstruction a point is on a boundary if membership changes relative to that point in every neighbourhood. Intersection lets one combine the two neighbourhoods on which the constituents are constant.
 
 [Further reading and proofs](../../corpus/READINGS.md#c25)
 
 **Formal logic**
 
 ```text
-∀(A, I : 𝒰[u]) (C : Counting(A, A)) (test : I → A → Prop) . (∀(i : I) . test(i,
-zero(C)) ↔ test(i, one(C))) ⟶ ¬(∃(m : Marks(I)) . ∀(x : A) . satisfies(test, x, m) ↔
-(∃(d : A) . Next(C, d, x)))
+∀(A, I : 𝒰[u]) (test : I → A → Prop) (N : (A → Prop) → Prop) (x : A) (m : Marks(I))
+. (∀(U, V : A → Prop) . N(U) ⟶ N(V) ⟶ N(λ(y : A) . U(y) ∧ V(y))) ⟶
+boundaryAt(N,x,λ(y : A) . satisfies(test,y,m)) ⟶ (∃(i : I) . usedMark(i,m) ∧
+boundaryAt(N,x,test(i)))
 ```
 
 **Back-translation**
 
-若每个给定标志对零与一的判定相同，就不能用这些标志构成一个条件，使它恰好识别有前驱的对象。
+给定一点及其邻域，邻域能两两取交。若有限次取交、并所得的区域在此点有边界，就有一项实际用到的标志也在此点有边界。
 
 **Scope of the reconstruction**
 
-Marks 从各个标志出发，有限次用合取和析取组合。一紧接零，零却没有直接前项。若初始标志一概不能区分零和一，这两种组合都划不出所求的边界。
+将界点写为每个邻域内都有一点同本点的归属不同。若两项各在一个邻域中归属不变，它们在两个邻域的交内都不变，因而合取、析取也不变。逐层回推到原有标志。
 
-[Lean 4 · newBoundary](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L4322)
+[Lean 4 · boundaryFromConstituentMarks](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L4422)
 
 ```lean
-∀ {A I : Type u} (C : PhilosophyLean.Frege.Book.Counting A A) (test : I → A → Prop),
-  (∀ (i : I), test i C.zero ↔ test i (PhilosophyLean.Frege.Book.one C)) →
-    ¬∃ m, ∀ (x : A), PhilosophyLean.Frege.Book.Series.satisfies test x m ↔ ∃ d, C.Next d x
+∀ (A I : Type u) (test : I → A → Prop) (N : (A → Prop) → Prop) (x : A) (m : PhilosophyLean.Frege.Book.Series.Marks I),
+  (∀ (U V : A → Prop), N U → N V → N fun y => U y ∧ V y) →
+    (PhilosophyLean.Frege.Book.Series.boundaryAt N x fun y => PhilosophyLean.Frege.Book.Series.satisfies test y m) →
+      ∃ i, PhilosophyLean.Frege.Book.Series.usedMark i m ∧ PhilosophyLean.Frege.Book.Series.boundaryAt N x (test i)
 ```
 
 ## C26
 
-**Two functions with the same range can differ in continuity**
+**A universal judgment and an assertion of existence**
 
-Frege · The Foundations of Arithmetic · [§88, p. 100. Modern neighbourhood model of the continuity example](<https://www.gutenberg.org/ebooks/48312>)
+Frege · The Foundations of Arithmetic · [§§53, 88, pp. 64–65, 99–100. Compare §§74–75, pp. 87–89](<https://www.gutenberg.org/ebooks/48312>)
 
 [逐条核读](../../corpus/notes/entries/08-Frege.md#2012) · [本章](../../corpus/systems/Frege.md)
 
-Frege names continuity as a case in which the determinations work together. This pair of functions is our example of how assigning the same range can fail to capture the way inputs and outputs covary.
+Frege considers a universal affirmative in which the predicate concept might be contained in the subject concept. He asks how that account would apply to an existential judgment. We use his statement in §53 about affirming existence to compare the two forms. One counts exceptions to a universal, the other counts instances of a conjunction.
 
 [Further reading and proofs](../../corpus/READINGS.md#c26)
 
 **Formal logic**
 
 ```text
-(∀(m : Marks(𝔹)) . satisfies(hits, π₁, m) ↔ satisfies(hits, π₂, m)) ∧ atPoint(near,
-disc, π₁, ⟨false, false⟩) ∧ ¬atPoint(near, disc, π₂, ⟨false, false⟩)
+∀(A, B : 𝒰) (C : Counting(A,B)) (F, P : A → Prop) . ((∀(x : A) . F(x) ⟶ P(x)) ↔
+Counting.count(C,λ(x : A) . F(x) ∧ ¬P(x)) = Counting.zero(C)) ∧ ((∃(x : A) . F(x) ∧
+P(x)) ↔ Counting.count(C,λ(x : A) . F(x) ∧ P(x)) ≠ Counting.zero(C))
 ```
 
 **Back-translation**
 
-在这个二元坐标例里，每个由取值标志组成的测试对两个投影给出相同结果。第一个投影在指定点连续，第二个却不连续。
+「每个 F 都是 P」相当于「是 F 而非 P」的数为零。「有的 F 是 P」相当于「既是 F 也是 P」的数非零。
 
 **Scope of the reconstruction**
 
-标志只问某个值能否取到。两投影都能取到两个值。在（假，假）处，任一输入邻域都含（假，真），第一坐标不变而第二坐标已变。此例中的邻域和测试族由我们选定。
+把 §53 的存在说法用于 §88 提到的两种句式。第一句排除反例，第二句要有共同实例。由前一概念为空恢复全称肯定时使用经典推理。
 
-[Lean 4 · richerTest](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L11934)
+[Lean 4 · universalAndExistentialJudgments](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12109)
 
 ```lean
-(∀ (m : PhilosophyLean.Frege.Book.Series.Marks Bool),
-    PhilosophyLean.Frege.Book.Series.satisfies PhilosophyLean.Frege.Book.Neighbourhood.hits Prod.fst m ↔
-      PhilosophyLean.Frege.Book.Series.satisfies PhilosophyLean.Frege.Book.Neighbourhood.hits Prod.snd m) ∧
-  PhilosophyLean.Frege.Book.Neighbourhood.atPoint PhilosophyLean.Frege.Book.Neighbourhood.near
-      PhilosophyLean.Frege.Book.Neighbourhood.disc Prod.fst (false, false) ∧
-    ¬PhilosophyLean.Frege.Book.Neighbourhood.atPoint PhilosophyLean.Frege.Book.Neighbourhood.near
-        PhilosophyLean.Frege.Book.Neighbourhood.disc Prod.snd (false, false)
+∀ (A B : Type) (C : PhilosophyLean.Frege.Book.Counting A B) (F P : A → Prop),
+  ((∀ (x : A), F x → P x) ↔ (C.count fun x => F x ∧ ¬P x) = C.zero) ∧
+    ((∃ x, F x ∧ P x) ↔ (C.count fun x => F x ∧ P x) ≠ C.zero)
 ```
 
 ## C27
 
-**Composing two judgments of continuity**
+**Removing an instance of the given concept**
 
-Frege · The Foundations of Arithmetic · [§§88–90, pp. 100–103. Modern composition test](<https://www.gutenberg.org/ebooks/48312>)
+Frege · The Foundations of Arithmetic · [§§73, 76, 78, pp. 85–86, 89–92. Read with §88, p. 101](<https://www.gutenberg.org/ebooks/48312>)
 
 [逐条核读](../../corpus/notes/entries/08-Frege.md#1918) · [本章](../../corpus/systems/Frege.md)
 
-Frege names continuity as a fruitful definition whose determinations work together. In this modern test a neighbourhood in the final space determines the choice of an intermediate neighbourhood, which in turn sets the task for the first map. Frege gives no neighbourhood proof of composition in §§88–90.
+The concept in the definition of immediate succession in §76 is quantified over. Given that the number of G immediately follows the number of F, choose the concept H and the instance a furnished by that definition. A matching sends a to an instance of G. Deleting the two matched objects permits G itself to supply the witness, an application here of the combination of definitions discussed in §88.
 
 [Further reading and proofs](../../corpus/READINGS.md#c27)
 
 **Formal logic**
 
 ```text
-∀(X, Y, Z : 𝒰) (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (W : Z → (Z →
-Prop) → Prop) (f : X → Y) (g : Y → Z) (x : X) . atPoint(U, V, f, x) ⟶ atPoint(V, W,
-g, f(x)) ⟶ atPoint(U, W, λ(a : X) . g(f(a)), x)
+∀(A, B : 𝒰) (C : Counting(A,B)) (F, G : A → Prop) .
+Counting.Next(C,Counting.count(C,F),Counting.count(C,G)) ↔ (∃(x : A) . G(x) ∧
+Equinumerous(without(G,x),F))
 ```
 
 **Back-translation**
 
-若第一个函数在给定点连续，第二个函数在第一函数给出的像点连续，则它们的复合在原点连续。
+G 的数紧接在 F 的数之后，恰当能在 G 之下取出一项，使余下的概念与 F 等数。
 
 **Scope of the reconstruction**
 
-从终点逐次选回中间邻域和起点邻域就得到复合的条件。式中的三个集合族甚至无须满足通常的邻域系公理。
+§76 给出的见证可以是另一个与 G 等数的概念。借配对把原来取出的对象移到 G 下，两端各去一项，余下的仍可配齐，才得到关于指定的 G 的说法。
 
-[Lean 4 · composite](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L11918)
+[Lean 4 · successionByDeletingFromTheGivenConcept](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12092)
 
 ```lean
-∀ {X Y Z : Type} (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (W : Z → (Z → Prop) → Prop) (f : X → Y) (g : Y → Z)
-  (x : X),
-  PhilosophyLean.Frege.Book.Neighbourhood.atPoint U V f x →
-    PhilosophyLean.Frege.Book.Neighbourhood.atPoint V W g (f x) →
-      PhilosophyLean.Frege.Book.Neighbourhood.atPoint U W (fun a => g (f a)) x
+∀ (A B : Type) (C : PhilosophyLean.Frege.Book.Counting A B) (F G : A → Prop),
+  C.Next (C.count F) (C.count G) ↔
+    ∃ x, G x ∧ PhilosophyLean.Frege.Equinumerous (PhilosophyLean.Frege.Book.without G x) F
 ```
 
 ## C28
 
-**When a preimage is itself a neighborhood**
+**A number immediately following itself**
 
-Frege · The Foundations of Arithmetic · [§§88, 90, pp. 100–103. Inverse images in the modern reconstruction](<https://www.gutenberg.org/ebooks/48312>)
+Frege · The Foundations of Arithmetic · [§§76, 83–84, pp. 89–90, 95–97. Compare §88, p. 101](<https://www.gutenberg.org/ebooks/48312>)
 
 [逐条核读](../../corpus/notes/entries/08-Frege.md#2013) · [本章](../../corpus/systems/Frege.md)
 
-In our reconstruction of the example in §88 the order of the quantifiers matters. Replacing a neighbourhood contained in an inverse image with the whole inverse image uses upward closure. This is a requirement of the chosen mathematical language.
+Section 83 requires that no finite number follow itself. Frege says in §84 that the number of finite numbers does follow itself. Taking the same concept in both places of the preceding deletion criterion gives a route to this conclusion. In same-domain counting, pair the finite numbers with their successors and delete zero.
 
 [Further reading and proofs](../../corpus/READINGS.md#c28)
 
 **Formal logic**
 
 ```text
-∀(X, Y : 𝒰) (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (f : X → Y) (x :
-X) . (∀(s, t : X → Prop) . U(x, s) ⟶ (∀(a : X) . s(a) ⟶ t(a)) ⟶ U(x, t)) ⟶
-(atPoint(U, V, f, x) ↔ (∀(t : Y → Prop) . V(f(x), t) ⟶ U(x, λ(a : X) . t(f(a)))))
+∀(A, B : 𝒰) (C : Counting(A,B)) (F : A → Prop) . (∃(x : A) . F(x) ∧
+Equinumerous(without(F,x),F)) ↔
+Counting.Next(C,Counting.count(C,F),Counting.count(C,F)) ∧
+¬Counting.Finite(C,Counting.count(C,F))
 ```
 
 **Back-translation**
 
-若一个点的邻域向扩大后的集合封闭，则函数在该点连续，当且仅当像点的每个邻域取逆像后都是原点的邻域。
+能从 F 下去掉一项仍与 F 等数，恰当 F 的数紧接自身而且不在有限数列中。
 
 **Scope of the reconstruction**
 
-原点指给定的 x。从逆像含有一个输入邻域到逆像本身也是邻域，这一方向可用扩大封闭。反向只须拿逆像本身作见证。
+用同一个 F 占据紧接两端的概念位置，再由 §83 的无环性排除有限。反向只用自接。§84 说 ∞₁ 跟随自身。这里取「有限数」为 F，删去零，即可补出紧接自身这一步。
 
-[Lean 4 · inverseImage](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L11948)
+[Lean 4 · selfSuccessionAndInfinity](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12123)
 
 ```lean
-∀ {X Y : Type} (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (f : X → Y) (x : X),
-  (∀ (s t : X → Prop), U x s → (∀ (a : X), s a → t a) → U x t) →
-    (PhilosophyLean.Frege.Book.Neighbourhood.atPoint U V f x ↔ ∀ (t : Y → Prop), V (f x) t → U x fun a => t (f a))
+∀ (A B : Type) (C : PhilosophyLean.Frege.Book.Counting A B) (F : A → Prop),
+  (∃ x, F x ∧ PhilosophyLean.Frege.Equinumerous (PhilosophyLean.Frege.Book.without F x) F) ↔
+    C.Next (C.count F) (C.count F) ∧ ¬C.Finite (C.count F)
 ```
 
 ## C29
 
-**Singleton neighborhoods separate the two formulations**
+**Two series ending in finite numbers**
 
-Frege · The Foundations of Arithmetic · [§90, pp. 102–103. Modern test of an omitted closure condition](<https://www.gutenberg.org/ebooks/48312>)
+Frege · The Foundations of Arithmetic · [§§81–83, 91, pp. 94–96, 103–104. See also Begriffsschrift (1879), pp. 86–87, formula (133)](<https://www.gutenberg.org/ebooks/48312>)
 
 [逐条核读](../../corpus/notes/entries/08-Frege.md#2014) · [本章](../../corpus/systems/Frege.md)
 
-The singleton family tests our abbreviation in case 28. It deliberately lacks upward closure. At §90 Frege is assessing the work still required to show that arithmetic is analytic. The example below concerns only our modern rendering of continuity.
+Frege cites the last numbered formula of the Begriffsschrift for the comparison of two terms following the same starting point. Apply it to finite numbers following zero. Membership in a series also includes identity, so the possibility of a term equal to zero needs a separate step. The inclusion of one series in the other is a consequence drawn here.
 
 [Further reading and proofs](../../corpus/READINGS.md#c29)
 
 **Formal logic**
 
 ```text
-∃(U : 𝔹 → (𝔹 → Prop) → Prop) . atPoint(U, disc, id, false) ∧ ¬(∀(t : 𝔹 → Prop) .
-disc(false, t) ⟶ U(false, λ(a : 𝔹) . t(id(a))))
+∀(A : 𝒰) (C : Counting(A,A)) (m, y : A) . Counting.Finite(C,m) ⟶
+Counting.Finite(C,y) ⟶ (∀(z : A) . Reach(Counting.Next(C),z,m) ⟶
+Reach(Counting.Next(C),z,y)) ∨ (∀(z : A) . Reach(Counting.Next(C),z,y) ⟶
+Reach(Counting.Next(C),z,m))
 ```
 
 **Back-translation**
 
-能给二元域选一个邻域族，使恒等映射在指定点按上述逐个选取的定义连续，但某个目标邻域的逆像不属于这个族。
+任给两个有限数，取分别以它们为末项的系列，总有一段包含在另一段中。
 
 **Scope of the reconstruction**
 
-证明中输入集合必须含本点而不含另一点。输出取全域，逆像也是全域，虽含合格的单点集合，自己却不合格。这个集合族缺少通常邻域系的扩大封闭。
+§91 引式 133 说的是共同起点以后的两项可比较。这里用在从零起的列。若一项正是零，须另取 §81 允许相同的条款。其余情形由该式和跟随的传递得到包含。
 
-[Lean 4 · expansionLimit](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L11958)
+[Lean 4 · nestedSegmentsOfFiniteNumbers](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12135)
 
 ```lean
-∃ U,
-  PhilosophyLean.Frege.Book.Neighbourhood.atPoint U PhilosophyLean.Frege.Book.Neighbourhood.disc id false ∧
-    ¬∀ (t : Bool → Prop), PhilosophyLean.Frege.Book.Neighbourhood.disc false t → U false fun a => t (id a)
+∀ (A : Type) (C : PhilosophyLean.Frege.Book.Counting A A) (m y : A),
+  C.Finite m →
+    C.Finite y →
+      (∀ (z : A), PhilosophyLean.Frege.Book.Reach C.Next z m → PhilosophyLean.Frege.Book.Reach C.Next z y) ∨
+        ∀ (z : A), PhilosophyLean.Frege.Book.Reach C.Next z y → PhilosophyLean.Frege.Book.Reach C.Next z m
 ```
 
 ## C30
@@ -1161,7 +1163,7 @@ incompatible(q, q)) ↔ p ∨ q) ∧ (incompatible(p, incompatible(q, q)) ↔ p 
 
 四个等价式在经典逻辑中按真假分情况证明。例如从两个否定不同时为真得到析取，需要把双重否定消去。这里的蕴涵写作 Lean 条件，C31 起按书中约定展开为否定前件与后件的析取。
 
-[Lean 4 · incompatibilityBasis](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1080)
+[Lean 4 · incompatibilityBasis](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1143)
 
 ```lean
 ∀ (p q : Prop),
@@ -1201,7 +1203,7 @@ Russell distinguishes the simple interchange of two disjuncts in principle (3) f
 
 前两项交换，末项不动。以非 p 和非 q 占前两处，就从 p 蕴涵（q 蕴涵 r）转到 q 蕴涵（p 蕴涵 r）。
 
-[Lean 4 · fourth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12037)
+[Lean 4 · fourth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12227)
 
 ```lean
 ∀ (p q r : Prop), PhilosophyLean.Russell.Book.implies (p ∨ q ∨ r) (q ∨ p ∨ r)
@@ -1233,7 +1235,7 @@ The fifth principle holds one disjunct fixed as an implication changes the other
 
 令 p₁、p₂、p₃ 依次表示 p 蕴涵 q、q 蕴涵 r、p 蕴涵 r。两处同添非 p，得到的 A 是 p₂ 蕴涵（p₁ 蕴涵 p₃）。
 
-[Lean 4 · fifth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12043)
+[Lean 4 · fifth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12233)
 
 ```lean
 ∀ (p q r : Prop),
@@ -1267,7 +1269,7 @@ Russell gives this proof to explain two uses of a principle of deduction. The in
 
 第四条的实例 B 以前一步 A 为前件，以 p₁ 蕴涵（p₂ 蕴涵 p₃）为后件。分离时真正交给规则的两项是 A 和 B。
 
-[Lean 4 · ordered_chain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12048)
+[Lean 4 · ordered_chain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12238)
 
 ```lean
 ∀ (p q r : Prop),
@@ -1301,7 +1303,7 @@ Our shorter proof starts with the two implications available separately. Russell
 
 给定的两个前提由 Lean 函数箭头传入。在 q 蕴涵 r 的两端同添非 p，就能用手头已有的 p 蕴涵 q 作分离。C33 要直接取得整个嵌套的蕴涵式。
 
-[Lean 4 · implicationChain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1099)
+[Lean 4 · implicationChain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1162)
 
 ```lean
 ∀ {p q r : Prop},
@@ -1310,13 +1312,13 @@ Our shorter proof starts with the two implications available separately. Russell
 
 ## C35
 
-**When a sign lets us recover a content**
+**Reading the symphony from the score**
 
-Wittgenstein · Tractatus Logico-Philosophicus · [4.01–4.0141, German PDF 110–111, English PDF 41–42](<https://www.gutenberg.org/ebooks/5740>)
+Wittgenstein · Tractatus Logico-Philosophicus · [4.011–4.0141, German pp. 62–64](<https://www.gutenberg.org/ebooks/5740>)
 
 [逐条核读](../../corpus/notes/entries/10-Wittgenstein.md#2978) · [本章](../../corpus/systems/Wittgenstein.md)
 
-At 4.011–4.0141 Wittgenstein starts from the appearance of a printed sentence and turns to notation, the record, the musical thought and sound waves. A general rule of projection accounts for their internal similarity. We isolate the condition under which the same record always gives the same specified information.
+At 4.011 a printed proposition hardly looks like a picture. Musical notation is another instance. Even sharps and flats, the apparent irregularities of 4.013, picture what they express. At 4.0141 the musician reads a symphony from a score. Given the signs and what is to be read, a function that does this exists just when the same signs always give the same content.
 
 [Further reading and proofs](../../corpus/READINGS.md#c35)
 
@@ -1329,13 +1331,13 @@ e(t) ⟶ m(s) = m(t))
 
 **Back-translation**
 
-从实际出现的记录能读出指定资料，当且仅当任意两个场合只要记录相同，资料也相同。
+要有一种读法能从实际产生的每份记录读出所记的内容，充要条件是只要记录一样，所记的内容也一样。
 
 **Scope of the reconstruction**
 
-读法只须在实际生成的记录上成功，其他输入可以不给结果。若相同记录总对应相同资料，就能从每种已出现的记录中选一个产生它的场合作代表，按代表给出读法。音乐家实际使用的投射规则还要说明怎样读谱和写谱。
+读法只须在实际生成的记录上成功，其他输入可以不给结果。证明从产生同一记录的场合中任选一次作代表，取得这样的函数。音乐家读谱本有通则可循。附证从刻纹写成总谱，再从谱读回交响曲。
 
-[Lean 4 · usableRule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9598)
+[Lean 4 · usableRule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10113)
 
 ```lean
 ∀ {S A B : Type} (e : S → A) (m : S → B), PhilosophyLean.TractatusProjection.recoverable e m ↔ ∀ (s t : S), e s = e t → m s = m t
@@ -1343,13 +1345,13 @@ e(t) ⟶ m(s) = m(t))
 
 ## C36
 
-**Recovering a score from a record and a record from a score**
+**Translating between the score and the record**
 
-Wittgenstein · Tractatus Logico-Philosophicus · [4.0141, the record, the symphony and the score](<https://www.gutenberg.org/ebooks/5740>)
+Wittgenstein · Tractatus Logico-Philosophicus · [4.014–4.0141, German p. 64](<https://www.gutenberg.org/ebooks/5740>)
 
 [逐条核读](../../corpus/notes/entries/10-Wittgenstein.md#2979) · [本章](../../corpus/systems/Wittgenstein.md)
 
-The musician reads a symphony from a score and a symphony can be derived from the groove. Applying the rule of projection gives notation again. We add a stronger question about retaining every distinction of the two inscriptions under translation.
+At 4.0141 the symphony can be derived both from the score and from the line on the record. The last sentence gives a translation from notation to record. If we specify what counts as the same notation and the same groove under translation, we can state the condition for translating in both directions just for instances of one symphony.
 
 [Further reading and proofs](../../corpus/READINGS.md#c36)
 
@@ -1364,13 +1366,13 @@ score(y))))
 
 **Back-translation**
 
-若刻纹和谱面各自足以读出乐曲，它们能相互恢复，当且仅当在演奏同一乐曲的任意两个场合，刻纹相同恰好等价于谱面相同。
+若从刻纹和谱都能读出交响曲，那么两者可相互读出，恰在记录同一交响曲的各个场合中，刻纹相同等价于谱相同时。
 
 **Scope of the reconstruction**
 
-两种记录都已能分清不同作品。要逐项互相恢复，还须在同一作品之内保留完全相同的区别。4.0141 从刻纹循规则再写成谱。附证给出从作品写回的那份谱。
+给定这两种记法，交响曲不同，谱必不同，刻纹也必不同。所以只需考察同一交响曲的各个场合。附证把总谱译成唱片的记法，再循刻纹经交响曲写回谱，说明来回之后仍能从谱读出原曲。
 
-[Lean 4 · discAndScore](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9612)
+[Lean 4 · discAndScore](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10129)
 
 ```lean
 ∀ {S A B C : Type} (disc : S → A) (score : S → B) (music : S → C),
@@ -1382,48 +1384,54 @@ score(y))))
 
 ## C37
 
-**Recognizing the music without recovering the score**
+**From the groove through the symphony to the score**
 
-Wittgenstein · Tractatus Logico-Philosophicus · [4.0141–4.016, the meaning of recovery](<https://www.gutenberg.org/ebooks/5740>)
+Wittgenstein · Tractatus Logico-Philosophicus · [4.0141, German p. 64](<https://www.gutenberg.org/ebooks/5740>)
 
 [逐条核读](../../corpus/notes/entries/10-Wittgenstein.md#2980) · [本章](../../corpus/systems/Wittgenstein.md)
 
-Wittgenstein describes deriving the score again by the first rule. We give the score one extra feature representing a choice of notation. Only the first feature is needed to recover the work. The example tests the stronger editorial demand that a transcription reproduce the particular spelling as well.
+At 4.0141 the 1921 printing, p. 213, has only a reference to supplement no. 72. In the 1922 passage one derives the symphony from the line on the gramophone record and then derives the score again by the first rule. Here that rule projects the symphony into notation. Reading the resulting score must yield the symphony the musician started with.
 
 [Further reading and proofs](../../corpus/READINGS.md#c37)
 
 **Formal logic**
 
 ```text
-[disc : 𝔹 × 𝔹 → 𝔹 ≔ λ(p : 𝔹 × 𝔹) . π₁(p)] recoverable(disc, π₁) ∧ recoverable(id,
-(π₁ : 𝔹 × 𝔹 → 𝔹)) ∧ ¬recoverable(disc, id)
+∀(P, D, M, S : 𝒰) (disc : P → D) (music : P → M) (play : D → M) (write : M → S)
+(read : S → M) . (∀(p : P) . play(disc(p)) = music(p)) ⟶ (∀(m : M) . read(write(m))
+= m) ⟶ recoverable(disc,write ∘ music) ∧ (∀(p : P) . read(write(music(p))) =
+play(disc(p))) ∧ (∀(p, q : P) . write(music(p)) = write(music(q)) ↔ music(p) =
+music(q))
 ```
 
 **Back-translation**
 
-把谱面记作两个二值特征，刻纹只记录第一个。两种记录都能确定第一项，刻纹却不能确定整个有序对。
+设循刻纹能得到所录的交响曲，依投射规则写成的谱又能读回所写的交响曲。于是从刻纹就能得到按这条规则写成的总谱。读这份谱，所得与循刻纹所得相同。两份这样的谱相同，恰在交响曲相同时。
 
 **Scope of the reconstruction**
 
-同一作品可用两种写法。附证另给一种约定的写谱法。按此法写后再读，读到的仍是原作。重写后仍得原谱，当且仅当这份谱本来就是该法可以写出的谱。
+按指定的投射规则写成的谱可以直接由刻纹取得。因为读谱能读回乐曲，相同的谱也就给出相同的交响曲。附证再说明从谱出发走完一趟，重得原谱的充要条件是这份谱本来就能依该规则写出。
 
-[Lean 4 · oneWorkTwoSpellings](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9621)
+[Lean 4 · scoreFromTheSymphony](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10141)
 
 ```lean
-let disc := fun p => p.fst;
-PhilosophyLean.TractatusProjection.recoverable disc Prod.fst ∧
-  PhilosophyLean.TractatusProjection.recoverable id Prod.fst ∧ ¬PhilosophyLean.TractatusProjection.recoverable disc id
+∀ (P D M S : Type) (disc : P → D) (music : P → M) (play : D → M) (write : M → S) (read : S → M),
+  (∀ (p : P), play (disc p) = music p) →
+    (∀ (m : M), read (write m) = m) →
+      PhilosophyLean.TractatusProjection.recoverable disc (write ∘ music) ∧
+        (∀ (p : P), read (write (music p)) = play (disc p)) ∧
+          ∀ (p q : P), write (music p) = write (music q) ↔ music p = music q
 ```
 
 ## C38
 
-**The direction of inference and the possibilities excluded**
+**The sense of the conclusion within that of the premise**
 
-Wittgenstein · Tractatus Logico-Philosophicus · [5.11–5.122, German PDF pp. 127–128. Compare the 1921 printing, p. 229](<https://www.gutenberg.org/ebooks/5740>)
+Wittgenstein · Tractatus Logico-Philosophicus · [5.11–5.122, German pp. 104–106. See also 4.463](<https://www.gutenberg.org/ebooks/5740>)
 
 [逐条核读](../../corpus/notes/entries/10-Wittgenstein.md#3024) · [本章](../../corpus/systems/Wittgenstein.md)
 
-At 5.12 the 1922 German text makes the truth grounds of the second proposition, q, truth grounds of the first, p. The 1921 printing on p. 229 puts the two ordinals in the opposite order. The 1922 order agrees with 5.11. When p follows from q, 5.122 places the sense of p within the sense of q.
+At 5.12 the 1922 German text makes all truth-grounds of the second proposition, q, truth-grounds of the first, p. The 1921 printing on p. 229 interchanges the ordinals. The 1922 order agrees with 5.11. When p follows from q, 5.122 places the sense of p within the sense of q.
 
 [Further reading and proofs](../../corpus/READINGS.md#c38)
 
@@ -1435,13 +1443,13 @@ At 5.12 the 1922 German text makes the truth grounds of the second proposition, 
 
 **Back-translation**
 
-以排除的赋值表示内容时，从单独的 q 能推出 p，当且仅当 p 的内容包含在 q 的内容中。
+以句子排除的可能表示它的内容，从 q 推出 p，恰在 p 的内容包含于 q 的内容中时。
 
 **Scope of the reconstruction**
 
-依 1922 年版，令 q 真的每个赋值也令 p 真。改用被排除的赋值表示内容，包含方向随取补而反转。5.12 用 wenn 引出一个条件，式中的充要关系来自对单前提推出与内容包含的定义。
+依 1922 年版，令 q 真的每个赋值也令 p 真。参照 4.463，以被排除的赋值表示内容，包含方向便随取补而反转。5.12 用 wenn 引出一个条件，式中的充要关系来自对单前提推出与内容包含的定义。
 
-[Lean 4 · senseInclusion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L125)
+[Lean 4 · senseInclusion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L155)
 
 ```lean
 ∀ {A : Type} (q p : PhilosophyLean.Wittgenstein.Formula A),
@@ -1450,13 +1458,13 @@ At 5.12 the 1922 German text makes the truth grounds of the second proposition, 
 
 ## C39
 
-**When a single bipolar proposition can assert both claims**
+**A proposition that affirms both propositions**
 
-Wittgenstein · Tractatus Logico-Philosophicus · [5.11–5.1241, English PDF 58–59, German PDF 127–128](<https://www.gutenberg.org/ebooks/5740>)
+Wittgenstein · Tractatus Logico-Philosophicus · [5.124–5.1241, German p. 106. See also 4.46–4.463](<https://www.gutenberg.org/ebooks/5740>)
 
 [逐条核读](../../corpus/notes/entries/10-Wittgenstein.md#3023) · [本章](../../corpus/systems/Wittgenstein.md)
 
-The conjunction at 5.1241 illustrates how a single proposition can affirm both propositions. The qualification concerning sense motivates checking that the proposed conjunction can be true and can be false.
+By 5.124 a proposition affirms every proposition that follows from it. The conjunction at 5.1241 affirms both p and q. The next sentence calls them opposed if no meaningful proposition affirms both. We use 4.46–4.463 to interpret that qualification in terms of having both a true case and a false case.
 
 [Further reading and proofs](../../corpus/READINGS.md#c39)
 
@@ -1470,13 +1478,13 @@ Ground(q, w)))
 
 **Back-translation**
 
-若 p 既能真又能假，则存在一个既能真又能假且同时推出 p、q 的命题，当且仅当有一个赋值同时使 p 和 q 成立。
+若 p 能真也能假，就有一个能真能假的句子同时推出 p、q，当且仅当 p、q 有共同的真值根据。
 
 **Scope of the reconstruction**
 
-只要能给出一个使 p、q 同真的赋值，合取就可真。另取一个使 p 为假的赋值，合取就可假，无须另行假定 q 也可假。这里参照 4.46，把有意义（sinnvoll）具体化为既可能真也可能假。
+参照 4.46–4.463，把有意义（sinnvoll）落实为能真也能假。若有一个这样的句子同时肯定两者，从它取一个真例就得到共同根据。反过来用合取，拿共同根据作它的真例，再取 p 的一个假例作它的假例。
 
-[Lean 4 · commonAssertion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L1954)
+[Lean 4 · commonAssertion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L2081)
 
 ```lean
 ∀ {A : Type} {p q : PhilosophyLean.Wittgenstein.Formula A},
@@ -1513,7 +1521,7 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 Reports 只把三个数分别定为 3、2、4。抵触来自另加的合计规则。附证把抵触当作前提，才得到算术句进入知识领域的结论。归入这一领域与断定句子为真分属两步。
 
-[Lean 4 · apple_rule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9156)
+[Lean 4 · apple_rule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9668)
 
 ```lean
 PhilosophyLean.Aufbau.Boundary.Reports 3 2 4 ∧ ¬∃ x y z, PhilosophyLean.Aufbau.Boundary.Reports x y z ∧ z = x + y
@@ -1546,7 +1554,7 @@ We vary the convention used to count the apples. Counting one apple in both stoc
 
 准许两人共同占有是这里增设的变例。分别计数时同一只苹果可能算了两遍，合计时只算一次。改变的是报告中合计的算法，三加二仍等于五。
 
-[Lean 4 · apples](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10027)
+[Lean 4 · apples](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10604)
 
 ```lean
 ∀ (shared : Nat), shared ≤ 2 → (3 + 2 = 4 + shared ↔ shared = 1) ∧ (3 + 2 - shared = 5 ↔ shared = 0)
@@ -1580,7 +1588,7 @@ C(p)) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ C(p))
 
 R 可把一组材料与一项判断联系起来，材料不必只有一项，式中也未要求它有限。归纳用到每项根据均已在域内。判断是真是假、具体联系是否构成证实或抵触，仍须另查。
 
-[Lean 4 · minimal](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9131)
+[Lean 4 · minimal](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9643)
 
 ```lean
 ∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} (C : A → Prop),
@@ -1616,7 +1624,7 @@ InField(seed, R, p)
 
 这里直接假定 R 对整个起始范围和该判断成立。单说判断来自启示还没有给出证实或抵触关系。即使找到了这样的关系，判断进入知识领域，真假仍待考察。
 
-[Lean 4 · contact](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9149)
+[Lean 4 · contact](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9661)
 
 ```lean
 ∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} {p : A}, R seed p → PhilosophyLean.Aufbau.Boundary.InField seed R p
@@ -1650,7 +1658,7 @@ I(q))) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ ¬I(p))
 
 岛内各项起初都不在域中。此后每次要引入岛内一项都须先有岛内材料，这就截断了所有间接路线。仅仅同起点没有直接联系还不够。若用来解释不可言说的内容，仍须论证隔绝条件，区分体验状态和所称的内容。
 
-[Lean 4 · island](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9140)
+[Lean 4 · island](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9652)
 
 ```lean
 ∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} (I : A → Prop),

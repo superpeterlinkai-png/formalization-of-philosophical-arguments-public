@@ -64,7 +64,7 @@
 
 ### sun
 
-[《未来形而上学导论》§20，AA IV 301 脚注](<https://www.korpora.org/Kant/aa04/301.html>) · [正文第 49 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L49) · [Lean 第 40 行](../arguments/Kant.lean#L40)
+[《未来形而上学导论》§20，AA IV 301 脚注](<https://www.korpora.org/Kant/aa04/301.html>) · [正文第 71 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L71) · [Lean 第 40 行](../arguments/Kant.lean#L40)
 
 > wenn die Sonne den Stein bescheint, so wird er warm
 
@@ -84,7 +84,7 @@
 
 ### filling
 
-[《纯粹理性批判》知觉的预料，AA III 156–157](<https://www.korpora.org/Kant/aa03/156.html>) · [正文第 65 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L65) · [Lean 第 118 行](../arguments/Kant.lean#L118)
+[《纯粹理性批判》知觉的预料，AA III 156–157](<https://www.korpora.org/Kant/aa03/156.html>) · [正文第 87 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L87) · [Lean 第 118 行](../arguments/Kant.lean#L118)
 
 > bei unveränderter extensiven Größe
 
@@ -104,7 +104,7 @@
 
 ### filings
 
-[《纯粹理性批判》经验思维的公设，AA III 189–190](<https://www.korpora.org/Kant/aa03/190.html>) · [正文第 93 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L93) · [Lean 第 132 行](../arguments/Kant.lean#L132)
+[《纯粹理性批判》经验思维的公设，AA III 189–190](<https://www.korpora.org/Kant/aa03/190.html>) · [正文第 115 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L115) · [Lean 第 132 行](../arguments/Kant.lean#L132)
 
 > Wahrnehmung des gezogenen Eisenfeiligs
 
@@ -122,7 +122,7 @@
 
 ### noumenon
 
-[《纯粹理性批判》现象与本体的区分，AA III 209.32–210.13](<https://www.korpora.org/Kant/aa03/209.html>) · [正文第 97 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L97) · [Lean 第 146 行](../arguments/Kant.lean#L146)
+[《纯粹理性批判》现象与本体的区分，AA III 209.32–210.13](<https://www.korpora.org/Kant/aa03/209.html>) · [正文第 119 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L119) · [Lean 第 146 行](../arguments/Kant.lean#L146)
 
 > von unserer Anschauungsart desselben abstrahiren
 
@@ -142,7 +142,7 @@
 
 ### species
 
-[《纯粹理性批判》先验辩证论附录，AA III 434–436](<https://www.korpora.org/Kant/aa03/434.html>) · [正文第 125 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L125) · [Lean 第 154 行](../arguments/Kant.lean#L154)
+[《纯粹理性批判》先验辩证论附录，AA III 434–436](<https://www.korpora.org/Kant/aa03/434.html>) · [正文第 147 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L147) · [Lean 第 154 行](../arguments/Kant.lean#L154)
 
 > keine Art als die unterste an sich selbst
 
@@ -160,7 +160,7 @@
 
 ### assent
 
-[《纯粹理性批判》纯粹理性的法规第三节，AA III 532–533](<https://www.korpora.org/Kant/aa03/533.html>) · [正文第 135 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L135) · [Lean 第 168 行](../arguments/Kant.lean#L168)
+[《纯粹理性批判》纯粹理性的法规第三节，AA III 532–533](<https://www.korpora.org/Kant/aa03/533.html>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L157) · [Lean 第 168 行](../arguments/Kant.lean#L168)
 
 > Meinen ist ein mit Bewußtsein sowohl subjectiv, als objectiv unzureichendes Fürwahrhalten
 
@@ -178,7 +178,7 @@
 
 ### missing
 
-[《纯粹理性批判》纯粹理性的建筑术，AA III 539.1–15](<https://www.korpora.org/Kant/aa03/539.html>) · [正文第 137 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L137) · [Lean 第 193 行](../arguments/Kant.lean#L193)
+[《纯粹理性批判》纯粹理性的建筑术，AA III 539.1–15](<https://www.korpora.org/Kant/aa03/539.html>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L159) · [Lean 第 193 行](../arguments/Kant.lean#L193)
 
 > ein jeder Theil bei der Kenntniß der übrigen vermißt werden kann
 
@@ -198,7 +198,7 @@
 
 ### typus
 
-[《实践理性批判》纯粹实践判断力的范型，AA V 69.20–37、70.1–18](<https://www.korpora.org/Kant/aa05/069.html>) · [正文第 171 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L171) · [Lean 第 219 行](../arguments/Kant.lean#L219)
+[《实践理性批判》纯粹实践判断力的范型，AA V 69.20–37、70.1–18](<https://www.korpora.org/Kant/aa05/069.html>) · [正文第 193 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L193) · [Lean 第 219 行](../arguments/Kant.lean#L219)
 
 > du gehörtest mit zu einer solchen Ordnung
 
@@ -218,7 +218,7 @@
 
 ### portion
 
-[《实践理性批判》最高善，AA V 110、125](<https://www.korpora.org/Kant/aa05/125.html>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L189) · [Lean 第 229 行](../arguments/Kant.lean#L229)
+[《实践理性批判》最高善，AA V 110、125](<https://www.korpora.org/Kant/aa05/125.html>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L211) · [Lean 第 229 行](../arguments/Kant.lean#L229)
 
 > genauen Übereinstimmung der Glückseligkeit mit der Sittlichkeit
 
@@ -238,7 +238,7 @@
 
 ### mechanism
 
-[《判断力批判》§70，AA V 387.3–388.14](<https://www.korpora.org/Kant/aa05/387.html>) · [正文第 279 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L279) · [Lean 第 247 行](../arguments/Kant.lean#L247)
+[《判断力批判》§70，AA V 387.3–388.14](<https://www.korpora.org/Kant/aa05/387.html>) · [正文第 301 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L301) · [Lean 第 247 行](../arguments/Kant.lean#L247)
 
 > soweit ich kann, nachforschen
 
@@ -258,7 +258,7 @@
 
 ### loan
 
-[《道德形而上学奠基》第二章第二例，AA IV 422.15–36](<https://www.korpora.org/Kant/aa04/422.html>) · [正文第 295 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L295) · [Lean 第 52 行](../arguments/Kant.lean#L52)
+[《道德形而上学奠基》第二章第二例，AA IV 422.15–36](<https://www.korpora.org/Kant/aa04/422.html>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L317) · [Lean 第 52 行](../arguments/Kant.lean#L52)
 
 > niemand glauben würde, daß ihm was versprochen sei
 
@@ -286,7 +286,7 @@
 
 ### apple
 
-[《道德形而上学》法权论私法，AA VI 245–248](<https://www.korpora.org/Kant/aa06/248.html>) · [正文第 313 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L313) · [Lean 第 258 行](../arguments/Kant.lean#L258)
+[《道德形而上学》法权论私法，AA VI 245–248](<https://www.korpora.org/Kant/aa06/248.html>) · [正文第 335 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L335) · [Lean 第 258 行](../arguments/Kant.lean#L258)
 
 > den Apfel aus der Hand winden
 
@@ -304,7 +304,7 @@
 
 ### claims
 
-[《道德形而上学》法权论私法，AA VI 256–257](<https://www.korpora.org/Kant/aa06/257.html>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L317) · [Lean 第 272 行](../arguments/Kant.lean#L272)
+[《道德形而上学》法权论私法，AA VI 256–257](<https://www.korpora.org/Kant/aa06/257.html>) · [正文第 339 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L339) · [Lean 第 272 行](../arguments/Kant.lean#L272)
 
 > ein provisorisch rechtlicher Besitz
 
@@ -324,7 +324,7 @@
 
 ### answer
 
-[《论出于人类之爱而说谎的所谓权利》，AA VIII 426–428](<https://www.korpora.org/Kant/aa08/427.html>) · [正文第 331 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L331) · [Lean 第 297 行](../arguments/Kant.lean#L297)
+[《论出于人类之爱而说谎的所谓权利》，AA VIII 426–428](<https://www.korpora.org/Kant/aa08/427.html>) · [正文第 353 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L353) · [Lean 第 297 行](../arguments/Kant.lean#L297)
 
 > die Wahrheit, so gut du sie wußtest
 
@@ -344,7 +344,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### tribunal
 
-[《道德形而上学》德性论 §13，AA VI 438–439](<https://www.korpora.org/Kant/aa06/438.html>) · [正文第 337 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L337) · [Lean 第 286 行](../arguments/Kant.lean#L286)
+[《道德形而上学》德性论 §13，AA VI 438–439](<https://www.korpora.org/Kant/aa06/438.html>) · [正文第 359 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L359) · [Lean 第 286 行](../arguments/Kant.lean#L286)
 
 > der Ankläger jederzeit verlieren
 
@@ -364,7 +364,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### priority
 
-[《单纯理性限度内的宗教》第一篇，AA VI 36.13–37、37.1–7](<https://www.korpora.org/Kant/aa06/036.html>) · [正文第 349 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L349) · [Lean 第 69 行](../arguments/Kant.lean#L69)
+[《单纯理性限度内的宗教》第一篇，AA VI 36.13–37、37.1–7](<https://www.korpora.org/Kant/aa06/036.html>) · [正文第 371 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L371) · [Lean 第 69 行](../arguments/Kant.lean#L69)
 
 > welche von beiden er zur Bedingung der andern macht
 
@@ -382,7 +382,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### arrears
 
-[《单纯理性限度内的宗教》第二篇，AA VI 72.5–22](<https://www.korpora.org/Kant/aa06/072.html>) · [正文第 355 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L355) · [Lean 第 361 行](../arguments/Kant.lean#L361)
+[《单纯理性限度内的宗教》第二篇，AA VI 72.5–22](<https://www.korpora.org/Kant/aa06/072.html>) · [正文第 377 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L377) · [Lean 第 361 行](../arguments/Kant.lean#L361)
 
 > keinen Überschuß
 
@@ -402,7 +402,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### membership
 
-[《单纯理性限度内的宗教》第三篇，AA VI 96–98](<https://www.korpora.org/Kant/aa06/096.html>) · [正文第 375 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L375) · [Lean 第 309 行](../arguments/Kant.lean#L309)
+[《单纯理性限度内的宗教》第三篇，AA VI 96–98](<https://www.korpora.org/Kant/aa06/096.html>) · [正文第 397 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L397) · [Lean 第 309 行](../arguments/Kant.lean#L309)
 
 > was die gesetzgebende Befugniß des letztern betrifft, völlig frei
 
@@ -422,7 +422,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### franchise
 
-[《道德形而上学》法权论 §46，AA VI 314–315](<https://www.korpora.org/Kant/aa06/315.html>) · [正文第 401 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L401) · [Lean 第 94 行](../arguments/Kant.lean#L94)
+[《道德形而上学》法权论 §46，AA VI 314–315](<https://www.korpora.org/Kant/aa06/315.html>) · [正文第 423 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L423) · [Lean 第 94 行](../arguments/Kant.lean#L94)
 
 > passiven Zustande zu dem activen empor arbeiten zu können
 
@@ -450,7 +450,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### visit
 
-[《论永久和平》第三项正式条款，AA VIII 358.1–10](<https://www.korpora.org/Kant/aa08/358.html>) · [正文第 421 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L421) · [Lean 第 82 行](../arguments/Kant.lean#L82)
+[《论永久和平》第三项正式条款，AA VIII 358.1–10](<https://www.korpora.org/Kant/aa08/358.html>) · [正文第 443 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L443) · [Lean 第 82 行](../arguments/Kant.lean#L82)
 
 > wenn es ohne seinen Untergang geschehen kann
 
@@ -468,7 +468,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### spectators
 
-[《学部之争》第二篇 §6，AA VII 85–86](<https://www.korpora.org/Kant/aa07/085.html>) · [正文第 425 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L425) · [Lean 第 337 行](../arguments/Kant.lean#L337)
+[《学部之争》第二篇 §6，AA VII 85–86](<https://www.korpora.org/Kant/aa07/085.html>) · [正文第 447 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L447) · [Lean 第 337 行](../arguments/Kant.lean#L337)
 
 > mag gelingen oder scheitern
 
@@ -488,7 +488,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### observed
 
-[《实用人类学》序，AA VII 121.1–9](<https://www.korpora.org/Kant/aa07/121.html>) · [正文第 435 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L435) · [Lean 第 318 行](../arguments/Kant.lean#L318)
+[《实用人类学》序，AA VII 121.1–9](<https://www.korpora.org/Kant/aa07/121.html>) · [正文第 457 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L457) · [Lean 第 318 行](../arguments/Kant.lean#L318)
 
 > wenn er sich beobachtet, die Triebfedern ruhen
 
@@ -506,7 +506,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### bells
 
-[《实用人类学》§2，AA VII 129](<https://www.korpora.org/Kant/aa07/129.html>) · [正文第 447 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L447) · [Lean 第 327 行](../arguments/Kant.lean#L327)
+[《实用人类学》§2，AA VII 129](<https://www.korpora.org/Kant/aa07/129.html>) · [正文第 469 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L469) · [Lean 第 327 行](../arguments/Kant.lean#L327)
 
 > das Hören wirklich gezogener Glocken
 
@@ -526,7 +526,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### physics
 
-[《遗著》第五卷束第四张，AA XXI 524–526](<https://www.korpora.org/Kant/aa21/525.html>) · [正文第 455 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L455) · [Lean 第 349 行](../arguments/Kant.lean#L349)
+[《遗著》第五卷束第四张，AA XXI 524–526](<https://www.korpora.org/Kant/aa21/525.html>) · [正文第 477 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L477) · [Lean 第 349 行](../arguments/Kant.lean#L349)
 
 > gleich als a priori gegeben
 

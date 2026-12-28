@@ -14,7 +14,7 @@
 
 ### 3196
 
-推论　[`reductionTransitive`](../../PhilosophyLean/LanguageConstruction.lean#L401)
+推论　[`reductionTransitive`](../../PhilosophyLean/LanguageConstruction.lean#L464)
 
 若上层每式在中层都有逐赋值同真的译式，中层每式在基础层也有，就能为上层每式找到这样的基础层译式。
 
@@ -26,7 +26,7 @@
 
 ### 3197
 
-概念与条件　[`scaledOrder`](../../PhilosophyLean/LanguageConstruction.lean#L1332)
+概念与条件　[`scaledOrder`](../../PhilosophyLean/LanguageConstruction.lean#L1403)
 
 取正整数 a、b、c、d。若以 b、d 作分母，交叉乘积 ad 大于 cb，恰好等于任意通分至 bx＝dy 都有 ax 大于 cy。
 
@@ -38,7 +38,7 @@
 
 ### 3198
 
-推论　[`sectionTwo`](../../PhilosophyLean/LanguageConstruction.lean#L1345)
+推论　[`sectionTwo`](../../PhilosophyLean/LanguageConstruction.lean#L1416)
 
 任取正整数 x、y，只要 7x＝5y 就有 3x 大于 2y。
 
@@ -58,7 +58,7 @@
 
 ### 3199
 
-推论　[`commonBasis`](../../PhilosophyLean/LanguageConstruction.lean#L1532)
+推论　[`commonBasis`](../../PhilosophyLean/LanguageConstruction.lean#L1603)
 
 两套词汇各具备到同一基础的构造规则，则标明来源合在一起后，一切真值组合也能还原到这个基础。
 
@@ -70,7 +70,7 @@
 
 ### 3200
 
-推论　[`parallelReadings`](../../PhilosophyLean/LanguageConstruction.lean#L1538)
+推论　[`parallelReadings`](../../PhilosophyLean/LanguageConstruction.lean#L1609)
 
 按给定对应从对象符号取得概念符号的赋值，与先按对应改写公式再赋值，逐式得出同一真假。
 
@@ -90,7 +90,7 @@
 
 ### 3201
 
-反例　[`ageGapLoss`](../../PhilosophyLean/LanguageConstruction.lean#L1544)
+反例　[`ageGapLoss`](../../PhilosophyLean/LanguageConstruction.lean#L1615)
 
 只留第二位比第一位大一岁这一项，无法回译第一位二十岁。
 
@@ -142,7 +142,7 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 ### 3202
 
-推论　[`designationFixed`](../../PhilosophyLean/LanguageConstruction.lean#L414)
+推论　[`designationFixed`](../../PhilosophyLean/LanguageConstruction.lean#L477)
 
 若一个条件在同一关系的任意自同构下从原点传到像点，又唯一挑出甲，则这些自同构都把甲送回甲。
 
@@ -154,7 +154,7 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 ### 3203
 
-推论　[`mapAlignment`](../../PhilosophyLean/LanguageConstruction.lean#L1554)
+推论　[`mapAlignment`](../../PhilosophyLean/LanguageConstruction.lean#L1625)
 
 若目标图每站都能由某个在自同构下保持的条件唯一挑出，则任意两种从第一图到目标图的同构逐站给出同一对应。
 
@@ -166,7 +166,7 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 ### 3204
 
-反例　[`indistinguishablePair`](../../PhilosophyLean/LanguageConstruction.lean#L420)
+反例　[`indistinguishablePair`](../../PhilosophyLean/LanguageConstruction.lean#L483)
 
 两点之间只登记相等关系，凡在自同构下保持的条件都无法只挑出第一点。
 
@@ -186,7 +186,7 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 ### 3205
 
-推论　[`viaUnique`](../../PhilosophyLean/LanguageConstruction.lean#L436)
+推论　[`viaUnique`](../../PhilosophyLean/LanguageConstruction.lean#L499)
 
 若前一关系和后一关系对各自的起项都至多给出一个终项，借中间项接成的关系也至多给出一个终项。
 
@@ -206,7 +206,7 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 ### 3206
 
-推论　[`translationSound`](../../PhilosophyLean/LanguageConstruction.lean#L455)
+推论　[`translationSound`](../../PhilosophyLean/LanguageConstruction.lean#L518)
 
 给每个上层原子一条在所有赋值下正确的基础层译法，照原来的联结方式逐项替换，可在每个赋值下保全整式的值。
 
@@ -218,7 +218,7 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 ### 3469
 
-推论　[`yieldsReduction`](../../PhilosophyLean/LanguageConstruction.lean#L460)
+推论　[`yieldsReduction`](../../PhilosophyLean/LanguageConstruction.lean#L523)
 
 已有这套逐原子构造规则，就满足每个上层公式各有同值译式的要求。
 
@@ -238,7 +238,7 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 ### 3207
 
-概念与条件　[`relativeComplement`](../../PhilosophyLean/LanguageConstruction.lean#L2029)
+概念与条件　[`relativeComplement`](../../PhilosophyLean/LanguageConstruction.lean#L2160)
 
 代入某项得到真或得到假，当且仅当这项是准许的变元值。
 
@@ -252,7 +252,7 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 ### 3208
 
-推论　[`typedSpheres`](../../PhilosophyLean/LanguageConstruction.lean#L2039)
+推论　[`typedSpheres`](../../PhilosophyLean/LanguageConstruction.lean#L2170)
 
 若能填入恰由位置和对象同型决定，有一处都能填的两对象就处处同进退，与它们分别同域的对象也全相同。
 
@@ -264,7 +264,7 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 ### 3209
 
-反例　[`nontransitive`](../../PhilosophyLean/LanguageConstruction.lean#L2056)
+反例　[`nontransitive`](../../PhilosophyLean/LanguageConstruction.lean#L2187)
 
 中项可填两个位置，左右两项各只可填一个不同位置。前两项与后两项分别共用过位置，首尾却没有。
 
@@ -284,7 +284,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3210
 
-概念与条件　[`throughMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L2064)
+概念与条件　[`throughMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L2195)
 
 给定映射 sense，把 A 中的 x 配给 B 中的一个值。存在 B 上的谓词 Q，使每个 P(x) 都与 Q(sense(x)) 等值，当且仅当凡映射值相同的 x 和 y，P(x) 与 P(y) 都同真同假。
 
@@ -298,7 +298,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3211
 
-概念与条件　[`fractionContext`](../../PhilosophyLean/LanguageConstruction.lean#L2078)
+概念与条件　[`fractionContext`](../../PhilosophyLean/LanguageConstruction.lean#L2209)
 
 对正整数对的判断能只凭它所给的分数关系决定，当且仅当交叉乘积相等的代表对在这判断中可以互换。
 
@@ -310,7 +310,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3212
 
-反例　[`numeratorExposed`](../../PhilosophyLean/LanguageConstruction.lean#L2092)
+反例　[`numeratorExposed`](../../PhilosophyLean/LanguageConstruction.lean#L2223)
 
 没有对关系本身的判断能逐一认出代表对的首项等于二。
 
@@ -330,7 +330,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3489
 
-辅助引理　[`graphTransfer`](../../PhilosophyLean/LanguageConstruction.lean#L1355)
+辅助引理　[`graphTransfer`](../../PhilosophyLean/LanguageConstruction.lean#L1426)
 
 若 ad＝cb，每一满足 bx＝ay 的正整数对也满足 dx＝cy。
 
@@ -342,7 +342,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3213
 
-概念与条件　[`graphEquality`](../../PhilosophyLean/LanguageConstruction.lean#L1366)
+概念与条件　[`graphEquality`](../../PhilosophyLean/LanguageConstruction.lean#L1437)
 
 两关系在一切正整数对上同真同假，当且仅当 ad＝cb。
 
@@ -354,7 +354,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3214
 
-例证　[`twoSevenths`](../../PhilosophyLean/LanguageConstruction.lean#L1511)
+例证　[`twoSevenths`](../../PhilosophyLean/LanguageConstruction.lean#L1582)
 
 对两个任意项 s、t，检验是否属于 2/7 所给关系的原子句，回译后正是 7s＝2t。
 
@@ -366,7 +366,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3215
 
-概念与条件　[`allFractions`](../../PhilosophyLean/LanguageConstruction.lean#L1497)
+概念与条件　[`allFractions`](../../PhilosophyLean/LanguageConstruction.lean#L1568)
 
 对每个形如正整数比的关系均成立，等价于对任意两正整数所给的关系均成立。
 
@@ -378,7 +378,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3216
 
-推论　[`representativeIndependent`](../../PhilosophyLean/LanguageConstruction.lean#L1504)
+推论　[`representativeIndependent`](../../PhilosophyLean/LanguageConstruction.lean#L1575)
 
 若 ad＝cb，则任意取关系为参数的谓词，在 a/b、c/d 两个表示下同真同假。
 
@@ -398,7 +398,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3490
 
-辅助引理　[`atomProof`](../../PhilosophyLean/LanguageConstruction.lean#L1420)
+辅助引理　[`atomProof`](../../PhilosophyLean/LanguageConstruction.lean#L1491)
 
 无论正整数怎样赋值，混合语言的原子条件成立，当且仅当消去分数记号后基本算术检验为真。
 
@@ -410,7 +410,7 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 ### 3491
 
-推论　[`fullMatrix`](../../PhilosophyLean/LanguageConstruction.lean#L1444)
+推论　[`fullMatrix`](../../PhilosophyLean/LanguageConstruction.lean#L1515)
 
 在这一算术片段里，每个混合原子组成的真值公式都有纯基本原子组成的公式在一切赋值下同真。
 
@@ -422,7 +422,7 @@ ReducibleTo(high, base)
 
 ### 3217
 
-推论　[`exhaustive`](../../PhilosophyLean/LanguageConstruction.lean#L1470)
+推论　[`exhaustive`](../../PhilosophyLean/LanguageConstruction.lean#L1541)
 
 对由上述组合再加正整数全称量词得到的每句，在任意赋值下，上层满足原句当且仅当下层满足回译句。
 
@@ -442,7 +442,7 @@ ReducibleTo(high, base)
 
 ### 3218
 
-例证　[`onePasses`](../../PhilosophyLean/LanguageConstruction.lean#L1485)
+例证　[`onePasses`](../../PhilosophyLean/LanguageConstruction.lean#L1556)
 
 有正整数满足上述排除条件，却不满足「大于一且满足该条件」。
 
@@ -454,7 +454,7 @@ ReducibleTo(high, base)
 
 ### 3219
 
-概念与条件　[`exactRepair`](../../PhilosophyLean/LanguageConstruction.lean#L1583)
+概念与条件　[`exactRepair`](../../PhilosophyLean/LanguageConstruction.lean#L1654)
 
 正整数恰有两个不同正因数，等价于它大于一且每个正因数只可能是一或自身。
 
@@ -466,7 +466,7 @@ ReducibleTo(high, base)
 
 ### 3220
 
-推论　[`onlyException`](../../PhilosophyLean/LanguageConstruction.lean#L1606)
+推论　[`onlyException`](../../PhilosophyLean/LanguageConstruction.lean#L1677)
 
 满足排除条件却没有恰好两个不同正因数，当且仅当这正整数就是一。
 
@@ -486,7 +486,7 @@ ReducibleTo(high, base)
 
 ### 3221
 
-反例　[`missingMiddle`](../../PhilosophyLean/LanguageConstruction.lean#L2104)
+反例　[`missingMiddle`](../../PhilosophyLean/LanguageConstruction.lean#L2235)
 
 把 2/1 与 1/2 的分子、分母各自相乘，所得关系收进一与一。直接合成原来两关系却收不进。
 
@@ -498,7 +498,7 @@ ReducibleTo(high, base)
 
 ### 3222
 
-推论　[`productGraph`](../../PhilosophyLean/LanguageConstruction.lean#L2117)
+推论　[`productGraph`](../../PhilosophyLean/LanguageConstruction.lean#L2248)
 
 允许先把两端同乘某个正整数再找中项，则 a/b 与 c/d 这样合成的关系正是 ac/bd 所给的关系。
 
@@ -510,7 +510,7 @@ ReducibleTo(high, base)
 
 ### 3223
 
-推论　[`inverseGraph`](../../PhilosophyLean/LanguageConstruction.lean#L2140)
+推论　[`inverseGraph`](../../PhilosophyLean/LanguageConstruction.lean#L2271)
 
 对调 a/b 关系中两个位置恰得 b/a 的关系。
 
@@ -530,7 +530,7 @@ ReducibleTo(high, base)
 
 ### 3224
 
-推论　[`compileExpr`](../../PhilosophyLean/LanguageConstruction.lean#L2167)
+推论　[`compileExpr`](../../PhilosophyLean/LanguageConstruction.lean#L2298)
 
 任给正整数赋值及各变元的代表项对，先把项对读为关系再逐层取倒数、乘积，和先算项对再读成关系，结果相同。
 
@@ -542,7 +542,7 @@ ReducibleTo(high, base)
 
 ### 3225
 
-推论　[`translateApplication`](../../PhilosophyLean/LanguageConstruction.lean#L2180)
+推论　[`translateApplication`](../../PhilosophyLean/LanguageConstruction.lean#L2311)
 
 把这样得到的分数项应用于两个正整数项，成立当且仅当消去分数后的乘法等式为真。
 
@@ -554,7 +554,7 @@ ReducibleTo(high, base)
 
 ### 3226
 
-推论　[`substituteRepresentatives`](../../PhilosophyLean/LanguageConstruction.lean#L2186)
+推论　[`substituteRepresentatives`](../../PhilosophyLean/LanguageConstruction.lean#L2317)
 
 在同一赋值下，若两组输入的对应代表对交叉乘积都相等，任意复合项的关系经任意关系谓词检验都同真同假。
 
@@ -574,7 +574,7 @@ ReducibleTo(high, base)
 
 ### 3227
 
-推论　[`sumRule`](../../PhilosophyLean/LanguageConstruction.lean#L3805)
+推论　[`sumRule`](../../PhilosophyLean/LanguageConstruction.lean#L4107)
 
 把待验的一对同倍放大，让放大后的分母为两关系共用，放大后的分子为所得两分子之和。取遍这样的对，正得 (ad＋cb)/(bd) 的关系。
 
@@ -586,7 +586,7 @@ ReducibleTo(high, base)
 
 ### 3499
 
-概念与条件　[`largerGraph`](../../PhilosophyLean/LanguageConstruction.lean#L3831)
+概念与条件　[`largerGraph`](../../PhilosophyLean/LanguageConstruction.lean#L4133)
 
 能找一个共同分母使 a/b 所给分子大于 c/d 所给分子，当且仅当 ad 大于 cb。
 
@@ -598,7 +598,7 @@ ReducibleTo(high, base)
 
 ### 3228
 
-推论　[`pairMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L3885)
+推论　[`pairMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L4187)
 
 按正整数对解释自由分数变元后，任意分数项所给关系等于分别算出新分子、分母再组成的关系。
 
@@ -610,7 +610,7 @@ ReducibleTo(high, base)
 
 ### 3500
 
-辅助引理　[`enterPair`](../../PhilosophyLean/LanguageConstruction.lean#L3944)
+辅助引理　[`enterPair`](../../PhilosophyLean/LanguageConstruction.lean#L4246)
 
 在旧赋值前先放分母再放分子，按相邻两项读成关系，恰等于先读旧表再在头部放新关系。
 
@@ -622,7 +622,7 @@ ReducibleTo(high, base)
 
 ### 3501
 
-辅助引理　[`applicationStep`](../../PhilosophyLean/LanguageConstruction.lean#L3952)
+辅助引理　[`applicationStep`](../../PhilosophyLean/LanguageConstruction.lean#L4254)
 
 两个正整数项在任意分数项给出的关系中相配，当且仅当相应的下层交叉乘积等式成立。
 
@@ -634,7 +634,7 @@ ReducibleTo(high, base)
 
 ### 3229
 
-推论　[`eliminateFractionQuantifiers`](../../PhilosophyLean/LanguageConstruction.lean#L3963)
+推论　[`eliminateFractionQuantifiers`](../../PhilosophyLean/LanguageConstruction.lean#L4265)
 
 在这套句法中，逐一把全称或存在分数量词换成同种的两个正整数量词，改写所得句子与原句在相应赋值下同真。
 
@@ -646,7 +646,7 @@ ReducibleTo(high, base)
 
 ### 3230
 
-推论　[`quantifiedSubstitution`](../../PhilosophyLean/LanguageConstruction.lean#L3997)
+推论　[`quantifiedSubstitution`](../../PhilosophyLean/LanguageConstruction.lean#L4299)
 
 若两张赋值表每对代表的交叉乘积相等，原正整数赋值不变，则任一回译式在两表下同真同假。
 
@@ -666,7 +666,7 @@ ReducibleTo(high, base)
 
 ### 3231
 
-例证　[`beliefGap`](../../PhilosophyLean/LanguageConstruction.lean#L2198)
+例证　[`beliefGap`](../../PhilosophyLean/LanguageConstruction.lean#L2329)
 
 前两种表达共用一个意义号，其余用另一个，全都取同一外延号。只接受前两项能由意义号决定，却不能只由外延号决定。
 
@@ -678,7 +678,7 @@ ReducibleTo(high, base)
 
 ### 3232
 
-推论　[`humanMatrices`](../../PhilosophyLean/LanguageConstruction.lean#L2627)
+推论　[`humanMatrices`](../../PhilosophyLean/LanguageConstruction.lean#L2888)
 
 两个谓词逐项同外延时，无论问满足者是否都有死，还是问是否有满足者，替换前后各自同真。
 
@@ -690,7 +690,7 @@ ReducibleTo(high, base)
 
 ### 3233
 
-反例　[`separateBeliefs`](../../PhilosophyLean/LanguageConstruction.lean#L2636)
+反例　[`separateBeliefs`](../../PhilosophyLean/LanguageConstruction.lean#L2897)
 
 令存在信念报告接受前两项，全称信念报告只接受第一项。前一报告能由意义号决定，后一报告不能。
 
@@ -710,7 +710,7 @@ ReducibleTo(high, base)
 
 ### 3234
 
-概念与条件　[`elementaryCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L2651)
+概念与条件　[`elementaryCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L2912)
 
 把新旧词汇合在一起的任一真值公式都能译成在每种给定情形下同值的旧公式，当且仅当每个新原子各有一个旧公式，在两套词汇按同一情形给出的赋值下总与之同真同假。
 
@@ -722,7 +722,7 @@ ReducibleTo(high, base)
 
 ### 3235
 
-概念与条件　[`equilibriumTest`](../../PhilosophyLean/LanguageConstruction.lean#L2678)
+概念与条件　[`equilibriumTest`](../../PhilosophyLean/LanguageConstruction.lean#L2939)
 
 两种接触各查升温与降温，所写的合并否定式为真，当且仅当四个条件全假。
 
@@ -742,7 +742,7 @@ ReducibleTo(high, base)
 
 ### 3236
 
-推论　[`instrumentPriority`](../../PhilosophyLean/LanguageConstruction.lean#L2697)
+推论　[`instrumentPriority`](../../PhilosophyLean/LanguageConstruction.lean#L2958)
 
 假定表读数高与气压高处处互推，且通常先知读数。读数因而是气压的标志。高气压仍足以推出读数高，却不满足反过来作标志的要求。
 
@@ -754,7 +754,7 @@ ReducibleTo(high, base)
 
 ### 3492
 
-辅助引理　[`signTest`](../../PhilosophyLean/LanguageConstruction.lean#L2709)
+辅助引理　[`signTest`](../../PhilosophyLean/LanguageConstruction.lean#L2970)
 
 有限标志表作析取得真，当且仅当表中至少一项为真。
 
@@ -766,7 +766,7 @@ ReducibleTo(high, base)
 
 ### 3237
 
-概念与条件　[`perfectExactlyWhenCovered`](../../PhilosophyLean/LanguageConstruction.lean#L2715)
+概念与条件　[`perfectExactlyWhenCovered`](../../PhilosophyLean/LanguageConstruction.lean#L2976)
 
 若有限表中每项各自足以判定目标，合用析取能给充要条件，当且仅当目标每次出现都至少有一项报真。
 
@@ -778,7 +778,7 @@ ReducibleTo(high, base)
 
 ### 3238
 
-反例　[`noFinitePerfectSign`](../../PhilosophyLean/LanguageConstruction.lean#L2727)
+反例　[`noFinitePerfectSign`](../../PhilosophyLean/LanguageConstruction.lean#L2988)
 
 给自然数逐一编号的标志，任意一项有就算符合。没有一个有限真值公式能在所有记录上判定这个条件。
 
@@ -790,7 +790,7 @@ ReducibleTo(high, base)
 
 ### 3239
 
-推论　[`quantifiedPerfectSign`](../../PhilosophyLean/LanguageConstruction.lean#L2740)
+推论　[`quantifiedPerfectSign`](../../PhilosophyLean/LanguageConstruction.lean#L3001)
 
 准许对这些编号量化，「并非每一项都没有」就等于「至少有一项」。
 
@@ -810,7 +810,7 @@ ReducibleTo(high, base)
 
 ### 3240
 
-例证　[`cobraTranslation`](../../PhilosophyLean/LanguageConstruction.lean#L2751)
+例证　[`cobraTranslation`](../../PhilosophyLean/LanguageConstruction.lean#L3012)
 
 把「有眼镜纹则是眼镜蛇」中的两项都换成有眼镜纹。两项同值时换前换后同真。在任意赋值中原句有假例，译句恒真。
 
@@ -830,7 +830,7 @@ ReducibleTo(high, base)
 
 ### 3241
 
-推论　[`angerContexts`](../../PhilosophyLean/LanguageConstruction.lean#L2768)
+推论　[`angerContexts`](../../PhilosophyLean/LanguageConstruction.lean#L3029)
 
 若上层可还原，两个不同情形的基础资料全同，则所有上层原子也同值，但任取谓词的范围里确有一个谓词只在两者之一成立。
 
@@ -842,7 +842,7 @@ ReducibleTo(high, base)
 
 ### 3242
 
-推论　[`obstruction`](../../PhilosophyLean/LanguageConstruction.lean#L472)
+推论　[`obstruction`](../../PhilosophyLean/LanguageConstruction.lean#L535)
 
 若基础项逐一相同而有一个上层原子取值不同，整个上层就不能在这一基础上回译。
 
@@ -862,7 +862,7 @@ ReducibleTo(high, base)
 
 ### 3243
 
-反例　[`recordNeedsMore`](../../PhilosophyLean/LanguageConstruction.lean#L2782)
+反例　[`recordNeedsMore`](../../PhilosophyLean/LanguageConstruction.lean#L3043)
 
 若把文献留存设为创作已发生且保存条件具备，留存固然必有创作，是否留存却不能只凭有无创作还原。
 
@@ -874,7 +874,7 @@ ReducibleTo(high, base)
 
 ### 3244
 
-推论　[`removeDocuments`](../../PhilosophyLean/LanguageConstruction.lean#L2791)
+推论　[`removeDocuments`](../../PhilosophyLean/LanguageConstruction.lean#L3052)
 
 若精神对象的陈述能由心理与文献两类词项共同构造，且所用文献词项也各有心理层构造规则，则能还原到心理层。
 
@@ -894,7 +894,7 @@ ReducibleTo(high, base)
 
 ### 3245
 
-概念与条件　[`brainCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L2798)
+概念与条件　[`brainCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L3059)
 
 给定从心理状态到脑状态的函数，每个心理性质都有通过这函数可读出的脑状态谓词，当且仅当函数为单射。
 
@@ -906,7 +906,7 @@ ReducibleTo(high, base)
 
 ### 3246
 
-推论　[`psychicLevels`](../../PhilosophyLean/LanguageConstruction.lean#L2811)
+推论　[`psychicLevels`](../../PhilosophyLean/LanguageConstruction.lean#L3072)
 
 若自身心理、物理、他人心理、精神文化四层顺次严格上升，则自身心理先于精神文化，两种心理所处层数有别，前两步也不能倒置。
 
@@ -918,7 +918,7 @@ ReducibleTo(high, base)
 
 ### 3247
 
-推论　[`alternativeBases`](../../PhilosophyLean/LanguageConstruction.lean#L483)
+推论　[`alternativeBases`](../../PhilosophyLean/LanguageConstruction.lean#L546)
 
 有从精神文化到心理的规则，又有心理与物理互译的规则，就能把精神文化还原到物理，也能把物理还原到心理。
 
@@ -938,7 +938,7 @@ ReducibleTo(high, base)
 
 ### 3248
 
-推论　[`recoverEndpoints`](../../PhilosophyLean/LanguageConstruction.lean#L3255)
+推论　[`recoverEndpoints`](../../PhilosophyLean/LanguageConstruction.lean#L3557)
 
 把关系族限制到至少做过一次端点的项上，每条原有的边都在限制后找得到有原来两端的边，每一项也在某一受限关系的场中。
 
@@ -950,7 +950,7 @@ ReducibleTo(high, base)
 
 ### 3249
 
-反例　[`fieldForgetsDirection`](../../PhilosophyLean/LanguageConstruction.lean#L3267)
+反例　[`fieldForgetsDirection`](../../PhilosophyLean/LanguageConstruction.lean#L3569)
 
 两点间一条单向边与它的逆关系都让两点入场，两种关系却不同。
 
@@ -970,7 +970,7 @@ ReducibleTo(high, base)
 
 ### 3250
 
-推论　[`threePhysicalBases`](../../PhilosophyLean/LanguageConstruction.lean#L3306)
+推论　[`threePhysicalBases`](../../PhilosophyLean/LanguageConstruction.lean#L3608)
 
 设精神文化词项可译入心理和文献词汇，文献可译入心理。给定一个身体词项，每个心理词项有可靠且不遗漏的有限身体标志表。再给定式中各步物理构造规则，精神文化词项可分别还原为单用粒子、合用位置与电磁和引力、合用重合与固有时的三种表述。
 
@@ -982,7 +982,7 @@ ReducibleTo(high, base)
 
 ### 3251
 
-概念与条件　[`projectWorldPoints`](../../PhilosophyLean/LanguageConstruction.lean#L3282)
+概念与条件　[`projectWorldPoints`](../../PhilosophyLean/LanguageConstruction.lean#L3584)
 
 若两世界点重合恰指它们投到同一时空点，一项世界点性质可以只凭落点判断，当且仅当它在重合者之间总同真。
 
@@ -1002,7 +1002,7 @@ ReducibleTo(high, base)
 
 ### 3252
 
-推论　[`narrowerBasis`](../../PhilosophyLean/LanguageConstruction.lean#L3346)
+推论　[`narrowerBasis`](../../PhilosophyLean/LanguageConstruction.lean#L3648)
 
 在已经登记体验归属且有他人体验的模型中，自身体验真包含于全部体验之内。再按自身心理、物理、他人心理、精神文化逐级升高，便没有一个层数同时给两种心理。
 
@@ -1014,7 +1014,7 @@ ReducibleTo(high, base)
 
 ### 3253
 
-反例　[`suspendLabel`](../../PhilosophyLean/LanguageConstruction.lean#L3358)
+反例　[`suspendLabel`](../../PhilosophyLean/LanguageConstruction.lean#L3660)
 
 给出至少一种资料后，再任意附上一个真假标签，若原词汇读不到标签，就不能由原词汇回译它。
 
@@ -1034,7 +1034,7 @@ ReducibleTo(high, base)
 
 ### 3254
 
-反例　[`determinationAlone`](../../PhilosophyLean/LanguageConstruction.lean#L3411)
+反例　[`determinationAlone`](../../PhilosophyLean/LanguageConstruction.lean#L3713)
 
 两点上各选一种确定的关系。「每点有自环」在相等关系上为真，在不等关系上为假。
 
@@ -1046,7 +1046,7 @@ ReducibleTo(high, base)
 
 ### 3255
 
-推论　[`structuralValidity`](../../PhilosophyLean/LanguageConstruction.lean#L3383)
+推论　[`structuralValidity`](../../PhilosophyLean/LanguageConstruction.lean#L3685)
 
 若两边关系同构，把赋值逐一沿同构搬过去，关系、同一、否定、合取和全称量化组成的任意公式都保持真假。
 
@@ -1066,7 +1066,7 @@ ReducibleTo(high, base)
 
 ### 3256
 
-推论　[`analysisBound`](../../PhilosophyLean/LanguageConstruction.lean#L3443)
+推论　[`analysisBound`](../../PhilosophyLean/LanguageConstruction.lean#L3745)
 
 从一个形式沿直接依赖往回走至少一步，终项所含的构造次数严格少于起项，起项也不可能本来就是给定元素。
 
@@ -1086,7 +1086,7 @@ ReducibleTo(high, base)
 
 ### 3257
 
-推论　[`companion`](../../PhilosophyLean/LanguageConstruction.lean#L3458)
+推论　[`companion`](../../PhilosophyLean/LanguageConstruction.lean#L3760)
 
 若有蓝必有红，另有一件有红无蓝，则蓝色类不是相似圈。
 
@@ -1098,7 +1098,7 @@ ReducibleTo(high, base)
 
 ### 3493
 
-推论　[`pureWitness`](../../PhilosophyLean/LanguageConstruction.lean#L3466)
+推论　[`pureWitness`](../../PhilosophyLean/LanguageConstruction.lean#L3768)
 
 只要有一件样本只带指定的那一种色，该色类就构成相似圈。
 
@@ -1110,7 +1110,7 @@ ReducibleTo(high, base)
 
 ### 3494
 
-概念与条件　[`circleIsColour`](../../PhilosophyLean/LanguageConstruction.lean#L3477)
+概念与条件　[`circleIsColour`](../../PhilosophyLean/LanguageConstruction.lean#L3779)
 
 在共色关系下，给定一个相似圈，它恰是某个色类，当且仅当有同一种色见于全圈每件物。
 
@@ -1122,7 +1122,7 @@ ReducibleTo(high, base)
 
 ### 3495
 
-辅助引理　[`noCommonHue`](../../PhilosophyLean/LanguageConstruction.lean#L3506)
+辅助引理　[`noCommonHue`](../../PhilosophyLean/LanguageConstruction.lean#L3808)
 
 对任一候选色，红蓝、红绿、蓝绿这三件混色样本里至少有一件不带它。
 
@@ -1134,7 +1134,7 @@ ReducibleTo(high, base)
 
 ### 3258
 
-反例　[`sixthCircle`](../../PhilosophyLean/LanguageConstruction.lean#L3516)
+反例　[`sixthCircle`](../../PhilosophyLean/LanguageConstruction.lean#L3818)
 
 五件单色样本再添上述三件，所有五色各给一个圈且互异，三件混色样本又自成一个不等于任何色类的圈。
 
@@ -1154,7 +1154,7 @@ ReducibleTo(high, base)
 
 ### 3268
 
-推论　[`circleMaximal`](../../PhilosophyLean/LanguageConstruction.lean#L500)
+推论　[`circleMaximal`](../../PhilosophyLean/LanguageConstruction.lean#L563)
 
 两个相似圈若前者包含在后者中，则后者也包含在前者中。
 
@@ -1166,7 +1166,7 @@ ReducibleTo(high, base)
 
 ### 3259
 
-概念与条件　[`chordCircles`](../../PhilosophyLean/LanguageConstruction.lean#L3549)
+概念与条件　[`chordCircles`](../../PhilosophyLean/LanguageConstruction.lean#L3851)
 
 取至少一种单音，让整体和弦同每个单音相关，单音彼此只同自身相关。相似圈恰由和弦加一个单音组成。
 
@@ -1186,7 +1186,7 @@ ReducibleTo(high, base)
 
 ### 3260
 
-推论　[`wholeProfile`](../../PhilosophyLean/LanguageConstruction.lean#L3586)
+推论　[`wholeProfile`](../../PhilosophyLean/LanguageConstruction.lean#L3888)
 
 若「未被切开」要求组内任两点在所有圈的归属上完全同答，那么与一点同答的全体自身不被切开，且包含每一个经过该点的未切开组。
 
@@ -1198,7 +1198,7 @@ ReducibleTo(high, base)
 
 ### 3261
 
-推论　[`abstractionAt`](../../PhilosophyLean/LanguageConstruction.lean#L3594)
+推论　[`abstractionAt`](../../PhilosophyLean/LanguageConstruction.lean#L3896)
 
 若关系对称、自反又传递，与任一点直接相关的全体就是一个相似圈，经过该点的任何圈都等于它。
 
@@ -1210,7 +1210,7 @@ ReducibleTo(high, base)
 
 ### 3269
 
-推论　[`intersectingCoincide`](../../PhilosophyLean/LanguageConstruction.lean#L505)
+推论　[`intersectingCoincide`](../../PhilosophyLean/LanguageConstruction.lean#L568)
 
 只加上传递性，两个已有的圈若共有一点，便在每一点的归属上相同。
 
@@ -1222,7 +1222,7 @@ ReducibleTo(high, base)
 
 ### 3470
 
-辅助引理　[`chainSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L518)
+辅助引理　[`chainSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L581)
 
 若每一步关系都能倒转，沿它走有限正步形成的链也能倒转。
 
@@ -1234,7 +1234,7 @@ ReducibleTo(high, base)
 
 ### 3270
 
-推论　[`abstractClass`](../../PhilosophyLean/LanguageConstruction.lean#L524)
+推论　[`abstractClass`](../../PhilosophyLean/LanguageConstruction.lean#L587)
 
 从自反对称关系出发，任一点经链可达的全体是相对于链关系的一个相似圈。
 
@@ -1254,7 +1254,7 @@ ReducibleTo(high, base)
 
 ### 3262
 
-反例　[`partialEqualityLosesNearness`](../../PhilosophyLean/LanguageConstruction.lean#L3617)
+反例　[`partialEqualityLosesNearness`](../../PhilosophyLean/LanguageConstruction.lean#L3919)
 
 让两次体验各带一种独有的质。质间的相似取同一或处处成立，所得的局部相同关系 Gl 不变，局部相似关系 Ae 改变。
 
@@ -1266,7 +1266,7 @@ ReducibleTo(high, base)
 
 ### 3263
 
-校读　[`diagonalAndClosure`](../../PhilosophyLean/LanguageConstruction.lean#L3632)
+校读　[`diagonalAndClosure`](../../PhilosophyLean/LanguageConstruction.lean#L3934)
 
 若 Er 非对称，单取 Er 或其逆在每个对角项都失败。补入同一就得到包含 Er 的最小自反对称关系，异项上仍只看两个方向。
 
@@ -1286,7 +1286,7 @@ ReducibleTo(high, base)
 
 ### 3265
 
-概念与条件　[`accidentalOverlap`](../../PhilosophyLean/LanguageConstruction.lean#L3650)
+概念与条件　[`accidentalOverlap`](../../PhilosophyLean/LanguageConstruction.lean#L3952)
 
 两个质域互不相交时，体验同时归到两域，当且仅当它兼有两种不同的质，各在一域。
 
@@ -1306,7 +1306,7 @@ ReducibleTo(high, base)
 
 ### 3496
 
-例证　[`memoryDomain`](../../PhilosophyLean/LanguageConstruction.lean#L3670)
+例证　[`memoryDomain`](../../PhilosophyLean/LanguageConstruction.lean#L3972)
 
 把 0 至 2 和 2 至 5 各组内的小号连向大号。六点都在某对中，且没有反向边。
 
@@ -1318,7 +1318,7 @@ ReducibleTo(high, base)
 
 ### 3497
 
-推论　[`twoCircles`](../../PhilosophyLean/LanguageConstruction.lean#L3683)
+推论　[`twoCircles`](../../PhilosophyLean/LanguageConstruction.lean#L3985)
 
 这个 Ae 恰有左圈 {0,1,2} 和右圈 {2,3,4,5}。
 
@@ -1330,7 +1330,7 @@ ReducibleTo(high, base)
 
 ### 3498
 
-例证　[`nestedTests`](../../PhilosophyLean/LanguageConstruction.lean#L3715)
+例证　[`nestedTests`](../../PhilosophyLean/LanguageConstruction.lean#L4017)
 
 按文字的半数标准，两圈和交集 {2} 都通过两个条件。交集严格包含在左圈内。
 
@@ -1342,7 +1342,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3502
 
-推论　[`asSample`](../../PhilosophyLean/LanguageConstruction.lean#L4703)
+推论　[`asSample`](../../PhilosophyLean/LanguageConstruction.lean#L5116)
 
 在六点模型中，按至少一半通过两条件的非空类，只要有圈覆盖，就能在任一门槛下作为质类取出。
 
@@ -1354,7 +1354,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3503
 
-推论　[`sampleClasses`](../../PhilosophyLean/LanguageConstruction.lean#L4713)
+推论　[`sampleClasses`](../../PhilosophyLean/LanguageConstruction.lean#L5126)
 
 两种读法下都能同时取出三个质类，其成员依次为左圈、右圈和交集。
 
@@ -1366,7 +1366,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3266
 
-反例　[`properSubquality`](../../PhilosophyLean/LanguageConstruction.lean#L3747)
+反例　[`properSubquality`](../../PhilosophyLean/LanguageConstruction.lean#L4049)
 
 在两种门槛下都有一个质类真包含另一个质类。
 
@@ -1386,7 +1386,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3264
 
-例证　[`sharedWithoutSameNeighbours`](../../PhilosophyLean/LanguageConstruction.lean#L3761)
+例证　[`sharedWithoutSameNeighbours`](../../PhilosophyLean/LanguageConstruction.lean#L4063)
 
 在六点模型中，无论采用严格过半或至少一半的门槛，0 与 2、2 与 5 各有共同质类，0 与 5 却没有。0 与 2 的 Ae 邻域也不同。
 
@@ -1398,7 +1398,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3267
 
-概念与条件　[`oneBasisCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L3783)
+概念与条件　[`oneBasisCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L4085)
 
 在布尔命题片段中，把一组旧关系和 Er 合在一起的语言可归约到单用 Er 的语言，当且仅当每次旧关系的原子应用都有跨情形统一的 Er 公式。
 
@@ -1418,7 +1418,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3271
 
-推论　[`recoverNearness`](../../PhilosophyLean/LanguageConstruction.lean#L4664)
+推论　[`recoverNearness`](../../PhilosophyLean/LanguageConstruction.lean#L5077)
 
 若每种质都独自在某次体验中出现过，那么两质各自所在的全部体验两两跨类局部相似，当且仅当两质相似。
 
@@ -1430,7 +1430,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3272
 
-反例　[`maskedDifference`](../../PhilosophyLean/LanguageConstruction.lean#L4676)
+反例　[`maskedDifference`](../../PhilosophyLean/LanguageConstruction.lean#L5089)
 
 两次体验各有一种只在自己这里出现的质，又同具第三种。即使相似只许同质，两个私有质所属体验仍全部跨类局部相似。
 
@@ -1450,7 +1450,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3273
 
-推论　[`oneSense`](../../PhilosophyLean/LanguageConstruction.lean#L4686)
+推论　[`oneSense`](../../PhilosophyLean/LanguageConstruction.lean#L5099)
 
 若体验的相似关系对称，两个有圈覆盖的质类经 Aq 链相通恰好等于从它们出发得到的感觉类相同。
 
@@ -1462,7 +1462,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3504
 
-推论　[`circleIsMaximal`](../../PhilosophyLean/LanguageConstruction.lean#L4724)
+推论　[`circleIsMaximal`](../../PhilosophyLean/LanguageConstruction.lean#L5137)
 
 若一个质类的成员已构成整个相似圈，就没有严格包含它的质类。
 
@@ -1474,7 +1474,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3505
 
-推论　[`maximalChainFixed`](../../PhilosophyLean/LanguageConstruction.lean#L4731)
+推论　[`maximalChainFixed`](../../PhilosophyLean/LanguageConstruction.lean#L5144)
 
 设相似关系对称。从自身成圈的质类出发，逐步走向相似的极大质类，终点仍有原来的成员。
 
@@ -1486,7 +1486,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3274
 
-反例　[`bridgeChangesSenses`](../../PhilosophyLean/LanguageConstruction.lean#L4744)
+反例　[`bridgeChangesSenses`](../../PhilosophyLean/LanguageConstruction.lean#L5157)
 
 两圈各自是极大质类，彼此不相似，却都与交集 {2} 相似，因而同属一个感觉类。只准经过极大质类就无法从一个走到另一个。
 
@@ -1506,7 +1506,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3275
 
-推论　[`identifyVision`](../../PhilosophyLean/LanguageConstruction.lean#L4773)
+推论　[`identifyVision`](../../PhilosophyLean/LanguageConstruction.lean#L5186)
 
 设相似关系对称。任取维数函数和质 v，指定从 v 出发的感觉类作视觉类。再作三项假定。凡质 a 的感觉类在 q 处测得五维，q 都属于 a 的感觉类。指定视觉类在其每个成员处都为五维。只要 a 的感觉类在某个 q 处测得五维，a 就属于指定视觉类。在这些条件下，按点选出的视觉域等于指定视觉类，二者在任何关于类的谓词中都可以互换。
 
@@ -1526,7 +1526,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3276
 
-推论　[`obligatoryOrder`](../../PhilosophyLean/LanguageConstruction.lean#L4794)
+推论　[`obligatoryOrder`](../../PhilosophyLean/LanguageConstruction.lean#L5207)
 
 从 x 经一步或多步到 y，等价于每个包含原关系的传递关系都含有这对。
 
@@ -1538,7 +1538,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3277
 
-例证　[`timeUnderdetermined`](../../PhilosophyLean/LanguageConstruction.lean#L4806)
+例证　[`timeUnderdetermined`](../../PhilosophyLean/LanguageConstruction.lean#L5219)
 
 六点各归入三对中的一对。按原号排序或把第一对整体移到末尾，都保留每对中的早晚，却颠倒 0 与 2，二者之间也无任一方向的链。
 
@@ -1550,7 +1550,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3482
 
-推论　[`chainEarlier`](../../PhilosophyLean/LanguageConstruction.lean#L815)
+推论　[`chainEarlier`](../../PhilosophyLean/LanguageConstruction.lean#L878)
 
 若每步都走向时读数更大的体验，任意非空有限链的终点也严格晚于起点。
 
@@ -1570,7 +1570,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3278
 
-推论　[`samePlaceExcludes`](../../PhilosophyLean/LanguageConstruction.lean#L774)
+推论　[`samePlaceExcludes`](../../PhilosophyLean/LanguageConstruction.lean#L837)
 
 若两种不同的质都已归在同一位置，则在每次其中一种出现的体验中，另一种都不出现。
 
@@ -1582,7 +1582,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3279
 
-概念与条件　[`falseAccession`](../../PhilosophyLean/LanguageConstruction.lean#L4833)
+概念与条件　[`falseAccession`](../../PhilosophyLean/LanguageConstruction.lean#L5246)
 
 一项已知在所求位置之外的质同该处每个质都满足 Fre，当且仅当在它每次出现时该处都空着。
 
@@ -1594,7 +1594,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3280
 
-推论　[`filledSeat`](../../PhilosophyLean/LanguageConstruction.lean#L4844)
+推论　[`filledSeat`](../../PhilosophyLean/LanguageConstruction.lean#L5257)
 
 若某处的不同质彼此互斥，每次体验都有该处的质出现，且每种质都曾出现，则这一位置类本身就是 Fre 圈。
 
@@ -1606,7 +1606,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 ### 3506
 
-例证　[`observationGraph`](../../PhilosophyLean/LanguageConstruction.lean#L4864)
+例证　[`observationGraph`](../../PhilosophyLean/LanguageConstruction.lean#L5277)
 
 两端质同现，中间质另一次独现。此时 Fre 正好把同一项以及一端同中间项连起来。
 
@@ -1618,7 +1618,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3281
 
-例证　[`ambiguousSeat`](../../PhilosophyLean/LanguageConstruction.lean#L4870)
+例证　[`ambiguousSeat`](../../PhilosophyLean/LanguageConstruction.lean#L5283)
 
 三种质都出现过，两端质各能归位，中间质没有位置。
 
@@ -1638,7 +1638,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3516
 
-概念与条件　[`exclusiveResidue`](../../PhilosophyLean/LanguageConstruction.lean#L5585)
+概念与条件　[`exclusiveResidue`](../../PhilosophyLean/LanguageConstruction.lean#L5998)
 
 给定一个圈，某项只属于它一个圈，等价于该项在扣除别圈之后留下。
 
@@ -1650,7 +1650,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3318
 
-概念与条件　[`seatFormula`](../../PhilosophyLean/LanguageConstruction.lean#L5602)
+概念与条件　[`seatFormula`](../../PhilosophyLean/LanguageConstruction.lean#L6015)
 
 一类质是按差集公式得到的位置，当且仅当可取一个有专属成员的圈，使这一类恰为其全体专属成员。
 
@@ -1662,7 +1662,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3479
 
-推论　[`placeUnique`](../../PhilosophyLean/LanguageConstruction.lean#L779)
+推论　[`placeUnique`](../../PhilosophyLean/LanguageConstruction.lean#L842)
 
 若同一种质分别归在两处，则对每一种质，两处关于它是否归此的判断一致。
 
@@ -1674,7 +1674,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3319
 
-推论　[`partialPlace`](../../PhilosophyLean/LanguageConstruction.lean#L5614)
+推论　[`partialPlace`](../../PhilosophyLean/LanguageConstruction.lean#L6027)
 
 同位关系对称且传递。某质与自身同位恰好在它有位置时成立。
 
@@ -1694,7 +1694,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3480
 
-推论　[`neighbouringSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L791)
+推论　[`neighbouringSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L854)
 
 若质的相似对称，邻位关系也对称。
 
@@ -1706,7 +1706,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3282
 
-反例　[`onePairIsEnough`](../../PhilosophyLean/LanguageConstruction.lean#L4898)
+反例　[`onePairIsEnough`](../../PhilosophyLean/LanguageConstruction.lean#L5311)
 
 让仅有的一处先后出现两种质，相似只取同一。这处与自身相邻，所含的两质却不同也不相似。
 
@@ -1726,7 +1726,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3320
 
-概念与条件　[`localFormula`](../../PhilosophyLean/LanguageConstruction.lean#L5630)
+概念与条件　[`localFormula`](../../PhilosophyLean/LanguageConstruction.lean#L6043)
 
 若质的相似对称，要求两个质分别处于彼此相邻的两个位置，并有一个共同邻位同两质各自的相似前项类相交后所得的交集相等，这就恰好给出逐质比较的局部同色关系。
 
@@ -1738,7 +1738,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3481
 
-推论　[`colourSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L800)
+推论　[`colourSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L863)
 
 在相似对称时，局部同色也对称。
 
@@ -1750,7 +1750,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3507
 
-例证　[`atSpot`](../../PhilosophyLean/LanguageConstruction.lean#L4947)
+例证　[`atSpot`](../../PhilosophyLean/LanguageConstruction.lean#L5360)
 
 三种质同时出现，各自确实归到用该质单独构成的位置。
 
@@ -1762,7 +1762,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3284
 
-反例　[`sparsePalette`](../../PhilosophyLean/LanguageConstruction.lean#L4957)
+反例　[`sparsePalette`](../../PhilosophyLean/LanguageConstruction.lean#L5370)
 
 四种候选色中，任取不同的 f、g，总能找到与 f 相似而与 g 不相似的颜色。按所给着色，位置 0、1 所着颜色相异且同时可见，却满足局部同色判准，并有同色链相连。
 
@@ -1774,7 +1774,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3283
 
-推论　[`colourRecovery`](../../PhilosophyLean/LanguageConstruction.lean#L4914)
+推论　[`colourRecovery`](../../PhilosophyLean/LanguageConstruction.lean#L5327)
 
 若异色质能在每个可用于比较的共同邻位被区分，且每对同色质可经同色的局部比较步或同一步相连，则两质经链相通恰好等于它们色值相同。
 
@@ -1794,7 +1794,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3321
 
-校读　[`unplacedColour`](../../PhilosophyLean/LanguageConstruction.lean#L5677)
+校读　[`unplacedColour`](../../PhilosophyLean/LanguageConstruction.lean#L6090)
 
 相似自反时，某质能与自己作局部同色比较，当且仅当它已有位置。无位置的质不能发起任何局部比较链，补同一后只能连到自身。
 
@@ -1806,7 +1806,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3317
 
-推论　[`colourClass`](../../PhilosophyLean/LanguageConstruction.lean#L807)
+推论　[`colourClass`](../../PhilosophyLean/LanguageConstruction.lean#L870)
 
 相似对称时，从任一质循补了同一的局部同色关系可达的全体，构成同色关系的一个圈。
 
@@ -1818,7 +1818,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3517
 
-概念与条件　[`hueClasses`](../../PhilosophyLean/LanguageConstruction.lean#L5651)
+概念与条件　[`hueClasses`](../../PhilosophyLean/LanguageConstruction.lean#L6064)
 
 相似对称时，一类质是由某质生成的颜色类，当且仅当它非空且为同色关系的圈。
 
@@ -1830,7 +1830,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3322
 
-推论　[`neighboursByParts`](../../PhilosophyLean/LanguageConstruction.lean#L5661)
+推论　[`neighboursByParts`](../../PhilosophyLean/LanguageConstruction.lean#L6074)
 
 若质的相似自反对称，给定的各类非空，则凭至少一对相似质建立的类间邻接对称，关系域恰是这些类，每类还与自身相邻。
 
@@ -1850,7 +1850,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3285
 
-推论　[`focalBoundary`](../../PhilosophyLean/LanguageConstruction.lean#L4983)
+推论　[`focalBoundary`](../../PhilosophyLean/LanguageConstruction.lean#L5396)
 
 若一次体验有两个不同的质同时出现，就无法给它们找到共同的、按 Fre 圈取得的位置。
 
@@ -1870,7 +1870,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3286
 
-推论　[`tokenDifference`](../../PhilosophyLean/LanguageConstruction.lean#L4990)
+推论　[`tokenDifference`](../../PhilosophyLean/LanguageConstruction.lean#L5403)
 
 若两次不同体验同属一质类，就有两个质相同而所属体验不同、因而彼此不同的个别感觉。
 
@@ -1890,7 +1890,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3287
 
-例证　[`stableDepth`](../../PhilosophyLean/LanguageConstruction.lean#L5000)
+例证　[`stableDepth`](../../PhilosophyLean/LanguageConstruction.lean#L5413)
 
 若每次的视线都容许同样两个不同点，就有两种处处合于视线、各自位置恒定的安排，在指定时刻所取的点却不同。
 
@@ -1910,7 +1910,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3289
 
-概念与条件　[`namingAndRecognition`](../../PhilosophyLean/LanguageConstruction.lean#L5016)
+概念与条件　[`namingAndRecognition`](../../PhilosophyLean/LanguageConstruction.lean#L5429)
 
 每个条件都唯一确定一个逐点与它相合的类。该条件唯一刻画指定个体，当且仅当这个类正是该个体的单元类。
 
@@ -1930,7 +1930,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3290
 
-概念与条件　[`recognitionCheck`](../../PhilosophyLean/LanguageConstruction.lean#L5031)
+概念与条件　[`recognitionCheck`](../../PhilosophyLean/LanguageConstruction.lean#L5444)
 
 一张有限特征表能恰好认出给定种，当且仅当种内各株逐项通过，每株种外植物至少有一项失败。
 
@@ -1950,7 +1950,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3291
 
-概念与条件　[`retainEnough`](../../PhilosophyLean/LanguageConstruction.lean#L5058)
+概念与条件　[`retainEnough`](../../PhilosophyLean/LanguageConstruction.lean#L5471)
 
 对记录情形的判断可由清单表示的关系外延决定，当且仅当任两情形列出同样的有序对便给同样判断。
 
@@ -1962,7 +1962,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3292
 
-推论　[`recordBack`](../../PhilosophyLean/LanguageConstruction.lean#L5075)
+推论　[`recordBack`](../../PhilosophyLean/LanguageConstruction.lean#L5488)
 
 能判定编号相等时，从 x 出发筛到 y 当且仅当原表有 (x,y)，反向筛到 y 当且仅当有 (y,x)。在 x 的归属表中读到类名 b 当且仅当有一行名为 b 且含 x。
 
@@ -1974,7 +1974,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3508
 
-辅助引理　[`appendMember`](../../PhilosophyLean/LanguageConstruction.lean#L5091)
+辅助引理　[`appendMember`](../../PhilosophyLean/LanguageConstruction.lean#L5504)
 
 某项出现在两表接成的长表中，当且仅当它至少在一张原表里。
 
@@ -1986,7 +1986,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3293
 
-推论　[`moreDescription`](../../PhilosophyLean/LanguageConstruction.lean#L5097)
+推论　[`moreDescription`](../../PhilosophyLean/LanguageConstruction.lean#L5510)
 
 把同一种关系的两批记录接起来，各点的后项取两批后项的并，前项也相应取并。
 
@@ -2006,7 +2006,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3288
 
-概念与条件　[`fieldOfList`](../../PhilosophyLean/LanguageConstruction.lean#L535)
+概念与条件　[`fieldOfList`](../../PhilosophyLean/LanguageConstruction.lean#L598)
 
 某项属于表中关系的域，当且仅当表中至少有一对以它为首项或末项。
 
@@ -2018,7 +2018,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3294
 
-推论　[`prepareCases`](../../PhilosophyLean/LanguageConstruction.lean#L5163)
+推论　[`prepareCases`](../../PhilosophyLean/LanguageConstruction.lean#L5576)
 
 对任意同类型两项间的关系，依第 2 至 6 条补逆向、补同一或取链，已经合用时保留原关系，总可得到对称自反的关系。
 
@@ -2030,7 +2030,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3295
 
-反例　[`ruleFour`](../../PhilosophyLean/LanguageConstruction.lean#L5118)
+反例　[`ruleFour`](../../PhilosophyLean/LanguageConstruction.lean#L5531)
 
 两点只连异项，双向皆有，恰好对称、不自反、不传递且链遍及全域。补同一后已传递。
 
@@ -2042,7 +2042,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3296
 
-概念与条件　[`ruleFourCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L5142)
+概念与条件　[`ruleFourCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L5555)
 
 补同一后传递，当且仅当原来每一条两步路只要首尾不同就已有首尾间的直接边。
 
@@ -2054,7 +2054,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3297
 
-推论　[`ruleSix`](../../PhilosophyLean/LanguageConstruction.lean#L5112)
+推论　[`ruleSix`](../../PhilosophyLean/LanguageConstruction.lean#L5525)
 
 对称又传递的关系对每个实际参与配对的项都自反。
 
@@ -2066,7 +2066,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3298
 
-推论　[`ruleSelection`](../../PhilosophyLean/LanguageConstruction.lean#L5185)
+推论　[`ruleSelection`](../../PhilosophyLean/LanguageConstruction.lean#L5598)
 
 准备后重验传递性。可得自反对称的结果，或仍不传递而链通全域，或已经传递且每一点所在的圈唯一，正是它的关系后项类。
 
@@ -2086,7 +2086,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3299
 
-推论　[`noCrossingCircles`](../../PhilosophyLean/LanguageConstruction.lean#L5202)
+推论　[`noCrossingCircles`](../../PhilosophyLean/LanguageConstruction.lean#L5615)
 
 对称关系下两个相似圈跨圈各项都相通，当且仅当这两圈相同。
 
@@ -2106,7 +2106,7 @@ SeparateOrSame(observed) = harmony
 
 ### 3300
 
-推论　[`firstConnectives`](../../PhilosophyLean/LanguageConstruction.lean#L5225)
+推论　[`firstConnectives`](../../PhilosophyLean/LanguageConstruction.lean#L5638)
 
 把不相容读成不能同真，句子同自身不相容给否定，再组合可得合取和析取。并非一概不满足给存在，x 的每一性质也都属于 y 给出且只给出 x＝y。
 
@@ -2126,7 +2126,7 @@ A 先检查 Er 表有没有同时收进两个方向。L1 的非对称要查实�
 
 ### 3301
 
-推论　[`listAsymmetry`](../../PhilosophyLean/LanguageConstruction.lean#L5247)
+推论　[`listAsymmetry`](../../PhilosophyLean/LanguageConstruction.lean#L5660)
 
 逐对检查其逆对不在表中，程序通过当且仅当表中关系非对称。
 
@@ -2138,7 +2138,7 @@ A 先检查 Er 表有没有同时收进两个方向。L1 的非对称要查实�
 
 ### 3509
 
-辅助引理　[`endpointList`](../../PhilosophyLean/LanguageConstruction.lean#L5256)
+辅助引理　[`endpointList`](../../PhilosophyLean/LanguageConstruction.lean#L5669)
 
 逐行取第一项和第二项，合表中出现某项当且仅当它在原关系域中。
 
@@ -2150,7 +2150,7 @@ A 先检查 Er 表有没有同时收进两个方向。L1 的非对称要查实�
 
 ### 3302
 
-推论　[`buildAe`](../../PhilosophyLean/LanguageConstruction.lean#L5267)
+推论　[`buildAe`](../../PhilosophyLean/LanguageConstruction.lean#L5680)
 
 补表所得的对恰是原有的、倒过来的，或域内同一项与自己组成的对。
 
@@ -2162,7 +2162,7 @@ A 先检查 Er 表有没有同时收进两个方向。L1 的非对称要查实�
 
 ### 3510
 
-推论　[`onActualField`](../../PhilosophyLean/LanguageConstruction.lean#L5284)
+推论　[`onActualField`](../../PhilosophyLean/LanguageConstruction.lean#L5697)
 
 先把两项限在原表关系域中，补表的成员检验就等于在这个较小类型上按定义判 Ae。
 
@@ -2174,7 +2174,7 @@ A 先检查 Er 表有没有同时收进两个方向。L1 的非对称要查实�
 
 ### 3303
 
-推论　[`partialSimilarity`](../../PhilosophyLean/LanguageConstruction.lean#L560)
+推论　[`partialSimilarity`](../../PhilosophyLean/LanguageConstruction.lean#L623)
 
 给定类型上将任意 Er 同逆向及该类型的同一合并，Ae 对称且处处自反。
 
@@ -2186,7 +2186,7 @@ A 先检查 Er 表有没有同时收进两个方向。L1 的非对称要查实�
 
 ### 3488
 
-推论　[`tableMatchesAe`](../../PhilosophyLean/LanguageConstruction.lean#L1153)
+推论　[`tableMatchesAe`](../../PhilosophyLean/LanguageConstruction.lean#L1216)
 
 有可判相等时，查布尔表的正反两项并查同一，所得肯定答复恰好对应 Ae。
 
@@ -2206,7 +2206,7 @@ A 从单元类、二元类逐层列出内部两两局部相似的类，删去真
 
 ### 3305
 
-概念与条件　[`pruneExactly`](../../PhilosophyLean/LanguageConstruction.lean#L5294)
+概念与条件　[`pruneExactly`](../../PhilosophyLean/LanguageConstruction.lean#L5707)
 
 若关系对称自反，一类是圈，当且仅当内部两两相关且任何内部两两相关的扩张都没有新成员。
 
@@ -2218,7 +2218,7 @@ A 从单元类、二元类逐层列出内部两两局部相似的类，删去真
 
 ### 3511
 
-辅助引理　[`enumerateAll`](../../PhilosophyLean/LanguageConstruction.lean#L5313)
+辅助引理　[`enumerateAll`](../../PhilosophyLean/LanguageConstruction.lean#L5726)
 
 给一列可判相等的项和任一布尔标记，候选表中有一行正好选中既在原列又标真的项。
 
@@ -2230,7 +2230,7 @@ A 从单元类、二元类逐层列出内部两两局部相似的类，删去真
 
 ### 3512
 
-推论　[`listCircles`](../../PhilosophyLean/LanguageConstruction.lean#L5343)
+推论　[`listCircles`](../../PhilosophyLean/LanguageConstruction.lean#L5756)
 
 用有限全域清单枚举并筛选，对任一布尔关系表，保留一行当且仅当该行的真项形成一个圈。
 
@@ -2242,7 +2242,7 @@ A 从单元类、二元类逐层列出内部两两局部相似的类，删去真
 
 ### 3306
 
-推论　[`circlesFromMemory`](../../PhilosophyLean/LanguageConstruction.lean#L5370)
+推论　[`circlesFromMemory`](../../PhilosophyLean/LanguageConstruction.lean#L5783)
 
 若有完整无重的有限清单且每项都参与 Er 配对，用补好的关系表筛选，得到的各行恰好表示全部 Ae 圈。
 
@@ -2254,7 +2254,7 @@ A 从单元类、二元类逐层列出内部两两局部相似的类，删去真
 
 ### 3304
 
-推论　[`pullCircle`](../../PhilosophyLean/LanguageConstruction.lean#L585)
+推论　[`pullCircle`](../../PhilosophyLean/LanguageConstruction.lean#L648)
 
 沿保存并反映关系的双射，把目标一侧的圈按原编号取回，得到的仍是圈。
 
@@ -2266,7 +2266,7 @@ A 从单元类、二元类逐层列出内部两两局部相似的类，删去真
 
 ### 3307
 
-反例　[`extraSurvives`](../../PhilosophyLean/LanguageConstruction.lean#L5385)
+反例　[`extraSurvives`](../../PhilosophyLean/LanguageConstruction.lean#L5798)
 
 §70 的红蓝、红绿、蓝绿三件混色样本通过了真包含筛选，仍无一种颜色贯穿全组。
 
@@ -2286,7 +2286,7 @@ A 从单元类、二元类逐层列出内部两两局部相似的类，删去真
 
 ### 3477
 
-辅助引理　[`tallyMono`](../../PhilosophyLean/LanguageConstruction.lean#L697)
+辅助引理　[`tallyMono`](../../PhilosophyLean/LanguageConstruction.lean#L760)
 
 若前类的成员都在后类里，按同一张表逐项计数，前类出现的次数不超过后类。
 
@@ -2298,7 +2298,7 @@ A 从单元类、二元类逐层列出内部两两局部相似的类，删去真
 
 ### 3308
 
-概念与条件　[`exactHalfSeparates`](../../PhilosophyLean/LanguageConstruction.lean#L605)
+概念与条件　[`exactHalfSeparates`](../../PhilosophyLean/LanguageConstruction.lean#L668)
 
 计数为 n 与 2n 时，文字的比较式成立，印出的严格不等式不成立。
 
@@ -2310,7 +2310,7 @@ A 从单元类、二元类逐层列出内部两两局部相似的类，删去真
 
 ### 3471
 
-推论　[`proseImpliesFormula`](../../PhilosophyLean/LanguageConstruction.lean#L626)
+推论　[`proseImpliesFormula`](../../PhilosophyLean/LanguageConstruction.lean#L689)
 
 通过文字版两条件的类必通过公式版。
 
@@ -2330,7 +2330,7 @@ A 把相交达一圈半数的两圈分成公共部分和两块余部，再拿所
 
 ### 3513
 
-推论　[`littleOverlap`](../../PhilosophyLean/LanguageConstruction.lean#L5424)
+推论　[`littleOverlap`](../../PhilosophyLean/LanguageConstruction.lean#L5837)
 
 在左右两圈只共有 2 的六点例中，若一个圈与另一圈的交叠达到所定比例，两圈必相同。
 
@@ -2342,7 +2342,7 @@ A 把相交达一圈半数的两圈分成公共部分和两块余部，再拿所
 
 ### 3514
 
-推论　[`unsplitRings`](../../PhilosophyLean/LanguageConstruction.lean#L5432)
+推论　[`unsplitRings`](../../PhilosophyLean/LanguageConstruction.lean#L5845)
 
 在这个六点例里，能由起始和反复切分得到的类恰好是原有的圈。
 
@@ -2354,7 +2354,7 @@ A 把相交达一圈半数的两圈分成公共部分和两块余部，再拿所
 
 ### 3309
 
-反例　[`missedByCutting`](../../PhilosophyLean/LanguageConstruction.lean#L5446)
+反例　[`missedByCutting`](../../PhilosophyLean/LanguageConstruction.lean#L5859)
 
 两种门槛下都有成员恰为 {2} 的质类，但它并非这样可得的部分。
 
@@ -2366,7 +2366,7 @@ A 把相交达一圈半数的两圈分成公共部分和两块余部，再拿所
 
 ### 3515
 
-例证　[`trioRings`](../../PhilosophyLean/LanguageConstruction.lean#L5461)
+例证　[`trioRings`](../../PhilosophyLean/LanguageConstruction.lean#L5874)
 
 以真、假和未定作三项，只令真与假不相容。两个圈各含未定与另一项。
 
@@ -2378,7 +2378,7 @@ A 把相交达一圈半数的两圈分成公共部分和两块余部，再拿所
 
 ### 3310
 
-反例　[`halfAtWork`](../../PhilosophyLean/LanguageConstruction.lean#L5475)
+反例　[`halfAtWork`](../../PhilosophyLean/LanguageConstruction.lean#L5888)
 
 含假与未定的圈通过严格版却未通过含等号版。按含等号版切去共同项得到的单元类，两版验收都不通过。
 
@@ -2398,7 +2398,7 @@ Aq 要求两类全部交叉配对都满足 Ae。书中把 Aq 对称且自反列�
 
 ### 3472
 
-推论　[`coverOfOutsider`](../../PhilosophyLean/LanguageConstruction.lean#L632)
+推论　[`coverOfOutsider`](../../PhilosophyLean/LanguageConstruction.lean#L695)
 
 只要一个通过两条件的类还有至少一个外项，就有一个相似圈覆盖全类。
 
@@ -2410,7 +2410,7 @@ Aq 要求两类全部交叉配对都满足 Ae。书中把 Aq 对称且自反列�
 
 ### 3478
 
-例证　[`smallCircle`](../../PhilosophyLean/LanguageConstruction.lean#L708)
+例证　[`smallCircle`](../../PhilosophyLean/LanguageConstruction.lean#L771)
 
 把六次体验改排为三个互不相交的有向对，补逆对和自对。任一相似圈至多有两项。
 
@@ -2422,7 +2422,7 @@ Aq 要求两类全部交叉配对都满足 Ae。书中把 Aq 对称且自反列�
 
 ### 3311
 
-反例　[`fullClassCounterexample`](../../PhilosophyLean/LanguageConstruction.lean#L725)
+反例　[`fullClassCounterexample`](../../PhilosophyLean/LanguageConstruction.lean#L788)
 
 新例每点都参与配对，Er 非对称。全域类通过文字的两条件，却有不相似的成员。
 
@@ -2434,7 +2434,7 @@ Aq 要求两类全部交叉配对都满足 Ae。书中把 Aq 对称且自反列�
 
 ### 3312
 
-推论　[`qualityReflexive`](../../PhilosophyLean/LanguageConstruction.lean#L653)
+推论　[`qualityReflexive`](../../PhilosophyLean/LanguageConstruction.lean#L716)
 
 把质类限于非空且有圈覆盖的合格类，每一质类都与自身相似。
 
@@ -2446,7 +2446,7 @@ Aq 要求两类全部交叉配对都满足 Ae。书中把 Aq 对称且自反列�
 
 ### 3474
 
-推论　[`qualitySymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L661)
+推论　[`qualitySymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L724)
 
 若体验相似对称，按全部交叉对定义的 Aq 也对称。
 
@@ -2466,7 +2466,7 @@ Aq 要求两类全部交叉配对都满足 Ae。书中把 Aq 对称且自反列�
 
 ### 3473
 
-推论　[`partialEqualityImpliesSimilarity`](../../PhilosophyLean/LanguageConstruction.lean#L657)
+推论　[`partialEqualityImpliesSimilarity`](../../PhilosophyLean/LanguageConstruction.lean#L720)
 
 两次体验若局部相同，则满足建圈时所用的关系。
 
@@ -2478,7 +2478,7 @@ Aq 要求两类全部交叉配对都满足 Ae。书中把 Aq 对称且自反列�
 
 ### 3313
 
-概念与条件　[`decompositionRelation`](../../PhilosophyLean/LanguageConstruction.lean#L5508)
+概念与条件　[`decompositionRelation`](../../PhilosophyLean/LanguageConstruction.lean#L5921)
 
 x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个感觉，能使两者的质相同。
 
@@ -2498,7 +2498,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3475
 
-推论　[`senseCircle`](../../PhilosophyLean/LanguageConstruction.lean#L667)
+推论　[`senseCircle`](../../PhilosophyLean/LanguageConstruction.lean#L730)
 
 体验相似对称时，从任一质类沿 Aq 链可达的全部质类组成相对于链关系的圈。
 
@@ -2510,7 +2510,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3314
 
-推论　[`senseFromEr`](../../PhilosophyLean/LanguageConstruction.lean#L672)
+推论　[`senseFromEr`](../../PhilosophyLean/LanguageConstruction.lean#L735)
 
 取 Er 生成的 Ae 为底层相似关系，从任一合格且有圈覆盖的质类出发，所得感觉类都是 Aq 链的一个圈。
 
@@ -2530,7 +2530,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3476
 
-概念与条件　[`decomposition`](../../PhilosophyLean/LanguageConstruction.lean#L682)
+概念与条件　[`decomposition`](../../PhilosophyLean/LanguageConstruction.lean#L745)
 
 体验 x 属于质类 q，当且仅当有一个个别感觉的体验为 x、质为 q。
 
@@ -2542,7 +2542,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3315
 
-推论　[`twoDecompositions`](../../PhilosophyLean/LanguageConstruction.lean#L5518)
+推论　[`twoDecompositions`](../../PhilosophyLean/LanguageConstruction.lean#L5931)
 
 给定一个个别感觉，同次体验的全部感觉构成同时关系的圈。一个质列入这次体验的第二种分解，当且仅当有且只有一个同时的感觉有该质。
 
@@ -2554,7 +2554,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3316
 
-例证　[`repeatedProfile`](../../PhilosophyLean/LanguageConstruction.lean#L5539)
+例证　[`repeatedProfile`](../../PhilosophyLean/LanguageConstruction.lean#L5952)
 
 在两圈交于 2 的模型中，0 与 1 的第二种分解相同，第一种分解却都非空且互不相交。
 
@@ -2574,7 +2574,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3518
 
-概念与条件　[`rawRing`](../../PhilosophyLean/LanguageConstruction.lean#L5737)
+概念与条件　[`rawRing`](../../PhilosophyLean/LanguageConstruction.lean#L6150)
 
 直接拿 Er、其逆与同一检验一类是否成圈，和先组成 Ae 再检验等价。
 
@@ -2586,7 +2586,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3519
 
-概念与条件　[`baseCandidate`](../../PhilosophyLean/LanguageConstruction.lean#L5740)
+概念与条件　[`baseCandidate`](../../PhilosophyLean/LanguageConstruction.lean#L6153)
 
 以 Er 展开的候选条件成立，当且仅当这组体验是某个质类的全体成员。
 
@@ -2598,7 +2598,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3520
 
-推论　[`sameMembers`](../../PhilosophyLean/LanguageConstruction.lean#L5749)
+推论　[`sameMembers`](../../PhilosophyLean/LanguageConstruction.lean#L6162)
 
 在同一 Er、清单和半数标准下，若两质类的成员完全相同，则两质类相同。
 
@@ -2610,7 +2610,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3521
 
-推论　[`eraseAq`](../../PhilosophyLean/LanguageConstruction.lean#L5758)
+推论　[`eraseAq`](../../PhilosophyLean/LanguageConstruction.lean#L6171)
 
 先构成两个质类再查 Aq，与对两组体验各验候选条件再直接查每一交叉对，所得关系相等。
 
@@ -2622,7 +2622,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3522
 
-概念与条件　[`eraseChain`](../../PhilosophyLean/LanguageConstruction.lean#L5769)
+概念与条件　[`eraseChain`](../../PhilosophyLean/LanguageConstruction.lean#L6182)
 
 两组体验由上层相似关系的链接通，当且仅当它们各是一个质类的成员集且这两质类同属一个感觉类。
 
@@ -2634,7 +2634,7 @@ x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个�
 
 ### 3323
 
-推论　[`eliminateSenses`](../../PhilosophyLean/LanguageConstruction.lean#L5795)
+推论　[`eliminateSenses`](../../PhilosophyLean/LanguageConstruction.lean#L6208)
 
 把感觉类都表示成体验类的类，所得全体等于直接用展开后的 Er 条件连成的各分区。
 
@@ -2654,7 +2654,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3324
 
-推论　[`eliminateL6`](../../PhilosophyLean/LanguageConstruction.lean#L5857)
+推论　[`eliminateL6`](../../PhilosophyLean/LanguageConstruction.lean#L6270)
 
 直接按邻色关系判三维，等价于存在 Q 和 ν 满足展开的两个限定等式并使同一维数判断成立。
 
@@ -2666,7 +2666,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3485
 
-推论　[`sameAeConverse`](../../PhilosophyLean/LanguageConstruction.lean#L979)
+推论　[`sameAeConverse`](../../PhilosophyLean/LanguageConstruction.lean#L1042)
 
 把 Er 每对都倒过来再取 Ae，所得 Ae 不变。
 
@@ -2678,7 +2678,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3325
 
-推论　[`reversedVisualTest`](../../PhilosophyLean/LanguageConstruction.lean#L5869)
+推论　[`reversedVisualTest`](../../PhilosophyLean/LanguageConstruction.lean#L6282)
 
 固定阈值读法、计数、点上五维与齐性维数的判据。反转 Er 后，感觉类全体相同，§119 将 L6 展开的式 (5)（expressionFive）在反转前后同真同假。
 
@@ -2698,7 +2698,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3326
 
-反例　[`asymmetryInsufficient`](../../PhilosophyLean/LanguageConstruction.lean#L824)
+反例　[`asymmetryInsufficient`](../../PhilosophyLean/LanguageConstruction.lean#L887)
 
 三点有向环的每条边都没有反向边，仍有从 0 回到 0 的正长链。
 
@@ -2710,7 +2710,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3327
 
-概念与条件　[`noLoop`](../../PhilosophyLean/LanguageConstruction.lean#L5884)
+概念与条件　[`noLoop`](../../PhilosophyLean/LanguageConstruction.lean#L6297)
 
 没有任何项能沿正长链返回自己，当且仅当已有从一项到另一项的链就没有逆向的链。
 
@@ -2730,7 +2730,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3328
 
-推论　[`recoverSenseFamily`](../../PhilosophyLean/LanguageConstruction.lean#L5894)
+推论　[`recoverSenseFamily`](../../PhilosophyLean/LanguageConstruction.lean#L6307)
 
 固定清单和半数读法，每个 R 唯一确定一族感觉类。把 R 反向，这一族仍同它满足推导关系。
 
@@ -2750,7 +2750,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3329
 
-概念与条件　[`allViewsDetermine`](../../PhilosophyLean/LanguageConstruction.lean#L6802)
+概念与条件　[`allViewsDetermine`](../../PhilosophyLean/LanguageConstruction.lean#L7295)
 
 若侧面是物与该观察点可见范围的交集，所有侧面能区分任意两个点集，当且仅当每一点至少从一处可见。
 
@@ -2770,7 +2770,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3523
 
-推论　[`occupiedCells`](../../PhilosophyLean/LanguageConstruction.lean#L6835)
+推论　[`occupiedCells`](../../PhilosophyLean/LanguageConstruction.lean#L7328)
 
 各位置各选一个投回本位的代表，则四个代表互异。有一处另有投到该处的点，当且仅当有一点未被任何位置选作代表。
 
@@ -2782,7 +2782,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3524
 
-推论　[`screenBound`](../../PhilosophyLean/LanguageConstruction.lean#L6850)
+推论　[`screenBound`](../../PhilosophyLean/LanguageConstruction.lean#L7343)
 
 让四处都有代表，每维二值的空间至少需两维。
 
@@ -2794,7 +2794,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3525
 
-推论　[`extraLayer`](../../PhilosophyLean/LanguageConstruction.lean#L6860)
+推论　[`extraLayer`](../../PhilosophyLean/LanguageConstruction.lean#L7353)
 
 再有一个同投影的额外点，二值空间就至少要三维。
 
@@ -2806,7 +2806,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3330
 
-例证　[`leastGrid`](../../PhilosophyLean/LanguageConstruction.lean#L6886)
+例证　[`leastGrid`](../../PhilosophyLean/LanguageConstruction.lean#L7379)
 
 三维二值格能容纳四个代表和额外同投影点，任何能这样安排的格加一维时间都至少四维。给定的平面恒等投影没有额外点。
 
@@ -2818,7 +2818,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3331
 
-反例　[`interruptedView`](../../PhilosophyLean/LanguageConstruction.lean#L6896)
+反例　[`interruptedView`](../../PhilosophyLean/LanguageConstruction.lean#L7389)
 
 平面恒等投影中也能让一条线始终投在 0，时刻 0、2 可见，时刻 1 不可见。没有位置有第二点。
 
@@ -2838,7 +2838,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3332
 
-推论　[`classOfTimes`](../../PhilosophyLean/LanguageConstruction.lean#L6907)
+推论　[`classOfTimes`](../../PhilosophyLean/LanguageConstruction.lean#L7400)
 
 给定时刻和一个空间位置，时间坐标取该值的全体点是「第一坐标相同」关系的圈。
 
@@ -2850,7 +2850,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3333
 
-推论　[`completeOrder`](../../PhilosophyLean/LanguageConstruction.lean#L6911)
+推论　[`completeOrder`](../../PhilosophyLean/LanguageConstruction.lean#L7404)
 
 若用自然数标时，同一时刻的观察点位置唯一，体验到观察点的安排单射且每条边都严格向后，则链亦严格向后，任两次相异体验都能排先后。
 
@@ -2862,7 +2862,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3334
 
-概念与条件　[`delays`](../../PhilosophyLean/LanguageConstruction.lean#L6925)
+概念与条件　[`delays`](../../PhilosophyLean/LanguageConstruction.lean#L7418)
 
 两信号各自发出时刻加延迟都等于同一接收时刻，发出时刻相同当且仅当延迟相同。第一个发出时刻等于接收时刻当且仅当其延迟为零。
 
@@ -2874,7 +2874,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3340
 
-推论　[`seenInDifferentStates`](../../PhilosophyLean/LanguageConstruction.lean#L849)
+推论　[`seenInDifferentStates`](../../PhilosophyLean/LanguageConstruction.lean#L912)
 
 若两次感觉的体验以 Er 链依次相连，所见两世界点的时标也严格递增，两点必异。
 
@@ -2894,7 +2894,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3335
 
-推论　[`oneToken`](../../PhilosophyLean/LanguageConstruction.lean#L6930)
+推论　[`oneToken`](../../PhilosophyLean/LanguageConstruction.lean#L7423)
 
 两个已归在同一视野位置的视觉感觉若同时，就必是同一个感觉。
 
@@ -2906,7 +2906,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3336
 
-例证　[`turnOfSight`](../../PhilosophyLean/LanguageConstruction.lean#L6949)
+例证　[`turnOfSight`](../../PhilosophyLean/LanguageConstruction.lean#L7442)
 
 两位置对应两条直角视线。下一次互换对应，所有夹角保持不变，夹角小于十度当且仅当位置相同，首位置的方向却变了。
 
@@ -2926,7 +2926,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3526
 
-推论　[`sightGeometry`](../../PhilosophyLean/LanguageConstruction.lean#L6968)
+推论　[`sightGeometry`](../../PhilosophyLean/LanguageConstruction.lean#L7461)
 
 把过 (r,2) 的视线编作 r，深度 2、横坐标 t 的点恰在第 t 线，横坐标 1、任意正深度的点恰在第 1 线。
 
@@ -2938,7 +2938,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3527
 
-概念与条件　[`onlyHidden`](../../PhilosophyLean/LanguageConstruction.lean#L6995)
+概念与条件　[`onlyHidden`](../../PhilosophyLean/LanguageConstruction.lean#L7488)
 
 有色却未见的点恰是时刻 1 的 (1,d)，并且 d 不等于 2。
 
@@ -2950,7 +2950,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3337
 
-概念与条件　[`depthCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L7011)
+概念与条件　[`depthCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L7504)
 
 正深度、每点至多一色、未见点不挡住所见点这三项同时成立，当且仅当 d 大于 2。
 
@@ -2962,7 +2962,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3528
 
-推论　[`projectedImage`](../../PhilosophyLean/LanguageConstruction.lean#L7037)
+推论　[`projectedImage`](../../PhilosophyLean/LanguageConstruction.lean#L7530)
 
 无论深度参数 d 怎样取，时刻 t 在第 r 线上看见颜色 b，当且仅当 r=t 且 b 是红色，或 r=1 且 b 是蓝色并且 t≠1。
 
@@ -2974,7 +2974,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 ### 3338
 
-例证　[`occludedTwice`](../../PhilosophyLean/LanguageConstruction.lean#L7049)
+例证　[`occludedTwice`](../../PhilosophyLean/LanguageConstruction.lean#L7542)
 
 蓝点深度取 3 或 4 都可行，所见图相同，时刻 1 的未见点不同。两种安排都可始终保持各自深度。
 
@@ -2994,7 +2994,7 @@ fits(3) ∧ fits(4) ∧ picture(3) = picture(4) ∧ unseen(3, 1, ⟨1, 3⟩) ∧
 
 ### 3339
 
-例证　[`competingMotion`](../../PhilosophyLean/LanguageConstruction.lean#L7068)
+例证　[`competingMotion`](../../PhilosophyLean/LanguageConstruction.lean#L7561)
 
 已见位置先为 0 后为 1，续取 2 使速度不变，续取 1 使末段静止，两项无法同时最优。权重取二比一或一比二时唯一最优各为 2 或 1，等权时两者并列。
 
@@ -3006,7 +3006,7 @@ fits(3) ∧ fits(4) ∧ picture(3) = picture(4) ∧ unseen(3, 1, ⟨1, 3⟩) ∧
 
 ### 3344
 
-推论　[`sameChains`](../../PhilosophyLean/LanguageConstruction.lean#L7147)
+推论　[`sameChains`](../../PhilosophyLean/LanguageConstruction.lean#L7640)
 
 若各线之间的邻接关系在所有时刻保持不变，那么对任意两条线 i、j，时刻 t 可沿邻接链从 i 到 j，当且仅当时刻 u 也可以。
 
@@ -3026,7 +3026,7 @@ fits(3) ∧ fits(4) ∧ picture(3) = picture(4) ∧ unseen(3, 1, ⟨1, 3⟩) ∧
 
 ### 3341
 
-概念与条件　[`statesAndLines`](../../PhilosophyLean/LanguageConstruction.lean#L7106)
+概念与条件　[`statesAndLines`](../../PhilosophyLean/LanguageConstruction.lean#L7599)
 
 时刻 t 的状态恰收各线在 t 的点。一个点在线束中，等价于它在某时刻的状态中，也等价于它与自身同处一线。
 
@@ -3038,7 +3038,7 @@ fits(3) ∧ fits(4) ∧ picture(3) = picture(4) ∧ unseen(3, 1, ⟨1, 3⟩) ∧
 
 ### 3342
 
-推论　[`lineReference`](../../PhilosophyLean/LanguageConstruction.lean#L7118)
+推论　[`lineReference`](../../PhilosophyLean/LanguageConstruction.lean#L7611)
 
 若同一时刻同一位置只能属于一条线，则共线传递，且同一线上的同时两点相等。
 
@@ -3050,7 +3050,7 @@ fits(3) ∧ fits(4) ∧ picture(3) = picture(4) ∧ unseen(3, 1, ⟨1, 3⟩) ∧
 
 ### 3343
 
-反例　[`crossingLines`](../../PhilosophyLean/LanguageConstruction.lean#L7131)
+反例　[`crossingLines`](../../PhilosophyLean/LanguageConstruction.lean#L7624)
 
 两条线在时刻 1 相交再分开。首线在 0 的点与交点同线，交点与另一线在 2 的点同线，首尾却不共线。
 
@@ -3070,7 +3070,7 @@ together(crossing, ⟨0, false⟩, ⟨1, false⟩) ∧ together(crossing, ⟨1, 
 
 ### 3345
 
-推论　[`flexibleBundle`](../../PhilosophyLean/LanguageConstruction.lean#L7163)
+推论　[`flexibleBundle`](../../PhilosophyLean/LanguageConstruction.lean#L7656)
 
 线间度量不变会保持任意固定界限内的邻接。两线间距由 1 变为 2 仍满足距离至多 2 的邻接，尺度却改变了。
 
@@ -3082,7 +3082,7 @@ together(crossing, ⟨0, false⟩, ⟨1, false⟩) ∧ together(crossing, ⟨1, 
 
 ### 3346
 
-反例　[`snapshots`](../../PhilosophyLean/LanguageConstruction.lean#L7177)
+反例　[`snapshots`](../../PhilosophyLean/LanguageConstruction.lean#L7670)
 
 两处各有一点，下一刻各留原处或互换去处。各时刻的点集完全相同，两种排列都刚性，前一处的两次出现却只在留原处时同线。
 
@@ -3094,7 +3094,7 @@ together(crossing, ⟨0, false⟩, ⟨1, false⟩) ∧ together(crossing, ⟨1, 
 
 ### 3347
 
-推论　[`aspectToState`](../../PhilosophyLean/LanguageConstruction.lean#L864)
+推论　[`aspectToState`](../../PhilosophyLean/LanguageConstruction.lean#L927)
 
 属于物在一次体验中侧面的感觉，至少对应其所见部分上一点。这点在相应视线上，且时间同这次体验一致。
 
@@ -3106,7 +3106,7 @@ together(crossing, ⟨0, false⟩, ⟨1, false⟩) ∧ together(crossing, ⟨1, 
 
 ### 3348
 
-概念与条件　[`imageOfAspect`](../../PhilosophyLean/LanguageConstruction.lean#L7201)
+概念与条件　[`imageOfAspect`](../../PhilosophyLean/LanguageConstruction.lean#L7694)
 
 一点属于某物此次所见部分，当且仅当它在物上且有此次侧面中的感觉见到它。这样的点都在本次时间截面。
 
@@ -3126,7 +3126,7 @@ together(crossing, ⟨0, false⟩, ⟨1, false⟩) ∧ together(crossing, ⟨1, 
 
 ### 3349
 
-推论　[`touchSelects`](../../PhilosophyLean/LanguageConstruction.lean#L7240)
+推论　[`touchSelects`](../../PhilosophyLean/LanguageConstruction.lean#L7733)
 
 若 x 满足前四项，且每个别的外观合格者都曾在 x 未受触的部位和时刻受触，而 x 的每次压觉也确有相应接触，那么 x 唯一合格。
 
@@ -3138,7 +3138,7 @@ together(crossing, ⟨0, false⟩, ⟨1, false⟩) ∧ together(crossing, ⟨1, 
 
 ### 3350
 
-反例　[`pressureSurplus`](../../PhilosophyLean/LanguageConstruction.lean#L7257)
+反例　[`pressureSurplus`](../../PhilosophyLean/LanguageConstruction.lean#L7750)
 
 两个候选各在不同时刻受触，两时刻却都有压觉，外观和运动条件也都合格。虽能用接触区分，仍不能唯一指认。
 
@@ -3158,7 +3158,7 @@ together(crossing, ⟨0, false⟩, ⟨1, false⟩) ∧ together(crossing, ⟨1, 
 
 ### 3529
 
-概念与条件　[`contactAt`](../../PhilosophyLean/LanguageConstruction.lean#L7270)
+概念与条件　[`contactAt`](../../PhilosophyLean/LanguageConstruction.lean#L7763)
 
 某皮肤部位已指向一个确定点。视觉候选与这一点有交集，当且仅当两条件合起来唯一确定该点。
 
@@ -3170,7 +3170,7 @@ together(crossing, ⟨0, false⟩, ⟨1, false⟩) ∧ together(crossing, ⟨1, 
 
 ### 3351
 
-例证　[`touchAndOcclusion`](../../PhilosophyLean/LanguageConstruction.lean#L7278)
+例证　[`touchAndOcclusion`](../../PhilosophyLean/LanguageConstruction.lean#L7771)
 
 视觉容许深度大于 2。触觉限定为 3 则共同确定 3，限定为 2 则无解，限定为 3 或 4 仍无唯一解。
 
@@ -3182,7 +3182,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3352
 
-概念与条件　[`tactileRemainder`](../../PhilosophyLean/LanguageConstruction.lean#L7291)
+概念与条件　[`tactileRemainder`](../../PhilosophyLean/LanguageConstruction.lean#L7784)
 
 表面各点都有颜色或触觉归属，等价于表面上没有颜色的点全有触觉归属。
 
@@ -3202,7 +3202,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3353
 
-例证　[`commonBlock`](../../PhilosophyLean/LanguageConstruction.lean#L7311)
+例证　[`commonBlock`](../../PhilosophyLean/LanguageConstruction.lean#L7804)
 
 五次试验中前三次隔断，两种感觉在这三次都未出现，第四次的记录虽已不同，却同被隔断标准选中。
 
@@ -3214,7 +3214,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3354
 
-推论　[`opposedSenses`](../../PhilosophyLean/LanguageConstruction.lean#L7328)
+推论　[`opposedSenses`](../../PhilosophyLean/LanguageConstruction.lean#L7821)
 
 若二项上的标识随所有保持并反映互异的变换保留，就不能只标出一项。若已知第一项符合，再限定为第一项便可唯一标出它。
 
@@ -3234,7 +3234,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3355
 
-推论　[`noNewMaterials`](../../PhilosophyLean/LanguageConstruction.lean#L7346)
+推论　[`noNewMaterials`](../../PhilosophyLean/LanguageConstruction.lean#L7839)
 
 假定每个补入的质都曾在某时意识到，那么一个质见于某个补全后的自我状态，当且仅当它曾见于某次意识。
 
@@ -3246,7 +3246,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3356
 
-例证　[`recombination`](../../PhilosophyLean/LanguageConstruction.lean#L7356)
+例证　[`recombination`](../../PhilosophyLean/LanguageConstruction.lean#L7849)
 
 两种质各自在一次意识中出现，在另一个时刻同时补入，便有包含两者的状态，而原来的任何一次意识都没有这一组合。
 
@@ -3258,7 +3258,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3357
 
-推论　[`suddenPerception`](../../PhilosophyLean/LanguageConstruction.lean#L7373)
+推论　[`suddenPerception`](../../PhilosophyLean/LanguageConstruction.lean#L7866)
 
 任给前 n 项和两个相异的值 x、y。从第 n 号位置起分别恒取 x、恒取 y，所得两列在前 n 项逐项相同。没有只读这 n 项的函数，能对每一种恒取 z 的续法都算对第 n 号位置的值。
 
@@ -3278,7 +3278,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3530
 
-推论　[`sameOnTrack`](../../PhilosophyLean/LanguageConstruction.lean#L7399)
+推论　[`sameOnTrack`](../../PhilosophyLean/LanguageConstruction.lean#L7892)
 
 若一条线上已有一次读数 q，则存在同全部记录相容的常值，当且仅当 q 本身是唯一这样的常值。
 
@@ -3290,7 +3290,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3358
 
-例证　[`sugarAndTone`](../../PhilosophyLean/LanguageConstruction.lean#L7407)
+例证　[`sugarAndTone`](../../PhilosophyLean/LanguageConstruction.lean#L7900)
 
 设味觉在各时刻只记 q 或缺测。在 t，味觉和听觉同记 q，在 u，听觉记到异于 q 的 r。则味觉只有常值 q 与记录相合，听觉没有任何相合的常值。
 
@@ -3302,7 +3302,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3359
 
-例证　[`disagreement`](../../PhilosophyLean/LanguageConstruction.lean#L7423)
+例证　[`disagreement`](../../PhilosophyLean/LanguageConstruction.lean#L7916)
 
 可给两位主体各自一列读数，每列都唯一允许一个常值，两人却没有共同可用的常值。
 
@@ -3322,7 +3322,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3360
 
-推论　[`leafAnchor`](../../PhilosophyLean/LanguageConstruction.lean#L7438)
+推论　[`leafAnchor`](../../PhilosophyLean/LanguageConstruction.lean#L7931)
 
 若先圈定的叶类有成员且全都同色，就唯一给出该色。若径取与任一给定样本同色的全体，它们总能证成这个样本色。
 
@@ -3342,7 +3342,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3361
 
-概念与条件　[`completionPreserves`](../../PhilosophyLean/LanguageConstruction.lean#L877)
+概念与条件　[`completionPreserves`](../../PhilosophyLean/LanguageConstruction.lean#L940)
 
 在已有值处照抄，在缺值处才转取参照记录。
 
@@ -3354,7 +3354,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3362
 
-概念与条件　[`orderOfAnalogy`](../../PhilosophyLean/LanguageConstruction.lean#L7455)
+概念与条件　[`orderOfAnalogy`](../../PhilosophyLean/LanguageConstruction.lean#L7948)
 
 先后使用两份参照，交换次序不改结果，当且仅当原来空缺而两份参照都有值的地方两值一致。
 
@@ -3366,7 +3366,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3363
 
-反例　[`rivalDonors`](../../PhilosophyLean/LanguageConstruction.lean#L7474)
+反例　[`rivalDonors`](../../PhilosophyLean/LanguageConstruction.lean#L7967)
 
 任给正数 n，两份参照都可在前 n 处完全符合并通过选取条件，下一处却给相反的值，使补全顺序影响结果。
 
@@ -3378,7 +3378,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3364
 
-推论　[`swappedAnalogy`](../../PhilosophyLean/LanguageConstruction.lean#L7498)
+推论　[`swappedAnalogy`](../../PhilosophyLean/LanguageConstruction.lean#L7991)
 
 若两个坐标用同一类型，转置两列记录并同时转置对较大区域的判据，参照资格不变，先补再转与先转再补结果相同。
 
@@ -3390,7 +3390,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3365
 
-推论　[`neverRevises`](../../PhilosophyLean/LanguageConstruction.lean#L7519)
+推论　[`neverRevises`](../../PhilosophyLean/LanguageConstruction.lean#L8012)
 
 每一轮都可根据当前记录重新挑选参照，只要沿用只补空缺的步骤，任一初始已知值经过任意有限轮仍保持原值。
 
@@ -3410,7 +3410,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3366
 
-概念与条件　[`extensionFromSlice`](../../PhilosophyLean/LanguageConstruction.lean#L7543)
+概念与条件　[`extensionFromSlice`](../../PhilosophyLean/LanguageConstruction.lean#L8036)
 
 在许可历程中，同一截面决定同一历程，等价于有一个函数能把每个许可历程的该截面送回整个原历程。
 
@@ -3422,7 +3422,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3367
 
-推论　[`independentOfCode`](../../PhilosophyLean/LanguageConstruction.lean#L7563)
+推论　[`independentOfCode`](../../PhilosophyLean/LanguageConstruction.lean#L8056)
 
 以单射逐点重编状态值，再把许可历程取作这些重编码的像，某截面的决定性不变。
 
@@ -3442,7 +3442,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3368
 
-推论　[`physicalReadout`](../../PhilosophyLean/LanguageConstruction.lean#L7579)
+推论　[`physicalReadout`](../../PhilosophyLean/LanguageConstruction.lean#L8072)
 
 给定互逆的点对应、数值结构和读质规则，若读出值都与已有记录相容，就唯一决定逐点的读数。它保留已有值，填缺后也正得这组读数。
 
@@ -3454,7 +3454,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3369
 
-概念与条件　[`lawOnQualities`](../../PhilosophyLean/LanguageConstruction.lean#L7608)
+概念与条件　[`lawOnQualities`](../../PhilosophyLean/LanguageConstruction.lean#L8101)
 
 存在只由当前质给出下一步质的规则，当且仅当任何两种当前同质的状态在演化一步后仍同质。
 
@@ -3466,7 +3466,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 ### 3370
 
-例证　[`twoDynamics`](../../PhilosophyLean/LanguageConstruction.lean#L7623)
+例证　[`twoDynamics`](../../PhilosophyLean/LanguageConstruction.lean#L8116)
 
 只读自然数奇偶，0 和 2 同读为偶。演化若取整除二，奇偶不能独自预测下一步。演化若加一，则可凭奇偶翻转预测。
 
@@ -3478,7 +3478,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3531
 
-推论　[`anyPair`](../../PhilosophyLean/LanguageConstruction.lean#L7638)
+推论　[`anyPair`](../../PhilosophyLean/LanguageConstruction.lean#L8131)
 
 整除二的演化下，任意指定相邻两次的奇偶读数都能实现。
 
@@ -3498,7 +3498,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3371
 
-推论　[`rangeOfOtherBodies`](../../PhilosophyLean/LanguageConstruction.lean#L7649)
+推论　[`rangeOfOtherBodies`](../../PhilosophyLean/LanguageConstruction.lean#L8142)
 
 提高容许偏差的上限，其他人的类只会扩大或不变。确有新增成员当且仅当有别于自身的有机体偏差大于旧界而不超过新界。
 
@@ -3518,7 +3518,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3532
 
-辅助引理　[`disjointCounts`](../../PhilosophyLean/LanguageConstruction.lean#L7666)
+辅助引理　[`disjointCounts`](../../PhilosophyLean/LanguageConstruction.lean#L8159)
 
 若两种情况从不同时发生，它们各自与某动作同现的次数合计不超过动作次数。
 
@@ -3530,7 +3530,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3372
 
-推论　[`exclusiveExpression`](../../PhilosophyLean/LanguageConstruction.lean#L7678)
+推论　[`exclusiveExpression`](../../PhilosophyLean/LanguageConstruction.lean#L8171)
 
 若同一时刻记录到的心理项至多一种，则同一动作至多和一种心理项达到所定的同现比例。
 
@@ -3542,7 +3542,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3373
 
-反例　[`coExpression`](../../PhilosophyLean/LanguageConstruction.lean#L7692)
+反例　[`coExpression`](../../PhilosophyLean/LanguageConstruction.lean#L8185)
 
 连续三次都有动作，第一种心理项见于前两次，第二种见于后两次。两种记录有别，却都通过严格过半的检验。
 
@@ -3562,7 +3562,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3374
 
-推论　[`uniqueAttribution`](../../PhilosophyLean/LanguageConstruction.lean#L893)
+推论　[`uniqueAttribution`](../../PhilosophyLean/LanguageConstruction.lean#L956)
 
 若从对象取动作至多一种，由动作取相应心理过程也至多一种，则经这两步给对象作的归属至多一种。
 
@@ -3574,7 +3574,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3375
 
-推论　[`fromExpressions`](../../PhilosophyLean/LanguageConstruction.lean#L7733)
+推论　[`fromExpressions`](../../PhilosophyLean/LanguageConstruction.lean#L8226)
 
 若每项至多查到一种动作，且同刻的心理记录互斥，则循严格过半的表达关系所得归属单值。
 
@@ -3586,7 +3586,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3376
 
-推论　[`embodied`](../../PhilosophyLean/LanguageConstruction.lean#L7717)
+推论　[`embodied`](../../PhilosophyLean/LanguageConstruction.lean#L8210)
 
 若动作来自他人的身体，解读与补全只给已知的质，则每次归属都仍落到那一身体、具有已知的质，并可追到某次直接解读或其后的一条补全链。
 
@@ -3606,7 +3606,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3378
 
-推论　[`repeatedCue`](../../PhilosophyLean/LanguageConstruction.lean#L7743)
+推论　[`repeatedCue`](../../PhilosophyLean/LanguageConstruction.lean#L8236)
 
 若 x 的累积权重已不低于 y，又添一次给 x 更大权重的标记，按相加法 x 就严格领先 y。
 
@@ -3626,7 +3626,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3483
 
-推论　[`bestReportsTie`](../../PhilosophyLean/LanguageConstruction.lean#L904)
+推论　[`bestReportsTie`](../../PhilosophyLean/LanguageConstruction.lean#L967)
 
 若两种解释都达到全体候选中的最高分，两者分数相等。
 
@@ -3638,7 +3638,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3377
 
-例证　[`reportAmbiguity`](../../PhilosophyLean/LanguageConstruction.lean#L907)
+例证　[`reportAmbiguity`](../../PhilosophyLean/LanguageConstruction.lean#L970)
 
 令两候选在前后两词的权重分别为 1、2 与 2、1，中间都为 3，则两者同为最优。
 
@@ -3650,7 +3650,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3379
 
-例证　[`fourthFactor`](../../PhilosophyLean/LanguageConstruction.lean#L7769)
+例证　[`fourthFactor`](../../PhilosophyLean/LanguageConstruction.lean#L8262)
 
 在三项打平时，给已成立的候选乘 64，未定的乘 32，前者独胜且多 192 分。两者都未定时仍并列。
 
@@ -3662,7 +3662,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3380
 
-例证　[`newWordOrder`](../../PhilosophyLean/LanguageConstruction.lean#L7782)
+例证　[`newWordOrder`](../../PhilosophyLean/LanguageConstruction.lean#L8275)
 
 把句子领先的分差加回相应的末词解释，原来权重较小的候选反居其上。若只用三因素并列的得分回填，原分不动。
 
@@ -3682,7 +3682,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3381
 
-概念与条件　[`functionalDependence`](../../PhilosophyLean/LanguageConstruction.lean#L7796)
+概念与条件　[`functionalDependence`](../../PhilosophyLean/LanguageConstruction.lean#L8289)
 
 在实际记录过的表述特征上有函数逐次给出所理解内容，当且仅当描述相同的两次内容总相同。
 
@@ -3694,7 +3694,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3382
 
-反例　[`needsContext`](../../PhilosophyLean/LanguageConstruction.lean#L7808)
+反例　[`needsContext`](../../PhilosophyLean/LanguageConstruction.lean#L8301)
 
 两次表述给相同的三个词权重，背景各支持一个不同事态，分别得到唯一最优解。若输入只保留那一个共同记号，便无函数重取两次结果。
 
@@ -3714,7 +3714,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3383
 
-概念与条件　[`speakerLost`](../../PhilosophyLean/LanguageConstruction.lean#L7828)
+概念与条件　[`speakerLost`](../../PhilosophyLean/LanguageConstruction.lean#L8321)
 
 内容进入采信表，当且仅当至少有一位说话者名下录有这项内容。两次说出相同内容，分别只取信其中一次，可使内容表相同而署名表不同。
 
@@ -3734,7 +3734,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3384
 
-推论　[`indexedSenses`](../../PhilosophyLean/LanguageConstruction.lean#L7860)
+推论　[`indexedSenses`](../../PhilosophyLean/LanguageConstruction.lean#L8353)
 
 试把 M 的回忆关系取成先后已定且两次归属的质中有相似一对。按它构造的感觉类正是代回这些条件所得的各分区，每条回忆链也是先后关系的链。
 
@@ -3754,7 +3754,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3385
 
-例证　[`twoIndices`](../../PhilosophyLean/LanguageConstruction.lean#L7877)
+例证　[`twoIndices`](../../PhilosophyLean/LanguageConstruction.lean#L8370)
 
 设 i、M、N 两两相异，有序对先记系统所属者，再记所谈者。从 i 转到 M，谈 i 的项由自身变为他人，谈 M 的项由他人变为自身，谈 N 的项两边都指他人。无论给各人怎样配色，把 i 谈自身那一项移到 M 的系统后，所谈者的颜色仍是 i 的颜色。
 
@@ -3766,7 +3766,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3386
 
-概念与条件　[`sharedRecord`](../../PhilosophyLean/LanguageConstruction.lean#L7888)
+概念与条件　[`sharedRecord`](../../PhilosophyLean/LanguageConstruction.lean#L8381)
 
 两份部分记录能同被一份记录逐项保留，当且仅当拿一份补另一份的缺值时两个方向结果相同。
 
@@ -3778,7 +3778,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3387
 
-例证　[`openSubsystem`](../../PhilosophyLean/LanguageConstruction.lean#L7905)
+例证　[`openSubsystem`](../../PhilosophyLean/LanguageConstruction.lean#L8398)
 
 自然数送到后继是单射而漏掉 0。每一项及其后继都能在足够长的前段中出现，每个非空有限前段又都有一项的后继尚未入段。
 
@@ -3798,7 +3798,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3388
 
-推论　[`intersubjectiveTransfer`](../../PhilosophyLean/LanguageConstruction.lean#L926)
+推论　[`intersubjectiveTransfer`](../../PhilosophyLean/LanguageConstruction.lean#L989)
 
 若从共同参照项出发，一项性质在两条对应上都保持真假，则沿这两条对应合成的跨系统映射也保真且保假。
 
@@ -3810,7 +3810,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3533
 
-推论　[`oneInEach`](../../PhilosophyLean/LanguageConstruction.lean#L7920)
+推论　[`oneInEach`](../../PhilosophyLean/LanguageConstruction.lean#L8413)
 
 选定一个带系统编号的对象，指定另一系统，就有且只有一个当地对象与它共用同一参照项。
 
@@ -3822,7 +3822,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3389
 
-推论　[`throughThird`](../../PhilosophyLean/LanguageConstruction.lean#L7929)
+推论　[`throughThird`](../../PhilosophyLean/LanguageConstruction.lean#L8422)
 
 由一个系统经中间系统去第三个，所得项同直接去第三个相等。
 
@@ -3834,7 +3834,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3390
 
-推论　[`intersubjectiveClass`](../../PhilosophyLean/LanguageConstruction.lean#L7934)
+推论　[`intersubjectiveClass`](../../PhilosophyLean/LanguageConstruction.lean#L8427)
 
 与给定项相配的所有项构成一个对应关系的圈。两项相配当且仅当它们各自所得的圈相等。
 
@@ -3846,7 +3846,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3391
 
-概念与条件　[`classPredicate`](../../PhilosophyLean/LanguageConstruction.lean#L7946)
+概念与条件　[`classPredicate`](../../PhilosophyLean/LanguageConstruction.lean#L8439)
 
 一个判断对相配项保持真假，当且仅当可改写为对相应整类的判断。
 
@@ -3866,7 +3866,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3392
 
-推论　[`observerParameter`](../../PhilosophyLean/LanguageConstruction.lean#L7961)
+推论　[`observerParameter`](../../PhilosophyLean/LanguageConstruction.lean#L8454)
 
 指定系统 i，每一项都先转到 i 再判原性质。新判断在 i 内同原判断一致，并可全域改写为对对应类的判断。
 
@@ -3886,7 +3886,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3393
 
-反例　[`singleGestureInsufficient`](../../PhilosophyLean/LanguageConstruction.lean#L940)
+反例　[`singleGestureInsufficient`](../../PhilosophyLean/LanguageConstruction.lean#L1003)
 
 有一位成员满足场合条件并有相应倾向，仍可能不满足群体条件。
 
@@ -3898,7 +3898,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3394
 
-概念与条件　[`occasions`](../../PhilosophyLean/LanguageConstruction.lean#L7987)
+概念与条件　[`occasions`](../../PhilosophyLean/LanguageConstruction.lean#L8480)
 
 对全体成员及适用场合逐对要求有意愿，等价于要求每个成员具有遍及这些场合的相应倾向。有成员且另有不同适用场合时，全员在一次场合都有意愿也仍可能失败。
 
@@ -3918,7 +3918,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3395
 
-例证　[`organisation`](../../PhilosophyLean/LanguageConstruction.lean#L8000)
+例证　[`organisation`](../../PhilosophyLean/LanguageConstruction.lean#L8493)
 
 三项都参与关系，排成 0 到 1 再到 2，或由 0 分别指向 1、2。两种结构不能同构。
 
@@ -3930,7 +3930,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3484
 
-推论　[`culturalTranslation`](../../PhilosophyLean/LanguageConstruction.lean#L949)
+推论　[`culturalTranslation`](../../PhilosophyLean/LanguageConstruction.lean#L1012)
 
 若高层对象到习俗、习俗到心理、心理到底层各有构造规则，依次替换原子句后，每个高层命题在任一情形中的真值不变。
 
@@ -3950,7 +3950,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3396
 
-推论　[`valueAndExistence`](../../PhilosophyLean/LanguageConstruction.lean#L8022)
+推论　[`valueAndExistence`](../../PhilosophyLean/LanguageConstruction.lean#L8515)
 
 若价值语句能经体验回译，体验又可回到底层，则价值语句能回到底层。若在同一体验情形上另附一个可独立取真假的标记，体验语言不能决定它。
 
@@ -3970,7 +3970,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3534
 
-推论　[`exchanged`](../../PhilosophyLean/LanguageConstruction.lean#L8034)
+推论　[`exchanged`](../../PhilosophyLean/LanguageConstruction.lean#L8527)
 
 在可判同一的域内，若原关系中有一条单向边，就有一个同域的关系与原关系不同而同构。
 
@@ -3982,7 +3982,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3397
 
-推论　[`quantifiedTest`](../../PhilosophyLean/LanguageConstruction.lean#L8070)
+推论　[`quantifiedTest`](../../PhilosophyLean/LanguageConstruction.lean#L8563)
 
 对只用关系、同一及所给逻辑操作写成的语句，要求它在全部赋值下为真，这个要求在同构下保持。
 
@@ -3994,7 +3994,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3398
 
-推论　[`highLaws`](../../PhilosophyLean/LanguageConstruction.lean#L8060)
+推论　[`highLaws`](../../PhilosophyLean/LanguageConstruction.lean#L8553)
 
 若有根据性和任一条所用规律都随同构保持，在有单向边的关系上就不能凭这些条件唯一认出原表。
 
@@ -4014,7 +4014,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3399
 
-推论　[`eliminateEr`](../../PhilosophyLean/LanguageConstruction.lean#L966)
+推论　[`eliminateEr`](../../PhilosophyLean/LanguageConstruction.lean#L1029)
 
 若有根据且满足规律的关系恰有 Er，对 Er 的判断就等价于有某个合格关系使该判断成立。
 
@@ -4026,7 +4026,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3400
 
-概念与条件　[`scopeOfElimination`](../../PhilosophyLean/LanguageConstruction.lean#L8091)
+概念与条件　[`scopeOfElimination`](../../PhilosophyLean/LanguageConstruction.lean#L8584)
 
 对任意关系谓词都准许这样的存在式改写，当且仅当合格条件唯一刻画指定关系。
 
@@ -4038,7 +4038,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3401
 
-概念与条件　[`oneQuestion`](../../PhilosophyLean/LanguageConstruction.lean#L8101)
+概念与条件　[`oneQuestion`](../../PhilosophyLean/LanguageConstruction.lean#L8594)
 
 给定关系已合格。对一个判断和它的否定都能作存在式改写，当且仅当所有合格关系对这个判断给相同答案。
 
@@ -4050,7 +4050,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3402
 
-反例　[`reversalOfL6`](../../PhilosophyLean/LanguageConstruction.lean#L8079)
+反例　[`reversalOfL6`](../../PhilosophyLean/LanguageConstruction.lean#L8572)
 
 若 Er 有单向边而逆关系也有根据，则有根据性加上代回的 L6 无法唯一刻画 Er。
 
@@ -4062,7 +4062,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3403
 
-推论　[`reversalBlocksUniqueness`](../../PhilosophyLean/LanguageConstruction.lean#L985)
+推论　[`reversalBlocksUniqueness`](../../PhilosophyLean/LanguageConstruction.lean#L1048)
 
 若逆关系有根据，原关系有单向边，且原来的 Ae 满足所选规律，那么有根据性和这条只依赖 Ae 的规律不能唯一指认原关系。
 
@@ -4082,7 +4082,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3404
 
-例证　[`whichRelation`](../../PhilosophyLean/LanguageConstruction.lean#L8116)
+例证　[`whichRelation`](../../PhilosophyLean/LanguageConstruction.lean#L8609)
 
 有一项判断随两种情形取不同真值。让一条有向边随之出现或消失就能回译，若固定保留该边则无法回译。
 
@@ -4102,7 +4102,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3406
 
-推论　[`orderingSharpensNoFact`](../../PhilosophyLean/LanguageConstruction.lean#L9192)
+推论　[`orderingSharpensNoFact`](../../PhilosophyLean/LanguageConstruction.lean#L9704)
 
 若每项上层判断都有在各情形中同真的基础译文，则两个情形在全体基础判断上没有差异，在全体这类上层判断上也没有差异。
 
@@ -4122,7 +4122,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3407
 
-推论　[`orderRelativeIndividuality`](../../PhilosophyLean/LanguageConstruction.lean#L9207)
+推论　[`orderRelativeIndividuality`](../../PhilosophyLean/LanguageConstruction.lean#L9719)
 
 若有两个棕色样本，所有棕色样本色码相同，且两样本位置之间有一个空缺的棕色位置，则棕色按色码连通，按位置不连通。
 
@@ -4134,7 +4134,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 ### 3408
 
-例证　[`sameCarrierDifferentOrders`](../../PhilosophyLean/LanguageConstruction.lean#L9221)
+例证　[`sameCarrierDifferentOrders`](../../PhilosophyLean/LanguageConstruction.lean#L9733)
 
 同一对项都给坐标 0 就连通，分别放在 0 和 2 则不连通。
 
@@ -4154,7 +4154,7 @@ Connected(λ(x : 𝔹) . 0, λ(x : 𝔹) . ⊤) ∧ ¬Connected(λ(x : 𝔹) . i
 
 ### 3535
 
-例证　[`differentNamesSameDenotation`](../../PhilosophyLean/LanguageConstruction.lean#L9241)
+例证　[`differentNamesSameDenotation`](../../PhilosophyLean/LanguageConstruction.lean#L9753)
 
 生日称谓和日历称谓是两个不同记号，给定解释把两者都送到同一项。
 
@@ -4166,7 +4166,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3405
 
-概念与条件　[`identityByDescription`](../../PhilosophyLean/LanguageConstruction.lean#L1001)
+概念与条件　[`identityByDescription`](../../PhilosophyLean/LanguageConstruction.lean#L1064)
 
 两个描述各自唯一刻画一个对象，所刻画的对象相同，当且仅当有一项同时满足这两个描述。
 
@@ -4178,7 +4178,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3409
 
-概念与条件　[`reportCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L9183)
+概念与条件　[`reportCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L9695)
 
 同一类型的两项在一切谓词下同真同假，当且仅当两项相同。
 
@@ -4198,7 +4198,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3413
 
-概念与条件　[`representativeEquality`](../../PhilosophyLean/LanguageConstruction.lean#L9248)
+概念与条件　[`representativeEquality`](../../PhilosophyLean/LanguageConstruction.lean#L9760)
 
 同一分类下两项所得结果相同，当且仅当有一个共同的高层项由两者各自代表。
 
@@ -4210,7 +4210,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3410
 
-例证　[`sameKindNeedNotSameToken`](../../PhilosophyLean/LanguageConstruction.lean#L9256)
+例证　[`sameKindNeedNotSameToken`](../../PhilosophyLean/LanguageConstruction.lean#L9768)
 
 把两个不同项都划到唯一的型，它们同型而仍为两项。
 
@@ -4222,7 +4222,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3411
 
-推论　[`tramStates`](../../PhilosophyLean/LanguageConstruction.lean#L9262)
+推论　[`tramStates`](../../PhilosophyLean/LanguageConstruction.lean#L9774)
 
 若车的线束中有一条线，截在两个不同时刻所得的状态一定不同。
 
@@ -4234,7 +4234,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3412
 
-推论　[`tramObservers`](../../PhilosophyLean/LanguageConstruction.lean#L9273)
+推论　[`tramObservers`](../../PhilosophyLean/LanguageConstruction.lean#L9785)
 
 系统编号不同而彼此对应的两项自身不同，取各自的主体间对应类后却在所有类谓词上同答。
 
@@ -4254,7 +4254,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3414
 
-推论　[`reductionComposes`](../../PhilosophyLean/LanguageConstruction.lean#L9285)
+推论　[`reductionComposes`](../../PhilosophyLean/LanguageConstruction.lean#L9797)
 
 若上层句按第一规则译到中层保真，中层再译到底层也保真，则两规则相接给出保真的底层译式。
 
@@ -4266,7 +4266,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3536
 
-推论　[`sentenceCriteriaDetermineUse`](../../PhilosophyLean/LanguageConstruction.lean#L9292)
+推论　[`sentenceCriteriaDetermineUse`](../../PhilosophyLean/LanguageConstruction.lean#L9804)
 
 依同一保真规则译成同一基础句的两个上层句，真值相同。
 
@@ -4278,7 +4278,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3537
 
-例证　[`translationDoesNotFixInItself`](../../PhilosophyLean/LanguageConstruction.lean#L9297)
+例证　[`translationDoesNotFixInItself`](../../PhilosophyLean/LanguageConstruction.lean#L9809)
 
 可让科学判断只有一种输入，另设关于自在情形的判断，在两个标记上分别真和假。
 
@@ -4298,7 +4298,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3538
 
-例证　[`oneBaseManyForms`](../../PhilosophyLean/LanguageConstruction.lean#L9307)
+例证　[`oneBaseManyForms`](../../PhilosophyLean/LanguageConstruction.lean#L9819)
 
 两个元素上就有三种不同关系，取同一、全关系和空关系即可。
 
@@ -4310,7 +4310,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3415
 
-概念与条件　[`formsDoNotAddElements`](../../PhilosophyLean/LanguageConstruction.lean#L9324)
+概念与条件　[`formsDoNotAddElements`](../../PhilosophyLean/LanguageConstruction.lean#L9836)
 
 把两种关系并起来，所见端点与第一种关系完全相同，当且仅当第二种关系每条边的两端原已在第一种中出现。
 
@@ -4330,7 +4330,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3416
 
-概念与条件　[`egoCollectsExactly`](../../PhilosophyLean/LanguageConstruction.lean#L9344)
+概念与条件　[`egoCollectsExactly`](../../PhilosophyLean/LanguageConstruction.lean#L9856)
 
 能从自我这个子类型取出 e 作为底层值，当且仅当 e 属于指定的基本体验类。
 
@@ -4342,7 +4342,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3539
 
-反例　[`occurrenceDoesNotEntailSubject`](../../PhilosophyLean/LanguageConstruction.lean#L9352)
+反例　[`occurrenceDoesNotEntailSubject`](../../PhilosophyLean/LanguageConstruction.lean#L9864)
 
 从体验类型非空，不能对任意两个类型一律推出另设的主体类型非空。
 
@@ -4362,7 +4362,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3418
 
-例证　[`intentionHasTwoConditions`](../../PhilosophyLean/LanguageConstruction.lean#L9364)
+例证　[`intentionHasTwoConditions`](../../PhilosophyLean/LanguageConstruction.lean#L9876)
 
 同一归属表可让一对两项条件俱足，另一对只有归属，再一对只有对象形式合格。后两对都不构成这里的意向关系。
 
@@ -4374,7 +4374,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3540
 
-例证　[`intendedNeedNotBeActual`](../../PhilosophyLean/LanguageConstruction.lean#L9372)
+例证　[`intendedNeedNotBeActual`](../../PhilosophyLean/LanguageConstruction.lean#L9884)
 
 一次体验可以意指一个形式合格但未标为现实的对象。
 
@@ -4386,7 +4386,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3417
 
-推论　[`unrealIntended`](../../PhilosophyLean/LanguageConstruction.lean#L1020)
+推论　[`unrealIntended`](../../PhilosophyLean/LanguageConstruction.lean#L1083)
 
 若已意指的体验秩序没有纳入统一经验世界，则它在所用定义下属经验上非现实，且不属经验上现实。
 
@@ -4398,7 +4398,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3419
 
-概念与条件　[`membershipIsNotIdentity`](../../PhilosophyLean/LanguageConstruction.lean#L9379)
+概念与条件　[`membershipIsNotIdentity`](../../PhilosophyLean/LanguageConstruction.lean#L9891)
 
 把对象简化成体验类，若体验 e 意指它，则这个类异于只含 e 的类，当且仅当它还有另一项。
 
@@ -4418,7 +4418,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3420
 
-推论　[`lawsCompose`](../../PhilosophyLean/LanguageConstruction.lean#L1029)
+推论　[`lawsCompose`](../../PhilosophyLean/LanguageConstruction.lean#L1092)
 
 若每个相关点对都使前点的 p 导向后点的 q，且 q 再导向 r，则每隔两步，起点的 p 导向终点的 r。
 
@@ -4430,7 +4430,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3421
 
-推论　[`causalIsFunctional`](../../PhilosophyLean/LanguageConstruction.lean#L9402)
+推论　[`causalIsFunctional`](../../PhilosophyLean/LanguageConstruction.lean#L9914)
 
 若两条过程律还逐步指定先后与邻接，则在存在这样的两步中介的范围内，第一种条件保证第三种条件。
 
@@ -4442,7 +4442,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3422
 
-例证　[`functionalLawLeavesProductionOpen`](../../PhilosophyLean/LanguageConstruction.lean#L9411)
+例证　[`functionalLawLeavesProductionOpen`](../../PhilosophyLean/LanguageConstruction.lean#L9923)
 
 取后继关系，0 处满足前件而 1 处满足后件，所列因果律成立。另取两种都只连相邻项的关系，一种连 0 与 1，另一种不连这对却连 1 与 2。
 
@@ -4462,7 +4462,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3424
 
-概念与条件　[`otherMindParallelByConstruction`](../../PhilosophyLean/LanguageConstruction.lean#L9456)
+概念与条件　[`otherMindParallelByConstruction`](../../PhilosophyLean/LanguageConstruction.lean#L9968)
 
 把每次身体记录经同一函数读成心理归属，两列双向重现，当且仅当该函数在出现过的身体记录上是单射。
 
@@ -4474,7 +4474,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3542
 
-反例　[`sameReportSameAscription`](../../PhilosophyLean/LanguageConstruction.lean#L9466)
+反例　[`sameReportSameAscription`](../../PhilosophyLean/LanguageConstruction.lean#L9978)
 
 把两种不同身体记录都译成同一项，仍满足相同记录给相同归属，双向重现却失败。
 
@@ -4494,7 +4494,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3425
 
-反例　[`simultaneousFails`](../../PhilosophyLean/LanguageConstruction.lean#L9441)
+反例　[`simultaneousFails`](../../PhilosophyLean/LanguageConstruction.lean#L9953)
 
 两次都有两列的值，左列总是同一个，右列却两次不同，因而不平行。
 
@@ -4506,7 +4506,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3541
 
-概念与条件　[`parallelIsSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L9428)
+概念与条件　[`parallelIsSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L9940)
 
 两列按重现条件平行，当且仅当调换后也平行。
 
@@ -4518,7 +4518,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3423
 
-推论　[`parallelSeries`](../../PhilosophyLean/LanguageConstruction.lean#L1040)
+推论　[`parallelSeries`](../../PhilosophyLean/LanguageConstruction.lean#L1103)
 
 若任两次的左值相同当且仅当右值相同，则以同一次出现配成的关系两个方向都单值。
 
@@ -4530,7 +4530,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3426
 
-概念与条件　[`pairCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L9433)
+概念与条件　[`pairCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L9945)
 
 两列双向重现恰好等于同次配对关系正反都单值。
 
@@ -4542,7 +4542,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3427
 
-概念与条件　[`pairedReadouts`](../../PhilosophyLean/LanguageConstruction.lean#L9447)
+概念与条件　[`pairedReadouts`](../../PhilosophyLean/LanguageConstruction.lean#L9959)
 
 平行也等价于两列各自能在已出现的值上用函数准确读出另一列。
 
@@ -4554,7 +4554,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3428
 
-例证　[`useIsAdditional`](../../PhilosophyLean/LanguageConstruction.lean#L9473)
+例证　[`useIsAdditional`](../../PhilosophyLean/LanguageConstruction.lean#L9985)
 
 设两列成分双向平行。任选一次 i 和两项判断 u、v，可给左右两列各设一种用途标记，同列同值同标。在左值等于第 i 次左值的各次，两标记分别按 u、v 取真值，其余各次两标记都为假。
 
@@ -4574,7 +4574,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3429
 
-概念与条件　[`regrouping`](../../PhilosophyLean/LanguageConstruction.lean#L9527)
+概念与条件　[`regrouping`](../../PhilosophyLean/LanguageConstruction.lean#L10039)
 
 固定形状分类，能把已见的色调重新分组以同形状双向重现，当且仅当每一精确色调重新出现时形状分类不变。
 
@@ -4586,7 +4586,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3430
 
-例证　[`horseColours`](../../PhilosophyLean/LanguageConstruction.lean#L9556)
+例证　[`horseColours`](../../PhilosophyLean/LanguageConstruction.lean#L10068)
 
 骝马和灰马同属马形，逐项区别三次所见时不平行。可把两马的色调合称一类，若另一种形状也恰是那种灰，单靠合并色名又办不到。
 
@@ -4598,7 +4598,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3431
 
-概念与条件　[`parallelUnderCoding`](../../PhilosophyLean/LanguageConstruction.lean#L9575)
+概念与条件　[`parallelUnderCoding`](../../PhilosophyLean/LanguageConstruction.lean#L10087)
 
 已有双向平行时，只把一列重编码，仍然平行当且仅当编码在该列实际值上单射。
 
@@ -4618,7 +4618,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3543
 
-例证　[`oneRecordTwoInterpretations`](../../PhilosophyLean/LanguageConstruction.lean#L9491)
+例证　[`oneRecordTwoInterpretations`](../../PhilosophyLean/LanguageConstruction.lean#L10003)
 
 可把两个不同解释映到唯一的观察记录。
 
@@ -4630,7 +4630,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3432
 
-反例　[`functionalAnswerDoesNotChooseGround`](../../PhilosophyLean/LanguageConstruction.lean#L9496)
+反例　[`functionalAnswerDoesNotChooseGround`](../../PhilosophyLean/LanguageConstruction.lean#L10008)
 
 观察结果一样就一定是同一解释，这个推断对任意观察函数不普遍成立。
 
@@ -4642,7 +4642,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3433
 
-推论　[`periodDelay`](../../PhilosophyLean/LanguageConstruction.lean#L9505)
+推论　[`periodDelay`](../../PhilosophyLean/LanguageConstruction.lean#L10017)
 
 若序列每过 p 拍重现原值，那么延后任意自然数倍的 p 拍仍逐项不变。
 
@@ -4654,7 +4654,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3434
 
-例证　[`phaseShift`](../../PhilosophyLean/LanguageConstruction.lean#L9514)
+例证　[`phaseShift`](../../PhilosophyLean/LanguageConstruction.lean#L10026)
 
 奇偶交替的序列周期为二。平移一拍仍与原列双向重现，却在每一时刻都不同值。
 
@@ -4674,7 +4674,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3436
 
-概念与条件　[`commonExtension`](../../PhilosophyLean/LanguageConstruction.lean#L9771)
+概念与条件　[`commonExtension`](../../PhilosophyLean/LanguageConstruction.lean#L10348)
 
 若有可作默认值的一项，两张部分记录能同时延拓到同一张全表，当且仅当它们在共同有记录的点取值一致。
 
@@ -4686,7 +4686,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3437
 
-反例　[`twoInstants`](../../PhilosophyLean/LanguageConstruction.lean#L9792)
+反例　[`twoInstants`](../../PhilosophyLean/LanguageConstruction.lean#L10369)
 
 要求同一位置两时刻数值相同，且第一时刻决定全过程。两表各填一个时刻而值相反，各可单独合法延拓，也能合为一张全表，却无守律的共同延拓。
 
@@ -4706,7 +4706,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3438
 
-推论　[`otherRoute`](../../PhilosophyLean/LanguageConstruction.lean#L9823)
+推论　[`otherRoute`](../../PhilosophyLean/LanguageConstruction.lean#L10400)
 
 若某心理项不属自身，候选身体至多一个，动作和解读各自单值，且已有一个身体归到了 n，则该项满足这里的现实心理判据当且仅当它等于 n。
 
@@ -4718,7 +4718,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3439
 
-例证　[`manifestationGap`](../../PhilosophyLean/LanguageConstruction.lean#L9843)
+例证　[`manifestationGap`](../../PhilosophyLean/LanguageConstruction.lean#L10420)
 
 要求有显现且所有显现都现实。一个文化项虽有现实显现，若另有不现实的显现就失败。完全没有显现也失败，尽管每个显现都现实的全称句此时为真。
 
@@ -4730,7 +4730,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3460
 
-例证　[`shorter_list`](../../PhilosophyLean/LanguageConstruction.lean#L9100)
+例证　[`shorter_list`](../../PhilosophyLean/LanguageConstruction.lean#L9612)
 
 两项都能标为守律且有时间位置，其中仅一项标为可共享。
 
@@ -4750,7 +4750,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3435
 
-概念与条件　[`eligibility`](../../PhilosophyLean/LanguageConstruction.lean#L1051)
+概念与条件　[`eligibility`](../../PhilosophyLean/LanguageConstruction.lean#L1114)
 
 给定可判定的系统归属，一项具有适用的形式，等价于它是经验上现实的或经验上非现实的。
 
@@ -4762,7 +4762,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3459
 
-推论　[`outside`](../../PhilosophyLean/LanguageConstruction.lean#L9084)
+推论　[`outside`](../../PhilosophyLean/LanguageConstruction.lean#L9596)
 
 若形式不合格，则既不属现实也不属非现实。
 
@@ -4774,7 +4774,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3458
 
-推论　[`appearance`](../../PhilosophyLean/LanguageConstruction.lean#L9088)
+推论　[`appearance`](../../PhilosophyLean/LanguageConstruction.lean#L9600)
 
 若两个形式合格者一项进了系统另一项没有，便一项现实而另一项非现实，且没有只读形式是否合格就能判定现实性的函数。
 
@@ -4786,7 +4786,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3440
 
-例证　[`eligibilityBeforeDecision`](../../PhilosophyLean/LanguageConstruction.lean#L9853)
+例证　[`eligibilityBeforeDecision`](../../PhilosophyLean/LanguageConstruction.lean#L10430)
 
 固定一个合格对象，在两种系统安排下它各自都有确定归类，却无法一律判为现实或一律判为非现实。
 
@@ -4806,7 +4806,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3441
 
-推论　[`transferBoundary`](../../PhilosophyLean/LanguageConstruction.lean#L9865)
+推论　[`transferBoundary`](../../PhilosophyLean/LanguageConstruction.lean#L10442)
 
 若每个对象都能找到一个在系统内的同形者，那么只依形式划界的两种方案只要给出相同的现实对象，就在所有已出现的形式上同答。
 
@@ -4818,7 +4818,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3442
 
-反例　[`boundaryNotForced`](../../PhilosophyLean/LanguageConstruction.lean#L9875)
+反例　[`boundaryNotForced`](../../PhilosophyLean/LanguageConstruction.lean#L10452)
 
 让两项中仅一项在系统内。两种划法都认它为现实，另一项却可在宽读下为非现实，在窄读下连这一区分也不适用。
 
@@ -4838,7 +4838,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3444
 
-例证　[`wishAndReach`](../../PhilosophyLean/LanguageConstruction.lean#L9886)
+例证　[`wishAndReach`](../../PhilosophyLean/LanguageConstruction.lean#L10463)
 
 两个场合中有改变也有不变。没有作用途径就没有改变，另有途径和改变同时成立的场合。
 
@@ -4850,7 +4850,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3443
 
-反例　[`extraThesisIndependent`](../../PhilosophyLean/LanguageConstruction.lean#L1062)
+反例　[`extraThesisIndependent`](../../PhilosophyLean/LanguageConstruction.lean#L1125)
 
 在任一已有情形旁另附一位可独立改变的真假标记，旧资料保持原值，就不能把该标记回译到这些资料。
 
@@ -4862,7 +4862,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3445
 
-推论　[`enrichBasis`](../../PhilosophyLean/LanguageConstruction.lean#L9916)
+推论　[`enrichBasis`](../../PhilosophyLean/LanguageConstruction.lean#L10493)
 
 若两情形的每项基础资料都相同，一项待验观察却不同，那么即使增加整套可由基础构造的语汇，待验观察也不能回译到它。
 
@@ -4882,7 +4882,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 ### 3461
 
-例证　[`common_part`](../../PhilosophyLean/LanguageConstruction.lean#L9114)
+例证　[`common_part`](../../PhilosophyLean/LanguageConstruction.lean#L9626)
 
 一项已给出肯定判断，另一项留空。把后一项分别补成肯定或否定都与原表相容，两张补表彼此却冲突。
 
@@ -4894,7 +4894,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3446
 
-推论　[`neutralAndDisagreement`](../../PhilosophyLean/LanguageConstruction.lean#L9904)
+推论　[`neutralAndDisagreement`](../../PhilosophyLean/LanguageConstruction.lean#L10481)
 
 任给共同的事实赋值，若两份附加判断在某处给出相反答案，它们各与附加部分全空的立场相容，彼此不相容。
 
@@ -4914,7 +4914,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3486
 
-推论　[`finiteAnswer`](../../PhilosophyLean/LanguageConstruction.lean#L1092)
+推论　[`finiteAnswer`](../../PhilosophyLean/LanguageConstruction.lean#L1155)
 
 对完整无重的有限域清单和给定布尔赋值，程序答真当且仅当语句满足其语义条件。
 
@@ -4926,7 +4926,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3487
 
-推论　[`queryPreserved`](../../PhilosophyLean/LanguageConstruction.lean#L1110)
+推论　[`queryPreserved`](../../PhilosophyLean/LanguageConstruction.lean#L1173)
 
 每个上层原子都有保真译式时，语句按这些规则译到底层，在各情形中恰与上层原句同真。
 
@@ -4938,7 +4938,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3447
 
-推论　[`decideAfterReduction`](../../PhilosophyLean/LanguageConstruction.lean#L1120)
+推论　[`decideAfterReduction`](../../PhilosophyLean/LanguageConstruction.lean#L1183)
 
 两层构造规则相接后，把上层语句译到底层，再沿全域清单计算。得到真的答复当且仅当原句成立。
 
@@ -4950,7 +4950,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3455
 
-例证　[`universalNeighbourCheck`](../../PhilosophyLean/LanguageConstruction.lean#L1164)
+例证　[`universalNeighbourCheck`](../../PhilosophyLean/LanguageConstruction.lean#L1227)
 
 在可判相等的有限体验域中，程序只查 Er 表就能精确回答是否有一次体验同每次体验都局部相似。
 
@@ -4962,7 +4962,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3456
 
-推论　[`sameAnswers`](../../PhilosophyLean/LanguageConstruction.lean#L1128)
+推论　[`sameAnswers`](../../PhilosophyLean/LanguageConstruction.lean#L1191)
 
 两个情形若原子赋值逐项相同，那么对同一有限域清单中的任意这类语句，程序给相同答复。
 
@@ -4982,7 +4982,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3448
 
-推论　[`collect`](../../PhilosophyLean/LanguageConstruction.lean#L9928)
+推论　[`collect`](../../PhilosophyLean/LanguageConstruction.lean#L10505)
 
 给定一列量化项和一条语句，有一张有限原子清单使得赋值只要在清单内相同，程序答复就相同。
 
@@ -4994,7 +4994,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3449
 
-推论　[`finiteEvidence`](../../PhilosophyLean/LanguageConstruction.lean#L9969)
+推论　[`finiteEvidence`](../../PhilosophyLean/LanguageConstruction.lean#L10546)
 
 对有保真回译的每条上层语句和有限全域清单，有一张底层资料表，任意两情形只要在表内相合，上层句就同真同假。
 
@@ -5006,7 +5006,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3450
 
-反例　[`infiniteEvidence`](../../PhilosophyLean/LanguageConstruction.lean#L9977)
+反例　[`infiniteEvidence`](../../PhilosophyLean/LanguageConstruction.lean#L10554)
 
 在任意自然数布尔序列中判断是否至少一项为真，没有一张预先固定的有限下标表总够用。
 
@@ -5026,7 +5026,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3451
 
-概念与条件　[`leastDomain`](../../PhilosophyLean/LanguageConstruction.lean#L10002)
+概念与条件　[`leastDomain`](../../PhilosophyLean/LanguageConstruction.lean#L10579)
 
 从起始项本身及其后沿关系链可达的各项得到的范围，恰是每个包含起点并对这一步关系封闭的类都收进的那些项。
 
@@ -5038,7 +5038,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3462
 
-推论　[`minimal`](../../PhilosophyLean/LanguageConstruction.lean#L9131) · [C42](../../READINGS.md#c42)
+推论　[`minimal`](../../PhilosophyLean/LanguageConstruction.lean#L9643) · [C42](../../READINGS.md#c42)
 
 若一个类收进全部起点，且每次一组根据已全在其中就也收进该组所关联的内容，则它包含规则所生成的整个范围。
 
@@ -5050,7 +5050,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3465
 
-推论　[`contact`](../../PhilosophyLean/LanguageConstruction.lean#L9149) · [C43](../../READINGS.md#c43)
+推论　[`contact`](../../PhilosophyLean/LanguageConstruction.lean#L9661) · [C43](../../READINGS.md#c43)
 
 只要某内容已与整个初始范围有规定的关联，它就属于可扩展得到的范围。
 
@@ -5062,7 +5062,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3453
 
-例证　[`noDirectLink`](../../PhilosophyLean/LanguageConstruction.lean#L10020)
+例证　[`noDirectLink`](../../PhilosophyLean/LanguageConstruction.lean#L10597)
 
 以 0 开始，每次取后继，0 与 2 没有一步联系，2 仍会进入。
 
@@ -5074,7 +5074,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3457
 
-推论　[`island`](../../PhilosophyLean/LanguageConstruction.lean#L9140) · [C44](../../READINGS.md#c44)
+推论　[`island`](../../PhilosophyLean/LanguageConstruction.lean#L9652) · [C44](../../READINGS.md#c44)
 
 若一组内容没有一项在起点中，而且每次要纳入组内一项都得先用组内某项，那么整个生成范围都到不了这一组。
 
@@ -5086,7 +5086,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3466
 
-推论　[`field_not_truth`](../../PhilosophyLean/LanguageConstruction.lean#L9165)
+推论　[`field_not_truth`](../../PhilosophyLean/LanguageConstruction.lean#L9677)
 
 即使已证一项进入范围，仍能另外指定两个谓词，一个在该项上真，另一个假。
 
@@ -5106,7 +5106,7 @@ Compatible(position(none), position(some(true))) ∧ Compatible(position(none), 
 
 ### 3463
 
-概念与条件　[`apple_rule`](../../PhilosophyLean/LanguageConstruction.lean#L9156) · [C40](../../READINGS.md#c40)
+概念与条件　[`apple_rule`](../../PhilosophyLean/LanguageConstruction.lean#L9668) · [C40](../../READINGS.md#c40)
 
 三项分别取 3、2、4 可以同时记录。若另要求第三数等于前两数相加，就没有满足整组条件的三个数。
 
@@ -5118,7 +5118,7 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 ### 3464
 
-例证　[`shared_apple`](../../PhilosophyLean/LanguageConstruction.lean#L9161)
+例证　[`shared_apple`](../../PhilosophyLean/LanguageConstruction.lean#L9673)
 
 原来三项记录仍取 3、2、4，而 4 加 1 恰好等于 3 加 2。
 
@@ -5130,7 +5130,7 @@ Reports(3, 2, 4) ∧ 4 + 1 = 3 + 2
 
 ### 3452
 
-概念与条件　[`apples`](../../PhilosophyLean/LanguageConstruction.lean#L10027) · [C41](../../READINGS.md#c41)
+概念与条件　[`apples`](../../PhilosophyLean/LanguageConstruction.lean#L10604) · [C41](../../READINGS.md#c41)
 
 若重复计入的只数至多为 2，合计为 4 当且仅当重复一只，扣除重复后合计为 5 当且仅当没有重复。
 
@@ -5150,7 +5150,7 @@ Reports(3, 2, 4) ∧ 4 + 1 = 3 + 2
 
 ### 3454
 
-例证　[`answerAndAct`](../../PhilosophyLean/LanguageConstruction.lean#L10033)
+例证　[`answerAndAct`](../../PhilosophyLean/LanguageConstruction.lean#L10610)
 
 在有限域上程序的每个答复都合乎语义。若成效须行动与有利条件俱全，就有条件已具而行动一变成效才变的情形，也有怎样行动都无效的条件。
 

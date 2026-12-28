@@ -22,7 +22,7 @@
 | 每行两个格子，排成一列行 | ω·2 | 2·ω | 进列 ω |
 | 每列无穷多个格子，先左列后右列 | 2·ω | ω·2 | ω＋ω |
 
-第一行给第 i 行第 j 格编号 2i＋j，两个下标都从 0 算。第二行的第一整列有一个严格晚于它的格子，第二列第一格。在通常进列中无穷多项绝不会全在某一项以前。见 [couples 和 productOrder](../PhilosophyLean/FregeRussellBooks.lean#L8644)。
+第一行给第 i 行第 j 格编号 2i＋j，两个下标都从 0 算。第二行的第一整列有一个严格晚于它的格子，第二列第一格。在通常进列中无穷多项绝不会全在某一项以前。见 [couples 和 productOrder](../PhilosophyLean/FregeRussellBooks.lean#L8858)。
 
 - [康托尔，1895 年第 502–503 页 §8，式 (3)–(5)](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0046/LOG_0044.pdf#page=23>) 取序型为 β 的 N，把每个 n 换成一块序型为 α 的 Mₙ。各块按 n 排，他写 α·β。
 - [1897 年第 231 页 §17 末段](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0049/LOG_0024.pdf#page=26>) 回指[1883 年第 585 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0021/LOG_0051.pdf#page=42>)的式子。他说明如今把被乘数写在左、乘数写在右，早先恰好相反。这次对调只涉及乘法。第 502 页的和仍把先排的一项写在左边，1＋ω＝ω，ω＋1≠ω。
@@ -46,7 +46,7 @@
 
 取非空的 F。把在 F **每一项之前**的项收为 D。D 可以空。所有 F 项都在 D 之后，故有紧跟 D 的 a。若 a 不在 F，当它早于 F 中每项时，a 自己也得归入 D。若某个 F 项早于 a，那个 F 项已是 D 的严格上界，a 就排不上第一。于是 a 在 F 中且为首项。反过来，能取任一非空子集的首项，就取全体严格上界的首项。`wellBySelection` 连空选集也许取，此时首项条款已放进同一条件。若载集本身也空，这个全称式空真。康托尔 §12 明列第一项，直接与其定义对照时须取非空载集。
 
-这一点使超限归纳有了用场。ω 后添一项，从第一项总能把“我在第一段里”传给眼下这项的下一项，传不到末项。可选出第一整段，末项恰是紧跟这段的项。把性质从所选各项传给这个位置，才会遇到原先漏检的一步。见 [selectionInduction、successorOnly](../PhilosophyLean/FregeRussellBooks.lean#L8764)。
+这一点使超限归纳有了用场。ω 后添一项，从第一项总能把“我在第一段里”传给眼下这项的下一项，传不到末项。可选出第一整段，末项恰是紧跟这段的项。把性质从所选各项传给这个位置，才会遇到原先漏检的一步。见 [selectionInduction、successorOnly](../PhilosophyLean/FregeRussellBooks.lean#L8978)。
 
 若只要求有首项和每项都有紧邻的下一项，考虑一条进列，接一条倒排进列，再接一条进列。所有单项都经得起检查，可是第一整段之后没有最先的一项。[firstAndNext](checks/Exponents.lean#L351) 把这三段接起来逐一验过。从任意非空选集走到紧接项的那条归纳法，也能反过来检验良序。若 F 非空却没有首项，拿“排在 F 的一切项以前”作试验性质。首项若存在就有这个性质。若一批有这个性质的项有紧接项，则它至多到 F 的每项为止，而且不可能等于某个 F 项，否则 F 有了首项。这个性质就会由归纳传给所有项，连 F 的成员也得排在自己以前。[byInduction](checks/Exponents.lean#L385) 由此补了逆推。
 
@@ -64,11 +64,11 @@
 
 用 m 写去掉前导零后的数字，10^d ≤ m < 10^(d＋1)，又有 m 末位非零。小数的分母为 10^(d＋1＋z)，抹点后的标签为 m·10^z。标签里所有尾零都来自原来的 z，故可逐一还原。只须在两个小数公用的位数上把短缺位置补足，较小的数再往后添一位 1，便得到夹在当中的小数。保留右端，依次用新点作左端，就列出了无穷多项。
 
-[Decimals.lean](checks/Decimals.lean) 的 `both` 检查抹点的配法，`endpoint` 说明从十分之一开始的作用，`onNumbers` 在正整数本身上检验这一严格全序稠密且非良序，`infinitelyBetween` 给出插入的进列。旧表 [denseCountable](../PhilosophyLean/FregeRussellBooks.lean#L8803) 用的是第 94 页的另一例，即正的有理比。
+[Decimals.lean](checks/Decimals.lean) 的 `both` 检查抹点的配法，`endpoint` 说明从十分之一开始的作用，`onNumbers` 在正整数本身上检验这一严格全序稠密且非良序，`infinitelyBetween` 给出插入的进列。旧表 [denseCountable](../PhilosophyLean/FregeRussellBooks.lean#L9017) 用的是第 94 页的另一例，即正的有理比。
 
 ## 把表里的每一格填上一个值
 
-[《导论》第 94 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=106>) 列三条幂律。先只数表的张数。若格子由两套下标 b、c 标记，把表分成一列列再合起来，填法没有丢。同样，每格要填一对值，可以把两值分写在两张表上。检查 [cardPowers](../PhilosophyLean/FregeRussellBooks.lean#L8907) 的最后一项，左边的函数 h 给 c 一个从 b 取值的函数，右边的函数在 (b,c) 的值就是 h(c)(b)。这里只证明配尽，条件里没有先后。
+[《导论》第 94 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=106>) 列三条幂律。先只数表的张数。若格子由两套下标 b、c 标记，把表分成一列列再合起来，填法没有丢。同样，每格要填一对值，可以把两值分写在两张表上。检查 [cardPowers](../PhilosophyLean/FregeRussellBooks.lean#L9121) 的最后一项，左边的函数 h 给 c 一个从 b 取值的函数，右边的函数在 (b,c) 的值就是 h(c)(b)。这里只证明配尽，条件里没有先后。
 
 现在看[第 95 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=107>)。罗素说第二条不再一般成立，又说第一、第三条仍成立，并将读者指往《数学原理》卷二 *172–176。为免让底本换了乘法的写法，以下把**两处原文**和**所作解释**逐层分开。
 

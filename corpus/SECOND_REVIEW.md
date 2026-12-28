@@ -893,6 +893,8 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B13　原样　一致**　Unique 表示每个起点至多一个后继，Hereditary 的对象是任意固定 m 所定的整个可比较性质。
 
+**现行回译**　若关系单值，任取 m，「可与 m 比较」这一整项性质沿关系遗传。
+
 ### 2340
 
 [对读与证明](notes/entries/08-Frege.md#2340)
@@ -1147,6 +1149,8 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B75　原样　一致**　同一行 w 上逐个否定各否定式的成立，恰等于每一个原式都在该行成立。
 
+**现行回译**　在任一赋值下，把一切实例的否定联合否定，恰在各个实例都真时为真。
+
 ### 3161
 
 [对读与证明](notes/entries/10-Wittgenstein.md#3161)
@@ -1160,6 +1164,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 **A23　原样　一致**　可判等、给定一项和有限表列尽对应三项限制，且同一个公式回答全部情形恰等价于相同事实总给出相同答案。
 
 **B30　原样　一致**　可判等、给出种子且有穷尽列表，恰是相关前提。一个公式适用于所有情形与事实相同则答案相同的双向关系均已表出。
+
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(A : 𝒰) (u, v : A → 𝔹) . (∀(p : Formula(A)) . Bipolar(p) ⟶ (Ground(p,u) ↔ Ground(p,v))) ↔ (∀(a : A) . u(a) = true ↔ v(a) = true)
+~~~
+
+**现行回译**　在两份赋值上，成立的有意义句子完全相同，恰在成立的基本命题完全相同时。
 
 ### Read.Wittgenstein.diary
 

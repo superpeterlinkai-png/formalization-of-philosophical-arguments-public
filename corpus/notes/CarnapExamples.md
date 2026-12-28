@@ -1,6 +1,6 @@
 # 卡尔纳普　从物理条件到感觉、从测量到推论
 
-## 物理条件怎样配到感觉
+## 颜色感觉与相应的物理条件
 
 [〈空间的三维性与因果性〉第 126 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=22>)从某种感觉逆查物理条件，按物理决定律求出结果，最后再看结果配到哪一种感觉。相位或振动方向不同，仍可有同样的颜色感觉。一开始就得把各种可能的条件都列入考虑。
 

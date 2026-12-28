@@ -1,6 +1,6 @@
 # 维特根斯坦　图像、语法与判断的实践
 
-[《逻辑哲学论》1922 年德英对照本](https://www.gutenberg.org/ebooks/5740) · [乐谱、声波与唱片刻纹](../READINGS.md#c35) · [另一组投射与推论检验](../LANGUAGE.md#维特根斯坦逻辑哲学论) · [逐项对读与反例](parallel/Wittgenstein.md)
+[《逻辑哲学论》德英两文](https://www.gutenberg.org/ebooks/5740) · [全书 526 条及原页](../notes/Tractatus-lines.md) · [三版异文](../notes/Tractatus.md) · [读谱、唱片和真值根据](../READINGS.md#c35) · [投射、推论与答复](../LANGUAGE.md#维特根斯坦逻辑哲学论) · [逐项对读与反例](parallel/Wittgenstein.md)
 
 ## 命题中的试排与图的真假
 
@@ -26,59 +26,121 @@
 
 ## 实情的全体与作为事实的命题记号
 
-《逻辑哲学论》开篇把世界称为一切实情，随即说明，世界由事实的全体规定。[1.11–1.21](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=95>) 和 [2.04–2.062](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=98>) 都用到了「全体」。事态是对象的结合，一种结合成立就是事实。列全哪些事态成立，也就定了哪些没有成立。这里能把成立和不成立一一指给人看，已用到逻辑空间给出的可能范围。
+《逻辑哲学论》开篇把世界称作一切实情。「世界是事实的全体」，接着还说，世界由事实规定，又由「这些就是全部事实」这一点规定。[1.11–1.21](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=95>) 说到「全部」，立刻把没有发生的也包括进考虑。[2.04–2.062](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=98>) 才说得更细。哪些事态成立一经列尽，也就知道哪些事态不成立。维特根斯坦把前者叫作肯定事实，后者叫作否定事实。
 
-[factsDetermine](../PhilosophyLean/LanguageConstruction.lean#L31) 先把全部可能事态排成一张表，每项可填真或假。两份记录若在成立的项目上完全相合，其余项目就都填假。1.21 还说，一件事可以这样，也可以不这样，其余一切仍旧。[varyOne](../PhilosophyLean/LanguageConstruction.lean#L23) 取全体布尔赋值，各项可以逐一认出，因而能单独翻转任一项。这项自由来自选择了哪些赋值。原书在 2.061 把事态的独立性列作一条论断。
+列哪些事态成立，须有一个范围。2.01 称事态为对象的结合。把一切可能的结合列在一起，逐项看有没有成立，[列尽成立者](../PhilosophyLean/LanguageConstruction.lean#L35)就给出了其余各项的答案。若两份记录列出的肯定事实相同，一份还容许另一份根本没有列入考虑的结合，多出的可能在前一份里就是一个[否定事实](../PhilosophyLean/LanguageConstruction.lean#L8800)。1.13 的原话是「逻辑空间中的事实是世界」。
 
-[2.14–2.1515](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=99>) 说图本身是个事实。图中各部分实际具有的联系构成它的结构，事物也能这样联系的可能性就是它的摹写形式。各部分同事物怎样配属也属于图。维特根斯坦把图比作一把贴到实在上的尺，真正接触被量物的只是刻线最外端的点。图中要素正是凭各自的配属伸到实在那里去。
+到 1.21，维特根斯坦单取一件事，它可以如此，也可以不如此，其余一切仍旧。把这句话用在事态上，从一种容许的情形出发，[只改其中一项](../PhilosophyLean/LanguageConstruction.lean#L25)，再对另一项这样做一遍。两个不同事态的成立与不成立就可以[有四种配合](../PhilosophyLean/LanguageConstruction.lean#L8822)。所以单知道一项成立或不成立，都[推不出另一项怎样](../PhilosophyLean/LanguageConstruction.lean#L8839)。这样逐次改变也能给出[有限多项的任意配合](../PhilosophyLean/LanguageConstruction.lean#L8849)，读到 4.27 列举各种真值组合时，还会用到这一点。
 
-[3.1431](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=102>)（古登堡本德文页脚 100）把命题记号想成用桌子、椅子和书摆出来的样子。印在纸上的句子看去像一个长词。改用实物，就容易看出是哪一件事实表达了意义。清点各件东西，只会得到一张名单。它们相互所处的位置才表达了这个命题的意义。换回 3.1432 的 aRb，承担这个作用的便是「a」同「b」在记号中处于某种关系这件事。
+在 [2.14–2.1515](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=99>)，图本身就是一个事实。各个要素在图中实际怎样联系，构成它的结构。事物也可以这样联系，这种可能性就是图的摹写形式。维特根斯坦把图比作贴到实在上的一把尺，只有刻线最外端的点接触被量物。接着又把各要素同事物的配属比作触须，图借它们触到实在。按这段话，配属也属于图。纸上保留原来的安排，换掉配属，[要核对的事态](../PhilosophyLean/LanguageConstruction.lean#L8972)就可能换了。
 
-[orderingMatters](../PhilosophyLean/LanguageConstruction.lean#L67) 取一个有次序的二元关系，固定实情，交换两个位置上的记号，能使原来的真句变假。[pictureBipolar](../PhilosophyLean/LanguageConstruction.lean#L61) 固定记号的排列和它们各自的指派，改变实情，原图就有时相合，有时不合。照 2.22–2.225，图所表现的是它的意义，图的真假取决于这个意义同实在是否相合。这也解释了 4.024 为什么能把理解命题说成知道它若真，事情怎样。开始查验那幅击剑图以前，我们已经知道要查 A 与 B 有没有交手。
+[3.1431](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=102>) 请人把命题记号想成用桌子、椅子和书摆出来。印在纸上时，一句话看去跟一个词没多大分别。现在清点了桌椅和书，还须看它们彼此摆在什么位置。维特根斯坦说，表达命题意义的就是这相互的空间位置。正如 3.141 用乐曲主题作比，若调换两个不同的音而所记的东西[依然如旧](../PhilosophyLean/LanguageConstruction.lean#L9585)，便不能由所记的读出它们的次序。
+
+[3.1432](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=103>) 把 aRb 的说明改写了一次。说出 aRb 的是「a」同「b」这两个记号处在某种关系中这件事。若 a 对 b 有某种关系，b 对 a 却没有，把两个记号[调换位置](../PhilosophyLean/LanguageConstruction.lean#L84)，句子便由真变假。也可以让两个位置的记号和指派全都不变，改变相应的事态成立与否，[同一幅图](../PhilosophyLean/LanguageConstruction.lean#L77)就有时相合，有时不合。
+
+[2.22–2.225](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=100>) 说，图所表现的是它的意义，图是真是假须把它同实在相比较。[4.024](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=111>) 又说，理解一个命题就是知道它若真，事情怎样。回到笔记中的击剑图，我们已经知道要查 A 和 B 有没有交手。若图中还画出许多项，各项所画的结合都可能，对同一事态的几处表示也都一致，便有一种情形[同整幅图相合](../PhilosophyLean/LanguageConstruction.lean#L8911)。仍按 1.21 让各项可以单独变动，漏查图所说的任何一项，就有[两种情形](../PhilosophyLean/LanguageConstruction.lean#L8930)在查过的各项上完全一样，一种同图相合，一种不合。由此可以逐项指出[判定这幅图所需的事实](../PhilosophyLean/LanguageConstruction.lean#L8953)。
 
 ## 对象的形式与命题意义的确定
 
-《逻辑哲学论》[2.0121–2.0141](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=96>) 说，视野中的一块斑点可以不是红色，却一定有某种颜色。乐音总有音高，摸到的东西总有某种硬度。即使一一抽去恰巧实现的结合，思想中仍要给对象留下可能出现的事态所占的空间。作者把对象能出现于事态的可能性叫作它的形式。因此，认识一个对象就得知道它全部的内在性质，也就知道它能参与的各种结合。它事实上同哪些对象结合，则可以后来才发现。
+[2.0121](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=95>) 先以空间中的物、时间中的物作比。正如不能撇开空间来想空间中的物，想一个对象也不能撇开它同其他对象结合的可能。到 [2.013–2.0131](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=96>)，我们能设想一个可能事态的空间空着，[即使没有一项结合成立](../PhilosophyLean/LanguageConstruction.lean#L8732)，这件物仍有能在其中占据的位置。视野里的一块斑点[可以不红](../PhilosophyLean/LanguageConstruction.lean#L1303)，却得有某种颜色。维特根斯坦说，斑点仿佛有颜色空间围着它。音总有音高，触到的东西有硬度。
 
-这里可以把认识对象的形式和知道事态是否成立分开演算。我们按种类列出能一起出现的对象。[sameConfigurations](../PhilosophyLean/LanguageConstruction.lean#L1200) 考察把种类名换成另一套说法。只要两套说法能彼此翻译，译过去、译回来都保留每个对象原有的用法，可结合的范围就相同。
+2.0141 把对象可能怎样出现在事态中称作它的形式。取 aRb 那样有两个位置的结合，先指明每件物作左项、作右项各能用哪些方式。让两项各就其位，有一种相合的方式就能结合。[可有的对象对](../PhilosophyLean/LanguageConstruction.lean#L1264)随之确定。2.0123 说认识一个对象也就知道它一切可能的出现方式，后来不能再发现一种新的可能。若后来才发现某个结合果然成立，[先前对可能性的认识](../PhilosophyLean/LanguageConstruction.lean#L8720)仍可完好如初。
 
-[truePictures](../PhilosophyLean/LanguageConstruction.lean#L8511) 用真图的全体来确定实情。这里另作两项简化，每幅图只表现一对获准的结合，每一对能独自成立或不成立。在这种安排下，只有每一对都有相应的图，全部真图才足以确定实情。漏掉哪一对，就能只改那一对是否成立，所有留下来的图还同先前一样。
+[2.022–2.0272](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=97>) 把想象中的世界和现实放在一起。哪怕相差再远，也得有某种共同的形式。下一句说，这个固定形式由对象构成。依 2.033，把形式读作结构的可能性。仍在只取两个位置的情形里，既然 2.011 要求物能作事态的成分，在[可能的结合](../PhilosophyLean/LanguageConstruction.lean#L8666)中找得到位置的就正好是这些物。于是，两边若有[同样的结合可能](../PhilosophyLean/LanguageConstruction.lean#L8703)，沿用同一批位置来指认对象，就会找到同一批物。至于哪些配置实际有，[哪些性质随配置而来](../PhilosophyLean/LanguageConstruction.lean#L8781)，还容许变动。
 
-[2.0201–2.024](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=97>) 把关于复合物的陈述分解为关于成分的陈述和完整描述这个复合物的命题。对象则是简单的，它们构成世界的实体，独立于什么事碰巧成立而存立。2.0211–2.0212 给出理由。假如世界没有实体，一个命题有无意义就会依赖另一个命题是否为真，我们也就无从构成一幅可真可假的世界图像。
+3 称事实的逻辑图像为思想。接着 [3.01](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=101>) 说，全部真思想是世界的一幅图。把每一幅图暂限为肯定一项结合，[真图的全体](../PhilosophyLean/LanguageConstruction.lean#L8981)能确定所有实情，就须每一项可能的结合都有这样的图。漏掉哪一项，仍可依 1.21 只改它是否成立，真图一幅都不会增减。说到一切真思想时，原书还给出了复杂得多的表示方法。
 
-[3.23–3.24](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=103>) 使这段压缩的论证多了一处着落。描述一个复合物，可以描述错。复合物根本不存在时，谈它的命题按这里的分析就是假的。能判它为假，已经要求组成描述的记号还在起作用。若连分析最后留下的记号也都要等另一个描述碰巧说对才有所指，原本该由图同实在的比较来决定的事，便成了构图的先决条件。
+[2.0201–2.0212](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=97>) 先谈关于复合物的陈述怎样分析，随后说对象构成世界的实体，因而不能是复合的。2.024 说实体独立于什么事恰巧成立而存立。[罗素在导言中](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=13>) 补出中间一步。每个复合物都预设一个事实，它的成分确实这样相联。若成分间有一项[必需的结合可以落空](../PhilosophyLean/LanguageConstruction.lean#L8758)，这个复合物的存在就不能像[构成实体的对象](../PhilosophyLean/LanguageConstruction.lean#L8769)那样与实情无关。
 
-[noUnconditionalPicture](../PhilosophyLean/LanguageConstruction.lean#L1292) 从 2.0211 已经说出的依赖往下读。设分析到底，每个记号要能有所指，仍各自需要一项可能落空的条件。用两个这样的记号构成一句话，单让前一个条件落空，整句便已无从判断真假。在这个读法中，每一句话各有失去意义的可能。原书从缺少实体推到意义的依赖，借的是它对复合物和分析终点的理解。
+2.0211 的条件句再进了一步。倘若世界没有实体，一个命题有无意义便会依赖另一个命题是否为真。2.0212 说，这就无从构成世界的图像，无论真图还是假图。依[罗素的读法](../PhilosophyLean/LanguageConstruction.lean#L1333)，暂把一个复合物放到名称直接指称的位置。让组成它的那个事实[不再成立](../PhilosophyLean/LanguageConstruction.lean#L1342)，这个名称便没有了所指。若分析到底，每个名称仍各自带有一项可能落空的条件，给定[两个名称组成的图](../PhilosophyLean/LanguageConstruction.lean#L1359)，只消让其中一项条件落空，就再无从比较这幅图与实情。原文所谓「无论真或假」在这个读法中要求图像先有[可供比较的意义](../PhilosophyLean/LanguageConstruction.lean#L46)，连实情与图不合的时候也是如此。
+
+[3.23–3.24](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=103>) 说，谈到一个并不存在的复合物，句子只是假的。这里复合物由描述给出，描述本身可对可错。照 2.0201，把一句肯定陈述展开成[关于成分的陈述和完整的描述](../PhilosophyLean/LanguageConstruction.lean#L1373)。写作「q 且 p」，其中 q 描述各成分怎样联在一起。现在 q 假，[合取就假](../PhilosophyLean/LanguageConstruction.lean#L1385)，句中各记号仍各有所指。若否定整个合取，所得为真。若仍断定 q，只把 p 改为非 p，[所得却是假](../PhilosophyLean/LanguageConstruction.lean#L9279)。描述落在否定号以内还是以外，决定了在这里读到哪一个断言。
+
+## 名称、定义和一个命题的完全分析
+
+[3.25–3.261](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=104>) 说，每个命题有且只有一个完全分析。定义指出一条路。已定义的记号通过用来定义它的记号有所指，到了名称，便再不能依定义分解。到 [3.3442](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=108>)，维特根斯坦又说，一个复合物的记号在分析中并不任意解体，例如放在一种句子结构里就这样解，放在另一种里便另行解过。
+
+沿「定义指出的路」来读，先让一个记号在句中由定义式替换。能一路走到末项，须有关于这条路的条件。比如给每种记号标上一个自然数，[每替换一次，所有记号的数值之和都减小](../PhilosophyLean/LanguageConstruction.lean#L9118)，便符合这里所用的良基条件。这时总能[展开到末项](../PhilosophyLean/LanguageConstruction.lean#L6422)，[再没有可用的定义](../PhilosophyLean/LanguageConstruction.lean#L9135)。到这一步仍要照 3.203 给作为名称的记号配上对象，才能保证[各个末项有所指](../PhilosophyLean/LanguageConstruction.lean#L9264)。
+
+同一句有几处都能展开，先选哪里并没有定。若从两处分别动手，再各自展开另一处，所得相同。若从同一处动手而有两个定义式可用，就看这[两种展开能不能继续会合](../PhilosophyLean/LanguageConstruction.lean#L9167)。在良基条件下，每处分开的第一步都能会合，正好足以保证[终式处处唯一](../PhilosophyLean/LanguageConstruction.lean#L9081)。理由是，从第一步所得的两个式子出发，都能经过会合处走到同一个终式。在这两个式子上用归纳，各自可到达的终式就只有这一个。另一方向，从两个第一步各自走到终式，原句的终式既然唯一，至迟也就在这里会合。
+
+这样读 3.25，是把「一个」落实到展开到底所得式子的写法。每个记号都只配一个定义式，是容易满足[会合条件](../PhilosophyLean/LanguageConstruction.lean#L9200)的一种办法。即使容许几个定义式，[分析所得也得相同](../PhilosophyLean/LanguageConstruction.lean#L9218)。把一个记号放在复合式左边，再在另一个复合式里放到右边。先把这个记号单独分析到底，再展开另一边，在两句里都能走通。由终式唯一，换一种次序展开，[这两处也仍给出同一个分析](../PhilosophyLean/LanguageConstruction.lean#L9241)。
 
 ## 从记号的用法辨认符号
 
-[3.32–3.326](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=106>) 的 *Grün ist grün* 可暂译为「格林是绿的」。前一个 Grün 是人名，后一个 grün 作形容词。译成中文，原来相同的一串字母拆成「格林」和「绿」，恰好把德文读者要从句中用法辨认的区别写了出来。维特根斯坦把能听见看见的部分叫作记号，两个不同的符号可以共用它。评科菲时说过的「是」在这里又添了表示存在的用法。要避免混淆，3.325 提出的办法是构造一种遵守逻辑句法的记号语言，让不同用法在写法上就能分辨。
+在 [3.312–3.317](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=104>)，有个表达式保留不动，其余部分变动，便有一类都含这个表达式的句子。作者把这些句子称为句子变项的值。若一开始只许第二项变动，[第一项也放开](../PhilosophyLean/LanguageConstruction.lean#L9331)就可能得到原来那一类以外的句子。维特根斯坦说，把一切凭约定规定所指的记号都变成变项，仍有一类句子，这时它们所对应的是一种逻辑形式、一种原型。
 
-[3.333](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=107>) 在 F(F(fx)) 中两次写 F。内层以 fx 为自项，外层所取的自项却已有内层函数的形式。他据此说，两者所共有的只是字母 F。[5.43–5.44](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=134>) 另举双重否定。假使否定号是一个对象的名字，双重否定句就会说到原句没有说到的对象。[repeatedLetter](../PhilosophyLean/LanguageConstruction.lean#L6070) 数出两次否定比一次否定多一笔，逐行查真假，第二次否定却回到了原句的值。
+[3.32](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=105>) 把符号中感官所能觉察的部分叫作记号。两个不同的符号可以共有一个书写记号，或共有一个语音记号。读出 [3.323](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=106>) 的 *Grün ist grün*，开头和结尾听到的是[同一个音](../PhilosophyLean/LanguageConstruction.lean#L6459)。译成「格林是绿的」，人名同形容词在译文里用上了两个词。原来要从句中用法认出的分别，译文的字面已经指明了。评科菲时说过的「是」，这里又添了表示存在的用法。3.325 要求一种遵守逻辑句法的记号语言把这些区别写出来。
 
-[3.25–3.261](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=104>) 说命题有且只有一个完全分析。定义指明从一个记号找到用来定义它的记号的路径，走到名称便不能再靠定义拆解。为了分清展开的次序和展开所得，这里用两个演算补明。让 a 直接换成 c，或先换成 b 再换成 c，两条路径仍会汇合，[twoWaysOneEnd](../PhilosophyLean/LanguageConstruction.lean#L8740) 写的是这个情形。[unresolvedOrder](../PhilosophyLean/LanguageConstruction.lean#L8783) 另让两份定义分别给出 p 或 q、q 或 p。两份展开所得的排列有别，放进同一种真值运算却始终同值，因为析取交换次序不改真值。要读出记号在分析中的位置，还得看句法上的联系。
+[5.4733](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=137>) 举「苏格拉底是相同的」为例。*identisch* 用作等号已有规定，放在这里作形容词却还没有给它以所指。[同一记号的这两处用法](../PhilosophyLean/LanguageConstruction.lean#L6472)可逐处考察。即使照原样保留用作等号时的一切规定，形容词处要补上什么，仍待说明。
 
-[3.343–3.3441](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=108>) 还把定义看作从一种语言翻译到另一种语言的规则。一套记法可以用另一套替换，譬如把真值运算全改用否定和析取来写。[5.42](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=134>) 把替换的方向倒过来。用否定和析取定义蕴涵，又能用否定和蕴涵定义析取。他由此断定，弗雷格、罗素列作逻辑原始记号的这几项已经可以定义，因而算不得原始记号。
+[3.333](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=107>) 把 F(F(fx)) 中的两个 F 分开写。内层的形式是 φ(fx)，用它作自变量，外层便已有 ψ(φ(fx)) 的形式。两个位置共有的是字母 F，这个字母单独并不指称什么。作者在这段开头说，函数记号已包含自变量的原型，它不能包含自己。若把这种包含写成[在有限的原型外再添一层](../PhilosophyLean/LanguageConstruction.lean#L6501)，添过的层数能从高度上数出来。要让一个函数取自身为自变量，原型便得[等于比它多一层的原型](../PhilosophyLean/LanguageConstruction.lean#L9436)。
+
+末行的改写须看印本。[1922 年德文第 56 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=59>) 先换用 u，再把 F(F(u)) 写作「(∃φ) : F(φu) . φu = Fu」。由等号，可把外层对 φu 的要求[转到 Fu 上](../PhilosophyLean/LanguageConstruction.lean#L9353)。反过来，已有 Fu 满足这要求，还要让某个容许的 φ 在 u 处[取得这个值](../PhilosophyLean/LanguageConstruction.lean#L9365)。若 φ 遍取与内层函数同原型的函数，取内层函数本身就行，[外层函数却不在内](../PhilosophyLean/LanguageConstruction.lean#L9383)。[1921 年刊页 209–210](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=25>) 的式子中，自变量和函数字母都还有出入，详见[逐字校读](../notes/Tractatus.md)。
+
+维特根斯坦在此说，罗素的悖论就这样解决了。在同一个域中，若有一个条件 R，对任意 x，R 适用于 x 恰在 x 不适用于自身时，[代入 R 自己](../PhilosophyLean/LanguageConstruction.lean#L9428)，就会得到 R 适用于自己恰在 R 不适用于自己时。在这套按原型分层的记法里，代入这一步写不成。[5.251](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=132>) 重提函数不能作自己的自变量，随即说，一项运算的结果却能再作这项运算的基础。[5.254](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=133>) 举双重否定为例。否定一次，再否定所得的句子，纸上[多了一笔](../PhilosophyLean/LanguageConstruction.lean#L6514)，每一行的真假都回到了原句的值。若否定号也是某个对象的名字，双重否定句倒会比原句多谈到这个对象。这是 [5.43–5.44](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=134>) 的理由。
+
+[3.343–3.3441](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=108>) 还把定义看作从一种语言译到另一种语言的规则。譬如，各种真值运算都可以换用否定和析取来表示。[5.42](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=134>) 特别指出，原来由「非 p 或 q」定义的 p ⊃ q，又能反过来配合否定[定义析取](../PhilosophyLean/LanguageConstruction.lean#L2537)。写「非 p 蕴涵 q」，按前一定义展开，得到「非非 p 或 q」。消去双重否定，正好是「p 或 q」。这些交叉定义使他断定，弗雷格、罗素所用的这几个逻辑记号不算原始记号。
 
 ## 新命题的意义和命题之间的推论
 
-[4.011–4.0141](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=110>) 把乐谱、乐思、唱片刻纹和声波放在一起。乐师能依谱读出交响曲，也有规则可由唱片的线纹读出交响曲，再把它记成谱。规则把这些形貌各异的东西联系起来。到了 [4.025–4.03](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=112>)，词典翻译的有名词、动词、形容词和连词等，凭着已经学会的词可以听懂全新的句子。维特根斯坦说，命题须用旧表达式传达新意义。
+[4.011–4.014](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=110>) 先让人看纸上的印刷文字。命题初看不像所说的事，乐谱初看也不像音乐。说到 aRb，我们又很容易感到记号像它所表示的东西。维特根斯坦追究的是，即使像谱中的升降号那样看去不规则，也还在用另一种方式摹画它所表达的东西。唱片、乐思、记谱和声波都有共同的逻辑构造。他还提到童话中的两个少年、两匹马和百合花，说它们在某种意义上是一。
 
-[projectionTruth](../PhilosophyLean/LanguageConstruction.lean#L81) 只换写原子，沿用否定、析取、联合否定的构造。两边对每个对应原子给出同一真值，逐层计算就保住了整句的真值。译入的句子能分辨多少，还看这种换写用到了哪些原子。[limitsOfVocabulary](../PhilosophyLean/LanguageConstruction.lean#L227) 证明，两次赋值对译入的每一句给出相同结果，恰好等于它们在译名所及的每一项上相同。
+[1921 年刊页 213](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=29>) 的 4.0141 只指向「第 72 号补文」。[1922 年德文第 64 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=67>) 有一整段谈一条通则。音乐家从总谱读出交响曲。从唱片的线纹也能得到交响曲，然后照先前的规则再得到总谱。维特根斯坦在这里把各者的内在相似归给有这样一条规则，又称之为把交响曲投射到音符语言的法则。
 
-[4.12–4.121](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=116>) 沿着图与被描画者共有的逻辑形式回到说和显示的分别。若要把这种形式也画出来，就得带着命题站到逻辑之外。4.1211 举出的例子很小。fa 和 ga 都用 a，这两个命题已显示它们说到同一个对象。要查它们各自说得对不对，则还得查 f 和 g 是否各自适用于这个对象。
+能由谱读出交响曲，就要求同一份谱总是[给出同一首交响曲](../PhilosophyLean/LanguageConstruction.lean#L10113)。只就有没有读法来说，满足这要求也就够了。对每份实际给出的谱，从它出现的场合中取一次，配上那一回所记的乐曲即可。原文还给了读的办法。[从刻纹得到总谱](../PhilosophyLean/LanguageConstruction.lean#L10141)时，先读出交响曲，再按指定的投射规则把它写成谱。若这样写成的谱都能读回乐曲，读到的便是刚才从刻纹读出的交响曲。按这一规则写成的两份总谱相同，也就恰好对应于两首乐曲相同。
 
-[4.46–4.462](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=124>) 把重言式与矛盾式放在真值条件的两个极端。[extremes](../PhilosophyLean/LanguageConstruction.lean#L103) 算出「p 或非 p」没有排除任何一行，「p 且非 p」没有留下一行。知道下雨或不下雨，仍旧不知道天气。4.461 称两端 *sinnlos*，4.4611 又特意说它们并非 *unsinnig*，它们在符号体系中还有位置，就像算术中的零。
+4.0141 末句还说，这条规则把音符语言译到唱片语言。给定交响曲怎样写成谱、怎样录在唱片上，只要两边都能读回乐曲，就有[从谱通到刻纹的译法](../PhilosophyLean/LanguageConstruction.lean#L9554)。两种记法各依什么算作相同，决定了它们[能否互译](../PhilosophyLean/LanguageConstruction.lean#L9547)。两首不同的交响曲，既已能分别读出，当然不能共用一份谱或一份刻纹。要逐项辨明的只剩记录[同一首交响曲](../PhilosophyLean/LanguageConstruction.lean#L10129)的各个场合，这时刻纹相同须能保证谱相同，反过来也一样。
 
-5.101 把使一个命题为真的那些可能情形称作它的真值根据。依 [5.11–5.12](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=107>) 的 1922 年印法，使 q 为真的每一行也使 p 为真，就能从 q 推出 p。[5.1311](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=128>) 请读者看从「p 或 q」和「非 p」推出 q 的例子。竖线读作「两者都不」。把两条前提写成 (p|q)|(p|q) 和 p|p，前一条排除了两者都假，后一条又排除了 p 真，余下的每一行都得 q 真。改记法使原有的联系显了出来。
+### 旧的表达式和新的意思
 
-[consequenceAsTautology](../PhilosophyLean/LanguageConstruction.lean#L318) 按 6.12 的办法把从 q 到 p 的后承写成「非 q 或 p」恒真。若有一行让 q 真、p 假，它就同时让后承和恒真两项检验落空。读 5.131–5.132 时要留意这项等价。推论一开始就凭前提和结论的结构成立，另写一条重言式能让人看清它们的关系。
+[4.025–4.03](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=112>) 说，把一种语言译成另一种，是翻译句子的成分。德文举词典为例，在名词之后还列了[动词、形容词和连词](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=71>)。对页[英译](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=72>)列的是名词、副词和连词。这样的列举给「用旧的表达式传达新的意思」一层很具体的说明。会译这些成分，就可以动手译从来没见过的一整句。
 
-5.15 从真值根据的重合读出概率。命题 r 给 s 的概率，分母是 r 为真的行数，分子是 r 和 s 同真的行数。[certaintyCount](../PhilosophyLean/LanguageConstruction.lean#L166) 证明 r 已能推出 s 时，分子便等于分母。只要 r 有真行，所得概率就是一。没有真行时，两个计数仍然相等，分数的分母却成了零。[independentHalf](../PhilosophyLean/LanguageConstruction.lean#L185) 数两项独立原子的四行表，其中一项真有两行，两项同真一行。5.152 关于二分之一的论断，在几次印刷中先后改了两处。
+先照 4.0311，拿两个名称各代表一物。若把两名[逐个译过去](../PhilosophyLean/LanguageConstruction.lean#L70)，各自所指的对象不变，组合的方法也相同，译成的 aRb 仍[说到同一个有序的对象对](../PhilosophyLean/LanguageConstruction.lean#L10177)。从这些基本句再作否定、析取和联合否定，原来同真同假的，在[逐层翻译](../PhilosophyLean/LanguageConstruction.lean#L103)后仍同真同假。连词也要翻译时，就连同[名称和谓词一起译](../PhilosophyLean/LanguageConstruction.lean#L10207)。译出的名字指同一物，谓词在同样的对象上成立，连词给同样的输入配同样的真值，已经足以保证每一句都译得同真同假。
+
+一套译名所及的范围也决定了[译文所能分辨的差别](../PhilosophyLean/LanguageConstruction.lean#L273)。两种情形只要在译名所及的各项上一样，译过去的整句就没有一句会在这里真而在那里假。反过来，译得出的每一句都同值，自然也包括每个译得出的基本句。这给后来 5.6 里「我的语言的界限」的一种读法划出了范围，那里说到的「我」还没有出现在这项计算中。
+
+4.032 用 *ambulo*（我行走）作例子。拉丁文在这里用一个词就说成一句话。保留词干另换词尾，或者保留词尾另换词干，[两次都改变了意思](../PhilosophyLean/LanguageConstruction.lean#L10251)。[4.04–4.0411](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=113>) 说，命题和它所表现的事境须有同样多可以分辨的地方。他试了三种全称的写法。给 fx 冠上 Alg.，看不出概括了什么。在 x 上加个下标，又认不清管到哪里。往自变量的位置全填上同一个标志 A，便看不出哪几处原来是同一个变项。
+
+这[第三种区别](../PhilosophyLean/LanguageConstruction.lean#L10266)在代入时起作用。同一变项在各处须[取得同一个值](../PhilosophyLean/LanguageConstruction.lean#L9291)。即使只让变项取真或假，两个位置若属于同一变项，就不能一真一假。若属于两个独立的基本命题，便可以让前一处真而后一处假。于是看前一处蕴涵后一处[是否恒真](../PhilosophyLean/LanguageConstruction.lean#L6528)，就能在这种记法里辨认重复的变项。
+
+### 句子所显示的关系
+
+[4.12–4.121](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=116>) 把说和显示的分别接回摹画的形式。若要把命题同实在共有的逻辑形式也描画出来，就得带着命题站到逻辑之外。4.1211 举 fa 和 ga 为例，a 在两处都出现，已经显示这两个命题说到同一个对象。这里重复的是名称。把 f、g 用在同一对象上所得的两个基本句[仍可一真一假](../PhilosophyLean/LanguageConstruction.lean#L6543)。
+
+[4.123](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=117>) 以两种蓝作比。这一种蓝和那一种蓝原就有一明一暗的关系，维特根斯坦说，无法想象它们不在这种关系里。4.125 说，两种可能事境之间的内在关系，通过描画它们的两个句子间的内在关系表现出来。依这条来读，倘若[两个色调的表示方法](../PhilosophyLean/LanguageConstruction.lean#L2369)本身就显出这种明暗次序，换用另一套同样显出这个次序的记号，明暗关系还在。把这两个色调一定下来，就没有一项可随事实或真或假的明暗判断了。
+
+在 [4.1272](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=119>)，「有书」可以用来陈述一种事实。给出可谈论的东西，随着[哪些是书](../PhilosophyLean/LanguageConstruction.lean#L7138)而有真有假。说「有两个对象，它们……」，「对象」在概念文字里已经由[两个变名](../PhilosophyLean/LanguageConstruction.lean#L7146)表达了。维特根斯坦把它归入形式概念。他称「有一百个对象」为貌似命题。若已经固定可作变项值的整个范围，[这个范围恰有一百项](../PhilosophyLean/LanguageConstruction.lean#L7162)就不能像「有书」那样随着域内事实的变化而变换真假。
+
+### 表上第三行的空格
+
+[4.26–4.31](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=121>) 把世界的完全描述写成给出全部基本命题并指明其中哪些真、哪些假。也可只说哪些真，再说这些就是全部。从而知道[各个真值复合句](../PhilosophyLean/LanguageConstruction.lean#L111)的真假。4.27 先数 n 个事态成立与不成立的各种配合。每多给一个独立的事态，原有每一行都可分出两行，得到[二的 n 次方行](../PhilosophyLean/LanguageConstruction.lean#L2395)。4.42 接着数一个命题对这些行表示相合和不相合的种种方式。[第 92 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=95>)的三张表列出第一次数到的各种配合。
+
+中间的表只取 p、q。按德文用 W 记真，F 记假，从上到下[四行依次为 WW、FW、WF、FF](../PhilosophyLean/LanguageConstruction.lean#L2442)。[4.442](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=97>) 在四行右侧再添一栏，第一、二、四行标 W，第三行空着。依 4.43，[没有标 W](../PhilosophyLean/LanguageConstruction.lean#L1914)就表示不合。第三行 p 真而 q 假，恰是「若 p 则 q」不成立的一行。行序一经固定，单把末栏横写成 [WW–W 或 WWFW](../PhilosophyLean/LanguageConstruction.lean#L1892)，就已经是一个命题记号。
+
+[5.101](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=127>) 逐项列出了[这十六种写法](../PhilosophyLean/LanguageConstruction.lean#L2052)。第四项正是 WWFW。写成 WFFF 的一项，只有 p、q 同真才真，德文写 q 与 p，英译写 p 与 q，读数相同。沿这张表，[四个位置任填 W 或 F](../PhilosophyLean/LanguageConstruction.lean#L2056)，都可以找到相应的一列，也就能找到在四行上给出这些值的[一个表达式](../PhilosophyLean/LanguageConstruction.lean#L2061)。
+
+从头到尾全是 W 和从头到尾全是 F，便是 [4.46–4.463](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=124>) 所说真值条件的两个极端。知道[「下雨或不下雨」](../PhilosophyLean/LanguageConstruction.lean#L132)，仍不知道天气如何。重言式给现实留下整个逻辑空间，矛盾式连一点余地也不留。4.461 称两者为 *sinnlos*，4.4611 又强调它们并非 *unsinnig*，它们在符号体系中有位置，如同算术中的零。两者都能[列出整张表](../PhilosophyLean/LanguageConstruction.lean#L6689)，能真也能假的命题才会[留下某些行而排除另一些行](../PhilosophyLean/LanguageConstruction.lean#L6730)。
+
+### 前提和结论的真值根据
+
+5.101 末句把使一个命题为真的那些可能情形叫作它的真值根据。[5.11–5.12](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=107>) 从若干命题共有的真值根据说起。凡是使前提都真的行，也都使结论真，这就叫作从那些前提推出这个结论。单取 q 作前提、p 作结论，[q 的每个真值根据也是 p 的真值根据](../PhilosophyLean/Wittgenstein.lean#L42)。5.12 先写 p，再写 q，德文说的是第二句的真值根据都在第一句的真值根据之内。[1921 年第 229 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=45>) 两个序词的先后相反。顺着 5.11 和后文的合取例，这里依 1922 年的次序读。
+
+[5.122](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=109>) 却说，p 的意义包含在 q 的意义里。看 4.463 所说命题留给事实的余地，可以理解这个转向。若把命题的内容写成它所排除的那些行，凡被结论排除的，[前提都已排除](../PhilosophyLean/LanguageConstruction.lean#L155)。两句若[相互推出](../PhilosophyLean/LanguageConstruction.lean#L189)，所留下的和所排除的就都一样。
+
+5.124 说一个命题肯定从它推出的每一句。例子是「p 且 q」肯定 p 也肯定 q。即使合取实际上为假，[仍能由它推出 p](../PhilosophyLean/LanguageConstruction.lean#L10239)，因为凡合取为真的地方 p 必定真。5.1241 接着说，若没有一个有意义的句子同时肯定两句，这两句便相对立。暂以有真有假读这里的「有意义」。设 p 有真有假，只要 p、q 还能同真，[合取](../PhilosophyLean/LanguageConstruction.lean#L124)就有了一个真例。另取 p 的假例，合取便也有了假例。反过来，若有这样一句[同时肯定两者](../PhilosophyLean/LanguageConstruction.lean#L2081)，取它的一个真例就找到两者的共同根据。
+
+[5.1311](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=128>) 写出从「p 或 q」和「非 p」[推出 q](../PhilosophyLean/Wittgenstein.lean#L66)的过程。原来的记法把两个前提的关系遮住了。让 p∣q 表示「既非 p 也非 q」，第一个前提便是 [(p∣q)∣(p∣q)](../PhilosophyLean/Wittgenstein.lean#L52)，第二个是 [p∣p](../PhilosophyLean/Wittgenstein.lean#L59)。第二个前提要求 p 假。照此读第一个前提，两个 p∣q 都取非 q 的值，外面再否定一次，得到 q 的值。[两前提的共同根据](../PhilosophyLean/Wittgenstein.lean#L96)就从它们的写法显了出来。5.131 说，句子一经给出，关系已经在了。另把推论写成[一个恒真的蕴涵式](../PhilosophyLean/LanguageConstruction.lean#L375)，也能把这个关系显给人看。
+
+## 真值根据的重合与概率
+
+[5.15–5.152](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=130>) 把刚才的包含关系放到一张表上数。命题 r 给 s 的概率，分母是 r 为真的行数，分子是 r 和 s 同真的行数。以「p 或 q」为 r，以 p 为 s。r 给 s 的概率是三分之二。[倒过来](../PhilosophyLean/LanguageConstruction.lean#L2096)，两行 p 真，正好这两行又都让「p 或 q」为真，p 给「p 或 q」的概率便是一。
+
+凡 r 能推出 s，[两次计数](../PhilosophyLean/LanguageConstruction.lean#L200)就都得同一个数。只要 r 有一行真，所得概率就是一。5.152 所谓推论的确定性是概率的一种极限情形，可以这样读。若 r 是矛盾式，两数仍相等，分母已经成了零。现在取[两个独立的基本命题](../PhilosophyLean/LanguageConstruction.lean#L221)。四行中第一项真有两行，两项同真一行，得二分之一。5.152 关于这个比值的论断，在几次印刷中先后改了两处。
 
 [1921 年第 231 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=47>) 把独立的命题说成「没有共同的真值根据」（*Wahrheitsgründe*）。照 5.15 的用法，这两个命题没有一行同真，分子为零。[1922 年第 110 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=113>) 改作「没有共同的真值自项」（*Wahrheitsargumente*）。两句用到的基本命题各不相同，仍能同真。下一句还说独立的命题相互给予二分之一的概率，两个基本命题只在括号里作例。
 
-试以 p 为已知条件，所求为「q 或 r」，三项都是不同的基本命题。p 真的四行里，只有 q、r 都假那一行不满足所求，所得概率是四分之三。倒过来，以「q 或 r」为条件，余下六行，正有三行 p 真，所得才是二分之一。两边的赋值逐一配全，各行等权，条件句至少有一行成立，这时给定无共同自项的条件，保留下来的是所求一方原有的比例。
+试把 1922 年的两句话连着用。[给定 p，求「q 或 r」](../PhilosophyLean/LanguageConstruction.lean#L245)，三项都是不同的基本命题。p 真的四行里，只有 q、r 都假那一行不满足所求，所得是四分之三。倒过来，以「q 或 r」为条件，余下六行，正有三行 p 真，所得才是二分之一。两边的取值逐一配全，条件有真行，每个留下的条件取值都会配上所求一方的整张表，便保留了所求一方原有的比例。
 
 [1933 年德文](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=114>)和[对页英文](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=115>)都把第二句的主语改成了「两个基本命题」。沿用前句的独立条件，这两项各有一半的行取真。刚才的析取例便落在改后句子的范围之外。
 
@@ -94,11 +156,23 @@
 
 [5.531–5.5321](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) 给出改写的细节。关系的两处若要填同一个对象，就重复写 a，得到 f(a,a)。写成 f(a,b) 已经表示两处是不同对象。转到存在量词，罗素的「有 x 和 y 使 f(x,y)」容许两个位置取同一值。照新写法就得说，有两个不同的对象满足这个关系，或有一个对象同自身满足这个关系。[diagonal](arguments/Wittgenstein.lean#L315) 把这两种取值分开写。[onePlace](arguments/Wittgenstein.lean#L326) 再看其中的后一项。原来的「有 x 和 y 使 f(x,y)，且 x 等于 y」，把同一取值在式中写两次，正是「有 x 使 f(x,x)」。当找不到互异的一对而原存在句仍成立时，靠的全是这个分句。这里用 Lean 的等号与不等号交代新记法中变项的取值约定。
 
-[noneOrJust](arguments/Wittgenstein.lean#L341) 把 5.5321 的点号分组写成括号。「凡满足 f 的都是 a」改写为两项合取。若有对象满足 f，则 a 满足 f。又没有两个不同的对象都满足 f。没有对象满足 f 时，两项照样成立。紧接着的「恰好一个对象满足 f」则把至少有一个写成独立的断言，见 [exactlyOne](arguments/Wittgenstein.lean#L351)。5.533 由这些改写断定，等号并非概念文字的必要组成部分。
+5.5321 又回到「凡满足 f 的都是 a」。[1921 年初刊第 242 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=58>) 的铅字直接写 fa，再排除两个不同的对象都满足 f。这样写，倘若没有什么满足 f，原句为真，fa 却为假。这一页可见删改和另写在行下的公式。[1922 年第 140 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=143>) 把 fa 改放在条件句里。若有对象满足 f，a 就满足 f。这一点和没有两个不同的满足者合在一起，[无论有无满足者](arguments/Wittgenstein.lean#L341)都与原句相当。紧接着的「恰好一个对象满足 f」则把[至少有一个](arguments/Wittgenstein.lean#L351)写成独立的断言。5.533 由这些改写断定，等号并非概念文字的必要组成部分。
 
-[5.54–5.5422](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=145>) 回到命题的一般形式。一个命题出现在另一个命题中，只作真值运算的基础。「A 相信 p」「A 想 p」「A 说 p」看上去都是例外，p 仿佛同一个对象 A 发生关系。维特根斯坦给这几句写出共同形式「‘p’说 p」。前一个 p 加了引号。记号中各部分这样排布是一件事，所说的对象这样相联又是一件事，他要借各个对象的配属说明两件事实的配属。5.5422 还要求，说明「A 判断 p」的句形须能显示，根本没有意义的东西不能成为判断的内容。他认为[罗素](Russell.md)的判断论没有满足这一点。
+### 「p 蕴涵 p」在罗素的式中
 
-[5.5423](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=144>) 随即谈知觉一个复合物。先盯住立方体线图上标 a 的角，a 显在前面，改看标 b 的角，前后便颠倒。这里有一个表示推测的 *wohl*。他猜想，知觉一个复合物就是知觉它的成分彼此有某种关系，这或许也解释了为什么眼前一幅图能看作两样。他把两次看到的称为「两个不同的事实」。
+[5.5351](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=143>) 点出罗素《数学的原则》里的用法。罗素在 [§§14](<https://people.umass.edu/klement/pom/pom.html#sec14>)、[16](<https://people.umass.edu/klement/pom/pom.html#sec16>) 以「p 蕴涵 p」说明「p 是命题」。填进「苏格拉底是人」合乎这个条件，填进自变量还空着的「x 是人」就不合。到 [§41](<https://people.umass.edu/klement/pom/pom.html#page37>) 举了一个需要这项前提的例子。要同时断言一类 k 中的全部命题，他想写「对于一切 x，『x 属于 k』蕴涵 x」。若容许 x 也取命题以外的东西，罗素说，这时那句蕴涵就假了。只有命题才是能被蕴涵的。他便在这句蕴涵前再添一项，改成「对一切 x，若 x 蕴涵 x，则『x 属于 k』蕴涵 x」。
+
+罗素随即说明，外面那个蕴涵是形式蕴涵，里面两个从属的蕴涵是实质蕴涵。x 取的若非命题，[两个从属的蕴涵都成了假命题](../PhilosophyLean/LanguageConstruction.lean#L2777)，外层条件就得到满足。x 取的是命题，前件真，凡属于 k 的 x 都得真。因此 k 中恰好每一句都得到了断言。维特根斯坦针对的正是第一种取值。在他看来，放进去的若非命题，「x 蕴涵 x」本身就[说不成一句有真假的话](../PhilosophyLean/LanguageConstruction.lean#L2761)。原来要保护的那句话也一样。能放在这个位置的记号须具有什么形式，早已见于该处的用法。
+
+### 两件事实怎样相配
+
+[5.54–5.5422](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=145>) 回到命题的一般形式。一个命题出现在另一个命题中，只作真值运算的基础。「A 相信 p」「A 想 p」「A 说 p」看上去都是例外，p 仿佛同一个对象 A 发生关系。维特根斯坦给这几句写出共同形式「‘p’说 p」。前一个 p 加了引号。要说明两件事实的配属，得说到它们各自的对象怎样相配。
+
+把它同 3.1432 连起来读。记号处于某种关系之中，所说的是对象那样相联。沿各记号的指派[读出对象的配置](../PhilosophyLean/LanguageConstruction.lean#L2809)，只要每处都有所指，便能逐一读出，而这个配置是否实际有，仍须另查。5.5422 要求，说明「A 判断 p」的句形须能显示，根本说不成话的东西无从拿来判断。他认为[罗素](Russell.md)的判断论没有满足这一点。
+
+[5.5423](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=144>) 随即谈知觉一个复合物。先看立方体线图上标 a 的那些角，目光在 b 处只一掠，a 面就显在前面。反过来看，b 面便显在前面。[逐点对调前后](../PhilosophyLean/LanguageConstruction.lean#L2842)，各角在深度上的位置都变了，沿棱相接的仍是原来那些角。他把两次看见的称为「两个不同的事实」。知觉复合物就是知觉它的成分彼此这样相联。说这或许还能解释一图两见，原文把表示推测的 *wohl* 用在这后一层解释上。
+
+[5.55–5.557](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=144>) 谈到基本命题里名称的数目。维特根斯坦举有二十七个位置的关系记号为例。若这二十七处须以所指各不相同的名称来填，[每一处都得有相应的对象和名称可用](../PhilosophyLean/LanguageConstruction.lean#L2850)。[5.5541](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=145>) 说，应当能先天地指出自己会不会遇到非用这个记号不可的情形。5.5542 接着问，我们究竟可以这样问吗？能不能列出一种记号形式，却不知道是否可能有东西同它相应？他认为逻辑上要紧的是我们据以造出各种符号的体系。至于有哪些基本命题，则由逻辑的应用来定。
 
 ## 「我所遇到的世界」与主体的界限
 
@@ -106,7 +180,9 @@
 
 成书的 [5.6–5.61](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=146>) 仍从我的语言和世界的界限说起。[5.62–5.631](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=153>) 再谈唯我论时，紧接在「钥匙」前面的却是逻辑充满世界、不能越过界限再从另一边审视它的论述。原来写世界灵魂的那一行没有随之移入。现在他说唯我论所意指的完全正确，只是说不出来，而是显示出来。世界是我的世界，显示在我所懂的语言的界限意味着我的世界的界限。
 
-5.62 在「语言」后特加了括号。德文写 *der Sprache, die allein ich verstehe*。[1922 年英译](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=154>)作 *the language which only I understand*，[1933 年重印](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=155>)作 *the language which I understand*，同页对面的[德文](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=154>)还保留 *allein*。读前一译法会听出「只有我懂」，后一译法只明说「我懂」。若译成「我只懂这一种语言」，排除的范围就从别的理解者移到别的语言。[三种读法的检验](../notes/Tractatus.md)逐一写出「只」的不同位置。前文关于译名的计算能查哪些差别可在一套词汇里说出，这里的括注还出现了懂这门语言的「我」。
+若把这里的界限暂从词汇所及的范围来读，用这一套词汇造出的真值函数所能分辨的差别，全由基本表达式所能分辨的差别决定，见 [limitsOfVocabulary](../PhilosophyLean/LanguageConstruction.lean#L273)。少了一个基本位置，即使其他位置都能表达，只变动[没有说到的那一点](../PhilosophyLean/LanguageConstruction.lean#L2866)，所有这些句子仍旧同真同假。这样考察词汇时，我们还立足在一个两种情形都已列入的逻辑空间之中。5.61 所说的逻辑自身的界限，我们却无从这样跨过去看。
+
+5.62 在「语言」后特加了括号。德文写 *der Sprache, die allein ich verstehe*。[1922 年英译](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=154>)作 *the language which only I understand*，[1933 年重印](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=155>)作 *the language which I understand*，同页对面的[德文](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=154>)还保留 *allein*。读前一译法会听出「只有我懂」，后一译法只明说「我懂」。若译成「我只懂这一种语言」，排除的范围就从别的理解者移到别的语言。[三种读法](../notes/Tractatus.md)逐一写出「只」的不同位置。
 
 那则笔记早已设想写一本《我遇到了怎样一个世界》。到 5.631，书名变成《我所遇到的世界》。我的身体可以记进去，肢体中哪些受意志支配、哪些不受支配也可以记进去。维特根斯坦起初说这是一种把主体分离出来的办法，随即改口，说这样可以表明，在一种重要的意义上，主体根本没有。惟独它无从在这本书中谈到。5.632 称主体为世界的一条界限。
 
@@ -116,27 +192,95 @@
 
 ## 反复运算与命题的一般形式
 
-[4.5](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=126>) 要求用一种描述给出命题最一般的形式。每种可能的意义都能由符合这项描述的符号表达，反过来，名称的指称选得适当，每个符合描述的符号也都能表达意义。作者把这种形式写作「事情是如此这般」(*Es verhält sich so und so*)。到 5.5 说，每一个真值函数都能从基本命题出发，反复施行一种运算而得到。它把括号里所给的命题一概否定。[5.501](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=138>)（古登堡本德文页脚 136–137）列出三种给法。可以逐项列举，可以给出函数的全部值，也可以给出形成形式系列的法则。5.502 把这项运算记作 N，5.51 说明它用在单项上就是否定，用在两项上是两者都不成立。到了 5.52，若取函数 fx 的所有值，联合否定就说没有任何 x 满足 f。6–6.001 正是用基本命题、从中取出的命题以及 N 来写命题的一般形式。
+[4.5](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=126>) 要求用一种描述给出命题最一般的形式。每种可能的意义都能用符合描述的符号表达。反过来，名称的指称选得适当，符合描述的每个符号也都能表达意义。维特根斯坦把这种形式写作「事情是如此这般」(*Es verhält sich so und so*)。到 [6–6.001](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=155>)，纸上有了一个式子「[p̄, ξ̄, N(ξ̄)]」。从基本命题出发，接连对一批批命题施行 N，就能得到每个命题。
 
-[4.1252](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=85>) 给形式系列举过一个例子。从 a 能直接经 R 到 b，再到从 a 经一个中项到 b，再经两个中项到 b，依此类推。第三项须写成 aRx、xRy、yRb，才能从 x 接到 y。[1922 年对页英文](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=86>) 中间却印作 aRy。这样一来，只要允许两个中项取同一个值，原来经一个中项就能走通的，仍可让 x、y 都取它而满足新式。反过来，光看 aRy 和 yRb，也就看出仍有一条经一个中项的路。[1933 年英文](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=87>) 改成了 xRy。[逐式检验](../notes/entries/10-Wittgenstein.md#2999) 还考虑了 5.532 以异名标记不同取值的写法。
+[5.501](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=138>) 先解释括号中的横线。ξ 可以取 P、Q、R 三个值，ξ 上面加一横，便在括号里代表这三个值的全体。给出这些值，可以逐项列举，可以给出函数 fx 让 x 取遍一切值，还可以写出一个法则，由它造出一整个形式系列的句子。5.502 说明 N 否定的是这一切值。5.51 举一项和两项为例，所得分别是「非 p」和「既非 p 也非 q」。[只要取值范围相同](../PhilosophyLean/LanguageConstruction.lean#L2602)，无论先前怎样给出，这些值的联合否定就相同。
 
-下面先在二元运算中检验 5.5。[successiveN](../PhilosophyLean/LanguageConstruction.lean#L251) 把已有的有限式逐一改写成只用二元 N 的树。否定一句，就把它放进两个位置。析取的写法已经见于 5.1311。[everyFiniteTruthFunction](../PhilosophyLean/LanguageConstruction.lean#L292) 进一步从任意给定的真值表出发。只要有一个原子可用，全部原子可判等且能列完，就可以逐行构造公式，再照前法改写。
+### 由首项和运算规定一个系列
 
-5.501 允许按法则给出整个系列，所以还要看系列含有无穷多项的情形。[evenSeries](../PhilosophyLean/LanguageConstruction.lean#L2433) 对同一命题依次施加零次、两次、四次乃至任意偶数次否定。每一项都和原命题同值，联合否定整列便只须否定原命题一次。[noTreeForAll](../PhilosophyLean/LanguageConstruction.lean#L2440) 依次取以自然数编号的独立原子的否定。联合否定这一整列要求全部原子为真，任何有限树都会漏掉一些项。把它没用到的一项由真改成假，其余全真，整列的联合否定变了值，那棵树却毫无反应。
+[4.1252](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=85>) 的系列以 aRb 为首项。第二项经一个中项从 a 到 b，第三项经两个中项，要写成 aRx、xRy、yRb。[1922 年对页英文](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=86>) 中间却印作 aRy。若 x、y 可以同值，让两者都指第二项中的那个中项，便能使这一处英文本的第三式成立。反过来，光看 aRy 和 yRb，也就看出仍有一条经一个中项的路。这两个式子[说的便是同一件事](../notes/entries/10-Wittgenstein.md#2999)。同版英文在 [4.1273](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=90>) 重举此例时，已经排成 xRy，[1933 年英文](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=87>) 在两处也都用 xRy。
+
+若 R 是从一个自然数到紧接着的下一个数，德文第三式能从零[经一和二到三](../PhilosophyLean/LanguageConstruction.lean#L1881)。按 aRy 的印法，x 和 y 都得是一，最后只能到二。倘再依 5.532，要求两变项取不同的值，连[这两个中间位置都填不满](../PhilosophyLean/LanguageConstruction.lean#L1933)。而按 xRy 的印法，从零到三仍走得通。
+
+维特根斯坦说，只要 b 同 a 有这一列关系中的一种，就称 b 是 a 的后继。这种说法已经略去了从 a 到 b 所走的步数。若有一条路上两次经过同一处，就能把两次之间的那段路[略去](../PhilosophyLean/LanguageConstruction.lean#L1970)。要求中间项互异，甚至再要求它们[也都异于两端](../PhilosophyLean/LanguageConstruction.lean#L2129)，在至少走一步的条件下，都不会改变谁是谁的后继。若仍要保留第三式的步数，遇到 x、y 同值，就该把[中间的 xRx](../PhilosophyLean/LanguageConstruction.lean#L2000) 写进去。
+
+4.1273 说，要表达这个一般项，须用变项。给出首项，再给出从前一个句子产生后一个句子的运算的一般形式，就规定了它。按这种办法，每次再续一步，所得的关系包含 R，又可以把[两段接续起来](../PhilosophyLean/LanguageConstruction.lean#L1841)。因此它是[包含 R 的最小传递关系](../PhilosophyLean/LanguageConstruction.lean#L1853)。读 6.031 谈数学中的一般性时，还会遇到从首项按法则一路产生各项的办法。
+
+### 函数的一切值
+
+[5.52–5.521](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=140>) 让 ξ 取遍 fx 的值。对这些值施行 N，所得为「[没有任何 x 满足 f](../PhilosophyLean/LanguageConstruction.lean#L256)」。若先把每个值都否定，再施行 N，就成了「[每个 x 都满足 f](../PhilosophyLean/LanguageConstruction.lean#L2560)」。维特根斯坦说他把「一切」这个概念同真值函数分开。给出哪一批句子是一件事，指定它们怎样一起决定真值又是一件事。
+
+[5.525](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=141>) 说，把「有 x 满足 f」照罗素的办法说成「fx 是可能的」不对。接着他把一个事境的确定、可能和不可能分别联系到表达式本身是重言式、有意义的句子或矛盾式。设 fx 给出一批基本命题，每一个都可真可假。[逐个看的这种可能](../PhilosophyLean/LanguageConstruction.lean#L2684)在整张表上看得出来。至于有无满足者，在表上这一行或许有，换一行却可以一个也没有。
+
+这条没有注明罗素的出处。可同[《数理哲学导论》第十五章第 165 页](<https://archive.org/download/cu31924001598188/cu31924001598188.pdf#page=175>) 对读。罗素从袋中抽出一个球 x，只知道它是袋中的一个球。「x 是白的」若对袋中有些球为真，他就说是可能的。这里的 *sometimes true* 看的是 x 在这一袋球中取值时有没有一个真例。对照刚才的表，一边在给定的情形下取遍 x，一边看一个给定的句子在各种情形下能怎样。两处用「可能」时变动的东西不同。
+
+### 逐项施行 N
+
+[5.31](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=133>) 说，真值运算的结果还可以继续用作运算的基础。还用表上的 WWFW，在 p、q 两处填上已经算出的句子，[只有前者真后者假](../PhilosophyLean/LanguageConstruction.lean#L2517)才使所得句为假。在各处先代入再算，和[先算出各处的值再代入](../PhilosophyLean/LanguageConstruction.lean#L2497)，合成的真值函数相同。
+
+只用二元 N 时，可把已有的有限式[逐一改写成树](../PhilosophyLean/LanguageConstruction.lean#L299)。要否定一句，就把它放进两个位置。析取的写法已见于 5.1311。还可以[从任一张给定的真值表造出式子](../PhilosophyLean/LanguageConstruction.lean#L321)。任选一个字母，把它取真和取假时的两张小表分别写成式子，再让这个字母的真值决定采用哪一式。原子可判等，能列出穷尽它们的有限表，又有一个原子可用时，这样造出的式子[能写成二元 N 的树](../PhilosophyLean/LanguageConstruction.lean#L344)。依 6.01，从现成的一批命题产生另一句，便把那些句子的树[接到各个末端](../PhilosophyLean/LanguageConstruction.lean#L3104)。
+
+5.501 还让我们用法则给出整列。对同一句依次施加零次、两次、四次乃至任意偶数次否定。[整列](../PhilosophyLean/LanguageConstruction.lean#L2617)中每一项都和原句同值，联合否定它们只须否定原句一次。现在取一列以自然数编号的独立的基本命题，逐项否定，再联合否定所有这些否定句。所得要求全部基本命题都真。[任何有限树](../PhilosophyLean/LanguageConstruction.lean#L2626)都会漏掉一些项。把没用到的一项由真改成假，其余全真，联合否定便由真变假，那棵树的值却没有变。
 
 [有限表示的确切条件](Construction.lean#L73) 将两例接起来。在有一个原子可用的模型里，恰当的条件是能预先给出一份有限清单，任意两次赋值只要在清单上相同，整族的联合否定就同真同假。一个方向看树上用了哪些字母，另一个方向把清单以外的值暂时固定，[再对清单制表](Construction.lean#L54)，证明换掉清单外的值不会影响这张表。证明用了经典逻辑来取得每行的真值。有限性在这里限制的是我们选来表示运算结果的树。原文给 N 指定取值时仍可用一条法则给出全列。
 
-在 [6.02–6.03](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=148>)，数是运算的指数。零次保留原项，再施行一次，指数就加一。[6.211–6.241](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=155>) 把这种写法用在等式上。等号连接的两个表达式可以互相替换。实际应用等式时，凭这样的替换，能够从数学以外的命题推到另一些数学以外的命题。以书中 2 × 2 = 4 为例，同一操作连做两次，再把所得过程做两次，逐次展开就是四步。[twoByTwo](../PhilosophyLean/LanguageConstruction.lean#L3208) 对任意操作和起点逐段核对这一改写。若单查翻转真假的操作，[fixedOperationFails](../PhilosophyLean/LanguageConstruction.lean#L3220) 算出即使前后再接别的步骤、再重复若干次，做零次和翻两次的最终结果仍无分别。等式在不同操作上都能用，靠的是展开与替换的通法。
+## 数是运算的指数
+
+[6.02–6.03](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=148>) 说，「这样我们就来到了数」。首项 x 写成施行零次运算的结果，再施行一次，给原来的指数加一。[第 154 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=157>) 连写了加三个一的情形。沿着这两条规则，就把[每一步该写什么](../PhilosophyLean/LanguageConstruction.lean#L3195)都定下来了。6.021 说数是运算的指数，6.022 称可变的数为数概念，6.03 以零作首项、添一作运算，写出「[0, ξ, ξ + 1]」。
+
+从 p 起，每次把上一项同时填入二元 N 的两处。纸上每写出下一项，原有的 N 就[变成两份，外面再添一个](../PhilosophyLean/LanguageConstruction.lean#L3120)。照真值表看，每隔两步却已[回到原值](../PhilosophyLean/LanguageConstruction.lean#L3131)。在这列写出的式子上还能[认出做过多少次](../PhilosophyLean/LanguageConstruction.lean#L3177)。若只看运算结果，要由两个结果相同认定指数相同，就要使首项在列中没有前项，并且从[后继相同能认出前一项相同](../PhilosophyLean/LanguageConstruction.lean#L3153)。真值的翻转已不合第一条。
+
+6.031 随即说，数学里根本用不上类论，又说这和数学所需的一般性并非偶然的一般性有关。沿前文的形式系列可以读出其中一步。若用类来划定系列的范围，一项须属于每一个含有首项、又对运算封闭的类。首项属于这样的类，往后多少步也都不出这个类。反过来，[从首项施行有限次运算能得到的那些项](../PhilosophyLean/LanguageConstruction.lean#L2450)本身就组成一个这样的类。
+
+这样取遍这一列各项，就能改写成[让指数取遍自然数](../PhilosophyLean/LanguageConstruction.lean#L6792)。如果所得项相同还保证指数相同，连等号也能[直接按指数来读](../PhilosophyLean/LanguageConstruction.lean#L6822)。例如在[零起添一的数列](../PhilosophyLean/LanguageConstruction.lean#L6837)上是这样，在刚才逐次重写两份的[式子系列](../PhilosophyLean/LanguageConstruction.lean#L6850)上也是这样。这里从一类具体写法中消去了用封闭类限定范围的条件。
+
+## 从符号认出重言式
+
+[6.1–6.113](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=149>) 说，逻辑命题都是重言式，单看符号就能认出它们为真。6.1201 把 p 和非 p 合起来再否定，所得必真，这显示它们互相矛盾。又把「p 蕴涵 q」和 p 合取，用这个合取作前件、q 作后件，[整个蕴涵式是重言式](../PhilosophyLean/LanguageConstruction.lean#L3346)，这显示从两前提能推出 q。6.1202 补了一句，矛盾式也能有同样的用处。例如[把前提同结论的否定合取](../PhilosophyLean/LanguageConstruction.lean#L3332)，看它是否处处为假。
+
+[6.1203](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=161>) 对没有一般性记号的情形，画图给出一种认重言式的办法。在 p、q 各自的两端放 W 和 F，画弧把两两搭配的情形连出来，再由线段指向整句的真和假。[1921 年刊页 250](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=66>) 第一张已接好外线的图，唯有左 W、右 F 的那条弧接到外端 W，读成「p 且非 q」。1922 年这一处外端改作 F，其余三条弧都通往 W，读成「p 蕴涵 q」。两处的解说也随之不同。
+
+[末图](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=163>) 左边的字母是 q，右边才是 p。沿线先取非 q，再和 p 合取，末了否定全体，即 ¬(¬q ∧ p)。图上的文字写 ¬(p ∧ ¬q)，两种次序逐行读出来都是 WWFW。现在[依书把 q 换成 p](../PhilosophyLean/LanguageConstruction.lean#L3368)，两个位置只能同取 W 或同取 F。整式两次都读 W。那些外面接到 F 的线，内端的取值已经不能同时出现了。
+
+这里用到的是同一个字母在不同位置上重复。若两种写法规定了[同样的重复位置](../PhilosophyLean/LanguageConstruction.lean#L6573)，把每个不同字母配成独立的基本命题，那么用一套写法能认出的重言式，另一套也全能认出。6.124 说，逻辑命题预设名称有所指、基本命题有意义，它们就在这里同世界相接。即便式样处处有效，要读出[一个有解释的重言式](../PhilosophyLean/LanguageConstruction.lean#L6602)，仍须给它用到的每个字母都配上基本命题。
+
+[6.1222–6.1232](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=152>) 又从这种真看经验能证实什么。沿用 5.15 的计数法，凡已有经验留下的行，重言式一行也不排除。再拿一项经验来缩小范围，[保留下来的行](../PhilosophyLean/LanguageConstruction.lean#L3322)也仍是它的真值根据。两次都有行留下时，两次给它的概率都已是一。若说「人都有一死」，即使对每个人都说对了，还可以设想[有一人不死](../PhilosophyLean/LanguageConstruction.lean#L3381)。维特根斯坦用这个例子说明他所说的偶然的普遍性。
+
+### 证明的过程
+
+[6.126–6.1271](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=153>) 把辨认一个复杂的重言式写成演算。从一些逻辑命题开始，施行一定的运算，每次都[从重言式得到重言式](../PhilosophyLean/LanguageConstruction.lean#L3400)。起点自身得先显出它们是重言式。也可以沿上面的图法，在式子用到的每个字母处分出真、假两枝，把每一路算到底。[所有分枝都得真](../PhilosophyLean/LanguageConstruction.lean#L6916)，同列出表来每一行都真，给出的是同一个判定。
+
+6.1263 特别区分从别的命题证明有意义的一句，同在逻辑中作证明。由「p 蕴涵 q」和 p 可证 q，若 q 可真可假，[撤去一切前提便证不得 q](../PhilosophyLean/LanguageConstruction.lean#L6985)。但若把从这两个前提到 q 的推论写成一个蕴涵式，那个式子自己的表就足以构成证明。沿这种做法，准许取用前提、合并和拆开合取、肯定前件，以及用分枝去认重言式，便能把[有限前提的一切逻辑后果](../PhilosophyLean/LanguageConstruction.lean#L6966)都写进证明。把几条基本律合取成一条，从[这一条](../PhilosophyLean/LanguageConstruction.lean#L6978)就能证明原来那几条所能证明的一切。最后这一步是 6.1271 用弗雷格的基本律举的例子。
+
+## 从等号的一边换到另一边
+
+[6.2–6.211](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=155>) 称数学为逻辑的方法。数学的命题是等式，是貌似命题的东西。用到它们的时候，我们从数学以外的一句话推到另一个同样在数学以外的句子。6.23 说等号两边的表达式可以互相替换。6.24 又说，数学得到新等式的方法正是以已有的等式为据，拿一些表达式替换另一些。
+
+[6.241](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=175>) 要证 2 × 2 = 4。先按定义，把做二乘二次写成[将做两次这个运算再做两次](../PhilosophyLean/LanguageConstruction.lean#L367)。将外面的二写成一加一，展开成两段，每段做两次。再把每一段的二展开成一加一，便可接写成四个一，最后写成[做四次](../PhilosophyLean/LanguageConstruction.lean#L3509)。先前 6.231 已经说过，把四个一看成[两对](../PhilosophyLean/LanguageConstruction.lean#L7086)，是那个式子自身的一种性质。
+
+把这些步骤里的接写、重复和替换写成等式规则，[每一步都保留两边的指数](../PhilosophyLean/LanguageConstruction.lean#L7015)。另外，每个式子都能[按指数展开](../PhilosophyLean/LanguageConstruction.lean#L7050)，写成连着做了多少次。指数相同，两个展开式便能一字不错地接上。这就从另一方向说明了[由计算得出等式](../PhilosophyLean/LanguageConstruction.lean#L7065)的办法。把一边换成另一边，结果所具有的性质也不变，因而能[从一个有关事实的陈述走到另一个](../PhilosophyLean/LanguageConstruction.lean#L3501)。
+
+6.231 还并列了一例，肯定可以看作双重否定。若专取真值的翻转作运算，做零次和两次，[接写和重复以后](../PhilosophyLean/LanguageConstruction.lean#L3522)给出的真值仍没有分别。若等式要对任意运算都能用，就可取零起添一来读出两边的指数。这时能[处处相互替换](../PhilosophyLean/LanguageConstruction.lean#L3487)恰好要求指数相同。
 
 ## 力学给予世界描述的形式
 
-[6.341–6.3432](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=157>) 说牛顿力学使世界的描述采取统一的形式。白底散着不规则的黑斑，拿一张方格网盖在上面，逐格标白或黑，网越细就能描写得越接近。也可换三角网或六角网。任何这样的斑点图都容许盖网描写，选用方格这件事本身还没有说出图的特征。若给定一张网，连粗细也定了，这张网已经足够完整地描写这些斑点，或者一张较粗的三角网已能达到细方格的精度，这就说到了图的特点。力学也按一个计划构造描述世界所需的真命题。一种力学用起来比另一种简便，在维特根斯坦看来同样说明了世界的一些特点。
+[6.3–6.34](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=157>) 从逻辑所研究的一切合规律性说起。6.31 称归纳律为有意义的命题，依 4.46–4.463，就有[它不成立的情形](../PhilosophyLean/LanguageConstruction.lean#L4321)。6.32 又称因果律为一种律的形式。维特根斯坦举最小作用量为例。在知道这条律确切怎样说以前，已经想到要有一条这样的律。写出「作用量最小」，还得有相比较的[路径和各条路径的作用量](../PhilosophyLean/LanguageConstruction.lean#L4334)。同样，6.33 说先天地知道的是一种逻辑形式的可能性。取「某个量守恒」为例，只要这个量在两个状态中可以不同，[要求它在各时刻相等](../PhilosophyLean/LanguageConstruction.lean#L4354)，就已经对物理过程作了限制。
 
-[meshExact](../PhilosophyLean/LanguageConstruction.lean#L336) 给每格取一个代表点。要用每格一种颜色逐点画准，恰须同一格里的点处处同色。现在只取两轴上坐标为零、二分之一、四分之一、八分之一等的点。网每细一层，各轴再分出一个坐标，余下的点暂和零归在一格。[finitePrecision](../PhilosophyLean/LanguageConstruction.lean#L4114) 证明，任选有限多个样点，总能找到一层，从此这些点在任何黑白图上都能读准。[noFinalGrid](../PhilosophyLean/LanguageConstruction.lean#L4135) 把原点涂黑，其余全白。任取一层，原点所在格里都还有白点。这个例子把「任给所需精度」同「用给定的网逐点画准」分开了。这里所要求的精度由有限样点给出。
+[6.341–6.342](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=157>) 说牛顿力学使世界描述有统一的形式。白底上散着不规则的黑斑。用方格网盖住，每格写明黑或白。网取得够细，描述便能任意接近这幅图。也可用三角网或六角网。有时粗一点的三角网还能比更细的方格网描写得精确，有时恰好倒过来。什么图都可以盖网，这还没有说出眼前这幅图的特点。若说这一张网取这样粗细，恰能把它描写完全，就已说到这幅图了。
+
+逐格只涂一种颜色，能把图[处处画准](../PhilosophyLean/LanguageConstruction.lean#L393)，恰须原图在每一格内都只有一色。为细看 6.341 说的接近，这里把一个正方形沿横纵两轴各平分，再把各个小方形这样分下去。选定其中一层，准许同一种颜色的点在本格以内错开。原来一色的格子照旧涂满。原来黑白都有的，各用一半涂黑，一半涂白。这样只要用到下一层的方格，就能做到[原图里有黑点的格子摹图也有黑点，反过来也一样](../PhilosophyLean/LanguageConstruction.lean#L4467)，白点亦然。哪一处只要在某层已落进一格纯色之中，往后取再细的精度，[这一点都画得准](../PhilosophyLean/LanguageConstruction.lean#L4546)。
+
+沿对角线把正方形分成两个三角形，一黑一白，对角线归给上方。两格三角网已够。换用方格，每层都可按前面的办法逼近，原点所在的格子里却[总有黑白两色](../PhilosophyLean/LanguageConstruction.lean#L4500)。若把右半面涂黑、左半面涂白，照原来的两格三角网反倒画不准，[分过一次的方格](../PhilosophyLean/LanguageConstruction.lean#L4408)就够了。这是为原书的比喻选的两幅图。用方格能任意逼近，在这套约定下是[网所具的性质](../PhilosophyLean/LanguageConstruction.lean#L4558)。给定一层能否画准，[随图而异](../PhilosophyLean/LanguageConstruction.lean#L4567)。
+
+[6.343–6.35](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=158>) 又把这层关系说回力学。力学给定一批公理和从公理构造句子的办法，试图依一个计划构造描述世界所需的一切真命题。物理的律通过整套逻辑工具谈的仍是世界中的对象。即便说的是[任意物质点](../PhilosophyLean/LanguageConstruction.lean#L4523)，只要有[一处不合](../PhilosophyLean/LanguageConstruction.lean#L4536)，普遍命题的真假就会受影响。至于几何，只从网的性质还说不出图上斑点实际的形状和位置。
 
 ## 四维空间里的手套
 
-6.3611 说，描述一个过程的时间进程，可以拿钟的走动同它比。对于空间，维特根斯坦说情形完全类似。他又引了一种说法。两个事件互相排斥，既无原因使其中一件比另一件更该发生，两件便都不可能发生。维特根斯坦把这说法转到描述的条件上。要单独描述其中一件，就得有某种不对称。有了这种不对称，便可以把它看作一件发生而另一件没有发生的原因。[6.36111](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=181>)随即点出康德的左右手，把图简化到一条直线。a 左边是小圈，右边是叉。b 从左到右先是叉，再是小圈。两段等长。若把它们当作没有标志的两段，平移便可重合。把小圈移到小圈，另一个标志却还隔在相反一边。容许到平面里转半周，才把两处标志一同对上。[oppositeSegments](../PhilosophyLean/LanguageConstruction.lean#L4253) 把这一步写成两个四分之一转再平移。
+[6.3611](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=159>) 说，描述一个过程的时间进程，要把它同另一个过程相比，例如同计时器的走动相比。若单从读数来写[事件的先后](../PhilosophyLean/LanguageConstruction.lean#L4576)，那么把两个事件各换成读数相同的事件，先后判断须能保持。反过来，只要这个条件成立，把有先后关系的事件所给的读数对收在一起，就能用它们描述先后。
+
+原文说到空间，接着引了一种说法。两个事件互相排斥，既无原因使其中一件比另一件更该发生，两件便都不可能发生。维特根斯坦把这说法转到描述的条件上。要能[单独描述其中一件](../PhilosophyLean/LanguageConstruction.lean#L4593)，须有某种不对称。有了这种不对称，便可以把它看作一件发生而另一件没有发生的原因。
+
+[6.36111](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=181>) 随即点出康德的左右手，把图简化到一条直线。a 左边是小圈，右边是叉。b 从左到右先是叉，再是小圈。两段等长。若把它们当作没有标志的两段，平移便可重合。把小圈移到小圈，另一个标志却还隔在相反一边。容许到平面里转半周，就能把两处标志一同对上。[这一转法](../PhilosophyLean/LanguageConstruction.lean#L4617)写成两个四分之一转再平移。
 
 维特根斯坦接着说，要是能在四维空间把右手套翻过来，就能把它戴到左手上。[glove](arguments/Wittgenstein.lean#L667) 给这句写出一种转法。给三维空间的整点添一个初值为零的第四坐标。在第三、第四坐标构成的平面里转四分之一周，(x,y,z,0) 就到了 (x,y,0,z)。若 z 非零，这一步已离开原空间。再转四分之一周，每一点都回到原空间，成了 (x,y,−z,0)。两次转动各自保持所有整点间的距离平方。回到原空间时只翻转了一个坐标，得到的正是镜像。
 
@@ -146,27 +290,33 @@
 
 [6.363–6.36311](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=160>) 把归纳说成采用能和经验相合的最简单的规律。这个做法在维特根斯坦看来只有心理上的根据。即使选出了最简单的情形，也还没有理由相信偏偏是它会实现。明天太阳会升起仍是一个假设。
 
-[noInduction](../PhilosophyLean/LanguageConstruction.lean#L346) 让每天是否日出各自取值，给出任一截止日以前天天升起、次日却不升起的一份记录。若规定只能由当下状态决定下一状态，[uniformCriterion](../PhilosophyLean/LanguageConstruction.lean#L4180) 便要求任何两处同一状态之后都接同一状态。太阳连日升起又忽然停下的记录就不再合格。这里起作用的是我们对规律形式所加的限制。[按简繁选取预报的例子](../notes/entries/10-Wittgenstein.md#3141) 另给候选规律排了次序。哪些合乎记录，怎样在其中选出一条，以及这一条明天是否应验，各有各的根据。
+把经验同一条律能同时成立叫作[相合](../PhilosophyLean/LanguageConstruction.lean#L4655)，在所有相合的律中选一条没有更简单者的，便用上了 6.363 的两项规定。再有新的观察，假如候选的律和简繁次序不动，只要原来那一条[仍同观察相合](../PhilosophyLean/LanguageConstruction.lean#L4670)，它仍是最简单的相合律之一。原来已同观察冲突的那些更简单的律，加上一项观察也不会转成相合。
 
-6.37 把必然性限于逻辑。维特根斯坦接着批评把自然律当成自然现象的解释，尤其在意停在规律面前却仿佛一切都已解释了的态度。6.373–6.374 又以愿望为例。即使所愿件件实现，意愿和世界之间也没有保证这种结果的逻辑联系。由同一主张，6.375 把不可能性也限于逻辑。
+现在假定采纳的律推出明天日出。既然它同历次观察相合，明天日出便[也同观察相合](../PhilosophyLean/LanguageConstruction.lean#L4685)。若每日是否日出可以各自取值，就能写出另一份记录，[截至今天日日升起，明天却没有升起](../PhilosophyLean/LanguageConstruction.lean#L404)。因而历次观察[既推不出明天日出，也推不出采纳的那条律](../PhilosophyLean/LanguageConstruction.lean#L4700)。作这项检验，只须所取的律和已有观察相合。
+
+[6.37–6.375](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=160>) 把必然性限于逻辑。维特根斯坦接着批评把自然律当成自然现象的解释，尤其在意停在规律面前却仿佛一切都已解释了的态度。6.373–6.374 又说，即使所愿件件实现，意愿和世界之间也没有保证这种结果的逻辑联系。若从愿望推到一件事发生，还得[另外给出一项联系](../PhilosophyLean/LanguageConstruction.lean#L4715)。维特根斯坦紧接着说，所假定的物理联系本身又不能由我们意欲。6.375 把不可能性也限于逻辑。
 
 ## 从颜色的逻辑结构到世界的价值
 
-[6.3751](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=161>)（古登堡本德文页脚 159）把同一视野位置同时具有两种不同颜色说成逻辑上不可能，理由在颜色的逻辑结构。末尾括号把两句话写在一起。两个基本命题的合取既不能是重言式，也不能是矛盾式。说视野的一点同时有两种不同颜色，却正是一个矛盾式。以独立赋值解释基本命题，[colourExclusion](../PhilosophyLean/LanguageConstruction.lean#L355) 便找出把两个颜色句径直用作基本命题会遇到的困难。让两项都真原是表中容许的一行。
+[6.3751](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=161>) 把视野里一点同时具有两种不同颜色称为逻辑上不可能。维特根斯坦以物理学中的说法作比，开头用 *ungefähr so*，大致如此。一个粒子不能在同一时刻有两个速度。接着两次写「这就是说」，先说一个粒子不能同时在两处，后说[同一时刻在两处的粒子不能是同一个](../PhilosophyLean/LanguageConstruction.lean#L4819)。后两句话可以互推。从位置谈到速度，若逐时的位置给定了轨迹，且按轨迹求一个时刻的速度有唯一结果，才可照这条途径[推出速度的唯一性](../PhilosophyLean/LanguageConstruction.lean#L4830)。
 
-[colourSpace](../PhilosophyLean/LanguageConstruction.lean#L4387) 是我们给出的分析示例。取两个可独立赋值的原子，第一项假标作一色，第一项真而第二项假标作一色，两项都真标作第三色。每一行恰有一种颜色成立，每种颜色各有真例和假例。[thirdShade](../PhilosophyLean/LanguageConstruction.lean#L4404) 还指出，后两色相互排斥，却都能在第一色出现时为假。说此处没有其中一色，还留下两种可能。这样分行保住了 [6.3751](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=161>) 的两个要求。维特根斯坦后来在〈逻辑形式略论〉中会重审表示程度的命题能否继续分析。
+括号里，维特根斯坦又把两句话写在一起。两个基本命题的逻辑积既不能是重言式，也不能是矛盾式。说视野的一点同时有两种不同颜色，却正是一个矛盾式。按独立赋值解释基本命题，两个基本命题的合取[有真例也有假例](../PhilosophyLean/LanguageConstruction.lean#L4733)。若把这两个颜色句径直用作基本命题，表中便有[两色同时同处](../PhilosophyLean/LanguageConstruction.lean#L415)的一行。
 
-6.4 说所有命题价值相等。6.41 随即提出，世界中一切所是和所发生的都是偶然的。若有使这一切具有非偶然价值的东西，把它也列入世界，它便同样偶然。由此他在 6.42–6.421 写道，命题不能表达更高的东西，伦理学不可言说。[invariantNotBipolar](../PhilosophyLean/LanguageConstruction.lean#L360) 把非偶然暂读成对所有赋值都取同一个值，所得的式子也就失去了事实图像可真可假的两极。至于价值为什么要求非偶然性，还须读下面对伦理要求的讨论。
+联同 [2.0131](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=96>) 来读，色斑总得有颜色，合起来便是[此处恰有一色](../PhilosophyLean/LanguageConstruction.lean#L4739)。若试用有限真值函数来分析颜色句，可以进一步说明，两句各自有真例又彼此排斥，便[至少有一个共同起作用的自变量](../PhilosophyLean/LanguageConstruction.lean#L4802)。所谓起作用，是指单改它的值就能在某种情形下使整句变值。原来让第一句真的那一行，保留[所有对它起作用的值](../PhilosophyLean/LanguageConstruction.lean#L4766)，其余各处改按第二句的一个真例来填。若没有共同起作用的自变量，新的一行就能使两句同真了。这是对这种分析所需条件的一项推论。维特根斯坦后来在〈逻辑形式略论〉里重审了表示程度的命题能否继续分析。
 
-6.422 在「你应当……」之后立即发问，假如我不做，又怎样呢？起初看来，这个问题问的是事后会发生什么。维特根斯坦又写，这样问总有一点道理。若有伦理上的赏罚，它就得在行动本身。到了 6.423，作为伦理承担者的意志无从言说，作为现象的意志则是心理学的对象。6.43 紧接着说，善或恶的意愿若改变世界，所改的就只能是世界的界限。整个世界仿佛一同增大或缩小。幸福者的世界与不幸者的世界有别，这句话承接的正是这个条件。
+6.4 说所有命题价值相等。6.41 随即提出，世界中一切所是和所发生的都是偶然的。若有使这一切具有非偶然价值的东西，把它也列入世界，它便同样偶然。由此他在 6.42–6.421 写道，命题不能表达更高的东西，伦理学不可言说。6.432 又说，世界怎样对较高者全不相干。若将后一句读成改变事实也不改变一个条件是否成立，那么在所有事实赋值都能实现的范围里，[没有一个可真可假的句子](../PhilosophyLean/LanguageConstruction.lean#L4843)能表达这个条件。
 
-[6.431–6.45](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=162>) 从世界随死亡终止，讲到在永恒的观点下把世界看作有界限的整体。他区分无穷的时间延续和无时间性。即使死后永远活下去，这样的生活岂不和眼前的生活一样令人费解？6.44 把神秘之处放在世界存在这件事上。
+6.422 在「你应当……」之后立即发问，假如我不做，又怎样呢？他先说，伦理和通常的赏罚无关。问到行动的后果，至少这些后果不能是事后发生的事件。这样发问总有一点道理，须有一种伦理上的奖惩，而它们须在行动自身中。若把行动固定，任意改变事后的事情，奖惩都不随之改变，就可以[只凭行动确定奖惩](../PhilosophyLean/LanguageConstruction.lean#L4857)。这是这里对「在行动自身中」所取的一种解释。
 
-[6.5–6.54](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=163>)（古登堡本德文页脚 161–162）先把可提出的问题系于可说出的回答，然后把这个条件用回生活问题。即使一切可能的科学问题已有答案，我们仍觉得生活问题全未触及。这时却已没有问题留下。6.521 说从生活问题的消失可以看出它已解决，6.522 又写下确有不可言说的东西，它显示自身。
+[6.423–6.43](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=162>) 把意志作为现象留给心理学，又说意志作为伦理的承担者无从言说。善或恶的意愿若改变世界，所改的只能是世界的界限。整个世界仿佛一同增大或缩小。幸福者的世界与不幸者的世界有别，这句话承接的正是这个条件。依 4.26 把基本命题的真假一一写出，若有两个世界在这些事实上完全相同，界限却不同，两份描述中[一切真值函数的值](../PhilosophyLean/LanguageConstruction.lean#L4868)都将相同。
 
-[4.112](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=115>) 把哲学称为澄清思想的活动，哲学著作主要由阐明组成。6.53 所设想的做法很具体。对方想说形而上学的话时，就向他指明他没有给句中某些记号以指称。这做法还会使对方觉得没有学到哲学。到 6.54，轮到写这本书的人称自己的命题为 *unsinnig*。原文说「理解我的人」，他到最后认出这些话不成其为有意义的命题，已经借它们越过了它们，才把梯子扔掉。
+6.431 写世界随死亡终止。接着说死亡不属于生命中的事件，[人经历不到死亡](../PhilosophyLean/LanguageConstruction.lean#L4881)。若永恒指无时间性，活在当下的人就活在永恒中。6.4312 接着谈灵魂在时间中继续存在。即使死后永远活下去，这样的生活岂不和眼前的生活一样令人费解？6.44 把神秘之处放在世界存在这件事上。6.45 说，从永恒的观点看世界，就是把它看作一个有界限的整体。
 
-[removingPremise](../PhilosophyLean/LanguageConstruction.lean#L4624) 给出一个便于比较的结果。从一列前提删去一句而保留所有推论，恰须其余前提早已推出这一句，因为它原先也能推出自己。这样删去的句子仍是一条能推出的命题。梯子的比喻所说的变化发生在读者怎样看待那些话上。他认出了它们在阐明中做的事，也认出不能再把它们当作说出了某种实情的命题留下来。书的[末句](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=164>)要求，对不能谈论的东西必须保持沉默。
+[6.5–6.522](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=163>) 先把可提出的问题系于可说出的回答。6.51 依次从[怀疑说到问题，又从问题说到答复](../PhilosophyLean/LanguageConstruction.lean#L4903)，最后说到有些东西可以说出来。用这几句话来读 6.52，再依 6.53 把能说出的回答归入自然科学，那么一切可能的科学问题都已回答时，[已经没有能提出却未回答的问题了](../PhilosophyLean/LanguageConstruction.lean#L4934)。维特根斯坦仍说，生活问题全未触及。6.521 说从生活问题的消失可以看出它已解决，6.522 又写下确有不可言说的东西，它显示自身。
+
+[4.112](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=115>) 把哲学称为澄清思想的活动，哲学著作主要由阐明组成。6.53 所设想的做法很具体。对方想说形而上学的话时，就向他指明他没有给句中某些记号以指称。若一处记号的用法还空着，[即便否定整句](../PhilosophyLean/LanguageConstruction.lean#L7225)，那一处仍旧空着。维特根斯坦说，这样做会使对方觉得没有学到哲学。
+
+[6.54](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=164>) 写的是「理解我的人」。他借着书中这些话，踩着它们，越过它们，最后认出它们是 *unsinnig*。原文说，维特根斯坦的句子正是这样起阐明作用的。他用登高后丢掉梯子作比。4.461 称重言式和矛盾式为 *sinnlos*，4.4611 明说它们仍属符号体系，并非 *unsinnig*。在这里所用的真值函数语言里，给出解释的式子总落在三类中，或可真可假，或恒真，或恒假。若 *unsinnig* 排除了这三类，便[没有一个式子能给出这些阐明句的读法](../PhilosophyLean/LanguageConstruction.lean#L7195)。6.54 还要求读者越过这些话，这样才能正确地看世界。书的[末句](<https://www.gutenberg.org/files/5740/5740-pdf.pdf#page=164>)要求，对不能谈论的东西必须保持沉默。
 
 ## 伦理判断、世界的存在与信仰
 

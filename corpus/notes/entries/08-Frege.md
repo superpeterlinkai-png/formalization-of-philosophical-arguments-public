@@ -4,617 +4,617 @@
 
 每组先列原典位置和本段的论证。编号下是按公式所作的中文回译，末段交代取值、所加的假设或被省略的步骤。编号沿用主库行号或分章号，按段落关系排列。同组条目可合读。原文短语用来定位，释义中的符号和条件可从 Lean 声明回查。
 
-## 初始真理与定义的引入
+## 从一个证明追到它的初始真理
 
-[《算术基础》§3，1884 年本第 4 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=27>)
+[《算术基础》§§2–4，1884 年本第 2–5 页，参看 §12 第 17 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=27>)
 
 > Zulässigkeit einer Definition
 
-按证明追到初始真理，遇到定义还要问它何以准许引入。模型用叶的种类区别逻辑原理、专门领域一般律及关于个体的事实。旧演算将已获准的转写当作现成规则，须另查许可本身。
+一个数式用过无数次，还可以查明它依赖哪些真理。弗雷格在 §3 先把获得判断内容的经过同断言的根据分开，再把证明一路追到底。若只遇到普遍的逻辑律与定义，还须将说明定义何以可立的命题也算进去，才可称这条真理为分析的。初始真理如有一条属于专门领域，先要看能否不用它另作证明。
 
 ### 1788
 
-推论　[`analyticApriori`](../../PhilosophyLean/FregeRussellBooks.lean#L45)
+推论　[`logicalGroundsAreGeneral`](../../PhilosophyLean/FregeRussellBooks.lean#L61)
 
-有一棵只凭逻辑叶的合规证明，就有一棵允许一般律而不用事实的证明。
+一路追到的根据若都是逻辑律，原证明已经是一份全凭一般律的证明。说这条真理是后天的，还得说它的每个证明都离不开个别事实，眼前这份证明就排除了这一点。
 
 ~~~text
-∀(P : 𝒰[u]) (S : Calculus(P)) (p : P) . Analytic(S, p) ⟶ Apriori(S, p)
+∀(P : 𝒰[u]) (S : Calculus(P)) (p : P) . Analytic(S,p) ⟶ Apriori(S,p) ∧ ¬Aposteriori(S,p)
 ~~~
 
-**范围**　沿用同一棵树。转写许可若暗用专门知识，分类会随之失准。
+**范围**　这里把普遍的逻辑律、专门的一般律和关于特定对象的初始事实分开登记。定义若须说明其可用，也要追查说明所凭的根据。
 
-**相关校读证明**　[Frege.unchecked](../companion/Frege.md#s1)
+**相关校读证明**　[Frege.fromInitialTruths](../companion/Frege.md#s1)
 
 ### 1789
 
-例证　[`twoJustifications`](../../PhilosophyLean/FregeRussellBooks.lean#L58)
+概念与条件　[`factsIndispensable`](../../PhilosophyLean/FregeRussellBooks.lean#L77)
 
-若同一判断既列在逻辑原理表中，又列在事实表中，它有先天证明，也有一棵达不到先天条件的证明。
+已有证明的判断，其每份证明都用到某个个别事实，当且仅当它找不到一份全凭一般律的证明。
 
 ~~~text
-∀(P : 𝒰[u]) (S : Calculus(P)) (p : P) . logical(S, p) ⟶ fact(S, p) ⟶ Apriori(S, p) ∧ (∃(t : ProofTree(S, p)) . ¬GeneralProof(false, t))
+∀(P : 𝒰[u]) (S : Calculus(P)) (p : P) . Nonempty(ProofTree(S,p)) ⟶ (Aposteriori(S,p) ↔ ¬Apriori(S,p))
 ~~~
 
-**范围**　两张表允许重叠是特设。找到一次事实用法与证明离不开事实，量词不同。
+**范围**　分别对证明取用到的事实，所用的事实可以不同。§3 对没有断言根据的内容不作这种分类。由否定全称到指出一项所引事实用了经典逻辑。
 
-**相关校读证明**　[Frege.factTest](../companion/Frege.md#s2) · [Frege.factRequired](../companion/Frege.md#s3)
+**相关校读证明**　[Frege.factInTrace](../companion/Frege.md#s2) · [Frege.factsOnEachRoute](../companion/Frege.md#s3)
 
-## 把许可根据另列成一个要证的判断
+## 证明中用到定义的那一步
 
-[§§3–4，4–5 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=27>)
+[§§3–4，第 4–5 页，参看 §6 第 8 页和 §90 第 102 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=27>)
 
 > bis auf die Urwahrheiten zurückzuverfolgen
 
-在旧演算中只添一个整句缩写。引入时要把原句和许可判断一并证出，消去时只能回到原句。严格档要求逻辑来源，宽档也允许使用专门领域一般律。两个档位都排除事实叶。
+§6 所引的加法规定要求某一条件有解且解唯一。若这还要证明，§3 所说的追溯就得进入这份证明。这里按推理的末步将两支依据接起来，既能从整份证明找出它实际用到的初始真理，也能把某一项的进一步证明接回去。
 
 ### 1790
 
-推论　[`traceBack`](../../PhilosophyLean/FregeRussellBooks.lean#L1590)
+推论　[`traceInitialTruths`](../../PhilosophyLean/FregeRussellBooks.lean#L1627)
 
-每棵合规的扩充证明都能交回旧演算。遇到新句，能交回同一档位下原句与许可判断的两份根据。
+每份证明都能追到至少一项初始真理。凡追到的这类根据，都能在原先登记的初始真理中查到它属于哪一类。
 
 ~~~text
-∀(P : 𝒰[u]) (S : Calculus(P)) (body, warrant : P) (strict : 𝔹) (p : Option(P)) (t : ProofTree(extend(S, body, warrant), p)) . GeneralProof(strict, t) ⟶ required(S, body, warrant, strict, p)
+∀(P : 𝒰[u]) (S : Calculus(P)) (p : P) (t : ProofTree(S,p)) . (∃(q : P) . cited(t,q)) ∧ (∀(q : P) . cited(t,q) ⟶ (∃(k : Origin) . Calculus.initial(S,q) = some(k)))
 ~~~
 
-**范围**　归纳逐项处理推理的末步。原有许可关系保留原状。
+**范围**　按末步归纳。演算只收已经逐步列全的有限证明。遇到一处有待说明的定义，同时查用来说明它可以成立的那一支。
 
 ### 1791
 
-推论　[`conservative`](../../PhilosophyLean/FregeRussellBooks.lean#L1647)
+推论　[`groundThroughIntermediateClaims`](../../PhilosophyLean/FregeRussellBooks.lean#L1661)
 
-就每个旧判断、每个档位看，扩充前后存在合规证明的条件等价。
+沿一份证明追到的各项判断若都能进一步据一批给定的真理证明，原判断也就能据这批真理证明。
 
 ~~~text
-∀(P : 𝒰[u]) (S : Calculus(P)) (body, warrant : P) (strict : 𝔹) (p : P) . grounded(extend(S, body, warrant), strict, some(p)) ↔ grounded(S, strict, p)
+∀(P : 𝒰[u]) (S : Calculus(P)) (intermediate, bases : P → Prop) (p : P) . grounded(S,intermediate,p) ⟶ (∀(q : P) . intermediate(q) ⟶ grounded(S,bases,q)) ⟶ grounded(S,bases,p)
 ~~~
 
-**范围**　没有允许从新记号取得展开式之外的旧判断。任意定义扩充未作此保证。
+**范围**　先给出每个中间判断的证明，再在原证明实际用到它的地方接回。原来作为起点交来的判断至此可以再向下追一层。
 
 ### 1792
 
-推论　[`admissionTest`](../../PhilosophyLean/FregeRussellBooks.lean#L1652)
+概念与条件　[`groundsOfDefinition`](../../PhilosophyLean/FregeRussellBooks.lean#L1672)
 
-新句在给定档位可证，当且仅当原句和许可判断在旧演算中均达到该档。
+若末步用一项定义把展开式换成所要的判断，而且所用定义还须有一项证明，那么恰好在展开式和说明该定义可用的判断都能据指定的真理证明时，才有这样收尾的整份证明。
 
 ~~~text
-∀(P : 𝒰[u]) (S : Calculus(P)) (body, warrant : P) (strict : 𝔹) . grounded(extend(S, body, warrant), strict, none) ↔ grounded(S, strict, body) ∧ grounded(S, strict, warrant)
+∀(P : 𝒰[u]) (S : Calculus(P)) (body, warrant, p : P) (step : Calculus.introduces(S,body,warrant,p)) (bases : P → Prop) . (∃(t : ProofTree(S,body)) (u : ProofTree(S,warrant)) . restsOn(bases,ProofTree.define(step,t,u))) ↔ grounded(S,bases,body) ∧ grounded(S,bases,warrant)
 ~~~
 
-**范围**　若有其他引进新句的规则，从左往右的追溯可能失效。
+**范围**　针对指定的末步。§6 要求说明所规定的和存在而且唯一，正给出了需要另证的内容。程序可以把几项所需条件合记为 warrant。
 
-## 三条定义和两种括号
+## 从二加二的写法找出移括号的一步
 
-[§§5–6，6–8 页。对读《人类理智新论》IV.vii，A VI 6，413–414 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=30>)
+[§§5–6，第 6–8 页，参看《人类理智新论》IV.vii，A VI 6，第 413–414 页，埃尔德曼编本第 363 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=30>)
 
 > Weglassen der Klammern
 
-把第二个二展开为一和一，接着要把前面的二和一合成三。莱布尼茨校本的列式标出了先后替换的位置。弗雷格进一步问，在有两个位置的运算里，改变结合次序何以保值。
+莱布尼茨先展开第二个二，再把前面的二和一换成三。到弗雷格重排的两行式子里，上行的两个一先结合，下行却已是二与一先结合。等量替换只能把我们分别带到这两行。两行的衔接用到结合律的一例，§6 随即考察格拉斯曼对加一这一步的规定。
 
 ### 1793
 
-推论　[`leibnizStep`](../../PhilosophyLean/FregeRussellBooks.lean#L65)
+推论　[`leibnizStep`](../../PhilosophyLean/FregeRussellBooks.lean#L90)
 
-按三条定义由一得到二、三、四之后，二加二等于四，恰好等价于这一次移括号保值。
+按三条定义由一得到二、三、四，二加二等于四便与这一次移括号保值等价。
 
 ~~~text
 ∀(A : 𝒰[u]) (op : A → A → A) (one, two, three, four : A) . two = op(one, one) ⟶ three = op(two, one) ⟶ four = op(three, one) ⟶ (op(two, two) = four ↔ op(two, op(one, one)) = op(op(two, one), one))
 ~~~
 
-**范围**　在任意二元运算中检验。没有从这一个数式推出完整结合律。
+**范围**　为看清替换所到之处，先只写一个有两个位置的运算。等号在 Lean 中已可用来替换，因而对应于引文中的公理。
 
 ### 1794
 
-反例　[`definitionsAloneFail`](../../PhilosophyLean/FregeRussellBooks.lean#L70)
+推论　[`fourByUnitStep`](../../PhilosophyLean/FregeRussellBooks.lean#L97)
 
-可在两个值上给出运算及四个记号的所指，三条定义全真，二加二得到的值却异于四。
+若把一加到第二项上再作和，总同先作和再加一相等，取第一项为二、第二项为一，就补得二加二等于四。
 
 ~~~text
-∃(op : 𝔹 → 𝔹 → 𝔹) (a, b, c, d : 𝔹) . b = op(a, a) ∧ c = op(b, a) ∧ d = op(c, a) ∧ op(b, b) ≠ d
+∀(A : 𝒰[u]) (add : A → A → A) (one, two, three, four : A) . two = add(one,one) ⟶ three = add(two,one) ⟶ four = add(three,one) ⟶ (∀(a, b : A) . add(a,add(b,one)) = add(add(a,b),one)) ⟶ add(two,two) = four
 ~~~
 
-**范围**　记号可同指。另见系统篇 Construction 中保持四个所指各异的检验。
+**范围**　此处用第 8 页以一收尾的等式。第 7 页还把它列为任意第三项的结合律的特例。
 
-## 从这一个和到运算的规定
+## 格拉斯曼给加法规定的条件
 
-[§6，8 页与注 13。对读格拉斯曼柏林 1861 年本第 7–17 条](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=31>)
+[§6，第 8 页及页下注，参看格拉斯曼《算术教科书》柏林 1861 年本第 7–17 条](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=31>)
 
 > die Addition solle erklärt werden
 
-弗雷格先问用和解释和会否打圈，再把引文善解为给整个运算加条件，追问存在与唯一的证明。下两条把引文单取，在正数列试验。教材第 8 条已给正单位条款，双向列的另证见本条补证。
+§6 的引文用到正在解释的和。弗雷格让步说，可以将它读成对整个加法的规定，接着要求证明有且仅有一个和满足条件。他注明的是斯德丁 1860 年本第 4 页。这里先单取引文，再把所核柏林 1861 年本第 8 条的正单位条款用上。两条推演都只取基本列的正向部分。两向都能前进的情形另见附证。
 
 ### 1795
 
-例证　[`grassmannAmbiguity`](../../PhilosophyLean/FregeRussellBooks.lean#L1694)
+推论　[`valuesFromUnit`](../../PhilosophyLean/FregeRussellBooks.lean#L1709)
 
-用下标零表示正单位，若只要右参数前进一步时结果也前进一步，就有两个运算在首对下标上取不同值。
+沿基本列正向从单位起编号，运算满足引文的递推条件，当且仅当对任意下标 a、b，和的下标 f(a,b) 等于 f(a,0) 加 b。
 
 ~~~text
-∃(f, g : ℕ → ℕ → ℕ) . rightStep(f) ∧ rightStep(g) ∧ f(0, 0) ≠ g(0, 0)
+∀(f : ℕ → ℕ → ℕ) . rightStep(f) ↔ (∀(a, b : ℕ) . f(a,b) = f(a,0) + b)
 ~~~
 
-**范围**　取右投影和正数加法的下标运算。不能据此说教材第 7–15 条合起来容许多解。
+**范围**　下标 0 指正单位。固定左项 a，从 f(a,0) 向前逐步取后项。这里还未用第 8 条去定这个起初的值。
 
 **相关校读证明**　[Frege.translation](../companion/Frege.md#s4)
 
 ### 1796
 
-推论　[`additionAdmission`](../../PhilosophyLean/FregeRussellBooks.lean#L1699)
+推论　[`additionAdmission`](../../PhilosophyLean/FregeRussellBooks.lean#L1721)
 
-把自然数当作从零开始的下标。恰有一个二元运算 f 同时满足两点。右下标为零时，f(a, 0) 是 a 加一。右下标每增加一，运算结果也增加一。
+以零为首项下标，若再规定右下标为零时，和的下标是左下标的后继，就恰有一个运算满足这条规定与前一条递推式。
 
 ~~~text
 ∃(f : ℕ → ℕ → ℕ) . (rightStep(f) ∧ (∀(a : ℕ) . f(a, 0) = a + 1)) ∧ (∀(g : ℕ → ℕ → ℕ) . rightStep(g) ⟶ (∀(a : ℕ) . g(a, 0) = a + 1) ⟶ g = f)
 ~~~
 
-**范围**　构造值为 a＋1＋b，归纳对右下标进行。在双向基本列上还要说明向回走为什么也唯一。
+**范围**　取值为 a＋1＋b。固定 a 后按右下标 b 归纳，首项由所加条款给定，递推再定以后各项。
 
-**相关校读证明**　[Frege.unitFixes](../companion/Frege.md#s5) · [Frege.bothDirections](../companion/Frege.md#s6) · [Frege.lineUnique](../companion/Frege.md#s7) · [Frege.extraLine](../companion/Frege.md#s8)
+**相关校读证明**　[Frege.unitFixes](../companion/Frege.md#s5) · [Frege.bothDirections](../companion/Frege.md#s6) · [Frege.lineUnique](../companion/Frege.md#s7) · [Frege.addingNegativeUnit](../companion/Frege.md#s8)
 
-## 靠已经算过的例子归纳一般律
+## 钻孔中的观察和数列各项的形成
 
-[§§7–10，9–17 页，尤第 14 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_14>)
+[§§9–10，第 13–17 页，尤见第 15–16 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=38>)
 
-> inductive Wahrheiten
+> Bohrloche
 
-数式的证明若要用到一般规律，再从这些数式归纳同一规律，便须交代举例时已有的根据。再看第 15 页，指出各数间的相似性也要避免借用待证的一般命题。
+若先凭一般律证明数式，再从数式归纳同一条律，得另找数式的根据。何况数的共同性质有许多本来就待证。弗雷格说，钻孔中岩层各异，所测温度随深度有规则地上升，现有观察仍留下更深处的情形未定。这比方到第 16 页又折了回来。各数依次形成的方式恰恰给了人从形成规律着手证明的希望。
 
 ### 1797
 
-反例　[`finiteAgreement`](../../PhilosophyLean/FregeRussellBooks.lean#L77)
+例证　[`temperatureBelowObservedDepth`](../../PhilosophyLean/FregeRussellBooks.lean#L107)
 
-任给检查上界 k，都能造一个二元运算，在边长到 k 的试算范围内与自然数加法一致，到 k＋1 与零就不再交换。
+测到第 d 处为止温度逐次升高，且还有比末次读数高的温度。能作出两份都吻合这段记录的温度表，一份到更深一处仍升高，另一份到那里不再升高。
 
 ~~~text
-∀(k : ℕ) . ∃(f : ℕ → ℕ → ℕ) . (∀(a, b : ℕ) . a ≤ k ⟶ b ≤ k ⟶ f(a, b) = a + b) ∧ f(k + 1, 0) ≠ f(0, k + 1)
+∀(T : 𝒰[u]) (warmer : T → T → Prop) (reading : ℕ → T) (d : ℕ) . (∀(t : T) . ¬warmer(t,t)) ⟶ (∀(i : ℕ) . i < d ⟶ warmer(reading(i + 1),reading(i))) ⟶ (∃(t : T) . warmer(t,reading(d))) ⟶ (∃(rise, level : ℕ → T) . (∀(i : ℕ) . i ≤ d ⟶ rise(i) = reading(i) ∧ level(i) = reading(i)) ∧ (∀(i : ℕ) . i ≤ d ⟶ warmer(rise(i + 1),rise(i))) ∧ ¬warmer(level(d + 1),level(d)))
 ~~~
 
-**范围**　每个上界可以另选运算。没有一个固定运算能在所有有限范围都同加法一致又有此偏差。
+**范围**　下标只记取样次序。只考察有规律上升中的逐次升高这一点。两种续写在下一处分别用所给的较高温度和原温度。
 
-## 缩写的引入与展开式的证明
+## 分析与综合，先天与后天
 
-[§12，17 页，回读 §3 第 4 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_17>)
+[§12，第 17 页，回读 §3 第 3–4 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=40>)
 
 > analytisch aposteriori
 
-§12 排除分析而又后天这一格。要是定义的引入须用专门领域的一般律，须据以重新归类。这里逐项检查所用根据。
+§3 按一个判断究竟凭哪些初始真理才能证明来作区分。专门领域的一般律也能给出先天的证明，因而说一条真理是先天的，分析或综合仍待分辨。§12 排除分析而后天的情形。
 
 ### 1798
 
-例证　[`specialWarrant`](../../PhilosophyLean/FregeRussellBooks.lean#L1673)
+概念与条件　[`classesOfEstablishedTruth`](../../PhilosophyLean/FregeRussellBooks.lean#L1687)
 
-在仅有两个起点的演算中，展开式有分析证明。以专门律作许可判断，新句有先天证明，找不到分析证明。
+一个已有证明的判断，或为分析且先天，或为综合且先天，或为综合且后天。
 
 ~~~text
-Analytic(twoSources, true) ∧ Apriori(extend(twoSources, true, false), none) ∧ ¬Analytic(extend(twoSources, true, false), none)
+∀(P : 𝒰[u]) (S : Calculus(P)) (p : P) . Nonempty(ProofTree(S,p)) ⟶ (Analytic(S,p) ∧ Apriori(S,p)) ∨ (Synthetic(S,p) ∧ Apriori(S,p)) ∨ (Synthetic(S,p) ∧ Aposteriori(S,p))
 ~~~
 
-**范围**　两个布尔值是判断的代号，其中名为 false 的专门律也可作证明起点。
+**范围**　若没有只凭逻辑律的证明，每份证明都用到领域特有的根据。再分能否全凭一般律证明，得后两项。这里按给定演算的所有证明来分。
 
-## 想到与证成
+## 感觉引起思考与证明所引的事实
 
-[§11，17 页。对照 §105 注 124](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_17>)
+[§11，第 17 页，参看 §17 第 23 页和 §77 第 90–91 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=40>)
 
 > ohne die Sinne
 
-弗雷格在此引莱布尼茨。即便没有感觉就不会想到一条算术真理，也还可以追问证明何以成立。
+弗雷格在 §11 引莱布尼茨谈感觉促人想到算术真理。到 §77，他把这层分别用到一的定义。要想到这一定义，可能先有感官知觉。证明一紧接在零之后时，列入推理的是零落在「等于零」下以及去掉零后没有对象再落在这个概念下。
 
 ### 1799
 
-例证　[`stimulusTest`](../../PhilosophyLean/FregeRussellBooks.lean#L7398)
+推论　[`occasionsOutsideTheProof`](../../PhilosophyLean/FregeRussellBooks.lean#L7617)
 
-把刺激作可发现的门槛时，无刺激两句都不可得，有刺激两句都可得。其中只有第一句有分析证明。
+把曾引人想到这条真理的观察写成报告。若这些报告都是个别事实，且该判断可由一般律证得，便能找到一份没有引用这些报告的证明。
 
 ~~~text
-(∀(p : 𝔹) . ¬available(twoSources, ⊥, p)) ∧ available(twoSources, ⊤, true) ∧ available(twoSources, ⊤, false) ∧ Analytic(twoSources, true) ∧ ¬Analytic(twoSources, false)
+∀(P : 𝒰) (S : Calculus(P)) (p : P) (report : P → Prop) . (∀(q : P) . report(q) ⟶ Calculus.initial(S,q) = some(Origin.fact)) ⟶ Apriori(S,p) ⟶ (∃(t : ProofTree(S,p)) . restsOn(λ(q : P) . ¬report(q),t))
 ~~~
 
-**范围**　刺激条件放在有证明这件事之外。没有从刺激本身推出任何判断。
+**范围**　在证明里查的是是否用到相应的判断。发现时的感觉经历本身不在判断之列。
 
-## 几何图形中一点的代表作用
+## 几何中一点的代表作用与数的特性
 
-[§§12–13，19–20 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_20>)
+[§§12–13，第 18–20 页，参看 §10 第 14–15 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=43>)
 
 > Vertreter ihrer ganzen Gattung
 
-弗雷格问几何直观中某个点如何能代表一类，为什么特定数有时能代表别的数，有时须顾及其特殊性。这里尝试把代表的效力系于允许哪些变换。
+§13 说，就点本身看，每一点都能代表这一类。对于数，哪些地方能由某个数代表别的数，还须顾及数的特性。这里先限定观察点本身用到的标志，再回看 §10 所引莱布尼茨的例子，三和六同属三角数，却在分成相等两部分这一点上相异。
 
 ### 1800
 
-推论　[`representative`](../../PhilosophyLean/FregeRussellBooks.lean#L7410)
+概念与条件　[`propertiesOfAnArbitraryPoint`](../../PhilosophyLean/FregeRussellBooks.lean#L7630)
 
-对所有沿关系保持的性质，从 x 有该性质就能推广到全体，当且仅当各点都由 x 可达。
+设所取各项标志在这一点和任一点上都相合。反复用「且」「或」合成的标志适合此点，当且仅当它适合所有点。
 
 ~~~text
-∀(A : 𝒰) (R : A → A → Prop) (x : A) . (∀(P : A → Prop) . Hereditary(R, P) ⟶ P(x) ⟶ (∀(y : A) . P(y))) ↔ (∀(y : A) . Reach(R, x, y))
+∀(A, I : 𝒰) (mark : I → A → Prop) (x : A) . (∀(i : I) (y : A) . mark(i,x) ↔ mark(i,y)) ⟶ (∀(m : Marks(I)) . satisfies(mark,x,m) ↔ (∀(y : A) . satisfies(mark,y,m)))
 ~~~
 
-**范围**　可达含零步。回推用到「可由 x 到达」本身也在量化的性质之列。
+**范围**　所取标志须关乎点本身。这里借 §88 及页下注所说的组合方式，说明在这类有限的描述中可怎样从一点推广。
 
 ### 1801
 
-例证　[`structuralContrast`](../../PhilosophyLean/FregeRussellBooks.lean#L7417)
+例证　[`triangularThreeAndSix`](../../PhilosophyLean/FregeRussellBooks.lean#L7639)
 
-在自然数上，对所有换位封闭的性质能从任一点传给全体。保零和后继的自映射逐点不动，故有性质在这批映射下保持，却在给定 n 成立而在其后继失败。
+三是一与二的和，六是一、二、三的和。六能写作两个相同自然数的和，三不能。
 
 ~~~text
-∀(n : ℕ) . (∀(P : ℕ → Prop) . (∀(a, b, x : ℕ) . P(x) ⟶ P(swap(a, b, x))) ⟶ P(n) ⟶ (∀(m : ℕ) . P(m))) ∧ (∀(f : ℕ → ℕ) . f(0) = 0 ⟶ (∀(k : ℕ) . f(k + 1) = f(k) + 1) ⟶ (∀(k : ℕ) . f(k) = k)) ∧ (∃(P : ℕ → Prop) . P(n) ∧ ¬P(n + 1) ∧ (∀(f : ℕ → ℕ) . f(0) = 0 ⟶ (∀(k : ℕ) . f(k + 1) = f(k) + 1) ⟶ (∀(k : ℕ) . P(k) ⟶ P(f(k)))))
+3 = 1 + 2 ∧ 6 = 1 + 2 + 3 ∧ (∃(n : ℕ) . 6 = n + n) ∧ ¬(∃(n : ℕ) . 3 = n + n)
 ~~~
 
-**范围**　同一论域换两套变换。没有用自然数模型验几何公理。
+**范围**　§10 引文相继列出等分和三角数。合看这两条，三和六的相似处只及于前两式，等分时各有自己的情形。
 
-## 算术真理所及的范围
+## 改取几何公理的反面而继续推演
 
-[§§14–15，20–22 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_21>)
+[§14，第 20–21 页，参看 §87 第 99 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=44>)
 
 > Gebiet des Zählbaren
 
-几何中可以试着改变若干前提再推下去。弗雷格将否定算术原则的情形与此并看。下列检验取他关于可数者的说法，只考察适用范围能为证明的种类提供多少根据。
+在想象中仍可直观的东西受几何公理约束。弗雷格以四维空间和正曲率空间为例，说概念思维可以改取某条公理的反面，推下去而不自相矛盾。他据此主张几何公理独立。谈到算术，他从一切可思者都可计数，推想数律同思维律关系极密。到 §87，他仍把算术的分析性说成已经取得可信性的意见。
 
 ### 1802
 
-反例　[`rangeTest`](../../PhilosophyLean/FregeRussellBooks.lean#L7433)
+推论　[`independenceOfAGeometricAxiom`](../../PhilosophyLean/FregeRussellBooks.lean#L7647)
 
-任给一个类型作考察范围，都有一种赋值使分析判断在各处成立，也有仅获先天证明的非分析判断在各处成立。
+若有一种解释使逻辑律和所余公理都真，使各推理步保真，却使所考察的那条几何公理为假，就不能用逻辑律和所余公理证明这一条。
 
 ~~~text
-∀(W : 𝒰) . ∃(v : 𝔹 → W → Prop) . (∀(p : 𝔹) . Analytic(twoSources, p) ⟶ (∀(w : W) . v(p, w))) ∧ (∃(p : 𝔹) . Apriori(twoSources, p) ∧ (∀(w : W) . v(p, w)) ∧ ¬Analytic(twoSources, p)) ∧ ¬Analytic(twoSources, false)
+∀(P : 𝒰) (S : Calculus(P)) (other, v : P → Prop) (p : P) . (∀(q : P) . Calculus.initial(S,q) = some(Origin.logic) ⟶ v(q)) ⟶ (∀(a, b, q : P) . Calculus.introduces(S,a,b,q) ⟶ v(a) ⟶ v(b) ⟶ v(q)) ⟶ (∀(a, b, q : P) . Calculus.combines(S,a,b,q) ⟶ v(a) ⟶ v(b) ⟶ v(q)) ⟶ (∀(q : P) . other(q) ⟶ v(q)) ⟶ ¬v(p) ⟶ ¬grounded(S,λ(q : P) . Calculus.initial(S,q) = some(Origin.logic) ∨ other(q),p)
 ~~~
 
-**范围**　只造一个赋值，实际让每句处处真。没有要求它在一切解释下一律真。
+**范围**　将「可取反面而不陷入矛盾」具体写成给出这样一种解释的条件。这里证明的是有了这种解释后排除推导的一步。
 
-## 数学记号转入不同应用
+## 同一内容换了记号
 
-[§§16–17，22–24 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_23>)
+[§§16–17，第 22–24 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=46>)
 
 > etwas Besonderes hinein
 
-弗雷格考察使用记号时所想的内容，注意到同一数学式可以有不同应用。这里抽出只含等号、矛盾和条件式的语言，分别记下两类记号及所指的变换。
+合乎逻辑的推理可以用别的记号表示同一内容。弗雷格接着指出，具体使用数式时常会想到某种特别的东西，到另一场合想的又不同。下式只写换记号仍保留原解的情形。水量和事件的不同应用见 §9。
 
 ### 1803
 
-推论　[`changeTruth`](../../PhilosophyLean/FregeRussellBooks.lean#L7456)
+推论　[`changeTruth`](../../PhilosophyLean/FregeRussellBooks.lean#L7670)
 
-先替换两类名再解释，和把名称映射分别合进解释后直接解释原句，真值相同。
+先替换两类名称再解释，与把名称的替换分别合入解释后去读原句，真值相同。
 
 ~~~text
 ∀(A, B, N, X, Y : 𝒰) (g : A → X) (h : N → Y) (u : X → B) (v : Y → B) (p : Sentence(A, N)) . truth(u, v, change(g, h, p)) ↔ truth(u ∘ g, v ∘ h, p)
 ~~~
 
-**范围**　只要合成次序对应即可。单换名而不给相应解释，真值无此保证。
+**范围**　这里只取等式、矛盾与条件式。两类名称都按换名后的对应解释来读。
 
-## 让观察留在推演之后
+## 把观察所得一直作为条件带下去
 
-[§17，23–24 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_23>)
+[§17，第 23–24 页，参看《概念文字》§§14–15](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=46>)
 
 > Die Beobachtung hätte dann zuletzt zu entscheiden
 
-把用于起步的事实暂列为条件，先把条件与结果的关系推出，再由观察来查条件。此处也把未还原的专门律列入条件。
+本可从观察所得直接往下推的地方，先把它的内容当作条件，推到在这些条件下便有此结果的总命题。以后每逢确认这些条件成立，都能直接断定结果。这里先说明条件全满足时原推演保真，再用 1879 年的条件式演算写出保留前件和最终分离这两步。
 
 ### 1804
 
-推论　[`conditionalize`](../../PhilosophyLean/FregeRussellBooks.lean#L1745)
+推论　[`factsAsConditions`](../../PhilosophyLean/FregeRussellBooks.lean#L1756)
 
-若解释承认逻辑起点并保持许可转写和合并推理的真，任给一棵树，只要其专门律和事实叶得到满足，结论也真。
+解释使逻辑律为真，也使推理保真。若证明实际用到的非逻辑根据都在这种解释下成立，结论也就成立。
 
 ~~~text
-∀(P : 𝒰[u]) (S : Calculus(P)) (v : P → Prop) . (∀(p : P) . logical(S, p) ⟶ v(p)) ⟶ (∀(p, q : P) . licenses(S, p, q) ⟶ v(p) ⟶ v(q)) ⟶ (∀(p, q, r : P) . combines(S, p, q, r) ⟶ v(p) ⟶ v(q) ⟶ v(r)) ⟶ (∀(p : P) (t : ProofTree(S, p)) . conditions(S, v, t) ⟶ v(p))
+∀(P : 𝒰[u]) (S : Calculus(P)) (v : P → Prop) (p : P) (t : ProofTree(S,p)) . (∀(q : P) . Calculus.initial(S,q) = some(Origin.logic) ⟶ v(q)) ⟶ (∀(a, b, q : P) . Calculus.introduces(S,a,b,q) ⟶ v(a) ⟶ v(b) ⟶ v(q)) ⟶ (∀(a, b, q : P) . Calculus.combines(S,a,b,q) ⟶ v(a) ⟶ v(b) ⟶ v(q)) ⟶ (∀(q : P) . cited(t,q) ⟶ Calculus.initial(S,q) ≠ some(Origin.logic) ⟶ v(q)) ⟶ v(p)
 ~~~
 
-**范围**　这是对解释的条件性保真结论。没有在每个旧演算内部自动造出条件句的证明。
+**范围**　这里将尚未还原的专门律和个别事实一起列作条件。归纳到引入定义时，定义可用的根据也要查到。
 
 ### 1805
 
-推论　[`replay`](../../PhilosophyLean/FregeRussellBooks.lean#L9492)
+推论　[`proofUnderACondition`](../../PhilosophyLean/FregeRussellBooks.lean#L9691)
 
-若按 k 轮规则已连通两个名字，就能在指定演绎系统中导出「全部邻近同一判断成立则二名同指」。
+把未决的条件合写为 h。逻辑初始真理已有证明，每条过渡都已写成可证的条件式，其他所引的根据都能从 h 推出，就能证明「若 h 则结论」。再给出 h 的证明就能分离出结论。
 
 ~~~text
-∀(A : 𝒰) (d : ℕ → A) (k, i, j : ℕ) . seen(k, i, j) ⟶ D(given(d) ⟶ d(i) = d(j))
+∀(S : Calculus(Prop)) (h, p : Prop) (t : ProofTree(S,p)) . (∀(q : Prop) . Calculus.initial(S,q) = some(Origin.logic) ⟶ D(q)) ⟶ (∀(a, b, q : Prop) . Calculus.introduces(S,a,b,q) ∨ Calculus.combines(S,a,b,q) ⟶ D(a ⟶ b ⟶ q)) ⟶ (∀(q : Prop) . cited(t,q) ⟶ Calculus.initial(S,q) ≠ some(Origin.logic) ⟶ D(h ⟶ q)) ⟶ D(h ⟶ p) ∧ (D(h) ⟶ D(p))
 ~~~
 
-**范围**　初始包括自同一和相邻项。把全部邻近相等列成一个假设，不能凭名字相邻就断定同指。
+**范围**　这是借《概念文字》作的推演。每一步包括定义引入都须先有相应的条件式证明，h 须足以推出所需的各项观察判断。
 
 ### 1806
 
-推论　[`exactRound`](../../PhilosophyLean/FregeRussellBooks.lean#L9474)
+辅助引理　[`commonAntecedent`](../../PhilosophyLean/FregeRussellBooks.lean#L9683)
 
-第 k 轮可以接通 i 与 j，恰当两者相差至多本轮跨度。初轮为一，以后每轮翻倍。
+从 a 和 b 可得 p，又能在同一条件 h 下分别推出 a 与 b，在演算里即可推出「若 h 则 p」。
 
 ~~~text
-∀(k, i, j : ℕ) . seen(k, i, j) ↔ i ≤ j + span(k) ∧ j ≤ i + span(k)
+∀(a, b, p, h : Prop) . D(a ⟶ b ⟶ p) ⟶ D(h ⟶ a) ⟶ D(h ⟶ b) ⟶ D(h ⟶ p)
 ~~~
 
-**范围**　以整轮并合两段，容许较短路径用原地步凑足。未求全部等式证明的最小行数。
+**范围**　先借式 5 把前件 h 接到含 a 的一支，再借式 2 使用「若 h 则 b」。这是上一条合并两支时用的推演。
 
-## 纸牌的张数、副数和点数
+## 一包纸牌数作两副
 
-[§§18–25，尤 §22 第 28 页。参 §46](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_28>)
+[§§21–23，第 27–30 页，参看 §46](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=51>)
 
 > einen Pack Spielkarten
 
-纸牌可以论张、论副，或据打法计分。覆盖同样的东西，数的却可能是不同的组。将分组本身当作可落在概念下的对象，就能试出差别。
+只把那包纸牌递过去，还欠「张」「副」或斯卡特牌的计分单位等用语。先得说定怎样算完整的一副，才会发现手里这包牌或许是两副。这里照第 29 页的说法把两个已分出的整副合看为一包，再数各副。两个说法所及的牌一张也没有增减。
 
 ### 1807
 
-例证　[`sameAggregate`](../../PhilosophyLean/FregeRussellBooks.lean#L299)
+例证　[`packAndCompleteGames`](../../PhilosophyLean/FregeRussellBooks.lean#L354)
 
-只要有两个不同对象，就有两族概念，逐点覆盖相同，概念族的数外延相异。
+把两副不同的牌合成一包。一张牌在这两副中的某一副里，恰好就是它在这包牌里。数那两副所得的数外延同数这一包所得的数外延相异。
 
 ~~~text
-∀(A : 𝒰[u]) (a, b : A) . a ≠ b ⟶ (∃(U, V : (A → Prop) → Prop) . (∀(x : A) . (∃(F : A → Prop) . U(F) ∧ F(x)) ↔ (∃(F : A → Prop) . V(F) ∧ F(x))) ∧ numberExtension(U) ≠ numberExtension(V))
+∀(A : 𝒰[u]) (first, second : A → Prop) . first ≠ second ⟶ (∀(x : A) . (∃(game : A → Prop) . (game = first ∨ game = second) ∧ game(x)) ↔ first(x) ∨ second(x)) ∧ numberExtension(λ(game : A → Prop) . game = first ∨ game = second) ≠ numberExtension(λ(pack : A → Prop) . pack = (λ(x : A) . first(x) ∨ second(x)))
 ~~~
 
-**范围**　一族只含全域，另一族收所有单件概念。比较的是组的数目。
+**范围**　以概念表示一副牌，以两副的并表示这一包。两副牌都已分好，证明只须它们有别。
 
-## 以量对单位之比定数
+## 欧几里得的等倍数与牛顿所说的比
 
-[§19，25–26 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_25>)
+[§§18–19，第 24–26 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=48>)
 
 > Verhältnisszahl von Längen
 
-长度比的解释需要一个比相等的判准。即便独立说明了比相等，几何的定义怎样接上日常计数仍要交代。
+从一逐次加一可以定义各个数，但从这些定义推出数式还得用一般律。§18 因此转入数的一般概念。§19 引牛顿用量对同类单位量的抽象比来解释数。弗雷格注意到，欧几里得说明两比相等时所用的「等倍数」又把数的相等带了回来。即便另有途径说明比相等，日常计数和算方程有几个根也还须同这一定义接上。
 
 ### 1808
 
-推论　[`integralTest`](../../PhilosophyLean/FregeRussellBooks.lean#L2152)
+推论　[`integralTest`](../../PhilosophyLean/FregeRussellBooks.lean#L2169)
 
-两正单位 u、v 取自然数倍 n、p，且 n 为正。对一切正整数 m、k，m 倍的量恰等于 k 倍单位这一试验在两边相合，当且仅当 n＝p。
+取正单位 u、v，量分别是它们的 n 倍、p 倍，n 为正。对每对正整数 m、k，比较 m 倍的量是否等于 k 倍单位。两边这些比较结果都相合，当且仅当 n＝p。
 
 ~~~text
 ∀(n, p, u, v : ℕ) . 0 < n ⟶ 0 < u ⟶ 0 < v ⟶ (equalTests(n · u, u, p · v, v) ↔ n = p)
 ~~~
 
-**范围**　p 未预设正。只取整倍和比较中的相等情形，试比本身已有自然数参数。
+**范围**　从 m＝1、k＝n 的一项就能推出所求相等。这里只取自然数整倍及比较中的相等一支。用来作比较的倍数已经以自然数表示。
 
-## 设定的内容和次数
+## 同一对象设定一次、两次、三次
 
-[§20，26–27 页，接 §21](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_26>)
+[§20，第 26–27 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=49>)
 
 > Einfachheit des Begriffes der Setzung
 
-引汉克尔时，弗雷格把注意力从设定这一活动移到一次、两次、三次。保持所设内容不变，可以在发生的位置上看清所问的差别。
+汉克尔以设定这一概念本身的单纯性，说明把同一对象思考或设定一次、两次、三次的意思不能定义。弗雷格把重音放回「一次、两次、三次」。即使设定本身不能定义，仍可考察它发生的次数。以下把所设对象固定，按 §76 的办法从三次中取去一次，再从两次中取去一次。
 
 ### 1809
 
-例证　[`oneActManyPlaces`](../../PhilosophyLean/FregeRussellBooks.lean#L2166)
+例证　[`repetitionsOfOneObject`](../../PhilosophyLean/FregeRussellBooks.lean#L2184)
 
-若位置域至少有两项，能令每处都记录 a。记录 a 的位置数便不同于只数 a 自身。
+把对同一对象的三次设定分别记作 a、b、c。前两次的数紧接在只数 a 所得的数后，三次的数又紧接在前两次的数后。
 
 ~~~text
-∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a, b : A) . a ≠ b ⟶ (∃(mark : A → A) . (∀(i : A) . mark(i) = a) ∧ count(C, λ(i : A) . mark(i) = a) ≠ count(C, λ(i : A) . i = a))
+∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A,B)) (a, b, c : A) . a ≠ b ⟶ a ≠ c ⟶ b ≠ c ⟶ Counting.Next(C,Counting.count(C,λ(i : A) . i = a),Counting.count(C,λ(i : A) . i = a ∨ i = b)) ∧ Counting.Next(C,Counting.count(C,λ(i : A) . i = a ∨ i = b),Counting.count(C,λ(i : A) . i = a ∨ i = b ∨ i = c))
 ~~~
 
-**范围**　同一类型兼作位置域和内容域。没有假定动作一定恰好两次。
+**范围**　a、b、c 指各次活动，所设的对象始终不变。依次去掉 c、b，余下的概念正好各少收一次。
 
 ## 一双靴与两只靴
 
-[§25，32–33 页，接 §§22–23](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_33>)
+[§25，第 32–33 页，参看 §§22–23](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=56>)
 
 > Ein Paar Stiefel
 
-同一可见可触的情形可以说一双靴或两只靴。给一个规则整堆物的范围，看它能否为每一种分组读出正确的组数。
+第 33 页说，一双靴与两只靴可以是同一可见可触的现象。说「只」时数左靴和右靴，说「双」时把两只共成的一双列作一项。前一例所用的按组计数，在这里可以逐一指出两种说法各数到的东西。
 
 ### 1810
 
-反例　[`noReadingOfHeap`](../../PhilosophyLean/FregeRussellBooks.lean#L2175)
+例证　[`bootsAndPair`](../../PhilosophyLean/FregeRussellBooks.lean#L2208)
 
-论域至少有两物时，不存在只取被覆盖对象的谓词作输入、对每族概念都输出其数外延的函数。
+左靴和右靴各作一项，同这双靴作一项，所及都是这两只靴。数各只所得的数外延与数这一双所得的数外延相异。
 
 ~~~text
-∀(A : 𝒰[u]) (a, b : A) . a ≠ b ⟶ ¬(∃(read : (A → Prop) → ((A → Prop) → Prop) → Prop) . ∀(U : (A → Prop) → Prop) . read(λ(x : A) . ∃(F : A → Prop) . U(F) ∧ F(x)) = numberExtension(U))
+∀(A : 𝒰[u]) (left, right : A) . left ≠ right ⟶ (∀(x : A) . (∃(boot : A → Prop) . (boot = (λ(y : A) . y = left) ∨ boot = (λ(y : A) . y = right)) ∧ boot(x)) ↔ x = left ∨ x = right) ∧ numberExtension(λ(boot : A → Prop) . boot = (λ(y : A) . y = left) ∨ boot = (λ(y : A) . y = right)) ≠ numberExtension(λ(pair : A → Prop) . pair = (λ(y : A) . y = left ∨ y = right))
 ~~~
 
-**范围**　同一输入须给同一输出，与第 299 行的分组实例相冲突。
+**范围**　为了在同一层上比较按只与按双，左靴、右靴各用只收该靴的概念表示。两概念在左靴上已有不同。
 
-## 数推理格与数所用的记号
+## 记号的数与推理格的数
 
-[§24，31–32 页，参 §§68–70](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_32>)
+[§24，第 31–32 页，回读 §§68–73](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=55>)
 
 > Zahl der Zeichen
 
-数亚里士多德列出的推理格，可以把记号写在纸上。若同一所指用了几个符号，就得另查记号怎样配到所指。
+弗雷格说至多看见写下的推理格记号。即使说出「记号有四个」，也还得说明记号的数同推理格的数相等。书中以「推理格有四个」作例句。下面将所需的一一配对写明，先看怎样转移「有四个」这一断言，再把用于指称的函数写成这样的配对。
 
 ### 1811
 
-反例　[`allNamedYetUnequal`](../../PhilosophyLean/FregeRussellBooks.lean#L2184)
+推论　[`fourFiguresAndTheirSigns`](../../PhilosophyLean/FregeRussellBooks.lean#L2222)
 
-两号都指向同一对象，该指的对象无一漏掉，记号全体和所指全体的数外延依然不同。
+给出记号与推理格的一一配对，记号能一一列入四个位置，当且仅当推理格也能一一列入这四个位置。
 
 ~~~text
-∃(name : 𝔹 → 𝔹) . (∀(i : 𝔹) . name(i) = true) ∧ (∀(y : 𝔹) . y = true ⟶ (∃(i : 𝔹) . name(i) = y)) ∧ numberExtension(λ(x : 𝔹) . ⊤) ≠ numberExtension(λ(y : 𝔹) . y = true)
+∀(Sign, Figure : 𝒰) . Nonempty(Matching(Sign,Figure)) ⟶ (Nonempty(Matching(Sign,Fin(4))) ↔ Nonempty(Matching(Figure,Fin(4))))
 ~~~
 
-**范围**　「无漏」只相对于指定的单件范围。两个布尔值分别充当记号，也用来给对象编码。
+**范围**　「四」来自例句。正向把指称配对倒过来，再接到记号的编号上。反向按原方向接到推理格的编号上。
 
 ### 1812
 
-推论　[`countThroughSigns`](../../PhilosophyLean/FregeRussellBooks.lean#L2193)
+推论　[`countThroughSigns`](../../PhilosophyLean/FregeRussellBooks.lean#L2232)
 
-若从每个合条件的记号指到一个合条件的对象，异号异指且没有漏指，则两个概念的数相同。
+每个合条件的记号各指一个合条件的对象。异号异指且没有漏指，就有这两类事物的数相等。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (F, G : A → Prop) (name : Subtype(F) → Subtype(G)) . (∀(i, j : Subtype(F)) . name(i) = name(j) ⟶ i = j) ⟶ (∀(y : Subtype(G)) . ∃(i : Subtype(F)) . name(i) = y) ⟶ count(C, F) = count(C, G)
 ~~~
 
-**范围**　用指定命名函数的图作一一对应。数相等本身不足以担保眼前这份命名表合格。
+**范围**　用所给指称函数的图作一一配对，再按等数判准得到数相等。
 
-## 点线互换与几何判断
+## 点与平面的对偶和几何判断
 
-[§26，34–36 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_36>)
+[§26，第 34–36 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=58>)
 
-> In Bezug auf alle geometrische Lehrsätze
+> von vier Punkten in einer Ebene
 
-两人的几何直观可以有不同译法，几何判断却仍相合。就点线互换，先检查一条可以精确比较的判断。
+§26 以地轴、赤道谈客观性，又设想只直观射影关系的两个理性存在者。一个直观为点的，在另一个那里显为平面。前者所见的连线对应后者所见的交线。他们能在几何命题上意见相合。以下取原文「四点在同一平面上」这一项，逐个转写关联。
 
 ### 1813
 
-推论　[`dualJudgment`](../../PhilosophyLean/FregeRussellBooks.lean#L2200)
+推论　[`coplanarityAndConcurrentPlanes`](../../PhilosophyLean/FregeRussellBooks.lean#L2239)
 
-原点落在原线上当且仅当该线的对偶点落在该点的对偶线上。若每个对偶点都来自某条原线，则任意三个原点共线当且仅当对应的三条对偶线共点。
+若点在面上的关联经点面互换仍成立且可还原，每个对偶点又都来自某个平面，那么四点共面，当且仅当相应的四个平面共点。
 
 ~~~text
-∀(P, L, Q, M : 𝒰[u]) (on₁ : P → L → Prop) (on₂ : Q → M → Prop) (dualPoint : P → M) (dualLine : L → Q) . (∀(p : P) (l : L) . on₁(p, l) ↔ on₂(dualLine(l), dualPoint(p))) ⟶ (∀(q : Q) . ∃(l : L) . dualLine(l) = q) ⟶ (∀(a, b, c : P) . (∃(l : L) . on₁(a, l) ∧ on₁(b, l) ∧ on₁(c, l)) ↔ (∃(q : Q) . on₂(q, dualPoint(a)) ∧ on₂(q, dualPoint(b)) ∧ on₂(q, dualPoint(c))))
+∀(Point, Plane, OtherPoint, OtherPlane : 𝒰[u]) (on : Point → Plane → Prop) (lies : OtherPoint → OtherPlane → Prop) (asPlane : Point → OtherPlane) (asPoint : Plane → OtherPoint) . (∀(x : Point) (s : Plane) . on(x,s) ↔ lies(asPoint(s),asPlane(x))) ⟶ (∀(y : OtherPoint) . ∃(s : Plane) . asPoint(s) = y) ⟶ (∀(a, b, c, d : Point) . (∃(s : Plane) . on(a,s) ∧ on(b,s) ∧ on(c,s) ∧ on(d,s)) ↔ (∃(y : OtherPoint) . lies(y,asPlane(a)) ∧ lies(y,asPlane(b)) ∧ lies(y,asPlane(c)) ∧ lies(y,asPlane(d))))
 ~~~
 
-**范围**　从共点回到共线要能找回原线。仅证这一种判断，允许有点重合。
+**范围**　从共同平面得到共同点只用正向转写。从共同点返回，先须找出同它相应的平面。
 
-## 二与各人所有的表象
+## 我的二、你的二和各自的表象
 
-[§27，36–38 页及注，参 §§92–93](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_37>)
+[§27，第 36–38 页及注，参看 §§92–93](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=60>)
 
 > Die Vorstellung eines Andern
 
-弗雷格以各人所有的表象来检验对数的解释。这里用一一对应认出同一个数，再给每一项指定唯一的持有人。
+若二就是表象，弗雷格说，别人的表象已经因属于别人而有别，因而会有许许多个「二」。这一步可以从「我的」「你的」逐项追到表象有别。再将各自的表象同所想到的数分写，便能看清，数的同一所凭的是等数关系，原先分辨表象的理由仍然在。
 
 ### 1814
 
-推论　[`privateTokens`](../../PhilosophyLean/FregeRussellBooks.lean#L2215)
+推论　[`imagesOfTheSameNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L2257)
 
-若两概念等数，且每个数值被指定唯一持有人，就不能将两次所得分别指定给两个不同的人。
+两个表象分属不同的人，它们就是不同的表象。若借它们想到的分别是两个等数概念的数，则所想的数相同。
 
 ~~~text
-∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (F, G : A → Prop) . Equinumerous(F, G) ⟶ (∀(owner : B → A) (a, b : A) . a ≠ b ⟶ ¬(owner(count(C, F)) = a ∧ owner(count(C, G)) = b))
+∀(A, Person, Image : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A,B)) (F, G : A → Prop) (owner : Image → Person) (meant : Image → B) (mine, yours : Image) . owner(mine) ≠ owner(yours) ⟶ meant(mine) = Counting.count(C,F) ⟶ meant(yours) = Counting.count(C,G) ⟶ Equinumerous(F,G) ⟶ mine ≠ yours ∧ meant(mine) = meant(yours)
 ~~~
 
-**范围**　持有关系函数化是为试验私人表象的读法。同一对象可被两人思及仍未受限。
+**范围**　先按 §27 的说法以所属的人区分表象，再用 §§68–73 的配对说明数相同。所表之数在此已另行给定。
 
-## 以复多释数遗漏的零和一
+## 用「多」来说明数会略去零和一
 
-[§28，38–39 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_38>)
+[§28，第 38–39 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=61>)
 
 > die Zahlen 0 und 1
 
-弗雷格在这里并举零和一。下面用至少有两项来确定「多」的门槛。
+用 Menge、Vielheit 或 Mehrheit 解释数，若把这些字理解为复多，零和一便被排除。第 39 页又指出即使给三颗星、三个指头、七颗星各起个名字，也得能在用语中分辨数这一成分。以下就复多这一读法，把所排除的情形算清楚。
 
 ### 1815
 
-推论　[`plurality`](../../PhilosophyLean/FregeRussellBooks.lean#L2221)
+推论　[`plurality`](../../PhilosophyLean/FregeRussellBooks.lean#L2266)
 
-给定一个单件作一的代表，概念下至少有两项相异，恰好当其数既非零又非该单件之数。
+指定一个单项概念代表一。概念下至少有两项相异，恰好当它的数既非零又非一。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a : A) (F : A → Prop) . (∃(x, y : A) . F(x) ∧ F(y) ∧ x ≠ y) ↔ count(C, F) ≠ zero(C) ∧ count(C, F) ≠ count(C, λ(i : A) . i = a)
 ~~~
 
-**范围**　不要求全体有限，也没有预设数值域已经排了大小。
+**范围**　正向分别排除空和只有一项。反向先由非空取出一项，若再没有异于它的一项就得到一。两步都可直接使用 §§75–78 的判准。
 
-## 把一当作个物的属性
+## 「梭伦有智慧」与「梭伦是一个」
 
-[§29，39–41 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_40>)
+[§§29–30，第 39–41 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=63>)
 
 > ein Weiser
 
-说单位是有「一」这种属性的东西，听来像把智者释为有智慧的人。逐个检验，再把两个东西同列进来。
+可以从「梭伦有智慧」和「泰勒斯有智慧」说到「梭伦和泰勒斯有智慧」。若拿「一」当作同样加在每一物上的性质，这种合说到「梭伦和泰勒斯是一」就出了问题。把两个单项概念合看，数恰在这里发生改变。§30 再看把「一」解释为理智的一次活动，解释语中已经重见这个「一」。
 
 ### 1816
 
-例证　[`distributiveFails`](../../PhilosophyLean/FregeRussellBooks.lean#L2266)
+例证　[`distributiveFails`](../../PhilosophyLean/FregeRussellBooks.lean#L2311)
 
-所有单件概念有同一个数，合收给定的两个相异对象却没有这个数。
+各只收一人的概念都有相同的数，兼收梭伦和泰勒斯的概念却另有其数。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (s, t : A) . s ≠ t ⟶ (∀(x : A) . count(C, λ(y : A) . y = x) = count(C, λ(y : A) . y = s)) ∧ count(C, λ(y : A) . y = s ∨ y = t) ≠ count(C, λ(y : A) . y = s)
 ~~~
 
-**范围**　比较两个单件与一个双件概念。没有把二物合并成新个体。
+**范围**　s、t 分别取梭伦、泰勒斯，只须二人相异。式中还把单项概念推广到任一对象。
 
-## 狗遇上一只或许多只狗
+## 狗被一只大狗咬和追一只猫
 
-[§31，41–42 页，参 §§54–55](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_42>)
+[§§31–32，第 41–43 页，回读 §29](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=65>)
 
 > viele Hunde
 
-弗雷格举狗遇到别的狗的例子，谈到动物对一与多的不同反应。把场合和一、多分别编码，便可比较两个单项场合的反应记录和计数判断。
+狗要抵御一只狗还是许多只狗，行为可以不同。弗雷格在 §31 随后特意换了情形，狗被一只较大的狗咬，又去追一只猫。他怀疑狗是否意识到这里共有的「一」。沿着他的例子，可以把这个共同点写成两个概念各只有一项。§32 所说地球有一颗月亮，同样须数落在所说概念之下的对象。
 
 ### 1817
 
-例证　[`twoOccasions`](../../PhilosophyLean/FregeRussellBooks.lean#L7480)
+例证　[`oneDogAndOneCat`](../../PhilosophyLean/FregeRussellBooks.lean#L7691)
 
-两套反应都逐场合区分一与多。一套在两个单项场合的记录不同，一套相同。两个单件概念各自都能判为一。
+咬它的只有那只大狗，它追的只有那只猫。两个概念有别，各可说有一项，两边能一一配对。
 
 ~~~text
-∃(r, s : 𝔹 → 𝔹 → ℕ) . (∀(c : 𝔹) . r(c, true) ≠ r(c, false) ∧ s(c, true) ≠ s(c, false)) ∧ r(true, true) ≠ r(false, true) ∧ s(true, true) = s(false, true) ∧ says(1, λ(a : 𝔹) . a = true) ∧ says(1, λ(a : 𝔹) . a = false)
+∀(Animal : 𝒰) (bites, chased : Animal → Prop) (dog, cat : Animal) . dog ≠ cat ⟶ (∀(x : Animal) . bites(x) ↔ x = dog) ⟶ (∀(x : Animal) . chased(x) ↔ x = cat) ⟶ bites ≠ chased ∧ says(1,bites) ∧ says(1,chased) ∧ Equinumerous(bites,chased)
 ~~~
 
-**范围**　判断按模型的计数规则给出。没有以反应记录判定动物会不会数。
+**范围**　只就这两个场合说，给出共有的数量规定。狗能否意识到这个共同点，原书的措辞是「在我看来不大可能」。
 
 ### 1818
 
-反例　[`noIndividualTest`](../../PhilosophyLean/FregeRussellBooks.lean#L2296)
+反例　[`noIndividualTest`](../../PhilosophyLean/FregeRussellBooks.lean#L2337)
 
-有两个相异对象时，找不到一个个体性质，使每个非空概念恰在其下各项都有此性质时才数为一。
+有两个相异对象时，没有一项个体性质能使每个非空概念恰在各项都具有此性质时数为一。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a, b : A) . a ≠ b ⟶ ¬(∃(P : A → Prop) . ∀(F : A → Prop) . (∃(x : A) . F(x)) ⟶ (count(C, F) = count(C, λ(x : A) . x = a) ↔ (∀(x : A) . F(x) ⟶ P(x))))
 ~~~
 
-**范围**　即便去掉空概念，全体单件都要通过，任意两件合取也就会通过。
+**范围**　§29 的合说可写成全称判断。每个对象单独来数都得一，所求性质就得适合每个对象。合数两项时，这项性质仍各自适合，数目却已经变了。
 
-## 计算恰要用到单位的组成时
+## 一天能分成二十四小时
 
-[§33，43–44 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_44>)
+[§33，第 43–44 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=67>)
 
 > wieviel Stunden haben 3 Tage
 
-若要求每一个可数的东西都不可再分，问三天有多少小时便很难处理。按题给一天二十四小时，单位的组成进入解题。
+若把单位说成须当作不可分的东西，运算时却有非用到它的组成不可的情形。弗雷格出的题是一天有二十四小时，三天有多少小时。把日号和日内的时号一并记下，就能逐一数出三天的小时。
 
 ### 1819
 
-例证　[`wholeDays`](../../PhilosophyLean/FregeRussellBooks.lean#L2310)
+例证　[`wholeDays`](../../PhilosophyLean/FregeRussellBooks.lean#L2351)
 
-三种日号与每天二十四个时号组成的有序对，同七十二个连续位置有一一配对。
+三种日号各配二十四个时号，所得各对同七十二个连续位置一一相配。
 
 ~~~text
 Nonempty(Matching(Fin(3) × Fin(24), Fin(72)))
 ~~~
 
-**范围**　用商、余数解码。约定各日等长，未从这里推导历法。
+**范围**　从零起编号。日号乘二十四再加时号给出连续编号，以商和余数找回日期和时刻。
 
-## 撇开黑白，猫还剩几只
+## 略去毛色所得的猫概念
 
-[§§34–35，44–46 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_45>)
+[§§34–35，第 44–46 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=68>)
 
 > weissen und einer schwarzen Katze
 
-抽去毛色得到一个猫概念。两只猫都能归到它下面，把握同一概念这件事本身却没有把两只变成一只。
+按托梅的说法在考察个体时抽去彼此相异的标志，弗雷格说，这样可以得到一个共同概念。白猫和黑猫都在「猫」这个概念之下，各自的毛色依旧，猫也仍然有别。到下一页他说「只得一个」，所指正是抽象得到的概念。
 
 ### 1820
 
-推论　[`twoCats`](../../PhilosophyLean/FregeRussellBooks.lean#L2324)
+例证　[`whiteAndBlackCat`](../../PhilosophyLean/FregeRussellBooks.lean#L2367)
 
-若 p、q 都是猫，一白一不白，猫的数既不为零也不为一。
+p 是白猫，q 是黑猫且没有 p 的白色。两猫有别。只数这里两只归在「猫」下的对象，所得的数紧接在单数 p 所得的数之后。
 
 ~~~text
-∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (cat, white : A → Prop) (p, q : A) . cat(p) ⟶ cat(q) ⟶ white(p) ⟶ ¬white(q) ⟶ count(C, cat) ≠ zero(C) ∧ count(C, cat) ≠ count(C, λ(x : A) . x = p)
+∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A,B)) (cat, white, black : A → Prop) (p, q : A) . cat(p) ⟶ cat(q) ⟶ white(p) ⟶ black(q) ⟶ (black(q) ⟶ ¬white(q)) ⟶ p ≠ q ∧ Counting.Next(C,Counting.count(C,λ(x : A) . x = p),Counting.count(C,λ(x : A) . cat(x) ∧ (x = p ∨ x = q)))
 ~~~
 
-**范围**　毛色足以见其有别。既未断定 q 为黑，也未排除第三只。
+**范围**　由实例的毛色差别得 p 与 q 相异。再用 §76，去掉 q 后所收恰为 p。这里没有把「猫」的全部实例限作两只。
 
-## 一的反复书写与所指的数目
+## 重复写一与再次指称同一对象
 
-[§§36–39，46–51 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_48>)
+[§§36–39，第 46–51 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=71>)
 
 > Wiederholung der Idee einer Einheit
 
-重复一次单位观念，可以得到两个出现位置。要由此数出两个对象，所指是否同一就无法靠重复掠过。
+杰文斯给各个一添撇号。弗雷格指出，若单凭书写位置不同便要算作异指，就连「一等于一」也无法照常使用。§37 转引洛克和莱布尼茨谈反复与结合，到 §38 以「一和一和一」说明，列举同一对象多次时，若只看列到的对象，所列仍只有一项。
 
 ### 1821
 
-推论　[`repeatedOne`](../../PhilosophyLean/FregeRussellBooks.lean#L2330)
+概念与条件　[`oneNamedThreeTimes`](../../PhilosophyLean/FregeRussellBooks.lean#L2386)
 
-两个位置所指的全体恰数为一，当且仅当两处指同一对象。
+把三处所指列在一起，所得的数同只列第一处相等，当且仅当三处都指同一个对象。
 
 ~~~text
-∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (name : 𝔹 → A) . count(C, λ(x : A) . ∃(i : 𝔹) . name(i) = x) = count(C, λ(x : A) . x = name(true)) ↔ name(false) = name(true)
+∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A,B)) (x, y, z : A) . Counting.count(C,λ(a : A) . a = x ∨ a = y ∨ a = z) = Counting.count(C,λ(a : A) . a = x) ↔ x = y ∧ y = z
 ~~~
 
-**范围**　按所指成类。若数出现位置，两个位置原来就不同。
+**范围**　在 §38 所举的「一和一和一」中三处都指一，正适用这一结果。第 50 页「一加一加一等于三」里的加号另有用法。
 
 ### 1822
 
-推论　[`coalescence`](../../PhilosophyLean/FregeRussellBooks.lean#L2856)
+推论　[`coalescence`](../../PhilosophyLean/FregeRussellBooks.lean#L2912)
 
 任给一族名称并选定其中一名，所指全体数为一恰当各名都与它同指。
 
@@ -622,2017 +622,2017 @@ Nonempty(Matching(Fin(3) × Fin(24), Fin(72)))
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (I : 𝒰[v]) (name : I → A) (i : I) . count(C, λ(x : A) . ∃(j : I) . name(j) = x) = count(C, λ(x : A) . x = name(i)) ↔ (∀(j : I) . name(j) = name(i))
 ~~~
 
-**范围**　选定一项排除了空族。名称可以无限多。
+**范围**　选定一项给出非空的保证。对任一位置取其所指，同指定位置的所指相比较，便从上一条的三项推广到一般情形。
 
-## 带撇号的单位与减法
+## 带撇号的一与三个根的数值
 
-[§38，49–50 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_49>)
+[§38，第 49–50 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=72>)
 
 > Was würde aber das Ergebniss
 
-按杰文斯的写法，逐项算出从三件中拿掉第二、第三件和拿掉第四、第五件的结果。再看方程有三个根时根的数目与根值的用法。
+从带一、二、三撇的三项中删去后两项，余下第一项。若改用四撇和五撇，原来三项里找不到它们。弗雷格借此说明把各个一解释为各个所数对象会怎样改变减法。再看他的第二个例子，某方程的三个根分别是二、五、四。若三个带撇号的一就分别指这三个根，原来的加式便得照根值来算。
 
 ### 1823
 
-反例　[`removalNotSubtraction`](../../PhilosophyLean/FregeRussellBooks.lean#L2925)
+反例　[`removalNotSubtraction`](../../PhilosophyLean/FregeRussellBooks.lean#L2981)
 
-只给两份无重复表的项数，没有一个二元运算对所有表都能算出从第一表删去第二表所列对象后的项数。
+只给两份无重复表的项数，不能总由这两个数算出从第一表删去第二表所列对象后的项数。
 
 ~~~text
 ∀(B : 𝒰[v]) (C : Counting(ℕ, B)) . ¬(∃(op : B → B → B) . ∀(xs, ys : List(ℕ)) . once(xs) ⟶ once(ys) ⟶ op(count(C, entries(xs)), count(C, entries(ys))) = count(C, λ(i : ℕ) . entries(xs, i) ∧ ¬entries(ys, i)))
 ~~~
 
-**范围**　从同一三项表删去其中两项，或指定两项都在表外。未要求被删表包含在原表中。
+**范围**　用自然数标出撇号数。从［1，2，3］删［2，3］只留一项，删［4，5］三项全留。两张删除表等数，删后的表却不等数。
 
 ### 1824
 
-反例　[`rootsNotSum`](../../PhilosophyLean/FregeRussellBooks.lean#L2946)
+例证　[`threeRootsAndEleven`](../../PhilosophyLean/FregeRussellBooks.lean#L3002)
 
-三个不同自然数的个数不能决定它们的和。
+二、五、四同一、二、三这三个位置等数。把根值相加得十一，同三个一相加所得的数不等。
 
 ~~~text
-∀(B : 𝒰[v]) (C : Counting(ℕ, B)) . ¬(∃(s : B → ℕ) . ∀(a, b, c : ℕ) . once(a ∷ b ∷ c ∷ []) ⟶ s(count(C, entries(a ∷ b ∷ c ∷ []))) = (a + b) + c)
+∀(B : 𝒰[v]) (C : Counting(ℕ,B)) . Counting.count(C,entries(2 ∷ 5 ∷ 4 ∷ [])) = Counting.count(C,entries(1 ∷ 2 ∷ 3 ∷ [])) ∧ 2 + 5 + 4 = 11 ∧ 2 + 5 + 4 ≠ 1 + 1 + 1
 ~~~
 
-**范围**　取书中的二、五、四和另一组三项比较。只检验列表，未重建求根过程。
+**范围**　原文把三根列作二、五、四。前项查这张无重复表有几项，后两项算原文按杰文斯的读法写出来的加式。
 
-## 位置和间隔
+## 两次相隔的长短和计数
 
-[§§40–41，51–54 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_53>)
+[§§40–41，第 51–54 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=76>)
 
 > ein psychologisches Erforderniss
 
-相继出现有助于分辨各项。在各项不变时拉大时间间隔，可以检查把时间差别本身收入数的后果。
+第 52 页引杰文斯的三枚钱币，逐一数和一同看，钱币还是三枚。若相继的只是计数活动，就须先能分辨所数各项。弗雷格进而说时间是计数的心理要求，又列出时间间隔的长短、相等和不等。这样的关系可变，同样多的时点仍可彼此配对。
 
 ### 1825
 
-例证　[`intervalFree`](../../PhilosophyLean/FregeRussellBooks.lean#L2958)
+例证　[`intervalFree`](../../PhilosophyLean/FregeRussellBooks.lean#L3010)
 
-把零号同任意正位置组成一对，换掉正位置，各对所得的数都相同。
+把起点同任一较晚的时点配成一对。换用另一个较晚的时点，所得的数相等。
 
 ~~~text
 ∀(B : 𝒰[v]) (C : Counting(ℕ, B)) (i, j : ℕ) . count(C, entries(0 ∷ (i + 1) ∷ [])) = count(C, entries(0 ∷ (j + 1) ∷ []))
 ~~~
 
-**范围**　只比较两个不同位置的计数。时间连续性和实际计数经历没有编码。
+**范围**　起点记零，两个正位置各写成后继，保证每张表都无重复。这里只取可按自然数标出的间隔。
 
-## 划记一次的条件
+## 施罗德的划记和加号
 
-[§§42–43，54–55 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_54>)
+[§§42–43，第 54–55 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=78>)
 
-> die Stelle in der Reihe
+> mit einem Strich
 
-将对象排成一列已经要能区分对象。施罗德所举的写法又要注意，一项只画一道，几个一之间画上加号，以免读成十进制的连写。
+施罗德让注意力逐次转到每个单位，各用一划「1」表示。连写 111 会被读成一百一十一，因而在其中加上加号。弗雷格指出，在这里加号先只作连接，知道「有多少个单位」也已经是写出记号的前提。划记能保存这项计数结果，正好要用到一物一划。
 
 ### 1826
 
-反例　[`unfaithfulStrokes`](../../PhilosophyLean/FregeRussellBooks.lean#L2963)
+反例　[`unfaithfulStrokes`](../../PhilosophyLean/FregeRussellBooks.lean#L3015)
 
-写两次 a 与先写 a 后写相异的 b，记录长度相同，记入的不同对象数相异。
+写两次 a 与先写 a 后写异于 a 的 b，记录一样长，记到的不同对象却不一样多。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a, b : A) . a ≠ b ⟶ len(a ∷ a ∷ []) = len(a ∷ b ∷ []) ∧ count(C, entries(a ∷ a ∷ [])) ≠ count(C, entries(a ∷ b ∷ []))
 ~~~
 
-**范围**　笔画计的是出现次数。重复是否代表同一个对象须另查。
+**范围**　施罗德说对每个单位各记一次。这里把第一张表的 a 重记一次，看这一条件在什么地方起作用。
 
 ### 1827
 
-推论　[`readWriting`](../../PhilosophyLean/FregeRussellBooks.lean#L2982)
+推论　[`readWriting`](../../PhilosophyLean/FregeRussellBooks.lean#L3039)
 
-按规定把 n 写成相间排列的一和分隔符，再读一的个数总得回 n。
+将 n 写成 n 个「1」彼此以「＋」隔开的串，再读其中「1」的个数，总得回 n。
 
 ~~~text
 ∀(n : ℕ) . readOnes(writing(n)) = n
 ~~~
 
-**范围**　布尔真码表示一，假码分隔。读后写能否复原任意串没有承诺。
+**范围**　照第 55 页末句，零就什么都不写。读到「1」才进一，连接号只把两划隔开。
 
 ### 1828
 
-推论　[`sameWriting`](../../PhilosophyLean/FregeRussellBooks.lean#L2990)
+推论　[`sameWriting`](../../PhilosophyLean/FregeRussellBooks.lean#L3047)
 
-两表各自不重记时，按长度生成的规范写法相同，当且仅当两表所列对象的数相同。
+两表各自无重复，依各自长度写出的记号相同，当且仅当表里列到的对象一样多。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (xs, ys : List(A)) . once(xs) ⟶ once(ys) ⟶ (writing(len(xs)) = writing(len(ys)) ↔ count(C, entries(xs)) = count(C, entries(ys)))
 ~~~
 
-**范围**　相同的是计数记号，不能靠它恢复对象及其排列。
+**范围**　从相同记号可以读回相同长度。用每项只记一次的条件，再将表长换成所记对象的数。
 
-## 先认出旧项，再添新划
+## 逐项记下已数过的对象
 
-[§44，55–56 页，回接 §43](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_55>)
+[§44，第 55–57 页，回读 §43](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=79>)
 
-> Zahlen-Abstraction
+> Unterschiede gleichzeitig
 
-如果准许检查某物是否已经记过，可以说明划记为什么正确。这个算法所需的相等判定，也说明了抽去特殊差别以前所做的工作。
+杰文斯主张撇开差异的性质，保留差异的存在。弗雷格说，若在合成整体前就抽去各项有别的性质，便无从分辨各项。杰文斯似乎主张等合成整体以后再作抽象。弗雷格举一万为例，说我们无法同时把握并记住这么多差异。在时间中逐项计数，所做的是确定数目。下面的算法把已数过的对象记在表中，仍须能认出某项已经记过。
 
 ### 1829
 
-辅助引理　[`recordTest`](../../PhilosophyLean/FregeRussellBooks.lean#L7502)
+辅助引理　[`recordTest`](../../PhilosophyLean/FregeRussellBooks.lean#L7716)
 
-能判定相等时，按从表尾向前的次序略过已有项，结果无重复且所收对象不变。
+能判定相等时，从表尾起逐项登记，遇到已有的项就略过，所得表无重复且所收对象不变。
 
 ~~~text
 ∀(A : 𝒰) (inst : DecidableEq(A)) (l : List(A)) . once(record(l)) ∧ entries(record(l)) = entries(l)
 ~~~
 
-**范围**　留下每个对象的最后一次出现。结论只涉及无重复和所收范围。
+**范围**　按这个方向操作，实际保留原表中每个对象的最后一次出现。可查前面记录和可判同是这项补演的条件。
 
 ### 1830
 
-推论　[`recordLength`](../../PhilosophyLean/FregeRussellBooks.lean#L7518)
+推论　[`recordLength`](../../PhilosophyLean/FregeRussellBooks.lean#L7732)
 
-给两份可判同的记录，去重后长度相等恰当原来各自所列的不同对象等数。
+给定两份能逐项判同的有限表，各自略去重记的项以后，长度相同恰好表示两表原先所列的对象等数。
 
 ~~~text
 ∀(A, B : 𝒰) (inst : DecidableEq(A)) (K : Counting(A, B)) (l, k : List(A)) . len(record(l)) = len(record(k)) ↔ count(K, entries(l)) = count(K, entries(k))
 ~~~
 
-**范围**　要求输入是有限表，允许原始记录有重复。
+**范围**　先把每表所收的对象原样保留下来，再用无重复表的计数结果。
 
-## 地球两极与列举的完整性
+## 「地球有两极」与「北极不同于南极」
 
-[§44，56–57 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_56>)
+[§44，第 56–57 页，参看 §§45–46](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=79>)
 
 > die Erde hat zwei Pole
 
-说地球有两极，北极不同于南极只给出了其中一个条件。先查两名都指极、所指有别，再查有没有漏掉别的极。
+若把杰文斯所谓差异的空形式试读为「a 异于 b」，「地球有两极」便要与「北极不同于南极」同义。弗雷格说这两句可以分开成立。要把两项的差异用于计数，还须说它们同在所数概念下并列尽其项。到一千项时，要逐对写出差异还会得到许多判断。到零和一时，甚至没有一对可写。
 
 ### 1831
 
-推论　[`poles`](../../PhilosophyLean/FregeRussellBooks.lean#L3001)
+推论　[`poles`](../../PhilosophyLean/FregeRussellBooks.lean#L3058)
 
-已知两个不同的指定对象都落在 F 下，F 与这对等数恰当每个 F 都是这两个之一。
+已知北、南二极不同，又都在所数概念下，这一概念同这对对象等数，当且仅当每一项都等于所给的二极之一。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (F : A → Prop) (n, s : A) . F(n) ⟶ F(s) ⟶ n ≠ s ⟶ (count(C, F) = count(C, entries(n ∷ s ∷ [])) ↔ (∀(x : A) . F(x) ⟶ x = n ∨ x = s))
 ~~~
 
-**范围**　已给的两项不能少，穷尽性是剩下的一问。
+**范围**　式中 n、s 分别标出指定对象。由数相等推出列尽时，依次删去 n、s，余下的数为零。
 
 ### 1832
 
-例证　[`poleCountermodels`](../../PhilosophyLean/FregeRussellBooks.lean#L3049)
+例证　[`poleCountermodels`](../../PhilosophyLean/FregeRussellBooks.lean#L3106)
 
-两个名字各指一项仍可漏掉别项。范围恰含两项时，两个名字也可同指其一。
+F 收着两名所指的相异对象，还可收别项。F 恰有两项，若只说两名所指都在其中，两个名称也可只指到同一项。
 
 ~~~text
 ∀(B : 𝒰[v]) (C : Counting(ℕ, B)) . (∃(F : ℕ → Prop) (n, s : ℕ) . F(n) ∧ F(s) ∧ n ≠ s ∧ count(C, F) ≠ count(C, entries(0 ∷ 1 ∷ []))) ∧ (∃(F : ℕ → Prop) (n, s : ℕ) . F(n) ∧ F(s) ∧ n = s ∧ count(C, F) = count(C, entries(0 ∷ 1 ∷ [])))
 ~~~
 
-**范围**　第二例刻意撤去两名各占一极的要求。例中名字未按方位解释。
+**范围**　原文在此让 a、b 未定。补演取自然数作对象，比较两句的逻辑形式。若北极、南极两名已按方位定指，须把这项根据另算进去。
 
 ### 1833
 
-辅助引理　[`pairFormula`](../../PhilosophyLean/FregeRussellBooks.lean#L3039)
+辅助引理　[`pairFormula`](../../PhilosophyLean/FregeRussellBooks.lean#L3096)
 
-每添一项就同先前各项各比一次，n＋1 项的比较总数乘二等于 (n＋1)n。
+n＋1 项逐对比较，每一无序对只列一次，所得判断总数的两倍等于 (n＋1)n。
 
 ~~~text
 ∀(n : ℕ) . 2 · pairChecks(n + 1) = (n + 1) · n
 ~~~
 
-**范围**　每一无序对只列一次。千项时是四十九万九千五百次。
+**范围**　添入末项时，同原有 n 项各比一次。第 57 页取一千项，得到 1000×999÷2，即四十九万九千五百次。
 
 **相关校读证明**　[Frege.thousand](../companion/Frege.md#s9)
 
 ### 1834
 
-反例　[`noPairReader`](../../PhilosophyLean/FregeRussellBooks.lean#L3024)
+反例　[`noPairReader`](../../PhilosophyLean/FregeRussellBooks.lean#L3081)
 
-在有对象的域里，即便给出每一对不同实例，也没有规则能单凭这张关系表对一切概念读出其数。
+只保留概念下成对相异的对象，在有对象的域中，不能由这些相异关系对每个概念读出它的数。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a : A) . ¬(∃(read : (A → A → Prop) → B) . ∀(F : A → Prop) . read(distinctPairs(F)) = count(C, F))
 ~~~
 
-**范围**　空概念和单件概念都给空关系。保留关系以外的实例清单则情形改变。
+**范围**　未收任何对象的概念同只收一个对象的概念，都给出空的成对关系，数却相异。第 57 页就此以行星的卫星数为例。
 
 **相关校读证明**　[Frege.recoverPairs](../companion/Frege.md#s10)
 
 ### 1835
 
-推论　[`constantMarkFails`](../../PhilosophyLean/FregeRussellBooks.lean#L87)
+推论　[`constantMarkFails`](../../PhilosophyLean/FregeRussellBooks.lean#L133)
 
-若概念下有两个相异对象，统一给所有实例同一个标记，凭标记相同便不能推出对象相同。
+若已有两个相异对象落在同一概念下，给各项写同一个记号之后，便不能以记号相同推出所记的是同一项。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (F : A → Prop) (x, y : A) . F(x) ⟶ F(y) ⟶ x ≠ y ⟶ (∀(mark : A → B) . (∀(a, b : A) . F(a) ⟶ F(b) ⟶ mark(a) = mark(b)) ⟶ ¬(∀(a, b : A) . F(a) ⟶ F(b) ⟶ mark(a) = mark(b) ⟶ a = b))
 ~~~
 
-**范围**　共同的标志仍可用来认出哪些东西该数，无法单凭它逐件重认。
+**范围**　把施罗德重复写的字形「1」看成共同记号。要分辨记到的是哪一项，还得用到字形之外的根据。
 
-## 国民数的改变和成员的更替
+## 时间已经进入国民这个概念
 
-[§46，59–60 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_60>)
+[§46，第 59–60 页，参看 §48](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=83>)
 
 > eine Function der Zeit
 
-说某人属于一国已经带上时间。将各时刻的隶属关系作参数，可以检查人数变化同成员变化怎样相连。
+§46 先以一丛树和五棵树、四个连和五百名士兵说明，数的改变可以来自所用概念的改变。接着看德意志帝国的国民。说某人属于帝国，已经关系到当时。改说「柏林时间 1883 年年初的德意志帝国国民」，时间就被定住了。此后多久来谈当时的国民，所数的总还是同一概念。
 
 ### 1836
 
-推论　[`membershipChange`](../../PhilosophyLean/FregeRussellBooks.lean#L3064)
+推论　[`membershipChange`](../../PhilosophyLean/FregeRussellBooks.lean#L3120)
 
-若两时刻成员数不同，至少有一个对象在两时刻的成员资格不相同。
+若两时刻的国民数不同，必有一个对象在两时刻的隶属判断不同。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (T : 𝒰[v]) (memberOf : T → A → Prop) (t, r : T) . count(C, memberOf(t)) ≠ count(C, memberOf(r)) ⟶ (∃(x : A) . ¬(memberOf(t, x) ↔ memberOf(r, x)))
 ~~~
 
-**范围**　逆否地用逐点同值推出所数相等。未说变化一定来自同一个方向。
+**范围**　若对各人所作的隶属判断都相同，两时刻所得的概念外延就相同，因而所归的数也相同。
 
 ### 1837
 
-反例　[`exchangeMembers`](../../PhilosophyLean/FregeRussellBooks.lean#L3074)
+推论　[`membershipAtTheTurnOf1883`](../../PhilosophyLean/FregeRussellBooks.lean#L3132)
 
-有两名不同对象时，能造两种成员范围，一名退出一名加入，总数却不变。
+若每次谈到当时的国民，所指总是柏林时间 1883 年年初属于该国者，那么无论何时说起，这一概念的数总相同。
 
 ~~~text
-∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a, b : A) . a ≠ b ⟶ (∃(F, G : A → Prop) . (F(a) ∧ ¬G(a)) ∧ (G(b) ∧ ¬F(b)) ∧ count(C, F) = count(C, G))
+∀(A : 𝒰[u]) (B, Time : 𝒰[v]) (C : Counting(A,B)) (member, thenMember : Time → A → Prop) (berlin1883 : Time) . (∀(t : Time) (x : A) . thenMember(t,x) ↔ member(berlin1883,x)) ⟶ (∀(t, r : Time) . Counting.count(C,thenMember(t)) = Counting.count(C,thenMember(r)))
 ~~~
 
-**范围**　两次各收一名就够。存在这样的范围，并非描述实际人口事件。
+**范围**　式中 t、r 是两次谈及的时刻，隶属所系的时刻固定为 berlin1883。逐人代入，同被固定时刻的判断相比较。
 
-## 鲸与哺乳动物
+## 从鲸的从属关系说到眼前的动物
 
-[§47，60–61 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_60>)
+[§47，第 60–61 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=83>)
 
-> dem des Säugethiers
+> alle Wallfische sind Säugethiere
 
-概念之间的从属关系可以用关于任意对象的条件句来表明。根据哪些观察承认这种从属，另有一层问题。
+「所有鲸都是哺乳动物」说出鲸这一概念从属于哺乳动物这一概念。弗雷格特意把眼前的动物算进来。单从全称句还不知道这是什么动物，要得出它是哺乳动物，还用到它是鲸这一项判断。个别观察也许是承认全称句的根据，§47 将这件事同全称句说的内容分开。
 
 ### 1838
 
-推论　[`subsumptionTest`](../../PhilosophyLean/FregeRussellBooks.lean#L3081)
+推论　[`aWhaleBeforeUs`](../../PhilosophyLean/FregeRussellBooks.lean#L3144)
 
-一个对象属于鲸，当且仅当凡包含全部鲸的谓词都适用于它。
+凡鲸都是哺乳动物。眼前这头动物是鲸。由此断定它是哺乳动物。
 
 ~~~text
-∀(A : 𝒰[u]) (whale : A → Prop) (a : A) . (∀(mammal : A → Prop) . (∀(x : A) . whale(x) ⟶ mammal(x)) ⟶ mammal(a)) ↔ whale(a)
+∀(A : 𝒰[u]) (whale, mammal : A → Prop) (a : A) . (∀(x : A) . whale(x) ⟶ mammal(x)) ⟶ whale(a) ⟶ mammal(a)
 ~~~
 
-**范围**　变量虽名 mammal，实际遍历任意谓词。反推必须允许把鲸本身也代进去。
+**范围**　全称句用 a 代入，所得仍有「a 是鲸」这个前件。用第二项判断才可取得关于 a 的结论。
 
-## 在同一名称下合看
+## 一枚塞斯退斯和一枚因佩里阿尔
 
-[§§48–51，61–64 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_62>)
+[§§48–51，第 61–64 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=85>)
 
 > Geldstück oder Münze
 
-两种钱币可以在同一概念下计数。组装更细的标志时，各自有所指的标志能否合用，要查有无同一实例。
+斯宾诺莎说，手里的 Sesterz 和 Imperial 可同称钱币，才好说手里有两枚。弗雷格赞同这一点。至于一个概念是否总得从几个对象抽象出来，§49 说也能由标志得到概念，概念之下甚至可以无物。§51 又举「地球的卫星」说明一个概念可以只有一项，书中说的钱币、卫星都是概念词。
 
 ### 1839
 
-例证　[`twoMarks`](../../PhilosophyLean/FregeRussellBooks.lean#L3087)
+例证　[`twoCoinsInHand`](../../PhilosophyLean/FregeRussellBooks.lean#L3153)
 
-在有相异二物的域里，可让 P、Q 各取一物，R 两物都取。P 与 Q 共具者数为零，P 与 R 共具者数为一。
+手中只有这两枚相异的货币，且二者都是钱币。数「手里拿着的钱币」，所得的数紧接在单数那枚 Sesterz 所得的数之后。
 
 ~~~text
-∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a, b : A) . a ≠ b ⟶ (∃(P, Q, R : A → Prop) . P(a) ∧ Q(b) ∧ R(a) ∧ R(b) ∧ count(C, λ(x : A) . P(x) ∧ Q(x)) = zero(C) ∧ count(C, λ(x : A) . P(x) ∧ R(x)) = count(C, λ(x : A) . x = a))
+∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A,B)) (held, coin : A → Prop) (sesterce, imperial : A) . sesterce ≠ imperial ⟶ (∀(x : A) . held(x) ↔ x = sesterce ∨ x = imperial) ⟶ coin(sesterce) ⟶ coin(imperial) ⟶ Counting.Next(C,Counting.count(C,λ(x : A) . x = sesterce),Counting.count(C,λ(x : A) . held(x) ∧ coin(x)))
 ~~~
 
-**范围**　构造用两个单件概念及其并。不从名称相同推断概念的全部内容相同。
+**范围**　从同一概念下取去 Imperial，留下的恰是那枚 Sesterz。手中所持与钱币这两项规定都用于确认原先数的是什么。
 
-## 四匹骏马
+## 「四匹骏马」里的四与骏
 
-[§52，64 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_64>)
+[§52，第 64 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=87>)
 
 > vier edle Rosse
 
-「骏」可以逐匹说。也将「四」逐匹试说，比较同一马群与单从其中取出一匹的情形。
+「骏」加在「马」上，限定要数的是哪些马。若把「四」也这样加进去，单从四匹骏马里牵出一匹，它身上仍该有原来那个标志，数却已变了。下式把这项检验写在同一概念和它的子概念之间。
 
 ### 1840
 
-反例　[`noNumericalAdjective`](../../PhilosophyLean/FregeRussellBooks.lean#L3098)
+反例　[`noNumericalAdjective`](../../PhilosophyLean/FregeRussellBooks.lean#L3170)
 
-给定至少含二物的概念 F，不存在一种个体性质，能对 F 的每个非空子概念 G 都以「各项皆有此性质」表达 G 与 F 等数。
+给定至少含两项的 F，没有一种个体性质能在每个非空子概念 G 上都使「各项皆有此性质」等同于「G 与 F 等数」。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (F : A → Prop) (a, b : A) . F(a) ⟶ F(b) ⟶ a ≠ b ⟶ ¬(∃(P : A → Prop) . ∀(G : A → Prop) . (∃(x : A) . G(x)) ⟶ (∀(x : A) . G(x) ⟶ F(x)) ⟶ (count(C, G) = count(C, F) ↔ (∀(x : A) . G(x) ⟶ P(x))))
 ~~~
 
-**范围**　先代 F 本身，再取一个单件。只需这些子概念就足以发生冲突。
+**范围**　在原例，F 收这四匹骏马。分别取 F 全部和其中单独一匹，已可看出困难。这个推法只需原来的马多于一匹。
 
-## 直角的条件与数零
+## 直线围成的直角等边三角形
 
-[§53，64–65 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_64>)
+[§53，第 64–65 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=87>)
 
 > rechtwinkliges, geradliniges, gleichseitiges Dreieck
 
-直角是对三角形的要求。说不存在直线围成的直角等边三角形，给整个复合概念以数零。几何条件怎样保证没有实例，则须另外推。
+直角是落在「直角三角形」之下的图形所具有的标志。说没有直线围成的直角等边三角形，数零却是给了整个概念。把这个几何例子展开，要从等边推出三角相等，还要用到直线围成的平面三角形的内角和。
 
 ### 1841
 
-推论　[`noRightEquilateral`](../../PhilosophyLean/FregeRussellBooks.lean#L3110)
+例证　[`zeroRightEquilateralTriangles`](../../PhilosophyLean/FregeRussellBooks.lean#L3183)
 
-若三角形三角之和为 180 度，则首角 90 度而三角相等的三角形数为零。
+直线围成的平面三角形内角和是两个直角，等边时三角相等。于是无论把直角放在哪个顶点，直角等边三角形的数都是零。
 
 ~~~text
-∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (triangle : A → Prop) (p, q, r : A → ℕ) . (∀(x : A) . triangle(x) ⟶ (p(x) + q(x)) + r(x) = 180) ⟶ count(C, λ(x : A) . triangle(x) ∧ p(x) = 90 ∧ p(x) = q(x) ∧ q(x) = r(x)) = zero(C)
+∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A,B)) (triangle, equilateral : A → Prop) (p, q, r : A → ℕ) (right : ℕ) . 0 < right ⟶ (∀(x : A) . triangle(x) ⟶ p(x) + q(x) + r(x) = right + right) ⟶ (∀(x : A) . triangle(x) ⟶ equilateral(x) ⟶ p(x) = q(x) ∧ q(x) = r(x)) ⟶ Counting.count(C,λ(x : A) . triangle(x) ∧ equilateral(x) ∧ (p(x) = right ∨ q(x) = right ∨ r(x) = right)) = Counting.zero(C)
 ~~~
 
-**范围**　式中只有角，没有边。等边须能推出等角，原式还选定了第一个角。补证将这层前提和三种位置写明。
+**范围**　两条几何前提明列，角度按共同单位取整数。若一角为直角，三角便都是直角，角和就会多出一个正的直角量。
 
-**相关校读证明**　[Frege.straight](../companion/Frege.md#s11) · [Frege.noBridge](../companion/Frege.md#s12)
+**相关校读证明**　[Frege.straight](../companion/Frege.md#s11) · [Frege.rightAngleAndZero](../companion/Frege.md#s12)
 
-## 说存在与从标志推出存在
+## 概念的标志、存在和唯一
 
-[§53，65 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_65>)
+[§53，第 64–65 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=88>)
 
 > der ontologische Beweis
 
-弗雷格明确说上帝存在的本体论证明未达目的。他又提醒，有时可从概念标志间接推出存在或唯一。直接把一项标志说给一个已属此概念的对象，与推得已有这样的对象，所需根据不同。
+弗雷格把肯定存在说成否定零数，并据此说关于上帝存在的本体论证明未达目的。我们能把概念的标志直接说给落在它下面的对象。至于有无对象、是否只有一个，原文在这里留下间接推论的余地。又将只有一个实例的概念合在一个高阶概念之下，「地球的卫星」这个概念便落在它之下，「天体」却不落在它之下。
 
 ### 1842
 
-例证　[`conditionalAndWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L3120)
+概念与条件　[`existenceAndTheMarks`](../../PhilosophyLean/FregeRussellBooks.lean#L3199)
 
-任给标志，都有空概念满足「其下各项都有此标志」。另一方面，自然数中使二倍等于八者恰与四的单件概念等数。
+若每个 F 都具有某标志，则有一个带这标志的 F 恰当 F 的数非零。有这样的 F 而且它是唯一的 F，恰当 F 的数是一。
 
 ~~~text
-∀(B : 𝒰[v]) (C : Counting(ℕ, B)) . (∀(P : ℕ → Prop) . ∃(F : ℕ → Prop) . (∀(x : ℕ) . F(x) ⟶ P(x)) ∧ ¬(∃(x : ℕ) . F(x))) ∧ count(C, λ(x : ℕ) . 2 · x = 8) = count(C, λ(x : ℕ) . x = 4)
+∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A,B)) (F, mark : A → Prop) (a : A) . (∀(x : A) . F(x) ⟶ mark(x)) ⟶ ((∃(x : A) . F(x) ∧ mark(x)) ↔ Counting.count(C,F) ≠ Counting.zero(C)) ∧ ((∃(x : A) . F(x) ∧ mark(x) ∧ (∀(y : A) . F(y) ⟶ y = x)) ↔ Counting.count(C,F) = Counting.count(C,λ(x : A) . x = a))
 ~~~
 
-**范围**　后例可实际提出四并证明唯一。方程是为检验间接推论所加，未形式化全篇神学论证。
+**范围**　把标志说给某项时已经有了 F 的实例。反过来要取出实例和证明唯一，分别用零和一的判准。这里的一由任一单项概念的数表示。
 
 ### 1843
 
-推论　[`secondOrderMembership`](../../PhilosophyLean/FregeRussellBooks.lean#L3130)
+推论　[`secondOrderMembership`](../../PhilosophyLean/FregeRussellBooks.lean#L3216)
 
-若地球卫星恰为 a，所有这类卫星都是天体，且另有不同天体 b，则前一概念数为一，后一概念的数异于一。
+若地球卫星恰为 a，地球卫星都是天体，且另有异于 a 的天体 b，则地球卫星的数为一，天体的数异于一。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (moon, body : A → Prop) (a, b : A) . (∀(x : A) . moon(x) ↔ x = a) ⟶ (∀(x : A) . moon(x) ⟶ body(x)) ⟶ body(b) ⟶ a ≠ b ⟶ count(C, moon) = count(C, λ(x : A) . x = a) ∧ count(C, body) ≠ count(C, λ(x : A) . x = a)
 ~~~
 
-**范围**　卫星概念从属于天体概念。落到「恰有一例」这一高阶概念之下的资格没有一同传过去。
+**范围**　这里能把「天体」说给每一颗地球卫星。把「恰有一例」说给地球卫星这个概念时，主词已换成概念，所断定的性质也随之改变。
 
-## 红物分开以后仍红
+## 红物的部分和任意续分
 
-[§54，65–67 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_66>)
+[§54，第 65–67 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=89>)
 
 > Begriff des Rothen
 
-切开一件红物，部分仍可归入「红」这个概念。要从中推出关于数目的结论，还得看这种分割是否对每个合格部分都能继续。
+§54 把单位同用来数的概念联系起来。一个音节的部分不再是这个词的音节。红物可以分割，部分仍属红物。原文由此说红物这一概念没有有限数。这里将他随后所说的「任意分割」具体取作每一合格部分之内都还有一个同样合格的真部分。
 
 ### 1844
 
-推论　[`divisibilityExcludesFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L3214)
+推论　[`divisibilityExcludesFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L3300)
 
-若真部分关系传递且无自指，非空概念下每项又都有同属此概念的真部分，这一概念的数不在有限数列内。
+若真部分关系传递且无自指，概念非空且每个实例都有同属该概念的真部分，该概念的数就不在从零起的有限数列内。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (F : A → Prop) (part : A → A → Prop) . (∀(a : A) . ¬part(a, a)) ⟶ (∀(a, b, c : A) . part(a, b) ⟶ part(b, c) ⟶ part(a, c)) ⟶ (∃(a : A) . F(a)) ⟶ (∀(a : A) . F(a) ⟶ (∃(b : A) . F(b) ∧ part(b, a))) ⟶ ¬Finite(C, count(C, F))
 ~~~
 
-**范围**　非空和每项皆可续分都用到了。形式条件只取每次至少一个合格部分。
+**范围**　由任一项起不断取更小的部分，得到彼此相异的无限列。有限数所数的概念则排不出这种列。两步各见「每部分都可以再分」一组。
 
 ### 1845
 
-反例　[`singleDivision`](../../PhilosophyLean/FregeRussellBooks.lean#L3222)
+推论　[`anUndividedInstance`](../../PhilosophyLean/FregeRussellBooks.lean#L3309)
 
-即使一个合格整体下有两个合格真部分，部分关系传递且无自指，所数仍可有限。
+若概念非空，真部分关系传递且无自指，而概念的数有限，便有一项在这个概念下再没有合格的真部分。
 
 ~~~text
-∀(B : 𝒰[v]) (C : Counting(ℕ, B)) . ∃(F : ℕ → Prop) (part : ℕ → ℕ → Prop) . Finite(C, count(C, F)) ∧ (∀(a : ℕ) . ¬part(a, a)) ∧ (∀(a, b, c : ℕ) . part(a, b) ⟶ part(b, c) ⟶ part(a, c)) ∧ F(0) ∧ F(1) ∧ F(2) ∧ part(1, 0) ∧ part(2, 0)
+∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A,B)) (F : A → Prop) (part : A → A → Prop) . (∀(a : A) . ¬part(a,a)) ⟶ (∀(a, b, c : A) . part(a,b) ⟶ part(b,c) ⟶ part(a,c)) ⟶ (∃(a : A) . F(a)) ⟶ Counting.Finite(C,Counting.count(C,F)) ⟶ (∃(a : A) . F(a) ∧ ¬(∃(b : A) . F(b) ∧ part(b,a)))
 ~~~
 
-**范围**　用三项只分一层，不能据此反驳可无限续分的情形。
+**范围**　从「没有这样的一项」可以给每项再找到一个合格真部分，从而回到上一条。这里的不可再分专就同一概念而言。
 
-## Zahl 一词的字母和音节
+## Zahl 的字母和音节
 
-[§54，66–67 页，回接 §46](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_66>)
+[§54，第 66–67 页，回读 §§46、53](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=89>)
 
 > Silbe des Wortes Zahl
 
-Zahl 这个词的 Z、a、h、l 逐字母分开，按音节却是一个整体。字母的位置都在里面，单个字母没有成为这个词的音节。
+若数 Zahl 一词的字母，就要把 Z 与 a、a 与 h 逐一分开。若数这个词的音节，全词才是一个音节。按后一概念分开的各部分已不再是这词的音节。同页还说到木星的卫星，I、II、III、IV 各有别，数它们所依据的单位同为「木星的卫星」这个概念。
 
 ### 1846
 
-例证　[`wordZahl`](../../PhilosophyLean/FregeRussellBooks.lean#L7525)
+例证　[`wordZahl`](../../PhilosophyLean/FregeRussellBooks.lean#L7739)
 
-四个位置上能作两族分组，都覆盖每个位置，字母组不数为一，音节组数为一，而且无一字母组属于音节组。
+Z、a、h、l 各占一个位置。把各位置分别成组与合成全词，两种分法都覆盖全词。字母组的数异于一，音节组的数是一，没有单个字母组也是这词的音节。
 
 ~~~text
 ∃(letters, syllables : (Fin(4) → Prop) → Prop) . (∀(x : Fin(4)) . (∃(F : Fin(4) → Prop) . letters(F) ∧ F(x)) ∧ (∃(F : Fin(4) → Prop) . syllables(F) ∧ F(x))) ∧ ¬says(1, letters) ∧ says(1, syllables) ∧ (∀(F : Fin(4) → Prop) . letters(F) ⟶ ¬syllables(F))
 ~~~
 
-**范围**　原式对字母只排除一。补证 fourMarks 另按整句规则逐件验为四。
+**范围**　以四个位置为对象。这里先用两个不同位置排除一。附证 fourMarks 再逐一列尽，按 §55 的整句规则验出四个字母组。
 
 **相关校读证明**　[Frege.fourMarks](../companion/Frege.md#s13)
 
 ### 1847
 
-推论　[`existsIff`](../../PhilosophyLean/FregeRussellBooks.lean#L269)
+推论　[`existsIff`](../../PhilosophyLean/FregeRussellBooks.lean#L323)
 
-有对象落在概念下，当且仅当该概念的数不同于零。
+有对象落在概念下，当且仅当这个概念的数异于零。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (F : A → Prop) . (∃(x : A) . F(x)) ↔ count(C, F) ≠ zero(C)
 ~~~
 
-**范围**　用已取定的计数准则和空概念之数。单单有一个概念表达式不担保左边成立。
+**范围**　§46 用金星有零颗卫星说明，即使没有卫星，仍可对「金星的卫星」这个概念作断定。§53 给出存在的说法，§§74–75 则据等数说明它。
 
-## 从零、一到不定的 n
+## 逐句解释零、一和再加一
 
-[§§55–56，67–68 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_67>)
+[§§55–56，第 67–68 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=90>)
 
 > unter F fallend, aber nicht a
 
-以没有对象落在 F 下释零，继而试释一与后继。把确定的数词换作不定的 n，须交代可以填进这个位置的范围。
+§55 先用全称否定解释「数零归于这个概念」，再给出非空和至多一项两个条件解释一。说 n＋1 时，取出一项，余下概念有 n 项。弗雷格承认这样能逐次说明一加一、一加一加一等说法的意义。到不定的 n，说明中还用着「数 n 归于这个概念」，而这恰是有待说明的说法。
 
 ### 1848
 
-概念与条件　[`saysOne`](../../PhilosophyLean/FregeRussellBooks.lean#L3764)
+概念与条件　[`saysOne`](../../PhilosophyLean/FregeRussellBooks.lean#L3846)
 
-按删项规则，「F 有一个」等价于并非每物都不在 F 下，且任意两个落在它下面的对象必相同。
+按逐次删项的规则说 F 有一项，等价于并非每物都不在 F 下，并且任意两项若都在 F 下就相同。
 
 ~~~text
 ∀(A : 𝒰[u]) (F : A → Prop) . says(1, F) ↔ ¬(∀(x : A) . ¬F(x)) ∧ (∀(x, y : A) . F(x) ⟶ F(y) ⟶ x = y)
 ~~~
 
-**范围**　从否定全无到给出一项用经典推理。删项次数仍是外部自然数。
+**范围**　从否定全无到给出一项用经典推理。由该项以外什么也不剩，得到至多一项。逆向则把唯一的一项取出。
 
 ### 1849
 
-反例　[`duplicateValues`](../../PhilosophyLean/FregeRussellBooks.lean#L3779)
+推论　[`clausesForSuccessiveNumerals`](../../PhilosophyLean/FregeRussellBooks.lean#L3861)
 
-可有一套赋数关系和后继，指定的零、一及对任意标签的后继条件都满足，同一个概念仍获两个不同标签。
+若一列数词中起首的句子按零解释，每前进一步按取出一项解释，则每个有限步骤所得的数词句都同相应的逐次删项条件等义。
 
 ~~~text
-∀(A : 𝒰[u]) . ∃(has : (A → Prop) → ℕ × 𝔹 → Prop) (s : ℕ × 𝔹 → ℕ × 𝔹) . (∀(F : A → Prop) . has(F, ⟨0, false⟩) ↔ (∀(x : A) . ¬F(x))) ∧ (∀(F : A → Prop) . has(F, ⟨1, false⟩) ↔ ¬(∀(x : A) . ¬F(x)) ∧ (∀(x, y : A) . F(x) ⟶ F(y) ⟶ x = y)) ∧ s(⟨0, false⟩) = ⟨1, false⟩ ∧ (∀(F : A → Prop) (n : ℕ × 𝔹) . has(F, s(n)) ↔ (∃(x : A) . F(x) ∧ has(without(F, x), n))) ∧ (∃(F : A → Prop) (i, j : ℕ × 𝔹) . has(F, i) ∧ has(F, j) ∧ i ≠ j)
+∀(A : 𝒰[u]) (N : 𝒰[v]) (has : (A → Prop) → N → Prop) (term : ℕ → N) . (∀(F : A → Prop) . has(F,term(0)) ↔ (∀(x : A) . ¬F(x))) ⟶ (∀(F : A → Prop) (n : ℕ) . has(F,term(n + 1)) ↔ (∃(x : A) . F(x) ∧ has(without(F,x),term(n)))) ⟶ (∀(n : ℕ) (F : A → Prop) . has(F,term(n)) ↔ says(n,F))
 ~~~
 
-**范围**　把每个步数复制成两条带色的链，计数条件不看颜色。没有要求从指定零生成全部标签。
+**范围**　n 在这里数的是展开了几步。步骤给定后就能解释相应的整句。要说「归于 F 的那个数」还须有对象的同一判准，并须说明这个数唯一。
 
-## 恺撒与数的同一判准
+## 归于 F 的那个数与恺撒
 
-[§56，68 页。参 §§66–68](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_68>)
+[§56，第 68 页，参看 §§66–68、107](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=91>)
 
 > Julius Caesar
 
-同一概念给出的数须唯一。另一个困难在于，能否把一个已知对象认作某个数。以下已要求每个概念单值，试验等数准则能否排定与普通名字的同一。
+§56 明列两处不够。若 a 与 b 都作为数归于 F，怎样得出 a＝b，关系到能否说「归于 F 的那个数」。又如以尤利乌斯·恺撒代入，一个概念有无可能以他为数，原来的解释也无从判断。下列推演先用 §§68–73 的等数判准补出唯一。再将数项之间的等式保持不变，检查这会给一般对象同数项之间的比较留下多少余地。
 
 ### 1850
 
-例证　[`mixedIdentity`](../../PhilosophyLean/FregeRussellBooks.lean#L107)
+推论　[`numericalAttributionIsSingleValued`](../../PhilosophyLean/FregeRussellBooks.lean#L154)
 
-给定计数实现和概念 F，将数值域加一维标签后，有两个合规实现，对同一个对象是否为 F 的数给相反答案。
+若每个概念都有数，把各自所归的数相同与两概念等数等同起来，就能把「a 作为数归于 F」写成「a 等于由 F 唯一决定的数」。反过来有了满足等数判准的计数函数，也就能还原原来的判准。
 
 ~~~text
-∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (F : A → Prop) . ∃(c, d : Counting(A, B × 𝔹)) (outsider : B × 𝔹) . count(c, F) = outsider ∧ count(d, F) ≠ outsider
+∀(A : 𝒰[u]) (B : 𝒰[v]) (has : (A → Prop) → B → Prop) . (∀(F : A → Prop) . ∃(a : B) . has(F,a)) ⟶ ((∀(F, G : A → Prop) (a, b : B) . has(F,a) ⟶ has(G,b) ⟶ (a = b ↔ Equinumerous(F,G))) ↔ (∃(C : Counting(A,B)) . ∀(F : A → Prop) (a : B) . has(F,a) ↔ a = Counting.count(C,F)))
 ~~~
 
-**范围**　另选的对象在第一个实现中正是数。变量 outsider 没有预先保证它在两边都不是数。
+**范围**　令两个概念都取 F，凭 F 同自身等数即得 a＝b。存在另列为前提，证明用选择取定各概念的代表。这里已借用 §56 之后的判准。
 
 ### 1851
 
-例证　[`caesarQuestion`](../../PhilosophyLean/FregeRussellBooks.lean#L1548)
+例证　[`caesarQuestion`](../../PhilosophyLean/FregeRussellBooks.lean#L1610)
 
-以自然数为对象，两种实现同意全部数项之间的等号。对象代码零在一种实现是某个数，在另一种从不充当数。
+在以自然数为对象的两种解释中，数项与数项的等式逐一相合。对象 0 在第一种是某个数，在第二种没有任何概念以它为数。
 
 ~~~text
 (∀(F, G : ℕ → Prop) . count(sameDomain, F) = count(sameDomain, G) ↔ count(spareObject, F) = count(spareObject, G)) ∧ (∃(F : ℕ → Prop) . count(sameDomain, F) = 0) ∧ ¬(∃(F : ℕ → Prop) . count(spareObject, F) = 0)
 ~~~
 
-**范围**　模型里代码零指向无限数的那一类。勿与空概念的数混淆。
+**范围**　这是下文同域构造的一个用处。第一种解释的 0 是无穷概念的数的代表，空概念的数则用 1 代表。普通名称在两种解释中保有同一所指。
 
 ### 1852
 
-推论　[`fixedDomainCaesar`](../../PhilosophyLean/FregeRussellBooks.lean#L2244)
+推论　[`fixedDomainCaesar`](../../PhilosophyLean/FregeRussellBooks.lean#L2289)
 
-给定一个数也在原对象域中的计数实现，任取 F 和指定对象，都能在原域重配数值，使 F 的数一次命中它、一次避开它。
+若所有数都取自对象域，任给 F 和指定对象，都可以在同一个域上重新指派数，使 F 一次以该对象为数，一次另有其数，两次都保持等数判准。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) (F : A → Prop) (caesar : A) . ∃(D, E : Counting(A, A)) . count(D, F) = caesar ∧ count(E, F) ≠ caesar
 ~~~
 
-**范围**　这里只保证第二种重配让 F 避开，其他概念仍有可能命中。
+**范围**　这里只比较一个给定的 F。另用其他概念的数与这个对象比较，结果还要看新的指派。
 
 ### 1853
 
-辅助引理　[`shiftProperties`](../../PhilosophyLean/FregeRussellBooks.lean#L2346)
+辅助引理　[`shiftProperties`](../../PhilosophyLean/FregeRussellBooks.lean#L2403)
 
-若列中各项互异，把每项送到后继、其余对象不动，所得映射为单射且完全略过原首项。
+若一列对象彼此相异，把每项送到后继、其余对象不动，所得映射为单射且略过原首项。
 
 ~~~text
 ∀(A : 𝒰[u]) (f : ℕ → A) . (∀(i, j : ℕ) . f(i) = f(j) ⟶ i = j) ⟶ (∀(x, y : A) . shift(f, x) = shift(f, y) ⟶ x = y) ∧ (∀(x : A) . shift(f, x) ≠ f(0))
 ~~~
 
-**范围**　先给一条以自然数编号的无重复列。离列对象不能同列内对象撞值。
+**范围**　给定一列由自然数编号的对象。列中对象变动后仍留在列中，因而不与列外的对象重合。此步用来构成下一条所需的指派。
 
 ### 1854
 
-推论　[`caesarRange`](../../PhilosophyLean/FregeRussellBooks.lean#L2381)
+推论　[`caesarRange`](../../PhilosophyLean/FregeRussellBooks.lean#L2438)
 
-同域计数一旦给定，就能另作两种同域实现，指定对象在其一是 F 的数，在其二不是任何概念的数。
+若已有同域的计数函数，就能另作两种同域指派，指定对象在其一是 F 的数，在其二不是任何概念的数。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) (F : A → Prop) (caesar : A) . ∃(D, E : Counting(A, A)) . count(D, F) = caesar ∧ (∀(G : A → Prop) . count(E, G) ≠ caesar)
 ~~~
 
-**范围**　利用同域计数所迫出的无穷列腾出位置，再换到指定对象。未把外延成员解释也同时固定。
+**范围**　同域计数给出一列互异的有限数。先用上一条留出一个对象，再把这个位置和指定对象对换。所保留的条件是数相等恰当概念等数。§68 对概念外延的解释尚未用来指定数是哪一个对象。
 
-## 木星有四颗卫星的两种说法
+## 「木星卫星的数是四」是一个等式
 
-[§57，68–69 页，对读 §§76–83](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_69>)
+[§57，第 68–69 页，参看 §§54–56、76–83](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=92>)
 
 > die Zahl der Jupitersmonde ist vier
 
-弗雷格把书中的计数句改写为「木星卫星的数是四」。这里的「是」使两个对象项相等。要把删项式的整句用法接到这种等式，需要能逐项指出数列中的对象。
+照 §57 的例句，从「木星有四颗卫星」改说「木星卫星的数是四」，这里的「是」意为同一。「木星卫星的数」与「四」这两个表达式指同一个对象。要把 §55 的整句解释同这一等式接起来，还得在从零开始的列上逐步找到这些数。
 
 ### 1855
 
-推论　[`saysIffCount`](../../PhilosophyLean/FregeRussellBooks.lean#L3792)
+推论　[`saysIffCount`](../../PhilosophyLean/FregeRussellBooks.lean#L3880)
 
-给定同域计数，对任何自然数步数 n，按删项说 F 有 n 个，恰当 F 的数等于从零算起第 n 步的对象。
+给定同域计数，按删去一项的办法说 F 有 n 项，当且仅当 F 的数等于从零出发走 n 步所得的对象。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) (n : ℕ) (F : A → Prop) . says(n, F) ↔ count(C, F) = term(fromFrege(C), n)
 ~~~
 
-**范围**　借用后文的后继和计数定理。木星例沿用原文说法，不据此断言今日统计数。
+**范围**　零步用空概念的判准。每进一步使用对应数有后项和前后项各自的唯一性。代入第 69 页的原句时取 n＝4。
 
-## Gold 的印字与字母数
+## 从印出的 Gold 数到四个字母
 
-[§58，69–70 页及注 79](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_70>)
+[§58，第 69–70 页及页下注](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=93>)
 
 > Buchstabe des Wortes Gold
 
-在心中保持 Gold 这个印字的样子，问到字母有多少，未必要让图像更清楚。须知道在数什么。
+印出来的 Gold 原样在心里浮现。直到把「这个词的字母」这个概念加进来，才数出四。心里的字样可以全无改变。弗雷格又说骰子的点子彼此相似，相关概念很容易随之出现，以致不容易注意到这一步。
 
 ### 1856
 
-例证　[`gold`](../../PhilosophyLean/FregeRussellBooks.lean#L3814)
+例证　[`fourLettersInGold`](../../PhilosophyLean/FregeRussellBooks.lean#L3905)
 
-Gold 转成字符表长度为四，所含字符的数不同于只收大写 G 的数。
+Gold 有四个字符位置，没有重复字母。按整句的删项规则，「出现在 Gold 中的字母」有四个。
 
 ~~~text
-∀(B : 𝒰[v]) (C : Counting(Char, B)) . len(String.toList("Gold")) = 4 ∧ count(C, entries(String.toList("Gold"))) ≠ count(C, entries(Char.ofNat(71) ∷ []))
+len(String.toList("Gold")) = 4 ∧ once(String.toList("Gold")) ∧ says(4,entries(String.toList("Gold")))
 ~~~
 
-**范围**　四个字母互异。本例的大写对照是增设的，字符串只固定字样。
+**范围**　依次取出 G、o、l、d，所得概念已无实例。这个词恰好各字母只出现一次，故这里以出现过的字母作对象就能数到四。
 
-## 内心图像与句中成分
+**相关校读证明**　[Frege.goldAndFourPips](../companion/Frege.md#s14)
 
-[§§59–61，70–72 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_71>)
+## 「此时看不见星星」这一整句
+
+[§§58–61，第 70–72 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=94>)
 
 > den logischen Bestandtheilen
 
-弗雷格提出整句有意义，各部分由此获得内容，内在图像无须逐个配齐逻辑成分。下例以两种图像解释只含等号、假和蕴涵的句子，逐项核对真值。
+要在心中呈现零颗看得见的星，或许会想到满天云。弗雷格说，其中并没有分别对应于「星」和「零」的成分，却足以引人作出「此时看不见一颗星」的判断。到 §60 他说，须看整个句子，心里的图像无须与判断的逻辑成分逐个相配。
 
 ### 1857
 
-推论　[`pictures`](../../PhilosophyLean/FregeRussellBooks.lean#L7466)
+概念与条件　[`noVisibleStars`](../../PhilosophyLean/FregeRussellBooks.lean#L7681)
 
-任取所指赋值和两值图像赋值，所有句子的真值都相合，恰当任意两项在两边同指与否都相合。
+此时看得见的星数为零，恰当任取一个对象，若它是星，它此时就不可见。
 
 ~~~text
-∀(A, B, N : 𝒰) (u : A → B) (v : N → B) (i : A → 𝔹) (j : N → 𝔹) . (∀(p : Sentence(A, N)) . truth(u, v, p) ↔ truth(i, j, p)) ↔ (∀(x, y : A ⊎ N) . value(u, v, x) = value(u, v, y) ↔ value(i, j, x) = value(i, j, y))
+∀(A, B : 𝒰) (C : Counting(A,B)) (star, visible : A → Prop) . Counting.count(C,λ(x : A) . star(x) ∧ visible(x)) = Counting.zero(C) ↔ (∀(x : A) . star(x) ⟶ ¬visible(x))
 ~~~
 
-**范围**　包括两类名之间的等号。两值限制来自模型，判准只及真值，不判定意义相同。
+**范围**　先把「星」和「此时可见」用于同一个对象，再对整个概念用零的判准。原文的满天云是可能引发判断的景象。
 
-**相关校读证明**　[Frege.threePictures](../companion/Frege.md#s14)
+## 数在等式两边的重认
 
-## 在等式两侧重认
-
-[§§62–63，73–74 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_73>)
+[§§62–63，第 73–74 页，参看 §§65–66](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=96>)
 
 > Sinn einer Zahlengleichung
 
-§62 讨论数在没有相应表象和直观时的给出。既已把数当独立对象来用，便要能重认同一个数。可以先用一个已有的关系来判定两个数项相等。
+若记号 a 指一个对象，就须有判准来决定 b 是否与 a 同一，虽未必每回都能运用它。弗雷格从解释两个概念的数相同这一整句出发，转引休谟的逐项对应说。下式把已得到同一判准的等式放回条件句中使用，留待 §66 再看与别种名称的比较。
 
 ### 1858
 
-推论　[`internalAgreement`](../../PhilosophyLean/FregeRussellBooks.lean#L3851)
+推论　[`internalAgreement`](../../PhilosophyLean/FregeRussellBooks.lean#L3950)
 
-两种取值都让 R 恰好对应值相等，普通名字解释不变，则每个只在同类项之间作等式的句子在两边同真同假。
+两种指派都以取值相等表达同一关系 R，普通名字的所指固定，则凡只在同类项之间作等式的句子，两边真值相同。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (N : 𝒰[w]) (R : A → A → Prop) (d, e : A → B) . presents(R, d) ⟶ presents(R, e) ⟶ (∀(name : N → B) (p : Sentence(A, N)) . internal(p) ⟶ (truth(d, name, p) ↔ truth(e, name, p)))
 ~~~
 
-**范围**　两种等式可出现在同一个条件句里，但等号两边不能跨类。
+**范围**　等式可以置于条件句的前件或后件。这里限于等式、矛盾和条件式所成的句子。含有「F 的数等于某个普通名字的所指」这种等式的句子另见后文。
 
-## 由平行改读为方向同一
+## 从平行判断分出方向项
 
-[§64，74–75 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_75>)
+[§64，第 74–75 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=98>)
 
 > Wir zerspalten den Inhalt
 
-将平行判断重新切分，分给两条线各一个方向项，再用一般等号联结。先须查平行本身的性质，才不至于用刚要说明的等号代为担保。
+说 a 平行于 b 时由平行号表达的内容，改说方向相同时分到了 a 和 b 两边，中间换成通用的等号。弗雷格指出，这一步要用到「同与第三线平行的两线相互平行」这一几何性质。若先用方向相等来证明它，就把原来的次序倒过来了。
 
 ### 1859
 
-推论　[`necessary`](../../PhilosophyLean/FregeRussellBooks.lean#L3874)
+推论　[`necessary`](../../PhilosophyLean/FregeRussellBooks.lean#L3973)
 
-若 R 恰好由取值相等表达，每项必自相关，且同与第三项相关的两项必彼此相关。
+若 R 恰可由取值相等表达，每项必同自身相关，且同与第三项相关的两项必彼此相关。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (R : A → A → Prop) (d : A → B) . presents(R, d) ⟶ conditions(R)
 ~~~
 
-**范围**　第二条按 R x z 和 R y z 推 R x y。这里用包含重合情形的平行。
+**范围**　平行包含重合情形。同与第三条线平行时，两个方向都等于第三条线的方向，因而彼此相等。
 
 ### 1860
 
-反例　[`noDirection`](../../PhilosophyLean/FregeRussellBooks.lean#L3891)
+推论　[`parallelToAThirdLine`](../../PhilosophyLean/FregeRussellBooks.lean#L3991)
 
-任给值域 B，自然数上都能取一种自反而对称的关系，使任一取值于 B 的函数都不能以函数值相等表示这项关系。
+若 a、b 都平行于 c 却不彼此平行，就没有一种方向指派能把平行写成方向相等。
 
 ~~~text
-∀(B : 𝒰[v]) . ∃(R : ℕ → ℕ → Prop) . (∀(x : ℕ) . R(x, x)) ∧ (∀(x, y : ℕ) . R(x, y) ⟶ R(y, x)) ∧ (∀(d : ℕ → B) . ¬presents(R, d))
+∀(Line : 𝒰[u]) (Direction : 𝒰[v]) (parallel : Line → Line → Prop) (a, b, c : Line) . parallel(a,c) ⟶ parallel(b,c) ⟶ ¬parallel(a,b) ⟶ ¬(∃(d : Line → Direction) . presents(parallel,d))
 ~~~
 
-**范围**　证明对每个值域都选相差至多一的关系。零和二都邻一，彼此却不邻。这是对抽象所需条件的检验。
+**范围**　第 75 页明说这条假设。沿着前两条平行关系先得到两个方向各等于第三线的方向，再由等式推得前两线平行，就与假设冲突。
 
-## 关于方向的判断中替换代表线
+## 用平行线的方向相替
 
-[§65，76–77 页及注 84–86](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_77>)
+[§65，第 76–77 页及页下注](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=100>)
 
 > allgemeinen Ersetzbarkeit
 
-要说两方向相同，换过代表线以后，关于方向所说的话须保持。这里先固定方向的解释，再分别问句式和述谓怎样保证这个要求。
+弗雷格采用莱布尼茨的保真替换说。在最初已知的句子里，关于方向所说的只及方向同一。先在这样的等式以及由它构成的句子中证明替换，再给以后引进的方向述谓立下条件，换一条平行线仍能保持所断定的内容。
 
 ### 1861
 
-推论　[`replaceEverywhere`](../../PhilosophyLean/FregeRussellBooks.lean#L3915)
+推论　[`replaceEverywhere`](../../PhilosophyLean/FregeRussellBooks.lean#L4015)
 
-若 R 由值相等表示，x 与 y 相关恰当在每个允许句式中用它们轮流填同一个可重复空位，真值总相同。
+若 R 由取值相等表示，x 与 y 相关，恰当将它们轮流填入所考察各句的同一个可重复空位，真值总相同。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (N : 𝒰[w]) (R : A → A → Prop) (d : A → B) . presents(R, d) ⟶ (∀(name : N → B) (x, y : A) . R(x, y) ↔ (∀(p : Sentence(Option(A), N)) . truth(λ(a : Option(A)) . d(getD(a, x)), name, p) ↔ truth(λ(a : Option(A)) . d(getD(a, y)), name, p)))
 ~~~
 
-**范围**　准许混合等式。反推只需拿固定的 x 项同空位相比，未检验引述等语境。
+**范围**　在这个形式片段里，方向值已给定，所以还能处理与普通名称作等式的句子。反推只要把固定的 x 项与空位作等式来比较。
 
 ### 1862
 
-推论　[`admissiblePredicate`](../../PhilosophyLean/FregeRussellBooks.lean#L3901)
+推论　[`admissiblePredicate`](../../PhilosophyLean/FregeRussellBooks.lean#L4001)
 
-若两线有 R 关系恰好表示它们的方向值相等，那么一个关于线的性质能写成关于其方向值的性质，当且仅当换成 R 相关的线总不改变它。
+若平行恰由方向相同表示，一项关于直线的性质可改写成关于其方向的性质，当且仅当把一线换成平行线总不改变它。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (R : A → A → Prop) (d : A → B) . presents(R, d) ⟶ (∀(P : A → Prop) . (∃(Q : B → Prop) . ∀(x : A) . P(x) ↔ Q(d(x))) ↔ (∀(x, y : A) . R(x, y) ⟶ (P(x) ↔ P(y))))
 ~~~
 
-**范围**　所得性质只在已有方向的值域内受约束，扩到别处可以不唯一。
+**范围**　由替换不变性构造方向性质时，看有没有一条该方向的线具有原性质。这样得到的条件在每个已给方向上都确定。
 
-## 英格兰与地轴的方向
+## 英格兰和地轴方向的比较
 
-[§66，77–78 页及注 87](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_78>)
+[§66，第 77–78 页，参看 §107 第 117 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=101>)
 
 > Richtung der Erdaxe
 
-读者自会区别英格兰和地轴方向。这里问那项解释本身给了多少理由。让两套解释同意已给的一切同类比较，再把等号两边换成不同种类的名字。
+弗雷格说，当然没有人会把英格兰与地轴方向混为一谈。可是等式另一边若只写 q，原来的解释仅在 q 已作为某条线的方向给出时才能使用。试说 q 是方向就等于有条线以 q 为方向，又用到了 q 与某条线的方向相同这一类判断。这个回转也见于 §56 的数和恺撒。
 
 ### 1863
 
-例证　[`england`](../../PhilosophyLean/FregeRussellBooks.lean#L3932)
+概念与条件　[`recognitionOfADirection`](../../PhilosophyLean/FregeRussellBooks.lean#L4033)
 
-若关系满足自反和共同相关条款，任取一轴，都有两种给方向的办法，对内部句完全一致。固定名字在第一种指该轴方向，在第二种不指任何方向。
+若方向已经给定，地轴的方向等于 q，当且仅当有条直线 b 的方向等于 q，且地轴平行于 b。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) . conditions(R) ⟶ (∀(axis : A) . ∃(d, e : A → (A → Prop) × 𝔹) (name : 𝟙 → (A → Prop) × 𝔹) . presents(R, d) ∧ presents(R, e) ∧ (∀(p : Sentence(A, 𝟙)) . internal(p) ⟶ (truth(d, name, p) ↔ truth(e, name, p))) ∧ truth(d, name, eq(inl(axis), inr(⋆))) ∧ (∀(x : A) . ¬truth(e, name, eq(inl(x), inr(⋆)))))
+∀(Line : 𝒰[u]) (A : 𝒰[v]) (parallel : Line → Line → Prop) (direction : Line → A) . presents(parallel,direction) ⟶ (∀(axis : Line) (q : A) . direction(axis) = q ↔ (∃(b : Line) . direction(b) = q ∧ parallel(axis,b)))
 ~~~
 
-**范围**　另取带标记的类作值域。试验所给判准的决定力，未带入英格兰的地理性质。
+**范围**　正向可取地轴本身。反向先以平行换得两个方向相等，再用 b 的方向等于 q。要拿右边来初次说明这一类判断，右边却已用到同一形式的判断。
 
 ### 1864
 
-推论　[`caesarSentences`](../../PhilosophyLean/FregeRussellBooks.lean#L3948)
+推论　[`caesarSentences`](../../PhilosophyLean/FregeRussellBooks.lean#L4045)
 
-已有同域计数且名字的指称固定时，可以保持每个内部句真值，让指定名字一次指 F 的数，另一次不指任何数。
+若数也取自对象域，又把各名字的所指固定，就能保持所有同类比较组成的句子的真值，同时让指定名字在一种解释中指 F 的数，在另一种中不指任何数。
 
 ~~~text
 ∀(A : 𝒰[u]) (N : 𝒰[w]) (C : Counting(A, A)) (name : N → A) (c : N) (F : A → Prop) . ∃(D, E : Counting(A, A)) . (∀(p : Sentence(A → Prop, N)) . internal(p) ⟶ (truth(count(D), name, p) ↔ truth(count(E), name, p))) ∧ truth(count(D), name, eq(inl(F), inr(c))) ∧ (∀(G : A → Prop) . ¬truth(count(E), name, eq(inl(G), inr(c))))
 ~~~
 
-**范围**　内部句包括普通名字相互的等式，排除名字与数项的直接比较。
+**范围**　用「归于 F 的那个数与恺撒」一组所构造的两种指派。数项之间的等式都由同一等数判准处理，名字之间的等式也保持不变。
 
-## 给出方式与对象的归类
+## 等式所认出的是同一个对象
 
-[§67，78–79 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_79>)
+[§67，第 78–79 页，参看 §§68、73、77](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=102>)
 
 > auf verschiedene Weise gegeben
 
-同一对象可能由不同方式给出。若仅凭引入定义的方式便能把所指划入某一类，就得同时考察另一种定义下该对象的归属。
+§66 末尾想借「是某直线的方向」解释方向，却又得先会判断某物是否等于这条线的方向。§67 又指出，把定义所用的引入方式当作对象的性质，就在这里漏看了一物可有多种给法。数的例子可从 §77 的「等于零」推广。「等于 i」和「等于 j」所收的对象可以不同，这两个概念却有同一个数。
 
 ### 1865
 
-推论　[`nameForm`](../../PhilosophyLean/FregeRussellBooks.lean#L3959)
+推论　[`nameForm`](../../PhilosophyLean/FregeRussellBooks.lean#L4056)
 
-有一种对象性质能肯定所有第一类项而否定所有普通名的所指，恰当两类项的值域完全不交。
+若要以一项对象性质肯定所有按给定定义引入的对象，同时否定所有用普通名给出的对象，这恰好要求两种给法没有同一所指。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (N : 𝒰[w]) (d : A → B) (name : N → B) . (∃(Q : B → Prop) . (∀(x : A) . Q(d(x))) ∧ (∀(n : N) . ¬Q(name(n)))) ↔ (∀(x : A) (n : N) . d(x) ≠ name(n))
 ~~~
 
-**范围**　若用这性质来排除混合等式，先得有保证值域不交的理由。
+**范围**　从定义的用法去排除普通名的所指，已经要保证它不能另由这个定义给出。§67 认为等式的用途恰在于能用不同给法认出同一个对象。
 
 ### 1866
 
-推论　[`directComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L9525)
+推论　[`directComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L9724)
 
-任取两个自然数，把各自的单件概念拿来求数外延，两外延相等。
+任取 i 与 j，概念「等于 i」的数外延同「等于 j」的数外延相等。
 
 ~~~text
 ∀(i, j : ℕ) . object(i) = object(j)
 ~~~
 
-**范围**　直接将两单件配对，无需已经掌握相邻编号间的等式。
+**范围**　以自然数为对象。两边各有唯一一项，直接把前一项配给后一项。这里用 §68 定义的数外延作 §67 的例子。
 
 ### 1867
 
-例证　[`twoPresentations`](../../PhilosophyLean/FregeRussellBooks.lean#L9532)
+推论　[`differentWaysOfGivingOne`](../../PhilosophyLean/FregeRussellBooks.lean#L9734)
 
-任给轮数 k，能选 j，使零号与 j 号单件概念有别，数外延却相同。邻接合并在第 k 轮还够不到，下一轮才够到。任意对象性质可转移，邻接假设下的同一也可在演绎系统中推出。
+若 i、j 不同，「等于 i」和「等于 j」就是两个概念。它们给出的数相等，凡就这一个数断定的性质都可互换。因此没有一项数的性质能在这些给法中恰好挑出「等于 i」这一种来。
 
 ~~~text
-∀(k : ℕ) . ∃(j : ℕ) . singled(0) ≠ singled(j) ∧ object(0) = object(j) ∧ ¬seen(k, 0, j) ∧ seen(k + 1, 0, j) ∧ (∀(P : ((ℕ → Prop) → Prop) → Prop) . P(object(0)) ⟶ P(object(j))) ∧ D(given(object) ⟶ object(0) = object(j))
+∀(i, j : ℕ) . i ≠ j ⟶ singled(i) ≠ singled(j) ∧ object(i) = object(j) ∧ (∀(P : ((ℕ → Prop) → Prop) → Prop) . P(object(i)) ↔ P(object(j))) ∧ ¬(∃(P : ((ℕ → Prop) → Prop) → Prop) . ∀(k : ℕ) . P(object(k)) ↔ singled(k) = singled(i))
 ~~~
 
-**范围**　轮数只限一种传递算法。直接配对的证明不受这个限制。
+**范围**　末项把给法限定在单项概念上。先以 i 代入取得该性质，再以数相等换入 j，就会推出两个单项概念相同。
 
-## 另试外延这条路
+## 用平行于一线的各线构成方向的外延
 
-[§68，79–80 页，回读 §64](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_79>)
+[§68，第 79–80 页，回读 §64 第 74–75 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=102>)
 
 > der Umfang des Begriffes
 
-给 a 的方向以平行于 a 的诸线所成外延。给 F 的数以等数于 F 的诸概念所成外延。两次使用外延，第一处收的是线，第二处收的是概念。
+弗雷格改以「平行于 a」的概念外延为 a 的方向，又以「与这个三角形相似」的概念外延为它的形状。转到数时，相应位置改由概念占据，外延中所收的便是与给定概念等数的概念。
 
 ### 1868
 
-推论　[`directionTest`](../../PhilosophyLean/FregeRussellBooks.lean#L3878)
+推论　[`directionTest`](../../PhilosophyLean/FregeRussellBooks.lean#L3977)
 
-以「同 x 有关系」这一谓词作 x 的值，值相等恰好表示原关系，当且仅当关系自反且同与第三项相关就彼此相关。
+以「同 x 有关系」的概念外延作 x 的值，值相等正表示原关系，当且仅当关系自反，且同与第三项相关就彼此相关。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . presents(R, extent(R)) ↔ conditions(R)
 ~~~
 
-**范围**　等值靠谓词外延相等。要再把这一值当作原域中的对象，需要别的说明。
+**范围**　若两线平行，凡平行于一线的也平行于另一线。反向只要取第一线本身。这里用同一批对象是否落在概念下来表示外延相等。
 
-## 在原域内给数外延取代表
+## 同域计数所用的外延
 
-[§68，80 页及注 88，接 §77](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_80>)
+[§68，第 79–80 页及页下注，接 §§77、107](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=103>)
 
 > gleichzahlig dem Begriffe F
 
-以所有与 F 等数的概念作为一个整体，可以比较两个这样的整体。§77 要将零本身列入所数，接下来须分清在高一层构成外延和给它在原域找代表的条件。
+第 80 页以「同 F 等数」这一概念的外延为 F 的数。到 §77，又要让零本身落在「等于零」下面。我们先用谓词表示收取各概念的外延，再说明给这些数外延在原对象域里找代表的条件。范围取到哪里在这里有实质后果，数外延先已有等数这一限定。
 
 ### 1869
 
-推论　[`exactCondition`](../../PhilosophyLean/FregeRussellBooks.lean#L1453)
+推论　[`exactCondition`](../../PhilosophyLean/FregeRussellBooks.lean#L1517)
 
-能够给每个概念指派原对象域中的一个数且保持等数准则，当且仅当全部数外延所成的类型可以单射进对象域。
+能给每个概念指派原对象域中的数且保持等数判准，当且仅当所有数外延所成的类型能单射进原对象域。
 
 ~~~text
 ∀(A : 𝒰[u]) . Nonempty(Counting(A, A)) ↔ EncodableNumbers(A)
 ~~~
 
-**范围**　输入始终是对象的概念，输出为原域对象。这里只要求代表不同数外延，没问所有概念族。
+**范围**　这是对按类型分层的表示法所作的说明。单射只需在形如「与 F 等数」的外延上给定。
 
 ### 1870
 
-反例　[`noAllExtensions`](../../PhilosophyLean/FregeRussellBooks.lean#L1425)
+反例　[`noAllExtensions`](../../PhilosophyLean/FregeRussellBooks.lean#L1489)
 
-从任意概念族到原对象域的赋值都做不到单射。
+若让原对象域中每个概念各自组成只收它的一个概念族，就已无法把这些概念族全都单射到原域中。因而任意概念族也做不到。
 
 ~~~text
 ∀(A : 𝒰[u]) (assign : Bundle(A) → A) . ¬(∀(E, H : Bundle(A)) . assign(E) = assign(H) ⟶ E = H)
 ~~~
 
-**范围**　即便只看每个概念单独组成的族也会遇到对角矛盾。这个范围远大于数外延。
+**范围**　沿拟议的指派可以从对象读回所有一阶概念，随即得到对角矛盾。此处扩大范围后的结果属于我们的类型分析。第 80 页定义数只取特定的概念族。
 
-## 「包含得多」与数较大
+## 外延的宽窄和数的大小
 
-[§69，80–81 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_81>)
+[§69，第 80–81 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=104>)
 
 > umfassender
 
-设「与 G 等数」的外延包含于「与 F 等数」的外延，再查反向包含。这里比较的是外延的包含关系，只有另给条件才能用来论数的大小。
+弗雷格从原来就能说给外延的判断来核对数的定义。外延可以比较相等，也可以说一个比另一个更宽。若是两个数外延，其中一个包含另一个，反向的包含也就有了。这样，原来就可分大小的两个数，不会因此有外延上的宽窄之分。
 
 ### 1871
 
-推论　[`inclusionCollapses`](../../PhilosophyLean/FregeRussellBooks.lean#L2258)
+推论　[`inclusionCollapses`](../../PhilosophyLean/FregeRussellBooks.lean#L2303)
 
-每个同 G 等数者也同 F 等数，恰当两数外延相等。
+凡与 G 等数者也与 F 等数，恰当两数外延相等。
 
 ~~~text
 ∀(A : 𝒰[u]) (F, G : A → Prop) . (∀(H : A → Prop) . numberExtension(G, H) ⟶ numberExtension(F, H)) ↔ numberExtension(G) = numberExtension(F)
 ~~~
 
-**范围**　把 G 自身当检验项即可反推等数。此处论数外延互相包含。
+**范围**　取 G 本身，得到 G 与 F 等数。由等数配对的复合可从任一边转到另一边，两个外延所收的概念逐项相合。
 
-## 比较所用的概念是否够用
+## 同外延的概念在计数中可相替
 
-[§68，80 页注 88](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=103>)
+[§68，第 80 页星号注，参看 §73 第 86 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=103>)
 
 > Umfang
 
-注里提到同外延的概念未必相同。弗雷格暂借用读者对外延的理解。这里另给每个概念一些代号，试着允许缺号或重号，再观察可作的比较。
+弗雷格在注中说，或可将定义里的「概念外延」简说成「概念」，随即列出会遇到的两项异议。一项关涉个别数的对象地位，另一项是同外延的概念可以不相同。他说能排除异议，未在这里展开。以下让概念和落在其下的对象分处两域，只看取外延这一步对等数判断有什么影响。
 
 ### 1872
 
-推论　[`restrictedExtensions`](../../PhilosophyLean/FregeRussellBooks.lean#L3981)
+推论　[`countingCoextensiveConcepts`](../../PhilosophyLean/FregeRussellBooks.lean#L4075)
 
-只通过一张概念表检验等数，F、G 得到相同答卷恰有两种可能，可彼此配对，或两者都同表中任何一项不等数。
+落在 F 与 G 下的对象逐项相同，则二者的数外延相等。任给 H，H 与 F 等数也就同 H 与 G 等数等价。
 
 ~~~text
-∀(A : 𝒰[u]) (I : 𝒰[v]) (read : I → A → Prop) (F, G : A → Prop) . tested(read, F) = tested(read, G) ↔ Equinumerous(F, G) ∨ (∀(i : I) . ¬tested(read, F, i)) ∧ (∀(i : I) . ¬tested(read, G, i))
+∀(A : 𝒰[u]) (Concept : 𝒰[v]) (falls : Concept → A → Prop) (F, G : Concept) . (∀(x : A) . falls(F,x) ↔ falls(G,x)) ⟶ numberExtension(falls(F)) = numberExtension(falls(G)) ∧ (∀(H : Concept) . Equinumerous(falls(H),falls(F)) ↔ Equinumerous(falls(H),falls(G)))
 ~~~
 
-**范围**　两种情形可重叠。不同等数类若都没代表，就都只交出一串否定答复。
+**范围**　F、G 作为概念单独给出，只对「哪些对象落在它下面」取谓词外延相等。证明用不到 F＝G。
 
 ### 1873
 
-例证　[`doubledConcepts`](../../PhilosophyLean/FregeRussellBooks.lean#L3998)
+推论　[`comparisonWithEveryConcept`](../../PhilosophyLean/FregeRussellBooks.lean#L4087)
 
-把每个概念给两个不同的标记，按首项读回概念。两份检验答卷相同仍恰当被检概念等数。
+两个概念同每个概念比较时，等数与否都相合，恰好当它们的数外延相等。
 
 ~~~text
-∀(A : 𝒰[u]) (F, G : A → Prop) . ⟨F, false⟩ ≠ ⟨F, true⟩ ∧ (tested(λ(p : (A → Prop) × 𝔹) . π₁(p), F) = tested(λ(p : (A → Prop) × 𝔹) . π₁(p), G) ↔ Equinumerous(F, G))
+∀(A : 𝒰[u]) (Concept : 𝒰[v]) (falls : Concept → A → Prop) (F, G : Concept) . (∀(H : Concept) . Equinumerous(falls(H),falls(F)) ↔ Equinumerous(falls(H),falls(G))) ↔ numberExtension(falls(F)) = numberExtension(falls(G))
 ~~~
 
-**范围**　每类有代表才是要点。加一位标记只模拟记法差异，未分析概念内容。
+**范围**　正向只取 F 作比较项。F 与自己有恒等配对，因而也与 G 配得起来。反向从两个相等的外延中取出同一成员判断。
 
-## 自然数域中的有界概念与编号
+## 以自然数为对象给数外延编号
 
-[§68，80 页。以下是另作的同域实现](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_80>)
+[§68，第 79–80 页，参看 §§77、84、107，以下为同域计数的构造](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=103>)
 
-> die Anzahl, welche dem Begriffe F zukommt
+> gleichzahlig dem Begriffe F
 
-用自然数本身作可数对象，依次从空概念的数构成有限数外延。先查有界的概念，再查不在这份编号中的数能有几个。
+为了在对象中也能数到零，这一组借用已有的自然数作对象，实际构造前面说的单射。有界概念先从有限步数得到代表。没有有限编号的概念可按递增次序逐一列尽，因而它们在这个域中只有一个数外延。
 
 ### 1874
 
-推论　[`boundedNumbered`](../../PhilosophyLean/FregeRussellBooks.lean#L1224)
+推论　[`boundedNumbered`](../../PhilosophyLean/FregeRussellBooks.lean#L1288)
 
-若 F 的所有实例均小于给定自然数 k，F 的数外延必等于某个有限步数生成的外延。
+若 F 的实例都小于自然数 k，F 的数外延必等于某个有限步数生成的外延。
 
 ~~~text
 ∀(k : ℕ) (F : ℕ → Prop) . (∀(x : ℕ) . F(x) ⟶ x < k) ⟶ numbered(numberExtension(F))
 ~~~
 
-**范围**　只要求存在一个编号，包括 k 为零时的空概念。
+**范围**　按界 k 归纳。到下一个界时，看刚放进来的那个自然数是否属于 F。
 
 ### 1875
 
-推论　[`otherNumberUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L1337)
+推论　[`otherNumberUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L1401)
 
-自然数域里，两个概念的数外延若都无有限编号，它们的数外延必相同。
+在自然数域里，若 F、G 的数外延都不在有限编号中，就有这两个数外延相等。
 
 ~~~text
 ∀(F, G : ℕ → Prop) . ¬numbered(numberExtension(F)) ⟶ ¬numbered(numberExtension(G)) ⟶ numberExtension(F) = numberExtension(G)
 ~~~
 
-**范围**　两个无界子集都能按递增次序列举。未把任意无穷基数合成一个。
+**范围**　把两个无界子集都按递增次序列尽，同一位置上的两项就配了起来。这里用到原域本来已有的自然数次序。
 
 ### 1876
 
-推论　[`codeTest`](../../PhilosophyLean/FregeRussellBooks.lean#L1348)
+推论　[`codeTest`](../../PhilosophyLean/FregeRussellBooks.lean#L1412)
 
-两概念的数外延所得代码相等，恰当外延相等。
+两个数外延的编号相等，当且仅当这两个外延相等。
 
 ~~~text
 ∀(F, G : ℕ → Prop) . code(numberExtension(F)) = code(numberExtension(G)) ↔ numberExtension(F) = numberExtension(G)
 ~~~
 
-**范围**　把有限编号 n 编为 n＋1，未获有限编号的情形编为零。单射性只在数外延上要求。
+**范围**　把由 n 步得到的外延编为 n＋1。剩余的无穷数外延单列为 0。证明取正编号时利用有限步数互异，取 0 时利用上一条的唯一性。
 
-## 把「H 是这个外延的成员」也写成规则
+## 同一个数外延中的概念
 
-[§68，80 页及注 88。二进位解释是补设](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_80>)
+[§§68–69，第 79–81 页，回看 §107 第 117 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=103>)
 
 > Umfang
 
-上一模型给各个数外延分配一个位号。现在把自然数 a 的第 i 位当作一项回答，说明位号 i 那个等数类中的概念是否属于 a 所代表的外延。
+给定计数函数，取它在某对象 a 上的原像，就收到了所有以 a 为数的概念。若其中有一个 F，就能用 F 重写这整个外延。若反过来只给定一个外延，检验它是不是数，要查其中的概念是否彼此等数、与其中之一等数者是否尽在其内，还要有一个这样的概念。
 
 ### 1877
 
-推论　[`readOnly`](../../PhilosophyLean/FregeRussellBooks.lean#L5246)
+推论　[`extensionsFromTheCount`](../../PhilosophyLean/FregeRussellBooks.lean#L5386)
 
-只点亮 F 的计数代码所指的那一位，读回的外延就是与 F 等数的全体。
+所有以 a 为数的概念组成一个数外延，当且仅当至少有一个概念的数就是 a。
 
 ~~~text
-∀(F : ℕ → Prop) . readBits(2 ^ count(sameDomain, F)) = numberExtension(F)
+∀(A : 𝒰[u]) (C : Counting(A,A)) (a : A) . (∃(F : A → Prop) . fromCount(C,a) = numberExtension(F)) ↔ (∃(F : A → Prop) . Counting.count(C,F) = a)
 ~~~
 
-**范围**　新代表为二的相应次幂，位号来自先前的模型。空概念之数占第一位号，即指数一。
+**范围**　正向拿说明它是数外延的那个 F 作证，反向用得到 a 的那个 F 说明整族的成员条件。
 
 ### 1878
 
-推论　[`bitModel`](../../PhilosophyLean/FregeRussellBooks.lean#L5257)
+推论　[`numberExtensionsHaveRepresentatives`](../../PhilosophyLean/FregeRussellBooks.lean#L5411)
 
-这一读法使每个数外延都恰有一个对象作为代表。
+从任一同域计数出发，对每个对象收集以它为数的概念，便给每个数外延一个且仅一个代表。代表「与 F 等数」这个外延的正是 F 的数。
 
 ~~~text
-Represents(readBits)
+∀(A : 𝒰[u]) (C : Counting(A,A)) . Represents(fromCount(C)) ∧ (∀(F : A → Prop) (a : A) . fromCount(C,a) = numberExtension(F) ↔ Counting.count(C,F) = a)
 ~~~
 
-**范围**　并不要求每个自然数都表示某个数外延。可以同时点亮几位。
+**范围**　存在用 F 的数本身。若别的对象也表示这个外延，它所收的概念也有 F。两族共有一项就说明两对象相同。
 
 ### 1879
 
-推论　[`finiteUnions`](../../PhilosophyLean/FregeRussellBooks.lean#L5266)
+概念与条件　[`whichFamiliesAreNumbers`](../../PhilosophyLean/FregeRussellBooks.lean#L5422)
 
-将一张有限概念表的相应位合并，读回的族收下 H，恰当 H 与表中某项等数。
+一个概念族是数外延，恰当它有成员，所收的概念两两等数，而且与其中一项等数的概念也都收在其中。
 
 ~~~text
-∀(L : List(ℕ → Prop)) (H : ℕ → Prop) . readBits(pack(L), H) ↔ (∃(F : ℕ → Prop) . F ∈ L ∧ Equinumerous(H, F))
+∀(A : 𝒰[u]) (family : (A → Prop) → Prop) . (∃(F : A → Prop) . family = numberExtension(F)) ↔ (∃(F : A → Prop) . family(F)) ∧ (∀(F, G : A → Prop) . family(F) ⟶ family(G) ⟶ Equinumerous(F,G)) ∧ (∀(F, G : A → Prop) . family(F) ⟶ Equinumerous(F,G) ⟶ family(G))
 ~~~
 
-**范围**　空表得空族，重复列入同一等数类也只亮一次。
+**范围**　反向先取出其中一个 F。由两两等数知所收者都与 F 等数，由末项知与 F 等数者又尽在其中。这样才收出了那个外延。
 
 ### 1880
 
-反例　[`arbitraryUnionsFail`](../../PhilosophyLean/FregeRussellBooks.lean#L5305)
+推论　[`properExtentIsNotANumber`](../../PhilosophyLean/FregeRussellBooks.lean#L5460)
 
-无论怎样让自然数代表概念族，都不可能把任取一批有限数外延所得的并全部表示出来。
+若另一个外延 E 包含某个数外延或包含在其中，又同它不相等，E 便不是任何概念的数外延。
 
 ~~~text
-∀(E : ℕ → Bundle(ℕ)) . ¬(∀(I : ℕ → Prop) . ∃(a : ℕ) . ∀(F : ℕ → Prop) . E(a, F) ↔ (∃(n : ℕ) . I(n) ∧ count(sameDomain, F) = n + 1))
+∀(A : 𝒰[u]) (F : A → Prop) (E : (A → Prop) → Prop) . ((∀(H : A → Prop) . numberExtension(F,H) ⟶ E(H)) ∨ (∀(H : A → Prop) . E(H) ⟶ numberExtension(F,H))) ⟶ E ≠ numberExtension(F) ⟶ ¬(∃(G : A → Prop) . E = numberExtension(G))
 ~~~
 
-**范围**　索引集合可无限。反例只用位号 n＋1，不靠无穷数所在的零号位。
+**范围**　假使 E 也收尽与某个 G 等数的概念，任一方向的包含都会根据 §69 变成相等。这是第 81 页保留下来的另一类宽窄比较。
 
-## 数外延与非数外延的宽窄
+## 数外延和别的外延相比
 
-[§69，81 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_81>)
+[§69，第 81 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=104>)
 
 > ein anderer Begriffsumfang
 
-若凡与 G 等数的概念都与 F 等数，反过来凡与 F 等数的概念也都与 G 等数。弗雷格还容许数的外延比另一个概念的外延宽或窄。真有宽窄之别时，依定义，后者便不能是数。这里的宽窄指包含关系，须同数的大小分清。
+第 81 页留下数外延同另一概念外延比较宽窄的可能。若真有宽窄，另一外延便不能也是数外延。把「什么概念都不收」同「收尽一切空概念」并排看，前者已比后者更窄。把空概念和单项概念一起收进来，又得到一个比零的数外延更宽的外延。
 
 ### 1881
 
-推论　[`outsideExtents`](../../PhilosophyLean/FregeRussellBooks.lean#L4008)
+推论　[`outsideExtents`](../../PhilosophyLean/FregeRussellBooks.lean#L4101)
 
-给定原域中一物，每个数外延都有成员也有不属它的概念，空族和全族都不是数外延。
+若对象域有一项，每个数外延都收某个概念，也漏出某个概念。空族和全族都不是数外延。
 
 ~~~text
 ∀(A : 𝒰[u]) (a : A) (F : A → Prop) . (∃(H : A → Prop) . numberExtension(F, H)) ∧ (∃(H : A → Prop) . ¬numberExtension(F, H)) ∧ ¬IsNumber(λ(x : A → Prop) . ⊥) ∧ ¬IsNumber(λ(x : A → Prop) . ⊤)
 ~~~
 
-**范围**　不可省掉域中一物来保证有不属者。空族连空概念都不收，与零的数外延有别。
+**范围**　每个 F 与自身等数，所以数外延至少收 F。空概念和单项概念的数不同，故不可能把两者同时收入任何一个数外延。
 
 ### 1882
 
-例证　[`largerThanZero`](../../PhilosophyLean/FregeRussellBooks.lean#L5285)
+例证　[`extensionContainingZeroAndOne`](../../PhilosophyLean/FregeRussellBooks.lean#L5442)
 
-把空概念与单件概念的位号合在一起，所得族包含零的整个数外延，另收一个单件概念，它自身没有表示一个数。
+在零的数外延之外，再收入与「等于 a」等数的概念，所得外延包含原外延，又多收「等于 a」本身。合起来的外延不是任何概念的数外延。
 
 ~~~text
-[F : ℕ → Prop ≔ λ(n : ℕ) . n ≠ n] [G : ℕ → Prop ≔ λ(n : ℕ) . n = 0] [a : ℕ ≔ pack(F ∷ G ∷ [])] (∀(H : ℕ → Prop) . numberExtension(F, H) ⟶ readBits(a, H)) ∧ readBits(a, G) ∧ ¬numberExtension(F, G) ∧ ¬IsNumber(readBits(a))
+∀(A : 𝒰[u]) (a : A) . [Z : A → Prop ≔ λ(x : A) . x ≠ x] [U : A → Prop ≔ λ(x : A) . x = a] [E : (A → Prop) → Prop ≔ λ(H : A → Prop) . numberExtension(Z,H) ∨ numberExtension(U,H)] (∀(H : A → Prop) . numberExtension(Z,H) ⟶ E(H)) ∧ E(U) ∧ ¬numberExtension(Z,U) ∧ ¬(∃(F : A → Prop) . E = numberExtension(F))
 ~~~
 
-**范围**　这里的较宽只指包含，不能拿它作算术上的大于零。
+**范围**　数为零的概念同数为一的概念不能一一配对。上一组对数外延成员所作的分析已排除同时收这两个概念。
 
-## 给每只盘子放一把刀
+## 侍者把刀放在盘子右边
 
-[§§70–71，81–84 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_82>)
+[§§70–71，第 81–84 页，接 §72](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=105>)
 
 > rechts neben jeden Teller
 
-侍者可以不先数数就把刀盘配好。先问两边是否都有相应者，再问同一枝刀是否可能同时配给两个盘子。
+侍者给每个盘子右边各放一把刀，使桌上每把刀都在某个盘子的右边，不必先把两边各数一次。把「α 在 A 的右边」中的两件东西换掉，保持不变的是两空位间的关系。地球的质量大于月球那一例又说明，只空一个位置就给出一个概念，空出两个位置才得到这个关系。
 
 ### 1883
 
-反例　[`coverageAlone`](../../PhilosophyLean/FregeRussellBooks.lean#L4083)
+例证　[`knivesBesidePlates`](../../PhilosophyLean/FregeRussellBooks.lean#L4177)
 
-能让两边各项都在对方有相应者，而两边仍不等数。
+每只盘子右边都放有刀，每把刀也都放在一只盘子右边。若按这种摆法两端都唯一，刀和盘子就可一一配齐，两者的数外延相等。
 
 ~~~text
-∃(F, G : 𝔹 → Prop) . (∃(R : 𝔹 → 𝔹 → Prop) . covers(F, G, R)) ∧ ¬Equinumerous(F, G)
+∀(A : 𝒰[u]) (knife, plate : A → Prop) (rightOf : A → A → Prop) . (∀(p : A) . plate(p) ⟶ (∃(k : A) . knife(k) ∧ rightOf(k,p))) ⟶ (∀(k : A) . knife(k) ⟶ (∃(p : A) . plate(p) ∧ rightOf(k,p))) ⟶ uniqueBoth(rightOf) ⟶ Equinumerous(knife,plate) ∧ numberExtension(knife) = numberExtension(plate)
 ~~~
 
-**范围**　令两个位置都与同一位置相联，只检验覆盖。餐桌摆放所要求的右邻关系没有照搬。
+**范围**　右邻关系的第一位是刀，第二位是盘子。书中把这次摆放说成双向唯一。这里依 §72 将这一条件写明，再从两向都有对象相配推出等数。
 
 ### 1884
 
-概念与条件　[`noCounterinstance`](../../PhilosophyLean/FregeRussellBooks.lean#L4031)
+概念与条件　[`noCounterinstance`](../../PhilosophyLean/FregeRussellBooks.lean#L4124)
 
-双向覆盖等价于任一侧都找不到这样一项，它属于本侧却对彼侧各项一概没有相应关系。
+两边每一项都在另一边配有对象，等价于任一边都找不到一项，既落在这一边的概念下又同另一边各项全无所给的关系。
 
 ~~~text
 ∀(A : 𝒰[u]) (F, G : A → Prop) (R : A → A → Prop) . covers(F, G, R) ↔ (∀(x : A) . ¬(F(x) ∧ (∀(y : A) . G(y) ⟶ ¬R(x, y)))) ∧ (∀(y : A) . ¬(G(y) ∧ (∀(x : A) . F(x) ⟶ ¬R(x, y))))
 ~~~
 
-**范围**　两向都保持 R 的左右次序。由无反例恢复正面的见证用经典推理。
+**范围**　§71 特别据此说明当 F 下无物时「每个 F 都配有一个 G」何以成立。还要查反过来的覆盖。由无反例取回见证用经典逻辑。
 
-## 关系的论域与双向唯一性
+## 双向唯一的两项全称条件
 
-[§72，84–85 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_84>)
+[§72，第 84–85 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=107>)
 
 > beiderseits eindeutige
 
-书中把分属两个概念的对象配对，随后对关系本身写出两条唯一条件。将关系限制到参与配对的对象上，可以逐一核对在原域和在两边的指定范围内量化的要求。
+d 与 a、e 各有关系，就须 a 与 e 相同。d 与 b 若都同 a 有关系，就须 d 与 b 相同。弗雷格说这里不论这些字母指什么。已经给定一一配对时，可以把它看成全域上一条只联系这两边实例的关系。
 
 ### 1885
 
-推论　[`unrestricted`](../../PhilosophyLean/FregeRussellBooks.lean#L4052)
+推论　[`unrestricted`](../../PhilosophyLean/FregeRussellBooks.lean#L4145)
 
-两概念等数恰好当原域上存在一条关系，既双向覆盖这两概念，又在整个域上双向唯一。
+F、G 等数，当且仅当原域上存在一条关系，既能将两边的对象配全，又在全域双向唯一。
 
 ~~~text
 ∀(A : 𝒰[u]) (F, G : A → Prop) . Equinumerous(F, G) ↔ (∃(R : A → A → Prop) . covers(F, G, R) ∧ uniqueBoth(R))
 ~~~
 
-**范围**　存在的关系可以重选，延拓时删去域外分支。不能断言任给的关系在两种量化方式下总同样唯一。
+**范围**　正向只在 F 的实例与 G 的实例之间保留给定的配对。反向将全域关系限制到这两边。这里要证明的是有这样一条关系。
 
-## 一一配对的复合与数外延相等
+## 沿 H、F、G 合成两段配对
 
-[§73，85–86 页与注 90](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_85>)
+[§73，第 85–86 页及第 86 页星号注](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=108>)
 
 > Dies klingt freilich wie eine Tautologie
 
-同 F 等数与所得数相等分由关系和外延规定。若 H 能配到 F，又有从 F 到 G 的配对，书中画出的两道关系就给出 H 属于 G 的数外延的根据。
+「等数」已经按怎样配对来解释，数却按外延定义。因此从等数到两个数相等还得推一步。第 86 页在 H 与 F 之间写 ψ，在 F 与 G 之间写 φ。要把 H 的一项 c 同 G 的一项 b 配起来，看是否有一项既同 c 有前一关系又同 b 有后一关系。页下注还列出数相等则等数的逆命题。
 
 ### 1886
 
-推论　[`middle`](../../PhilosophyLean/FregeRussellBooks.lean#L4094)
+推论　[`middle`](../../PhilosophyLean/FregeRussellBooks.lean#L4188)
 
-两关系各自双向唯一，依次覆盖 H 与 F、F 与 G。通过一个中项把两者接起来，所得关系覆盖 H 与 G 且仍双向唯一。
+两关系各自双向唯一，依次配齐 H 与 F、F 与 G。借一个中项把两者接起来，所得关系配齐 H 与 G 且仍双向唯一。
 
 ~~~text
 ∀(A : 𝒰[u]) (H, F, G : A → Prop) (ψ, φ : A → A → Prop) . covers(H, F, ψ) ⟶ covers(F, G, φ) ⟶ uniqueBoth(ψ) ⟶ uniqueBoth(φ) ⟶ ([T : A → A → Prop ≔ λ(c, b : A) . ∃(a : A) . ψ(c, a) ∧ φ(a, b)] covers(H, G, T) ∧ uniqueBoth(T))
 ~~~
 
-**范围**　合成式中没有写中项须属 F，前提足以挑出属 F 的中项来证覆盖。
+**范围**　照第 86 页，合成关系只说有一个中项。要证覆盖，先用一段配对找出落在 F 之下的中项，再沿另一段取出末项。
 
 ### 1887
 
-推论　[`fregeCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L4115)
+推论　[`fregeCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L4209)
 
-F 与 G 的数外延相等，当且仅当有一个在原域双向唯一的关系把二者的实例双向配全。
+F 与 G 的数外延相等，当且仅当有一条在原域双向唯一的关系把二者的实例双向配全。
 
 ~~~text
 ∀(A : 𝒰[u]) (F, G : A → Prop) . numberExtension(F) = numberExtension(G) ↔ (∃(R : A → A → Prop) . covers(F, G, R) ∧ uniqueBoth(R))
 ~~~
 
-**范围**　外延相等和关系存在各有定义。正反两向都需说明。
+**范围**　由配对到外延相等是正文论证的方向。反向取 F 与自己的恒等配对，用两个数外延相同反推 F 与 G 等数。
 
 ### 1888
 
-推论　[`members`](../../PhilosophyLean/FregeRussellBooks.lean#L9594)
+推论　[`members`](../../PhilosophyLean/FregeRussellBooks.lean#L9788)
 
-对每个 H，H 同属或同不属两数外延，恰当两概念等数。
+对每个 H，它在 F 的数外延中恰当它在 G 的数外延中，这等价于 F 与 G 等数。
 
 ~~~text
 ∀(A : 𝒰) (F, G : A → Prop) . (∀(H : A → Prop) . numberExtension(F, H) ↔ numberExtension(G, H)) ↔ Equinumerous(F, G)
 ~~~
 
-**范围**　逐个检查成员资格，不必从逐点同真再取谓词相等，也不取原域代码。
+**范围**　用能否同 H 配齐来比较两个外延，正是正文将要证明的命题所作的改写。这里保留逐个概念的写法。
 
-## 没有对象适合的概念
+## 「与自身不相等」的数
 
-[§74，86–88 页及注 91](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_87>)
+[§74，第 86–88 页及第 87 页星号注，接 §75](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=110>)
 
 > sich selbst ungleich
 
-「与自身不相等」对每物都有判定，虽然无一物适合。定义它的数为零，同靠一个这样的概念指出某个对象是两件事。
+弗雷格要用逻辑就能证成无物落在其下的概念，于是取「与自身不相等」。这个概念有确定界限，任给一个对象，它都不落在概念下。页下注另举「最大的真分数」。要证明这样的分数没有，就得先能使用相应的概念。定冠词却要求指出一个特定对象。
 
 ### 1889
 
-推论　[`zeroIff`](../../PhilosophyLean/FregeRussellBooks.lean#L237)
+推论　[`zeroIff`](../../PhilosophyLean/FregeRussellBooks.lean#L291)
 
-一个概念的数是零，恰当任取对象都不落在概念下。
+一个概念的数为零，恰好当任取对象都不落在该概念下。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (F : A → Prop) . count(C, F) = zero(C) ↔ (∀(a : A) . ¬F(a))
 ~~~
 
-**范围**　零取自与自身不等者的数。空概念有数，不需要先找出一个落在它下面的对象。
+**范围**　零取自「与自身不相等」的数。若另一个概念还有一项，就不可能把它配到一个与自身不等的对象上。
 
 ### 1890
 
-例证　[`noGreatestProper`](../../PhilosophyLean/FregeRussellBooks.lean#L4125)
+例证　[`noGreatestProper`](../../PhilosophyLean/FregeRussellBooks.lean#L4219)
 
-没有最大的正真分数，具有这个性质的自然数对之数为零。
+没有最大的正真分数，因而满足这一条件的自然数对的数为零。
 
 ~~~text
 ∀(B : 𝒰[v]) (C : Counting(ℕ × ℕ, B)) . ¬(∃(p : ℕ × ℕ) . greatestProper(p)) ∧ count(C, greatestProper) = zero(C)
 ~~~
 
-**范围**　以未必既约的正分子分母试验，分子分母各增一可得更大的真分数。原注还要求区别有确定条件与定冠词能指物。
+**范围**　取正分子、正分母且分子小于分母。无论给的是哪一对，将分子分母各加一都得到更大的真分数。页下注要求分清无实例的概念与借定冠词指物。
 
 **相关校读证明**　[Frege.allBelowOne](../companion/Frege.md#s15)
 
 ## 两个空概念之间的配对
 
-[§75，88–89 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_89>)
+[§75，第 88–89 页，回读 §§71–72](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=112>)
 
 > jede Beziehung
 
-一边没有实例时，要求双向覆盖就排除了另一边有实例。两边皆空时覆盖自动成立，还须单列唯一条件。
+若两边都没有对象，§71 所说的两种不相容对任意关系都成立。§75 随即从中选相等关系，因为还须有 §72 的双向唯一性。若 G 下倒有一项，F 下无物，便没有 F 能同那一项配在一起。
 
 ### 1891
 
-推论　[`emptyWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L4137)
+推论　[`emptyWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L4231)
 
-若 F 空，给定任意 R，它覆盖 F 与 G 恰当 G 也空。相等关系本有双向唯一性，因此 F 与 G 等数也恰当 G 空。
+若 F 空，给定任意 R，它配齐 F 与 G 恰好当 G 也空。相等关系本有双向唯一性，因此 F 与 G 等数也恰好当 G 空。
 
 ~~~text
 ∀(A : 𝒰[u]) (F : A → Prop) . (∀(x : A) . ¬F(x)) ⟶ (∀(G : A → Prop) . (∀(R : A → A → Prop) . covers(F, G, R) ↔ (∀(y : A) . ¬G(y))) ∧ uniqueBoth(Eq[α:=A]) ∧ (Equinumerous(F, G) ↔ (∀(y : A) . ¬G(y))))
 ~~~
 
-**范围**　随便哪条关系都可用来证空对空的覆盖。要补全等数证明，仍选双向唯一的关系。
+**范围**　书中「任意关系」用于两侧覆盖。到需要双向唯一时，则取对一切对象都成立上述唯一条件的相等关系。
 
-## 先把零放回所数之中
+## 把零放在「等于零」之下
 
-[§§76–78，89–91 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_90>)
+[§§76–78，第 89–91 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=113>)
 
 > gleich 0 aber nicht gleich 0
 
-以有一项的概念与删去它以后的概念规定紧邻。要给零找后项，取等于零者，再把零删掉。这里已经让零本身作为可计的对象出现。
+§76 先用有一项的概念和去掉该项的概念说明紧接，暂缓使用暗含唯一性的定冠词。§77 用「等于零」和零作这一实例。去掉零后余下的概念的数是零，于是「等于零」的数紧接在零后，弗雷格将它定义为一。
 
 ### 1892
 
-推论　[`afterZero`](../../PhilosophyLean/FregeRussellBooks.lean#L392)
+推论　[`afterZero`](../../PhilosophyLean/FregeRussellBooks.lean#L455)
 
-同域计数中，任何直接接在零后的项都等于一。
+数也可作原域对象时，凡直接接在零后面的数都等于一。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) (a : A) . Next(C, zero(C), a) ⟶ a = one(C)
 ~~~
 
-**范围**　用已构造的以零作唯一实例的概念，再用直接后继至多一个。
+**范围**　「等于零」的数已给出一个直接后项，用紧接关系在后项一端的唯一性即可比较。
 
 ### 1893
 
-例证　[`oneCode`](../../PhilosophyLean/FregeRussellBooks.lean#L1403)
+例证　[`oneCode`](../../PhilosophyLean/FregeRussellBooks.lean#L1467)
 
-在先前的自然数编码中，对象一的代码是二。
+在前面的自然数域构造中，一由对象 2 代表。
 
 ~~~text
 one(sameDomain) = 2
 ~~~
 
-**范围**　有限数向后错一位给无穷类腾位。这个等号只报告编码结果。
+**范围**　空概念的数是代码 1，「等于代码 1」的数是代码 2。这里的等号说明这一套编号怎样实现 §77 的定义。
 
 ### 1894
 
-推论　[`oneIff`](../../PhilosophyLean/FregeRussellBooks.lean#L281)
+推论　[`oneIff`](../../PhilosophyLean/FregeRussellBooks.lean#L335)
 
-概念的数等于指定单件的数，恰当有一项符合它且任意两个符合者都相同。
+F 的数等于任一指定单项概念的数，恰当有一项落在 F 下，且凡两项落在 F 下便相同。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a : A) (F : A → Prop) . count(C, F) = count(C, λ(x : A) . x = a) ↔ (∃(x : A) . F(x)) ∧ (∀(x, y : A) . F(x) ⟶ F(y) ⟶ x = y)
 ~~~
 
-**范围**　合并 §78 第 2、3、4 项。单件代表可以任选，值域也可另设。
+**范围**　从数相等取得存在和唯一，是 §78 第 2、3 条。反向用第 4 条。指定单项取零时便接回 §77 的一。
 
-## 直接先后两端的唯一
+## 紧接两端的唯一和前项的存在
 
-[§78 第 5 项，91 页，第 6 项续于 92 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_91>)
+[§78 第 5、6 条，第 91–92 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=114>)
 
 > Hiermit ist noch nicht gesagt
 
-从两个方向说明紧邻关系的唯一性后，弗雷格特意提醒，尚须另查相邻项是否存在。
+前项相同时后项唯一，后项相同时前项也唯一。弗雷格在第 5 条末专门说，这还没有断定任给一个数便有另一项紧跟在它之后，或它紧跟在另一项之后。第 6 条先给出零以外各数有前项。关于后项，§§79–83 要另外构造。
 
 ### 1895
 
-推论　[`nextUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L258)
+推论　[`nextUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L312)
 
-若 n 和 k 都是 m 的直接后项，二者相等。
+若 n 和 k 都直接接在 m 后，二者相等。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (m, n, k : B) . Next(C, m, n) ⟶ Next(C, m, k) ⟶ n = k
 ~~~
 
-**范围**　对已给的两条边比较终点，没有保证每个 m 都有这样的边。
+**范围**　分别在两个概念下取出一项，使所余的数都是 m。先将余下的实例配齐，再把取出的两项相配。
 
 ### 1896
 
-推论　[`previousUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L263)
+推论　[`previousUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L317)
 
-若 m 和 n 都直接通到 k，二者相等。
+若 k 同时紧接在 m 和 n 后，m 与 n 相等。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (m, n, k : B) . Next(C, m, k) ⟶ Next(C, n, k) ⟶ m = n
 ~~~
 
-**范围**　比较同一终点的两个前项。与从共同前项推出后项相同分别给证。
+**范围**　先将数都是 k 的两边配齐。若待删两项原来没有配在一起，调换其中一边的配法再删。
 
 ### 1897
 
-推论　[`preceding`](../../PhilosophyLean/FregeRussellBooks.lean#L253)
+推论　[`preceding`](../../PhilosophyLean/FregeRussellBooks.lean#L307)
 
-若一个概念所得的数不同于零，则有某项紧接在它之前。
+若 F 的数异于零，便有一项紧接在它之前。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (F : A → Prop) . count(C, F) ≠ zero(C) ⟶ (∃(m : B) . Next(C, m, count(C, F)))
 ~~~
 
-**范围**　从一个实例删去它来得到前项。没有要求所得数有限，也不保证前项与它不同。
+**范围**　由非零知 F 有实例。取出一项，余下概念的数就是一个直接前项。这里不要求 F 的数有限。
 
 ### 1898
 
-例证　[`oneObject`](../../PhilosophyLean/FregeRussellBooks.lean#L4153)
+推论　[`immediatePredecessorExactlyOffZero`](../../PhilosophyLean/FregeRussellBooks.lean#L4247)
 
-若只允许一种对象而用较高层的外延作数，零有后项一，一却没有后项。直接先后仍双向唯一。
+紧接关系双向唯一。F 的数非零，恰好当有且只有一个数直接在它之前。
 
 ~~~text
-[C : Counting(𝟙, (𝟙 → Prop) → Prop) ≔ extensionCounting(𝟙)] [k : (𝟙 → Prop) → Prop ≔ count(C, λ(x : 𝟙) . x = ⋆)] Next(C, zero(C), k) ∧ (∀(n : (𝟙 → Prop) → Prop) . ¬Next(C, k, n)) ∧ uniqueBoth(Next(C))
+∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A,B)) . uniqueBoth(Counting.Next(C)) ∧ (∀(F : A → Prop) . Counting.count(C,F) ≠ Counting.zero(C) ↔ (∃(m : B) . Counting.Next(C,m,Counting.count(C,F)) ∧ (∀(k : B) . Counting.Next(C,k,Counting.count(C,F)) ⟶ k = m)))
 ~~~
 
-**范围**　这个模型把所数之物与数值分型。它不能承接把全部这些数值又拿来数的构造。
+**范围**　由第 6 条取前项，由第 5 条得其唯一。反向只须用到零没有前项，而这一点来自零的判准和紧接的定义。
 
-## 沿系列前进的时间与跟随的判准
+## 用遗传性质说明系列中的跟随
 
-[§§79–80，92–93 页，接 §81](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_93>)
+[§§79–80，第 92–93 页，接 §81，参看《概念文字》式 84、98](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=116>)
 
 > Wanderung unserer Aufmerksamkeit
 
-能否实际把注意力沿中间项移动到终点，取决于时间和认识条件。书中改在一切沿关系传递的性质上给出「在后」的判准。
+若 x 的每个直接后项都具有 F，而且有 F 的各项沿关系再走一步仍有 F，那么 y 也有 F。对每个这样的 F 都成立，就说 y 在系列中跟随 x。§80 说，逐项移动注意力是一种查法，要看有多少时间、知道多少中间项。若已知 b 跟随 a、c 跟随 b，单凭定义便能推出 c 跟随 a。
 
 ### 1899
 
-推论　[`reachInduction`](../../PhilosophyLean/FregeRussellBooks.lean#L334)
+推论　[`reachInduction`](../../PhilosophyLean/FregeRussellBooks.lean#L397)
 
-y 从 x 可达时，凡在 x 成立且沿关系遗传的性质也在 y 成立。
+若 y 属于以 x 开始的系列，性质 P 在 x 成立且沿关系遗传，它就在 y 成立。
 
 ~~~text
 ∀(B : 𝒰[v]) (R : B → B → Prop) (x, y : B) . Reach(R, x, y) ⟶ (∀(P : B → Prop) . P(x) ⟶ Hereditary(R, P) ⟶ P(y))
 ~~~
 
-**范围**　Reach 包含原点。严格跟随从原点的直接后项开始，关系若有环还能再回原点。
+**范围**　§81 允许 y 就是 x。否则从 x 和遗传性先取得每个直接后项的 P，再用 §79。
 
 ### 1900
 
-推论　[`pathIff`](../../PhilosophyLean/FregeRussellBooks.lean#L4176)
+推论　[`pathIff`](../../PhilosophyLean/FregeRussellBooks.lean#L4272)
 
-按全体遗传性质定义的跟随，等价于存在一条从 x 至 y 至少一步的有限路径。
+按全部遗传性质定义的跟随，等价于有一条从 x 到 y 的有限路径且至少走一步。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y : A) . Follows(R, x, y) ↔ (∃(k : ℕ) . travel(R, x, k + 1, y))
 ~~~
 
-**范围**　自然数在证明中记录路径步数。回推所需的性质「有这样的路径」必须可拿来检验。
+**范围**　用「从 x 有一条这样的路径通到这里」作遗传性质。反向按步数归纳。路径长使用已有的自然数，所以这项说明也借用了现代读者的算术。
 
 ### 1901
 
-例证　[`tooFar`](../../PhilosophyLean/FregeRussellBooks.lean#L4196)
+例证　[`tooFar`](../../PhilosophyLean/FregeRussellBooks.lean#L4292)
 
-给定任意自然数上限 n，按自然数后继关系，n 加一跟随零。从零出发走任何不超过 n 的步数都到不了 n 加一。
+给定 n，按自然数后继关系，n＋1 跟随零，而从零出发走至多 n 步到不了 n＋1。
 
 ~~~text
 ∀(limit : ℕ) . [R : ℕ → ℕ → Prop ≔ λ(x, y : ℕ) . x + 1 = y] Follows(R, 0, limit + 1) ∧ (∀(k : ℕ) . k ≤ limit ⟶ ¬travel(R, 0, k, limit + 1))
 ~~~
 
-**范围**　目标随上限改变。每个这样给出的目标各自都有有限路径。
+**范围**　把 §80 所说的时间限制具体取成逐项查看的次数。所选的目标本来就在系列里，这里还可以算出到它恰要 n＋1 步。
 
 ### 1902
 
-推论　[`restricted`](../../PhilosophyLean/FregeRussellBooks.lean#L9600)
+推论　[`restricted`](../../PhilosophyLean/FregeRussellBooks.lean#L9794)
 
-演绎系统能给出遗传性质传至后项的条件句，也能合接两段跟随。含原点的可达性另在解释层支持相应归纳。
+在《概念文字》的重写演算中，能推出遗传性质从起点传到跟随项的条件句，也能合接两段跟随。再把起点自身算入，仍可按同一性质归纳。
 
 ~~~text
 ∀(A : 𝒰) (R : A → A → Prop) (P : A → Prop) (x, y, z : A) . D(H(R, P) ⟶ P(x) ⟶ S(R, x, y) ⟶ P(y)) ∧ D(S(R, x, y) ⟶ S(R, y, z) ⟶ S(R, x, z)) ∧ (Hereditary(R, P) ⟶ P(x) ⟶ Reach(R, x, y) ⟶ P(y))
 ~~~
 
-**范围**　前两项带推导记号 D，第三项是 Lean 中直接证明的蕴涵。
+**范围**　前两项分别调式 84 和 98，D 记有一份演算内的证明。末一项用保真性将式 84 用到含起点的系列。
 
 ### 1903
 
-推论　[`exhaustion`](../../PhilosophyLean/FregeRussellBooks.lean#L9611)
+推论　[`exhaustion`](../../PhilosophyLean/FregeRussellBooks.lean#L9805)
 
-以函数 f 作一步，从 r 起步的归纳对整个域有效，恰当每个对象都从 r 可达。
+以 f 作一步，从 r 出发的归纳对整个对象域有效，当且仅当每个对象都属于以 r 开始的系列。
 
 ~~~text
 ∀(A : 𝒰) (f : A → A) (r : A) . (∀(P : A → Prop) . P(r) ⟶ (∀(x : A) . P(x) ⟶ P(f(x))) ⟶ (∀(x : A) . P(x))) ↔ (∀(x : A) . Reach(λ(u, v : A) . f(u) = v, r, x))
 ~~~
 
-**范围**　把所有性质都列入检验。若只在 r 所生成的系列上应用归纳，无需先声称整个域都属于这列。
+**范围**　正向把「从 r 可达」本身用作归纳性质。反向对每一个已在这条系列中的对象应用遗传性。
 
 ## 以某物结尾的系列
 
-[§81，第 94 页及注 95](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_94>)
+[§81，第 94 页及星号注](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=117>)
 
 > der mit y endenden
 
-x 属于以 y 结束的系列，允许 y 跟随 x，也允许 y 就是 x。当 y 根本没有作过任何概念的数时，这第二项仍要计入。
+y 跟随 x，或者 y 正是 x，x 就属于以 y 结尾的系列。星号注指出，若 n 根本不是数，以 n 结尾的自然数列里仍有 n 自身。因为紧接关系的两端都是数，不能再由前一条款带进别项。
 
 ### 1904
 
-推论　[`outsider`](../../PhilosophyLean/FregeRussellBooks.lean#L4213)
+推论　[`outsider`](../../PhilosophyLean/FregeRussellBooks.lean#L4309)
 
-若 b 从不作任何概念的数，以 b 结尾的数列正只含 b，也没有从 b 直接出发的边。
+若 b 从来不是任何概念的数，以 b 结尾的自然数列便只收 b，也没有任何数紧接在 b 后。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (b : B) . (∀(F : A → Prop) . count(C, F) ≠ b) ⟶ (λ(x : B) . Reach(Next(C), x, b)) = (λ(x : B) . x = b) ∧ (∀(n : B) . ¬Next(C, b, n))
 ~~~
 
-**范围**　非严格的定义把末项本人放进来了。每条实际紧邻边的两端都须是数。
+**范围**　要有别项走到 b，最后一步势必让 b 成为某个概念的数。以 b 开始走一步时，它也得是去掉一项后的数。
 
-## 删去末项与保留前段
+## 从以 a 结尾的系列去掉 a
 
-[§§82–83，94–96 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_95>)
+[§§82–83，第 94–96 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=118>)
 
 > mit d endenden
 
-若 a 紧接 d，用以 a 结尾的系列作概念，删掉 a 要恰好得到以 d 结尾的系列。这里若 a 原已在前段中，删掉它就会多删一项。
+§82 要证的是，以 n 结尾的自然数列的数紧接在 n 后。§83 说明所需条件从何而来。若 a 紧接 d，去掉 a 后要留下恰好以 d 结尾的那一段。为此须排除 a 早已在前段里。于是证明回到从零起的列，先证其中没有一项跟随自己。
 
 ### 1905
 
-推论　[`noCycle`](../../PhilosophyLean/FregeRussellBooks.lean#L362)
+推论　[`noCycle`](../../PhilosophyLean/FregeRussellBooks.lean#L425)
 
-从零可达的数，不能经至少一步的直接后继又回到自身。
+若 n 是从零可达的数，就不能沿着紧接关系走至少一步又回到 n。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (n : B) . Finite(C, n) ⟶ ¬Follows(Next(C), n, n)
 ~~~
 
-**范围**　有限在这里指从零可达。用零无前项和直接前项的唯一性沿路证明。
+**范围**　从零起归纳。零没有直接前项。若某个后项能绕回自身，直接前项的唯一性就把这样的跟随关系带回前项。
 
 ### 1906
 
-推论　[`cutSegment`](../../PhilosophyLean/FregeRussellBooks.lean#L374)
+推论　[`cutSegment`](../../PhilosophyLean/FregeRussellBooks.lean#L437)
 
-a 有限且紧接 d 时，以 a 结尾的系列去掉 a，所余谓词等于以 d 结尾的系列。
+若 a 有限又紧接 d，从以 a 结尾的系列删去 a，所余恰是以 d 结尾的系列。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (d, a : B) . Finite(C, a) ⟶ Next(C, d, a) ⟶ without(λ(x : B) . Reach(Next(C), x, a), a) = (λ(x : B) . Reach(Next(C), x, d))
 ~~~
 
-**范围**　前段保留 d 本身。用无环性排除 a 混进前段。
+**范围**　从左向右，对末一步使用直接前项的唯一性。从右向左须用 a 不跟随自身，才能排除前段里还有 a。d 自身仍在前段。
 
 ### 1907
 
-推论　[`noLast`](../../PhilosophyLean/FregeRussellBooks.lean#L398)
+推论　[`noLast`](../../PhilosophyLean/FregeRussellBooks.lean#L461)
 
-给定同域计数，每一个有限数 n 都有一个直接后项，就是以 n 结尾的系列的数。
+若能在同一个对象域内计数，每个有限数 n 都有一个直接后项，就是以 n 为末项的系列的数。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) (n : A) . Finite(C, n) ⟶ Next(C, n, nextCount(C, n))
 ~~~
 
-**范围**　归纳时保留有限性，才能在下一步继续删项。把数自己放入所计对象是此处的关键条件。
+**范围**　以零结尾时只收零。归纳时把「是有限数」同待证性质一起保留，用前一条删去新末项。此处以数为对象来数，正用到同域条件。
 
-## 有限数全列的数
+## 有限数全体的数
 
-[§§83–85，96–97 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_96>)
+[§§83–85，第 96–98 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=119>)
 
 > eine endliche Anzahl
 
-弗雷格把从零起列的成员叫作有限数。把每个有限数配给朝后一项，少掉的正是零。于是对全列再问「几多」时，出现直接接着自身的情形。
+弗雷格用 ∞₁ 表示「有限数」这个概念的数。若它有限，就不跟随自己。第 96 页说可以证明它却跟随自己，随即以配对说明等式「F 的数是 ∞₁」的意义。这里补那项证明。把每个有限数送到它的直接后项，就能把有限数全体同去掉零的有限数配齐。依 §76，∞₁ 紧接自己，因而也跟随自己。§85 说明他称为 Anzahl 的东西，康托尔称为 Mächtigkeit。
 
 ### 1908
 
-推论　[`infiniteCount`](../../PhilosophyLean/FregeRussellBooks.lean#L427)
+推论　[`infiniteCount`](../../PhilosophyLean/FregeRussellBooks.lean#L490)
 
-同域中有限数全体的数紧接它自身，并且它不在有限数列中。
+让数也作所计对象，有限数全体的数就紧接它自身，而且不在有限数列中。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) . Next(C, count(C, Finite(C)), count(C, Finite(C))) ∧ ¬Finite(C, count(C, Finite(C)))
 ~~~
 
-**范围**　删去零仍等数，故有自环。仅由这点便能用前述有限无环性排除它有限。
+**范围**　取「有限数」和零作见证。去掉零前后等数，依 §76 正给出紧接。再用 §83 所说有限数不能跟随自己。
 
 ### 1909
 
-推论　[`fixedEnd`](../../PhilosophyLean/FregeRussellBooks.lean#L4229)
+推论　[`fixedEnd`](../../PhilosophyLean/FregeRussellBooks.lean#L4325)
 
-若 k 紧接自身，则以 k 结尾的整个系列只有 k。
+若 k 紧接自身，则以 k 为末项的整个系列只收 k。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (k : B) . Next(C, k, k) ⟶ (λ(x : B) . Reach(Next(C), x, k)) = (λ(x : B) . x = k)
 ~~~
 
-**范围**　由直接前项唯一沿整条路向前追。不能只看最后一条边就省掉对前段的证明。
+**范围**　直接前项的唯一性使每个紧接在 k 前面的数都等于 k。沿跟随关系向前追，这一情形保持下去。
 
 ### 1910
 
-反例　[`finiteRestriction`](../../PhilosophyLean/FregeRussellBooks.lean#L4240)
+例证　[`finiteRestriction`](../../PhilosophyLean/FregeRussellBooks.lean#L4336)
 
-以 k 表示有限数全体之数。它紧接自己，以它结尾的系列之数却为一，后者并不紧接 k。
+取有限数全体之数 k。它紧接自身，以它为末项的系列的数却是一，而一不紧接 k。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) . [k : A ≔ count(C, Finite(C))] Next(C, k, k) ∧ nextCount(C, k) = one(C) ∧ ¬Next(C, k, nextCount(C, k))
 ~~~
 
-**范围**　直接试出 §§82–83 的末段计数公式省去有限性会怎样。没有否定 k 有后项。
+**范围**　这说明 §83 为什么给第 82 节的命题加上「n 在从零起的数列中」这一限制。此处已有直接后项，失效的是用末段计数指出它的办法。
 
 ### 1911
 
-例证　[`infinityCode`](../../PhilosophyLean/FregeRussellBooks.lean#L1413)
+例证　[`infinityCode`](../../PhilosophyLean/FregeRussellBooks.lean#L1477)
 
-在规定的自然数实现里，有限数全体的数以零编码，零号紧接零号，零号不属有限数列。
+在给定的自然数域构造中，有限数全体的数用 0 代表。0 紧接 0，且 0 不属这里的有限数列。
 
 ~~~text
 count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finite(sameDomain, 0)
 ~~~
 
-**范围**　对象域里的自然数标号和被解释的数列有别。被解释的零取代码一。
+**范围**　模型的有限数已经用尽所有正编号。被解释的数零由编号 1 代表，所以这两处的 0 都是代表 ∞₁ 的编号。
 
-## 同域的代价
+## 数本身也在计数域中
 
-[§§82–83，94–96 页，回接 §§68、77](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_94>)
+[§§82–83，第 94–96 页，回接 §§68、77。对读罗素第十三章第 132 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=117>)
 
 > die Anzahl, welche dem Begriffe
 
-从零得后继，又把所得数放进可数范围。光看允许哪些对象用来表示数，已能推知原域须有多大。
+§77 用零作所数对象。到 §82，同样做法用在从零到各个有限数的系列上。若每一步所得的数仍可置于概念之下去数，又有前段的无环性，就能在原对象域中逐一指出无限多项。补证用罗素设全域只有九个个体的算例。九和十的后继都是空类。把同一计算推广到任意有限域，便能看出在原域中给所有数外延指定互异代表的困难。
 
 ### 1912
 
-推论　[`forcesInfinity`](../../PhilosophyLean/FregeRussellBooks.lean#L1500)
+推论　[`forcesInfinity`](../../PhilosophyLean/FregeRussellBooks.lean#L1564)
 
-有同域计数就有一条以自然数编号、各项互不相同的对象列。
+若有同域计数，就能在原对象域中构成一条按自然数编号、各项互异的列。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) . Supply(λ(x : A) . ⊥)
 ~~~
 
-**范围**　Supply 的排除项取空谓词，所以列中不额外禁用任何对象。
+**范围**　依次取有限数的代表。Supply 在这里不排除任何对象，重复会使一个有限数跟随自身。
 
 ### 1913
 
-推论　[`finiteDomainImpossible`](../../PhilosophyLean/FregeRussellBooks.lean#L1505)
+推论　[`finiteDomainImpossible`](../../PhilosophyLean/FregeRussellBooks.lean#L1569)
 
-任何 k 个对象的有限域都装不下自身全部数外延的互异代码。
+任给 k，k 个对象组成的域不可能对自身所有数外延各给一个互异的原域代表。
 
 ~~~text
 ∀(k : ℕ) . ¬EncodableNumbers(Fin(k))
 ~~~
 
-**范围**　包括零个对象。有较高类型的数值时，有限域中的计数依然可定义。
+**范围**　若有这样的指派，就有同域计数，从而能在这 k 个位置中放入无限多项。结论也包括空域，讨论只限于把数放回原域的要求。
 
-## 奇数排在偶数之前的次序
+## 先奇后偶和第一个偶数的前项
 
-[§86，第 98 页，兼读§85及结束处第 99 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_98>)
+[§§85–86，第 97–99 页，尤见 1884 年本第 98 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=121>)
 
 > unmittelbar der 0 vorhergehen
 
-把奇数全排在偶数之前，13 与第一偶数间总还有更大的奇数。弗雷格追问这种「在后」和他所定义的跟随有何关系，又在下一页肯定康托尔的研究为更高的势开辟了路。
+弗雷格说，若按康托尔所谓相继，先列全体奇数再列全体偶数，第一个偶数在十三之后，却没有紧挨在它之前的一项。第 98 页同段先写「有限正整数」，举例却以 0 为第一个偶数。这里先随例文保留零，再按从一开始的读法复核。第 99 页他肯定康托尔的工作为较高的势开辟了算术途径。
 
 ### 1914
 
-推论　[`lastEdge`](../../PhilosophyLean/FregeRussellBooks.lean#L344)
+推论　[`lastEdge`](../../PhilosophyLean/FregeRussellBooks.lean#L407)
 
-若 y 在 R 系列中跟随 x，则有一项 z，本身是 x 或跟随 x，并有从 z 到 y 的一步。
+若 y 在 R 系列中跟随 x，就有一项 z，它自身是 x 或跟随 x，并有直接从 z 到 y 的一步。
 
 ~~~text
 ∀(B : 𝒰[v]) (R : B → B → Prop) (x, y : B) . Follows(R, x, y) ⟶ (∃(z : B) . Reach(R, x, z) ∧ R(z, y))
 ~~~
 
-**范围**　原式只要求找到一位直接前项。这里还给出这位前项与起点的联系。即使路径绕回，最后一步仍在。
+**范围**　第 98 页只要求指出直接前项。把这个前项还在以 x 开始的系列中一并作为遗传性质来证，就得到所列形式。
 
 ### 1915
 
-校读　[`twoReadings`](../../PhilosophyLean/FregeRussellBooks.lean#L4280)
+校读　[`twoReadings`](../../PhilosophyLean/FregeRussellBooks.lean#L4376)
 
-若把零计入，13 排在零前面，却不能从 13 沿着直接邻接走到零。若从一开始，同样的事发生在 2，零已不在列中。
+先列奇数后列偶数。若计入零，十三在零之前，却不能由十三沿逐项紧接走到零。若从一起列，零不在其中，同一情形发生在二。
 
 ~~~text
 (oddFirst(0, 13, 0) ∧ ¬Follows(adjacent(oddFirst(0)), 13, 0)) ∧ ¬oddFirst(1, 13, 0) ∧ oddFirst(1, 13, 2) ∧ ¬Follows(adjacent(oddFirst(1)), 13, 2)
 ~~~
 
-**范围**　纸面同时写正整数与例中 0，故分两次读。关于康托尔的良序和罗素后来的移项例，另有按原版逐页的比对。
+**范围**　原书本页同时有 positiven ganzen Zahlen 和「0 auf 13」。第一项照原例保留零。第二项说明把论域限在从一起的正整数时，弗雷格所举的差异仍在。
 
 **相关校读证明**　[Frege.noEnumeration](../companion/Frege.md#s16) · [Frege.labelConvention](../companion/Frege.md#s17) · [Frege.afterTheOdds](../companion/Frege.md#s22) · [Frege.wellOrderedDifference](../companion/Frege.md#s23)
 
-## 算术在自然说明中的应用
+## 五份液体再倒入两份
 
-[§87，第 99 页，续读 §90，第 102 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_99>)
+[§9，第 13 页，§17，第 23–24 页，§87，第 99 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=36>)
 
-> wahrscheinlich gemacht zu haben
+> Volumänderung
 
-算术若能由逻辑律导出，处理观测事实时可以作用于关于事实的判断。作者说已使这种意见显得可信，§90 仍担心某一步夹入了别的证明根据。
+弗雷格批评穆勒把加号直接读成物体的部分同整体的关系。把两份液体倒进五份液体，若有化学作用使体积改变，五加二等于七这道数式照旧成立，混合后有七份液体的断言却要另查。§87 说算术的规律也管自然规律，理由在于自然规律本身是判断。这里把应用所需的条件写在同一个例子里。
 
 ### 1916
 
-推论　[`analyticApplication`](../../PhilosophyLean/FregeRussellBooks.lean#L4289)
+例证　[`sevenMeasuresOfLiquid`](../../PhilosophyLean/FregeRussellBooks.lean#L4386)
 
-给 p 一棵分析证明。凡承认逻辑起点且在获准的释义、推论中保真的解释都承认 p。
+两份量好的液体分别占五个和两个体积单位。在同一单位下，混合后占七个单位，当且仅当混合保持两液原来的总体积。
 
 ~~~text
-∀(P : 𝒰[u]) (S : Calculus(P)) (p : P) . Analytic(S, p) ⟶ (∀(v : P → Prop) . (∀(q : P) . logical(S, q) ⟶ v(q)) ⟶ (∀(q, r : P) . licenses(S, q, r) ⟶ v(q) ⟶ v(r)) ⟶ (∀(q, r, s : P) . combines(S, q, r, s) ⟶ v(q) ⟶ v(r) ⟶ v(s)) ⟶ v(p))
+∀(A : 𝒰[u]) (volume : A → ℕ) (first, second, mixture : A) . volume(first) = 5 ⟶ volume(second) = 2 ⟶ (volume(mixture) = 7 ↔ volume(mixture) = volume(first) + volume(second))
 ~~~
 
-**范围**　这里检查的是一个给定演算的保真条件。哪些判断算作逻辑起点、算术诸命题能否全有这样的证明，均留待论证。
+**范围**　用自然数表示这次测量所取的整单位。数式在等号右边化简，混合是否保持总体积留在对实物的判断中。
 
-## 沿旧界线截取与另画界线
+## 平面上沿既有的界线围出区域
 
-[§88，99–101 页，尤见 100 页双星号注，电子本注 103](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=123>)
+[§88，第 99–101 页，尤见第 100 页双星号注，电子本注 103](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=123>)
 
 > schon gegebenen Linien
 
-问谓词是否包含在主词概念里，遇到个体、存在句便先有困难。又即使就概念的规定说，除了并排的标志及其交集，定义还可能划出原先没有的边界。注中也提到「或」。
+弗雷格说，康德用主词概念包含谓词概念来说明分析判断时，想到的是全称肯定判断。当主词是个别对象，或所作的是存在判断时，已经不能在同一意义上说主词概念。若用并列的标志规定概念，便像沿平面上已有的界线围出公共区域。页下注还提到「或」。弗雷格认为，在函数连续性等定义中，各项规定的结合更为紧密。下面先把边界的比方写明，再以先前定义过的紧接为例，说明几个规定怎样合在一处使用。
 
 ### 1917
 
-推论　[`newBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L4322) · [C25](../../READINGS.md#c25)
+推论　[`boundaryFromConstituentMarks`](../../PhilosophyLean/FregeRussellBooks.lean#L4422) · [C25](../../READINGS.md#c25)
 
-若每个现有标志都同样判定零与一，有限地用「并且、或者」组合它们，仍不能恰好判出有直接前项者。
+给定一点及其邻域，邻域能两两取交。若有限次取交、并所得的区域在此点有边界，就有一项实际用到的标志也在此点有边界。
 
 ~~~text
-∀(A, I : 𝒰[u]) (C : Counting(A, A)) (test : I → A → Prop) . (∀(i : I) . test(i, zero(C)) ↔ test(i, one(C))) ⟶ ¬(∃(m : Marks(I)) . ∀(x : A) . satisfies(test, x, m) ↔ (∃(d : A) . Next(C, d, x)))
+∀(A, I : 𝒰[u]) (test : I → A → Prop) (N : (A → Prop) → Prop) (x : A) (m : Marks(I)) . (∀(U, V : A → Prop) . N(U) ⟶ N(V) ⟶ N(λ(y : A) . U(y) ∧ V(y))) ⟶ boundaryAt(N,x,λ(y : A) . satisfies(test,y,m)) ⟶ (∃(i : I) . usedMark(i,m) ∧ boundaryAt(N,x,test(i)))
 ~~~
 
-**范围**　一紧接零，零没有前项。用这对对象演示平面比喻。若准引入新的关系或标志，起初的限制须另查。
+**范围**　将界点写为每个邻域内都有一点同本点的归属不同。若两项各在一个邻域中归属不变，它们在两个邻域的交内都不变，因而合取、析取也不变。逐层回推到原有标志。
 
 ### 1918
 
-例证　[`composite`](../../PhilosophyLean/FregeRussellBooks.lean#L11918) · [C27](../../READINGS.md#c27)
+推论　[`successionByDeletingFromTheGivenConcept`](../../PhilosophyLean/FregeRussellBooks.lean#L12092) · [C27](../../READINGS.md#c27)
 
-在 x，f 把对输出邻域的要求落实到输入邻域。若 g 在 f(x) 也如此，复合 g∘f 在 x 仍如此。
+G 的数紧接在 F 的数之后，恰当能在 G 之下取出一项，使余下的概念与 F 等数。
 
 ~~~text
-∀(X, Y, Z : 𝒰) (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (W : Z → (Z → Prop) → Prop) (f : X → Y) (g : Y → Z) (x : X) . atPoint(U, V, f, x) ⟶ atPoint(V, W, g, f(x)) ⟶ atPoint(U, W, λ(a : X) . g(f(a)), x)
+∀(A, B : 𝒰) (C : Counting(A,B)) (F, G : A → Prop) . Counting.Next(C,Counting.count(C,F),Counting.count(C,G)) ↔ (∃(x : A) . G(x) ∧ Equinumerous(without(G,x),F))
 ~~~
 
-**范围**　弗雷格只举函数连续性之例。这里用现代邻域读法，先随终点所给邻域选中间邻域，再取起点邻域，连邻域系公理也无须假定。
+**范围**　§76 给出的见证可以是另一个与 G 等数的概念。借配对把原来取出的对象移到 G 下，两端各去一项，余下的仍可配齐，才得到关于指定的 G 的说法。
 
-## 几项定义可以合用
+## 合用零和紧接的定义来确定一
 
-[§88，第 101 页，回接 §3](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_101>)
+[§88，第 100–101 页，回读 §§74–78 第 87–91 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=124>)
 
 > aus allen zusammen
 
-有的结论要把几个定义放在一起才能取得。仅把所得与某一个定义单独比较，看不出这层联系。借同指的两个名称，可以把这种差异做得很小。
+从一个定义逐项检查并排的标志，有时找不出后来推出的命题。弗雷格举出要合用好几项定义才得出结论的情形。回看他在 §77 做过的推理，先要知道哪个概念的数是零，还要按 §76 解开紧接关系，才看出「等于零」的数紧接在零之后。以下把这几项合起来，并追到 §78 留给读者的几个命题。
 
 ### 1919
 
-例证　[`jointDefinition`](../../PhilosophyLean/FregeRussellBooks.lean#L9449)
+推论　[`oneFromRemovalOfZero`](../../PhilosophyLean/FregeRussellBooks.lean#L9656)
 
-把 x、z 都规定为同 y 相同。演算可推出 x 与 z 同一，单项和成对的规定又各有唯一满足者。
+从「等于零」下去掉零，所得概念的数是零。所以一紧接在零后，且紧接零的数恰为一。
 
 ~~~text
-∀(A : 𝒰) (x, y, z : A) . D(x = y ⟶ z = y ⟶ x = z) ∧ (∃(t : A) . t = y ∧ (∀(u : A) . u = y ⟶ u = t)) ∧ (∃(t, u : A) . (t = y ∧ u = y) ∧ (∀(p, q : A) . p = y ⟶ q = y ⟶ p = t ∧ q = u))
+∀(A : 𝒰) (C : Counting(A,A)) . Counting.count(C,without(λ(x : A) . x = Counting.zero(C),Counting.zero(C))) = Counting.zero(C) ∧ Counting.Next(C,Counting.zero(C),one(C)) ∧ (∀(n : A) . Counting.Next(C,Counting.zero(C),n) ↔ n = one(C))
 ~~~
 
-**范围**　以同一条件给出代入和存在唯一性的小例。三者在这里已经是同一类型的项。
+**范围**　由 §75 的零判准算去掉一项后的数，再按 §76 用零和「等于零」作见证。末一项把 §77 的存在同 §78 第 1 条的唯一合在一起。
 
 ### 1920
 
-反例　[`neitherAlone`](../../PhilosophyLean/FregeRussellBooks.lean#L9457)
+推论　[`removingTheOnlyObject`](../../PhilosophyLean/FregeRussellBooks.lean#L9670)
 
-两值域里，独留 x 同 y 或独留 z 同 y，分别可以让 x、z 异指。合起来就不能。
+一个概念的数是一，当且仅当能从它之下取出一项，去掉该项后所得概念的数是零。
 
 ~~~text
-(∃(x, y, z : 𝔹) . x = y ∧ x ≠ z) ∧ (∃(x, y, z : 𝔹) . z = y ∧ x ≠ z) ∧ (∀(x, y, z : 𝔹) . x = y ⟶ z = y ⟶ x = z)
+∀(A : 𝒰) (C : Counting(A,A)) (F : A → Prop) . Counting.count(C,F) = one(C) ↔ (∃(x : A) . F(x) ∧ Counting.count(C,without(F,x)) = Counting.zero(C))
 ~~~
 
-**范围**　同一个例子没有同时满足两条单项反例要求，反例各自选取。最后的必然关系对域内每个三元组都成立。
+**范围**　正向用 §78 第 2、3 条，取出的一项以外再没有对象。反向将所取对象和余下概念的数代入 §76，便能用紧接零的数的唯一性。
 
 ### 1921
 
-例证　[`moreRecognized`](../../PhilosophyLean/FregeRussellBooks.lean#L9503)
+推论　[`predecessorOfOne`](../../PhilosophyLean/FregeRussellBooks.lean#L9713)
 
-从相邻名称的同一出发，每轮可把两条已认出的同一接起来。任给轮数 k，都有一个编号 j，零号与 j 号的同一在第 k 轮尚未认出，第 k 加一轮已经认出。对每种解释，从原条件推出这条同一的条件句在演算 D 中可证。把这条同一加入原条件也不改变满足者。
+任给 m，m 紧邻在一之前恰好是说 m 等于零。没有 m 紧邻在零之前。
 
 ~~~text
-∀(A : 𝒰) (k : ℕ) . ∃(j : ℕ) . ¬seen(k, 0, j) ∧ seen(k + 1, 0, j) ∧ (∀(d : ℕ → A) . D(given(d) ⟶ d(0) = d(j)) ∧ (given(d) ↔ given(d) ∧ d(0) = d(j)))
+∀(A : 𝒰) (C : Counting(A,A)) (m : A) . (Counting.Next(C,m,one(C)) ↔ m = Counting.zero(C)) ∧ ¬Counting.Next(C,m,Counting.zero(C))
 ~~~
 
-**范围**　区分树高所能达到的范围和所有满足原条件的解释。这里的轮次不量心理发现所费的时间。
+**范围**　一的前项由「等于零」给出，再用 §78 第 5 条在前项一端的唯一性。若零也有前项，按定义就有一项落在数为零的概念下。
 
-## 算术证明中未说明的根据
+## 比较定理在 §91 的分析判断论证中所起的作用
 
-[§§89–91，101–104 页，103 页双星号注，电子本注 106](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=126>)
+[《算术基础》§§89–91，第 101–104 页，103 页双星号注引《概念文字》式 133。另见该书第 58、62 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=126>)
 
 > eindeutig ist
 
-§89 赞同几何真理有先天综合性，又保留康德可能另用「对象」一词的解释。§§90–91 要在算术证法中排除未标出的直观根据，举 1879 年末式为已完成的一例。证成一例与证完全部算术相距甚远。
+弗雷格同意康德对几何真理的看法。在算术上，§90 只说已有的举证使分析性显得可信。一个看似直接的转折，逐步补全时有可能显出取自直观的公理。§91 从 1879 年书里拈出一个确已逐步证得的判断。用了哪一条关系、对它另加了什么条件，决定了所证的范围。
 
 ### 1922
 
-推论　[`removeFirst`](../../PhilosophyLean/FregeRussellBooks.lean#L1711)
+推论　[`removeFirst`](../../PhilosophyLean/FregeRussellBooks.lean#L1731)
 
-若一步的结果至多一个，且 x 直接到 y，z 又跟随 x，则 z 等于 y 或跟随 y。
+若同一起点的直接结果总相同，且 y 是 x 的直接结果，那么每个跟随 x 的 z 或等于 y，或跟随 y。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . (∀(a, b, c : A) . R(a, b) ⟶ R(a, c) ⟶ b = c) ⟶ (∀(x, y, z : A) . R(x, y) ⟶ Follows(R, x, z) ⟶ Reach(R, y, z))
 ~~~
 
-**范围**　首步已指定，删掉这一步还可能一程也不剩。保留同一的支路正为此事。
+**范围**　在「跟随」的定义中取「属于始于 y 的系列」。单值给出第一层，后一种性质的遗传保证它传到 z。式 124 将这两步分开推出。
 
 ### 1923
 
-推论　[`formula133`](../../PhilosophyLean/FregeRussellBooks.lean#L1718)
+推论　[`formula133`](../../PhilosophyLean/FregeRussellBooks.lean#L1738)
 
-关系单值时，m 和 y 若都跟随 x，则 m 跟随 y，或二者相同，或 y 跟随 m。
+若关系单值，且 m、y 都跟随 x，则 m 跟随 y，或 y 与 m 相同，或 y 跟随 m。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . (∀(a, b, c : A) . R(a, b) ⟶ R(a, c) ⟶ b = c) ⟶ (∀(x, m, y : A) . Follows(R, x, m) ⟶ Follows(R, x, y) ⟶ Follows(R, y, m) ∨ y = m ∨ Follows(R, m, y))
 ~~~
 
-**范围**　直接用关系和可传递的性质重建第 103 页的句子。各支兼容。原书逐号推演另见 n133。
+**范围**　这里固定 y，向 m 传递整个析取，直接证第 103 页的说法。1879 年式 133 固定 m，以复合条件句表示可比较。逐式证明见 n133。
 
 ### 1924
 
-反例　[`branching`](../../PhilosophyLean/FregeRussellBooks.lean#L2275)
+例证　[`branchesOfAFamily`](../../PhilosophyLean/FregeRussellBooks.lean#L2321)
 
-可在自然数上给出一种关系，使一和二都跟随零，却既不相等，也不互相跟随。
+以「后项是前项的孩子」为关系，若有两个不同的孩子，他们都跟随同一亲本，所取关系也就不是单值的。
 
 ~~~text
-∃(R : ℕ → ℕ → Prop) . Follows(R, 0, 1) ∧ Follows(R, 0, 2) ∧ ¬(Follows(R, 2, 1) ∨ 2 = 1 ∨ Follows(R, 1, 2))
+∀(A : 𝒰[u]) (child : A → A → Prop) (parent, y, z : A) . child(parent,y) ⟶ child(parent,z) ⟶ y ≠ z ⟶ Follows(child,parent,y) ∧ Follows(child,parent,z) ∧ ¬(∀(p, m, n : A) . child(p,m) ⟶ child(p,n) ⟶ m = n)
 ~~~
 
-**范围**　证明取从零各走一步就到一和二的两个分枝，继而停住。结论只写跟随。删去单值性以后，仍有些允许分枝的关系满足可比的结论。
+**范围**　第 58 页先定 Λ(M,N) 的方向，第 62 页脚注用家谱说明跟随可有分枝。到式 133，单值另作前件。这里分别由亲子关系推出跟随，由孩子相异排除单值。
 
-## 从起点传递的性质与第 83 式
+## 将复合性质传给后项
 
-[《概念文字》§27，第 65 页，83 式，续至 109、124](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=76>)
+[《概念文字》§27，第 65 页式 83，参看 §§29–31，第 74、80 页式 109、124](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=76>)
 
-为看懂 1884 年 §91 的提要，先看一条简证。这里把性质同时满足的几个条件换序，直接用日常的相等和逻辑。line 是简证的编号，原书在 83 中保留的析取写作「若非 h 则 g」。
+式 83 把「若无 h 则有 g」整个代入遗传与跟随。式 109 说明属于某一系列也是遗传性质，式 124 正用它来指定从第一层传出去的内容。此组把关键几步译成日常用的条件句和同一式。下文 n 字头各项依次保留原式的条件顺序。
 
 ### 1925
 
-推论　[`line83`](../../PhilosophyLean/FregeRussellBooks.lean#L5408)
+推论　[`line83`](../../PhilosophyLean/FregeRussellBooks.lean#L5559)
 
-若「非 h 则 g」沿 R 遗传，且 y 跟随 x、x 有 h，那么 y 若无 h 就有 g。
+若「非 h 则 g」沿 R 遗传，y 又跟随有 h 的 x，那么 y 若无 h 就有 g。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y : A) (h, g : A → Prop) . Hereditary(R, λ(t : A) . EitherOf(h(t), g(t))) ⟶ Follows(R, x, y) ⟶ h(x) ⟶ EitherOf(h(y), g(y))
 ~~~
 
-**范围**　只须合成的性质遗传。起点由 h 满足这个条件句。原式把 h(x) 放在跟随之前。
+**范围**　起点已有 h。用式 36 可得在 x 若无 h 则有 g，再用式 82。简证把 y 的跟随移到 h(x) 前。
 
 ### 1926
 
-推论　[`line109`](../../PhilosophyLean/FregeRussellBooks.lean#L5443)
+推论　[`line109`](../../PhilosophyLean/FregeRussellBooks.lean#L5611)
 
-从 m 起算，凡是「若不跟随 m 则等于 m」的项，将这种性质传给它的每个直接结果。
+「属于始于 m 的系列」这一性质沿 R 遗传。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (m : A) . Hereditary(R, Weak(R, m))
 ~~~
 
-**范围**　原式见第 74 页。简证的相等把 m 放在左边，原式把被查的项放在左边。
+**范围**　从首项直接往下走，或在已跟随的项上再走一步，所得都跟随 m，因而仍属于这一系列。这里把同一写作 m 等于当项，印本把当项写在左边。
 
 ### 1927
 
-推论　[`line124`](../../PhilosophyLean/FregeRussellBooks.lean#L5472)
+推论　[`line124`](../../PhilosophyLean/FregeRussellBooks.lean#L5655)
 
-从 x 直接到 z，R 单值，m 又跟随 x，则 m 在始于 z 的系列中。
+若从 x 直接到 z，R 单值，m 又跟随 x，则 m 在始于 z 的系列中。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . R(x, z) ⟶ Unique(R) ⟶ Follows(R, x, m) ⟶ Weak(R, z, m)
 ~~~
 
-**范围**　原式第 80 页用 y、x 标记这里的 x、z。能说的包括 m 正是 z，不保证还有更多步。
+**范围**　原式的 y、x 在这里写作 x、z。单值让 x 的每个直接结果都恰是 z。式 110 把这一层的所属传给 m。
 
-## 同一起点之后两项的可比性
+## 固定 m 后传递可比较性
 
 [《概念文字》§31，83–87 页，129–133 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=94>)
 
 > Wenn das Verfahren f eindeutig ist
 
-从 m 起的系列和在 m 之前的项合在一起构成一种性质。先给单值条件，再看该性质在直接一步下会怎样，最后才能用于从同一个 x 以后取的两项。
+若 y 在 m 之前，单值条件使得 m 必在以 y 的直接结果为首的系列中。若 y 已在始于 m 的系列里，沿一步仍留在其中。式 129 合并两路。到了式 133，代入 83 的正是这一整个可比较的条件。
 
 ### 1928
 
-推论　[`line129`](../../PhilosophyLean/FregeRussellBooks.lean#L5495)
+推论　[`line129`](../../PhilosophyLean/FregeRussellBooks.lean#L5688)
 
-若 x 可与 m 比较，x 直接到 z 且关系单值，则 z 可与 m 比较。
+若 x 直接通到 z，关系单值，且 x 可与 m 比较，则 z 也可与 m 比较。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . R(x, z) ⟶ Unique(R) ⟶ Comparable(R, m, x) ⟶ Comparable(R, m, z)
 ~~~
 
-**范围**　可比较写成若 m 不跟随这一项，则这一项在始于 m 的系列中。含相等，不要求反对称。
+**范围**　比较写作「若 m 不跟随该项，该项便属于始于 m 的系列」。式 128 留下的一路由式 111 补入。
 
 ### 1929
 
-推论　[`line133`](../../PhilosophyLean/FregeRussellBooks.lean#L5512)
+推论　[`line133`](../../PhilosophyLean/FregeRussellBooks.lean#L5715)
 
-若关系单值，y 与 m 都跟随 x，则 y 可同 m 比较。
+若关系单值，y 与 m 都跟随 x，则 y 可以同 m 比较。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, m : A) . Unique(R) ⟶ Follows(R, x, y) ⟶ Follows(R, x, m) ⟶ Comparable(R, m, y)
 ~~~
 
-**范围**　简证先给 y 的跟随。正式 133 先给 m 的跟随。二者用到同一个固定参照 m。
+**范围**　把式 83 的 h(t) 读成 m 跟随 t，g(t) 读成 t 属于始于 m 的系列。简证先给 y 的跟随，原式先给 m 的跟随。
 
 ### 1930
 
-推论　[`reading1884`](../../PhilosophyLean/FregeRussellBooks.lean#L5516)
+推论　[`reading1884`](../../PhilosophyLean/FregeRussellBooks.lean#L5720)
 
-若关系 R 单值，且 m、y 都沿 R 跟随同一项 x，则在以下三项中至少有一项成立。m 跟随 y，y 与 m 同一，或 y 跟随 m。
+若关系单值，m、y 均跟随 x，那么 y 在 m 以前，与 m 相同，或在 m 以后。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, m : A) . Unique(R) ⟶ Follows(R, x, m) ⟶ Follows(R, x, y) ⟶ Follows(R, y, m) ∨ y = m ∨ Follows(R, m, y)
 ~~~
 
-**范围**　从「不满足一支则另一支」到明列的析取，这里用经典分情况法。下文另走逐式证明。
+**范围**　两次从「若非 p 则 q」读回「p 或 q」，用经典逻辑。第 103 页这样说开了原式中「属于始于 m 的系列」所含的两种可能。
 
-## 书中接受的一步和解释者能做的一步
+## 九条起式和分离所接的前件
 
 [《概念文字》§§6、11、13–14，第 7–10、19–22、25–26 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=37>)
 
 > Kern bilden, ist neun
 
-第 26 页列九个起点，分离按第 6 节，德文字母管辖的局部概括按第 11 节。要查某式从何而来，还须读它实际调用了哪些规则。此组 D 表示按命题类型记录的推演。
+第 26 页按用到的记号把九个起点依次列为 1、2、8，28、31、41，52、54，58。除分离外，后面还要在判断内部用德文字母标明概括的范围。D 按命题登记这些推演。要逐行复查字母代入和横线下的分离，还可对读保留构式的重演。
 
 ### 1931
 
-推论　[`sound`](../../PhilosophyLean/FregeRussellBooks.lean#L6599)
+推论　[`sound`](../../PhilosophyLean/FregeRussellBooks.lean#L6821)
 
-任给 p 的 D 推演，按所用的逻辑解释可证 p。
+对任意命题 p，若有 D 中的推演，按这里采用的解释便有 p。
 
 ~~~text
 ∀(p : Prop) . D(p) ⟶ p
 ~~~
 
-**范围**　31 的双重否定消去用经典逻辑。外部借命题外延性时反向也通，故另用 Replay 中保留构式的 133 行核查实际步骤。
+**范围**　对推演构造作归纳。第 31 式用经典反证，内容同一用 Lean 的等号，三种概括各自保留外面的条件。要核对证法还须逐行查看，单有 p 并未记下字母的代入。
 
 **相关校读证明**　[Frege.extensionalShortcut](../companion/Frege.md#s24)
 
 ### 1932
 
-推论　[`n5`](../../PhilosophyLean/FregeRussellBooks.lean#L6624) · [初版式 5](../Replay-lines.md#n5)
+推论　[`n5`](../../PhilosophyLean/FregeRussellBooks.lean#L6846) · [初版式 5](../Replay-lines.md#n5)
 
-演算 D 可证「若 a 足以推出 b，c 足以推出 a，则 c 足以推出 b」。
+由 a 得 b，由 c 得 a，便可由 c 得 b。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b) ⟶ (c ⟶ a) ⟶ c ⟶ b)
 ~~~
 
-**范围**　图式见第 32 页。Lean 字母 a、b、c 对应原页 b、a、c。第 33 页借电流和磁性说明一个应用。
+**范围**　D 中的字母 a、b、c 依次对应印本 b、a、c。第 33 页用电流和磁性的关系说明这种接法。
 
 ### 1933
 
-推论　[`n20`](../../PhilosophyLean/FregeRussellBooks.lean#L6639) · [初版式 20](../Replay-lines.md#n20)
+推论　[`n20`](../../PhilosophyLean/FregeRussellBooks.lean#L6861) · [初版式 20](../Replay-lines.md#n20)
 
-演算 D 可证「若由 a、b、c 可得 d，由 d 可得 e，则按原次序给出 a、b、c 可得 e」。
+若依次有 a、b、c 可以得 d，而 d 可以得 e，那么给出 a、b、c 即可得 e。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ (d ⟶ e) ⟶ a ⟶ b ⟶ c ⟶ e)
 ~~~
 
-**范围**　原页 40 的结论字母写 a。第 121、125 式借这一步替换单值条件下长句的末项。
+**范围**　保留前面三个位置。第 121、125 式用它改换单值条件下长句的末项。
 
 ### 1934
 
-推论　[`n51`](../../PhilosophyLean/FregeRussellBooks.lean#L6673) · [初版式 51](../Replay-lines.md#n51)
+推论　[`n51`](../../PhilosophyLean/FregeRussellBooks.lean#L6895) · [初版式 51](../Replay-lines.md#n51)
 
-演算 D 可证「若由 a、b 可得 c，且由 d 可得 c，那么给出 a 后，若非 b 足以得 d，就有 c」。
+若由 a、b 可得 c，由 d 也可得 c，那么给出 a 和「非 b 则 d」即可得 c。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ (d ⟶ c) ⟶ a ⟶ (¬b ⟶ d) ⟶ c)
 ~~~
 
-**范围**　原页 50。把两支所需根据排在外面，第 128 式可直接代入系列的比较。
+**范围**　第 128 式中 a 要取单值，b 取 m 跟随 y，d 取 y 属于始于 m 的系列。两路推出的 c 还保留了从 y 到 x 这一步作条件。
 
-## 取一个对象和取一种性质
+## 用全称式取对象和性质的实例
 
-[《概念文字》§§22、24–28、31，第 54、65、71、77 页，单值条件见式 115–116](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=65>)
+[《概念文字》第 54、65、71 页式 68、83、96，连看第 58、62、77 页式 70、77、116](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=65>)
 
-第 68 式先把一个已断定的内容换回与它相同的全称式，再取实例。由此展开遗传、跟随、单值时，对象与性质各有代入位置。
+第 68 式可以将一个已断定的内容换回与它相同的全称式，再取实例。到第 70 式，被选定的是对象。到第 77 式，选定的是性质。性质本身又可以是复合的，第 83 式给出一个在书末还会用到的例子。
 
 ### 1935
 
-推论　[`n68`](../../PhilosophyLean/FregeRussellBooks.lean#L6701) · [初版式 68](../Replay-lines.md#n68)
+推论　[`n68`](../../PhilosophyLean/FregeRussellBooks.lean#L6923) · [初版式 68](../Replay-lines.md#n68)
 
-演算 D 可证「若『所有 t 都有 P』与 b 内容同一，且给出 b，就有 P(x)」。
+若「所有 t 都有 P」与 b 内容同一，又有 b，即得 P(x)。
 
 ~~~text
 ∀(b : Prop) (A : 𝒰) (P : A → Prop) (x : A) . D((∀(t : A) . P(t)) = b ⟶ b ⟶ P(x))
 ~~~
 
-**范围**　记录中全称式与 b 之间用命题相等。新重演把内容同一单独保留为构式，再查原来哪边被换掉。
+**范围**　D 用命题相等记录全称式与 b 的内容同一。保留记号的重演另把内容同一单列成构式，能看出换入的是哪一边。
 
 ### 1936
 
-推论　[`n83`](../../PhilosophyLean/FregeRussellBooks.lean#L6732) · [初版式 83](../Replay-lines.md#n83)
+推论　[`n83`](../../PhilosophyLean/FregeRussellBooks.lean#L6954) · [初版式 83](../Replay-lines.md#n83)
 
-演算 D 可证「若『非 P 则 Q』这个整体沿 R 遗传，且有 P(x)、y 跟随 x、非 P(y)，则有 Q(y)」。
+若「非 P 则 Q」整体沿 R 遗传，又有 P(x)、y 跟随 x，以及非 P(y)，则得 Q(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P, Q : A → Prop) (R : A → A → Prop) . D(H(R, λ(t : A) . ¬P(t) ⟶ Q(t)) ⟶ P(x) ⟶ S(R, x, y) ⟶ ¬P(y) ⟶ Q(y))
 ~~~
 
-**范围**　65 页取 h 和 g。第 133 式里前者要看 t 是否在 m 前面，后者看 t 是否属于始于 m 的系列。
+**范围**　第 65 页用 h 和 g。第 133 式里要换入的两项分别是「m 跟随 t」和「t 属于始于 m 的系列」。
 
 ### 1937
 
-推论　[`n96`](../../PhilosophyLean/FregeRussellBooks.lean#L6755) · [初版式 96](../Replay-lines.md#n96)
+推论　[`n96`](../../PhilosophyLean/FregeRussellBooks.lean#L6977) · [初版式 96](../Replay-lines.md#n96)
 
-演算 D 可证「若 y 跟随 x，z 又是 y 的一个直接结果，则 z 跟随 x」。
+若 y 跟随 x，z 又是 y 的一个直接结果，则 z 跟随 x。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D(S(R, x, y) ⟶ R(y, z) ⟶ S(R, x, z))
 ~~~
 
-**范围**　从直接一步推广到任意跟随还要 97 和 98。此处不需要单值。
+**范围**　第 97 式将这一步收为「跟随 x」具有遗传性，第 98 式再推广到两个跟随的接续。
 
-## 含首项的系列
+## 以第一步的结果为首项
 
-[《概念文字》§§29–31，第 71–83 页，99–129 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85>)
+[《概念文字》§§29–31，第 71–83 页，式 99–129](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85>)
 
 > vererbt sich in der f-Reihe
 
-属于始于 x 的系列，包括首项本身。把这整种性质代入早先的继承规律，才能在后面再次以 x 的后项开头计算。
+属于始于 x 的系列，包括首项本身。若从 y 一步到 x，在单值条件下，y 的所有直接结果都已经属于这个系列。再据 109 知道所属会遗传，便能把 y 的所有后项都纳入。这是 129 中处理 m 跟随 y 那一路的根据。
 
 ### 1938
 
-推论　[`n109`](../../PhilosophyLean/FregeRussellBooks.lean#L6775) · [初版式 109](../Replay-lines.md#n109)
+推论　[`n109`](../../PhilosophyLean/FregeRussellBooks.lean#L6997) · [初版式 109](../Replay-lines.md#n109)
 
-演算 D 可证「『属于始于 x 的系列』这一性质沿 R 遗传」。
+「属于始于 x 的系列」这一性质沿 R 遗传。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (R : A → A → Prop) . D(H(R, W(R, x)))
 ~~~
 
-**范围**　把 108 换字后概括两个位置，第 74 页据 75 收入 H。W 仍按「若未跟随则相同」写。
+**范围**　第 108 式换字后概括两个位置，依 75 收入 H。W 按原式写成「若未跟随，便与首项相同」。
 
 ### 1939
 
-推论　[`n124`](../../PhilosophyLean/FregeRussellBooks.lean#L6804) · [初版式 124](../Replay-lines.md#n124)
+推论　[`n124`](../../PhilosophyLean/FregeRussellBooks.lean#L7026) · [初版式 124](../Replay-lines.md#n124)
 
-演算 D 可证「若 R 单值，且从 y 经 R 一步到 x，m 又跟随 y，则 m 属于始于 x 的系列」。
+若 R 单值，从 y 经 R 一步到 x，m 又跟随 y，那么 m 属于始于 x 的系列。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ S(R, y, m) ⟶ W(R, x, m))
 ~~~
 
-**范围**　123 为所有直接结果作好准备，110 补足从一层传至跟随者的步骤。这里 x 是第一步的输出。
+**范围**　第 123 式把 122 里的 v 概括到所有直接结果，110 接上从这一层传到所有后项的推理。
 
 ### 1940
 
-推论　[`n129`](../../PhilosophyLean/FregeRussellBooks.lean#L6811) · [初版式 129](../Replay-lines.md#n129)
+推论　[`n129`](../../PhilosophyLean/FregeRussellBooks.lean#L7033) · [初版式 129](../Replay-lines.md#n129)
 
-在指定的演算 D 中可推出这条条件句。若 R 单值，y 与 m 可比较，且从 y 经 R 一步到 x，那么 x 与 m 可比较。
+若 R 单值，y 与 m 可比较，且从 y 经 R 一步到 x，那么 x 与 m 可比较。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ C(R, m, y) ⟶ R(y, x) ⟶ C(R, m, x))
 ~~~
 
-**范围**　C 的第一参数固定为 m。把这条结论的两个位置先后概括，才得到 131 要用的遗传性。
+**范围**　C 的第一参数固定为 m。把 y、x 两个位置先后概括，才得到 131 要用的遗传性。
 
-## 从末式回到自然语言
+## 从第 133 式到《算术基础》的三种情形
 
-[《算术基础》103 页双星号注及 104 页，回查 1879 年第 86–87 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=126>)
+[《概念文字》§31，第 86–87 页，《算术基础》§§83–84、91，第 96–97、103–104 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=126>)
 
 > oder fällt mit ihm zusammen
 
-第 133 式的德文释语说属于始于 m 的系列，或在 m 前。五年后重述，把相同与跟随分开说。这里把两次写法的差别留在两个相接的声明里。
+1879 年释语把 y 列在始于 m 的系列里，或列在 m 前。五年后弗雷格将属于该系列说开为相同与跟随。要把三种情形进一步分开，可以用他在 §83 对有限数提出并要求证明的无环性。紧接着的 §84 又有 ∞₁ 跟随自身的情形。
 
 ### 1941
 
-推论　[`n133`](../../PhilosophyLean/FregeRussellBooks.lean#L6817) · [初版式 133](../Replay-lines.md#n133)
+推论　[`n133`](../../PhilosophyLean/FregeRussellBooks.lean#L7039) · [初版式 133](../Replay-lines.md#n133)
 
-演算 D 可证「若 R 单值，m 跟随 x，y 也跟随 x，则只要 m 不跟随 y，y 就属于始于 m 的系列」。
+若 R 单值，m 跟随 x，y 也跟随 x，则只要 m 不跟随 y，y 就属于始于 m 的系列。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ S(R, x, m) ⟶ S(R, x, y) ⟶ C(R, m, y))
 ~~~
 
-**范围**　原来在末尾留下的 C 是个条件句。y、m 的次序在两处 S 不同。两点环会使方向相反的跟随同时成立。
+**范围**　第 83 式代入两种系列性质，接第 132 式。末尾的 C 仍按条件句写。第 86 页列图式，第 87 页接完释语。
 
-**相关校读证明**　[Frege.twoWays](../companion/Frege.md#s29)
+**相关校读证明**　[Frege.cycleThroughNext](../companion/Frege.md#s29)
 
 ### 1942
 
-推论　[`backTo1884`](../../PhilosophyLean/FregeRussellBooks.lean#L6835)
+推论　[`backTo1884`](../../PhilosophyLean/FregeRussellBooks.lean#L7057)
 
-由原号的证明读出，单值且 m、y 均跟随 x 时，y 在 m 之前，或 y 等于 m，或 y 在 m 之后。
+以第 133 式作根据，若关系单值且 m、y 均跟随 x，则 y 在 m 之前，或 y 等于 m，或 y 在 m 之后。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . Unique(R) ⟶ Follows(R, x, m) ⟶ Follows(R, x, y) ⟶ Follows(R, y, m) ∨ y = m ∨ Follows(R, m, y)
 ~~~
 
-**范围**　所用条件经 singleOrder、strictOrder 接回旧类型。要打开 C 和 W，仍须析取的解释。
+**范围**　用 singleOrder、strictOrder 对回单值和跟随的写法，用 includeOrder 拆开含首项的系列，再以同一的对称性把 y 写在前面。
 
 ### 1943
 
-推论　[`exclusiveOnFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L6846)
+推论　[`exclusiveOnFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L7068)
 
-对计数所得的直接后继，y、m 若都跟随 x，且 y 是有限数，则两方向及同一三支有且只有一支。
+取数的紧接关系，若 y、m 都跟随 x，且 y 是有限数，两方向及同一三种情形便有且只有一种成立。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (K : Counting(A, A)) . Follows(Next(K), x, y) ⟶ Follows(Next(K), x, m) ⟶ Finite(K, y) ⟶ Follows(Next(K), y, m) ∧ y ≠ m ∧ ¬Follows(Next(K), m, y) ∨ y = m ∧ ¬Follows(Next(K), y, m) ∧ ¬Follows(Next(K), m, y) ∨ Follows(Next(K), m, y) ∧ y ≠ m ∧ ¬Follows(Next(K), y, m)
 ~~~
 
-**范围**　有限性只给 y，已足以排除经 y 的环。此处「有限」指从所定义的零可达，不要求预先给域的大小。
+**范围**　这是把 §91 用到 §83 的推论。有限性只给 y 就足以排除经 y 的环，因而也足以排除任意两项并存。
 
 ### 1944
 
-例证　[`simultaneous`](../../PhilosophyLean/FregeRussellBooks.lean#L5521)
+推论　[`numberOfFiniteNumbers`](../../PhilosophyLean/FregeRussellBooks.lean#L5727)
 
-对同域计数，以 k 记有限数全体之数。它跟随自身，当然也等于自身，因此比较的三支可以同真。
+F 下的对象与有限数一一配对，恰当 F 的数是 ∞₁，跟随自身且不在有限数列中。
 
 ~~~text
-∀(A : 𝒰[u]) (C : Counting(A, A)) . [k : A ≔ count(C, Finite(C))] Follows(Next(C), k, k) ∧ k = k ∧ Follows(Next(C), k, k)
+∀(A : 𝒰[u]) (C : Counting(A,A)) (F : A → Prop) . Equinumerous(F,Counting.Finite(C)) ↔ Counting.count(C,F) = Counting.count(C,Counting.Finite(C)) ∧ Follows(Counting.Next(C),Counting.count(C,F),Counting.count(C,F)) ∧ ¬Counting.Finite(C,Counting.count(C,F))
 ~~~
 
-**范围**　同一个自环在两种方向各用一次。与前条相容，因为 k 不在有限列中。
+**范围**　§84 以配对说明等式的意义。跟随自己和无限是已经证得的后果。反向只需这条等式，就能找回配对。
 
-## 若只准代入一部分性质
+## 人的后代与逐颗取去的豆子
 
-[《概念文字》60–62、75、86 页，76、110、133 的代入位置](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=72>)
+[《概念文字》§§24、26–27，第 58、62、64 页，式 69、76、81](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=75>)
 
-> was auch F sein mag
+> der Unbestimmtheit des Begriffes
 
-书中在跟随的定义里让 F 任取。现在有意限制允许的性质族 D，分别看以某项起头的性质和比较性质在证明里各承担什么工作。
+第 58 页用人的孩子说明怎样读「遗传」。第 64 页又把性质换成「是一堆豆子」，把一步换成恰好取去一颗。只要起头有这性质而且每一步都传得下去，连只剩一颗、乃至一颗不剩时也得说是堆。弗雷格在这里指出，恰有些情形因「堆」的不确定而无法判断。证明只展开他所说的条件句。
 
 ### 1945
 
-推论　[`restricted133`](../../PhilosophyLean/FregeRussellBooks.lean#L5551)
+例证　[`descentFromHumanParents`](../../PhilosophyLean/FregeRussellBooks.lean#L5773)
 
-若关系单值，D 接受每个含首项的系列和相对于 m 的比较性质，则同一起点以后两项 m、y 仍可比较。
+若人的每个孩子都是人，则以亲子关系论跟随时，人的每个后代都是人。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, m : A) (D : (A → Prop) → Prop) . Unique(R) ⟶ (∀(z : A) . D(Start(D, R, z))) ⟶ D(Compare(D, R, m)) ⟶ After(D, R, x, m) ⟶ After(D, R, x, y) ⟶ Compare(D, R, m, y)
+∀(A : 𝒰[u]) (child : A → A → Prop) (human : A → Prop) (parent, desc : A) . (∀(m, n : A) . human(m) ⟶ child(m,n) ⟶ human(n)) ⟶ human(parent) ⟶ Follows(child,parent,desc) ⟶ human(desc)
 ~~~
 
-**范围**　跟随、含首项及比较都按受限量化重写。这里列出足够的许可，未断定对每个关系都非它们不可。
+**范围**　第 58 页只用这个例子解释遗传。这里将它代入第 64 页解说的式 81。即使家谱有分枝，第一层也已包括所有孩子。
 
 ### 1946
 
-反例　[`missingComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L5583)
+例证　[`heapAfterRemovals`](../../PhilosophyLean/FregeRussellBooks.lean#L5807)
 
-三点中只让茎点自环，关系单值。含茎点的性质须含全体才获许可。每个含首项的系列都获准。两个孤点都跟随茎点，彼此却不可比。「可与左孤点比较」这一性质本身也未获许可。
+把一堆豆子逐颗列出，起初至少有一颗。若每次取去一颗都保留「是堆」，则剩一颗和一颗不剩的情形都得算作堆。
 
 ~~~text
-Unique(loopOnly) ∧ (∀(z : Point) . tests(Start(tests, loopOnly, z))) ∧ After(tests, loopOnly, stem, left) ∧ After(tests, loopOnly, stem, right) ∧ ¬Compare(tests, loopOnly, left, right) ∧ ¬tests(Compare(tests, loopOnly, left))
+∀(A : 𝒰[u]) (a : A) (xs : List(A)) (heap : (A → Prop) → Prop) . once(List.cons(a,xs)) ⟶ heap(entries(List.cons(a,xs))) ⟶ Hereditary(takeBean,heap) ⟶ (∃(b : A) . heap(λ(t : A) . t = b)) ∧ heap(λ(_ : A) . False)
 ~~~
 
-**范围**　茎点可与左孤点比较，右孤点却不能。许可范围恰好漏掉了作比较所需的一项性质。
+**范围**　按第 64 页追出条件的两个后果。演算把「是堆」当成给定谓词，把它的遗传性留作前提。原文所说有些情形尚不能判断，关乎整条前提能否成立。
 
-## 省去中间行和省去条件
+## 以一次推断省写几次分离
 
-[§91，第 104 页单星号注，回指 1879 年序言第 VII 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=127>)
+[《算术基础》§91，第 104 页单星号注。参看《概念文字》序第 VII 页和 §6](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=127>)
 
 > unsere Kenntnisse erweitern
 
-作者容许日后增加推理方式来缩短证明。这里试把同一传递或第 133 式三次分离写成一次，查看删去中间行与删去条件各有什么后果。
+弗雷格在序中说，先让推断方式尽量简单，应用时可以把已有的间接过渡改作直接过渡。这里举两项省写，分别将同一传递和第 133 式接收几个前件的过程合成一步。它们是本次读解所取的例子。再回看 §6 的二加二，省写时仍须把结合律的一例用在换行处。
 
 ### 1947
 
-推论　[`expand`](../../PhilosophyLean/FregeRussellBooks.lean#L9554)
+推论　[`expand`](../../PhilosophyLean/FregeRussellBooks.lean#L9755)
 
-由旧推演、分离和两项省写逐层组成的任意短证，都可展开为同结论的 D 推演。
+由 D 中原有的推演、分离和这两项省写逐层组成的短证，都可展开成同结论的 D 推演。
 
 ~~~text
 ∀(p : Prop) . Brief(p) ⟶ D(p)
 ~~~
 
-**范围**　对短证的构造归纳，未依赖单看结论作外延改写的捷径。另有保留实际步骤的 Short 展开和计数。
+**范围**　对短证的构造归纳。相等传递用第 52 式，把另一条等式中的一端换去。比较用第 133 式，依次接收单值与两项跟随。
 
 ### 1948
 
-推论　[`shorter`](../../PhilosophyLean/FregeRussellBooks.lean#L9561)
+推论　[`shorter`](../../PhilosophyLean/FregeRussellBooks.lean#L9762)
 
-对任意判断 p，有此短证等价于有旧 D 推演。
+在这里规定的省写下，有短证与有 D 推演等价。
 
 ~~~text
 ∀(p : Prop) . Brief(p) ↔ D(p)
 ~~~
 
-**范围**　每个旧推演可直接纳入。这个等价只说可证范围相同，点名 shorter 不会自动给出长度比较。
+**范围**　一个方向逐层展开，另一方向把已有推演直接纳入。要计实际省了几步，可看保留构式的 Short 展开。
 
 ### 1949
 
-反例　[`missingCondition`](../../PhilosophyLean/FregeRussellBooks.lean#L9565)
+推论　[`expandTheAdditionOfTwoAndTwo`](../../PhilosophyLean/FregeRussellBooks.lean#L9767)
 
-若零分枝至一和二，两者均跟随零且不能比较。省写演算里也无法从这两项跟随直接推出可比较。
+以三条数的等式和移括号的一例的短证为前提，可展开出二加二等于四的 D 推演。
 
 ~~~text
-S(fork, 0, 1) ∧ S(fork, 0, 2) ∧ ¬C(fork, 1, 2) ∧ ¬Brief(S(fork, 0, 1) ⟶ S(fork, 0, 2) ⟶ C(fork, 1, 2))
+∀(A : 𝒰) (add : A → A → A) (one, two, three, four : A) . Brief(two = add(one,one)) ⟶ Brief(add(two,add(one,one)) = add(add(two,one),one)) ⟶ Brief(add(two,one) = three) ⟶ Brief(add(three,one) = four) ⟶ D(add(two,two) = four)
 ~~~
 
-**范围**　证明用到展开保真和具体反例。这里漏掉的是单值性，若只省去已经论证的中间行就不会出错。
+**范围**　先用第 52 式替换后一个二，再接移括号的等式。下行将二加一换成三，最后接三加一等于四。这里把 §91 的省写用回 §6 的计算。
 
-## 辅助线在结论中消失了
+## 欧几里得在 AC 上所取的点
 
-[§§94、97、102，第 106、108、112 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>)
+[《算术基础》§94，第 105–106 页，参 §§97、102，第 108、112 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>)
 
-> auf den sich der Beweis stützt
+> auf der grössern Seite AC ein Stück AD gleich der kleinern Seite AB
 
-大边上截下一段等于小边的线段，再把得到的点和对面的顶点相连。欧几里得第一卷第十八题的结论不再提这条线，证明里却得有这条线可画。第 106 页前句说 AB，后句印 B，此处依前句。
+汉克尔说数学家只把逻辑上不可能的数看作不可能。弗雷格在 §94 追到证明中实际取用的东西。《几何原本》第一卷第十八题要证三角形大边所对的角较大，须能在 AC 上取 AD＝AB，又须能连 BD。第 106 页先印 AB，后一句缩成 B。下式依前一句，分开截取和连线两个步骤。
 
 ### 1950
 
-推论　[`auxiliary`](../../PhilosophyLean/FregeRussellBooks.lean#L4339)
+推论　[`euclidCutAndJoin`](../../PhilosophyLean/FregeRussellBooks.lean#L4469)
 
-任一命题，只要从任一合格辅助项都能得出它便可直接肯定它。这个普遍的消去许可与至少有一个合格项等价。
+在 AC 较长的三角形中，给出能在 A、C 间截得 AD＝AB 和能连接 BD 两项条件。再用等腰三角形的底角相等、外角与内角及整角与部分角的比较，得到 ∠ABC 大于 ∠ACB。
 
 ~~~text
-∀(A : 𝒰[u]) (suitable : A → Prop) . (∀(Q : Prop) . (∀(x : A) . suitable(x) ⟶ Q) ⟶ Q) ↔ (∃(x : A) . suitable(x))
+∀(P, L, M, V : 𝒰[u]) (A, B, C : P) (between : P → P → P → Prop) (length : P → P → M) (joins : L → P → P → Prop) (angle : P → P → P → V) (larger : V → V → Prop) . (∃(D : P) . between(A,D,C) ∧ length(A,D) = length(A,B)) ⟶ (∀(D : P) . between(A,D,C) ⟶ (∃(l : L) . joins(l,B,D))) ⟶ (∀(D : P) (l : L) . between(A,D,C) ⟶ joins(l,B,D) ⟶ length(A,D) = length(A,B) ⟶ angle(A,B,D) = angle(A,D,B)) ⟶ (∀(D : P) (l : L) . between(A,D,C) ⟶ joins(l,B,D) ⟶ larger(angle(A,D,B),angle(A,C,B)) ∧ larger(angle(A,B,C),angle(A,B,D))) ⟶ (∀(x,y,z : V) . larger(x,y) ⟶ larger(y,z) ⟶ larger(x,z)) ⟶ larger(angle(A,B,C),angle(A,C,B))
 ~~~
 
-**范围**　回程取「至少有一个合格项」本身作结论。单个结论即使碰巧能另证，也未必可以一般地略去存在条件。
+**范围**　由 AD＝AB 得 ∠ABD＝∠ADB。∠ABC 大于前者，后者大于 ∠ACB。弗雷格写到截取和连线。为接到结论，补证把其余几何关系列作前提。
 
-## 写下差号之后
+## 汉克尔的差号与弗雷格的两道方程
 
-[§§95–96，第 107 页，注 111](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=130>)
+[§§95–96，第 106–108 页。汉克尔 1867 年本第 5–7 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=130>)
 
 > Tinte oder Druckerschwärze
 
-弗雷格问画在纸上的 2−3 凭什么加三成为二。又试让同一个记号满足看似说得清的两个要求。汉克尔 1867 年本第 5 页在引文后继续谈运算和相反方向的关系，详见引文核对。
+汉克尔先写 x＋b＝c，b＞c 时在 1，2，3，… 中找不到解。他引进 c−b 这个记号，随即往运算和对象间关系的方向解释。弗雷格以 2−3 为例，指出纸上的墨迹没有加三得二的性质。§96 再让同一个 x 满足两个要求，追究保留旧运算规律时会有怎样的后果。
 
 ### 1951
 
-例证　[`subtractionExample`](../../PhilosophyLean/FregeRussellBooks.lean#L435)
+例证　[`subtractionExample`](../../PhilosophyLean/FregeRussellBooks.lean#L498)
 
 自然数中无数加三得二，整数中有。
 
@@ -2644,19 +2644,19 @@ S(fork, 0, 1) ∧ S(fork, 0, 2) ∧ ¬C(fork, 1, 2) ∧ ¬Brief(S(fork, 0, 1) �
 
 ### 1952
 
-推论　[`conflictingSigns`](../../PhilosophyLean/FregeRussellBooks.lean#L442)
+例证　[`conflictingSigns`](../../PhilosophyLean/FregeRussellBooks.lean#L505)
 
-不存在既加一得二又加二得一的整数。
+同一个整数不能满足 x＋1＝2 和 x＋2＝1。
 
 ~~~text
 ¬(∃(x : ℤ) . x + 1 = 2 ∧ x + 2 = 1)
 ~~~
 
-**范围**　原文特意预留了扩充数系的反问。仅查整数暂未答复这一层。
+**范围**　前一式要求 x＝1，后一式要求 x＝−1。弗雷格把实数和通常复数也算在无解的范围内。
 
 ### 1953
 
-推论　[`conflictingExtension`](../../PhilosophyLean/FregeRussellBooks.lean#L4345)
+推论　[`conflictingExtension`](../../PhilosophyLean/FregeRussellBooks.lean#L4486)
 
 在任意论域中，若一加一为二、二加一不同于一且加法结合，就没有同一项能在加一时得二、加二时得一。
 
@@ -2664,19 +2664,19 @@ S(fork, 0, 1) ∧ S(fork, 0, 2) ∧ ¬C(fork, 1, 2) ∧ ¬Brief(S(fork, 0, 1) �
 ∀(A : 𝒰[u]) (add : A → A → A) (u, d : A) . add(u, u) = d ⟶ add(d, u) ≠ u ⟶ (∀(x, y, z : A) . add(add(x, y), z) = add(x, add(y, z))) ⟶ ¬(∃(x : A) . add(x, u) = d ∧ add(x, d) = u)
 ~~~
 
-**范围**　把第二个二拆成一加一。所用的旧算式只有两条，没有假设减法处处可做。
+**范围**　把 x＋2 展开成 (x＋1)＋1。这样直接查明，在按原来的方式读一、二和加法时，矛盾究竟用到哪些等式。
 
-## 差相同的判准
+## 用旧等式判定两个差相等
 
-[§104 回读 §§95–96，第 107、114 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
+[§104，第 114–115 页，回读 §§95–96，第 106–108 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
 
 > in eine Gleichung verwandelt werden kann
 
-以两对自然数为名字，比较时移项，试将旧数上已有的可判断内容改写成差与差相等。这份具体构造由项目补入。
+弗雷格建议先找一个已经可判断的内容，把它改写成两边含新数的等式。以下是按这条建议补的构造。用自然数对 (a,b) 写差，先用 a＋d＝c＋b 比较它同 (c,d)。再回到 §96 的例子，在通常的复数加法下核算两个要求。
 
 ### 1954
 
-推论　[`differenceExtent`](../../PhilosophyLean/FregeRussellBooks.lean#L7235)
+推论　[`differenceExtent`](../../PhilosophyLean/FregeRussellBooks.lean#L7457)
 
 若 a＋d＝c＋b 就说 (a,b) 与 (c,d) 同差，则同差恰好等于两对各自的同差类相同。
 
@@ -2688,7 +2688,7 @@ presents(sameDiff, extent(sameDiff))
 
 ### 1955
 
-推论　[`differences`](../../PhilosophyLean/FregeRussellBooks.lean#L7228)
+推论　[`differences`](../../PhilosophyLean/FregeRussellBooks.lean#L7450)
 
 同差恰好给出相同的整数值。逐坐标相加保和。值等于自然数 n 恰当首项等于 n 加末项，且它是加末项得首项的唯一整数。
 
@@ -2700,7 +2700,7 @@ presents(sameDiff, extent(sameDiff))
 
 ### 1956
 
-例证　[`negativeSolution`](../../PhilosophyLean/FregeRussellBooks.lean#L7237)
+例证　[`negativeSolution`](../../PhilosophyLean/FregeRussellBooks.lean#L7459)
 
 (2,3) 和 (0,1) 代表同一个差类。其整数值异于每个自然数的像，并且是加三得二的唯一整数。
 
@@ -2712,49 +2712,49 @@ extent(sameDiff, ⟨2, 3⟩) = extent(sameDiff, ⟨0, 1⟩) ∧ (∀(n : ℕ) . 
 
 ### 1957
 
-反例　[`paritySolution`](../../PhilosophyLean/FregeRussellBooks.lean#L4354)
+推论　[`simultaneousComplexSums`](../../PhilosophyLean/FregeRussellBooks.lean#L4500)
 
-布尔异或满足结合律。真与真相加得假，取真就能既加真得假、又加假得真。
+按两坐标分别相加，一、二各嵌入为虚部为零的数对。只要保留一加一为二、二加一异于一和加法结合律，两个方程就没有共同的数对解。
 
 ~~~text
-(∀(x, y, z : 𝔹) . ((x ⊻ y) ⊻ z) = (x ⊻ (y ⊻ z))) ∧ (true ⊻ true) = false ∧ (∃(x : 𝔹) . (x ⊻ true) = false ∧ (x ⊻ false) = true)
+∀(K : 𝒰[u]) (plus : K → K → K) (zero, one, two : K) . plus(one,one) = two ⟶ plus(two,one) ≠ one ⟶ (∀(a,b,c : K) . plus(plus(a,b),c) = plus(a,plus(b,c))) ⟶ ¬(∃(z : K × K) . coordinateSum(plus,z,⟨one,zero⟩) = ⟨two,zero⟩ ∧ coordinateSum(plus,z,⟨two,zero⟩) = ⟨one,zero⟩)
 ~~~
 
-**范围**　若用真代表一，假代表二，就改掉了「二加一不等于一」。原文谈另造数系时仍要问哪些旧判断保留。
+**范围**　只取两式的实部，便得到 §96 同一组互不相容的要求。取实部用的是 §§100–101 讨论的坐标解释。
 
-## 定冠词与求根
+## 负一的平方根和定冠词
 
-[§97，第 108 页及 §103](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=131>)
+[§97，第 108 页，参 §100 第 111 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=131>)
 
 > den bestimmten Artikel
 
-可用「负一的平方根」这一概念，未必就已有理由将某个确定的对象称为那一个平方根。高斯 1831 年的说明也特意避用定冠词。
+「负一的平方根」可以作概念用。以 i²＝−1 为条件推导正弦倍角式，证明仍带着这个条件。要用定冠词指称一个确定的根，还得辨明哪个对象是所指。第 108 页脚注同时留下用别的方法证明该式的可能。
 
 ### 1958
 
-例证　[`twoRoots`](../../PhilosophyLean/FregeRussellBooks.lean#L453)
+例证　[`twoRoots`](../../PhilosophyLean/FregeRussellBooks.lean#L516)
 
-按所列乘法，整数坐标对中有平方为 (−1,0) 的点，却非任意两个这种点都相同。
+在整数坐标对中，按 §100 的乘法，有平方为 (−1,0) 的点，且有两个这样的点彼此相异。
 
 ~~~text
 (∃(x : ℤ × ℤ) . rootMinusOne(x)) ∧ ¬(∀(x, y : ℤ × ℤ) . rootMinusOne(x) ⟶ rootMinusOne(y) ⟶ x = y)
 ~~~
 
-**范围**　两个例子是 (0,1) 和 (0,−1)。本式没有数清所有根，也不禁止指定一个取向后再引入 i。
+**范围**　取 (0,1) 和 (0,−1)。这两个见证已足以说明单凭「平方为负一」还没有选定一个根。
 
 **相关校读证明**　[Frege.Kossak.noChoice](../companion/Frege.md#s40)
 
-## 汉克尔的加法规定
+## 「一种加法」和符号 2＋3
 
-[§§98–99，第 109–110 页，汉克尔 §§4、6](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=133>)
+[§§98–99，第 108–110 页，参汉克尔 §§4–6，第 18–29 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=133>)
 
 > ob 2 + 3 5 oder 6 wäre
 
-一般运算的定理可以在各次运用时省去重证。若要靠列出的性质来指定运算，得查是否还有另一种同样满足。汉克尔自己的第 29 页还容许暂不加交换律。
+对结合、交换等性质证明的一般定理，可用到已经给定的加法与乘法上。用这些性质来定义加法，弗雷格指出，称一种运算为加法同规定「＋」所表示的那种运算有距离。他举把乘法改名加法为例。补证另在整数上给出两种连逆解条件也满足的运算。
 
 ### 1959
 
-例证　[`fiveOrSix`](../../PhilosophyLean/FregeRussellBooks.lean#L4377)
+例证　[`fiveOrSix`](../../PhilosophyLean/FregeRussellBooks.lean#L4528)
 
 整数上有两种满足结合、交换并能对每个右项和结果唯一逆解的运算。二与三在一种下给五，在另一种下给六。
 
@@ -2762,69 +2762,69 @@ extent(sameDiff, ⟨2, 3⟩) = extent(sameDiff, ⟨0, 1⟩) ∧ (∀(n : ℕ) . 
 ∃(f, g : ℤ → ℤ → ℤ) . additionTest(f) ∧ additionTest(g) ∧ f(2, 3) = 5 ∧ g(2, 3) = 6
 ~~~
 
-**范围**　后者取普通和再加一。直接用整数乘法碰到零就不能通过这里的检验。另补了零也相同的例子与汉克尔单位元的证明。
+**范围**　取通常的整数和，以及通常的和再加一。第二种的单位元随之改变。汉克尔第 20 页已谈到乘零时碰到的困难。这里保留每个右项下都能唯一逆解的条件，所以换用这两种运算来说明 §99 的判断。
 
-**相关校读证明**　[Frege.Hankel.twoTables](../companion/Frege.md#s31) · [Frege.Hankel.secondLaw](../companion/Frege.md#s32) · [Frege.Hankel.modulus](../companion/Frege.md#s33) · [Frege.Hankel.empty](../companion/Frege.md#s34) · [Frege.Hankel.lopsided](../companion/Frege.md#s35) · [Frege.Hankel.sharedZero](../companion/Frege.md#s38)
+**相关校读证明**　[Frege.Hankel.solutionOfLambda](../companion/Frege.md#s31) · [Frege.Hankel.secondLaw](../companion/Frege.md#s32) · [Frege.Hankel.modulus](../companion/Frege.md#s33) · [Frege.Hankel.consequencesOfModulus](../companion/Frege.md#s34) · [Frege.Hankel.zeroMultiplier](../companion/Frege.md#s35) · [Frege.Hankel.subtractDifference](../companion/Frege.md#s38)
 
-## 月亮、一秒与实部
+## 从复数相等取出实部相等
 
-[§§100–101，第 110–111 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
+[§§100–101，第 110–111 页，参 §103 第 112–113 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
 
 > Gleichheit der reellen Theile
 
-先试令月亮的平方等于负一，再试一秒。这里还要解释二加三秒。即使已经说清加法和乘法，求余弦时还有从复数相等取出实部相等这一步。按第 111 页把第二项写为 ad＋bc。
+弗雷格先试把月亮的平方规定为负一，继而取一秒作 i，能读懂三秒，仍要交代 2＋3i 指什么。即使已经给出加法、乘法的规定，到余弦倍角公式还需要从复数相等推出实部相等。第 111 页规定乘积的第二项为 ad＋bc。下式保留这个次序。
 
 ### 1960
 
-推论　[`realPartTest`](../../PhilosophyLean/FregeRussellBooks.lean#L4383)
+推论　[`realPartTest`](../../PhilosophyLean/FregeRussellBooks.lean#L4534)
 
-若整坐标对的编码保乘，那么同码必同实部，恰好等价于同码必同一对。
+若数对的表示保乘，则同一表示必有相同实部这一条件，等价于同一表示必有相同的两个坐标。
 
 ~~~text
 ∀(A : 𝒰[u]) (encode : ℤ × ℤ → A) (mul : A → A → A) . (∀(x, y : ℤ × ℤ) . encode(complexTimes(x, y)) = mul(encode(x), encode(y))) ⟶ ((∀(x, y : ℤ × ℤ) . encode(x) = encode(y) ⟶ π₁(x) = π₁(y)) ↔ (∀(x, y : ℤ × ℤ) . encode(x) = encode(y) ⟶ x = y))
 ~~~
 
-**范围**　把两对都右乘 i，实部给出原虚部的相反数。已假定的保乘并不包含实部判准。
+**范围**　先比较实部，再把两边都右乘 i。所得实部是原来虚部的相反数。
 
 **相关校读证明**　[Frege.Kossak.swap](../companion/Frege.md#s39)
 
 ### 1961
 
-推论　[`complexReading`](../../PhilosophyLean/FregeRussellBooks.lean#L7310)
+推论　[`complexReading`](../../PhilosophyLean/FregeRussellBooks.lean#L7532)
 
-给定标量诸律，若右乘一还原、取负两次还原，编码保这种乘法且同码必同实部，则同码恰好同对。同实标量 a 的像同码恰好是首项 a、次项零。
+若标量乘一不变且取负两次还原，数对的表示保乘并能由相等读出实部相等，就能据此认出整个数对。所表的值等于实标量 a 的像，恰在首项为 a、次项为零时。
 
 ~~~text
 ∀(K, B : 𝒰) (D : ScalarRules(K)) . (∀(x : K) . mul(D, x, unit(D)) = x) ⟶ (∀(x : K) . sub(D, zero(D), sub(D, zero(D), x)) = x) ⟶ (∀(encode : K × K → B) (timesB : B → B → B) . (∀(x, y : K × K) . encode(fregeProduct(D, x, y)) = timesB(encode(x), encode(y))) ⟶ (∀(x, y : K × K) . encode(x) = encode(y) ⟶ π₁(x) = π₁(y)) ⟶ (∀(x, y : K × K) . encode(x) = encode(y) ↔ x = y) ∧ (∀(p : K × K) (a : K) . encode(p) = encode(realCopy(D, a)) ↔ π₁(p) = a ∧ π₂(p) = zero(D)))
 ~~~
 
-**范围**　正向借右乘 i 的实部，回程只需函数保相等。早先共用罗素式 ad＋cb，现依本页次序改写，并对两种写法各自重证。
+**范围**　由右乘 i 前后的实部逐项读出坐标。这里按弗雷格第 111 页写 ad＋bc，罗素第 75 页写 ad＋cb。比较这两种写法须留意标量乘法的次序。
 
-**相关校读证明**　[Frege.Kossak.compareCodes](../companion/Frege.md#s41) · [Frege.CrossTerms.orderTest](../companion/Frege.md#s42) · [Frege.CrossTerms.russellOrder](../companion/Frege.md#s43) · [Frege.CrossTerms.orderMatters](../companion/Frege.md#s44)
+**相关校读证明**　[Frege.Kossak.compareCodes](../companion/Frege.md#s41) · [Frege.CrossTerms.orderTest](../companion/Frege.md#s42) · [Frege.CrossTerms.russellOrder](../companion/Frege.md#s43) · [Frege.CrossTerms.twoImaginaryFactors](../companion/Frege.md#s44)
 
 ### 1962
 
-反例　[`lostImaginary`](../../PhilosophyLean/FregeRussellBooks.lean#L7332)
+推论　[`cosineMultipleStep`](../../PhilosophyLean/FregeRussellBooks.lean#L7552)
 
-在自然数上令相减只取左项。右乘一仍还原，乘积首项仍是首项之积，两对却可以首项相同而彼此不同。
+用 c(n)、s(n) 表 nα 的余弦与正弦。若已知把 nα 与 α 的两对坐标相乘得到 (n＋1)α 的坐标，且相等的复数必有相同实部，就有 c(n＋1)＝c(n)c(1)−s(n)s(1)。
 
 ~~~text
-(∀(x : ℕ) . mul(ignoresRight, x, unit(ignoresRight)) = x) ∧ (∀(x, y : ℕ × ℕ) . π₁(fregeProduct(ignoresRight, x, y)) = π₁(x) · π₁(y)) ∧ (∃(x, y : ℕ × ℕ) . π₁(x) = π₁(y) ∧ x ≠ y)
+∀(K,B : 𝒰) (D : ScalarRules(K)) (encode : K × K → B) (timesB : B → B → B) (c,s : ℕ → K) . (∀(x,y : K × K) . encode(fregeProduct(D,x,y)) = timesB(encode(x),encode(y))) ⟶ (∀(x,y : K × K) . encode(x) = encode(y) ⟶ π₁(x) = π₁(y)) ⟶ (∀(n : ℕ) . encode(⟨c(n+1),s(n+1)⟩) = timesB(encode(⟨c(n),s(n)⟩),encode(⟨c(1),s(1)⟩))) ⟶ (∀(n : ℕ) . c(n+1) = ScalarRules.sub(D,ScalarRules.mul(D,c(n),c(1)),ScalarRules.mul(D,s(n),s(1))))
 ~~~
 
-**范围**　编码只取首项。这里取负两次恒为零。例子改变了减法，不能用来断言通常复数丢失虚部。
+**范围**　把复数乘积按 §100 展开，再取 §101 所需的实部。这里只析出倍角论证的这一步，复数的乘积等式本身列为条件。
 
-## 新数词与已有的同一判准
+## 幂的唯一值和新数的再认
 
-[§104，第 115 页，参看 §§63–68](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=138>)
+[§104，第 114–115 页，参 §§63–68](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=138>)
 
 > Sinn eines Wiedererkennungsurtheils
 
-分数、无理数、复数须找到能改写成新等式的可判断内容。弗雷格请读者回忆遇到方向、数和普通对象的混合比较时所留的顾虑。先从计数作一试。
+用 1000 作底，指数本身又是 1000 的 1000 次幂。说明这个记号有所指，只须证明一般的幂记号每次都给出唯一的正整数。分数、无理数和复数还须找到能改写成等式的内容，回到 §§63–68 讨论的再认判断。
 
 ### 1963
 
-推论　[`recognition`](../../PhilosophyLean/FregeRussellBooks.lean#L468)
+推论　[`recognition`](../../PhilosophyLean/FregeRussellBooks.lean#L531)
 
 给定计数满足其判准。两次所得的数对每一个谓词都可互换，当且仅当两个被数概念等数。
 
@@ -2836,7 +2836,7 @@ extent(sameDiff, ⟨2, 3⟩) = extent(sameDiff, ⟨0, 1⟩) ∧ (∀(n : ℕ) . 
 
 ### 1964
 
-推论　[`uniquePower`](../../PhilosophyLean/FregeRussellBooks.lean#L4400)
+推论　[`uniquePower`](../../PhilosophyLean/FregeRussellBooks.lean#L4551)
 
 给定正自然数 a 和任意自然数 n，从一开始每次乘 a 的表在第 n 位有唯一的值，且这值为正。
 
@@ -2846,17 +2846,17 @@ extent(sameDiff, ⟨2, 3⟩) = extent(sameDiff, ⟨0, 1⟩) ∧ (∀(n : ℕ) . 
 
 **范围**　允许 n 为零，比书中所举正指数多一步。所需的是对所有 n 的保证，无须把第 114 页的巨幂逐个摆出。
 
-## 分母取后一项加一的分数表示
+## 用交叉相乘辨认分数
 
-[§104，第 114–115 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
+[§104，第 114–115 页，参 §§63–68](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
 
 > bei der Definition der Brüche
 
-以下逐项试做书中留给读者的工作。用 (a,b) 表示分子 a、分母 b＋1。开头先只作非负分数，让零分母无从出现。
+§104 只写出通往分数的一般途径。补证以 (a,b) 表示分子 a、分母 b＋1，分子允许为零。先在自然数中判定交叉乘积是否相等，再把这一判断写成两个分数的等式。
 
 ### 1965
 
-推论　[`fractionExtent`](../../PhilosophyLean/FregeRussellBooks.lean#L4415)
+辅助引理　[`fractionExtent`](../../PhilosophyLean/FregeRussellBooks.lean#L4566)
 
 交叉相乘相等，恰好等于两数对所得的等比类相同。
 
@@ -2864,11 +2864,11 @@ extent(sameDiff, ⟨2, 3⟩) = extent(sameDiff, ⟨0, 1⟩) ∧ (∀(n : ℕ) . 
 presents(ratioEq, extent(ratioEq))
 ~~~
 
-**范围**　从同一第三项消因子时用到了分母严格为正。允许零分母就得另作处理。
+**范围**　消去因子时用到分母严格为正。把相等化为外延相同，沿用 §68 的做法。
 
 ### 1966
 
-推论　[`changeNames`](../../PhilosophyLean/FregeRussellBooks.lean#L7199)
+推论　[`changeNames`](../../PhilosophyLean/FregeRussellBooks.lean#L7421)
 
 若两个输入都改用等值的表示，和与积所代表的外延均不变。
 
@@ -2880,7 +2880,7 @@ presents(ratioEq, extent(ratioEq))
 
 ### 1967
 
-推论　[`oldFraction`](../../PhilosophyLean/FregeRussellBooks.lean#L7220)
+推论　[`oldFraction`](../../PhilosophyLean/FregeRussellBooks.lean#L7442)
 
 分数的外延等于 (n,0) 的外延，恰在分子等于 n 倍分母时。
 
@@ -2892,7 +2892,7 @@ presents(ratioEq, extent(ratioEq))
 
 ### 1968
 
-推论　[`mixedDifference`](../../PhilosophyLean/FregeRussellBooks.lean#L7246)
+推论　[`mixedDifference`](../../PhilosophyLean/FregeRussellBooks.lean#L7468)
 
 差 (a,b) 与分数 (c,d) 同指某个自然数，恰当 c＋b(d＋1)＝a(d＋1)。
 
@@ -2900,19 +2900,19 @@ presents(ratioEq, extent(ratioEq))
 ∀(p, q : Pair) . (∃(n : ℕ) . diff(p) = cast(n) ∧ image(q) = image(⟨n, 0⟩)) ↔ π₁(q) + π₂(p) · den(q) = π₁(p) · den(q)
 ~~~
 
-**范围**　由等式要先得 b 不大于 a，才能取自然数差。不同表示可以有共同值，不能单凭名字的类型不同断为不等。
+**范围**　要从交加等式得到自然数差，须先由分母为正推出 b 不大于 a。
 
-## 把平方为二作为试题
+## 平方小于二的正有理数所成的段
 
-[§104，第 114 页，另参 §103 注 121](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
+[罗素《数学哲学导论》第七章，第 71–74 页。对读弗雷格《算术基础》§104 第 114–115 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=85>)
 
-> die Irrationalzahlen
+> the segment consisting of all those ratios whose square is less than 2
 
-取正有理数的下段试问，能否给出一个没有旧分数名字的值并证出它的平方。§103 的几何表示暂撇开不可公度之处，§104 才又把无理数列为问题。这里借项目罗素章的构造。
+弗雷格将无理数列在须说明再认判断的新数之中。这里采用罗素书中 √2 的例子。罗素说 √2 是平方小于二的那些比所成的段。补证将它同每个有理数的段相比较，再依段的乘法求它的平方。
 
 ### 1969
 
-推论　[`cutIdentity`](../../PhilosophyLean/FregeRussellBooks.lean#L7282)
+辅助引理　[`cutIdentity`](../../PhilosophyLean/FregeRussellBooks.lean#L7504)
 
 两分数所得的下段相等，当且仅当它们的等比类相等。
 
@@ -2920,31 +2920,31 @@ presents(ratioEq, extent(ratioEq))
 ∀(p, q : Pair) . toCut(p) = toCut(q) ↔ image(p) = image(q)
 ~~~
 
-**范围**　正分数取其下方所有正有理数，零取空段。把正段与空段分开需要正分数之下仍有正分数。
+**范围**　正分数取其下方所有正有理数，零取空段。空段是补证给零的表示。
 
 ### 1970
 
-例证　[`irrationalWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L7294)
+例证　[`irrationalWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L7516)
 
-平方小于二的正有理数所成的段，异于每一个非负有理数的段。取段中各两项相乘得到的值域恰为二的下段。
+平方小于二的正有理数所成的段异于每个非负分数的段。把前一段中的两项逐对相乘，所得值域恰为二的下段。
 
 ~~~text
 (∀(p : Pair) . rootCut ≠ toCut(p)) ∧ values(times, rootCut, rootCut) = val(toCut(⟨2, 0⟩))
 ~~~
 
-**范围**　第二句包括每个较小的正有理数实际能分解出来。这里得到一个无理例子，不等于所有实数的存在证明。
+**范围**　一边要证所得的积都小于二，另一边要把每个小于二的正有理数实际分解成这样的积。
 
-## 让旧名字继续指原来的东西
+## 新数与已有对象的相等条件
 
-[§104 回指 §§63–68，第 115 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=138>)
+[§104，第 115 页，回指 §§63–68](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=138>)
 
 > die Bedenken zu beachten
 
-把旧名、新名和所有混合比较一起给出。试问能否把这些比较化成普通等式，还保留每个旧名已经给出的值。
+等式若仅一边是按新办法构成的名字，另一边为已有对象的名字，也需要判定两边是否同指。补证先给全这些比较，包括旧名之间的比较。凡新旧名字落在同一类中，便沿用旧名的值。
 
 ### 1971
 
-推论　[`mixedTest`](../../PhilosophyLean/FregeRussellBooks.lean#L7341)
+推论　[`mixedTest`](../../PhilosophyLean/FregeRussellBooks.lean#L7566)
 
 在原域另添外延后，可以保留旧指称并恰好实现给定比较，当且仅当比较自反、同于第三者则彼此相同，且旧名之间的比较恰合原值的相等。
 
@@ -2952,19 +2952,19 @@ presents(ratioEq, extent(ratioEq))
 ∀(B, O, N : 𝒰) (names : O → B) (R : O ⊎ N → O ⊎ N → Prop) . (∃(d : O ⊎ N → B ⊎ (O ⊎ N → Prop)) . presents(R, d) ∧ (∀(a : O) . d(inl(a)) = inl(names(a)))) ↔ conditions(R) ∧ (∀(a, b : O) . R(inl(a), inl(b)) ↔ names(a) = names(b))
 ~~~
 
-**范围**　遇到已有旧名代表的类，便选旧值。其余才添新项。这里准许扩域，也已经给全了混合比较，不替恺撒问题预填答案。
+**范围**　已有旧名的类取旧值，余下的类用外延作新值。这个构造允许扩域。混合的比较关系已作为输入给出。
 
-## 从有界开下段试算
+## 有界下段上的加乘与差
 
-[§109，第 119 页，回读 §§95、104](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=142>)
+[§109，第 119 页，参 §§95、104。对读罗素第七章第 72–74 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=142>)
 
 > Denken wir dies überall geschehen
 
-末段说的是假定已经到处办到。这里另设 M 为有上界、没有最大项的正有理数下段，空段表零。和段收进两原段及逐项和，积段由逐项积构成。以下诸律须有自己的证明。
+「假定这已在各处做到」是弗雷格结语的条件。下面借罗素的下段补一项构造，把有上界、没有最大项的正有理数下段组成的域记为 M，空段表示零。为使空段作加法单位，和段还收入原来两段。由这些段成对取差，再得到有符号量 S。
 
 ### 1972
 
-辅助引理　[`prodSum`](../../PhilosophyLean/FregeRussellBooks.lean#L9912)
+辅助引理　[`prodSum`](../../PhilosophyLean/FregeRussellBooks.lean#L10090)
 
 对任意三个 M，第一段与后两段之和相乘，等于两项乘积相加。
 
@@ -2976,7 +2976,7 @@ presents(ratioEq, extent(ratioEq))
 
 ### 1973
 
-辅助引理　[`cancel`](../../PhilosophyLean/FregeRussellBooks.lean#L10056)
+辅助引理　[`cancel`](../../PhilosophyLean/FregeRussellBooks.lean#L10234)
 
 若两段各加同一段之后相同，则两段原来就相同。
 
@@ -2984,13 +2984,13 @@ presents(ratioEq, extent(ratioEq))
 ∀(X, Y, Z : M) . X + Z = Y + Z ⟶ X = Y
 ~~~
 
-**范围**　若一边多出一个点，开性给出还可前进的正增量。反复加它会冲破公共段的上界。另有去掉上界后失败的补证。
+**范围**　若一边多出一个点，开性给出还能前进的正增量。反复加它将越过公共段的上界。
 
 **相关校读证明**　[Frege.Cuts.boundNeeded](../companion/Frege.md#s45)
 
 ### 1974
 
-概念与条件　[`compareNet`](../../PhilosophyLean/FregeRussellBooks.lean#L10076)
+辅助引理　[`compareNet`](../../PhilosophyLean/FregeRussellBooks.lean#L10254)
 
 用 M 中两段表示一个有符号量。a 与 b 的差等于 c 与 d 的差，恰当 a＋d＝c＋b。
 
@@ -2998,11 +2998,11 @@ presents(ratioEq, extent(ratioEq))
 ∀(a, b, c, d : M) . net(a, b) = net(c, d) ↔ a + d = c + b
 ~~~
 
-**范围**　在段对上取商。刚证的消去律参与等价关系的传递。不能先假定已有通常的负实数。
+**范围**　在段对上取商。证明交加关系的传递性要用刚得的消去律。
 
 ### 1975
 
-辅助引理　[`distS`](../../PhilosophyLean/FregeRussellBooks.lean#L10183)
+辅助引理　[`distS`](../../PhilosophyLean/FregeRussellBooks.lean#L10361)
 
 有符号量中，x 乘以 y 加 z 的和，仍等于 xy 与 xz 之和。
 
@@ -3012,17 +3012,17 @@ presents(ratioEq, extent(ratioEq))
 
 **范围**　先展开正负两部分，按同号和异号分别相加，再由段上的分配律转回商。
 
-## 分别试减法和除法
+## 由段作差、求逆和求上确界
 
-[§102，第 111–112 页，兼参 §§104、109](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
+[§102，第 111–112 页，参 §§104、109。对读罗素第七章第 72–74 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
 
-> die Division
+> die Division, die Radicirung
 
-要求一种运算可做时还须说在哪个域、给了什么输入。以先前的 M 和有符号差 S 试做，两个域的限制并不相同。
+弗雷格指出要求减法、除法、开方总能实行，还要证明满足要求的对象确实存在。这里先在 M 里给出取差、取逆的条件，再在 S 里求商。最后按罗素以段的并集取上界的办法，把有上界的非负段族推广到有符号量的有界族。
 
 ### 1976
 
-推论　[`solveDifference`](../../PhilosophyLean/FregeRussellBooks.lean#L10249)
+推论　[`solveDifference`](../../PhilosophyLean/FregeRussellBooks.lean#L10427)
 
 若 Y 的每个正有理点都在 X 内，则 Y 加上构成的余段恰好为 X。
 
@@ -3034,7 +3034,7 @@ presents(ratioEq, extent(ratioEq))
 
 ### 1977
 
-推论　[`reciprocal`](../../PhilosophyLean/FregeRussellBooks.lean#L10357)
+推论　[`reciprocal`](../../PhilosophyLean/FregeRussellBooks.lean#L10535)
 
 每给定一个有界段 X 及其非零的证明，取按 inverse 定义构成的逆段。用 X 乘这个逆段，所得恰为一。
 
@@ -3046,7 +3046,7 @@ presents(ratioEq, extent(ratioEq))
 
 ### 1978
 
-推论　[`uniqueDivision`](../../PhilosophyLean/FregeRussellBooks.lean#L10403)
+推论　[`uniqueDivision`](../../PhilosophyLean/FregeRussellBooks.lean#L10581)
 
 对任意有符号的 b、c，若 b 非零，便有唯一的 y 使 by＝c。
 
@@ -3054,31 +3054,31 @@ presents(ratioEq, extent(ratioEq))
 ∀(b, c : S) . b ≠ 0 ⟶ (∃(y : S) . b · y = c ∧ (∀(z : S) . b · z = c ⟶ z = y))
 ~~~
 
-**范围**　乘以逆元先给出一解，乘法消去再给唯一。没有把 §102 的「总是」直接写成无条件存在。
+**范围**　先乘以逆元得到一个解，再用乘法消去律得唯一性。这里 b 可以为负。
 
 ### 1979
 
-推论　[`complete`](../../PhilosophyLean/FregeRussellBooks.lean#L10795)
+推论　[`complete`](../../PhilosophyLean/FregeRussellBooks.lean#L10973)
 
-S 中任一非空有上界的族都有上确界。所用顺序以能加一个非负段从前者得到后者来规定。
+S 中任一非空有上界的族都有上确界。次序按从前一项加一个非负段能得到后一项来规定。
 
 ~~~text
 ∀(P : S → Prop) . (∃(x : S) . P(x)) ⟶ (∃(b : S) . ∀(x : S) . P(x) ⟶ le(x, b)) ⟶ (∃(s : S) . (∀(x : S) . P(x) ⟶ le(x, s)) ∧ (∀(t : S) . (∀(x : S) . P(x) ⟶ le(x, t)) ⟶ le(s, t)))
 ~~~
 
-**范围**　取族中一项作原点，把不低于它的那些项移回非负段，再用并段并移回来。此处完备性说有上确界，与证明系统能否证出每个有效式无关。
+**范围**　取族中一项作原点，将不低于它的那些项移回非负段。对这些段取并，再平移回去。
 
-## 整数和分数在扩域后的等式
+## 差、分数与根段的取值
 
-[§104，第 115 页，再认判断](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=138>)
+[§104，第 114–115 页，参 §§95、100–102。对读罗素第七章第 72–76 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=138>)
 
 > Wiedererkennungsurtheils
 
-把旧名字搬到新构造后，分别核对等式所说的相同以及算式中实际怎样使用。负差与分数这两种写法都取两个自然数，用处却有别。
+同一对自然数 (a,b) 可用来写差 a−b，也可用来写比 a/(b＋1)。把它们都送到有符号的段差中，须查先前规定的相等、加法和乘法是否保留。到复数的除法还须先证非零坐标对有逆。
 
 ### 1980
 
-推论　[`oldIntegers`](../../PhilosophyLean/FregeRussellBooks.lean#L10531)
+推论　[`oldIntegers`](../../PhilosophyLean/FregeRussellBooks.lean#L10709)
 
 两个自然数对作整数名在 S 中取同值，恰在同差时。坐标逐项相加保和，同号乘积相加与异号乘积相加作差保积。
 
@@ -3090,7 +3090,7 @@ S 中任一非空有上界的族都有上确界。所用顺序以能加一个非
 
 ### 1981
 
-推论　[`oldFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L10539)
+推论　[`oldFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L10717)
 
 两个分数名在 S 中取同值，恰在原来的等比类相同时。照旧公式作和与积也给出同一取值。
 
@@ -3102,7 +3102,7 @@ S 中任一非空有上界的族都有上确界。所用顺序以能加一个非
 
 ### 1982
 
-推论　[`divideFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L10546)
+推论　[`divideFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L10724)
 
 对每个分数名，分母的像非零。以它乘 y 得分子的像，当且仅当 y 为这个分数的值。
 
@@ -3114,7 +3114,7 @@ S 中任一非空有上界的族都有上确界。所用顺序以能加一个非
 
 ### 1983
 
-例证　[`rootValue`](../../PhilosophyLean/FregeRussellBooks.lean#L10570)
+例证　[`rootValue`](../../PhilosophyLean/FregeRussellBooks.lean#L10748)
 
 将根段放入 S，平方为二，且与每一非负分数和它的相反数都不同。
 
@@ -3122,69 +3122,69 @@ S 中任一非空有上界的族都有上确界。所用顺序以能加一个非
 inc(root) · inc(root) = inc(whole(2)) ∧ (∀(p : Pair) . inc(root) ≠ fractionValue(p) ∧ inc(root) ≠ −fractionValue(p))
 ~~~
 
-**范围**　比只排除正有理数更强，还用到根段非空。没有由平方为二便称它是唯一的根。
+**范围**　正分数的相反数也要排除。根段非空，因而它的值不能同非负量的相反数相等。
 
 ### 1984
 
-推论　[`invertComplex`](../../PhilosophyLean/FregeRussellBooks.lean#L10449)
+推论　[`invertComplex`](../../PhilosophyLean/FregeRussellBooks.lean#L10627)
 
-每个异于实零的 S 坐标对 z 都有右逆，乘后得实一。
+每个异于实零的复坐标对 z 都有右逆，乘后得实一。
 
 ~~~text
 ∀(z : Complex) . z ≠ real(0) ⟶ (∃(w : S × S) . pairProduct(rules, z, w) = real(1))
 ~~~
 
-**范围**　先证明两坐标平方和非零，再用共轭除以这个和。共用的坐标乘法在 S 上已有交换律，另证了它和弗雷格次序一致。
+**范围**　先证明两坐标的平方和非零，再将共轭除以这个和。这里用的乘法按罗素的次序写第二坐标。由 S 的乘法交换律可得弗雷格的写法。
 
 **相关校读证明**　[Frege.Cuts.agree](../companion/Frege.md#s46)
 
-## 从值返回名字
+## 新旧数名的同指与替换
 
-[§109，第 119 页，参看 §§63–68](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=142>)
+[§109，第 119 页，参 §§63–68、104。对读罗素第七章第 72–76 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=142>)
 
 > den Inhalt eines Wiedererkennungsurtheils
 
-旧自然数名、差和比、有符号量、两坐标都能组成式子。先把每个式子化成两对下段，查两个交加等式，再检验是否等价于公共对象域中的取值相同。
+一边是自然数名，另一边可以是差、比、段差或复数的名字，还可以有加法、变号和乘法。补证先把两边化成横纵两个坐标，逐一按交加等式比较。最后在只含等式、荒谬式和蕴涵的语句中核对替换。
 
 ### 1985
 
-推论　[`reading`](../../PhilosophyLean/FregeRussellBooks.lean#L10615)
+推论　[`reading`](../../PhilosophyLean/FregeRussellBooks.lean#L10793)
 
-两个名字通过比较，恰当它们所指的坐标对相同。
+两个名字的坐标符合交加条件，当且仅当它们在段差中取同一对值。
 
 ~~~text
 ∀(x, y : Name) . test(x, y) ↔ denote(x) = denote(y)
 ~~~
 
-**范围**　实际检查的是横纵坐标上两道平衡条件。两棵语法树不必相同，也未给任意下段的相等提供判定算法。
+**范围**　分别判定横纵坐标能否用同一段差表示。名字可含任意下段作参数，这一条件没有给出逐个判定下段相等的算法。
 
 ### 1986
 
-例证　[`overlap`](../../PhilosophyLean/FregeRussellBooks.lean#L10633)
+例证　[`overlap`](../../PhilosophyLean/FregeRussellBooks.lean#L10811)
 
-坐标 (a−b,c−d) 与实量 a−b 相同恰在 c＝d 时。差与分数仍按交加式比较。根乘自身认作二，任一旧 n 仍认作相应的差和比。
+坐标 (a−b,c−d) 与实量 a−b 同值恰在 c＝d 时。差与分数按交加式比较。根乘自身与二同值。自然数 n 同时等于 n 减零和 n 除以一。
 
 ~~~text
 ∀(a, b, c, d : M) (p, q : Pair) . (test(coordinates(a, b, c, d), signed(a, b)) ↔ c = d) ∧ (test(difference(p), ratio(q)) ↔ π₁(q) + π₂(p) · den(q) = π₁(p) · den(q)) ∧ test(multiply(signed(root, 0), signed(root, 0)), old(2)) ∧ (∀(n : ℕ) . test(old(n), difference(⟨n, 0⟩)) ∧ test(old(n), ratio(⟨n, 0⟩)))
 ~~~
 
-**范围**　四组混合比较都在同一检验下成立。最后两种 (n,0) 各靠自己的规则回到 n。
+**范围**　末两种名字都写作 (n,0)，分别按差与比的规则取值。
 
 ### 1987
 
-推论　[`extents`](../../PhilosophyLean/FregeRussellBooks.lean#L10656)
+推论　[`extents`](../../PhilosophyLean/FregeRussellBooks.lean#L10834)
 
-比较同值与比较各自的同值类等效，并且每个复坐标都有一个名字。
+比较各自的同值类是否相等，与比较两个名字是否同值等效。每个复坐标都有名字。
 
 ~~~text
 presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) = z)
 ~~~
 
-**范围**　名字构造允许直接放进任意有界段作参数。满射并没有给出用有限字母表说出所有实数的办法。
+**范围**　这里允许任意有界段直接作名字的参数，满射用的是这项条件。
 
 ### 1988
 
-推论　[`keepNames`](../../PhilosophyLean/FregeRussellBooks.lean#L10708)
+推论　[`keepNames`](../../PhilosophyLean/FregeRussellBooks.lean#L10886)
 
 若旧名已经分派到自然数或另存的对象，可把新旧比较一并读作相等，并使每个旧名保留原值的副本。
 
@@ -3192,111 +3192,111 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 ∀(B, O : 𝒰) (old : O → Old(B)) . ∃(d : O ⊎ Name → Old(B) ⊎ (O ⊎ Name → Prop)) . presents(mixed(old), d) ∧ (∀(u : O) . d(inl(u)) = inl(old(u)))
 ~~~
 
-**范围**　一开始已把那批另存的对象判作非数。没有由等数判准推出恺撒该归哪边。
+**范围**　另存的对象在这套解释中已被指定为非数。哪些名字属于这部分，须由上项的构造以外另给。
 
 ### 1989
 
-推论　[`inEverySentence`](../../PhilosophyLean/FregeRussellBooks.lean#L10715)
+推论　[`inEverySentence`](../../PhilosophyLean/FregeRussellBooks.lean#L10893)
 
-从旧名和新名合成的范围内任取两个名字。按给定规则比较为同一，恰好当在所列句法中用前一名字填满空位和用后一名字填满空位，每个句子的真值都保持不变。
+新旧名中的任意两个名字按给定规则同指，当且仅当用其中任何一个填满各处空位，所得语句真值相同。
 
 ~~~text
 ∀(B, O : 𝒰) (old : O → Old(B)) (x, y : O ⊎ Name) . mixed(old, x, y) ↔ (∀(p : Sentence(Option(O ⊎ Name), O)) . truth(λ(z : Option(O ⊎ Name)) . combine(old, getD(z, x)), oldValue ∘ old, p) ↔ truth(λ(z : Option(O ⊎ Name)) . combine(old, getD(z, y)), oldValue ∘ old, p))
 ~~~
 
-**范围**　句法只有等式、荒谬式和蕴涵，留空可重复出现。量词「每个」只遍及这类句子，更不能由真值相同推出涵义相同。
+**范围**　语句由等式、荒谬式、蕴涵构成。空位可以重复出现。反向用空位同第一个名字相等的语句。
 
-## 只一边是数词的等式
+## 只有一边以数项出现的等式
 
-[§107，第 117 页，回读 §§56、68](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=140>)
+[§107，第 116–117 页，回读 §§56、65–68](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=140>)
 
 > kein entscheidendes Gewicht
 
-弗雷格承认这里以「概念外延」的意义已知为前提，允许别人另行解决，也没有把借助外延看成决定性一步。分别看给定外延、给定对象的成员解释、只给一批可用外延时各能做多少。
+两边同作「F 的数」这样的表达时，配对已经能判定相等。若只有一边如此，另一边是普通名字，§107 重述了转向外延的用意。弗雷格明言，他预设「概念外延」的意义已知，也容许另行消解困难。以下先令另一项也有已知的成员条件，看这样怎样给出判准。
 
 ### 1990
 
-推论　[`mixedExtent`](../../PhilosophyLean/FregeRussellBooks.lean#L4431)
+推论　[`mixedExtent`](../../PhilosophyLean/FregeRussellBooks.lean#L4582)
 
-给定二阶外延 q。F 的数外延等于 q，恰当对每个 H，q 收进 H 正好是 H 可与 F 双向唯一配齐。
+给定一个收取概念的外延 q。F 的数外延等于 q，恰当对每个 H，q 收 H 正好是 H 同 F 可双向唯一配齐。
 
 ~~~text
 ∀(A : 𝒰[u]) (F : A → Prop) (q : (A → Prop) → Prop) . numberExtension(F) = q ↔ (∀(H : A → Prop) . q(H) ↔ (∃(R : A → A → Prop) . covers(H, F, R) ∧ uniqueBoth(R)))
 ~~~
 
-**范围**　右方不再出现数词。一般专名若还未解释成这样的 q，定理不告诉我们该从哪里取得它。
+**范围**　右边按落在两概念下的对象展开了等数条件。这里 q 的成员条件已经给出。
 
 ### 1991
 
-推论　[`fixedReading`](../../PhilosophyLean/FregeRussellBooks.lean#L5184)
+推论　[`fixedReading`](../../PhilosophyLean/FregeRussellBooks.lean#L5335)
 
-给定对象到二阶外延的读法 E。每个数外延恰有一个代表，等价于可在同一域计数且数与任一对象相等恰能依 E 的成员条件判明。
+设 E 指明各个对象作为外延时收哪些概念。每个数外延恰有一个代表，当且仅当可以在同一域计数，且「F 的数等于 a」恰由 E 在 a 处的成员条件判定。
 
 ~~~text
 ∀(A : 𝒰[u]) (E : A → Bundle(A)) . Represents(E) ↔ (∃(C : Counting(A, A)) . ∀(F : A → Prop) (a : A) . count(C, F) = a ↔ (∀(H : A → Prop) . E(a, H) ↔ (∃(R : A → A → Prop) . covers(H, F, R) ∧ uniqueBoth(R))))
 ~~~
 
-**范围**　只要求每个数外延有唯一代表，两个非数对象可以给出同一成员表。
+**范围**　正向给各个 F 取一个且仅一个代表。反向以 F 的数作代表，再用外延的成员条件逐一排定同它相等的对象。
 
 ### 1992
 
-推论　[`representable`](../../PhilosophyLean/FregeRussellBooks.lean#L5215)
+推论　[`representable`](../../PhilosophyLean/FregeRussellBooks.lean#L5366)
 
-能找到一种使每个数外延恰有一个代表的读法，恰好等于可将数外延这一子类型单射进原对象域。
+存在一种使每个数外延恰有一个代表的成员关系，恰当全部数外延组成的类型可单射进原对象域。
 
 ~~~text
 ∀(A : 𝒰[u]) . (∃(E : A → Bundle(A)) . Represents(E)) ↔ EncodableNumbers(A)
 ~~~
 
-**范围**　这是存在的条件，不选择哪一个单射，不包含一切外延都能这样放回原域的主张。
+**范围**　从已有的同域计数反求成员关系，是存在证明的一种做法。哪一个对象代表哪个数，还随给定的指派而定。
 
 ### 1993
 
-反例　[`sameExtentsDifferentObject`](../../PhilosophyLean/FregeRussellBooks.lean#L5321)
+推论　[`unequalByMembership`](../../PhilosophyLean/FregeRussellBooks.lean#L5474)
 
-在自然数域里可另设外延分配，使每个概念的数外延都恰有一个代表，所得外延全体与按二进制位读取时相同。对象 0 在新分配下代表空概念的数外延，在旧读法下却不代表数。
+F 的数外延同 a 所给外延有别，恰好当有一个概念 H，与 F 等数却不在 a 的外延里，或在 a 的外延里却不同 F 等数。
 
 ~~~text
-∃(E : ℕ → Bundle(ℕ)) . Represents(E) ∧ (∀(H : Bundle(ℕ)) . (∃(a : ℕ) . E(a) = H) ↔ (∃(a : ℕ) . readBits(a) = H)) ∧ E(0) = numberExtension(λ(n : ℕ) . n ≠ n) ∧ ¬IsNumber(readBits(0))
+∀(A : 𝒰[u]) (E : A → (A → Prop) → Prop) (a : A) (F : A → Prop) . numberExtension(F) ≠ E(a) ↔ (∃(H : A → Prop) . (Equinumerous(H,F) ∧ ¬E(a,H)) ∨ (E(a,H) ∧ ¬Equinumerous(H,F)))
 ~~~
 
-**范围**　具体交换编码 0 和 2。空外延一个概念也不收，空概念的数外延却至少收空概念本身。
+**范围**　从逐项相合可以推出外延相等。反过来由不等得到一个有出入的成员，证明用了经典逻辑。
 
 ### 1994
 
-反例　[`noNeutralReading`](../../PhilosophyLean/FregeRussellBooks.lean#L6890)
+推论　[`substitutionInNumberIdentities`](../../PhilosophyLean/FregeRussellBooks.lean#L7105)
 
-若每个数外延恰有一个代表，不可能对原域里每次两物互换，连同谓词一起移动时，成员判断都不变。
+F 与 G 等数，恰当在同任意 H 的数作等式时，可以把 F 的数与 G 的数彼此替换而保持真假。
 
 ~~~text
-∀(A : 𝒰) (E : A → (A → Prop) → Prop) . Represents(E) ⟶ ¬Equivariant(E)
+∀(A : 𝒰) (C : Counting(A,A)) (F, G : A → Prop) . Equinumerous(F,G) ↔ (∀(H : A → Prop) . Counting.count(C,H) = Counting.count(C,F) ↔ Counting.count(C,H) = Counting.count(C,G))
 ~~~
 
-**范围**　把空概念的代表移到任一物上便会破坏唯一性。任意置换是本项的附加试验，§107 只要求相同者可代换。
+**范围**　先按 §73 合成一一配对，再由等数判准换回数相等。反推时取 H 为 F 就够了。这是 §107 回顾的等式内部的替换。
 
-## 借一条已有的列给外延安排位置
+## 等数类的一个可数模型
 
-[§§68–69，第 80 页，回看 §107](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=103>)
+[§§68–69，第 79–81 页，参 §§76、83–84、107](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=103>)
 
-> gleichzahlig dem Begriffe
+> gleichzahlig dem Begriffe F
 
-给一个起点和单射的步进，起点不在步进的值域，凡含起点又对步进封闭的性质已遍及全域。这条列及全性质归纳都是另外给的。以下问在这种域中能否将每个等数类放到一个位置。
+§68 以同 F 等数的诸概念组成的外延界定 F 的数。§107 说这里已假定「概念的外延」意义明白。我们给出一种具体解释。先给一条有首项、步进单射、首项无前项的列，且从首项可对全域归纳。用全列与各有限初段作等数类的样本。列的结构是这组补证的前提。
 
 ### 1995
 
-辅助引理　[`beforeIff`](../../PhilosophyLean/FregeRussellBooks.lean#L6944)
+辅助引理　[`beforeIff`](../../PhilosophyLean/FregeRussellBooks.lean#L7150)
 
-在这条列中，从第 i 处能走至少一步到第 j 处，当且仅当 i 小于 j。
+在给定的列上，第 j 项严格跟随第 i 项，当且仅当 i＜j。
 
 ~~~text
 ∀(A : 𝒰) (L : Ray(A)) (i, j : ℕ) . before(L, pos(L, i), pos(L, j)) ↔ i < j
 ~~~
 
-**范围**　位置从零标起。自然数的次序用在检验里，尚未把这些序号解释成书中要定义的数。
+**范围**　从第零项起编号。向前一步使下标加一，反向用「可以用比 i 大的下标写出」作遗传性质。这里的下标是演算所用的自然数。
 
 ### 1996
 
-概念与条件　[`sectionTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6965)
+辅助引理　[`sectionTest`](../../PhilosophyLean/FregeRussellBooks.lean#L7171)
 
 在每个位置 k 所配的段，按序号读出恰为第 k 号样本。第零号取全列，第 n＋1 号取下标小于 n 的项。
 
@@ -3304,23 +3304,23 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 ∀(A : 𝒰) (L : Ray(A)) (k : ℕ) . (λ(i : ℕ) . sectionAt(L, pos(L, k), pos(L, i))) = model(k)
 ~~~
 
-**范围**　后者止于前一个位置之前。第一号因而为空段，差一格会使整个解释错位。
+**范围**　第零项代表全列，第一项代表空段，第二项代表只含首项的段。后两种对应恰好相差一项。
 
 ### 1997
 
-推论　[`findIndex`](../../PhilosophyLean/FregeRussellBooks.lean#L7062)
+辅助引理　[`findIndex`](../../PhilosophyLean/FregeRussellBooks.lean#L7268)
 
-每个自然数性质都与某一号样本等数。
+对自然数的每个性质 F，样本中都有与 F 等数的一项。
 
 ~~~text
 ∀(F : ℕ → Prop) . ∃(k : ℕ) . Equinumerous(F, model(k))
 ~~~
 
-**范围**　无界时配全列。有界时逐个检查界下各项，得到一个有限初段。没有给任意无限基数作同样的分类。
+**范围**　无界时依次取 F 所满足的下一个下标。有界时在界内逐个收进满足 F 的下标。分类限于自然数域。
 
 ### 1998
 
-推论　[`uniqueIndex`](../../PhilosophyLean/FregeRussellBooks.lean#L7031)
+辅助引理　[`uniqueIndex`](../../PhilosophyLean/FregeRussellBooks.lean#L7237)
 
 两个样本若等数，样本号相同。
 
@@ -3328,35 +3328,35 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 ∀(k, l : ℕ) . Equinumerous(model(k), model(l)) ⟶ k = l
 ~~~
 
-**范围**　全列与每个有限段须先分开，两个有限段才可通过减去末项比较。
+**范围**　有限段相配时可各删一项，最后不得只剩一边非空。全列在每次删一项后仍可同自身配对。
 
 ### 1999
 
-推论　[`independentReading`](../../PhilosophyLean/FregeRussellBooks.lean#L7086)
+辅助引理　[`independentReading`](../../PhilosophyLean/FregeRussellBooks.lean#L7292)
 
-把在某位置所配的段与某概念等数作为成员条件，每个数外延就有且仅有一个位置代表。
+把同某处样本等数的概念都归入该处，每个数外延恰有一处代表。
 
 ~~~text
 ∀(A : 𝒰) (L : Ray(A)) . Represents(read(L))
 ~~~
 
-**范围**　没有预先提供逐概念的计数函数。所借的起点、步进和归纳仍然是很强的前提。
+**范围**　将概念拉回到下标上，对照前两项的存在、唯一结论，再把配对移回原列。
 
 ### 2000
 
-推论　[`countAfterReading`](../../PhilosophyLean/FregeRussellBooks.lean#L7095)
+辅助引理　[`countAfterReading`](../../PhilosophyLean/FregeRussellBooks.lean#L7301)
 
-存在一个同域计数，使 F 的数等于位置 x 恰当 F 与给 x 配的段等数。
+可在原域内取一个计数，使 F 的数等于 x 当且仅当 F 与 x 处的样本等数。
 
 ~~~text
 ∀(A : 𝒰) (L : Ray(A)) . ∃(K : Counting(A, A)) . ∀(F : A → Prop) (x : A) . count(K, F) = x ↔ Equinumerous(F, sectionAt(L, x))
 ~~~
 
-**范围**　先建成成员解释，再从唯一代表取值。没有指定别的解释也必须在 x 处给同一答案。
+**范围**　逐个概念选取上项的唯一代表。到这里，等号的一边可以是单独给出的 x。
 
 ### 2001
 
-例证　[`locateValues`](../../PhilosophyLean/FregeRussellBooks.lean#L7111)
+例证　[`locateValues`](../../PhilosophyLean/FregeRussellBooks.lean#L7317)
 
 有一种计数把全域之数放在起点，零放在下一项，一放在再下一项，并用尽每一个位置。
 
@@ -3364,31 +3364,31 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 ∀(A : 𝒰) (L : Ray(A)) . ∃(K : Counting(A, A)) . count(K, λ(x : A) . ⊤) = root(L) ∧ zero(K) = step(L, root(L)) ∧ one(K) = step(L, step(L, root(L))) ∧ (∀(a : A) . ∃(F : A → Prop) . count(K, F) = a)
 ~~~
 
-**范围**　这只涉及给定列上的编码。起点不是按这份计数定义的自然数零。
+**范围**　全列的首项与数列的零分占两处。按 §77，数出只含零的概念所得的一，也就是只含原列首项的概念的数。
 
 ### 2002
 
-反例　[`missingExhaustion`](../../PhilosophyLean/FregeRussellBooks.lean#L7161)
+例证　[`finiteNumbersAtRoot`](../../PhilosophyLean/FregeRussellBooks.lean#L7374)
 
-两条互不相通的自然数轨道上，只择一条的头为起点，按原法给每项配段，不能使每个数外延恰有一个代表。
+按前项的等数判准取计数，则有限数的数恰在列首，它直接跟随自身，且不是有限数。
 
 ~~~text
-¬Represents(λ(a : ℕ × 𝔹) (F : ℕ × 𝔹 → Prop) . Equinumerous(F, trackSection(a)))
+∀(A : 𝒰) (L : Ray(A)) (K : Counting(A, A)) . (∀(F : A → Prop) (x : A) . Counting.count(K, F) = x ↔ Equinumerous(F, sectionAt(L, x))) ⟶ Counting.count(K, Counting.Finite(K)) = root(L) ∧ Counting.Next(K, root(L), root(L)) ∧ ¬Counting.Finite(K, root(L))
 ~~~
 
-**范围**　两轨各自第二处都配空段。从一起点出发的归纳没有覆盖全域。
+**范围**　第一处有限段为空。由每段删去末项即为前一段可知，列首以外每处都被有限数占据。§84 的无穷数因而只能在列首。这里补出了全列与「有限数」两概念的数为何相等。
 
-## 保留一个非数的代价
+## 给概念指派一个数与辨认数对象
 
-[§56，第 68 页，参看 §68 注 88、§107](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_68>)
+[§56，第 68 页，参 §§68–69、77、107](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=91>)
 
-> Julius Caesar
+> ob einem Begriffe die Zahl Julius Caesar zukomme
 
-先把各段的位置经一个单射移开。未用的位置让它一个概念也不收。这样可专为已知的恺撒留出一处，再试若只固定这一人，能否任意互换其余对象。
+按 §55 的归递办法能读出「F 的数是 1＋1」，换成恺撒的名字，原先的规定便没有说到这句话的意义。以下模型把等数类的代表沿一个单射移到新的位置。凡不在像中的对象都不能充任数值。模型已给出哪些对象在像中，书里恺撒的例子正是说明先前那些规定还没有给出相应条件。
 
 ### 2003
 
-推论　[`shifted`](../../PhilosophyLean/FregeRussellBooks.lean#L9642)
+辅助引理　[`shifted`](../../PhilosophyLean/FregeRussellBooks.lean#L9836)
 
 沿给定单射搬动上面的段解释，仍给每个数外延唯一的代表。
 
@@ -3396,11 +3396,11 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 ∀(A : 𝒰) (L : Ray(A)) (f : A → A) . (∀(x, y : A) . f(x) = f(y) ⟶ x = y) ⟶ Represents(staged(L, f))
 ~~~
 
-**范围**　只要求单射。没有搬到的格子读作空外延，不能冒充零。
+**范围**　没有移到的地方不收任何概念。零的外延却至少含有空概念本身。
 
 ### 2004
 
-推论　[`countOnlyNow`](../../PhilosophyLean/FregeRussellBooks.lean#L9653)
+辅助引理　[`countOnlyNow`](../../PhilosophyLean/FregeRussellBooks.lean#L9847)
 
 可取同域计数，使数等于某对象当且仅当该对象按移动后的解释收进被数概念，且所有数值恰占满单射的像。
 
@@ -3408,43 +3408,43 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 ∀(A : 𝒰) (L : Ray(A)) (f : A → A) . (∀(x, y : A) . f(x) = f(y) ⟶ x = y) ⟶ (∃(K : Counting(A, A)) . (∀(F : A → Prop) (a : A) . count(K, F) = a ↔ staged(L, f, a, F)) ∧ (∀(a : A) . (∃(F : A → Prop) . count(K, F) = a) ↔ (∃(i : A) . f(i) = a)))
 ~~~
 
-**范围**　量词先选一套计数，这套计数同时满足成员判准与整个值域的要求。
+**范围**　每个原位置都收它所代表的样本。因而每个像点都是某个概念的数。
 
 ### 2005
 
-例证　[`caesar`](../../PhilosophyLean/FregeRussellBooks.lean#L9692)
+例证　[`shiftedNumberRange`](../../PhilosophyLean/FregeRussellBooks.lean#L9880)
 
-给定任一 c，先步进再互换起点与 c，所得解释使 c 不收任何概念。它有唯一代表性质，并可计数且恰用尽 c 以外各项。
+将每个样本的代表沿列前移一步，可以给出同域计数，使一个对象是某概念的数当且仅当它异于列首。
 
 ~~~text
-∀(A : 𝒰) (L : Ray(A)) (c : A) . Represents(staged(L, save(L, c))) ∧ (∀(F : A → Prop) . ¬staged(L, save(L, c), c, F)) ∧ (∃(K : Counting(A, A)) . (∀(F : A → Prop) (a : A) . count(K, F) = a ↔ staged(L, save(L, c), a, F)) ∧ (∀(a : A) . (∃(F : A → Prop) . count(K, F) = a) ↔ a ≠ c))
+∀(A : 𝒰) (L : Ray(A)) . ∃(K : Counting(A, A)) . (∀(F : A → Prop) (a : A) . Counting.count(K, F) = a ↔ staged(L, Ray.step(L), a, F)) ∧ (∀(a : A) . (∃(F : A → Prop) . Counting.count(K, F) = a) ↔ a ≠ Ray.root(L))
 ~~~
 
-**范围**　要排除谁已经给出。这只检验预留这个位置可否与其余计数条件并存。
+**范围**　每个对象仍在所数的论域中。列首之所以不充任数值，由这次具体的指派决定。
 
 ### 2006
 
-反例　[`singleNameNotEnough`](../../PhilosophyLean/FregeRussellBooks.lean#L9707)
+例证　[`nonNumberSingleton`](../../PhilosophyLean/FregeRussellBooks.lean#L9891)
 
-若 c 不代表任何数外延，且每个数外延恰有一代表，就不可能在固定 c 并任意对调其余两物时总能同步移动谓词而保留成员判断。
+同一个计数可以使列首不是任何概念的数，而「等于列首」的数恰好是一，一异于列首。
 
 ~~~text
-∀(A : 𝒰) (c : A) (E : A → (A → Prop) → Prop) . Represents(E) ⟶ (∀(F : A → Prop) . E(c) ≠ numberExtension(F)) ⟶ ¬neutralOff(c, E)
+∀(A : 𝒰) (L : Ray(A)) . ∃(K : Counting(A, A)) . (∀(F : A → Prop) . Counting.count(K, F) ≠ Ray.root(L)) ∧ Counting.count(K, λ(x : A) . x = Ray.root(L)) = one(K) ∧ one(K) ≠ Ray.root(L)
 ~~~
 
-**范围**　对调空概念之数和只含 c 的概念之数便足够。这里考察两个不同的对象，不能把它说成同一者不可替换。
+**范围**　§56 谈「恺撒是某概念的数」。这里借 §77 的单件概念说明，被数的对象仍能出现在「等于它」这个概念之下。列首的取法属于模型。
 
-## 乘积的规律和商的名字
+## 按两坐标求复数商
 
-[§§100–102，第 111 页，回读 §§104、109](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
+[§§100–102，第 110–112 页，参 §§104、109。对读罗素第七章第 75–76 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
 
 > Product in verschiedener Weise
 
-再检验取 S 坐标后可以证明哪些运算律。共用库按罗素次序写交叉项。由于在 S 上已经证明乘法可交换，这同第 111 页的写法相等。
+补证的坐标取自有符号量 S。乘积的第二坐标依罗素的次序写成 ad＋cb，因 S 的乘法可交换，也等于弗雷格的 ad＋bc。由此计算复数乘积与商。商的唯一性是在数值上说的，一个值仍有不同的名字。
 
 ### 2007
 
-推论　[`complexAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L12145)
+推论　[`complexAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L12335)
 
 三个复坐标相乘，不改次序只改先结合哪两项，结果相等。
 
@@ -3456,7 +3456,7 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 ### 2008
 
-推论　[`complexSpread`](../../PhilosophyLean/FregeRussellBooks.lean#L12157)
+推论　[`complexSpread`](../../PhilosophyLean/FregeRussellBooks.lean#L12347)
 
 在复坐标上，左乘同一项保持两项的和。
 
@@ -3464,11 +3464,11 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 ∀(a, b, c : Complex) . pairProduct(rules, a, pairSum(rules, b, c)) = pairSum(rules, pairProduct(rules, a, b), pairProduct(rules, a, c))
 ~~~
 
-**范围**　右方两项都是同一个复数左乘。没有就此声称任意有序对运算都可分配。
+**范围**　按两坐标分别展开。实部的两个积作差，虚部的两个积相加，均用到标量的分配律。
 
 ### 2009
 
-推论　[`complexDivision`](../../PhilosophyLean/FregeRussellBooks.lean#L12182)
+推论　[`complexDivision`](../../PhilosophyLean/FregeRussellBooks.lean#L12372)
 
 每个非零复坐标 b 和每个给定积 c 确定唯一的 q，使 bq＝c。
 
@@ -3482,7 +3482,7 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 ### 2010
 
-推论　[`complexZeroDivision`](../../PhilosophyLean/FregeRussellBooks.lean#L12191)
+推论　[`complexZeroDivision`](../../PhilosophyLean/FregeRussellBooks.lean#L12381)
 
 零乘 q 得 c 可解当且仅当 c 是零。无论 c 为何，都没有唯一解。
 
@@ -3494,67 +3494,67 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 ### 2011
 
-推论　[`namedDivision`](../../PhilosophyLean/FregeRussellBooks.lean#L12208)
+推论　[`namedDivision`](../../PhilosophyLean/FregeRussellBooks.lean#L12398)
 
-若 b 的名字不指零，给定 c，商至少有两个不同的名字。每个名字 p 能解题，恰当它与其中一个商名通过再认检验。
+若 b 的名字不指零，给定 c，商至少有两个不同的名字。p 所指为方程的解，恰在 p 与所取的商名同值时。
 
 ~~~text
 ∀(b, c : Name) . ¬test(b, old(0)) ⟶ (∃(q, r : Name) . q ≠ r ∧ test(multiply(b, q), c) ∧ test(multiply(b, r), c) ∧ (∀(p : Name) . test(multiply(b, p), c) ↔ test(p, q)))
 ~~~
 
-**范围**　第二个名字在第一个后面加零。不同写法没有破坏商作为对象的唯一性。
+**范围**　在商的一个名字后加零，就得到另一个名字。由除数非零及先前证明的商的唯一性，两者指同一个数。
 
-## 连续性的邻域定义和初始标志
+## 存在判断与合用若干定义所得的推论
 
-[§88，第 100 页，联系 §90 的逐步检查](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=123>)
+[§88，第 99–101 页，参看 §§53、79–84、91](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=123>)
 
-> Stetigkeit einer Function
+> Existentialurtheil
 
-原文用连续性说明有些定义的成效。下面是项目挑的现代试验。先把简单标志限制成某个值能否取到，再取邻域定义，末了查能否把「包含一个邻域」简记成「本身是邻域」。
+第 100 页先谈主词是个别对象的判断和存在判断。前一页接续到这里的理由是，康德的包含说适合讨论全称肯定判断里的主词概念。第 101 页又说，合用若干定义所得的推论可以扩充知识。以下先用 §53 的零数说法分写全称与存在，再从紧接、等数、有限的定义与 §91 所引末式读出两个推论。
 
 ### 2012
 
-反例　[`richerTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11934) · [C26](../../READINGS.md#c26)
+概念与条件　[`universalAndExistentialJudgments`](../../PhilosophyLean/FregeRussellBooks.lean#L12109) · [C26](../../READINGS.md#c26)
 
-布尔对的两投影满足完全相同的值域标志及其有限交并。在 (假,假) 处，第一投影通过给定邻域检验，第二投影失败。
+「每个 F 都是 P」相当于「是 F 而非 P」的数为零。「有的 F 是 P」相当于「既是 F 也是 P」的数非零。
 
 ~~~text
-(∀(m : Marks(𝔹)) . satisfies(hits, π₁, m) ↔ satisfies(hits, π₂, m)) ∧ atPoint(near, disc, π₁, ⟨false, false⟩) ∧ ¬atPoint(near, disc, π₂, ⟨false, false⟩)
+∀(A, B : 𝒰) (C : Counting(A,B)) (F, P : A → Prop) . ((∀(x : A) . F(x) ⟶ P(x)) ↔ Counting.count(C,λ(x : A) . F(x) ∧ ¬P(x)) = Counting.zero(C)) ∧ ((∃(x : A) . F(x) ∧ P(x)) ↔ Counting.count(C,λ(x : A) . F(x) ∧ P(x)) ≠ Counting.zero(C))
 ~~~
 
-**范围**　输入邻域要含第一坐标相同的整列。第二坐标可变。差别只相对于这些初始标志和这组邻域。
+**范围**　把 §53 的存在说法用于 §88 提到的两种句式。第一句排除反例，第二句要有共同实例。由前一概念为空恢复全称肯定时使用经典推理。
 
 ### 2013
 
-推论　[`inverseImage`](../../PhilosophyLean/FregeRussellBooks.lean#L11948) · [C28](../../READINGS.md#c28)
+推论　[`selfSuccessionAndInfinity`](../../PhilosophyLean/FregeRussellBooks.lean#L12123) · [C28](../../READINGS.md#c28)
 
-若在 x 处输入邻域对扩大封闭，则每个输出邻域的逆像包含一个输入邻域，等价于每个这样的逆像本身是输入邻域。
+能从 F 下去掉一项仍与 F 等数，恰当 F 的数紧接自身而且不在有限数列中。
 
 ~~~text
-∀(X, Y : 𝒰) (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (f : X → Y) (x : X) . (∀(s, t : X → Prop) . U(x, s) ⟶ (∀(a : X) . s(a) ⟶ t(a)) ⟶ U(x, t)) ⟶ (atPoint(U, V, f, x) ↔ (∀(t : Y → Prop) . V(f(x), t) ⟶ U(x, λ(a : X) . t(f(a)))))
+∀(A, B : 𝒰) (C : Counting(A,B)) (F : A → Prop) . (∃(x : A) . F(x) ∧ Equinumerous(without(F,x),F)) ↔ Counting.Next(C,Counting.count(C,F),Counting.count(C,F)) ∧ ¬Counting.Finite(C,Counting.count(C,F))
 ~~~
 
-**范围**　从包含到自身要用扩大封闭，反向可直接取逆像为见证。
+**范围**　用同一个 F 占据紧接两端的概念位置，再由 §83 的无环性排除有限。反向只用自接。§84 说 ∞₁ 跟随自身。这里取「有限数」为 F，删去零，即可补出紧接自身这一步。
 
 ### 2014
 
-反例　[`expansionLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L11958) · [C29](../../READINGS.md#c29)
+推论　[`nestedSegmentsOfFiniteNumbers`](../../PhilosophyLean/FregeRussellBooks.lean#L12135) · [C29](../../READINGS.md#c29)
 
-可以指定一种输入集合族，使恒等函数在假处满足逐邻域找见证的条件，但有一个输出邻域的逆像不在输入族中。
+任给两个有限数，取分别以它们为末项的系列，总有一段包含在另一段中。
 
 ~~~text
-∃(U : 𝔹 → (𝔹 → Prop) → Prop) . atPoint(U, disc, id, false) ∧ ¬(∀(t : 𝔹 → Prop) . disc(false, t) ⟶ U(false, λ(a : 𝔹) . t(id(a))))
+∀(A : 𝒰) (C : Counting(A,A)) (m, y : A) . Counting.Finite(C,m) ⟶ Counting.Finite(C,y) ⟶ (∀(z : A) . Reach(Counting.Next(C),z,m) ⟶ Reach(Counting.Next(C),z,y)) ∨ (∀(z : A) . Reach(Counting.Next(C),z,y) ⟶ Reach(Counting.Next(C),z,m))
 ~~~
 
-**范围**　输入只准含本点且不含另一点，全域不合格。这一族没有通常邻域系的扩大封闭，未推翻拓扑学中的等价。
+**范围**　§91 引式 133 说的是共同起点以后的两项可比较。这里用在从零起的列。若一项正是零，须另取 §81 允许相同的条款。其余情形由该式和跟随的传递得到包含。
 
-## 同一个等数类的两面
+## 同一批概念落在两个数外延中
 
-[§§68、72–73，第 80、84–86 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_85>)
+[§§68、72–73，第 79–80、84–86 页及第 86 页星号注](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=108>)
 
 > beiderseits eindeutig zuordnet
 
-以下回到前面各证明借用的小步骤。有的旧条目没有独立书页。这里逐处标出它服务的原段。要证明等数正好给出数相等，先看任一第三概念是否同属两份外延。
+按 §68 的定义，比两个数外延是否相等，要看任给一个概念 H，它能否分别与两者等数。§73 先从 F、G 本身的等数取得这些判断的相合，再由此说两个数相等。星号注把反向也列为应证的命题。
 
 ### 2015
 
@@ -3590,31 +3590,31 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 ∀(α : 𝒰[u]) (F, G : α → Prop) . numberExtension(F) = numberExtension(G) ⟶ Equinumerous(F, G)
 ~~~
 
-**范围**　F 与自身可以配齐。让 F 本身充当试问的第三概念即可。
+**范围**　F 同自身有恒等配对。因而 F 属于第一个外延。将等式代入这个成员判断，就得出 F 与 G 等数。
 
-## 由配对关系取得函数
+## 从配对关系取得所配的对象
 
-[§§70–72，第 82–84 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_82>)
+[§§70–72，第 81–85 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=105>)
 
 > rechts neben jeden Teller
 
-每只盘子旁各放一把刀。原文用关系作答，证明有时改用函数。取一个合格对象、确定唯一值、让所有刀都被命中须各有理由。
+从侍者摆好的刀盘出发，取一把刀，能指出它配在哪一只盘子旁。反向也能从任一只盘子找到相应的刀。以下将关系写成函数，分别列出取值、取值唯一和两边配齐的根据。
 
 ### 2018
 
-辅助引理　[`subEquality`](../../PhilosophyLean/FregeRussellBooks.lean#L121)
+辅助引理　[`subEquality`](../../PhilosophyLean/FregeRussellBooks.lean#L175)
 
-同一概念下两个带凭证的对象，只要所携的值相等，连同凭证作为子类型元素也相等。
+同一概念下两个带有证明的对象，只要对象本身相等，作为子类型元素也相等。
 
 ~~~text
 ∀(A : 𝒰[u]) (F : A → Prop) (x, y : Subtype(F)) . val(x) = val(y) ⟶ x = y
 ~~~
 
-**范围**　用到证明无关性。换一个概念作子类型后不能照抄这个等式。
+**范围**　Lean 中同一命题的证明相互可换。在这里固定的是同一个概念。
 
 ### 2019
 
-辅助引理　[`atImage`](../../PhilosophyLean/FregeRussellBooks.lean#L131)
+辅助引理　[`atImage`](../../PhilosophyLean/FregeRussellBooks.lean#L185)
 
 对每个左项，所取的像和它确实满足给定配对关系。
 
@@ -3626,7 +3626,7 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 ### 2020
 
-辅助引理　[`imageInjective`](../../PhilosophyLean/FregeRussellBooks.lean#L134)
+辅助引理　[`imageInjective`](../../PhilosophyLean/FregeRussellBooks.lean#L188)
 
 同一配对给两个左项相同的像，则这两个左项相同。
 
@@ -3638,7 +3638,7 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 ### 2021
 
-辅助引理　[`imageOnto`](../../PhilosophyLean/FregeRussellBooks.lean#L138)
+辅助引理　[`imageOnto`](../../PhilosophyLean/FregeRussellBooks.lean#L192)
 
 任一右项都是某个左项的像。
 
@@ -3648,17 +3648,17 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 **范围**　先按另一侧覆盖找到左项，再查它的所选像就是该右项。
 
-## 各删一点时调整原来的配对
+## 两边各删一项时调整配对
 
-[§78 第 5 项，第 91 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=114>)
+[§78 第 5 条，第 91 页，回读 §73](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=114>)
 
 > eine beiderseits eindeutige
 
-直接后继关系双向唯一。要在两概念上各删去一点来比数，不能径直假定两点原来就配在一起。
+要证明同一个数不会有两个不同的直接前项，须在已经配齐的两边各删去一项。若这两项原先没有配在一起，先在像的一边对调，再删去这对。反过来，若删后的两边等数，只须把所删二项补配。
 
 ### 2022
 
-辅助引理　[`swapTwice`](../../PhilosophyLean/FregeRussellBooks.lean#L155)
+辅助引理　[`swapTwice`](../../PhilosophyLean/FregeRussellBooks.lean#L209)
 
 对调指定的两物两次，每一物都回到原处。
 
@@ -3670,7 +3670,7 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 ### 2023
 
-推论　[`cancelPoint`](../../PhilosophyLean/FregeRussellBooks.lean#L167)
+推论　[`cancelPoint`](../../PhilosophyLean/FregeRussellBooks.lean#L221)
 
 若 a 属于 F，b 属于 G，且 F 与 G 等数，那么分别删 a 和 b 后仍等数。
 
@@ -3682,7 +3682,7 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 ### 2024
 
-推论　[`restorePoint`](../../PhilosophyLean/FregeRussellBooks.lean#L199)
+推论　[`restorePoint`](../../PhilosophyLean/FregeRussellBooks.lean#L253)
 
 给定两个所属关系，若分别删去这两项后等数，则原来等数。
 
@@ -3692,29 +3692,29 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 **范围**　把所删两物直接配起来。所属条件保证还原后确实回到原范围。
 
-## 零和后继的两个小步
+## 零没有前项，单项概念的数有前项
 
-[§§76–77，第 89–91 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_90>)
+[§§75–77，第 88–90 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=113>)
 
 > gleich 0
 
-从「与零相同」取走零，剩下一个没有实例的概念。取走的步骤要求起初有一项可取。第一条把这层要求用在零，第二条暂把取走的项放宽。
+要按 §76 从一个概念的数找到前项，得先有一项可以从这个概念下取出。数为零时无物可取。若恰有一个对象，取出它就得到零。§77 取零作这唯一的对象，于是得到一。
 
 ### 2025
 
-推论　[`noBeforeZero`](../../PhilosophyLean/FregeRussellBooks.lean#L249)
+推论　[`noBeforeZero`](../../PhilosophyLean/FregeRussellBooks.lean#L303)
 
-任意满足计数判准的解释中，零都不直接跟在任何数之后。
+没有一个数让零紧接在它之后。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (m : B) . ¬Next(C, m, zero(C))
 ~~~
 
-**范围**　否则一个有实例可删的概念会和空概念等数。只排除了指向零的一步。
+**范围**　否则一个有实例可删的概念会同空概念等数。
 
 ### 2026
 
-推论　[`singletonStep`](../../PhilosophyLean/FregeRussellBooks.lean#L277)
+推论　[`singletonStep`](../../PhilosophyLean/FregeRussellBooks.lean#L331)
 
 取任意 a，恰与 a 相同的那些对象的数直接跟在零之后。
 
@@ -3724,17 +3724,17 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 **范围**　必须有可用的 a。若计数值域和对象域分开，尚不能径直代入数零本身。
 
-## 把走一步接在何处
+## 从跟随的定义接上一步
 
-[§§80–81，第 93–94 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_94>)
+[§§79–81，第 92–94 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=117>)
 
 > y gehört der mit x anfangenden
 
-Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关系遗传来证。若有环，至少一步以后仍可能回到起点。
+紧接的一步在开头和在末尾有不同的证法。按 §79，直接后项应先具有给定性质，已有此性质的项又能把它传给下一项。§81 再将起点本身算进系列。在形式写法里，Follows 从直接后项开始，Reach 另收起点。
 
 ### 2027
 
-辅助引理　[`edge`](../../PhilosophyLean/FregeRussellBooks.lean#L324)
+辅助引理　[`edge`](../../PhilosophyLean/FregeRussellBooks.lean#L387)
 
 只要 x 直接通向 y，y 就跟随 x。
 
@@ -3746,7 +3746,7 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 ### 2028
 
-辅助引理　[`followStep`](../../PhilosophyLean/FregeRussellBooks.lean#L326)
+辅助引理　[`followStep`](../../PhilosophyLean/FregeRussellBooks.lean#L389)
 
 若 y 跟随 x，又有一步从 y 到 z，则 z 跟随 x。
 
@@ -3758,7 +3758,7 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 ### 2029
 
-辅助引理　[`reachStep`](../../PhilosophyLean/FregeRussellBooks.lean#L329)
+辅助引理　[`reachStep`](../../PhilosophyLean/FregeRussellBooks.lean#L392)
 
 若 y 属于始于 x 的列，且 y 直接通向 z，则 z 跟随 x。
 
@@ -3770,7 +3770,7 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 ### 2030
 
-推论　[`followsTrans`](../../PhilosophyLean/FregeRussellBooks.lean#L340)
+推论　[`followsTrans`](../../PhilosophyLean/FregeRussellBooks.lean#L403)
 
 若 y 跟随 x 且 z 跟随 y，那么 z 跟随 x。
 
@@ -3778,11 +3778,11 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 ∀(B : 𝒰[v]) (R : B → B → Prop) (x, y, z : B) . Follows(R, x, y) ⟶ Follows(R, y, z) ⟶ Follows(R, x, z)
 ~~~
 
-**范围**　后一段所需的首层条件由前一段所得性质传给 y 的直接后项。没有使用单值。
+**范围**　取「跟随 x」本身作遗传性质。由 y 跟随 x，y 的每个直接后项都有这种性质，沿第二段就可传至 z。
 
 ### 2031
 
-辅助引理　[`prepend`](../../PhilosophyLean/FregeRussellBooks.lean#L350)
+辅助引理　[`prepend`](../../PhilosophyLean/FregeRussellBooks.lean#L413)
 
 若 x 直接通向 y，且 z 属于始于 y 的列，则 z 跟随 x。
 
@@ -3792,17 +3792,17 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 **范围**　第一步加在前面。若 z 就是 y，已经够用。
 
-## 移去有限列的首项
+## 有限数全体与其中去掉零的部分
 
-[§§83–84，第 96–97 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_96>)
+[§§83–84，第 95–97 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=119>)
 
 > eine endliche Anzahl
 
-把属于始于零的列叫有限。问有限数全体和去掉零以后的全体能否配齐，才有无穷数自己跟随自己的那一步。
+§83 将属于从零起的列称为有限。我们试用下列配对补出 §84 指出的结论。将每个有限数配到它自己的直接后项，用 §78 及 §§82–83 可知，这样给出的正好是去掉零以后的有限数全体。两边等数，就有了 §84 所说 ∞₁ 跟随自己的根据。
 
 ### 2032
 
-推论　[`finiteNext`](../../PhilosophyLean/FregeRussellBooks.lean#L359)
+推论　[`finiteNext`](../../PhilosophyLean/FregeRussellBooks.lean#L422)
 
 一个有限数若有给定的直接后项，该项仍是有限数。
 
@@ -3814,27 +3814,27 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 ### 2033
 
-推论　[`shiftFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L412)
+推论　[`shiftFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L475)
 
-同域计数下，有限数全体与其中除去零的部分等数。
+同域计数下，有限数全体与其中去掉零的部分等数。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) . Equinumerous(Finite(C), without(Finite(C), zero(C)))
 ~~~
 
-**范围**　用各自的直接后项配对。这里计数的值本身必须能再作对象。
+**范围**　每个有限数的直接后项存在且唯一，并且仍然有限。反过来，每个非零的有限数也有唯一的直接前项。配对用到这两个方向。
 
-## 把复数等号拆开
+## 整数坐标对的相等
 
-[§101，第 111 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_111>)
+[§101，第 111 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
 
 > Gleichheit complexer Zahlen
 
-为回答弗雷格在倍角式前所问的一步，先完全指定对象为整坐标对。
+两坐标的解释一经给定，可由相等读出每个坐标分别相等。§101 所说的实部判准在这个解释下是取第一坐标。
 
 ### 2034
 
-概念与条件　[`realAndImaginary`](../../PhilosophyLean/FregeRussellBooks.lean#L460)
+概念与条件　[`realAndImaginary`](../../PhilosophyLean/FregeRussellBooks.lean#L523)
 
 有序对 (a,b) 等于 (c,d)，当且仅当 a＝c 且 b＝d。
 
@@ -3842,19 +3842,19 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 ∀(a, b, c, d : ℤ) . ⟨a, b⟩ = ⟨c, d⟩ ↔ a = c ∧ b = d
 ~~~
 
-**范围**　从乘积类型的相等读出两投影。若只知道有一个未解释的复数记号，还没有这个类型可用。
+**范围**　一个方向取有序对的两投影，另一个方向按坐标相等合成有序对相等。
 
-## 逐次取最小项与无穷概念的编号
+## 用自然数的次序列出无界概念的实例
 
-[§84，第 96–97 页。自然数域上的模型补证](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=119>)
+[§84，第 96–97 页，参看 §68 第 80 页。以下为自然数域构造的证明](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=119>)
 
 > den endlichen
 
-将没有有限编号的数外延放在同一处，得证明这样不会把两种数合并。这里把候选域定为现成的自然数，故能逐次选取最小项。不能拿这种枚举代替原著构造自然数列的任务。
+在自然数充作对象的模型中，没有有限编号的数外延只留一个位置。要证这样做可行，须把没有有限编号的各个概念下的对象两两配齐。这里借自然数的既有次序逐次取出余下最小项，再证每一项都能列到。
 
 ### 2035
 
-推论　[`unboundedOfOther`](../../PhilosophyLean/FregeRussellBooks.lean#L1260)
+推论　[`unboundedOfOther`](../../PhilosophyLean/FregeRussellBooks.lean#L1324)
 
 若自然数概念 F 的数外延不同于任何用零和递增作出的有限编号，F 在自然数中就无界。
 
@@ -3866,7 +3866,7 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 ### 2036
 
-辅助引理　[`leastWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L1269)
+辅助引理　[`leastWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L1333)
 
 任何有实例的自然数性质都有最小实例。
 
@@ -3874,35 +3874,35 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 ∀(P : ℕ → Prop) . (∃(x : ℕ) . P(x)) ⟶ (∃(x : ℕ) . P(x) ∧ (∀(y : ℕ) . P(y) ⟶ x ≤ y))
 ~~~
 
-**范围**　用自然数本身的良基性。若只有任意一条有序列，这一步没有保证。
+**范围**　由自然数次序的良基性得到，以便按序列举。
 
 ### 2037
 
-辅助引理　[`leastAboveSpec`](../../PhilosophyLean/FregeRussellBooks.lean#L1282)
+辅助引理　[`leastAboveSpec`](../../PhilosophyLean/FregeRussellBooks.lean#L1346)
 
-给定无界 F 及门槛 k，选出的项满足 F，不小于 k，且不大于其余所有满足这两项的数。
+给定无界 F 和下界 k，所选的项满足 F，不小于 k，并且不大于其余满足这两项条件的数。
 
 ~~~text
 ∀(F : ℕ → Prop) . ∀(h : Prf(Unbounded(F))) . ∀(k : ℕ) . (F(leastAbove(h, k)) ∧ k ≤ leastAbove(h, k)) ∧ (∀(y : ℕ) . F(y) ∧ k ≤ y ⟶ leastAbove(h, k) ≤ y)
 ~~~
 
-**范围**　允许选中 k 自己。要排除上一次的项须把新门槛放在它之后。
+**范围**　k 自己也可能入选。要接着列举，就将已列出的末项加一作新下界。
 
 ### 2038
 
-辅助引理　[`listed`](../../PhilosophyLean/FregeRussellBooks.lean#L1291)
+辅助引理　[`listed`](../../PhilosophyLean/FregeRussellBooks.lean#L1355)
 
-若 F 在自然数中无上界，从零号起取满足 F 的第一项，此后每次从刚取得的数加一开始找。无论到第几项，取到的数都满足 F。
+若 F 在自然数中无上界，先取满足 F 的最小项，此后每次从刚取得的数加一开始找。列到的每一项都满足 F。
 
 ~~~text
 ∀(F : ℕ → Prop) . ∀(h : Prf(Unbounded(F))) . ∀(n : ℕ) . F(listMembers(h, n))
 ~~~
 
-**范围**　刚证明所列不错，尚未证明没有漏掉。
+**范围**　无界保证每次都还有合适的项。最小性的作用见后面逐项列尽的证明。
 
 ### 2039
 
-辅助引理　[`rising`](../../PhilosophyLean/FregeRussellBooks.lean#L1296)
+辅助引理　[`rising`](../../PhilosophyLean/FregeRussellBooks.lean#L1360)
 
 同一列中较小的下标总给出较小的值。
 
@@ -3914,7 +3914,7 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 ### 2040
 
-推论　[`listedAll`](../../PhilosophyLean/FregeRussellBooks.lean#L1306)
+推论　[`listedAll`](../../PhilosophyLean/FregeRussellBooks.lean#L1370)
 
 每个满足 F 的数在这张表里都占一个位置。
 
@@ -3924,17 +3924,17 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 **范围**　若漏 x，最小性迫使每一项都在 x 以下。第 x 项已至少为 x，矛盾。
 
-## 为有限数预留的正整数代码
+## 有限数外延的代表
 
-[§§77、82–84，第 90–96 页。给数外延的具体编号](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_90>)
+[§§77、82–84，第 90、94–97 页，自然数域的构造](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=113>)
 
 > Zahl 1
 
-在自然数充作对象的模型中，先用递增操作组织外延，再给每个有限数 n 的外延编为 n＋1，给余下的无穷数留出代码 0。要防止把代码当成它所表示的数。
+先用递增运算得到一列有限数外延，再给从空概念的数出发第 n 步所得的外延指定代表 n＋1。这样全部有限数的代表是正整数，剩下的无穷数外延用 0 代表。以下逐项核实这种编号保留了原来的紧接关系。
 
 ### 2041
 
-辅助引理　[`termIsNumeral`](../../PhilosophyLean/FregeRussellBooks.lean#L1370)
+辅助引理　[`termIsNumeral`](../../PhilosophyLean/FregeRussellBooks.lean#L1434)
 
 用自然数域构成的这套基数运算中，第 n 个递归项等于从空概念的数外延递增 n 次所得的外延。
 
@@ -3942,11 +3942,11 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 ∀(n : ℕ) . term(natSeries, n) = numeral(ℕ, n)
 ~~~
 
-**范围**　两边都是高阶谓词。此时还没有拿代码相加。
+**范围**　此步比较的两边都是收取概念的外延。
 
 ### 2042
 
-推论　[`finiteCode`](../../PhilosophyLean/FregeRussellBooks.lean#L1377)
+推论　[`finiteCode`](../../PhilosophyLean/FregeRussellBooks.lean#L1441)
 
 给第 n 个有限外延编码确实得到 n＋1。
 
@@ -3958,7 +3958,7 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 ### 2043
 
-例证　[`zeroCode`](../../PhilosophyLean/FregeRussellBooks.lean#L1384)
+例证　[`zeroCode`](../../PhilosophyLean/FregeRussellBooks.lean#L1448)
 
 这套同域计数把空概念的数放在对象 1 上。
 
@@ -3966,11 +3966,11 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 zero(sameDomain) = 1
 ~~~
 
-**范围**　这说的是对象的位置。它不会使模型内的零等于模型内的一。
+**范围**　1 是这里的第一个正编号，代表从零步起的起点。
 
 ### 2044
 
-辅助引理　[`numeralWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L1386)
+辅助引理　[`numeralWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L1450)
 
 任一有限编号的外延都是某个自然数概念的数外延。
 
@@ -3978,23 +3978,23 @@ zero(sameDomain) = 1
 ∀(n : ℕ) . ∃(F : ℕ → Prop) . numberExtension(F) = numeral(ℕ, n)
 ~~~
 
-**范围**　不能只写出递增的函数式就算找到了实例。用给定无限对象域上的列来担保。
+**范围**　用给定的无限对象域上的一列不同对象，逐步取得所需的概念。
 
 ### 2045
 
-推论　[`everyStep`](../../PhilosophyLean/FregeRussellBooks.lean#L1391)
+推论　[`everyStep`](../../PhilosophyLean/FregeRussellBooks.lean#L1455)
 
-对象 n＋2 直接跟在对象 n＋1 后面，这里的跟随按这套计数解释。
+在这里的计数解释中，编号 n＋2 直接接在编号 n＋1 之后。
 
 ~~~text
 ∀(n : ℕ) . Next(sameDomain, n + 1, n + 2)
 ~~~
 
-**范围**　先在概念里找出可删的一项，再把删前删后的数外延编码。没有涵盖代码 0 作前项的情形。
+**范围**　先在概念里找出可删的一项，再把删前、删后的数外延各自编号。
 
 ### 2046
 
-推论　[`finiteCodes`](../../PhilosophyLean/FregeRussellBooks.lean#L1407)
+推论　[`finiteCodes`](../../PhilosophyLean/FregeRussellBooks.lean#L1471)
 
 每个正代码都在从本模型的零出发的列中。
 
@@ -4006,91 +4006,91 @@ zero(sameDomain) = 1
 
 ### 2047
 
-反例　[`sameDomainAmbiguity`](../../PhilosophyLean/FregeRussellBooks.lean#L1523)
+推论　[`zeroAndSuccessorUnderANewAssignment`](../../PhilosophyLean/FregeRussellBooks.lean#L1579)
 
-这套计数的零是对象 1，重标 1 和 2 后的计数的零不再是对象 1。
+给每个数换一个代表，不同对象仍换成不同对象。若 J 给每个概念的数正是由 K 的数这样换来的，就把 K 的零送到 J 的零。原先两项紧接，恰当新代表也紧接。
 
 ~~~text
-zero(sameDomain) = 1 ∧ zero(relabel(sameDomain, 1, 2)) ≠ 1
+∀(A : 𝒰[u]) (K, J : Counting(A,A)) (f : A → A) . (∀(a, b : A) . f(a) = f(b) ⟶ a = b) ⟶ (∀(F : A → Prop) . Counting.count(J,F) = f(Counting.count(K,F))) ⟶ Counting.zero(J) = f(Counting.zero(K)) ∧ (∀(a, b : A) . Counting.Next(K,a,b) ↔ Counting.Next(J,f(a),f(b)))
 ~~~
 
-**范围**　两个解释对等数的要求相同。对指定对象的问答却可不同。
+**范围**　§74 数同一个空概念。§76 在两套计数中都可取原来的概念，删去原来那个对象。由新代表往回推要用到代表不会合并。
 
 ### 2048
 
-例证　[`everyObjectIsNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L1536)
+例证　[`everyObjectIsNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L1598)
 
-在原编号中任取一个对象 x，都有一个概念计得它。
+在原编号中任给一个对象 x，总有一个概念的数以它为代表。
 
 ~~~text
 ∀(x : ℕ) . ∃(F : ℕ → Prop) . count(sameDomain, F) = x
 ~~~
 
-**范围**　这个模型没有空出的非数位置。别的同域解释可以另留对象。
+**范围**　正编号留给有限数外延，0 留给无穷数外延。这个模型因此没有空出的非数位置。
 
-## 带条件的缩写与原演算
+## 逐项补出所引用的证明
 
-[§§3–4，第 4 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_4>)
+[§§2–4，第 2–5 页，参看 §90 第 102 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=27>)
 
-> Zulässigkeit einer Definition
+> Urwahrheiten
 
-把旧整句保留在新语言里，再添一个需要展开式和许可条件的记号。以下只是从原演算到扩充演算的方向。
+证明的起点若还能证明，弗雷格要求继续上溯。将原先略去的推理补在各个引用处时，说明定义可用的那一支也需要补足。下面对证明的各个末步做这件事。
 
 ### 2049
 
-推论　[`liftOld`](../../PhilosophyLean/FregeRussellBooks.lean#L1631)
+辅助引理　[`replaceTerminalGrounds`](../../PhilosophyLean/FregeRussellBooks.lean#L1642)
 
-无论要求全凭逻辑还是也准用专门的一般律，旧判断若有合格证明，其在新语言中的副本仍有同样标准下的证明。
+将实际用到的每一项起点换成一份以给定真理为据的证明，就得到仍以原判断作结论、从这些真理出发的证明。
 
 ~~~text
-∀(P : 𝒰[u]) (S : Calculus(P)) (body, warrant : P) (strict : 𝔹) (p : P) . grounded(S, strict, p) ⟶ grounded(extend(S, body, warrant), strict, some(p))
+∀(P : 𝒰[u]) (S : Calculus(P)) (p : P) (t : ProofTree(S,p)) (bases : P → Prop) . (∀(q : P) . cited(t,q) ⟶ grounded(S,bases,q)) ⟶ grounded(S,bases,p)
 ~~~
 
-**范围**　只搬运原树。新许可本身是否已得证明，与能否消去新记号，都没有在此假定。
+**范围**　到达一项起点时，直接换入所给的证明。遇到推理或定义时，在两支上分别做这件事，再接回原来的末步。
 
 ## 每一个对象画一笔
 
-[§§42–43，第 54–55 页，接 §76](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_55>)
+[§§42–43，第 54–55 页，接 §76 第 89–90 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=78>)
 
 > mit einem Strich
 
-要用笔画的长度检验一个数，先说每一笔记的是什么。同一对象又写一遍，表的长度会变，出现过的对象却未必增多。
+施罗德说每一项都只划记一次。若新增的是未记过的一项，去掉它就恰好还原旧表所列的范围。这正合于 §76 说明紧接关系的方法。按表长逐步做下去，可以在两张表之间比较划数和所记的数。
 
 ### 2050
 
-推论　[`freshStep`](../../PhilosophyLean/FregeRussellBooks.lean#L2877)
+推论　[`freshStep`](../../PhilosophyLean/FregeRussellBooks.lean#L2933)
 
-若 a 在原表中从未出现，将它添在表头，新表中出现过的对象之数便紧随原表中出现过的对象之数。
+若 a 从未在表中出现，把它添在表头，新表所列对象的数便紧随旧表所列对象的数。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a : A) (xs : List(A)) . ¬entries(xs, a) ⟶ Next(C, count(C, entries(xs)), count(C, entries(a ∷ xs)))
 ~~~
 
-**范围**　删去这个对象恰好还原原来的出现条件。表中原来是否另有重复在本步无关。
+**范围**　去掉这个对象，所余恰好是旧表所列的对象。只做这一步时，旧表里即使另有重复也无妨。
 
 ### 2051
 
-推论　[`countByStrokes`](../../PhilosophyLean/FregeRussellBooks.lean#L2890)
+推论　[`countByStrokes`](../../PhilosophyLean/FregeRussellBooks.lean#L2946)
 
-若两表各自不重复记同一项，则两边所记对象的数相同恰在表的长度相同时。
+若两表各自不重复记同一项，则所列对象等数恰在表的长度相同时。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (xs, ys : List(A)) . once(xs) ⟶ once(ys) ⟶ (count(C, entries(xs)) = count(C, entries(ys)) ↔ len(xs) = len(ys))
 ~~~
 
-**范围**　条件还没有保证把本该列出的对象全部列入。把表和现实清点相接仍须检查漏记。
+**范围**　反复去掉表头，再用直接前后项的唯一性比较余表。要知道原来想数的各项是否都在表里，还要核实有没有漏记。
 
 ## 每部分都可以再分
 
-[§54，第 66 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_66>)
+[§54，第 66 页，参看 §§79–83 第 92–96 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=89>)
 
 > Begriff des Rothen
 
-红物的部分可以仍红。为考察这个概念能否给出有限数，项目把「不断有新的一项」明确写成从自然数单射到实例里。对分割关系还须列出条件。
+第 66 页用红物的分割说明有些概念容许任意分割。把这点取成每个实例内还有同类的真部分，可以逐次选出一列，后项始终是前项的真部分。这里用从自然数到各实例的单射表示有这样一列。再从零出发，证明有限数所数的概念排不出这种列。
 
 ### 2052
 
-辅助引理　[`removeFromEndless`](../../PhilosophyLean/FregeRussellBooks.lean#L3144)
+辅助引理　[`removeFromEndless`](../../PhilosophyLean/FregeRussellBooks.lean#L3230)
 
 若 F 已有无限互异的一列，去掉任意一个对象后仍有这样的一列。
 
@@ -4102,7 +4102,7 @@ zero(sameDomain) = 1 ∧ zero(relabel(sameDomain, 1, 2)) ≠ 1
 
 ### 2053
 
-辅助引理　[`transferEndless`](../../PhilosophyLean/FregeRussellBooks.lean#L3158)
+辅助引理　[`transferEndless`](../../PhilosophyLean/FregeRussellBooks.lean#L3244)
 
 若 F 和 G 等数，且 F 中可排出无限互异的一列，G 中也可以。
 
@@ -4114,79 +4114,79 @@ zero(sameDomain) = 1 ∧ zero(relabel(sameDomain, 1, 2)) ≠ 1
 
 ### 2054
 
-推论　[`finiteBound`](../../PhilosophyLean/FregeRussellBooks.lean#L3170)
+推论　[`finiteBound`](../../PhilosophyLean/FregeRussellBooks.lean#L3256)
 
-若 n 在从零起的列中，每个计为 n 的概念都排不出上述无限互异列。
+若 n 在从零起的有限数列中，任何计为 n 的概念都排不出无限互异的一列。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (n : B) . Finite(C, n) ⟶ (∀(F : A → Prop) . count(C, F) = n ⟶ ¬endless(F))
 ~~~
 
-**范围**　从零起传递不能无限列出的性质。逆向由不能列出便判断有限，在这里没有证明。
+**范围**　若后项的概念有这种列，删去一项还会有，沿配对就传回前项。零所数的概念为空，递推由此开始。
 
 ### 2055
 
-推论　[`descent`](../../PhilosophyLean/FregeRussellBooks.lean#L3181)
+推论　[`descent`](../../PhilosophyLean/FregeRussellBooks.lean#L3267)
 
-部分关系若不自涉且传递，F 非空又在每一实例内都有属于 F 的更小部分，便可列出无限多个不同的 F。
+若真部分关系无自指且传递，F 非空且每个实例之内都有同属 F 的真部分，便可排出无限多个相异的 F。
 
 ~~~text
 ∀(A : 𝒰[u]) (F : A → Prop) (part : A → A → Prop) . (∀(a : A) . ¬part(a, a)) ⟶ (∀(a, b, c : A) . part(a, b) ⟶ part(b, c) ⟶ part(a, c)) ⟶ (∃(a : A) . F(a)) ⟶ (∀(a : A) . F(a) ⟶ (∃(b : A) . F(b) ∧ part(b, a))) ⟶ endless(F)
 ~~~
 
-**范围**　用选择反复取更小者。与「红」有关的应用要另验具体分割是否真能如此无穷继续。
+**范围**　以选择函数逐次取合格真部分。传递性保证任意后项都是前项的真部分，无自指保证它们有别。
 
-## 第一个偶数和最后一步
+## 第一偶数之前没有末一项
 
-[§86，第 98 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_98>)
+[§86，第 98 页，初版原例及从一开始的读法](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=121>)
 
 > unmittelbar der 0 vorhergehen
 
-列从零还是从一开始影响哪项排在所有奇数之后。这里用截点 k 把两种起法一并检验。
+把第一偶数之前的任一个奇数再加二，所得奇数仍在第一偶数之前。两种读法都用到这一步。在关系意义的先后中可以把第一偶数排到十三以后。在直接相邻的关系中却找不出到达第一偶数的最后一步。
 
 ### 2056
 
-推论　[`firstEven`](../../PhilosophyLean/FregeRussellBooks.lean#L4266)
+推论　[`firstEven`](../../PhilosophyLean/FregeRussellBooks.lean#L4362)
 
-若 k 为零或一，t 是 k 到 k＋1 间的偶数，则在奇数先列的次序下 t 在十三后，无紧邻前项，也不沿紧邻关系跟随十三。
+以零或一作数域起点，取相应的第一偶数 t。十三在 t 之前，t 没有直接前项，因此也不按紧接关系的跟随定义接在十三之后。
 
 ~~~text
 ∀(k, t : ℕ) . k ≤ 1 ⟶ k ≤ t ⟶ t mod 2 = 0 ⟶ t ≤ k + 1 ⟶ oddFirst(k, 13, t) ∧ (∀(x : ℕ) . ¬adjacent(oddFirst(k), x, t)) ∧ ¬Follows(adjacent(oddFirst(k)), 13, t)
 ~~~
 
-**范围**　k 为零时是弗雷格的零，k 为一时是二。两个「在后」的关系须分开。
+**范围**　起点为零取 t＝0，起点为一取 t＝2。若有一项在 t 之前，必为奇数，再加二仍在两者之间。
 
-## 初始标志的交与并
+## 并排标志的有限交与并
 
-[§88，第 100 页及脚注](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_100>)
+[§88，第 100 页及双星号注](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=123>)
 
 > schon gegebenen Linien
 
-给定一组初始标志，起初对每个标志都给出相同判断的两项，可以用来测试有限次取交与并的分辨能力。
+若对某两点，各个既有区域都同时收入或同时不收入它们，那么重新划出的公共部分和由几个区域合成的部分也仍然如此。这里用「且」「或」逐层读第 100 页的比方。
 
 ### 2057
 
-辅助引理　[`sameMarks`](../../PhilosophyLean/FregeRussellBooks.lean#L4314)
+辅助引理　[`sameMarks`](../../PhilosophyLean/FregeRussellBooks.lean#L4404)
 
-若对每个初始标志 x 和 y 的满足情形相同，那么对每个用交与并递归组成的式子，它们的满足情形仍相同。
+若 x 与 y 对每个初始标志的归属相同，对用这些标志反复作交和并所得的条件，归属仍相同。
 
 ~~~text
 ∀(B : 𝒰[v]) (I : 𝒰[u]) (test : I → B → Prop) (x, y : B) . (∀(i : I) . test(i, x) ↔ test(i, y)) ⟶ (∀(m : Marks(I)) . satisfies(test, x, m) ↔ satisfies(test, y, m))
 ~~~
 
-**范围**　归纳作用于有限语法。换一种初始标志或增加新的关系运算须另作检查。
+**范围**　按有限表达式归纳。合取取两边同时成立，析取取至少一边成立。两种运算都保留原有的逐项相合。
 
-## 任意平移常数
+## 满足结合律和逆解条件的整数运算
 
-[§99，第 110 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_110>)
+[§§98–99，第 109–110 页，参汉克尔第 18–20、29 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=133>)
 
 > Multiplication Addition zu nennen
 
-要查一般条件能否确定一个运算，先算出一整族满足者。这里把各输入、输出约定在整数域。
+弗雷格指出只给性质可以用来推导定理，尚须有已经给出的运算才能应用定理。补证对整数 x、y 定义 x 与 y 的运算结果为 x＋y＋k。固定 k 就能分别验算所列性质，并在 2 和 3 上比较结果。
 
 ### 2058
 
-例证　[`translations`](../../PhilosophyLean/FregeRussellBooks.lean#L4366)
+例证　[`translations`](../../PhilosophyLean/FregeRussellBooks.lean#L4517)
 
 对每个整数 k，取两项的和再加 k，所得运算可结合、可交换，固定右项和结果能唯一找回左项。
 
@@ -4194,87 +4194,87 @@ zero(sameDomain) = 1 ∧ zero(relabel(sameDomain, 1, 2)) ≠ 1
 ∀(k : ℤ) . additionTest(λ(a, b : ℤ) . (a + b) + k)
 ~~~
 
-**范围**　其单位元随 k 移动。两张表都声称零为单位元时，另有对调五与六的检验。
+**范围**　给定右项 b 和结果 c，左项必等于 c−b−k。这里还要求交换律，汉克尔第 29 页先不加这一条。
 
-## 从计数反读成员表
+## 从计数反求外延的成员
 
-[§107，第 117 页，接 §68 注 88](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_117>)
+[§107，第 117 页，回读 §68 第 79–80 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=140>)
 
 > Umfang des Begriffes
 
-先假定已有同域计数，收集计得指定对象的概念。再试把若干这种表的并依二进制写下来。下面的位次来自特定编号。
+第 117 页把只在一边出现数项的等式重新提起。这里从已有的同域计数倒过来构成外延。若若干概念的数都等于 a，就看它们与其中一个 F 的关系。再用 F 自身作一个成员，便能从构成的外延读回原来那个 a。
 
 ### 2059
 
-推论　[`readBack`](../../PhilosophyLean/FregeRussellBooks.lean#L5207)
+推论　[`readBack`](../../PhilosophyLean/FregeRussellBooks.lean#L5358)
 
-计得 a 的概念全体等于 F 的数外延，当且仅当 F 计得 a。
+以 a 为数的概念全体等于 F 的数外延，当且仅当 F 的数等于 a。
 
 ~~~text
 ∀(A : 𝒰[u]) (C : Counting(A, A)) (F : A → Prop) (a : A) . fromCount(C, a) = numberExtension(F) ↔ count(C, F) = a
 ~~~
 
-**范围**　由表回数时拿 F 自己问。用现成计数解释成员，方向恰与先给成员解释再构造计数相反。
+**范围**　正向取 F 自己作成员。反向逐项用已有的等数判准。这里从计数去构造外延，§68 的定义则以已知外延来说明数。
 
 ### 2060
 
-辅助引理　[`bitPosition`](../../PhilosophyLean/FregeRussellBooks.lean#L5232)
+辅助引理　[`membersOfACountedFamily`](../../PhilosophyLean/FregeRussellBooks.lean#L5378)
 
-整数二的 i 次幂的第 j 个二进制位为一，恰当 j＝i。
+如果 F 是以 a 为数的概念之一，那么 H 在这一族中恰当 H 和 F 可以一一配对。
 
 ~~~text
-∀(i, j : ℕ) . bit(2 ^ i, j) = true ↔ j = i
+∀(A : 𝒰[u]) (C : Counting(A,A)) (a : A) (F : A → Prop) . fromCount(C,a,F) ⟶ (∀(H : A → Prop) . fromCount(C,a,H) ↔ Equinumerous(H,F))
 ~~~
 
-**范围**　两个下标都是自然数，最低位序号为零。
+**范围**　以 a 替换 F 的数，所剩的等式就是 H 与 F 的数相同。
 
 ### 2061
 
-推论　[`differentBits`](../../PhilosophyLean/FregeRussellBooks.lean#L5250)
+推论　[`aCommonConceptDeterminesTheNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L5398)
 
-在按位解释的模型中，若两个对象给出的成员表相同，它们就是同一个自然数。
+以 a 为数的概念和以 b 为数的概念有共同成员，当且仅当 a＝b，且确有一个概念的数为 a。
 
 ~~~text
-∀(a, b : ℕ) . readBits(a) = readBits(b) ⟶ a = b
+∀(A : 𝒰[u]) (C : Counting(A,A)) (a, b : A) . (∃(F : A → Prop) . fromCount(C,a,F) ∧ fromCount(C,b,F)) ↔ a = b ∧ (∃(F : A → Prop) . Counting.count(C,F) = a)
 ~~~
 
-**范围**　每个位置都得能用一个概念来问，所以上面用尽原域的性质在这里派上用场。
+**范围**　对象域也可以含没有概念以之为数的对象，所以反向还须给出实例。正向以共同成员 F 的数为中项即可。
 
-## 简证中「或」的次序
+## 由条件句读出含首项的系列
 
 [《概念文字》第 71 页，99 式，回看 45–46 页，另见 86–87 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82>)
 
 > z gehört der mit x anfangenden f-Reihe an
 
-下面名为 line 的步骤是项目先前的短证，和另存的原号 n 并列。有的只做原式一支，有的合并了两式。以 Sxy 表 y 跟随 x，Wxy 表 y 属于始于 x 的系列，Cmy 表「若非 Sym 则 Wmy」。
+第 99 式写「若 z 不跟随 x，便有 z 与 x 相同」。弗雷格也读成 z 属于始于 x 的系列。下文简证以 Sxy 表 y 跟随 x，Wxy 表 y 属于始于 x 的系列，以 Cmy 表「若非 Sym 则 Wmy」。原号各式的记录以 n 开头，保留原来的条件顺序和同一两端的写法。
 
 ### 2062
 
-辅助引理　[`unpack`](../../PhilosophyLean/FregeRussellBooks.lean#L5374)
+辅助引理　[`unpack`](../../PhilosophyLean/FregeRussellBooks.lean#L5520)
 
-若非 p 则 q，恰当 p 或 q。
+「若非 p 则 q」同「p 或 q」等值。
 
 ~~~text
 ∀(p, q : Prop) . EitherOf(p, q) ↔ p ∨ q
 ~~~
 
-**范围**　从条件式读回析取，证明按 p 是否成立分情形，使用了经典逻辑。两者可以同时成立。
+**范围**　从条件句读回析取，证明依 p 是否成立分情形，用到经典逻辑。这里取相容的或。
 
 ### 2063
 
-概念与条件　[`weakMeaning`](../../PhilosophyLean/FregeRussellBooks.lean#L5382)
+概念与条件　[`weakMeaning`](../../PhilosophyLean/FregeRussellBooks.lean#L5528)
 
-Wxy 按短证的写法展开，恰当 x＝y 或者 y 跟随 x。
+简证的 Wxy 等于说 x 与 y 相同或 y 跟随 x。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y : A) . Weak(R, x, y) ↔ Reach(R, x, y)
 ~~~
 
-**范围**　印本 99 的同一项把 y 写在 x 前。短证使用普通等号和对称性。
+**范围**　这里的 W 把同一式写作 x＝y。印本的第 99 式把所属的那一项写在同一式左边。
 
 ### 2064
 
-概念与条件　[`comparisonMeaning`](../../PhilosophyLean/FregeRussellBooks.lean#L5385)
+概念与条件　[`comparisonMeaning`](../../PhilosophyLean/FregeRussellBooks.lean#L5531)
 
 Cmy 展开为 m 跟随 y，或 y＝m，或 y 跟随 m。
 
@@ -4282,31 +4282,31 @@ Cmy 展开为 m 跟随 y，或 y＝m，或 y 跟随 m。
 ∀(A : 𝒰[u]) (R : A → A → Prop) (y, m : A) . Comparable(R, m, y) ↔ Follows(R, y, m) ∨ y = m ∨ Follows(R, m, y)
 ~~~
 
-**范围**　从内层 W 读回时交换同一式的两端。这三项不是排他的。
+**范围**　从内层 W 读回时交换同一式两端。一个与自身相同的项还可能跟随自身，第 62 页注已提到列可成环。
 
-## 遗传、第一层和起点
+## 从第一层或由起点传到 y
 
 [《概念文字》第 55–65 页，69、75–83 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=73>)
 
 > Wenn y in der f-Reihe auf x folgt
 
-从每一直接结果已经有性质起步，同从起点本身有这性质起步，在两条证明里用的假设各不相同。只要使第一层成立，起点自己未必满足。
+第 77 式取「x 的每个直接结果都有 P」作条件，第 81 式改用 P(x)。换得过来，是因为另有遗传这一项，足以从起点推出第一层。第 82 式把导出 P(x) 的根据再写进条件。
 
 ### 2065
 
-概念与条件　[`inheritance`](../../PhilosophyLean/FregeRussellBooks.lean#L5391)
+概念与条件　[`inheritance`](../../PhilosophyLean/FregeRussellBooks.lean#L5537)
 
-P 沿关系遗传，恰当任给 a，P(a) 足以担保 a 的每一直接结果都有 P。
+P 沿关系遗传，恰当对每个 a，从 P(a) 可得 a 的每个直接结果都有 P。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (P : A → Prop) . Hereditary(R, P) ↔ (∀(a : A) . P(a) ⟶ First(R, a, P))
 ~~~
 
-**范围**　合看 69 的定义和 75 的收回。这里两种写法仅重排量词及条件。
+**范围**　第 69 式规定缩写，75 从展开式回到这个缩写。这里把条件和量词按这两种写法重新排列。
 
 ### 2066
 
-推论　[`line77`](../../PhilosophyLean/FregeRussellBooks.lean#L5396)
+推论　[`line77`](../../PhilosophyLean/FregeRussellBooks.lean#L5542)
 
 若 y 跟随 x，P 会遗传，且 x 的直接结果全有 P，那么 y 有 P。
 
@@ -4314,33 +4314,33 @@ P 沿关系遗传，恰当任给 a，P(a) 足以担保 a 的每一直接结果�
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y : A) (P : A → Prop) . Follows(R, x, y) ⟶ Hereditary(R, P) ⟶ First(R, x, P) ⟶ P(y)
 ~~~
 
-**范围**　对应 77，在遍及各性质的定义里取 P。没有给 P(x)。
+**范围**　在所有性质的量化中取 P。起步的假定落在第一层。
 
 ### 2067
 
-推论　[`line81`](../../PhilosophyLean/FregeRussellBooks.lean#L5400)
+推论　[`line81`](../../PhilosophyLean/FregeRussellBooks.lean#L5546)
 
-若 y 跟随 x，P 会遗传，且 x 有 P，那么 y 有 P。
+若 y 跟随 x，P 会遗传且 x 有 P，那么 y 有 P。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y : A) (P : A → Prop) . Follows(R, x, y) ⟶ Hereditary(R, P) ⟶ P(x) ⟶ P(y)
 ~~~
 
-**范围**　先由起点推出第一层再用上一条。第 64 页的豆堆例提醒，P 的适用和遗传都得查。
+**范围**　由起点通过遗传推出第一层，再用第 77 式。第 64 页脚注把伯努利归纳法追溯到这条推断。
 
 ### 2068
 
-校读　[`line82`](../../PhilosophyLean/FregeRussellBooks.lean#L5403)
+推论　[`supplyTheInitialProperty82`](../../PhilosophyLean/FregeRussellBooks.lean#L5552)
 
-由 h 可推出若非 h 则 g。
+若 a 足以推出 P(x)，那么凭 P 的遗传性、a 和 y 跟随 x，就能推出 P(y)。
 
 ~~~text
-∀(h, g : Prop) . h ⟶ EitherOf(h, g)
+∀(A : 𝒰[u]) (R : A → A → Prop) (x, y : A) (P : A → Prop) (a : Prop) . (a ⟶ P(x)) ⟶ Hereditary(R,P) ⟶ a ⟶ Follows(R,x,y) ⟶ P(y)
 ~~~
 
-**范围**　这是第 45 页 36 的用法。第 64 页原 82 要从另一个条件 a 推到起点有 F，随后才接到此处的析取例。
+**范围**　第 83 式在 a 的位置用 h(x)，在 P 的位置用整个「若非 h 则 g」。第 36 式给出起点要用的条件句。
 
-## 越过中间的一点
+## 把一步接到跟随之后
 
 [《概念文字》第 66–71 页，85–96 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=78>)
 
@@ -4350,7 +4350,7 @@ P 沿关系遗传，恰当任给 a，P(a) 足以担保 a 的每一直接结果�
 
 ### 2069
 
-推论　[`line88`](../../PhilosophyLean/FregeRussellBooks.lean#L5414)
+推论　[`line88`](../../PhilosophyLean/FregeRussellBooks.lean#L5566)
 
 若 y 直接通到 z，y 跟随 x，P 会遗传且在 x 的每一直接结果上成立，则 P(z)。
 
@@ -4358,11 +4358,11 @@ P 沿关系遗传，恰当任给 a，P(a) 足以担保 a 的每一直接结果�
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, z : A) (P : A → Prop) . R(y, z) ⟶ Follows(R, x, y) ⟶ Hereditary(R, P) ⟶ First(R, x, P) ⟶ P(z)
 ~~~
 
-**范围**　简证把 88 的末两个条件换了顺序，先用 77 走到 y。
+**范围**　先依 77 得 P(y)，再传一步。这里把第 88 式的末两个条件换了顺序。
 
 ### 2070
 
-推论　[`line91`](../../PhilosophyLean/FregeRussellBooks.lean#L5418)
+推论　[`line91`](../../PhilosophyLean/FregeRussellBooks.lean#L5570)
 
 y 直接通到 z，则 z 跟随 y。
 
@@ -4370,11 +4370,11 @@ y 直接通到 z，则 z 跟随 y。
 ∀(A : 𝒰[u]) (R : A → A → Prop) (y, z : A) . R(y, z) ⟶ Follows(R, y, z)
 ~~~
 
-**范围**　在第一层条件中直接取 z。印本 91 的字母为 x、y。
+**范围**　第一层的全称式正能取 z。第 91 式印本用 x、y 作这两个位置。
 
 ### 2071
 
-推论　[`line92`](../../PhilosophyLean/FregeRussellBooks.lean#L5420)
+推论　[`line92`](../../PhilosophyLean/FregeRussellBooks.lean#L5572)
 
 y 直接通到 z 且 x＝y，则 z 跟随 x。
 
@@ -4382,11 +4382,11 @@ y 直接通到 z 且 x＝y，则 z 跟随 x。
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, z : A) . R(y, z) ⟶ x = y ⟶ Follows(R, x, z)
 ~~~
 
-**范围**　只在出发位置替换相同者，不需要反转直接关系。
+**范围**　第 92 式先给同一，再给直接关系。这里取同一的对称式，仍在出发位置替换。
 
 ### 2072
 
-推论　[`line96`](../../PhilosophyLean/FregeRussellBooks.lean#L5424)
+推论　[`line96`](../../PhilosophyLean/FregeRussellBooks.lean#L5576)
 
 由 y 直接通到 z 和 y 跟随 x，得 z 跟随 x。
 
@@ -4394,55 +4394,55 @@ y 直接通到 z 且 x＝y，则 z 跟随 x。
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, z : A) . R(y, z) ⟶ Follows(R, x, y) ⟶ Follows(R, x, z)
 ~~~
 
-**范围**　把 line88 留下的性质遍取。第二前提是已经跟随，尚未处理从 x 本身起走的支路。
+**范围**　将 88 留下的 P 遍取。第 96 式把 y 跟随 x 写在前面，接着在第 97 式概括 y 和 z。
 
-## 原号 102、105、106 对照
+## 从含首项的系列走一步便得跟随
 
 [《概念文字》第 71–74 页，99–108 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=83>)
 
 > Die Ableitung von (102)
 
-y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 96。否则借 99 得同一，再用 92。两种情况下都要到达 Sxz。
+y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 96。否则依 99 得同一，再用 92。两路都得出 z 跟随 x。第 105 至 108 式又从这个结论推出 z 留在原来的系列中。
 
 ### 2073
 
-校读　[`line102`](../../PhilosophyLean/FregeRussellBooks.lean#L5428)
+推论　[`stepInside102`](../../PhilosophyLean/FregeRussellBooks.lean#L5582)
 
-若 y 直接通到 z，Wxy，且并无 Sxy，则 Sxz。
+若 y 属于始于 x 的系列且 y 直接通到 z，则 z 跟随 x。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, z : A) . R(y, z) ⟶ Weak(R, x, y) ⟶ ¬Follows(R, x, y) ⟶ Follows(R, x, z)
+∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, z : A) . Weak(R,x,y) ⟶ R(y,z) ⟶ Follows(R,x,z)
 ~~~
 
-**范围**　只取原 102 的同一支。印本 102 已把两支合上，无须另给非 Sxy。
+**范围**　若 y 已跟随 x，接第 96 式。若未跟随，同一使第 92 式适用。两路合起来得到第 102 式。
 
 ### 2074
 
-校读　[`line105`](../../PhilosophyLean/FregeRussellBooks.lean#L5432)
+推论　[`foldWeak105`](../../PhilosophyLean/FregeRussellBooks.lean#L5592)
 
-若 y 直接通到 z 且 Wxy，则 Sxz。
+若由 z 不跟随 x 可推出 z＝x，那么 z 属于始于 x 的系列。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, z : A) . R(y, z) ⟶ Weak(R, x, y) ⟶ Follows(R, x, z)
+∀(A : 𝒰[u]) (R : A → A → Prop) (x, z : A) . (¬Follows(R,x,z) ⟶ z = x) ⟶ Weak(R,x,z)
 ~~~
 
-**范围**　这才是原 102 换字并调序后的结果。原 105 由 99 左边的条件句「若非 Sxz 则 z＝x」推出右边的 Wxz。
+**范围**　第 105 式按第 99 式收回缩写。简证的 W 将同一两边倒过来写，故多用同一的对称性。
 
 ### 2075
 
-校读　[`line107`](../../PhilosophyLean/FregeRussellBooks.lean#L5437)
+推论　[`changeConclusion107`](../../PhilosophyLean/FregeRussellBooks.lean#L5600)
 
-由 Sxz 得 Wxz。
+若由 Wxy 和从 y 到 z 的直接一步可推得 z 跟随 x，那么同样两个条件便可推出 Wxz。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, z : A) . Follows(R, x, z) ⟶ Weak(R, x, z)
+∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, z : A) . (Weak(R,x,y) ⟶ R(y,z) ⟶ Follows(R,x,z)) ⟶ Weak(R,x,y) ⟶ R(y,z) ⟶ Weak(R,x,z)
 ~~~
 
-**范围**　原 106。印本 107 在代入它时另有一整条通到 S 的前提。
+**范围**　先由「跟随」经第 105 式得到「属于」即第 106 式的推断。第 107 式将它接在两条件之后，还保留通到跟随的整个前件。
 
 ### 2076
 
-推论　[`line108`](../../PhilosophyLean/FregeRussellBooks.lean#L5439)
+推论　[`line108`](../../PhilosophyLean/FregeRussellBooks.lean#L5607)
 
 从 y 到 z 的一步与 Wxy 可得 Wxz。
 
@@ -4450,83 +4450,87 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, z : A) . R(y, z) ⟶ Weak(R, x, y) ⟶ Weak(R, x, z)
 ~~~
 
-**范围**　这一处与原 108 换字相应。上条将结论中的严格跟随放宽，正适合下一步谈遗传性。
+**范围**　第 102 式正好补上第 107 式的前件。这里先给直接一步，后给原有的所属。
 
-## 两条不同的 110
+## 首层、系列所属与比较中的两个方向
 
-[《概念文字》第 74–76 页，108–114 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=86>)
+[《概念文字》§30，第 74–77 页，式 108–114](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=86>)
 
-印本 109 给出「属于始于 x 的系列」这一性质有遗传性。第 78 式由 77 换序，和 109 一起推出 110，将第一层条件传到 m。下面简证另走 108 的逆否。读到 124 时须回印本的 110。
+> Ableitung von (111) in Worten
+
+式 110 将始于 x 的系列所属传到某项以后的全体。式 111 只走一步，接上另一方向未成立的条件，供式 129 合并两路。式 112 至 114 则由同一的对称性把所属变为可比较。
 
 ### 2077
 
-校读　[`line110`](../../PhilosophyLean/FregeRussellBooks.lean#L5446)
+推论　[`transferMembership110`](../../PhilosophyLean/FregeRussellBooks.lean#L5617)
 
-若 x 直接通向 z 而 z 不在始于 m 的系列中，那么 x 也不在其中。
+若 y 的所有直接结果都属于始于 x 的系列，且 m 跟随 y，那么 m 属于始于 x 的系列。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . R(x, z) ⟶ ¬Weak(R, m, z) ⟶ ¬Weak(R, m, x)
+∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, m : A) . First(R,y,Weak(R,x)) ⟶ Follows(R,y,m) ⟶ Weak(R,x,m)
 ~~~
 
-**范围**　这是 108 的逆否。印本 110 没有这两个否定条件。
+**范围**　第 109 式给出遗传性，用第 77 式从 y 的直接结果传到 m。到第 124 式再用单值推出第一层的条件。
 
 ### 2078
 
-校读　[`line111`](../../PhilosophyLean/FregeRussellBooks.lean#L5451)
+推论　[`compareFromMembership111`](../../PhilosophyLean/FregeRussellBooks.lean#L5626)
 
-若 x 到 z 有一步，Cmx 且 m 并不跟随 x，则 Wmz。
+若 x 属于始于 m 的系列，x 直接通到 z，那么只要 m 不跟随 z，z 就属于始于 m 的系列。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . R(x, z) ⟶ Comparable(R, m, x) ⟶ ¬Follows(R, x, m) ⟶ Weak(R, m, z)
+∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . Weak(R,m,x) ⟶ R(x,z) ⟶ ¬Follows(R,z,m) ⟶ Weak(R,m,z)
 ~~~
 
-**范围**　先由比较条件取得 Wmx，再往前走一步。印本 111 把从 W 开始的推进另放进比较的结论。
+**范围**　由 108 已得所属。第 111 式借 1 添上否定前件，便得到比较所需的条件句。
 
 ### 2079
 
-推论　[`line112`](../../PhilosophyLean/FregeRussellBooks.lean#L5455)
+推论　[`line112`](../../PhilosophyLean/FregeRussellBooks.lean#L5632)
 
-若 x＝y，则 Wxy。
+若 x＝y，则 y 属于始于 x 的系列。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y : A) . x = y ⟶ Weak(R, x, y)
 ~~~
 
-**范围**　起点本身就算在内，原 112 写作 z＝x 蕴涵 Wxz。
+**范围**　印本取 z＝x 得 Wxz。这里在简证的 W 中将同一两端都调过来写。
 
 ### 2080
 
-校读　[`line113`](../../PhilosophyLean/FregeRussellBooks.lean#L5456)
+推论　[`reversedMembership113`](../../PhilosophyLean/FregeRussellBooks.lean#L5636)
 
-若 x＝y，则 Wyx。
+若由 Wzm 和 m 不跟随 z 可得 z＝m，则据同样的两个条件可得 Wmz。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, y : A) . x = y ⟶ Weak(R, y, x)
+∀(A : 𝒰[u]) (R : A → A → Prop) (z, m : A) . (Weak(R,z,m) ⟶ ¬Follows(R,z,m) ⟶ z = m) ⟶ Weak(R,z,m) ⟶ ¬Follows(R,z,m) ⟶ Weak(R,m,z)
 ~~~
 
-**范围**　由同一的对称性再接 112。原 113 留有从系列所属和否认跟随取得同一的完整条件。
+**范围**　第 113 式保留整条推出同一的前件。由第 112 式把同一变成倒过来看的所属。第 114 式再用 104 补上前件。
 
 ### 2081
 
-推论　[`line114`](../../PhilosophyLean/FregeRussellBooks.lean#L5460)
+推论　[`line114`](../../PhilosophyLean/FregeRussellBooks.lean#L5644)
 
-若 Wzm，则 Cmz。
+若 m 在始于 z 的系列里，z 便可同 m 比较。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (z, m : A) . Weak(R, z, m) ⟶ Comparable(R, m, z)
 ~~~
 
-**范围**　若 m 没有跟随 z，那么两者相同，倒过来可把 z 放入始于 m 的系列。可比较尚不指定严格先后。
+**范围**　在 m 没有跟随 z 的条件下，由 113 得到 z 在始于 m 的系列里。二者的位置在这里换过一次。
 
-## 把单值条件用在第一层
+## 由单值确定第一步的结果
 
-[《概念文字》第 77–82 页，115–127 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=89>)
+[《概念文字》§31，第 77–82 页，式 115–127](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=88>)
 
-从 x 已经走到 z。若 x 还有一个直接结果 y，凭单值性可以把它放进始于 z 的系列。再传到 x 后任意的 m。这一段用到了 124。
+> das Verfahren f ist eindeutig
+
+第 115 式的单值条件比较同一出发点的两个结果。已知从 x 到 z，任一直接结果 y 只好就是 z，因而也在始于 z 的系列中。式 124 将所属传至 x 之后任意的 m，再用 114，便得到比较中的一路。
 
 ### 2082
 
-推论　[`line120`](../../PhilosophyLean/FregeRussellBooks.lean#L5464)
+推论　[`line120`](../../PhilosophyLean/FregeRussellBooks.lean#L5648)
 
 关系单值，且 x 既直接通到 z 又直接通到 y，则 z＝y。
 
@@ -4534,11 +4538,11 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, z : A) . Unique(R) ⟶ R(x, z) ⟶ R(x, y) ⟶ z = y
 ~~~
 
-**范围**　最多一个结果。没有给每个 x 安排结果。
+**范围**　第 120 式把后给的直接结果写在等号左边。这里随简证的 W 改用相反次序。
 
 ### 2083
 
-推论　[`line122`](../../PhilosophyLean/FregeRussellBooks.lean#L5467)
+推论　[`line122`](../../PhilosophyLean/FregeRussellBooks.lean#L5651)
 
 关系单值且 x 直接通到 z，则 x 的每个直接结果都在始于 z 的系列中。
 
@@ -4546,11 +4550,11 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, z : A) . Unique(R) ⟶ R(x, z) ⟶ First(R, x, Weak(R, z))
 ~~~
 
-**范围**　拿任意一个结果和 z 比。原 122 仍把另一个结果写成自由位置，此处已收作全称。
+**范围**　用第 112 式从同一推出所属。第 122 式还给另一个直接结果留着字母位置，此处已作接入 123 所需的概括。
 
 ### 2084
 
-辅助引理　[`line125`](../../PhilosophyLean/FregeRussellBooks.lean#L5475)
+辅助引理　[`line125`](../../PhilosophyLean/FregeRussellBooks.lean#L5658)
 
 若 x 直接通到 z，关系单值，且 Wzm 足以推出 Cmz，那么只要 m 跟随 x 就可推出 Cmz。
 
@@ -4558,769 +4562,769 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . R(x, z) ⟶ Unique(R) ⟶ (Weak(R, z, m) ⟶ Comparable(R, m, z)) ⟶ Follows(R, x, m) ⟶ Comparable(R, m, z)
 ~~~
 
-**范围**　短证将待代入的整个条件放到中间，原 125 把它置于最外层。实际得到 Wzm 要靠 124。
+**范围**　第 125 式将待接入的整个条件放在最外层。简证将它移到给出单值之后，Wzm 依 124 取得。
 
 ### 2085
 
-推论　[`line126`](../../PhilosophyLean/FregeRussellBooks.lean#L5479)
+推论　[`line126`](../../PhilosophyLean/FregeRussellBooks.lean#L5662)
 
-若 x 直接通到 z，关系单值，且 m 跟随 x，则 Cmz。
+若 x 直接通到 z，关系单值，且 m 跟随 x，则 z 可同 m 比较。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . R(x, z) ⟶ Unique(R) ⟶ Follows(R, x, m) ⟶ Comparable(R, m, z)
 ~~~
 
-**范围**　114 填上前条留出的条件。此处比较 z 和 m，不是拿 x 与 z 比。
+**范围**　第 114 式填上前条留出的条件。比较的对象是直接结果 z 和跟随者 m。
 
 ### 2086
 
-推论　[`line127`](../../PhilosophyLean/FregeRussellBooks.lean#L5482)
+推论　[`line127`](../../PhilosophyLean/FregeRussellBooks.lean#L5665)
 
-若 x 直接通到 z，关系单值，m 不跟随 z 却跟随 x，那么 Wmz。
+若 x 直接通到 z，关系单值，m 不跟随 z 却跟随 x，那么 z 属于始于 m 的系列。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . R(x, z) ⟶ Unique(R) ⟶ ¬Follows(R, z, m) ⟶ Follows(R, x, m) ⟶ Weak(R, m, z)
 ~~~
 
-**范围**　简证把比较的否定前提移到 m 跟随 x 之前。原 127 是为接分支而改排 126 的条件。
+**范围**　第 127 式为与 51 相接，把 m 跟随 x 移到直接一步之前。简证把比较里的否定条件移到 m 跟随 x 之前，下一步还会换回。
 
-## 把两个方向合在一个性质中
+## 以第 51 式合并通向比较的两路
 
 [《概念文字》第 83–86 页，128–133 式，回指第 50 页 51](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=94>)
 
 > In Worten lautet (129) so
 
-对固定的 m，关心 m 是否跟随 x。若跟随，用前面的论证。若不跟随，Cmx 就交出 Wmx。两路分别产生把比较传给下一项所需的结论。
+固定 m。若 m 跟随 x，第 127 式在单值条件下推出 x 的任一直接结果与 m 可比较。若 m 不跟随 x，Cmx 便给出 Wmx，这一路有第 111 式。两路合用第 51 式，再把两个对象位置概括起来，就得到可比较性的遗传。
 
 ### 2087
 
-校读　[`byCases51`](../../PhilosophyLean/FregeRussellBooks.lean#L5486)
+推论　[`combineUnderA51`](../../PhilosophyLean/FregeRussellBooks.lean#L5671)
 
-若由 a 或由非 a 各自都能得 b，则 b 成立。
+若由 a、b 可得 c，由 d 可得 c，那么给出 a 和「非 b 即得 d」，便可推出 c。
 
 ~~~text
-∀(a, b : Prop) . (a ⟶ b) ⟶ (¬a ⟶ b) ⟶ b
+∀(a, b, c, d : Prop) . (a ⟶ b ⟶ c) ⟶ (d ⟶ c) ⟶ a ⟶ (¬b ⟶ d) ⟶ c
 ~~~
 
-**范围**　这里借普通经典分类讨论。原 51 还带有把两支前提接到一起的中间条件，不能按这个短式反抄。
+**范围**　式 128 取 a 为单值。末一条件正合可比较性的写法。简证对 b 分情形，逐式记录中则按式 51 以前的推演接入。
 
 ### 2088
 
-校读　[`line128`](../../PhilosophyLean/FregeRussellBooks.lean#L5491)
+推论　[`combineComparisons128`](../../PhilosophyLean/FregeRussellBooks.lean#L5681)
 
-若 x 直接通到 z，关系单值，m 不跟随 z，且在 m 不跟随 x 时可得 Wmz，就有 Wmz。
+若 Wmx 和从 x 到 z 的一步可得 Cmz，那么在单值条件下，由 Cmx 和这一步也可得 Cmz。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . R(x, z) ⟶ Unique(R) ⟶ ¬Follows(R, z, m) ⟶ (¬Follows(R, x, m) ⟶ Weak(R, m, z)) ⟶ Weak(R, m, z)
+∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) . (Weak(R,m,x) ⟶ R(x,z) ⟶ Comparable(R,m,z)) ⟶ Unique(R) ⟶ Comparable(R,m,x) ⟶ R(x,z) ⟶ Comparable(R,m,z)
 ~~~
 
-**范围**　m 跟随 x 的一支由 line127 提供。短证把另一支作为整项许可，不沿用原 128 的全部中介。
+**范围**　用 51，令 b 表 m 跟随 x，d 表 Wmx，c 表从这一步可得 Cmz。式 127 补上第一路，式 111 是下一步要用的第二路。
 
 ### 2089
 
-校读　[`line130`](../../PhilosophyLean/FregeRussellBooks.lean#L5499)
+推论　[`collectComparison130`](../../PhilosophyLean/FregeRussellBooks.lean#L5695)
 
-若关系单值且 Cmx，则 x 的每个直接结果都同 m 可比较。
+若能从「任一可同 m 比较的项都把比较传给直接结果」推出这个性质遗传，那么由单值即可推出这种遗传。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, m : A) . Unique(R) ⟶ Comparable(R, m, x) ⟶ First(R, x, Comparable(R, m))
+∀(A : 𝒰[u]) (R : A → A → Prop) (m : A) . ((∀(x : A) . Comparable(R,m,x) ⟶ First(R,x,Comparable(R,m))) ⟶ Hereditary(R,Comparable(R,m))) ⟶ Unique(R) ⟶ Hereditary(R,Comparable(R,m))
 ~~~
 
-**范围**　将 129 的直接结果概括。原 130 还列出把一般条件收成遗传性的步骤。
+**范围**　先把式 129 的两个对象位置概括起来。第 130 式还保留从这条全称式过渡到遗传性的前提。
 
 ### 2090
 
-推论　[`line131`](../../PhilosophyLean/FregeRussellBooks.lean#L5502)
+推论　[`line131`](../../PhilosophyLean/FregeRussellBooks.lean#L5702)
 
-若关系单值，任取 m，「可与 m 比较」这一整项性质都沿关系遗传。
+若关系单值，任取 m，「可与 m 比较」这一整项性质沿关系遗传。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . Unique(R) ⟶ (∀(m : A) . Hereditary(R, Comparable(R, m)))
 ~~~
 
-**范围**　没有各自把两个方向都证成遗传。由哪个方向成立可以随位置改变。
+**范围**　由式 75 收回缩写。传递的是整体，沿前后各步成立的可以是不同的一支。
 
 ### 2091
 
-辅助引理　[`line132`](../../PhilosophyLean/FregeRussellBooks.lean#L5506)
+推论　[`insertHeredity132`](../../PhilosophyLean/FregeRussellBooks.lean#L5708)
 
-若关系单值，任给 m，只要已有一条从比较遗传及两项跟随得到 Cmy 的条件句，便只须两项跟随就有 Cmy。
+若从比较的遗传性、m 跟随 x 和 y 跟随 x 可得 Cmy，那么也可把其中的遗传性换成单值。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, y : A) . Unique(R) ⟶ (∀(m : A) . (Hereditary(R, Comparable(R, m)) ⟶ Follows(R, x, y) ⟶ Follows(R, x, m) ⟶ Comparable(R, m, y)) ⟶ Follows(R, x, y) ⟶ Follows(R, x, m) ⟶ Comparable(R, m, y))
+∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, m : A) . (Hereditary(R,Comparable(R,m)) ⟶ Follows(R,x,m) ⟶ Follows(R,x,y) ⟶ Comparable(R,m,y)) ⟶ Unique(R) ⟶ Follows(R,x,m) ⟶ Follows(R,x,y) ⟶ Comparable(R,m,y)
 ~~~
 
-**范围**　用 131 消去遗传前提。原 132 还保留换序前的分枝，最后在 133 才让 83 来兑现条件句。
+**范围**　式 131 由单值给出遗传性。式 132 仍保留整条推断作前件，待式 83 换入所需的两个性质。
 
-## 如果参数 P 不能任取
+## 人的孩子与逐颗取豆的一步
 
-[《概念文字》60–62 页，76 式，参看 109、124。以下为限制试验](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71>)
+[《概念文字》§§24、27，第 58、64 页，式 69、81](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=69>)
 
-> Erklärung der rechts stehenden Zeichenverbindung
+> jedes Kind eines Menschen wieder ein Mensch
 
-另设 D 规定允许代入哪些性质。After 只考察 D 许可的性质。Start 再把起点计入。两个记号用普通析取表达分支。
+人和孩子的例子规定两个位置的次序。豆堆例还规定下一项恰好装着前一项除一颗以外的全部豆子。这里逐一列出豆子，用不重复来保证一旦取去某颗，它便不再列于其余豆子之中。
 
 ### 2092
 
-推论　[`keepStart`](../../PhilosophyLean/FregeRussellBooks.lean#L5538)
+概念与条件　[`humanityIsHereditary`](../../PhilosophyLean/FregeRussellBooks.lean#L5743)
 
-无论 D 取何族，属于始于 m 的受限系列这一性质仍会遗传。
+在亲子关系中「是人」具有遗传性，意即任取 m 和 n，若 m 是人且 n 是 m 的孩子，n 也是人。
 
 ~~~text
-∀(A : 𝒰[u]) (D : (A → Prop) → Prop) (R : A → A → Prop) (m : A) . Hereditary(R, Start(D, R, m))
+∀(A : 𝒰[u]) (child : A → A → Prop) (human : A → Prop) . Hereditary(child,human) ↔ (∀(m, n : A) . human(m) ⟶ child(m,n) ⟶ human(n))
 ~~~
 
-**范围**　证明遗传时只需逐一考察获准的性质。得到遗传性尚不能倒推 Start 自己获准。
+**范围**　原页第一个位置放亲本，第二个放孩子。式 69 的两个希腊字母用以复原先后位置，展开时分别让不同的德文字母占据。
 
 ### 2093
 
-推论　[`restricted124`](../../PhilosophyLean/FregeRussellBooks.lean#L5547)
+辅助引理　[`discardNamedBean`](../../PhilosophyLean/FregeRussellBooks.lean#L5756)
 
-若关系单值，x 直接通到 z，D 允许始于 z 的系列，且 m 受限地跟随 x，则 m 属于始于 z 的系列。
+若表首那颗豆子不再见于余表，只取余表中的豆子，恰是从原有豆子中取去一颗。
 
 ~~~text
-∀(A : 𝒰[u]) (R : A → A → Prop) (x, z, m : A) (D : (A → Prop) → Prop) . Unique(R) ⟶ R(x, z) ⟶ D(Start(D, R, z)) ⟶ After(D, R, x, m) ⟶ Start(D, R, z, m)
+∀(A : 𝒰[u]) (a : A) (xs : List(A)) . ¬entries(xs,a) ⟶ takeBean(entries(List.cons(a,xs)),entries(xs))
 ~~~
 
-**范围**　把许可列成独立条件。这是 124 要用的代入，尚未保证 133 的比较也能代入。
+**范围**　按第 64 页「此外一无所有」的限定，用概念相等写出余下的内容。表的先后只用来指明这一回拿去的是哪一颗。
 
 ### 2094
 
-反例　[`limitedAfter`](../../PhilosophyLean/FregeRussellBooks.lean#L5570)
+辅助引理　[`reachOneBean`](../../PhilosophyLean/FregeRussellBooks.lean#L5783)
 
-在指定三点模型中，b 受限地跟随 a，恰当 a 是茎点，结果同 b 取哪个点无关。
+逐颗列出有限且非空的豆子，每颗只列一次。从所列的豆子起，逐次取去一颗，就能到只剩一颗的情形。
 
 ~~~text
-∀(a, b : Point) . After(tests, loopOnly, a, b) ↔ a = stem
+∀(A : 𝒰[u]) (a : A) (xs : List(A)) . once(List.cons(a,xs)) ⟶ (∃(b : A) . Reach(takeBean,entries(List.cons(a,xs)),λ(t : A) . t = b))
 ~~~
 
-**范围**　茎点只直接通到自己。D 中一旦包含茎点就要含全域，故受限的跟随还能到两个孤点。
+**范围**　这是为式 81 的应用补出的可达性证明。若起初就只列了一颗，取含起点的系列即可。其余情形先拿去表首的豆子，再用余表的归纳结论。
 
-## 从两个起点得到传递
+## 从条件判断 1、2 推到传递式 5
 
-[《概念文字》初版第 26–32 页，1–5 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=37>)
+[《概念文字》§§14–15，第 26–32 页，式 1–5](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=37>)
 
 > wenn ein Satz a gilt
 
-以下 n 号按初版式号，读法用 Lean 里的字母。每条说列出的条件句有一项 D 推演，不预先肯定它的前件。相应的初版字母和字形转写见逐式对照。5、20 等十式另列在前面的主线上。
+第 26 页说，若三角形 ABC 内角之和是两个直角，那么即使再给出角 ABC 是直角，这个和仍是两个直角。这是式 1。接着用式 2 将同一条件用在两个位置。从这里起，n 号是初版的式号，回译依 D 推演所用字母。原页字母、左右各处的代入可对照逐式重演。式 5、20 等十项已在前面随主要推断列出。
 
 ### 2095
 
-概念与条件　[`n1`](../../PhilosophyLean/FregeRussellBooks.lean#L6620) · [初版式 1](../Replay-lines.md#n1)
+概念与条件　[`n1`](../../PhilosophyLean/FregeRussellBooks.lean#L6842) · [初版式 1](../Replay-lines.md#n1)
 
-演算 D 可证「给出 a 后，不论再给什么 b，仍得 a」。
+给出 a 后，不论再给什么 b，仍可得 a。
 
 ~~~text
 ∀(a, b : Prop) . D(a ⟶ b ⟶ a)
 ~~~
 
-**范围**　a、b 和初版的 a、b 依次相应。接受一条带条件的判断，尚未肯定其中的 a。
+**范围**　第 26 页把它列作九个起点之一。判断的是整个条件句。例中的内角和定理本身还不是这一步的结论。
 
 ### 2096
 
-概念与条件　[`n2`](../../PhilosophyLean/FregeRussellBooks.lean#L6621) · [初版式 2](../Replay-lines.md#n2)
+概念与条件　[`n2`](../../PhilosophyLean/FregeRussellBooks.lean#L6843) · [初版式 2](../Replay-lines.md#n2)
 
-演算 D 可证「若由 a 再给 b 能得 c，又由 a 能得 b，则给一次 a 就能得 c」。
+若由 a 和 b 可得 c，又由 a 能得 b，则单凭 a 便能得 c。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ c) ⟶ (a ⟶ b) ⟶ a ⟶ c)
 ~~~
 
-**范围**　Lean 的 a、b、c 依次对应原页 c、b、a。同一个假定 a 承担两项工作。
+**范围**　这里的 a、b、c 对应印本 c、b、a。第 29 页的例子把它们分别读成数列 Z 逐项增大、M 大于 L、N 大于 L。
 
 ### 2097
 
-推论　[`n3`](../../PhilosophyLean/FregeRussellBooks.lean#L6622) · [初版式 3](../Replay-lines.md#n3)
+推论　[`n3`](../../PhilosophyLean/FregeRussellBooks.lean#L6844) · [初版式 3](../Replay-lines.md#n3)
 
-演算 D 可证「给定 b 足以得 c，再给由 a、b 得 c 的规则及 a 足以得 b 的规则，便有 a 足以得 c」。
+给定 b 足以得 c，再给由 a、b 得 c 的规则及 a 足以得 b 的规则，便有 a 足以得 c。
 
 ~~~text
 ∀(a, b, c : Prop) . D((b ⟶ c) ⟶ (a ⟶ b ⟶ c) ⟶ (a ⟶ b) ⟶ a ⟶ c)
 ~~~
 
-**范围**　第一个条件在这里暂不使用。用 1 将 2 整体放在它之下。
+**范围**　用 1 将 2 整体放在「b 足以得 c」之下。第 29 页列省式，第 30 页把横线上下的推断完整写出。
 
 ### 2098
 
-推论　[`n4`](../../PhilosophyLean/FregeRussellBooks.lean#L6623) · [初版式 4](../Replay-lines.md#n4)
+推论　[`n4`](../../PhilosophyLean/FregeRussellBooks.lean#L6845) · [初版式 4](../Replay-lines.md#n4)
 
-演算 D 可证「若从『b 则 c』可以得到『a、b 则 c』，那么有『b 则 c』与『a 则 b』就有『a 则 c』」。
+若从「b 则 c」可以得到「a、b 则 c」，那么有「b 则 c」与「a 则 b」就有「a 则 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D(((b ⟶ c) ⟶ a ⟶ b ⟶ c) ⟶ (b ⟶ c) ⟶ (a ⟶ b) ⟶ a ⟶ c)
 ~~~
 
-**范围**　最前面仍是一整条带条件的规则，须由式 1 来满足，才是第 32 页的 5。
+**范围**　最前面仍是一整条带条件的规则，按第 32 页的代入表用 1 去满足它，才得到 5。
 
-## 抽气机例中各项根据的次序
+## 从按键通电到抽气机的两个条件
 
-[《概念文字》初版第 33–36 页，6–11 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=45>)
+[《概念文字》§§15–16，第 33–36 页，式 5–11](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=45>)
 
 > Kolben K einer Luftpumpe
 
-一条条件句也可以整个放进下一式的条件位。书中抽气机的举例让活塞怎样走、阀门在何处各占位置。下面看同一推理如何适应先后取得的不同根据。
+第 33 页举按下电键 T、导线 D 通电、铁块 E 磁化，示范式 5 怎样接上两条条件句。到式 7，取得中项要两个条件。活塞从最左端走到最右端，旋塞又在位置 I，若这使容器内空气密度减半，而密度减半又使气压计示值减半，就可把两个条件一并接到最后的结论上。
 
 ### 2099
 
-推论　[`n6`](../../PhilosophyLean/FregeRussellBooks.lean#L6625) · [初版式 6](../Replay-lines.md#n6)
+推论　[`n6`](../../PhilosophyLean/FregeRussellBooks.lean#L6847) · [初版式 6](../Replay-lines.md#n6)
 
-演算 D 可证「若 a、b 可得 c，先给 a，再由 d 足以得 b 和 d，得到 c」。
+若由 a、b 可得 c，则给出 a 之后，凭「由 d 得 b」与 d 就能得 c。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ a ⟶ (d ⟶ b) ⟶ d ⟶ c)
 ~~~
 
-**范围**　第 5 式两次出现。a 的位置在「d 则 b」外面，撤不掉这个条件。
+**范围**　将 5 用两次。a 给出从 b 到 c 的条件句，接下去才用 d 取得 b。
 
 ### 2100
 
-推论　[`n7`](../../PhilosophyLean/FregeRussellBooks.lean#L6626) · [初版式 7](../Replay-lines.md#n7)
+推论　[`n7`](../../PhilosophyLean/FregeRussellBooks.lean#L6848) · [初版式 7](../Replay-lines.md#n7)
 
-演算 D 可证「若 a 可得 b，且 c、d 可得 a，则 c、d 可得 b」。
+若由 a 可得 b，且由 c、d 可得 a，则由 c、d 可得 b。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b) ⟶ (c ⟶ d ⟶ a) ⟶ c ⟶ d ⟶ b)
 ~~~
 
-**范围**　把第一条判断接在两个条件之后。原书的活塞和阀门是给条件填入的材料。
+**范围**　第 34 页例中，简记的 a 是密度减半，b 是气压计示值减半。c、d 分别取活塞的行程和旋塞的位置。
 
 ### 2101
 
-概念与条件　[`n8`](../../PhilosophyLean/FregeRussellBooks.lean#L6627) · [初版式 8](../Replay-lines.md#n8)
+概念与条件　[`n8`](../../PhilosophyLean/FregeRussellBooks.lean#L6849) · [初版式 8](../Replay-lines.md#n8)
 
-演算 D 可证「若依次给出 a、b 可得 c，则依次给出 b、a 也可得 c」。
+若依次给出 a、b 可得 c，则依次给出 b、a 也可得 c。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ c) ⟶ b ⟶ a ⟶ c)
 ~~~
 
-**范围**　这是推演的一个起点。只在同一结论前交换两个条件，不是交换条件和结论。
+**范围**　第 35 页列为起式。两种写法排除的是同一情形，即两条件成立而结论不成立。
 
 ### 2102
 
-推论　[`n9`](../../PhilosophyLean/FregeRussellBooks.lean#L6628) · [初版式 9](../Replay-lines.md#n9)
+推论　[`n9`](../../PhilosophyLean/FregeRussellBooks.lean#L6850) · [初版式 9](../Replay-lines.md#n9)
 
-演算 D 可证「先由 a 能得 b，再由 b 能得 c，便有 a 能得 c」。
+若由 a 能得 b，再由 b 能得 c，便有 a 能得 c。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b) ⟶ (b ⟶ c) ⟶ a ⟶ c)
 ~~~
 
-**范围**　5 的两个整句调换位置，各自的蕴涵方向照旧。
+**范围**　用式 8 将式 5 的两个整句交换位置，各句自身的推断方向照旧。
 
 ### 2103
 
-推论　[`n10`](../../PhilosophyLean/FregeRussellBooks.lean#L6629) · [初版式 10](../Replay-lines.md#n10)
+推论　[`n10`](../../PhilosophyLean/FregeRussellBooks.lean#L6851) · [初版式 10](../Replay-lines.md#n10)
 
-演算 D 可证「若凭『a、b 则 c』能得 d，那么凭『b、a 则 c』也能得 d」。
+若凭「a、b 则 c」能得 d，那么凭「b、a 则 c」也能得 d。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D(((a ⟶ b ⟶ c) ⟶ d) ⟶ (b ⟶ a ⟶ c) ⟶ d)
 ~~~
 
-**范围**　交换发生在供作前提的句子里面。需由交换后的句子找回原句。
+**范围**　交换发生在供作前提的句子里面。由交换后的句子可以找回原句。
 
 ### 2104
 
-推论　[`n11`](../../PhilosophyLean/FregeRussellBooks.lean#L6630) · [初版式 11](../Replay-lines.md#n11)
+推论　[`n11`](../../PhilosophyLean/FregeRussellBooks.lean#L6852) · [初版式 11](../Replay-lines.md#n11)
 
-演算 D 可证「若『a 则 b』是得到 c 的充分条件，则只给 b 就足以得到 c」。
+若有「a 则 b」便足以推出 c，那么给 b 便足以推出 c。
 
 ~~~text
 ∀(a, b, c : Prop) . D(((a ⟶ b) ⟶ c) ⟶ b ⟶ c)
 ~~~
 
-**范围**　先由 b 得 a 则 b。没有借机由 b 倒推出 a。
+**范围**　由 1，给 b 就可得「a 则 b」。第 36 页也把这一内层条件句读成 b 或非 a。
 
-## 多重条件的局部换位
+## 多重条件中的局部换位
 
-[《概念文字》初版第 37–39 页，12–17 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=48>)
+[《概念文字》§16，第 37–39 页，式 12–17，参看 41 页式 22](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=48>)
 
 > die Reihenfolge abgeändert werden kann
 
-读各行时将最先给的条件写在左边，结论不计入条件的位置。这几步把两项的交换送进三项和四项内，后面要靠它们将可以分离的前提移到外面。
+第 37 页点出式 12 至 17 和 22 的共同用途。将多项条件依次列开，可把某项移到最外面以便分离，也可在保留外面几项的情形下只换里面两项。以下各项依回译中的从左到右次序编号，结论另列。
 
 ### 2105
 
-推论　[`n12`](../../PhilosophyLean/FregeRussellBooks.lean#L6631) · [初版式 12](../Replay-lines.md#n12)
+推论　[`n12`](../../PhilosophyLean/FregeRussellBooks.lean#L6853) · [初版式 12](../Replay-lines.md#n12)
 
-演算 D 可证「可把依次从 a、b、c 得 d 的条件句，改成依次从 a、c、b 得 d」。
+可把依次从 a、b、c 得 d 的条件句改成依次从 a、c、b 得 d。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ a ⟶ c ⟶ b ⟶ d)
 ~~~
 
-**范围**　只换最后两个。第 60 式会拿它整理全称判断的代入。
+**范围**　第一项不动。第 60 式据此整理取全称判断实例之后的两个位置。
 
 ### 2106
 
-推论　[`n13`](../../PhilosophyLean/FregeRussellBooks.lean#L6632) · [初版式 13](../Replay-lines.md#n13)
+推论　[`n13`](../../PhilosophyLean/FregeRussellBooks.lean#L6854) · [初版式 13](../Replay-lines.md#n13)
 
-演算 D 可证「由 a、b、c 得 d 的次序可改成 c、a、b」。
+从 a、b、c 得 d 的次序可改成 c、a、b。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ c ⟶ a ⟶ b ⟶ d)
 ~~~
 
-**范围**　最近于 d 的条件移到最前。第 12 式本身作为另一条 12 的材料。
+**范围**　取得 12 后，代入另一条 12。余下两条件的相对次序保留。
 
 ### 2107
 
-推论　[`n14`](../../PhilosophyLean/FregeRussellBooks.lean#L6633) · [初版式 14](../Replay-lines.md#n14)
+推论　[`n14`](../../PhilosophyLean/FregeRussellBooks.lean#L6855) · [初版式 14](../Replay-lines.md#n14)
 
-演算 D 可证「从 a、b、c、d 得 e 的次序可改成 a、d、b、c」。
+从 a、b、c、d 得 e 的次序可改成 a、d、b、c。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d ⟶ e) ⟶ a ⟶ d ⟶ b ⟶ c ⟶ e)
 ~~~
 
-**范围**　外留一个 a，其余按 13 处理。末项 d 只移到第二处。
+**范围**　外留一个 a，其余按 13 处理。
 
 ### 2108
 
-推论　[`n15`](../../PhilosophyLean/FregeRussellBooks.lean#L6634) · [初版式 15](../Replay-lines.md#n15)
+推论　[`n15`](../../PhilosophyLean/FregeRussellBooks.lean#L6856) · [初版式 15](../Replay-lines.md#n15)
 
-演算 D 可证「从 a、b、c、d 得 e 的次序可改成 d、a、b、c」。
+从 a、b、c、d 得 e 的次序可改成 d、a、b、c。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d ⟶ e) ⟶ d ⟶ a ⟶ b ⟶ c ⟶ e)
 ~~~
 
-**范围**　与前条不同，末项现在到了最前。第 88 式先取直接一步要用这种移法。
+**范围**　在第 88 式中，用它把一项直接关系移到几条关于跟随和性质的条件之前。
 
 ### 2109
 
-推论　[`n16`](../../PhilosophyLean/FregeRussellBooks.lean#L6635) · [初版式 16](../Replay-lines.md#n16)
+推论　[`n16`](../../PhilosophyLean/FregeRussellBooks.lean#L6857) · [初版式 16](../Replay-lines.md#n16)
 
-演算 D 可证「从 a、b、c、d 得 e 的次序可改成 a、b、d、c」。
+从 a、b、c、d 得 e 的次序可改成 a、b、d、c。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d ⟶ e) ⟶ a ⟶ b ⟶ d ⟶ c ⟶ e)
 ~~~
 
-**范围**　保留最外两个条件，只交换靠近结论的两项。
+**范围**　把 12 的两个条件句一起放到另加的一层条件之下。
 
 ### 2110
 
-推论　[`n17`](../../PhilosophyLean/FregeRussellBooks.lean#L6636) · [初版式 17](../Replay-lines.md#n17)
+推论　[`n17`](../../PhilosophyLean/FregeRussellBooks.lean#L6858) · [初版式 17](../Replay-lines.md#n17)
 
-演算 D 可证「从 a、b、c 得 d 的次序可改成 b、c、a」。
+从 a、b、c 得 d 的次序可改成 b、c、a。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ b ⟶ c ⟶ a ⟶ d)
 ~~~
 
-**范围**　移到最后的是原第一项。到 78 用来将跟随放在另两个条件之后。
+**范围**　第 78 式据此把跟随放到遗传性和第一层之后。
 
 ## 把一项条件换成取得它的根据
 
-[《概念文字》初版第 39–42 页，18–23 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=50>)
+[《概念文字》§16，第 39–42 页，式 18–23](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=50>)
 
-有时给出的是一条通到某个条件的规则。要把它接在前面或后面，之前的次序变换便有用。第 20 式见主线。
+取得一个条件可以另有根据，得到的结论还可以用作条件。式 18 从前面更换一项，式 19 和 20 在末尾续接一句。式 21 所分解的是一整个条件句。第 20 式已在前列。
 
 ### 2111
 
-推论　[`n18`](../../PhilosophyLean/FregeRussellBooks.lean#L6637) · [初版式 18](../Replay-lines.md#n18)
+推论　[`n18`](../../PhilosophyLean/FregeRussellBooks.lean#L6859) · [初版式 18](../Replay-lines.md#n18)
 
-演算 D 可证「若 a、b 可得 c，又由 d 可得 a，按 b、d 次序即可得到 c」。
+若由 a、b 可得 c，又由 d 可得 a，按 b、d 次序即可得到 c。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ (d ⟶ a) ⟶ b ⟶ d ⟶ c)
 ~~~
 
-**范围**　原第一项由 d 取得，原第二项照留且先给。
+**范围**　先按 5 把 d 接到 a 上，再据 16 把作为根据的 d 摆到最后。
 
 ### 2112
 
-推论　[`n19`](../../PhilosophyLean/FregeRussellBooks.lean#L6638) · [初版式 19](../Replay-lines.md#n19)
+推论　[`n19`](../../PhilosophyLean/FregeRussellBooks.lean#L6860) · [初版式 19](../Replay-lines.md#n19)
 
-演算 D 可证「若 a、b 可得 c，且 c 可得 d，则 a、b 可得 d」。
+若由 a、b 可得 c，且由 c 可得 d，则由 a、b 可得 d。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ (c ⟶ d) ⟶ a ⟶ b ⟶ d)
 ~~~
 
-**范围**　第 7 式先收下一条单条件规则，这里先收下双条件规则。
+**范围**　第 7 式先收下一条单条件规则。这里先收下双条件规则，第 40 页说两式只有不重要的区别。
 
 ### 2113
 
-推论　[`n21`](../../PhilosophyLean/FregeRussellBooks.lean#L6640) · [初版式 21](../Replay-lines.md#n21)
+推论　[`n21`](../../PhilosophyLean/FregeRussellBooks.lean#L6862) · [初版式 21](../Replay-lines.md#n21)
 
-演算 D 可证「若有『a 则 b』便可得 c，则依次有『a 则 d』『d 则 b』即可得 c」。
+若有「a 则 b」便可得 c，则依次有「a 则 d」「d 则 b」即可得 c。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D(((a ⟶ b) ⟶ c) ⟶ (a ⟶ d) ⟶ (d ⟶ b) ⟶ c)
 ~~~
 
-**范围**　插入 d 分解的是取 c 所需的整条前件，不是 c 自身。
+**范围**　由 9 将两条新给的条件句接起来，得出原来的前件。
 
 ### 2114
 
-推论　[`n22`](../../PhilosophyLean/FregeRussellBooks.lean#L6641) · [初版式 22](../Replay-lines.md#n22)
+推论　[`n22`](../../PhilosophyLean/FregeRussellBooks.lean#L6863) · [初版式 22](../Replay-lines.md#n22)
 
-演算 D 可证「由 a、b、c、d、e 得 f 时，后三个位置可以改排成 c、e、d，前两项保留」。
+由 a、b、c、d、e 得 f 时，前三个位置照旧，后两项可改排成 e、d。
 
 ~~~text
 ∀(a, b, c, d, e, f : Prop) . D((a ⟶ b ⟶ c ⟶ d ⟶ e ⟶ f) ⟶ a ⟶ b ⟶ c ⟶ e ⟶ d ⟶ f)
 ~~~
 
-**范围**　这里先备一条有五个条件的换序式。字母可由复合判断来填。
+**范围**　在 16 之外多保留一层条件。下一行数个字母位置要以复合的判断填入。
 
 ### 2115
 
-推论　[`n23`](../../PhilosophyLean/FregeRussellBooks.lean#L6642) · [初版式 23](../Replay-lines.md#n23)
+推论　[`n23`](../../PhilosophyLean/FregeRussellBooks.lean#L6864) · [初版式 23](../Replay-lines.md#n23)
 
-演算 D 可证「若 a、b、c 可得 d，且 e 可得 a，那么 b、c、e 可得 d」。
+若由 a、b、c 可得 d，且由 e 可得 a，那么由 b、c、e 可得 d。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ (e ⟶ a) ⟶ b ⟶ c ⟶ e ⟶ d)
 ~~~
 
-**范围**　让用以取得 a 的 e 放到最后，其余两条件相对位置不变。
+**范围**　式 18 引入取得 a 的根据 e，22 再把 e 放到最后。
 
-## 加进暂时用不着的条件
+## 给条件句添项和从断定作分离
 
-[《概念文字》初版第 42–43 页，24–27 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53>)
+[《概念文字》§16，第 42–43 页，式 24–27](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=53>)
 
-前几步容许在条件的内部加项。末一行却要把多余的项撤掉，用的办法是把已经有推演的内容代到那个位置，再分离。
+第 24、25 式能在条件内部增加一项。第 26 式给「若 b 则 b」另留了一项在外面。要取出这条自身蕴涵式，弗雷格把已经有推演的内容代入最外层，再按分离法去掉。
 
 ### 2116
 
-推论　[`n24`](../../PhilosophyLean/FregeRussellBooks.lean#L6643) · [初版式 24](../Replay-lines.md#n24)
+推论　[`n24`](../../PhilosophyLean/FregeRussellBooks.lean#L6865) · [初版式 24](../Replay-lines.md#n24)
 
-演算 D 可证「若由 a 得 b，可在 a 之后再给 c 而仍得 b」。
+若由 a 得 b，可在 a 之后再给 c 而仍得 b。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b) ⟶ a ⟶ c ⟶ b)
 ~~~
 
-**范围**　这里加在原条件的里面。第 1 式直接把条件添在整句之外。
+**范围**　用 1 外加条件，12 再把这项移到原有条件之后。
 
 ### 2117
 
-推论　[`n25`](../../PhilosophyLean/FregeRussellBooks.lean#L6644) · [初版式 25](../Replay-lines.md#n25)
+推论　[`n25`](../../PhilosophyLean/FregeRussellBooks.lean#L6866) · [初版式 25](../Replay-lines.md#n25)
 
-演算 D 可证「若由 a、b 得 c，可再给 d 而仍得 c」。
+若由 a、b 得 c，可再给 d 而仍得 c。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ a ⟶ b ⟶ d ⟶ c)
 ~~~
 
-**范围**　保留两项再添第三项。第 111 式添入否定判断。
+**范围**　在 24 外面多留一项条件。第 111 式用它添入否定判断。
 
 ### 2118
 
-推论　[`n26`](../../PhilosophyLean/FregeRussellBooks.lean#L6645) · [初版式 26](../Replay-lines.md#n26)
+推论　[`n26`](../../PhilosophyLean/FregeRussellBooks.lean#L6867) · [初版式 26](../Replay-lines.md#n26)
 
-演算 D 可证「给出 a 以后，只要 b 就有 b」。
+给出 a 以后，只要 b 就有 b。
 
 ~~~text
 ∀(a, b : Prop) . D(a ⟶ b ⟶ b)
 ~~~
 
-**范围**　此时还不能只把 a 擦掉。下一步须用一条已得的判断填入 a。
+**范围**　用第 8 式交换第 1 式里的两条件。下一步须用一条已有的判断填入 a 的位置。
 
 ### 2119
 
-推论　[`n27`](../../PhilosophyLean/FregeRussellBooks.lean#L6646) · [初版式 27](../Replay-lines.md#n27)
+推论　[`n27`](../../PhilosophyLean/FregeRussellBooks.lean#L6868) · [初版式 27](../Replay-lines.md#n27)
 
-演算 D 可证「若 a 则 a」。
+若 a 则 a。
 
 ~~~text
 ∀(a : Prop) . D(a ⟶ a)
 ~~~
 
-**范围**　书中用第 1 式带未指定的另一个字母消去外层条件。旧证把该字母也取为 a，新重演另存保留它的路径。
+**范围**　用第 1 式填入 26 的外层条件再分离。初版代入表保留另一字母，D 中把它也取成 a。两条写法在分离后留下同一句。
 
-## 逆否和两重否定
+## 逆否、两重否定和析取的换序
 
-[《概念文字》初版第 43–44 页，28–33 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=54>)
+[《概念文字》§§17–18，第 43–45 页，式 28–33](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=54>)
 
 > Uebergang vom modus ponens
 
-式 28 增加否定条件的用法。要在推论中从否定之否定回到肯定，还要等第 31 式。这里仍按 Lean 变量说，印本中一项可由整条判断填入。
+第 28 式从给定的条件句得到逆否式。应用在「若非 b 则 a」上，会出现「若非 a 则非非 b」。借第 31 式才能在这里得到肯定的 b。弗雷格在第 45 页把所得读成 a 或 b 可以换成 b 或 a。
 
 ### 2120
 
-概念与条件　[`n28`](../../PhilosophyLean/FregeRussellBooks.lean#L6650) · [初版式 28](../Replay-lines.md#n28)
+概念与条件　[`n28`](../../PhilosophyLean/FregeRussellBooks.lean#L6872) · [初版式 28](../Replay-lines.md#n28)
 
-演算 D 可证「由 a 足以得 b，用非 b 可得非 a」。
+若由 a 足以得 b，用非 b 可得非 a。
 
 ~~~text
 ∀(a, b : Prop) . D((a ⟶ b) ⟶ ¬b ⟶ ¬a)
 ~~~
 
-**范围**　演算将逆否列在起点。书中用活着和呼吸来说明，应用仍得另给原来的条件句。
+**范围**　第 43 页的例子先给「若 M 活着，便在呼吸」，所以可由没有呼吸推到不再活着。第 28 式列为逆否的起式。
 
 ### 2121
 
-推论　[`n29`](../../PhilosophyLean/FregeRussellBooks.lean#L6651) · [初版式 29](../Replay-lines.md#n29)
+推论　[`n29`](../../PhilosophyLean/FregeRussellBooks.lean#L6873) · [初版式 29](../Replay-lines.md#n29)
 
-演算 D 可证「若由 a、b 可得 c，则给出 a 和非 c 便得非 b」。
+若由 a、b 可得 c，则给出 a 和非 c 便得非 b。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ c) ⟶ a ⟶ ¬c ⟶ ¬b)
 ~~~
 
-**范围**　留住第一项，对第二项构成的条件句用逆否。
+**范围**　先留住第一项，对余下的「b 则 c」用 28。
 
 ### 2122
 
-推论　[`n30`](../../PhilosophyLean/FregeRussellBooks.lean#L6652) · [初版式 30](../Replay-lines.md#n30)
+推论　[`n30`](../../PhilosophyLean/FregeRussellBooks.lean#L6874) · [初版式 30](../Replay-lines.md#n30)
 
-演算 D 可证「若由 a、b 可得 c，则给出 b 和非 c 便得非 a」。
+若由 a、b 可得 c，则给出 b 和非 c 便得非 a。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ c) ⟶ b ⟶ ¬c ⟶ ¬a)
 ~~~
 
-**范围**　第 10 式在前提内换了位置。没有同时把两个条件都否掉。
+**范围**　第 10 式在整个前件之内交换两项，再接 29。
 
 ### 2123
 
-概念与条件　[`n31`](../../PhilosophyLean/FregeRussellBooks.lean#L6653) · [初版式 31](../Replay-lines.md#n31)
+概念与条件　[`n31`](../../PhilosophyLean/FregeRussellBooks.lean#L6875) · [初版式 31](../Replay-lines.md#n31)
 
-演算 D 可证「由非非 a 得 a」。
+由非非 a 得 a。
 
 ~~~text
 ∀(a : Prop) . D(¬(¬a) ⟶ a)
 ~~~
 
-**范围**　消去双重否定单列为规则。把双重否定加上去的方向留给 41。
+**范围**　第 44 页以拉丁文「Duplex negatio affirmat」解释这一方向。反向引入双重否定列在 41。
 
 ### 2124
 
-推论　[`n32`](../../PhilosophyLean/FregeRussellBooks.lean#L6654) · [初版式 32](../Replay-lines.md#n32)
+推论　[`n32`](../../PhilosophyLean/FregeRussellBooks.lean#L6876) · [初版式 32](../Replay-lines.md#n32)
 
-演算 D 可证「凡依次给 a、b 可得非非 c 的，依次给 a、b 也可得 c」。
+若由 a、b 可得非非 c，则凭 a、b 可得 c。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ ¬(¬c)) ⟶ a ⟶ b ⟶ c)
 ~~~
 
-**范围**　此处保留一般式。按印本特取三个位置为「非 b 则 a」、非 a、b。原页正要把这一用法接上 28。
+**范围**　这里保留 7 接 31 所得的一般式。印本三个位置分别用「非 b 则 a」、非 a、b 填入，这样才能把 28 接到前面。
 
 ### 2125
 
-推论　[`n33`](../../PhilosophyLean/FregeRussellBooks.lean#L6655) · [初版式 33](../Replay-lines.md#n33)
+推论　[`n33`](../../PhilosophyLean/FregeRussellBooks.lean#L6877) · [初版式 33](../Replay-lines.md#n33)
 
-演算 D 可证「若非 a 足以得 b，则由非 b 得 a」。
+若非 a 足以得 b，则由非 b 得 a。
 
 ~~~text
 ∀(a, b : Prop) . D((¬a ⟶ b) ⟶ ¬b ⟶ a)
 ~~~
 
-**范围**　先逆否会得非非 a，还须前条消去两重否定。依「或」的读法相当于调换两支。
+**范围**　先逆否会得非非 a，还须前条消去两重否定。按第 45 页的析取读法，这正好调换两支。
 
-## 阻碍出现和相斥条件
+## 阻碍、结果与相反的两个条件
 
-[《概念文字》初版第 45–46 页，34–40 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=56>)
+[《概念文字》§18，第 45–46 页，式 34–40](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=56>)
 
 > Hinderungsgrundes b
 
-事件发生且没有阻碍时可得一个结果。从事件发生而结果未出现往回查，便用到了阻碍这一条件。再把否定放进别的条件位，推到同一句的肯定和否定一起给定的情形。
+事件发生而且无阻碍时便有一个结果，由此可以在事情已发生而结果未出现时反推阻碍。把这推断中的几项换成更简单的内容，就会出现同一句的肯定和否定都给出的情形。第 36 式又提供了将一项肯定引入析取的办法。
 
 ### 2126
 
-推论　[`n34`](../../PhilosophyLean/FregeRussellBooks.lean#L6656) · [初版式 34](../Replay-lines.md#n34)
+推论　[`n34`](../../PhilosophyLean/FregeRussellBooks.lean#L6878) · [初版式 34](../Replay-lines.md#n34)
 
-演算 D 可证「若由 a、非 b 可得 c，则由 a、非 c 可得 b」。
+若由 a、非 b 可得 c，则由 a、非 c 可得 b。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ ¬b ⟶ c) ⟶ a ⟶ ¬c ⟶ b)
 ~~~
 
-**范围**　将 b 看成阻碍。只有那条把无阻碍同结果联系起来的前提已给，才可以由结果缺失往回推。
+**范围**　第 45 页所说的阻碍是 b。印本 c 表事情发生，a 表结果出现，在这里二者互换字母。
 
 ### 2127
 
-推论　[`n35`](../../PhilosophyLean/FregeRussellBooks.lean#L6657) · [初版式 35](../Replay-lines.md#n35)
+推论　[`n35`](../../PhilosophyLean/FregeRussellBooks.lean#L6879) · [初版式 35](../Replay-lines.md#n35)
 
-演算 D 可证「若由 a、非 b 可得 c，则由非 c、a 可得 b」。
+若由 a、非 b 可得 c，则由非 c、a 可得 b。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ ¬b ⟶ c) ⟶ ¬c ⟶ a ⟶ b)
 ~~~
 
-**范围**　第 34 式的两项后续条件互换。它的前提内部未换。
+**范围**　用第 12 式调换第 34 式后两条件，最前面的整句照旧。
 
 ### 2128
 
-推论　[`n36`](../../PhilosophyLean/FregeRussellBooks.lean#L6658) · [初版式 36](../Replay-lines.md#n36)
+推论　[`n36`](../../PhilosophyLean/FregeRussellBooks.lean#L6880) · [初版式 36](../Replay-lines.md#n36)
 
-演算 D 可证「先给 a，若又给非 a，任一 b 都可得」。
+先给 a，若又给非 a，任一 b 都可得。
 
 ~~~text
 ∀(a, b : Prop) . D(a ⟶ ¬a ⟶ b)
 ~~~
 
-**范围**　看作「给了 a 就有 a 或 b」时，所谓或保留为「非 a 则 b」。
+**范围**　第 46 页将它读作「若有 a，便有 a 或 b」。第 83 式用它由 h(x) 得到起点的复合性质。
 
 ### 2129
 
-推论　[`n37`](../../PhilosophyLean/FregeRussellBooks.lean#L6659) · [初版式 37](../Replay-lines.md#n37)
+推论　[`n37`](../../PhilosophyLean/FregeRussellBooks.lean#L6881) · [初版式 37](../Replay-lines.md#n37)
 
-演算 D 可证「若『非 a 则 b』足以给出 c，那么仅有 a 也可得 c」。
+若「非 a 则 b」足以给出 c，那么仅有 a 也可得 c。
 
 ~~~text
 ∀(a, b, c : Prop) . D(((¬a ⟶ b) ⟶ c) ⟶ a ⟶ c)
 ~~~
 
-**范围**　由 a 提供析取整体，交给前件。没有从 a 先推出 b。
+**范围**　第 46 页的例子先给「两因子中一个为零则乘积为零」。据此，单给第二个因子为零就可得乘积为零。
 
 ### 2130
 
-推论　[`n38`](../../PhilosophyLean/FregeRussellBooks.lean#L6660) · [初版式 38](../Replay-lines.md#n38)
+推论　[`n38`](../../PhilosophyLean/FregeRussellBooks.lean#L6882) · [初版式 38](../Replay-lines.md#n38)
 
-演算 D 可证「先给非 a，再给 a，仍可推出任意 b」。
+先给非 a，再给 a，仍可推出任一 b。
 
 ~~~text
 ∀(a, b : Prop) . D(¬a ⟶ a ⟶ b)
 ~~~
 
-**范围**　用 8 改排 36 的条件，为下一步重复使用同一假定作准备。
+**范围**　以 8 改排 36 的条件，为重复使用同一假定作准备。
 
 ### 2131
 
-推论　[`n39`](../../PhilosophyLean/FregeRussellBooks.lean#L6661) · [初版式 39](../Replay-lines.md#n39)
+推论　[`n39`](../../PhilosophyLean/FregeRussellBooks.lean#L6883) · [初版式 39](../Replay-lines.md#n39)
 
-演算 D 可证「若由非 a 竟能得 a，则一旦给出非 a，便有任意 b」。
+若由非 a 能得 a，则给出非 a 便有任意 b。
 
 ~~~text
 ∀(a, b : Prop) . D((¬a ⟶ a) ⟶ ¬a ⟶ b)
 ~~~
 
-**范围**　式 2 让非 a 兼作 38 的一项和推出另一项的根据。此时仍未给出 b 本身。
+**范围**　式 2 将非 a 兼作 38 的一项和推出另一项的根据。
 
 ### 2132
 
-推论　[`n40`](../../PhilosophyLean/FregeRussellBooks.lean#L6662) · [初版式 40](../Replay-lines.md#n40)
+推论　[`n40`](../../PhilosophyLean/FregeRussellBooks.lean#L6884) · [初版式 40](../Replay-lines.md#n40)
 
-演算 D 可证「给出非 a 后，若非 b 能得 b，即得 b」。
+给出非 a 后，若非 b 能得 b，即得 b。
 
 ~~~text
 ∀(a, b : Prop) . D(¬a ⟶ (¬b ⟶ b) ⟶ b)
 ~~~
 
-**范围**　外层的非 a 尚且保留。为把它撤去，第 42 式专门给了可填入的否定判断。
+**范围**　用 35 将 39 中的关系改排，暂留下外层的非 a。第 42 式将给出可以填入的否定判断。
 
-## 让临时条件退出
+## 两种情形都得到同一句时的推断
 
-[《概念文字》初版第 47–48 页，41–46 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58>)
+[《概念文字》§19，第 47–48 页，式 41–46](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=58>)
 
 > zwei Fälle zu unterscheiden
 
-第 27 式已经有从自己推出自己的判断。给整个判断加上双重否定，恰能填入 40 的一个条件。推到第 46 式时，分情形所得结论已经可以单独立住。
+先将整个「若 a 则 a」加上双重否定，填入式 40 所留的条件。第 43 式于是得到「若非 a 则 a，便有 a」。弗雷格读作只有 a 与 a 两种选择时就有 a。到了式 46，给定条件成立和不成立都可推出同一结论，就可以断定这个结论。
 
 ### 2133
 
-概念与条件　[`n41`](../../PhilosophyLean/FregeRussellBooks.lean#L6663) · [初版式 41](../Replay-lines.md#n41)
+概念与条件　[`n41`](../../PhilosophyLean/FregeRussellBooks.lean#L6885) · [初版式 41](../Replay-lines.md#n41)
 
-演算 D 可证「由 a 得非非 a」。
+由 a 得非非 a。
 
 ~~~text
 ∀(a : Prop) . D(a ⟶ ¬(¬a))
 ~~~
 
-**范围**　这是新起点，方向与 31 相反。推演记录按原书分开列出，未据今天的逻辑去合并。
+**范围**　第 47 页另列为起点，和第 31 式各表一个方向。
 
 ### 2134
 
-推论　[`n42`](../../PhilosophyLean/FregeRussellBooks.lean#L6664) · [初版式 42](../Replay-lines.md#n42)
+推论　[`n42`](../../PhilosophyLean/FregeRussellBooks.lean#L6886) · [初版式 42](../Replay-lines.md#n42)
 
-演算 D 可证「『a 则 a』的双重否定」。
+「若 a 则 a」的双重否定成立。
 
 ~~~text
 ∀(a : Prop) . D(¬(¬(a ⟶ a)))
 ~~~
 
-**范围**　先有 27，再用 41。两个否定都管到整个条件句，并非只管其中的一次 a。
+**范围**　先有 27，再用 41。两个否定都管到整个条件句。
 
 ### 2135
 
-推论　[`n43`](../../PhilosophyLean/FregeRussellBooks.lean#L6665) · [初版式 43](../Replay-lines.md#n43)
+推论　[`n43`](../../PhilosophyLean/FregeRussellBooks.lean#L6887) · [初版式 43](../Replay-lines.md#n43)
 
-演算 D 可证「若非 a 可得 a，便可得 a」。
+若非 a 可得 a，便可得 a。
 
 ~~~text
 ∀(a : Prop) . D((¬a ⟶ a) ⟶ a)
 ~~~
 
-**范围**　把 27 的否定填在 40 的首个参数，42 正好供给所需的又一重否定。这一步说明为何可以不再另给「非 a」。
+**范围**　把 27 的否定填在 40 的首个参数，42 正好供给既有的另一个否定。分离以后，只留下关于 a 的条件句。
 
 ### 2136
 
-推论　[`n44`](../../PhilosophyLean/FregeRussellBooks.lean#L6666) · [初版式 44](../Replay-lines.md#n44)
+推论　[`n44`](../../PhilosophyLean/FregeRussellBooks.lean#L6888) · [初版式 44](../Replay-lines.md#n44)
 
-演算 D 可证「若非 a 可得 b，又有 b 可得 a，就有 a」。
+若非 a 可得 b，且 b 可得 a，就有 a。
 
 ~~~text
 ∀(a, b : Prop) . D((¬a ⟶ b) ⟶ (b ⟶ a) ⟶ a)
 ~~~
 
-**范围**　把从非 a 到 a 的关系在 b 处分成两步，借此使用 43。
+**范围**　第 21 式把从非 a 到 a 的关系在 b 处分成两步，借此使用 43。
 
 ### 2137
 
-推论　[`n45`](../../PhilosophyLean/FregeRussellBooks.lean#L6667) · [初版式 45](../Replay-lines.md#n45)
+推论　[`n45`](../../PhilosophyLean/FregeRussellBooks.lean#L6889) · [初版式 45](../Replay-lines.md#n45)
 
-演算 D 可证「已知 a 和非 b 可得 c，再给 a 和『c 则 b』，便得 b」。
+若由 a 和非 b 可得 c，那么给出 a 与「c 则 b」即可得 b。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ ¬b ⟶ c) ⟶ a ⟶ (c ⟶ b) ⟶ b)
 ~~~
 
-**范围**　原页第一个位置填整句「非 c 则 a」，其余两处依次填原页 a、c。这样原 33 就能接到开头去。
+**范围**　这里写一般式。印本的第一位置填整句「非 c 则 a」，另两处依次用印本 a、c。这样原 33 便能接到开头。
 
 ### 2138
 
-推论　[`n46`](../../PhilosophyLean/FregeRussellBooks.lean#L6668) · [初版式 46](../Replay-lines.md#n46)
+推论　[`n46`](../../PhilosophyLean/FregeRussellBooks.lean#L6890) · [初版式 46](../Replay-lines.md#n46)
 
-演算 D 可证「若由非 a 和由 a 都能各自得 b，则有 b」。
+若由非 a 和由 a 都能各自得 b，则有 b。
 
 ~~~text
 ∀(a, b : Prop) . D((¬a ⟶ b) ⟶ (a ⟶ b) ⟶ b)
 ~~~
 
-**范围**　两支要各到同一结论。与上面的 byCases51 相比，本式更接近那个简证，条件顺序相反。
+**范围**　第 33 式接 45 后，留下两个后件同为 b 的条件句。第 48 页将它用于穷尽各种可能的推断。
 
-## 两支未必互斥
+## 析取及各支共同的后果
 
-[《概念文字》初版第 48–50 页，47–51 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=59>)
+[《概念文字》§19，第 48–50 页，式 47–51](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=59>)
 
-> mehrere Fälle vorkommen
+> Fälle vorkommen
 
-若 a 没有成立便有 b，且无论 a 或 b 都会给 c，就能断定 c。这里不要求 a 与 b 不能同时发生。末一式还允许某支多带一个条件。
+若非 a 则 b，而无论 a 或 b 都足以得 c，就能断定 c。弗雷格接着说，情形多时也可以先取一项，合其余为第二项，再将第二项如此分开。此后的第 48 和 51 式，分别说明析取或其中一路还要另带条件时怎样推断。
 
 ### 2139
 
-推论　[`n47`](../../PhilosophyLean/FregeRussellBooks.lean#L6669) · [初版式 47](../Replay-lines.md#n47)
+推论　[`n47`](../../PhilosophyLean/FregeRussellBooks.lean#L6891) · [初版式 47](../Replay-lines.md#n47)
 
-演算 D 可证「若非 a 可得 b，b 可得 c，a 也可得 c，就有 c」。
+若非 a 可得 b，b 可得 c，a 也可得 c，就有 c。
 
 ~~~text
 ∀(a, b, c : Prop) . D((¬a ⟶ b) ⟶ (b ⟶ c) ⟶ (a ⟶ c) ⟶ c)
 ~~~
 
-**范围**　先给从 b 开出的支路。第 48 页还谈到有更多选择时怎样将余下各项合起来。
+**范围**　由 21 分解 46 中从非 a 到 c 的一路。第 48 页随即说明怎样把这种推法用于更多情形。
 
 ### 2140
 
-推论　[`n48`](../../PhilosophyLean/FregeRussellBooks.lean#L6670) · [初版式 48](../Replay-lines.md#n48)
+推论　[`n48`](../../PhilosophyLean/FregeRussellBooks.lean#L6892) · [初版式 48](../Replay-lines.md#n48)
 
-演算 D 可证「若 a、非 b 可得 c，又有 c 可得 d 和 b 可得 d，便有 a 可得 d」。
+若由 a、非 b 可得 c，又有由 c 得 d 和由 b 得 d，便有由 a 得 d。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ ¬b ⟶ c) ⟶ (c ⟶ d) ⟶ (b ⟶ d) ⟶ a ⟶ d)
 ~~~
 
-**范围**　两支的来源仍带 a，所以合并后还得要求 a。101 将沿这个位置留下系列所属。
+**范围**　第 49 页指明第 101 式的用例。须先给系列所属，才有同一或跟随。
 
 ### 2141
 
-推论　[`n49`](../../PhilosophyLean/FregeRussellBooks.lean#L6671) · [初版式 49](../Replay-lines.md#n49)
+推论　[`n49`](../../PhilosophyLean/FregeRussellBooks.lean#L6893) · [初版式 49](../Replay-lines.md#n49)
 
-演算 D 可证「若非 a 可得 b，a 可得 c，b 也可得 c，就有 c」。
+若非 a 可得 b，a 可得 c，b 也可得 c，就有 c。
 
 ~~~text
 ∀(a, b, c : Prop) . D((¬a ⟶ b) ⟶ (a ⟶ c) ⟶ (b ⟶ c) ⟶ c)
@@ -5330,999 +5334,1003 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 ### 2142
 
-推论　[`n50`](../../PhilosophyLean/FregeRussellBooks.lean#L6672) · [初版式 50](../Replay-lines.md#n50)
+推论　[`n50`](../../PhilosophyLean/FregeRussellBooks.lean#L6894) · [初版式 50](../Replay-lines.md#n50)
 
-演算 D 可证「若 a 可得 b，c 可得 b，且非 a 可得 c，就有 b」。
+若 a 可得 b，c 可得 b，且非 a 可得 c，就有 b。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b) ⟶ (c ⟶ b) ⟶ (¬a ⟶ c) ⟶ b)
 ~~~
 
-**范围**　在外先摆两路结论，再交代何以可以分路。原书 51 还要在一路留一个额外条件。
+**范围**　先摆两条足以推出 b 的根据，再给出析取。第 51 式还要在一路留一个额外条件。
 
-## 代换所及的函数位置
+## 内容同一与函数的自变量位置
 
-[《概念文字》初版第 50–51 页，52–57 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61>)
+[《概念文字》§§20–21，第 50–51 页，式 52–57](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=61>)
 
 > überall statt c d setzen
 
-第 52 式用同一和函数位置来规定代换。c 若在一句话中出现多次，按哪几处来分离函数，会决定改动哪几处。此处对项使用 Lean 的等号。
+第 50 页说，若 c 与 d 的内容相同，到处可以用 d 代 c。紧接着又说，c 还可能出现在 f(c) 的自变量位置之外，因而也还会留在 f(d) 里。第 55 式将此用到 c 与 c 自身的同一，只在选作自变量的那一处换上 d。
 
 ### 2143
 
-概念与条件　[`n52`](../../PhilosophyLean/FregeRussellBooks.lean#L6679) · [初版式 52](../Replay-lines.md#n52)
+概念与条件　[`n52`](../../PhilosophyLean/FregeRussellBooks.lean#L6901) · [初版式 52](../Replay-lines.md#n52)
 
-演算 D 可证「若 x＝y，便可由 P(x) 推出 P(y)」。
+若 x＝y，便可由 P(x) 推出 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) . D(x = y ⟶ P(x) ⟶ P(y))
 ~~~
 
-**范围**　起始规则并不让 P 内所有写作 x 的地方都变。由 P 的参数指出要替换的位置。
+**范围**　式 52 是起点。由 P 的自变量指出这一次代换所及的位置。D 采用 Lean 的相等来解释原来的内容同一。
 
 ### 2144
 
-推论　[`n53`](../../PhilosophyLean/FregeRussellBooks.lean#L6680) · [初版式 53](../Replay-lines.md#n53)
+推论　[`n53`](../../PhilosophyLean/FregeRussellBooks.lean#L6902) · [初版式 53](../Replay-lines.md#n53)
 
-演算 D 可证「先有 P(x)，再给 x＝y，就有 P(y)」。
+先有 P(x)，再给 x＝y，就有 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) . D(P(x) ⟶ x = y ⟶ P(y))
 ~~~
 
-**范围**　换到首项的正是下一步要用自同一填入的条件。
+**范围**　由 8 改变条件次序。调到最前的 P(x) 下一步要用自同一来填。
 
 ### 2145
 
-概念与条件　[`n54`](../../PhilosophyLean/FregeRussellBooks.lean#L6681) · [初版式 54](../Replay-lines.md#n54)
+概念与条件　[`n54`](../../PhilosophyLean/FregeRussellBooks.lean#L6903) · [初版式 54](../Replay-lines.md#n54)
 
-演算 D 可证「x 等于 x 自身」。
+x 与自身同一。
 
 ~~~text
 ∀(A : 𝒰) (x : A) . D(x = x)
 ~~~
 
-**范围**　原演算在别处也将这个图式用于可判断的内容。新重演保留了两种输入的差别。
+**范围**　印本列为起点。在 D 中，这个式样也能取命题为参数。保留构式的重演则单列不同内容间的同一符号。
 
 ### 2146
 
-推论　[`n55`](../../PhilosophyLean/FregeRussellBooks.lean#L6682) · [初版式 55](../Replay-lines.md#n55)
+推论　[`n55`](../../PhilosophyLean/FregeRussellBooks.lean#L6904) · [初版式 55](../Replay-lines.md#n55)
 
-演算 D 可证「由 x＝y 得 y＝x」。
+由 x＝y 得 y＝x。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) . D(x = y ⟶ y = x)
 ~~~
 
-**范围**　取「与 x 同一」作性质，仅将左端改作 y。若两个位置都改了，所得只是 y＝y。
+**范围**　取「与 x 同一」作 P。将 P(x) 中左端的 x 换成 y，右端的 x 留在 P 内。
 
 ### 2147
 
-推论　[`n56`](../../PhilosophyLean/FregeRussellBooks.lean#L6683) · [初版式 56](../Replay-lines.md#n56)
+推论　[`n56`](../../PhilosophyLean/FregeRussellBooks.lean#L6905) · [初版式 56](../Replay-lines.md#n56)
 
-演算 D 可证「若由 y＝x 能把 P(y) 换作 P(x)，那么以 x＝y 作根据也可由 P(y) 得 P(x)」。
+若由 y＝x 能把 P(y) 换作 P(x)，那么以 x＝y 作根据也可由 P(y) 得 P(x)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) . D((y = x ⟶ P(y) ⟶ P(x)) ⟶ x = y ⟶ P(y) ⟶ P(x))
 ~~~
 
-**范围**　先用 55 颠倒两端。最外还留了一条转换规则给 52。
+**范围**　先用 55 颠倒两端。最外面还留有第 52 式即将补入的那一项。
 
 ### 2148
 
-推论　[`n57`](../../PhilosophyLean/FregeRussellBooks.lean#L6685) · [初版式 57](../Replay-lines.md#n57)
+推论　[`n57`](../../PhilosophyLean/FregeRussellBooks.lean#L6907) · [初版式 57](../Replay-lines.md#n57)
 
-演算 D 可证「由 x＝y 和 P(y) 可得 P(x)」。
+由 x＝y 和 P(y) 可得 P(x)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) . D(x = y ⟶ P(y) ⟶ P(x))
 ~~~
 
-**范围**　反向代换实际接起来，已无上式另列的许可前提。
+**范围**　将 52 换字后代入 56。第 68 式借此由已给的 b 回到与它内容同一的全称式。
 
-## 从普遍断定取一个实例
+## 从普遍断定取实例
 
-[《概念文字》初版第 51–52 页，58–63 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=62>)
+[《概念文字》§22，第 51–52 页，式 58–63，参看 §12 第 23–24 页注](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=62>)
 
 > dieser Strauss ein Vogel ist
 
-德文字母只在凹口所管的部分起作用。把这一范围看小或看大都会换掉判断。鸵鸟的例子还要看清否定究竟加在哪里。
+由「凡鸟能飞」取得某只鸟能飞，便可以用这只鸵鸟是鸟却不会飞，否定原来的全称句。第 59 式把否定放在整个全称式外面。弗雷格读成「有些鸟不能飞」，又回指第 12 节的注，说明一只也算在内。
 
 ### 2149
 
-概念与条件　[`n58`](../../PhilosophyLean/FregeRussellBooks.lean#L6686) · [初版式 58](../Replay-lines.md#n58)
+概念与条件　[`n58`](../../PhilosophyLean/FregeRussellBooks.lean#L6908) · [初版式 58](../Replay-lines.md#n58)
 
-演算 D 可证「由所有 t 都有 P，推出指定 x 有 P」。
+由所有 t 都有 P，推出指定 x 有 P。
 
 ~~~text
 ∀(A : 𝒰) (P : A → Prop) (x : A) . D((∀(t : A) . P(t)) ⟶ P(x))
 ~~~
 
-**范围**　这是取全称实例的起点。实例在输出里仍是给定的 x。
+**范围**　式 58 列为起点。第 51 页特别提醒，取出的函数还在该德文字母管辖的范围以外出现，故这字母只能出现在它的自变量位置上。
 
 ### 2150
 
-推论　[`n59`](../../PhilosophyLean/FregeRussellBooks.lean#L6687) · [初版式 59](../Replay-lines.md#n59)
+推论　[`n59`](../../PhilosophyLean/FregeRussellBooks.lean#L6909) · [初版式 59](../Replay-lines.md#n59)
 
-演算 D 可证「若 x 有 Q 却没有 P，就能否定『凡有 Q 都有 P』」。
+若 x 有 Q 却没有 P，就能否定「凡有 Q 都有 P」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P, Q : A → Prop) . D(Q(x) ⟶ ¬P(x) ⟶ ¬(∀(t : A) . Q(t) ⟶ P(t)))
 ~~~
 
-**范围**　鸟而不能飞的这一个例子足够。没有推出凡鸟都不能飞。
+**范围**　例中的 b 指一只特定的鸵鸟，g 表是鸟，f 表能飞。第 51 页说，在这里既然不突出主词，传统的 Felapton 与 Fesapo 便无须分开写。
 
 ### 2151
 
-推论　[`n60`](../../PhilosophyLean/FregeRussellBooks.lean#L6689) · [初版式 60](../Replay-lines.md#n60)
+推论　[`n60`](../../PhilosophyLean/FregeRussellBooks.lean#L6911) · [初版式 60](../Replay-lines.md#n60)
 
-演算 D 可证「若任一 t 有 T 再有 Q 就有 P，则依次给 Q(x)、T(x) 可得 P(x)」。
+若任一 t 有 T 再有 Q 就有 P，则依次给 Q(x)、T(x) 可得 P(x)。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P, Q, T : A → Prop) . D((∀(t : A) . T(t) ⟶ Q(t) ⟶ P(t)) ⟶ Q(x) ⟶ T(x) ⟶ P(x))
 ~~~
 
-**范围**　除了以 x 取实例，还将实例内的两个条件调序。
+**范围**　先在式 58 代入整个带两条件的函数，再以 12 改排其中两项。
 
 ### 2152
 
-推论　[`n61`](../../PhilosophyLean/FregeRussellBooks.lean#L6691) · [初版式 61](../Replay-lines.md#n61)
+推论　[`n61`](../../PhilosophyLean/FregeRussellBooks.lean#L6913) · [初版式 61](../Replay-lines.md#n61)
 
-演算 D 可证「若由 P(x) 足以得 a，则从凡物都满足 P 也能得 a」。
+若由 P(x) 足以得 a，则从凡物都满足 P 也能得 a。
 
 ~~~text
 ∀(a : Prop) (A : 𝒰) (x : A) (P : A → Prop) . D((P(x) ⟶ a) ⟶ (∀(t : A) . P(t)) ⟶ a)
 ~~~
 
-**范围**　a 在这里是整项判断。原页拉丁字母 a 与凹口下的德文字母用法不同。
+**范围**　印本拉丁字母 a 在凹口以外，表示整项判断。凹口下的德文字母在全称式中占对象位置。
 
 ### 2153
 
-推论　[`n62`](../../PhilosophyLean/FregeRussellBooks.lean#L6692) · [初版式 62](../Replay-lines.md#n62)
+推论　[`n62`](../../PhilosophyLean/FregeRussellBooks.lean#L6914) · [初版式 62](../Replay-lines.md#n62)
 
-演算 D 可证「由 Q(x) 以及凡 Q 都是 P 可得 P(x)」。
+由 Q(x) 以及凡 Q 都是 P 可得 P(x)。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P, Q : A → Prop) . D(Q(x) ⟶ (∀(t : A) . Q(t) ⟶ P(t)) ⟶ P(x))
 ~~~
 
-**范围**　先取指定对象的条件，再交给全称判断。书中把它联系到小前提为单称的 Barbara。
+**范围**　先取全称判断中关于 x 的实例，再用 8 调序。第 52 页联系到 Barbara 中小前提具有特定内容的情形。
 
 ### 2154
 
-推论　[`n63`](../../PhilosophyLean/FregeRussellBooks.lean#L6694) · [初版式 63](../Replay-lines.md#n63)
+推论　[`n63`](../../PhilosophyLean/FregeRussellBooks.lean#L6916) · [初版式 63](../Replay-lines.md#n63)
 
-演算 D 可证「给 Q(x) 后再添任一 a，仍能由凡 Q 是 P 得 P(x)」。
+给 Q(x) 后再添任一 a，仍能由凡 Q 是 P 得 P(x)。
 
 ~~~text
 ∀(a : Prop) (A : 𝒰) (x : A) (P, Q : A → Prop) . D(Q(x) ⟶ a ⟶ (∀(t : A) . Q(t) ⟶ P(t)) ⟶ P(x))
 ~~~
 
-**范围**　a 暂不做推理工作。第 91 式要将遗传条件留在那里以便按定义收回。
+**范围**　第 89 式起要用到这个位置。依次给直接关系、遗传条件和第一层，即可按定义收成跟随。
 
-## 两个凹口是否共管一项
+## 同形的德文字母各有管辖范围
 
-[《概念文字》初版第 53–54 页，64–68 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=64>)
+[《概念文字》§22，第 53–54 页，式 64–68](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=64>)
 
 > in zwei Gebieten vor
 
-先留 x、y 两个不同的位置，再取它们相同的实例，最后才能概括结论。同样写一个德文字母的两处并不一定有共同的约束。第 68 式见主线。
+第 64 式给 x 和 y 各留一个位置。下一式先让 y 取 x，再将原先针对 x 的条件句换成全称前提。这样两个凹口下就各有一个德文字母，弗雷格说可以只把其中一个改写。只有结论中的 x 尚待概括。第 68 式已在前列。
 
 ### 2155
 
-推论　[`n64`](../../PhilosophyLean/FregeRussellBooks.lean#L6695) · [初版式 64](../Replay-lines.md#n64)
+推论　[`n64`](../../PhilosophyLean/FregeRussellBooks.lean#L6917) · [初版式 64](../Replay-lines.md#n64)
 
-演算 D 可证「若 T(y) 可得 Q(x)，凡 Q 又都是 P，则由 T(y) 得 P(x)」。
+若 T(y) 可得 Q(x)，凡 Q 又都是 P，则由 T(y) 得 P(x)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P, Q, T : A → Prop) . D((T(y) ⟶ Q(x)) ⟶ (∀(t : A) . Q(t) ⟶ P(t)) ⟶ T(y) ⟶ P(x))
 ~~~
 
-**范围**　前件允许靠另一对象的情况建立对 x 的判断，无须假定 x＝y。
+**范围**　前件允许靠另一对象的情况建立对 x 的判断。这里只给两个字母，并未要求它们所指相异。
 
 ### 2156
 
-推论　[`n65`](../../PhilosophyLean/FregeRussellBooks.lean#L6696) · [初版式 65](../Replay-lines.md#n65)
+推论　[`n65`](../../PhilosophyLean/FregeRussellBooks.lean#L6918) · [初版式 65](../Replay-lines.md#n65)
 
-演算 D 可证「若凡 T 都是 Q，凡 Q 都是 P，则给 T(x) 可得 P(x)」。
+若凡 T 都是 Q，凡 Q 都是 P，则给 T(x) 可得 P(x)。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P, Q, T : A → Prop) . D((∀(t : A) . T(t) ⟶ Q(t)) ⟶ (∀(t : A) . Q(t) ⟶ P(t)) ⟶ T(x) ⟶ P(x))
 ~~~
 
-**范围**　在前条取 y 同 x，然后把第一项的根据换成全称判断。结论中的 x 仍未概括。
+**范围**　在 64 以 x 代 y，依 61 换上第一条全称式。第 53 页用它说明小前提有普遍内容的情形。
 
 ### 2157
 
-推论　[`n66`](../../PhilosophyLean/FregeRussellBooks.lean#L6698) · [初版式 66](../Replay-lines.md#n66)
+推论　[`n66`](../../PhilosophyLean/FregeRussellBooks.lean#L6920) · [初版式 66](../Replay-lines.md#n66)
 
-演算 D 可证「若凡 Q 都是 P，凡 T 都是 Q，则凡 T 都是 P」。
+若凡 Q 都是 P，凡 T 都是 Q，则凡 T 都是 P。
 
 ~~~text
 ∀(A : 𝒰) (P, Q, T : A → Prop) . D((∀(t : A) . Q(t) ⟶ P(t)) ⟶ (∀(t : A) . T(t) ⟶ Q(t)) ⟶ (∀(t : A) . T(t) ⟶ P(t)))
 ~~~
 
-**范围**　两个前提不依赖 x，故可只概括结论。再用 8 排列两前提。
+**范围**　两条前提都不再依赖 x。按 §11 在两条件之后概括结论，再用 8 重排前提。
 
 ### 2158
 
-推论　[`n67`](../../PhilosophyLean/FregeRussellBooks.lean#L6700) · [初版式 67](../Replay-lines.md#n67)
+推论　[`n67`](../../PhilosophyLean/FregeRussellBooks.lean#L6922) · [初版式 67](../Replay-lines.md#n67)
 
-演算 D 可证「若给 a、b 可得一切 t 都有 P，那么给 a、b 可得 P(x)」。
+若给 a、b 可得一切 t 都有 P，那么给 a、b 可得 P(x)。
 
 ~~~text
 ∀(a, b : Prop) (A : 𝒰) (x : A) (P : A → Prop) . D((a ⟶ b ⟶ (∀(t : A) . P(t))) ⟶ a ⟶ b ⟶ P(x))
 ~~~
 
-**范围**　印本将第一项取作「全称 f 与 b 内容同一」，再给 b，末项取 f(c)。一般式须经这项代入才到第 68 式所需位置。
+**范围**　D 写一般式。印本第一项写成「全称 f 与 b 内容同一」，再给 b，末项取 f(c)。这样 57 才能接入而得 68。
 
-## 把遗传性拆开再收拢
+## 遗传记号的规定和使用
 
-[《概念文字》初版第 55–60 页，69–75 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=66>)
+[《概念文字》§§23–25，第 55–60 页，式 69–75](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=66>)
 
 > Einiges aus einer allgemeinen Reihenlehre
 
-记 Rxy 为从 x 直接到 y，Y(x,P) 为 x 的所有直接结果都有 P，H(P) 为 P 沿 R 遗传。读 69 先看字母管到哪里，再读 75 把展开式写回成一个记号。
+式 69 前有双判断竖线。第 56 页解释，初次写下它是规定右边应有左边的内容。意义既定，再使用时便可作分析判断。下文 Rxy 说从 x 直接到 y，Y(x,P) 说 x 的每一直接结果都有 P，H(P) 说 P 沿 R 遗传。第 75 式由展开式回到遗传记号。
 
 ### 2159
 
-概念与条件　[`n69`](../../PhilosophyLean/FregeRussellBooks.lean#L6711) · [初版式 69](../Replay-lines.md#n69)
+概念与条件　[`n69`](../../PhilosophyLean/FregeRussellBooks.lean#L6933) · [初版式 69](../Replay-lines.md#n69)
 
-演算 D 可证「『每个 t 若有 P 则 Y(t,P)』与 H(P) 内容同一」。
+「每个 t 若有 P 则 Y(t,P)」与 H(P) 内容同一。
 
 ~~~text
 ∀(A : 𝒰) (P : A → Prop) (R : A → A → Prop) . D((∀(t : A) . P(t) ⟶ Y(R, t, P)) = H(R, P))
 ~~~
 
-**范围**　第 55 页的规定在旧 Lean 演算里用展开后的自同一得到。新演算仍能看出左右两侧写法有别。
+**范围**　印本的规定在 D 中由缩写展开后两边自同一得到。重演另把定义写成一种构式，保留两边记号不同这一点。
 
 ### 2160
 
-推论　[`n70`](../../PhilosophyLean/FregeRussellBooks.lean#L6712) · [初版式 70](../Replay-lines.md#n70)
+推论　[`n70`](../../PhilosophyLean/FregeRussellBooks.lean#L6934) · [初版式 70](../Replay-lines.md#n70)
 
-演算 D 可证「若 H(P)，则由 P(x) 得 Y(x,P)」。
+若 H(P)，由 P(x) 即得 Y(x,P)。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P : A → Prop) (R : A → A → Prop) . D(H(R, P) ⟶ P(x) ⟶ Y(R, x, P))
 ~~~
 
-**范围**　用 68 把定义展开并取外层 x。直接结果的位置仍遍及各项。
+**范围**　用 68 展开定义并取外层的 x。直接结果的位置还留着全称量词。
 
 ### 2161
 
-推论　[`n71`](../../PhilosophyLean/FregeRussellBooks.lean#L6714) · [初版式 71](../Replay-lines.md#n71)
+推论　[`n71`](../../PhilosophyLean/FregeRussellBooks.lean#L6936) · [初版式 71](../Replay-lines.md#n71)
 
-演算 D 可证「若能从 Y(x,P)、Rxy 得 P(y)，那么有 H(P)、P(x)、Rxy 就足以得到 P(y)」。
+若能从 Y(x,P)、Rxy 得 P(y)，那么有 H(P)、P(x)、Rxy 就能得到 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((Y(R, x, P) ⟶ R(x, y) ⟶ P(y)) ⟶ H(R, P) ⟶ P(x) ⟶ R(x, y) ⟶ P(y))
 ~~~
 
-**范围**　先把要用的一次实例化作为整条条件摆在外层。70 给出它要用的 Y。
+**范围**　把要用的一次实例化作为整条条件摆在外层。70 给出它要用的 Y。
 
 ### 2162
 
-推论　[`n72`](../../PhilosophyLean/FregeRussellBooks.lean#L6716) · [初版式 72](../Replay-lines.md#n72)
+推论　[`n72`](../../PhilosophyLean/FregeRussellBooks.lean#L6938) · [初版式 72](../Replay-lines.md#n72)
 
-演算 D 可证「从 H(P)、P(x) 和 Rxy 得 P(y)」。
+从 H(P)、P(x) 和 Rxy 得 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(H(R, P) ⟶ P(x) ⟶ R(x, y) ⟶ P(y))
 ~~~
 
-**范围**　用 58 取 y，消去上式开头那条条件。
+**范围**　以 58 在 Y 中取 y，消去上式开头的条件。第 67 页的文字推理会再用到这一步。
 
 ### 2163
 
-推论　[`n73`](../../PhilosophyLean/FregeRussellBooks.lean#L6718) · [初版式 73](../Replay-lines.md#n73)
+推论　[`n73`](../../PhilosophyLean/FregeRussellBooks.lean#L6940) · [初版式 73](../Replay-lines.md#n73)
 
-演算 D 可证「若 H(P) 足保 P(x)，给 H(P) 及 Rxy 后可得 P(y)」。
+若 H(P) 足以推出 P(x)，则给 H(P) 及 Rxy 即得 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((H(R, P) ⟶ P(x)) ⟶ H(R, P) ⟶ R(x, y) ⟶ P(y))
 ~~~
 
-**范围**　H(P) 在两处起作用。实际遗传与从遗传得出 P(x) 的规则都要给。
+**范围**　第 2 式让 H(P) 在两处起作用。到 86、87，x 与 y 换成 y 与 z。
 
 ### 2164
 
-推论　[`n74`](../../PhilosophyLean/FregeRussellBooks.lean#L6719) · [初版式 74](../Replay-lines.md#n74)
+推论　[`n74`](../../PhilosophyLean/FregeRussellBooks.lean#L6941) · [初版式 74](../Replay-lines.md#n74)
 
-演算 D 可证「给 P(x)、H(P)、Rxy 可得 P(y)」。
+给 P(x)、H(P)、Rxy 可得 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(P(x) ⟶ H(R, P) ⟶ R(x, y) ⟶ P(y))
 ~~~
 
-**范围**　和 72 相比先给 P(x)。y 只在最里的条件句中出现，能在这里概括。
+**范围**　由 8 改排 72，先给 P(x)。y 只在最里层条件句中出现，后来正是在这里概括它。
 
 ### 2165
 
-校读　[`n75`](../../PhilosophyLean/FregeRussellBooks.lean#L6720) · [初版式 75](../Replay-lines.md#n75)
+校读　[`n75`](../../PhilosophyLean/FregeRussellBooks.lean#L6942) · [初版式 75](../Replay-lines.md#n75)
 
-演算 D 可证「若每个 t 有 P 时其所有直接结果都有 P，则 H(P)」。
+若每个 t 有 P 时其所有直接结果都有 P，则 H(P)。
 
 ~~~text
 ∀(A : 𝒰) (P : A → Prop) (R : A → A → Prop) . D((∀(t : A) . P(t) ⟶ Y(R, t, P)) ⟶ H(R, P))
 ~~~
 
-**范围**　初版下枝把两凹口的字母印成与 69 相反的次序，产生一个脱出约束的位置。这里按同页上栏与代入表复原，校记另列照抄的后果。
+**范围**　第 60 页式 75 下枝的两个凹口从左到右印成德文 a、d，底下的 F(d) 遂落到 d 的辖域外。依同页重印的 69、左栏代入表及第 71 页用法，读作 d、a。
 
-**相关校读证明**　[Frege.outsideHollow](../companion/Frege.md#s25) · [Frege.closeBoth](../companion/Frege.md#s26)
+**相关校读证明**　[Frege.scopeOf75](../companion/Frege.md#s25) · [Frege.closeBoth](../companion/Frege.md#s26)
 
-## 从第一层走到归纳
+## 从跟随的定义到起点有性质的归纳
 
-[《概念文字》初版第 60–64 页，76–82 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71>)
+[《概念文字》§§26–27，第 60–64 页，式 76–82](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71>)
 
 > Erklärung der rechts stehenden Zeichenverbindung
 
-Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的直接结果说。由起点本身有性质到第一层有性质，中间是一个用得上的论证。
+Sxy 读作 y 跟随 x。第 61 页说两个自变量位置须用不同的希腊字母作标，即使两项恰好相同，也能区分要用的是哪处。第 76 式对性质作全称规定，第 77 式取出任一性质。第 81 式再把从第一层传递改写成从起点传递。
 
 ### 2166
 
-概念与条件　[`n76`](../../PhilosophyLean/FregeRussellBooks.lean#L6722) · [初版式 76](../Replay-lines.md#n76)
+概念与条件　[`n76`](../../PhilosophyLean/FregeRussellBooks.lean#L6944) · [初版式 76](../Replay-lines.md#n76)
 
-演算 D 可证「『每个 P，若 H(P) 且 Y(x,P) 则 P(y)』与 Sxy 内容同一」。
+「对每个 P，若 H(P) 且 Y(x,P) 则 P(y)」与 Sxy 内容同一。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D((∀(P : A → Prop) . H(R, P) ⟶ Y(R, x, P) ⟶ P(y)) = S(R, x, y))
 ~~~
 
-**范围**　这里新量化的是性质。定义未要求 R 单值，也不把 P(x) 当作前提。
+**范围**　这里遍及所有性质。第一层要求的是 x 的每个直接结果都有 P。依第 62 页注，这个定义可用于有分枝、有合流或成环的系列。
 
 ### 2167
 
-推论　[`n77`](../../PhilosophyLean/FregeRussellBooks.lean#L6723) · [初版式 77](../Replay-lines.md#n77)
+推论　[`n77`](../../PhilosophyLean/FregeRussellBooks.lean#L6945) · [初版式 77](../Replay-lines.md#n77)
 
-演算 D 可证「从 Sxy、H(P)、Y(x,P) 得 P(y)」。
+从 Sxy、H(P)、Y(x,P) 得 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(S(R, x, y) ⟶ H(R, P) ⟶ Y(R, x, P) ⟶ P(y))
 ~~~
 
-**范围**　指定 P 取代上式遍及的性质位置。没有让 y 落在只有直接结果的一层。
+**范围**　以 68 从 76 取实例。第 62 页回指 §10，指出 F(y)、F(𝔞)、F(α) 在这里都可读成以 F 为自变量的函数。
 
 ### 2168
 
-推论　[`n78`](../../PhilosophyLean/FregeRussellBooks.lean#L6725) · [初版式 78](../Replay-lines.md#n78)
+推论　[`n78`](../../PhilosophyLean/FregeRussellBooks.lean#L6947) · [初版式 78](../Replay-lines.md#n78)
 
-演算 D 可证「从 H(P)、Y(x,P)、Sxy 得 P(y)」。
+从 H(P)、Y(x,P)、Sxy 得 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(H(R, P) ⟶ Y(R, x, P) ⟶ S(R, x, y) ⟶ P(y))
 ~~~
 
-**范围**　把跟随移到前两项之后。110 要先交付遗传性。
+**范围**　以 17 将 Sxy 调到最后。第 110 式先要接入一条遗传性的判断。
 
 ### 2169
 
-校读　[`n79`](../../PhilosophyLean/FregeRussellBooks.lean#L6726) · [初版式 79](../Replay-lines.md#n79)
+校读　[`n79`](../../PhilosophyLean/FregeRussellBooks.lean#L6948) · [初版式 79](../Replay-lines.md#n79)
 
-演算 D 可证「若由 H(P) 可得 Y(x,P)，那么给 H(P) 和 Sxy 即得 P(y)」。
+若由 H(P) 可得 Y(x,P)，那么给 H(P) 和 Sxy 即得 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((H(R, P) ⟶ Y(R, x, P)) ⟶ H(R, P) ⟶ S(R, x, y) ⟶ P(y))
 ~~~
 
-**范围**　用 2 复用同一个遗传条件。初版左边代入表的一处字母有异，本读法依 78 与右侧 79。
+**范围**　第 63 页给式 2 的代入表 c 栏，遗传记号上行印 F(y)。按 78 和右边的 79 读 F(α)，才与下行的第二个自变量位置相应。
 
 ### 2170
 
-推论　[`n80`](../../PhilosophyLean/FregeRussellBooks.lean#L6727) · [初版式 80](../Replay-lines.md#n80)
+推论　[`n80`](../../PhilosophyLean/FregeRussellBooks.lean#L6949) · [初版式 80](../Replay-lines.md#n80)
 
-演算 D 可证「若 P(x) 和 H(P) 足以取得 Y(x,P)，则由 P(x)、H(P)、Sxy 得 P(y)」。
+若 P(x) 和 H(P) 足以取得 Y(x,P)，则由 P(x)、H(P)、Sxy 得 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((P(x) ⟶ H(R, P) ⟶ Y(R, x, P)) ⟶ P(x) ⟶ H(R, P) ⟶ S(R, x, y) ⟶ P(y))
 ~~~
 
-**范围**　保留从起点推出全部第一层的规则。前提中的 x 与后件中的 x 相同。
+**范围**　将 79 接到 P(x) 条件之后，保留要用 74 概括得到的全称判断。
 
 ### 2171
 
-推论　[`n81`](../../PhilosophyLean/FregeRussellBooks.lean#L6729) · [初版式 81](../Replay-lines.md#n81)
+校读　[`n81`](../../PhilosophyLean/FregeRussellBooks.lean#L6951) · [初版式 81](../Replay-lines.md#n81)
 
-演算 D 可证「从 P(x)、H(P)、Sxy 得 P(y)」。
+从 P(x)、H(P)、Sxy 得 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(P(x) ⟶ H(R, P) ⟶ S(R, x, y) ⟶ P(y))
 ~~~
 
-**范围**　74 对 y 概括，补上 80 等候的规则。第 64 页解释句末印 F(x)，须按 74 看 F(y)，这才谈到每个直接结果。
+**范围**　式 74 中关于 y 的一段换成全称式，就能补上 80 的前件。第 64 页首行解释用的小式印作从 f(x,y) 得 F(x)，据第 60 页的 74 和第 63 页的 80、81，应读 F(y)。
 
-**相关校读证明**　[Frege.wrongArgument](../companion/Frege.md#s27)
+**相关校读证明**　[Frege.generalizing74](../companion/Frege.md#s27)
 
 ### 2172
 
-推论　[`n82`](../../PhilosophyLean/FregeRussellBooks.lean#L6731) · [初版式 82](../Replay-lines.md#n82)
+推论　[`n82`](../../PhilosophyLean/FregeRussellBooks.lean#L6953) · [初版式 82](../Replay-lines.md#n82)
 
-演算 D 可证「若 a 足以给出 P(x)，那么有 H(P)、a 和 Sxy 就有 P(y)」。
+若 a 足以推出 P(x)，那么有 H(P)、a 和 Sxy 就有 P(y)。
 
 ~~~text
 ∀(a : Prop) (A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((a ⟶ P(x)) ⟶ H(R, P) ⟶ a ⟶ S(R, x, y) ⟶ P(y))
 ~~~
 
-**范围**　第 83 式将 P 取成一个复合条件。旧短证的 line82 只是取得这个复合条件要用的 36。
+**范围**　第 83 式将 P 取成复合条件「若非 h 则 g」，把 a 取作 h(x)。由式 36 得到这个代入所需的前件。
 
-## 为给跟随再添一步整理条件
+## 在跟随的定义内多走一步
 
-[《概念文字》初版第 65–67 页，84–88 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=76>)
+[《概念文字》§27，第 65–67 页，式 84–88](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=78>)
 
-已知 y 跟随 x，再给出 y 直接通到 z。最后想说 z 也跟随 x，须把定义中的任意性质 P 传到 z，再把 P 概括。
+> z hat die Eigenschaft F
+
+第 67 页用文字补叙第 87 式。由 y 跟随 x、第一层有性质且性质遗传，先据 85 得出 y 有性质，再给 y 直接通到 z，依 72 得出 z 有性质。图式第 86、87 步则把同一遗传条件在两处的用法交给式 73。
 
 ### 2173
 
-推论　[`n84`](../../PhilosophyLean/FregeRussellBooks.lean#L6734) · [初版式 84](../Replay-lines.md#n84)
+推论　[`n84`](../../PhilosophyLean/FregeRussellBooks.lean#L6956) · [初版式 84](../Replay-lines.md#n84)
 
-演算 D 可证「若 H(P)、P(x)、Sxy，则 P(y)」。
+若 H(P)、P(x)、Sxy，则 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(H(R, P) ⟶ P(x) ⟶ S(R, x, y) ⟶ P(y))
 ~~~
 
-**范围**　由 81 调换头两个条件，使 97 的遗传结论能直接填入开头。
+**范围**　以 8 调换 81 的头两个条件，97 的遗传判断便能填入开头。
 
 ### 2174
 
-推论　[`n85`](../../PhilosophyLean/FregeRussellBooks.lean#L6738) · [初版式 85](../Replay-lines.md#n85)
+推论　[`n85`](../../PhilosophyLean/FregeRussellBooks.lean#L6960) · [初版式 85](../Replay-lines.md#n85)
 
-演算 D 可证「若 Sxy、Y(x,P)、H(P)，则 P(y)」。
+若 Sxy、Y(x,P)、H(P)，则 P(y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(S(R, x, y) ⟶ Y(R, x, P) ⟶ H(R, P) ⟶ P(y))
 ~~~
 
-**范围**　保留第一项，交换 77 的后两项。末段「H(P) 则 P(y)」可以整个拿去使用。
+**范围**　由 12 交换 77 的后两项。末段「H(P) 则 P(y)」可以整个拿去使用。
 
 ### 2175
 
-推论　[`n86`](../../PhilosophyLean/FregeRussellBooks.lean#L6739) · [初版式 86](../Replay-lines.md#n86)
+推论　[`n86`](../../PhilosophyLean/FregeRussellBooks.lean#L6961) · [初版式 86](../Replay-lines.md#n86)
 
-演算 D 可证「若由『H(P) 则 P(y)』、H(P) 及 Ryz 可得 P(z)，则由 Sxy、Y(x,P)、H(P) 及 Ryz 也可得 P(z)」。
+若由「H(P) 则 P(y)」、H(P) 及 Ryz 可得 P(z)，则由 Sxy、Y(x,P)、H(P) 及 Ryz 也可得 P(z)。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (P : A → Prop) (R : A → A → Prop) . D(((H(R, P) ⟶ P(y)) ⟶ H(R, P) ⟶ R(y, z) ⟶ P(z)) ⟶ S(R, x, y) ⟶ Y(R, x, P) ⟶ H(R, P) ⟶ R(y, z) ⟶ P(z))
 ~~~
 
-**范围**　留给 73 的是整条最外条件。85 的结尾正好供给里面那一项条件句。
+**范围**　第 19 式把 85 的末段当作一整句。留在最外面的前件须由式 73 补入。
 
 ### 2176
 
-推论　[`n87`](../../PhilosophyLean/FregeRussellBooks.lean#L6741) · [初版式 87](../Replay-lines.md#n87)
+推论　[`n87`](../../PhilosophyLean/FregeRussellBooks.lean#L6963) · [初版式 87](../Replay-lines.md#n87)
 
-演算 D 可证「由 Sxy、Y(x,P)、H(P)、Ryz 可得 P(z)」。
+由 Sxy、Y(x,P)、H(P)、Ryz 可得 P(z)。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (P : A → Prop) (R : A → A → Prop) . D(S(R, x, y) ⟶ Y(R, x, P) ⟶ H(R, P) ⟶ R(y, z) ⟶ P(z))
 ~~~
 
-**范围**　将 73 的两个对象位置换成 y、z 后分离。先到 y，再把同一性质送到 z。
+**范围**　将 73 的两个对象位置换成 y、z 后作分离。从第一层传到 y，再走一步，所得仍是原先的性质。
 
 ### 2177
 
-推论　[`n88`](../../PhilosophyLean/FregeRussellBooks.lean#L6742) · [初版式 88](../Replay-lines.md#n88)
+推论　[`n88`](../../PhilosophyLean/FregeRussellBooks.lean#L6964) · [初版式 88](../Replay-lines.md#n88)
 
-演算 D 可证「由 Ryz、Sxy、Y(x,P)、H(P) 可得 P(z)」。
+由 Ryz、Sxy、Y(x,P)、H(P) 可得 P(z)。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (P : A → Prop) (R : A → A → Prop) . D(R(y, z) ⟶ S(R, x, y) ⟶ Y(R, x, P) ⟶ H(R, P) ⟶ P(z))
 ~~~
 
-**范围**　把直接一步提到最前。前两项从此都不含 P，可对留下的部分概括。
+**范围**　以 15 把 Ryz 提到最前。前两项都不含 P，至此可在它们之后概括 P。第 67 页释语末行印 F-Reihe，依同页前段和式中 f、F 的分工读作 f-Reihe。
 
-## 从直接一步到关系中的跟随
+## 直接一步总给出跟随
 
-[《概念文字》初版第 68–69 页，89–92 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=79>)
+[《概念文字》§28，第 68–69 页，式 89–92](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=79>)
 
 > In Bezug auf die Höhlung
 
-从对任一性质成立的条件回到 S，要用到 76 中内容同一的另一个方向。第 91 式只需关心第一层，92 还要把同一项的两个名字换开。
+第 89 式把关于一切性质的判断收回 S。第 91 式的根据在第一层，遗传性只在条件中占一位置。第 69 页的文字说明反复说所有直接结果有该性质。对照第 68 页式 63 的代入，还可以明确指出这一步正是从所有直接结果中取 y。
 
 ### 2178
 
-推论　[`n89`](../../PhilosophyLean/FregeRussellBooks.lean#L6743) · [初版式 89](../Replay-lines.md#n89)
+推论　[`n89`](../../PhilosophyLean/FregeRussellBooks.lean#L6965) · [初版式 89](../Replay-lines.md#n89)
 
-演算 D 可证「若任一 P 在 H(P)、Y(x,P) 下给出 P(y)，就有 Sxy」。
+若对每一 P，由 H(P)、Y(x,P) 可得 P(y)，就有 Sxy。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D((∀(P : A → Prop) . H(R, P) ⟶ Y(R, x, P) ⟶ P(y)) ⟶ S(R, x, y))
 ~~~
 
-**范围**　76 的展开式整个放在最外层作根据。取同一的代换规则，这里换入的是判断的内容。
+**范围**　用 52 代换判断内容。这一次将 76 左边的全称式换成右边的缩写。
 
 ### 2179
 
-推论　[`n90`](../../PhilosophyLean/FregeRussellBooks.lean#L6745) · [初版式 90](../Replay-lines.md#n90)
+推论　[`n90`](../../PhilosophyLean/FregeRussellBooks.lean#L6967) · [初版式 90](../Replay-lines.md#n90)
 
-演算 D 可证「若 a 足以保证每一性质 P 在 H(P)、Y(x,P) 两条件下都有 P(y)，则 a 足以得到 Sxy」。
+若 a 足以使每一性质 P 在 H(P)、Y(x,P) 两条件下都有 P(y)，则 a 足以得到 Sxy。
 
 ~~~text
 ∀(a : Prop) (A : 𝒰) (x, y : A) (R : A → A → Prop) . D((a ⟶ (∀(P : A → Prop) . H(R, P) ⟶ Y(R, x, P) ⟶ P(y))) ⟶ a ⟶ S(R, x, y))
 ~~~
 
-**范围**　由 5 接续 89。下面给 a 一个直接关系，稍后会给它一整条全称句。
+**范围**　由 5 接续 89。下一式给 a 一个直接关系，93 又给它一整条全称句。
 
 ### 2180
 
-推论　[`n91`](../../PhilosophyLean/FregeRussellBooks.lean#L6746) · [初版式 91](../Replay-lines.md#n91)
+推论　[`n91`](../../PhilosophyLean/FregeRussellBooks.lean#L6968) · [初版式 91](../Replay-lines.md#n91)
 
-演算 D 可证「从 Rxy 即可得 Sxy」。
+从 Rxy 即可得 Sxy。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D(R(x, y) ⟶ S(R, x, y))
 ~~~
 
-**范围**　对 63 的实例只在首条件后概括。即使遗传性暂时不用，条件位置仍留在定义要求的地方。
+**范围**　用 63 保留遗传条件，但从第一层取 y 就够了。在 Rxy 之后才概括性质 P，原页脚注回指 §11 的凹口规则。
 
 ### 2181
 
-推论　[`n92`](../../PhilosophyLean/FregeRussellBooks.lean#L6748) · [初版式 92](../Replay-lines.md#n92)
+推论　[`n92`](../../PhilosophyLean/FregeRussellBooks.lean#L6970) · [初版式 92](../Replay-lines.md#n92)
 
-演算 D 可证「由 x＝z 及 Rxy 得 Szy」。
+由 x＝z 及 Rxy 得 Szy。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D(x = z ⟶ R(x, y) ⟶ S(R, z, y))
 ~~~
 
-**范围**　保留 Rxy，换掉从中得出的跟随的起点。z 与 x 的同一不要求 y 与它们相同。
+**范围**　以 53 将跟随里的起点换成 z。原先的直接关系 Rxy 仍在前件中。
 
-## 从直接延长到传递
+## 一步延长与跟随的传递
 
-[《概念文字》初版第 70–71 页，93–98 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=81>)
+[《概念文字》§28，第 69–71 页，式 93–98](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=81>)
 
-88 的末尾先给第一层，后给遗传性。76 却先列遗传性。要把前面取得的任意 P 的结论写回 S，就要在量词内把这两项排好。96 见主线。
+第 88 式的末段先给第一层，后给遗传性。第 76 式的定义却先列遗传性。要把任意 P 的结论写回 S，须在量词内排好两项的顺序。由此推出的式 96 已在前列。
 
 ### 2182
 
-推论　[`n93`](../../PhilosophyLean/FregeRussellBooks.lean#L6750) · [初版式 93](../Replay-lines.md#n93)
+推论　[`n93`](../../PhilosophyLean/FregeRussellBooks.lean#L6972) · [初版式 93](../Replay-lines.md#n93)
 
-演算 D 可证「若对每个 P 由 Y(x,P)、H(P) 能得 P(y)，则有 Sxy」。
+若对每个 P 由 Y(x,P)、H(P) 能得 P(y)，则有 Sxy。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D((∀(P : A → Prop) . Y(R, x, P) ⟶ H(R, P) ⟶ P(y)) ⟶ S(R, x, y))
 ~~~
 
-**范围**　式 60 的实例让两条件可以互换。概括的对象是 P，所给的全称判断仍作前提。
+**范围**　以式 60 的实例交换两个条件。所给的全称判断还作前提，接下来才概括里面的性质位置。
 
 ### 2183
 
-推论　[`n94`](../../PhilosophyLean/FregeRussellBooks.lean#L6752) · [初版式 94](../Replay-lines.md#n94)
+推论　[`n94`](../../PhilosophyLean/FregeRussellBooks.lean#L6974) · [初版式 94](../Replay-lines.md#n94)
 
-演算 D 可证「若由 Ryz、Sxy 能证每个 P 在 Y(x,P)、H(P) 下都有 P(z)，则由 Ryz、Sxy 便有 Sxz」。
+若由 Ryz、Sxy 能证每个 P 在 Y(x,P)、H(P) 下都有 P(z)，则由 Ryz、Sxy 便有 Sxz。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D((R(y, z) ⟶ S(R, x, y) ⟶ (∀(P : A → Prop) . Y(R, x, P) ⟶ H(R, P) ⟶ P(z))) ⟶ R(y, z) ⟶ S(R, x, y) ⟶ S(R, x, z))
 ~~~
 
-**范围**　先用 93 确认转换规则。留给 88 的部分整体仍是一项条件。
+**范围**　用 7 接上 93，最外层留下的整句有待由 88 概括取得。
 
 ### 2184
 
-推论　[`n95`](../../PhilosophyLean/FregeRussellBooks.lean#L6754) · [初版式 95](../Replay-lines.md#n95)
+推论　[`n95`](../../PhilosophyLean/FregeRussellBooks.lean#L6976) · [初版式 95](../Replay-lines.md#n95)
 
-演算 D 可证「给 Ryz、Sxy 就有 Sxz」。
+给 Ryz、Sxy 就有 Sxz。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D(R(y, z) ⟶ S(R, x, y) ⟶ S(R, x, z))
 ~~~
 
-**范围**　把 88 中的 P 在两层条件之内概括。96 随后只换最外两项的次序。
+**范围**　将 88 的 P 在两个条件之后概括。第 96 式接着将这两项调序。
 
 ### 2185
 
-推论　[`n97`](../../PhilosophyLean/FregeRussellBooks.lean#L6756) · [初版式 97](../Replay-lines.md#n97)
+推论　[`n97`](../../PhilosophyLean/FregeRussellBooks.lean#L6978) · [初版式 97](../Replay-lines.md#n97)
 
-演算 D 可证「固定 x，性质『跟随 x』本身沿 R 遗传」。
+固定 x，性质「跟随 x」沿 R 遗传。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (R : A → A → Prop) . D(H(R, S(R, x)))
 ~~~
 
-**范围**　用 96 先概括输出再概括输入，交给 75。此处把二元关系留一个位置开着当作性质。
+**范围**　由 96 先概括直接结果 z，再概括 y，交给 75。此处印本凹口的次序是德文 d、a，正可对读第 60 页。
 
 ### 2186
 
-推论　[`n98`](../../PhilosophyLean/FregeRussellBooks.lean#L6757) · [初版式 98](../Replay-lines.md#n98)
+推论　[`n98`](../../PhilosophyLean/FregeRussellBooks.lean#L6979) · [初版式 98](../Replay-lines.md#n98)
 
-演算 D 可证「若 y 跟随 x，z 跟随 y，便有 z 跟随 x」。
+若 y 跟随 x，z 跟随 y，便有 z 跟随 x。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D(S(R, x, y) ⟶ S(R, y, z) ⟶ S(R, x, z))
 ~~~
 
-**范围**　84 的 P 取成「跟随 x」，遗传靠 97。此处关系还可以分枝。
+**范围**　第 84 式的 P 取成「跟随 x」，用 97 补上遗传。这里可以容纳第 62 页脚注所说的分枝和合流。
 
-## 已在一列中再前进一步
+## 从含起点的系列走出一步
 
-[《概念文字》初版第 71–73 页，99–104 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82>)
+[《概念文字》§29，第 71–73 页，式 99–104](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82>)
 
 > mit x anfangenden f-Reihe
 
-W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同一和 z 已跟随 x 两种根据。等式两侧在第 100 与 104 式的先后次序会影响接下来的代入。
+W(x,z) 可从两头读。z 属于始于 x 的系列，x 也属于以 z 为末项的系列。要接一步从 z 到 v，须用上 z 就是 x 或已经跟随 x 的两种根据。第 100 和 104 式同一两端的次序恰好相反。
 
 ### 2187
 
-概念与条件　[`n99`](../../PhilosophyLean/FregeRussellBooks.lean#L6763) · [初版式 99](../Replay-lines.md#n99)
+概念与条件　[`n99`](../../PhilosophyLean/FregeRussellBooks.lean#L6985) · [初版式 99](../Replay-lines.md#n99)
 
-演算 D 可证「『若 z 没有跟随 x，则 z＝x』与 Wxz 内容同一」。
+「若 z 没有跟随 x，则 z＝x」与 Wxz 内容同一。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D((¬S(R, x, z) ⟶ z = x) = W(R, x, z))
 ~~~
 
-**范围**　等号左边先写末项。若 z 已跟随 x，这个规定不会再要求两项相异。
+**范围**　印本的第二项 z 写在同一式左边。第 72 页接着给出从首项和末项两头读的两句德文。
 
 ### 2188
 
-推论　[`n100`](../../PhilosophyLean/FregeRussellBooks.lean#L6764) · [初版式 100](../Replay-lines.md#n100)
+推论　[`n100`](../../PhilosophyLean/FregeRussellBooks.lean#L6986) · [初版式 100](../Replay-lines.md#n100)
 
-演算 D 可证「由 Wxz 和非 Sxz 得 z＝x」。
+由 Wxz 和非 Sxz 得 z＝x。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(W(R, x, z) ⟶ ¬S(R, x, z) ⟶ z = x)
 ~~~
 
-**范围**　用 57 从缩写回到展开的条件句，再看其中的后件。
+**范围**　以 57 从缩写回到展开的条件句，再取它的后件。
 
 ### 2189
 
-推论　[`n101`](../../PhilosophyLean/FregeRussellBooks.lean#L6765) · [初版式 101](../Replay-lines.md#n101)
+推论　[`n101`](../../PhilosophyLean/FregeRussellBooks.lean#L6987) · [初版式 101](../Replay-lines.md#n101)
 
-演算 D 可证「若在 z＝x 和 Sxz 两种前提下，给 Rzv 均可得 Sxv，则由 Wxz、Rzv 就有 Sxv」。
+若在 z＝x 和 Sxz 两种前提下，给 Rzv 均可得 Sxv，则由 Wxz、Rzv 就有 Sxv。
 
 ~~~text
 ∀(A : 𝒰) (x, z, v : A) (R : A → A → Prop) . D((z = x ⟶ R(z, v) ⟶ S(R, x, v)) ⟶ (S(R, x, z) ⟶ R(z, v) ⟶ S(R, x, v)) ⟶ W(R, x, z) ⟶ R(z, v) ⟶ S(R, x, v))
 ~~~
 
-**范围**　两项规则都列出，先给同一的一支。第 48 式在这里用 100 将两路合并。
+**范围**　由 100 得出两种情形。第 48 式负责合并两路，先给同一的一支，再给跟随的一支。
 
 ### 2190
 
-推论　[`n102`](../../PhilosophyLean/FregeRussellBooks.lean#L6767) · [初版式 102](../Replay-lines.md#n102)
+推论　[`n102`](../../PhilosophyLean/FregeRussellBooks.lean#L6989) · [初版式 102](../Replay-lines.md#n102)
 
-演算 D 可证「从 Wxz、Rzv 得 Sxv」。
+从 Wxz、Rzv 得 Sxv。
 
 ~~~text
 ∀(A : 𝒰) (x, z, v : A) (R : A → A → Prop) . D(W(R, x, z) ⟶ R(z, v) ⟶ S(R, x, v))
 ~~~
 
-**范围**　印本双冒号留下两次分离，依次填 92、96。旧简证 line102 只处理否定 Sxz 之后的同一分支。
+**范围**　印本以「(96，92)」合记两次分离。按 101 最外层次序和第 72 页的文字说明，先接 92 处理同一，再接 96 处理跟随。
 
 ### 2191
 
-推论　[`n103`](../../PhilosophyLean/FregeRussellBooks.lean#L6768) · [初版式 103](../Replay-lines.md#n103)
+推论　[`n103`](../../PhilosophyLean/FregeRussellBooks.lean#L6990) · [初版式 103](../Replay-lines.md#n103)
 
-演算 D 可证「若可由 z＝x 得 x＝z，那么给 Wxz 和非 Sxz 就有 x＝z」。
+若可由 z＝x 得 x＝z，那么给 Wxz 和非 Sxz 就有 x＝z。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D((z = x ⟶ x = z) ⟶ W(R, x, z) ⟶ ¬S(R, x, z) ⟶ x = z)
 ~~~
 
-**范围**　把等号倒置所需的条件本身单列，等待 55。
+**范围**　用 19 把 100 的同一结论接到另一个条件句上。倒置所需的规则还列在外面。
 
 ### 2192
 
-推论　[`n104`](../../PhilosophyLean/FregeRussellBooks.lean#L6769) · [初版式 104](../Replay-lines.md#n104)
+推论　[`n104`](../../PhilosophyLean/FregeRussellBooks.lean#L6991) · [初版式 104](../Replay-lines.md#n104)
 
-演算 D 可证「由 Wxz 和非 Sxz 得 x＝z」。
+由 Wxz 和非 Sxz 得 x＝z。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(W(R, x, z) ⟶ ¬S(R, x, z) ⟶ x = z)
 ~~~
 
-**范围**　同一性的对称性已填入。其中的 x 和 z 到 114 将交换角色。
+**范围**　第 55 式给出对称性。到 114 时 x、z 交换角色，便可接上 112。
 
-## 把系列的成员继续送进系列
+## 从跟随回到系列所属
 
-[《概念文字》初版第 73–74 页，105–109 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84>)
+[《概念文字》§30，第 73–74 页，式 105–109](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=84>)
 
 > Was in der f-Reihe auf x folgt
 
-由跟随后还得回到 W，109 才能将 W 本身记为遗传性质。107 里取 z 作起点，y、v 是一步关系的两端。
+跟随的项总属于从起点开始的系列。第 107 式将这一推断接在两个条件后面，取 z 作起点，y、v 为直接关系的两端。第 108 式把新得的 v 也收入系列，因而可以用 109 来表达所属的遗传性。109 已在前列。
 
 ### 2193
 
-推论　[`n105`](../../PhilosophyLean/FregeRussellBooks.lean#L6770) · [初版式 105](../Replay-lines.md#n105)
+推论　[`n105`](../../PhilosophyLean/FregeRussellBooks.lean#L6992) · [初版式 105](../Replay-lines.md#n105)
 
-演算 D 可证「若由非 Sxz 可得 z＝x，就有 Wxz」。
+若由非 Sxz 可得 z＝x，就有 Wxz。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D((¬S(R, x, z) ⟶ z = x) ⟶ W(R, x, z))
 ~~~
 
-**范围**　和 100 用同一个定义，方向倒过来。短证中同号的名字执行的是别一步。
+**范围**　和 100 用同一个定义。这里以 52 从展开式换入缩写。
 
 ### 2194
 
-推论　[`n106`](../../PhilosophyLean/FregeRussellBooks.lean#L6771) · [初版式 106](../Replay-lines.md#n106)
+推论　[`n106`](../../PhilosophyLean/FregeRussellBooks.lean#L6993) · [初版式 106](../Replay-lines.md#n106)
 
-演算 D 可证「有 Sxz 就有 Wxz」。
+有 Sxz 就有 Wxz。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(S(R, x, z) ⟶ W(R, x, z))
 ~~~
 
-**范围**　37 让 105 的最外前提可由 Sxz 给出。没有借来「同一者绝不跟随自己」。
+**范围**　把式 105 接到 37。单有跟随就足以给出式 105 的前件。
 
 ### 2195
 
-校读　[`n107`](../../PhilosophyLean/FregeRussellBooks.lean#L6772) · [初版式 107](../Replay-lines.md#n107)
+校读　[`n107`](../../PhilosophyLean/FregeRussellBooks.lean#L6994) · [初版式 107](../Replay-lines.md#n107)
 
-演算 D 可证「若 Wzy、Ryv 能得 Szv，那么同样两项也可得 Wzv」。
+若 Wzy、Ryv 能得 Szv，那么同样两项也可得 Wzv。
 
 ~~~text
 ∀(A : 𝒰) (y, z, v : A) (R : A → A → Prop) . D((W(R, z, y) ⟶ R(y, v) ⟶ S(R, z, v)) ⟶ W(R, z, y) ⟶ R(y, v) ⟶ W(R, z, v))
 ~~~
 
-**范围**　第 74 页开头所用的 106 实例有一端印成 y，按代换栏与本式两端都应为 v。换成不同末项另有反例。
+**范围**　第 74 页开头重写的 106，上枝终项是 v，下枝却印 y。依左栏的代换和式 107 所用的末项，两处都读 v。
 
-**相关校读证明**　[Frege.mismatchedEndpoint](../companion/Frege.md#s28)
+**相关校读证明**　[Frege.endpointOf107](../companion/Frege.md#s28)
 
 ### 2196
 
-推论　[`n108`](../../PhilosophyLean/FregeRussellBooks.lean#L6774) · [初版式 108](../Replay-lines.md#n108)
+推论　[`n108`](../../PhilosophyLean/FregeRussellBooks.lean#L6996) · [初版式 108](../Replay-lines.md#n108)
 
-演算 D 可证「由 Wzy 和 Ryv 得 Wzv」。
+由 Wzy 和 Ryv 得 Wzv。
 
 ~~~text
 ∀(A : 𝒰) (y, z, v : A) (R : A → A → Prop) . D(W(R, z, y) ⟶ R(y, v) ⟶ W(R, z, v))
 ~~~
 
-**范围**　用 102 补上前一行所需的跟随，所得是含起点的系列对每次直接步进封闭。
+**范围**　用 102 取得 v 跟随 z。第 74 页的文字说明接着用 106 收回所属，图式通过 107 把两条推断接在一起。
 
-## 两种通到比较的办法
+## 用系列所属比较两项
 
-[《概念文字》初版第 75–76 页，110–114 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=86>)
+[《概念文字》§30，第 75–77 页，式 110–114](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=86>)
 
 > Ableitung von (111) in Worten
 
-C(m,t) 缩写「若 m 不跟随 t，则 Wmt」。要把 t 与 m 联系起来，可以先让 t 在始于 m 的系列内，也可以先让 m 在始于 t 的系列内。两路所用的同一式方向不同。
+C(m,t) 缩写「若 m 不跟随 t，则 Wmt」。式 111 从已有的所属沿一步得到比较。式 114 将同一反向使用，从 Wtm 得到 C(m,t)。这两路在 126、129 中先后用到。
 
 ### 2197
 
-推论　[`n110`](../../PhilosophyLean/FregeRussellBooks.lean#L6776) · [初版式 110](../Replay-lines.md#n110)
+推论　[`n110`](../../PhilosophyLean/FregeRussellBooks.lean#L6998) · [初版式 110](../Replay-lines.md#n110)
 
-演算 D 可证「若 y 的每个直接结果都在始于 x 的系列内，而 m 跟随 y，则 m 也在始于 x 的系列内」。
+若 y 的每个直接结果都在始于 x 的系列内，而 m 跟随 y，则 m 也在始于 x 的系列内。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(Y(R, y, W(R, x)) ⟶ S(R, y, m) ⟶ W(R, x, m))
 ~~~
 
-**范围**　把 109 送进 78。两个起点 x、y 无须相同。原号在第 124 式不可少。
+**范围**　将 109 代入 78。这里谈两个起点，x 用来规定性质，y 用来规定起步。第 124 式正要让 x 是 y 的直接结果。
 
 ### 2198
 
-推论　[`n111`](../../PhilosophyLean/FregeRussellBooks.lean#L6777) · [初版式 111](../Replay-lines.md#n111)
+推论　[`n111`](../../PhilosophyLean/FregeRussellBooks.lean#L6999) · [初版式 111](../Replay-lines.md#n111)
 
-演算 D 可证「若 Wzy、Ryv，再给非 Svz，便有 Wzv」。
+若 Wzy、Ryv，再给非 Svz，便有 Wzv。
 
 ~~~text
 ∀(A : 𝒰) (y, z, v : A) (R : A → A → Prop) . D(W(R, z, y) ⟶ R(y, v) ⟶ ¬S(R, v, z) ⟶ W(R, z, v))
 ~~~
 
-**范围**　在 108 末尾插入一个条件，把「不跟随」看作前件，正合 C(z,v) 的写法。
+**范围**　在 108 末尾借 25 添入一个条件。合起来正是 v 属于始于 z 的系列或在 z 之前。
 
 ### 2199
 
-推论　[`n112`](../../PhilosophyLean/FregeRussellBooks.lean#L6778) · [初版式 112](../Replay-lines.md#n112)
+推论　[`n112`](../../PhilosophyLean/FregeRussellBooks.lean#L7000) · [初版式 112](../Replay-lines.md#n112)
 
-演算 D 可证「由 z＝x 得 Wxz」。
+由 z＝x 得 Wxz。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(z = x ⟶ W(R, x, z))
 ~~~
 
-**范围**　即使没有一步可走，起点仍可收入。这里只用 11 和 105。
+**范围**　将 105 接到 11，从单给的同一得到所属。起点由此收入它领头的系列。
 
 ### 2200
 
-推论　[`n113`](../../PhilosophyLean/FregeRussellBooks.lean#L6779) · [初版式 113](../Replay-lines.md#n113)
+推论　[`n113`](../../PhilosophyLean/FregeRussellBooks.lean#L7001) · [初版式 113](../Replay-lines.md#n113)
 
-演算 D 可证「若从 Wzx、非 Szx 能得 z＝x，则从 Wzx、非 Szx 也能得 Wxz」。
+若从 Wzx、非 Szx 能得 z＝x，则从 Wzx、非 Szx 也能得 Wxz。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D((W(R, z, x) ⟶ ¬S(R, z, x) ⟶ z = x) ⟶ W(R, z, x) ⟶ ¬S(R, z, x) ⟶ W(R, x, z))
 ~~~
 
-**范围**　用 112 接上同一的结论。最外条件不是单独的一道等式。
+**范围**　用 7 将 112 接在同一之后，外面仍是一整条导出同一的前提。
 
 ### 2201
 
-推论　[`n114`](../../PhilosophyLean/FregeRussellBooks.lean#L6781) · [初版式 114](../Replay-lines.md#n114)
+推论　[`n114`](../../PhilosophyLean/FregeRussellBooks.lean#L7003) · [初版式 114](../Replay-lines.md#n114)
 
-演算 D 可证「若 Wzx，则 C(x,z)」。
+若 x 属于始于 z 的系列，则 z 可以同 x 比较。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(W(R, z, x) ⟶ C(R, x, z))
 ~~~
 
-**范围**　以 104 给出 113 要的等式。若 x 不跟随 z，就有 z 在始于 x 的系列中。
+**范围**　104 补上 113 所需的前件。若 x 不跟随 z，就有 z 在始于 x 的系列中。第 77 页将最后的条件句读成析取。
 
-## 先定结果，再定输入
+## 单值定义中三个位置的次序
 
-[《概念文字》初版第 77–78 页，115–120 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=88>)
+[《概念文字》§31，第 77–78 页，式 115–120](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=88>)
 
 > das Verfahren f ist eindeutig
 
-U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，再量化输入 d，最后量化同一输入的另一结果。用 116、118、120 逐次看得见每次取的项。
+U(R) 说同一出发点的直接结果至多一个。印本先量化一个可能的结果 e，再量化输入 d，最后量化同一输入的另一个结果。式 116、118、120 依序取出这三项。
 
 ### 2202
 
-概念与条件　[`n115`](../../PhilosophyLean/FregeRussellBooks.lean#L6787) · [初版式 115](../Replay-lines.md#n115)
+概念与条件　[`n115`](../../PhilosophyLean/FregeRussellBooks.lean#L7009) · [初版式 115](../Replay-lines.md#n115)
 
-演算 D 可证「『任取 e、d，若 Rde，则任一满足 Rdt 的 t 都同于 e』与 U(R) 内容同一」。
+「任取 e、d，若 Rde，则任一满足 Rdt 的 t 都同于 e」与 U(R) 内容同一。
 
 ~~~text
 ∀(A : 𝒰) (R : A → A → Prop) . D((∀(e, d : A) . R(d, e) ⟶ (∀(t : A) . R(d, t) ⟶ t = e)) = U(R))
 ~~~
 
-**范围**　这里没有存在量词保障每个 d 都有结果。把 e 和 d 的量化次序保留到推演里。
+**范围**　以一个结果作为条件，要求别的结果都与它相同。因此某个 d 无结果时，也符合这个要求。
 
-**相关校读证明**　[Frege.noneOut](../companion/Frege.md#s30)
+**相关校读证明**　[Frege.noFirstStep](../companion/Frege.md#s30)
 
 ### 2203
 
-推论　[`n116`](../../PhilosophyLean/FregeRussellBooks.lean#L6788) · [初版式 116](../Replay-lines.md#n116)
+推论　[`n116`](../../PhilosophyLean/FregeRussellBooks.lean#L7010) · [初版式 116](../Replay-lines.md#n116)
 
-演算 D 可证「若 U(R)，则任意 d 只要直接通到 x，它的一切直接结果都同于 x」。
+若 U(R)，则任意 d 只要直接通到 x，它的一切直接结果都同于 x。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (R : A → A → Prop) . D(U(R) ⟶ (∀(d : A) . R(d, x) ⟶ (∀(t : A) . R(d, t) ⟶ t = x)))
 ~~~
 
-**范围**　先固定输出 x，输入仍遍取。要靠 68 由定义取出这层。
+**范围**　先固定输出 x，输入仍遍取。用 68 从定义取出这一层。
 
 ### 2204
 
-推论　[`n117`](../../PhilosophyLean/FregeRussellBooks.lean#L6790) · [初版式 117](../Replay-lines.md#n117)
+推论　[`n117`](../../PhilosophyLean/FregeRussellBooks.lean#L7012) · [初版式 117](../Replay-lines.md#n117)
 
-演算 D 可以证明如下条件句。固定 x，假定能由「任给 d，若 d 与 x 有关系 R，则 d 的所有 R 结果都等于 x」取得它在 y 上的实例。在这项假定下，若 R 单值且 y 与 x 有关系 R，便可断定 y 的所有 R 结果都等于 x。
+若可从「任给 d，直接通到 x 的 d 的所有结果都等于 x」取出关于 y 的实例，那么据 U(R) 和 Ryx，便得 y 的所有结果都等于 x。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D(((∀(d : A) . R(d, x) ⟶ (∀(t : A) . R(d, t) ⟶ t = x)) ⟶ R(y, x) ⟶ (∀(t : A) . R(y, t) ⟶ t = x)) ⟶ U(R) ⟶ R(y, x) ⟶ (∀(t : A) . R(y, t) ⟶ t = x))
 ~~~
 
-**范围**　从全称到 y 这一整步留作最外条件。还未挑出第二个输出。
+**范围**　从全称到 y 这一整步留作最外条件。第二个结果仍在量词之下。
 
 ### 2205
 
-推论　[`n118`](../../PhilosophyLean/FregeRussellBooks.lean#L6793) · [初版式 118](../Replay-lines.md#n118)
+推论　[`n118`](../../PhilosophyLean/FregeRussellBooks.lean#L7015) · [初版式 118](../Replay-lines.md#n118)
 
-演算 D 可证「若 U(R) 且 Ryx，则任一满足 Ryt 的 t 都等于 x」。
+若 U(R) 且 Ryx，则任一满足 Ryt 的 t 都等于 x。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ (∀(t : A) . R(y, t) ⟶ t = x))
 ~~~
 
-**范围**　用 58 取得 y 的实例。给了一个结果 x 才有这个结论。
+**范围**　用 58 取得 y 的实例。已有一个结果 x 是此式的第二个前提。
 
 ### 2206
 
-推论　[`n119`](../../PhilosophyLean/FregeRussellBooks.lean#L6795) · [初版式 119](../Replay-lines.md#n119)
+推论　[`n119`](../../PhilosophyLean/FregeRussellBooks.lean#L7017) · [初版式 119](../Replay-lines.md#n119)
 
-演算 D 可证「若由 y 的所有结果都同于 x 能推得『Ryv 则 v＝x』，那么凭 U(R)、Ryx、Ryv 便有 v＝x」。
+若由 y 的所有结果都同于 x 能推得「Ryv 则 v＝x」，那么凭 U(R)、Ryx、Ryv 便有 v＝x。
 
 ~~~text
 ∀(A : 𝒰) (x, y, v : A) (R : A → A → Prop) . D(((∀(t : A) . R(y, t) ⟶ t = x) ⟶ R(y, v) ⟶ v = x) ⟶ U(R) ⟶ R(y, x) ⟶ R(y, v) ⟶ v = x)
 ~~~
 
-**范围**　剩下的一次全称实例也单列。v 对应纸面的拉丁 a，须同德文字母区分。
+**范围**　其余最后一处全称实例也单列。v 对应纸面的拉丁 a，与凹口下的德文字母相别。
 
 ### 2207
 
-推论　[`n120`](../../PhilosophyLean/FregeRussellBooks.lean#L6797) · [初版式 120](../Replay-lines.md#n120)
+推论　[`n120`](../../PhilosophyLean/FregeRussellBooks.lean#L7019) · [初版式 120](../Replay-lines.md#n120)
 
-演算 D 可证「若 U(R)、Ryx、Ryv，则 v＝x」。
+若 U(R)、Ryx、Ryv，则 v＝x。
 
 ~~~text
 ∀(A : 𝒰) (x, y, v : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ R(y, v) ⟶ v = x)
 ~~~
 
-**范围**　用 58 取得另一个输出 v。两次直接关系都从 y 出发。
+**范围**　以 58 取得第二个结果 v。两次直接关系都从 y 出发，后给的结果在同一式左边。
 
-## 沿同一输入的一切输出传到 m
+## 从直接结果 x 读出 m 的位置
 
-[《概念文字》初版第 79–81 页，121–126 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=90>)
+[《概念文字》§31，第 79–82 页，式 121–126](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=91>)
 
-有了一个确定的输出 x，单值性给出其他输出都等于它。再用 110 从所有这样的输出走到任一跟随输入的 m。124 见主线。
+> der Formeln (122) und (124)
+
+第 80 页把 122 与 124 合起来讲。单值使 y 的所有直接结果都等于已经给出的 x。依 112，它们都在始于 x 的系列里。依 110，跟随 y 的任一 m 也在其中。124 已在前列。
 
 ### 2208
 
-推论　[`n121`](../../PhilosophyLean/FregeRussellBooks.lean#L6799) · [初版式 121](../Replay-lines.md#n121)
+推论　[`n121`](../../PhilosophyLean/FregeRussellBooks.lean#L7021) · [初版式 121](../Replay-lines.md#n121)
 
-演算 D 可证「若由 v＝x 能得 Wxv，则在 U(R)、Ryx、Ryv 下可得 Wxv」。
+若由 v＝x 能得 Wxv，则在 U(R)、Ryx、Ryv 下可得 Wxv。
 
 ~~~text
 ∀(A : 𝒰) (x, y, v : A) (R : A → A → Prop) . D((v = x ⟶ W(R, x, v)) ⟶ U(R) ⟶ R(y, x) ⟶ R(y, v) ⟶ W(R, x, v))
 ~~~
 
-**范围**　先用 20 将第 120 式的末项改成所需的系列判断。待用的规则仍是前提。
+**范围**　先用 20 将 120 的末项改成所需的系列判断。待用的推断仍在前件中。
 
 ### 2209
 
-推论　[`n122`](../../PhilosophyLean/FregeRussellBooks.lean#L6801) · [初版式 122](../Replay-lines.md#n122)
+推论　[`n122`](../../PhilosophyLean/FregeRussellBooks.lean#L7023) · [初版式 122](../Replay-lines.md#n122)
 
-演算 D 可证「若 U(R)、Ryx、Ryv，则 Wxv」。
+若 U(R)、Ryx、Ryv，则有 Wxv。
 
 ~~~text
 ∀(A : 𝒰) (x, y, v : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ R(y, v) ⟶ W(R, x, v))
 ~~~
 
-**范围**　112 兑现同一者在系列内。这里至少给出一个结果 x，v 则准备普遍化。
+**范围**　用 112 补上 121 的前件。v 在这里是任给的第二结果。
 
 ### 2210
 
-推论　[`n123`](../../PhilosophyLean/FregeRussellBooks.lean#L6802) · [初版式 123](../Replay-lines.md#n123)
+推论　[`n123`](../../PhilosophyLean/FregeRussellBooks.lean#L7024) · [初版式 123](../Replay-lines.md#n123)
 
-演算 D 可证「若由 y 的直接结果全在始于 x 的系列中和 Sym 可得 Wxm，则由 U(R)、Ryx、Sym 可得 Wxm」。
+若能从 y 的所有直接结果都有 Wx 和 m 跟随 y 推出 Wxm，那么由 U(R)、Ryx、Sym 即得 Wxm。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D((Y(R, y, W(R, x)) ⟶ S(R, y, m) ⟶ W(R, x, m)) ⟶ U(R) ⟶ R(y, x) ⟶ S(R, y, m) ⟶ W(R, x, m))
 ~~~
 
-**范围**　对 122 的 v 在两个前提之下概括。此时最外的条件正是 110。
+**范围**　在 122 的前两条件之内概括 v。式 110 正是要填进这里的前件。
 
 ### 2211
 
-校读　[`n125`](../../PhilosophyLean/FregeRussellBooks.lean#L6805) · [初版式 125](../Replay-lines.md#n125)
+校读　[`n125`](../../PhilosophyLean/FregeRussellBooks.lean#L7027) · [初版式 125](../Replay-lines.md#n125)
 
-演算 D 可证「若 Wxm 足以给 C(m,x)，则在 U(R)、Ryx、Sym 下有 C(m,x)」。
+若 Wxm 足以给 C(m,x)，则在 U(R)、Ryx、Sym 下有 C(m,x)。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D((W(R, x, m) ⟶ C(R, m, x)) ⟶ U(R) ⟶ R(y, x) ⟶ S(R, y, m) ⟶ C(R, m, x))
 ~~~
 
-**范围**　第 81 页单值记号里一处留白。同页代换栏及 124、126 支持补回同一个输出位置。这里仍须 114。
+**范围**　第 81 页式 125 中段单值记号 f(δ,　) 的第二个位置留白。依左栏 e 项及相邻的 124、126 读 ε。外层前件由 114 补入。
 
 ### 2212
 
-推论　[`n126`](../../PhilosophyLean/FregeRussellBooks.lean#L6807) · [初版式 126](../Replay-lines.md#n126)
+推论　[`n126`](../../PhilosophyLean/FregeRussellBooks.lean#L7029) · [初版式 126](../Replay-lines.md#n126)
 
-演算 D 可证「若 U(R)、Ryx、Sym，则 C(m,x)」。
+若 U(R)、Ryx、Sym，则 C(m,x)。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ S(R, y, m) ⟶ C(R, m, x))
 ~~~
 
-**范围**　由 114 补齐第 125 式。m 跟随 y 足以同 y 的直接结果 x 比较。
+**范围**　由 114 补齐第 125 式。第 82 页上部换说「在 m 以前」那一句印 f-Reise，依上下文及同页下句读作 f-Reihe。
 
-## 对整个比较性质用归纳
+## 关于同一项 m 的整个比较性质
 
-[《概念文字》初版第 82–87 页，127–133 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=93>)
+[《概念文字》§31，第 82–87 页，式 127–133](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=93>)
 
 > geht in der f-Reihe dem m vorher
 
-要把「能与 m 比较」沿直接步进传送，先要处理 m 跟随 y 的一路，再处理 y 属于始于 m 的系列的一路。129、133 见主线，初版 133 的解释续到 87 页。
+若 m 跟随 y，任一直接结果 x 都可同 m 比较。若 y 已属于始于 m 的系列，x 也可同 m 比较。两路接合后，式 129 说正是这整个比较性质可以传给直接结果。原书最后把它代进式 83。式 129、133 已在前列。
 
 ### 2213
 
-推论　[`n127`](../../PhilosophyLean/FregeRussellBooks.lean#L6808) · [初版式 127](../Replay-lines.md#n127)
+推论　[`n127`](../../PhilosophyLean/FregeRussellBooks.lean#L7030) · [初版式 127](../Replay-lines.md#n127)
 
-演算 D 可证「若 U(R)、Sym、Ryx，则 C(m,x)」。
+若 U(R)、Sym、Ryx，则 C(m,x)。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ S(R, y, m) ⟶ R(y, x) ⟶ C(R, m, x))
 ~~~
 
-**范围**　比 126 先给 m 对 y 的跟随，后给 y 的直接结果。这一次序使第 51 式可用。
+**范围**　由 12 改排 126。现在可把后段「若 Ryx 则 C(m,x)」整个代进 51 的结论位置。
 
 ### 2214
 
-推论　[`n128`](../../PhilosophyLean/FregeRussellBooks.lean#L6809) · [初版式 128](../Replay-lines.md#n128)
+推论　[`n128`](../../PhilosophyLean/FregeRussellBooks.lean#L7031) · [初版式 128](../Replay-lines.md#n128)
 
-演算 D 可证「若 Wmy、Ryx 足以得 C(m,x)，则由 U(R)、C(m,y)、Ryx 便可得 C(m,x)」。
+若 Wmy、Ryx 足以得 C(m,x)，则由 U(R)、C(m,y)、Ryx 便可得 C(m,x)。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D((W(R, m, y) ⟶ R(y, x) ⟶ C(R, m, x)) ⟶ U(R) ⟶ C(R, m, y) ⟶ R(y, x) ⟶ C(R, m, x))
 ~~~
 
-**范围**　127 解决 m 跟随 y 的情形。另一种情形还得由 111 保证，方能得到 129。
+**范围**　先用 127 处理 m 跟随 y 的情形。式 111 正是剩下一路，接上它便得 129。
 
 ### 2215
 
-推论　[`n130`](../../PhilosophyLean/FregeRussellBooks.lean#L6812) · [初版式 130](../Replay-lines.md#n130)
+推论　[`n130`](../../PhilosophyLean/FregeRussellBooks.lean#L7034) · [初版式 130](../Replay-lines.md#n130)
 
-演算 D 可证「若从『每个 y 一有 C(m,y) 便使所有直接结果有这一性质』可收成 C(m,·) 遗传，则单值性足以得此遗传」。
+若从「每个 y 一有 C(m,y) 便使所有直接结果有这一性质」可收成 C(m,·) 遗传，则单值性足以得此遗传。
 
 ~~~text
 ∀(A : 𝒰) (m : A) (R : A → A → Prop) . D(((∀(y : A) . C(R, m, y) ⟶ Y(R, y, C(R, m))) ⟶ H(R, C(R, m))) ⟶ U(R) ⟶ H(R, C(R, m)))
@@ -6332,39 +6340,39 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 ### 2216
 
-推论　[`n131`](../../PhilosophyLean/FregeRussellBooks.lean#L6814) · [初版式 131](../Replay-lines.md#n131)
+推论　[`n131`](../../PhilosophyLean/FregeRussellBooks.lean#L7036) · [初版式 131](../Replay-lines.md#n131)
 
-演算 D 可证「若 R 单值，则固定 m 后『同 m 可比较』沿 R 遗传」。
+若 R 单值，则固定 m 后「同 m 可比较」沿 R 遗传。
 
 ~~~text
 ∀(A : 𝒰) (m : A) (R : A → A → Prop) . D(U(R) ⟶ H(R, C(R, m)))
 ~~~
 
-**范围**　把 75 交给上式。传递的是整个条件句，不能由此把析取两支拆成各自遗传。
+**范围**　以 75 补入上式。第 85 页的释语把属于始于 m 的系列或在 m 以前作为一种性质来讲。
 
 ### 2217
 
-推论　[`n132`](../../PhilosophyLean/FregeRussellBooks.lean#L6815) · [初版式 132](../Replay-lines.md#n132)
+推论　[`n132`](../../PhilosophyLean/FregeRussellBooks.lean#L7037) · [初版式 132](../Replay-lines.md#n132)
 
-演算 D 可证「若 C(m,·) 遗传加上 Sxm、Sxy 足保 C(m,y)，则单值性加上 Sxm、Sxy 也足保 C(m,y)」。
+若 C(m,·) 遗传加上 Sxm、Sxy 足以推出 C(m,y)，那么单值性加上 Sxm、Sxy 也足以推出 C(m,y)。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D((H(R, C(R, m)) ⟶ S(R, x, m) ⟶ S(R, x, y) ⟶ C(R, m, y)) ⟶ U(R) ⟶ S(R, x, m) ⟶ S(R, x, y) ⟶ C(R, m, y))
 ~~~
 
-**范围**　131 把遗传性追到单值。第 133 式还需把 83 的两个性质位置填上不同方向的系列关系。
+**范围**　以 131 从单值得到遗传。第 133 式还须在第 83 式的两个性质位置分别填上「m 跟随该项」与「该项属于始于 m 的系列」。
 
-## 四个定义的两套写法
+## 《概念文字》的四个缩写与《算术基础》的写法
 
-[《概念文字》式 69、76、99、115，第 55、60、71、77 页。对照《算术基础》§§79–81](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=66>)
+[《概念文字》第 55、60、71、77 页，式 69、76、99、115。对读《算术基础》§§78–81、91](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=66>)
 
 > Einiges aus einer allgemeinen Reihenlehre
 
-早期四条在式子里保留了取对象、取性质与代入条件的次序。若要在后面数列的证明中使用，须将每条同库里另一份文字定义对上。
+1879 年四个缩写都有明确的展开次序。《算术基础》在说明后继与跟随时，将同一层上的几个要求合说。把第 133 式用于数的紧接关系时，要逐一认清所用的条件。这里把两种写法接起来。
 
 ### 2218
 
-辅助引理　[`inheritanceOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L6823)
+辅助引理　[`inheritanceOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L7045)
 
 H(R,P) 恰当 P 沿 R 遗传。
 
@@ -6372,35 +6380,35 @@ H(R,P) 恰当 P 沿 R 遗传。
 ∀(A : 𝒰) (P : A → Prop) (R : A → A → Prop) . H(R, P) ↔ Hereditary(R, P)
 ~~~
 
-**范围**　先给前一项有 P 再给后项，或先给两项再给前提，判断同样适用。
+**范围**　先取前一项，给它有 P，再看后一项，或者先把前后两项取定再给条件，结果相同。
 
 ### 2219
 
-辅助引理　[`strictOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L6825)
+辅助引理　[`strictOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L7047)
 
-S(R,x,y) 恰当 y 在 R 列中跟随 x。
+S(R,x,y) 恰当 y 在 R 系列中跟随 x。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . S(R, x, y) ↔ Follows(R, x, y)
 ~~~
 
-**范围**　两边都要每一个遗传且为 x 的所有直接后项所有的性质也归于 y。一个先给遗传，另一个先给起步。
+**范围**　两边都遍及每个 P。先给 P 会遗传，或先给 x 的全部直接结果有 P，只把这两项条件的先后换了。
 
 ### 2220
 
-辅助引理　[`singleOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L6828)
+辅助引理　[`singleOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L7050)
 
-U(R) 恰当一个输入的任意两个输出相同。
+U(R) 恰当同一输入的任意两个输出相同。
 
 ~~~text
 ∀(A : 𝒰) (R : A → A → Prop) . U(R) ↔ Unique(R)
 ~~~
 
-**范围**　取字母的顺序改变，仍允许没有输出。这里不要求反向单值。
+**范围**　调换取输出和输入的顺序。这里给的是从出发点往直接结果这一方向的单值。
 
 ### 2221
 
-辅助引理　[`includeOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L6830)
+辅助引理　[`includeOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L7052)
 
 W(R,x,y) 恰当 y 是 x 本身或跟随 x。
 
@@ -6408,19 +6416,19 @@ W(R,x,y) 恰当 y 是 x 本身或跟随 x。
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . W(R, x, y) ↔ Reach(R, x, y)
 ~~~
 
-**范围**　早期写法用「若不跟随便同一」。转成析取用到经典逻辑。与严格跟随在有环时可重合。
+**范围**　早期写法用「若不跟随便同一」，转成析取用到经典逻辑。还要把同一两端换过一次。
 
-## 等数关系的复合
+## 两段一一配对的合成
 
-[《算术基础》§§72–73，第 84–86 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_85>)
+[§§72–73，第 84–86 页，回读 §107 第 117 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=108>)
 
 > beiderseits eindeutig zuordnet
 
-任取两个概念，只对落在它们下面的对象要求两边都覆盖且都单值。用于连通三组对象的中间概念也须保持相同。
+让每项同自身配对，可知每个概念都与自己等数。颠倒配对方向，或把两段配对沿中间的那一项接起，就能在比较中换用等数的概念。第 86 页的图所画的正是这样的中介。
 
 ### 2222
 
-辅助引理　[`reflMatch`](../../PhilosophyLean/FregeRussellBooks.lean#L6868)
+辅助引理　[`reflMatch`](../../PhilosophyLean/FregeRussellBooks.lean#L7086)
 
 每个概念与自己等数。
 
@@ -6432,7 +6440,7 @@ W(R,x,y) 恰当 y 是 x 本身或跟随 x。
 
 ### 2223
 
-辅助引理　[`symmMatch`](../../PhilosophyLean/FregeRussellBooks.lean#L6870)
+辅助引理　[`symmMatch`](../../PhilosophyLean/FregeRussellBooks.lean#L7088)
 
 F 与 G 等数，就有 G 与 F 等数。
 
@@ -6444,7 +6452,7 @@ F 与 G 等数，就有 G 与 F 等数。
 
 ### 2224
 
-辅助引理　[`chainMatch`](../../PhilosophyLean/FregeRussellBooks.lean#L6872)
+辅助引理　[`chainMatch`](../../PhilosophyLean/FregeRussellBooks.lean#L7090)
 
 F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
@@ -6456,27 +6464,27 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2225
 
-辅助引理　[`transportSwap`](../../PhilosophyLean/FregeRussellBooks.lean#L6880)
+推论　[`sameComparisonsOfNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L7095)
 
-在判断 F 前先将 a、b 两物互换，所得概念仍与 F 等数。
+每个 H 与 F 等数恰当它与 G 等数，这等价于 F 与 G 本身等数。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) (F : A → Prop) . Equinumerous(λ(t : A) . F(swap(a, b, t)), F)
+∀(A : 𝒰) (F, G : A → Prop) . (∀(H : A → Prop) . Equinumerous(H,F) ↔ Equinumerous(H,G)) ↔ Equinumerous(F,G)
 ~~~
 
-**范围**　同一次交换再做一遍就恢复原状。等数允许 F 原来只收其中一个。
+**范围**　取 H 为 F 得到必要性。反向把 H 与 F 的配对接到 F 与 G 的配对上。要往回推，就先将后一段配对反过来。
 
-## 给数外延编号的起点、步进与归纳
+## 列的下标与项的配对
 
-[§68，第 80 页。对照 §83，关于自然数列](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_80>)
+[§§83–84，第 96 页，参 §§68、79–81](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=119>)
 
-> gleichzahlig dem Begriffe
+> der mit 0 anfangenden natürlichen Zahlenreihe
 
-以下给外延试配一条列。额外给起点、步进的单射性与不回起点，还给全域归纳。能不能在一列里读尽所有概念的数取决于这些条件。
+弗雷格以「属于以零起头的自然数列」释「有限的数」。补证从另给的列出发，用演算中的自然数当下标。要把这条列上的概念同下标的性质配对，先查每个对象在列中恰好出现一次。
 
 ### 2226
 
-辅助引理　[`posInj`](../../PhilosophyLean/FregeRussellBooks.lean#L6929)
+辅助引理　[`posInj`](../../PhilosophyLean/FregeRussellBooks.lean#L7135)
 
 从起点走 m 次和走 n 次若到达同一点，则 m＝n。
 
@@ -6488,7 +6496,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2227
 
-辅助引理　[`posOnto`](../../PhilosophyLean/FregeRussellBooks.lean#L6940)
+辅助引理　[`posOnto`](../../PhilosophyLean/FregeRussellBooks.lean#L7146)
 
 每个对象都有某个从起点走有限步能到达的序号。
 
@@ -6496,11 +6504,11 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 ∀(A : 𝒰) (L : Ray(A)) (a : A) . ∃(n : ℕ) . pos(L, n) = a
 ~~~
 
-**范围**　取「有这样的步数」作归纳性质。没有穷尽要求就可能另有一列。
+**范围**　将「有这样的步数」作归纳性质，用到所给的全域归纳。
 
 ### 2228
 
-辅助引理　[`atIndex`](../../PhilosophyLean/FregeRussellBooks.lean#L6983)
+辅助引理　[`atIndex`](../../PhilosophyLean/FregeRussellBooks.lean#L7189)
 
 在第 k 处读到 F，当且仅当使 F 成立的序号同第 k 号样本等数。
 
@@ -6510,17 +6518,17 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 **范围**　零号样本是全列，n＋1 号才是 n 项的段。靠前两步把对象间的配对来回搬到序号间。
 
-## 全列和有限段的编号
+## 有限初段与全列的等数关系
 
-[§68，兼看 §§82–86。等数类的具体解释](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_80>)
+[§§83–84，第 96–97 页，参 §§68、76](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=119>)
 
-> gleichzahlig dem Begriffe
+> die unter den Begriff F fallenden Gegenstände den endlichen
 
-在自然数模型中把小于 n 的项记作第 n 个有限段，无穷样本取整个自然数域。要将编号坐实，须证样本足够并彼此不同。
+弗雷格把「F 的数是 ∞₁」展开成 F 的对象可同有限数一一配对。以下补证给出自然数域里的配对。对一个有限段删去末项会得到短一项的段。对全列删去一项，余下的项仍然可以列尽整个自然数域。
 
 ### 2229
 
-辅助引理　[`deleteTop`](../../PhilosophyLean/FregeRussellBooks.lean#L6992)
+辅助引理　[`deleteTop`](../../PhilosophyLean/FregeRussellBooks.lean#L7198)
 
 从小于 n＋1 的段删去 n，留下小于 n 的段。
 
@@ -6532,7 +6540,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2230
 
-辅助引理　[`noEmpty`](../../PhilosophyLean/FregeRussellBooks.lean#L6998)
+辅助引理　[`noEmpty`](../../PhilosophyLean/FregeRussellBooks.lean#L7204)
 
 若 G 收一个给定的 x，就不能同零项段等数。
 
@@ -6544,7 +6552,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2231
 
-辅助引理　[`distinctCuts`](../../PhilosophyLean/FregeRussellBooks.lean#L7003)
+辅助引理　[`distinctCuts`](../../PhilosophyLean/FregeRussellBooks.lean#L7209)
 
 第 m 个与第 n 个有限段若等数，则 m＝n。
 
@@ -6556,7 +6564,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2232
 
-辅助引理　[`wholeMatch`](../../PhilosophyLean/FregeRussellBooks.lean#L7018)
+辅助引理　[`wholeMatch`](../../PhilosophyLean/FregeRussellBooks.lean#L7224)
 
 自然数性质 F 若没有上界，就同全体自然数等数。
 
@@ -6568,7 +6576,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2233
 
-辅助引理　[`infiniteNotCut`](../../PhilosophyLean/FregeRussellBooks.lean#L7021)
+辅助引理　[`infiniteNotCut`](../../PhilosophyLean/FregeRussellBooks.lean#L7227)
 
 没有一个有限段与整个自然数域等数。
 
@@ -6580,7 +6588,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2234
 
-辅助引理　[`boundedCut`](../../PhilosophyLean/FregeRussellBooks.lean#L7038)
+辅助引理　[`boundedCut`](../../PhilosophyLean/FregeRussellBooks.lean#L7244)
 
 若 F 的项全小于 n，则有一个有限段与 F 等数。
 
@@ -6590,17 +6598,17 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 **范围**　逐个考察是否保留最后一项，所得段的长度不必等于给定上界。
 
-## 读出外延与多一个起点
+## 样本的等数类和相邻的有限段
 
-[§107，第 117 页及 §68 注 88](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=140>)
+[§76，第 89 页，参 §§68–69、82–84](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=112>)
 
-> kein entscheidendes Gewicht
+> unter F fallend aber nicht gleich x
 
-在列上把一处所代表的外延读成「与这处所配的段等数的诸概念」。试问一次成员判断能否认出整个数外延，再看若取消列的穷尽性会发生什么。
+§76 对同一概念先计全数，再排除一个指定的对象。应用到补证的有限样本，取末项为所排除的对象，就在代表这些样本的各个位置间得到数的直接跟随关系。
 
 ### 2235
 
-辅助引理　[`member`](../../PhilosophyLean/FregeRussellBooks.lean#L7077)
+辅助引理　[`member`](../../PhilosophyLean/FregeRussellBooks.lean#L7283)
 
 位置 x 所读出的外延等于 F 的数外延，恰当这处收 F。
 
@@ -6612,27 +6620,27 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2236
 
-反例　[`twoStarts`](../../PhilosophyLean/FregeRussellBooks.lean#L7146)
+辅助引理　[`sectionSuccessor`](../../PhilosophyLean/FregeRussellBooks.lean#L7352)
 
-在自然数与布尔值组成的两轨上，只将数加一便是单射，走不到第一轨起点。无论从何处起步也不能经至少一步到达第二轨起点。
+若计数按各位置的样本判定，则第 n＋2 处的数直接跟随第 n＋1 处的数。
 
 ~~~text
-(∀(x, y : ℕ × 𝔹) . tracks(x) = tracks(y) ⟶ x = y) ∧ (∀(x : ℕ × 𝔹) . tracks(x) ≠ ⟨0, false⟩) ∧ (∀(b : ℕ × 𝔹) . ¬Follows(λ(i, j : ℕ × 𝔹) . tracks(i) = j, b, ⟨0, true⟩))
+∀(A : 𝒰) (L : Ray(A)) (K : Counting(A, A)) . (∀(F : A → Prop) (x : A) . Counting.count(K, F) = x ↔ Equinumerous(F, sectionAt(L, x))) ⟶ (∀(n : ℕ) . Counting.Next(K, pos(L, n + 1), pos(L, n + 2)))
 ~~~
 
-**范围**　把「走不到第一起点」保留下来，仍可有别的起点。严格跟随在此不允许原地不动充数。
+**范围**　第 n＋2 处的样本包含下标零至 n 的项。去掉下标 n 的项，所得样本恰由第 n＋1 处代表。
 
-## 分数相等的乘法判准
+## 分数的实际分母和等比类
 
-[§104，第 114–115 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
+[§104，第 114–115 页，参 §§63–68](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
 
 > bei der Definition der Brüche
 
-在新数词间的相等式出现之前，先给一个只用原有乘法便能判断的内容。分子是第一项，分母比第二项多一。
+每个分数写成 (a,b)，实际分母是 b＋1。所需的交叉乘积、通分的分母和积的分母都能先在自然数中算出。
 
 ### 2237
 
-辅助引理　[`sameImage`](../../PhilosophyLean/FregeRussellBooks.lean#L7193)
+辅助引理　[`sameImage`](../../PhilosophyLean/FregeRussellBooks.lean#L7415)
 
 两个分数的等比类相同，恰在两个交叉乘积相等时。
 
@@ -6644,7 +6652,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2238
 
-辅助引理　[`denominator`](../../PhilosophyLean/FregeRussellBooks.lean#L7195)
+辅助引理　[`denominator`](../../PhilosophyLean/FregeRussellBooks.lean#L7417)
 
 分数相加和相乘所得名字的分母都是原来两个分母的积。
 
@@ -6654,17 +6662,17 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 **范围**　分母为正才可先减一录入名字，再加一取回。这里不约分。
 
-## 正分数与它所定的下段
+## 正分数的段表示
 
-[§104，第 115 页，试用于有理数的不同表示](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=138>)
+[罗素第七章第 72 页。对读弗雷格《算术基础》§104 第 114–115 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
 
-> Wiedererkennungsurtheils
+> all ratios less than the ratio they correspond to
 
-以小于某个正有理点的所有正有理点代表它。这一步已把表示同一正有理数的不同写法收为同一点。
+罗素以小于所给正比的全体正比组成一个段。用段比较两个比的值，依靠的是每个比所确定的边界。另取空段表示零，还要查它同每个正比的段有别。
 
 ### 2239
 
-辅助引理　[`positiveNonempty`](../../PhilosophyLean/FregeRussellBooks.lean#L7264)
+辅助引理　[`positiveNonempty`](../../PhilosophyLean/FregeRussellBooks.lean#L7486)
 
 每个正有理点的开下段都不等于空段。
 
@@ -6676,7 +6684,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2240
 
-辅助引理　[`onRationals`](../../PhilosophyLean/FregeRussellBooks.lean#L7269)
+辅助引理　[`onRationals`](../../PhilosophyLean/FregeRussellBooks.lean#L7491)
 
 两个正有理点的开下段相等，恰当两点相等。
 
@@ -6686,37 +6694,37 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 **范围**　较小的点属于较大点的段，却不属于自己的段，已足以分开两者。
 
-## 名单上的出现与重复
+## 表中列到的对象
 
-[§§43–44，第 55 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_55>)
+[§§43–44，第 55–56 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=78>)
 
 > mit einem Strich
 
-名单可有重复，同一个对象出现过几回与它是否出现过，是对同一份记录的两种问法。
+将笔画与清点过的对象配起来时，可以直接问一项有没有记在表中。以下核对两种写法对每一项的判断。
 
 ### 2241
 
-辅助引理　[`asMember`](../../PhilosophyLean/FregeRussellBooks.lean#L7497)
+辅助引理　[`asMember`](../../PhilosophyLean/FregeRussellBooks.lean#L7711)
 
-名单对应的概念收 a 恰当 a 出现在名单里。
+由表给出的概念收 a，当且仅当 a 是这张表的成员。
 
 ~~~text
 ∀(A : 𝒰) (l : List(A)) (a : A) . entries(l, a) ↔ a ∈ l
 ~~~
 
-**范围**　按名单逐项展开，核对自定义谓词与 Lean 的成员关系。尚未把名单长度作为概念的数。
+**范围**　按表逐项展开，核对自定义谓词和 Lean 的表成员关系，供逐项去重时调用。
 
-## 空出一个位置留给恺撒
+## 单射的像和数外延的成员
 
-[§56，第 68 页，回读 §§68、107](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_68>)
+[§107，第 117 页，回读 §56](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=140>)
 
-> Julius Caesar
+> wenn nur die eine Seite diese Form hat
 
-将原编号 i 那一处的整个等数类改放在 f(i)。新位置若没有原项送入，就不收任何概念。须查哪些位置空、能否让指定的一处恰好空下。
+等式的一边保留「概念 F 的数」，另一边换成对象的名字。为了说明上组模型怎样给这种句子定下真假条件，这里逐一求出移位后的成员和计数所能取到的值。
 
 ### 2242
 
-辅助引理　[`atUsed`](../../PhilosophyLean/FregeRussellBooks.lean#L9627)
+辅助引理　[`atUsed`](../../PhilosophyLean/FregeRussellBooks.lean#L9821)
 
 若 f 为单射，移到 f(i) 后所读到的外延恰为原先 i 处那一个。
 
@@ -6728,7 +6736,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2243
 
-辅助引理　[`noEntry`](../../PhilosophyLean/FregeRussellBooks.lean#L9636)
+辅助引理　[`noEntry`](../../PhilosophyLean/FregeRussellBooks.lean#L9830)
 
 在 a 有某一概念可读，恰当有 i 被送到 a。
 
@@ -6736,43 +6744,43 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 ∀(A : 𝒰) (L : Ray(A)) (f : A → A) (a : A) . (∃(F : A → Prop) . staged(L, f, a, F)) ↔ (∃(i : A) . f(i) = a)
 ~~~
 
-**范围**　每个旧段至少和自己等数。这个方向根本不要求 f 为单射。
+**范围**　每个样本至少同自身等数，所以每个像点都有成员。这一步不要求单射。
 
 ### 2244
 
-辅助引理　[`saveTest`](../../PhilosophyLean/FregeRussellBooks.lean#L9672)
+辅助引理　[`stepRange`](../../PhilosophyLean/FregeRussellBooks.lean#L9866)
 
-先前进一步，再把起点和给定对象 c 对调，所得函数仍为单射，值域恰好漏掉 c。
+对象 a 是某项的直接后项，当且仅当它异于列首。
 
 ~~~text
-∀(A : 𝒰) (L : Ray(A)) (c : A) . (∀(x, y : A) . save(L, c, x) = save(L, c, y) ⟶ x = y) ∧ (∀(a : A) . (∃(x : A) . save(L, c, x) = a) ↔ a ≠ c)
+∀(A : 𝒰) (L : Ray(A)) (a : A) . (∃(x : A) . Ray.step(L, x) = a) ↔ a ≠ Ray.root(L)
 ~~~
 
-**范围**　步进原来恰好漏掉起点。这是给同域位置的一种安排，未给出由数的含义直接识别恺撒的办法。
+**范围**　对全域作归纳可知从列首能到 a。若二者相异，依 §86 所说的严格跟随性质可取到这条路的末一步。
 
-## 先在正分数上比较
+## 正比的和与次序
 
-[罗素《数学哲学导论》七，第 72 页。与《算术基础》§104 对读](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
+[罗素《数学哲学导论》第七章第 72–74 页。对读弗雷格《算术基础》§104 第 114–115 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
 
 > the lower section has no maximum
 
-下列一组演算在弗雷格名下的扩数试验里借用罗素的材料。用正整数对写正分数，以等比关系取同一点。先有点的大小，再由点的集合谈大小。
+本组从罗素的段出发，为弗雷格提到的新数再认补一项演算。先用正整数对写正分数。等比的写法给出同一个有理点。两段各取一个点求和或求积以前，先查这些运算怎样保持点的大小关系。
 
 ### 2245
 
-辅助引理　[`larger`](../../PhilosophyLean/FregeRussellBooks.lean#L9750)
+辅助引理　[`larger`](../../PhilosophyLean/FregeRussellBooks.lean#L9928)
 
-任给两个正分数，第一项严格小于它与第二项的和。
+任给两个正分数，第一个所表的比严格小于两者的和所表的比。
 
 ~~~text
 ∀(p, q : Pos) . lt(atRatio(p), atRatio(plus(p, q)))
 ~~~
 
-**范围**　要求第二项为正。不能把容许分子为零的另一种分数名直接代进来。
+**范围**　第二项分子严格为正。下文另为零规定表示。
 
 ### 2246
 
-辅助引理　[`both`](../../PhilosophyLean/FregeRussellBooks.lean#L9756)
+辅助引理　[`both`](../../PhilosophyLean/FregeRussellBooks.lean#L9934)
 
 若运算在写法上可交换，固定右项时保持并反映严格大小，那么同时增大两项也严格增大结果。
 
@@ -6784,15 +6792,15 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ## 有上界的正有理下段
 
-[罗素第七章，第 72 页，兼看弗雷格 §104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
+[罗素第七章第 72 页。对读弗雷格 §104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
 
 > one must be part of the other
 
-取有上界、不含最大点的正有理下段作 M。允许空段，不收整个无界段。这两条边界选择是项目做非负实量运算时加的。
+罗素将没有最大项的下段称为 segment。补证把有上界的这类段组成 M，允许空段表零。整个正比序列没有上界，因而不在 M 中。比较段时只须比较每个有理点的归属。
 
 ### 2247
 
-辅助引理　[`equal`](../../PhilosophyLean/FregeRussellBooks.lean#L9792)
+辅助引理　[`equal`](../../PhilosophyLean/FregeRussellBooks.lean#L9970)
 
 若任一正分数写法在两段中的归属都相同，两段就相等。
 
@@ -6804,7 +6812,7 @@ F 与 G 等数、G 与 T 等数，就有 F 与 T 等数。
 
 ### 2248
 
-概念与条件　[`less`](../../PhilosophyLean/FregeRussellBooks.lean#L9803)
+概念与条件　[`less`](../../PhilosophyLean/FregeRussellBooks.lean#L9981)
 
 q 在 X 内，p 的值比 q 小，则 p 也在 X 里。
 
@@ -6812,11 +6820,11 @@ q 在 X 内，p 的值比 q 小，则 p 也在 X 里。
 ∀(X : M) (p, q : Pos) . lt(atRatio(p), atRatio(q)) ⟶ has(X, q) ⟶ has(X, p)
 ~~~
 
-**范围**　仅用向下封闭。把严格小于换成写法不同就不成立。
+**范围**　按定义，段中一点以下的所有正比都在段中。
 
 ### 2249
 
-概念与条件　[`move`](../../PhilosophyLean/FregeRussellBooks.lean#L9804)
+概念与条件　[`move`](../../PhilosophyLean/FregeRussellBooks.lean#L9982)
 
 p、q 表示同一点而 q 在 X 内，则 p 也在 X 内。
 
@@ -6826,31 +6834,31 @@ p、q 表示同一点而 q 在 X 内，则 p 也在 X 内。
 
 **范围**　换写法依靠取商后的相等。下闭性只管严格比较。
 
-## 逐对相加与允许空段
+## 空段作零时的和与积
 
-[罗素第七章，第 73–74 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=85>)
+[罗素第七章第 73–74 页。对读弗雷格 §104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=85>)
 
 > chosen in all possible ways
 
-原书取两段各一项作和，积也一样。扩充后的加法还收入原段的成员。罗素下一页排除的是比的序列里的零与无穷，要另问这些比所成的段可否为空。
+罗素从两段各取一个比作和或积，取遍所有可能的选法。第 74 页说比的序列排除零和无穷。补证在段一级允许空段作零。若一段为空，逐对求和就没有可取的点。为使加零仍得原段，在和段里一并收入两原段。
 
 ### 2250
 
-概念与条件　[`sumMem`](../../PhilosophyLean/FregeRussellBooks.lean#L9809)
+概念与条件　[`sumMem`](../../PhilosophyLean/FregeRussellBooks.lean#L9987)
 
-p 在 X＋Y 中恰当它在 X 中、在 Y 中、或等于从两段各取一项所成的和。
+正有理点 p 属于 X＋Y，当且仅当它属于 X，或属于 Y，或等于从两段各取一点所得的和。
 
 ~~~text
 ∀(X, Y : M) (p : Pos) . has(X + Y, p) ↔ has(X, p) ∨ has(Y, p) ∨ (∃(a, b : Pos) . has(X, a) ∧ has(Y, b) ∧ atRatio(p) = atRatio(plus(a, b)))
 ~~~
 
-**范围**　前两项是这里另加的。另证两种算法恰在一边为空另一边非空时分歧。
+**范围**　前两种来处是补证所加。两段均非空时，另可由逐对取和及下闭性重新得到这些点。
 
 **相关校读证明**　[Frege.TwoSums.whenEqual](../companion/Frege.md#s48)
 
 ### 2251
 
-概念与条件　[`prodMem`](../../PhilosophyLean/FregeRussellBooks.lean#L9811)
+概念与条件　[`prodMem`](../../PhilosophyLean/FregeRussellBooks.lean#L9989)
 
 p 在 X 乘 Y 中恰当能从每段各取一点使两点的积等于它。
 
@@ -6862,7 +6870,7 @@ p 在 X 乘 Y 中恰当能从每段各取一点使两点的积等于它。
 
 ### 2252
 
-辅助引理　[`sumIn`](../../PhilosophyLean/FregeRussellBooks.lean#L9814)
+辅助引理　[`sumIn`](../../PhilosophyLean/FregeRussellBooks.lean#L9992)
 
 p 在 X，q 在 Y，则 p＋q 在 X＋Y。
 
@@ -6870,11 +6878,11 @@ p 在 X，q 在 Y，则 p＋q 在 X＋Y。
 ∀(X, Y : M) (p, q : Pos) . has(X, p) ⟶ has(Y, q) ⟶ has(X + Y, plus(p, q))
 ~~~
 
-**范围**　给出一对具体见证，只走入段的一个方向。
+**范围**　由 p 和 q 本身给出和段第三种成员所需的两个点。
 
 ### 2253
 
-辅助引理　[`prodIn`](../../PhilosophyLean/FregeRussellBooks.lean#L9816)
+辅助引理　[`prodIn`](../../PhilosophyLean/FregeRussellBooks.lean#L9994)
 
 p 在 X，q 在 Y，则 pq 在两段的积中。
 
@@ -6882,11 +6890,11 @@ p 在 X，q 在 Y，则 pq 在两段的积中。
 ∀(X, Y : M) (p, q : Pos) . has(X, p) ⟶ has(Y, q) ⟶ has(X · Y, times(p, q))
 ~~~
 
-**范围**　乘积按正分数相乘写出。无需从一个较大的积向下逼近。
+**范围**　由两点的分数表示写出乘积，它就提供积段所需的见证。
 
 ### 2254
 
-概念与条件　[`left`](../../PhilosophyLean/FregeRussellBooks.lean#L9818)
+概念与条件　[`left`](../../PhilosophyLean/FregeRussellBooks.lean#L9996)
 
 X 中每一点都在 X＋Y 中。
 
@@ -6898,7 +6906,7 @@ X 中每一点都在 X＋Y 中。
 
 ### 2255
 
-概念与条件　[`right`](../../PhilosophyLean/FregeRussellBooks.lean#L9819)
+概念与条件　[`right`](../../PhilosophyLean/FregeRussellBooks.lean#L9997)
 
 Y 中每一点都在 X＋Y 中。
 
@@ -6908,17 +6916,17 @@ Y 中每一点都在 X＋Y 中。
 
 **范围**　定义已经把右项列在其中，此处还没有依赖段的加法交换律。
 
-## 两种交换与两种零
+## 段的交换律和空段的作用
 
-[罗素第七章，第 74 页，接上页的和](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=86>)
+[罗素第七章第 73–74 页。对读弗雷格 §§99、104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=86>)
 
 > excluding 0 and infinity
 
-底层正比的加乘可交换。升到段上还须让每种成员的来处都有换序后的对应。零用空段，引进它时要查两项运算各自怎样处理空段。
+和段的成员可能来自原段，也可能来自一对点的和。积段的成员必须来自一对点的积。对两种取法分别调换次序，再代入空段，可得加零与乘零的结果。
 
 ### 2256
 
-辅助引理　[`sumFlip`](../../PhilosophyLean/FregeRussellBooks.lean#L9820)
+辅助引理　[`sumFlip`](../../PhilosophyLean/FregeRussellBooks.lean#L9998)
 
 X＋Y 的任一成员也是 Y＋X 的成员。
 
@@ -6930,7 +6938,7 @@ X＋Y 的任一成员也是 Y＋X 的成员。
 
 ### 2257
 
-辅助引理　[`sumComm`](../../PhilosophyLean/FregeRussellBooks.lean#L9826)
+辅助引理　[`sumComm`](../../PhilosophyLean/FregeRussellBooks.lean#L10004)
 
 任意两段相加，交换次序得到同一段。
 
@@ -6938,11 +6946,11 @@ X＋Y 的任一成员也是 Y＋X 的成员。
 ∀(X, Y : M) . X + Y = Y + X
 ~~~
 
-**范围**　将上一条来回使用，再逐点比较。这份证明先有分数加法的交换律。量论第 689 式从关系条件出发，证明任务不同。
+**范围**　将上一条正反各用一次，再逐点比较。这里已用正分数加法的交换律。弗雷格《算术基本规律》卷二式 689 另从关系的条件推导交换。
 
 ### 2258
 
-辅助引理　[`prodFlip`](../../PhilosophyLean/FregeRussellBooks.lean#L9827)
+辅助引理　[`prodFlip`](../../PhilosophyLean/FregeRussellBooks.lean#L10005)
 
 X 乘 Y 中每一成员都在 Y 乘 X 中。
 
@@ -6950,11 +6958,11 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 ∀(X, Y : M) (p : Pos) . has(X · Y, p) ⟶ has(Y · X, p)
 ~~~
 
-**范围**　对见证的两个正分数换序即可。即使找不到一对，条件句仍成立。
+**范围**　原来的两个因子换序后给出同一点。
 
 ### 2259
 
-辅助引理　[`prodComm`](../../PhilosophyLean/FregeRussellBooks.lean#L9831)
+辅助引理　[`prodComm`](../../PhilosophyLean/FregeRussellBooks.lean#L10009)
 
 两段的积不随两段次序而变。
 
@@ -6962,11 +6970,11 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 ∀(X, Y : M) . X · Y = Y · X
 ~~~
 
-**范围**　用双向包含认出同一成员集。未要求段里能选到最大项。
+**范围**　用前项所得的包含关系双向比较，两个段具有相同的成员。
 
 ### 2260
 
-辅助引理　[`sumZero`](../../PhilosophyLean/FregeRussellBooks.lean#L9832)
+辅助引理　[`sumZero`](../../PhilosophyLean/FregeRussellBooks.lean#L10010)
 
 任一段加空段，得到原段。
 
@@ -6974,13 +6982,13 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 ∀(X : M) . X + 0 = X
 ~~~
 
-**范围**　和中新添的第一支在此起作用。仅靠逐对取和，空段会把另一段也吃掉。
+**范围**　另一段为空时，无从逐对取和。第一段直接贡献的点恰好给出结果。
 
 **相关校读证明**　[Frege.TwoSums.zeroTest](../companion/Frege.md#s49)
 
 ### 2261
 
-辅助引理　[`prodZero`](../../PhilosophyLean/FregeRussellBooks.lean#L9840)
+辅助引理　[`prodZero`](../../PhilosophyLean/FregeRussellBooks.lean#L10018)
 
 任一段乘空段，只能得到空段。
 
@@ -6990,17 +6998,17 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 **范围**　若有乘积，须给出空段中的点，立即矛盾。
 
-## 换括号时的成员重排
+## 三个比与三个段的结合律
 
-[罗素第七章，第 73 页的段运算。回看弗雷格《算术基础》§6](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=85>)
+[罗素第七章第 73–74 页。对读弗雷格 §§6、99](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=85>)
 
 > addition and multiplication
 
-先在正整数对上算，再将三段可能给出的点逐类整理。等比的代表在这个算法下甚至能得到逐项相同的整数对。
+整数对表示的分数若始终以分母的乘积通分，三项依次相加，改换括号后连分子、分母本身都不变。用到段上时，要把来自单段的点、两段的和及三段的和逐一安置到另一种括法中。
 
 ### 2262
 
-辅助引理　[`plusAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L9844)
+辅助引理　[`plusAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L10022)
 
 三个正分数名以这套通分法相加，换括号仍给同一分子、同一分母。
 
@@ -7012,7 +7020,7 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 ### 2263
 
-辅助引理　[`timesAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L9850)
+辅助引理　[`timesAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L10028)
 
 三个正分数名相乘，先合哪两个，所得名字相同。
 
@@ -7024,7 +7032,7 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 ### 2264
 
-辅助引理　[`turnSum`](../../PhilosophyLean/FregeRussellBooks.lean#L9853)
+辅助引理　[`turnSum`](../../PhilosophyLean/FregeRussellBooks.lean#L10031)
 
 若 p 在 X＋(Y＋Z) 内，p 也在 (X＋Y)＋Z 内。
 
@@ -7036,7 +7044,7 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 ### 2265
 
-辅助引理　[`sumAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L9867)
+辅助引理　[`sumAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L10045)
 
 三段加法换括号后相等。
 
@@ -7048,7 +7056,7 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 ### 2266
 
-辅助引理　[`turnProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L9874)
+辅助引理　[`turnProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L10052)
 
 若 p 在 X 乘 (Y 乘 Z) 内，p 也在 (X 乘 Y) 乘 Z 内。
 
@@ -7060,7 +7068,7 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 ### 2267
 
-辅助引理　[`productAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L9881)
+辅助引理　[`productAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L10059)
 
 三段乘法的两种括法所得相同。
 
@@ -7070,17 +7078,17 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 **范围**　内外换序把单向包含变成双向。靠的是已证的段乘交换和三点的结合。
 
-## 段内的余地和乘法单位
+## 实数一的段不含一
 
-[罗素第七章，第 72 页末至第 74 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
+[罗素第七章第 72 页末至第 74 页。对读弗雷格 §104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
 
 > the class of proper fractions
 
-实数一所对应的段只含小于一的正分数。要把 X 的点写成它同这一段的积里的点，不能直接拿一作因子。
+实数一的段是小于一的正比全体。要把 X 里的点 p 写成 X 与一的段各取一点所得的积，先在 X 里取一个比 p 大的点 b，就能用 b 乘 p/b。
 
 ### 2268
 
-辅助引理　[`room`](../../PhilosophyLean/FregeRussellBooks.lean#L9894)
+辅助引理　[`room`](../../PhilosophyLean/FregeRussellBooks.lean#L10072)
 
 若 p 在 X 内，总能再找一个同在 X 内且大于 p 的正分数。
 
@@ -7092,7 +7100,7 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 ### 2269
 
-辅助引理　[`common`](../../PhilosophyLean/FregeRussellBooks.lean#L9899)
+辅助引理　[`common`](../../PhilosophyLean/FregeRussellBooks.lean#L10077)
 
 同段两点有一个仍在段中又严格大于两点的点。
 
@@ -7104,7 +7112,7 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 ### 2270
 
-辅助引理　[`timesOne`](../../PhilosophyLean/FregeRussellBooks.lean#L9939)
+辅助引理　[`timesOne`](../../PhilosophyLean/FregeRussellBooks.lean#L10117)
 
 正分数名乘写作 1/1 的名，原样返回。
 
@@ -7116,7 +7124,7 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 
 ### 2271
 
-辅助引理　[`overTest`](../../PhilosophyLean/FregeRussellBooks.lean#L9940)
+辅助引理　[`overTest`](../../PhilosophyLean/FregeRussellBooks.lean#L10118)
 
 a/b 小于 c，恰当 a 小于 cb。
 
@@ -7128,7 +7136,7 @@ a/b 小于 c，恰当 a 小于 cb。
 
 ### 2272
 
-辅助引理　[`prodOne`](../../PhilosophyLean/FregeRussellBooks.lean#L9943)
+辅助引理　[`prodOne`](../../PhilosophyLean/FregeRussellBooks.lean#L10121)
 
 把 X 乘以一的段，所得恰为 X。
 
@@ -7138,17 +7146,17 @@ a/b 小于 c，恰当 a 小于 cb。
 
 **范围**　从 X 取 p 后再取较大的 b，p/b 就能落在一的段内，二者相乘给 p。反向靠下闭性。
 
-## 从比到段的运算对应
+## 从比到段的加乘对应
 
-[罗素第七章，第 72–74 页，参看弗雷格 §104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
+[罗素第七章第 72–74 页，参弗雷格 §104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
 
 > corresponding to that ratio
 
-用 p 以下的全体正有理点来对应 p。两个方向都须说清楚，逐点算出的结果落在哪一段，以及那一段是否每一点都能这样得到。
+段对每个比 p 的表示由小于 p 的全体正比组成。要将比的加乘带入段，既须证明逐点算出的结果落在应有的段中，还须把这个段的每一点分解为所需的和或积。
 
 ### 2273
 
-辅助引理　[`rationalSum`](../../PhilosophyLean/FregeRussellBooks.lean#L9960)
+辅助引理　[`rationalSum`](../../PhilosophyLean/FregeRussellBooks.lean#L10138)
 
 p、q 各自的下段相加，等于 p＋q 的下段。
 
@@ -7160,7 +7168,7 @@ p、q 各自的下段相加，等于 p＋q 的下段。
 
 ### 2274
 
-辅助引理　[`rationalProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L9977)
+辅助引理　[`rationalProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L10155)
 
 p、q 两下段的积是 pq 的下段。
 
@@ -7170,17 +7178,17 @@ p、q 两下段的积是 pq 的下段。
 
 **范围**　若 a 小于 pq，在 a/q 与 p 之间取一项 i。它同 a/i 都够小又能乘回 a。
 
-## 消去共同加数
+## 有界性与共同加数的消去
 
-[《算术基础》§95，第 107 页。新域中检验逆运算的条件](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=130>)
+[《算术基础》§§95–96，第 106–108 页，参 §104。对读罗素第七章第 72–74 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=130>)
 
-> Tinte oder Druckerschwärze
+> Die Eindeutigkeit der Subtraction
 
-若写出待求的差，还须知道它为何唯一。项目在下段算术中先问，两个段加同一段后相同，能否把这个共同项消去。
+要由 X＋Z＝Y＋Z 认出 X 与 Y 相同，取 X 内一点 p。若 p 不在 Y 中，再在 X 中取比 p 大 d 的点，就会迫使 Z 中每一项都能加 d 而留在 Z 内。Z 的上界排除了这种情形。
 
 ### 2275
 
-辅助引理　[`gap`](../../PhilosophyLean/FregeRussellBooks.lean#L9997)
+辅助引理　[`gap`](../../PhilosophyLean/FregeRussellBooks.lean#L10175)
 
 p 的值小于 q 的值时，存在正分数 d，使得 p＋d 与 q 同值。
 
@@ -7192,7 +7200,7 @@ p 的值小于 q 的值时，存在正分数 d，使得 p＋d 与 q 同值。
 
 ### 2276
 
-辅助引理　[`outside`](../../PhilosophyLean/FregeRussellBooks.lean#L10009)
+辅助引理　[`outside`](../../PhilosophyLean/FregeRussellBooks.lean#L10187)
 
 p 在段内，q 不在，则 p 的值严格小于 q 的值。
 
@@ -7204,7 +7212,7 @@ p 在段内，q 不在，则 p 的值严格小于 q 的值。
 
 ### 2277
 
-辅助引理　[`escape`](../../PhilosophyLean/FregeRussellBooks.lean#L10014)
+辅助引理　[`escape`](../../PhilosophyLean/FregeRussellBooks.lean#L10192)
 
 若 d 在 X 中，每个 X 中的点加 d 又都在 X 中，就会得到矛盾。
 
@@ -7212,11 +7220,11 @@ p 在段内，q 不在，则 p 的值严格小于 q 的值。
 ∀(X : M) (d : Pos) . has(X, d) ⟶ (∀(a : Pos) . has(X, a) ⟶ has(X, plus(a, d))) ⟶ ⊥
 ~~~
 
-**范围**　这会收齐 d 的所有正整数倍，最终越过给定上界。无界的段不满足这一步所用的限制。
+**范围**　若 d 在段内，且增加 d 总不离开此段，段里就含有 d 的所有正整数倍，终将越过上界。
 
 ### 2278
 
-辅助引理　[`force`](../../PhilosophyLean/FregeRussellBooks.lean#L10032)
+辅助引理　[`force`](../../PhilosophyLean/FregeRussellBooks.lean#L10210)
 
 若 p 不属于 Y，而 p＋q 属于 Y＋Z，则 q 必在 Z 内。
 
@@ -7228,7 +7236,7 @@ p 在段内，q 不在，则 p 的值严格小于 q 的值。
 
 ### 2279
 
-辅助引理　[`reflectSum`](../../PhilosophyLean/FregeRussellBooks.lean#L10043)
+辅助引理　[`reflectSum`](../../PhilosophyLean/FregeRussellBooks.lean#L10221)
 
 X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
@@ -7238,17 +7246,17 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 **范围**　若 p 不在 Y，在 X 内再走一个正步长 d，就会迫使 Z 先收 d 再不断收已有项加 d。有界性排除这种可能。
 
-## 用一对段写差
+## 段对的交加关系
 
-[弗雷格《算术基础》§104，第 114–115 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_114>)
+[弗雷格 §104，第 114–115 页。对读罗素第七章第 74 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
 
 > einen beurtheilbaren Inhalt
 
-以下正面试做新数的认同。先有非负段 M。称 (a,b) 与 (c,d) 平衡，如果 a＋d＝c＋b。对这个关系取商得 S。原书并未在这里给出这套构造。
+段对 (a,b) 用来写差。规定 (a,b) 与 (c,d) 表同一个差，当且仅当 a＋d＝c＋b。把符合这一条件的段对归为一类，组成 S。演算随后核对按段对定义的加乘不随代表更换而改变。
 
 ### 2280
 
-辅助引理　[`balanceTrans`](../../PhilosophyLean/FregeRussellBooks.lean#L10062)
+辅助引理　[`balanceTrans`](../../PhilosophyLean/FregeRussellBooks.lean#L10240)
 
 第一对同第二对平衡，第二对同第三对平衡，则首尾两对平衡。
 
@@ -7260,7 +7268,7 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 ### 2281
 
-辅助引理　[`addRight`](../../PhilosophyLean/FregeRussellBooks.lean#L10082)
+辅助引理　[`addRight`](../../PhilosophyLean/FregeRussellBooks.lean#L10260)
 
 若 x、y 平衡，给 z 分别加 x 和 y 所得的两对也平衡。
 
@@ -7268,11 +7276,11 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 ∀(z, x, y : Raw) . balanced(x, y) ⟶ balanced(addPair(z, x), addPair(z, y))
 ~~~
 
-**范围**　分量各加各的。还没有直接得到同时改动两边代表的结论。
+**范围**　分量逐项相加，先只换右边的代表。稍后用交换律处理左边的代表。
 
 ### 2282
 
-辅助引理　[`mulRight`](../../PhilosophyLean/FregeRussellBooks.lean#L10089)
+辅助引理　[`mulRight`](../../PhilosophyLean/FregeRussellBooks.lean#L10267)
 
 若 x、y 平衡，z 分别与 x 和 y 作对的乘法，所得两对仍平衡。
 
@@ -7284,7 +7292,7 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 ### 2283
 
-辅助引理　[`addPairComm`](../../PhilosophyLean/FregeRussellBooks.lean#L10100)
+辅助引理　[`addPairComm`](../../PhilosophyLean/FregeRussellBooks.lean#L10278)
 
 两对相加调换次序，所得原始对就相等。
 
@@ -7292,11 +7300,11 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 ∀(p, q : Raw) . addPair(p, q) = addPair(q, p)
 ~~~
 
-**范围**　两坐标分别依赖 M 的加法交换。尚不需拿平衡关系来认同。
+**范围**　用 M 的加法交换律可逐坐标证明相等。
 
 ### 2284
 
-辅助引理　[`mulPairComm`](../../PhilosophyLean/FregeRussellBooks.lean#L10102)
+辅助引理　[`mulPairComm`](../../PhilosophyLean/FregeRussellBooks.lean#L10280)
 
 两对相乘调换次序，两坐标都不变。
 
@@ -7308,7 +7316,7 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 ### 2285
 
-辅助引理　[`respect`](../../PhilosophyLean/FregeRussellBooks.lean#L10104)
+辅助引理　[`respect`](../../PhilosophyLean/FregeRussellBooks.lean#L10282)
 
 若某个对运算在原始对上可交换且固定左项时保持平衡，那么两个输入同时换为各自平衡的对，结果在商中相等。
 
@@ -7316,19 +7324,19 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 ∀(op : Raw → Raw → Raw) . (∀(p, q : Raw) . op(p, q) = op(q, p)) ⟶ (∀(z, x, y : Raw) . balanced(x, y) ⟶ balanced(op(z, x), op(z, y))) ⟶ (∀(x, y, z, w : Raw) . balanced(x, y) ⟶ balanced(z, w) ⟶ pair(op(x, z)) = pair(op(y, w)))
 ~~~
 
-**范围**　经交换把第一项的替换归入第二项的情形。没有说任意可在商上使用的运算都得满足这两个充分条件。
+**范围**　先借交换律把第一项的替换归到第二项，再用交加相等的传递性。
 
-## 把运算读回代表
+## 由非负段到段差
 
-[罗素第七章，第 74 页。回读弗雷格 §§95、104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=86>)
+[罗素第七章第 74 页。对读弗雷格 §§95、104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=86>)
 
 > extending our definitions to positive and negative real numbers
 
-罗素在这里一句带过有号扩充。以下用「a 减 b」读平衡类 net(a,b)，先不假设每个差都有一个正负分明的标准表示。
+罗素在这里简述可推广到正负实数。补证让 (a,b) 代表 a−b。先按段对计算，再按交加关系比较。把 X 写成 X−0，原先的非负段也就进入了段差的运算。
 
 ### 2286
 
-概念与条件　[`addNet`](../../PhilosophyLean/FregeRussellBooks.lean#L10127)
+概念与条件　[`addNet`](../../PhilosophyLean/FregeRussellBooks.lean#L10305)
 
 (a−b) 加 (c−d) 表为 (a＋c) 减 (b＋d)。
 
@@ -7340,7 +7348,7 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 ### 2287
 
-概念与条件　[`mulNet`](../../PhilosophyLean/FregeRussellBooks.lean#L10128)
+概念与条件　[`mulNet`](../../PhilosophyLean/FregeRussellBooks.lean#L10306)
 
 两个差相乘，第一项为 ac＋bd，第二项为 ad＋bc，取两项的差。
 
@@ -7352,7 +7360,7 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 ### 2288
 
-概念与条件　[`negNet`](../../PhilosophyLean/FregeRussellBooks.lean#L10130)
+概念与条件　[`negNet`](../../PhilosophyLean/FregeRussellBooks.lean#L10308)
 
 (a−b) 的相反数由交换两段得到。
 
@@ -7360,11 +7368,11 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 ∀(a, b : M) . −net(a, b) = net(b, a)
 ~~~
 
-**范围**　这是变号规定。相加会否成零另证。
+**范围**　变号作用在代表的两段上。由此可以证明一个差加上所得的相反数为零。
 
 ### 2289
 
-辅助引理　[`extS`](../../PhilosophyLean/FregeRussellBooks.lean#L10131)
+辅助引理　[`extS`](../../PhilosophyLean/FregeRussellBooks.lean#L10309)
 
 给定任意 S 中的量，总有两段使它是这两段的差。
 
@@ -7376,7 +7384,7 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 ### 2290
 
-辅助引理　[`sameInc`](../../PhilosophyLean/FregeRussellBooks.lean#L10134)
+辅助引理　[`sameInc`](../../PhilosophyLean/FregeRussellBooks.lean#L10312)
 
 将 X、Y 分别写成 X−0、Y−0，所指相同恰当原段相同。
 
@@ -7384,11 +7392,11 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 ∀(X, Y : M) . inc(X) = inc(Y) ↔ X = Y
 ~~~
 
-**范围**　若添加负的表示使不同旧段合并，便连旧等式也无法保持。
+**范围**　交加相等条件化为 X＋0＝Y＋0，由空段的加法性质回到 X＝Y。
 
 ### 2291
 
-辅助引理　[`incSum`](../../PhilosophyLean/FregeRussellBooks.lean#L10136)
+辅助引理　[`incSum`](../../PhilosophyLean/FregeRussellBooks.lean#L10314)
 
 把 X、Y 放入 S 相加，等于先求和再放入 S。
 
@@ -7400,7 +7408,7 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 ### 2292
 
-辅助引理　[`incProd`](../../PhilosophyLean/FregeRussellBooks.lean#L10139)
+辅助引理　[`incProd`](../../PhilosophyLean/FregeRussellBooks.lean#L10317)
 
 把 X、Y 放入 S 相乘，等于先求积再放入 S。
 
@@ -7410,17 +7418,17 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 **范围**　两项交叉积在这里有一个因子为空，第一项也须消掉加上的零。
 
-## 差的表示中的零和一
+## 段差中的零、一和相反数
 
-[弗雷格 §104，第 114 页，接 §§95–99](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
+[弗雷格 §§98–99，第 108–110 页，参 §104。对读罗素第七章第 74 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=132>)
 
-> Die Weise
+> auf anderweitig gegebene Operationen
 
-新数的存在与运算规律各有负担。先在 S 中逐项检查和、积及其单位。以下每一次都可以从差的代表返回段。
+§99 说应用一般的运算定理时，须先有已经给出的运算并证明它具有所需性质。这里的加乘按段差的代表定义。把代表展开，就能一项项查明零、一和变号的作用。
 
 ### 2293
 
-辅助引理　[`sumNull`](../../PhilosophyLean/FregeRussellBooks.lean#L10142)
+辅助引理　[`sumNull`](../../PhilosophyLean/FregeRussellBooks.lean#L10320)
 
 任意有符号量右加零不变。
 
@@ -7432,7 +7440,7 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 ### 2294
 
-辅助引理　[`commS`](../../PhilosophyLean/FregeRussellBooks.lean#L10146)
+辅助引理　[`commS`](../../PhilosophyLean/FregeRussellBooks.lean#L10324)
 
 任意两项在 S 中相加，调换次序结果相同。
 
@@ -7440,11 +7448,11 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 ∀(x, y : S) . x + y = y + x
 ~~~
 
-**范围**　通过取代表返回分量的交换。与从关系推出第 689 式可对看。
+**范围**　将两项写成段差，再交换被减段及减段各自的次序。
 
 ### 2295
 
-辅助引理　[`commP`](../../PhilosophyLean/FregeRussellBooks.lean#L10150)
+辅助引理　[`commP`](../../PhilosophyLean/FregeRussellBooks.lean#L10328)
 
 任意两项在 S 中相乘，调换次序结果相同。
 
@@ -7456,7 +7464,7 @@ X＋Z＝Y＋Z 且 p 属于 X，就有 p 属于 Y。
 
 ### 2296
 
-辅助引理　[`prodNull`](../../PhilosophyLean/FregeRussellBooks.lean#L10154)
+辅助引理　[`prodNull`](../../PhilosophyLean/FregeRussellBooks.lean#L10332)
 
 S 中任意一项右乘零，结果为零。
 
@@ -7464,11 +7472,11 @@ S 中任意一项右乘零，结果为零。
 ∀(x : S) . x · 0 = 0
 ~~~
 
-**范围**　两坐标的每个积都有空因子。不能由此取消共同因子零。
+**范围**　两坐标里出现的每个积都有一个因子是空段。
 
 ### 2297
 
-辅助引理　[`prodUnit`](../../PhilosophyLean/FregeRussellBooks.lean#L10158)
+辅助引理　[`prodUnit`](../../PhilosophyLean/FregeRussellBooks.lean#L10336)
 
 S 中任意一项右乘一，原值不变。
 
@@ -7480,7 +7488,7 @@ S 中任意一项右乘一，原值不变。
 
 ### 2298
 
-辅助引理　[`oppositeTwice`](../../PhilosophyLean/FregeRussellBooks.lean#L10162)
+辅助引理　[`oppositeTwice`](../../PhilosophyLean/FregeRussellBooks.lean#L10340)
 
 S 中任意一项两次取相反数就恢复原项。
 
@@ -7492,7 +7500,7 @@ S 中任意一项两次取相反数就恢复原项。
 
 ### 2299
 
-辅助引理　[`cancelS`](../../PhilosophyLean/FregeRussellBooks.lean#L10165)
+辅助引理　[`cancelS`](../../PhilosophyLean/FregeRussellBooks.lean#L10343)
 
 S 中任意一项加它的相反数等于零。
 
@@ -7502,17 +7510,17 @@ S 中任意一项加它的相反数等于零。
 
 **范围**　形如 (t,t) 的许多对都与空段对平衡，不要求它们本身是空段对。
 
-## 三项运算和非退化性
+## 段差的结合律和零、一的区别
 
-[§104，第 114 页。新数是否满足提出的要求](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
+[§104，第 114 页，参 §99。对读罗素第七章第 74 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)
 
 > unsern Anforderungen entspreche
 
-括号可否移动，先在同一运算的三项上查。给出分配时须分清原来的段和段的差。还要排除全域只剩一个值的情形。
+三项相加时两坐标各算一组。三项相乘时，把展开后的各项依符号归并，要同时用段的结合律和分配律。零和一可以由一以下的正分数辨开。
 
 ### 2300
 
-辅助引理　[`assocS`](../../PhilosophyLean/FregeRussellBooks.lean#L10170)
+辅助引理　[`assocS`](../../PhilosophyLean/FregeRussellBooks.lean#L10348)
 
 S 中三项相加满足结合律。
 
@@ -7524,7 +7532,7 @@ S 中三项相加满足结合律。
 
 ### 2301
 
-辅助引理　[`sumProd`](../../PhilosophyLean/FregeRussellBooks.lean#L10175)
+辅助引理　[`sumProd`](../../PhilosophyLean/FregeRussellBooks.lean#L10353)
 
 在非负段 M 上，X 与 Y 之和乘 Z，等于 XZ 加 YZ。
 
@@ -7532,11 +7540,11 @@ S 中三项相加满足结合律。
 ∀(X, Y, Z : M) . (X + Y) · Z = X · Z + Y · Z
 ~~~
 
-**范围**　利用交换把已有的另一侧分配律移过来。这里的参数没有负段。
+**范围**　把共同因子换到左边，用已证的分配律展开，再将它换到右边。
 
 ### 2302
 
-辅助引理　[`assocP`](../../PhilosophyLean/FregeRussellBooks.lean#L10177)
+辅助引理　[`assocP`](../../PhilosophyLean/FregeRussellBooks.lean#L10355)
 
 S 中三项相乘满足结合律。
 
@@ -7548,7 +7556,7 @@ S 中三项相乘满足结合律。
 
 ### 2303
 
-辅助引理　[`nontrivial`](../../PhilosophyLean/FregeRussellBooks.lean#L10189)
+辅助引理　[`nontrivial`](../../PhilosophyLean/FregeRussellBooks.lean#L10367)
 
 有符号量的一与零不相等。
 
@@ -7556,19 +7564,19 @@ S 中三项相乘满足结合律。
 (1 : Signed.S) ≠ 0
 ~~~
 
-**范围**　一以下有正分数可以作证。只验算几条恒等式会漏掉一切都同值的可能。
+**范围**　一的下段含有正分数，零的下段为空。两段嵌入 S 后仍可区分。
 
-## 在段外找差的起点
+## 由 Y 外的点构成 X 与 Y 的差
 
-[§§95–96，第 107 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_107>)
+[弗雷格 §§95–96，第 106–108 页，参 §104。对读罗素第七章第 72–74 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=130>)
 
 > Eindeutigkeit der Subtraction
 
-若有正分数 a 不在 Y 里而 a＋p 在 X 里，就准 p 进入余段。这里先查这个条件能不能构成段。即使 Y 没有末项也可这样做。
+若在 Y 外取到正有理点 a，而 a＋p 落在 X 内，就把 p 收入余段。即使 Y 没有末项，这个定义也能使用。以下先证它确实给出一个有界下段，再用来决定有符号量的正负。
 
 ### 2304
 
-辅助引理　[`remainderMove`](../../PhilosophyLean/FregeRussellBooks.lean#L10200)
+辅助引理　[`remainderMove`](../../PhilosophyLean/FregeRussellBooks.lean#L10378)
 
 p 和 q 指同一个正有理点，q 满足余段条件，则 p 也满足。
 
@@ -7580,7 +7588,7 @@ p 和 q 指同一个正有理点，q 满足余段条件，则 p 也满足。
 
 ### 2305
 
-辅助引理　[`remainderOpen`](../../PhilosophyLean/FregeRussellBooks.lean#L10203)
+辅助引理　[`remainderOpen`](../../PhilosophyLean/FregeRussellBooks.lean#L10381)
 
 p 满足余段条件，还有更大的正分数 q 也满足。
 
@@ -7592,7 +7600,7 @@ p 满足余段条件，还有更大的正分数 q 也满足。
 
 ### 2306
 
-辅助引理　[`remainderLess`](../../PhilosophyLean/FregeRussellBooks.lean#L10209)
+辅助引理　[`remainderLess`](../../PhilosophyLean/FregeRussellBooks.lean#L10387)
 
 p 小于 q 而 q 满足余段条件，则 p 也满足。
 
@@ -7600,11 +7608,11 @@ p 小于 q 而 q 满足余段条件，则 p 也满足。
 ∀(X, Y : M) (p, q : Pos) . lt(atRatio(p), atRatio(q)) ⟶ remainder(X, Y, q) ⟶ remainder(X, Y, p)
 ~~~
 
-**范围**　仍从原来 Y 外的 a 起步。走得短一点还在 X 里。
+**范围**　沿用原来 Y 外的 a，因 p＜q，所以 a＋p 仍在 X 内。
 
 ### 2307
 
-辅助引理　[`remainderIn`](../../PhilosophyLean/FregeRussellBooks.lean#L10214)
+辅助引理　[`remainderIn`](../../PhilosophyLean/FregeRussellBooks.lean#L10392)
 
 任何满足余段条件的 p 都属于 X。
 
@@ -7616,7 +7624,7 @@ p 小于 q 而 q 满足余段条件，则 p 也满足。
 
 ### 2308
 
-辅助引理　[`residueMem`](../../PhilosophyLean/FregeRussellBooks.lean#L10241)
+辅助引理　[`residueMem`](../../PhilosophyLean/FregeRussellBooks.lean#L10419)
 
 p 是构成的余段的成员，恰当能在 Y 外找到一个 a 使 a＋p 属于 X。
 
@@ -7630,7 +7638,7 @@ p 是构成的余段的成员，恰当能在 Y 外找到一个 a 使 a＋p 属�
 
 ### 2309
 
-辅助引理　[`cross`](../../PhilosophyLean/FregeRussellBooks.lean#L10245)
+辅助引理　[`cross`](../../PhilosophyLean/FregeRussellBooks.lean#L10423)
 
 若 p 已在 X 里，能找到一个 X 内的点 a，再走 p 就出了 X。
 
@@ -7642,7 +7650,7 @@ p 是构成的余段的成员，恰当能在 Y 外找到一个 a 使 a＋p 属�
 
 ### 2310
 
-推论　[`signCases`](../../PhilosophyLean/FregeRussellBooks.lean#L10274)
+推论　[`signCases`](../../PhilosophyLean/FregeRussellBooks.lean#L10452)
 
 每个有符号量有一个非负段作大小，自己等于这段嵌入后的值或其相反数。
 
@@ -7654,7 +7662,7 @@ p 是构成的余段的成员，恰当能在 Y 外找到一个 a 使 a＋p 属�
 
 ### 2311
 
-辅助引理　[`inhabited`](../../PhilosophyLean/FregeRussellBooks.lean#L10282)
+辅助引理　[`inhabited`](../../PhilosophyLean/FregeRussellBooks.lean#L10460)
 
 非负段只要不等于零就有一个正分数成员。
 
@@ -7664,29 +7672,29 @@ p 是构成的余段的成员，恰当能在 Y 外找到一个 a 使 a＋p 属�
 
 **范围**　从与空段不同取得一点，再读回分数名。它将给倒数段提供上界。
 
-## 倒数有无边界
+## 倒数段的上界
 
-[§102，第 111–112 页。把可除性放回定义的域](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_111>)
+[§102，第 111–112 页，参 §104。对读罗素第七章第 72–74 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
 
 > die Division
 
-若有 X 外的一个正有理点 a，使 pa 小于一，就让 p 进入倒数的候选段。X 内只须有一点 u，候选项便都小于 1/u。给空段作同一尝试就失去这项限制。
+若有 X 外的正比 a 使 pa 小于一，就取 p 作倒数段的成员。X 内只须有一个点 u，所有这样的 p 就都小于 1/u。随后还须找出足够靠近的内外两点，才能证明 X 与倒数段的积包含小于一的每个正比。
 
 ### 2312
 
-辅助引理　[`inverseLess`](../../PhilosophyLean/FregeRussellBooks.lean#L10290)
+辅助引理　[`inverseLess`](../../PhilosophyLean/FregeRussellBooks.lean#L10468)
 
-p 比 q 小，q 通过倒数条件，p 也通过。
+若 p＜q，且 q 满足倒数段的条件，p 也满足。
 
 ~~~text
 ∀(X : M) (p, q : Pos) . lt(atRatio(p), atRatio(q)) ⟶ inverseEntry(X, q) ⟶ inverseEntry(X, p)
 ~~~
 
-**范围**　共用 X 外的一点 a，使用正因子保持严格大小。
+**范围**　共用 X 外的一点 a，由 a 为正可知 pa＜qa。
 
 ### 2313
 
-辅助引理　[`reciprocalTest`](../../PhilosophyLean/FregeRussellBooks.lean#L10294)
+辅助引理　[`reciprocalTest`](../../PhilosophyLean/FregeRussellBooks.lean#L10472)
 
 pa 小于一，恰当 p 小于 1/a。
 
@@ -7694,13 +7702,13 @@ pa 小于一，恰当 p 小于 1/a。
 ∀(a, p : Pos) . lt(atRatio(times(p, a)), atRatio(onePos)) ↔ lt(atRatio(p), atRatio(over(onePos, a)))
 ~~~
 
-**范围**　移项只在正分数内进行。这里还没有调用待求的段的倒数。
+**范围**　这里只比较正分数的积和商。所用的 1/a 是一个正分数。
 
 ### 2314
 
-辅助引理　[`inverseOpen`](../../PhilosophyLean/FregeRussellBooks.lean#L10298)
+辅助引理　[`inverseOpen`](../../PhilosophyLean/FregeRussellBooks.lean#L10476)
 
-若 p 通过倒数条件，仍有更大的正分数通过。
+若 p 满足倒数段的条件，仍有更大的比满足。
 
 ~~~text
 ∀(X : M) (p : Pos) . inverseEntry(X, p) ⟶ (∃(q : Pos) . inverseEntry(X, q) ∧ lt(atRatio(p), atRatio(q)))
@@ -7710,7 +7718,7 @@ pa 小于一，恰当 p 小于 1/a。
 
 ### 2315
 
-辅助引理　[`inverseMem`](../../PhilosophyLean/FregeRussellBooks.lean#L10313)
+辅助引理　[`inverseMem`](../../PhilosophyLean/FregeRussellBooks.lean#L10491)
 
 给定 X 非零，p 进入已构成的倒数段，恰当有 X 外 a 使 pa 小于一。
 
@@ -7724,7 +7732,7 @@ pa 小于一，恰当 p 小于 1/a。
 
 ### 2316
 
-辅助引理　[`bracketAt`](../../PhilosophyLean/FregeRussellBooks.lean#L10323)
+辅助引理　[`bracketAt`](../../PhilosophyLean/FregeRussellBooks.lean#L10501)
 
 给定非零 X 和任一小于一的正分数 p，可找到内点 x、外点 a 使 ap 小于 x。
 
@@ -7732,19 +7740,19 @@ pa 小于一，恰当 p 小于 1/a。
 ∀(X : M) (p : Pos) . X ≠ 0 ⟶ lt(atRatio(p), atRatio(onePos)) ⟶ (∃(x, a : Pos) . has(X, x) ∧ ¬has(X, a) ∧ lt(atRatio(times(a, p)), atRatio(x)))
 ~~~
 
-**范围**　从一内点选小步长 d，让走完 d 再乘 p 仍低于原点。这对更大内点仍有效，若永远找不到出段的这一步便同有界性矛盾。
+**范围**　从段中一点 u 选正步长 d，使 (u＋d)p＜u。从更大的内点走 d 步后再乘 p 仍低于出发点。若始终不会越出原段，就同有界性矛盾。
 
-## 给有符号量作除法
+## 有符号量的乘法逆元
 
-[《算术基础》§102，第 111 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_111>)
+[弗雷格 §102，第 111–112 页，参 §104。对读罗素第七章第 74 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
 
 > die Division
 
-在非负量里得到非零段的倒数以后，遇到负的除数还得让变号和乘法相处。以下四步适用于段差构造的 S。
+非零的非负段已有倒数。若除数为其相反数，将倒数也取相反数，两项的积仍为一。商的唯一性随后可由乘法逆元推出。
 
 ### 2317
 
-辅助引理　[`twoNeg`](../../PhilosophyLean/FregeRussellBooks.lean#L10380)
+辅助引理　[`twoNeg`](../../PhilosophyLean/FregeRussellBooks.lean#L10558)
 
 两项同时变号再相乘，乘积不变。
 
@@ -7756,7 +7764,7 @@ pa 小于一，恰当 p 小于 1/a。
 
 ### 2318
 
-辅助引理　[`negLeft`](../../PhilosophyLean/FregeRussellBooks.lean#L10384)
+辅助引理　[`negLeft`](../../PhilosophyLean/FregeRussellBooks.lean#L10562)
 
 只让第一项变号，乘积就变成原来乘积的相反数。
 
@@ -7764,11 +7772,11 @@ pa 小于一，恰当 p 小于 1/a。
 ∀(x, y : S) . −x · y = −(x · y)
 ~~~
 
-**范围**　坐标的两组积恰好互换。还不能直接把这个结论用于任意只写了乘号的结构。
+**范围**　交换第一个因子的两段，乘积中同号与异号的两组积恰好互换。
 
 ### 2319
 
-推论　[`fieldInverse`](../../PhilosophyLean/FregeRussellBooks.lean#L10388)
+推论　[`fieldInverse`](../../PhilosophyLean/FregeRussellBooks.lean#L10566)
 
 S 中任何非零量都有一个右乘后得一的量。
 
@@ -7780,7 +7788,7 @@ S 中任何非零量都有一个右乘后得一的量。
 
 ### 2320
 
-推论　[`cancelP`](../../PhilosophyLean/FregeRussellBooks.lean#L10396)
+推论　[`cancelP`](../../PhilosophyLean/FregeRussellBooks.lean#L10574)
 
 同一非零量左乘两项所得相同，则两项本来就相同。
 
@@ -7788,19 +7796,19 @@ S 中任何非零量都有一个右乘后得一的量。
 ∀(x, y, z : S) . x ≠ 0 ⟶ x · y = x · z ⟶ y = z
 ~~~
 
-**范围**　用逆元、结合律和交换律消掉共同因子。因子为零时，零和一给反例。
+**范围**　给等式两边同乘逆元，再用乘法结合律和交换律。
 
-## 由平方回到两个坐标
+## 平方和为零与两坐标各自为零
 
-[§§100–102，第 111 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
+[弗雷格 §§100–102，第 110–112 页。对读罗素第七章第 75–76 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=134>)
 
 > Gleichheit der reellen Theile
 
-在实量上要先知道两项平方之和什么时候是零，才能给不全为零的复数对求逆。取实轴嵌入 x ↦ (x,0)，还需核对旧的运算。
+用共轭求逆，要以实部和虚部的平方和作分母。以下从非负段出发证明这个分母只在两个坐标都为零时消失。再用坐标积算出 i 的平方，检查 x 写作 (x,0) 后仍有哪些等式成立。
 
 ### 2321
 
-辅助引理　[`squareNonnegative`](../../PhilosophyLean/FregeRussellBooks.lean#L10409)
+辅助引理　[`squareNonnegative`](../../PhilosophyLean/FregeRussellBooks.lean#L10587)
 
 S 中每个平方都等于某个非负段嵌入后的值。
 
@@ -7808,11 +7816,11 @@ S 中每个平方都等于某个非负段嵌入后的值。
 ∀(x : S) . ∃(X : M) . x · x = inc(X)
 ~~~
 
-**范围**　把负的情况化到非负段，利用两项同时变号。没有断言每个段都已取得平方根。
+**范围**　把任一量表示为一个非负段或其相反数，再用两因子同时变号的等式。
 
 ### 2322
 
-辅助引理　[`positiveSum`](../../PhilosophyLean/FregeRussellBooks.lean#L10413)
+辅助引理　[`positiveSum`](../../PhilosophyLean/FregeRussellBooks.lean#L10591)
 
 两个非负段嵌入后相加得零，则两段都为空。
 
@@ -7820,11 +7828,11 @@ S 中每个平方都等于某个非负段嵌入后的值。
 ∀(A, B : M) . inc(A) + inc(B) = 0 ⟶ A = 0 ∧ B = 0
 ~~~
 
-**范围**　因为和段包含各原段。允许相反数的一般 S 加法没有这条性质。
+**范围**　和段包含各原段，故和段为空时两原段都为空。
 
 ### 2323
 
-推论　[`sumSquares`](../../PhilosophyLean/FregeRussellBooks.lean#L10418)
+推论　[`sumSquares`](../../PhilosophyLean/FregeRussellBooks.lean#L10596)
 
 两项平方和为零，当且仅当两项都为零。
 
@@ -7836,7 +7844,7 @@ S 中每个平方都等于某个非负段嵌入后的值。
 
 ### 2324
 
-推论　[`complexTest`](../../PhilosophyLean/FregeRussellBooks.lean#L10441)
+推论　[`complexTest`](../../PhilosophyLean/FregeRussellBooks.lean#L10619)
 
 (0,1) 的平方为 (−1,0)。实轴嵌入保持并反映相等，还保持加法、乘法。
 
@@ -7846,17 +7854,17 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 
 **范围**　四项结论都在 S 的有序对里。把 x 简写作复数的 (x,0) 可转移这些判断。罗素第 76 页还提醒两种对象有别。
 
-## 同一个非负比的不同写法
+## 非负分数的不同写法
 
-[罗素第七章，第 72 页，兼看弗雷格 §104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
+[罗素第七章第 72–74 页。对读弗雷格 §104](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
 
 > corresponding to that ratio
 
-从分子可以为零、分母用第二项加一表示的数对转入 M。零单配空段，其余取对应正有理点的下段。
+由分子可为零、分母为第二项加一的数对转入 M。零专取空段，正分数取相应有理点以下的全体正比。统一的相等条件仍是分数的交叉乘积相等。
 
 ### 2325
 
-辅助引理　[`downEq`](../../PhilosophyLean/FregeRussellBooks.lean#L10471)
+辅助引理　[`downEq`](../../PhilosophyLean/FregeRussellBooks.lean#L10649)
 
 两个 M 相等，恰当所带的下段相等。
 
@@ -7868,7 +7876,7 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 
 ### 2326
 
-辅助引理　[`magnitudeEq`](../../PhilosophyLean/FregeRussellBooks.lean#L10473)
+辅助引理　[`magnitudeEq`](../../PhilosophyLean/FregeRussellBooks.lean#L10651)
 
 两分数名构成同一非负段，恰当交叉乘积相等。
 
@@ -7876,11 +7884,11 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 ∀(p, q : Pair) . magnitude(p) = magnitude(q) ↔ π₁(p) · den(q) = π₁(q) · den(p)
 ~~~
 
-**范围**　也处理分子为零。不能要求给出逐字相同的自然数对。
+**范围**　分子为零时，交叉乘积相等迫使另一边的分子也为零。两边的段此时都为空。
 
 ### 2327
 
-辅助引理　[`magnitudeZero`](../../PhilosophyLean/FregeRussellBooks.lean#L10476)
+辅助引理　[`magnitudeZero`](../../PhilosophyLean/FregeRussellBooks.lean#L10654)
 
 分子为零时，所得量就是空段。
 
@@ -7892,7 +7900,7 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 
 ### 2328
 
-概念与条件　[`magnitudePos`](../../PhilosophyLean/FregeRussellBooks.lean#L10481)
+概念与条件　[`magnitudePos`](../../PhilosophyLean/FregeRussellBooks.lean#L10659)
 
 若分子为正，所得量就是相应正分数点的开下段。
 
@@ -7904,7 +7912,7 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 
 ### 2329
 
-辅助引理　[`sameBelow`](../../PhilosophyLean/FregeRussellBooks.lean#L10484)
+辅助引理　[`sameBelow`](../../PhilosophyLean/FregeRussellBooks.lean#L10662)
 
 若两正分数的分子和分母各自相同，各自的下段就相同。
 
@@ -7912,11 +7920,11 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 ∀(p, q : Pos) . m(p) = m(q) ⟶ n(p) = n(q) ⟶ below(p) = below(q)
 ~~~
 
-**范围**　这里只给足够条件，未将分子同分母逐项相等当作必要条件。
+**范围**　需要按同一通分算法读回段时，可直接用这个充分条件。一般的等值条件见交叉相乘。
 
 ### 2330
 
-辅助引理　[`addChange`](../../PhilosophyLean/FregeRussellBooks.lean#L10487)
+辅助引理　[`addChange`](../../PhilosophyLean/FregeRussellBooks.lean#L10665)
 
 把和的分数名转为段，得到两原名对应的段之和。
 
@@ -7928,7 +7936,7 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 
 ### 2331
 
-辅助引理　[`mulChange`](../../PhilosophyLean/FregeRussellBooks.lean#L10501)
+辅助引理　[`mulChange`](../../PhilosophyLean/FregeRussellBooks.lean#L10679)
 
 把积的分数名转为段，得到两原名对应的段之积。
 
@@ -7938,17 +7946,17 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 
 **范围**　有一个分子为零就由空段处理。正分数部分另用积段的双向比较。
 
-## 从自然数到分母为一的下段
+## 个数与度量数的区别
 
-[《算术基本规律》卷二 §157，第 155–156 页。与罗素第 72 页对读](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=473>)
+[《算术基本规律》卷二 §157，第 155–156 页。对读罗素第七章第 71–72 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=473>)
 
-> die Anzahlen
+> Da die Anzahlen nicht Verhältnisse sind
 
-弗雷格在此把计数的数和作度量的实数分开。这里把 n 送到按 n/1 取得的段，考察这道换算保留什么。另见量论补证末尾的两种名字。
+弗雷格说个数回答某类对象有多少，实数作为度量数表示某量相对于单位量有多大。第 156 页连两个领域的零和一也分开。罗素同样分别说整数 n、比 n/1 和相应的段。以下演算给出从自然数到非负段的映射，把三种写法之间可以保留的等式列明。
 
 ### 2332
 
-辅助引理　[`wholeEq`](../../PhilosophyLean/FregeRussellBooks.lean#L10517)
+辅助引理　[`wholeEq`](../../PhilosophyLean/FregeRussellBooks.lean#L10695)
 
 两个自然数的段相等，当且仅当两个自然数相等。
 
@@ -7956,11 +7964,11 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 ∀(m, n : ℕ) . whole(m) = whole(n) ↔ m = n
 ~~~
 
-**范围**　这给出一种不合并旧值的映射。没有推出计数 n 就是那个段。
+**范围**　用分母一得到的段逐一表示自然数。证明用的是这一映射的单射性条件。
 
 ### 2333
 
-辅助引理　[`wholePlus`](../../PhilosophyLean/FregeRussellBooks.lean#L10519)
+辅助引理　[`wholePlus`](../../PhilosophyLean/FregeRussellBooks.lean#L10697)
 
 先取自然数各自的段再相加，与先作自然数加法再取段相同。
 
@@ -7972,7 +7980,7 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 
 ### 2334
 
-辅助引理　[`wholeTimes`](../../PhilosophyLean/FregeRussellBooks.lean#L10523)
+辅助引理　[`wholeTimes`](../../PhilosophyLean/FregeRussellBooks.lean#L10701)
 
 自然数的积所配的段等于两段之积。
 
@@ -7984,7 +7992,7 @@ pairProduct(rules, imag(1), imag(1)) = real(−1) ∧ (∀(x, y : S) . real(x) =
 
 ### 2335
 
-辅助引理　[`wholeNull`](../../PhilosophyLean/FregeRussellBooks.lean#L10527)
+辅助引理　[`wholeNull`](../../PhilosophyLean/FregeRussellBooks.lean#L10705)
 
 零所对应的段是空段。
 
@@ -7996,7 +8004,7 @@ whole(0) = 0
 
 ### 2336
 
-辅助引理　[`wholeUnit`](../../PhilosophyLean/FregeRussellBooks.lean#L10528)
+辅助引理　[`wholeUnit`](../../PhilosophyLean/FregeRussellBooks.lean#L10706)
 
 一所对应的段是 M 的乘法单位。
 
@@ -8006,17 +8014,17 @@ whole(1) = 1
 
 **范围**　这个段含有所有小于一的正比，一个也不能是段内的最大点。
 
-## 在同一坐标上检验不同数名
+## 由坐标相等到数名的替换
 
-[《算术基础》§109，第 119 页，回看 §104](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_119>)
+[《算术基础》§109，第 119 页，回看 §§63–68、104](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=142>)
 
 > den Inhalt eines Wiedererkennungsurtheils
 
-拿一个差和一个比来比较，再把带加法、变号和乘法的名字合在一起。只为这个语言规定读法，不能把数名之外的一切句子预先算进来。
+一对自然数作差名或作分数名，可以先核对它所指的值，再在和式、积式与变号中替换。若允许旧名还指称数以外的对象，补证另给出这些旧名的解释，并约定它们同数名的比较。
 
 ### 2337
 
-辅助引理　[`integerFraction`](../../PhilosophyLean/FregeRussellBooks.lean#L10558)
+辅助引理　[`integerFraction`](../../PhilosophyLean/FregeRussellBooks.lean#L10736)
 
 以 (a,b) 写整数差，以 (c,d) 写分数。它们在 S 中相等恰当 c＋b(d＋1)＝a(d＋1)。
 
@@ -8028,31 +8036,31 @@ whole(1) = 1
 
 ### 2338
 
-辅助引理　[`calculations`](../../PhilosophyLean/FregeRussellBooks.lean#L10619)
+辅助引理　[`calculations`](../../PhilosophyLean/FregeRussellBooks.lean#L10797)
 
-名字相加、变号、相乘后取值，等于对所有原值分别作坐标加法、两项变号和坐标乘法。
+两个名字组成和式或积式，或将第一个名字变号，所得值分别是坐标和、坐标积或第一个值各坐标的相反数。
 
 ~~~text
 ∀(x, y : Name) . denote(add(x, y)) = pairSum(rules, denote(x), denote(y)) ∧ denote(minus(x)) = ⟨−π₁(denote(x)), −π₂(denote(x))⟩ ∧ denote(multiply(x, y)) = pairProduct(rules, denote(x), denote(y))
 ~~~
 
-**范围**　合成式的值用两个段对算出。乘法用已验证的 S 坐标版本。
+**范围**　先取各名字所表示的段对，再按 S 的两坐标运算。
 
 ### 2339
 
-推论　[`replaceNames`](../../PhilosophyLean/FregeRussellBooks.lean#L10625)
+推论　[`replaceNames`](../../PhilosophyLean/FregeRussellBooks.lean#L10803)
 
-若 x 同 u、y 同 v 都通过再认检验，则两种写法的和、第一项的相反数、两项的积也各自通过。
+若 x 与 u、y 与 v 各自同值，则 x 与 y 的和、积同 u 与 v 的和、积也各自同值。x 与 u 的相反数仍同值。
 
 ~~~text
 ∀(x, y, u, v : Name) . test(x, u) ⟶ test(y, v) ⟶ test(add(x, y), add(u, v)) ∧ test(minus(x), minus(u)) ∧ test(multiply(x, y), multiply(u, v))
 ~~~
 
-**范围**　替换后可以有完全不同的名字树。这里只覆盖所列的三类构造。
+**范围**　所用的替换遍及和、积、变号三种构造。
 
 ### 2340
 
-辅助引理　[`oldFaithful`](../../PhilosophyLean/FregeRussellBooks.lean#L10671)
+辅助引理　[`oldFaithful`](../../PhilosophyLean/FregeRussellBooks.lean#L10849)
 
 旧值若预分为自然数与另一类对象，转入新域后相等恰当原值相等。
 
@@ -8060,31 +8068,31 @@ whole(1) = 1
 ∀(B : 𝒰) (x, y : Old(B)) . oldValue(x) = oldValue(y) ↔ x = y
 ~~~
 
-**范围**　自然数放在实轴，其余对象仍在分开的分支。旧值不等于旧名字，两个名字原可同指。
+**范围**　把自然数映到实轴上，其余对象保留在另一类。所给的旧名解释允许两个名字同指。
 
 ### 2341
 
-推论　[`mixedExact`](../../PhilosophyLean/FregeRussellBooks.lean#L10695)
+推论　[`mixedExact`](../../PhilosophyLean/FregeRussellBooks.lean#L10873)
 
-对任意给旧名赋这种旧值的函数，旧旧、新新、两种新旧次序的检查都恰好实现为合域中的相等。
+给定旧名的解释，无论两边同为旧名、同为新名，还是各占一边，相等条件恰是它们在共同论域中取同一值。
 
 ~~~text
 ∀(B, O : 𝒰) (old : O → Old(B)) . presents(mixed(old), combine(old))
 ~~~
 
-**范围**　混合检查已规定另一类对象与每个数名均不同。这里不能再拿这个结果说明怎样从头判定某人是非数。
+**范围**　对原已归作非数的旧名，定义规定它同每个新数名相异。
 
-## 由平移规定次序
+## 以平移表示大小关系
 
-[《算术基本规律》卷二 §173，第 169 页。用 S 检验一种实例](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=487>)
+[《算术基本规律》卷二 §173，第 169 页，定义 X 前。对读罗素第七章第 72–73 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=487>)
 
-> Positivklasse
+> a wird grösser als
 
-这里先在构造好的 S 中规定，x 加某非负段能到 y，就记 x≤y。后在量论补证中，以平移关系的合成和反转重读严格比较。原书的关系条件不预设这套坐标。
+弗雷格以 a 同 b 的逆关系合成所得的关系为正来解释 a 大于 b。补证先在段差 S 中给出平移的模型。从 x 加一个非负段可到 y，记作 x≤y。这里允许增量为零。回到非负段上，此次序恰好是包含关系，因而可用段的并求上确界。
 
 ### 2342
 
-辅助引理　[`addCancel`](../../PhilosophyLean/FregeRussellBooks.lean#L10730)
+辅助引理　[`addCancel`](../../PhilosophyLean/FregeRussellBooks.lean#L10908)
 
 x＋y 与 x＋z 相等，就有 y＝z。
 
@@ -8096,19 +8104,19 @@ x＋y 与 x＋z 相等，就有 y＝z。
 
 ### 2343
 
-辅助引理　[`shift`](../../PhilosophyLean/FregeRussellBooks.lean#L10735)
+辅助引理　[`shift`](../../PhilosophyLean/FregeRussellBooks.lean#L10913)
 
-给两项同时左加 a 后前者不大于后者，恰当前者原来不大于后者。
+同加 a 后有 a＋x≤a＋y，当且仅当原先有 x≤y。
 
 ~~~text
 ∀(a, x, y : S) . le(a + x, a + y) ↔ le(x, y)
 ~~~
 
-**范围**　同一非负增量可以沿用。反方向用相加可消去。
+**范围**　沿用同一非负增量。反向用到加法消去律。
 
 ### 2344
 
-辅助引理　[`selfLe`](../../PhilosophyLean/FregeRussellBooks.lean#L10742)
+辅助引理　[`selfLe`](../../PhilosophyLean/FregeRussellBooks.lean#L10920)
 
 每个有符号量都不大于自己。
 
@@ -8120,7 +8128,7 @@ x＋y 与 x＋z 相等，就有 y＝z。
 
 ### 2345
 
-辅助引理　[`chain`](../../PhilosophyLean/FregeRussellBooks.lean#L10743)
+辅助引理　[`chain`](../../PhilosophyLean/FregeRussellBooks.lean#L10921)
 
 若 x≤y、y≤z，则 x≤z。
 
@@ -8132,7 +8140,7 @@ x＋y 与 x＋z 相等，就有 y＝z。
 
 ### 2346
 
-辅助引理　[`antisymm`](../../PhilosophyLean/FregeRussellBooks.lean#L10747)
+辅助引理　[`antisymm`](../../PhilosophyLean/FregeRussellBooks.lean#L10925)
 
 若 x≤y 且 y≤x，则 x＝y。
 
@@ -8144,7 +8152,7 @@ x＋y 与 x＋z 相等，就有 y＝z。
 
 ### 2347
 
-辅助引理　[`comparable`](../../PhilosophyLean/FregeRussellBooks.lean#L10755)
+辅助引理　[`comparable`](../../PhilosophyLean/FregeRussellBooks.lean#L10933)
 
 对任意 x、y，有 x≤y 或 y≤x。
 
@@ -8156,7 +8164,7 @@ x＋y 与 x＋z 相等，就有 y＝z。
 
 ### 2348
 
-辅助引理　[`multPositive`](../../PhilosophyLean/FregeRussellBooks.lean#L10763)
+辅助引理　[`multPositive`](../../PhilosophyLean/FregeRussellBooks.lean#L10941)
 
 两个非负量之积仍非负。
 
@@ -8164,11 +8172,11 @@ x＋y 与 x＋z 相等，就有 y＝z。
 ∀(x, y : S) . le(0, x) ⟶ le(0, y) ⟶ le(0, x · y)
 ~~~
 
-**范围**　名字中的 positive 在本式包括零。与量论正类的严格正要分开。
+**范围**　这里的假设允许零，§173 定义正类时另列零量。
 
 ### 2349
 
-辅助引理　[`asInclusion`](../../PhilosophyLean/FregeRussellBooks.lean#L10769)
+辅助引理　[`asInclusion`](../../PhilosophyLean/FregeRussellBooks.lean#L10947)
 
 两个非负段嵌入后前者不大于后者，恰当前段每个正有理点都在后段内。
 
@@ -8180,27 +8188,27 @@ x＋y 与 x＋z 相等，就有 y＝z。
 
 ### 2350
 
-推论　[`boundedUnion`](../../PhilosophyLean/FregeRussellBooks.lean#L10778)
+推论　[`boundedUnion`](../../PhilosophyLean/FregeRussellBooks.lean#L10956)
 
-一族非负段若受某一给定段控制，就有一个段是全族上界且不大于其他任何上界。
+一族非负段有给定的上界段时，存在一个段是它的上界且不大于其他任何上界。
 
 ~~~text
 ∀(P : M → Prop) (u : M) . (∀(X : M) . P(X) ⟶ le(inc(X), inc(u))) ⟶ (∃(L : M) . (∀(X : M) . P(X) ⟶ le(inc(X), inc(L))) ∧ (∀(Y : M) . (∀(X : M) . P(X) ⟶ le(inc(X), inc(Y))) ⟶ le(inc(L), inc(Y))))
 ~~~
 
-**范围**　取并。未要求族非空，因为在 M 中还有最小的空段。移到 S 就要另加非空条件。罗素第 73 页的段并还需留意是否允许全段。
+**范围**　取并段。空族也有最小上界，即空段。要求上界段，使并段仍有界。转到全体有符号量时须另加族非空的条件。
 
-## 有序对的加乘和第二坐标的字序
+## 两种乘积写法的第二坐标
 
-[罗素第七章，第 75–76 页，对照《算术基础》§100](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=87>)
+[罗素第七章第 75–76 页。对照弗雷格《算术基础》§100 第 111 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=87>)
 
 > their product is to be the couple
 
-罗素用有序对解释加乘。记第一对为 (x,y)，第二对为 (u,v)，将第二坐标照原顺序写作 xv＋uy。弗雷格同一位置作 xv＋yu，参见校记。
+将两个有序对写作 (x,y) 与 (u,v)。罗素的乘积第二坐标是 xv＋uy，弗雷格同一位置印 xv＋yu。下式沿用罗素的写法。已证 S 的乘法可交换，因而在这组标量上两种写法相等。随后由这套运算求单位元与逆元。
 
 ### 2351
 
-辅助引理　[`sumOpposite`](../../PhilosophyLean/FregeRussellBooks.lean#L12129)
+辅助引理　[`sumOpposite`](../../PhilosophyLean/FregeRussellBooks.lean#L12319)
 
 两项之和的相反数等于两项各自取相反数再相加。
 
@@ -8212,7 +8220,7 @@ x＋y 与 x＋z 相等，就有 y＝z。
 
 ### 2352
 
-辅助引理　[`negSecond`](../../PhilosophyLean/FregeRussellBooks.lean#L12136)
+辅助引理　[`negSecond`](../../PhilosophyLean/FregeRussellBooks.lean#L12326)
 
 S 上若只使第二因子变号，结果等于把积变号。
 
@@ -8224,7 +8232,7 @@ S 上若只使第二因子变号，结果等于把积变号。
 
 ### 2353
 
-辅助引理　[`rightSpread`](../../PhilosophyLean/FregeRussellBooks.lean#L12137)
+辅助引理　[`rightSpread`](../../PhilosophyLean/FregeRussellBooks.lean#L12327)
 
 在 S 上，和右乘一项等于各自右乘再相加。
 
@@ -8232,11 +8240,11 @@ S 上若只使第二因子变号，结果等于把积变号。
 ∀(x, y, z : S) . (x + y) · z = x · z + y · z
 ~~~
 
-**范围**　这才是对有符号量的一侧分配。前面的同类结果还有只在 M 上说的版本。
+**范围**　这里的三个因子都属于 S。先前在 M 中的同一规律用于构造 S 的运算。
 
 ### 2354
 
-概念与条件　[`scalarCoordinates`](../../PhilosophyLean/FregeRussellBooks.lean#L12142)
+概念与条件　[`scalarCoordinates`](../../PhilosophyLean/FregeRussellBooks.lean#L12332)
 
 计算 (x,y) 乘 (u,v)，得到 (xu＋(−yv),xv＋uy)。
 
@@ -8248,7 +8256,7 @@ S 上若只使第二因子变号，结果等于把积变号。
 
 ### 2355
 
-推论　[`complexComm`](../../PhilosophyLean/FregeRussellBooks.lean#L12152)
+推论　[`complexComm`](../../PhilosophyLean/FregeRussellBooks.lean#L12342)
 
 任意两个复坐标对相乘可以交换次序。
 
@@ -8256,11 +8264,11 @@ S 上若只使第二因子变号，结果等于把积变号。
 ∀(a, b : Complex) . pairProduct(rules, a, b) = pairProduct(rules, b, a)
 ~~~
 
-**范围**　第一坐标用标量乘法的交换，第二坐标还会调换加数。无须先假定所有对运算都能交换。
+**范围**　第一坐标用标量乘法的交换律，第二坐标还需调换两个加数的位置。
 
 ### 2356
 
-推论　[`complexUnits`](../../PhilosophyLean/FregeRussellBooks.lean#L12166)
+推论　[`complexUnits`](../../PhilosophyLean/FregeRussellBooks.lean#L12356)
 
 每个复坐标对右乘实一保持自身，右乘实零得到实零，实一与实零不同。
 
@@ -8272,19 +8280,19 @@ S 上若只使第二因子变号，结果等于把积变号。
 
 ### 2357
 
-推论　[`complexGroup`](../../PhilosophyLean/FregeRussellBooks.lean#L12176)
+推论　[`complexGroup`](../../PhilosophyLean/FregeRussellBooks.lean#L12366)
 
-对加法满足结合与交换，实零作右单位，两坐标各自变号便给出右逆。
+有序对的加法满足结合律和交换律，实零为右单位，两坐标各自变号所得的数对是右加法逆元。
 
 ~~~text
 ∀(a, b, c : Complex) . pairSum(rules, pairSum(rules, a, b), c) = pairSum(rules, a, pairSum(rules, b, c)) ∧ pairSum(rules, a, b) = pairSum(rules, b, a) ∧ pairSum(rules, a, real(0)) = a ∧ pairSum(rules, a, ⟨−π₁(a), −π₂(a)⟩) = real(0)
 ~~~
 
-**范围**　四条只关于加法。尤其不能把逐坐标取负当成乘法求逆。
+**范围**　逐坐标使用段差的加法律，所得变号公式给出求相反数的方法。
 
 ### 2358
 
-推论　[`allCoordinates`](../../PhilosophyLean/FregeRussellBooks.lean#L12201)
+推论　[`allCoordinates`](../../PhilosophyLean/FregeRussellBooks.lean#L12391)
 
 对每个复坐标对，都有一个能读出它的数名。
 
@@ -8292,4 +8300,4 @@ S 上若只使第二因子变号，结果等于把积变号。
 ∀(z : Complex) . ∃(n : Name) . denote(n) = z
 ~~~
 
-**范围**　允许四个任意非负段直接作名字参数。这个满射并未列出一套人能逐个印出来的所有名字。
+**范围**　可用四个任意非负段作名字的参数。实部、虚部各取一对段作差，合起来就是所求的名字。

@@ -208,81 +208,81 @@
   },
   "C22": {
     "theorem": "PhilosophyLean.HegelLogic.unmediatedBeginning",
-    "reading": "An analysis of the representation of a beginning can turn up a relation between what is already there and what is yet to be. Taking this concrete unity as the immediate beginning would presuppose the mediation that produced it. At GW 11, 38 Hegel says that the beginning is to be no result.",
+    "reading": "On page 33 Hegel considers a determination relative to something else and a distinction within the beginning itself. Each would relate different terms, introducing mediation. On pages 36–38 he considers an analysis of the familiar representation of a beginning. The concrete unity disclosed by the analysis already presupposes a movement of mediation.",
     "additional": [
       "PhilosophyLean.RevisitHegel.beginningWithOpenModes"
     ],
     "back_translation": "在给定的规定分析下，若开端没有中介，就不存在属于其内容的规定。",
-    "scope_note": "分析把规定所作的区分分为对外的区别与内部差别，要求每项规定至少占一种，每种区分都须有相应中介。附证放开分类的数目，仍要求对每项规定都能找出一项需要中介的区分。",
-    "locator": "GW 11, 33, 36–38, the argument from the absolute beginning",
-    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-11"
+    "scope_note": "每一规定都须引入对外或内部的区别，每一种区别都涉及中介。在排除这些中介的条件下，开端没有任何这样的规定。附证 beginningWithOpenModes 将这一步推广到任意多种区别。",
+    "locator": "GW 11, 33, 36–38",
+    "edition_url": "https://hegel.idealismedition.com/text?work=gw-11"
   },
   "C23": {
     "theorem": "PhilosophyLean.HegelLogic.fromOpeningToSameness",
-    "reading": "The descriptions of pure being and pure nothing each withhold determinate content. Agreement on the recorded marks follows. The names still occupy different places in the exposition.",
+    "reading": "Section A describes pure being as empty intuition and empty thought. Section B says that intuiting or thinking nothing has a meaning. It identifies this very intuition or thinking as empty, just as in the account of pure being. The proof takes the absence of any determinate content in pure nothing as a premise from section B.",
     "additional": [
       "PhilosophyLean.RevisitHegel.forcedDestination"
     ],
     "back_translation": "若纯有按给定分析没有中介，纯无又没有任何规定，则两者同具相同内容，且找不到一个纯无具备而纯有缺少的规定。",
-    "scope_note": "纯有的内容为空是从开端分析和无中介推出的。纯无的内容为空另列作前提，依据是纯无段对空的直观与思维的说明。逐一比对规定还未涉及过渡。",
-    "locator": "GW 11, 33, 43–45, from the absolute beginning to sameness of content",
-    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-11"
+    "scope_note": "纯有的无规定性由第 33 页的开端论证得到，纯无的无规定性另从第 44 页取作前提。两者在逐项比较所列规定时相同。",
+    "locator": "GW 11, 33, 43–44",
+    "edition_url": "https://hegel.idealismedition.com/text?work=gw-11"
   },
   "C24": {
     "theorem": "PhilosophyLean.HegelLogic.transitionUnderdetermined",
-    "reading": "At GW 11, 44–45 Hegel says that being and nothing have each already passed into the other. He insists on their absolute distinction and the immediate vanishing of each in its opposite. The test asks what can be inferred from agreement on a list of determinations when no rule connects that list to the transition relation.",
+    "reading": "Hegel writes that each has already passed into the other. Each vanishes immediately in its opposite, and their truth is this movement. On page 49 he treats the proposition expressing sameness as containing both determinations in their distinction. The formal test fixes a list of marks and varies an independently supplied relation on two positions.",
     "additional": [
       "PhilosophyLean.RevisitHegel.forcedDestination",
       "PhilosophyLean.RevisitHegel.twoPositions"
     ],
     "back_translation": "存在一种赋值，使有和无具有相同内容。另可找到两种关系，一种有两个方向的过渡，另一种不具备这两个方向。",
-    "scope_note": "公式中第二种关系只须并非两向同时成立。证明选的是两个方向都不通的见证，还把两处内容取空。范围检验改用相同的非空内容。若只剩两个位置，另要求处处有去处且不得停在原位，附证已能推出双向通达，无须比较内容。",
-    "locator": "GW 11, 44–45, sameness of content and transition",
-    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-11"
+    "scope_note": "两处同具空的内容。证明另给两种关系，分别联系内容相同而位置有别的两项和内容相同且位置相同的两项。由此一项双向通达，另一项并不双向通达。黑格尔在第 44 页正面写出各自立即消逝在对方中，补证 vanishingInTheOther 直接取这一句为前提。",
+    "locator": "GW 11, 44, 49–51",
+    "edition_url": "https://hegel.idealismedition.com/text?work=gw-11"
   },
   "C25": {
-    "theorem": "PhilosophyLean.Frege.Book.Series.newBoundary",
-    "reading": "Frege questions the idea that an analytic judgment merely extracts a mark from a subject concept. His geometrical comparison concerns the boundaries drawn by definitions. The footnote also covers disjunction. The test with zero and one uses earlier definitions to illustrate that argument.",
+    "theorem": "PhilosophyLean.Frege.Book.Series.boundaryFromConstituentMarks",
+    "reading": "In §88 Frege represents a concept defined by coordinate marks by the common part of their regions. The double-asterisk note on p. 100 also covers disjunction. In the local reconstruction a point is on a boundary if membership changes relative to that point in every neighbourhood. Intersection lets one combine the two neighbourhoods on which the constituents are constant.",
     "additional": [],
-    "back_translation": "若每个给定标志对零与一的判定相同，就不能用这些标志构成一个条件，使它恰好识别有前驱的对象。",
-    "scope_note": "Marks 从各个标志出发，有限次用合取和析取组合。一紧接零，零却没有直接前项。若初始标志一概不能区分零和一，这两种组合都划不出所求的边界。",
-    "locator": "§88, pp. 100–101, especially p. 100 n. ** (Gutenberg n. 103). Compare §§74–78",
+    "back_translation": "给定一点及其邻域，邻域能两两取交。若有限次取交、并所得的区域在此点有边界，就有一项实际用到的标志也在此点有边界。",
+    "scope_note": "将界点写为每个邻域内都有一点同本点的归属不同。若两项各在一个邻域中归属不变，它们在两个邻域的交内都不变，因而合取、析取也不变。逐层回推到原有标志。",
+    "locator": "§88, pp. 99–101, especially p. 100 n. ** (Gutenberg n. 103)",
     "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C26": {
-    "theorem": "PhilosophyLean.Frege.Book.Neighbourhood.richerTest",
-    "reading": "Frege names continuity as a case in which the determinations work together. This pair of functions is our example of how assigning the same range can fail to capture the way inputs and outputs covary.",
+    "theorem": "PhilosophyLean.Frege.Book.Definitions.universalAndExistentialJudgments",
+    "reading": "Frege considers a universal affirmative in which the predicate concept might be contained in the subject concept. He asks how that account would apply to an existential judgment. We use his statement in §53 about affirming existence to compare the two forms. One counts exceptions to a universal, the other counts instances of a conjunction.",
     "additional": [],
-    "back_translation": "在这个二元坐标例里，每个由取值标志组成的测试对两个投影给出相同结果。第一个投影在指定点连续，第二个却不连续。",
-    "scope_note": "标志只问某个值能否取到。两投影都能取到两个值。在（假，假）处，任一输入邻域都含（假，真），第一坐标不变而第二坐标已变。此例中的邻域和测试族由我们选定。",
-    "locator": "§88, p. 100. Modern neighbourhood model of the continuity example",
+    "back_translation": "「每个 F 都是 P」相当于「是 F 而非 P」的数为零。「有的 F 是 P」相当于「既是 F 也是 P」的数非零。",
+    "scope_note": "把 §53 的存在说法用于 §88 提到的两种句式。第一句排除反例，第二句要有共同实例。由前一概念为空恢复全称肯定时使用经典推理。",
+    "locator": "§§53, 88, pp. 64–65, 99–100. Compare §§74–75, pp. 87–89",
     "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C27": {
-    "theorem": "PhilosophyLean.Frege.Book.Neighbourhood.composite",
-    "reading": "Frege names continuity as a fruitful definition whose determinations work together. In this modern test a neighbourhood in the final space determines the choice of an intermediate neighbourhood, which in turn sets the task for the first map. Frege gives no neighbourhood proof of composition in §§88–90.",
+    "theorem": "PhilosophyLean.Frege.Book.Definitions.successionByDeletingFromTheGivenConcept",
+    "reading": "The concept in the definition of immediate succession in §76 is quantified over. Given that the number of G immediately follows the number of F, choose the concept H and the instance a furnished by that definition. A matching sends a to an instance of G. Deleting the two matched objects permits G itself to supply the witness, an application here of the combination of definitions discussed in §88.",
     "additional": [],
-    "back_translation": "若第一个函数在给定点连续，第二个函数在第一函数给出的像点连续，则它们的复合在原点连续。",
-    "scope_note": "从终点逐次选回中间邻域和起点邻域就得到复合的条件。式中的三个集合族甚至无须满足通常的邻域系公理。",
-    "locator": "§§88–90, pp. 100–103. Modern composition test",
+    "back_translation": "G 的数紧接在 F 的数之后，恰当能在 G 之下取出一项，使余下的概念与 F 等数。",
+    "scope_note": "§76 给出的见证可以是另一个与 G 等数的概念。借配对把原来取出的对象移到 G 下，两端各去一项，余下的仍可配齐，才得到关于指定的 G 的说法。",
+    "locator": "§§73, 76, 78, pp. 85–86, 89–92. Read with §88, p. 101",
     "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C28": {
-    "theorem": "PhilosophyLean.Frege.Book.Neighbourhood.inverseImage",
-    "reading": "In our reconstruction of the example in §88 the order of the quantifiers matters. Replacing a neighbourhood contained in an inverse image with the whole inverse image uses upward closure. This is a requirement of the chosen mathematical language.",
+    "theorem": "PhilosophyLean.Frege.Book.Definitions.selfSuccessionAndInfinity",
+    "reading": "Section 83 requires that no finite number follow itself. Frege says in §84 that the number of finite numbers does follow itself. Taking the same concept in both places of the preceding deletion criterion gives a route to this conclusion. In same-domain counting, pair the finite numbers with their successors and delete zero.",
     "additional": [],
-    "back_translation": "若一个点的邻域向扩大后的集合封闭，则函数在该点连续，当且仅当像点的每个邻域取逆像后都是原点的邻域。",
-    "scope_note": "原点指给定的 x。从逆像含有一个输入邻域到逆像本身也是邻域，这一方向可用扩大封闭。反向只须拿逆像本身作见证。",
-    "locator": "§§88, 90, pp. 100–103. Inverse images in the modern reconstruction",
+    "back_translation": "能从 F 下去掉一项仍与 F 等数，恰当 F 的数紧接自身而且不在有限数列中。",
+    "scope_note": "用同一个 F 占据紧接两端的概念位置，再由 §83 的无环性排除有限。反向只用自接。§84 说 ∞₁ 跟随自身。这里取「有限数」为 F，删去零，即可补出紧接自身这一步。",
+    "locator": "§§76, 83–84, pp. 89–90, 95–97. Compare §88, p. 101",
     "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C29": {
-    "theorem": "PhilosophyLean.Frege.Book.Neighbourhood.expansionLimit",
-    "reading": "The singleton family tests our abbreviation in case 28. It deliberately lacks upward closure. At §90 Frege is assessing the work still required to show that arithmetic is analytic. The example below concerns only our modern rendering of continuity.",
+    "theorem": "PhilosophyLean.Frege.Book.Definitions.nestedSegmentsOfFiniteNumbers",
+    "reading": "Frege cites the last numbered formula of the Begriffsschrift for the comparison of two terms following the same starting point. Apply it to finite numbers following zero. Membership in a series also includes identity, so the possibility of a term equal to zero needs a separate step. The inclusion of one series in the other is a consequence drawn here.",
     "additional": [],
-    "back_translation": "能给二元域选一个邻域族，使恒等映射在指定点按上述逐个选取的定义连续，但某个目标邻域的逆像不属于这个族。",
-    "scope_note": "证明中输入集合必须含本点而不含另一点。输出取全域，逆像也是全域，虽含合格的单点集合，自己却不合格。这个集合族缺少通常邻域系的扩大封闭。",
-    "locator": "§90, pp. 102–103. Modern test of an omitted closure condition",
+    "back_translation": "任给两个有限数，取分别以它们为末项的系列，总有一段包含在另一段中。",
+    "scope_note": "§91 引式 133 说的是共同起点以后的两项可比较。这里用在从零起的列。若一项正是零，须另取 §81 允许相同的条款。其余情形由该式和跟随的传递得到包含。",
+    "locator": "§§81–83, 91, pp. 94–96, 103–104. See also Begriffsschrift (1879), pp. 86–87, formula (133)",
     "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C30": {
@@ -332,53 +332,53 @@
   },
   "C35": {
     "theorem": "PhilosophyLean.TractatusProjection.usableRule",
-    "reading": "At 4.011–4.0141 Wittgenstein starts from the appearance of a printed sentence and turns to notation, the record, the musical thought and sound waves. A general rule of projection accounts for their internal similarity. We isolate the condition under which the same record always gives the same specified information.",
+    "reading": "At 4.011 a printed proposition hardly looks like a picture. Musical notation is another instance. Even sharps and flats, the apparent irregularities of 4.013, picture what they express. At 4.0141 the musician reads a symphony from a score. Given the signs and what is to be read, a function that does this exists just when the same signs always give the same content.",
     "additional": [
       "Passages.Projection.fromGroove"
     ],
-    "back_translation": "从实际出现的记录能读出指定资料，当且仅当任意两个场合只要记录相同，资料也相同。",
-    "scope_note": "读法只须在实际生成的记录上成功，其他输入可以不给结果。若相同记录总对应相同资料，就能从每种已出现的记录中选一个产生它的场合作代表，按代表给出读法。音乐家实际使用的投射规则还要说明怎样读谱和写谱。",
-    "locator": "4.01–4.0141, German PDF 110–111, English PDF 41–42",
+    "back_translation": "要有一种读法能从实际产生的每份记录读出所记的内容，充要条件是只要记录一样，所记的内容也一样。",
+    "scope_note": "读法只须在实际生成的记录上成功，其他输入可以不给结果。证明从产生同一记录的场合中任选一次作代表，取得这样的函数。音乐家读谱本有通则可循。附证从刻纹写成总谱，再从谱读回交响曲。",
+    "locator": "4.011–4.0141, German pp. 62–64",
     "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C36": {
     "theorem": "PhilosophyLean.TractatusProjection.discAndScore",
-    "reading": "The musician reads a symphony from a score and a symphony can be derived from the groove. Applying the rule of projection gives notation again. We add a stronger question about retaining every distinction of the two inscriptions under translation.",
+    "reading": "At 4.0141 the symphony can be derived both from the score and from the line on the record. The last sentence gives a translation from notation to record. If we specify what counts as the same notation and the same groove under translation, we can state the condition for translating in both directions just for instances of one symphony.",
     "additional": [
       "Passages.Projection.returnToNotation"
     ],
-    "back_translation": "若刻纹和谱面各自足以读出乐曲，它们能相互恢复，当且仅当在演奏同一乐曲的任意两个场合，刻纹相同恰好等价于谱面相同。",
-    "scope_note": "两种记录都已能分清不同作品。要逐项互相恢复，还须在同一作品之内保留完全相同的区别。4.0141 从刻纹循规则再写成谱。附证给出从作品写回的那份谱。",
-    "locator": "4.0141, the record, the symphony and the score",
+    "back_translation": "若从刻纹和谱都能读出交响曲，那么两者可相互读出，恰在记录同一交响曲的各个场合中，刻纹相同等价于谱相同时。",
+    "scope_note": "给定这两种记法，交响曲不同，谱必不同，刻纹也必不同。所以只需考察同一交响曲的各个场合。附证把总谱译成唱片的记法，再循刻纹经交响曲写回谱，说明来回之后仍能从谱读出原曲。",
+    "locator": "4.014–4.0141, German p. 64",
     "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C37": {
-    "theorem": "PhilosophyLean.TractatusProjection.oneWorkTwoSpellings",
-    "reading": "Wittgenstein describes deriving the score again by the first rule. We give the score one extra feature representing a choice of notation. Only the first feature is needed to recover the work. The example tests the stronger editorial demand that a transcription reproduce the particular spelling as well.",
+    "theorem": "PhilosophyLean.TractatusProjection.scoreFromTheSymphony",
+    "reading": "At 4.0141 the 1921 printing, p. 213, has only a reference to supplement no. 72. In the 1922 passage one derives the symphony from the line on the gramophone record and then derives the score again by the first rule. Here that rule projects the symphony into notation. Reading the resulting score must yield the symphony the musician started with.",
     "additional": [
       "Passages.Projection.exactOnProjected"
     ],
-    "back_translation": "把谱面记作两个二值特征，刻纹只记录第一个。两种记录都能确定第一项，刻纹却不能确定整个有序对。",
-    "scope_note": "同一作品可用两种写法。附证另给一种约定的写谱法。按此法写后再读，读到的仍是原作。重写后仍得原谱，当且仅当这份谱本来就是该法可以写出的谱。",
-    "locator": "4.0141–4.016, the meaning of recovery",
+    "back_translation": "设循刻纹能得到所录的交响曲，依投射规则写成的谱又能读回所写的交响曲。于是从刻纹就能得到按这条规则写成的总谱。读这份谱，所得与循刻纹所得相同。两份这样的谱相同，恰在交响曲相同时。",
+    "scope_note": "按指定的投射规则写成的谱可以直接由刻纹取得。因为读谱能读回乐曲，相同的谱也就给出相同的交响曲。附证再说明从谱出发走完一趟，重得原谱的充要条件是这份谱本来就能依该规则写出。",
+    "locator": "4.0141, German p. 64",
     "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C38": {
     "theorem": "PhilosophyLean.Tractatus.senseInclusion",
-    "reading": "At 5.12 the 1922 German text makes the truth grounds of the second proposition, q, truth grounds of the first, p. The 1921 printing on p. 229 puts the two ordinals in the opposite order. The 1922 order agrees with 5.11. When p follows from q, 5.122 places the sense of p within the sense of q.",
+    "reading": "At 5.12 the 1922 German text makes all truth-grounds of the second proposition, q, truth-grounds of the first, p. The 1921 printing on p. 229 interchanges the ordinals. The 1922 order agrees with 5.11. When p follows from q, 5.122 places the sense of p within the sense of q.",
     "additional": [],
-    "back_translation": "以排除的赋值表示内容时，从单独的 q 能推出 p，当且仅当 p 的内容包含在 q 的内容中。",
-    "scope_note": "依 1922 年版，令 q 真的每个赋值也令 p 真。改用被排除的赋值表示内容，包含方向随取补而反转。5.12 用 wenn 引出一个条件，式中的充要关系来自对单前提推出与内容包含的定义。",
-    "locator": "5.11–5.122, German PDF pp. 127–128. Compare the 1921 printing, p. 229",
+    "back_translation": "以句子排除的可能表示它的内容，从 q 推出 p，恰在 p 的内容包含于 q 的内容中时。",
+    "scope_note": "依 1922 年版，令 q 真的每个赋值也令 p 真。参照 4.463，以被排除的赋值表示内容，包含方向便随取补而反转。5.12 用 wenn 引出一个条件，式中的充要关系来自对单前提推出与内容包含的定义。",
+    "locator": "5.11–5.122, German pp. 104–106. See also 4.463",
     "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C39": {
     "theorem": "PhilosophyLean.TractatusTable.commonAssertion",
-    "reading": "The conjunction at 5.1241 illustrates how a single proposition can affirm both propositions. The qualification concerning sense motivates checking that the proposed conjunction can be true and can be false.",
+    "reading": "By 5.124 a proposition affirms every proposition that follows from it. The conjunction at 5.1241 affirms both p and q. The next sentence calls them opposed if no meaningful proposition affirms both. We use 4.46–4.463 to interpret that qualification in terms of having both a true case and a false case.",
     "additional": [],
-    "back_translation": "若 p 既能真又能假，则存在一个既能真又能假且同时推出 p、q 的命题，当且仅当有一个赋值同时使 p 和 q 成立。",
-    "scope_note": "只要能给出一个使 p、q 同真的赋值，合取就可真。另取一个使 p 为假的赋值，合取就可假，无须另行假定 q 也可假。这里参照 4.46，把有意义（sinnvoll）具体化为既可能真也可能假。",
-    "locator": "5.11–5.1241, English PDF 58–59, German PDF 127–128",
+    "back_translation": "若 p 能真也能假，就有一个能真能假的句子同时推出 p、q，当且仅当 p、q 有共同的真值根据。",
+    "scope_note": "参照 4.46–4.463，把有意义（sinnvoll）落实为能真也能假。若有一个这样的句子同时肯定两者，从它取一个真例就得到共同根据。反过来用合取，拿共同根据作它的真例，再取 p 的一个假例作它的假例。",
+    "locator": "5.124–5.1241, German p. 106. See also 4.46–4.463",
     "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C40": {

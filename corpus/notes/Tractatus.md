@@ -8,21 +8,31 @@
 
 ## 一句有意义所依赖的事　2.0211、2.0212
 
-没有实体，句子有无意义就得依赖另一个句子是否为真。这是[原段](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=37>)陈述的条件关系。紧接着谈能否构成一个可以真也可以假的图像。先让 q 在某一赋值下为假。若原句有意义须 q 为真，就找到了原句不能有意义的一处。`necessaryOnly` 把这个方向单独取出。把它换成 q 为真足以让原句有意义，原句可在所有赋值下仍有意义，见 `sufficientOnly`。主库有用双条件来演算的地方，其中往回的一半可以省去。两条演算都把「依赖」解释到逐个赋值的条件，尚须从原段另读出实体与图像的关系。
+若世界没有实体，一个命题有无意义便依赖另一命题是否为真。[2.0211–2.0212](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=37>) 随即说，这样就无从构成一幅可真也可假的世界图像。依 2.22–2.222，拿图同实在相比较，已经预设了图所表现的意义。现在设这幅图须在另一命题 q 为真时才有意义。取使 q 为假的情形，图便在这里失去可供比较的意义。`necessaryOnly` 只取这一步。[2892](entries/10-Wittgenstein.md#2892) 把使 q 为假的情形和图像无论与实情相合与否都得有意义这两个条件一同写出。
 
-2.02331 谈用共同的性质和描述提到特定对象。沿用主库的命题语言，每写完一个公式，只用过有限多个记号。反过来，若能列出有限项，在每项上照目标的情形取肯定或否定，再把它们合取，就能写出这幅描述。`byFiniteMarks` 把「能单独挑出」与「若干项合起来足以区别」相连。至少要给一个指标，因为这套语法没有零元常项。候选对象列得完时，可逐个取出一项区别，见 `finiteAlternatives`。若候选无穷，给每个对象单独一个记号，留目标一物在所有项上为假，目标同每个别物都有差异。写成的任一句只用了有限项，还能找到一物在这些项上全假。这一处正好显出从逐物区别到一句描述之间所需的条件。
+再读 [3.24](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=51>)。说到一个复合物，即使复合物不存在，命题也只是为假。循 2.0201，取一句肯定陈述，拆成描述这复合物的 q 和对成分有所陈述的 p，把两句合取。这里 q 已在句中。它一旦落空，就有了整句的一个假例。只要另有 q、p 同真的情形，整句仍是有真有假的。`falseWithSense` 接用 [2897](entries/10-Wittgenstein.md#2897) 说明这两句话。现在随 q 而变的是整句的真假。
 
-## 两个 F 在式中各做什么　3.333
+2.02331 说，一件东西有别物没有的性质，就可用描述把它挑出来。另有一物同它共有一切性质时，反倒指不出究竟是哪一件。用给定的一批性质作记号，`byFiniteMarks` 考察可凭哪些记号单独挑出一件。一个有限公式只用有限个记号。反过来，若有限多项已足以区别目标和其他各物，照目标在每一项上的情形取肯定或否定，再合取起来，就得到了描述。这套语法没有零元常项，至少得有一个记号可用。若候选物能列完，便可逐个指出与目标有别的一项，见 `finiteAlternatives`。
 
-[1921 年第 209–210 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=25>)先假设 F(fx) 可以充当自己的自项。在 F(F(fx)) 内，一个位置写作 G(fz)，另一个位置写作 H(G(fz))。读末行时会遇到一次跳换。替掉的式子还带着 fx，替入的印成 `(Eg): E(gu) . gu=Fu` 一类的字样，另有括号和手写痕迹。[1922 年第 56–57 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=59>)用 φ(fx) 和 ψ(φ(fx)) 说明内外位置，最后改以 F(F(u)) 和 `(∃φ): F(φu) . φu=Fu` 相对。[1933 年第 56 页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=60>)也可核看。
+[2917](entries/10-Wittgenstein.md#2917) 再让目标有编号的全部性质，其余第 n 件物只缺第 n 项。每给一个有限公式，就能在它所用的编号之外找一个 n。这件物在用到的每一项上都与目标相合，公式也就分不开它们。这里限制了描述能用的手段。若可把「具有全部这些性质」用一句话说出，目标已被单独挑出。4.2211 谈无穷复杂的世界，5.501 也容许用一条法则给出一个系列。
 
-让内层从自项给出值，外层检验这个值。`print1921` 暂将前一 E 读成存在，另把 E(gu) 记为一个待定的检验。即使已经容许取到与 Fu 同值的 gu，等价仍取决于外层对 F(fx) 的检验和这个检验对 Fu 的结果是否相同。后印本让两边的自项与外层检验分别一致，见证又允许取内层那个函数，就得到 `print1922`。`threeReadings` 把这三处各放开一次。等值式能工作的条件到这里才写清。用两个有类型的位置重述原段，本身已经采纳了它对函数记号的分析。
+## 函数式中两个 F 的不同位置　3.333
+
+[1921 年第 209–210 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=25>)先假设 F(fx) 可以充当自己的自变量。在 F(F(fx)) 内，一个位置写作 G(fz)，另一个位置写作 H(G(fz))。读末行时会遇到一次跳换。替掉的式子还带着 fx，替入的印成 `(Eg): E(gu) . gu=Fu` 一类的字样，另有括号和手写痕迹。[1922 年第 56–57 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=59>)用 φ(fx) 和 ψ(φ(fx)) 说明内外位置，最后改以 F(F(u)) 和 `(∃φ): F(φu) . φu=Fu` 相对。[1933 年第 56 页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=60>)也可核看。
+
+让内层从自变量给出值，外层判定这个值是否满足条件。`print1921` 暂将前一 E 读成存在，另把 E(gu) 记为一个待定的检验。即使已经容许取到与 Fu 同值的 gu，等价仍取决于外层对 F(fx) 的检验和这个检验对 Fu 的结果是否相同。后印本让两边的自变量与外层检验分别一致，见证又允许取内层那个函数，就得到 `print1922`。`threeReadings` 把这三处各放开一次。等值式能工作的条件到这里才写清。用两个有类型的位置重述原段，本身已经采纳了它对函数记号的分析。
+
+## 从总谱读出交响曲　4.014、4.0141
+
+[1921 年第 213 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=29>) 已有 4.014，说唱片、乐思、乐谱、声波彼此处在摹画的内在关系中，逻辑构造相同。4.0141 在这里仅印「(Siehe Ergänzung Nr. 72.)」。从这份扫描的刊页 185–262 中没有找到所指的第 72 号补文。关于规则的措辞据 [1922 年德文第 64 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=67>)。
+
+音乐家能依规则由总谱得到交响曲。书中又说，可由唱片刻纹得到交响曲，再照先前的规则（*nach der ersten Regel*）推出总谱。第二句称这条规则为把交响曲投射到音符语言的投射法则。末句说它是从音符语言到唱片语言的翻译规则。前一条路经交响曲，后一条路写明了翻译的方向。[2980](entries/10-Wittgenstein.md#2980) 按前一条路，给出由刻纹得到的那份谱和从这份谱再读出的交响曲。[3183](entries/10-Wittgenstein.md#3183) 按末句从谱译到唱片。两边都把依规则所得的表示当作比较的单位。
 
 ## 词典和一条关系链　4.025、4.1252
 
-[1922 年第 68–69 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=71>)的括号列出词典翻译的成分。德文的 Zeit-, Eigenschafts- und Bindewörter 包括动词、形容词和连词，英语列的是 adverbs 和 conjunctions。[1933 年英语第 69 页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=73>)仍这样列。书中翻译一个新句子的论点在于能重用句子成分。若要从括号取词类实例，须说明读的是哪一面。
+[1922 年第 68–69 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=71>)的括号列出词典翻译的成分。在名词（Substantiva，substantives）之后，德文的 Zeit-, Eigenschafts- und Bindewörter 列出动词、形容词和连词，英语接着列的是副词和连词（adverbs and conjunctions）。[1933 年英语第 69 页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=73>)仍这样列。书中翻译一个新句子的论点在于能重用句子成分。若要从括号取词类实例，须说明读的是哪一面。
 
-关系链的改动直接改变可达性。请依次读 [1921 年第 219 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=35>)、[1922 年德文第 82 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=85>)和[同版英文第 83 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=86>)。从 aRb 起，第二项经由 x，第三项在德文读 aRx、xRy、yRb。英文中间印 aRy。让 R 是自然数的直接后继关系，从 0 到 3 按德文正好三步。按英文，x 和 y 都必须等于 1，末步只能到 2。如果允许 x、y 同指，英文第三项与第二项等价。若按 5.532 那种以不同记号表示不同对象的写法处理，后继关系中连这个见证也没有。同版英文 [4.1273，第 87 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=90>)已用 xRy，[1933 年英文第 83 页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=87>)也印 xRy。主库 2999–3007 的递归读法可从这几处逐项核实。
+第三项里一个字母的改动，改变了这一项所说的关系。请依次读 [1921 年第 219 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=35>)、[1922 年德文第 82 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=85>)和[同版英文第 83 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=86>)。从 aRb 起，第二项经由 x，第三项在德文读 aRx、xRy、yRb。英文中间印 aRy。让 R 是自然数的直接后继关系，从 0 到 3 按德文正好三步。按英文，x 和 y 都必须等于 1，末步只能到 2。如果允许 x、y 同指，英文第三项与第二项等价。若按 5.532 那种以不同记号表示不同对象的写法处理，后继关系中连这个见证也没有。同版英文 [4.1273，第 87 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=90>)已用 xRy，[1933 年英文第 83 页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=87>)也印 xRy。主库 2999–3007 的递归读法可从这几处逐项核实。
 
 ## 包含的方向　4.442、5.101、5.11、5.12
 
@@ -40,6 +50,24 @@
 
 `halfExactly` 把两个句子各自用的赋值表交叉配全。条件为真的每一行都配到同一份第二张表，约掉第一张表的命中数，留下第二张表中所求句为真的比例。分母为正时，这一比例恰在第二张表真、假等数时为一半。两个不同的基本句在全表上满足这个条件。读 5.154 的白球黑球时，`pairedColours` 以逐一换色构成等分的一例。再单独记实际抽取序列，`draws` 可以列出任给长度的一色序列。这个划分也说明了往下说「我们所知道的」在计算中起的作用。
 
+## 「凡满足 f 的都是 a」的改写　5.532、5.5321
+
+[1921 年第 242 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=58>) 的 5.532 要写出两个位置取不同对象的情形，前面所否定的等式却印成 x = p，量词约束的仍是 x、y。[1922 年德文第 138–140 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=141>) 在此作 x = y。由此才可以按同值和异值两种情形，把罗素准许两个位置取同一对象的存在句改写成一个析取，见 [3054](entries/10-Wittgenstein.md#3054)。
+
+同一刊页下方 5.5321 的第一个改写式，铅字先写 fa，再排除两个不同的满足者。图上有划线，下面手写的式子在 fa 之前加上存在量词开头的条件。[1922 年德文第 140 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=143>) 由点号分组，改用括号是
+
+> ((∃x fx) ⊃ fa) ∧ ¬(∃x,y)(fx ∧ fy)。
+
+这里按 5.532 的记法，让 x、y 取不同值。[3055](entries/10-Wittgenstein.md#3055) 将此式同「凡满足 f 的都是 a」相对。已有一项满足时，条件句要求 fa，再由后一半排除其他满足者。若无一项满足，条件句与后一半仍同真。此时 1921 年的铅字式第一项 fa 为假，两个改写式就有区别了。紧接着的[第 243 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=59>) 和 1922 年德文第 140 页说「恰有一个 x 满足 f」，都把存在写成独立的一项。
+
+## 自蕴涵作假设　5.5351
+
+[5.5351](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=143>) 点明所谈的是罗素 1903 年 *The Principles of Mathematics*。[§14](<https://people.umass.edu/klement/pom/pom.html#sec14>) 以「苏格拉底是人」和「x 是人」为例。前者可填入要求命题的位置，后者只是命题函数。罗素在 [§16](<https://people.umass.edu/klement/pom/pom.html#sec16>) 又说，命题都蕴涵自身，不是命题的东西什么也不蕴涵，因而可用「p 蕴涵 p」来定义「p 是命题」。
+
+[§41 第 37 页](<https://people.umass.edu/klement/pom/pom.html#page37>) 的一个例子是同时断言 k 类命题的全部成员。按罗素所列的式子，对一切 x，若 x 蕴涵 x，则「x 属于 k」蕴涵 x。他在这里特意说明主蕴涵是形式的，前件、后件中的两个从属蕴涵都是实质的。若 x 不是命题，两个从属蕴涵便都假，主蕴涵的要求在这个 x 处就满足了。若 x 是命题，第一个从属蕴涵为真，便需要第二个也真。因此只要 x 属于 k，x 就得真。反过来，若 k 中各命题都真，那条全称条件也满足。
+
+与此直接相关的是罗素在同页写的「becomes false, but does not cease to be a proposition」。维特根斯坦在 5.5351 说的正是「nicht falsch, sondern unsinnig」。[3058](entries/10-Wittgenstein.md#3058) 先按罗素的规定把上面的推断写出来，再按 5.5351，规定蕴涵式的两个自变量都已经成句时，才能算出真值。在这种解释下，x 若没有命题的用法，前添的假设就没有真假可言，未加假设的「『x 属于 k』蕴涵 x」已是如此。
+
 ## 「我」与语言的界限　5.6、5.62、5.631–5.641
 
 [1921 年第 247 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=63>)、[1922 年德文第 150 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=153>)和[1933 年德文同页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=154>)，括号均见「der Sprache, die allein ich verstehe」。[1922 年第 151 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=154>)作「the language which only I understand」，[1933 年英语同页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=155>)省去 only。用通常「懂一门语言」的关系试译，排除别的懂者与排除我所懂的别种语言各有不同的量词，`focus` 给出两张小表。另见 `bareParenthesis`，省去限定后这两种排除都不能由余下的关系推出。这里用第二种量词校验汉译中「只」的位置，未把它当作德文另一版本。
@@ -51,6 +79,12 @@
 先固定同一行序 WW、FW、WF、FF。看[1921 年第 250–251 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=66>)第一幅已接出外线的图。上方外弧连的是左 W 和右 F，端外读 W。这一对取真，余下三对取假，合成 FFWF。下一页的说明是 p 与非 q。[1922 年第 158 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=161>)该处外端为 F，合成 WWFW，说明跟着写了 p ⊃ q。[1933 年第 158 页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=162>)可对看。
 
 末图则须认清字母。[1922 年第 160 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=163>)左 q 右 p，左项先取否定，合取之后整层再反转。按图得到 ¬(¬q ∧ p)，按解说得到 ¬(p ∧ ¬q)。[1933 年同页](<https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractatus-Logico_text.pdf#page=164>)和[早印本第 251 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=67>)可循线回读。`readLines` 核对两版第一图与末图，`diagramFormula` 将任意两个公式放进去。最后照书把 q 换成 p，末图恒真，早印本的第一图恒假。`substitute` 保留了这一步的先后。书中在这里给的是不含一般性记号的检验法。
+
+## 数学方法和等式　6.2341、6.24、6.241
+
+[1921 年第 256 页](<https://pure.mpg.de/rest/items/item_2407573_3/component/file_2563973/content#page=72>) 6.2341 首句指名罗素、怀特海和弗雷格，说他们没有理解数学方法的要点在于用等式工作。[1922 年德文第 170 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=173>) 将首句直接写成对数学方法的说明。两版往下都说，每个数学命题必须不言自明，所依据的就是这一方法。6.24 说等式表示可替换性，依等式逐次替换就能得到新的等式。
+
+[第 172 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=175>) 的 6.241 用先取 ν 次幂再取 μ 次幂来定义指数 ν×μ 所给的幂。一个乘积就此写成一个幂的幂。下面连续两行把同一个运算的两次又两次展成四次。[3119](entries/10-Wittgenstein.md#3119) 合写了其中几步。[3112–3116](entries/10-Wittgenstein.md#3112) 另把连写、取幂和替换各按规则写出，证明在所列的这些写法里，指数相同的两个式子确实能借逐步替换接起来。
 
 ## 图形上的记号　6.36111
 

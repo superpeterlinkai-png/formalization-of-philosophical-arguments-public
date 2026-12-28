@@ -51,7 +51,7 @@ namespace Projection
 /- TLP 4.013–4.0141. The given rule projects music into notation.
 An admissible notation must let the musician read the work back.
 A groove supplies the work to which the same rule can be applied.
-The projected inscriptions are kept distinct from individual manuscripts. -/
+Here read and write are the two directions of projection. -/
 variable {Score Work Groove : Type}
 structure Practice (Score Work Groove : Type) where
   read : Score → Work
@@ -71,7 +71,7 @@ theorem returnToNotation (p : Practice Score Work Groove) (s : Score) :
     p.read (transcribe p (p.record s)) = p.read s := by
   exact ⟨congrArg p.write (p.translation s), (fromGroove _ _).trans (p.translation s)⟩
 
--- Exact recovery is a further editorial demand. Specify its domain.
+-- Characterize the scores fixed by the translation through a recording.
 theorem exactOnProjected (p : Practice Score Work Groove) (s : Score) :
     transcribe p (p.record s) = s ↔ ∃ w, p.write w = s := by
   constructor

@@ -160,7 +160,7 @@
 
 ### being
 
-[遗稿〈与 Pünjer 谈存在〉续论，英译本第 63、65–67 页，尤见第 66 页](<https://spaceofreasons.netlify.app/courses/frege2025/Frege_Posthumous%20Writings%20searchable.pdf#page=41>) · [正文第 176 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L176) · [Lean 第 427 行](../arguments/Frege.lean#L427)
+[遗稿〈与 Pünjer 谈存在〉续论，英译本第 63、65–67 页，尤见第 66 页](<https://spaceofreasons.netlify.app/courses/frege2025/Frege_Posthumous%20Writings%20searchable.pdf#page=41>) · [正文第 182 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L182) · [Lean 第 427 行](../arguments/Frege.lean#L427)
 
 > must be superordinate to every concept
 
@@ -180,7 +180,7 @@
 
 ### roots
 
-[〈论概念与对象〉1892 年，印本第 199–200 页，四的平方根和三种分解](<https://de.wikisource.org/wiki/Ueber_Begriff_und_Gegenstand>) · [正文第 212 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L212) · [Lean 第 49 行](../arguments/Frege.lean#L49)
+[〈论概念与对象〉1892 年，印本第 199–200 页，四的平方根和三种分解](<https://de.wikisource.org/wiki/Ueber_Begriff_und_Gegenstand>) · [正文第 220 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L220) · [Lean 第 49 行](../arguments/Frege.lean#L49)
 
 > es gibt mindestens eine Quadratwurzel aus 4
 
@@ -208,7 +208,7 @@
 
 ### morning
 
-[〈论涵义与指称〉1892 年，印本第 27、32 页，晨星与暮星](<https://odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Ueber_Sinn_und_Bedeutung.pdf#page=4>) · [正文第 226 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L226) · [Lean 第 61 行](../arguments/Frege.lean#L61)
+[〈论涵义与指称〉1892 年，印本第 27、32 页，晨星与暮星](<https://odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Ueber_Sinn_und_Bedeutung.pdf#page=4>) · [正文第 234 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L234) · [Lean 第 61 行](../arguments/Frege.lean#L61)
 
 > könnte den einen Gedanken für wahr, den anderen für falsch halten
 
@@ -226,7 +226,7 @@
 
 ### odysseus
 
-[〈论涵义与指称〉1892 年，印本第 32–33 页，熟睡的奥德修斯](<https://odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Ueber_Sinn_und_Bedeutung.pdf#page=4>) · [正文第 230 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L230) · [Lean 第 79 行](../arguments/Frege.lean#L79)
+[〈论涵义与指称〉1892 年，印本第 32–33 页，熟睡的奥德修斯](<https://odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Ueber_Sinn_und_Bedeutung.pdf#page=4>) · [正文第 238 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L238) · [Lean 第 79 行](../arguments/Frege.lean#L79)
 
 > "Odysseus wurde tief schlafend in Ithaka ans Land gesetzt" hat offenbar einen Sinn
 
@@ -246,7 +246,7 @@
 
 ### copernicus
 
-[〈论涵义与指称〉1892 年，印本第 36–37 页，哥白尼的两个信念报告](<https://odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Ueber_Sinn_und_Bedeutung.pdf#page=7>) · [正文第 238 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L238) · [Lean 第 91 行](../arguments/Frege.lean#L91)
+[〈论涵义与指称〉1892 年，印本第 36–37 页，哥白尼的两个信念报告](<https://odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Ueber_Sinn_und_Bedeutung.pdf#page=7>) · [正文第 246 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L246) · [Lean 第 91 行](../arguments/Frege.lean#L91)
 
 > Kopernikus glaubte, daß die Bahnen der Planeten Kreise seien
 
@@ -274,7 +274,7 @@
 
 ### horizontalLaw
 
-[《算术基本规律》卷一 §§5–6，1893 年，第 9–10 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=46>) · [正文第 258 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L258) · [Lean 第 461 行](../arguments/Frege.lean#L461)
+[《算术基本规律》卷一 §§5–6，1893 年，第 9–10 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=46>) · [正文第 266 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L266) · [Lean 第 461 行](../arguments/Frege.lean#L461)
 
 > Wenn Δ ein Wahrheitswerth ist
 
@@ -292,7 +292,7 @@
 
 ### rename
 
-[《算术基本规律》卷一 §10，第 16–17 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=52>) · [正文第 262 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L262) · [Lean 第 478 行](../arguments/Frege.lean#L478)
+[《算术基本规律》卷一 §10，第 16–17 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=52>) · [正文第 270 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L270) · [Lean 第 478 行](../arguments/Frege.lean#L478)
 
 > Kennzeichen zur Wiedererkennung
 
@@ -310,7 +310,7 @@
 
 ### singleton
 
-[《算术基本规律》卷一 §10 注一，第 18 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=54>) · [正文第 264 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L264) · [Lean 第 503 行](../arguments/Frege.lean#L503)
+[《算术基本规律》卷一 §10 注一，第 18 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=54>) · [正文第 272 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L272) · [Lean 第 503 行](../arguments/Frege.lean#L503)
 
 > unsere Festsetzung so zu verallgemeinern, dass jeder Gegenstand
 
@@ -328,7 +328,7 @@
 
 ### article
 
-[《算术基本规律》卷一 §11，第 19 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=55>) · [正文第 266 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L266) · [Lean 第 527 行](../arguments/Frege.lean#L527)
+[《算术基本规律》卷一 §11，第 19 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=55>) · [正文第 274 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L274) · [Lean 第 527 行](../arguments/Frege.lean#L527)
 
 > das Argument selbst der Werth der Function
 
@@ -346,7 +346,7 @@
 
 ### enlarged
 
-[《算术基本规律》卷一 §31，第 49–50 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=85>) · [正文第 268 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L268) · [Lean 第 561 行](../arguments/Frege.lean#L561)
+[《算术基本规律》卷一 §31，第 49–50 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=85>) · [正文第 276 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L276) · [Lean 第 561 行](../arguments/Frege.lean#L561)
 
 > im voraus zu allen, die etwa noch eingeführt werden mögen
 
@@ -366,7 +366,7 @@
 
 ### distances
 
-[《算术基本规律》卷二 §§162–164，第 160–161 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ_djvu.txt>) · [正文第 286 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L286) · [Lean 第 135 行](../arguments/Frege.lean#L135)
+[《算术基本规律》卷二 §§162–164，第 160–161 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ_djvu.txt>) · [正文第 296 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L296) · [Lean 第 135 行](../arguments/Frege.lean#L135)
 
 > die Umkehrung einer Abstandsrelation der Umkehrung der Richtung
 
@@ -386,7 +386,7 @@
 
 ### collision
 
-[《算术基本规律》卷二，1903，后记 253–256 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ_djvu.txt>) · [正文第 302 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L302) · [Lean 第 107 行](../arguments/Frege.lean#L107)
+[《算术基本规律》卷二，1903，后记 253–256 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ_djvu.txt>) · [正文第 316 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L316) · [Lean 第 107 行](../arguments/Frege.lean#L107)
 
 > jeder unter den ersten Begriff fallende Gegenstand auch unter den zweiten falle
 
@@ -406,7 +406,7 @@
 
 ### direction
 
-[《算术基本规律》卷二后记，第 262 页 V′、Va、V′b、V′c 及第 263 页真值规定](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 312 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L312) · [Lean 第 785 行](../arguments/Frege.lean#L785)
+[《算术基本规律》卷二后记，第 262 页 V′、Va、V′b、V′c 及第 263 页真值规定](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 328 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L328) · [Lean 第 785 行](../arguments/Frege.lean#L785)
 
 > Aus diesem Gesetze folgt (Va)
 
@@ -424,7 +424,7 @@
 
 ### displaced
 
-[《算术基本规律》卷二，后记 262–263 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ_djvu.txt>) · [正文第 314 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L314) · [Lean 第 117 行](../arguments/Frege.lean#L117)
+[《算术基本规律》卷二，后记 262–263 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ_djvu.txt>) · [正文第 330 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L330) · [Lean 第 117 行](../arguments/Frege.lean#L117)
 
 > mit Ausnahme des Umfanges des ersten Begriffes
 
@@ -442,7 +442,7 @@
 
 ### movingCode
 
-[《算术基本规律》卷二后记，第 262 页右栏，V′、Va、V′b](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 322 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L322) · [Lean 第 707 行](../arguments/Frege.lean#L707)
+[《算术基本规律》卷二后记，第 262 页右栏，V′、Va、V′b](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 338 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L338) · [Lean 第 707 行](../arguments/Frege.lean#L707)
 
 > mit Ausnahme des Umfanges des ersten Begriffes
 
@@ -460,7 +460,7 @@
 
 ### bound
 
-[《算术基本规律》卷二后记第 262 页，所显示的 V′](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 322 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L322) · [Lean 第 764 行](../arguments/Frege.lean#L764)
+[《算术基本规律》卷二后记第 262 页，所显示的 V′](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 338 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L338) · [Lean 第 764 行](../arguments/Frege.lean#L764)
 
 > im Allgemeinen übertragen, gelangen wir zu dem Grundgesetze
 
@@ -478,7 +478,7 @@
 
 ### twoObjects
 
-[《算术基本规律》卷二后记第 262–263 页，式 V′b、V′c](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 324 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L324) · [Lean 第 749 行](../arguments/Frege.lean#L749)
+[《算术基本规律》卷二后记第 262–263 页，式 V′b、V′c](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 340 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L340) · [Lean 第 749 行](../arguments/Frege.lean#L749)
 
 > auch unter den zweiten Begriff fällt
 
@@ -496,7 +496,7 @@
 
 ### oneObject
 
-[《算术基本规律》卷二后记第 262 页，式 V′](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 324 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L324) · [Lean 第 774 行](../arguments/Frege.lean#L774)
+[《算术基本规律》卷二后记第 262 页，式 V′](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>) · [正文第 340 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L340) · [Lean 第 774 行](../arguments/Frege.lean#L774)
 
 > das Kriterium der Umfangsgleichheit
 
@@ -516,7 +516,7 @@
 
 ### rectangle
 
-[〈论几何学基础〉1903 第一篇，322–323 页](<https://archive.org/download/bub_gb_LaUGAAAAYAAJ/bub_gb_LaUGAAAAYAAJ_djvu.txt>) · [正文第 342 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L342) · [Lean 第 165 行](../arguments/Frege.lean#L165)
+[〈论几何学基础〉1903 第一篇，322–323 页](<https://archive.org/download/bub_gb_LaUGAAAAYAAJ/bub_gb_LaUGAAAAYAAJ_djvu.txt>) · [正文第 358 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L358) · [Lean 第 165 行](../arguments/Frege.lean#L165)
 
 > Alle Rechtecke sind Parallelogramme
 
@@ -534,7 +534,7 @@
 
 ### thresholds
 
-[〈论几何学基础〉1906 年第二篇，第 400–401 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN37721857X_0015/PPN37721857X_0015.pdf#page=407>) · [正文第 348 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L348) · [Lean 第 584 行](../arguments/Frege.lean#L584)
+[〈论几何学基础〉1906 年第二篇，第 400–401 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN37721857X_0015/PPN37721857X_0015.pdf#page=407>) · [正文第 364 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L364) · [Lean 第 584 行](../arguments/Frege.lean#L584)
 
 > wenn sie unter gewissen Umständen beide, unter anderen Umständen nicht beide bestehen
 
@@ -554,7 +554,7 @@
 
 ### foliage
 
-[《思想》1918–19，64、76 页](<https://www.odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Der_Gedanke.pdf#page=4>) · [正文第 368 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L368) · [Lean 第 178 行](../arguments/Frege.lean#L178)
+[《思想》1918–19，64、76 页](<https://www.odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Der_Gedanke.pdf#page=4>) · [正文第 384 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L384) · [Lean 第 178 行](../arguments/Frege.lean#L178)
 
 > die Zeit des Sprechens Teil des Gedankenausdrucks
 
@@ -574,7 +574,7 @@
 
 ### berlin
 
-[〈否定〉1918–19 年，第 149 页，两段谋杀案推论](<https://www.fregesociety.org/media/archive/Frege1918-V/Frege1918V.pdf#page=7>) · [正文第 382 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L382) · [Lean 第 600 行](../arguments/Frege.lean#L600)
+[〈否定〉1918–19 年，第 149 页，两段谋杀案推论](<https://www.fregesociety.org/media/archive/Frege1918-V/Frege1918V.pdf#page=7>) · [正文第 400 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L400) · [Lean 第 600 行](../arguments/Frege.lean#L600)
 
 > Wenn der Angeklagte zur Zeit des Mordes nicht in Berlin geweſen iſt
 
@@ -594,7 +594,7 @@
 
 ### jury
 
-[〈思想的组合〉1923 年，第 38、40–41 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=3>) · [正文第 392 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L392) · [Lean 第 610 行](../arguments/Frege.lean#L610)
+[〈思想的组合〉1923 年，第 38、40–41 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=3>) · [正文第 410 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L410) · [Lean 第 610 行](../arguments/Frege.lean#L610)
 
 > den Holzhaufen abſichtlich in Brand geſetzt und abſichtlich einen Waldbrand bewirkt
 
@@ -612,7 +612,7 @@
 
 ### six
 
-[〈思想的组合〉第 44 页第六种，第 48–49 页总表与相互推导，第 51 页替换](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=9>) · [正文第 394 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L394) · [Lean 第 663 行](../arguments/Frege.lean#L663)
+[〈思想的组合〉第 44 页第六种，第 48–49 页总表与相互推导，第 51 页替换](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=9>) · [正文第 412 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L412) · [Lean 第 663 行](../arguments/Frege.lean#L663)
 
 > ein Gefüge ſechſter Art des erſten Gedankens mit dem zweiten
 
@@ -630,7 +630,7 @@
 
 ### someone
 
-[〈思想的组合〉第 46–47 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=12>) · [正文第 396 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L396) · [Lean 第 694 行](../arguments/Frege.lean#L694)
+[〈思想的组合〉第 46–47 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=12>) · [正文第 414 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L414) · [Lean 第 694 行](../arguments/Frege.lean#L694)
 
 > „jemand“ und das „er“
 
@@ -650,7 +650,7 @@
 
 ### basePlane
 
-[遗稿〈为算术奠基的新尝试〉，编者拟年 1924–25，Posthumous Writings 英译本第 280–281 页，F.1–10](<https://spaceofreasons.netlify.app/courses/frege2025/Frege_Posthumous%20Writings%20searchable.pdf#page=148>) · [正文第 410 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L410) · [Lean 第 216 行](../arguments/Frege.lean#L216)
+[遗稿〈为算术奠基的新尝试〉，编者拟年 1924–25，Posthumous Writings 英译本第 280–281 页，F.1–10](<https://spaceofreasons.netlify.app/courses/frege2025/Frege_Posthumous%20Writings%20searchable.pdf#page=148>) · [正文第 428 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L428) · [Lean 第 216 行](../arguments/Frege.lean#L216)
 
 > If the triangle OAC is similar to the triangle PQR
 

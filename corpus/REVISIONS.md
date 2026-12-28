@@ -168,10 +168,28 @@
 
 | 位置 | 原书 | 现行命题和回译 | Lean |
 | --- | --- | --- | --- |
-| 0199 | 《纯粹理性批判》A202–204, B247–249, AA IV 136 and III 176 | [铅球放上枕面和枕面原已有痕的后续](notes/entries/01-KrV.md#0199) | [`cushionSequence`](PhilosophyLean/KantCritiques.lean#L7715) |
-| 0200 | 《纯粹理性批判》A203, B248–249, AA III 176 | [舀水时杯中水面的改变](notes/entries/01-KrV.md#0200) | [`waterInGlass`](PhilosophyLean/KantCritiques.lean#L7731) |
-| 0397 | 《实践理性批判》pp. 122–123, AA V 69 with AA IV 423 | [把拒援准则作为普遍法则时失去的希望](notes/entries/02-KpV.md#0397) | [`universalRefusal`](PhilosophyLean/KantCritiques.lean#L4392) |
-| 0398 | 《实践理性批判》p. 123, AA V 69–70 with AA IV 423 | [意愿普遍拒援和在急难时保留希望](notes/entries/02-KpV.md#0398) | [`willAndHope`](PhilosophyLean/KantCritiques.lean#L4404) |
+| 0002 | 《纯粹理性批判》AA IV 7 | [任何有限次追溯后仍有后续](notes/entries/01-KrV.md#0002) | [`furtherCondition`](PhilosophyLean/KantCritiques.lean#L1360) |
+| 0003 | 《纯粹理性批判》AA IV 7 | [诉诸的原理失去经验检验](notes/entries/01-KrV.md#0003) | [`recourseBeyondExperience`](PhilosophyLean/KantCritiques.lean#L1878) |
+| 0004 | 《纯粹理性批判》AA IV 7 | [从矛盾判定根据中有误](notes/entries/01-KrV.md#0004) | [`errorFromContradiction`](PhilosophyLean/KantCritiques.lean#L1891) |
+| 0005 | 《纯粹理性批判》AA IV 8 | [仍在思考这一条件](notes/entries/01-KrV.md#0005) | [`popularDiction`](PhilosophyLean/KantCritiques.lean#L2295) |
+| 0006 | 《纯粹理性批判》AA IV 10, III 15 | [一项不足对原理可靠性的影响](notes/entries/01-KrV.md#0006) | [`reliabilityAcrossTasks`](PhilosophyLean/KantCritiques.lean#L2305) |
+| 0008 | 《纯粹理性批判》AA IV 11–12 | [客观演绎所据理由的保留](notes/entries/01-KrV.md#0008) | [`objectiveGrounds`](PhilosophyLean/KantCritiques.lean#L2327) |
+| 0009 | 《纯粹理性批判》AA IV 13–14 | [体系所需的派生概念](notes/entries/01-KrV.md#0009) | [`derivedConcepts`](PhilosophyLean/KantCritiques.lean#L2316) |
+| 0010 | 《纯粹理性批判》AA III 7, III 11 | [再版序第七页的判断用于第十一页的形而上学](notes/entries/01-KrV.md#0010) | [`metaphysicalStandstill`](PhilosophyLean/KantCritiques.lean#L1984) |
+| 0011 | 《纯粹理性批判》AA III 13–14 | [同一对象的两种考察](notes/entries/01-KrV.md#0011) | [`distinctionOfStandpoints`](PhilosophyLean/KantCritiques.lean#L2338) |
+| 0012 | 《纯粹理性批判》AA III 23–25 | [内经验定时与外部持存者](notes/entries/01-KrV.md#0012) | [`permanenceForDating`](PhilosophyLean/KantCritiques.lean#L2350) |
+| 0013 | 《纯粹理性批判》AA III 27 | [经验认识中可能含有的成分](notes/entries/01-KrV.md#0013) | [`contributionOfTheFaculty`](PhilosophyLean/KantCritiques.lean#L54) |
+| 0014 | 《纯粹理性批判》AA III 28 | [预见倒塌所用的经验前提](notes/entries/01-KrV.md#0014) | [`collapseWithoutWaiting`](PhilosophyLean/KantCritiques.lean#L80) |
+| 0016 | 《纯粹理性批判》AA III 28–29 | [必然性逐层追溯到前提](notes/entries/01-KrV.md#0016) | [`necessaryGroundsOfInference`](PhilosophyLean/KantCritiques.lean#L128) |
+| 0018 | 《纯粹理性批判》AA III 29 | [已观察者与可能例外的范围](notes/entries/01-KrV.md#0018) | [`comparativeGenerality`](PhilosophyLean/KantCritiques.lean#L202) |
+| 0022 | 《纯粹理性批判》AA III 28–29 | [变化概念的来源与判断的纯粹性](notes/entries/01-KrV.md#0022) | [`alterationIsEmpirical`](PhilosophyLean/KantCritiques.lean#L171) |
+| 0024 | 《纯粹理性批判》AA III 30 | [物体消失后空间仍留下](notes/entries/01-KrV.md#0024) | [`spaceAfterAbstraction`](PhilosophyLean/KantCritiques.lean#L1385) |
+| 0028 | 《纯粹理性批判》AA III 30 | [依附项的承载者](notes/entries/01-KrV.md#0028) | [`bearerOfDependent`](PhilosophyLean/KantCritiques.lean#L1925) |
+| 0030 | 《纯粹理性批判》AA III 30 | [从不可略去的规定追溯概念的来源](notes/entries/01-KrV.md#0030) | [`unavoidableRole`](PhilosophyLean/KantCritiques.lean#L1948) |
+| 0199 | 《纯粹理性批判》A202–204, B247–249, AA IV 136 and III 176 | [铅球放上枕面和枕面原已有痕的后续](notes/entries/01-KrV.md#0199) | [`cushionSequence`](PhilosophyLean/KantCritiques.lean#L7636) |
+| 0200 | 《纯粹理性批判》A203, B248–249, AA III 176 | [舀水时杯中水面的改变](notes/entries/01-KrV.md#0200) | [`waterInGlass`](PhilosophyLean/KantCritiques.lean#L7652) |
+| 0397 | 《实践理性批判》pp. 122–123, AA V 69 with AA IV 423 | [把拒援准则作为普遍法则时失去的希望](notes/entries/02-KpV.md#0397) | [`universalRefusal`](PhilosophyLean/KantCritiques.lean#L4313) |
+| 0398 | 《实践理性批判》p. 123, AA V 69–70 with AA IV 423 | [意愿普遍拒援和在急难时保留希望](notes/entries/02-KpV.md#0398) | [`willAndHope`](PhilosophyLean/KantCritiques.lean#L4325) |
 | 0741 | 《精神现象学》Preface, ¶¶1–3, GW 9, 9–11 | [结果连同它的生成才是现实的整体](notes/entries/04-PhG.md#0741) | [`theResultTogetherWithItsBecoming`](PhilosophyLean/HegelSpiritRight.lean#L40) |
 | 0742 | 《精神现象学》Preface, ¶2, GW 9, 10 | [花蕾、花、果实在有机统一中的同等必要性](notes/entries/04-PhG.md#0742) | [`budBlossomAndFruit`](PhilosophyLean/HegelSpiritRight.lean#L1352) |
 | 0743 | 《精神现象学》Preface, ¶¶12–14, GW 9, 15–16 | [新科学初次出现时已经得到整体的概念](notes/entries/04-PhG.md#0743) | [`aNewScienceAtItsFirstAppearance`](PhilosophyLean/HegelSpiritRight.lean#L1236) |
@@ -356,211 +374,211 @@
 | 0931 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少服役的约束](notes/entries/04-PhG.md#0931) | [`fear_alone_is_formal`](PhilosophyLean/HegelSpiritRight.lean#L3808) |
 | 0932 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少赋形时的恐惧](notes/entries/04-PhG.md#0932) | [`fear_without_formation`](PhilosophyLean/HegelSpiritRight.lean#L3812) |
 | 0933 | 《精神现象学》IV B, ¶¶212–213, GW 9, 123–124 | [同一个别形象既寄托希望又阻隔实现](notes/entries/04-PhG.md#0933) | [`hopeAndDistanceInOneShape`](PhilosophyLean/HegelSpiritRight.lean#L4902) |
-| 0934 | 《哲学全书》Preface to the second edition, GW 20, 11–12 | [神的实体性统一中恶已被排除](notes/entries/05-Enz.md#0934) | [`evilOnlyInDivision`](PhilosophyLean/HegelLogicSystem.lean#L1622) |
-| 0936 | 《哲学全书》§10, GW 20, 50–51 | [认识力的考察本身已经是认识](notes/entries/05-Enz.md#0936) | [`examiningCognitionIsKnowing`](PhilosophyLean/HegelLogicSystem.lean#L1638) |
-| 0937 | 《哲学全书》§14, GW 20, 56 | [具体的真理展开并统摄自身的差别](notes/entries/05-Enz.md#0937) | [`determinationsOfTheConcrete`](PhilosophyLean/HegelLogicSystem.lean#L701) |
-| 0938 | 《哲学全书》§§14–15, GW 20, 56 | [哲学的每一部分自成整体，又奠定更广的领域](notes/entries/05-Enz.md#0938) | [`theCircleOfCircles`](PhilosophyLean/HegelLogicSystem.lean#L1650) |
-| 0939 | 《哲学全书》§§17–18, GW 20, 59–60 | [开头列出的三分须从理念的完整展示来理解](notes/entries/05-Enz.md#0939) | [`theDivisionAsAnticipated`](PhilosophyLean/HegelLogicSystem.lean#L1666) |
-| 0940 | 《哲学全书》§20, GW 20, 62–65 | [表象把上帝的诸规定用一个「也」字连起来](notes/entries/05-Enz.md#0940) | [`connectedByTheBareAlso`](PhilosophyLean/HegelLogicSystem.lean#L1849) |
-| 0941 | 《哲学全书》§20, GW 20, 62–65 | [说「我」时意指的这个我和每个人都说的我](notes/entries/05-Enz.md#0941) | [`theUniversalityOfSayingI`](PhilosophyLean/HegelLogicSystem.lean#L1863) |
-| 0942 | 《哲学全书》§§21–22, GW 20, 65–66 | [反思改变内容在感觉、直观和表象中原有的方式](notes/entries/05-Enz.md#0942) | [`reflectionChangesTheInitialForm`](PhilosophyLean/HegelLogicSystem.lean#L1876) |
-| 0943 | 《哲学全书》§§21–24, GW 20, 65–68 | [反思所显的真实本性也是我的思维活动的产物](notes/entries/05-Enz.md#0943) | [`myThinkingAndTheNatureOfTheThing`](PhilosophyLean/HegelLogicSystem.lean#L1892) |
-| 0944 | 《哲学全书》§25, GW 20, 68–69 | [思想囿于有限规定时真理不能进入思维](notes/entries/05-Enz.md#0944) | [`thoughtConfinedToFiniteDeterminations`](PhilosophyLean/HegelLogicSystem.lean#L1909) |
-| 0945 | 《哲学全书》§§28–29, GW 20, 70–71 | [有限谓词已经说不尽表象的丰富内容](notes/entries/05-Enz.md#0945) | [`theLimitedContentOfAPredicate`](PhilosophyLean/HegelLogicSystem.lean#L712) |
-| 0946 | 《哲学全书》§§20, 29, GW 20, 62–65, 71 | [列举许多神名仍沿用同一个主词来连结诸规定](notes/entries/05-Enz.md#0946) | [`manyNamesOfTheSameSubject`](PhilosophyLean/HegelLogicSystem.lean#L1923) |
-| 0947 | 《哲学全书》§§30–31, GW 20, 71–72 | [拿表象作尺度时主词的内容尚待谓词规定](notes/entries/05-Enz.md#0947) | [`theSubjectDeterminedByItsPredicate`](PhilosophyLean/HegelLogicSystem.lean#L1937) |
-| 0948 | 《哲学全书》§36, GW 20, 74 | [把有限属性无限提高到只剩下一个名字](notes/entries/05-Enz.md#0948) | [`divineAttributesRaisedBeyondDetermination`](PhilosophyLean/HegelLogicSystem.lean#L1949) |
-| 0949 | 《哲学全书》§§38–39, GW 20, 75–77 | [许多相同知觉与经验的普遍性和必然性](notes/entries/05-Enz.md#0949) | [`repeatedPerceptionsAndNecessity`](PhilosophyLean/HegelLogicSystem.lean#L725) |
-| 0950 | 《哲学全书》§39, GW 20, 76–77 | [以知觉为真理根据时，规律的普遍性成为习惯](notes/entries/05-Enz.md#0950) | [`lawsReducedToHabit`](PhilosophyLean/HegelLogicSystem.lean#L1963) |
-| 0951 | 《哲学全书》§§39–41, GW 20, 76–79 | [经验中的普遍和必然关系归于思维的自发性](notes/entries/05-Enz.md#0951) | [`spontaneityAndTheFormOfExperience`](PhilosophyLean/HegelLogicSystem.lean#L1996) |
-| 0952 | 《哲学全书》§42, GW 20, 79–80 | [自我把感性杂多联结在一个意识之内](notes/entries/05-Enz.md#0952) | [`formsOfOriginalCombination`](PhilosophyLean/HegelLogicSystem.lean#L1981) |
-| 0953 | 《哲学全书》§42, GW 20, 79–80 | [从现成判断形式取得的范畴与思维规定的必然性](notes/entries/05-Enz.md#0953) | [`categoriesAndTheGivenFormsOfJudgment`](PhilosophyLean/HegelLogicSystem.lean#L2011) |
-| 0954 | 《哲学全书》§§43–44, GW 20, 80–81 | [知觉经范畴成为经验，范畴的运用又有赖于所给材料](notes/entries/05-Enz.md#0954) | [`theLimitOfTheUseOfCategories`](PhilosophyLean/HegelLogicSystem.lean#L739) |
-| 0955 | 《哲学全书》§§44–46, GW 20, 80–82 | [空的彼岸本身是思维抽象的产物](notes/entries/05-Enz.md#0955) | [`theBeyondAsAProductOfAbstraction`](PhilosophyLean/HegelLogicSystem.lean#L2026) |
-| 0956 | 《哲学全书》§47, GW 20, 82–84 | [从自我的同一到灵魂的同一，经验规定与思维规定的差别](notes/entries/05-Enz.md#0956) | [`theChangeOfDeterminationsInPsychologyAndExperience`](PhilosophyLean/HegelLogicSystem.lean#L2044) |
-| 0957 | 《哲学全书》§§46, 48, GW 20, 82, 84–85 | [把二律背反归到范畴的运用上](notes/entries/05-Enz.md#0957) | [`reasonAndNecessaryAntinomy`](PhilosophyLean/HegelLogicSystem.lean#L2060) |
-| 0958 | 《哲学全书》§§49–50, GW 20, 86–89 | [从世界上升到神时中介本身的扬弃](notes/entries/05-Enz.md#0958) | [`theMediationOfTheAscent`](PhilosophyLean/HegelLogicSystem.lean#L2072) |
-| 0959 | 《哲学全书》§51, GW 20, 90–92 | [概念中的直接自我关系与最贫乏的规定「有」](notes/entries/05-Enz.md#0959) | [`theConceptAndThePoorestDetermination`](PhilosophyLean/HegelLogicSystem.lean#L2087) |
-| 0960 | 《哲学全书》§§53–54, GW 20, 92–93 | [实践理性要求善在世界中有实存](notes/entries/05-Enz.md#0960) | [`practicalReasonDemandsTheGoodInTheWorld`](PhilosophyLean/HegelLogicSystem.lean#L2134) |
-| 0961 | 《哲学全书》§§55–56, GW 20, 93–95 | [直观的知性中普遍者自己规定特殊者](notes/entries/05-Enz.md#0961) | [`theParticularInAnIntuitiveUnderstanding`](PhilosophyLean/HegelLogicSystem.lean#L2148) |
-| 0962 | 《哲学全书》§56, GW 20, 94–95 | [天才所产生的表象使人思想](notes/entries/05-Enz.md#0962) | [`theGeniusAndTheAestheticIdea`](PhilosophyLean/HegelLogicSystem.lean#L2163) |
-| 0963 | 《哲学全书》§§57–58, GW 20, 95 | [生命体的各个肢体相互作为手段和目的](notes/entries/05-Enz.md#0963) | [`theMembersOfALivingWhole`](PhilosophyLean/HegelLogicSystem.lean#L2178) |
-| 0964 | 《哲学全书》§§54, 59, GW 20, 93, 96 | [设定终极目的的力量也在世界中实现这个目的](notes/entries/05-Enz.md#0964) | [`thePowerThatSetsAndRealizesTheEnd`](PhilosophyLean/HegelLogicSystem.lean#L2194) |
-| 0965 | 《哲学全书》§60, GW 20, 96–99 | [黑格尔所引康德对终极目的之用途的限定](notes/entries/05-Enz.md#0965) | [`thePracticalUseOfFinalEnd`](PhilosophyLean/HegelLogicSystem.lean#L2208) |
-| 0966 | 《哲学全书》§§59–60, GW 20, 96–99 | [终极目的限为我们的善时，和谐的内容也随之受限](notes/entries/05-Enz.md#0966) | [`conformityToOurMorality`](PhilosophyLean/HegelLogicSystem.lean#L2220) |
-| 0967 | 《哲学全书》§60, GW 20, 96–99 | [只当作应然和信念的和谐](notes/entries/05-Enz.md#0967) | [`theHarmonyAsAnOught`](PhilosophyLean/HegelLogicSystem.lean#L2287) |
-| 0968 | 《哲学全书》§60, GW 20, 96–99 | [把理念的实现移到将来](notes/entries/05-Enz.md#0968) | [`postponingTheHarmony`](PhilosophyLean/HegelLogicSystem.lean#L2233) |
-| 0969 | 《哲学全书》§60, GW 20, 96–99 | [痛感中同一主体的生命感与否定它的个别规定](notes/entries/05-Enz.md#0969) | [`painInTheLivingSubject`](PhilosophyLean/HegelLogicSystem.lean#L2271) |
-| 0970 | 《哲学全书》§60, GW 20, 96–99 | [认识到界限时完整者的理念已经在意识中](notes/entries/05-Enz.md#0970) | [`knowingALimitationAsSuch`](PhilosophyLean/HegelLogicSystem.lean#L2246) |
-| 0971 | 《哲学全书》§60, GW 20, 96–99 | [理性的独立性与抽象的内在性](notes/entries/05-Enz.md#0971) | [`theIndependenceOfReason`](PhilosophyLean/HegelLogicSystem.lean#L2260) |
-| 0972 | 《哲学全书》§§61–62, GW 20, 100–102 | [每一个条件本身又是有条件者](notes/entries/05-Enz.md#0972) | [`conditionedConditions`](PhilosophyLean/HegelLogicSystem.lean#L2959) |
-| 0973 | 《哲学全书》§§62–63, GW 20, 100–103 | [把理性称为信仰时已经称它为一种知](notes/entries/05-Enz.md#0973) | [`faithAsImmediateKnowledge`](PhilosophyLean/HegelLogicSystem.lean#L2972) |
-| 0974 | 《哲学全书》§66, GW 20, 107–108 | [数学家眼前已有的解答从复杂分析而来](notes/entries/05-Enz.md#0974) | [`theMathematiciansReadySolution`](PhilosophyLean/HegelLogicSystem.lean#L2986) |
-| 0975 | 《哲学全书》§§67–68, GW 20, 108–110 | [宗教和伦理内容成为自觉的知须有教育](notes/entries/05-Enz.md#0975) | [`educationAndImmediateConviction`](PhilosophyLean/HegelLogicSystem.lean#L3003) |
-| 0976 | 《哲学全书》§§64, 69–70, GW 20, 104–106, 110–111 | [理念由存在而为真，存在由理念而为真](notes/entries/05-Enz.md#0976) | [`theIdeaAndBeingThroughOneAnother`](PhilosophyLean/HegelLogicSystem.lean#L3016) |
-| 0977 | 《哲学全书》§71, GW 20, 111–113 | [众人同意与内容的必然性](notes/entries/05-Enz.md#0977) | [`consensusAndNecessity`](PhilosophyLean/HegelLogicSystem.lean#L3028) |
-| 0978 | 《哲学全书》§§73–74, GW 20, 113–114 | [从只知神存在到把神知道为精神](notes/entries/05-Enz.md#0978) | [`knowingGodAsSpirit`](PhilosophyLean/HegelLogicSystem.lean#L3040) |
-| 0979 | 《哲学全书》§§74–75, GW 20, 114–115 | [自身中介也是对自身的直接关系](notes/entries/05-Enz.md#0979) | [`mediationThatSublatesItself`](PhilosophyLean/HegelLogicSystem.lean#L3053) |
-| 0980 | 《哲学全书》§76, GW 20, 115–116 | [外在事物的实存可以同它的概念分开](notes/entries/05-Enz.md#0980) | [`theContingentExistenceOfExternalThings`](PhilosophyLean/HegelLogicSystem.lean#L3369) |
-| 0981 | 《哲学全书》§§76–77, GW 20, 115–117 | [笛卡尔的开端与直接知识所定的界限](notes/entries/05-Enz.md#0981) | [`fromImmediateBeginningToFurtherKnowledge`](PhilosophyLean/HegelLogicSystem.lean#L3383) |
-| 0982 | 《哲学全书》§77, GW 20, 116–117 | [只承认一种认识方法时，排除这种方法的后果](notes/entries/05-Enz.md#0982) | [`theOnlyMethodKnown`](PhilosophyLean/HegelLogicSystem.lean#L3398) |
-| 0983 | 《哲学全书》§§65, 78, GW 20, 106–107, 117–118 | [进入科学时搁下直接性同中介相斥这一预设](notes/entries/05-Enz.md#0983) | [`settingAsideThePresupposedOpposition`](PhilosophyLean/HegelLogicSystem.lean#L3411) |
-| 0984 | 《哲学全书》§§65–66, GW 20, 106–108 | [直接的知本身是有中介的知的结果](notes/entries/05-Enz.md#0984) | [`immediacyAsTheResultOfMediation`](PhilosophyLean/HegelLogicSystem.lean#L752) |
-| 0985 | 《哲学全书》§§79–83, GW 20, 118–120 | [逻辑的三面见于每个概念，分部则依思想自身的规定](notes/entries/05-Enz.md#0985) | [`theMomentsAcrossTheDivisions`](PhilosophyLean/HegelLogicSystem.lean#L3448) |
-| 0986 | 《哲学全书》§§80–81, GW 20, 118–119 | [有限规定自身的片面性显为它的否定](notes/entries/05-Enz.md#0986) | [`theLimitAsTheDeterminationsOwnNegation`](PhilosophyLean/HegelLogicSystem.lean#L3436) |
-| 0987 | 《哲学全书》§§81–82, GW 20, 119–120 | [辩证的结果含有被它否定的规定](notes/entries/05-Enz.md#0987) | [`whatRemainsInDeterminateNegation`](PhilosophyLean/HegelLogicSystem.lean#L3462) |
-| 0988 | 《哲学全书》§§81, 84, GW 20, 119, 121 | [在有的领域，进一步规定采取过渡到他者的形式](notes/entries/05-Enz.md#0988) | [`theFormOfFurtherDeterminationInBeing`](PhilosophyLean/HegelLogicSystem.lean#L4312) |
-| 0989 | 《哲学全书》§84, GW 20, 121 | [概念的展开也就是有的深入](notes/entries/05-Enz.md#0989) | [`oneAdvanceDevelopsTheConceptAndDeepensBeing`](PhilosophyLean/HegelLogicSystem.lean#L4323) |
-| 0990 | 《哲学全书》§85, GW 20, 121–122 | [一个领域中首项的单纯性与第三项的返回](notes/entries/05-Enz.md#0990) | [`theReturnToSimpleSelfRelation`](PhilosophyLean/HegelLogicSystem.lean#L4337) |
-| 0991 | 《哲学全书》§86, GW 20, 122–123 | [「我等于我」作为有中介的形式已含一个在先者](notes/entries/05-Enz.md#0991) | [`whyMediatedFormsPresupposeABeginning`](PhilosophyLean/HegelLogicSystem.lean#L4366) |
-| 0992 | 《哲学全书》§§86–87, GW 20, 122–124 | [借持存者或质料来固定有便已添入规定](notes/entries/05-Enz.md#0992) | [`fixingBeingChangesTheBeginning`](PhilosophyLean/HegelLogicSystem.lean#L4382) |
-| 0993 | 《哲学全书》§§87–88, GW 20, 123–125 | [有和无的差别还没有获得规定](notes/entries/05-Enz.md#0993) | [`anUnexpressedDifferenceAtTheBeginning`](PhilosophyLean/HegelLogicSystem.lean#L4413) |
-| 0994 | 《哲学全书》§88, GW 20, 125–126 | [说到房屋的有无，已带入同别的存在和目的的联系](notes/entries/05-Enz.md#0994) | [`thePresupposedEndsOfAConcreteContent`](PhilosophyLean/HegelLogicSystem.lean#L4428) |
-| 0995 | 《哲学全书》§§87–88, GW 20, 123, 125–126 | [有无统一的分析从已含的规定说起](notes/entries/05-Enz.md#0995) | [`puttingWhatTheConceptContains`](PhilosophyLean/HegelLogicSystem.lean#L5567) |
-| 0996 | 《哲学全书》§88, GW 20, 126–127 | [变易的表象已经把有和无放在一起](notes/entries/05-Enz.md#0996) | [`beingAndNothingInTheRepresentationOfBecoming`](PhilosophyLean/HegelLogicSystem.lean#L5580) |
-| 0997 | 《哲学全书》§88, GW 20, 127 | [事情在开端中尚未是它自己，已有它的有在其中](notes/entries/05-Enz.md#0997) | [`beginningAlreadyContainsBeing`](PhilosophyLean/HegelLogicSystem.lean#L5595) |
-| 0998 | 《哲学全书》§88, GW 20, 127–128 | [「变易」把统一中的差别也说了出来](notes/entries/05-Enz.md#0998) | [`theExpressionBecoming`](PhilosophyLean/HegelLogicSystem.lean#L5608) |
-| 0999 | 《哲学全书》§88, GW 20, 128 | [「仅从某物生成」与「从某物只生成某物」的方向](notes/entries/05-Enz.md#0999) | [`theTwoDirectionsExcludedByPersistence`](PhilosophyLean/HegelLogicSystem.lean#L5621) |
-| 1000 | 《哲学全书》§§82, 88–89, GW 20, 120, 124, 128–129 | [有与无的直接对立消逝，两者在定在中成为环节](notes/entries/05-Enz.md#1000) | [`whatBecomingLeavesInDeterminateBeing`](PhilosophyLean/HegelLogicSystem.lean#L5637) |
-| 1001 | 《哲学全书》§§89–90, GW 20, 128–130 | [定在中的直接规定性就是质](notes/entries/05-Enz.md#1001) | [`theQualityOfDeterminateBeing`](PhilosophyLean/HegelLogicSystem.lean#L766) |
-| 1002 | 《哲学全书》§§90–92, GW 20, 129–130 | [质中所含的否定在定在中成为他在](notes/entries/05-Enz.md#1002) | [`othernessBelongsToTheQuality`](PhilosophyLean/HegelLogicSystem.lean#L5650) |
-| 1003 | 《哲学全书》§§92–93, GW 20, 130 | [某物由自己的质而有限，也由自己的质而可变](notes/entries/05-Enz.md#1003) | [`finitudeAndChangeBelongToSomething`](PhilosophyLean/HegelLogicSystem.lean#L5665) |
-| 1005 | 《哲学全书》§§93–95, GW 20, 130–133 | [某物对自己的他者也已是他者](notes/entries/05-Enz.md#1005) | [`otherToOneAnotherInThePassage`](PhilosophyLean/HegelLogicSystem.lean#L5699) |
-| 1006 | 《哲学全书》§95, GW 20, 131–133 | [同有限者并列的无限者以有限者为界](notes/entries/05-Enz.md#1006) | [`theInfiniteBesideTheFiniteIsLimited`](PhilosophyLean/HegelLogicSystem.lean#L5712) |
-| 1007 | 《哲学全书》§95, GW 20, 131–133 | [真无限保存自身，被扬弃的是有限者](notes/entries/05-Enz.md#1007) | [`whatIsSublatedInTrueInfinity`](PhilosophyLean/HegelLogicSystem.lean#L5726) |
-| 1008 | 《哲学全书》§§96–97, GW 20, 133–134 | [一从自身区别出来，排斥便设定多一](notes/entries/05-Enz.md#1008) | [`repulsionPositsManyOnes`](PhilosophyLean/HegelLogicSystem.lean#L5744) |
-| 1009 | 《哲学全书》§§97–98, GW 20, 134–135 | [排斥已经使一同别的一相关](notes/entries/05-Enz.md#1009) | [`attractionWithinRepulsion`](PhilosophyLean/HegelLogicSystem.lean#L5757) |
-| 1010 | 《哲学全书》§§98–99, GW 20, 134–136 | [房屋的广狭和红色的强度可以改变](notes/entries/05-Enz.md#1010) | [`quantityLeavesTheQualityIntact`](PhilosophyLean/HegelLogicSystem.lean#L5770) |
-| 1011 | 《哲学全书》§100, GW 20, 136 | [连续是多的连续，分立的诸一又有共同的单位](notes/entries/05-Enz.md#1011) | [`continuityAndDiscretenessOfTheSameWhole`](PhilosophyLean/HegelLogicSystem.lean#L5796) |
-| 1012 | 《哲学全书》§100, GW 20, 136 | [把空间和时间只按连续或只按分立来取](notes/entries/05-Enz.md#1012) | [`theOneSidedDivisionOfSpaceAndTime`](PhilosophyLean/HegelLogicSystem.lean#L780) |
-| 1015 | 《哲学全书》§102, GW 20, 137–138 | [计数、交换乘数与因数、数目和单位相等时的平方](notes/entries/05-Enz.md#1015) | [`countingTheUnitAndTheNumberOfUnits`](PhilosophyLean/HegelLogicSystem.lean#L5838) |
-| 1016 | 《哲学全书》§102, GW 20, 137–138 | [按相同的规定分解数](notes/entries/05-Enz.md#1016) | [`resolvingByTheSameDeterminations`](PhilosophyLean/HegelLogicSystem.lean#L5849) |
-| 1017 | 《哲学全书》§§100, 103, GW 20, 136, 139 | [广延和强度都说到定量的界限](notes/entries/05-Enz.md#1017) | [`theWholeQuantumAndItsLimit`](PhilosophyLean/HegelLogicSystem.lean#L5874) |
-| 1018 | 《哲学全书》§104, GW 20, 139–140 | [程度有单纯的界限，却在别的量中才有规定](notes/entries/05-Enz.md#1018) | [`degreeAndItsDeterminationInOtherMagnitudes`](PhilosophyLean/HegelLogicSystem.lean#L5893) |
-| 1020 | 《哲学全书》§§107–108, GW 20, 141 | [量的增减可以让度作为规则继续有效](notes/entries/05-Enz.md#1020) | [`increaseWithinAMeasure`](PhilosophyLean/HegelLogicSystem.lean#L5928) |
-| 1021 | 《哲学全书》§§107–109, GW 20, 141 | [量的改变也会成为质的改变](notes/entries/05-Enz.md#1021) | [`quantitativeAlterationAsAChangeOfQuality`](PhilosophyLean/HegelLogicSystem.lean#L799) |
-| 1022 | 《哲学全书》§109, GW 20, 141 | [越出原有的度，另一量的关系本身又是度](notes/entries/05-Enz.md#1022) | [`theMeasurelessIsAgainAMeasure`](PhilosophyLean/HegelLogicSystem.lean#L5942) |
-| 1023 | 《哲学全书》§§109–110, GW 20, 141–142 | [度在自己的否定中仍同自身相合](notes/entries/05-Enz.md#1023) | [`theImmediacySublatedInMeasure`](PhilosophyLean/HegelLogicSystem.lean#L5960) |
-| 1024 | 《哲学全书》§§110–111, GW 20, 141–142 | [有通过自己的否定同自身中介而成为本质](notes/entries/05-Enz.md#1024) | [`immediacyMediatedWithItself`](PhilosophyLean/HegelLogicSystem.lean#L5973) |
-| 1025 | 《哲学全书》§§112–114, GW 20, 143–145 | [本质只在对他者的关系中同自身相关](notes/entries/05-Enz.md#1025) | [`relationToSelfThroughAMediatedOther`](PhilosophyLean/HegelLogicSystem.lean#L8042) |
-| 1026 | 《哲学全书》§§116–118, GW 20, 147–149 | [由外在的比较说到事物自己的规定](notes/entries/05-Enz.md#1026) | [`comparisonAndDeterminateDifference`](PhilosophyLean/HegelLogicSystem.lean#L8062) |
-| 1027 | 《哲学全书》§119, GW 20, 149–151 | [向西六里与向东六里所共有的路程](notes/entries/05-Enz.md#1027) | [`sixMilesWithEitherDirection`](PhilosophyLean/HegelLogicSystem.lean#L8073) |
-| 1028 | 《哲学全书》§§119–121, GW 20, 149–152 | [正项与负项各以对方为自己的他者](notes/entries/05-Enz.md#1028) | [`eachOppositeHasItsOwnOther`](PhilosophyLean/HegelLogicSystem.lean#L812) |
-| 1029 | 《哲学全书》§§121–122, GW 20, 152–153 | [理由为意志所接受才作为动机起作用](notes/entries/05-Enz.md#1029) | [`aGroundBecomingAnActiveMotive`](PhilosophyLean/HegelLogicSystem.lean#L8082) |
-| 1030 | 《哲学全书》§§123–130, GW 20, 153–157 | [物的属性与构成这个物的诸质料](notes/entries/05-Enz.md#1030) | [`theThingAndTheIndependenceOfItsMatters`](PhilosophyLean/HegelLogicSystem.lean#L8099) |
-| 1031 | 《哲学全书》§§131–132, GW 20, 157–158 | [现象的根据本身也是现象](notes/entries/05-Enz.md#1031) | [`appearanceHasItsGroundInAnotherAppearance`](PhilosophyLean/HegelLogicSystem.lean#L8114) |
-| 1032 | 《哲学全书》§§133–134, GW 20, 158–159 | [形式反映到自身时就是内容](notes/entries/05-Enz.md#1032) | [`theFormThatConstitutesContent`](PhilosophyLean/HegelLogicSystem.lean#L8138) |
-| 1033 | 《哲学全书》§§134–136, GW 20, 159–161 | [诸部分合成整体才是部分](notes/entries/05-Enz.md#1033) | [`thePartsInTheirRelationToOneAnother`](PhilosophyLean/HegelLogicSystem.lean#L834) |
-| 1034 | 《哲学全书》§§136–142, GW 20, 160–164 | [力借表现才回到自身而成为力](notes/entries/05-Enz.md#1034) | [`theManifestationOfForce`](PhilosophyLean/HegelLogicSystem.lean#L852) |
-| 1035 | 《哲学全书》§§146–149, GW 20, 166–169 | [活动把条件用作材料，使事情获得实存](notes/entries/05-Enz.md#1035) | [`theUseOfTheConditionsGivesTheThingExistence`](PhilosophyLean/HegelLogicSystem.lean#L872) |
-| 1036 | 《哲学全书》§§153–156, GW 20, 170–174 | [受作用者作为实体也活动，因而发生反作用](notes/entries/05-Enz.md#1036) | [`reactingAsSubstance`](PhilosophyLean/HegelLogicSystem.lean#L887) |
-| 1037 | 《哲学全书》§§155–159, GW 20, 173–176 | [相互作用中显露的必然性和自由](notes/entries/05-Enz.md#1037) | [`independenceInReciprocalAction`](PhilosophyLean/HegelLogicSystem.lean#L6685) |
-| 1039 | 《哲学全书》§§183, 185–189, GW 20, 193–198 | [一格所用的前提由哪一格中介](notes/entries/05-Enz.md#1039) | [`premiseMediationByAnotherFigure`](PhilosophyLean/HegelLogicSystem.lean#L941) |
-| 1040 | 《哲学全书》§§183, 186–189, GW 20, 193, 195–198 | [从两端的联系认出中项所在的格](notes/entries/05-Enz.md#1040) | [`identifyingTheMediatingFigure`](PhilosophyLean/HegelLogicSystem.lean#L950) |
-| 1041 | 《哲学全书》§§189–190, GW 20, 197–199 | [经验地说「所有人都会死」已经预设盖约一例](notes/entries/05-Enz.md#1041) | [`whatAnEmpiricalMajorPremisePresupposes`](PhilosophyLean/HegelLogicSystem.lean#L958) |
-| 1042 | 《哲学全书》§§178–180, GW 20, 189–191 | [这所房屋的具体构造成为判断的根据](notes/entries/05-Enz.md#1042) | [`theConstitutionOfThisHouse`](PhilosophyLean/HegelLogicSystem.lean#L2100) |
-| 1043 | 《哲学全书》§193, GW 20, 201–203 | [安瑟尔谟所排除的是仅在理智之中](notes/entries/05-Enz.md#1043) | [`anselmOnWhatCannotBeInThoughtAlone`](PhilosophyLean/HegelLogicSystem.lean#L6727) |
-| 1044 | 《哲学全书》§§197–198, GW 20, 206–207 | [相对中心、依存的客体与绝对中心轮流居中](notes/entries/05-Enz.md#1044) | [`theThreeMiddlesOfAbsoluteMechanism`](PhilosophyLean/HegelLogicSystem.lean#L969) |
-| 1045 | 《哲学全书》§§200–203, GW 20, 207–208 | [中性产物中的差别消失，分离还须另一过程](notes/entries/05-Enz.md#1045) | [`separationIsExternalToNeutralization`](PhilosophyLean/HegelLogicSystem.lean#L987) |
-| 1046 | 《哲学全书》§§209–212, GW 20, 213–214 | [有限目的的产品又可作别的目的的手段或材料](notes/entries/05-Enz.md#1046) | [`aRealizedFiniteEndIsAvailableForOtherEnds`](PhilosophyLean/HegelLogicSystem.lean#L1001) |
-| 1047 | 《哲学全书》§§216–222, GW 20, 219–221 | [肢体的活动回到同一主体，生命由此再生产自身](notes/entries/05-Enz.md#1047) | [`theLivingSubjectReproducesItself`](PhilosophyLean/HegelLogicSystem.lean#L1015) |
-| 1048 | 《哲学全书》§§223–225, 233–235, GW 20, 221–223, 227–228 | [善的实现重新唤起理论认识的前提](notes/entries/05-Enz.md#1048) | [`theGoodAndThePresuppositionOfKnowing`](PhilosophyLean/HegelLogicSystem.lean#L1029) |
-| 1049 | 《哲学全书》§§237–243, GW 20, 228–231 | [终点把开端和它的否定都作为环节保存](notes/entries/05-Enz.md#1049) | [`bothMomentsPreservedInTheEnd`](PhilosophyLean/HegelLogicSystem.lean#L6743) |
-| 1050 | 《哲学全书》§§236, 243–244, 247–248, GW 20, 228, 231, 237–238 | [理念把自己作为自然自由地释放出来](notes/entries/05-Enz.md#1050) | [`theIdeaReleasesItselfAsNature`](PhilosophyLean/HegelLogicSystem.lean#L2115) |
-| 1051 | 《哲学全书》§§247–249, GW 20, 237–239 | [自然各阶的进展与活的个体的形态变化](notes/entries/05-Enz.md#1051) | [`developmentAndExistingMetamorphosis`](PhilosophyLean/HegelLogicSystem.lean#L1044) |
-| 1052 | 《哲学全书》§§258–261, GW 20, 247, 249, 251–252 | [地点作为空间中的现在通向另一地点](notes/entries/05-Enz.md#1052) | [`thePlaceAsASpatialNow`](PhilosophyLean/HegelLogicSystem.lean#L1058) |
-| 1053 | 《哲学全书》§§263–265, GW 20, 256–258 | [运动传递时两个物体暂成一体又彼此抵抗](notes/entries/05-Enz.md#1053) | [`communicationOfMotionAndResistance`](PhilosophyLean/HegelLogicSystem.lean#L1070) |
-| 1056 | 《哲学全书》§246, GW 20, 236 | [经验物理学准备材料，自然哲学还要指出相应的现象](notes/entries/05-Enz.md#1056) | [`empiricalPhysicsAndTheExpositionOfNature`](PhilosophyLean/HegelLogicSystem.lean#L6762) |
-| 1059 | 《哲学全书》§§298–302, GW 20, 295, 297–300 | [从振动中交替的变化说到热](notes/entries/05-Enz.md#1059) | [`theNegationInTheAlternationOfSound`](PhilosophyLean/HegelLogicSystem.lean#L6849) |
-| 1060 | 《哲学全书》§§202–203, 329, 335–337, GW 20, 208, 329–330, 342–345 | [化学过程在中性物中熄灭，有机体在终点重建开端](notes/entries/05-Enz.md#1060) | [`theChemicalProcessAndSelfRenewal`](PhilosophyLean/HegelLogicSystem.lean#L1121) |
-| 1061 | 《哲学全书》§§337–342, GW 20, 344–347 | [地球作为有机体的形态和生命活动的前提](notes/entries/05-Enz.md#1061) | [`theEarthAsPresuppositionOfLivingActivity`](PhilosophyLean/HegelLogicSystem.lean#L1133) |
-| 1062 | 《哲学全书》§§343–344, GW 20, 348–349 | [芽和枝作为部分也各是一株植物](notes/entries/05-Enz.md#1062) | [`theBudIsAlsoAWholePlant`](PhilosophyLean/HegelLogicSystem.lean#L1147) |
-| 1063 | 《哲学全书》§§359–362, 366, GW 20, 358–362, 365–366 | [动物的满足限于此时此地，需要重新出现](notes/entries/05-Enz.md#1063) | [`needReturnsAfterParticularSatisfaction`](PhilosophyLean/HegelLogicSystem.lean#L1162) |
-| 1064 | 《哲学全书》§§367, 369–370, GW 20, 366, 369–370 | [类在后代中又以一个有限的个体出现](notes/entries/05-Enz.md#1064) | [`theGenusInTheOffspring`](PhilosophyLean/HegelLogicSystem.lean#L1175) |
-| 1065 | 《哲学全书》§§375–376, 381, GW 20, 374–375, 381–382 | [自然的终点，概念在自己的现实中同自身相合](notes/entries/05-Enz.md#1065) | [`theConceptForItselfAtTheEndOfNature`](PhilosophyLean/HegelLogicSystem.lean#L6939) |
-| 1066 | 《哲学全书》§§409–410, GW 20, 414–417 | [习惯使灵魂在已有的规定中还能从事别的活动](notes/entries/05-Enz.md#1066) | [`habitLeavesRoomForFurtherActivity`](PhilosophyLean/HegelLogicSystem.lean#L1194) |
-| 1067 | 《哲学全书》§§410–412, GW 20, 418–421 | [灵魂在自己塑成的身体中得到表现](notes/entries/05-Enz.md#1067) | [`theBodyAsTheSoulsFirstSign`](PhilosophyLean/HegelLogicSystem.lean#L1206) |
-| 1068 | 《哲学全书》§§420–423, GW 20, 425–427 | [现象的多样性以单纯的内在区别保存在规律中](notes/entries/05-Enz.md#1068) | [`theInnerDifferenceOfTheLaw`](PhilosophyLean/HegelLogicSystem.lean#L1219) |
-| 1070 | 《哲学全书》§§432–434, GW 20, 431–432 | [单向的承认与对满足需要的共同关切](notes/entries/05-Enz.md#1070) | [`theOneSidedOutcomeOfTheStruggle`](PhilosophyLean/HegelLogicSystem.lean#L1245) |
-| 1071 | 《哲学全书》§§434–435, GW 20, 431–432 | [从保存和加工对象到持久的手段与将来的照料](notes/entries/05-Enz.md#1071) | [`durableMeansAndWorkInService`](PhilosophyLean/HegelLogicSystem.lean#L6999) |
-| 1072 | 《哲学全书》§§451–455, GW 20, 445–449 | [再认把眼前的直观接回保存在内的形象](notes/entries/05-Enz.md#1072) | [`theImageAndTheReturnedIntuition`](PhilosophyLean/HegelLogicSystem.lean#L1260) |
-| 1073 | 《哲学全书》§§460–464, GW 20, 459–463 | [懂得「狮子」这个名称时无须眼前有狮子或它的图像](notes/entries/05-Enz.md#1073) | [`theNameAsAnImagelessRepresentation`](PhilosophyLean/HegelLogicSystem.lean#L1277) |
-| 1074 | 《哲学全书》§§472–473, 475, GW 20, 469–470, 472–473 | [意志自己造成内在规定和定在的相合](notes/entries/05-Enz.md#1074) | [`willingTheAgreementOfPurposeAndExistence`](PhilosophyLean/HegelLogicSystem.lean#L1291) |
-| 1075 | 《哲学全书》§§468, 480–484, GW 20, 465, 475–476, 478–479 | [意志知道自己的概念，才以自由本身为目的](notes/entries/05-Enz.md#1075) | [`freedomAsTheWillsOwnKnownEnd`](PhilosophyLean/HegelLogicSystem.lean#L1307) |
-| 1076 | 《哲学全书》§486, GW 20, 479–481 | [自由意志的同一内容成为主体的义务](notes/entries/05-Enz.md#1076) | [`oneContentAsRightAndDuty`](PhilosophyLean/HegelLogicSystem.lean#L1320) |
-| 1077 | 《哲学全书》§§489–492, GW 20, 482–483 | [让与者撤回意志，受让者把自己的意志置于物中](notes/entries/05-Enz.md#1077) | [`twoWillsInTheTransferOfProperty`](PhilosophyLean/HegelLogicSystem.lean#L1334) |
-| 1078 | 《哲学全书》§493, GW 20, 483–484 | [把履行当作契约生效的根据会不断前推](notes/entries/05-Enz.md#1078) | [`theRegressOfPerformanceAsGround`](PhilosophyLean/HegelLogicSystem.lean#L1347) |
-| 1079 | 《哲学全书》§§497–499, GW 20, 485–486 | [欺诈所保留的形式承认](notes/entries/05-Enz.md#1079) | [`appearanceAndContentInFraud`](PhilosophyLean/HegelLogicSystem.lean#L1370) |
-| 1080 | 《哲学全书》§§503–505, GW 20, 488–491 | [行为的后果与行动者承作己有的内容](notes/entries/05-Enz.md#1080) | [`theDeedAndWhatTheAgentAcknowledges`](PhilosophyLean/HegelLogicSystem.lean#L1382) |
-| 1081 | 《哲学全书》§508, GW 20, 492 | [冲突中的决断排除了另一些义务的绝对效力](notes/entries/05-Enz.md#1081) | [`dutyExcludedInAResolution`](PhilosophyLean/HegelLogicSystem.lean#L1393) |
-| 1082 | 《哲学全书》§§514–515, GW 20, 495 | [个人为自己的活动进入普遍的产品](notes/entries/05-Enz.md#1082) | [`provisionForOneselfAndTheCommonProduct`](PhilosophyLean/HegelLogicSystem.lean#L7128) |
-| 1083 | 《哲学全书》§§521–522, GW 20, 497–498 | [子女的第二次出生及其脱离原家庭](notes/entries/05-Enz.md#1083) | [`educationAndLeavingTheFamily`](PhilosophyLean/HegelLogicSystem.lean#L1404) |
-| 1084 | 《哲学全书》§§525–526, GW 20, 499 | [劳动的单一化同时生产熟练和依赖](notes/entries/05-Enz.md#1084) | [`theNarrowingOfSkillInDividedLabour`](PhilosophyLean/HegelLogicSystem.lean#L1417) |
-| 1085 | 《哲学全书》§§530–531, GW 20, 503–505 | [法本身须在法庭上表现为得到证明的法](notes/entries/05-Enz.md#1085) | [`rightInItselfAndThePossibilityOfProof`](PhilosophyLean/HegelLogicSystem.lean#L1431) |
-| 1086 | 《哲学全书》§§532–534, GW 20, 505–507 | [行会保障成员的生计，成员也为同行的共同目的活动](notes/entries/05-Enz.md#1086) | [`securityThroughTheCorporation`](PhilosophyLean/HegelLogicSystem.lean#L1444) |
-| 1087 | 《哲学全书》§§539–540, GW 20, 509, 513–514 | [民族精神要在现实组织中认识自己的原则](notes/entries/05-Enz.md#1087) | [`constitutionalLifeAndConsciousPrinciples`](PhilosophyLean/HegelLogicSystem.lean#L1457) |
-| 1088 | 《哲学全书》§§545–547, GW 20, 522–523 | [交战中的相互承认与保留和平的可能](notes/entries/05-Enz.md#1088) | [`recognitionAndThePossibilityOfPeace`](PhilosophyLean/HegelLogicSystem.lean#L1476) |
-| 1089 | 《哲学全书》§§548–550, GW 20, 523–524, 529 | [世界精神越过当时承载它的民族的特定阶段](notes/entries/05-Enz.md#1089) | [`theStageBorneByAParticularPeople`](PhilosophyLean/HegelLogicSystem.lean#L1489) |
-| 1090 | 《哲学全书》§549, GW 20, 525–527 | [罗马史的对象给判断事件轻重提供目的](notes/entries/05-Enz.md#1090) | [`theObjectOfAHistoryAndItsSelectionOfEvents`](PhilosophyLean/HegelLogicSystem.lean#L7211) |
-| 1091 | 《哲学全书》§§554–555, GW 20, 542–543 | [礼拜中有待证实的是信仰已有的那份确信](notes/entries/05-Enz.md#1091) | [`faithAndTheEndOfWorship`](PhilosophyLean/HegelLogicSystem.lean#L1499) |
-| 1092 | 《哲学全书》§§556–558, GW 20, 543–544 | [精神以人的形体取得可以直观的身体](notes/entries/05-Enz.md#1092) | [`theHumanFigureAsTheBodilyExpressionOfSpirit`](PhilosophyLean/HegelLogicSystem.lean#L1513) |
-| 1093 | 《哲学全书》§§566–569, GW 20, 551–552 | [永恒领域中的子进入时间，作为个体经历死亡](notes/entries/05-Enz.md#1093) | [`theObjectiveUnityOfUniversalAndIndividual`](PhilosophyLean/HegelLogicSystem.lean#L1527) |
-| 1094 | 《哲学全书》§§569–570, GW 20, 552–553 | [有限主体把信仰中已完成的统一认作自己的统一](notes/entries/05-Enz.md#1094) | [`theUnityBelievedAndKnownAsOnesOwn`](PhilosophyLean/HegelLogicSystem.lean#L1541) |
-| 1095 | 《哲学全书》§§565–566, 571, GW 20, 551, 553–554 | [表象中相继展开的环节在思想中成为不可分的联系](notes/entries/05-Enz.md#1095) | [`successionInRepresentationAndConnectionInThought`](PhilosophyLean/HegelLogicSystem.lean#L7285) |
-| 1096 | 《哲学全书》§§572–573, GW 20, 554–555 | [艺术和宗教的规定在自觉的思想中被认识为必要的](notes/entries/05-Enz.md#1096) | [`theConceptOfArtAndReligion`](PhilosophyLean/HegelLogicSystem.lean#L1556) |
-| 1097 | 《哲学全书》§§17, 574, GW 20, 59, 569 | [开端的立场在科学自身中成为结果](notes/entries/05-Enz.md#1097) | [`theStandpointRecoveredInScience`](PhilosophyLean/HegelLogicSystem.lean#L1571) |
-| 1098 | 《哲学全书》§189, GW 20, 197–198 | [每一格中介另两格的前提](notes/entries/05-Enz.md#1098) | [`theCircleOfMediations`](PhilosophyLean/HegelLogicSystem.lean#L1584) |
-| 1099 | 《哲学全书》§§575–577, GW 20, 569–571 | [自然和精神在三次推论中的位置](notes/entries/05-Enz.md#1099) | [`natureAndSpiritInTheThreeSyllogisms`](PhilosophyLean/HegelLogicSystem.lean#L1603) |
-| 1100 | 《哲学全书》§§17, 236, 574, GW 20, 59, 228, 569 | [逻辑的东西作为科学取得的结果](notes/entries/05-Enz.md#1100) | [`theLogicalAsTheResultOfScience`](PhilosophyLean/HegelLogicSystem.lean#L1679) |
-| 1101 | 《哲学全书》§§18, 244, 247, 575, GW 20, 59–60, 231, 237, 569–570 | [自然在第一次推论中是理念自身的过渡环节](notes/entries/05-Enz.md#1101) | [`natureAsTheMiddleOfTheFirstSyllogism`](PhilosophyLean/HegelLogicSystem.lean#L1692) |
-| 1102 | 《哲学全书》§§381, 576, GW 20, 381–382, 570 | [精神以自然为前提，把自然同逻辑的东西联结起来](notes/entries/05-Enz.md#1102) | [`spiritAsTheMiddleOfTheSecondSyllogism`](PhilosophyLean/HegelLogicSystem.lean#L1712) |
-| 1103 | 《哲学全书》§§575–577, GW 20, 569–571 | [第三次推论中的自知理性和它的两种显现](notes/entries/05-Enz.md#1103) | [`theTwoManifestationsOfSelfKnowingReason`](PhilosophyLean/HegelLogicSystem.lean#L7379) |
-| 1104 | 《哲学全书》§§236–237, 243, 574, 577, GW 20, 228–229, 231, 569–571 | [事物的概念自身发展，这一运动也就是认识的活动](notes/entries/05-Enz.md#1104) | [`theMovementOfTheConceptAsKnowing`](PhilosophyLean/HegelLogicSystem.lean#L7403) |
-| 1105 | 《哲学全书》§§113, 115, GW 20, 144, 146–147 | [「行星是行星」许诺的区别与重复的谓词](notes/entries/05-Enz.md#1105) | [`theSubjectAndPredicateOfAbstractIdentity`](PhilosophyLean/HegelLogicSystem.lean#L6645) |
-| 1106 | 《哲学全书》§119, GW 20, 149–151 | [圆心和圆周同属圆的概念](notes/entries/05-Enz.md#1106) | [`centerAndCircumferenceInTheConceptOfACircle`](PhilosophyLean/HegelLogicSystem.lean#L6657) |
-| 1107 | 《哲学全书》§§147–149, GW 20, 167–169 | [事情本身也是它的条件之一](notes/entries/05-Enz.md#1107) | [`theThingItselfAmongItsConditions`](PhilosophyLean/HegelLogicSystem.lean#L6668) |
-| 1109 | 《哲学全书》§184, GW 20, 194 | [说某一方面较为本质，也要再借一个规定来说明](notes/entries/05-Enz.md#1109) | [`groundingTheSelectionOfAMiddleTerm`](PhilosophyLean/HegelLogicSystem.lean#L6713) |
-| 1110 | 《哲学全书》§§261, 265, GW 20, 252–253, 257–258 | [质量增加而速度按比例减少，运动量相同](notes/entries/05-Enz.md#1110) | [`massAndSpeedInTheQuantityOfMotion`](PhilosophyLean/HegelLogicSystem.lean#L6775) |
-| 1111 | 《哲学全书》§267, GW 20, 261–264 | [把落体的时间由 t 增加到 t 加一个时段](notes/entries/05-Enz.md#1111) | [`theTwoTermsOfTheFallIncrement`](PhilosophyLean/HegelLogicSystem.lean#L6793) |
-| 1112 | 《哲学全书》§§277–278, GW 20, 280–282 | [两次反射中的入射面和反射面](notes/entries/05-Enz.md#1112) | [`planesOfTwoReflections`](PhilosophyLean/HegelLogicSystem.lean#L6807) |
-| 1113 | 《哲学全书》§§281–286, GW 20, 285–288 | [诸元素在地球的气象过程中取得存立](notes/entries/05-Enz.md#1113) | [`theElementsWithinTheMeteorologicalProcess`](PhilosophyLean/HegelLogicSystem.lean#L6821) |
-| 1114 | 《哲学全书》§§293, 301, GW 20, 292–293, 299–300 | [振动弯曲时内侧缩短、外侧伸长](notes/entries/05-Enz.md#1114) | [`densityOnTheTwoSidesOfABendingRod`](PhilosophyLean/HegelLogicSystem.lean#L6837) |
-| 1115 | 《哲学全书》§§312–314, GW 20, 307–310 | [说明磁极同名的第三极本身也在吸引和排斥中受规定](notes/entries/05-Enz.md#1115) | [`likePolesByTheirRelationToAThird`](PhilosophyLean/HegelLogicSystem.lean#L6862) |
-| 1116 | 《哲学全书》§§312–314, GW 20, 307–310 | [磁体的一端吸引另一端所排斥的那个第三者](notes/entries/05-Enz.md#1116) | [`theOppositeActionsOfTheTwoEnds`](PhilosophyLean/HegelLogicSystem.lean#L6876) |
-| 1117 | 《哲学全书》§§323–325, GW 20, 324–327 | [接触中的电张力与物体的机械独立](notes/entries/05-Enz.md#1117) | [`theSurfaceInElectricalTension`](PhilosophyLean/HegelLogicSystem.lean#L6894) |
-| 1118 | 《哲学全书》§§328–329, 335, GW 20, 328–330, 342–343 | [这一过程的产品在另一过程中作条件](notes/entries/05-Enz.md#1118) | [`productsAsConditionsOfAnotherProcess`](PhilosophyLean/HegelLogicSystem.lean#L6908) |
-| 1119 | 《哲学全书》§§359–360, GW 20, 358–361 | [感到缺乏时，界限和越出界限同在活物自身](notes/entries/05-Enz.md#1119) | [`theFeelingOfLack`](PhilosophyLean/HegelLogicSystem.lean#L6921) |
-| 1120 | 《哲学全书》§§380, 400, 447, GW 20, 381, 396–398, 443–444 | [感觉中最先出现的内容还要就内容本身判断](notes/entries/05-Enz.md#1120) | [`theFirstAppearanceOfAContentInFeeling`](PhilosophyLean/HegelLogicSystem.lean#L6958) |
-| 1121 | 《哲学全书》§§403, 453–454, GW 20, 401–402, 446–448 | [久已遗忘的表象在病中重新出现](notes/entries/05-Enz.md#1121) | [`forgottenRepresentationsCanReappear`](PhilosophyLean/HegelLogicSystem.lean#L6972) |
-| 1122 | 《哲学全书》§§418, 448–449, GW 20, 424–425, 444–445 | [「这里」和「现在」在《全书》中归到直观](notes/entries/05-Enz.md#1122) | [`hereAndNowBelongToIntuition`](PhilosophyLean/HegelLogicSystem.lean#L6987) |
-| 1123 | 《哲学全书》§§436, 515, GW 20, 432–433, 495 | [在自由的另一个自我中知道自己受到承认](notes/entries/05-Enz.md#1123) | [`knowingOneselfRecognizedInAFreeOther`](PhilosophyLean/HegelLogicSystem.lean#L7014) |
-| 1124 | 《哲学全书》§§458–459, GW 20, 451–452, 455–457 | [用种属规定为名称，种属看法的改变也会改动名称](notes/entries/05-Enz.md#1124) | [`changingClassificationsAndChemicalNames`](PhilosophyLean/HegelLogicSystem.lean#L7030) |
-| 1125 | 《哲学全书》§459, GW 20, 455–458 | [字母文字以声音为记号，熟读时可以不再想着声音](notes/entries/05-Enz.md#1125) | [`signsOfSignsAndFluentReading`](PhilosophyLean/HegelLogicSystem.lean#L7042) |
-| 1126 | 《哲学全书》§§462, 492–494, GW 20, 459–461, 483–484 | [在订约中，说出的话已经是行动](notes/entries/05-Enz.md#1126) | [`theWordAsDeedInStipulation`](PhilosophyLean/HegelLogicSystem.lean#L7055) |
-| 1127 | 《哲学全书》§§476–480, GW 20, 473–475 | [幸福的普遍满足仍从特定冲动中取得内容](notes/entries/05-Enz.md#1127) | [`theContentOfHappinessInTheDrives`](PhilosophyLean/HegelLogicSystem.lean#L7072) |
-| 1128 | 《哲学全书》§§486, 489, GW 20, 479–482 | [财产中的人格和他人尊重财产的义务](notes/entries/05-Enz.md#1128) | [`theOwnersDutyAndRespectByOthers`](PhilosophyLean/HegelLogicSystem.lean#L7089) |
-| 1129 | 《哲学全书》§§500–501, 531, GW 20, 486–487, 504–505 | [报复成为新的侵害，法庭把报复转成刑罚](notes/entries/05-Enz.md#1129) | [`revengeAsARenewedInjury`](PhilosophyLean/HegelLogicSystem.lean#L7101) |
-| 1130 | 《哲学全书》§§514–517, GW 20, 495–496 | [伦理实体的特殊关系给个人的义务以内容](notes/entries/05-Enz.md#1130) | [`dutiesWithinEthicalRelations`](PhilosophyLean/HegelLogicSystem.lean#L7116) |
-| 1131 | 《哲学全书》§§524, 533, GW 20, 498–499, 506 | [从普遍财富中取得满足需要的手段](notes/entries/05-Enz.md#1131) | [`acquiringTheMeansOfSatisfaction`](PhilosophyLean/HegelLogicSystem.lean#L7141) |
-| 1132 | 《哲学全书》§529, GW 20, 501–503 | [刑期可以一再细分，立法仍须决断](notes/entries/05-Enz.md#1132) | [`furtherSubdivisionOfTheTerm`](PhilosophyLean/HegelLogicSystem.lean#L7156) |
-| 1133 | 《哲学全书》§531, GW 20, 504–505 | [裁判中的事实判断和适用法律](notes/entries/05-Enz.md#1133) | [`findingFactsAndApplyingLaw`](PhilosophyLean/HegelLogicSystem.lean#L7168) |
-| 1134 | 《哲学全书》§§541–542, GW 20, 514–516 | [国家意志的最后决断以个别人格取得现实性](notes/entries/05-Enz.md#1134) | [`actualIndividualityOfTheDecidingWill`](PhilosophyLean/HegelLogicSystem.lean#L7184) |
-| 1135 | 《哲学全书》§§545, 547, GW 20, 522–523 | [和约规定了应当永续的权利](notes/entries/05-Enz.md#1135) | [`thePermanenceRequiredOfPeaceTreaties`](PhilosophyLean/HegelLogicSystem.lean#L7199) |
-| 1136 | 《哲学全书》§552, GW 20, 530–533 | [从伦理生活生出的宗教又是伦理生活的真理](notes/entries/05-Enz.md#1136) | [`religionAsTheTruthOfEthicalLife`](PhilosophyLean/HegelLogicSystem.lean#L7225) |
-| 1137 | 《哲学全书》§552, GW 20, 535–537 | [执行法律的人同样受其宗教良心约束](notes/entries/05-Enz.md#1137) | [`conscienceAndTheEnactmentOfLaws`](PhilosophyLean/HegelLogicSystem.lean#L7239) |
-| 1138 | 《哲学全书》§§561–562, GW 20, 546–548 | [古典美的完成和形象与理念的两种不相称](notes/entries/05-Enz.md#1138) | [`classicalBeautyAndTheTwoKindsOfInadequacy`](PhilosophyLean/HegelLogicSystem.lean#L7256) |
-| 1139 | 《哲学全书》§§563–564, GW 20, 549–550 | [以绝对精神为内容的宗教须由神自己启示](notes/entries/05-Enz.md#1139) | [`spiritManifestsItselfToSpirit`](PhilosophyLean/HegelLogicSystem.lean#L7272) |
-| 1140 | 《哲学全书》§§554–555, 573, GW 20, 542–543, 556–557 | [信仰的见证最初借世俗知性的形式来表达](notes/entries/05-Enz.md#1140) | [`theWitnessOfSpiritInHumanUnderstanding`](PhilosophyLean/HegelLogicSystem.lean#L7301) |
-| 1141 | 《哲学全书》§§570–571, GW 20, 553–554 | [中介的结果还须包含精神的客观展开](notes/entries/05-Enz.md#1141) | [`objectivityInTheResultOfMediation`](PhilosophyLean/HegelLogicSystem.lean#L7313) |
-| 1142 | 《哲学全书》§§572–573, GW 20, 554–557 | [哲学与宗教的共同内容及黑格尔所作的限定](notes/entries/05-Enz.md#1142) | [`philosophicalContentBeyondTheReligiousSphere`](PhilosophyLean/HegelLogicSystem.lean#L7326) |
-| 1143 | 《哲学全书》§573, GW 20, 559–560 | [「在星辰之中是太阳」所指的范围](notes/entries/05-Enz.md#1143) | [`theSunAmongTheHeavenlyBodies`](PhilosophyLean/HegelLogicSystem.lean#L7350) |
-| 1144 | 《哲学全书》§573, GW 20, 560–562 | [贯珠的绳与一切有限者所依的统一](notes/entries/05-Enz.md#1144) | [`theOneAndTheManyInTheImageOfPearls`](PhilosophyLean/HegelLogicSystem.lean#L7365) |
-| 1145 | 《哲学全书》§§267, 270, GW 20, 264, 268, 274–275 | [开普勒第三定律中的距离平方和 A 除以 T²](notes/entries/05-Enz.md#1145) | [`keplersRatioAndTheInverseSquare`](PhilosophyLean/HegelLogicSystem.lean#L7419) |
-| 1146 | 《哲学全书》§78, GW 20, 117–118 | [投身纯思的决心实现对前提的抽离](notes/entries/05-Enz.md#1146) | [`settingAsideAssumptionsAtEntry`](PhilosophyLean/HegelLogicSystem.lean#L3425) |
-| 1147 | 《哲学全书》§§79–82, GW 20, 118–120 | [辩证环节被知性孤立时只剩下否定](notes/entries/05-Enz.md#1147) | [`isolatingTheDialecticalMoment`](PhilosophyLean/HegelLogicSystem.lean#L3477) |
-| 1148 | 《哲学全书》§§31, 85, GW 20, 71–72, 121–122 | [绝对者的定义中，思想的规定落在谓词上](notes/entries/05-Enz.md#1148) | [`thePredicateExpressesTheMetaphysicalDefinition`](PhilosophyLean/HegelLogicSystem.lean#L4353) |
-| 1149 | 《哲学全书》§§87–88, GW 20, 123–124 | [纯有作为纯抽象是绝对否定的东西](notes/entries/05-Enz.md#1149) | [`pureAbstractionAsImmediateNegativity`](PhilosophyLean/HegelLogicSystem.lean#L4395) |
-| 1150 | 《哲学全书》§§183, 185–189, GW 20, 193–198 | [每一格的两个前提由另外两格分别中介](notes/entries/05-Enz.md#1150) | [`theFiguresMediateOneAnothersPremises`](PhilosophyLean/HegelLogicSystem.lean#L6631) |
+| 0934 | 《哲学全书》Preface to the second edition, GW 20, 11–12 | [神的实体性统一中恶已被排除](notes/entries/05-Enz.md#0934) | [`evilOnlyInDivision`](PhilosophyLean/HegelLogicSystem.lean#L1685) |
+| 0936 | 《哲学全书》§10, GW 20, 50–51 | [认识力的考察本身已经是认识](notes/entries/05-Enz.md#0936) | [`examiningCognitionIsKnowing`](PhilosophyLean/HegelLogicSystem.lean#L1701) |
+| 0937 | 《哲学全书》§14, GW 20, 56 | [具体的真理展开并统摄自身的差别](notes/entries/05-Enz.md#0937) | [`determinationsOfTheConcrete`](PhilosophyLean/HegelLogicSystem.lean#L764) |
+| 0938 | 《哲学全书》§§14–15, GW 20, 56 | [哲学的每一部分自成整体，又奠定更广的领域](notes/entries/05-Enz.md#0938) | [`theCircleOfCircles`](PhilosophyLean/HegelLogicSystem.lean#L1713) |
+| 0939 | 《哲学全书》§§17–18, GW 20, 59–60 | [开头列出的三分须从理念的完整展示来理解](notes/entries/05-Enz.md#0939) | [`theDivisionAsAnticipated`](PhilosophyLean/HegelLogicSystem.lean#L1729) |
+| 0940 | 《哲学全书》§20, GW 20, 62–65 | [表象把上帝的诸规定用一个「也」字连起来](notes/entries/05-Enz.md#0940) | [`connectedByTheBareAlso`](PhilosophyLean/HegelLogicSystem.lean#L1858) |
+| 0941 | 《哲学全书》§20, GW 20, 62–65 | [说「我」时意指的这个我和每个人都说的我](notes/entries/05-Enz.md#0941) | [`theUniversalityOfSayingI`](PhilosophyLean/HegelLogicSystem.lean#L1872) |
+| 0942 | 《哲学全书》§§21–22, GW 20, 65–66 | [反思改变内容在感觉、直观和表象中原有的方式](notes/entries/05-Enz.md#0942) | [`reflectionChangesTheInitialForm`](PhilosophyLean/HegelLogicSystem.lean#L1885) |
+| 0943 | 《哲学全书》§§21–24, GW 20, 65–68 | [反思所显的真实本性也是我的思维活动的产物](notes/entries/05-Enz.md#0943) | [`myThinkingAndTheNatureOfTheThing`](PhilosophyLean/HegelLogicSystem.lean#L1901) |
+| 0944 | 《哲学全书》§25, GW 20, 68–69 | [思想囿于有限规定时真理不能进入思维](notes/entries/05-Enz.md#0944) | [`thoughtConfinedToFiniteDeterminations`](PhilosophyLean/HegelLogicSystem.lean#L1918) |
+| 0945 | 《哲学全书》§§28–29, GW 20, 70–71 | [有限谓词已经说不尽表象的丰富内容](notes/entries/05-Enz.md#0945) | [`theLimitedContentOfAPredicate`](PhilosophyLean/HegelLogicSystem.lean#L775) |
+| 0946 | 《哲学全书》§§20, 29, GW 20, 62–65, 71 | [列举许多神名仍沿用同一个主词来连结诸规定](notes/entries/05-Enz.md#0946) | [`manyNamesOfTheSameSubject`](PhilosophyLean/HegelLogicSystem.lean#L1932) |
+| 0947 | 《哲学全书》§§30–31, GW 20, 71–72 | [拿表象作尺度时主词的内容尚待谓词规定](notes/entries/05-Enz.md#0947) | [`theSubjectDeterminedByItsPredicate`](PhilosophyLean/HegelLogicSystem.lean#L1946) |
+| 0948 | 《哲学全书》§36, GW 20, 74 | [把有限属性无限提高到只剩下一个名字](notes/entries/05-Enz.md#0948) | [`divineAttributesRaisedBeyondDetermination`](PhilosophyLean/HegelLogicSystem.lean#L1958) |
+| 0949 | 《哲学全书》§§38–39, GW 20, 75–77 | [许多相同知觉与经验的普遍性和必然性](notes/entries/05-Enz.md#0949) | [`repeatedPerceptionsAndNecessity`](PhilosophyLean/HegelLogicSystem.lean#L788) |
+| 0950 | 《哲学全书》§39, GW 20, 76–77 | [以知觉为真理根据时，规律的普遍性成为习惯](notes/entries/05-Enz.md#0950) | [`lawsReducedToHabit`](PhilosophyLean/HegelLogicSystem.lean#L1972) |
+| 0951 | 《哲学全书》§§39–41, GW 20, 76–79 | [经验中的普遍和必然关系归于思维的自发性](notes/entries/05-Enz.md#0951) | [`spontaneityAndTheFormOfExperience`](PhilosophyLean/HegelLogicSystem.lean#L2005) |
+| 0952 | 《哲学全书》§42, GW 20, 79–80 | [自我把感性杂多联结在一个意识之内](notes/entries/05-Enz.md#0952) | [`formsOfOriginalCombination`](PhilosophyLean/HegelLogicSystem.lean#L1990) |
+| 0953 | 《哲学全书》§42, GW 20, 79–80 | [从现成判断形式取得的范畴与思维规定的必然性](notes/entries/05-Enz.md#0953) | [`categoriesAndTheGivenFormsOfJudgment`](PhilosophyLean/HegelLogicSystem.lean#L2020) |
+| 0954 | 《哲学全书》§§43–44, GW 20, 80–81 | [知觉经范畴成为经验，范畴的运用又有赖于所给材料](notes/entries/05-Enz.md#0954) | [`theLimitOfTheUseOfCategories`](PhilosophyLean/HegelLogicSystem.lean#L802) |
+| 0955 | 《哲学全书》§§44–46, GW 20, 80–82 | [空的彼岸本身是思维抽象的产物](notes/entries/05-Enz.md#0955) | [`theBeyondAsAProductOfAbstraction`](PhilosophyLean/HegelLogicSystem.lean#L2035) |
+| 0956 | 《哲学全书》§47, GW 20, 82–84 | [从自我的同一到灵魂的同一，经验规定与思维规定的差别](notes/entries/05-Enz.md#0956) | [`theChangeOfDeterminationsInPsychologyAndExperience`](PhilosophyLean/HegelLogicSystem.lean#L2053) |
+| 0957 | 《哲学全书》§§46, 48, GW 20, 82, 84–85 | [把二律背反归到范畴的运用上](notes/entries/05-Enz.md#0957) | [`reasonAndNecessaryAntinomy`](PhilosophyLean/HegelLogicSystem.lean#L2069) |
+| 0958 | 《哲学全书》§§49–50, GW 20, 86–89 | [从世界上升到神时中介本身的扬弃](notes/entries/05-Enz.md#0958) | [`theMediationOfTheAscent`](PhilosophyLean/HegelLogicSystem.lean#L2081) |
+| 0959 | 《哲学全书》§51, GW 20, 90–92 | [概念中的直接自我关系与最贫乏的规定「有」](notes/entries/05-Enz.md#0959) | [`theConceptAndThePoorestDetermination`](PhilosophyLean/HegelLogicSystem.lean#L2096) |
+| 0960 | 《哲学全书》§§53–54, GW 20, 92–93 | [实践理性要求善在世界中有实存](notes/entries/05-Enz.md#0960) | [`practicalReasonDemandsTheGoodInTheWorld`](PhilosophyLean/HegelLogicSystem.lean#L2143) |
+| 0961 | 《哲学全书》§§55–56, GW 20, 93–95 | [直观的知性中普遍者自己规定特殊者](notes/entries/05-Enz.md#0961) | [`theParticularInAnIntuitiveUnderstanding`](PhilosophyLean/HegelLogicSystem.lean#L2157) |
+| 0962 | 《哲学全书》§56, GW 20, 94–95 | [天才所产生的表象使人思想](notes/entries/05-Enz.md#0962) | [`theGeniusAndTheAestheticIdea`](PhilosophyLean/HegelLogicSystem.lean#L2172) |
+| 0963 | 《哲学全书》§§57–58, GW 20, 95 | [生命体的各个肢体相互作为手段和目的](notes/entries/05-Enz.md#0963) | [`theMembersOfALivingWhole`](PhilosophyLean/HegelLogicSystem.lean#L2187) |
+| 0964 | 《哲学全书》§§54, 59, GW 20, 93, 96 | [设定终极目的的力量也在世界中实现这个目的](notes/entries/05-Enz.md#0964) | [`thePowerThatSetsAndRealizesTheEnd`](PhilosophyLean/HegelLogicSystem.lean#L2203) |
+| 0965 | 《哲学全书》§60, GW 20, 96–99 | [黑格尔所引康德对终极目的之用途的限定](notes/entries/05-Enz.md#0965) | [`thePracticalUseOfFinalEnd`](PhilosophyLean/HegelLogicSystem.lean#L2217) |
+| 0966 | 《哲学全书》§§59–60, GW 20, 96–99 | [终极目的限为我们的善时，和谐的内容也随之受限](notes/entries/05-Enz.md#0966) | [`conformityToOurMorality`](PhilosophyLean/HegelLogicSystem.lean#L2229) |
+| 0967 | 《哲学全书》§60, GW 20, 96–99 | [只当作应然和信念的和谐](notes/entries/05-Enz.md#0967) | [`theHarmonyAsAnOught`](PhilosophyLean/HegelLogicSystem.lean#L2296) |
+| 0968 | 《哲学全书》§60, GW 20, 96–99 | [把理念的实现移到将来](notes/entries/05-Enz.md#0968) | [`postponingTheHarmony`](PhilosophyLean/HegelLogicSystem.lean#L2242) |
+| 0969 | 《哲学全书》§60, GW 20, 96–99 | [痛感中同一主体的生命感与否定它的个别规定](notes/entries/05-Enz.md#0969) | [`painInTheLivingSubject`](PhilosophyLean/HegelLogicSystem.lean#L2280) |
+| 0970 | 《哲学全书》§60, GW 20, 96–99 | [认识到界限时完整者的理念已经在意识中](notes/entries/05-Enz.md#0970) | [`knowingALimitationAsSuch`](PhilosophyLean/HegelLogicSystem.lean#L2255) |
+| 0971 | 《哲学全书》§60, GW 20, 96–99 | [理性的独立性与抽象的内在性](notes/entries/05-Enz.md#0971) | [`theIndependenceOfReason`](PhilosophyLean/HegelLogicSystem.lean#L2269) |
+| 0972 | 《哲学全书》§§61–62, GW 20, 100–102 | [每一个条件本身又是有条件者](notes/entries/05-Enz.md#0972) | [`conditionedConditions`](PhilosophyLean/HegelLogicSystem.lean#L2873) |
+| 0973 | 《哲学全书》§§62–63, GW 20, 100–103 | [把理性称为信仰时已经称它为一种知](notes/entries/05-Enz.md#0973) | [`faithAsImmediateKnowledge`](PhilosophyLean/HegelLogicSystem.lean#L2886) |
+| 0974 | 《哲学全书》§66, GW 20, 107–108 | [数学家眼前已有的解答从复杂分析而来](notes/entries/05-Enz.md#0974) | [`theMathematiciansReadySolution`](PhilosophyLean/HegelLogicSystem.lean#L2900) |
+| 0975 | 《哲学全书》§§67–68, GW 20, 108–110 | [宗教和伦理内容成为自觉的知须有教育](notes/entries/05-Enz.md#0975) | [`educationAndImmediateConviction`](PhilosophyLean/HegelLogicSystem.lean#L2917) |
+| 0976 | 《哲学全书》§§64, 69–70, GW 20, 104–106, 110–111 | [理念由存在而为真，存在由理念而为真](notes/entries/05-Enz.md#0976) | [`theIdeaAndBeingThroughOneAnother`](PhilosophyLean/HegelLogicSystem.lean#L2930) |
+| 0977 | 《哲学全书》§71, GW 20, 111–113 | [众人同意与内容的必然性](notes/entries/05-Enz.md#0977) | [`consensusAndNecessity`](PhilosophyLean/HegelLogicSystem.lean#L2942) |
+| 0978 | 《哲学全书》§§73–74, GW 20, 113–114 | [从只知神存在到把神知道为精神](notes/entries/05-Enz.md#0978) | [`knowingGodAsSpirit`](PhilosophyLean/HegelLogicSystem.lean#L2954) |
+| 0979 | 《哲学全书》§§74–75, GW 20, 114–115 | [自身中介也是对自身的直接关系](notes/entries/05-Enz.md#0979) | [`mediationThatSublatesItself`](PhilosophyLean/HegelLogicSystem.lean#L2967) |
+| 0980 | 《哲学全书》§76, GW 20, 115–116 | [外在事物的实存可以同它的概念分开](notes/entries/05-Enz.md#0980) | [`theContingentExistenceOfExternalThings`](PhilosophyLean/HegelLogicSystem.lean#L3236) |
+| 0981 | 《哲学全书》§§76–77, GW 20, 115–117 | [笛卡尔的开端与直接知识所定的界限](notes/entries/05-Enz.md#0981) | [`fromImmediateBeginningToFurtherKnowledge`](PhilosophyLean/HegelLogicSystem.lean#L3250) |
+| 0982 | 《哲学全书》§77, GW 20, 116–117 | [只承认一种认识方法时，排除这种方法的后果](notes/entries/05-Enz.md#0982) | [`theOnlyMethodKnown`](PhilosophyLean/HegelLogicSystem.lean#L3265) |
+| 0983 | 《哲学全书》§§65, 78, GW 20, 106–107, 117–118 | [进入科学时搁下直接性同中介相斥这一预设](notes/entries/05-Enz.md#0983) | [`settingAsideThePresupposedOpposition`](PhilosophyLean/HegelLogicSystem.lean#L3278) |
+| 0984 | 《哲学全书》§§65–66, GW 20, 106–108 | [直接的知本身是有中介的知的结果](notes/entries/05-Enz.md#0984) | [`immediacyAsTheResultOfMediation`](PhilosophyLean/HegelLogicSystem.lean#L815) |
+| 0985 | 《哲学全书》§§79–83, GW 20, 118–120 | [逻辑的三面见于每个概念，分部则依思想自身的规定](notes/entries/05-Enz.md#0985) | [`theMomentsAcrossTheDivisions`](PhilosophyLean/HegelLogicSystem.lean#L3315) |
+| 0986 | 《哲学全书》§§80–81, GW 20, 118–119 | [有限规定自身的片面性显为它的否定](notes/entries/05-Enz.md#0986) | [`theLimitAsTheDeterminationsOwnNegation`](PhilosophyLean/HegelLogicSystem.lean#L3303) |
+| 0987 | 《哲学全书》§§81–82, GW 20, 119–120 | [辩证的结果含有被它否定的规定](notes/entries/05-Enz.md#0987) | [`whatRemainsInDeterminateNegation`](PhilosophyLean/HegelLogicSystem.lean#L3329) |
+| 0988 | 《哲学全书》§§81, 84, GW 20, 119, 121 | [在有的领域，进一步规定采取过渡到他者的形式](notes/entries/05-Enz.md#0988) | [`theFormOfFurtherDeterminationInBeing`](PhilosophyLean/HegelLogicSystem.lean#L3991) |
+| 0989 | 《哲学全书》§84, GW 20, 121 | [概念的展开也就是有的深入](notes/entries/05-Enz.md#0989) | [`oneAdvanceDevelopsTheConceptAndDeepensBeing`](PhilosophyLean/HegelLogicSystem.lean#L4002) |
+| 0990 | 《哲学全书》§85, GW 20, 121–122 | [一个领域中首项的单纯性与第三项的返回](notes/entries/05-Enz.md#0990) | [`theReturnToSimpleSelfRelation`](PhilosophyLean/HegelLogicSystem.lean#L4016) |
+| 0991 | 《哲学全书》§86, GW 20, 122–123 | [「我等于我」作为有中介的形式已含一个在先者](notes/entries/05-Enz.md#0991) | [`whyMediatedFormsPresupposeABeginning`](PhilosophyLean/HegelLogicSystem.lean#L4045) |
+| 0992 | 《哲学全书》§§86–87, GW 20, 122–124 | [借持存者或质料来固定有便已添入规定](notes/entries/05-Enz.md#0992) | [`fixingBeingChangesTheBeginning`](PhilosophyLean/HegelLogicSystem.lean#L4061) |
+| 0993 | 《哲学全书》§§87–88, GW 20, 123–125 | [有和无的差别还没有获得规定](notes/entries/05-Enz.md#0993) | [`anUnexpressedDifferenceAtTheBeginning`](PhilosophyLean/HegelLogicSystem.lean#L4092) |
+| 0994 | 《哲学全书》§88, GW 20, 125–126 | [说到房屋的有无，已带入同别的存在和目的的联系](notes/entries/05-Enz.md#0994) | [`thePresupposedEndsOfAConcreteContent`](PhilosophyLean/HegelLogicSystem.lean#L4107) |
+| 0995 | 《哲学全书》§§87–88, GW 20, 123, 125–126 | [有无统一的分析从已含的规定说起](notes/entries/05-Enz.md#0995) | [`puttingWhatTheConceptContains`](PhilosophyLean/HegelLogicSystem.lean#L5141) |
+| 0996 | 《哲学全书》§88, GW 20, 126–127 | [变易的表象已经把有和无放在一起](notes/entries/05-Enz.md#0996) | [`beingAndNothingInTheRepresentationOfBecoming`](PhilosophyLean/HegelLogicSystem.lean#L5154) |
+| 0997 | 《哲学全书》§88, GW 20, 127 | [事情在开端中尚未是它自己，已有它的有在其中](notes/entries/05-Enz.md#0997) | [`beginningAlreadyContainsBeing`](PhilosophyLean/HegelLogicSystem.lean#L5169) |
+| 0998 | 《哲学全书》§88, GW 20, 127–128 | [「变易」把统一中的差别也说了出来](notes/entries/05-Enz.md#0998) | [`theExpressionBecoming`](PhilosophyLean/HegelLogicSystem.lean#L5182) |
+| 0999 | 《哲学全书》§88, GW 20, 128 | [「仅从某物生成」与「从某物只生成某物」的方向](notes/entries/05-Enz.md#0999) | [`theTwoDirectionsExcludedByPersistence`](PhilosophyLean/HegelLogicSystem.lean#L5195) |
+| 1000 | 《哲学全书》§§82, 88–89, GW 20, 120, 124, 128–129 | [有与无的直接对立消逝，两者在定在中成为环节](notes/entries/05-Enz.md#1000) | [`whatBecomingLeavesInDeterminateBeing`](PhilosophyLean/HegelLogicSystem.lean#L5211) |
+| 1001 | 《哲学全书》§§89–90, GW 20, 128–130 | [定在中的直接规定性就是质](notes/entries/05-Enz.md#1001) | [`theQualityOfDeterminateBeing`](PhilosophyLean/HegelLogicSystem.lean#L829) |
+| 1002 | 《哲学全书》§§90–92, GW 20, 129–130 | [质中所含的否定在定在中成为他在](notes/entries/05-Enz.md#1002) | [`othernessBelongsToTheQuality`](PhilosophyLean/HegelLogicSystem.lean#L5224) |
+| 1003 | 《哲学全书》§§92–93, GW 20, 130 | [某物由自己的质而有限，也由自己的质而可变](notes/entries/05-Enz.md#1003) | [`finitudeAndChangeBelongToSomething`](PhilosophyLean/HegelLogicSystem.lean#L5239) |
+| 1005 | 《哲学全书》§§93–95, GW 20, 130–133 | [某物对自己的他者也已是他者](notes/entries/05-Enz.md#1005) | [`otherToOneAnotherInThePassage`](PhilosophyLean/HegelLogicSystem.lean#L5273) |
+| 1006 | 《哲学全书》§95, GW 20, 131–133 | [同有限者并列的无限者以有限者为界](notes/entries/05-Enz.md#1006) | [`theInfiniteBesideTheFiniteIsLimited`](PhilosophyLean/HegelLogicSystem.lean#L5286) |
+| 1007 | 《哲学全书》§95, GW 20, 131–133 | [真无限保存自身，被扬弃的是有限者](notes/entries/05-Enz.md#1007) | [`whatIsSublatedInTrueInfinity`](PhilosophyLean/HegelLogicSystem.lean#L5300) |
+| 1008 | 《哲学全书》§§96–97, GW 20, 133–134 | [一从自身区别出来，排斥便设定多一](notes/entries/05-Enz.md#1008) | [`repulsionPositsManyOnes`](PhilosophyLean/HegelLogicSystem.lean#L5318) |
+| 1009 | 《哲学全书》§§97–98, GW 20, 134–135 | [排斥已经使一同别的一相关](notes/entries/05-Enz.md#1009) | [`attractionWithinRepulsion`](PhilosophyLean/HegelLogicSystem.lean#L5331) |
+| 1010 | 《哲学全书》§§98–99, GW 20, 134–136 | [房屋的广狭和红色的强度可以改变](notes/entries/05-Enz.md#1010) | [`quantityLeavesTheQualityIntact`](PhilosophyLean/HegelLogicSystem.lean#L5344) |
+| 1011 | 《哲学全书》§100, GW 20, 136 | [连续是多的连续，分立的诸一又有共同的单位](notes/entries/05-Enz.md#1011) | [`continuityAndDiscretenessOfTheSameWhole`](PhilosophyLean/HegelLogicSystem.lean#L5370) |
+| 1012 | 《哲学全书》§100, GW 20, 136 | [把空间和时间只按连续或只按分立来取](notes/entries/05-Enz.md#1012) | [`theOneSidedDivisionOfSpaceAndTime`](PhilosophyLean/HegelLogicSystem.lean#L843) |
+| 1015 | 《哲学全书》§102, GW 20, 137–138 | [计数、交换乘数与因数、数目和单位相等时的平方](notes/entries/05-Enz.md#1015) | [`countingTheUnitAndTheNumberOfUnits`](PhilosophyLean/HegelLogicSystem.lean#L5412) |
+| 1016 | 《哲学全书》§102, GW 20, 137–138 | [按相同的规定分解数](notes/entries/05-Enz.md#1016) | [`resolvingByTheSameDeterminations`](PhilosophyLean/HegelLogicSystem.lean#L5423) |
+| 1017 | 《哲学全书》§§100, 103, GW 20, 136, 139 | [广延和强度都说到定量的界限](notes/entries/05-Enz.md#1017) | [`theWholeQuantumAndItsLimit`](PhilosophyLean/HegelLogicSystem.lean#L5448) |
+| 1018 | 《哲学全书》§104, GW 20, 139–140 | [程度有单纯的界限，却在别的量中才有规定](notes/entries/05-Enz.md#1018) | [`degreeAndItsDeterminationInOtherMagnitudes`](PhilosophyLean/HegelLogicSystem.lean#L5467) |
+| 1020 | 《哲学全书》§§107–108, GW 20, 141 | [量的增减可以让度作为规则继续有效](notes/entries/05-Enz.md#1020) | [`increaseWithinAMeasure`](PhilosophyLean/HegelLogicSystem.lean#L5502) |
+| 1021 | 《哲学全书》§§107–109, GW 20, 141 | [量的改变也会成为质的改变](notes/entries/05-Enz.md#1021) | [`quantitativeAlterationAsAChangeOfQuality`](PhilosophyLean/HegelLogicSystem.lean#L862) |
+| 1022 | 《哲学全书》§109, GW 20, 141 | [越出原有的度，另一量的关系本身又是度](notes/entries/05-Enz.md#1022) | [`theMeasurelessIsAgainAMeasure`](PhilosophyLean/HegelLogicSystem.lean#L5516) |
+| 1023 | 《哲学全书》§§109–110, GW 20, 141–142 | [度在自己的否定中仍同自身相合](notes/entries/05-Enz.md#1023) | [`theImmediacySublatedInMeasure`](PhilosophyLean/HegelLogicSystem.lean#L5534) |
+| 1024 | 《哲学全书》§§110–111, GW 20, 141–142 | [有通过自己的否定同自身中介而成为本质](notes/entries/05-Enz.md#1024) | [`immediacyMediatedWithItself`](PhilosophyLean/HegelLogicSystem.lean#L5547) |
+| 1025 | 《哲学全书》§§112–114, GW 20, 143–145 | [本质只在对他者的关系中同自身相关](notes/entries/05-Enz.md#1025) | [`relationToSelfThroughAMediatedOther`](PhilosophyLean/HegelLogicSystem.lean#L7793) |
+| 1026 | 《哲学全书》§§116–118, GW 20, 147–149 | [由外在的比较说到事物自己的规定](notes/entries/05-Enz.md#1026) | [`comparisonAndDeterminateDifference`](PhilosophyLean/HegelLogicSystem.lean#L7813) |
+| 1027 | 《哲学全书》§119, GW 20, 149–151 | [向西六里与向东六里所共有的路程](notes/entries/05-Enz.md#1027) | [`sixMilesWithEitherDirection`](PhilosophyLean/HegelLogicSystem.lean#L7824) |
+| 1028 | 《哲学全书》§§119–121, GW 20, 149–152 | [正项与负项各以对方为自己的他者](notes/entries/05-Enz.md#1028) | [`eachOppositeHasItsOwnOther`](PhilosophyLean/HegelLogicSystem.lean#L875) |
+| 1029 | 《哲学全书》§§121–122, GW 20, 152–153 | [理由为意志所接受才作为动机起作用](notes/entries/05-Enz.md#1029) | [`aGroundBecomingAnActiveMotive`](PhilosophyLean/HegelLogicSystem.lean#L7833) |
+| 1030 | 《哲学全书》§§123–130, GW 20, 153–157 | [物的属性与构成这个物的诸质料](notes/entries/05-Enz.md#1030) | [`theThingAndTheIndependenceOfItsMatters`](PhilosophyLean/HegelLogicSystem.lean#L7850) |
+| 1031 | 《哲学全书》§§131–132, GW 20, 157–158 | [现象的根据本身也是现象](notes/entries/05-Enz.md#1031) | [`appearanceHasItsGroundInAnotherAppearance`](PhilosophyLean/HegelLogicSystem.lean#L7865) |
+| 1032 | 《哲学全书》§§133–134, GW 20, 158–159 | [形式反映到自身时就是内容](notes/entries/05-Enz.md#1032) | [`theFormThatConstitutesContent`](PhilosophyLean/HegelLogicSystem.lean#L7889) |
+| 1033 | 《哲学全书》§§134–136, GW 20, 159–161 | [诸部分合成整体才是部分](notes/entries/05-Enz.md#1033) | [`thePartsInTheirRelationToOneAnother`](PhilosophyLean/HegelLogicSystem.lean#L897) |
+| 1034 | 《哲学全书》§§136–142, GW 20, 160–164 | [力借表现才回到自身而成为力](notes/entries/05-Enz.md#1034) | [`theManifestationOfForce`](PhilosophyLean/HegelLogicSystem.lean#L915) |
+| 1035 | 《哲学全书》§§146–149, GW 20, 166–169 | [活动把条件用作材料，使事情获得实存](notes/entries/05-Enz.md#1035) | [`theUseOfTheConditionsGivesTheThingExistence`](PhilosophyLean/HegelLogicSystem.lean#L935) |
+| 1036 | 《哲学全书》§§153–156, GW 20, 170–174 | [受作用者作为实体也活动，因而发生反作用](notes/entries/05-Enz.md#1036) | [`reactingAsSubstance`](PhilosophyLean/HegelLogicSystem.lean#L950) |
+| 1037 | 《哲学全书》§§155–159, GW 20, 173–176 | [相互作用中显露的必然性和自由](notes/entries/05-Enz.md#1037) | [`independenceInReciprocalAction`](PhilosophyLean/HegelLogicSystem.lean#L6171) |
+| 1039 | 《哲学全书》§§183, 185–189, GW 20, 193–198 | [一格所用的前提由哪一格中介](notes/entries/05-Enz.md#1039) | [`premiseMediationByAnotherFigure`](PhilosophyLean/HegelLogicSystem.lean#L1004) |
+| 1040 | 《哲学全书》§§183, 186–189, GW 20, 193, 195–198 | [从两端的联系认出中项所在的格](notes/entries/05-Enz.md#1040) | [`identifyingTheMediatingFigure`](PhilosophyLean/HegelLogicSystem.lean#L1013) |
+| 1041 | 《哲学全书》§§189–190, GW 20, 197–199 | [经验地说「所有人都会死」已经预设盖约一例](notes/entries/05-Enz.md#1041) | [`whatAnEmpiricalMajorPremisePresupposes`](PhilosophyLean/HegelLogicSystem.lean#L1021) |
+| 1042 | 《哲学全书》§§178–180, GW 20, 189–191 | [这所房屋的具体构造成为判断的根据](notes/entries/05-Enz.md#1042) | [`theConstitutionOfThisHouse`](PhilosophyLean/HegelLogicSystem.lean#L2109) |
+| 1043 | 《哲学全书》§193, GW 20, 201–203 | [安瑟尔谟所排除的是仅在理智之中](notes/entries/05-Enz.md#1043) | [`anselmOnWhatCannotBeInThoughtAlone`](PhilosophyLean/HegelLogicSystem.lean#L6213) |
+| 1044 | 《哲学全书》§§197–198, GW 20, 206–207 | [相对中心、依存的客体与绝对中心轮流居中](notes/entries/05-Enz.md#1044) | [`theThreeMiddlesOfAbsoluteMechanism`](PhilosophyLean/HegelLogicSystem.lean#L1032) |
+| 1045 | 《哲学全书》§§200–203, GW 20, 207–208 | [中性产物中的差别消失，分离还须另一过程](notes/entries/05-Enz.md#1045) | [`separationIsExternalToNeutralization`](PhilosophyLean/HegelLogicSystem.lean#L1050) |
+| 1046 | 《哲学全书》§§209–212, GW 20, 213–214 | [有限目的的产品又可作别的目的的手段或材料](notes/entries/05-Enz.md#1046) | [`aRealizedFiniteEndIsAvailableForOtherEnds`](PhilosophyLean/HegelLogicSystem.lean#L1064) |
+| 1047 | 《哲学全书》§§216–222, GW 20, 219–221 | [肢体的活动回到同一主体，生命由此再生产自身](notes/entries/05-Enz.md#1047) | [`theLivingSubjectReproducesItself`](PhilosophyLean/HegelLogicSystem.lean#L1078) |
+| 1048 | 《哲学全书》§§223–225, 233–235, GW 20, 221–223, 227–228 | [善的实现重新唤起理论认识的前提](notes/entries/05-Enz.md#1048) | [`theGoodAndThePresuppositionOfKnowing`](PhilosophyLean/HegelLogicSystem.lean#L1092) |
+| 1049 | 《哲学全书》§§237–243, GW 20, 228–231 | [终点把开端和它的否定都作为环节保存](notes/entries/05-Enz.md#1049) | [`bothMomentsPreservedInTheEnd`](PhilosophyLean/HegelLogicSystem.lean#L6229) |
+| 1050 | 《哲学全书》§§236, 243–244, 247–248, GW 20, 228, 231, 237–238 | [理念把自己作为自然自由地释放出来](notes/entries/05-Enz.md#1050) | [`theIdeaReleasesItselfAsNature`](PhilosophyLean/HegelLogicSystem.lean#L2124) |
+| 1051 | 《哲学全书》§§247–249, GW 20, 237–239 | [自然各阶的进展与活的个体的形态变化](notes/entries/05-Enz.md#1051) | [`developmentAndExistingMetamorphosis`](PhilosophyLean/HegelLogicSystem.lean#L1107) |
+| 1052 | 《哲学全书》§§258–261, GW 20, 247, 249, 251–252 | [地点作为空间中的现在通向另一地点](notes/entries/05-Enz.md#1052) | [`thePlaceAsASpatialNow`](PhilosophyLean/HegelLogicSystem.lean#L1121) |
+| 1053 | 《哲学全书》§§263–265, GW 20, 256–258 | [运动传递时两个物体暂成一体又彼此抵抗](notes/entries/05-Enz.md#1053) | [`communicationOfMotionAndResistance`](PhilosophyLean/HegelLogicSystem.lean#L1133) |
+| 1056 | 《哲学全书》§246, GW 20, 236 | [经验物理学准备材料，自然哲学还要指出相应的现象](notes/entries/05-Enz.md#1056) | [`empiricalPhysicsAndTheExpositionOfNature`](PhilosophyLean/HegelLogicSystem.lean#L6248) |
+| 1059 | 《哲学全书》§§298–302, GW 20, 295, 297–300 | [从振动中交替的变化说到热](notes/entries/05-Enz.md#1059) | [`theNegationInTheAlternationOfSound`](PhilosophyLean/HegelLogicSystem.lean#L6335) |
+| 1060 | 《哲学全书》§§202–203, 329, 335–337, GW 20, 208, 329–330, 342–345 | [化学过程在中性物中熄灭，有机体在终点重建开端](notes/entries/05-Enz.md#1060) | [`theChemicalProcessAndSelfRenewal`](PhilosophyLean/HegelLogicSystem.lean#L1184) |
+| 1061 | 《哲学全书》§§337–342, GW 20, 344–347 | [地球作为有机体的形态和生命活动的前提](notes/entries/05-Enz.md#1061) | [`theEarthAsPresuppositionOfLivingActivity`](PhilosophyLean/HegelLogicSystem.lean#L1196) |
+| 1062 | 《哲学全书》§§343–344, GW 20, 348–349 | [芽和枝作为部分也各是一株植物](notes/entries/05-Enz.md#1062) | [`theBudIsAlsoAWholePlant`](PhilosophyLean/HegelLogicSystem.lean#L1210) |
+| 1063 | 《哲学全书》§§359–362, 366, GW 20, 358–362, 365–366 | [动物的满足限于此时此地，需要重新出现](notes/entries/05-Enz.md#1063) | [`needReturnsAfterParticularSatisfaction`](PhilosophyLean/HegelLogicSystem.lean#L1225) |
+| 1064 | 《哲学全书》§§367, 369–370, GW 20, 366, 369–370 | [类在后代中又以一个有限的个体出现](notes/entries/05-Enz.md#1064) | [`theGenusInTheOffspring`](PhilosophyLean/HegelLogicSystem.lean#L1238) |
+| 1065 | 《哲学全书》§§375–376, 381, GW 20, 374–375, 381–382 | [自然的终点，概念在自己的现实中同自身相合](notes/entries/05-Enz.md#1065) | [`theConceptForItselfAtTheEndOfNature`](PhilosophyLean/HegelLogicSystem.lean#L6425) |
+| 1066 | 《哲学全书》§§409–410, GW 20, 414–417 | [习惯使灵魂在已有的规定中还能从事别的活动](notes/entries/05-Enz.md#1066) | [`habitLeavesRoomForFurtherActivity`](PhilosophyLean/HegelLogicSystem.lean#L1257) |
+| 1067 | 《哲学全书》§§410–412, GW 20, 418–421 | [灵魂在自己塑成的身体中得到表现](notes/entries/05-Enz.md#1067) | [`theBodyAsTheSoulsFirstSign`](PhilosophyLean/HegelLogicSystem.lean#L1269) |
+| 1068 | 《哲学全书》§§420–423, GW 20, 425–427 | [现象的多样性以单纯的内在区别保存在规律中](notes/entries/05-Enz.md#1068) | [`theInnerDifferenceOfTheLaw`](PhilosophyLean/HegelLogicSystem.lean#L1282) |
+| 1070 | 《哲学全书》§§432–434, GW 20, 431–432 | [单向的承认与对满足需要的共同关切](notes/entries/05-Enz.md#1070) | [`theOneSidedOutcomeOfTheStruggle`](PhilosophyLean/HegelLogicSystem.lean#L1308) |
+| 1071 | 《哲学全书》§§434–435, GW 20, 431–432 | [从保存和加工对象到持久的手段与将来的照料](notes/entries/05-Enz.md#1071) | [`durableMeansAndWorkInService`](PhilosophyLean/HegelLogicSystem.lean#L6485) |
+| 1072 | 《哲学全书》§§451–455, GW 20, 445–449 | [再认把眼前的直观接回保存在内的形象](notes/entries/05-Enz.md#1072) | [`theImageAndTheReturnedIntuition`](PhilosophyLean/HegelLogicSystem.lean#L1323) |
+| 1073 | 《哲学全书》§§460–464, GW 20, 459–463 | [懂得「狮子」这个名称时无须眼前有狮子或它的图像](notes/entries/05-Enz.md#1073) | [`theNameAsAnImagelessRepresentation`](PhilosophyLean/HegelLogicSystem.lean#L1340) |
+| 1074 | 《哲学全书》§§472–473, 475, GW 20, 469–470, 472–473 | [意志自己造成内在规定和定在的相合](notes/entries/05-Enz.md#1074) | [`willingTheAgreementOfPurposeAndExistence`](PhilosophyLean/HegelLogicSystem.lean#L1354) |
+| 1075 | 《哲学全书》§§468, 480–484, GW 20, 465, 475–476, 478–479 | [意志知道自己的概念，才以自由本身为目的](notes/entries/05-Enz.md#1075) | [`freedomAsTheWillsOwnKnownEnd`](PhilosophyLean/HegelLogicSystem.lean#L1370) |
+| 1076 | 《哲学全书》§486, GW 20, 479–481 | [自由意志的同一内容成为主体的义务](notes/entries/05-Enz.md#1076) | [`oneContentAsRightAndDuty`](PhilosophyLean/HegelLogicSystem.lean#L1383) |
+| 1077 | 《哲学全书》§§489–492, GW 20, 482–483 | [让与者撤回意志，受让者把自己的意志置于物中](notes/entries/05-Enz.md#1077) | [`twoWillsInTheTransferOfProperty`](PhilosophyLean/HegelLogicSystem.lean#L1397) |
+| 1078 | 《哲学全书》§493, GW 20, 483–484 | [把履行当作契约生效的根据会不断前推](notes/entries/05-Enz.md#1078) | [`theRegressOfPerformanceAsGround`](PhilosophyLean/HegelLogicSystem.lean#L1410) |
+| 1079 | 《哲学全书》§§497–499, GW 20, 485–486 | [欺诈所保留的形式承认](notes/entries/05-Enz.md#1079) | [`appearanceAndContentInFraud`](PhilosophyLean/HegelLogicSystem.lean#L1433) |
+| 1080 | 《哲学全书》§§503–505, GW 20, 488–491 | [行为的后果与行动者承作己有的内容](notes/entries/05-Enz.md#1080) | [`theDeedAndWhatTheAgentAcknowledges`](PhilosophyLean/HegelLogicSystem.lean#L1445) |
+| 1081 | 《哲学全书》§508, GW 20, 492 | [冲突中的决断排除了另一些义务的绝对效力](notes/entries/05-Enz.md#1081) | [`dutyExcludedInAResolution`](PhilosophyLean/HegelLogicSystem.lean#L1456) |
+| 1082 | 《哲学全书》§§514–515, GW 20, 495 | [个人为自己的活动进入普遍的产品](notes/entries/05-Enz.md#1082) | [`provisionForOneselfAndTheCommonProduct`](PhilosophyLean/HegelLogicSystem.lean#L6614) |
+| 1083 | 《哲学全书》§§521–522, GW 20, 497–498 | [子女的第二次出生及其脱离原家庭](notes/entries/05-Enz.md#1083) | [`educationAndLeavingTheFamily`](PhilosophyLean/HegelLogicSystem.lean#L1467) |
+| 1084 | 《哲学全书》§§525–526, GW 20, 499 | [劳动的单一化同时生产熟练和依赖](notes/entries/05-Enz.md#1084) | [`theNarrowingOfSkillInDividedLabour`](PhilosophyLean/HegelLogicSystem.lean#L1480) |
+| 1085 | 《哲学全书》§§530–531, GW 20, 503–505 | [法本身须在法庭上表现为得到证明的法](notes/entries/05-Enz.md#1085) | [`rightInItselfAndThePossibilityOfProof`](PhilosophyLean/HegelLogicSystem.lean#L1494) |
+| 1086 | 《哲学全书》§§532–534, GW 20, 505–507 | [行会保障成员的生计，成员也为同行的共同目的活动](notes/entries/05-Enz.md#1086) | [`securityThroughTheCorporation`](PhilosophyLean/HegelLogicSystem.lean#L1507) |
+| 1087 | 《哲学全书》§§539–540, GW 20, 509, 513–514 | [民族精神要在现实组织中认识自己的原则](notes/entries/05-Enz.md#1087) | [`constitutionalLifeAndConsciousPrinciples`](PhilosophyLean/HegelLogicSystem.lean#L1520) |
+| 1088 | 《哲学全书》§§545–547, GW 20, 522–523 | [交战中的相互承认与保留和平的可能](notes/entries/05-Enz.md#1088) | [`recognitionAndThePossibilityOfPeace`](PhilosophyLean/HegelLogicSystem.lean#L1539) |
+| 1089 | 《哲学全书》§§548–550, GW 20, 523–524, 529 | [世界精神越过当时承载它的民族的特定阶段](notes/entries/05-Enz.md#1089) | [`theStageBorneByAParticularPeople`](PhilosophyLean/HegelLogicSystem.lean#L1552) |
+| 1090 | 《哲学全书》§549, GW 20, 525–527 | [罗马史的对象给判断事件轻重提供目的](notes/entries/05-Enz.md#1090) | [`theObjectOfAHistoryAndItsSelectionOfEvents`](PhilosophyLean/HegelLogicSystem.lean#L6697) |
+| 1091 | 《哲学全书》§§554–555, GW 20, 542–543 | [礼拜中有待证实的是信仰已有的那份确信](notes/entries/05-Enz.md#1091) | [`faithAndTheEndOfWorship`](PhilosophyLean/HegelLogicSystem.lean#L1562) |
+| 1092 | 《哲学全书》§§556–558, GW 20, 543–544 | [精神以人的形体取得可以直观的身体](notes/entries/05-Enz.md#1092) | [`theHumanFigureAsTheBodilyExpressionOfSpirit`](PhilosophyLean/HegelLogicSystem.lean#L1576) |
+| 1093 | 《哲学全书》§§566–569, GW 20, 551–552 | [永恒领域中的子进入时间，作为个体经历死亡](notes/entries/05-Enz.md#1093) | [`theObjectiveUnityOfUniversalAndIndividual`](PhilosophyLean/HegelLogicSystem.lean#L1590) |
+| 1094 | 《哲学全书》§§569–570, GW 20, 552–553 | [有限主体把信仰中已完成的统一认作自己的统一](notes/entries/05-Enz.md#1094) | [`theUnityBelievedAndKnownAsOnesOwn`](PhilosophyLean/HegelLogicSystem.lean#L1604) |
+| 1095 | 《哲学全书》§§565–566, 571, GW 20, 551, 553–554 | [表象中相继展开的环节在思想中成为不可分的联系](notes/entries/05-Enz.md#1095) | [`successionInRepresentationAndConnectionInThought`](PhilosophyLean/HegelLogicSystem.lean#L6771) |
+| 1096 | 《哲学全书》§§572–573, GW 20, 554–555 | [艺术和宗教的规定在自觉的思想中被认识为必要的](notes/entries/05-Enz.md#1096) | [`theConceptOfArtAndReligion`](PhilosophyLean/HegelLogicSystem.lean#L1619) |
+| 1097 | 《哲学全书》§§17, 574, GW 20, 59, 569 | [开端的立场在科学自身中成为结果](notes/entries/05-Enz.md#1097) | [`theStandpointRecoveredInScience`](PhilosophyLean/HegelLogicSystem.lean#L1634) |
+| 1098 | 《哲学全书》§189, GW 20, 197–198 | [每一格中介另两格的前提](notes/entries/05-Enz.md#1098) | [`theCircleOfMediations`](PhilosophyLean/HegelLogicSystem.lean#L1647) |
+| 1099 | 《哲学全书》§§575–577, GW 20, 569–571 | [自然和精神在三次推论中的位置](notes/entries/05-Enz.md#1099) | [`natureAndSpiritInTheThreeSyllogisms`](PhilosophyLean/HegelLogicSystem.lean#L1666) |
+| 1100 | 《哲学全书》§§17, 236, 574, GW 20, 59, 228, 569 | [逻辑的东西作为科学取得的结果](notes/entries/05-Enz.md#1100) | [`theLogicalAsTheResultOfScience`](PhilosophyLean/HegelLogicSystem.lean#L1742) |
+| 1101 | 《哲学全书》§§18, 244, 247, 575, GW 20, 59–60, 231, 237, 569–570 | [自然在第一次推论中是理念自身的过渡环节](notes/entries/05-Enz.md#1101) | [`natureAsTheMiddleOfTheFirstSyllogism`](PhilosophyLean/HegelLogicSystem.lean#L1755) |
+| 1102 | 《哲学全书》§§381, 576, GW 20, 381–382, 570 | [精神以自然为前提，把自然同逻辑的东西联结起来](notes/entries/05-Enz.md#1102) | [`spiritAsTheMiddleOfTheSecondSyllogism`](PhilosophyLean/HegelLogicSystem.lean#L1775) |
+| 1103 | 《哲学全书》§§575–577, GW 20, 569–571 | [第三次推论中的自知理性和它的两种显现](notes/entries/05-Enz.md#1103) | [`theTwoManifestationsOfSelfKnowingReason`](PhilosophyLean/HegelLogicSystem.lean#L6865) |
+| 1104 | 《哲学全书》§§236–237, 243, 574, 577, GW 20, 228–229, 231, 569–571 | [事物的概念自身发展，这一运动也就是认识的活动](notes/entries/05-Enz.md#1104) | [`theMovementOfTheConceptAsKnowing`](PhilosophyLean/HegelLogicSystem.lean#L6889) |
+| 1105 | 《哲学全书》§§113, 115, GW 20, 144, 146–147 | [「行星是行星」许诺的区别与重复的谓词](notes/entries/05-Enz.md#1105) | [`theSubjectAndPredicateOfAbstractIdentity`](PhilosophyLean/HegelLogicSystem.lean#L6131) |
+| 1106 | 《哲学全书》§119, GW 20, 149–151 | [圆心和圆周同属圆的概念](notes/entries/05-Enz.md#1106) | [`centerAndCircumferenceInTheConceptOfACircle`](PhilosophyLean/HegelLogicSystem.lean#L6143) |
+| 1107 | 《哲学全书》§§147–149, GW 20, 167–169 | [事情本身也是它的条件之一](notes/entries/05-Enz.md#1107) | [`theThingItselfAmongItsConditions`](PhilosophyLean/HegelLogicSystem.lean#L6154) |
+| 1109 | 《哲学全书》§184, GW 20, 194 | [说某一方面较为本质，也要再借一个规定来说明](notes/entries/05-Enz.md#1109) | [`groundingTheSelectionOfAMiddleTerm`](PhilosophyLean/HegelLogicSystem.lean#L6199) |
+| 1110 | 《哲学全书》§§261, 265, GW 20, 252–253, 257–258 | [质量增加而速度按比例减少，运动量相同](notes/entries/05-Enz.md#1110) | [`massAndSpeedInTheQuantityOfMotion`](PhilosophyLean/HegelLogicSystem.lean#L6261) |
+| 1111 | 《哲学全书》§267, GW 20, 261–264 | [把落体的时间由 t 增加到 t 加一个时段](notes/entries/05-Enz.md#1111) | [`theTwoTermsOfTheFallIncrement`](PhilosophyLean/HegelLogicSystem.lean#L6279) |
+| 1112 | 《哲学全书》§§277–278, GW 20, 280–282 | [两次反射中的入射面和反射面](notes/entries/05-Enz.md#1112) | [`planesOfTwoReflections`](PhilosophyLean/HegelLogicSystem.lean#L6293) |
+| 1113 | 《哲学全书》§§281–286, GW 20, 285–288 | [诸元素在地球的气象过程中取得存立](notes/entries/05-Enz.md#1113) | [`theElementsWithinTheMeteorologicalProcess`](PhilosophyLean/HegelLogicSystem.lean#L6307) |
+| 1114 | 《哲学全书》§§293, 301, GW 20, 292–293, 299–300 | [振动弯曲时内侧缩短、外侧伸长](notes/entries/05-Enz.md#1114) | [`densityOnTheTwoSidesOfABendingRod`](PhilosophyLean/HegelLogicSystem.lean#L6323) |
+| 1115 | 《哲学全书》§§312–314, GW 20, 307–310 | [说明磁极同名的第三极本身也在吸引和排斥中受规定](notes/entries/05-Enz.md#1115) | [`likePolesByTheirRelationToAThird`](PhilosophyLean/HegelLogicSystem.lean#L6348) |
+| 1116 | 《哲学全书》§§312–314, GW 20, 307–310 | [磁体的一端吸引另一端所排斥的那个第三者](notes/entries/05-Enz.md#1116) | [`theOppositeActionsOfTheTwoEnds`](PhilosophyLean/HegelLogicSystem.lean#L6362) |
+| 1117 | 《哲学全书》§§323–325, GW 20, 324–327 | [接触中的电张力与物体的机械独立](notes/entries/05-Enz.md#1117) | [`theSurfaceInElectricalTension`](PhilosophyLean/HegelLogicSystem.lean#L6380) |
+| 1118 | 《哲学全书》§§328–329, 335, GW 20, 328–330, 342–343 | [这一过程的产品在另一过程中作条件](notes/entries/05-Enz.md#1118) | [`productsAsConditionsOfAnotherProcess`](PhilosophyLean/HegelLogicSystem.lean#L6394) |
+| 1119 | 《哲学全书》§§359–360, GW 20, 358–361 | [感到缺乏时，界限和越出界限同在活物自身](notes/entries/05-Enz.md#1119) | [`theFeelingOfLack`](PhilosophyLean/HegelLogicSystem.lean#L6407) |
+| 1120 | 《哲学全书》§§380, 400, 447, GW 20, 381, 396–398, 443–444 | [感觉中最先出现的内容还要就内容本身判断](notes/entries/05-Enz.md#1120) | [`theFirstAppearanceOfAContentInFeeling`](PhilosophyLean/HegelLogicSystem.lean#L6444) |
+| 1121 | 《哲学全书》§§403, 453–454, GW 20, 401–402, 446–448 | [久已遗忘的表象在病中重新出现](notes/entries/05-Enz.md#1121) | [`forgottenRepresentationsCanReappear`](PhilosophyLean/HegelLogicSystem.lean#L6458) |
+| 1122 | 《哲学全书》§§418, 448–449, GW 20, 424–425, 444–445 | [「这里」和「现在」在《全书》中归到直观](notes/entries/05-Enz.md#1122) | [`hereAndNowBelongToIntuition`](PhilosophyLean/HegelLogicSystem.lean#L6473) |
+| 1123 | 《哲学全书》§§436, 515, GW 20, 432–433, 495 | [在自由的另一个自我中知道自己受到承认](notes/entries/05-Enz.md#1123) | [`knowingOneselfRecognizedInAFreeOther`](PhilosophyLean/HegelLogicSystem.lean#L6500) |
+| 1124 | 《哲学全书》§§458–459, GW 20, 451–452, 455–457 | [用种属规定为名称，种属看法的改变也会改动名称](notes/entries/05-Enz.md#1124) | [`changingClassificationsAndChemicalNames`](PhilosophyLean/HegelLogicSystem.lean#L6516) |
+| 1125 | 《哲学全书》§459, GW 20, 455–458 | [字母文字以声音为记号，熟读时可以不再想着声音](notes/entries/05-Enz.md#1125) | [`signsOfSignsAndFluentReading`](PhilosophyLean/HegelLogicSystem.lean#L6528) |
+| 1126 | 《哲学全书》§§462, 492–494, GW 20, 459–461, 483–484 | [在订约中，说出的话已经是行动](notes/entries/05-Enz.md#1126) | [`theWordAsDeedInStipulation`](PhilosophyLean/HegelLogicSystem.lean#L6541) |
+| 1127 | 《哲学全书》§§476–480, GW 20, 473–475 | [幸福的普遍满足仍从特定冲动中取得内容](notes/entries/05-Enz.md#1127) | [`theContentOfHappinessInTheDrives`](PhilosophyLean/HegelLogicSystem.lean#L6558) |
+| 1128 | 《哲学全书》§§486, 489, GW 20, 479–482 | [财产中的人格和他人尊重财产的义务](notes/entries/05-Enz.md#1128) | [`theOwnersDutyAndRespectByOthers`](PhilosophyLean/HegelLogicSystem.lean#L6575) |
+| 1129 | 《哲学全书》§§500–501, 531, GW 20, 486–487, 504–505 | [报复成为新的侵害，法庭把报复转成刑罚](notes/entries/05-Enz.md#1129) | [`revengeAsARenewedInjury`](PhilosophyLean/HegelLogicSystem.lean#L6587) |
+| 1130 | 《哲学全书》§§514–517, GW 20, 495–496 | [伦理实体的特殊关系给个人的义务以内容](notes/entries/05-Enz.md#1130) | [`dutiesWithinEthicalRelations`](PhilosophyLean/HegelLogicSystem.lean#L6602) |
+| 1131 | 《哲学全书》§§524, 533, GW 20, 498–499, 506 | [从普遍财富中取得满足需要的手段](notes/entries/05-Enz.md#1131) | [`acquiringTheMeansOfSatisfaction`](PhilosophyLean/HegelLogicSystem.lean#L6627) |
+| 1132 | 《哲学全书》§529, GW 20, 501–503 | [刑期可以一再细分，立法仍须决断](notes/entries/05-Enz.md#1132) | [`furtherSubdivisionOfTheTerm`](PhilosophyLean/HegelLogicSystem.lean#L6642) |
+| 1133 | 《哲学全书》§531, GW 20, 504–505 | [裁判中的事实判断和适用法律](notes/entries/05-Enz.md#1133) | [`findingFactsAndApplyingLaw`](PhilosophyLean/HegelLogicSystem.lean#L6654) |
+| 1134 | 《哲学全书》§§541–542, GW 20, 514–516 | [国家意志的最后决断以个别人格取得现实性](notes/entries/05-Enz.md#1134) | [`actualIndividualityOfTheDecidingWill`](PhilosophyLean/HegelLogicSystem.lean#L6670) |
+| 1135 | 《哲学全书》§§545, 547, GW 20, 522–523 | [和约规定了应当永续的权利](notes/entries/05-Enz.md#1135) | [`thePermanenceRequiredOfPeaceTreaties`](PhilosophyLean/HegelLogicSystem.lean#L6685) |
+| 1136 | 《哲学全书》§552, GW 20, 530–533 | [从伦理生活生出的宗教又是伦理生活的真理](notes/entries/05-Enz.md#1136) | [`religionAsTheTruthOfEthicalLife`](PhilosophyLean/HegelLogicSystem.lean#L6711) |
+| 1137 | 《哲学全书》§552, GW 20, 535–537 | [执行法律的人同样受其宗教良心约束](notes/entries/05-Enz.md#1137) | [`conscienceAndTheEnactmentOfLaws`](PhilosophyLean/HegelLogicSystem.lean#L6725) |
+| 1138 | 《哲学全书》§§561–562, GW 20, 546–548 | [古典美的完成和形象与理念的两种不相称](notes/entries/05-Enz.md#1138) | [`classicalBeautyAndTheTwoKindsOfInadequacy`](PhilosophyLean/HegelLogicSystem.lean#L6742) |
+| 1139 | 《哲学全书》§§563–564, GW 20, 549–550 | [以绝对精神为内容的宗教须由神自己启示](notes/entries/05-Enz.md#1139) | [`spiritManifestsItselfToSpirit`](PhilosophyLean/HegelLogicSystem.lean#L6758) |
+| 1140 | 《哲学全书》§§554–555, 573, GW 20, 542–543, 556–557 | [信仰的见证最初借世俗知性的形式来表达](notes/entries/05-Enz.md#1140) | [`theWitnessOfSpiritInHumanUnderstanding`](PhilosophyLean/HegelLogicSystem.lean#L6787) |
+| 1141 | 《哲学全书》§§570–571, GW 20, 553–554 | [中介的结果还须包含精神的客观展开](notes/entries/05-Enz.md#1141) | [`objectivityInTheResultOfMediation`](PhilosophyLean/HegelLogicSystem.lean#L6799) |
+| 1142 | 《哲学全书》§§572–573, GW 20, 554–557 | [哲学与宗教的共同内容及黑格尔所作的限定](notes/entries/05-Enz.md#1142) | [`philosophicalContentBeyondTheReligiousSphere`](PhilosophyLean/HegelLogicSystem.lean#L6812) |
+| 1143 | 《哲学全书》§573, GW 20, 559–560 | [「在星辰之中是太阳」所指的范围](notes/entries/05-Enz.md#1143) | [`theSunAmongTheHeavenlyBodies`](PhilosophyLean/HegelLogicSystem.lean#L6836) |
+| 1144 | 《哲学全书》§573, GW 20, 560–562 | [贯珠的绳与一切有限者所依的统一](notes/entries/05-Enz.md#1144) | [`theOneAndTheManyInTheImageOfPearls`](PhilosophyLean/HegelLogicSystem.lean#L6851) |
+| 1145 | 《哲学全书》§§267, 270, GW 20, 264, 268, 274–275 | [开普勒第三定律中的距离平方和 A 除以 T²](notes/entries/05-Enz.md#1145) | [`keplersRatioAndTheInverseSquare`](PhilosophyLean/HegelLogicSystem.lean#L6905) |
+| 1146 | 《哲学全书》§78, GW 20, 117–118 | [投身纯思的决心实现对前提的抽离](notes/entries/05-Enz.md#1146) | [`settingAsideAssumptionsAtEntry`](PhilosophyLean/HegelLogicSystem.lean#L3292) |
+| 1147 | 《哲学全书》§§79–82, GW 20, 118–120 | [辩证环节被知性孤立时只剩下否定](notes/entries/05-Enz.md#1147) | [`isolatingTheDialecticalMoment`](PhilosophyLean/HegelLogicSystem.lean#L3344) |
+| 1148 | 《哲学全书》§§31, 85, GW 20, 71–72, 121–122 | [绝对者的定义中，思想的规定落在谓词上](notes/entries/05-Enz.md#1148) | [`thePredicateExpressesTheMetaphysicalDefinition`](PhilosophyLean/HegelLogicSystem.lean#L4032) |
+| 1149 | 《哲学全书》§§87–88, GW 20, 123–124 | [纯有作为纯抽象是绝对否定的东西](notes/entries/05-Enz.md#1149) | [`pureAbstractionAsImmediateNegativity`](PhilosophyLean/HegelLogicSystem.lean#L4074) |
+| 1150 | 《哲学全书》§§183, 185–189, GW 20, 193–198 | [每一格的两个前提由另外两格分别中介](notes/entries/05-Enz.md#1150) | [`theFiguresMediateOneAnothersPremises`](PhilosophyLean/HegelLogicSystem.lean#L6117) |
 | 1154 | 《哲学全书》§184, GW 20, 194 | [换一个中项便能为相反的规定作推论](notes/entries/05-Enz.md#1154) | [`opposedConclusionsThroughDifferentAspects`](PhilosophyLean/HegelSyllogism.lean#L37) |
 | 1155 | 《哲学全书》§185, GW 20, 194–195 | [把每个直接前提再作推论，要求每次加倍](notes/entries/05-Enz.md#1155) | [`theDoublingDemandForFurtherProofs`](PhilosophyLean/HegelSyllogism.lean#L67) |
 | 1156 | 《法哲学原理》Preface, XXIII–XXIV | [哲学在一种生活形态成熟时把握这个世界](notes/entries/06-GPR.md#1156) | [`thoughtOfTheMatureWorld`](PhilosophyLean/HegelSpiritRight.lean#L728) |
@@ -843,6 +861,481 @@
 | 1439 | 《法哲学原理》§360, first printing, pp. 354–355 | [科学中的同一真理及其相互补充的表现](notes/entries/06-GPR.md#1439) | [`complementaryManifestationsInScience`](PhilosophyLean/HegelSpiritRight.lean#L1204) |
 | 1440 | 《法哲学原理》§§359–360, pp. 354–355 | [和解取得客观形态](notes/entries/06-GPR.md#1440) | [`reconciliation`](PhilosophyLean/HegelSpiritRight.lean#L1217) |
 | 1443 | 《法哲学原理》§§273, 287, first printing, pp. 276–277, 298 | [政府执行、应用和维持已经决定的事项](notes/entries/06-GPR.md#1443) | [`carryingOutWhatHasBeenDecided`](PhilosophyLean/HegelSpiritRight.lean#L1151) |
+| 1444 | 《逻辑学》GW 11, 7–8, 15–16 | [逻辑学须在自身内说明它所用的思维形式](notes/entries/07-WdL.md#1444) | [`theMethodIsPartOfWhatLogicMustGround`](PhilosophyLean/HegelLogicSystem.lean#L25) |
+| 1445 | 《逻辑学》GW 11, 20–21, 33–36 | [纯知消失在自己的统一中，留下纯有](notes/entries/07-WdL.md#1445) | [`pureKnowledgeAndTheImmediacyOfItsContent`](PhilosophyLean/HegelLogicSystem.lean#L37) |
+| 1446 | 《逻辑学》GW 11, 24–25 | [规定的否定把所否定的这一内容保留在结果中](notes/entries/07-WdL.md#1446) | [`theNegationOfThisParticularContent`](PhilosophyLean/HegelLogicSystem.lean#L54) |
+| 1448 | 《逻辑学》GW 11, 36–38 | [分析开端的表象已把要说明的联系当作已知](notes/entries/07-WdL.md#1448) | [`theMovementThatMakesAConcreteUnityNecessary`](PhilosophyLean/HegelLogicSystem.lean#L104) |
+| 1451 | 《逻辑学》GW 11, 44–45 | [纯无、某物的无和非有](notes/entries/07-WdL.md#1451) | [`nothingOfSomethingAndNonbeing`](PhilosophyLean/HegelLogicSystem.lean#L137) |
+| 1453 | 《逻辑学》GW 11, 48–49 | [「有与无相同」这句话里说出的两项](notes/entries/07-WdL.md#1453) | [`twoDeterminationsInOneJudgment`](PhilosophyLean/HegelLogicSystem.lean#L174) |
+| 1454 | 《逻辑学》GW 11, 43, 50–51 | [反思说出无规定性自身的规定](notes/entries/07-WdL.md#1454) | [`theDeterminationOfIndeterminacy`](PhilosophyLean/HegelLogicSystem.lean#L185) |
+| 1455 | 《逻辑学》GW 11, 34–35, 50–51 | [反思这个新开端仍同第一个开端相关](notes/entries/07-WdL.md#1455) | [`theNewBeginningRefersToTheFirst`](PhilosophyLean/HegelLogicSystem.lean#L200) |
+| 1456 | 《逻辑学》GW 11, 52–53 | [从「有是绝对者」到只说一个「有」字](notes/entries/07-WdL.md#1456) | [`retainingTheAssertionOfBeing`](PhilosophyLean/HegelLogicSystem.lean#L213) |
+| 1457 | 《逻辑学》GW 11, 53 | [思维无时，所思的无同思维的有相联系](notes/entries/07-WdL.md#1457) | [`nothingAsAnObjectOfThinking`](PhilosophyLean/HegelLogicSystem.lean#L231) |
+| 1458 | 《逻辑学》GW 11, 49, 54 | [补上有与无相异的命题，仍须把所说的合在一起](notes/entries/07-WdL.md#1458) | [`whatTheTwoPairsOfSentencesExpress`](PhilosophyLean/HegelLogicSystem.lean#L244) |
+| 1459 | 《逻辑学》GW 11, 50 | [纯粹的光和纯粹的夜中都辨不出什么](notes/entries/07-WdL.md#1459) | [`whatCanBeSeenInLightAndDarkness`](PhilosophyLean/HegelLogicSystem.lean#L1797) |
+| 1460 | 《逻辑学》GW 11, 43–44 | [直观无和思维无仍各有意义](notes/entries/07-WdL.md#1460) | [`theSameEmptyIntuition`](PhilosophyLean/HegelLogicSystem.lean#L1813) |
+| 1461 | 《逻辑学》GW 11, 54 | [说明具体事物的发生须有它的内容规定](notes/entries/07-WdL.md#1461) | [`theGroundOfAConcreteThing`](PhilosophyLean/HegelLogicSystem.lean#L1828) |
+| 1462 | 《逻辑学》GW 11, 55–56 | [承认开始和终止时已经承认有无的统一](notes/entries/07-WdL.md#1462) | [`presupposingAbsoluteSeparation`](PhilosophyLean/HegelLogicSystem.lean#L1840) |
+| 1463 | 《逻辑学》GW 11, 250–252 | [设定的反思在返回中才有所从出](notes/entries/07-WdL.md#1463) | [`theImmediatePresupposedOnlyInReturning`](PhilosophyLean/HegelLogicSystem.lean#L2317) |
+| 1464 | 《逻辑学》GW 11, 251–252 | [越过直接者正是回到这一直接者](notes/entries/07-WdL.md#1464) | [`goingBeyondWhatReflectionFinds`](PhilosophyLean/HegelLogicSystem.lean#L2330) |
+| 1465 | 《逻辑学》GW 11, 252–253 | [外在反思的中项是有规定的直接者](notes/entries/07-WdL.md#1465) | [`theMiddleInExternalReflection`](PhilosophyLean/HegelLogicSystem.lean#L2344) |
+| 1466 | 《逻辑学》GW 11, 56–57 | [有和无在变中只作为消逝的环节](notes/entries/07-WdL.md#1466) | [`howBothBelongToBecoming`](PhilosophyLean/HegelLogicSystem.lean#L258) |
+| 1467 | 《逻辑学》GW 11, 56–57 | [消逝到无，正到发生的开头](notes/entries/07-WdL.md#1467) | [`eachDirectionContainsItsOwnReversal`](PhilosophyLean/HegelLogicSystem.lean#L272) |
+| 1468 | 《逻辑学》GW 11, 57 | [变所依的区别消逝，变本身随之消逝](notes/entries/07-WdL.md#1468) | [`theVanishingOfVanishing`](PhilosophyLean/HegelLogicSystem.lean#L2356) |
+| 1469 | 《逻辑学》GW 11, 57–58 | [一同保存的两项在定有中另有规定](notes/entries/07-WdL.md#1469) | [`theImmediacyOfDeterminateBeing`](PhilosophyLean/HegelLogicSystem.lean#L2369) |
+| 1470 | 《逻辑学》GW 11, 67–68 | [他物自己也是某物，界限也把原来的某物排除在外](notes/entries/07-WdL.md#1470) | [`theOtherIsItselfSomething`](PhilosophyLean/HegelLogicSystem.lean#L282) |
+| 1471 | 《逻辑学》GW 11, 68–69 | [离开界限只剩一般的定有](notes/entries/07-WdL.md#1471) | [`beingThisSomethingRequiresItsLimit`](PhilosophyLean/HegelLogicSystem.lean#L2380) |
+| 1472 | 《逻辑学》GW 11, 68–69 | [点既是线止息处，又是线的开端](notes/entries/07-WdL.md#1472) | [`thePointWhereTheLineBegins`](PhilosophyLean/HegelLogicSystem.lean#L2394) |
+| 1473 | 《逻辑学》GW 11, 70–72 | [性状在外在关系中显出，也属于某物本身](notes/entries/07-WdL.md#1473) | [`constitutionAlsoBelongsToTheThing`](PhilosophyLean/HegelLogicSystem.lean#L2407) |
+| 1474 | 《逻辑学》GW 11, 71 | [草药的特性在同他物的关系中表现](notes/entries/07-WdL.md#1474) | [`aPlantsPropertyInRelationToOtherThings`](PhilosophyLean/HegelLogicSystem.lean#L2417) |
+| 1475 | 《逻辑学》GW 11, 74–75 | [应当所缺的正是某物自己的规定](notes/entries/07-WdL.md#1475) | [`theSameDeterminationInOughtAndRestriction`](PhilosophyLean/HegelLogicSystem.lean#L2433) |
+| 1476 | 《逻辑学》GW 11, 75 | [「你能，因为你应当」与「你不能，正因为你应当」](notes/entries/07-WdL.md#1476) | [`theTwoSayingsAboutAbility`](PhilosophyLean/HegelLogicSystem.lean#L2448) |
+| 1477 | 《逻辑学》GW 11, 65, 76 | [保留诸实在的规定也就保留诸否定](notes/entries/07-WdL.md#1477) | [`theSumOfDeterminateRealities`](PhilosophyLean/HegelLogicSystem.lean#L2474) |
+| 1478 | 《逻辑学》GW 11, 68, 76–77 | [相互限定的个体与实体的一](notes/entries/07-WdL.md#1478) | [`boundedIndividualsAndOneSubstance`](PhilosophyLean/HegelLogicSystem.lean#L2462) |
+| 1479 | 《逻辑学》GW 11, 80–81 | [越出界限后出现的新界限又当越出](notes/entries/07-WdL.md#1479) | [`theNewLimitAgainToBeSurpassed`](PhilosophyLean/HegelLogicSystem.lean#L2492) |
+| 1480 | 《逻辑学》GW 11, 81–82 | [有限自身越出自身，无限之越出以有限为所越者](notes/entries/07-WdL.md#1480) | [`howEachContainsItsOther`](PhilosophyLean/HegelLogicSystem.lean#L2513) |
+| 1481 | 《逻辑学》GW 11, 87–88 | [问这是怎样的东西，所为的「一」仍是这个东西](notes/entries/07-WdL.md#1481) | [`whatKindOfThing`](PhilosophyLean/HegelLogicSystem.lean#L2537) |
+| 1482 | 《逻辑学》GW 11, 88, 90 | [他者若另有定有，就会构成界限](notes/entries/07-WdL.md#1482) | [`noIndependentOtherForTheInfinite`](PhilosophyLean/HegelLogicSystem.lean#L2547) |
+| 1483 | 《逻辑学》GW 11, 91–92 | [一和空以同一个否定为规定](notes/entries/07-WdL.md#1483) | [`oneAndVoidAsTheSameNegation`](PhilosophyLean/HegelLogicSystem.lean#L2559) |
+| 1484 | 《逻辑学》GW 11, 95–96 | [莱布尼茨的单子各自在内展开变化](notes/entries/07-WdL.md#1484) | [`simultaneousChangesOfMonads`](PhilosophyLean/HegelLogicSystem.lean#L2857) |
+| 1485 | 《逻辑学》GW 11, 93 | [空作为运动的源泉](notes/entries/07-WdL.md#1485) | [`theVoidAsSourceOfMotion`](PhilosophyLean/HegelLogicSystem.lean#L2570) |
+| 1486 | 《逻辑学》GW 11, 92, 94 | [一排斥自身，所排出的仍是一](notes/entries/07-WdL.md#1486) | [`whatIsRepelledIsAgainOne`](PhilosophyLean/HegelLogicSystem.lean#L2582) |
+| 1487 | 《逻辑学》GW 11, 94–95 | [多数出自一自身，又外在于每一个直接的一](notes/entries/07-WdL.md#1487) | [`pluralityInSelfRepulsion`](PhilosophyLean/HegelLogicSystem.lean#L2594) |
+| 1488 | 《逻辑学》GW 11, 96 | [所排出的一取得另一个一的地位](notes/entries/07-WdL.md#1488) | [`theRepelledOneAsOther`](PhilosophyLean/HegelLogicSystem.lean#L2604) |
+| 1489 | 《逻辑学》GW 11, 96–97 | [每一个一在别的一那里都是为他而有](notes/entries/07-WdL.md#1489) | [`howEachOneBecomesForAnother`](PhilosophyLean/HegelLogicSystem.lean#L2618) |
+| 1490 | 《逻辑学》GW 11, 97 | [为他之有在他者那里成立，在自己这里又被扬弃](notes/entries/07-WdL.md#1490) | [`forAnotherInTheOtherAndSublatedAtHome`](PhilosophyLean/HegelLogicSystem.lean#L2627) |
+| 1491 | 《逻辑学》GW 11, 97–98 | [排斥自己的为他之有，排斥转为吸引](notes/entries/07-WdL.md#1491) | [`repulsionOfRepulsion`](PhilosophyLean/HegelLogicSystem.lean#L2638) |
+| 1492 | 《逻辑学》GW 11, 99–100 | [吸引的一从多数返回自身](notes/entries/07-WdL.md#1492) | [`theOneThatReturnsFromMany`](PhilosophyLean/HegelLogicSystem.lean#L2650) |
+| 1493 | 《逻辑学》GW 11, 100, 102 | [各一同样吸引](notes/entries/07-WdL.md#1493) | [`allOnesEquallyAttract`](PhilosophyLean/HegelLogicSystem.lean#L2664) |
+| 1494 | 《逻辑学》GW 11, 100–101 | [许多一在吸引中得到保存](notes/entries/07-WdL.md#1494) | [`howTheManyArePreserved`](PhilosophyLean/HegelLogicSystem.lean#L2675) |
+| 1495 | 《逻辑学》GW 11, 101 | [排斥以排除他者来保持自己](notes/entries/07-WdL.md#1495) | [`whatExclusionDoes`](PhilosophyLean/HegelLogicSystem.lean#L2687) |
+| 1496 | 《逻辑学》GW 11, 101 | [一以扬弃自己的被否定而保持自身](notes/entries/07-WdL.md#1496) | [`whatTheOneCancelsInItself`](PhilosophyLean/HegelLogicSystem.lean#L2698) |
+| 1497 | 《逻辑学》GW 11, 101 | [吸引所要成为的那一个一也在被扬弃者之中](notes/entries/07-WdL.md#1497) | [`theOneIncludedAmongTheMany`](PhilosophyLean/HegelLogicSystem.lean#L2713) |
+| 1498 | 《逻辑学》GW 11, 101–102 | [扬弃为他之有也就扬弃置它于此的活动](notes/entries/07-WdL.md#1498) | [`howAttractionSublatesItsOwnAct`](PhilosophyLean/HegelLogicSystem.lean#L2727) |
+| 1499 | 《逻辑学》GW 11, 102–104 | [从已给的物质推到二力](notes/entries/07-WdL.md#1499) | [`inferringTheForcesFromGivenMatter`](PhilosophyLean/HegelLogicSystem.lean#L2739) |
+| 1500 | 《逻辑学》GW 11, 104 | [感知到物质的广延和凝聚，也可从中说到引力](notes/entries/07-WdL.md#1500) | [`extensionAndCohesionAlsoPerceived`](PhilosophyLean/HegelLogicSystem.lean#L2749) |
+| 1501 | 《逻辑学》GW 11, 105–106 | [相吸的各部分仍分立，吸引范围内就有排斥](notes/entries/07-WdL.md#1501) | [`distinctPartsWithinTheSphereOfAttraction`](PhilosophyLean/HegelLogicSystem.lean#L2763) |
+| 1502 | 《逻辑学》GW 11, 106–107 | [隔着空处发生关系与填满空处](notes/entries/07-WdL.md#1502) | [`actingAcrossEmptySpace`](PhilosophyLean/HegelLogicSystem.lean#L2773) |
+| 1503 | 《逻辑学》GW 11, 107 | [行星沿轨道速度不等时，两力增减的解释](notes/entries/07-WdL.md#1503) | [`contraryAssignmentsOfTheIncreasingForce`](PhilosophyLean/HegelLogicSystem.lean#L2785) |
+| 1504 | 《逻辑学》GW 11, 109–110 | [田地改了大小仍是田地](notes/entries/07-WdL.md#1504) | [`theFieldAfterItsBoundaryIsMoved`](PhilosophyLean/HegelLogicSystem.lean#L2797) |
+| 1505 | 《逻辑学》GW 11, 110 | [红有强弱，变为蓝则红已止息](notes/entries/07-WdL.md#1505) | [`aRedThatVariesInIntensity`](PhilosophyLean/HegelLogicSystem.lean#L2806) |
+| 1506 | 《逻辑学》GW 11, 110 | [以可增可减来定义大小已经用到大小](notes/entries/07-WdL.md#1506) | [`greaterAndLessAlreadyUseMagnitude`](PhilosophyLean/HegelLogicSystem.lean#L2817) |
+| 1507 | 《逻辑学》GW 11, 108–109, 111 | [吸引在量中成为连续性的环节](notes/entries/07-WdL.md#1507) | [`attractionAsContinuityInQuantity`](PhilosophyLean/HegelLogicSystem.lean#L2998) |
+| 1508 | 《逻辑学》GW 11, 111–112 | [离散留下可区别性，诸一之间没有空隙](notes/entries/07-WdL.md#1508) | [`discretionAsDistinguishability`](PhilosophyLean/HegelLogicSystem.lean#L3010) |
+| 1509 | 《逻辑学》GW 11, 113 | [空间的彼此外在与时间的消逝](notes/entries/07-WdL.md#1509) | [`spaceAndTimeAsExamplesOfPureQuantity`](PhilosophyLean/HegelLogicSystem.lean#L2986) |
+| 1510 | 《逻辑学》GW 11, 112–113 | [引斯宾诺莎论量在想象和理智中的两种考察](notes/entries/07-WdL.md#1510) | [`quantityInImaginationAndIntellect`](PhilosophyLean/HegelLogicSystem.lean#L3022) |
+| 1511 | 《逻辑学》GW 11, 113 | [莱布尼茨论物质与量，黑格尔接着说明同一规定的存在方式](notes/entries/07-WdL.md#1511) | [`matterAsQuantityInExternalExistence`](PhilosophyLean/HegelLogicSystem.lean#L3034) |
+| 1512 | 《逻辑学》GW 11, 115–116 | [问墨水由什么构成，仍答墨水](notes/entries/07-WdL.md#1512) | [`whatTheInkAnswerRepeats`](PhilosophyLean/HegelLogicSystem.lean#L3046) |
+| 1513 | 《逻辑学》GW 11, 116–117 | [正题证明中括号里的理由](notes/entries/07-WdL.md#1513) | [`whatRemainsWhenCompositionIsRemoved`](PhilosophyLean/HegelLogicSystem.lean#L3060) |
+| 1514 | 《逻辑学》GW 11, 117–118 | [在结论中重现的组合偶然性](notes/entries/07-WdL.md#1514) | [`theClaimUsedAgainInTheConclusion`](PhilosophyLean/HegelLogicSystem.lean#L3074) |
+| 1515 | 《逻辑学》GW 11, 118–119 | [反题把单纯的实体性部分放进空间](notes/entries/07-WdL.md#1515) | [`anAllegedlySimplePartOccupyingSpace`](PhilosophyLean/HegelLogicSystem.lean#L3086) |
+| 1516 | 《逻辑学》GW 11, 118–119 | [若组合是外在关系，空间性也随之成了外在关系](notes/entries/07-WdL.md#1516) | [`whatIsExternalToTheSubstances`](PhilosophyLean/HegelLogicSystem.lean#L3096) |
+| 1517 | 《逻辑学》GW 11, 119 | [黑格尔所说的显微镜与康德反题第二句](notes/entries/07-WdL.md#1517) | [`whatWouldCertifyAbsoluteSimplicity`](PhilosophyLean/HegelLogicSystem.lean#L3145) |
+| 1518 | 《逻辑学》GW 11, 116–120 | [正题所留下的实体与反题中的空间部分](notes/entries/07-WdL.md#1518) | [`whatItTakesToApplyBothArgumentsToTheSameThing`](PhilosophyLean/HegelLogicSystem.lean#L3109) |
+| 1519 | 《逻辑学》GW 11, 119–120 | [分割仍是可分，所到之处还有分割的可能](notes/entries/07-WdL.md#1519) | [`divisionWithoutAnUltimateAtom`](PhilosophyLean/HegelLogicSystem.lean#L3155) |
+| 1520 | 《逻辑学》GW 11, 121–122 | [连续量和离散量各有两个环节](notes/entries/07-WdL.md#1520) | [`bothMagnitudesContainBothMoments`](PhilosophyLean/HegelLogicSystem.lean#L3178) |
+| 1521 | 《逻辑学》GW 11, 112, 122 | [空间中处处可立一](notes/entries/07-WdL.md#1521) | [`onePossibleThroughoutTheContinuum`](PhilosophyLean/HegelLogicSystem.lean#L3167) |
+| 1522 | 《逻辑学》GW 11, 122–123 | [一在诸一的统一上成为界限](notes/entries/07-WdL.md#1522) | [`aLimitOnTheContinuityOfTheMany`](PhilosophyLean/HegelLogicSystem.lean#L3205) |
+| 1523 | 《逻辑学》GW 11, 123–125 | [界限把诸一包括在内，连续性又越出界限](notes/entries/07-WdL.md#1523) | [`continuityExtendsBeyondAnEnclosingLimit`](PhilosophyLean/HegelLogicSystem.lean#L3216) |
+| 1524 | 《逻辑学》GW 11, 121, 125–126 | [诸一共有的单位](notes/entries/07-WdL.md#1524) | [`theSameUnitInTheMany`](PhilosophyLean/HegelLogicSystem.lean#L292) |
+| 1525 | 《逻辑学》GW 11, 123–124 | [量有了界限就是定量](notes/entries/07-WdL.md#1525) | [`howEachMagnitudeBecomesAQuantum`](PhilosophyLean/HegelLogicSystem.lean#L3362) |
+| 1526 | 《逻辑学》GW 11, 125–126 | [被包括的许多一构成数目，数目本身又划定这个数](notes/entries/07-WdL.md#1526) | [`theManyAreTheBoundaryOfTheNumber`](PhilosophyLean/HegelLogicSystem.lean#L3375) |
+| 1527 | 《逻辑学》GW 11, 126 | [一个十与十个一](notes/entries/07-WdL.md#1527) | [`oneTenAndTenOnes`](PhilosophyLean/HegelLogicSystem.lean#L3395) |
+| 1528 | 《逻辑学》GW 11, 126–127 | [数目使一个十和一个百有别](notes/entries/07-WdL.md#1528) | [`theDeterminateCountWithinTheNumber`](PhilosophyLean/HegelLogicSystem.lean#L3434) |
+| 1529 | 《逻辑学》GW 11, 126 | [十个十合为一个百](notes/entries/07-WdL.md#1529) | [`aHundredAsTenTens`](PhilosophyLean/HegelLogicSystem.lean#L3403) |
+| 1530 | 《逻辑学》GW 11, 126, 131–132 | [用同一个单位计两组数目](notes/entries/07-WdL.md#1530) | [`joiningNumbersOfOneUnit`](PhilosophyLean/HegelLogicSystem.lean#L3412) |
+| 1531 | 《逻辑学》GW 11, 126, 131–132 | [单位既定时，内含的数目定出外延量](notes/entries/07-WdL.md#1531) | [`whichCountIsFixedByTheUnit`](PhilosophyLean/HegelLogicSystem.lean#L3424) |
+| 1532 | 《逻辑学》GW 11, 126, 180–181 | [同一量按不同单位来数](notes/entries/07-WdL.md#1532) | [`increasingTheUnitChangesTheCount`](PhilosophyLean/HegelLogicSystem.lean#L3448) |
+| 1534 | 《逻辑学》GW 11, 127–128 | [用圆周各点与中心等距来规定圆](notes/entries/07-WdL.md#1534) | [`theCircleWithoutANumericalRadius`](PhilosophyLean/HegelLogicSystem.lean#L3457) |
+| 1535 | 《逻辑学》GW 11, 128 | [三角形与四边形的边数](notes/entries/07-WdL.md#1535) | [`triangleAndQuadrilateralRequireANumber`](PhilosophyLean/HegelLogicSystem.lean#L3471) |
+| 1536 | 《逻辑学》GW 11, 128–129 | [计算所用的联系从何而来](notes/entries/07-WdL.md#1536) | [`theRelationsUsedInCalculation`](PhilosophyLean/HegelLogicSystem.lean#L3485) |
+| 1537 | 《逻辑学》GW 11, 130 | [若计算是这样一种思维，读写也是](notes/entries/07-WdL.md#1537) | [`calculationReadingAndWriting`](PhilosophyLean/HegelLogicSystem.lean#L3497) |
+| 1538 | 《逻辑学》GW 11, 129–130 | [数的一个一没有显示它向三过渡的根据](notes/entries/07-WdL.md#1538) | [`whyOneAndThreeResistTheTransition`](PhilosophyLean/HegelLogicSystem.lean#L3508) |
+| 1540 | 《逻辑学》GW 11, 131–132 | [外延量的界限本身含有多数](notes/entries/07-WdL.md#1540) | [`theAmountInAnExtensiveQuantum`](PhilosophyLean/HegelLogicSystem.lean#L3539) |
+| 1541 | 《逻辑学》GW 11, 132–133 | [从量内的许多一到简单的度](notes/entries/07-WdL.md#1541) | [`gatheringTheManyIntoOneDegree`](PhilosophyLean/HegelLogicSystem.lean#L3552) |
+| 1542 | 《逻辑学》GW 11, 133–134 | [第十度、第二十度](notes/entries/07-WdL.md#1542) | [`theTenthAndTheTwentieth`](PhilosophyLean/HegelLogicSystem.lean#L3565) |
+| 1543 | 《逻辑学》GW 11, 133–135 | [度在同别的强度的连续关系中才有规定](notes/entries/07-WdL.md#1543) | [`theDegreeDeterminedAmongOtherDegrees`](PhilosophyLean/HegelLogicSystem.lean#L3597) |
+| 1544 | 《逻辑学》GW 11, 134–135 | [第二十度自身含有二十](notes/entries/07-WdL.md#1544) | [`theTwentiethHasTwentyOfItsOwn`](PhilosophyLean/HegelLogicSystem.lean#L3610) |
+| 1545 | 《逻辑学》GW 11, 135–136 | [第十个数就是十](notes/entries/07-WdL.md#1545) | [`theTenthNumberIsTen`](PhilosophyLean/HegelLogicSystem.lean#L3578) |
+| 1546 | 《逻辑学》GW 11, 136 | [圆周的一度是计弧的单位](notes/entries/07-WdL.md#1546) | [`theDegreeOfACircleAsUnit`](PhilosophyLean/HegelLogicSystem.lean#L3621) |
+| 1547 | 《逻辑学》GW 11, 135–136 | [物质的部分与力的表现](notes/entries/07-WdL.md#1547) | [`quantityInAccountsOfTheFillingOfSpace`](PhilosophyLean/HegelLogicSystem.lean#L3634) |
+| 1548 | 《逻辑学》GW 11, 137 | [温度较高，水银柱较长，陶土柱较细](notes/entries/07-WdL.md#1548) | [`mercuryAndClayAtHigherTemperature`](PhilosophyLean/HegelLogicSystem.lean#L3648) |
+| 1549 | 《逻辑学》GW 11, 137 | [磅数、压力的程度与能移动的重量](notes/entries/07-WdL.md#1549) | [`weightPressureAndDisplacement`](PhilosophyLean/HegelLogicSystem.lean#L3665) |
+| 1550 | 《逻辑学》GW 11, 137–138 | [度从自己这一规定过渡到别的量](notes/entries/07-WdL.md#1550) | [`theDegreeAsABecomingLimit`](PhilosophyLean/HegelLogicSystem.lean#L3678) |
+| 1551 | 《逻辑学》GW 11, 138–139 | [越出的结果仍是定量](notes/entries/07-WdL.md#1551) | [`theChangedLimitIsAQuantumAgain`](PhilosophyLean/HegelLogicSystem.lean#L3692) |
+| 1552 | 《逻辑学》GW 11, 139–141 | [量的界限接续到它的彼岸](notes/entries/07-WdL.md#1552) | [`theQuantitativeBeyondContinuesTheLimit`](PhilosophyLean/HegelLogicSystem.lean#L3704) |
+| 1553 | 《逻辑学》GW 11, 140–142 | [重设的仍是定量的界限](notes/entries/07-WdL.md#1553) | [`whyProgressRepeatsTheDetermination`](PhilosophyLean/HegelLogicSystem.lean#L3716) |
+| 1556 | 《逻辑学》GW 11, 143–144 | [天文学所认识的度量关系与规律](notes/entries/07-WdL.md#1556) | [`lawsAndMeasuresInAstronomy`](PhilosophyLean/HegelLogicSystem.lean#L3762) |
+| 1557 | 《逻辑学》GW 11, 144–146 | [规定感性的意志自身也受感性所限](notes/entries/07-WdL.md#1557) | [`willingAgainstSensibility`](PhilosophyLean/HegelLogicSystem.lean#L3774) |
+| 1558 | 《逻辑学》GW 11, 146 | [两个因素各占优势时所预设的区别](notes/entries/07-WdL.md#1558) | [`predominancePresupposesTheTwoFactors`](PhilosophyLean/HegelLogicSystem.lean#L3788) |
+| 1559 | 《逻辑学》GW 11, 147 | [第一二律背反的正题怎样从已经流逝推到开端](notes/entries/07-WdL.md#1559) | [`aBeginningAndAnElapsedWorldSeries`](PhilosophyLean/HegelLogicSystem.lean#L3802) |
+| 1560 | 《逻辑学》GW 11, 148–149 | [现在联结过去和未来时，系列仍在继续](notes/entries/07-WdL.md#1560) | [`aNowThatRelatesPastAndFuture`](PhilosophyLean/HegelLogicSystem.lean#L3814) |
+| 1561 | 《逻辑学》GW 11, 148 | [反过来，截断过去也就给出一个绝对开头](notes/entries/07-WdL.md#1561) | [`aQualitativeEndAlreadyPositsABeginning`](PhilosophyLean/HegelLogicSystem.lean#L3825) |
+| 1562 | 《逻辑学》GW 11, 147–148 | [空间的正题借用了时间的证明](notes/entries/07-WdL.md#1562) | [`howTheSpatialThesisUsesTime`](PhilosophyLean/HegelLogicSystem.lean#L3837) |
+| 1563 | 《逻辑学》GW 11, 149 | [空时间中没有使这一部分先于别处发生的条件](notes/entries/07-WdL.md#1563) | [`aBeginningInEmptyTime`](PhilosophyLean/HegelLogicSystem.lean#L3848) |
+| 1564 | 《逻辑学》GW 11, 149–150 | [同世界相联系的空空间](notes/entries/07-WdL.md#1564) | [`theWorldInRelationToEmptySpace`](PhilosophyLean/HegelLogicSystem.lean#L3859) |
+| 1565 | 《逻辑学》GW 11, 150 | [知觉与经验回溯的界限](notes/entries/07-WdL.md#1565) | [`aPerceptionThatWouldBoundTheRegress`](PhilosophyLean/HegelLogicSystem.lean#L3870) |
+| 1568 | 《逻辑学》GW 11, 150–152 | [重新立下的界限扬弃了彼岸](notes/entries/07-WdL.md#1568) | [`howTheBeyondItselfIsNegated`](PhilosophyLean/HegelLogicSystem.lean#L3917) |
+| 1569 | 《逻辑学》GW 11, 152–153 | [量同另一量的关系成为它自己的质的规定](notes/entries/07-WdL.md#1569) | [`theQualitativeDeterminationOfRatio`](PhilosophyLean/HegelLogicSystem.lean#L3930) |
+| 1571 | 《逻辑学》GW 11, 180–181 | [比的一项取作数的一](notes/entries/07-WdL.md#1571) | [`theExponentWhenTheUnitIsOne`](PhilosophyLean/HegelLogicSystem.lean#L3956) |
+| 1573 | 《逻辑学》GW 11, 153–155 | [新方法要得到通常方法还不能给出的结果](notes/entries/07-WdL.md#1573) | [`resultsThatTheOrdinaryMethodCannotSupply`](PhilosophyLean/HegelLogicSystem.lean#L4133) |
+| 1574 | 《逻辑学》GW 11, 154–155 | [在一次运算中保留增量，又在另一步略去它](notes/entries/07-WdL.md#1574) | [`theApparentInexactnessOfDroppingATerm`](PhilosophyLean/HegelLogicSystem.lean#L4145) |
+| 1578 | 《逻辑学》GW 11, 158, 163 | [随时可以换入更大的两项](notes/entries/07-WdL.md#1578) | [`theExamplesFourFourteenthsAndSixTwentyFirsts`](PhilosophyLean/HegelLogicSystem.lean#L4196) |
+| 1584 | 《逻辑学》GW 11, 159–161 | [部分和加上所缺者恰等于分式](notes/entries/07-WdL.md#1584) | [`theRemainingPartOfTheHalvingSeries`](PhilosophyLean/HegelLogicSystem.lean#L4325) |
+| 1589 | 《逻辑学》GW 11, 163–164 | [直线和抛物线中的比](notes/entries/07-WdL.md#1589) | [`lineAndParabolaAtTwoAbscissae`](PhilosophyLean/HegelLogicSystem.lean#L4432) |
+| 1593 | 《逻辑学》GW 11, 168–169 | [沃尔夫量山高的例子](notes/entries/07-WdL.md#1593) | [`wolffsGrainOfSand`](PhilosophyLean/HegelLogicSystem.lean#L4528) |
+| 1594 | 《逻辑学》GW 11, 165, 169–170 | [消逝的两项单作量看都成了零](notes/entries/07-WdL.md#1594) | [`whatIsLostWhenBothTermsAreWrittenAsZero`](PhilosophyLean/HegelLogicSystem.lean#L4516) |
+| 1596 | 《逻辑学》GW 11, 171, 175 | [先取两个不同值，再令它们相等](notes/entries/07-WdL.md#1596) | [`equatingTheArgumentsAfterDivision`](PhilosophyLean/HegelLogicSystem.lean#L4592) |
+| 1599 | 《逻辑学》GW 11, 172, 174 | [从乘积的微分到平方](notes/entries/07-WdL.md#1599) | [`theSquareFromTheProductRule`](PhilosophyLean/HegelLogicSystem.lean#L4581) |
+| 1602 | 《逻辑学》GW 11, 173 | [运动展开式的项各有其物理意义](notes/entries/07-WdL.md#1602) | [`whichTermMattersForTheMotion`](PhilosophyLean/HegelLogicSystem.lean#L4633) |
+| 1606 | 《逻辑学》GW 11, 175–177 | [彼此接近的是两条纵坐标，横纵坐标仍各有位置](notes/entries/07-WdL.md#1606) | [`exchangingAbscissaAndOrdinate`](PhilosophyLean/HegelLogicSystem.lean#L4706) |
+| 1607 | 《逻辑学》GW 11, 177–178 | [物理定律的质的根据在数学证明中作前提](notes/entries/07-WdL.md#1607) | [`thePhysicalDeterminationsInAMathematicalProof`](PhilosophyLean/HegelLogicSystem.lean#L4724) |
+| 1608 | 《逻辑学》GW 11, 179–180 | [两项共有的规定是比的指数](notes/entries/07-WdL.md#1608) | [`oneExponentForBothTerms`](PhilosophyLean/HegelLogicSystem.lean#L4736) |
+| 1614 | 《逻辑学》GW 11, 182–184 | [全体作为和规定每一次增减](notes/entries/07-WdL.md#1614) | [`theExtentOfReciprocalIncreaseAndDecrease`](PhilosophyLean/HegelLogicSystem.lean#L4841) |
+| 1616 | 《逻辑学》GW 11, 183–184 | [双方互为所缺](notes/entries/07-WdL.md#1616) | [`eachSideAsWhatTheOtherLacks`](PhilosophyLean/HegelLogicSystem.lean#L4873) |
+| 1617 | 《逻辑学》GW 11, 184–185 | [一边消失的量在另一边仍在](notes/entries/07-WdL.md#1617) | [`restoringTheWholeThroughTheOtherSide`](PhilosophyLean/HegelLogicSystem.lean#L4881) |
+| 1619 | 《逻辑学》GW 11, 185 | [每一份都有全体所取的这个数目](notes/entries/07-WdL.md#1619) | [`whenTheCountIsTheUnitItself`](PhilosophyLean/HegelLogicSystem.lean#L4889) |
+| 1620 | 《逻辑学》GW 11, 185–186 | [作了别的量时仍在两个位置上同自己相合](notes/entries/07-WdL.md#1620) | [`scalingTheSameUnitAndCount`](PhilosophyLean/HegelLogicSystem.lean#L4898) |
+| 1621 | 《逻辑学》GW 11, 187–188 | [以头三次幂标记概念的环节](notes/entries/07-WdL.md#1621) | [`whatPowersExpressAboutQuantity`](PhilosophyLean/HegelLogicSystem.lean#L4906) |
+| 1622 | 《逻辑学》GW 11, 190, 192–193 | [量作为某物自身的规定](notes/entries/07-WdL.md#1622) | [`qualityBoundToItsMeasure`](PhilosophyLean/HegelLogicSystem.lean#L4919) |
+| 1623 | 《逻辑学》GW 11, 193 | [摆长用作量尺时所取的分数](notes/entries/07-WdL.md#1623) | [`choosingAPartOfThePendulum`](PhilosophyLean/HegelLogicSystem.lean#L4931) |
+| 1627 | 《逻辑学》GW 11, 197 | [比热随温度变化](notes/entries/07-WdL.md#1627) | [`capacitiesAtDifferentTemperatures`](PhilosophyLean/HegelLogicSystem.lean#L4991) |
+| 1628 | 《逻辑学》GW 11, 197 | [横坐标均匀增加时的曲线](notes/entries/07-WdL.md#1628) | [`curvatureUnderEqualIncrements`](PhilosophyLean/HegelLogicSystem.lean#L5007) |
+| 1629 | 《逻辑学》GW 11, 197–198 | [空气也有自己的特定温度](notes/entries/07-WdL.md#1629) | [`airItselfHasASpecificTemperature`](PhilosophyLean/HegelLogicSystem.lean#L5018) |
+| 1630 | 《逻辑学》GW 11, 199 | [取根或取平方作等步增加的一方](notes/entries/07-WdL.md#1630) | [`choosingTheRootOrTheSquare`](PhilosophyLean/HegelLogicSystem.lean#L5029) |
+| 1631 | 《逻辑学》GW 11, 199–200 | [以时间为单位，以路程为数目](notes/entries/07-WdL.md#1631) | [`velocityAsDistancePerTime`](PhilosophyLean/HegelLogicSystem.lean#L5043) |
+| 1635 | 《逻辑学》GW 11, 203–204 | [数目变动时单位留在直接比中](notes/entries/07-WdL.md#1635) | [`unitPersistsThroughTheSeries`](PhilosophyLean/HegelLogicSystem.lean#L5123) |
+| 1637 | 《逻辑学》GW 11, 214–215 | [合重不变，体积相异](notes/entries/07-WdL.md#1637) | [`densityOfTheMixture`](PhilosophyLean/HegelLogicSystem.lean#L5591) |
+| 1638 | 《逻辑学》GW 11, 207–208, 212–213 | [以同一物作单位的中和数列](notes/entries/07-WdL.md#1638) | [`oneSubstanceAndItsSeries`](PhilosophyLean/HegelLogicSystem.lean#L5603) |
+| 1641 | 《逻辑学》GW 11, 210–211, 213 | [选择亲和性所要求的量](notes/entries/07-WdL.md#1641) | [`strongerAcidAndSufficientAmount`](PhilosophyLean/HegelLogicSystem.lean#L5706) |
+| 1643 | 《逻辑学》GW 11, 213 | [由发生分离的一组用量推出比例](notes/entries/07-WdL.md#1643) | [`separationAndBothProducts`](PhilosophyLean/HegelLogicSystem.lean#L5645) |
+| 1644 | 《逻辑学》GW 11, 213–214 | [贝托莱论可用量和饱和能力](notes/entries/07-WdL.md#1644) | [`massAndSaturatingPower`](PhilosophyLean/HegelLogicSystem.lean#L5718) |
+| 1645 | 《逻辑学》GW 11, 214 | [温度可使妨碍共同作用的条件失效](notes/entries/07-WdL.md#1645) | [`removalOfTheObstacle`](PhilosophyLean/HegelLogicSystem.lean#L5736) |
+| 1647 | 《逻辑学》GW 11, 216–217 | [原质持续到第一次失去](notes/entries/07-WdL.md#1647) | [`firstDepartureFromARange`](PhilosophyLean/HegelLogicSystem.lean#L5748) |
+| 1650 | 《逻辑学》GW 11, 218 | [铅的氧化物与一定的配比](notes/entries/07-WdL.md#1650) | [`productsAtDefiniteProportions`](PhilosophyLean/HegelLogicSystem.lean#L5807) |
+| 1651 | 《逻辑学》GW 11, 219 | [冰点时静置的水与轻微震动](notes/entries/07-WdL.md#1651) | [`waterAtTheIcePoint`](PhilosophyLean/HegelLogicSystem.lean#L5824) |
+| 1652 | 《逻辑学》GW 11, 219 | [尚小而未觉察的东西已经在那里](notes/entries/07-WdL.md#1652) | [`smallAlreadyExistingAndComingToBe`](PhilosophyLean/HegelLogicSystem.lean#L5837) |
+| 1653 | 《逻辑学》GW 11, 219–220 | [同一政制下国家规模的扩大](notes/entries/07-WdL.md#1653) | [`sameConstitutionAtAnotherExtent`](PhilosophyLean/HegelLogicSystem.lean#L340) |
+| 1654 | 《逻辑学》GW 11, 217, 220 | [度转入无度，量的关系又取得规定](notes/entries/07-WdL.md#1654) | [`renewedMeasureAfterTheMeasureless`](PhilosophyLean/HegelLogicSystem.lean#L5849) |
+| 1655 | 《逻辑学》GW 11, 220–222 | [无度也消去它自己](notes/entries/07-WdL.md#1655) | [`neitherSideSubsistsByItself`](PhilosophyLean/HegelLogicSystem.lean#L5869) |
+| 1656 | 《逻辑学》GW 11, 222–223 | [先前独立的度降为状态](notes/entries/07-WdL.md#1656) | [`whatChangesIsAState`](PhilosophyLean/HegelLogicSystem.lean#L5884) |
+| 1657 | 《逻辑学》GW 11, 224–225 | [无差别还把差别留在对面](notes/entries/07-WdL.md#1657) | [`indifferenceStillHasTheDifferenceOverAgainstIt`](PhilosophyLean/HegelLogicSystem.lean#L5895) |
+| 1658 | 《逻辑学》GW 11, 226–228 | [双方只及对方所及](notes/entries/07-WdL.md#1658) | [`noExcessOutsideTheRelation`](PhilosophyLean/HegelLogicSystem.lean#L5905) |
+| 1660 | 《逻辑学》GW 11, 227 | [一方占了优势后独取全体](notes/entries/07-WdL.md#1660) | [`predominanceAndAbsorption`](PhilosophyLean/HegelLogicSystem.lean#L5931) |
+| 1661 | 《逻辑学》GW 11, 228–229 | [近日点附近的折返与假定的两种力](notes/entries/07-WdL.md#1661) | [`reversalNearPerihelion`](PhilosophyLean/HegelLogicSystem.lean#L5962) |
+| 1662 | 《逻辑学》GW 11, 226–227, 230 | [否定另一因素也取消自己作为因素的独立性](notes/entries/07-WdL.md#1662) | [`negationOfTheOtherFactor`](PhilosophyLean/HegelLogicSystem.lean#L5982) |
+| 1663 | 《逻辑学》GW 11, 230–231 | [取消直接性何以成为否定之否定](notes/entries/07-WdL.md#1663) | [`firstImmediacyAsANegation`](PhilosophyLean/HegelLogicSystem.lean#L5994) |
+| 1664 | 《逻辑学》GW 11, 231–232, 241 | [作为有自身的运动的回忆](notes/entries/07-WdL.md#1664) | [`theMovementOfBeingItself`](PhilosophyLean/HegelLogicSystem.lean#L6021) |
+| 1665 | 《逻辑学》GW 11, 241–242 | [抽象只把规定从剩下的统一中拿走](notes/entries/07-WdL.md#1665) | [`abstractionRemovesOnlyRelatively`](PhilosophyLean/HegelLogicSystem.lean#L6035) |
+| 1666 | 《逻辑学》GW 11, 242 | [抽象的产物仍是通过另一者而有](notes/entries/07-WdL.md#1666) | [`anEssenceMadeByAbstraction`](PhilosophyLean/HegelLogicSystem.lean#L6007) |
+| 1667 | 《逻辑学》GW 11, 242–243 | [本质把自在地包含的规定设定在自身内](notes/entries/07-WdL.md#1667) | [`determinationsPositedByEssence`](PhilosophyLean/HegelLogicSystem.lean#L6048) |
+| 1668 | 《逻辑学》GW 11, 244–245 | [在一定关系中区分本质的与非本质的](notes/entries/07-WdL.md#1668) | [`essentialInAGivenRespect`](PhilosophyLean/HegelLogicSystem.lean#L6060) |
+| 1669 | 《逻辑学》GW 11, 246–247 | [怀疑论将原有的丰富内容移入假象](notes/entries/07-WdL.md#1669) | [`scepticalSeemingRetainsItsContent`](PhilosophyLean/HegelLogicSystem.lean#L6075) |
+| 1670 | 《逻辑学》GW 11, 247–248 | [假象用以区别自身的规定也是本质的规定](notes/entries/07-WdL.md#1670) | [`theTwoMomentsOfSeeming`](PhilosophyLean/HegelLogicSystem.lean#L6088) |
+| 1671 | 《逻辑学》GW 11, 249–252 | [反思在返回中才预设它从之返回的直接者](notes/entries/07-WdL.md#1671) | [`positingThatPresupposes`](PhilosophyLean/HegelLogicSystem.lean#L6100) |
+| 1672 | 《逻辑学》GW 11, 252–254 | [外在反思也设定自己的直接起点](notes/entries/07-WdL.md#1672) | [`externalReflectionAndItsBeginning`](PhilosophyLean/HegelLogicSystem.lean#L2832) |
+| 1673 | 《逻辑学》GW 11, 255–257 | [被设定与反思到自身](notes/entries/07-WdL.md#1673) | [`theTwoSidesOfReflectedDetermination`](PhilosophyLean/HegelLogicSystem.lean#L2845) |
+| 1674 | 《逻辑学》GW 11, 241–242, 260–261 | [在自身中建立起来的同一](notes/entries/07-WdL.md#1674) | [`identityProducedWithinReflection`](PhilosophyLean/HegelLogicSystem.lean#L7913) |
+| 1675 | 《逻辑学》GW 11, 261–262 | [区别在发生中消逝](notes/entries/07-WdL.md#1675) | [`distinguishingCancelsItself`](PhilosophyLean/HegelLogicSystem.lean#L7951) |
+| 1676 | 《逻辑学》GW 11, 262, 266 | [同一既是全体又把自己设为环节](notes/entries/07-WdL.md#1676) | [`identityAsWholeAndMoment`](PhilosophyLean/HegelLogicSystem.lean#L7936) |
+| 1677 | 《逻辑学》GW 11, 264 | [「植物是……植物」](notes/entries/07-WdL.md#1677) | [`thePlantIsAPlant`](PhilosophyLean/HegelLogicSystem.lean#L7964) |
+| 1678 | 《逻辑学》GW 11, 265–266 | [同一律的否定说法](notes/entries/07-WdL.md#1678) | [`theNegationRefersToTheSameA`](PhilosophyLean/HegelLogicSystem.lean#L7972) |
+| 1679 | 《逻辑学》GW 11, 268–269 | [相等与不等所依的方面](notes/entries/07-WdL.md#1679) | [`aspectsInOneComparison`](PhilosophyLean/HegelLogicSystem.lean#L7981) |
+| 1680 | 《逻辑学》GW 11, 270–271 | [莱布尼茨寻叶逸事中的「完全相等」](notes/entries/07-WdL.md#1680) | [`noTwoThingsCompletelyAlike`](PhilosophyLean/HegelLogicSystem.lean#L7992) |
+| 1681 | 《逻辑学》GW 11, 271–272 | [每一件都是一个东西](notes/entries/07-WdL.md#1681) | [`bothThingsAreOneEach`](PhilosophyLean/HegelLogicSystem.lean#L8007) |
+| 1682 | 《逻辑学》GW 11, 279–281 | [对立项排除自己的独立性](notes/entries/07-WdL.md#1682) | [`exclusionOfItsOwnIndependence`](PhilosophyLean/HegelLogicSystem.lean#L354) |
+| 1683 | 《逻辑学》GW 11, 281–282, 291 | [对立回到根据](notes/entries/07-WdL.md#1683) | [`oppositionReturnsIntoGround`](PhilosophyLean/HegelLogicSystem.lean#L366) |
+| 1684 | 《逻辑学》GW 11, 288 | [父之为父在同子的关系中](notes/entries/07-WdL.md#1684) | [`fatherInRelationToSon`](PhilosophyLean/HegelLogicSystem.lean#L6992) |
+| 1685 | 《逻辑学》GW 11, 304–305 | [以相吸的力说明地球绕日](notes/entries/07-WdL.md#1685) | [`attractiveForceWithTheContentOfMotion`](PhilosophyLean/HegelLogicSystem.lean#L380) |
+| 1686 | 《逻辑学》GW 11, 317–320 | [事物的内容散在现成条件中](notes/entries/07-WdL.md#1686) | [`contentDispersedAmongConditions`](PhilosophyLean/HegelLogicSystem.lean#L391) |
+| 1687 | 《逻辑学》GW 11, 345–346 | [现象中同规律共有的内容与形式的运动](notes/entries/07-WdL.md#1687) | [`lawWithinAppearance`](PhilosophyLean/HegelLogicSystem.lean#L404) |
+| 1688 | 《逻辑学》GW 11, 355–357 | [全体与部分互为条件](notes/entries/07-WdL.md#1688) | [`wholeAndPartsConditionEachOther`](PhilosophyLean/HegelLogicSystem.lean#L416) |
+| 1689 | 《逻辑学》GW 11, 366–368 | [全体与部分的统一起初还只是内在的](notes/entries/07-WdL.md#1689) | [`theRelationAtItsBeginning`](PhilosophyLean/HegelLogicSystem.lean#L429) |
+| 1690 | 《逻辑学》GW 11, 374–375 | [方式作为绝对者自己的运动](notes/entries/07-WdL.md#1690) | [`theModeAsTheAbsolutesOwnMovement`](PhilosophyLean/HegelLogicSystem.lean#L7121) |
+| 1691 | 《逻辑学》GW 11, 386–388 | [实在可能性已有现实的条件](notes/entries/07-WdL.md#1691) | [`actualityOfTheFullConditions`](PhilosophyLean/HegelLogicSystem.lean#L441) |
+| 1692 | 《逻辑学》GW 11, 388–389 | [实在必然性从偶然者出发](notes/entries/07-WdL.md#1692) | [`contingentPointOfDeparture`](PhilosophyLean/HegelLogicSystem.lean#L452) |
+| 1693 | 《逻辑学》GW 11, 398–399 | [雨与湿所说的是同一水](notes/entries/07-WdL.md#1693) | [`theSameWaterAsRainAndWetness`](PhilosophyLean/HegelLogicSystem.lean#L466) |
+| 1694 | 《逻辑学》GW 11, 406–407 | [反作用恰好针对先前的原因](notes/entries/07-WdL.md#1694) | [`reactionAgainstTheFirstCause`](PhilosophyLean/HegelLogicSystem.lean#L477) |
+| 1695 | 《逻辑学》GW 11, 407–409 | [相互作用中必然性的显露](notes/entries/07-WdL.md#1695) | [`necessityRevealedInReciprocity`](PhilosophyLean/HegelLogicSystem.lean#L7163) |
+| 1697 | 《逻辑学》GW 12, 68–70 | [民事争讼与犯罪中的否定](notes/entries/07-WdL.md#1697) | [`denialOfATitleAndOfRight`](PhilosophyLean/HegelLogicSystem.lean#L512) |
+| 1698 | 《逻辑学》GW 12, 72–74 | [从「这个」到「一些人」](notes/entries/07-WdL.md#1698) | [`notSeveralCaiuses`](PhilosophyLean/HegelLogicSystem.lean#L527) |
+| 1699 | 《逻辑学》GW 12, 85–88 | [如此构造的房子与它所应是的样子](notes/entries/07-WdL.md#1699) | [`theHouseAsItOughtToBe`](PhilosophyLean/HegelLogicSystem.lean#L544) |
+| 1701 | 《逻辑学》GW 12, 99–102 | [个别者作中项所得的特称结论](notes/entries/07-WdL.md#1701) | [`oneIndividualMediatesAParticularConclusion`](PhilosophyLean/HegelLogicSystem.lean#L563) |
+| 1703 | 《逻辑学》GW 12, 113–115 | [归纳中的全体仍待完成](notes/entries/07-WdL.md#1703) | [`inductionAndTheRemainingCases`](PhilosophyLean/HegelLogicSystem.lean#L576) |
+| 1704 | 《逻辑学》GW 12, 115–117 | [地球作为这个天体和作为天体一般](notes/entries/07-WdL.md#1704) | [`theEarthAsIndividualAndAsGenus`](PhilosophyLean/HegelLogicSystem.lean#L590) |
+| 1706 | 《逻辑学》GW 12, 127–129 | [从作为中认识活的神](notes/entries/07-WdL.md#1706) | [`knowingTheLivingGodInHisWorks`](PhilosophyLean/HegelLogicSystem.lean#L7392) |
+| 1707 | 《逻辑学》GW 12, 137–139 | [传达的同一规定在客体中分殊](notes/entries/07-WdL.md#1707) | [`communicationAndParticularization`](PhilosophyLean/HegelLogicSystem.lean#L617) |
+| 1708 | 《逻辑学》GW 12, 149–151 | [中性产物中成分的性质与能力](notes/entries/07-WdL.md#1708) | [`theIngredientsOfANeutralProduct`](PhilosophyLean/HegelLogicSystem.lean#L629) |
+| 1709 | 《逻辑学》GW 12, 162–166 | [有限目的把另一客体置于自己和对象之间](notes/entries/07-WdL.md#1709) | [`theObjectInterposedAsAMeans`](PhilosophyLean/HegelLogicSystem.lean#L641) |
+| 1710 | 《逻辑学》GW 12, 187–189 | [同化和个体的再生产](notes/entries/07-WdL.md#1710) | [`assimilationAndSelfReproduction`](PhilosophyLean/HegelLogicSystem.lean#L656) |
+| 1711 | 《逻辑学》GW 12, 189–190 | [在另一活的个体中与自己相联系](notes/entries/07-WdL.md#1711) | [`theGenusInAnotherLivingIndividual`](PhilosophyLean/HegelLogicSystem.lean#L668) |
+| 1712 | 《逻辑学》GW 12, 191–192 | [概念以概念本身为对象](notes/entries/07-WdL.md#1712) | [`theConceptAsItsOwnObject`](PhilosophyLean/HegelLogicSystem.lean#L7564) |
+| 1714 | 《逻辑学》GW 12, 231–233 | [善的实行所遇到的阻碍](notes/entries/07-WdL.md#1714) | [`theGoodAndTheWorldItPresupposes`](PhilosophyLean/HegelLogicSystem.lean#L691) |
+| 1715 | 《逻辑学》GW 12, 233–236 | [行动结果中认识与实践理念的结合](notes/entries/07-WdL.md#1715) | [`cognitionRestoredInTheResultOfAction`](PhilosophyLean/HegelLogicSystem.lean#L703) |
+| 1716 | 《逻辑学》GW 12, 249–250 | [结果包含开端又添一个规定](notes/entries/07-WdL.md#1716) | [`enrichmentOfTheBeginningInItsResult`](PhilosophyLean/HegelLogicSystem.lean#L717) |
+| 1717 | 《逻辑学》GW 12, 250–252 | [向前规定同回溯奠基相合](notes/entries/07-WdL.md#1717) | [`furtherDeterminationAndGroundingTheBeginning`](PhilosophyLean/HegelLogicSystem.lean#L730) |
+| 1718 | 《逻辑学》GW 12, 252–253 | [纯粹理念自由地放出自身](notes/entries/07-WdL.md#1718) | [`natureAsTheFreelyReleasedIdea`](PhilosophyLean/HegelLogicSystem.lean#L7738) |
+| 1719 | 《逻辑学》GW 11, 258–260, 270 | [同一律与差异律被各自孤立时](notes/entries/07-WdL.md#1719) | [`theReadingThatSeparatesTheLaws`](PhilosophyLean/HegelLogicSystem.lean#L6934) |
+| 1720 | 《逻辑学》GW 11, 263–264 | [经验里的同一伴随差异](notes/entries/07-WdL.md#1720) | [`experienceAndAbstractIdentity`](PhilosophyLean/HegelLogicSystem.lean#L6942) |
+| 1722 | 《逻辑学》GW 11, 277–278 | [负数乘正数与正数乘负数](notes/entries/07-WdL.md#1722) | [`signsInMultiplication`](PhilosophyLean/HegelLogicSystem.lean#L6961) |
+| 1723 | 《逻辑学》GW 11, 288 | [上下、左右的关系规定](notes/entries/07-WdL.md#1723) | [`aboveAndBelowInOneRelation`](PhilosophyLean/HegelLogicSystem.lean#L6970) |
+| 1725 | 《逻辑学》GW 11, 297–299 | [所见所触是一定的质料](notes/entries/07-WdL.md#1725) | [`seeingDeterminateMatter`](PhilosophyLean/HegelLogicSystem.lean#L7007) |
+| 1726 | 《逻辑学》GW 11, 309 | [房屋的地基与下落的石头](notes/entries/07-WdL.md#1726) | [`theWeightOfHouseAndStone`](PhilosophyLean/HegelLogicSystem.lean#L7020) |
+| 1727 | 《逻辑学》GW 11, 310–311 | [刑罚的报偿、警戒与改善](notes/entries/07-WdL.md#1727) | [`severalGroundsOfPunishment`](PhilosophyLean/HegelLogicSystem.lean#L7033) |
+| 1728 | 《逻辑学》GW 11, 330–331 | [性质须在相应的他物上表现](notes/entries/07-WdL.md#1728) | [`propertyInRelationToAnotherThing`](PhilosophyLean/HegelLogicSystem.lean#L7045) |
+| 1729 | 《逻辑学》GW 11, 338–339 | [一种质料贯入另一种质料时也被贯入](notes/entries/07-WdL.md#1729) | [`matterAtTheSamePoint`](PhilosophyLean/HegelLogicSystem.lean#L7056) |
+| 1730 | 《逻辑学》GW 11, 346–347 | [规律中路程与时间的联系](notes/entries/07-WdL.md#1730) | [`theProportionInTheLawOfFall`](PhilosophyLean/HegelLogicSystem.lean#L7068) |
+| 1731 | 《逻辑学》GW 11, 350–352 | [颠倒的世界仍有现象的形式](notes/entries/07-WdL.md#1731) | [`theInversionOfTheTwoWorlds`](PhilosophyLean/HegelLogicSystem.lean#L7081) |
+| 1732 | 《逻辑学》GW 11, 358–359 | [部分被看作独立者时又成了全体](notes/entries/07-WdL.md#1732) | [`aPartTakenOnItsOwnBecomesWhole`](PhilosophyLean/HegelLogicSystem.lean#L7093) |
+| 1733 | 《逻辑学》GW 11, 362–364 | [每一力都引起它所受到的激发](notes/entries/07-WdL.md#1733) | [`eachForceSolicitsItsSolicitation`](PhilosophyLean/HegelLogicSystem.lean#L7106) |
+| 1734 | 《逻辑学》GW 11, 388–389 | [实在必然性已在形式中包含偶然性](notes/entries/07-WdL.md#1734) | [`contingencyWithinRealNecessity`](PhilosophyLean/HegelLogicSystem.lean#L7136) |
+| 1735 | 《逻辑学》GW 11, 402–403 | [有限的原因本身也是结果](notes/entries/07-WdL.md#1735) | [`finiteCauseInTurnAnEffect`](PhilosophyLean/HegelLogicSystem.lean#L7150) |
+| 1736 | 《逻辑学》GW 12, 12–15 | [实体向概念的过渡与对斯宾诺莎的反驳](notes/entries/07-WdL.md#1736) | [`substanceInTheGenesisOfTheConcept`](PhilosophyLean/HegelLogicSystem.lean#L7184) |
+| 1737 | 《逻辑学》GW 12, 26–27 | [符合须有两项](notes/entries/07-WdL.md#1737) | [`emptyFormAndAgreement`](PhilosophyLean/HegelLogicSystem.lean#L7196) |
+| 1738 | 《逻辑学》GW 12, 37–38 | [同一属在它的诸种中](notes/entries/07-WdL.md#1738) | [`theSameGenusInItsSpecies`](PhilosophyLean/HegelLogicSystem.lean#L7207) |
+| 1739 | 《逻辑学》GW 12, 47–48 | [图形的外在关系与概念的规定](notes/entries/07-WdL.md#1739) | [`whatTheDiagramLeavesExternal`](PhilosophyLean/HegelLogicSystem.lean#L7218) |
+| 1740 | 《逻辑学》GW 12, 61–62 | [「玫瑰是香的」](notes/entries/07-WdL.md#1740) | [`fragranceOfTheRose`](PhilosophyLean/HegelLogicSystem.lean#L7229) |
+| 1741 | 《逻辑学》GW 12, 68–70 | [玫瑰不红时保留了颜色的领域](notes/entries/07-WdL.md#1741) | [`anotherColourOfTheRose`](PhilosophyLean/HegelLogicSystem.lean#L7240) |
+| 1742 | 《逻辑学》GW 12, 73 | [「一些人幸福」的特称限制](notes/entries/07-WdL.md#1742) | [`particularJudgementIncludesItsRestriction`](PhilosophyLean/HegelLogicSystem.lean#L7250) |
+| 1743 | 《逻辑学》GW 12, 74–75 | [从二项式到多项式，重复使用同一条规则](notes/entries/07-WdL.md#1743) | [`theSameRuleForFurtherTerms`](PhilosophyLean/HegelLogicSystem.lean#L7264) |
+| 1744 | 《逻辑学》GW 12, 79, 121–122 | [假言判断设定两端之间的联系](notes/entries/07-WdL.md#1744) | [`whatTheHypotheticalJudgementPosits`](PhilosophyLean/HegelLogicSystem.lean#L7277) |
+| 1745 | 《逻辑学》GW 12, 86–89 | [主词的性状给评断以根据](notes/entries/07-WdL.md#1745) | [`theGroundInTheSubjectsConstitution`](PhilosophyLean/HegelLogicSystem.lean#L7284) |
+| 1746 | 《逻辑学》GW 12, 95–96 | [涂蓝又涂黄的墙](notes/entries/07-WdL.md#1746) | [`theRepaintedWall`](PhilosophyLean/HegelLogicSystem.lean#L7299) |
+| 1747 | 《逻辑学》GW 12, 102–104 | [第三格中的否定前提和否定结论](notes/entries/07-WdL.md#1747) | [`negativeConclusionOfTheThirdFigure`](PhilosophyLean/HegelLogicSystem.lean#L7309) |
+| 1748 | 《逻辑学》GW 12, 104–105 | [三角形和正方形相等](notes/entries/07-WdL.md#1748) | [`triangleAndSquareEqualInMagnitude`](PhilosophyLean/HegelLogicSystem.lean#L7317) |
+| 1749 | 《逻辑学》GW 12, 110 | [普卢凯演算中「人」所受的限定](notes/entries/07-WdL.md#1749) | [`humanityRestrictedByTheSubject`](PhilosophyLean/HegelLogicSystem.lean#L7326) |
+| 1751 | 《逻辑学》GW 12, 117–118 | [类比中前提本身要求中介](notes/entries/07-WdL.md#1751) | [`predicateMediatedThroughTheGenus`](PhilosophyLean/HegelLogicSystem.lean#L7345) |
+| 1752 | 《逻辑学》GW 12, 121–123 | [假言推论中条件的全体与现实](notes/entries/07-WdL.md#1752) | [`actualConditionsOfTheHypotheticalSyllogism`](PhilosophyLean/HegelLogicSystem.lean#L7358) |
+| 1754 | 《逻辑学》GW 12, 124–126 | [被中介的规定中已有作中项的属](notes/entries/07-WdL.md#1754) | [`theGenusPresentInTheMediatedDetermination`](PhilosophyLean/HegelLogicSystem.lean#L7379) |
+| 1755 | 《逻辑学》GW 12, 138–139 | [反作用与各客体所分得的特殊份额](notes/entries/07-WdL.md#1755) | [`reactionAndTheSpecificShare`](PhilosophyLean/HegelLogicSystem.lean#L7411) |
+| 1757 | 《逻辑学》GW 12, 143–145 | [既受涵摄又涵摄他物的相对中心](notes/entries/07-WdL.md#1757) | [`relativeCentresMediateDependentObjects`](PhilosophyLean/HegelLogicSystem.lean#L7431) |
+| 1758 | 《逻辑学》GW 12, 146–148 | [趋向特定的对方](notes/entries/07-WdL.md#1758) | [`theOpposedObjectOfStriving`](PhilosophyLean/HegelLogicSystem.lean#L7442) |
+| 1759 | 《逻辑学》GW 12, 150–153 | [中性产物再分化的外在条件](notes/entries/07-WdL.md#1759) | [`redifferentiationOfTheNeutralProduct`](PhilosophyLean/HegelLogicSystem.lean#L7454) |
+| 1760 | 《逻辑学》GW 12, 151–153 | [客体自己生成结合所需的条件](notes/entries/07-WdL.md#1760) | [`differentiatedDegreesOfOxidation`](PhilosophyLean/HegelLogicSystem.lean#L7464) |
+| 1761 | 《逻辑学》GW 12, 157–159 | [机械解释和目的解释的两条准则](notes/entries/07-WdL.md#1761) | [`objectivePrinciplesAndReflectiveMaxims`](PhilosophyLean/HegelLogicSystem.lean#L7478) |
+| 1762 | 《逻辑学》GW 12, 166 | [犁和由它预备的享受](notes/entries/07-WdL.md#1762) | [`thePloughAndTheEnjoymentItPrepares`](PhilosophyLean/HegelLogicSystem.lean#L7493) |
+| 1763 | 《逻辑学》GW 12, 168–169 | [房屋和钟表还在使用与磨损中实现目的](notes/entries/07-WdL.md#1763) | [`theUseAndWearOfTheFinishedObject`](PhilosophyLean/HegelLogicSystem.lean#L7505) |
+| 1764 | 《逻辑学》GW 12, 175–176 | [最坏的国家仍然存在之时](notes/entries/07-WdL.md#1764) | [`theWorstStateWhileItStillExists`](PhilosophyLean/HegelLogicSystem.lean#L7517) |
+| 1765 | 《逻辑学》GW 12, 183–184 | [肢体分离后复归机械和化学关系](notes/entries/07-WdL.md#1765) | [`aLimbSeparatedFromTheLivingIndividual`](PhilosophyLean/HegelLogicSystem.lean#L7527) |
+| 1766 | 《逻辑学》GW 12, 187–188 | [活物感到自己的分裂](notes/entries/07-WdL.md#1766) | [`painAsFeltDivision`](PhilosophyLean/HegelLogicSystem.lean#L7538) |
+| 1767 | 《逻辑学》GW 12, 190–191 | [胚芽与个体直接性的重现](notes/entries/07-WdL.md#1767) | [`generationAndTheReturnToImmediacy`](PhilosophyLean/HegelLogicSystem.lean#L7550) |
+| 1768 | 《逻辑学》GW 12, 202–204 | [分析所得规定的抽象形式和对象中的根据](notes/entries/07-WdL.md#1768) | [`theTwoMomentsOfAnalysis`](PhilosophyLean/HegelLogicSystem.lean#L7584) |
+| 1770 | 《逻辑学》GW 12, 212–213 | [定义中的区别标志与耳垂之例](notes/entries/07-WdL.md#1770) | [`aDistinctiveMarkInTheDefinitionOfMan`](PhilosophyLean/HegelLogicSystem.lean#L7611) |
+| 1771 | 《逻辑学》GW 12, 218–219 | [新发现的种不合原定属征](notes/entries/07-WdL.md#1771) | [`aNewSpeciesAndTheEarlierGenericMark`](PhilosophyLean/HegelLogicSystem.lean#L7620) |
+| 1772 | 《逻辑学》GW 12, 222–224 | [三角形的两边及其夹角](notes/entries/07-WdL.md#1772) | [`theDeterminingPartsOfTheTriangle`](PhilosophyLean/HegelLogicSystem.lean#L7630) |
+| 1773 | 《逻辑学》GW 12, 227–228 | [从具体经验中只取合于理论的一面](notes/entries/07-WdL.md#1773) | [`theSideOfExperienceAdmittedByTheTheory`](PhilosophyLean/HegelLogicSystem.lean#L7642) |
+| 1774 | 《逻辑学》GW 12, 232–233 | [各种善自身的冲突](notes/entries/07-WdL.md#1774) | [`collisionAmongParticularGoods`](PhilosophyLean/HegelLogicSystem.lean#L7653) |
+| 1775 | 《逻辑学》GW 12, 234–235 | [实行之后重作尚未实行的预设](notes/entries/07-WdL.md#1775) | [`repeatingThePresuppositionAfterAction`](PhilosophyLean/HegelLogicSystem.lean#L7664) |
+| 1776 | 《逻辑学》GW 12, 241–242 | [开始的普遍者在自身中给出进一步规定](notes/entries/07-WdL.md#1776) | [`theFurtherDeterminationOfTheInitialUniversal`](PhilosophyLean/HegelLogicSystem.lean#L7675) |
+| 1777 | 《逻辑学》GW 12, 244–245 | [第二项是第一项的他者](notes/entries/07-WdL.md#1777) | [`theOtherOfThisFirstDetermination`](PhilosophyLean/HegelLogicSystem.lean#L7688) |
+| 1778 | 《逻辑学》GW 12, 245–248 | [第二次否定所得的直接性](notes/entries/07-WdL.md#1778) | [`theSecondNegationAndTheTwoMoments`](PhilosophyLean/HegelLogicSystem.lean#L7701) |
+| 1779 | 《逻辑学》GW 12, 248–250 | [又作开端的结果已有推导出的内容](notes/entries/07-WdL.md#1779) | [`aDerivedContentAsANewBeginning`](PhilosophyLean/HegelLogicSystem.lean#L7712) |
+| 1780 | 《逻辑学》GW 12, 251–253 | [各门科学在自己的结尾显示后续](notes/entries/07-WdL.md#1780) | [`eachScienceShowsItsSuccessorInItsConclusion`](PhilosophyLean/HegelLogicSystem.lean#L7724) |
+| 1781 | 《逻辑学》GW 12, 273–274 | [附稿中过程保存自身的静止](notes/entries/07-WdL.md#1781) | [`theRestInWhichTheProcessMaintainsItself`](PhilosophyLean/HegelLogicSystem.lean#L7761) |
+| 1782 | 《逻辑学》GW 12, 299–300, 309 | [附稿中玫瑰的红和颜色](notes/entries/07-WdL.md#1782) | [`theRoseAndTheDeterminationOfColour`](PhilosophyLean/HegelLogicSystem.lean#L7773) |
+| 1783 | 《逻辑学》GW 11, 117–119 | [合成物的成分与空间的部分](notes/entries/07-WdL.md#1783) | [`compositionAndThePartsOfSpace`](PhilosophyLean/HegelLogicSystem.lean#L3124) |
+| 1784 | 《逻辑学》GW 11, 118–119 | [去掉空间的组合，连点也不留下](notes/entries/07-WdL.md#1784) | [`thePointRequiresASpace`](PhilosophyLean/HegelLogicSystem.lean#L3134) |
+| 1785 | 《逻辑学》GW 11, 119 | [康德把空间条件限于现象](notes/entries/07-WdL.md#1785) | [`whatTheSpatialConditionAppliesTo`](PhilosophyLean/HegelLogicSystem.lean#L3195) |
+| 1786 | 《逻辑学》GW 11, 126, 131 | [把若干份共作一个单位再计数](notes/entries/07-WdL.md#1786) | [`countingSeveralEqualGroups`](PhilosophyLean/HegelLogicSystem.lean#L3383) |
+| 1787 | 《逻辑学》GW 11, 266 | [区别所据的同一方面](notes/entries/07-WdL.md#1787) | [`differenceInACommonRespect`](PhilosophyLean/HegelLogicSystem.lean#L7927) |
+| 1788 | 《算术基础》§§2–4, pp. 2–5, §12, p. 17 | [分析的真理有只凭一般律的证明](notes/entries/08-Frege.md#1788) | [`logicalGroundsAreGeneral`](PhilosophyLean/FregeRussellBooks.lean#L61) |
+| 1789 | 《算术基础》§3, pp. 3–4, §12, p. 17 | [后天真理的每一份证明都须援用事实](notes/entries/08-Frege.md#1789) | [`factsIndispensable`](PhilosophyLean/FregeRussellBooks.lean#L77) |
+| 1790 | 《算术基础》§§3–4, pp. 3–5, §90, p. 102 | [末步以前所引的根据](notes/entries/08-Frege.md#1790) | [`traceInitialTruths`](PhilosophyLean/FregeRussellBooks.lean#L1627) |
+| 1791 | 《算术基础》§§2–4, pp. 2–5, §90, p. 102 | [接回中间判断的证明](notes/entries/08-Frege.md#1791) | [`groundThroughIntermediateClaims`](PhilosophyLean/FregeRussellBooks.lean#L1661) |
+| 1792 | 《算术基础》§3, p. 4, §6, p. 8 | [定义可用的根据也在证明之内](notes/entries/08-Frege.md#1792) | [`groundsOfDefinition`](PhilosophyLean/FregeRussellBooks.lean#L1672) |
+| 1794 | 《算术基础》§6, pp. 7–8 | [加一处的递推和二加二](notes/entries/08-Frege.md#1794) | [`fourByUnitStep`](PhilosophyLean/FregeRussellBooks.lean#L97) |
+| 1795 | 《算术基础》§6, p. 8 and footnote, Grassmann (1861), nos. 7–9, 15 | [从右项为单位的一步递推](notes/entries/08-Frege.md#1795) | [`valuesFromUnit`](PhilosophyLean/FregeRussellBooks.lean#L1709) |
+| 1797 | 《算术基础》§10, pp. 14–16 | [钻孔中已观测深度以下的温度](notes/entries/08-Frege.md#1797) | [`temperatureBelowObservedDepth`](PhilosophyLean/FregeRussellBooks.lean#L107) |
+| 1798 | 《算术基础》§3, pp. 3–4, §12, p. 17 | [有证明的判断按根据归类](notes/entries/08-Frege.md#1798) | [`classesOfEstablishedTruth`](PhilosophyLean/FregeRussellBooks.lean#L1687) |
+| 1799 | 《算术基础》§§11, 17, 77, pp. 17, 23, 90–91 | [证明中可以不引触发思考的观察报告](notes/entries/08-Frege.md#1799) | [`occasionsOutsideTheProof`](PhilosophyLean/FregeRussellBooks.lean#L7617) |
+| 1800 | 《算术基础》§§12–13, pp. 18–20, cf. §88, p. 100 | [一点与该类各点共同的标志](notes/entries/08-Frege.md#1800) | [`propertiesOfAnArbitraryPoint`](PhilosophyLean/FregeRussellBooks.lean#L7630) |
+| 1801 | 《算术基础》§10, pp. 14–15, §13, p. 20 | [三和六同属三角数而奇偶相异](notes/entries/08-Frege.md#1801) | [`triangularThreeAndSix`](PhilosophyLean/FregeRussellBooks.lean#L7639) |
+| 1802 | 《算术基础》§14, pp. 20–21 | [从另一些几何公理推不出所否定的一条](notes/entries/08-Frege.md#1802) | [`independenceOfAGeometricAxiom`](PhilosophyLean/FregeRussellBooks.lean#L7647) |
+| 1804 | 《算术基础》§17, pp. 23–24 | [所引用的事实作为条件](notes/entries/08-Frege.md#1804) | [`factsAsConditions`](PhilosophyLean/FregeRussellBooks.lean#L1756) |
+| 1805 | 《算术基础》§17, pp. 23–24, with Begriffsschrift (1), (2), (5) | [将整段推理证成带前件的命题](notes/entries/08-Frege.md#1805) | [`proofUnderACondition`](PhilosophyLean/FregeRussellBooks.lean#L9691) |
+| 1806 | 《算术基础》§17, pp. 23–24, with Begriffsschrift (2), (5) | [推理的两支共用一个前件](notes/entries/08-Frege.md#1806) | [`commonAntecedent`](PhilosophyLean/FregeRussellBooks.lean#L9683) |
+| 1807 | 《算术基础》§22, pp. 28–29, cf. §46, pp. 59–60 | [一包和两副所及的牌](notes/entries/08-Frege.md#1807) | [`packAndCompleteGames`](PhilosophyLean/FregeRussellBooks.lean#L354) |
+| 1809 | 《算术基础》§20, pp. 26–27, using §76, pp. 89–90 | [同一对象的三次设定](notes/entries/08-Frege.md#1809) | [`repetitionsOfOneObject`](PhilosophyLean/FregeRussellBooks.lean#L2184) |
+| 1810 | 《算术基础》§25, pp. 32–33 | [同一双靴按只和按双计数](notes/entries/08-Frege.md#1810) | [`bootsAndPair`](PhilosophyLean/FregeRussellBooks.lean#L2208) |
+| 1811 | 《算术基础》§24, p. 32, using §§71–73, pp. 83–87 | [用记号计推理格的条件](notes/entries/08-Frege.md#1811) | [`fourFiguresAndTheirSigns`](PhilosophyLean/FregeRussellBooks.lean#L2222) |
+| 1813 | 《算术基础》§26, pp. 35–36 | [四点共面与四面共点](notes/entries/08-Frege.md#1813) | [`coplanarityAndConcurrentPlanes`](PhilosophyLean/FregeRussellBooks.lean#L2239) |
+| 1814 | 《算术基础》§27, pp. 36–38, using §§68–73, pp. 79–87 | [各人的表象与所想到的同一个数](notes/entries/08-Frege.md#1814) | [`imagesOfTheSameNumber`](PhilosophyLean/FregeRussellBooks.lean#L2257) |
+| 1817 | 《算术基础》§31, pp. 41–42, using §§55–56, pp. 67–68 | [咬它的狗和它追的猫各一只](notes/entries/08-Frege.md#1817) | [`oneDogAndOneCat`](PhilosophyLean/FregeRussellBooks.lean#L7691) |
+| 1820 | 《算术基础》§§34–35, pp. 44–46 | [白猫和黑猫同属猫而仍相异](notes/entries/08-Frege.md#1820) | [`whiteAndBlackCat`](PhilosophyLean/FregeRussellBooks.lean#L2367) |
+| 1821 | 《算术基础》§§36–38, pp. 47–50 | [一和一和一只列到一项](notes/entries/08-Frege.md#1821) | [`oneNamedThreeTimes`](PhilosophyLean/FregeRussellBooks.lean#L2386) |
+| 1824 | 《算术基础》§38, pp. 49–50 | [三个根与二加五加四](notes/entries/08-Frege.md#1824) | [`threeRootsAndEleven`](PhilosophyLean/FregeRussellBooks.lean#L3002) |
+| 1837 | 《算术基础》§46, pp. 59–60 | [柏林时间一八八三年年初的国民](notes/entries/08-Frege.md#1837) | [`membershipAtTheTurnOf1883`](PhilosophyLean/FregeRussellBooks.lean#L3132) |
+| 1838 | 《算术基础》§47, pp. 60–61 | [把从属判断用于一头鲸](notes/entries/08-Frege.md#1838) | [`aWhaleBeforeUs`](PhilosophyLean/FregeRussellBooks.lean#L3144) |
+| 1839 | 《算术基础》§49, p. 62, using §76, pp. 89–90 | [手中两物同属钱币](notes/entries/08-Frege.md#1839) | [`twoCoinsInHand`](PhilosophyLean/FregeRussellBooks.lean#L3153) |
+| 1841 | 《算术基础》§53, p. 64, using §§74–75, pp. 87–89 | [等边和直角的条件合起来数为零](notes/entries/08-Frege.md#1841) | [`zeroRightEquilateralTriangles`](PhilosophyLean/FregeRussellBooks.lean#L3183) |
+| 1842 | 《算术基础》§53, p. 65, using §§75–78, pp. 88–91 | [逐项具有标志与证明有这样的项](notes/entries/08-Frege.md#1842) | [`existenceAndTheMarks`](PhilosophyLean/FregeRussellBooks.lean#L3199) |
+| 1845 | 《算术基础》§54, p. 66 | [非空而有限时有一项不能再这样分](notes/entries/08-Frege.md#1845) | [`anUndividedInstance`](PhilosophyLean/FregeRussellBooks.lean#L3309) |
+| 1849 | 《算术基础》§§55–56, pp. 67–68 | [逐次加一的数词句](notes/entries/08-Frege.md#1849) | [`clausesForSuccessiveNumerals`](PhilosophyLean/FregeRussellBooks.lean#L3861) |
+| 1850 | 《算术基础》§56, p. 68, using §§68–73, pp. 79–87 | [从等数判准到数的唯一性](notes/entries/08-Frege.md#1850) | [`numericalAttributionIsSingleValued`](PhilosophyLean/FregeRussellBooks.lean#L154) |
+| 1856 | 《算术基础》§58, pp. 69–70, using §55, p. 67 | [Gold 中的 G、o、l、d](notes/entries/08-Frege.md#1856) | [`fourLettersInGold`](PhilosophyLean/FregeRussellBooks.lean#L3905) |
+| 1857 | 《算术基础》§§58–60, pp. 70–72, using §§74–75, pp. 87–89 | [可见的星的数是零](notes/entries/08-Frege.md#1857) | [`noVisibleStars`](PhilosophyLean/FregeRussellBooks.lean#L7681) |
+| 1860 | 《算术基础》§64, p. 75 | [同与第三条线平行的条件](notes/entries/08-Frege.md#1860) | [`parallelToAThirdLine`](PhilosophyLean/FregeRussellBooks.lean#L3991) |
+| 1863 | 《算术基础》§66, pp. 77–78 | [用某线的方向给出等号另一项](notes/entries/08-Frege.md#1863) | [`recognitionOfADirection`](PhilosophyLean/FregeRussellBooks.lean#L4033) |
+| 1867 | 《算术基础》§§67–68, pp. 78–80, §77, p. 90 | [给出一的方式与一的性质](notes/entries/08-Frege.md#1867) | [`differentWaysOfGivingOne`](PhilosophyLean/FregeRussellBooks.lean#L9734) |
+| 1872 | 《算术基础》§68, p. 80 n., §73, p. 86 | [同外延的概念有同一个数外延](notes/entries/08-Frege.md#1872) | [`countingCoextensiveConcepts`](PhilosophyLean/FregeRussellBooks.lean#L4075) |
+| 1873 | 《算术基础》§68, pp. 79–80 and n., §73, p. 86 | [比较等数只须取到原来的概念](notes/entries/08-Frege.md#1873) | [`comparisonWithEveryConcept`](PhilosophyLean/FregeRussellBooks.lean#L4087) |
+| 1877 | 《算术基础》§68, p. 80, §107, p. 117 | [从计数所得的对象读回数外延](notes/entries/08-Frege.md#1877) | [`extensionsFromTheCount`](PhilosophyLean/FregeRussellBooks.lean#L5386) |
+| 1878 | 《算术基础》§§68–69, pp. 79–81, §107, p. 117 | [每个数外延恰有一个原域代表](notes/entries/08-Frege.md#1878) | [`numberExtensionsHaveRepresentatives`](PhilosophyLean/FregeRussellBooks.lean#L5411) |
+| 1879 | 《算术基础》§§68–69, pp. 79–81 | [一个概念族是数外延的充要条件](notes/entries/08-Frege.md#1879) | [`whichFamiliesAreNumbers`](PhilosophyLean/FregeRussellBooks.lean#L5422) |
+| 1880 | 《算术基础》§69, pp. 80–81 | [与数外延有真包含关系的外延不是数](notes/entries/08-Frege.md#1880) | [`properExtentIsNotANumber`](PhilosophyLean/FregeRussellBooks.lean#L5460) |
+| 1882 | 《算术基础》§69, p. 81, using §§74–77, pp. 87–90 | [将零与一的两个数外延合在一起](notes/entries/08-Frege.md#1882) | [`extensionContainingZeroAndOne`](PhilosophyLean/FregeRussellBooks.lean#L5442) |
+| 1883 | 《算术基础》§§70–72, pp. 81–85 | [用右邻关系把刀与盘子配齐](notes/entries/08-Frege.md#1883) | [`knivesBesidePlates`](PhilosophyLean/FregeRussellBooks.lean#L4177) |
+| 1898 | 《算术基础》§78(5–6), pp. 91–92, using §§75–76, pp. 88–90 | [零以外的数恰有一个直接前项](notes/entries/08-Frege.md#1898) | [`immediatePredecessorExactlyOffZero`](PhilosophyLean/FregeRussellBooks.lean#L4247) |
+| 1916 | 《算术基础》§9, p. 13, §§17, 87, pp. 23–24, 99 | [体积相加的应用条件](notes/entries/08-Frege.md#1916) | [`sevenMeasuresOfLiquid`](PhilosophyLean/FregeRussellBooks.lean#L4386) |
+| 1917 | 《算术基础》§88, pp. 99–101, p. 100 n. ** | [交并区域的边界来自所用的标志](notes/entries/08-Frege.md#1917) | [`boundaryFromConstituentMarks`](PhilosophyLean/FregeRussellBooks.lean#L4422) |
+| 1918 | 《算术基础》§§73, 76, 78, pp. 85–86, 89–92, read with §88, p. 101 | [从指定的 G 中取出一项](notes/entries/08-Frege.md#1918) | [`successionByDeletingFromTheGivenConcept`](PhilosophyLean/FregeRussellBooks.lean#L12092) |
+| 1919 | 《算术基础》§§74–78, pp. 87–91, §88, p. 101 | [从等于零的概念中去掉零](notes/entries/08-Frege.md#1919) | [`oneFromRemovalOfZero`](PhilosophyLean/FregeRussellBooks.lean#L9656) |
+| 1920 | 《算术基础》§§75–78, pp. 88–91, §88, p. 101 | [数为一的概念中去掉唯一的对象](notes/entries/08-Frege.md#1920) | [`removingTheOnlyObject`](PhilosophyLean/FregeRussellBooks.lean#L9670) |
+| 1921 | 《算术基础》§§76–78, pp. 89–91, §88, p. 101 | [一的直接前项与零没有前项](notes/entries/08-Frege.md#1921) | [`predecessorOfOne`](PhilosophyLean/FregeRussellBooks.lean#L9713) |
+| 1924 | 《概念文字》§§24, 26, pp. 58, 62 n. *, cf. Grundlagen §91, p. 103 | [家谱的分枝与单值条件](notes/entries/08-Frege.md#1924) | [`branchesOfAFamily`](PhilosophyLean/FregeRussellBooks.lean#L2321) |
+| 1944 | 《算术基础》§§83–84, pp. 96–97, cf. §91, p. 103 | [用一一配对读出无穷数 ∞₁](notes/entries/08-Frege.md#1944) | [`numberOfFiniteNumbers`](PhilosophyLean/FregeRussellBooks.lean#L5727) |
+| 1945 | 《概念文字》§§24, 26–27, pp. 58, 62, 64 | [由人的孩子到所有后代](notes/entries/08-Frege.md#1945) | [`descentFromHumanParents`](PhilosophyLean/FregeRussellBooks.lean#L5773) |
+| 1946 | 《概念文字》§27, p. 64, after (81) | [若堆的性质遗传，剩一颗乃至空无时仍是堆](notes/entries/08-Frege.md#1946) | [`heapAfterRemovals`](PhilosophyLean/FregeRussellBooks.lean#L5807) |
+| 1949 | 《算术基础》§§6, 91, pp. 7–8, 104 n. *, cf. Begriffsschrift (52), (54) | [在二加二的算式中展开同一传递](notes/entries/08-Frege.md#1949) | [`expandTheAdditionOfTwoAndTwo`](PhilosophyLean/FregeRussellBooks.lean#L9767) |
+| 1950 | 《算术基础》§§94, 97, 102, pp. 105–106, 108, 112, Euclid I.18 | [截下 AD 并连接 BD](notes/entries/08-Frege.md#1950) | [`euclidCutAndJoin`](PhilosophyLean/FregeRussellBooks.lean#L4469) |
+| 1957 | 《算术基础》§96, pp. 107–108, cf. §§100–101, pp. 110–111 | [通常复数中两个方程的实部](notes/entries/08-Frege.md#1957) | [`simultaneousComplexSums`](PhilosophyLean/FregeRussellBooks.lean#L4500) |
+| 1962 | 《算术基础》§§100–101, p. 111, conditional calculation | [从倍角的乘积等式取出余弦](notes/entries/08-Frege.md#1962) | [`cosineMultipleStep`](PhilosophyLean/FregeRussellBooks.lean#L7552) |
+| 1993 | 《算术基础》§107, p. 117, using §§68–69, pp. 79–81 | [数外延与另一外延不相等的见证](notes/entries/08-Frege.md#1993) | [`unequalByMembership`](PhilosophyLean/FregeRussellBooks.lean#L5474) |
+| 1994 | 《算术基础》§§65, 107, pp. 76–77, 116–117 | [等数与数项在等式内可替换](notes/entries/08-Frege.md#1994) | [`substitutionInNumberIdentities`](PhilosophyLean/FregeRussellBooks.lean#L7105) |
+| 2002 | 《算术基础》§§76, 83–84, pp. 89, 95–97, model | [有限数的数与列首](notes/entries/08-Frege.md#2002) | [`finiteNumbersAtRoot`](PhilosophyLean/FregeRussellBooks.lean#L7374) |
+| 2005 | 《算术基础》§§56, 68–69, 107, pp. 68, 80–81, 117, model | [数值以外的对象](notes/entries/08-Frege.md#2005) | [`shiftedNumberRange`](PhilosophyLean/FregeRussellBooks.lean#L9880) |
+| 2006 | 《算术基础》§§56, 68–69, 77, 107, pp. 68, 80–81, 90, 117, model | [数出只含列首的概念](notes/entries/08-Frege.md#2006) | [`nonNumberSingleton`](PhilosophyLean/FregeRussellBooks.lean#L9891) |
+| 2012 | 《算术基础》§§53, 88, pp. 64–65, 99–100, using §§74–75, pp. 87–89 | [全称肯定与存在判断各自所数的概念](notes/entries/08-Frege.md#2012) | [`universalAndExistentialJudgments`](PhilosophyLean/FregeRussellBooks.lean#L12109) |
+| 2013 | 《算术基础》§§76, 83–84, 88, pp. 89–90, 95–97, 101 | [同自身少一项的概念等数](notes/entries/08-Frege.md#2013) | [`selfSuccessionAndInfinity`](PhilosophyLean/FregeRussellBooks.lean#L12123) |
+| 2014 | 《算术基础》§§81–83, 91, pp. 94–96, 103–104, with Begriffsschrift (133), pp. 86–87 | [以两个有限数结尾的系列总有一个包含另一个](notes/entries/08-Frege.md#2014) | [`nestedSegmentsOfFiniteNumbers`](PhilosophyLean/FregeRussellBooks.lean#L12135) |
+| 2047 | 《算术基础》§§56, 68, 74–77, 107, pp. 68, 79–80, 87–90, 117, same-domain construction | [重编计数的代表时保留零与紧接](notes/entries/08-Frege.md#2047) | [`zeroAndSuccessorUnderANewAssignment`](PhilosophyLean/FregeRussellBooks.lean#L1579) |
+| 2049 | 《算术基础》§§2–4, pp. 2–5, §90, p. 102 | [替入实际用到的每一份证明](notes/entries/08-Frege.md#2049) | [`replaceTerminalGrounds`](PhilosophyLean/FregeRussellBooks.lean#L1642) |
+| 2060 | 《算术基础》§§68, 107, pp. 79–80, 117 | [同以一个对象为数的概念](notes/entries/08-Frege.md#2060) | [`membersOfACountedFamily`](PhilosophyLean/FregeRussellBooks.lean#L5378) |
+| 2061 | 《算术基础》§§68, 107, pp. 79–80, 117 | [同一概念不属于两个不同的数](notes/entries/08-Frege.md#2061) | [`aCommonConceptDeterminesTheNumber`](PhilosophyLean/FregeRussellBooks.lean#L5398) |
+| 2068 | 《概念文字》§27, p. 64, (82), shortened derivation | [给出起点有性质的根据](notes/entries/08-Frege.md#2068) | [`supplyTheInitialProperty82`](PhilosophyLean/FregeRussellBooks.lean#L5552) |
+| 2073 | 《概念文字》§29, pp. 72–73, (102), shortened derivation | [在原系列内走一步得到严格跟随](notes/entries/08-Frege.md#2073) | [`stepInside102`](PhilosophyLean/FregeRussellBooks.lean#L5582) |
+| 2074 | 《概念文字》§30, p. 73, (105), shortened derivation | [用第 99 式的展开式推出系列所属](notes/entries/08-Frege.md#2074) | [`foldWeak105`](PhilosophyLean/FregeRussellBooks.lean#L5592) |
+| 2075 | 《概念文字》§30, pp. 73–74, (106)–(107), shortened derivation | [在两条件下从跟随改到所属](notes/entries/08-Frege.md#2075) | [`changeConclusion107`](PhilosophyLean/FregeRussellBooks.lean#L5600) |
+| 2077 | 《概念文字》§30, p. 75, (110), shortened derivation | [从第一层的所属推出 m 的所属](notes/entries/08-Frege.md#2077) | [`transferMembership110`](PhilosophyLean/FregeRussellBooks.lean#L5617) |
+| 2078 | 《概念文字》§30, p. 75, (111), shortened derivation | [由已有的系列所属走到比较](notes/entries/08-Frege.md#2078) | [`compareFromMembership111`](PhilosophyLean/FregeRussellBooks.lean#L5626) |
+| 2080 | 《概念文字》§30, p. 76, (113), shortened derivation | [将同一接入倒过来看的所属](notes/entries/08-Frege.md#2080) | [`reversedMembership113`](PhilosophyLean/FregeRussellBooks.lean#L5636) |
+| 2087 | 《概念文字》Begriffsschrift, p. 50, (51), cf. §31, p. 83, (128) | [保留共同条件和两路的根据](notes/entries/08-Frege.md#2087) | [`combineUnderA51`](PhilosophyLean/FregeRussellBooks.lean#L5671) |
+| 2088 | 《概念文字》§31, p. 83, (128), shortened derivation | [用 127 接 51，留下从 Wmx 起的一路](notes/entries/08-Frege.md#2088) | [`combineComparisons128`](PhilosophyLean/FregeRussellBooks.lean#L5681) |
+| 2089 | 《概念文字》§31, p. 84, (130), shortened derivation | [把全称的一步比较收成遗传](notes/entries/08-Frege.md#2089) | [`collectComparison130`](PhilosophyLean/FregeRussellBooks.lean#L5695) |
+| 2091 | 《概念文字》§31, p. 86, (132), shortened derivation | [从比较性质的遗传换到单值条件](notes/entries/08-Frege.md#2091) | [`insertHeredity132`](PhilosophyLean/FregeRussellBooks.lean#L5708) |
+| 2092 | 《概念文字》§24, pp. 55–58, (69) | [人这个性质对亲子关系的遗传](notes/entries/08-Frege.md#2092) | [`humanityIsHereditary`](PhilosophyLean/FregeRussellBooks.lean#L5743) |
+| 2093 | 《概念文字》§27, p. 64, after (81) | [余下原堆中除一颗以外的所有豆子](notes/entries/08-Frege.md#2093) | [`discardNamedBean`](PhilosophyLean/FregeRussellBooks.lean#L5756) |
+| 2094 | 《概念文字》§27, p. 64, after (81) | [从有限非空的列举到只剩一颗](notes/entries/08-Frege.md#2094) | [`reachOneBean`](PhilosophyLean/FregeRussellBooks.lean#L5783) |
+| 2225 | 《算术基础》§73, pp. 85–86, §107, p. 117 | [等数判断中的替换](notes/entries/08-Frege.md#2225) | [`sameComparisonsOfNumber`](PhilosophyLean/FregeRussellBooks.lean#L7095) |
+| 2236 | 《算术基础》§§76, 82–83, pp. 89, 94–96, model | [相邻样本的数](notes/entries/08-Frege.md#2236) | [`sectionSuccessor`](PhilosophyLean/FregeRussellBooks.lean#L7352) |
+| 2244 | 《算术基础》§§79–81, 107, pp. 92–94, 117, model | [步进所到的位置](notes/entries/08-Frege.md#2244) | [`stepRange`](PhilosophyLean/FregeRussellBooks.lean#L9866) |
+| 2889 | 《逻辑哲学论》2.0141, 2.0123–2.0124, 2.01, 3.1432 | [可能的结合随对象的形式一同给出](notes/entries/10-Wittgenstein.md#2889) | [`possibilitiesFromForm`](PhilosophyLean/LanguageConstruction.lean#L1264) |
+| 2891 | 《逻辑哲学论》2.0131, 2.0251 | [不红时仍有颜色](notes/entries/10-Wittgenstein.md#2891) | [`patchAndColour`](PhilosophyLean/LanguageConstruction.lean#L1303) |
+| 2892 | 《逻辑哲学论》2.0211–2.0212, 2.21–2.222, 2.024 | [图像的意义先于真假比较](notes/entries/10-Wittgenstein.md#2892) | [`senseBeforeComparison`](PhilosophyLean/LanguageConstruction.lean#L46) |
+| 2896 | 《逻辑哲学论》2.0201, 3.24 | [完整描述和关于成分的陈述](notes/entries/10-Wittgenstein.md#2896) | [`componentsAndDescription`](PhilosophyLean/LanguageConstruction.lean#L1373) |
+| 2898 | 《逻辑哲学论》4.2, 4.43, 4.442 | [有标记与无标记的行](notes/entries/10-Wittgenstein.md#2898) | [`unmarkedMeansDisagreement`](PhilosophyLean/LanguageConstruction.lean#L1914) |
+| 2904 | 《逻辑哲学论》2.022–2.0231, 2.0271–2.0272 | [对象相同而配置可以变](notes/entries/10-Wittgenstein.md#2904) | [`theFixedAndTheChanging`](PhilosophyLean/LanguageConstruction.lean#L6404) |
+| 2905 | 《逻辑哲学论》2.022–2.023, 2.026–2.027 | [固定形式须有对象](notes/entries/10-Wittgenstein.md#2905) | [`objectsAndFixedForm`](PhilosophyLean/LanguageConstruction.lean#L8632) |
+| 2908 | 《逻辑哲学论》2.013, 2.011, 2.01 | [可空着的是可能结合所占的空间](notes/entries/10-Wittgenstein.md#2908) | [`emptySpaceOfPossibilities`](PhilosophyLean/LanguageConstruction.lean#L8732) |
+| 2912 | 《逻辑哲学论》2.0123–2.01231, 2.011, 2.0141 | [认识一物便知它能怎样进入事态](notes/entries/10-Wittgenstein.md#2912) | [`knowingPossibleOccurrences`](PhilosophyLean/LanguageConstruction.lean#L8720) |
+| 2913 | 《逻辑哲学论》2.0231, 2.0271–2.0272, 1.21 | [形式未定下随配置而变的性质](notes/entries/10-Wittgenstein.md#2913) | [`formAndMaterialProperty`](PhilosophyLean/LanguageConstruction.lean#L8781) |
+| 2920 | 《逻辑哲学论》2.021, 2.0201, 2.024, 2.0271, Russell, Introduction, PDF p. 13 | [对象构成实体因而不能复合](notes/entries/10-Wittgenstein.md#2920) | [`whyObjectsAreSimple`](PhilosophyLean/LanguageConstruction.lean#L8769) |
+| 2923 | 《逻辑哲学论》2.062, 2.061, 1.21 | [由一事态不能推断另一事态](notes/entries/10-Wittgenstein.md#2923) | [`noInferenceFromAnother`](PhilosophyLean/LanguageConstruction.lean#L8839) |
+| 2924 | 《逻辑哲学论》1.21, 2.061–2.062, 4.27–4.28 | [有限多个事态的所有组合](notes/entries/10-Wittgenstein.md#2924) | [`combinationsOfStates`](PhilosophyLean/LanguageConstruction.lean#L8849) |
+| 2926 | 《逻辑哲学论》2.1513–2.1515, 2.21–2.222, 3.11 | [配属怎样进入图像与实情的比较](notes/entries/10-Wittgenstein.md#2926) | [`correlationsInAPicture`](PhilosophyLean/LanguageConstruction.lean#L8972) |
+| 2928 | 《逻辑哲学论》2.151, 2.201–2.203, 2.21, 1.21 | [图像包含所表现的情形的可能性](notes/entries/10-Wittgenstein.md#2928) | [`possibilityOfEachArrangement`](PhilosophyLean/LanguageConstruction.lean#L8911) |
+| 2933 | 《逻辑哲学论》3.1431–3.1432, 3.14, 3.21 | [两个名字在句子中的相对位置](notes/entries/10-Wittgenstein.md#2933) | [`signsInRelation`](PhilosophyLean/LanguageConstruction.lean#L84) |
+| 2934 | 《逻辑哲学论》3.141–3.142, 4.04 | [主题里的音和音的排列](notes/entries/10-Wittgenstein.md#2934) | [`notesInATheme`](PhilosophyLean/LanguageConstruction.lean#L9585) |
+| 2939 | 《逻辑哲学论》4.2211, 4.221, 2, 2.01 | [即使有无穷多成分仍须有事态和对象](notes/entries/10-Wittgenstein.md#2939) | [`infiniteComplexity`](PhilosophyLean/LanguageConstruction.lean#L1799) |
+| 2943 | 《逻辑哲学论》3.26–3.263, 3.201–3.203 | [展开到原始记号以后](notes/entries/10-Wittgenstein.md#2943) | [`primitiveAtTheEnd`](PhilosophyLean/LanguageConstruction.lean#L6441) |
+| 2948 | 《逻辑哲学论》3.25–3.261, 3.3442 | [展开途中保留同一个终式](notes/entries/10-Wittgenstein.md#2948) | [`terminalAfterExpansion`](PhilosophyLean/LanguageConstruction.lean#L9087) |
+| 2955 | 《逻辑哲学论》3.261, 3.25, 3.3442 | [定义所用的记号也可继续分析](notes/entries/10-Wittgenstein.md#2955) | [`definedThroughPrimitiveSigns`](PhilosophyLean/LanguageConstruction.lean#L9218) |
+| 2958 | 《逻辑哲学论》3.312–3.315, 3.316–3.317 | [一个表达式保持不动时所得的句子](notes/entries/10-Wittgenstein.md#2958) | [`varyingTheExpressions`](PhilosophyLean/LanguageConstruction.lean#L9331) |
+| 2961 | 《逻辑哲学论》3.323, 3.32–3.321, 3.326–3.327 | [同一个语音记号属于不同符号](notes/entries/10-Wittgenstein.md#2961) | [`greenNameAndAdjective`](PhilosophyLean/LanguageConstruction.lean#L6459) |
+| 2967 | 《逻辑哲学论》3.333, 3.315–3.317 | [按原型规定 φ 的范围](notes/entries/10-Wittgenstein.md#2967) | [`quantifyingByPrototype`](PhilosophyLean/LanguageConstruction.lean#L9383) |
+| 2969 | 《逻辑哲学论》3.333 | [由 φu 的值表出外层条件](notes/entries/10-Wittgenstein.md#2969) | [`throughArgumentValue`](PhilosophyLean/LanguageConstruction.lean#L9404) |
+| 2975 | 《逻辑哲学论》3.3442, 3.261, 3.25 | [组合中各成分的完全分析](notes/entries/10-Wittgenstein.md#2975) | [`analyseInCombination`](PhilosophyLean/LanguageConstruction.lean#L9230) |
+| 2976 | 《逻辑哲学论》3.3442, 3.25–3.261 | [出现在两种句式里的记号怎样展开](notes/entries/10-Wittgenstein.md#2976) | [`sameAnalysisInEachPlace`](PhilosophyLean/LanguageConstruction.lean#L9241) |
+| 2977 | 《逻辑哲学论》3.42, 3.4–3.41, 4.4 | [否定、逻辑和与逻辑积都在原空间上取值](notes/entries/10-Wittgenstein.md#2977) | [`sameLogicalSpace`](PhilosophyLean/LanguageConstruction.lean#L9487) |
+| 2980 | 《逻辑哲学论》4.0141, 4.014, German p. 64 in 1922, compare the reference on p. 213 in 1921 | [从刻纹得到交响曲再依规则写成总谱](notes/entries/10-Wittgenstein.md#2980) | [`scoreFromTheSymphony`](PhilosophyLean/LanguageConstruction.lean#L10141) |
+| 2983 | 《逻辑哲学论》4.025, 3.343 | [按成分接续两次翻译](notes/entries/10-Wittgenstein.md#2983) | [`dictionaryComposition`](PhilosophyLean/LanguageConstruction.lean#L10168) |
+| 2984 | 《逻辑哲学论》4.031–4.0312, 4.025, 4.012 | [名称代表事物时整个组合所描画的情形](notes/entries/10-Wittgenstein.md#2984) | [`namesInThePicture`](PhilosophyLean/LanguageConstruction.lean#L10177) |
+| 2985 | 《逻辑哲学论》4.025, 4.024, 4.026, 1922 German p. 68 and English p. 69 | [词典也译连词](notes/entries/10-Wittgenstein.md#2985) | [`translateConnectives`](PhilosophyLean/LanguageConstruction.lean#L10207) |
+| 2986 | 《逻辑哲学论》4.027–4.031, 4.024, 5.1241 | [由已有表达式组成新意](notes/entries/10-Wittgenstein.md#2986) | [`newSenseWithOldExpressions`](PhilosophyLean/LanguageConstruction.lean#L10221) |
+| 2987 | 《逻辑哲学论》4.032, 4.04 | [词干和词尾各自起作用](notes/entries/10-Wittgenstein.md#2987) | [`stemAndEndingContribute`](PhilosophyLean/LanguageConstruction.lean#L10251) |
+| 2988 | 《逻辑哲学论》4.0411, 4.04, 1922 German p. 70 and English p. 71 | [概括的对象、范围和变项的同一](notes/entries/10-Wittgenstein.md#2988) | [`whatTheQuantifierMarks`](PhilosophyLean/LanguageConstruction.lean#L10266) |
+| 2991 | 《逻辑哲学论》4.0641, 4.0621, 4.4 | [由原句的逻辑位置取得否定的位置](notes/entries/10-Wittgenstein.md#2991) | [`placeOutside`](PhilosophyLean/LanguageConstruction.lean#L10322) |
+| 2993 | 《逻辑哲学论》4.125, 4.123–4.124, 4.122 | [表示两种蓝的记号所处的关系](notes/entries/10-Wittgenstein.md#2993) | [`relationInThePicture`](PhilosophyLean/LanguageConstruction.lean#L2369) |
+| 2996 | 《逻辑哲学论》4.1211, 5.11, 6.1202 | [在句子结构中看出推出和不相容](notes/entries/10-Wittgenstein.md#2996) | [`inferenceShownInStructure`](PhilosophyLean/LanguageConstruction.lean#L9503) |
+| 3005 | 《逻辑哲学论》4.1273, 4.1252, 5.532 | [第三式中 x 和 y 同值的情形](notes/entries/10-Wittgenstein.md#3005) | [`repeatedMiddleInThirdTerm`](PhilosophyLean/LanguageConstruction.lean#L2000) |
+| 3035 | 《逻辑哲学论》5.31, 4.442, 5.101 | [把复合句代入 WWFW](notes/entries/10-Wittgenstein.md#3035) | [`wwfwWithCompoundInputs`](PhilosophyLean/LanguageConstruction.lean#L2517) |
+| 3040 | 《逻辑哲学论》5.46–5.4611, 5.451 | [非（p 或非 q）的真值条件](notes/entries/10-Wittgenstein.md#3040) | [`negationOfTheCombination`](PhilosophyLean/LanguageConstruction.lean#L2570) |
+| 3041 | 《逻辑哲学论》5.4733, 5.473, 3.323, 3.326–3.327 | [用作等号时的规定与缺少解释的形容词](notes/entries/10-Wittgenstein.md#3041) | [`missingAdjective`](PhilosophyLean/LanguageConstruction.lean#L6472) |
+| 3049 | 《逻辑哲学论》5.513, 5.124–5.1241 | [合取和析取各自表出什么共有的东西](notes/entries/10-Wittgenstein.md#3049) | [`affirmingBothOrEither`](PhilosophyLean/LanguageConstruction.lean#L2641) |
+| 3052 | 《逻辑哲学论》5.525, 5.52, 4.46–4.464 | [每个实例都可能真与实际有实例](notes/entries/10-Wittgenstein.md#3052) | [`possibleInstancesAndExistence`](PhilosophyLean/LanguageConstruction.lean#L2684) |
+| 3053 | 《逻辑哲学论》5.526, 5.5321, 5.441 | [给唯一满足描述的对象以名称](notes/entries/10-Wittgenstein.md#3053) | [`thisObjectIsA`](PhilosophyLean/LanguageConstruction.lean#L2696) |
+| 3058 | 《逻辑哲学论》5.5351, 5.515, Russell, The Principles of Mathematics §§14, 16 and 41, especially p. 37 | [同时断言一类中的每个命题](notes/entries/10-Wittgenstein.md#3058) | [`classOfPropositions`](PhilosophyLean/LanguageConstruction.lean#L2777) |
+| 3059 | 《逻辑哲学论》5.542, 5.541, 5.5422, 3.1432 | [通过各成分的配属规定整个配置](notes/entries/10-Wittgenstein.md#3059) | [`coordinatingTheConstituents`](PhilosophyLean/LanguageConstruction.lean#L2809) |
+| 3062 | 《逻辑哲学论》5.55, 5.553–5.555, 5.557 | [不同所指的名称能占多少位置](notes/entries/10-Wittgenstein.md#3062) | [`namesOfDifferentMeaning`](PhilosophyLean/LanguageConstruction.lean#L2850) |
+| 3073 | 《逻辑哲学论》6.02–6.021, 5.2522, 1922 German p. 154 | [零次和再做一次规定所有的幂](notes/entries/10-Wittgenstein.md#3073) | [`powerByTheSignRules`](PhilosophyLean/LanguageConstruction.lean#L3195) |
+| 3079 | 《逻辑哲学论》6.03–6.031, 6.02, 1922 p. 154 | [以零为首项每次添一](notes/entries/10-Wittgenstein.md#3079) | [`zeroAndSuccessor`](PhilosophyLean/LanguageConstruction.lean#L6837) |
+| 3080 | 《逻辑哲学论》6.021–6.031, 5.1311 | [在写出的系列中表示运算次数](notes/entries/10-Wittgenstein.md#3080) | [`exponentsInWrittenSeries`](PhilosophyLean/LanguageConstruction.lean#L6850) |
+| 3083 | 《逻辑哲学论》5.512, 5.254, 5.41 | [5.512 的四种否定写法](notes/entries/10-Wittgenstein.md#3083) | [`commonNegationRule`](PhilosophyLean/LanguageConstruction.lean#L3279) |
+| 3089 | 《逻辑哲学论》6.1203, 4.31, 1921 pp. 250–251, 1922 German pp. 158–160 | [把末图左侧的 q 换成 p](notes/entries/10-Wittgenstein.md#3089) | [`bracketsAndStrokes`](PhilosophyLean/LanguageConstruction.lean#L3368) |
+| 3090 | 《逻辑哲学论》6.1222, 5.15–5.152, 6.1 | [加入经验条件前后的真值根据](notes/entries/10-Wittgenstein.md#3090) | [`certaintyBeforeAndAfter`](PhilosophyLean/LanguageConstruction.lean#L3322) |
+| 3095 | 《逻辑哲学论》6.124, 6.53, 4.4611 | [把重言式的每个字母解释成基本命题](notes/entries/10-Wittgenstein.md#3095) | [`interpretedTautology`](PhilosophyLean/LanguageConstruction.lean#L6602) |
+| 3101 | 《逻辑哲学论》6.1265, 6.1263–6.1264, 6.1221 | [逻辑命题自身的形式给出证明](notes/entries/10-Wittgenstein.md#3101) | [`proofInLogic`](PhilosophyLean/LanguageConstruction.lean#L6985) |
+| 3112 | 《逻辑哲学论》6.24, 6.23, 6.02, 6.241 | [每步替换都保留指数](notes/entries/10-Wittgenstein.md#3112) | [`calculationPreservesExponent`](PhilosophyLean/LanguageConstruction.lean#L7015) |
+| 3113 | 《逻辑哲学论》6.24, 6.231, 6.02 | [展开式的接写](notes/entries/10-Wittgenstein.md#3113) | [`adjoiningStrokes`](PhilosophyLean/LanguageConstruction.lean#L7029) |
+| 3114 | 《逻辑哲学论》6.24–6.241, 6.02 | [展开式的幂](notes/entries/10-Wittgenstein.md#3114) | [`powersOfStrokes`](PhilosophyLean/LanguageConstruction.lean#L7039) |
+| 3115 | 《逻辑哲学论》6.24, 6.233–6.2331, 6.02 | [把任一式子化成连续接写](notes/entries/10-Wittgenstein.md#3115) | [`expandBySubstitution`](PhilosophyLean/LanguageConstruction.lean#L7050) |
+| 3116 | 《逻辑哲学论》6.2321–6.2323, 6.24, 4.06 | [等式的正确与事实的真假](notes/entries/10-Wittgenstein.md#3116) | [`equationsAndFacts`](PhilosophyLean/LanguageConstruction.lean#L7065) |
+| 3118 | 《逻辑哲学论》6.231, 6.24, 1922 German p. 168 | [把四个一看成两对](notes/entries/10-Wittgenstein.md#3118) | [`groupingFour`](PhilosophyLean/LanguageConstruction.lean#L7086) |
+| 3122 | 《逻辑哲学论》6.321–6.3211, 6.32, 6.34 | [给出最小作用量的形式](notes/entries/10-Wittgenstein.md#3122) | [`minimumLaw`](PhilosophyLean/LanguageConstruction.lean#L4334) |
+| 3123 | 《逻辑哲学论》6.33–6.34 | [守恒律对实际过程的要求](notes/entries/10-Wittgenstein.md#3123) | [`formOfConservation`](PhilosophyLean/LanguageConstruction.lean#L4354) |
+| 3125 | 《逻辑哲学论》6.341–6.342, 6.35 | [细格所落的粗格](notes/entries/10-Wittgenstein.md#3125) | [`coarserSquare`](PhilosophyLean/LanguageConstruction.lean#L4428) |
+| 3126 | 《逻辑哲学论》6.342, 6.341 | [在固定的一层画准](notes/entries/10-Wittgenstein.md#3126) | [`exactAtScale`](PhilosophyLean/LanguageConstruction.lean#L4441) |
+| 3127 | 《逻辑哲学论》6.341–6.342, 6.35 | [每一格内保留原图出现的颜色](notes/entries/10-Wittgenstein.md#3127) | [`approximationBySquares`](PhilosophyLean/LanguageConstruction.lean#L4467) |
+| 3128 | 《逻辑哲学论》6.341–6.342, 6.35 | [近似图中颜色不同的地方](notes/entries/10-Wittgenstein.md#3128) | [`preciseAwayFromEdges`](PhilosophyLean/LanguageConstruction.lean#L4546) |
+| 3129 | 《逻辑哲学论》6.341–6.342 | [方格逼近三角形](notes/entries/10-Wittgenstein.md#3129) | [`triangleAtEveryScale`](PhilosophyLean/LanguageConstruction.lean#L4500) |
+| 3131 | 《逻辑哲学论》6.341–6.342 | [对角线与方格](notes/entries/10-Wittgenstein.md#3131) | [`triangularAndSquare`](PhilosophyLean/LanguageConstruction.lean#L4408) |
+| 3134 | 《逻辑哲学论》6.35–6.36, 6.341–6.342, 6.113 | [可任意逼近是网的属性](notes/entries/10-Wittgenstein.md#3134) | [`formOfMesh`](PhilosophyLean/LanguageConstruction.lean#L4558) |
+| 3135 | 《逻辑哲学论》6.342, 6.35–6.36 | [画准一幅特定的图](notes/entries/10-Wittgenstein.md#3135) | [`describesThisPicture`](PhilosophyLean/LanguageConstruction.lean#L4567) |
+| 3136 | 《逻辑哲学论》6.3611 | [用计时器的走动描述先后](notes/entries/10-Wittgenstein.md#3136) | [`comparisonByClock`](PhilosophyLean/LanguageConstruction.lean#L4576) |
+| 3139 | 《逻辑哲学论》6.362, 6.375, 5.525, 5.634 | [必然成立的一句能排除的情形](notes/entries/10-Wittgenstein.md#3139) | [`exclusionByNecessity`](PhilosophyLean/LanguageConstruction.lean#L4632) |
+| 3141 | 《逻辑哲学论》6.363, 6.31 | [取能与经验相合的最简单的律](notes/entries/10-Wittgenstein.md#3141) | [`simplestCompatible`](PhilosophyLean/LanguageConstruction.lean#L4655) |
+| 3142 | 《逻辑哲学论》6.363–6.3631, 5.136 | [采纳的律在新增观察下仍能相合](notes/entries/10-Wittgenstein.md#3142) | [`lawAndExperience`](PhilosophyLean/LanguageConstruction.lean#L4670) |
+| 3143 | 《逻辑哲学论》6.3631, 6.363, 5.1361 | [一条律所预告的事可能发生](notes/entries/10-Wittgenstein.md#3143) | [`forecastAndPossibility`](PhilosophyLean/LanguageConstruction.lean#L4685) |
+| 3144 | 《逻辑哲学论》6.36311, 6.363–6.3631, 5.1361 | [明天日出是一个假设](notes/entries/10-Wittgenstein.md#3144) | [`sunriseHypothesis`](PhilosophyLean/LanguageConstruction.lean#L4700) |
+| 3148 | 《逻辑哲学论》6.3751, 2.0131, 2.0251 | [在一点必有一色且只有一色](notes/entries/10-Wittgenstein.md#3148) | [`oneColourAtThePoint`](PhilosophyLean/LanguageConstruction.lean#L4739) |
+| 3149 | 《逻辑哲学论》6.3751, 5.152, 5.101, 6.1203 | [真值能随之改变的自变量](notes/entries/10-Wittgenstein.md#3149) | [`dependsOnArguments`](PhilosophyLean/LanguageConstruction.lean#L4766) |
+| 3150 | 《逻辑哲学论》6.3751, 5.152, 4.211 | [两个互斥的颜色陈述必有共同起作用的成分](notes/entries/10-Wittgenstein.md#3150) | [`commonTruthArgument`](PhilosophyLean/LanguageConstruction.lean#L4802) |
+| 3152 | 《逻辑哲学论》6.3751 | [从位置历程取得速度](notes/entries/10-Wittgenstein.md#3152) | [`velocityFromThePath`](PhilosophyLean/LanguageConstruction.lean#L4830) |
+| 3154 | 《逻辑哲学论》6.42, 6.41, 6.432, 5.634 | [命题不能说出较高者](notes/entries/10-Wittgenstein.md#3154) | [`noFactualExpression`](PhilosophyLean/LanguageConstruction.lean#L4843) |
+| 3156 | 《逻辑哲学论》6.43, 4.26, 5.632 | [事实的全体与世界的界限](notes/entries/10-Wittgenstein.md#3156) | [`factsAndLimits`](PhilosophyLean/LanguageConstruction.lean#L4868) |
+| 3157 | 《逻辑哲学论》6.4311, 6.431–6.4312 | [死亡不是生命中的事件](notes/entries/10-Wittgenstein.md#3157) | [`deathNotLivedThrough`](PhilosophyLean/LanguageConstruction.lean#L4881) |
+| 3159 | 《逻辑哲学论》6.5, 6.51, 5.2341, 4.0641 | [肯定或否定的回答本身也有意义](notes/entries/10-Wittgenstein.md#3159) | [`expressibleAnswer`](PhilosophyLean/LanguageConstruction.lean#L4889) |
+| 3160 | 《逻辑哲学论》6.51, 6.5, 4.1274 | [怀疑要有问题，问题要有能说出的回答](notes/entries/10-Wittgenstein.md#3160) | [`conditionsOfDoubt`](PhilosophyLean/LanguageConstruction.lean#L4903) |
+| 3161 | 《逻辑哲学论》6.52, 4.26, 4.11, 6.5 | [全部基本命题的答复](notes/entries/10-Wittgenstein.md#3161) | [`allFactualAnswers`](PhilosophyLean/LanguageConstruction.lean#L4920) |
+| 3162 | 《逻辑哲学论》6.52, 6.5–6.51, 6.53, 6.521 | [没有问题剩下](notes/entries/10-Wittgenstein.md#3162) | [`noQuestionLeft`](PhilosophyLean/LanguageConstruction.lean#L4934) |
+| 3163 | 《逻辑哲学论》7, 6.53 | [只说能说的](notes/entries/10-Wittgenstein.md#3163) | [`onlyWhatCanBeSaid`](PhilosophyLean/LanguageConstruction.lean#L437) |
+| 3166 | 《逻辑哲学论》6.53, 5.4733, 4.003 | [指明句中缺少用法的一处](notes/entries/10-Wittgenstein.md#3166) | [`pointOutTheSign`](PhilosophyLean/LanguageConstruction.lean#L7225) |
+| 3168 | 《逻辑哲学论》3.263, 4.112, 6.54 | [阐明句用到的原始记号](notes/entries/10-Wittgenstein.md#3168) | [`signsInElucidations`](PhilosophyLean/LanguageConstruction.lean#L5030) |
+| 3170 | 《逻辑哲学论》5.5351, 4.126, 4.4611 | [p ⊃ p 本身需要解释 p](notes/entries/10-Wittgenstein.md#3170) | [`hypothesisHasAnArgument`](PhilosophyLean/LanguageConstruction.lean#L7096) |
+| 3171 | 《逻辑哲学论》5.5351, 5.4733, 6.53 | [原句本来已用到这个自变量](notes/entries/10-Wittgenstein.md#3171) | [`argumentAlreadyNeeded`](PhilosophyLean/LanguageConstruction.lean#L7111) |
+| 3172 | 《逻辑哲学论》5.5351, 6.1221, 4.4611 | [已有命题时，附加前提不改变结论的真值条件](notes/entries/10-Wittgenstein.md#3172) | [`hypothesisAndConclusion`](PhilosophyLean/LanguageConstruction.lean#L7121) |
+| 3173 | 《逻辑哲学论》4.1272, 4.126, 5.52 | [有书](notes/entries/10-Wittgenstein.md#3173) | [`booksAsAPredicate`](PhilosophyLean/LanguageConstruction.lean#L7138) |
+| 3174 | 《逻辑哲学论》4.1272, 5.532, 4.1271 | [有两个对象，它们……](notes/entries/10-Wittgenstein.md#3174) | [`twoObjectsWhich`](PhilosophyLean/LanguageConstruction.lean#L7146) |
+| 3175 | 《逻辑哲学论》4.1272, 4.126, 4.1274, 5.535 | [「有一百个对象」](notes/entries/10-Wittgenstein.md#3175) | [`numberOfAllObjects`](PhilosophyLean/LanguageConstruction.lean#L7162) |
+| 3176 | 《逻辑哲学论》7, 5.61, 4.114–4.116, 6.53 | [不可思与不可说](notes/entries/10-Wittgenstein.md#3176) | [`thinkableAndSayable`](PhilosophyLean/LanguageConstruction.lean#L5053) |
+| 3177 | 《逻辑哲学论》4.1211–4.1212, 7, 5.13, 6.1221 | [两句的结构显出后承关系](notes/entries/10-Wittgenstein.md#3177) | [`showingConsequence`](PhilosophyLean/LanguageConstruction.lean#L7184) |
+| 3178 | 《逻辑哲学论》6.54, 4.461–4.4611, 7, 4.112 | [认出阐明句为 unsinnig](notes/entries/10-Wittgenstein.md#3178) | [`elucidationAtTheEnd`](PhilosophyLean/LanguageConstruction.lean#L7195) |
+| 3179 | 《逻辑哲学论》4.11, 6.53, 4.26 | [真命题的总体](notes/entries/10-Wittgenstein.md#3179) | [`totalityOfTruePropositions`](PhilosophyLean/LanguageConstruction.lean#L7208) |
+| 3180 | 《逻辑哲学论》4.1211, 6.45, 6.54, Russell, Introduction pp. 18–19 | [单凭所说的事实辨不出两处是否共用名称](notes/entries/10-Wittgenstein.md#3180) | [`namesInTwoPropositions`](PhilosophyLean/LanguageConstruction.lean#L7243) |
+| 3181 | 《逻辑哲学论》4.1211, 6.45, 6.54, Russell, Introduction pp. 18–19 | [在另一种语言中谈前一种的结构](notes/entries/10-Wittgenstein.md#3181) | [`languageForTheStructure`](PhilosophyLean/LanguageConstruction.lean#L7266) |
+| 3183 | 《逻辑哲学论》4.0141, 4.014 | [乐谱语言译成唱片语言](notes/entries/10-Wittgenstein.md#3183) | [`translateNotationIntoRecord`](PhilosophyLean/LanguageConstruction.lean#L9554) |
+| 3184 | 《逻辑哲学论》4.024, 4.022–4.023, 4.431 | [知道成真条件时已能确定哪些后果](notes/entries/10-Wittgenstein.md#3184) | [`knowingTheCondition`](PhilosophyLean/LanguageConstruction.lean#L9568) |
+| 3195 | 《逻辑哲学论》5.1311, 5.11, 5.101 | [从竖线式直接读出两前提共有的根据](notes/entries/10-Wittgenstein.md#3195) | [`grounds_in_stroke_notation`](PhilosophyLean/Wittgenstein.lean#L96) |
 | 3546 | 《评估敏感性》§1.2.1, p. 13, (14)–(15c) | [萨姆和萨尔同意葡萄干可口](notes/entries/12-MacFarlane.md#3546) | [`agreement_on_raisins`](PhilosophyLean/Assessment.lean#L363) |
 | 3547 | 《评估敏感性》§§1.1, 1.2.2, pp. 6–7, 14 | [品苹果课第一天的回答](notes/entries/12-MacFarlane.md#3547) | [`sam_at_the_apple_course`](PhilosophyLean/Assessment.lean#L377) |
 | 3550 | 《评估敏感性》§1.3.2, p. 20, (27)–(30) | [嵌入的述谓和独立的断言](notes/entries/12-MacFarlane.md#3550) | [`predication_in_embedded_occurrences`](PhilosophyLean/Assessment.lean#L448) |
@@ -1390,6 +1883,9 @@
 | 4363 | 《知识与人的关切》Ch. 9, p. 231 | [先定偏差与先定轮数](notes/entries/15-Weatherson.md#4363) | [`individualAndUniformRounds`](PhilosophyLean/RelativityBooks.lean#L4136) |
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [承认中尚缺的两项行动](systems/VARIANTS.md#v6) | [`missingActs`](systems/Transitions.lean#L99) |
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [各自对自己和对方的行动](systems/VARIANTS.md#v7) | [`requiredActs`](systems/Transitions.lean#L106) |
+| 正文附证 | 《逻辑学》GW 12，166 页 | [犁的消磨和存留](systems/VARIANTS.md#v8) | [`survivesUse`](systems/Transitions.lean#L116) |
+| 正文附证 | 《逻辑学》GW 12，169 页 | [房屋与钟表的部件在使用中所受的作用](systems/VARIANTS.md#v9) | [`workingParts`](systems/Transitions.lean#L128) |
+| 正文附证 | 《算术基础》§6，第 7–8 页 | [从加一的递推式到结合律](systems/VARIANTS.md#v12) | [`reassociatePositiveSums`](systems/Construction.lean#L10) |
 | 正文附证 | 《从经验主义到表达主义》第二章第 107–108 页 | [日光下复查同一条领带](systems/VARIANTS.md#v22) | [`correctingJohn`](systems/Practice.lean#L74) |
 | 正文附证 | 《从经验主义到表达主义》第二章第 107–108 页 | [约翰后来说「看起来绿」的用法](systems/VARIANTS.md#v23) | [`looksAfterCorrection`](systems/Practice.lean#L84) |
 | 正文附证 | 《道德相对主义的基础》V, pp. 77–78 | [指明人和时刻的事实如何用于自己](systems/VARIANTS.md#v24) | [`fromNamedFact`](systems/Practice.lean#L101) |
@@ -1493,11 +1989,14 @@
 | 逐项对读 | 1873 年博士论文《论平面内虚形的一种几何表示》，印本第 6 页 | [平方非负用到的序性质](systems/parallel/Frege.md#squarenonneg) | [`squareNonneg`](systems/arguments/Frege.lean#L246) |
 | 逐项对读 | 〈论几何学基础〉1906 年第二篇，第 400–401 页 | [大于一、大于零和小于一的从属关系](systems/parallel/Frege.md#thresholds) | [`thresholds`](systems/arguments/Frege.lean#L584) |
 | 逐项对读 | 《算术基本规律》卷二后记第 262–263 页，式 V′b、V′c | [交换两概念的次序得到反向包含](systems/parallel/Frege.md#twoobjects) | [`twoObjects`](systems/arguments/Frege.lean#L749) |
-| 逐项对读 | 《论英国改革法案》1831，TWA 11，84–85 页 | [1831 年文中保有选举权的小镇和无权推派议员的新城](systems/parallel/Hegel.md#boroughs) | [`boroughs`](systems/arguments/Hegel.lean#L387) |
-| 逐项对读 | 《法哲学原理》§§196–199，初印本 198–200 页 | [分工后个人的生产范围和对其他劳动的依赖](systems/parallel/Hegel.md#divided) | [`divided`](systems/arguments/Hegel.lean#L361) |
-| 逐项对读 | 《法哲学原理》§§66–67，初印本 68–70 页 | [劳动时间、生产的总体与人格的让与](systems/parallel/Hegel.md#hours) | [`hours`](systems/arguments/Hegel.lean#L338) |
+| 逐项对读 | 《论英国改革法案》1831，TWA 11，84–85 页 | [1831 年文中保有选举权的小镇和无权推派议员的新城](systems/parallel/Hegel.md#boroughs) | [`boroughs`](systems/arguments/Hegel.lean#L372) |
+| 逐项对读 | 《法哲学原理》§§196–199，初印本 198–200 页 | [分工后个人的生产范围和对其他劳动的依赖](systems/parallel/Hegel.md#divided) | [`divided`](systems/arguments/Hegel.lean#L346) |
+| 逐项对读 | 《逻辑学》本质论，实在根据，GW 11，309 页 | [房屋立稳的根据和居室的安排](systems/parallel/Hegel.md#foundation) | [`foundation`](systems/arguments/Hegel.lean#L15) |
+| 逐项对读 | 《法哲学原理》§§66–67，初印本 68–70 页 | [劳动时间、生产的总体与人格的让与](systems/parallel/Hegel.md#hours) | [`hours`](systems/arguments/Hegel.lean#L323) |
+| 逐项对读 | 《逻辑学》主观逻辑，善的理念，GW 12，234–235 页 | [善的实现和对实行以前预设的重复](systems/parallel/Hegel.md#practical) | [`practical`](systems/arguments/Hegel.lean#L295) |
 | 逐项对读 | 《法哲学原理》§§102–103、220 | [私人复仇的报偿内容和引起的新侵害](systems/parallel/Hegel.md#reprisal) | [`reprisal`](systems/arguments/Hegel.lean#L80) |
-| 逐项对读 | 《法哲学原理》§127 附释，初印本 123–124 页 | [债务人按其身份维持生计须保留的物品](systems/parallel/Hegel.md#tools) | [`tools`](systems/arguments/Hegel.lean#L352) |
+| 逐项对读 | 《逻辑学》本质论，事情进入实存，GW 11，321 页 | [条件中所具有的整个事情](systems/parallel/Hegel.md#together) | [`together`](systems/arguments/Hegel.lean#L268) |
+| 逐项对读 | 《法哲学原理》§127 附释，初印本 123–124 页 | [债务人按其身份维持生计须保留的物品](systems/parallel/Hegel.md#tools) | [`tools`](systems/arguments/Hegel.lean#L337) |
 | 逐项对读 | 1745 年《一位绅士致爱丁堡友人书》§26，回应第二项指控，第 426–427 页 | [辩护者肯定的命题和所据证据](systems/parallel/Hume.md#evidence) | [`evidence`](systems/arguments/Hume.lean#L104) |
 | 逐项对读 | 《人性论》T 1.3.11.6、12–13，SBN 125–130 | [骰子的刻面与图样](systems/parallel/Hume.md#faces) | [`faces`](systems/arguments/Hume.lean#L113) |
 | 逐项对读 | 《人类理解研究》VII，第二部，§60 | [原因的第一种定义及其改述](systems/parallel/Hume.md#othersource) | [`otherSource`](systems/arguments/Hume.lean#L6) |
@@ -1901,3 +2400,47 @@
 | 校记 | 《哲学全书》§529, GW 20, 501–503 | [三种年限之间仍可细分](notes/companion/Enz.md#s15) | [`theThreeTermsAndFurtherDistinctions`](notes/checks/Enz.lean#L193) |
 | 校记 | 《哲学全书》§§31, 85, GW 20, 71–72, 121–122 | [形而上学定义所据的主词](notes/companion/Enz.md#s16) | [`theSubstrateOfAMetaphysicalDefinition`](notes/checks/Enz.lean#L205) |
 | 校记 | 《哲学全书》§185, GW 20, 194–195 | [前提和推论的数目](notes/companion/Enz.md#s17) | [`immediatePremisesAndInferences`](notes/checks/Enz.lean#L223) |
+| 校记 | 《逻辑哲学论》2.0201、3.24，1922 年德文第 34、48 页 | [复合物不存在时，陈述为假](notes/companion/Tractatus.md#s2) | [`falseWithSense`](notes/checks/Tractatus.lean#L23) |
+| 校记 | 《逻辑学》GW 11，25 页 | [规定的否定所得的较丰富的概念](notes/companion/WdL.md#s1) | [`theOppositeIncludedInTheRicherConcept`](notes/checks/WdL.lean#L10) |
+| 校记 | 《逻辑学》GW 11，44 页 | [有与无各自消逝在自己的对方之中](notes/companion/WdL.md#s2) | [`vanishingInTheOther`](notes/checks/WdL.lean#L18) |
+| 校记 | 《逻辑学》GW 11，57–58 页 | [变的结果及其环节的直接性](notes/companion/WdL.md#s3) | [`immediacyOfTheUnity`](notes/checks/WdL.lean#L30) |
+| 校记 | 《逻辑学》GW 11，119 页，康德《纯粹理性批判》AA III 303 | [对绝对单纯的知觉判断所须排除的杂多](notes/companion/WdL.md#s4) | [`manifoldInAnyAdmissibleIntuition`](notes/checks/WdL.lean#L43) |
+| 校记 | 《逻辑学》GW 11，126 页 | [以整个数为一个单位](notes/companion/WdL.md#s5) | [`oneNumberAndItsUnits`](notes/checks/WdL.lean#L55) |
+| 校记 | 《逻辑学》GW 11，128 页 | [圆周各点离中心等距](notes/companion/WdL.md#s6) | [`equidistanceWhenTheUnitChanges`](notes/checks/WdL.lean#L62) |
+| 校记 | 《逻辑学》GW 11，133 页 | [第十度和第二十度的数目](notes/companion/WdL.md#s7) | [`namingADegreeAndCountingItsUnits`](notes/checks/WdL.lean#L71) |
+| 校记 | 《逻辑学》GW 11，137 页 | [音高和音强各自的外延规定](notes/companion/WdL.md#s8) | [`pitchAndLoudness`](notes/checks/WdL.lean#L79) |
+| 校记 | 《逻辑学》GW 11，213 页 | [由实际分离得到共同的比例序列](notes/companion/WdL.md#s26) | [`commonSeriesThroughActualSeparations`](notes/checks/WdL.lean#L392) |
+| 校记 | 《逻辑学》GW 11，281 页 | [反思设定和扬弃的同一个否定规定](notes/companion/WdL.md#s32) | [`theNegativeItPositsAndSublates`](notes/checks/WdL.lean#L469) |
+| 校记 | 《逻辑学》GW 11，282 页 | [回到根据时肯定和否定两项的地位](notes/companion/WdL.md#s33) | [`bothDeterminationsInTheReturnToGround`](notes/checks/WdL.lean#L482) |
+| 校记 | 《逻辑学》GW 11，288 页 | [上与下在同一关系中](notes/companion/WdL.md#s34) | [`aboveAndBelowInOneRelation`](notes/checks/WdL.lean#L494) |
+| 校记 | 《逻辑学》GW 12，166 页 | [手段承受机械的作用](notes/companion/WdL.md#s35) | [`theImplementBearsTheMechanicalAction`](notes/checks/WdL.lean#L508) |
+| 校记 | 《逻辑学》GW 12，168–169 页 | [已经实现的目的再作手段](notes/companion/WdL.md#s36) | [`finishedPurposeServingAFurtherPurpose`](notes/checks/WdL.lean#L520) |
+| 校记 | 《逻辑学》GW 12，189 页 | [占有外物和扬弃外物的特殊性](notes/companion/WdL.md#s37) | [`appropriationTransformsTheObject`](notes/checks/WdL.lean#L531) |
+| 校记 | 《逻辑学》GW 12，189 页 | [生命同外物的冲突进入它自身的过程](notes/companion/WdL.md#s38) | [`externalConflictInTheInternalProcess`](notes/checks/WdL.lean#L543) |
+| 校记 | 《逻辑学》GW 12，189–190 页 | [同一类的另一个个体成为对象](notes/companion/WdL.md#s39) | [`anotherLivingIndividualAsObject`](notes/checks/WdL.lean#L556) |
+| 校记 | 《逻辑学》GW 12，273 页 | [过程消逝以后中性产物的静止](notes/companion/WdL.md#s45) | [`theRestOfTheNeutralProduct`](notes/checks/WdL.lean#L624) |
+| 校记 | 《逻辑学》GW 12，273 页 | [静止中各规定仍有对立的力量](notes/companion/WdL.md#s46) | [`oppositionPreservedInRest`](notes/checks/WdL.lean#L632) |
+| 校记 | 《逻辑学》GW 12，274–275 页 | [有机形态的机械和化学活动](notes/companion/WdL.md#s47) | [`returnWithinTheOrganicShape`](notes/checks/WdL.lean#L643) |
+| 校记 | 《算术基础》§§2–4，第 2–5 页 | [从所引的初始真理到结论](notes/companion/Frege.md#s1) | [`fromInitialTruths`](notes/checks/Frege.lean#L9) |
+| 校记 | 《算术基础》§3，第 3–4 页 | [查明一份证明所引的个别事实](notes/companion/Frege.md#s2) | [`factInTrace`](notes/checks/Frege.lean#L26) |
+| 校记 | 《算术基础》§3，第 3–4 页，§12，第 17 页 | [后天真理的每一份证明](notes/companion/Frege.md#s3) | [`factsOnEachRoute`](notes/checks/Frege.lean#L36) |
+| 校记 | 格拉斯曼《算术教本》1861 年本第 4–5 页第 13–17 条，与《算术基础》§6 第 8 页 | [给第二加项加负单位](notes/companion/Frege.md#s8) | [`addingNegativeUnit`](notes/checks/Frege.lean#L115) |
+| 校记 | 《算术基础》§53，第 64–65 页 | [三角形的直角与概念所得的零](notes/companion/Frege.md#s12) | [`rightAngleAndZero`](notes/checks/Frege.lean#L161) |
+| 校记 | 《算术基础》§58，第 70 页，参看 §72，第 84–85 页 | [Gold 的四个字母和骰面上的四点](notes/companion/Frege.md#s14) | [`goldAndFourPips`](notes/checks/Frege.lean#L192) |
+| 校记 | 《概念文字》§§23–25，第 55–60 页，第 69、70、75 式 | [遗传条件中 d 与 a 的辖域](notes/companion/Frege.md#s25) | [`scopeOf75`](notes/checks/Frege.lean#L333) |
+| 校记 | 《概念文字》§§25–27，第 60、63–64 页，第 74、80、81 式 | [将第 74 式中的 y 概括](notes/companion/Frege.md#s27) | [`generalizing74`](notes/checks/Frege.lean#L343) |
+| 校记 | 《概念文字》§§29–30，第 72–74 页，第 102、106、107 式 | [以 v 作第 106 式的末项](notes/companion/Frege.md#s28) | [`endpointOf107`](notes/checks/Frege.lean#L349) |
+| 校记 | 《概念文字》第 62 页注及第 68、71、80 页，第 91、98、124 式 | [环中起点及其直接后项](notes/companion/Frege.md#s29) | [`cycleThroughNext`](notes/checks/Frege.lean#L354) |
+| 校记 | 《概念文字》第 60、68、77 页，第 76、91、115 式 | [没有直接后项时的跟随关系](notes/companion/Frege.md#s30) | [`noFirstStep`](notes/checks/Frege.lean#L362) |
+| 校记 | 汉克尔《复数系统理论》§4，第 18–19 页，参看《算术基础》§98 | [已知 λ(x,b) 的解求 x](notes/companion/Frege.md#s31) | [`solutionOfLambda`](notes/checks/Frege.lean#L379) |
+| 校记 | 汉克尔《复数系统理论》§4，第 23 页及 §6，第 29 页 | [从所设的右单位推出第 8–10 式](notes/companion/Frege.md#s34) | [`consequencesOfModulus`](notes/checks/Frege.lean#L417) |
+| 校记 | 汉克尔《复数系统理论》§4，第 20 页，参看《算术基础》§99，第 110 页 | [乘零与逆求因子](notes/companion/Frege.md#s35) | [`zeroMultiplier`](notes/checks/Frege.lean#L429) |
+| 校记 | 汉克尔《复数系统理论》§4，第 21–22 页及 §6，第 29 页第 4 式 | [加上一个差](notes/companion/Frege.md#s36) | [`addDifference`](notes/checks/Frege.lean#L441) |
+| 校记 | 汉克尔《复数系统理论》§4，第 22 页及 §6，第 29 页第 5 式 | [接连作两次减法](notes/companion/Frege.md#s37) | [`successiveDifferences`](notes/checks/Frege.lean#L450) |
+| 校记 | 汉克尔《复数系统理论》§4，第 22 页及 §6，第 29 页第 6 式 | [减去一个差](notes/companion/Frege.md#s38) | [`subtractDifference`](notes/checks/Frege.lean#L459) |
+| 校记 | 《算术基础》§100，第 111 页及罗素《数学哲学导论》第七章，第 75 页 | [两纯虚数的积](notes/companion/Frege.md#s44) | [`twoImaginaryFactors`](notes/checks/Frege.lean#L577) |
+| 校记 | 《算术基本规律》卷二，第 262 页右栏 | [V′ 下支的两条否定划](notes/companion/FregeStudy.md#s1) | [`twoNegationStrokes`](notes/checks/FregeStudy.lean#L19) |
+| 校记 | 《算术基本规律》卷二，第 262 页右栏 | [两个从句在例外处留下的条件](notes/companion/FregeStudy.md#s2) | [`exceptionClauses`](notes/checks/FregeStudy.lean#L29) |
+| 校记 | 〈为算术奠基的新尝试〉遗稿英译第 281 页 F.6–8 及配图，坐标推演 | [由两次实际移动的反射得到截距的比例](notes/companion/FregeStudy.md#s8) | [`parallelIntercepts`](notes/checks/FregeStudy.lean#L172) |
+| 校记 | 〈为算术奠基的新尝试〉遗稿英译第 280–281 页 F.2–4，坐标推演 | [连续两次反射后的有向线段](notes/companion/FregeStudy.md#s9) | [`sameFactorForTwoSides`](notes/checks/FregeStudy.lean#L209) |
+| 校记 | 〈为算术奠基的新尝试〉遗稿英译第 280–281 页 E、F.1–10，另加坐标条件 | [在辅助点相异的读法下证明表示点唯一](notes/companion/FregeStudy.md#s10) | [`uniquenessWithMovedPoints`](notes/checks/FregeStudy.lean#L219) |

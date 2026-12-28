@@ -4,20 +4,20 @@ import PhilosophyLean.LanguageConstruction
 namespace SystemConstruction
 open PhilosophyLean.Frege PhilosophyLean.Frege.Book PhilosophyLean.Russell.Book
 
-/- Grundlagen §6. Keep 1, 2, 3, 4 distinct and keep each recursive
-   equation. One missing equation can fail. If it holds, a different
-   instance of associativity can still fail. -/
-theorem parenthesesAtFour :
-    (∃ op : Nat → Nat → Nat,
-      2 = op 1 1 ∧ 3 = op 2 1 ∧ 4 = op 3 1 ∧ op 2 2 ≠ 4) ∧
-    (∃ op : Nat → Nat → Nat,
-      2 = op 1 1 ∧ 3 = op 2 1 ∧ 4 = op 3 1 ∧ op 2 2 = 4 ∧
-      op 1 (op 1 1) ≠ op (op 1 1) 1) := by
-  constructor
-  · exact ⟨fun a b => if (a,b) = (2,2) then 0 else a+b,
-      rfl, rfl, rfl, by decide⟩
-  · exact ⟨fun a b => if (a,b) = (1,2) then 0 else a+b,
-      rfl, rfl, rfl, rfl, by decide⟩
+/- Grundlagen §6, pp. 7–8. Propagate the rule for moving the last unit
+   across the addition sign to any third summand generated from it.
+   The generation principle is an additional hypothesis. -/
+theorem reassociatePositiveSums {A : Type} (one : A) (add : A → A → A)
+    (step : ∀ a b, add a (add b one) = add (add a b) one)
+    (generate : ∀ P : A → Prop, P one → (∀ b, P b → P (add b one)) → ∀ c, P c) :
+    ∀ a b c, add a (add b c) = add (add a b) c := by
+  intro a b; apply generate (fun c => add a (add b c) = add (add a b) c) (step a b)
+  intro c ih
+  calc
+    add a (add b (add c one)) = add a (add (add b c) one) := congrArg (add a) (step b c)
+    _ = add (add a (add b c)) one := step a _
+    _ = add (add (add a b) c) one := congrArg (fun x => add x one) ih
+    _ = add (add a b) (add c one) := (step _ _).symm
 
 /- Introduction to Mathematical Philosophy, II and XVII. A fixed class
    G needs just one representative in the chosen type. This is the exact

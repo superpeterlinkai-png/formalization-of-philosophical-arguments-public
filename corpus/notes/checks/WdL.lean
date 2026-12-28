@@ -6,154 +6,84 @@ open PhilosophyLean.HegelLogic
 
 variable {X F I : Type}
 
--- @1446 能取一种读法逐项恢复来源，且读法不分辨等内容结果，恰在凡否定结果逐项相同则来源也逐项相同时。|反向把所有相符来源的规定汇集起来。可逆性因而要求不许合并任何两个有差别的来源，强于仅仅留下痕迹。
-theorem retainingExactly (neg : (F → Prop) → I → Prop) :
-    (∃ read, RetainsSource neg read) ↔
-      (∀ p q, SameContent (neg p) (neg q) → SameContent p q) := by
-  constructor
-  · rintro ⟨read,restore,respect⟩ p q e i
-    exact ((restore p i).symm.trans (respect _ _ e i)).trans (restore q i)
-  · intro h
-    refine ⟨fun r i => ∃ p, SameContent (neg p) r ∧ p i,?_,?_⟩
-    · intro p i
-      constructor
-      · rintro ⟨q,e,v⟩
-        exact (h q p e i).mp v
-      · exact fun v => ⟨p,fun _ => Iff.rfl,v⟩
-    · intro r s e i
-      constructor
-      · rintro ⟨p,d,v⟩
-        exact ⟨p,fun j => (d j).trans (e j),v⟩
-      · rintro ⟨p,d,v⟩
-        exact ⟨p,fun j => (d j).trans (e j).symm,v⟩
+-- @1446 若规定的否定含有所否定的规定及其对立面，而原先的规定尚不包含这一对立面，就有一项规定只在较丰富的结果中作为环节出现。|第 25 页说新概念比先前的多出其否定或对立面。这里把多出解释为从前尚未列作环节。
+theorem theOppositeIncludedInTheRicherConcept (contains : X → X → Prop)
+    (first opposite result : X) (original : contains result first)
+    (added : contains result opposite) (new : ¬contains first opposite) :
+    contains result first ∧ result ≠ first ∧
+      ∃ d, contains result d ∧ ¬contains first d := by
+  exact ⟨original,fun h => new (h ▸ added),opposite,added,new⟩
 
--- @1452 若有与无在已列规定上相同，则可作两幅图。两图都使每个出发项恰有一个去处，每一步都保全已列规定，其中一图让有与无双向互过，另一图不满足双向互过。|对给定的任何两组等内容成立。若另禁止自返，只有两个位置时，反向去处已被强制，参 RevisitHegel.twoPositions。
-theorem twoCompletions (v : Pole → F → Prop)
-    (same : SameContent (v .being) (v .nothing)) :
-    let ok := fun r : Pole → Pole → Prop =>
-      (∀ x, ∃ y, r x y ∧ ∀ z, r x z → z = y) ∧
-      (∀ x y, r x y → SameContent (v x) (v y))
-    ∃ r s, ok r ∧ ok s ∧ BothWays r ∧ ¬ BothWays s := by
-  intro ok
-  let other : Pole → Pole := fun x => match x with
-    | .being => .nothing
-    | .nothing => .being
-  refine ⟨fun x y => y = other x,fun x y => y = x,⟨?_,?_⟩,⟨?_,?_⟩,⟨rfl,rfl⟩,?_⟩
-  · exact fun x => ⟨other x,rfl,fun _ h => h⟩
-  · rintro x _ rfl
-    cases x
-    · exact same
-    · exact fun i => (same i).symm
-  · exact fun x => ⟨x,rfl,fun _ h => h⟩
-  · rintro x _ rfl i
-    exact Iff.rfl
-  · intro h
-    cases h.1
+-- @1452 若纯有与纯无在所列规定上相同，而每一项都立即消逝在自己的对方之中，那么从任一项看，消逝所至的对方都与它同样无规定。|第 44 页分别给出双方的无规定性和彼此消逝。证明从两句共同出发，保留「对方」所含的区别。
+theorem vanishingInTheOther (v : X → F → Prop) (vanishesIn : X → X → Prop)
+    (being nothing : X) (different : being ≠ nothing)
+    (none : EmptyContent (v being)) (also : EmptyContent (v nothing))
+    (intoNothing : vanishesIn being nothing) (intoBeing : vanishesIn nothing being) :
+    ∀ x, x = being ∨ x = nothing →
+      ∃ y, x ≠ y ∧ vanishesIn x y ∧ EmptyContent (v y) ∧ SameContent (v x) (v y) := by
+  have same := (noCriterion none also).1
+  rintro _ (rfl|rfl)
+  · exact ⟨nothing,different,intoNothing,also,same⟩
+  · exact ⟨being,different.symm,intoBeing,none,fun f => (same f).symm⟩
 
--- @1469 锁定发生和消逝这两个方向，能从保留下来的环节回读一项判断，恰在换一个方向不改变判断时。|判断只须在确为方向的有序对上读对。刻画去掉方向的代价，未从环节集合中推出定有。
-theorem survives {r : Pole → Pole → Prop} (both : BothWays r)
-    (p : Pole × Pole → Prop) :
-    (∃ read : (Pole → Prop) → Prop,
-      ∀ d, IsDirection r d → (read (MomentsOf d) ↔ p d)) ↔
-    (p (.being,.nothing) ↔ p (.nothing,.being)) := by
-  constructor
-  · rintro ⟨read,h⟩
-    have e : MomentsOf (.being,.nothing) = MomentsOf (.nothing,.being) :=
-      funext (fun _ => propext or_comm)
-    have a := h (.being,.nothing) ⟨both.2,by decide⟩
-    rw [e] at a
-    exact a.symm.trans (h (.nothing,.being) ⟨both.1,by decide⟩)
-  · intro e
-    refine ⟨fun _ => p (.being,.nothing),?_⟩
-    rintro ⟨(_|_),(_|_)⟩ h
-    · exact (h.2 rfl).elim
-    · exact Iff.rfl
-    · exact e
-    · exact (h.2 rfl).elim
+-- @1469 若扬弃使环节失去其原有的直接性而保存它，那么有、无一同被扬弃时，新的统一虽有直接性，两环节都保存在内，却已各失其独立的直接性。|按第 57 页末和第 58 页附注，把结果的直接性系于统一，把曾经独立的直接性系于各个环节。
+theorem immediacyOfTheUnity (keptIn sublatedIn : X → X → Prop)
+    (immediateOnItsOwn immediateUnity : X → Prop)
+    (being nothing result : X)
+    (sublation : ∀ m r, sublatedIn m r → keptIn m r ∧ ¬immediateOnItsOwn m)
+    (b : sublatedIn being result) (n : sublatedIn nothing result)
+    (unity : immediateUnity result) :
+    immediateUnity result ∧ keptIn being result ∧ keptIn nothing result ∧
+      ¬(immediateOnItsOwn being ∨ immediateOnItsOwn nothing) := by
+  obtain ⟨savedB,goneB⟩ := sublation _ _ b
+  obtain ⟨savedN,goneN⟩ := sublation _ _ n
+  exact ⟨unity,savedB,savedN,fun h => h.elim goneB goneN⟩
 
-open PureQuantity
+-- @1517 若能据某一知觉判定绝对单纯，就须排除对象在任何可能直观中的杂多。若还有一种直观容许杂多，眼前一次未意识到杂多便不能承担该判定。|从康德反题第二句补出所说的「不可能」所及的范围，见 AA III 303，第 3–22 行。
+theorem manifoldInAnyAdmissibleIntuition
+    (perceptionOf possibleIntuitionOf : I → X → Prop)
+    (manifold awareOfManifold certifies : I → Prop)
+    (required : ∀ p x, perceptionOf p x → certifies p →
+      ∀ i, possibleIntuitionOf i x → ¬manifold i)
+    (p : I) (x : X) (observed : perceptionOf p x) (unnoticed : ¬awareOfManifold p)
+    (possible : ∃ i, possibleIntuitionOf i x ∧ manifold i) :
+    ¬awareOfManifold p ∧ ¬certifies p := by
+  obtain ⟨i,admissible,parts⟩ := possible
+  exact ⟨unnoticed,fun h => required p x observed h i admissible parts⟩
 
--- @1517 若一个判断在给定全无标记的历程上正确地判为处处无标记，无论查到第几项，它都不能仅根据这份有限记录保证对所有相同记录的历程判对。|这里的全无标记不是关于一切可能直观的模态断定。反例只让一个未检查的位置出现标记。
-theorem silenceAtAnyDepth (x : Trace) (hx : ∀ i, x i = false) (n : Nat) :
-    ∃ y, record n y = record n x ∧ (∃ j, y j = true) ∧
-      ¬(∀ z : Trace, record n z = record n x → ∀ j, z j = false) := by
-  have eq := beforeChange x (Nat.le_refl n)
-  have on : changeAt x n n = true := by simp [changeAt,hx]
-  exact ⟨changeAt x n,eq,⟨n,on⟩,fun h => Bool.false_ne_true ((h _ eq n).symm.trans on)⟩
+-- @1526 令同一个一重复 n 次。再把这一整个数作为一个单位时，外层只数一次。展开这一个单位，所得的一仍为 n 个。|以两层有限列举分别写第 126 页「一个十」中的一个整体和十个一。
+theorem oneNumberAndItsUnits (u : X) (n : Nat) :
+    let units := List.replicate n u
+    [units].length = 1 ∧ [units].join.length = n := by
+  intro units
+  simp [units, List.join]
 
--- @1526 任取一组标志，固定一份已有记录，对每个标志都有仍在原支内且以它为下一项的延续。两条这样的延续到下一层仍同支，恰在下一项相同。|分支数由标志类型给出。这里将二分推广到任意标志，每个标志均能使用仍是模型的许可。
-theorem anyAlphabet {A : Type} (x : Nat → A) (n : Nat) :
-    let agree := fun (m : Nat) (u v : Nat → A) => ∀ i, i < m → u i = v i
-    (∀ a, ∃ y, agree n y x ∧ y n = a) ∧
-    (∀ y z, agree n y x → agree n z x → (agree (n+1) y z ↔ y n = z n)) := by
-  intro agree
-  constructor
-  · intro a
-    refine ⟨fun i => if i = n then a else x i,?_,if_pos rfl⟩
-    exact fun _ h => if_neg (Nat.ne_of_lt h)
-  · intro y z l r
-    refine ⟨fun e => e n (Nat.lt_succ_self _),?_⟩
-    intro e i hi
-    by_cases ie : i = n
-    · exact ie.symm ▸ e
-    · exact (l i (by omega)).trans (r i (by omega)).symm
+-- @1535 只要各圆周点离中心等距，把所有距离同乘一个正整数后仍等距。若再从所得的等距回读，正倍数可以约去。|第 128 页先举圆的等距，再讲边数。这里计算等距在共同换单位时的保持。
+theorem equidistanceWhenTheUnitChanges
+    (onCircle : X → Prop) (distanceFromCentre : X → Nat)
+    (k : Nat) (positive : 0 < k) :
+    (∀ x y, onCircle x → onCircle y → k * distanceFromCentre x = k * distanceFromCentre y) ↔
+      (∀ x y, onCircle x → onCircle y → distanceFromCentre x = distanceFromCentre y) := by
+  exact ⟨fun scaled x y a b => Nat.mul_left_cancel positive (scaled x y a b),
+    fun equal x y a b => congrArg (fun n => k * n) (equal x y a b)⟩
 
--- @1535 若第一套自然数读数 d 取遍所有自然数，每个在 d 下成立的加法关系在读数 e 下也成立，且有一项在两套读数中同为一，则两套读数逐项相等。|这里只要求和式沿一个方向保持，不需另给单射性。充足的可实现量和共同的单位都另行说明。
-theorem normalizedScale (d e : X → Nat)
-    (full : ∀ n, ∃ x, d x = n)
-    (respects : ∀ x y z, d z = d x + d y → e z = e x + e y)
-    (u : X) (one : d u = 1) (fixed : e u = 1) :
-    ∀ x, d x = e x := by
-  have step : ∀ n, ∀ x, d x = n → e x = n := by
-    intro n
-    induction n with
-    | zero =>
-      intro x h
-      have eq := respects x x x (by omega)
-      omega
-    | succ k ih =>
-      intro x h
-      obtain ⟨y,hy⟩ := full k
-      rw [respects y u x (by omega),ih y hy,fixed]
-  exact fun x => (step _ x rfl).symm
+-- @1542 第十度、第二十度各是一个度。若把十和二十写成相应个数的单位，列出的单位总数各不同于指明一个度时所数的项数。|按第 133 页区别用以说出某度的数和同时数出几个度。
+theorem namingADegreeAndCountingItsUnits (degree : X) (u : F) (n : Nat)
+    (given : n = 10 ∨ n = 20) :
+    [degree].length = 1 ∧ (List.replicate n u).length = n ∧
+      [degree].length < (List.replicate n u).length := by
+  rw [List.length_replicate]
+  exact ⟨rfl,rfl,show 1 < n by omega⟩
 
--- @1542 两种编号的严格比较一致，且每个已有的正编号之前都有紧邻的前一级，便逐处同号。|不要求无穷多个等级，也不预设每级只有一个对象。补上每一个已有正编号的前一级才保证从零起不跳级。
-theorem finiteOrOpenRank (i j : X → Nat)
-    (agrees : ∀ a b, i a < i b ↔ j a < j b)
-    (left : ∀ x n, i x = n+1 → ∃ y, i y = n)
-    (right : ∀ x n, j x = n+1 → ∃ y, j y = n) :
-    ∀ x, i x = j x := by
-  have lower : ∀ r s : X → Nat, (∀ a b, r a < r b → s a < s b) →
-      (∀ x n, r x = n+1 → ∃ y, r y = n) → ∀ x, r x ≤ s x := by
-    intro r s inc prev
-    suffices aux : ∀ n x, r x = n → n ≤ s x from fun x => aux _ x rfl
-    intro n
-    induction n with
-    | zero => exact fun _ _ => Nat.zero_le _
-    | succ n ih =>
-      intro x hx
-      obtain ⟨y,hy⟩ := prev x n hx
-      exact Nat.lt_of_le_of_lt (ih y hy) (inc y x (by omega))
-  exact fun x => Nat.le_antisymm (lower i j (fun a b => (agrees a b).mp) left x)
-    (lower j i (fun a b => (agrees a b).mpr) right x)
-
--- @1549 指标随自然数度数不减时，相邻两度的读数总不同，等价于较低和较高度数读数总不同。|单调性用在从相邻比较到跨级比较的方向。若用奇偶交替的指标，相邻可分而隔一级便相同。
-theorem checkingNeighbours (read : Nat → Nat)
-    (ordered : ∀ n, read n ≤ read (n+1)) :
-    (∀ n, read n ≠ read (n+1)) ↔ (∀ a b, a < b → read a ≠ read b) := by
-  constructor
-  · intro step a b h
-    have inc : ∀ n, read n < read (n+1) :=
-      fun n => Nat.lt_of_le_of_ne (ordered n) (step n)
-    apply Nat.ne_of_lt
-    induction b with
-    | zero => omega
-    | succ k ih =>
-      by_cases eq : a = k
-      · subst a
-        exact inc k
-      · exact Nat.lt_trans (ih (by omega)) (inc k)
-  exact fun h n => h _ _ (Nat.lt_succ_self _)
+-- @1549 原文接着分别说高音有更多振动，响声能传到更远处。按前一关系，振动次数相同排除音高严格较高。按后一关系，可听范围相同排除严格较响。|取第 137 页的两个比较，各用各的外延表现。次数按同长时段计。
+theorem pitchAndLoudness (higher louder : X → X → Prop)
+    (vibrations range : X → Nat)
+    (pitch : ∀ a b, higher a b → vibrations b < vibrations a)
+    (sound : ∀ a b, louder a b → range b < range a) (a b : X) :
+    (vibrations a = vibrations b → ¬higher a b) ∧
+      (range a = range b → ¬louder a b) := by
+  exact ⟨fun h hi => Nat.ne_of_lt (pitch a b hi) h.symm,
+    fun h more => Nat.ne_of_lt (sound a b more) h.symm⟩
 
 open Quantum InfiniteMath
 
@@ -179,7 +109,7 @@ theorem middleDenominator {p q r : Nat × Nat} (pos : 0 < q.2)
     _ = (r.1*q.2)*p.2 := congrArg (· * p.2) k
     _ = _ := by rw [Nat.mul_comm r.1 q.2,Nat.mul_assoc]
 
--- @1600 如以同一对端点计算，把中点写作起点加半个增量，则对称差与从起点向前所取的差恒等。|两倍中点为 2x+a、2y+b，等式同乘四避免取整。原反例在同一字母下改用了不同端点。
+-- @1600 如以同一对端点计算，把中点写作起点加半个增量，则对称差与从起点向前所取的差恒等。|两倍中点为 2x+a、2y+b，等式同乘四避免取整。第 172–173 页所质疑的等式在同一字母下改用了不同端点。
 theorem sameEndpoints (x y a b : Int) :
     let X := 2*x+a
     let Y := 2*y+b
@@ -370,7 +300,7 @@ variable {A B : Type}
 def spanning (R : B → B → Prop) :=
   ∀ P : B → Prop, (∀ x y, R x y → (P x ↔ P y)) → ∀ x y, P x ↔ P y
 
--- @1642 给定两行自然数 f、g，且 g 各列为正。若沿每条允许比较的边保持的判断在所有列都相同，且沿每条边 f 与 g 的比例相同，则任意两列上 f 与 g 的比例相同。|固定一列作参照，问其余各列能否给出同一比例。用中间列消去一个正因数。
+-- @1642 给定两行自然数 f、g，且 g 各列为正。若沿每条允许比较的边保持的判断在所有列都相同，且沿每条边 f 与 g 的比例相同，则任意两列上 f 与 g 的比例相同。|固定一列作参照，用中间列消去一个正因数，把比例传递到其余各列。
 theorem propagateRatio (f g : B → Nat) (pg : ∀ j, 0 < g j)
     (R : B → B → Prop) (links : spanning R)
     (edge : ∀ j l, R j l → f j * g l = f l * g j) :
@@ -458,12 +388,22 @@ theorem spanningChains (R : B → B → Prop) :
     | next _ h ih => exact ih.trans (keep _ _ h)
     | prev _ h ih => exact ih.trans (keep _ _ h).symm
 
--- @1642 在给定的正数表内，同一交叉把两列颠倒来验，与原来的检验等价。|只交换正份数的次序。费舍尔还有一个经验性的主张，反过来作比较总是可行。这个等价式没有断定可行性。
-theorem reversedPair (t : A → B → Nat) (pos : ∀ i j, 0 < t i j)
-    (i k : A) (j l : B) : exchangeAt t i k j l ↔ exchangeAt t i k l j := by
-  rw [oneBalance t pos,oneBalance t pos]
-  exact ⟨fun ⟨u,v,p,q,e,h⟩ => ⟨v,u,q,p,e.symm,h.symm⟩,
-         fun ⟨u,v,p,q,e,h⟩ => ⟨v,u,q,p,e.symm,h.symm⟩⟩
+-- @1643 取若干可以把各列接起来的列对。每一对上若任意两行都有一次分离，且各次都给出完全换配的两条中和等式，正数表的任两行就在全体列上成比例。|第 213 页原有「若发生分离」的限制。此处把实际分离的范围列作条件，先用同一次分离推出比例，再经共同列传递。
+theorem commonSeriesThroughActualSeparations
+    (t : A → B → Nat) (pos : ∀ i j, 0 < t i j) (cols : B → B → Prop)
+    (connected : spanning cols) (separates : A → A → B → B → Nat → Nat → Prop)
+    (balance : ∀ i k j l u v, separates i k j l u v →
+      t i j * u = t i l * v ∧ t k l * v = t k j * u)
+    (casesFound : ∀ j l, cols j l → ∀ i k,
+      ∃ u v, 0 < u ∧ 0 < v ∧ separates i k j l u v) :
+    commonSeries t := by
+  intro i k j l
+  change t i j * t k l = t k j * t i l
+  rw [Nat.mul_comm (t k j)]
+  refine propagateRatio (t i) (t k) (pos k) cols connected ?_ j l
+  intro b c h
+  have row := separationAndBothProducts A B t separates balance i k b c (casesFound b c h i k)
+  exact row.trans (Nat.mul_comm _ _)
 
 -- @1639 有基准行列的正整数表处处成比例，恰在可以给每行一个正数、每列一个正数和一个公共正倍数，让每格乘该倍数等于相应行列两数相乘时。|两串数可同时带有单位选择，表示不保证唯一。由两串数重算出来的表依构造便满足比例，不能拿来独立证实规则。
 theorem twoLists (t : A → B → Nat) (pos : ∀ i j, 0 < t i j) (a : A) (b : B) :
@@ -525,109 +465,102 @@ theorem sameCheckDistinctReadings :
     have h := Nat.mul_lt_mul_of_pos_right (show 1583 < 1683 by decide) p
     exact ⟨h, Nat.ne_of_lt h⟩
 
--- @1683 若 p 恰由经 r 通到 q 的项组成，q 恰由 p 经 r 通到的项组成，且两类相斥，则对每个属于 q 的 y，都有异于 y 的 x 属于 p 且 r(x,y) 成立。|用定义的另一半，保留有向次序，不要求关系可以倒转。
-theorem otherEndpoint {r : X → X → Prop} {p q : X → Prop}
-    (link : Relational r p q) (apart : Excludes p q) (y : X) (hy : q y) :
-    ∃ x, p x ∧ x ≠ y ∧ r x y := by
-  obtain ⟨x,hx,px⟩ := (link.2 y).mp hy
-  exact ⟨x,px,fun e => apart y (e ▸ px) hy,hx⟩
+-- @1683 在排除中被设为否定者的正是反思自己的规定。若扬弃这种被设定性就是返回自身，则能指出一个既由排除所设、又在同一反思中被扬弃的规定。|取 GW 11 第 281 页「它设定自己为否定者」与「这个否定者正是它所扬弃的」两处的同一指称。
+theorem theNegativeItPositsAndSublates
+    (excluding : X → Prop) (positsAsNegative cancels : X → F → Prop)
+    (returns : X → Prop)
+    (own : ∀ x, excluding x → ∃ d, positsAsNegative x d)
+    (same : ∀ x d, excluding x → positsAsNegative x d → cancels x d)
+    (back : ∀ x d, positsAsNegative x d → cancels x d → returns x)
+    (x : X) (h : excluding x) :
+    (∃ d, positsAsNegative x d ∧ cancels x d) ∧ returns x := by
+  obtain ⟨d,p⟩ := own x h
+  have gone := same x d h p
+  exact ⟨⟨d,p,gone⟩,back x d p gone⟩
 
--- @1683 两端各由与另一端相联来规定，恰在所取第一端都有出边、第二端都有入边，并且沿每条边，起点入选第一端与终点入选第二端等价。|这样写能看清，定义没有要求每一条边的两端都入选。
-theorem selectedLinks (r : X → X → Prop) (p q : X → Prop) :
-    Relational r p q ↔
-      (∀ x, p x → ∃ y, r x y) ∧ (∀ y, q y → ∃ x, r x y) ∧
-      (∀ x y, r x y → (p x ↔ q y)) := by
+-- @1683 若对立的两项在反思中都降为被设定的规定，彼此分离的独立性也就各自失效。若这种回到自身的统一是根据，便有同一个根据以这两项为被扬弃的环节。|第 282 页先分别说肯定者和否定者，继而把恢复了的本质称为根据。环节归属仍予保留。
+theorem bothDeterminationsInTheReturnToGround
+    (opposition : X → F → F → Prop) (posited independent : X → F → Prop)
+    (ground : X → Prop)
+    (lowered : ∀ x a b, opposition x a b → posited x a ∧ posited x b)
+    (lost : ∀ x d, posited x d → ¬independent x d)
+    (unity : ∀ x a b, opposition x a b → posited x a → posited x b → ground x)
+    (x : X) (a b : F) (h : opposition x a b) :
+    ground x ∧ (posited x a ∧ ¬independent x a) ∧ (posited x b ∧ ¬independent x b) := by
+  obtain ⟨l,r⟩ := lowered x a b h
+  exact ⟨unity x a b h l r,⟨l,lost x a l⟩,r,lost x b r⟩
+
+-- @1684 若上与下是同一关系相反两端，且两端彼此有别，则有上位就有与它相对的下位，有下位也就有与它相对的上位。|第 288 页先说上与下，继而说父与子。各项先作为一个位置出现，角色在关系中定出。
+theorem aboveAndBelowInOneRelation (above below : X → X → Prop)
+    (converse : ∀ x y, above x y ↔ below y x) (asymmetric : ∀ x y, above x y → ¬above y x) :
+    (∀ x, (∃ y, above x y) → ∃ y, x ≠ y ∧ below y x ∧ ¬above y x) ∧
+    (∀ y, (∃ x, below y x) → ∃ x, y ≠ x ∧ above x y ∧ ¬below x y) := by
   constructor
-  · rintro ⟨u,v⟩
-    exact ⟨fun x h => let ⟨y,e,_⟩ := (u x).mp h; ⟨y,e⟩,
-      fun y h => let ⟨x,e,_⟩ := (v y).mp h; ⟨x,e⟩,
-      fun x y e => ⟨fun a => (v y).mpr ⟨x,e,a⟩,fun b => (u x).mpr ⟨y,e,b⟩⟩⟩
-  · rintro ⟨u,v,c⟩
-    constructor
-    · intro x
-      exact ⟨fun a => let ⟨y,e⟩ := u x a; ⟨y,e,(c x y e).mp a⟩,
-        fun ⟨y,e,b⟩ => (c x y e).mpr b⟩
-    · intro y
-      exact ⟨fun b => let ⟨x,e⟩ := v y b; ⟨x,e,(c x y e).mpr b⟩,
-        fun ⟨x,e,a⟩ => (c x y e).mp a⟩
+  · rintro x ⟨y,h⟩
+    have no := asymmetric _ _ h
+    exact ⟨y,fun e => by subst y; exact no h,(converse x y).mp h,no⟩
+  · rintro y ⟨x,h⟩
+    have a := (converse x y).mpr h
+    have no := asymmetric _ _ a
+    exact ⟨x,fun e => by subst y; exact no a,a,fun b => no ((converse y x).mpr b)⟩
 
--- @1684 还可以固定全部配对，改变两端入选的范围。每个编号从左端指向同号的右端，任意选一批编号，两端同时只取它们，定义与相斥都成立。|既可取一个编号也可全取，甚至可全不取。要由给定关系唯一取回两端，还需说明应收进全部端点或有其他选择条件。
-theorem someFamilies (take : X → Prop) :
-    let r := fun x y : X × Bool => x.2 = false ∧ y.2 = true ∧ x.1 = y.1
-    let p := fun x : X × Bool => x.2 = false ∧ take x.1
-    let q := fun y : X × Bool => y.2 = true ∧ take y.1
-    Relational r p q ∧ Excludes p q := by
-  dsimp only
-  constructor
-  · apply (selectedLinks _ _ _).mpr
-    refine ⟨fun x h => ⟨(x.1,true),h.1,rfl,rfl⟩,
-      fun y h => ⟨(y.1,false),rfl,h.1,rfl⟩,?_⟩
-    rintro x y ⟨u,v,e⟩
-    simp [u,v,e]
-  · intro x a b
-    exact Bool.false_ne_true (a.1.symm.trans b.1)
+-- @1709 目的让工具代为承受外在的作用。若由直接投入这一过程才有相应的磨损，则目的本身可以保存在工具之后，承受磨损的是作手段的客体。|GW 12 第 166 页的「机巧」先涉及谁进入机械过程。此处按这次劳动分别标出目的和客体的位置。
+theorem theImplementBearsTheMechanicalAction
+    (interposed : X → F → Prop) (directlyExposed : X → Prop)
+    (works enduresWear : F → Prop)
+    (delegation : ∀ p m, interposed p m → works m ∧ ¬directlyExposed p)
+    (wear : ∀ m, works m → enduresWear m)
+    (p : X) (h : ∃ m, interposed p m) :
+    ¬directlyExposed p ∧ ∃ m, interposed p m ∧ works m ∧ enduresWear m := by
+  obtain ⟨m,hm⟩ := h
+  obtain ⟨act,f⟩ := delegation p m hm
+  exact ⟨f,m,hm,act,wear m act⟩
 
--- @1709 若手段满足四个既定条件，则每个合格起点至少有一条两步路，并且从那里出发的每一条两步路都达标。|原命题只陈述一条成功路，实际前提还排除了所列关系内的一切失败路。若要讨论工具误用，需要放松后两段中的全称条件。
-theorem noFailure {r s : X → X → Prop} {p m g : X → Prop} (good : Means r s p m g)
-    (x : X) (start : p x) :
-    (∃ z, Through r s x z) ∧ ∀ z, Through r s x z → g z := by
-  obtain ⟨z,path,_⟩ := realized good start
-  exact ⟨⟨z,path⟩,fun y way => communication good.suitable good.produces x y start way⟩
+-- @1709 若制成的房屋和钟表要在使用中才实现规定，使用又把成品作为手段，那么就同一个已制成的对象说，它已经是制作的目的，同时又是使用中的手段。|据第 168–169 页，分开工具所针对的制作和成品的使用。成品的两种地位以不同的目的为参照。
+theorem finishedPurposeServingAFurtherPurpose
+    (producedFor usedFor meansFor : X → F → Prop)
+    (throughUse : ∀ x p, producedFor x p → ∃ q, usedFor x q)
+    (asMeans : ∀ x q, usedFor x q → meansFor x q)
+    (p : F) (produced : ∃ x, producedFor x p) :
+    ∃ x q, producedFor x p ∧ usedFor x q ∧ meansFor x q := by
+  obtain ⟨x,h⟩ := produced
+  obtain ⟨q,use⟩ := throughUse x p h
+  exact ⟨x,q,h,use,asMeans x q use⟩
 
--- @1709 在两个值上可选取两步关系及起点、合用中项和目标条件，使每个起点都能迈出第一步，所得中项都合用，每个合用中项都能继续。每个起点都有一条经合用中项到目标的路，却有一个起点能经同一个合用中项既到达目标又走到目标之外，因而不满足手段的全部条件。|即使两条路径取同一中项、每个中项都能行动也如此。成功与不成功只在末项分开。
-theorem fallibleUse :
-    ∃ (r s : Bool → Bool → Prop) (p m g : Bool → Prop),
-      Enabled r p ∧ Carries r p m ∧ Enabled s m ∧
-      (∀ x, p x → ∃ y z, r x y ∧ m y ∧ s y z ∧ g z) ∧
-      (∃ x y z u, p x ∧ r x y ∧ m y ∧ s y z ∧ s y u ∧ g z ∧ ¬g u) ∧
-      ¬Means r s p m g := by
-  refine ⟨Eq,fun _ _ => True,fun _ => True,fun _ => True,fun z => z=true,
-    fun x _ => ⟨x,rfl⟩,fun _ _ _ _ => trivial,fun x _ => ⟨x,trivial⟩,
-    fun x _ => ⟨x,true,rfl,trivial,trivial,rfl⟩,?_,?_⟩
-  · exact ⟨false,false,true,false,trivial,rfl,trivial,trivial,trivial,rfl,Bool.false_ne_true⟩
-  · exact fun h => Bool.false_ne_true (h.produces true false trivial trivial)
+-- @1710 活物把外物变为自己的手段，同时剥去外物原有的特殊性。若原有的规定已经消失，被同化的正是先前占有的这一外物。|第 189 页关于占有和同化的同一主词与宾词。特取外物在此过程中丧失的规定。
+theorem appropriationTransformsTheObject
+    (appropriates assimilates uses : X → F → Prop) (former : F → I → Prop)
+    (remains : X → F → I → Prop)
+    (takes : ∀ l o, appropriates l o → assimilates l o ∧ uses l o)
+    (loss : ∀ l o d, assimilates l o → former o d → ¬remains l o d)
+    (l : X) (o : F) (h : appropriates l o) (before : ∃ d, former o d) :
+    uses l o ∧ assimilates l o ∧ ∃ d, former o d ∧ ¬remains l o d := by
+  obtain ⟨a,u⟩ := takes l o h
+  obtain ⟨d,p⟩ := before
+  exact ⟨u,a,d,p,loss l o d a p⟩
 
--- @1710 满足原手段条件且以原规定为目标，所有从合格处开始的有限路径都在合格处结束。即便每次只在原地停留，所有先决条件也能成立。|任意轮数的可继续性及其对全部路径的保证都不充分刻画生物繁殖。末句单列静止模型。
-theorem standstill {r s : X → X → Prop} {p m : X → Prop}
-    (h : Means r s p m p) :
-    (∀ n x y, p x → Rounds (Through r s) n x y → p y) ∧
-    Means Eq Eq p p p := by
-  constructor
-  · intro n
-    induction n with
-    | zero =>
-      intro x y a b
-      exact (show x = y from b) ▸ a
-    | succ n ih =>
-      rintro x y a ⟨z,b,c⟩
-      exact (noFailure h z (ih x z a b)).2 y c
-  · exact ⟨fun x _ => ⟨x,rfl⟩,fun _ _ a e => e ▸ a,fun x _ => ⟨x,rfl⟩,fun _ _ a e => e ▸ a⟩
+-- @1710 若有机体同外物的机械和化学作用进入它自己的内部过程，产物又由这个生命规定，则它既同外物发生这些作用，又通过其产物维持自己的个体性。|第 189 页把肢体与外物的冲突称为再生产的客观环节，产物所归的个体就是起初活动的个体。
+theorem externalConflictInTheInternalProcess
+    (interacts incorporates : X → F → Prop)
+    (productOf : F → I → Prop) (determines maintains : X → I → Prop)
+    (inner : ∀ l o, interacts l o → incorporates l o)
+    (life : ∀ l o p, incorporates l o → productOf o p → determines l p)
+    (result : ∀ l p, determines l p → maintains l p)
+    (l : X) (given : ∃ o p, interacts l o ∧ productOf o p) :
+    ∃ o p, interacts l o ∧ productOf o p ∧ determines l p ∧ maintains l p := by
+  obtain ⟨o,p,h,out⟩ := given
+  have made := life l o p (inner l o h) out
+  exact ⟨o,p,h,out,made,result l p made⟩
 
-def useOnce (a b : Nat) := a = b+1
-
--- @1710 把工具尚可使用的次数记在状态中。一次使用耗去一次机会，则经过 n 次由 a 到 b，恰须 a 等于 b 加 n。|把耗损作等量计数，既无维修也未换新。这个额外假设只用于检查使用后仍留下工具与可无限再用的区别。
-theorem countedWear (n a b : Nat) :
-    Rounds useOnce n a b ↔ a = b + n := by
-  induction n generalizing b with
-  | zero => exact Iff.rfl
-  | succ n ih =>
-    constructor
-    · rintro ⟨t,h,e⟩
-      change t = b+1 at e
-      have := (ih t).mp h
-      omega
-    · intro eq
-      exact ⟨b+1,(ih _).mpr (by omega),rfl⟩
-
--- @1710 即使一件工具起初能用多次，第一次用完还可再用，末一次也可成功，沿这条使用关系却不能再走一步。|列出仍能继续和最后停下的两个具体场合。若加上修复或更换，须另给相应关系。
-theorem laterExhaustion (a : Nat) (p : 1 < a) :
-    (∃ b c, useOnce a b ∧ useOnce b c) ∧
-    Rounds useOnce a a 0 ∧ ¬∃ c, Rounds useOnce (a+1) a c := by
-  refine ⟨⟨a-1,a-2,by unfold useOnce; omega,by unfold useOnce; omega⟩,
-    (countedWear _ _ _).mpr (by omega),?_⟩
-  rintro ⟨c,h⟩
-  have := (countedWear _ _ _).mp h
-  omega
+-- @1710 同一活物先同外在对象相对，再使自己的外在性取另一活的个体的形式。若这一对方属于同一类并保持独立，个体便在同类者的独立存在中同自己相联系。|据第 189–190 页，从自我维持接到类的关系。两者属于同一类并相互独立是后一步新加的规定。
+theorem anotherLivingIndividualAsObject
+    (kind : X → F) (other independentOf : X → X → Prop)
+    (same : ∀ x y, other x y → kind y = kind x)
+    (distinct : ∀ x y, independentOf y x → y ≠ x)
+    (x : X) (given : ∃ y, other x y ∧ independentOf y x) :
+    ∃ y, y ≠ x ∧ kind y = kind x ∧ other x y ∧ independentOf y x := by
+  obtain ⟨y,r,i⟩ := given
+  exact ⟨y,distinct x y i,same x y r,r,i⟩
 
 -- @1742 仍把「人」限定在原来的论域内。既有幸福者又有不幸福者，恰等于有人幸福且并非人人都幸福。|从「并非人人」得到一人不幸福用经典反证。已有一位幸福者并不能承担这一步。两式都不把人以外的项算作反例。
 theorem properSome (person happy : X → Prop) :
@@ -687,79 +620,37 @@ theorem strengthOfWitness
   | false => exact Or.inl h
   | true => exact Or.inr h
 
-open Mediation
+-- @1781 化学过程消失在中性产物中。若中性产物的静止只表示过程中尚缺的一环，过程在其中保存自身的静止又须包含这一环，就不能把产物的静止直接当作过程的自我维持。|附稿第 273 页把静止的两处用法接在一起。这里以是否具有那项返回自身的规定来说明区别。
+theorem theRestOfTheNeutralProduct
+    (neutralProduct bearsReturn maintainsProcess : X → Prop)
+    (missing : ∀ x, neutralProduct x → ¬bearsReturn x)
+    (condition : ∀ x, maintainsProcess x → bearsReturn x)
+    (x : X) (p : neutralProduct x) : ¬maintainsProcess x :=
+  fun h => missing x p (condition x h)
 
-/-- 初次可挑任意自然数，其后每步只能倒数，数到零便停。 -/
-def countdown : Option Nat → Option Nat → Prop
-  | none, some _ => True
-  | some a, some b => a=b+1
-  | _, none => False
+-- @1781 若过程中的规定在静止中仍被保存，并保有相互对立的力量，那么同一个规定既被保存又仍能参与运动。|第 273 页写到这种静止中各规定并未失去对立的力量。这里沿用原文中同一组规定作为两个谓词的对象。
+theorem oppositionPreservedInRest
+    (inProcess kept activeOpposition : X → F → Prop)
+    (persists : ∀ x d, inProcess x d → kept x d)
+    (power : ∀ x d, inProcess x d → kept x d → activeOpposition x d)
+    (x : X) (h : ∃ d, inProcess x d) :
+    ∃ d, inProcess x d ∧ kept x d ∧ activeOpposition x d := by
+  obtain ⟨d,a⟩ := h
+  have b := persists x d a
+  exact ⟨d,a,b,power x d a b⟩
 
--- @1781 每种有限长度都有实例，却有一个走一步即可到达、此后无路可走的终点。|这张图反驳「每个可达点都可再走」是任意长路径的必要条件。初次选择每次可不同。
-theorem arbitraryLengths :
-    (∀ n, ∃ y, Rounds countdown n none y ∧ Arises countdown none y) ∧
-    (∃ y, Arises countdown none y ∧ ¬∃ z, countdown y z) := by
-  have route : ∀ n k, Rounds countdown (n+1) none (some k) := by
-    intro n
-    induction n with
-    | zero => exact fun k => ⟨none,rfl,trivial⟩
-    | succ n ih => exact fun k => ⟨some (k+1),ih _,rfl⟩
-  constructor
-  · intro n
-    cases n with
-    | zero => exact ⟨none,rfl,.first⟩
-    | succ n => exact ⟨some 0,route n 0,.follows .first trivial⟩
-  · refine ⟨some 0,.follows .first trivial,?_⟩
-    rintro ⟨_|k,h⟩
-    · exact h
-    · exact Nat.zero_ne_add_one k h
-
--- @1781 同一倒数图上没有从起点出发的无穷路径。|第一次选出的数已经给了这一条路的上界。任给长度再选一路，同先选定一路再走任给长度，次序不同。
-theorem noEndlessRoute :
-    ¬∃ f : Nat → Option Nat, f 0 = none ∧ ∀ n, countdown (f n) (f (n+1)) := by
-  rintro ⟨f,e,h⟩
-  have b := h 0
-  rw [e] at b
-  cases h₁ : f 1 with
-  | none => rw [h₁] at b; exact b
-  | some k =>
-    have step : ∀ n, ∃ m, f (n+1) = some m ∧ m+n=k := by
-      intro n
-      induction n with
-      | zero => exact ⟨k,h₁,rfl⟩
-      | succ n ih =>
-        obtain ⟨m,old,sum⟩ := ih
-        have fwd := h (n+1)
-        rw [old] at fwd
-        cases hn : f (n+1+1) with
-        | none => rw [hn] at fwd; exact False.elim fwd
-        | some u =>
-          rw [hn] at fwd
-          change m = u+1 at fwd
-          exact ⟨u,rfl,by omega⟩
-    obtain ⟨m,_,sum⟩ := step (k+1)
-    omega
-
--- @1781 若每个可达状态都准许再走一步，借助选择，可从任何可达状态选定一条能一直走下去的路。反过来，这样的路在每个可达状态都有，自然也各有第一步。|这才是与原前提等强的一种表述。无穷路的构造用经典选择，未给出计算下一步的算法。
-theorem restartEverywhere (r : X → X → Prop) (x : X) :
-    (∀ y, Arises r x y → ∃ z, r y z) ↔
-    (∀ y, Arises r x y → ∃ f : Nat → X, f 0 = y ∧
-      (∀ n, Arises r x (f n)) ∧ ∀ n, r (f n) (f (n+1))) := by
-  constructor
-  · intro extend y a
-    let Y := {z : X // Arises r x z}
-    have next : ∀ z : Y, ∃ t : Y, r z.val t.val := by
-      intro z
-      obtain ⟨u,e⟩ := extend z.val z.property
-      exact ⟨⟨u,.follows z.property e⟩,e⟩
-    let walk : Nat → Y := Nat.rec (motive := fun _ => Y) ⟨y,a⟩
-      (fun _ z => Classical.choose (next z))
-    exact ⟨fun n => (walk n).val,by dsimp only [walk]; rfl,fun n => (walk n).property,
-      fun n => Classical.choose_spec (next (walk n))⟩
-  · intro routes y a
-    obtain ⟨f,first,_,step⟩ := routes y a
-    exact ⟨f 1,first ▸ step 0⟩
-
+-- @1781 当有机体向外的活动包含机械和化学过程，而它同这些过程的关系又是返回自身时，便有一种自我维持的活动包含这些过程。|附稿第 274–275 页从过程的重新开始进到有机形态。同一活动兼有机械、化学的环节，这些环节在有机体中的地位由后两项前提给出。
+theorem returnWithinTheOrganicShape
+    (outward mechanical chemical returns maintains : X → Prop)
+    (moments : ∀ x, outward x → mechanical x ∧ chemical x)
+    (returning : ∀ x, outward x → returns x)
+    (self : ∀ x, returns x → maintains x)
+    (existsOutward : ∃ x, outward x) :
+    ∃ x, mechanical x ∧ chemical x ∧ returns x ∧ maintains x := by
+  obtain ⟨x,h⟩ := existsOutward
+  obtain ⟨m,c⟩ := moments x h
+  have back := returning x h
+  exact ⟨x,m,c,back,self x back⟩
 
 /-- Wissenschaft der Logik, quantitative infinity, note 2, A645–646.
     Complete the square without dividing by two. A common integer root

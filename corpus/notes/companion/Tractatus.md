@@ -24,20 +24,20 @@
 
 ## S2
 
-`Recheck.Tractatus.sufficientOnly`　[Lean 声明与证明](../checks/Tractatus.lean#L23)
+`Recheck.Tractatus.falseWithSense`　[Lean 声明与证明](../checks/Tractatus.lean#L23)
 
-以标为真的那一原子作 q，把有意义规定成对一切赋值成立。于是 q 真足以使语句有意义，q 有时不真，有时为真，语句却始终有意义。
+若在赋值 w 下，描述 q 不真，那么 q 与 p 的合取在 w 下为假。这一合取可真可假，恰在另有一种赋值使 q、p 都真的时候。
 
-**范围**　将原来所需的必要条件换成充分条件，检查推论是否保留。
+**范围**　2.0201、3.24，1922 年德文第 34、48 页。取关于复合物的一句肯定陈述，分析为描述 q 与关于成分的陈述 p 的合取。这里 q 已是句子的一个成分。
 
 ~~~text
-let q := PhilosophyLean.Wittgenstein.Formula.atom true; let hasSense := fun (x : Bool → Bool) => True; (∀ (v : Bool → Bool), PhilosophyLean.Wittgenstein.Ground q v → hasSense v) ∧ (∃ (v : Bool → Bool), ¬PhilosophyLean.Wittgenstein.Ground q v) ∧ (∃ (v : Bool → Bool), PhilosophyLean.Wittgenstein.Ground q v) ∧ ∀ (v : Bool → Bool), hasSense v
+∀ {A : Type} (q p : PhilosophyLean.Wittgenstein.Formula A) (w : A → Bool), ¬PhilosophyLean.Wittgenstein.Ground q w → PhilosophyLean.Wittgenstein.eval w (PhilosophyLean.Tractatus.both q p) = false ∧ (PhilosophyLean.Tractatus.Bipolar (PhilosophyLean.Tractatus.both q p) ↔ ∃ (u : A → Bool), PhilosophyLean.Wittgenstein.Ground q u ∧ PhilosophyLean.Wittgenstein.Ground p u)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-let q := @PhilosophyLean.Wittgenstein.Formula.atom Bool true; let hasSense := fun (x : Bool → Bool) => True; And (∀ (v : Bool → Bool), @PhilosophyLean.Wittgenstein.Ground Bool q v → hasSense v) (And (@Exists (Bool → Bool) fun (v : Bool → Bool) => Not (@PhilosophyLean.Wittgenstein.Ground Bool q v)) (And (@Exists (Bool → Bool) fun (v : Bool → Bool) => @PhilosophyLean.Wittgenstein.Ground Bool q v) (∀ (v : Bool → Bool), hasSense v)))
+∀ {A : Type} (q p : PhilosophyLean.Wittgenstein.Formula A) (w : A → Bool), Not (@PhilosophyLean.Wittgenstein.Ground A q w) → And (@Eq Bool (@PhilosophyLean.Wittgenstein.eval A w (@PhilosophyLean.Tractatus.both A q p)) false) (Iff (@PhilosophyLean.Tractatus.Bipolar A (@PhilosophyLean.Tractatus.both A q p)) (@Exists (A → Bool) fun (u : A → Bool) => And (@PhilosophyLean.Wittgenstein.Ground A q u) (@PhilosophyLean.Wittgenstein.Ground A p u)))
 ~~~
 
 </details>

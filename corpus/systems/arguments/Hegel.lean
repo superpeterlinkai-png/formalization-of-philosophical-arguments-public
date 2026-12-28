@@ -10,18 +10,18 @@ theorem midnight {T : Type} (night : T → Prop) (a b : T)
   rintro ⟨p,h,k⟩
   exact read (k.mp (h.mpr wrote))
 
-/-- Logic of Essence, ground. Renaming an observation cannot make
-    it determine an independent feature of the dwelling. -/
-def Fixes {S A B : Type} (f : S → A) (g : S → B) :=
-  ∀ x y, f x = f y → g x = g y
-
-theorem foundation {S F D N : Type} (base : S → F) (plan : S → D) (label : F → N)
-    (different : ∃ x y, base x = base y ∧ plan x ≠ plan y) :
-    ¬ Fixes (fun x => label (base x)) plan ∧
-    ∀ test : S → N, Fixes base test → ¬ Fixes test plan := by
-  obtain ⟨x,y,h,d⟩ := different
-  exact ⟨fun f => d (f x y (congrArg label h)),
-         fun test g f => d (f x y (g x y h))⟩
+/-- GW 11, 309. Grounding a house's stability in the weight of the material
+    leaves the determinations of its arrangement to be accounted for. -/
+theorem foundation {D : Type} (supports explains externalToWeight : D → Prop)
+    (standing arrangement : D)
+    (ground : explains standing)
+    (baseOfDwelling : supports arrangement) (external : externalToWeight arrangement)
+    (limit : ∀ d, externalToWeight d → ¬ explains d) :
+    standing ≠ arrangement ∧ (∃ d, supports d ∧ ¬ explains d) ∧
+      ¬ (∀ d, supports d → explains d) := by
+  have missing := limit arrangement external
+  exact ⟨fun e => missing (e ▸ ground), ⟨_,baseOfDwelling,missing⟩,
+    fun h => missing (h _ baseOfDwelling)⟩
 
 inductive Hue where | bare | blue | yellow | green
   deriving DecidableEq
@@ -263,27 +263,21 @@ theorem relation {P : Type} (r : P → P → Prop) :
   · rintro ⟨y,x,h⟩
     exact ⟨x,y,h⟩
 
-/- A1062. A collection of conditions with finite witnesses. -/
-theorem together (ready : Nat → Nat → Prop)
-    (holds : ∀ c t u, t ≤ u → ready c t → ready c u)
-    (each : ∀ c, ∃ t, ready c t) :
-    (∀ n, ∃ t, ∀ c, c < n → ready c t) ∧
-    (∃ F : Nat → Nat → Prop, (∀ c t u, t ≤ u → F c t → F c u) ∧
-      (∀ c, ∃ t, F c t) ∧ ¬ (∃ t, ∀ c, F c t)) := by
-  refine ⟨?_,Nat.le,fun _ _ _ lt h => Nat.le_trans h lt,fun c => ⟨c,Nat.le_refl _⟩,?_⟩
-  · intro n
-    induction n with
-    | zero => exact ⟨0,fun c bad => (Nat.not_lt_zero c bad).elim⟩
-    | succ n ih =>
-      obtain ⟨t,all⟩ := ih
-      obtain ⟨s,new⟩ := each n
-      refine ⟨t+s,fun c hc => ?_⟩
-      by_cases eq : c = n
-      · subst c
-        exact holds _ _ _ (by omega) new
-      · exact holds _ _ _ (by omega) (all c (by omega))
-  · rintro ⟨t,h⟩
-    exact (Nat.not_succ_le_self t) (h (t+1))
+/-- GW 11, 321. What is present in the conditions is the whole matter.
+The biconditional concerns its content as present in those conditions. -/
+theorem together {C D : Type} (condition present : C → Prop)
+    (belongs : D → Prop) (inCondition : D → C → Prop)
+    (covered : ∀ d, belongs d → ∃ c, condition c ∧ inCondition d c)
+    (within : ∀ d c, condition c → inCondition d c → belongs d)
+    (allHere : ∀ c, condition c → present c) :
+    ∀ d, belongs d ↔ ∃ c, condition c ∧ present c ∧ inCondition d c := by
+  intro d
+  constructor
+  · intro h
+    obtain ⟨c,p,a⟩ := covered d h
+    exact ⟨c,p,allHere c p,a⟩
+  · rintro ⟨c,p,_,a⟩
+    exact within d c p a
 
 /- WdL III A1437, A1443. Projecting out the domain of the predicate loses something. -/
 theorem rose {X C : Type} (color : X → C → Prop) (r : C) (x : X)
@@ -296,24 +290,15 @@ theorem rose {X C : Type} (color : X → C → Prop) (r : C) (x : X)
   · rintro ⟨c,_,h⟩
     exact ⟨c,h⟩
 
-/- A1817–1819. An end kept fixed while objective conditions differ. -/
-def achieves (world action : Bool) := world = action
-
-theorem practical {O : Type} (see : Bool → O) :
-    ((∃ choose : O → Bool, ∀ i, achieves i (choose (see i))) ↔
-      see true ≠ see false) ∧ (∀ i, ∃ a, achieves i a) ∧
-    ¬ (∃ a, ∀ i, achieves i a) := by
-  refine ⟨⟨?_,?_⟩,fun i => ⟨i,rfl⟩,?_⟩
-  · rintro ⟨f,h⟩ eq
-    have ff : true = false := (h true).trans ((congrArg f eq).trans (h false).symm)
-    cases ff
-  · intro neq
-    let _d := Classical.propDecidable
-    refine ⟨fun z => if z = see true then true else false,?_⟩
-    intro i
-    cases i <;> simp [achieves,Ne.symm neq]
-  · rintro ⟨_,h⟩
-    cases (h true).trans (h false).symm
+/-- GW 12, 234–235. Turning back to the old presupposition after the
+realization of the end makes the deed appear merely singular. -/
+theorem practical {A : Type} (realized repeats forgets appearsSingle reflects : A → Prop)
+    (relapse : ∀ a, realized a → repeats a → forgets a ∧ appearsSingle a)
+    (attention : ∀ a, reflects a → ¬ forgets a)
+    (a : A) (done : realized a) :
+    (repeats a → appearsSingle a) ∧ (reflects a → ¬ repeats a) := by
+  exact ⟨fun r => (relapse a done r).2,
+    fun h r => attention a h (relapse a done r).1⟩
 
 /- Enz. §270 Anm. Kepler's scaling fixes A/T² at a given orbital scale A,
    not a value depending on the instantaneous distance r along an ellipse. -/

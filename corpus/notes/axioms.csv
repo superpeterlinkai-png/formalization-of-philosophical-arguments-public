@@ -417,20 +417,20 @@ checks/ExtensionSigns.lean,Recheck.ExtensionSigns.Whole.noTwo,"Classical.choice,
 checks/ExtensionSigns.lean,Recheck.ExtensionSigns.Whole.notAll,"Classical.choice, propext, Quot.sound"
 checks/ExtensionSigns.lean,Recheck.ExtensionSigns.Whole.none,"Classical.choice, propext, Quot.sound"
 checks/ExtensionSigns.lean,Recheck.ExtensionSigns.Whole.oneCandidate,"Classical.choice, propext, Quot.sound"
-checks/Frege.lean,Recheck.Frege.unchecked,
-checks/Frege.lean,Recheck.Frege.factTest,propext
-checks/Frege.lean,Recheck.Frege.factRequired,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.fromInitialTruths,
+checks/Frege.lean,Recheck.Frege.factInTrace,"propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.factsOnEachRoute,"propext, Quot.sound"
 checks/Frege.lean,Recheck.Frege.translation,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.unitFixes,"Quot.sound, propext, Classical.choice"
 checks/Frege.lean,Recheck.Frege.bothDirections,"Quot.sound, propext, Classical.choice"
 checks/Frege.lean,Recheck.Frege.lineUnique,Quot.sound
-checks/Frege.lean,Recheck.Frege.extraLine,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.addingNegativeUnit,
 checks/Frege.lean,Recheck.Frege.thousand,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.recoverPairs,"Quot.sound, propext, Classical.choice"
 checks/Frege.lean,Recheck.Frege.straight,"propext, Quot.sound, Classical.choice"
-checks/Frege.lean,Recheck.Frege.noBridge,
+checks/Frege.lean,Recheck.Frege.rightAngleAndZero,"propext, Quot.sound"
 checks/Frege.lean,Recheck.Frege.fourMarks,"propext, Classical.choice, Quot.sound"
-checks/Frege.lean,Recheck.Frege.threePictures,propext
+checks/Frege.lean,Recheck.Frege.goldAndFourPips,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.allBelowOne,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.noEnumeration,"Classical.choice, propext, Quot.sound"
 checks/Frege.lean,Recheck.Frege.labelConvention,"Classical.choice, propext, Quot.sound"
@@ -441,26 +441,26 @@ checks/Frege.lean,Recheck.Frege.afterAny,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.afterTheOdds,"Classical.choice, propext, Quot.sound"
 checks/Frege.lean,Recheck.Frege.wellOrderedDifference,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.extensionalShortcut,"Classical.choice, propext, Quot.sound"
-checks/Frege.lean,Recheck.Frege.outsideHollow,
+checks/Frege.lean,Recheck.Frege.scopeOf75,"Classical.choice, propext, Quot.sound"
 checks/Frege.lean,Recheck.Frege.closeBoth,
-checks/Frege.lean,Recheck.Frege.wrongArgument,
-checks/Frege.lean,Recheck.Frege.mismatchedEndpoint,"Classical.choice, propext, Quot.sound"
-checks/Frege.lean,Recheck.Frege.twoWays,"Classical.choice, propext, Quot.sound"
-checks/Frege.lean,Recheck.Frege.noneOut,
-checks/Frege.lean,Recheck.Frege.Hankel.twoTables,
+checks/Frege.lean,Recheck.Frege.generalizing74,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.endpointOf107,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.cycleThroughNext,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.noFirstStep,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.Hankel.solutionOfLambda,
 checks/Frege.lean,Recheck.Frege.Hankel.secondLaw,
 checks/Frege.lean,Recheck.Frege.Hankel.modulus,
-checks/Frege.lean,Recheck.Frege.Hankel.empty,
-checks/Frege.lean,Recheck.Frege.Hankel.lopsided,
-checks/Frege.lean,Recheck.Frege.Hankel.twice,propext
-checks/Frege.lean,Recheck.Frege.Hankel.law,propext
-checks/Frege.lean,Recheck.Frege.Hankel.sharedZero,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.Hankel.consequencesOfModulus,
+checks/Frege.lean,Recheck.Frege.Hankel.zeroMultiplier,
+checks/Frege.lean,Recheck.Frege.Hankel.addDifference,
+checks/Frege.lean,Recheck.Frege.Hankel.successiveDifferences,
+checks/Frege.lean,Recheck.Frege.Hankel.subtractDifference,
 checks/Frege.lean,Recheck.Frege.Kossak.swap,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.Kossak.noChoice,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.Kossak.compareCodes,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.CrossTerms.orderTest,
 checks/Frege.lean,Recheck.Frege.CrossTerms.russellOrder,
-checks/Frege.lean,Recheck.Frege.CrossTerms.orderMatters,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.CrossTerms.twoImaginaryFactors,propext
 checks/Frege.lean,Recheck.Frege.Cuts.boundNeeded,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.Cuts.agree,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.Cuts.directed,"propext, Classical.choice, Quot.sound"
@@ -468,16 +468,16 @@ checks/Frege.lean,Recheck.Frege.TwoSums.whenEqual,"propext, Classical.choice, Qu
 checks/Frege.lean,Recheck.Frege.TwoSums.zeroTest,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.NoReciprocal.unboundedAtZero,"propext, Classical.choice, Quot.sound"
 checks/Frege.lean,Recheck.Frege.NoReciprocal.truncated,"propext, Classical.choice, Quot.sound"
-checks/FregeStudy.lean,Recheck.FregeStudy.comparison,
-checks/FregeStudy.lean,Recheck.FregeStudy.beforeEquality,
-checks/FregeStudy.lean,Recheck.FregeStudy.singletonClash,
+checks/FregeStudy.lean,Recheck.FregeStudy.twoNegationStrokes,"Classical.choice, propext, Quot.sound"
+checks/FregeStudy.lean,Recheck.FregeStudy.exceptionClauses,"Classical.choice, propext, Quot.sound"
+checks/FregeStudy.lean,Recheck.FregeStudy.singletonClash,"Classical.choice, propext, Quot.sound"
 checks/FregeStudy.lean,Recheck.FregeStudy.retainedDirections,
 checks/FregeStudy.lean,Recheck.FregeStudy.fixedFirst,
 checks/FregeStudy.lean,Recheck.FregeStudy.anyAxes,
 checks/FregeStudy.lean,Recheck.FregeStudy.commonNormal,
-checks/FregeStudy.lean,Recheck.FregeStudy.nonparallel,
-checks/FregeStudy.lean,Recheck.FregeStudy.twice,
-checks/FregeStudy.lean,Recheck.FregeStudy.twoRepresentatives,
+checks/FregeStudy.lean,Recheck.FregeStudy.parallelIntercepts,
+checks/FregeStudy.lean,Recheck.FregeStudy.sameFactorForTwoSides,
+checks/FregeStudy.lean,Recheck.FregeStudy.uniquenessWithMovedPoints,
 checks/FregeStudy.lean,Recheck.FregeStudy.Vocabulary.transfer,
 checks/FregeStudy.lean,Recheck.FregeStudy.Vocabulary.sound,
 checks/FregeStudy.lean,Recheck.FregeStudy.Vocabulary.independent,
@@ -1081,7 +1081,7 @@ checks/Spinoza.lean,Recheck.SpinozaStudy.consequencesInView,
 checks/Spinoza.lean,Recheck.SpinozaStudy.fixedInadequate,"propext, Classical.choice, Quot.sound"
 checks/Spinoza.lean,Recheck.SpinozaStudy.smallShare,
 checks/Tractatus.lean,Recheck.Tractatus.necessaryOnly,
-checks/Tractatus.lean,Recheck.Tractatus.sufficientOnly,
+checks/Tractatus.lean,Recheck.Tractatus.falseWithSense,
 checks/Tractatus.lean,Recheck.Tractatus.determinedByUsed,propext
 checks/Tractatus.lean,Recheck.Tractatus.bitCheck,propext
 checks/Tractatus.lean,Recheck.Tractatus.together,propext
@@ -1122,14 +1122,14 @@ checks/VellemanStudy.lean,Recheck.VellemanStudy.earlierBelief,
 checks/VellemanStudy.lean,Recheck.VellemanStudy.cannotStart,
 checks/VellemanStudy.lean,Recheck.VellemanStudy.oneGoesFirst,"propext, Classical.choice, Quot.sound"
 checks/VellemanStudy.lean,Recheck.VellemanStudy.withoutFirst,"propext, Classical.choice, Quot.sound"
-checks/WdL.lean,Recheck.WdL.retainingExactly,
-checks/WdL.lean,Recheck.WdL.twoCompletions,
-checks/WdL.lean,Recheck.WdL.survives,"Quot.sound, propext"
-checks/WdL.lean,Recheck.WdL.silenceAtAnyDepth,propext
-checks/WdL.lean,Recheck.WdL.anyAlphabet,"propext, Classical.choice, Quot.sound"
-checks/WdL.lean,Recheck.WdL.normalizedScale,"propext, Classical.choice, Quot.sound"
-checks/WdL.lean,Recheck.WdL.finiteOrOpenRank,"propext, Classical.choice, Quot.sound"
-checks/WdL.lean,Recheck.WdL.checkingNeighbours,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.theOppositeIncludedInTheRicherConcept,
+checks/WdL.lean,Recheck.WdL.vanishingInTheOther,
+checks/WdL.lean,Recheck.WdL.immediacyOfTheUnity,
+checks/WdL.lean,Recheck.WdL.manifoldInAnyAdmissibleIntuition,
+checks/WdL.lean,Recheck.WdL.oneNumberAndItsUnits,propext
+checks/WdL.lean,Recheck.WdL.equidistanceWhenTheUnitChanges,propext
+checks/WdL.lean,Recheck.WdL.namingADegreeAndCountingItsUnits,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.pitchAndLoudness,
 checks/WdL.lean,Recheck.WdL.leastReturn,"propext, Quot.sound"
 checks/WdL.lean,Recheck.WdL.middleDenominator,propext
 checks/WdL.lean,Recheck.WdL.sameEndpoints,"propext, Classical.choice, Quot.sound"
@@ -1147,28 +1147,28 @@ checks/WdL.lean,Recheck.WdL.linkedTests,propext
 checks/WdL.lean,Recheck.WdL.exactlyEnough,"propext, Classical.choice, Quot.sound"
 checks/WdL.lean,Recheck.WdL.oneBalance,propext
 checks/WdL.lean,Recheck.WdL.spanningChains,
-checks/WdL.lean,Recheck.WdL.reversedPair,propext
+checks/WdL.lean,Recheck.WdL.commonSeriesThroughActualSeparations,propext
 checks/WdL.lean,Recheck.WdL.twoLists,propext
 checks/WdL.lean,Recheck.WdL.fourthEntry,propext
 checks/WdL.lean,Recheck.WdL.entriesDiffer,
 checks/WdL.lean,Recheck.WdL.columnRatio,propext
 checks/WdL.lean,Recheck.WdL.sameCheckDistinctReadings,"propext, Classical.choice, Quot.sound"
-checks/WdL.lean,Recheck.WdL.otherEndpoint,
-checks/WdL.lean,Recheck.WdL.selectedLinks,
-checks/WdL.lean,Recheck.WdL.someFamilies,propext
-checks/WdL.lean,Recheck.WdL.noFailure,
-checks/WdL.lean,Recheck.WdL.fallibleUse,
-checks/WdL.lean,Recheck.WdL.standstill,
-checks/WdL.lean,Recheck.WdL.countedWear,"propext, Classical.choice, Quot.sound"
-checks/WdL.lean,Recheck.WdL.laterExhaustion,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.theNegativeItPositsAndSublates,
+checks/WdL.lean,Recheck.WdL.bothDeterminationsInTheReturnToGround,
+checks/WdL.lean,Recheck.WdL.aboveAndBelowInOneRelation,
+checks/WdL.lean,Recheck.WdL.theImplementBearsTheMechanicalAction,
+checks/WdL.lean,Recheck.WdL.finishedPurposeServingAFurtherPurpose,
+checks/WdL.lean,Recheck.WdL.appropriationTransformsTheObject,
+checks/WdL.lean,Recheck.WdL.externalConflictInTheInternalProcess,
+checks/WdL.lean,Recheck.WdL.anotherLivingIndividualAsObject,
 checks/WdL.lean,Recheck.WdL.properSome,"Classical.choice, propext, Quot.sound"
 checks/WdL.lean,Recheck.WdL.twoSubjects,
 checks/WdL.lean,Recheck.WdL.qualification,
 checks/WdL.lean,Recheck.WdL.firstMissing,"propext, Classical.choice, Quot.sound"
 checks/WdL.lean,Recheck.WdL.strengthOfWitness,
-checks/WdL.lean,Recheck.WdL.arbitraryLengths,
-checks/WdL.lean,Recheck.WdL.noEndlessRoute,"propext, Classical.choice, Quot.sound"
-checks/WdL.lean,Recheck.WdL.restartEverywhere,Classical.choice
+checks/WdL.lean,Recheck.WdL.theRestOfTheNeutralProduct,
+checks/WdL.lean,Recheck.WdL.oppositionPreservedInRest,
+checks/WdL.lean,Recheck.WdL.returnWithinTheOrganicShape,
 checks/WdL.lean,Recheck.WdL.constantAtDoubleRoot,"propext, Classical.choice, Quot.sound"
 checks/WdL.lean,Recheck.WdL.constantExample,"propext, Classical.choice, Quot.sound"
 checks/WeathersonStudy.lean,Recheck.WeathersonStudy.literal,

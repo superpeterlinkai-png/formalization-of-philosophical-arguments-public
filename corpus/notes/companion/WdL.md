@@ -4,167 +4,167 @@
 
 ## S1
 
-`Recheck.WdL.retainingExactly`　[Lean 声明与证明](../checks/WdL.lean#L10) · [原条 1446](../entries/07-WdL.md#1446)
+`Recheck.WdL.theOppositeIncludedInTheRicherConcept`　[Lean 声明与证明](../checks/WdL.lean#L10) · [原条 1446](../entries/07-WdL.md#1446)
 
-能取一种读法逐项恢复来源，且读法不分辨等内容结果，恰在凡否定结果逐项相同则来源也逐项相同时。
+若规定的否定含有所否定的规定及其对立面，而原先的规定尚不包含这一对立面，就有一项规定只在较丰富的结果中作为环节出现。
 
-**范围**　反向把所有相符来源的规定汇集起来。可逆性因而要求不许合并任何两个有差别的来源，强于仅仅留下痕迹。
+**范围**　第 25 页说新概念比先前的多出其否定或对立面。这里把多出解释为从前尚未列作环节。
 
 ~~~text
-∀ {F I : Type} (neg : (F → Prop) → I → Prop), (∃ (read : (I → Prop) → F → Prop), PhilosophyLean.HegelLogic.RetainsSource neg read) ↔ ∀ (p q : F → Prop), PhilosophyLean.HegelLogic.SameContent (neg p) (neg q) → PhilosophyLean.HegelLogic.SameContent p q
+∀ {X : Type} (contains : X → X → Prop) (first opposite result : X), contains result first → contains result opposite → ¬contains first opposite → contains result first ∧ result ≠ first ∧ ∃ (d : X), contains result d ∧ ¬contains first d
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {F I : Type} (neg : (F → Prop) → I → Prop), Iff (@Exists ((I → Prop) → F → Prop) fun (read : (I → Prop) → F → Prop) => @PhilosophyLean.HegelLogic.RetainsSource F I neg read) (∀ (p q : F → Prop), @PhilosophyLean.HegelLogic.SameContent I (neg p) (neg q) → @PhilosophyLean.HegelLogic.SameContent F p q)
+∀ {X : Type} (contains : X → X → Prop) (first opposite result : X), contains result first → contains result opposite → Not (contains first opposite) → And (contains result first) (And (@Ne X result first) (@Exists X fun (d : X) => And (contains result d) (Not (contains first d))))
 ~~~
 
 </details>
 
 ## S2
 
-`Recheck.WdL.twoCompletions`　[Lean 声明与证明](../checks/WdL.lean#L31) · [原条 1452](../entries/07-WdL.md#1452)
+`Recheck.WdL.vanishingInTheOther`　[Lean 声明与证明](../checks/WdL.lean#L18) · [原条 1452](../entries/07-WdL.md#1452)
 
-若有与无在已列规定上相同，则可作两幅图。两图都使每个出发项恰有一个去处，每一步都保全已列规定，其中一图让有与无双向互过，另一图不满足双向互过。
+若纯有与纯无在所列规定上相同，而每一项都立即消逝在自己的对方之中，那么从任一项看，消逝所至的对方都与它同样无规定。
 
-**范围**　对给定的任何两组等内容成立。若另禁止自返，只有两个位置时，反向去处已被强制，参 RevisitHegel.twoPositions。
+**范围**　第 44 页分别给出双方的无规定性和彼此消逝。证明从两句共同出发，保留「对方」所含的区别。
 
 ~~~text
-∀ {F : Type} (v : PhilosophyLean.HegelLogic.Pole → F → Prop), PhilosophyLean.HegelLogic.SameContent (v PhilosophyLean.HegelLogic.Pole.being) (v PhilosophyLean.HegelLogic.Pole.nothing) → let ok := fun (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) => (∀ (x : PhilosophyLean.HegelLogic.Pole), ∃ (y : PhilosophyLean.HegelLogic.Pole), r x y ∧ ∀ (z : PhilosophyLean.HegelLogic.Pole), r x z → z = y) ∧ ∀ (x y : PhilosophyLean.HegelLogic.Pole), r x y → PhilosophyLean.HegelLogic.SameContent (v x) (v y); ∃ (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop), ∃ (s : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop), ok r ∧ ok s ∧ PhilosophyLean.HegelLogic.BothWays r ∧ ¬PhilosophyLean.HegelLogic.BothWays s
+∀ {X F : Type} (v : X → F → Prop) (vanishesIn : X → X → Prop) (being nothing : X), being ≠ nothing → PhilosophyLean.HegelLogic.EmptyContent (v being) → PhilosophyLean.HegelLogic.EmptyContent (v nothing) → vanishesIn being nothing → vanishesIn nothing being → ∀ (x : X), x = being ∨ x = nothing → ∃ (y : X), x ≠ y ∧ vanishesIn x y ∧ PhilosophyLean.HegelLogic.EmptyContent (v y) ∧ PhilosophyLean.HegelLogic.SameContent (v x) (v y)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {F : Type} (v : PhilosophyLean.HegelLogic.Pole → F → Prop), @PhilosophyLean.HegelLogic.SameContent F (v PhilosophyLean.HegelLogic.Pole.being) (v PhilosophyLean.HegelLogic.Pole.nothing) → let ok := fun (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) => And (∀ (x : PhilosophyLean.HegelLogic.Pole), @Exists PhilosophyLean.HegelLogic.Pole fun (y : PhilosophyLean.HegelLogic.Pole) => And (r x y) (∀ (z : PhilosophyLean.HegelLogic.Pole), r x z → @Eq PhilosophyLean.HegelLogic.Pole z y)) (∀ (x y : PhilosophyLean.HegelLogic.Pole), r x y → @PhilosophyLean.HegelLogic.SameContent F (v x) (v y)); @Exists (PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) fun (r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) => @Exists (PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) fun (s : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop) => And (ok r) (And (ok s) (And (PhilosophyLean.HegelLogic.BothWays r) (Not (PhilosophyLean.HegelLogic.BothWays s))))
+∀ {X F : Type} (v : X → F → Prop) (vanishesIn : X → X → Prop) (being nothing : X), @Ne X being nothing → @PhilosophyLean.HegelLogic.EmptyContent F (v being) → @PhilosophyLean.HegelLogic.EmptyContent F (v nothing) → vanishesIn being nothing → vanishesIn nothing being → ∀ (x : X), Or (@Eq X x being) (@Eq X x nothing) → @Exists X fun (y : X) => And (@Ne X x y) (And (vanishesIn x y) (And (@PhilosophyLean.HegelLogic.EmptyContent F (v y)) (@PhilosophyLean.HegelLogic.SameContent F (v x) (v y))))
 ~~~
 
 </details>
 
 ## S3
 
-`Recheck.WdL.survives`　[Lean 声明与证明](../checks/WdL.lean#L54) · [原条 1469](../entries/07-WdL.md#1469)
+`Recheck.WdL.immediacyOfTheUnity`　[Lean 声明与证明](../checks/WdL.lean#L30) · [原条 1469](../entries/07-WdL.md#1469)
 
-锁定发生和消逝这两个方向，能从保留下来的环节回读一项判断，恰在换一个方向不改变判断时。
+若扬弃使环节失去其原有的直接性而保存它，那么有、无一同被扬弃时，新的统一虽有直接性，两环节都保存在内，却已各失其独立的直接性。
 
-**范围**　判断只须在确为方向的有序对上读对。刻画去掉方向的代价，未从环节集合中推出定有。
+**范围**　按第 57 页末和第 58 页附注，把结果的直接性系于统一，把曾经独立的直接性系于各个环节。
 
 ~~~text
-∀ {r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop}, PhilosophyLean.HegelLogic.BothWays r → ∀ (p : PhilosophyLean.HegelLogic.Pole × PhilosophyLean.HegelLogic.Pole → Prop), (∃ (read : (PhilosophyLean.HegelLogic.Pole → Prop) → Prop), ∀ (d : PhilosophyLean.HegelLogic.Pole × PhilosophyLean.HegelLogic.Pole), PhilosophyLean.HegelLogic.IsDirection r d → (read (PhilosophyLean.HegelLogic.MomentsOf d) ↔ p d)) ↔ (p (PhilosophyLean.HegelLogic.Pole.being, PhilosophyLean.HegelLogic.Pole.nothing) ↔ p (PhilosophyLean.HegelLogic.Pole.nothing, PhilosophyLean.HegelLogic.Pole.being))
+∀ {X : Type} (keptIn sublatedIn : X → X → Prop) (immediateOnItsOwn immediateUnity : X → Prop) (being nothing result : X), (∀ (m r : X), sublatedIn m r → keptIn m r ∧ ¬immediateOnItsOwn m) → sublatedIn being result → sublatedIn nothing result → immediateUnity result → immediateUnity result ∧ keptIn being result ∧ keptIn nothing result ∧ ¬(immediateOnItsOwn being ∨ immediateOnItsOwn nothing)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {r : PhilosophyLean.HegelLogic.Pole → PhilosophyLean.HegelLogic.Pole → Prop}, PhilosophyLean.HegelLogic.BothWays r → ∀ (p : Prod PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole → Prop), Iff (@Exists ((PhilosophyLean.HegelLogic.Pole → Prop) → Prop) fun (read : (PhilosophyLean.HegelLogic.Pole → Prop) → Prop) => ∀ (d : Prod PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole), PhilosophyLean.HegelLogic.IsDirection r d → Iff (read (PhilosophyLean.HegelLogic.MomentsOf d)) (p d)) (Iff (p (@Prod.mk PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole.being PhilosophyLean.HegelLogic.Pole.nothing)) (p (@Prod.mk PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole PhilosophyLean.HegelLogic.Pole.nothing PhilosophyLean.HegelLogic.Pole.being)))
+∀ {X : Type} (keptIn sublatedIn : X → X → Prop) (immediateOnItsOwn immediateUnity : X → Prop) (being nothing result : X), (∀ (m r : X), sublatedIn m r → And (keptIn m r) (Not (immediateOnItsOwn m))) → sublatedIn being result → sublatedIn nothing result → immediateUnity result → And (immediateUnity result) (And (keptIn being result) (And (keptIn nothing result) (Not (Or (immediateOnItsOwn being) (immediateOnItsOwn nothing)))))
 ~~~
 
 </details>
 
 ## S4
 
-`Recheck.WdL.silenceAtAnyDepth`　[Lean 声明与证明](../checks/WdL.lean#L77) · [原条 1517](../entries/07-WdL.md#1517)
+`Recheck.WdL.manifoldInAnyAdmissibleIntuition`　[Lean 声明与证明](../checks/WdL.lean#L43) · [原条 1517](../entries/07-WdL.md#1517)
 
-若一个判断在给定全无标记的历程上正确地判为处处无标记，无论查到第几项，它都不能仅根据这份有限记录保证对所有相同记录的历程判对。
+若能据某一知觉判定绝对单纯，就须排除对象在任何可能直观中的杂多。若还有一种直观容许杂多，眼前一次未意识到杂多便不能承担该判定。
 
-**范围**　这里的全无标记不是关于一切可能直观的模态断定。反例只让一个未检查的位置出现标记。
+**范围**　从康德反题第二句补出所说的「不可能」所及的范围，见 AA III 303，第 3–22 行。
 
 ~~~text
-∀ (x : PhilosophyLean.HegelLogic.PureQuantity.Trace), (∀ (i : Nat), x i = false) → ∀ (n : Nat), ∃ (y : PhilosophyLean.HegelLogic.PureQuantity.Trace), PhilosophyLean.HegelLogic.PureQuantity.record n y = PhilosophyLean.HegelLogic.PureQuantity.record n x ∧ (∃ (j : Nat), y j = true) ∧ ¬∀ (z : PhilosophyLean.HegelLogic.PureQuantity.Trace), PhilosophyLean.HegelLogic.PureQuantity.record n z = PhilosophyLean.HegelLogic.PureQuantity.record n x → ∀ (j : Nat), z j = false
+∀ {X I : Type} (perceptionOf possibleIntuitionOf : I → X → Prop) (manifold awareOfManifold certifies : I → Prop), (∀ (p : I) (x : X), perceptionOf p x → certifies p → ∀ (i : I), possibleIntuitionOf i x → ¬manifold i) → ∀ (p : I) (x : X), perceptionOf p x → ¬awareOfManifold p → (∃ (i : I), possibleIntuitionOf i x ∧ manifold i) → ¬awareOfManifold p ∧ ¬certifies p
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (x : PhilosophyLean.HegelLogic.PureQuantity.Trace), (∀ (i : Nat), @Eq Bool (x i) false) → ∀ (n : Nat), @Exists PhilosophyLean.HegelLogic.PureQuantity.Trace fun (y : PhilosophyLean.HegelLogic.PureQuantity.Trace) => And (@Eq (List Bool) (PhilosophyLean.HegelLogic.PureQuantity.record n y) (PhilosophyLean.HegelLogic.PureQuantity.record n x)) (And (@Exists Nat fun (j : Nat) => @Eq Bool (y j) true) (Not (∀ (z : PhilosophyLean.HegelLogic.PureQuantity.Trace), @Eq (List Bool) (PhilosophyLean.HegelLogic.PureQuantity.record n z) (PhilosophyLean.HegelLogic.PureQuantity.record n x) → ∀ (j : Nat), @Eq Bool (z j) false)))
+∀ {X I : Type} (perceptionOf possibleIntuitionOf : I → X → Prop) (manifold awareOfManifold certifies : I → Prop), (∀ (p : I) (x : X), perceptionOf p x → certifies p → ∀ (i : I), possibleIntuitionOf i x → Not (manifold i)) → ∀ (p : I) (x : X), perceptionOf p x → Not (awareOfManifold p) → (@Exists I fun (i : I) => And (possibleIntuitionOf i x) (manifold i)) → And (Not (awareOfManifold p)) (Not (certifies p))
 ~~~
 
 </details>
 
 ## S5
 
-`Recheck.WdL.anyAlphabet`　[Lean 声明与证明](../checks/WdL.lean#L85) · [原条 1526](../entries/07-WdL.md#1526)
+`Recheck.WdL.oneNumberAndItsUnits`　[Lean 声明与证明](../checks/WdL.lean#L55) · [原条 1526](../entries/07-WdL.md#1526)
 
-任取一组标志，固定一份已有记录，对每个标志都有仍在原支内且以它为下一项的延续。两条这样的延续到下一层仍同支，恰在下一项相同。
+令同一个一重复 n 次。再把这一整个数作为一个单位时，外层只数一次。展开这一个单位，所得的一仍为 n 个。
 
-**范围**　分支数由标志类型给出。这里将二分推广到任意标志，每个标志均能使用仍是模型的许可。
+**范围**　以两层有限列举分别写第 126 页「一个十」中的一个整体和十个一。
 
 ~~~text
-∀ {A : Type} (x : Nat → A) (n : Nat), let agree := fun (m : Nat) (u v : Nat → A) => ∀ (i : Nat), i < m → u i = v i; (∀ (a : A), ∃ (y : Nat → A), agree n y x ∧ y n = a) ∧ ∀ (y z : Nat → A), agree n y x → agree n z x → (agree (n + 1) y z ↔ y n = z n)
+∀ {X : Type} (u : X) (n : Nat), let units := List.replicate n u; [units].length = 1 ∧ [units].join.length = n
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A : Type} (x : Nat → A) (n : Nat), let agree := fun (m : Nat) (u v : Nat → A) => ∀ (i : Nat), @LT.lt Nat instLTNat i m → @Eq A (u i) (v i); And (∀ (a : A), @Exists (Nat → A) fun (y : Nat → A) => And (agree n y x) (@Eq A (y n) a)) (∀ (y z : Nat → A), agree n y x → agree n z x → Iff (agree (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) y z) (@Eq A (y n) (z n)))
+∀ {X : Type} (u : X) (n : Nat), let units := @List.replicate X n u; And (@Eq Nat (@List.length (List X) (@List.cons (List X) units (@List.nil (List X)))) 1) (@Eq Nat (@List.length X (@List.join X (@List.cons (List X) units (@List.nil (List X))))) n)
 ~~~
 
 </details>
 
 ## S6
 
-`Recheck.WdL.normalizedScale`　[Lean 声明与证明](../checks/WdL.lean#L102) · [原条 1535](../entries/07-WdL.md#1535)
+`Recheck.WdL.equidistanceWhenTheUnitChanges`　[Lean 声明与证明](../checks/WdL.lean#L62) · [原条 1535](../entries/07-WdL.md#1535)
 
-若第一套自然数读数 d 取遍所有自然数，每个在 d 下成立的加法关系在读数 e 下也成立，且有一项在两套读数中同为一，则两套读数逐项相等。
+只要各圆周点离中心等距，把所有距离同乘一个正整数后仍等距。若再从所得的等距回读，正倍数可以约去。
 
-**范围**　这里只要求和式沿一个方向保持，不需另给单射性。充足的可实现量和共同的单位都另行说明。
+**范围**　第 128 页先举圆的等距，再讲边数。这里计算等距在共同换单位时的保持。
 
 ~~~text
-∀ {X : Type} (d e : X → Nat), (∀ (n : Nat), ∃ (x : X), d x = n) → (∀ (x y z : X), d z = d x + d y → e z = e x + e y) → ∀ (u : X), d u = 1 → e u = 1 → ∀ (x : X), d x = e x
+∀ {X : Type} (onCircle : X → Prop) (distanceFromCentre : X → Nat) (k : Nat), 0 < k → ((∀ (x y : X), onCircle x → onCircle y → k * distanceFromCentre x = k * distanceFromCentre y) ↔ ∀ (x y : X), onCircle x → onCircle y → distanceFromCentre x = distanceFromCentre y)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (d e : X → Nat), (∀ (n : Nat), @Exists X fun (x : X) => @Eq Nat (d x) n) → (∀ (x y z : X), @Eq Nat (d z) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (d x) (d y)) → @Eq Nat (e z) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (e x) (e y))) → ∀ (u : X), @Eq Nat (d u) 1 → @Eq Nat (e u) 1 → ∀ (x : X), @Eq Nat (d x) (e x)
+∀ {X : Type} (onCircle : X → Prop) (distanceFromCentre : X → Nat) (k : Nat), @LT.lt Nat instLTNat 0 k → Iff (∀ (x y : X), onCircle x → onCircle y → @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k (distanceFromCentre x)) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) k (distanceFromCentre y))) (∀ (x y : X), onCircle x → onCircle y → @Eq Nat (distanceFromCentre x) (distanceFromCentre y))
 ~~~
 
 </details>
 
 ## S7
 
-`Recheck.WdL.finiteOrOpenRank`　[Lean 声明与证明](../checks/WdL.lean#L121) · [原条 1542](../entries/07-WdL.md#1542)
+`Recheck.WdL.namingADegreeAndCountingItsUnits`　[Lean 声明与证明](../checks/WdL.lean#L71) · [原条 1542](../entries/07-WdL.md#1542)
 
-两种编号的严格比较一致，且每个已有的正编号之前都有紧邻的前一级，便逐处同号。
+第十度、第二十度各是一个度。若把十和二十写成相应个数的单位，列出的单位总数各不同于指明一个度时所数的项数。
 
-**范围**　不要求无穷多个等级，也不预设每级只有一个对象。补上每一个已有正编号的前一级才保证从零起不跳级。
+**范围**　按第 133 页区别用以说出某度的数和同时数出几个度。
 
 ~~~text
-∀ {X : Type} (i j : X → Nat), (∀ (a b : X), i a < i b ↔ j a < j b) → (∀ (x : X) (n : Nat), i x = n + 1 → ∃ (y : X), i y = n) → (∀ (x : X) (n : Nat), j x = n + 1 → ∃ (y : X), j y = n) → ∀ (x : X), i x = j x
+∀ {X F : Type} (degree : X) (u : F) (n : Nat), n = 10 ∨ n = 20 → [degree].length = 1 ∧ (List.replicate n u).length = n ∧ [degree].length < (List.replicate n u).length
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (i j : X → Nat), (∀ (a b : X), Iff (@LT.lt Nat instLTNat (i a) (i b)) (@LT.lt Nat instLTNat (j a) (j b))) → (∀ (x : X) (n : Nat), @Eq Nat (i x) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) → @Exists X fun (y : X) => @Eq Nat (i y) n) → (∀ (x : X) (n : Nat), @Eq Nat (j x) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1) → @Exists X fun (y : X) => @Eq Nat (j y) n) → ∀ (x : X), @Eq Nat (i x) (j x)
+∀ {X F : Type} (degree : X) (u : F) (n : Nat), Or (@Eq Nat n 10) (@Eq Nat n 20) → And (@Eq Nat (@List.length X (@List.cons X degree (@List.nil X))) 1) (And (@Eq Nat (@List.length F (@List.replicate F n u)) n) (@LT.lt Nat instLTNat (@List.length X (@List.cons X degree (@List.nil X))) (@List.length F (@List.replicate F n u))))
 ~~~
 
 </details>
 
 ## S8
 
-`Recheck.WdL.checkingNeighbours`　[Lean 声明与证明](../checks/WdL.lean#L141) · [原条 1549](../entries/07-WdL.md#1549)
+`Recheck.WdL.pitchAndLoudness`　[Lean 声明与证明](../checks/WdL.lean#L79) · [原条 1549](../entries/07-WdL.md#1549)
 
-指标随自然数度数不减时，相邻两度的读数总不同，等价于较低和较高度数读数总不同。
+原文接着分别说高音有更多振动，响声能传到更远处。按前一关系，振动次数相同排除音高严格较高。按后一关系，可听范围相同排除严格较响。
 
-**范围**　单调性用在从相邻比较到跨级比较的方向。若用奇偶交替的指标，相邻可分而隔一级便相同。
+**范围**　取第 137 页的两个比较，各用各的外延表现。次数按同长时段计。
 
 ~~~text
-∀ (read : Nat → Nat), (∀ (n : Nat), read n ≤ read (n + 1)) → ((∀ (n : Nat), read n ≠ read (n + 1)) ↔ ∀ (a b : Nat), a < b → read a ≠ read b)
+∀ {X : Type} (higher louder : X → X → Prop) (vibrations range : X → Nat), (∀ (a b : X), higher a b → vibrations b < vibrations a) → (∀ (a b : X), louder a b → range b < range a) → ∀ (a b : X), (vibrations a = vibrations b → ¬higher a b) ∧ (range a = range b → ¬louder a b)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (read : Nat → Nat), (∀ (n : Nat), @LE.le Nat instLENat (read n) (read (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))) → Iff (∀ (n : Nat), @Ne Nat (read n) (read (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))) (∀ (a b : Nat), @LT.lt Nat instLTNat a b → @Ne Nat (read a) (read b))
+∀ {X : Type} (higher louder : X → X → Prop) (vibrations range : X → Nat), (∀ (a b : X), higher a b → @LT.lt Nat instLTNat (vibrations b) (vibrations a)) → (∀ (a b : X), louder a b → @LT.lt Nat instLTNat (range b) (range a)) → ∀ (a b : X), And (@Eq Nat (vibrations a) (vibrations b) → Not (higher a b)) (@Eq Nat (range a) (range b) → Not (louder a b))
 ~~~
 
 </details>
 
 ## S9
 
-`Recheck.WdL.leastReturn`　[Lean 声明与证明](../checks/WdL.lean#L161) · [原条 1579](../entries/07-WdL.md#1579)
+`Recheck.WdL.leastReturn`　[Lean 声明与证明](../checks/WdL.lean#L91) · [原条 1579](../entries/07-WdL.md#1579)
 
 七分之二的除法余数每六步复原，并且一至五步都不能使所有余数复原。
 
@@ -184,7 +184,7 @@ And (∀ (n : Nat), @Eq Nat (PhilosophyLean.HegelLogic.InfiniteMath.rest (@HAdd.
 
 ## S10
 
-`Recheck.WdL.middleDenominator`　[Lean 声明与证明](../checks/WdL.lean#L171) · [原条 1594](../entries/07-WdL.md#1594)
+`Recheck.WdL.middleDenominator`　[Lean 声明与证明](../checks/WdL.lean#L101) · [原条 1594](../entries/07-WdL.md#1594)
 
 只要中间比的分母为正，交叉相乘的相等就能沿它传递。
 
@@ -204,11 +204,11 @@ And (∀ (n : Nat), @Eq Nat (PhilosophyLean.HegelLogic.InfiniteMath.rest (@HAdd.
 
 ## S11
 
-`Recheck.WdL.sameEndpoints`　[Lean 声明与证明](../checks/WdL.lean#L183) · [原条 1600](../entries/07-WdL.md#1600)
+`Recheck.WdL.sameEndpoints`　[Lean 声明与证明](../checks/WdL.lean#L113) · [原条 1600](../entries/07-WdL.md#1600)
 
 如以同一对端点计算，把中点写作起点加半个增量，则对称差与从起点向前所取的差恒等。
 
-**范围**　两倍中点为 2x+a、2y+b，等式同乘四避免取整。原反例在同一字母下改用了不同端点。
+**范围**　两倍中点为 2x+a、2y+b，等式同乘四避免取整。第 172–173 页所质疑的等式在同一字母下改用了不同端点。
 
 ~~~text
 ∀ (x y a b : Int), let X := 2 * x + a; let Y := 2 * y + b; (X + a) * (Y + b) - (X - a) * (Y - b) = 4 * ((x + a) * (y + b) - x * y)
@@ -224,7 +224,7 @@ And (∀ (n : Nat), @Eq Nat (PhilosophyLean.HegelLogic.InfiniteMath.rest (@HAdd.
 
 ## S12
 
-`Recheck.WdL.widthBounds`　[Lean 声明与证明](../checks/WdL.lean#L202) · [原条 1585](../entries/07-WdL.md#1585)
+`Recheck.WdL.widthBounds`　[Lean 声明与证明](../checks/WdL.lean#L132) · [原条 1585](../entries/07-WdL.md#1585)
 
 对满足 d\>0、x²+y²=8xd 的自然数 x、y、d，有 12xd ≤ x²+y²+36d²，且去分母后的距离平方 x²+y²+36d²−12xd 介于 4d² 与 36d² 之间，含两端。(0,0,1) 和 (8,0,1) 都满足外圆条件，距离平方分别为 36、4。
 
@@ -244,7 +244,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S13
 
-`Recheck.WdL.outerFamily`　[Lean 声明与证明](../checks/WdL.lean#L225) · [原条 1585](../entries/07-WdL.md#1585)
+`Recheck.WdL.outerFamily`　[Lean 声明与证明](../checks/WdL.lean#L155) · [原条 1585](../entries/07-WdL.md#1585)
 
 任给自然数 n，分母取 n²+1，两个坐标的分子取 8n² 和 8n，便在外圆上，并且到内圆心的距离平方为 4+32/(n²+1)。
 
@@ -264,7 +264,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S14
 
-`Recheck.WdL.separateWidths`　[Lean 声明与证明](../checks/WdL.lean#L253) · [原条 1586](../entries/07-WdL.md#1586)
+`Recheck.WdL.separateWidths`　[Lean 声明与证明](../checks/WdL.lean#L183) · [原条 1586](../entries/07-WdL.md#1586)
 
 任意 m 小于 n，第 m 条射线上的间距严格超过某个正有理数，第 n 条不超过同一数。
 
@@ -284,7 +284,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S15
 
-`Recheck.WdL.widthTest`　[Lean 声明与证明](../checks/WdL.lean#L283) · [原条 1586](../entries/07-WdL.md#1586)
+`Recheck.WdL.widthTest`　[Lean 声明与证明](../checks/WdL.lean#L213) · [原条 1586](../entries/07-WdL.md#1586)
 
 任取自然数 n、p、q，令 d=n²+1。则 (p+q)²d² 严格小于 distance2(8n²,8n,d) 乘 q²，当且仅当判据 widerThan(n,p,q) 成立。
 
@@ -304,7 +304,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S16
 
-`Recheck.WdL.nearNarrowEnd`　[Lean 声明与证明](../checks/WdL.lean#L293) · [原条 1586](../entries/07-WdL.md#1586)
+`Recheck.WdL.nearNarrowEnd`　[Lean 声明与证明](../checks/WdL.lean#L223) · [原条 1586](../entries/07-WdL.md#1586)
 
 任给自然数 k，都可取 N，使对每一对 N ≤ m \< n，m²+1 和 n²+1 都大于 64k，且有正整数 p、q，使第 m 条射线的间距大于 p/q，第 n 条的间距却不大于它。
 
@@ -324,7 +324,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S17
 
-`Recheck.WdL.endDistance`　[Lean 声明与证明](../checks/WdL.lean#L308) · [原条 1586](../entries/07-WdL.md#1586)
+`Recheck.WdL.endDistance`　[Lean 声明与证明](../checks/WdL.lean#L238) · [原条 1586](../entries/07-WdL.md#1586)
 
 任取自然数 n，令 d=n²+1、x=8n²、y=8n，则 x ≤ 8d 且 (8d−x)²+y²=64d。
 
@@ -344,7 +344,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S18
 
-`Recheck.WdL.productBoundary`　[Lean 声明与证明](../checks/WdL.lean#L320) · [原条 1612](../entries/07-WdL.md#1612)
+`Recheck.WdL.productBoundary`　[Lean 声明与证明](../checks/WdL.lean#L250) · [原条 1612](../entries/07-WdL.md#1612)
 
 任取自然数 a、b、c、d、k、m。若 c、b、d、k 为正且 acm=kbd，则 a、m 也为正。此时 am 小于 kb 等价于 d 小于 c，am 等于 kb 等价于 c=d，am 大于 kb 等价于 c 小于 d。
 
@@ -364,7 +364,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S19
 
-`Recheck.WdL.noProductCeiling`　[Lean 声明与证明](../checks/WdL.lean#L340) · [原条 1615](../entries/07-WdL.md#1615)
+`Recheck.WdL.noProductCeiling`　[Lean 声明与证明](../checks/WdL.lean#L270) · [原条 1615](../entries/07-WdL.md#1615)
 
 对任何正整数积 q 和任意自然数上界 n，一边可取 q(n+2)，另一边取 1/(n+2)，前者同时大于 n 和 q。
 
@@ -384,7 +384,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S20
 
-`Recheck.WdL.differentRemainders`　[Lean 声明与证明](../checks/WdL.lean#L348) · [原条 1615](../entries/07-WdL.md#1615)
+`Recheck.WdL.differentRemainders`　[Lean 声明与证明](../checks/WdL.lean#L278) · [原条 1615](../entries/07-WdL.md#1615)
 
 任给正自然数 q。对每个自然数 n，取第一项 q(n+1)/(n+2)，它小于 q，与 q/(n+2) 相加得 q，与 (n+2)/(n+1) 相乘也得 q。这里 n+2 等于 (n+1)+1，对每个给定正分数都有一道界，往后所有 n 的 1/(n+1) 都小于它。
 
@@ -404,11 +404,11 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S21
 
-`Recheck.WdL.propagateRatio`　[Lean 声明与证明](../checks/WdL.lean#L374) · [原条 1642](../entries/07-WdL.md#1642)
+`Recheck.WdL.propagateRatio`　[Lean 声明与证明](../checks/WdL.lean#L304) · [原条 1642](../entries/07-WdL.md#1642)
 
 给定两行自然数 f、g，且 g 各列为正。若沿每条允许比较的边保持的判断在所有列都相同，且沿每条边 f 与 g 的比例相同，则任意两列上 f 与 g 的比例相同。
 
-**范围**　固定一列作参照，问其余各列能否给出同一比例。用中间列消去一个正因数。
+**范围**　固定一列作参照，用中间列消去一个正因数，把比例传递到其余各列。
 
 ~~~text
 ∀ {B : Type} (f g : B → Nat), (∀ (j : B), 0 < g j) → ∀ (R : B → B → Prop), Recheck.WdL.spanning R → (∀ (j l : B), R j l → f j * g l = f l * g j) → ∀ (j l : B), f j * g l = f l * g j
@@ -424,7 +424,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S22
 
-`Recheck.WdL.linkedTests`　[Lean 声明与证明](../checks/WdL.lean#L388) · [原条 1642](../entries/07-WdL.md#1642)
+`Recheck.WdL.linkedTests`　[Lean 声明与证明](../checks/WdL.lean#L318) · [原条 1642](../entries/07-WdL.md#1642)
 
 表中各格为正。可比较的列对连通，每个这样的列对所能比较的行对也连通。只在这些交叉上作全量交换检验，已经等价于全表有共同的比例。
 
@@ -444,7 +444,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S23
 
-`Recheck.WdL.exactlyEnough`　[Lean 声明与证明](../checks/WdL.lean#L407) · [原条 1643](../entries/07-WdL.md#1643)
+`Recheck.WdL.exactlyEnough`　[Lean 声明与证明](../checks/WdL.lean#L337) · [原条 1643](../entries/07-WdL.md#1643)
 
 若每个列对一旦入选便比较全部行，那么列的连通性也是必要的。它恰等价于所有两行正表只要通过已选检验便全表成比例。
 
@@ -464,7 +464,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S24
 
-`Recheck.WdL.oneBalance`　[Lean 声明与证明](../checks/WdL.lean#L427) · [原条 1642](../entries/07-WdL.md#1642)
+`Recheck.WdL.oneBalance`　[Lean 声明与证明](../checks/WdL.lean#L357) · [原条 1642](../entries/07-WdL.md#1642)
 
 若系数表各项都是正自然数，则固定任意两行两列，该交叉满足交换的全称条件，当且仅当能找到同一对正自然数用量，使两行各自配平。
 
@@ -484,7 +484,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S25
 
-`Recheck.WdL.spanningChains`　[Lean 声明与证明](../checks/WdL.lean#L448) · [原条 1643](../entries/07-WdL.md#1643)
+`Recheck.WdL.spanningChains`　[Lean 声明与证明](../checks/WdL.lean#L378) · [原条 1643](../entries/07-WdL.md#1643)
 
 一切沿可比对保持的判断处处一致，恰在从任一点都可以正向或反向沿这些对走有限步到任一点时。
 
@@ -504,27 +504,27 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S26
 
-`Recheck.WdL.reversedPair`　[Lean 声明与证明](../checks/WdL.lean#L462) · [原条 1642](../entries/07-WdL.md#1642)
+`Recheck.WdL.commonSeriesThroughActualSeparations`　[Lean 声明与证明](../checks/WdL.lean#L392) · [原条 1643](../entries/07-WdL.md#1643)
 
-在给定的正数表内，同一交叉把两列颠倒来验，与原来的检验等价。
+取若干可以把各列接起来的列对。每一对上若任意两行都有一次分离，且各次都给出完全换配的两条中和等式，正数表的任两行就在全体列上成比例。
 
-**范围**　只交换正份数的次序。费舍尔还有一个经验性的主张，反过来作比较总是可行。这个等价式没有断定可行性。
+**范围**　第 213 页原有「若发生分离」的限制。此处把实际分离的范围列作条件，先用同一次分离推出比例，再经共同列传递。
 
 ~~~text
-∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), 0 < t i j) → ∀ (i k : A) (j l : B), PhilosophyLean.HegelLogic.RealMeasure.exchangeAt t i k j l ↔ PhilosophyLean.HegelLogic.RealMeasure.exchangeAt t i k l j
+∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), 0 < t i j) → ∀ (cols : B → B → Prop), Recheck.WdL.spanning cols → ∀ (separates : A → A → B → B → Nat → Nat → Prop), (∀ (i k : A) (j l : B) (u v : Nat), separates i k j l u v → t i j * u = t i l * v ∧ t k l * v = t k j * u) → (∀ (j l : B), cols j l → ∀ (i k : A), ∃ (u : Nat), ∃ (v : Nat), 0 < u ∧ 0 < v ∧ separates i k j l u v) → PhilosophyLean.HegelLogic.RealMeasure.commonSeries t
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), @LT.lt Nat instLTNat 0 (t i j)) → ∀ (i k : A) (j l : B), Iff (@PhilosophyLean.HegelLogic.RealMeasure.exchangeAt A B t i k j l) (@PhilosophyLean.HegelLogic.RealMeasure.exchangeAt A B t i k l j)
+∀ {A B : Type} (t : A → B → Nat), (∀ (i : A) (j : B), @LT.lt Nat instLTNat 0 (t i j)) → ∀ (cols : B → B → Prop), @Recheck.WdL.spanning B cols → ∀ (separates : A → A → B → B → Nat → Nat → Prop), (∀ (i k : A) (j l : B) (u v : Nat), separates i k j l u v → And (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t i j) u) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t i l) v)) (@Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t k l) v) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (t k j) u))) → (∀ (j l : B), cols j l → ∀ (i k : A), @Exists Nat fun (u : Nat) => @Exists Nat fun (v : Nat) => And (@LT.lt Nat instLTNat 0 u) (And (@LT.lt Nat instLTNat 0 v) (separates i k j l u v))) → @PhilosophyLean.HegelLogic.RealMeasure.commonSeries A B t
 ~~~
 
 </details>
 
 ## S27
 
-`Recheck.WdL.twoLists`　[Lean 声明与证明](../checks/WdL.lean#L469) · [原条 1639](../entries/07-WdL.md#1639)
+`Recheck.WdL.twoLists`　[Lean 声明与证明](../checks/WdL.lean#L409) · [原条 1639](../entries/07-WdL.md#1639)
 
 有基准行列的正整数表处处成比例，恰在可以给每行一个正数、每列一个正数和一个公共正倍数，让每格乘该倍数等于相应行列两数相乘时。
 
@@ -544,7 +544,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S28
 
-`Recheck.WdL.fourthEntry`　[Lean 声明与证明](../checks/WdL.lean#L486) · [原条 1642](../entries/07-WdL.md#1642)
+`Recheck.WdL.fourthEntry`　[Lean 声明与证明](../checks/WdL.lean#L426) · [原条 1642](../entries/07-WdL.md#1642)
 
 任给正自然数 a、b、c，(bc,a) 表示正比。自然数对 (d,e) 与它等比当且仅当 ad=bce。存在自然数 d 使 ad=bc，当且仅当 a 整除 bc，且任意两个满足此式的自然数都相等。
 
@@ -564,7 +564,7 @@ And (∀ (x y d : Nat), Recheck.WdL.outer x y d → And (@LE.le Nat instLENat (@
 
 ## S29
 
-`Recheck.WdL.entriesDiffer`　[Lean 声明与证明](../checks/WdL.lean#L501) · [原条 1639](../entries/07-WdL.md#1639)
+`Recheck.WdL.entriesDiffer`　[Lean 声明与证明](../checks/WdL.lean#L441) · [原条 1639](../entries/07-WdL.md#1639)
 
 碱列八项，德本和法本的酸列各十三项，三列各项皆为正。两份酸列前十一项相同，第十二项德本为 1583、法本为 1683，其余项相同。
 
@@ -584,7 +584,7 @@ And (@Eq Nat (@List.length Nat Recheck.WdL.baseColumn) 8) (And (@Eq Nat (@List.l
 
 ## S30
 
-`Recheck.WdL.columnRatio`　[Lean 声明与证明](../checks/WdL.lean#L510) · [原条 1639](../entries/07-WdL.md#1639)
+`Recheck.WdL.columnRatio`　[Lean 声明与证明](../checks/WdL.lean#L450) · [原条 1639](../entries/07-WdL.md#1639)
 
 对任意正自然数 a、b、c、d，(ad)/(ba) 和 (cd)/(bc) 都是正比，二者相等，且前一个等于 d/b。
 
@@ -604,7 +604,7 @@ And (@Eq Nat (@List.length Nat Recheck.WdL.baseColumn) 8) (And (@Eq Nat (@List.l
 
 ## S31
 
-`Recheck.WdL.sameCheckDistinctReadings`　[Lean 声明与证明](../checks/WdL.lean#L518) · [原条 1639](../entries/07-WdL.md#1639)
+`Recheck.WdL.sameCheckDistinctReadings`　[Lean 声明与证明](../checks/WdL.lean#L458) · [原条 1639](../entries/07-WdL.md#1639)
 
 两个版本都能给出 859 比 1605。逐格比较时，任何正的碱列数为分母，1583 与 1683 所给的值都不同，法文本的读数较大。
 
@@ -624,167 +624,167 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S32
 
-`Recheck.WdL.otherEndpoint`　[Lean 声明与证明](../checks/WdL.lean#L529) · [原条 1683](../entries/07-WdL.md#1683)
+`Recheck.WdL.theNegativeItPositsAndSublates`　[Lean 声明与证明](../checks/WdL.lean#L469) · [原条 1683](../entries/07-WdL.md#1683)
 
-若 p 恰由经 r 通到 q 的项组成，q 恰由 p 经 r 通到的项组成，且两类相斥，则对每个属于 q 的 y，都有异于 y 的 x 属于 p 且 r(x,y) 成立。
+在排除中被设为否定者的正是反思自己的规定。若扬弃这种被设定性就是返回自身，则能指出一个既由排除所设、又在同一反思中被扬弃的规定。
 
-**范围**　用定义的另一半，保留有向次序，不要求关系可以倒转。
+**范围**　取 GW 11 第 281 页「它设定自己为否定者」与「这个否定者正是它所扬弃的」两处的同一指称。
 
 ~~~text
-∀ {X : Type} {r : X → X → Prop} {p q : X → Prop}, PhilosophyLean.HegelLogic.Relational r p q → PhilosophyLean.HegelLogic.Excludes p q → ∀ (y : X), q y → ∃ (x : X), p x ∧ x ≠ y ∧ r x y
+∀ {X F : Type} (excluding : X → Prop) (positsAsNegative cancels : X → F → Prop) (returns : X → Prop), (∀ (x : X), excluding x → ∃ (d : F), positsAsNegative x d) → (∀ (x : X) (d : F), excluding x → positsAsNegative x d → cancels x d) → (∀ (x : X) (d : F), positsAsNegative x d → cancels x d → returns x) → ∀ (x : X), excluding x → (∃ (d : F), positsAsNegative x d ∧ cancels x d) ∧ returns x
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} {r : X → X → Prop} {p q : X → Prop}, @PhilosophyLean.HegelLogic.Relational X r p q → @PhilosophyLean.HegelLogic.Excludes X p q → ∀ (y : X), q y → @Exists X fun (x : X) => And (p x) (And (@Ne X x y) (r x y))
+∀ {X F : Type} (excluding : X → Prop) (positsAsNegative cancels : X → F → Prop) (returns : X → Prop), (∀ (x : X), excluding x → @Exists F fun (d : F) => positsAsNegative x d) → (∀ (x : X) (d : F), excluding x → positsAsNegative x d → cancels x d) → (∀ (x : X) (d : F), positsAsNegative x d → cancels x d → returns x) → ∀ (x : X), excluding x → And (@Exists F fun (d : F) => And (positsAsNegative x d) (cancels x d)) (returns x)
 ~~~
 
 </details>
 
 ## S33
 
-`Recheck.WdL.selectedLinks`　[Lean 声明与证明](../checks/WdL.lean#L536) · [原条 1683](../entries/07-WdL.md#1683)
+`Recheck.WdL.bothDeterminationsInTheReturnToGround`　[Lean 声明与证明](../checks/WdL.lean#L482) · [原条 1683](../entries/07-WdL.md#1683)
 
-两端各由与另一端相联来规定，恰在所取第一端都有出边、第二端都有入边，并且沿每条边，起点入选第一端与终点入选第二端等价。
+若对立的两项在反思中都降为被设定的规定，彼此分离的独立性也就各自失效。若这种回到自身的统一是根据，便有同一个根据以这两项为被扬弃的环节。
 
-**范围**　这样写能看清，定义没有要求每一条边的两端都入选。
+**范围**　第 282 页先分别说肯定者和否定者，继而把恢复了的本质称为根据。环节归属仍予保留。
 
 ~~~text
-∀ {X : Type} (r : X → X → Prop) (p q : X → Prop), PhilosophyLean.HegelLogic.Relational r p q ↔ (∀ (x : X), p x → ∃ (y : X), r x y) ∧ (∀ (y : X), q y → ∃ (x : X), r x y) ∧ ∀ (x y : X), r x y → (p x ↔ q y)
+∀ {X F : Type} (opposition : X → F → F → Prop) (posited independent : X → F → Prop) (ground : X → Prop), (∀ (x : X) (a b : F), opposition x a b → posited x a ∧ posited x b) → (∀ (x : X) (d : F), posited x d → ¬independent x d) → (∀ (x : X) (a b : F), opposition x a b → posited x a → posited x b → ground x) → ∀ (x : X) (a b : F), opposition x a b → ground x ∧ (posited x a ∧ ¬independent x a) ∧ posited x b ∧ ¬independent x b
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (r : X → X → Prop) (p q : X → Prop), Iff (@PhilosophyLean.HegelLogic.Relational X r p q) (And (∀ (x : X), p x → @Exists X fun (y : X) => r x y) (And (∀ (y : X), q y → @Exists X fun (x : X) => r x y) (∀ (x y : X), r x y → Iff (p x) (q y))))
+∀ {X F : Type} (opposition : X → F → F → Prop) (posited independent : X → F → Prop) (ground : X → Prop), (∀ (x : X) (a b : F), opposition x a b → And (posited x a) (posited x b)) → (∀ (x : X) (d : F), posited x d → Not (independent x d)) → (∀ (x : X) (a b : F), opposition x a b → posited x a → posited x b → ground x) → ∀ (x : X) (a b : F), opposition x a b → And (ground x) (And (And (posited x a) (Not (independent x a))) (And (posited x b) (Not (independent x b))))
 ~~~
 
 </details>
 
 ## S34
 
-`Recheck.WdL.someFamilies`　[Lean 声明与证明](../checks/WdL.lean#L555) · [原条 1684](../entries/07-WdL.md#1684)
+`Recheck.WdL.aboveAndBelowInOneRelation`　[Lean 声明与证明](../checks/WdL.lean#L494) · [原条 1684](../entries/07-WdL.md#1684)
 
-还可以固定全部配对，改变两端入选的范围。每个编号从左端指向同号的右端，任意选一批编号，两端同时只取它们，定义与相斥都成立。
+若上与下是同一关系相反两端，且两端彼此有别，则有上位就有与它相对的下位，有下位也就有与它相对的上位。
 
-**范围**　既可取一个编号也可全取，甚至可全不取。要由给定关系唯一取回两端，还需说明应收进全部端点或有其他选择条件。
+**范围**　第 288 页先说上与下，继而说父与子。各项先作为一个位置出现，角色在关系中定出。
 
 ~~~text
-∀ {X : Type} (take : X → Prop), let r := fun (x y : X × Bool) => x.snd = false ∧ y.snd = true ∧ x.fst = y.fst; let p := fun (x : X × Bool) => x.snd = false ∧ take x.fst; let q := fun (y : X × Bool) => y.snd = true ∧ take y.fst; PhilosophyLean.HegelLogic.Relational r p q ∧ PhilosophyLean.HegelLogic.Excludes p q
+∀ {X : Type} (above below : X → X → Prop), (∀ (x y : X), above x y ↔ below y x) → (∀ (x y : X), above x y → ¬above y x) → (∀ (x : X), (∃ (y : X), above x y) → ∃ (y : X), x ≠ y ∧ below y x ∧ ¬above y x) ∧ ∀ (y : X), (∃ (x : X), below y x) → ∃ (x : X), y ≠ x ∧ above x y ∧ ¬below x y
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (take : X → Prop), let r := fun (x y : Prod X Bool) => And (@Eq Bool (@Prod.snd X Bool x) false) (And (@Eq Bool (@Prod.snd X Bool y) true) (@Eq X (@Prod.fst X Bool x) (@Prod.fst X Bool y))); let p := fun (x : Prod X Bool) => And (@Eq Bool (@Prod.snd X Bool x) false) (take (@Prod.fst X Bool x)); let q := fun (y : Prod X Bool) => And (@Eq Bool (@Prod.snd X Bool y) true) (take (@Prod.fst X Bool y)); And (@PhilosophyLean.HegelLogic.Relational (Prod X Bool) r p q) (@PhilosophyLean.HegelLogic.Excludes (Prod X Bool) p q)
+∀ {X : Type} (above below : X → X → Prop), (∀ (x y : X), Iff (above x y) (below y x)) → (∀ (x y : X), above x y → Not (above y x)) → And (∀ (x : X), (@Exists X fun (y : X) => above x y) → @Exists X fun (y : X) => And (@Ne X x y) (And (below y x) (Not (above y x)))) (∀ (y : X), (@Exists X fun (x : X) => below y x) → @Exists X fun (x : X) => And (@Ne X y x) (And (above x y) (Not (below x y))))
 ~~~
 
 </details>
 
 ## S35
 
-`Recheck.WdL.noFailure`　[Lean 声明与证明](../checks/WdL.lean#L571) · [原条 1709](../entries/07-WdL.md#1709)
+`Recheck.WdL.theImplementBearsTheMechanicalAction`　[Lean 声明与证明](../checks/WdL.lean#L508) · [原条 1709](../entries/07-WdL.md#1709)
 
-若手段满足四个既定条件，则每个合格起点至少有一条两步路，并且从那里出发的每一条两步路都达标。
+目的让工具代为承受外在的作用。若由直接投入这一过程才有相应的磨损，则目的本身可以保存在工具之后，承受磨损的是作手段的客体。
 
-**范围**　原命题只陈述一条成功路，实际前提还排除了所列关系内的一切失败路。若要讨论工具误用，需要放松后两段中的全称条件。
+**范围**　GW 12 第 166 页的「机巧」先涉及谁进入机械过程。此处按这次劳动分别标出目的和客体的位置。
 
 ~~~text
-∀ {X : Type} {r s : X → X → Prop} {p m g : X → Prop}, PhilosophyLean.HegelLogic.Means r s p m g → ∀ (x : X), p x → (∃ (z : X), PhilosophyLean.HegelLogic.Through r s x z) ∧ ∀ (z : X), PhilosophyLean.HegelLogic.Through r s x z → g z
+∀ {X F : Type} (interposed : X → F → Prop) (directlyExposed : X → Prop) (works enduresWear : F → Prop), (∀ (p : X) (m : F), interposed p m → works m ∧ ¬directlyExposed p) → (∀ (m : F), works m → enduresWear m) → ∀ (p : X), (∃ (m : F), interposed p m) → ¬directlyExposed p ∧ ∃ (m : F), interposed p m ∧ works m ∧ enduresWear m
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} {r s : X → X → Prop} {p m g : X → Prop}, @PhilosophyLean.HegelLogic.Means X r s p m g → ∀ (x : X), p x → And (@Exists X fun (z : X) => @PhilosophyLean.HegelLogic.Through X X X r s x z) (∀ (z : X), @PhilosophyLean.HegelLogic.Through X X X r s x z → g z)
+∀ {X F : Type} (interposed : X → F → Prop) (directlyExposed : X → Prop) (works enduresWear : F → Prop), (∀ (p : X) (m : F), interposed p m → And (works m) (Not (directlyExposed p))) → (∀ (m : F), works m → enduresWear m) → ∀ (p : X), (@Exists F fun (m : F) => interposed p m) → And (Not (directlyExposed p)) (@Exists F fun (m : F) => And (interposed p m) (And (works m) (enduresWear m)))
 ~~~
 
 </details>
 
 ## S36
 
-`Recheck.WdL.fallibleUse`　[Lean 声明与证明](../checks/WdL.lean#L578) · [原条 1709](../entries/07-WdL.md#1709)
+`Recheck.WdL.finishedPurposeServingAFurtherPurpose`　[Lean 声明与证明](../checks/WdL.lean#L520) · [原条 1709](../entries/07-WdL.md#1709)
 
-在两个值上可选取两步关系及起点、合用中项和目标条件，使每个起点都能迈出第一步，所得中项都合用，每个合用中项都能继续。每个起点都有一条经合用中项到目标的路，却有一个起点能经同一个合用中项既到达目标又走到目标之外，因而不满足手段的全部条件。
+若制成的房屋和钟表要在使用中才实现规定，使用又把成品作为手段，那么就同一个已制成的对象说，它已经是制作的目的，同时又是使用中的手段。
 
-**范围**　即使两条路径取同一中项、每个中项都能行动也如此。成功与不成功只在末项分开。
+**范围**　据第 168–169 页，分开工具所针对的制作和成品的使用。成品的两种地位以不同的目的为参照。
 
 ~~~text
-∃ (r : Bool → Bool → Prop), ∃ (s : Bool → Bool → Prop), ∃ (p : Bool → Prop), ∃ (m : Bool → Prop), ∃ (g : Bool → Prop), PhilosophyLean.HegelLogic.Enabled r p ∧ PhilosophyLean.HegelLogic.Carries r p m ∧ PhilosophyLean.HegelLogic.Enabled s m ∧ (∀ (x : Bool), p x → ∃ (y : Bool), ∃ (z : Bool), r x y ∧ m y ∧ s y z ∧ g z) ∧ (∃ (x : Bool), ∃ (y : Bool), ∃ (z : Bool), ∃ (u : Bool), p x ∧ r x y ∧ m y ∧ s y z ∧ s y u ∧ g z ∧ ¬g u) ∧ ¬PhilosophyLean.HegelLogic.Means r s p m g
+∀ {X F : Type} (producedFor usedFor meansFor : X → F → Prop), (∀ (x : X) (p : F), producedFor x p → ∃ (q : F), usedFor x q) → (∀ (x : X) (q : F), usedFor x q → meansFor x q) → ∀ (p : F), (∃ (x : X), producedFor x p) → ∃ (x : X), ∃ (q : F), producedFor x p ∧ usedFor x q ∧ meansFor x q
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Bool → Prop) fun (r : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (s : Bool → Bool → Prop) => @Exists (Bool → Prop) fun (p : Bool → Prop) => @Exists (Bool → Prop) fun (m : Bool → Prop) => @Exists (Bool → Prop) fun (g : Bool → Prop) => And (@PhilosophyLean.HegelLogic.Enabled Bool r p) (And (@PhilosophyLean.HegelLogic.Carries Bool r p m) (And (@PhilosophyLean.HegelLogic.Enabled Bool s m) (And (∀ (x : Bool), p x → @Exists Bool fun (y : Bool) => @Exists Bool fun (z : Bool) => And (r x y) (And (m y) (And (s y z) (g z)))) (And (@Exists Bool fun (x : Bool) => @Exists Bool fun (y : Bool) => @Exists Bool fun (z : Bool) => @Exists Bool fun (u : Bool) => And (p x) (And (r x y) (And (m y) (And (s y z) (And (s y u) (And (g z) (Not (g u)))))))) (Not (@PhilosophyLean.HegelLogic.Means Bool r s p m g))))))
+∀ {X F : Type} (producedFor usedFor meansFor : X → F → Prop), (∀ (x : X) (p : F), producedFor x p → @Exists F fun (q : F) => usedFor x q) → (∀ (x : X) (q : F), usedFor x q → meansFor x q) → ∀ (p : F), (@Exists X fun (x : X) => producedFor x p) → @Exists X fun (x : X) => @Exists F fun (q : F) => And (producedFor x p) (And (usedFor x q) (meansFor x q))
 ~~~
 
 </details>
 
 ## S37
 
-`Recheck.WdL.standstill`　[Lean 声明与证明](../checks/WdL.lean#L591) · [原条 1710](../entries/07-WdL.md#1710)
+`Recheck.WdL.appropriationTransformsTheObject`　[Lean 声明与证明](../checks/WdL.lean#L531) · [原条 1710](../entries/07-WdL.md#1710)
 
-满足原手段条件且以原规定为目标，所有从合格处开始的有限路径都在合格处结束。即便每次只在原地停留，所有先决条件也能成立。
+活物把外物变为自己的手段，同时剥去外物原有的特殊性。若原有的规定已经消失，被同化的正是先前占有的这一外物。
 
-**范围**　任意轮数的可继续性及其对全部路径的保证都不充分刻画生物繁殖。末句单列静止模型。
+**范围**　第 189 页关于占有和同化的同一主词与宾词。特取外物在此过程中丧失的规定。
 
 ~~~text
-∀ {X : Type} {r s : X → X → Prop} {p m : X → Prop}, PhilosophyLean.HegelLogic.Means r s p m p → (∀ (n : Nat) (x y : X), p x → PhilosophyLean.HegelLogic.Rounds (PhilosophyLean.HegelLogic.Through r s) n x y → p y) ∧ PhilosophyLean.HegelLogic.Means Eq Eq p p p
+∀ {X F I : Type} (appropriates assimilates uses : X → F → Prop) (former : F → I → Prop) (remains : X → F → I → Prop), (∀ (l : X) (o : F), appropriates l o → assimilates l o ∧ uses l o) → (∀ (l : X) (o : F) (d : I), assimilates l o → former o d → ¬remains l o d) → ∀ (l : X) (o : F), appropriates l o → (∃ (d : I), former o d) → uses l o ∧ assimilates l o ∧ ∃ (d : I), former o d ∧ ¬remains l o d
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} {r s : X → X → Prop} {p m : X → Prop}, @PhilosophyLean.HegelLogic.Means X r s p m p → And (∀ (n : Nat) (x y : X), p x → @PhilosophyLean.HegelLogic.Rounds X (@PhilosophyLean.HegelLogic.Through X X X r s) n x y → p y) (@PhilosophyLean.HegelLogic.Means X (@Eq X) (@Eq X) p p p)
+∀ {X F I : Type} (appropriates assimilates uses : X → F → Prop) (former : F → I → Prop) (remains : X → F → I → Prop), (∀ (l : X) (o : F), appropriates l o → And (assimilates l o) (uses l o)) → (∀ (l : X) (o : F) (d : I), assimilates l o → former o d → Not (remains l o d)) → ∀ (l : X) (o : F), appropriates l o → (@Exists I fun (d : I) => former o d) → And (uses l o) (And (assimilates l o) (@Exists I fun (d : I) => And (former o d) (Not (remains l o d))))
 ~~~
 
 </details>
 
 ## S38
 
-`Recheck.WdL.countedWear`　[Lean 声明与证明](../checks/WdL.lean#L609) · [原条 1710](../entries/07-WdL.md#1710)
+`Recheck.WdL.externalConflictInTheInternalProcess`　[Lean 声明与证明](../checks/WdL.lean#L543) · [原条 1710](../entries/07-WdL.md#1710)
 
-把工具尚可使用的次数记在状态中。一次使用耗去一次机会，则经过 n 次由 a 到 b，恰须 a 等于 b 加 n。
+若有机体同外物的机械和化学作用进入它自己的内部过程，产物又由这个生命规定，则它既同外物发生这些作用，又通过其产物维持自己的个体性。
 
-**范围**　把耗损作等量计数，既无维修也未换新。这个额外假设只用于检查使用后仍留下工具与可无限再用的区别。
+**范围**　第 189 页把肢体与外物的冲突称为再生产的客观环节，产物所归的个体就是起初活动的个体。
 
 ~~~text
-∀ (n a b : Nat), PhilosophyLean.HegelLogic.Rounds Recheck.WdL.useOnce n a b ↔ a = b + n
+∀ {X F I : Type} (interacts incorporates : X → F → Prop) (productOf : F → I → Prop) (determines maintains : X → I → Prop), (∀ (l : X) (o : F), interacts l o → incorporates l o) → (∀ (l : X) (o : F) (p : I), incorporates l o → productOf o p → determines l p) → (∀ (l : X) (p : I), determines l p → maintains l p) → ∀ (l : X), (∃ (o : F), ∃ (p : I), interacts l o ∧ productOf o p) → ∃ (o : F), ∃ (p : I), interacts l o ∧ productOf o p ∧ determines l p ∧ maintains l p
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (n a b : Nat), Iff (@PhilosophyLean.HegelLogic.Rounds Nat Recheck.WdL.useOnce n a b) (@Eq Nat a (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b n))
+∀ {X F I : Type} (interacts incorporates : X → F → Prop) (productOf : F → I → Prop) (determines maintains : X → I → Prop), (∀ (l : X) (o : F), interacts l o → incorporates l o) → (∀ (l : X) (o : F) (p : I), incorporates l o → productOf o p → determines l p) → (∀ (l : X) (p : I), determines l p → maintains l p) → ∀ (l : X), (@Exists F fun (o : F) => @Exists I fun (p : I) => And (interacts l o) (productOf o p)) → @Exists F fun (o : F) => @Exists I fun (p : I) => And (interacts l o) (And (productOf o p) (And (determines l p) (maintains l p)))
 ~~~
 
 </details>
 
 ## S39
 
-`Recheck.WdL.laterExhaustion`　[Lean 声明与证明](../checks/WdL.lean#L623) · [原条 1710](../entries/07-WdL.md#1710)
+`Recheck.WdL.anotherLivingIndividualAsObject`　[Lean 声明与证明](../checks/WdL.lean#L556) · [原条 1710](../entries/07-WdL.md#1710)
 
-即使一件工具起初能用多次，第一次用完还可再用，末一次也可成功，沿这条使用关系却不能再走一步。
+同一活物先同外在对象相对，再使自己的外在性取另一活的个体的形式。若这一对方属于同一类并保持独立，个体便在同类者的独立存在中同自己相联系。
 
-**范围**　列出仍能继续和最后停下的两个具体场合。若加上修复或更换，须另给相应关系。
+**范围**　据第 189–190 页，从自我维持接到类的关系。两者属于同一类并相互独立是后一步新加的规定。
 
 ~~~text
-∀ (a : Nat), 1 < a → (∃ (b : Nat), ∃ (c : Nat), Recheck.WdL.useOnce a b ∧ Recheck.WdL.useOnce b c) ∧ PhilosophyLean.HegelLogic.Rounds Recheck.WdL.useOnce a a 0 ∧ ¬∃ (c : Nat), PhilosophyLean.HegelLogic.Rounds Recheck.WdL.useOnce (a + 1) a c
+∀ {X F : Type} (kind : X → F) (other independentOf : X → X → Prop), (∀ (x y : X), other x y → kind y = kind x) → (∀ (x y : X), independentOf y x → y ≠ x) → ∀ (x : X), (∃ (y : X), other x y ∧ independentOf y x) → ∃ (y : X), y ≠ x ∧ kind y = kind x ∧ other x y ∧ independentOf y x
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (a : Nat), @LT.lt Nat instLTNat 1 a → And (@Exists Nat fun (b : Nat) => @Exists Nat fun (c : Nat) => And (Recheck.WdL.useOnce a b) (Recheck.WdL.useOnce b c)) (And (@PhilosophyLean.HegelLogic.Rounds Nat Recheck.WdL.useOnce a a 0) (Not (@Exists Nat fun (c : Nat) => @PhilosophyLean.HegelLogic.Rounds Nat Recheck.WdL.useOnce (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a 1) a c)))
+∀ {X F : Type} (kind : X → F) (other independentOf : X → X → Prop), (∀ (x y : X), other x y → @Eq F (kind y) (kind x)) → (∀ (x y : X), independentOf y x → @Ne X y x) → ∀ (x : X), (@Exists X fun (y : X) => And (other x y) (independentOf y x)) → @Exists X fun (y : X) => And (@Ne X y x) (And (@Eq F (kind y) (kind x)) (And (other x y) (independentOf y x)))
 ~~~
 
 </details>
 
 ## S40
 
-`Recheck.WdL.properSome`　[Lean 声明与证明](../checks/WdL.lean#L633) · [原条 1742](../entries/07-WdL.md#1742)
+`Recheck.WdL.properSome`　[Lean 声明与证明](../checks/WdL.lean#L566) · [原条 1742](../entries/07-WdL.md#1742)
 
 仍把「人」限定在原来的论域内。既有幸福者又有不幸福者，恰等于有人幸福且并非人人都幸福。
 
@@ -804,7 +804,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S41
 
-`Recheck.WdL.twoSubjects`　[Lean 声明与证明](../checks/WdL.lean#L644) · [原条 1742](../entries/07-WdL.md#1742)
+`Recheck.WdL.twoSubjects`　[Lean 声明与证明](../checks/WdL.lean#L577) · [原条 1742](../entries/07-WdL.md#1742)
 
 给定一位幸福者，存在一位不幸福的人恰在能够列出他和另一位有别于他的、不幸福的人时。
 
@@ -824,7 +824,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S42
 
-`Recheck.WdL.qualification`　[Lean 声明与证明](../checks/WdL.lean#L651) · [原条 1749](../entries/07-WdL.md#1749)
+`Recheck.WdL.qualification`　[Lean 声明与证明](../checks/WdL.lean#L584) · [原条 1749](../entries/07-WdL.md#1749)
 
 若小类全在人中，另一类与小类不交，则属于小类等价于是人且在小类中。对后一类逐项由不属「在小类中的人」推得不是人，当且仅当后一类本已与人不交。
 
@@ -844,7 +844,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S43
 
-`Recheck.WdL.firstMissing`　[Lean 声明与证明](../checks/WdL.lean#L660) · [原条 1742](../entries/07-WdL.md#1742)
+`Recheck.WdL.firstMissing`　[Lean 声明与证明](../checks/WdL.lean#L593) · [原条 1742](../entries/07-WdL.md#1742)
 
 人按零起编号排好，每人是否符合都可判定。若前 n 位并非人人都符合，就能找到在这 n 人中第一位不符合者。
 
@@ -864,7 +864,7 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S44
 
-`Recheck.WdL.strengthOfWitness`　[Lean 声明与证明](../checks/WdL.lean#L681) · [原条 1742](../entries/07-WdL.md#1742)
+`Recheck.WdL.strengthOfWitness`　[Lean 声明与证明](../checks/WdL.lean#L614) · [原条 1742](../entries/07-WdL.md#1742)
 
 若对任意两项的任意谓词都可由否定全称举出反例，就能对任一命题给出「其否定或其双重否定」。
 
@@ -884,67 +884,67 @@ And (∀ (n : Nat), Or (@Eq Nat n 1583) (@Eq Nat n 1683) → PhilosophyLean.Hege
 
 ## S45
 
-`Recheck.WdL.arbitraryLengths`　[Lean 声明与证明](../checks/WdL.lean#L699) · [原条 1781](../entries/07-WdL.md#1781)
+`Recheck.WdL.theRestOfTheNeutralProduct`　[Lean 声明与证明](../checks/WdL.lean#L624) · [原条 1781](../entries/07-WdL.md#1781)
 
-每种有限长度都有实例，却有一个走一步即可到达、此后无路可走的终点。
+化学过程消失在中性产物中。若中性产物的静止只表示过程中尚缺的一环，过程在其中保存自身的静止又须包含这一环，就不能把产物的静止直接当作过程的自我维持。
 
-**范围**　这张图反驳「每个可达点都可再走」是任意长路径的必要条件。初次选择每次可不同。
+**范围**　附稿第 273 页把静止的两处用法接在一起。这里以是否具有那项返回自身的规定来说明区别。
 
 ~~~text
-(∀ (n : Nat), ∃ (y : Option Nat), PhilosophyLean.HegelLogic.Rounds Recheck.WdL.countdown n none y ∧ PhilosophyLean.HegelLogic.Mediation.Arises Recheck.WdL.countdown none y) ∧ ∃ (y : Option Nat), PhilosophyLean.HegelLogic.Mediation.Arises Recheck.WdL.countdown none y ∧ ¬∃ (z : Option Nat), Recheck.WdL.countdown y z
+∀ {X : Type} (neutralProduct bearsReturn maintainsProcess : X → Prop), (∀ (x : X), neutralProduct x → ¬bearsReturn x) → (∀ (x : X), maintainsProcess x → bearsReturn x) → ∀ (x : X), neutralProduct x → ¬maintainsProcess x
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-And (∀ (n : Nat), @Exists (Option Nat) fun (y : Option Nat) => And (@PhilosophyLean.HegelLogic.Rounds (Option Nat) Recheck.WdL.countdown n (@none Nat) y) (@PhilosophyLean.HegelLogic.Mediation.Arises (Option Nat) Recheck.WdL.countdown (@none Nat) y)) (@Exists (Option Nat) fun (y : Option Nat) => And (@PhilosophyLean.HegelLogic.Mediation.Arises (Option Nat) Recheck.WdL.countdown (@none Nat) y) (Not (@Exists (Option Nat) fun (z : Option Nat) => Recheck.WdL.countdown y z)))
+∀ {X : Type} (neutralProduct bearsReturn maintainsProcess : X → Prop), (∀ (x : X), neutralProduct x → Not (bearsReturn x)) → (∀ (x : X), maintainsProcess x → bearsReturn x) → ∀ (x : X), neutralProduct x → Not (maintainsProcess x)
 ~~~
 
 </details>
 
 ## S46
 
-`Recheck.WdL.noEndlessRoute`　[Lean 声明与证明](../checks/WdL.lean#L718) · [原条 1781](../entries/07-WdL.md#1781)
+`Recheck.WdL.oppositionPreservedInRest`　[Lean 声明与证明](../checks/WdL.lean#L632) · [原条 1781](../entries/07-WdL.md#1781)
 
-同一倒数图上没有从起点出发的无穷路径。
+若过程中的规定在静止中仍被保存，并保有相互对立的力量，那么同一个规定既被保存又仍能参与运动。
 
-**范围**　第一次选出的数已经给了这一条路的上界。任给长度再选一路，同先选定一路再走任给长度，次序不同。
+**范围**　第 273 页写到这种静止中各规定并未失去对立的力量。这里沿用原文中同一组规定作为两个谓词的对象。
 
 ~~~text
-¬∃ (f : Nat → Option Nat), f 0 = none ∧ ∀ (n : Nat), Recheck.WdL.countdown (f n) (f (n + 1))
+∀ {X F : Type} (inProcess kept activeOpposition : X → F → Prop), (∀ (x : X) (d : F), inProcess x d → kept x d) → (∀ (x : X) (d : F), inProcess x d → kept x d → activeOpposition x d) → ∀ (x : X), (∃ (d : F), inProcess x d) → ∃ (d : F), inProcess x d ∧ kept x d ∧ activeOpposition x d
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-Not (@Exists (Nat → Option Nat) fun (f : Nat → Option Nat) => And (@Eq (Option Nat) (f 0) (@none Nat)) (∀ (n : Nat), Recheck.WdL.countdown (f n) (f (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1))))
+∀ {X F : Type} (inProcess kept activeOpposition : X → F → Prop), (∀ (x : X) (d : F), inProcess x d → kept x d) → (∀ (x : X) (d : F), inProcess x d → kept x d → activeOpposition x d) → ∀ (x : X), (@Exists F fun (d : F) => inProcess x d) → @Exists F fun (d : F) => And (inProcess x d) (And (kept x d) (activeOpposition x d))
 ~~~
 
 </details>
 
 ## S47
 
-`Recheck.WdL.restartEverywhere`　[Lean 声明与证明](../checks/WdL.lean#L744) · [原条 1781](../entries/07-WdL.md#1781)
+`Recheck.WdL.returnWithinTheOrganicShape`　[Lean 声明与证明](../checks/WdL.lean#L643) · [原条 1781](../entries/07-WdL.md#1781)
 
-若每个可达状态都准许再走一步，借助选择，可从任何可达状态选定一条能一直走下去的路。反过来，这样的路在每个可达状态都有，自然也各有第一步。
+当有机体向外的活动包含机械和化学过程，而它同这些过程的关系又是返回自身时，便有一种自我维持的活动包含这些过程。
 
-**范围**　这才是与原前提等强的一种表述。无穷路的构造用经典选择，未给出计算下一步的算法。
+**范围**　附稿第 274–275 页从过程的重新开始进到有机形态。同一活动兼有机械、化学的环节，这些环节在有机体中的地位由后两项前提给出。
 
 ~~~text
-∀ {X : Type} (r : X → X → Prop) (x : X), (∀ (y : X), PhilosophyLean.HegelLogic.Mediation.Arises r x y → ∃ (z : X), r y z) ↔ ∀ (y : X), PhilosophyLean.HegelLogic.Mediation.Arises r x y → ∃ (f : Nat → X), f 0 = y ∧ (∀ (n : Nat), PhilosophyLean.HegelLogic.Mediation.Arises r x (f n)) ∧ ∀ (n : Nat), r (f n) (f (n + 1))
+∀ {X : Type} (outward mechanical chemical returns maintains : X → Prop), (∀ (x : X), outward x → mechanical x ∧ chemical x) → (∀ (x : X), outward x → returns x) → (∀ (x : X), returns x → maintains x) → (∃ (x : X), outward x) → ∃ (x : X), mechanical x ∧ chemical x ∧ returns x ∧ maintains x
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (r : X → X → Prop) (x : X), Iff (∀ (y : X), @PhilosophyLean.HegelLogic.Mediation.Arises X r x y → @Exists X fun (z : X) => r y z) (∀ (y : X), @PhilosophyLean.HegelLogic.Mediation.Arises X r x y → @Exists (Nat → X) fun (f : Nat → X) => And (@Eq X (f 0) y) (And (∀ (n : Nat), @PhilosophyLean.HegelLogic.Mediation.Arises X r x (f n)) (∀ (n : Nat), r (f n) (f (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n 1)))))
+∀ {X : Type} (outward mechanical chemical returns maintains : X → Prop), (∀ (x : X), outward x → And (mechanical x) (chemical x)) → (∀ (x : X), outward x → returns x) → (∀ (x : X), returns x → maintains x) → (@Exists X fun (x : X) => outward x) → @Exists X fun (x : X) => And (mechanical x) (And (chemical x) (And (returns x) (maintains x)))
 ~~~
 
 </details>
 
 ## S48
 
-`Recheck.WdL.constantAtDoubleRoot`　[Lean 声明与证明](../checks/WdL.lean#L767)
+`Recheck.WdL.constantAtDoubleRoot`　[Lean 声明与证明](../checks/WdL.lean#L658)
 
 给定整数 a、b、x，设 2x−a＝0。此时 x²＝ax＋b 等价于 b＝−x²。若 b＝−x²，则对每个整数 t，t²＝at＋b 当且仅当 t＝x。
 
@@ -964,7 +964,7 @@ Not (@Exists (Nat → Option Nat) fun (f : Nat → Option Nat) => And (@Eq (Opti
 
 ## S49
 
-`Recheck.WdL.constantExample`　[Lean 声明与证明](../checks/WdL.lean#L786)
+`Recheck.WdL.constantExample`　[Lean 声明与证明](../checks/WdL.lean#L677)
 
 对每个整数 t，t²＝6t−9 恰当 t＝3，t²＝6t−8 恰当 t＝2 或 t＝4。2×3−6＝0，3² 却不等于 6×3−8。
 

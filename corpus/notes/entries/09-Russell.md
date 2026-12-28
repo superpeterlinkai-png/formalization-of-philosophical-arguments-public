@@ -14,7 +14,7 @@
 
 ### 2359
 
-概念与条件　[`plusRec`](../../PhilosophyLean/FregeRussellBooks.lean#L1795)
+概念与条件　[`plusRec`](../../PhilosophyLean/FregeRussellBooks.lean#L1812)
 
 任取进列中两个数 m、n，m 加首项等于 m。m 加上 n 的后继，等于先求 m 与 n 的和再进一项。
 
@@ -26,7 +26,7 @@
 
 ### 2360
 
-推论　[`timesRec`](../../PhilosophyLean/FregeRussellBooks.lean#L1803)
+推论　[`timesRec`](../../PhilosophyLean/FregeRussellBooks.lean#L1820)
 
 m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
@@ -38,7 +38,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2361
 
-推论　[`uniqueOperations`](../../PhilosophyLean/FregeRussellBooks.lean#L1824)
+推论　[`uniqueOperations`](../../PhilosophyLean/FregeRussellBooks.lean#L1841)
 
 给同一进列任意两个二元运算。若第一个满足两条加法式，第二个满足借用第一个的两条乘法式，则分别就是上面构造的加、乘。
 
@@ -58,7 +58,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2362
 
-推论　[`positiveTransport`](../../PhilosophyLean/FregeRussellBooks.lean#L2101)
+推论　[`positiveTransport`](../../PhilosophyLean/FregeRussellBooks.lean#L2118)
 
 任给带加法的进列和下标运算 f，用 s 表示标准映射。对一切自然数 a、b，都有 s(f(a,b)+1)=s(a+1)+s(b+1)，当且仅当总有 f(a,b+1)=f(a,b)+1 和 f(a,0)=a+1。
 
@@ -70,7 +70,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2363
 
-推论　[`positiveUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L2131)
+推论　[`positiveUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L2148)
 
 任给一套进列算术，存在一个二元下标运算 f。任给运算 g，它与 f 相同，当且仅当对所有下标 a、b，标准列中编号 g(a,b) 加一所指的项，等于编号 a 加一、b 加一所指两项在这套算术中的和。
 
@@ -90,7 +90,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2364
 
-推论　[`sequenceTerms`](../../PhilosophyLean/FregeRussellBooks.lean#L1869)
+推论　[`sequenceTerms`](../../PhilosophyLean/FregeRussellBooks.lean#L1886)
 
 任给一条以自然数编号且无重复的序列，按这办法得到的算术系统从头走 n 步恰得原来的第 n 项。
 
@@ -102,7 +102,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2365
 
-推论　[`existsIffSequence`](../../PhilosophyLean/FregeRussellBooks.lean#L1880)
+推论　[`existsIffSequence`](../../PhilosophyLean/FregeRussellBooks.lean#L1897)
 
 背景域 D 上能给出一个满足五条的系统，恰当能把自然数无重复地排入 D。
 
@@ -124,7 +124,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2366
 
-推论　[`overlapIsEquality`](../../PhilosophyLean/FregeRussellBooks.lean#L528)
+推论　[`overlapIsEquality`](../../PhilosophyLean/FregeRussellBooks.lean#L591)
 
 若两个束各自是某个类的数，又有共同成员类，那两个束相等。
 
@@ -144,7 +144,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2367
 
-推论　[`finiteListMisses`](../../PhilosophyLean/FregeRussellBooks.lean#L1898)
+推论　[`finiteListMisses`](../../PhilosophyLean/FregeRussellBooks.lean#L1915)
 
 任给写完的自然数表，总有一个自然数大于表内每一项。
 
@@ -164,7 +164,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2368
 
-概念与条件　[`similarByDomains`](../../PhilosophyLean/FregeRussellBooks.lean#L1912)
+概念与条件　[`similarByDomains`](../../PhilosophyLean/FregeRussellBooks.lean#L1929)
 
 两类等数，当且仅当存在一个关系，在两个方向都单值，且域恰为第一类，逆域恰为第二类。
 
@@ -176,7 +176,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2369
 
-推论　[`countingEndsAt`](../../PhilosophyLean/FregeRussellBooks.lean#L2069)
+推论　[`countingEndsAt`](../../PhilosophyLean/FregeRussellBooks.lean#L2086)
 
 若同一背景里所有自然数都有互异的标签，F 能与标签一到 n 配尽，恰当 F 的数等于从零递增 n 次得到的数。
 
@@ -196,7 +196,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2370
 
-概念与条件　[`numberByBundle`](../../PhilosophyLean/FregeRussellBooks.lean#L1949)
+概念与条件　[`numberByBundle`](../../PhilosophyLean/FregeRussellBooks.lean#L1966)
 
 一个类束是数，当且仅当它有成员，其中任两类等数，且凡与任一成员等数的类都入束。
 
@@ -216,7 +216,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2371
 
-概念与条件　[`posterityReach`](../../PhilosophyLean/FregeRussellBooks.lean#L543)
+概念与条件　[`posterityReach`](../../PhilosophyLean/FregeRussellBooks.lean#L606)
 
 给任意起点 z 和后继函数 s，x 在 z 的后裔中，恰当 x 就是 z 或从 z 按 s 的关系严格跟随而至。
 
@@ -228,7 +228,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 ### 2374
 
-推论　[`posteritySteps`](../../PhilosophyLean/FregeRussellBooks.lean#L1984)
+推论　[`posteritySteps`](../../PhilosophyLean/FregeRussellBooks.lean#L2001)
 
 x 有 z 的每个能传给 s 后继的性质，恰当某个自然数 i 使从 z 迭代 s 共 i 步得 x。
 
@@ -248,7 +248,7 @@ x 有 z 的每个能传给 s 后继的性质，恰当某个自然数 i 使从 z 
 
 ### 2372
 
-推论　[`incrementRealized`](../../PhilosophyLean/FregeRussellBooks.lean#L576)
+推论　[`incrementRealized`](../../PhilosophyLean/FregeRussellBooks.lean#L639)
 
 若 a 不属于 F，则对 F 的数作这项递增，所得正是 F 添 a 后的数。
 
@@ -268,7 +268,7 @@ x 有 z 的每个能传给 s 后继的性质，恰当某个自然数 i 使从 z 
 
 ### 2373
 
-校读　[`hereditaryChecks`](../../PhilosophyLean/FregeRussellBooks.lean#L1971)
+校读　[`hereditaryChecks`](../../PhilosophyLean/FregeRussellBooks.lean#L1988)
 
 小于一千不对后继封闭。处处为假的性质却对后继封闭，且不包含任何整条尾段。
 
@@ -290,7 +290,7 @@ x 有 z 的每个能传给 s 后继的性质，恰当某个自然数 i 使从 z 
 
 ### 2375
 
-例证　[`tenIndividuals`](../../PhilosophyLean/FregeRussellBooks.lean#L1998)
+例证　[`tenIndividuals`](../../PhilosophyLean/FregeRussellBooks.lean#L2015)
 
 在十元域中，第十次递增所得不同于第十一次。第十一次与第十二次所得相同，且第十一次所得已不是任何类的数。
 
@@ -310,7 +310,7 @@ numeral(Fin(10), 10) ≠ numeral(Fin(10), 11) ∧ numeral(Fin(10), 11) = numeral
 
 ### 2376
 
-概念与条件　[`ancestorReach`](../../PhilosophyLean/FregeRussellBooks.lean#L2011)
+概念与条件　[`ancestorReach`](../../PhilosophyLean/FregeRussellBooks.lean#L2028)
 
 x 是 y 的 R 祖先，恰当 x 在 R 的关系域内，且 x＝y 或 y 严格跟随 x。
 
@@ -330,7 +330,7 @@ x 是 y 的 R 祖先，恰当 x 在 R 的关系域内，且 x＝y 或 y 严格�
 
 ### 2377
 
-例证　[`eighthsSeparated`](../../PhilosophyLean/FregeRussellBooks.lean#L2081)
+例证　[`eighthsSeparated`](../../PhilosophyLean/FregeRussellBooks.lean#L2098)
 
 负八分之一与正八分之一都在一步关系的域中，前者并非后者的祖先。
 
@@ -352,7 +352,7 @@ inField(dyadicStep, ⟨false, 3⟩) ∧ inField(dyadicStep, ⟨true, 3⟩) ∧ �
 
 ### 2378
 
-例证　[`infiniteTrain`](../../PhilosophyLean/FregeRussellBooks.lean#L2027)
+例证　[`infiniteTrain`](../../PhilosophyLean/FregeRussellBooks.lean#L2044)
 
 每个自然数 i 各有一个时刻 t 不早于 i。没有一个时刻 t 能对所有 i 都不早于 i。
 
@@ -372,7 +372,7 @@ inField(dyadicStep, ⟨false, 3⟩) ∧ inField(dyadicStep, ⟨true, 3⟩) ∧ �
 
 ### 2379
 
-概念与条件　[`magnitudePlace`](../../PhilosophyLean/FregeRussellBooks.lean#L2410)
+概念与条件　[`magnitudePlace`](../../PhilosophyLean/FregeRussellBooks.lean#L2467)
 
 对任一满足五条的系统，按遗传性质规定的 x 小于 y，恰当 x 的项号严格小于 y 的项号。
 
@@ -384,7 +384,7 @@ inField(dyadicStep, ⟨false, 3⟩) ∧ inField(dyadicStep, ⟨true, 3⟩) ∧ �
 
 ### 2380
 
-推论　[`naturalSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L2437)
+推论　[`naturalSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L2494)
 
 这一定义的大小关系使进列上所有数成严格全序。
 
@@ -404,7 +404,7 @@ inField(dyadicStep, ⟨false, 3⟩) ∧ inField(dyadicStep, ⟨true, 3⟩) ∧ �
 
 ### 2381
 
-推论　[`oddSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L2453)
+推论　[`oddSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L2510)
 
 任一进列，按零起项号的奇偶使奇项先、偶项后，也得严格全序。
 
@@ -416,7 +416,7 @@ inField(dyadicStep, ⟨false, 3⟩) ∧ inField(dyadicStep, ⟨true, 3⟩) ∧ �
 
 ### 2382
 
-推论　[`sameFieldReverse`](../../PhilosophyLean/FregeRussellBooks.lean#L2464)
+推论　[`sameFieldReverse`](../../PhilosophyLean/FregeRussellBooks.lean#L2521)
 
 每个数都在这两种关系的实际域内。有两项在两序中先后相反，因此两个关系不同。
 
@@ -428,7 +428,7 @@ inField(dyadicStep, ⟨false, 3⟩) ∧ inField(dyadicStep, ⟨true, 3⟩) ∧ �
 
 ### 2383
 
-推论　[`gapAtZero`](../../PhilosophyLean/FregeRussellBooks.lean#L2483)
+推论　[`gapAtZero`](../../PhilosophyLean/FregeRussellBooks.lean#L2540)
 
 奇数全在前时，零前有项。对任一零前项，其后与零前还能插一项。
 
@@ -448,7 +448,7 @@ R 的平方以一个中介接上两次 R。罗素用它辨明一条边的逆向�
 
 ### 2384
 
-概念与条件　[`asymmetricSquare`](../../PhilosophyLean/FregeRussellBooks.lean#L647)
+概念与条件　[`asymmetricSquare`](../../PhilosophyLean/FregeRussellBooks.lean#L710)
 
 R 的每一条边都没有反向边，当且仅当 R 的平方绝不从某点回到本身。
 
@@ -460,7 +460,7 @@ R 的每一条边都没有反向边，当且仅当 R 的平方绝不从某点回
 
 ### 2385
 
-概念与条件　[`squareTest`](../../PhilosophyLean/FregeRussellBooks.lean#L2499)
+概念与条件　[`squareTest`](../../PhilosophyLean/FregeRussellBooks.lean#L2556)
 
 R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，且首尾有别。
 
@@ -472,7 +472,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2386
 
-例证　[`independent`](../../PhilosophyLean/FregeRussellBooks.lean#L2512)
+例证　[`independent`](../../PhilosophyLean/FregeRussellBooks.lean#L2569)
 
 两条互不相通的自然数支系给出非自返、传递且每个点都入域的关系，却不成严格全序。自然数上的不大于关系传递且异项可比，不成严格全序。不等关系非自返且异项可比，也不成严格全序。
 
@@ -492,7 +492,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2387
 
-推论　[`ancestralOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L2537)
+推论　[`ancestralOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L2594)
 
 若从每项出发至多有一条 R 边，在 a 及从它可达的项上，严格跟随成全序恰当其中没有一点能经正步数回到自身。
 
@@ -504,7 +504,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2388
 
-推论　[`bothSides`](../../PhilosophyLean/FregeRussellBooks.lean#L3268)
+推论　[`bothSides`](../../PhilosophyLean/FregeRussellBooks.lean#L3350)
 
 若 R 两向都单值，改取 a 及从它往两向各自可达的项，按原方向的严格跟随成全序也等价于这一范围内没有正步回路。
 
@@ -524,7 +524,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2389
 
-推论　[`denseFailure`](../../PhilosophyLean/FregeRussellBooks.lean#L2562)
+推论　[`denseFailure`](../../PhilosophyLean/FregeRussellBooks.lean#L2619)
 
 若每条 R 边的两端间都有中间项，沿 R 的紧接关系就没有任何严格跟随。
 
@@ -544,7 +544,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2390
 
-推论　[`clash`](../../PhilosophyLean/FregeRussellBooks.lean#L2582)
+推论　[`clash`](../../PhilosophyLean/FregeRussellBooks.lean#L2639)
 
 在六条下，x 在 a 和 y 之间与 y 在 a 和 x 之间不能并存。
 
@@ -556,7 +556,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2391
 
-推论　[`uniqueRegion`](../../PhilosophyLean/FregeRussellBooks.lean#L2595)
+推论　[`uniqueRegion`](../../PhilosophyLean/FregeRussellBooks.lean#L2652)
 
 若居间关系满足六律，a、b 相异，点 x 同时在第 i 区和第 j 区，则 i＝j。
 
@@ -568,7 +568,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2392
 
-推论　[`middleCompare`](../../PhilosophyLean/FregeRussellBooks.lean#L2641)
+推论　[`middleCompare`](../../PhilosophyLean/FregeRussellBooks.lean#L2698)
 
 假定居间关系满足六律。若相异的 x、y 都在 a、b 之间，则 y 在 x 和 b 之间或 x 在 y 和 b 之间。
 
@@ -582,7 +582,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2393
 
-推论　[`localCompare`](../../PhilosophyLean/FregeRussellBooks.lean#L2651)
+推论　[`localCompare`](../../PhilosophyLean/FregeRussellBooks.lean#L2708)
 
 设居间关系满足六律。若相异的 x、y 在同一区内，按该区的比较法，或 x 在 y 左边，或 y 在 x 左边。
 
@@ -594,7 +594,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2394
 
-推论　[`localTrans`](../../PhilosophyLean/FregeRussellBooks.lean#L2668)
+推论　[`localTrans`](../../PhilosophyLean/FregeRussellBooks.lean#L2725)
 
 假定居间关系满足六律。给定两个基准点 a、b，任取区号 i，若 x 在第 i 区，按第 i 区的比较法 x 先于 y 且 y 先于 z，则依此法 x 先于 z。
 
@@ -614,7 +614,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2395
 
-推论　[`lineSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L2691)
+推论　[`lineSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L2748)
 
 有六条且 a≠b，按此划出的直线点在「左于」下成严格全序。
 
@@ -628,7 +628,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2396
 
-推论　[`anchorCondition`](../../PhilosophyLean/FregeRussellBooks.lean#L2778)
+推论　[`anchorCondition`](../../PhilosophyLean/FregeRussellBooks.lean#L2835)
 
 在六条下，该左于关系成严格全序恰当 a、b 相异。
 
@@ -640,7 +640,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2397
 
-推论　[`fullLine`](../../PhilosophyLean/FregeRussellBooks.lean#L2735)
+推论　[`fullLine`](../../PhilosophyLean/FregeRussellBooks.lean#L2792)
 
 六条且 a≠b 时，每个线上点都出现在「左于」的某一端。
 
@@ -652,7 +652,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2398
 
-推论　[`recoveredMiddle`](../../PhilosophyLean/FregeRussellBooks.lean#L2745)
+推论　[`recoveredMiddle`](../../PhilosophyLean/FregeRussellBooks.lean#L2802)
 
 若居间关系 B 满足六条律，且 a 与 b 不同，则对这条线上任一点，按新序它在 a 后且在 b 前，当且仅当按原关系 B 它介于 a、b 之间。
 
@@ -674,7 +674,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2399
 
-推论　[`outerSpan`](../../PhilosophyLean/FregeRussellBooks.lean#L2772)
+推论　[`outerSpan`](../../PhilosophyLean/FregeRussellBooks.lean#L2829)
 
 在全七条下，若 a 在 b 与 x 之间，b 在 a 与 y 之间，则 a、b 都在 x 和 y 之间。
 
@@ -688,7 +688,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2400
 
-概念与条件　[`outerSpanCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L2795)
+概念与条件　[`outerSpanCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L2852)
 
 假定居间关系满足所列六律。它满足完整的七律，当且仅当对任意 a、b、x、y，只要 a 在 b 与 x 之间，b 在 a 与 y 之间，就有 a 和 b 都在 x 与 y 之间。
 
@@ -702,7 +702,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2401
 
-反例　[`changingAnchors`](../../PhilosophyLean/FregeRussellBooks.lean#L2825)
+反例　[`changingAnchors`](../../PhilosophyLean/FregeRussellBooks.lean#L2882)
 
 有四点关系，以两内点定线时四点都入线且排成全序。改按两外点定线，第一内点却不入线，七条也未齐备。
 
@@ -724,7 +724,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2402
 
-推论　[`partition`](../../PhilosophyLean/FregeRussellBooks.lean#L3298)
+推论　[`partition`](../../PhilosophyLean/FregeRussellBooks.lean#L3380)
 
 若 R 对称，L、D 互斥且每条边都横跨两类，按起点在 L 或 D 拆开后，两支的并就是原关系，两支互逆，各自都无法连走两步。
 
@@ -736,7 +736,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2403
 
-推论　[`threeTerms`](../../PhilosophyLean/FregeRussellBooks.lean#L3317)
+推论　[`threeTerms`](../../PhilosophyLean/FregeRussellBooks.lean#L3399)
 
 若有严格全序和三个互异的项，总有两点可沿序连走两步。
 
@@ -756,7 +756,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2404
 
-推论　[`orient`](../../PhilosophyLean/FregeRussellBooks.lean#L3333)
+推论　[`orient`](../../PhilosophyLean/FregeRussellBooks.lean#L3415)
 
 若 S 对称且无自环，另给同一域一个严格全序，就存在一非对称关系 T，使 T 及其逆的并恰为 S。
 
@@ -768,7 +768,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2405
 
-例证　[`lostDirection`](../../PhilosophyLean/FregeRussellBooks.lean#L3345)
+例证　[`lostDirection`](../../PhilosophyLean/FregeRussellBooks.lean#L3427)
 
 同一进列，按大小和按奇项整体在前两序忘去方向后相同，原序不同。
 
@@ -780,7 +780,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2406
 
-反例　[`noPreferredSense`](../../PhilosophyLean/FregeRussellBooks.lean#L3707)
+反例　[`noPreferredSense`](../../PhilosophyLean/FregeRussellBooks.lean#L3789)
 
 二元域上没有一种非对称定向既合并为不等，又能在每个保持并反映不等的自映射下保持自身。
 
@@ -800,7 +800,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2407
 
-推论　[`commonPredicate`](../../PhilosophyLean/FregeRussellBooks.lean#L3720)
+推论　[`commonPredicate`](../../PhilosophyLean/FregeRussellBooks.lean#L3802)
 
 若 R 对称且传递，x 在其关系域内，则对任意 y，xRy 恰当从 x 和从 y 出发所得到的两个谓词外延相同。
 
@@ -812,7 +812,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2408
 
-反例　[`singleDifference`](../../PhilosophyLean/FregeRussellBooks.lean#L3737)
+反例　[`singleDifference`](../../PhilosophyLean/FregeRussellBooks.lean#L3819)
 
 无论标签类型是什么，自然数上总有一对称非自返关系，不能把两项有此关系恰好写作它们的标签不同。
 
@@ -826,7 +826,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2409
 
-推论　[`labelLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L3359)
+推论　[`labelLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L3441)
 
 若 R 的每条边都不可倒走且至少有一条边，则任意给各项赋标签，既不能用同标签也不能用异标签恰好表示 R。
 
@@ -848,7 +848,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2410
 
-推论　[`descriptiveFunction`](../../PhilosophyLean/FregeRussellBooks.lean#L662)
+推论　[`descriptiveFunction`](../../PhilosophyLean/FregeRussellBooks.lean#L725)
 
 若给定第二项至多有一个第一项，且已有 R(x,y)，则说「与 y 有 R 关系的那一项有 P」恰等于说 P(x)。
 
@@ -860,7 +860,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2413
 
-概念与条件　[`argumentsAndValues`](../../PhilosophyLean/FregeRussellBooks.lean#L3406)
+概念与条件　[`argumentsAndValues`](../../PhilosophyLean/FregeRussellBooks.lean#L3488)
 
 若 R 的第一项由第二项至多定出一个，描述有值恰在 y 属逆域时。x 在正域恰当某个 y 的那项等于 x。
 
@@ -880,7 +880,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2411
 
-推论　[`classReplacement`](../../PhilosophyLean/FregeRussellBooks.lean#L3372)
+推论　[`classReplacement`](../../PhilosophyLean/FregeRussellBooks.lean#L3454)
 
 任意 R 都能给每个 y 唯一配出一类。xRy 恰当从 x 经成员关系走到某一类、再经这项配类关系抵达 y。
 
@@ -892,7 +892,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2412
 
-推论　[`lowerCuts`](../../PhilosophyLean/FregeRussellBooks.lean#L3383)
+推论　[`lowerCuts`](../../PhilosophyLean/FregeRussellBooks.lean#L3465)
 
 任一进列的小于关系不让第二项至多定出一个第一项，改为整类前项与该数的关系，却是两向单值。
 
@@ -912,7 +912,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 ### 2414
 
-概念与条件　[`disjointFibres`](../../PhilosophyLean/FregeRussellBooks.lean#L3425)
+概念与条件　[`disjointFibres`](../../PhilosophyLean/FregeRussellBooks.lean#L3507)
 
 R 的第二项至多定出一个第一项，恰当任意两个不同第一项各自所对的第二项集合都不相交。
 
@@ -924,7 +924,7 @@ R 的第二项至多定出一个第一项，恰当任意两个不同第一项各
 
 ### 2415
 
-概念与条件　[`roundTrip`](../../PhilosophyLean/FregeRussellBooks.lean#L3438)
+概念与条件　[`roundTrip`](../../PhilosophyLean/FregeRussellBooks.lean#L3520)
 
 上述单值性恰当 R 后接其逆所得的关系等于正域上的同一关系。
 
@@ -936,7 +936,7 @@ R 的第二项至多定出一个第一项，恰当任意两个不同第一项各
 
 ### 2416
 
-概念与条件　[`twoTrips`](../../PhilosophyLean/FregeRussellBooks.lean#L3454)
+概念与条件　[`twoTrips`](../../PhilosophyLean/FregeRussellBooks.lean#L3536)
 
 R 两向单值，恰当沿两种方向分别走一次来回，各自得到相应域上的同一关系。
 
@@ -956,7 +956,7 @@ R 两向单值，恰当沿两种方向分别走一次来回，各自得到相应
 
 ### 2417
 
-反例　[`kinship`](../../PhilosophyLean/FregeRussellBooks.lean#L3462)
+反例　[`kinship`](../../PhilosophyLean/FregeRussellBooks.lean#L3544)
 
 存在亲子、兄弟两关系，先亲子后兄弟能从零到三，反序不行。反序能从一到三，一却不是三的亲长。两积确实不同。
 
@@ -978,7 +978,7 @@ R 两向单值，恰当沿两种方向分别走一次来回，各自得到相应
 
 ### 2418
 
-推论　[`table`](../../PhilosophyLean/FregeRussellBooks.lean#L3479)
+推论　[`table`](../../PhilosophyLean/FregeRussellBooks.lean#L3561)
 
 若 f 在 D 上不同项取值不同，D 内各项到其值的表就两向单值。正域恰为 D，逆域是出现的值，二者等数。
 
@@ -990,7 +990,7 @@ R 两向单值，恰当沿两种方向分别走一次来回，各自得到相应
 
 ### 2419
 
-例证　[`tenOverlaps`](../../PhilosophyLean/FregeRussellBooks.lean#L3495)
+例证　[`tenOverlaps`](../../PhilosophyLean/FregeRussellBooks.lean#L3577)
 
 一到十逐项加一、加倍、平方，所得依次是二至十一、二至二十的偶数、一至一百的十个正平方数。留在原排的依次是二至十，二、四、六、八、十，以及一、四、九。
 
@@ -1010,7 +1010,7 @@ map(succ, ten) = 2 ∷ 3 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ [
 
 ### 2420
 
-校读　[`firstEntry`](../../PhilosophyLean/FregeRussellBooks.lean#L3554)
+校读　[`firstEntry`](../../PhilosophyLean/FregeRussellBooks.lean#L3636)
 
 从一起的后继表正域没有零。换成全体自然数，正域有零，加一的像没有零，加倍和平方的像都有零。
 
@@ -1022,7 +1022,7 @@ map(succ, ten) = 2 ∷ 3 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ [
 
 ### 2421
 
-推论　[`threeRows`](../../PhilosophyLean/FregeRussellBooks.lean#L3529)
+推论　[`threeRows`](../../PhilosophyLean/FregeRussellBooks.lean#L3611)
 
 上排若取从零或从一起的全段，加一、加倍、平方每一种表都两向单值，值域同上排等数，且是真部分。
 
@@ -1042,7 +1042,7 @@ map(succ, ten) = 2 ∷ 3 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ [
 
 ### 2422
 
-推论　[`composePerm`](../../PhilosophyLean/FregeRussellBooks.lean#L3597)
+推论　[`composePerm`](../../PhilosophyLean/FregeRussellBooks.lean#L3679)
 
 D 上两个置换按先后相接仍为 D 上的置换。
 
@@ -1054,7 +1054,7 @@ D 上两个置换按先后相接仍为 D 上的置换。
 
 ### 2423
 
-推论　[`associate`](../../PhilosophyLean/FregeRussellBooks.lean#L3605)
+推论　[`associate`](../../PhilosophyLean/FregeRussellBooks.lean#L3687)
 
 三项关系类型可接时，先接前两个或先接后两个所得关系相等。
 
@@ -1066,7 +1066,7 @@ D 上两个置换按先后相接仍为 D 上的置换。
 
 ### 2424
 
-推论　[`unitInverse`](../../PhilosophyLean/FregeRussellBooks.lean#L3611)
+推论　[`unitInverse`](../../PhilosophyLean/FregeRussellBooks.lean#L3693)
 
 给 D 上置换 R，D 上同一也为置换且在 R 两边都作单位。R 的逆为置换，同 R 两个方向相乘都得该单位。
 
@@ -1086,7 +1086,7 @@ a、b、c 各出现一次，写出所有可能。拿任意两排上下对齐，�
 
 ### 2425
 
-概念与条件　[`sixExactly`](../../PhilosophyLean/FregeRussellBooks.lean#L3651)
+概念与条件　[`sixExactly`](../../PhilosophyLean/FregeRussellBooks.lean#L3733)
 
 三个字母组成的三元组在所列六排中，当且仅当三个位置上的字母两两不同。
 
@@ -1098,7 +1098,7 @@ a、b、c 各出现一次，写出所有可能。拿任意两排上下对齐，�
 
 ### 2426
 
-推论　[`rearrange`](../../PhilosophyLean/FregeRussellBooks.lean#L3678)
+推论　[`rearrange`](../../PhilosophyLean/FregeRussellBooks.lean#L3760)
 
 任取清单中两排，恰有一个全字母置换把第一排逐位置送到第二排。
 
@@ -1118,7 +1118,7 @@ a、b、c 各出现一次，写出所有可能。拿任意两排上下对齐，�
 
 ### 2427
 
-例证　[`mapAxes`](../../PhilosophyLean/FregeRussellBooks.lean#L4571)
+例证　[`mapAxes`](../../PhilosophyLean/FregeRussellBooks.lean#L4722)
 
 在自然数方格上，横纵坐标各自放大任意正整数倍并向正向平移任意自然数格。两点画在同处恰当原来同处，上下、左右的严格比较各自等价。
 
@@ -1138,7 +1138,7 @@ a、b、c 各出现一次，写出所有可能。拿任意两排上下对齐，�
 
 ### 2428
 
-例证　[`domainExample`](../../PhilosophyLean/FregeRussellBooks.lean#L4455)
+例证　[`domainExample`](../../PhilosophyLean/FregeRussellBooks.lean#L4606)
 
 任给项类 F 和同一项类型上的关系 R，F 出现在「是其正域」的左边，R 出现在这种关系的右边。
 
@@ -1158,7 +1158,7 @@ a、b、c 各出现一次，写出所有可能。拿任意两排上下对齐，�
 
 ### 2429
 
-概念与条件　[`pairTest`](../../PhilosophyLean/FregeRussellBooks.lean#L4472)
+概念与条件　[`pairTest`](../../PhilosophyLean/FregeRussellBooks.lean#L4623)
 
 对已经由 S 接好的 x 与 z、y 与 w，逐对有 Pxy 当且仅当 Qzw，恰等于 S 正向保 P、逆向保 Q。
 
@@ -1170,7 +1170,7 @@ a、b、c 各出现一次，写出所有可能。拿任意两排上下对齐，�
 
 ### 2430
 
-推论　[`figureOne`](../../PhilosophyLean/FregeRussellBooks.lean#L4501)
+推论　[`figureOne`](../../PhilosophyLean/FregeRussellBooks.lean#L4652)
 
 S 一一、逆域恰是 Q 的关系域、P 等于上述三步之积，当且仅当 S 在两关系域间作一一对应并双向保关系。
 
@@ -1182,7 +1182,7 @@ S 一一、逆域恰是 Q 的关系域、P 等于上述三步之积，当且仅�
 
 ### 2431
 
-推论　[`recoveredDomain`](../../PhilosophyLean/FregeRussellBooks.lean#L4487)
+推论　[`recoveredDomain`](../../PhilosophyLean/FregeRussellBooks.lean#L4638)
 
 满足简式定义时，x 能走出一步 S 恰当 x 出现在 P 某一对的任一端。
 
@@ -1194,7 +1194,7 @@ S 一一、逆域恰是 Q 的关系域、P 等于上述三步之积，当且仅�
 
 ### 2432
 
-反例　[`uncoveredLoop`](../../PhilosophyLean/FregeRussellBooks.lean#L5097)
+反例　[`uncoveredLoop`](../../PhilosophyLean/FregeRussellBooks.lean#L5248)
 
 单项域上，可使 S 一一、正域正确、三步的积也对，P 与 Q 却不相似。
 
@@ -1214,7 +1214,7 @@ S 一一、逆域恰是 Q 的关系域、P 等于上述三步之积，当且仅�
 
 ### 2433
 
-推论　[`fieldBridge`](../../PhilosophyLean/FregeRussellBooks.lean#L4528)
+推论　[`fieldBridge`](../../PhilosophyLean/FregeRussellBooks.lean#L4679)
 
 P、Q 相似，恰当把它们各自限制在实际关系域后，存在双向逐对保真的双射。
 
@@ -1226,7 +1226,7 @@ P、Q 相似，恰当把它们各自限制在实际关系域后，存在双向�
 
 ### 2434
 
-反例　[`isolatedMatter`](../../PhilosophyLean/FregeRussellBooks.lean#L4681)
+反例　[`isolatedMatter`](../../PhilosophyLean/FregeRussellBooks.lean#L4832)
 
 一项背景上的空关系与两项背景上的空关系相似，但不存在全背景的同构。
 
@@ -1246,7 +1246,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2435
 
-推论　[`structuralTests`](../../PhilosophyLean/FregeRussellBooks.lean#L4595)
+推论　[`structuralTests`](../../PhilosophyLean/FregeRussellBooks.lean#L4746)
 
 给定全域同构，成为严格全序、每个右项至多有一个左项、两方向均至多一个，这三项分别在两边等价。
 
@@ -1258,7 +1258,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2436
 
-推论　[`translation`](../../PhilosophyLean/FregeRussellBooks.lean#L4622)
+推论　[`translation`](../../PhilosophyLean/FregeRussellBooks.lean#L4773)
 
 给定全域同构，每个式子在任一旧赋值下的真假，与将赋值逐项送到新域后的真假相同。
 
@@ -1280,7 +1280,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2437
 
-推论　[`fieldNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L4646)
+推论　[`fieldNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L4797)
 
 按实际关系域取的两个相似类相等，恰当两关系相似。
 
@@ -1292,7 +1292,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2438
 
-推论　[`fullComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L4667)
+推论　[`fullComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L4818)
 
 若每个背景项都分别参与这两种关系，用实际关系域比得相同与按全底域比得相同等价。
 
@@ -1312,7 +1312,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2439
 
-推论　[`cardinalConsequence`](../../PhilosophyLean/FregeRussellBooks.lean#L4673)
+推论　[`cardinalConsequence`](../../PhilosophyLean/FregeRussellBooks.lean#L4824)
 
 同型的两关系若相似，实际关系域的基数外延相等。
 
@@ -1324,7 +1324,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2440
 
-推论　[`equalFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L4788)
+推论　[`equalFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L4939)
 
 两指定类各有 n 项，类上各自成严格全序，便有恰好覆盖这两类并双向保序的对应。
 
@@ -1336,7 +1336,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2441
 
-推论　[`finiteSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L4803)
+推论　[`finiteSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L4954)
 
 若 P 的关系域有 n 项，P、R 各在实际关系域上成严格全序，则两关系数相同恰当两域基数相同。
 
@@ -1350,7 +1350,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2442
 
-例证　[`infinitelyMany`](../../PhilosophyLean/FregeRussellBooks.lean#L4872)
+例证　[`infinitelyMany`](../../PhilosophyLean/FregeRussellBooks.lean#L5023)
 
 把自然数 n 起的通常递增序接上从 n−1 倒排到零的 n 项尾段。两种排法的关系数相同恰当尾段长度相同。
 
@@ -1370,7 +1370,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2443
 
-推论　[`orderedSum`](../../PhilosophyLean/FregeRussellBooks.lean#L4890)
+推论　[`orderedSum`](../../PhilosophyLean/FregeRussellBooks.lean#L5041)
 
 两边原来各成严格全序。用不同标签区分左右，保留块内次序、补进全部左到右的边，所得仍为严格全序。
 
@@ -1382,7 +1382,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2444
 
-反例　[`bareUnion`](../../PhilosophyLean/FregeRussellBooks.lean#L4904)
+反例　[`bareUnion`](../../PhilosophyLean/FregeRussellBooks.lean#L5055)
 
 只并列两个关系，若两边分别能拿出一项，所得必不成严格全序。
 
@@ -1394,7 +1394,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2445
 
-推论　[`sumOfNumbers`](../../PhilosophyLean/FregeRussellBooks.lean#L4933)
+推论　[`sumOfNumbers`](../../PhilosophyLean/FregeRussellBooks.lean#L5084)
 
 左右各自在原有类型中换成全域关系数相同的代表，接成的和也有相同的全域关系数。
 
@@ -1408,7 +1408,7 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 ### 2446
 
-反例　[`orderMatters`](../../PhilosophyLean/FregeRussellBooks.lean#L4940)
+反例　[`orderMatters`](../../PhilosophyLean/FregeRussellBooks.lean#L5091)
 
 自然数通常顺序后接它的逆序，同先逆序后正序相比，关系数不同。
 
@@ -1420,7 +1420,7 @@ relationNumber(join(⊤, usual, rev(usual))) ≠ relationNumber(join(⊤, rev(us
 
 ### 2447
 
-推论　[`sumAssociative`](../../PhilosophyLean/FregeRussellBooks.lean#L5118)
+推论　[`sumAssociative`](../../PhilosophyLean/FregeRussellBooks.lean#L5269)
 
 任意三关系依次相接，先接左两块或先接右两块，所得关系有全域同构。
 
@@ -1440,7 +1440,7 @@ xB(y,z) 说 x 居中。照第四章的写法要排成 U y x z。罗素要问几�
 
 ### 2448
 
-推论　[`lineImage`](../../PhilosophyLean/FregeRussellBooks.lean#L4986)
+推论　[`lineImage`](../../PhilosophyLean/FregeRussellBooks.lean#L5137)
 
 给定保持和反映介于关系的双射，x 在 a、b 所定的线上，恰当其像在两像所定的线上。
 
@@ -1452,7 +1452,7 @@ xB(y,z) 说 x 居中。照第四章的写法要排成 U y x z。罗素要问几�
 
 ### 2449
 
-推论　[`lineTransfer`](../../PhilosophyLean/FregeRussellBooks.lean#L5017)
+推论　[`lineTransfer`](../../PhilosophyLean/FregeRussellBooks.lean#L5168)
 
 设 f 是全域双射，保持并反映居间关系。若原域满足第四章所取的六条，a、b 相异，则在 f(a)、f(b) 定出的线上，「左于」成严格全序。
 
@@ -1472,7 +1472,7 @@ xB(y,z) 说 x 居中。照第四章的写法要排成 U y x z。罗素要问几�
 
 ### 2450
 
-概念与条件　[`sameExtension`](../../PhilosophyLean/FregeRussellBooks.lean#L5024)
+概念与条件　[`sameExtension`](../../PhilosophyLean/FregeRussellBooks.lean#L5175)
 
 同一类型上两关系的有序对类相等，恰当每对代入所得的真假一致。
 
@@ -1492,7 +1492,7 @@ a 到 e 五个点，原来有 ab、ac、ad、bc、ce、dc、de 七对。添 ae �
 
 ### 2451
 
-例证　[`arrowsOneWay`](../../PhilosophyLean/FregeRussellBooks.lean#L5065)
+例证　[`arrowsOneWay`](../../PhilosophyLean/FregeRussellBooks.lean#L5216)
 
 按同名配点，两关系域配得尽，七边图的边都送到八边图里，反过来有一条送不回去。
 
@@ -1504,7 +1504,7 @@ Matches(inField(seven), inField(eight), Eq) ∧ Preserves(seven, eight, Eq) ∧ 
 
 ### 2452
 
-推论　[`figureTwo`](../../PhilosophyLean/FregeRussellBooks.lean#L5077)
+推论　[`figureTwo`](../../PhilosophyLean/FregeRussellBooks.lean#L5228)
 
 两图的相似类不同，也找不到别的配法使两图相似。
 
@@ -1516,7 +1516,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2453
 
-推论　[`commonMap`](../../PhilosophyLean/FregeRussellBooks.lean#L5131)
+推论　[`commonMap`](../../PhilosophyLean/FregeRussellBooks.lean#L5282)
 
 两个关系相似，恰当能在第二个关系的项类型上找到一个关系，使原来两个关系都与它相似。
 
@@ -1536,7 +1536,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2454
 
-反例　[`counterpartLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L5157)
+反例　[`counterpartLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L5308)
 
 任取一份从自然数编号的变量到五个点的赋值。两图按同名点一一对应，且从旧图向新图保边，但“有一点指向每个异点”在旧图中假，在新图中真。
 
@@ -1558,7 +1558,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2455
 
-推论　[`transfer`](../../PhilosophyLean/FregeRussellBooks.lean#L695)
+推论　[`transfer`](../../PhilosophyLean/FregeRussellBooks.lean#L758)
 
 若已经有从 R 到 S 的全域同构，且 R 成严格全序，则 S 也成严格全序。
 
@@ -1570,7 +1570,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2456
 
-概念与条件　[`relationNumberIff`](../../PhilosophyLean/FregeRussellBooks.lean#L717)
+概念与条件　[`relationNumberIff`](../../PhilosophyLean/FregeRussellBooks.lean#L780)
 
 同一类型上按全域同构收关系，两关系数相等恰当两关系有全域同构。
 
@@ -1590,7 +1590,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2457
 
-概念与条件　[`signedUnit`](../../PhilosophyLean/FregeRussellBooks.lean#L5626)
+概念与条件　[`signedUnit`](../../PhilosophyLean/FregeRussellBooks.lean#L5848)
 
 加一把 y 带到 x，恰当删去一项可从代表 x 的类得到代表 y 的类。
 
@@ -1602,7 +1602,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2458
 
-推论　[`signedPairing`](../../PhilosophyLean/FregeRussellBooks.lean#L5614)
+推论　[`signedPairing`](../../PhilosophyLean/FregeRussellBooks.lean#L5836)
 
 每个自然步数的正向关系沿两个方向都至多有一值。
 
@@ -1616,7 +1616,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2459
 
-推论　[`finiteReading`](../../PhilosophyLean/FregeRussellBooks.lean#L5640)
+推论　[`finiteReading`](../../PhilosophyLean/FregeRussellBooks.lean#L5862)
 
 同一底域可供无限多个互异项时，从数词 n 到数词 x 能走 m 步恰当 x 等于 n 加 m。
 
@@ -1636,7 +1636,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2460
 
-推论　[`converseRatio`](../../PhilosophyLean/FregeRussellBooks.lean#L5670)
+推论　[`converseRatio`](../../PhilosophyLean/FregeRussellBooks.lean#L5892)
 
 把比 m/n 的关系反向，恰得 n/m。
 
@@ -1648,7 +1648,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2461
 
-推论　[`copyOfInteger`](../../PhilosophyLean/FregeRussellBooks.lean#L5677)
+推论　[`copyOfInteger`](../../PhilosophyLean/FregeRussellBooks.lean#L5899)
 
 对任意自然数 m、p，m/1 与 p/1 所给的关系相等，当且仅当 m＝p。
 
@@ -1668,7 +1668,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 ### 2462
 
-推论　[`oneDirection`](../../PhilosophyLean/FregeRussellBooks.lean#L5700)
+推论　[`oneDirection`](../../PhilosophyLean/FregeRussellBooks.lean#L5922)
 
 n 正时，0/n 对给定右项至多有一左项，反向失败。m 正时，m/0 恰好反过来。
 
@@ -1680,7 +1680,7 @@ n 正时，0/n 对给定右项至多有一左项，反向失败。m 正时，m/0
 
 ### 2463
 
-反例　[`bothZero`](../../PhilosophyLean/FregeRussellBooks.lean#L5709)
+反例　[`bothZero`](../../PhilosophyLean/FregeRussellBooks.lean#L5931)
 
 把两个位置都填零，任何两个自然数都成立，两个方向均失去唯一性。
 
@@ -1694,7 +1694,7 @@ n 正时，0/n 对给定右项至多有一左项，反向失败。m 正时，m/0
 
 ### 2464
 
-推论　[`zeroExcluded`](../../PhilosophyLean/FregeRussellBooks.lean#L5715)
+推论　[`zeroExcluded`](../../PhilosophyLean/FregeRussellBooks.lean#L5937)
 
 分子、分母和比所联系的两项都取自然数。比关系在两个方向都至多一值，当且仅当分子和分母都为正。
 
@@ -1714,7 +1714,7 @@ n 正时，0/n 对给定右项至多有一左项，反向失败。m 正时，m/0
 
 ### 2465
 
-推论　[`sameRatio`](../../PhilosophyLean/FregeRussellBooks.lean#L5751)
+推论　[`sameRatio`](../../PhilosophyLean/FregeRussellBooks.lean#L5973)
 
 两对数各自至少一项为正，两比作为关系相同恰当交叉积相同。
 
@@ -1728,7 +1728,7 @@ n 正时，0/n 对给定右项至多有一左项，反向失败。m 正时，m/0
 
 ### 2466
 
-推论　[`serialFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L5838)
+推论　[`serialFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L6060)
 
 依交叉积定义的严格先后在有效比的关系对象上反自反、传递，异项总可比较。
 
@@ -1740,7 +1740,7 @@ Serial(precedes)
 
 ### 2467
 
-推论　[`extremes`](../../PhilosophyLean/FregeRussellBooks.lean#L5857)
+推论　[`extremes`](../../PhilosophyLean/FregeRussellBooks.lean#L6079)
 
 每个有效比或等于零比或在它之后，也或等于无穷比或在它之前。
 
@@ -1760,7 +1760,7 @@ Serial(precedes)
 
 ### 2468
 
-推论　[`compact`](../../PhilosophyLean/FregeRussellBooks.lean#L5870)
+推论　[`compact`](../../PhilosophyLean/FregeRussellBooks.lean#L6092)
 
 任意严格有先后的两比之间另有一比。
 
@@ -1772,7 +1772,7 @@ Serial(precedes)
 
 ### 2469
 
-推论　[`insideInfinite`](../../PhilosophyLean/FregeRussellBooks.lean#L5887)
+推论　[`insideInfinite`](../../PhilosophyLean/FregeRussellBooks.lean#L6109)
 
 任一这样的开区间都容得下整个自然数列的一一像。
 
@@ -1792,7 +1792,7 @@ Serial(precedes)
 
 ### 2470
 
-推论　[`positiveShift`](../../PhilosophyLean/FregeRussellBooks.lean#L6310)
+推论　[`positiveShift`](../../PhilosophyLean/FregeRussellBooks.lean#L6532)
 
 在正的有限比上，加固定的正有限比处处有值，两向均有唯一性。
 
@@ -1804,7 +1804,7 @@ Serial(precedes)
 
 ### 2471
 
-反例　[`infiniteSumException`](../../PhilosophyLean/FregeRussellBooks.lean#L6325)
+反例　[`infiniteSumException`](../../PhilosophyLean/FregeRussellBooks.lean#L6547)
 
 把两个 1/0 通分相加得到无效的双零。
 
@@ -1826,7 +1826,7 @@ Serial(precedes)
 
 ### 2472
 
-推论　[`bothEven`](../../PhilosophyLean/FregeRussellBooks.lean#L5928)
+推论　[`bothEven`](../../PhilosophyLean/FregeRussellBooks.lean#L6150)
 
 若 a² 为 b² 的二倍，二数都可减半且半数仍满足同一等式。
 
@@ -1838,7 +1838,7 @@ Serial(precedes)
 
 ### 2473
 
-推论　[`noRoot`](../../PhilosophyLean/FregeRussellBooks.lean#L5934)
+推论　[`noRoot`](../../PhilosophyLean/FregeRussellBooks.lean#L6156)
 
 任给自然数 a、b，若 b 为正，则 a² 不等于 2b²。
 
@@ -1860,7 +1860,7 @@ Serial(precedes)
 
 ### 2474
 
-推论　[`bracket`](../../PhilosophyLean/FregeRussellBooks.lean#L6417)
+推论　[`bracket`](../../PhilosophyLean/FregeRussellBooks.lean#L6639)
 
 第 i 个上项的分子平方比二倍分母平方大一，上下两项的交叉积相差一。下一下项上升，下一上项下降。
 
@@ -1872,7 +1872,7 @@ Serial(precedes)
 
 ### 2475
 
-推论　[`eventualAccuracy`](../../PhilosophyLean/FregeRussellBooks.lean#L6436)
+推论　[`eventualAccuracy`](../../PhilosophyLean/FregeRussellBooks.lean#L6658)
 
 给任一正比作容差，总有一步，自那以后两边的平方误差和上下比之间的距离都小于它。
 
@@ -1884,7 +1884,7 @@ Serial(precedes)
 
 ### 2476
 
-推论　[`squareCut`](../../PhilosophyLean/FregeRussellBooks.lean#L6046)
+推论　[`squareCut`](../../PhilosophyLean/FregeRussellBooks.lean#L6268)
 
 平方小于二的正比成无最大项的下段，其余正比中任取一个都能再找到较小的。
 
@@ -1906,7 +1906,7 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 ### 2477
 
-例证　[`consecutiveSplit`](../../PhilosophyLean/FregeRussellBooks.lean#L6113)
+例证　[`consecutiveSplit`](../../PhilosophyLean/FregeRussellBooks.lean#L6335)
 
 自然数中，至 n 为止的类最后是 n，超过 n 的类最先是 n+1，两者之间无项。
 
@@ -1918,7 +1918,7 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 ### 2478
 
-例证　[`splitAtOne`](../../PhilosophyLean/FregeRussellBooks.lean#L6136)
+例证　[`splitAtOne`](../../PhilosophyLean/FregeRussellBooks.lean#L6358)
 
 按一来分正比。把一收在下侧，它是下侧最大和上侧下极限。收到上侧，它是上侧最小和下侧上极限。
 
@@ -1940,7 +1940,7 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 ### 2479
 
-推论　[`borderTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6069)
+推论　[`borderTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6291)
 
 严格全序中每项都在关系场内时，z 的所有前项恰是早于某个类成员的项，等价于 z 是最大项或上极限。
 
@@ -1952,7 +1952,7 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 ### 2480
 
-推论　[`squareGap`](../../PhilosophyLean/FregeRussellBooks.lean#L6102)
+推论　[`squareGap`](../../PhilosophyLean/FregeRussellBooks.lean#L6324)
 
 就平方小于二的正比所成的类而言，在正比中找不到这样的界点，其所有前项恰是早于该类某一成员的那些项。对余下的正比取反向序，也找不到这样的界点。
 
@@ -1974,7 +1974,7 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 ### 2481
 
-推论　[`rationalCharacter`](../../PhilosophyLean/FregeRussellBooks.lean#L6195)
+推论　[`rationalCharacter`](../../PhilosophyLean/FregeRussellBooks.lean#L6417)
 
 一个正比 r 是开下段的界点，当且仅当这段恰收全部小于 r 的正比。
 
@@ -1988,7 +1988,7 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 ### 2482
 
-推论　[`preservesOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L6201)
+推论　[`preservesOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L6423)
 
 由 x 给的下段真包含于由 y 给的下段，恰当正比 x 小于 y。
 
@@ -2010,7 +2010,7 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 ### 2483
 
-推论　[`unionBorder`](../../PhilosophyLean/FregeRussellBooks.lean#L6174)
+推论　[`unionBorder`](../../PhilosophyLean/FregeRussellBooks.lean#L6396)
 
 给定严格全序，其开下段组成的任一族，在真包含序中的界点是各段的并。
 
@@ -2024,7 +2024,7 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 ### 2484
 
-推论　[`rootAsLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L6230)
+推论　[`rootAsLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L6452)
 
 平方小于二的正比所给的有理实数以上述根段作上极限，任何正比都给不出这整个根段。
 
@@ -2044,7 +2044,7 @@ upperLimit(part, rationalBelow, rootCut) ∧ ¬(∃(x : Point) . rootCut = ratio
 
 ### 2485
 
-推论　[`splitsSum`](../../PhilosophyLean/FregeRussellBooks.lean#L6356)
+推论　[`splitsSum`](../../PhilosophyLean/FregeRussellBooks.lean#L6578)
 
 严格小于 p 与 q 之和的每个正比，能写成两项之和，第一项严格小于 p，第二项严格小于 q 或就是 q。
 
@@ -2058,7 +2058,7 @@ Splits(plus)
 
 ### 2486
 
-推论　[`cutOperations`](../../PhilosophyLean/FregeRussellBooks.lean#L6385)
+推论　[`cutOperations`](../../PhilosophyLean/FregeRussellBooks.lean#L6607)
 
 正比开下段逐对相加，所得全体又是开下段。逐对相乘也一样。
 
@@ -2072,7 +2072,7 @@ Splits(plus)
 
 ### 2487
 
-推论　[`rootSquared`](../../PhilosophyLean/FregeRussellBooks.lean#L6542)
+推论　[`rootSquared`](../../PhilosophyLean/FregeRussellBooks.lean#L6764)
 
 根段与自身逐对相乘，所得恰为小于二的全体正比。
 
@@ -2086,7 +2086,7 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 ### 2488
 
-反例　[`emptyAbsorbs`](../../PhilosophyLean/FregeRussellBooks.lean#L6393)
+反例　[`emptyAbsorbs`](../../PhilosophyLean/FregeRussellBooks.lean#L6615)
 
 任意二元运算，若左段空，收集逐对运算的结果永远得空段。
 
@@ -2108,7 +2108,7 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 ### 2489
 
-概念与条件　[`coordinateTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6474)
+概念与条件　[`coordinateTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6696)
 
 两个有序对相等，恰当第一坐标相等且第二坐标相等。
 
@@ -2120,7 +2120,7 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 ### 2490
 
-推论　[`imaginarySquare`](../../PhilosophyLean/FregeRussellBooks.lean#L6481)
+推论　[`imaginarySquare`](../../PhilosophyLean/FregeRussellBooks.lean#L6703)
 
 按给定的标量规则，(0,1) 自乘得 (0−1,0)。
 
@@ -2132,7 +2132,7 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 ### 2491
 
-推论　[`realEmbedding`](../../PhilosophyLean/FregeRussellBooks.lean#L6486)
+推论　[`realEmbedding`](../../PhilosophyLean/FregeRussellBooks.lean#L6708)
 
 把实轴的数 x 写作 (x,0) 能保留与反映等号，还保留加法和乘法。
 
@@ -2152,7 +2152,7 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 ### 2492
 
-概念与条件　[`indexedTuple`](../../PhilosophyLean/FregeRussellBooks.lean#L6497)
+概念与条件　[`indexedTuple`](../../PhilosophyLean/FregeRussellBooks.lean#L6719)
 
 位置从第一到第 n 个全用上，且每一位置至多配一个值，恰当整个关系是某个 n 元组的坐标关系。
 
@@ -2164,7 +2164,7 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 ### 2493
 
-例证　[`equalCoordinates`](../../PhilosophyLean/FregeRussellBooks.lean#L6509)
+例证　[`equalCoordinates`](../../PhilosophyLean/FregeRussellBooks.lean#L6731)
 
 两个位置一律都填 x，仍然每位置有唯一的值，逆向唯一性却不成立。
 
@@ -2184,7 +2184,7 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 ### 2494
 
-推论　[`ratioOneOne`](../../PhilosophyLean/FregeRussellBooks.lean#L736)
+推论　[`ratioOneOne`](../../PhilosophyLean/FregeRussellBooks.lean#L799)
 
 分子分母都正，比的关系及其反向各有至多一值。
 
@@ -2196,7 +2196,7 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 ### 2495
 
-推论　[`segmentSup`](../../PhilosophyLean/FregeRussellBooks.lean#L759)
+推论　[`segmentSup`](../../PhilosophyLean/FregeRussellBooks.lean#L822)
 
 任意一族开下段的并仍是开下段，逐一包含各成员，且被一切共同上界包含。
 
@@ -2208,7 +2208,7 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 ### 2496
 
-例证　[`imaginaryUnit`](../../PhilosophyLean/FregeRussellBooks.lean#L775)
+例证　[`imaginaryUnit`](../../PhilosophyLean/FregeRussellBooks.lean#L838)
 
 用整数坐标实际算一遍，(0,1) 自乘得 (−1,0)。
 
@@ -2228,7 +2228,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2497
 
-例证　[`levels`](../../PhilosophyLean/FregeRussellBooks.lean#L12026)
+例证　[`levels`](../../PhilosophyLean/FregeRussellBooks.lean#L12216)
 
 从任意有限数 b 起，每上一层便取幂集的项数。任给有限需要都能在某层满足，找不到一个满足所有需要的层。
 
@@ -2250,7 +2250,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2498
 
-推论　[`peanoNoFixed`](../../PhilosophyLean/FregeRussellBooks.lean#L7556)
+推论　[`peanoNoFixed`](../../PhilosophyLean/FregeRussellBooks.lean#L7770)
 
 凡满足本书五条的算术系统，其数域中没有数等于自己的后继。
 
@@ -2264,7 +2264,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2499
 
-推论　[`practicalWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L7560)
+推论　[`practicalWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L7774)
 
 若任一归纳数束都不等于自己的后继，则对每个归纳数束都有一个归它的类。
 
@@ -2278,7 +2278,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2500
 
-推论　[`practicalCancel`](../../PhilosophyLean/FregeRussellBooks.lean#L7568)
+推论　[`practicalCancel`](../../PhilosophyLean/FregeRussellBooks.lean#L7782)
 
 假定每个归纳数束都与自己的后继不同。若两个归纳数束有相同的后继，这两束便相同。
 
@@ -2298,7 +2298,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2501
 
-推论　[`initialCount`](../../PhilosophyLean/FregeRussellBooks.lean#L7607)
+推论　[`initialCount`](../../PhilosophyLean/FregeRussellBooks.lean#L7821)
 
 从指定进列的零到第 n 步，两端都计，所得类的数是从零数束递增 n＋1 次所得的数。
 
@@ -2310,7 +2310,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2502
 
-校读　[`finiteLast`](../../PhilosophyLean/FregeRussellBooks.lean#L7631)
+校读　[`finiteLast`](../../PhilosophyLean/FregeRussellBooks.lean#L7845)
 
 一个有 n＋1 项的类，若限制其上的关系给出严格全序，就有一项使其余各项都在它以前。
 
@@ -2322,7 +2322,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2503
 
-推论　[`alephDistinct`](../../PhilosophyLean/FregeRussellBooks.lean#L7743)
+推论　[`alephDistinct`](../../PhilosophyLean/FregeRussellBooks.lean#L7957)
 
 若底域中归纳数束不等于自身的后继，归纳数束所成的类，其数并非归纳数。
 
@@ -2342,7 +2342,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2504
 
-推论　[`reflectionTest`](../../PhilosophyLean/FregeRussellBooks.lean#L7704)
+推论　[`reflectionTest`](../../PhilosophyLean/FregeRussellBooks.lean#L7918)
 
 任一类能同自己的某真部分一一配尽，恰当它的数束经后继仍为自身。
 
@@ -2354,7 +2354,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2505
 
-辅助引理　[`twoInjections`](../../PhilosophyLean/FregeRussellBooks.lean#L7666)
+辅助引理　[`twoInjections`](../../PhilosophyLean/FregeRussellBooks.lean#L7880)
 
 若从甲到乙、从乙到甲各有一个单射，就有一个从甲到乙的双射。
 
@@ -2366,7 +2366,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2506
 
-推论　[`externalPoint`](../../PhilosophyLean/FregeRussellBooks.lean#L7747)
+推论　[`externalPoint`](../../PhilosophyLean/FregeRussellBooks.lean#L7961)
 
 给定类外一点，原类能与自己的某真部配尽，恰当它能同添入该点后的类配尽。
 
@@ -2378,7 +2378,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2507
 
-推论　[`removeOne`](../../PhilosophyLean/FregeRussellBooks.lean#L7752)
+推论　[`removeOne`](../../PhilosophyLean/FregeRussellBooks.lean#L7966)
 
 若原类能同某真部配尽，那么对类中任一点，它都能同删去此点后的类配尽。
 
@@ -2398,7 +2398,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2508
 
-推论　[`nestedMaps`](../../PhilosophyLean/FregeRussellBooks.lean#L7768)
+推论　[`nestedMaps`](../../PhilosophyLean/FregeRussellBooks.lean#L7982)
 
 单射 f 漏掉 a，则对每个 n，第 n＋1 次像包含于第 n 次像，且前者漏掉 f 迭代 n 次所得的 a。
 
@@ -2412,7 +2412,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 ### 2509
 
-例证　[`evenExample`](../../PhilosophyLean/FregeRussellBooks.lean#L7791)
+例证　[`evenExample`](../../PhilosophyLean/FregeRussellBooks.lean#L8005)
 
 自然数和偶数能一一配尽，且一不在加倍的像中。
 
@@ -2424,7 +2424,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2510
 
-例证　[`mapExamples`](../../PhilosophyLean/FregeRussellBooks.lean#L7777)
+例证　[`mapExamples`](../../PhilosophyLean/FregeRussellBooks.lean#L7991)
 
 从 x 反复取后继 n 次得 x＋n，反复加倍 n 次得 2 的 n 次方乘 x。
 
@@ -2444,7 +2444,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2511
 
-推论　[`closedDomain`](../../PhilosophyLean/FregeRussellBooks.lean#L7806)
+推论　[`closedDomain`](../../PhilosophyLean/FregeRussellBooks.lean#L8020)
 
 在这样一条进列中，若 x 走到 y，则 y 又属于可迈步的域。
 
@@ -2456,7 +2456,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2512
 
-推论　[`recoverRelation`](../../PhilosophyLean/FregeRussellBooks.lean#L7846)
+推论　[`recoverRelation`](../../PhilosophyLean/FregeRussellBooks.lean#L8060)
 
 按进列的域、首项和紧后项建立算术系统，再取它生成的紧邻关系，恰好恢复原关系。
 
@@ -2468,7 +2468,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2513
 
-推论　[`progressionsSimilar`](../../PhilosophyLean/FregeRussellBooks.lean#L818)
+推论　[`progressionsSimilar`](../../PhilosophyLean/FregeRussellBooks.lean#L881)
 
 任意两个这类算术系统，其数域间有保持并反映紧邻关系的一一配对。
 
@@ -2480,7 +2480,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2514
 
-推论　[`orderedProgress`](../../PhilosophyLean/FregeRussellBooks.lean#L7873)
+推论　[`orderedProgress`](../../PhilosophyLean/FregeRussellBooks.lean#L8087)
 
 自然数的通常严格次序与任一进列由大小得到的次序有保序且反映次序的配对。
 
@@ -2500,7 +2500,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2515
 
-推论　[`arrangeIff`](../../PhilosophyLean/FregeRussellBooks.lean#L7881)
+推论　[`arrangeIff`](../../PhilosophyLean/FregeRussellBooks.lean#L8095)
 
 一类能同自然数配尽，当且仅当有某关系和起点构成进列且域就是这类。
 
@@ -2512,7 +2512,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2516
 
-推论　[`alephClass`](../../PhilosophyLean/FregeRussellBooks.lean#L7900)
+推论　[`alephClass`](../../PhilosophyLean/FregeRussellBooks.lean#L8114)
 
 若 F 有 ℵ₀ 项，G 属于 F 的数束恰好当 G 也有 ℵ₀ 项。
 
@@ -2524,7 +2524,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2517
 
-例证　[`reflexiveClass`](../../PhilosophyLean/FregeRussellBooks.lean#L822)
+例证　[`reflexiveClass`](../../PhilosophyLean/FregeRussellBooks.lean#L885)
 
 任一算术系统的数域都能同去掉首项后的数域配尽。
 
@@ -2544,7 +2544,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2518
 
-推论　[`noLastThin`](../../PhilosophyLean/FregeRussellBooks.lean#L7924)
+推论　[`noLastThin`](../../PhilosophyLean/FregeRussellBooks.lean#L8138)
 
 自然数的非空子类中若每项都有更大的一项仍在类里，则原次序限制在此类上，与自然数通常次序相似。
 
@@ -2556,7 +2556,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2519
 
-反例　[`thinnedEdgesFail`](../../PhilosophyLean/FregeRussellBooks.lean#L7937)
+反例　[`thinnedEdgesFail`](../../PhilosophyLean/FregeRussellBooks.lean#L8151)
 
 偶数中没有一个数等于零的原后继。
 
@@ -2576,7 +2576,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2520
 
-辅助引理　[`codeOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L7951)
+辅助引理　[`codeOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L8165)
 
 给自然数对 (m,n) 编码为和的平方再加 m。两码严格先后的充分必要条件是和较小，或和相等而第一数较小。
 
@@ -2588,7 +2588,7 @@ Same(ℕ, {y : ℕ | ∃(x : ℕ) . 2 · x = y}) ∧ ¬(∃(x : ℕ) . 2 · x = 
 
 ### 2521
 
-推论　[`ratioProgression`](../../PhilosophyLean/FregeRussellBooks.lean#L7999)
+推论　[`ratioProgression`](../../PhilosophyLean/FregeRussellBooks.lean#L8213)
 
 各正比按其最早一次出现的码排列，与自然数通常次序相似。
 
@@ -2610,7 +2610,7 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 ### 2522
 
-推论　[`powerSetSize`](../../PhilosophyLean/FregeRussellBooks.lean#L8015)
+推论　[`powerSetSize`](../../PhilosophyLean/FregeRussellBooks.lean#L8229)
 
 任一域上的所有谓词同域上的全体二值函数可以一一配尽。
 
@@ -2624,7 +2624,7 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 ### 2523
 
-推论　[`diagonal`](../../PhilosophyLean/FregeRussellBooks.lean#L835)
+推论　[`diagonal`](../../PhilosophyLean/FregeRussellBooks.lean#L898)
 
 无论怎样逐项指定一个子类，都不能命中全部子类。
 
@@ -2638,7 +2638,7 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 ### 2524
 
-推论　[`strictlyGreater`](../../PhilosophyLean/FregeRussellBooks.lean#L8034)
+推论　[`strictlyGreater`](../../PhilosophyLean/FregeRussellBooks.lean#L8248)
 
 把每项送到只收它的子类是单射，全域与子类域却没有双射。
 
@@ -2650,7 +2650,7 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 ### 2525
 
-例证　[`missingEmpty`](../../PhilosophyLean/FregeRussellBooks.lean#L8040)
+例证　[`missingEmpty`](../../PhilosophyLean/FregeRussellBooks.lean#L8254)
 
 当每项都配给自己的单元类，按对角条件造出的遗漏类就是空类。
 
@@ -2670,7 +2670,7 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 ### 2526
 
-辅助引理　[`differentCuts`](../../PhilosophyLean/FregeRussellBooks.lean#L8118)
+辅助引理　[`differentCuts`](../../PhilosophyLean/FregeRussellBooks.lean#L8332)
 
 在稠密的严格全序里选定一对有先后的端点，从自然数子类写成下段的配法是单射。
 
@@ -2682,7 +2682,7 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 ### 2527
 
-推论　[`continuum`](../../PhilosophyLean/FregeRussellBooks.lean#L8152)
+推论　[`continuum`](../../PhilosophyLean/FregeRussellBooks.lean#L8366)
 
 给定正比中的一个区间，全部自然数子类与正比上全部开下段能一一配尽。
 
@@ -2694,7 +2694,7 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 ### 2528
 
-推论　[`strictInterval`](../../PhilosophyLean/FregeRussellBooks.lean#L8157)
+推论　[`strictInterval`](../../PhilosophyLean/FregeRussellBooks.lean#L8371)
 
 若正比 x 小于 y，两者所定的段之间的所有严格内段，已能与所有自然数子类配尽。
 
@@ -2714,7 +2714,7 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 ### 2529
 
-推论　[`countPairs`](../../PhilosophyLean/FregeRussellBooks.lean#L8185)
+推论　[`countPairs`](../../PhilosophyLean/FregeRussellBooks.lean#L8399)
 
 自然数有序对全体与自然数能一一配尽。
 
@@ -2726,7 +2726,7 @@ Same(ℕ × ℕ, ℕ)
 
 ### 2530
 
-校读　[`positivePower`](../../PhilosophyLean/FregeRussellBooks.lean#L8208)
+校读　[`positivePower`](../../PhilosophyLean/FregeRussellBooks.lean#L8422)
 
 对每个 n，取 n＋1 个位置，各填一个自然数，填法与自然数等多。
 
@@ -2738,7 +2738,7 @@ Same(ℕ × ℕ, ℕ)
 
 ### 2531
 
-反例　[`powerZeroFails`](../../PhilosophyLean/FregeRussellBooks.lean#L8227)
+反例　[`powerZeroFails`](../../PhilosophyLean/FregeRussellBooks.lean#L8441)
 
 零个位置的自然数填法不能与自然数一一配尽。
 
@@ -2758,7 +2758,7 @@ Same(ℕ × ℕ, ℕ)
 
 ### 2532
 
-例证　[`cutOff`](../../PhilosophyLean/FregeRussellBooks.lean#L8234)
+例证　[`cutOff`](../../PhilosophyLean/FregeRussellBooks.lean#L8448)
 
 任给 n，从 n 起的自然数尾段有 ℵ₀ 项，它的补类恰有 n 项。
 
@@ -2770,7 +2770,7 @@ Same(ℕ × ℕ, ℕ)
 
 ### 2533
 
-例证　[`removeOdds`](../../PhilosophyLean/FregeRussellBooks.lean#L8255)
+例证　[`removeOdds`](../../PhilosophyLean/FregeRussellBooks.lean#L8469)
 
 存在一个自然数子类，它和补类都可与全体自然数配尽。
 
@@ -2782,7 +2782,7 @@ Same(ℕ × ℕ, ℕ)
 
 ### 2534
 
-校读　[`timesFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L8203)
+校读　[`timesFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L8417)
 
 自然数和任一有 n＋1 项的标准有限类作直积，仍与自然数等多。
 
@@ -2794,7 +2794,7 @@ Same(ℕ × ℕ, ℕ)
 
 ### 2535
 
-例证　[`multipleRoots`](../../PhilosophyLean/FregeRussellBooks.lean#L8272)
+例证　[`multipleRoots`](../../PhilosophyLean/FregeRussellBooks.lean#L8486)
 
 自然数上的二值函数与自然数值函数能一一配尽，二元类却不能同自然数配尽。
 
@@ -2814,7 +2814,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2536
 
-推论　[`reflectInfinite`](../../PhilosophyLean/FregeRussellBooks.lean#L7733)
+推论　[`reflectInfinite`](../../PhilosophyLean/FregeRussellBooks.lean#L7947)
 
 若一类能同某真部分配尽，其数不属归纳数。
 
@@ -2828,7 +2828,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2537
 
-推论　[`containsAleph`](../../PhilosophyLean/FregeRussellBooks.lean#L8308)
+推论　[`containsAleph`](../../PhilosophyLean/FregeRussellBooks.lean#L8522)
 
 只要全类能与真部分配尽，就存在从自然数到全类成员的单射。
 
@@ -2842,7 +2842,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2538
 
-推论　[`reflectionWithSelections`](../../PhilosophyLean/FregeRussellBooks.lean#L8388)
+推论　[`reflectionWithSelections`](../../PhilosophyLean/FregeRussellBooks.lean#L8602)
 
 假如能为同一底域上每个非归纳类指定一个成员，则任一这样的类能同某真部配尽。
 
@@ -2854,7 +2854,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2539
 
-校读　[`classicalReflection`](../../PhilosophyLean/FregeRussellBooks.lean#L8413)
+校读　[`classicalReflection`](../../PhilosophyLean/FregeRussellBooks.lean#L8627)
 
 在本项目的经典 Lean 环境中，一类能够与真部配尽，恰好当它的数不是归纳数。
 
@@ -2874,7 +2874,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2540
 
-例证　[`finiteMove`](../../PhilosophyLean/FregeRussellBooks.lean#L8459)
+例证　[`finiteMove`](../../PhilosophyLean/FregeRussellBooks.lean#L8673)
 
 把下标 1、3、…、2n−1 依次移到末尾，所得排列与一条进列后接 n 项同序。
 
@@ -2896,7 +2896,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2541
 
-概念与条件　[`embedPart`](../../PhilosophyLean/FregeRussellBooks.lean#L8426)
+概念与条件　[`embedPart`](../../PhilosophyLean/FregeRussellBooks.lean#L8640)
 
 一一地嵌入且保持并反映关系，当且仅当能找出目标域的一个子类，使原关系的全域与限制在该子类上的关系全域同构。
 
@@ -2908,7 +2908,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2542
 
-推论　[`copyComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L8443)
+推论　[`copyComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L8657)
 
 把比较左边的关系换成一个经指定配对与之相似的关系，不改变严格较小的判断。
 
@@ -2928,7 +2928,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2543
 
-推论　[`neverEarlier`](../../PhilosophyLean/FregeRussellBooks.lean#L8544)
+推论　[`neverEarlier`](../../PhilosophyLean/FregeRussellBooks.lean#L8758)
 
 在良序上保持严格先后的自映射，不能把任一项送到比它更早的地方。
 
@@ -2940,7 +2940,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2544
 
-推论　[`boundedCopy`](../../PhilosophyLean/FregeRussellBooks.lean#L8549)
+推论　[`boundedCopy`](../../PhilosophyLean/FregeRussellBooks.lean#L8763)
 
 若某关系可以嵌入一个良序，且像的每项都严格先于同一项 z，原关系严格较小。
 
@@ -2952,7 +2952,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2545
 
-推论　[`tailsStrict`](../../PhilosophyLean/FregeRussellBooks.lean#L8558)
+推论　[`tailsStrict`](../../PhilosophyLean/FregeRussellBooks.lean#L8772)
 
 在进列后分别接 n、k 项，若 n 小于 k，前一排法的序型严格较小。
 
@@ -2972,7 +2972,7 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 ### 2546
 
-例证　[`prependOne`](../../PhilosophyLean/FregeRussellBooks.lean#L8586)
+例证　[`prependOne`](../../PhilosophyLean/FregeRussellBooks.lean#L8800)
 
 在通常进列前接一项，所得和原列同序。
 
@@ -2984,7 +2984,7 @@ Nonempty(Correlator(join(⊤, single, usual), usual))
 
 ### 2547
 
-例证　[`appendOne`](../../PhilosophyLean/FregeRussellBooks.lean#L8596)
+例证　[`appendOne`](../../PhilosophyLean/FregeRussellBooks.lean#L8810)
 
 通常进列严格小于在它末尾再加一项所得的序列。
 
@@ -2996,7 +2996,7 @@ Smaller(usual, join(⊤, usual, single))
 
 ### 2548
 
-例证　[`rearranged`](../../PhilosophyLean/FregeRussellBooks.lean#L858)
+例证　[`rearranged`](../../PhilosophyLean/FregeRussellBooks.lean#L921)
 
 通常自然数序与把数值 2 挪到末尾所得的序，其关系数不同。
 
@@ -3016,7 +3016,7 @@ relationNumber(usual) ≠ relationNumber(toEnd(2))
 
 ### 2549
 
-例证　[`allMoves`](../../PhilosophyLean/FregeRussellBooks.lean#L8486)
+例证　[`allMoves`](../../PhilosophyLean/FregeRussellBooks.lean#L8700)
 
 两条自然数进列首尾相接，与先排包括零在内的偶数、再排奇数、各段内部按原先大小排列的整个自然数域同序。
 
@@ -3030,7 +3030,7 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 ### 2550
 
-推论　[`belowDouble`](../../PhilosophyLean/FregeRussellBooks.lean#L8571)
+推论　[`belowDouble`](../../PhilosophyLean/FregeRussellBooks.lean#L8785)
 
 进列后接任意有限项，序型都严格小于接上一整条进列。
 
@@ -3050,7 +3050,7 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 ### 2551
 
-例证　[`couples`](../../PhilosophyLean/FregeRussellBooks.lean#L8644)
+例证　[`couples`](../../PhilosophyLean/FregeRussellBooks.lean#L8858)
 
 把两项为一对的各块依进列顺序接好，仍与通常进列同序。
 
@@ -3062,7 +3062,7 @@ Nonempty(Correlator(lex(usual, finOrder(2)), usual))
 
 ### 2552
 
-推论　[`productOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L8672)
+推论　[`productOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L8886)
 
 一列对子严格小于一对依次接好的进列。
 
@@ -3082,7 +3082,7 @@ Smaller(lex(usual, finOrder(2)), lex(finOrder(2), usual))
 
 ### 2553
 
-例证　[`squareLayers`](../../PhilosophyLean/FregeRussellBooks.lean#L8698)
+例证　[`squareLayers`](../../PhilosophyLean/FregeRussellBooks.lean#L8912)
 
 把 (i,j) 编为 2 的 i 次方乘 2j＋1，所得互异且列尽正整数。先比 i 再比 j 给出良序。
 
@@ -3102,7 +3102,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2554
 
-推论　[`outgrows`](../../PhilosophyLean/FregeRussellBooks.lean#L8728)
+推论　[`outgrows`](../../PhilosophyLean/FregeRussellBooks.lean#L8942)
 
 给定按自然数列出的任一族自然数域上的良序，总有同域的另一个良序严格大于族中的每一个。
 
@@ -3114,7 +3114,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2555
 
-推论　[`unlistable`](../../PhilosophyLean/FregeRussellBooks.lean#L8746)
+推论　[`unlistable`](../../PhilosophyLean/FregeRussellBooks.lean#L8960)
 
 任给这样一列良序，都能构成一个自然数上的良序，其关系数和每项的关系数不同。
 
@@ -3134,7 +3134,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2556
 
-反例　[`reverseNotWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8792)
+反例　[`reverseNotWell`](../../PhilosophyLean/FregeRussellBooks.lean#L9006)
 
 自然数按通常大小的逆序排列，得不到良序。
 
@@ -3156,7 +3156,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2557
 
-推论　[`nextOfSelection`](../../PhilosophyLean/FregeRussellBooks.lean#L8761)
+推论　[`nextOfSelection`](../../PhilosophyLean/FregeRussellBooks.lean#L8975)
 
 良序中，若有项严格后于所选诸项，就有最先的这样一项。
 
@@ -3170,7 +3170,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2558
 
-推论　[`selectionInduction`](../../PhilosophyLean/FregeRussellBooks.lean#L8764)
+推论　[`selectionInduction`](../../PhilosophyLean/FregeRussellBooks.lean#L8978)
 
 在良序上，性质若属于首项，且能从任一非空选集的全体成员传到紧接它的项，就属于所有项。
 
@@ -3184,7 +3184,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2559
 
-推论　[`transfiniteInduction`](../../PhilosophyLean/FregeRussellBooks.lean#L867)
+推论　[`transfiniteInduction`](../../PhilosophyLean/FregeRussellBooks.lean#L930)
 
 在良序上，若每一项都能从它以前各项有某性质推出它也有，便处处有该性质。
 
@@ -3196,7 +3196,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2560
 
-反例　[`successorOnly`](../../PhilosophyLean/FregeRussellBooks.lean#L8775)
+反例　[`successorOnly`](../../PhilosophyLean/FregeRussellBooks.lean#L8989)
 
 在进列后接一个末项，属于原进列这个性质从首项起能逐个紧邻地传下去，末项却没有它。
 
@@ -3216,7 +3216,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2561
 
-辅助引理　[`decimalBetween`](../../PhilosophyLean/FregeRussellBooks.lean#L8818)
+辅助引理　[`decimalBetween`](../../PhilosophyLean/FregeRussellBooks.lean#L9032)
 
 设自然数 a、b、k 满足 a＜b≤10ᵏ。可在 a/10ᵏ 和 b/10ᵏ 之间插入一个以 10ᵏ⁺¹ 为分母的小数，其分子末位非零，且小于该分母。
 
@@ -3230,7 +3230,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2562
 
-例证　[`denseCountable`](../../PhilosophyLean/FregeRussellBooks.lean#L8803)
+例证　[`denseCountable`](../../PhilosophyLean/FregeRussellBooks.lean#L9017)
 
 在自然数上有一个稠密的严格全序，它不良序。
 
@@ -3252,7 +3252,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2563
 
-推论　[`cardComm`](../../PhilosophyLean/FregeRussellBooks.lean#L8837)
+推论　[`cardComm`](../../PhilosophyLean/FregeRussellBooks.lean#L9051)
 
 任意两个域的带标签的和调换加数、直积调换因子，都和各自原式等多。
 
@@ -3264,7 +3264,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2564
 
-推论　[`cardAssocDistrib`](../../PhilosophyLean/FregeRussellBooks.lean#L8892)
+推论　[`cardAssocDistrib`](../../PhilosophyLean/FregeRussellBooks.lean#L9106)
 
 带标签的和与直积各自换括号不改项数。把左因子的和逐块展开也不改项数。
 
@@ -3276,7 +3276,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2565
 
-推论　[`cardPowers`](../../PhilosophyLean/FregeRussellBooks.lean#L8907)
+推论　[`cardPowers`](../../PhilosophyLean/FregeRussellBooks.lean#L9121)
 
 同底两幂相乘与指数相加等多，同指数两幂相乘与底相乘等多，幂再取幂与指数相乘等多。
 
@@ -3298,7 +3298,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2566
 
-推论　[`sumAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L8863)
+推论　[`sumAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L9077)
 
 依次接 R、S、T，换加法括号得到保持并反映关系的一一配对。
 
@@ -3310,7 +3310,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2567
 
-推论　[`lexAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L8869)
+推论　[`lexAssoc`](../../PhilosophyLean/FregeRussellBooks.lean#L9083)
 
 先比第一坐标、同位再比第二、再比第三的关系积，换乘法括号不改关系型。
 
@@ -3322,7 +3322,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2568
 
-推论　[`sumFirst`](../../PhilosophyLean/FregeRussellBooks.lean#L8884)
+推论　[`sumFirst`](../../PhilosophyLean/FregeRussellBooks.lean#L9098)
 
 第一坐标取两段的和，先作积再按这两段分开，与分别作积再接好同型。
 
@@ -3334,7 +3334,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2569
 
-反例　[`sumSecondFails`](../../PhilosophyLean/FregeRussellBooks.lean#L8921)
+反例　[`sumSecondFails`](../../PhilosophyLean/FregeRussellBooks.lean#L9135)
 
 第一坐标为通常进列，第二坐标取两个单项的和。所得积和把两份分别作积的结果接起来不同序。
 
@@ -3354,7 +3354,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 ### 2570
 
-例证　[`finiteToInfinite`](../../PhilosophyLean/FregeRussellBooks.lean#L8949)
+例证　[`finiteToInfinite`](../../PhilosophyLean/FregeRussellBooks.lean#L9163)
 
 在自然数一列后另接一个单项，原来的自然数全体以上接的那项为上极限。
 
@@ -3374,7 +3374,7 @@ upper(join(⊤, usual, single), λ(x : ℕ ⊎ 𝟙) . ∃(n : ℕ) . x = inl(n)
 
 ### 2571
 
-例证　[`brokenBranches`](../../PhilosophyLean/FregeRussellBooks.lean#L8968)
+例证　[`brokenBranches`](../../PhilosophyLean/FregeRussellBooks.lean#L9182)
 
 若自然数间只有零到一、二到三两条箭头，零和二都是空类的上极限。
 
@@ -3386,7 +3386,7 @@ upper(join(⊤, usual, single), λ(x : ℕ ⊎ 𝟙) . ∃(n : ℕ) . x = inl(n)
 
 ### 2572
 
-推论　[`minimumUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L8960)
+推论　[`minimumUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L9174)
 
 域中任意相异两项至少有一个方向的关系，则同一类的任意两个极小项相同。
 
@@ -3398,7 +3398,7 @@ upper(join(⊤, usual, single), λ(x : ℕ ⊎ 𝟙) . ∃(n : ℕ) . x = inl(n)
 
 ### 2573
 
-推论　[`sequentLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L8977)
+推论　[`sequentLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L9191)
 
 严格全序且各项都在域内时，无极大项而取最小的严格后项，恰好等于在全类之后且任一更早的域内项都早于某个类内项。
 
@@ -3420,7 +3420,7 @@ upper(join(⊤, usual, single), λ(x : ℕ ⊎ 𝟙) . ∃(n : ℕ) . x = inl(n)
 
 ### 2574
 
-推论　[`recoverSegment`](../../PhilosophyLean/FregeRussellBooks.lean#L9010)
+推论　[`recoverSegment`](../../PhilosophyLean/FregeRussellBooks.lean#L9224)
 
 若 F 向下封闭且其中每项都还有较晚的成员，收集它的所有严格前项恰好得到 F。
 
@@ -3432,7 +3432,7 @@ upper(join(⊤, usual, single), λ(x : ℕ ⊎ 𝟙) . ∃(n : ℕ) . x = inl(n)
 
 ### 2575
 
-反例　[`segmentException`](../../PhilosophyLean/FregeRussellBooks.lean#L9020)
+反例　[`segmentException`](../../PhilosophyLean/FregeRussellBooks.lean#L9234)
 
 在自然数列中，单项类 {1} 的所有严格前项合起来不合第七章的段条件。
 
@@ -3444,7 +3444,7 @@ upper(join(⊤, usual, single), λ(x : ℕ ⊎ 𝟙) . ∃(n : ℕ) . x = inl(n)
 
 ### 2576
 
-推论　[`segmentWhenDense`](../../PhilosophyLean/FregeRussellBooks.lean#L9013)
+推论　[`segmentWhenDense`](../../PhilosophyLean/FregeRussellBooks.lean#L9227)
 
 在稠密的严格全序里，任一类的严格前项全体都是第七章意义的段。
 
@@ -3464,7 +3464,7 @@ upper(join(⊤, usual, single), λ(x : ℕ ⊎ 𝟙) . ∃(n : ℕ) . x = inl(n)
 
 ### 2577
 
-例证　[`dyadicBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L9043)
+例证　[`dyadicBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L9257)
 
 正比列里，形如 1 − 1/2ⁿ⁺¹ 的各项，以一为边界。
 
@@ -3476,7 +3476,7 @@ Boundary(lt, λ(z : Point) . ∃(n : ℕ) . z = nearing(n), unity)
 
 ### 2578
 
-例证　[`dyadicLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L9067)
+例证　[`dyadicLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L9281)
 
 对同一批正比，一还满足上极限条件。
 
@@ -3496,7 +3496,7 @@ upper(lt, λ(z : Point) . ∃(n : ℕ) . z = nearing(n), unity)
 
 ### 2579
 
-推论　[`maximumOrLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L886)
+推论　[`maximumOrLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L949)
 
 严格全序里，给定 F 的边界，它或在 F 中且其后没有 F 项，或在 F 外、在所有 F 项之后且每个更早的点后面都还有 F 项。
 
@@ -3508,7 +3508,7 @@ upper(lt, λ(z : Point) . ∃(n : ℕ) . z = nearing(n), unity)
 
 ### 2580
 
-推论　[`upperBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L8997)
+推论　[`upperBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L9211)
 
 严格全序各项皆入域时，z 是 F 的上极限，当且仅当它是 F 的边界且不属于 F。
 
@@ -3528,7 +3528,7 @@ upper(lt, λ(z : Point) . ∃(n : ℕ) . z = nearing(n), unity)
 
 ### 2581
 
-推论　[`limitPoint`](../../PhilosophyLean/FregeRussellBooks.lean#L9080)
+推论　[`limitPoint`](../../PhilosophyLean/FregeRussellBooks.lean#L9294)
 
 严格全序且各项皆入域，z 是 F 的某子类的上极限，当且仅当对每个早于 z 的 x，在 x 和 z 之间都能找到 F 项。
 
@@ -3540,7 +3540,7 @@ upper(lt, λ(z : Point) . ∃(n : ℕ) . z = nearing(n), unity)
 
 ### 2582
 
-推论　[`denseDerived`](../../PhilosophyLean/FregeRussellBooks.lean#L9106)
+推论　[`denseDerived`](../../PhilosophyLean/FregeRussellBooks.lean#L9320)
 
 若 R 是严格全序，且每个对象都属于 R 的关系域，则 R 稠密，当且仅当全域中的每一点都是全域的上极限点。
 
@@ -3552,7 +3552,7 @@ upper(lt, λ(z : Point) . ∃(n : ℕ) . z = nearing(n), unity)
 
 ### 2583
 
-校读　[`noLowerExceptEnd`](../../PhilosophyLean/FregeRussellBooks.lean#L9096)
+校读　[`noLowerExceptEnd`](../../PhilosophyLean/FregeRussellBooks.lean#L9310)
 
 各项皆入域的良序里，x 是全域的下极限点，当且仅当 x 后面已经没有项。
 
@@ -3574,7 +3574,7 @@ upper(lt, λ(z : Point) . ∃(n : ℕ) . z = nearing(n), unity)
 
 ### 2584
 
-例证　[`ratioGap`](../../PhilosophyLean/FregeRussellBooks.lean#L9127)
+例证　[`ratioGap`](../../PhilosophyLean/FregeRussellBooks.lean#L9341)
 
 正比之间总有正比，仍有正比子类在这列里没有边界。
 
@@ -3586,7 +3586,7 @@ Dense(lt) ∧ ¬Complete(lt)
 
 ### 2585
 
-推论　[`wellBoundedClass`](../../PhilosophyLean/FregeRussellBooks.lean#L9136)
+推论　[`wellBoundedClass`](../../PhilosophyLean/FregeRussellBooks.lean#L9350)
 
 良序中，若有一个点使 F 没有比它更晚的成员，则 F 有边界。
 
@@ -3598,7 +3598,7 @@ Dense(lt) ∧ ¬Complete(lt)
 
 ### 2586
 
-反例　[`wellWithoutTop`](../../PhilosophyLean/FregeRussellBooks.lean#L9130)
+反例　[`wellWithoutTop`](../../PhilosophyLean/FregeRussellBooks.lean#L9344)
 
 自然数按通常次序成良序，仍不满足每个子类都有边界。
 
@@ -3612,7 +3612,7 @@ WellOrdered(usual) ∧ ¬Complete(usual)
 
 ### 2587
 
-推论　[`completeReverse`](../../PhilosophyLean/FregeRussellBooks.lean#L9150)
+推论　[`completeReverse`](../../PhilosophyLean/FregeRussellBooks.lean#L9364)
 
 严格全序里每一子类都有上边界，则倒转次序后每一子类也有上边界。
 
@@ -3632,7 +3632,7 @@ WellOrdered(usual) ∧ ¬Complete(usual)
 
 ### 2588
 
-例证　[`splitOneSided`](../../PhilosophyLean/FregeRussellBooks.lean#L9397)
+例证　[`splitOneSided`](../../PhilosophyLean/FregeRussellBooks.lean#L9611)
 
 每个正比拆成先后两个副本，所得严格全序并不稠密，每项却都是上极限点或下极限点。
 
@@ -3652,7 +3652,7 @@ Serial(splitOrder) ∧ ¬Dense(splitOrder) ∧ (∀(x : Point × Fin(2)) . deriv
 
 ### 2589
 
-推论　[`closedFromComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L9337)
+推论　[`closedFromComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L9551)
 
 若严格全序中每项都在关系的域内，且每一子类都有边界，那么在这个域中，以自然数为下标的每一严格上升序列都有上极限。
 
@@ -3674,7 +3674,7 @@ Serial(splitOrder) ∧ ¬Dense(splitOrder) ∧ (∀(x : Point × Fin(2)) . deriv
 
 ### 2590
 
-推论　[`rationalMedian`](../../PhilosophyLean/FregeRussellBooks.lean#L9219)
+推论　[`rationalMedian`](../../PhilosophyLean/FregeRussellBooks.lean#L9433)
 
 全体正比下段按真包含排列，任意两个不同段之间都有以某正比为界的下段。
 
@@ -3686,7 +3686,7 @@ Median(before, rationalReals)
 
 ### 2591
 
-推论　[`allCutsCantorian`](../../PhilosophyLean/FregeRussellBooks.lean#L9232)
+推论　[`allCutsCantorian`](../../PhilosophyLean/FregeRussellBooks.lean#L9446)
 
 全体正比下段各子类有边界，并且含一个可列无穷的中介类。
 
@@ -3700,7 +3700,7 @@ Cantorian(before)
 
 ### 2592
 
-推论　[`cofinalList`](../../PhilosophyLean/FregeRussellBooks.lean#L9304)
+推论　[`cofinalList`](../../PhilosophyLean/FregeRussellBooks.lean#L9518)
 
 有可列无穷中介类的严格全序里，F 非空且其中每项之后仍有成员，则可取 F 内一条进列，使它跟整个 F 的严格前项全体相同。
 
@@ -3712,7 +3712,7 @@ Cantorian(before)
 
 ### 2593
 
-推论　[`borderFromClosed`](../../PhilosophyLean/FregeRussellBooks.lean#L9345)
+推论　[`borderFromClosed`](../../PhilosophyLean/FregeRussellBooks.lean#L9559)
 
 在有可列无穷中介类的严格全序中，若每条进列都有上极限，则每个非空子类 F 都有边界。
 
@@ -3724,7 +3724,7 @@ Cantorian(before)
 
 ### 2594
 
-推论　[`everyApproach`](../../PhilosophyLean/FregeRussellBooks.lean#L9357)
+推论　[`everyApproach`](../../PhilosophyLean/FregeRussellBooks.lean#L9571)
 
 有可列无穷中介类的严格全序里，凡确有前项的点都能成为一条进列的上极限。
 
@@ -3744,7 +3744,7 @@ Cantorian(before)
 
 ### 2595
 
-推论　[`cantorTest`](../../PhilosophyLean/FregeRussellBooks.lean#L9369)
+推论　[`cantorTest`](../../PhilosophyLean/FregeRussellBooks.lean#L9583)
 
 在严格全序内，每一子类都有边界且有可列无穷的中介类，当且仅当它完美且有这样的中介类。
 
@@ -3758,7 +3758,7 @@ Cantorian(before)
 
 ### 2596
 
-反例　[`strictContinuity`](../../PhilosophyLean/FregeRussellBooks.lean#L9242)
+反例　[`strictContinuity`](../../PhilosophyLean/FregeRussellBooks.lean#L9456)
 
 两份实数段列的对子按字典序排，是严格全序，处处能插入且每个子类有边界，却没有可列无穷的中介类。
 
@@ -3778,7 +3778,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 ### 2597
 
-推论　[`lineComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L11560)
+推论　[`lineComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L11738)
 
 两个指定有理下段之间的开区间中，每一个非空且在区间内有上界的子类，在其中有边界。
 
@@ -3790,7 +3790,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 ### 2598
 
-推论　[`sampleDetermines`](../../PhilosophyLean/FregeRussellBooks.lean#L11433)
+推论　[`sampleDetermines`](../../PhilosophyLean/FregeRussellBooks.lean#L11611)
 
 没有端点的严格全序中，若一张自然数表在每对有先后的项之间都有值，两处处连续的自映射在该表上取值相同就相同。
 
@@ -3802,7 +3802,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 ### 2599
 
-推论　[`continuousSize`](../../PhilosophyLean/FregeRussellBooks.lean#L11474)
+推论　[`continuousSize`](../../PhilosophyLean/FregeRussellBooks.lean#L11652)
 
 设 Q 是严格全序，每一点都有前项和后项。给定一列样本，任意两个有先后之分的点之间都有样本项。若全域同自然数子集全体等大，则处处连续的自映射全体也同全域等大。
 
@@ -3814,7 +3814,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 ### 2600
 
-推论　[`discontinuousCoding`](../../PhilosophyLean/FregeRussellBooks.lean#L11489)
+推论　[`discontinuousCoding`](../../PhilosophyLean/FregeRussellBooks.lean#L11667)
 
 无端点的稠密严格全序中，若全域可单射到 a 以后的部分，全域的各子集就可单射到不处处连续的自映射中。
 
@@ -3826,7 +3826,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 ### 2601
 
-推论　[`moreDiscontinuous`](../../PhilosophyLean/FregeRussellBooks.lean#L11598)
+推论　[`moreDiscontinuous`](../../PhilosophyLean/FregeRussellBooks.lean#L11776)
 
 两端有先后的有理下段之间，处处连续的自映射与开区间等大，其余自映射与区间的幂集等大，两类函数不同大。
 
@@ -3846,7 +3846,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 ### 2602
 
-推论　[`alternatingPeaks`](../../PhilosophyLean/FregeRussellBooks.lean#L11162)
+推论　[`alternatingPeaks`](../../PhilosophyLean/FregeRussellBooks.lean#L11340)
 
 若值列严格全序，a 确有前项，左侧的值夹在 b 与 c 之间，b 早于 c，且一列点最终进入每个左尾段，偶号取 b、奇号取 c，则左侧最终振荡恰为含端点的整段，没有左极限。
 
@@ -3860,7 +3860,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 ### 2603
 
-例证　[`arbitraryBreaks`](../../PhilosophyLean/FregeRussellBooks.lean#L11736)
+例证　[`arbitraryBreaks`](../../PhilosophyLean/FregeRussellBooks.lean#L11914)
 
 无端点的严格全序有一张表命中每个开间隔，就能先固定一列互异的点，再对任一选号法造出间断点恰为所选各点的自映射。
 
@@ -3872,7 +3872,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 ### 2604
 
-例证　[`nowhereContinuous`](../../PhilosophyLean/FregeRussellBooks.lean#L11815)
+例证　[`nowhereContinuous`](../../PhilosophyLean/FregeRussellBooks.lean#L11993)
 
 以有先后的两个有理下段之间的开区间为域和值域，可造一个处处不连续的函数。
 
@@ -3892,7 +3892,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 ### 2605
 
-推论　[`prescribedTolerance`](../../PhilosophyLean/FregeRussellBooks.lean#L10926)
+推论　[`prescribedTolerance`](../../PhilosophyLean/FregeRussellBooks.lean#L11104)
 
 若变元和值各自的指定邻域同开区间可相互细化，则开区间连续等价于对每一输出要求 σ，能找到一档输入范围 ε，让其中所有点的值都合乎 σ。
 
@@ -3914,7 +3914,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2606
 
-推论　[`outsideSection`](../../PhilosophyLean/FregeRussellBooks.lean#L10948)
+推论　[`outsideSection`](../../PhilosophyLean/FregeRussellBooks.lean#L11126)
 
 值列严格全序时，z 不在最终下截段中，恰好表示从某个起点到 a 以前，函数值一直严格低于 z。
 
@@ -3928,7 +3928,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2607
 
-推论　[`sectionCovers`](../../PhilosophyLean/FregeRussellBooks.lean#L10963)
+推论　[`sectionCovers`](../../PhilosophyLean/FregeRussellBooks.lean#L11141)
 
 变元和值各成严格全序，则每个阈值至少属两个最终截段中的一个。
 
@@ -3940,7 +3940,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2608
 
-推论　[`fullSwing`](../../PhilosophyLean/FregeRussellBooks.lean#L11152)
+推论　[`fullSwing`](../../PhilosophyLean/FregeRussellBooks.lean#L11330)
 
 值列严格全序且 a 前有项，若其前的所有值都在 b 和 c 之间，并且每个左尾段内 b 和 c 都出现，最终振荡就是从 b 到 c 的闭段。
 
@@ -3962,7 +3962,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2609
 
-推论　[`twoValuesPrevent`](../../PhilosophyLean/FregeRussellBooks.lean#L11034)
+推论　[`twoValuesPrevent`](../../PhilosophyLean/FregeRussellBooks.lean#L11212)
 
 值列严格全序时，有左极限就使最终振荡至多有一项。
 
@@ -3974,7 +3974,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2610
 
-推论　[`soleValue`](../../PhilosophyLean/FregeRussellBooks.lean#L11037)
+推论　[`soleValue`](../../PhilosophyLean/FregeRussellBooks.lean#L11215)
 
 若值列严格全序，最终振荡至多一项，且 b 在其中，则 b 就是左极限。
 
@@ -3986,7 +3986,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2611
 
-例证　[`emptyAtIdentity`](../../PhilosophyLean/FregeRussellBooks.lean#L11184)
+例证　[`emptyAtIdentity`](../../PhilosophyLean/FregeRussellBooks.lean#L11362)
 
 在严格全序中，a 有前项且从前面总能再向它插入一项，则恒等映射的左极限是 a，最终振荡却空。
 
@@ -3998,7 +3998,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2612
 
-反例　[`emptyWithoutLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L11206)
+反例　[`emptyWithoutLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L11384)
 
 给没有末项的严格全序及其中的 b，另添一个末项作趋近处，此前皆取原值，到末项给 b。新列成序并可从下插点，最终振荡空，原值列里也没有左极限。
 
@@ -4010,7 +4010,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2613
 
-反例　[`emptyOnLine`](../../PhilosophyLean/FregeRussellBooks.lean#L11673)
+反例　[`emptyOnLine`](../../PhilosophyLean/FregeRussellBooks.lean#L11851)
 
 对任意两个有先后的有理下段以及它们之间开区间里的任一点，该区间有界完备，并且有一个从此区间到自身的映射，在该点最终振荡集为空，也没有左极限。
 
@@ -4022,7 +4022,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2614
 
-校读　[`swingTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11080)
+校读　[`swingTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11258)
 
 若两列严格全序，值列无端点且有界完备，有左极限的充要条件是左边某个尾段上值有公共上下界，同时最终振荡至多一项。
 
@@ -4044,7 +4044,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2615
 
-推论　[`twoBoundsExist`](../../PhilosophyLean/FregeRussellBooks.lean#L11875)
+推论　[`twoBoundsExist`](../../PhilosophyLean/FregeRussellBooks.lean#L12053)
 
 两列严格全序，值列有界完备，左边某段值有公共上下界，则最终下截段有上边界，最终上截段有下边界。
 
@@ -4056,7 +4056,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2616
 
-推论　[`bothSwingEdges`](../../PhilosophyLean/FregeRussellBooks.lean#L11844)
+推论　[`bothSwingEdges`](../../PhilosophyLean/FregeRussellBooks.lean#L12022)
 
 若值列严格全序，两个截段各已有上述边界，且最终振荡非空，这两个边界也是最终振荡本身的上、下边界。
 
@@ -4068,7 +4068,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2617
 
-推论　[`sameEdges`](../../PhilosophyLean/FregeRussellBooks.lean#L11004)
+推论　[`sameEdges`](../../PhilosophyLean/FregeRussellBooks.lean#L11182)
 
 两列严格全序且值列稠密，b 为左极限当且仅当它同时是这两个界。
 
@@ -4090,7 +4090,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2618
 
-推论　[`pairsNear`](../../PhilosophyLean/FregeRussellBooks.lean#L11101)
+推论　[`pairsNear`](../../PhilosophyLean/FregeRussellBooks.lean#L11279)
 
 变元成严格全序，给定合格的成对容差族，若有指定的左极限，则每一档容差都有一段让任意两次取值符合它。
 
@@ -4102,7 +4102,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2619
 
-推论　[`cauchyTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11126)
+推论　[`cauchyTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11304)
 
 两列严格全序且值列有界完备，容差族合格时，能让每档容差在相应左尾段上管住一切值对，恰好等于有左极限。
 
@@ -4114,7 +4114,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2620
 
-例证　[`jumps`](../../PhilosophyLean/FregeRussellBooks.lean#L11250)
+例证　[`jumps`](../../PhilosophyLean/FregeRussellBooks.lean#L11428)
 
 两列严格全序，值列稠密，a 是两边可逼近的内点，b 早于内点 c。可使左右极限分别为 b、c 而在 a 间断，也可使两边都趋于 b 而该点取 c 并间断。
 
@@ -4136,7 +4136,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2621
 
-例证　[`globalVersusLocal`](../../PhilosophyLean/FregeRussellBooks.lean#L11334)
+例证　[`globalVersusLocal`](../../PhilosophyLean/FregeRussellBooks.lean#L11512)
 
 在严格全序上，任给 a，恒等映射总能从某个起点起一直落在不早于 a 的类里，却不可能在 a 前的某个左尾段内都如此。
 
@@ -4148,7 +4148,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2622
 
-推论　[`intervalFromFour`](../../PhilosophyLean/FregeRussellBooks.lean#L10881)
+推论　[`intervalFromFour`](../../PhilosophyLean/FregeRussellBooks.lean#L11059)
 
 若输入成严格全序，左右两侧都以函数当点值为极限，则每个包含该值的开区间都能在输入一边找到围住 a 的开区间，使值全落在指定范围。
 
@@ -4162,7 +4162,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2623
 
-推论　[`fourFromInterval`](../../PhilosophyLean/FregeRussellBooks.lean#L10893)
+推论　[`fourFromInterval`](../../PhilosophyLean/FregeRussellBooks.lean#L11071)
 
 输入严格全序且从两侧都能向 a 继续插点，函数当点值是内点，则开区间连续推出两侧都趋于该值。
 
@@ -4184,7 +4184,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2624
 
-例证　[`missingAtInstant`](../../PhilosophyLean/FregeRussellBooks.lean#L11291)
+例证　[`missingAtInstant`](../../PhilosophyLean/FregeRussellBooks.lean#L11469)
 
 输入严格全序且 a 有前项，只给 a 以前的每一项配同一位置 b。图满足每个输入至多一值，常值延拓有左极限 b，但没有值能使原图在 a 通过连续检验。
 
@@ -4204,7 +4204,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2625
 
-推论　[`graphTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11277)
+推论　[`graphTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11455)
 
 若关系 R 对每个输入至多一值，且每个输入 t 上确实都有 f(t) 这个值，则图在 a、f(a) 满足逐点有值的开区间条件，当且仅当 f 在 a 连续。
 
@@ -4218,7 +4218,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2626
 
-反例　[`literalInterval`](../../PhilosophyLean/FregeRussellBooks.lean#L11300)
+反例　[`literalInterval`](../../PhilosophyLean/FregeRussellBooks.lean#L11478)
 
 在严格全序中，不论 x、y 怎么给，都找不到 z 满足 x P x 和 z P y。
 
@@ -4230,7 +4230,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2627
 
-推论　[`relatedEndpoints`](../../PhilosophyLean/FregeRussellBooks.lean#L11890)
+推论　[`relatedEndpoints`](../../PhilosophyLean/FregeRussellBooks.lean#L12068)
 
 若两个关系都传递，对图的开区间连续检验中要求两端直接相关，与省去这两项要求等效。
 
@@ -4250,7 +4250,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2628
 
-推论　[`correlatorContinuous`](../../PhilosophyLean/FregeRussellBooks.lean#L911)
+推论　[`correlatorContinuous`](../../PhilosophyLean/FregeRussellBooks.lean#L974)
 
 给定两关系间保持且反映关系的双射，它在每一点都满足开区间连续。
 
@@ -4262,7 +4262,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2629
 
-推论　[`increasingOnto`](../../PhilosophyLean/FregeRussellBooks.lean#L11350)
+推论　[`increasingOnto`](../../PhilosophyLean/FregeRussellBooks.lean#L11528)
 
 两边都是严格全序时，一个严格保序且满射的函数处处连续。
 
@@ -4274,7 +4274,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2630
 
-例证　[`unbrokenEmbedding`](../../PhilosophyLean/FregeRussellBooks.lean#L11366)
+例证　[`unbrokenEmbedding`](../../PhilosophyLean/FregeRussellBooks.lean#L11544)
 
 若每项都有后项，给定一个域中点，把全域放进前后两份副本的第一份，处处连续却没有满射。
 
@@ -4286,7 +4286,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2631
 
-例证　[`brokenEmbedding`](../../PhilosophyLean/FregeRussellBooks.lean#L11380)
+例证　[`brokenEmbedding`](../../PhilosophyLean/FregeRussellBooks.lean#L11558)
 
 严格全序中若内点 a 可从左不断逼近，则能把这列保序且反映次序地放入两份副本的串接列，却在 a 间断。
 
@@ -4298,7 +4298,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 ### 2632
 
-反例　[`isolatedArgument`](../../PhilosophyLean/FregeRussellBooks.lean#L11303)
+反例　[`isolatedArgument`](../../PhilosophyLean/FregeRussellBooks.lean#L11481)
 
 自然数上的恒等映射在一处满足开区间连续，却不满足两边都趋于一的四项条件。
 
@@ -4320,7 +4320,7 @@ ContinuousAt(usual, usual, id, 1) ∧ ¬Both(usual, usual, id, 1, 1)
 
 ### 2633
 
-反例　[`prefixConflict`](../../PhilosophyLean/FregeRussellBooks.lean#L11317)
+反例　[`prefixConflict`](../../PhilosophyLean/FregeRussellBooks.lean#L11495)
 
 严格全序上若 x 早于 a，且有比 x 更早的项，恒等映射从左趋近 a 的最终下截段含 x，改用截至各 y 的前缀求交便不含 x。
 
@@ -4332,7 +4332,7 @@ ContinuousAt(usual, usual, id, 1) ∧ ¬Both(usual, usual, id, 1, 1)
 
 ### 2634
 
-推论　[`openTail`](../../PhilosophyLean/FregeRussellBooks.lean#L10870)
+推论　[`openTail`](../../PhilosophyLean/FregeRussellBooks.lean#L11048)
 
 在严格全序中若从左总能继续向 a 插点，要求某一左尾段上 H 处处成立，可以让起点包括在内，也可以让它不包括在内。
 
@@ -4352,7 +4352,7 @@ b 在这里是当点的函数值。纸本先给一个比 b 早的项，随后却
 
 ### 2635
 
-反例　[`literalSuccessors`](../../PhilosophyLean/FregeRussellBooks.lean#L11339)
+反例　[`literalSuccessors`](../../PhilosophyLean/FregeRussellBooks.lean#L11517)
 
 值列严格全序，输入有内点 a，且 b 有前项。恒取 b 的函数在 a 开区间连续，却不能满足对每个早于 b 的 z 都终于严格高于 b。
 
@@ -4364,7 +4364,7 @@ b 在这里是当点的函数值。纸本先给一个比 b 早的项，随后却
 
 ### 2636
 
-推论　[`fourEdges`](../../PhilosophyLean/FregeRussellBooks.lean#L11013)
+推论　[`fourEdges`](../../PhilosophyLean/FregeRussellBooks.lean#L11191)
 
 输入和值各成严格全序，值列稠密，a 两边都能继续插点，且 f(a) 是内点。开区间连续等价于两方向各一对最终截段的边界都等于 f(a)。
 
@@ -4386,7 +4386,7 @@ b 在这里是当点的函数值。纸本先给一个比 b 早的项，随后却
 
 ### 2637
 
-推论　[`finiteHalves`](../../PhilosophyLean/FregeRussellBooks.lean#L11406)
+推论　[`finiteHalves`](../../PhilosophyLean/FregeRussellBooks.lean#L11584)
 
 初长一，逐次对半严格减小。给定任一正比总能减到比它小，没有可作全列下界的正比。
 
@@ -4406,7 +4406,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2638
 
-推论　[`separateCopies`](../../PhilosophyLean/FregeRussellBooks.lean#L12242)
+推论　[`separateCopies`](../../PhilosophyLean/FregeRussellBooks.lean#L12432)
 
 从 A 的两份不交和取一个带左右标志的项，改写成一对类，仍能据此唯一认回原项和它来自哪边。
 
@@ -4426,7 +4426,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2639
 
-推论　[`parliament`](../../PhilosophyLean/FregeRussellBooks.lean#L12264)
+推论　[`parliament`](../../PhilosophyLean/FregeRussellBooks.lean#L12454)
 
 若各区互斥，D 只含本国选民且每区恰占一人，等价于存在唯一一个逐区选代表的关系，其代表全体恰为 D。
 
@@ -4448,7 +4448,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2640
 
-例证　[`sameSelection`](../../PhilosophyLean/FregeRussellBooks.lean#L950)
+例证　[`sameSelection`](../../PhilosophyLean/FregeRussellBooks.lean#L1013)
 
 取两个不同的三人区，双方共用 0 和 1，第三人分别为 2 和 3。互换 0、1 代表的区，两次选举不同，代表名单相同。
 
@@ -4470,7 +4470,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2641
 
-推论　[`markIndex`](../../PhilosophyLean/FregeRussellBooks.lean#L12301)
+推论　[`markIndex`](../../PhilosophyLean/FregeRussellBooks.lean#L12491)
 
 每个成员都附上所在列的指标，各列便互斥。原族的选择函数与附标后的选择函数能一一配尽。
 
@@ -4484,7 +4484,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2642
 
-推论　[`powerWithoutChoice`](../../PhilosophyLean/FregeRussellBooks.lean#L12312)
+推论　[`powerWithoutChoice`](../../PhilosophyLean/FregeRussellBooks.lean#L12502)
 
 复制同一底域得到的各带标列能同时选出一项，当且仅当一旦有指标就有底域成员。
 
@@ -4506,7 +4506,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2643
 
-推论　[`finiteFactors`](../../PhilosophyLean/FregeRussellBooks.lean#L12324)
+推论　[`finiteFactors`](../../PhilosophyLean/FregeRussellBooks.lean#L12514)
 
 指标是从零起的 n 个位置时，给任何非空成员类的族，都能同时选取。
 
@@ -4518,7 +4518,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2655
 
-推论　[`zeroProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L924)
+推论　[`zeroProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L987)
 
 固定指标域和成员域。乘法公理等价于对每个这样的族，没有选择函数恰好当某处一个可选项也没有。
 
@@ -4540,7 +4540,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2644
 
-推论　[`allSubsets`](../../PhilosophyLean/FregeRussellBooks.lean#L12341)
+推论　[`allSubsets`](../../PhilosophyLean/FregeRussellBooks.lean#L12531)
 
 固定 A，存在一个在每个非空子类中取值的函数，等价于同一类型层中任一指标域上的非空子类族都有选择函数。
 
@@ -4562,7 +4562,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2645
 
-推论　[`assemble`](../../PhilosophyLean/FregeRussellBooks.lean#L12351)
+推论　[`assemble`](../../PhilosophyLean/FregeRussellBooks.lean#L12541)
 
 两列类已按 i 排齐。若给出一族函数且每行都是单射又满射，则左右两个带行号的总和可以一一配尽。
 
@@ -4584,7 +4584,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2646
 
-推论　[`sockNumbers`](../../PhilosophyLean/FregeRussellBooks.lean#L12369)
+推论　[`sockNumbers`](../../PhilosophyLean/FregeRussellBooks.lean#L12559)
 
 已按自然数编号，每双各有恰好两只。能从每双挑出一只，恰好当把袜子连同双号一起数可与自然数配尽。
 
@@ -4606,7 +4606,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2650
 
-推论　[`arbitrarySize`](../../PhilosophyLean/FregeRussellBooks.lean#L12461)
+推论　[`arbitrarySize`](../../PhilosophyLean/FregeRussellBooks.lean#L12651)
 
 给定自然数 n，非归纳类 T 里面有一个子类属于第 n 个数束，计数从零开始。
 
@@ -4628,7 +4628,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2647
 
-推论　[`triangularCheck`](../../PhilosophyLean/FregeRussellBooks.lean#L12444)
+推论　[`triangularCheck`](../../PhilosophyLean/FregeRussellBooks.lean#L12634)
 
 前 n 个正整数的和的两倍恰为 n(n＋1)。
 
@@ -4640,7 +4640,7 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 ### 2651
 
-辅助引理　[`unionBound`](../../PhilosophyLean/FregeRussellBooks.lean#L12482)
+辅助引理　[`unionBound`](../../PhilosophyLean/FregeRussellBooks.lean#L12672)
 
 D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子类都至多 b＋n 项。
 
@@ -4654,7 +4654,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2652
 
-推论　[`firstBound`](../../PhilosophyLean/FregeRussellBooks.lean#L12505)
+推论　[`firstBound`](../../PhilosophyLean/FregeRussellBooks.lean#L12695)
 
 若从第 0 位起第 i 位的类有 i＋1 项，则前 n 位的并的任何有限子类，项数至多是前 n 个正整数的和。
 
@@ -4668,7 +4668,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2653
 
-推论　[`newBy`](../../PhilosophyLean/FregeRussellBooks.lean#L12526)
+推论　[`newBy`](../../PhilosophyLean/FregeRussellBooks.lean#L12716)
 
 若从下标 0 起第 i 批恰有 i＋1 个成员，对每个 n，从下标 n 到总和 1＋…＋n 之间，含两头，至少有一批带来一个在此前各批里从未出现过的成员。
 
@@ -4690,7 +4690,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2648
 
-推论　[`freshDisjoint`](../../PhilosophyLean/FregeRussellBooks.lean#L12425)
+推论　[`freshDisjoint`](../../PhilosophyLean/FregeRussellBooks.lean#L12615)
 
 任给一列类，按第一次出现的位次归入各批新成员，同一成员只会归入一批。
 
@@ -4702,7 +4702,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2649
 
-推论　[`secondSelection`](../../PhilosophyLean/FregeRussellBooks.lean#L12430)
+推论　[`secondSelection`](../../PhilosophyLean/FregeRussellBooks.lean#L12620)
 
 若在成员域上有可列选择，所有批次都包含在 P 中，另有一列不重复的原位次且每处都有新成员，便能把 P 配给自身的真部分。
 
@@ -4714,7 +4714,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2654
 
-推论　[`doubleSelection`](../../PhilosophyLean/FregeRussellBooks.lean#L12540)
+推论　[`doubleSelection`](../../PhilosophyLean/FregeRussellBooks.lean#L12730)
 
 若在子类域与成员域上分别可以作可列选择，则每一个非归纳类都可以同自己的某个真部配尽。
 
@@ -4736,7 +4736,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2668
 
-推论　[`recover`](../../PhilosophyLean/FregeRussellBooks.lean#L11974)
+推论　[`recover`](../../PhilosophyLean/FregeRussellBooks.lean#L12164)
 
 若各类互斥，两个选择函数值域相同，就逐项相同。
 
@@ -4748,7 +4748,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2669
 
-推论　[`tagged`](../../PhilosophyLean/FregeRussellBooks.lean#L11983)
+推论　[`tagged`](../../PhilosophyLean/FregeRussellBooks.lean#L12173)
 
 某族有选择函数，恰好当把每个候选项配上本位指标得到的新族有选择函数。
 
@@ -4760,7 +4760,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2670
 
-例证　[`sock_symmetry`](../../PhilosophyLean/FregeRussellBooks.lean#L11990)
+例证　[`sock_symmetry`](../../PhilosophyLean/FregeRussellBooks.lean#L12180)
 
 把每双袜子的两只记作两个布尔值。给定任意选法，只在固定的一双交换两只，所得函数就不同。
 
@@ -4772,7 +4772,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2671
 
-辅助引理　[`budget_exact`](../../PhilosophyLean/FregeRussellBooks.lean#L12001)
+辅助引理　[`budget_exact`](../../PhilosophyLean/FregeRussellBooks.lean#L12191)
 
 从一到 n 的累加数加倍为 n(n＋1)。
 
@@ -4784,7 +4784,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2672
 
-推论　[`fresh`](../../PhilosophyLean/FregeRussellBooks.lean#L12009)
+推论　[`fresh`](../../PhilosophyLean/FregeRussellBooks.lean#L12199)
 
 有可列选择，且给定一列非空、彼此不交的类，就有从自然数到成员域的单射。
 
@@ -4804,7 +4804,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 ### 2688
 
-例证　[`alternativeInterpretations`](../../PhilosophyLean/FregeRussellBooks.lean#L514)
+例证　[`alternativeInterpretations`](../../PhilosophyLean/FregeRussellBooks.lean#L577)
 
 两种解释的首项有别。若把后继函数都写在全体自然数上，两函数作用于通常的零也有别。
 
@@ -4824,7 +4824,7 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 ### 2704
 
-辅助引理　[`chooseSelectors`](../../PhilosophyLean/FregeRussellBooks.lean#L945)
+辅助引理　[`chooseSelectors`](../../PhilosophyLean/FregeRussellBooks.lean#L1008)
 
 对任意指标域和取值域，若每个指标下都有取值，存在同时逐处选中一项的函数。
 
@@ -4844,7 +4844,7 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 ### 2705
 
-推论　[`inductiveRigid`](../../PhilosophyLean/FregeRussellBooks.lean#L981)
+推论　[`inductiveRigid`](../../PhilosophyLean/FregeRussellBooks.lean#L1044)
 
 给定归纳数束。一个类在其中，则与此类等数的类也在其中。束中两类若前者包含在后者里，后者也包含在前者里。
 
@@ -4856,7 +4856,7 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 ### 2706
 
-推论　[`numeralInductive`](../../PhilosophyLean/FregeRussellBooks.lean#L1006)
+推论　[`numeralInductive`](../../PhilosophyLean/FregeRussellBooks.lean#L1069)
 
 在任意个体域上，从零束照给定自然数步数反复取后继，所得是归纳数。
 
@@ -4878,7 +4878,7 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 ### 2707
 
-推论　[`initialFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L1011)
+推论　[`initialFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L1074)
 
 域有 k 项，n 不超过 k。第 n 束恰收与前 n 项所成的类等数的一切类。
 
@@ -4892,7 +4892,7 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 ### 2708
 
-推论　[`exhausted`](../../PhilosophyLean/FregeRussellBooks.lean#L1033)
+推论　[`exhausted`](../../PhilosophyLean/FregeRussellBooks.lean#L1096)
 
 恰好 k 项的个体域上，第 k＋1 束是空束。
 
@@ -4906,7 +4906,7 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 ### 2656
 
-反例　[`failureAtCapacity`](../../PhilosophyLean/FregeRussellBooks.lean#L1049)
+反例　[`failureAtCapacity`](../../PhilosophyLean/FregeRussellBooks.lean#L1112)
 
 个体域恰有 k 项时，第 k 束和第 k＋1 束有别，二者的后继却相同。
 
@@ -4920,7 +4920,7 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 ### 2657
 
-例证　[`nineIndividuals`](../../PhilosophyLean/FregeRussellBooks.lean#L1064)
+例证　[`nineIndividuals`](../../PhilosophyLean/FregeRussellBooks.lean#L1127)
 
 以九个个体来计，九和十有别，九的后继跟十的后继相同。
 
@@ -4942,7 +4942,7 @@ numeral(Fin(9), 9) ≠ numeral(Fin(9), 10) ∧ increment(numeral(Fin(9), 9)) = i
 
 ### 2886
 
-辅助引理　[`large_enough`](../../PhilosophyLean/FregeRussellBooks.lean#L12021)
+辅助引理　[`large_enough`](../../PhilosophyLean/FregeRussellBooks.lean#L12211)
 
 每个自然数 n，都严格小于 2 的 n 次幂。
 
@@ -4964,7 +4964,7 @@ numeral(Fin(9), 9) ≠ numeral(Fin(9), 10) ∧ increment(numeral(Fin(9), 9)) = i
 
 ### 2658
 
-推论　[`noUniversalMembership`](../../PhilosophyLean/FregeRussellBooks.lean#L1069)
+推论　[`noUniversalMembership`](../../PhilosophyLean/FregeRussellBooks.lean#L1132)
 
 任给域及其上的二项关系，不可能对每个一元条件都在域内找到一项，使指向此项的恰是满足该条件的对象。
 
@@ -4984,7 +4984,7 @@ numeral(Fin(9), 9) ≠ numeral(Fin(9), 10) ∧ increment(numeral(Fin(9), 9)) = i
 
 ### 2659
 
-概念与条件　[`incompatibilityBasis`](../../PhilosophyLean/FregeRussellBooks.lean#L1080) · [C30](../../READINGS.md#c30)
+概念与条件　[`incompatibilityBasis`](../../PhilosophyLean/FregeRussellBooks.lean#L1143) · [C30](../../READINGS.md#c30)
 
 Np 等价于非 p。Np∣Nq 等价于 p 或 q。p∣Nq 等价于若 p 则 q。N(p∣q) 等价于 p 且 q。
 
@@ -5006,7 +5006,7 @@ Np 等价于非 p。Np∣Nq 等价于 p 或 q。p∣Nq 等价于若 p 则 q。N(
 
 ### 2709
 
-推论　[`detachment`](../../PhilosophyLean/FregeRussellBooks.lean#L1089)
+推论　[`detachment`](../../PhilosophyLean/FregeRussellBooks.lean#L1152)
 
 给定 p，再给非 p 或 q，就能断定 q。
 
@@ -5020,7 +5020,7 @@ Np 等价于非 p。Np∣Nq 等价于 p 或 q。p∣Nq 等价于若 p 则 q。N(
 
 ### 2710
 
-推论　[`liftImplication`](../../PhilosophyLean/FregeRussellBooks.lean#L1093)
+推论　[`liftImplication`](../../PhilosophyLean/FregeRussellBooks.lean#L1156)
 
 若 p 蕴涵 q，任给 r，r 或 p 蕴涵 r 或 q。
 
@@ -5032,7 +5032,7 @@ Np 等价于非 p。Np∣Nq 等价于 p 或 q。p∣Nq 等价于若 p 则 q。N(
 
 ### 2660
 
-推论　[`implicationChain`](../../PhilosophyLean/FregeRussellBooks.lean#L1099) · [C34](../../READINGS.md#c34)
+推论　[`implicationChain`](../../PhilosophyLean/FregeRussellBooks.lean#L1162) · [C34](../../READINGS.md#c34)
 
 给定 p 蕴涵 q，又给定 q 蕴涵 r，得到 p 蕴涵 r。
 
@@ -5054,7 +5054,7 @@ Np 等价于非 p。Np∣Nq 等价于 p 或 q。p∣Nq 等价于若 p 则 q。N(
 
 ### 2673
 
-概念与条件　[`fourth`](../../PhilosophyLean/FregeRussellBooks.lean#L12037) · [C31](../../READINGS.md#c31)
+概念与条件　[`fourth`](../../PhilosophyLean/FregeRussellBooks.lean#L12227) · [C31](../../READINGS.md#c31)
 
 p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
@@ -5068,7 +5068,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2674
 
-概念与条件　[`fifth`](../../PhilosophyLean/FregeRussellBooks.lean#L12043) · [C32](../../READINGS.md#c32)
+概念与条件　[`fifth`](../../PhilosophyLean/FregeRussellBooks.lean#L12233) · [C32](../../READINGS.md#c32)
 
 若 q 蕴涵 r，则（p 或 q）蕴涵（p 或 r）。
 
@@ -5082,7 +5082,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2675
 
-推论　[`ordered_chain`](../../PhilosophyLean/FregeRussellBooks.lean#L12048) · [C33](../../READINGS.md#c33)
+推论　[`ordered_chain`](../../PhilosophyLean/FregeRussellBooks.lean#L12238) · [C33](../../READINGS.md#c33)
 
 若 p 蕴涵 q，则「q 蕴涵 r」蕴涵「p 蕴涵 r」。
 
@@ -5104,7 +5104,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2676
 
-校读　[`nicod`](../../PhilosophyLean/FregeRussellBooks.lean#L12054)
+校读　[`nicod`](../../PhilosophyLean/FregeRussellBooks.lean#L12244)
 
 以 ∣ 表示与非。记 P＝p∣(q∣r)，π＝t∣(t∣t)，Q＝(s∣q)∣((p∣s)∣(p∣s))。任给五个变项 p、q、r、s、t 各赋一个真值，P∣(π∣Q) 总取真。
 
@@ -5118,7 +5118,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2677
 
-推论　[`nicod_step`](../../PhilosophyLean/FregeRussellBooks.lean#L12059)
+推论　[`nicod_step`](../../PhilosophyLean/FregeRussellBooks.lean#L12249)
 
 若 p∣(r∣q) 真且 p 真，则 q 真。
 
@@ -5140,7 +5140,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2711
 
-概念与条件　[`universalDual`](../../PhilosophyLean/FregeRussellBooks.lean#L1106)
+概念与条件　[`universalDual`](../../PhilosophyLean/FregeRussellBooks.lean#L1169)
 
 每个合适的取值都使 P 成立，当且仅当找不到一个取值使 P 不成立。
 
@@ -5162,7 +5162,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2678
 
-反例　[`common_argument`](../../PhilosophyLean/FregeRussellBooks.lean#L12064)
+反例　[`common_argument`](../../PhilosophyLean/FregeRussellBooks.lean#L12254)
 
 两个谓词可以各有满足者，却没有一项同时满足二者。
 
@@ -5174,7 +5174,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2715
 
-推论　[`formalChain`](../../PhilosophyLean/FregeRussellBooks.lean#L1192)
+推论　[`formalChain`](../../PhilosophyLean/FregeRussellBooks.lean#L1255)
 
 若所有 F 是 G，所有 G 是 H，便有所有 F 是 H。
 
@@ -5194,7 +5194,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2712
 
-推论　[`darapti`](../../PhilosophyLean/FregeRussellBooks.lean#L1112)
+推论　[`darapti`](../../PhilosophyLean/FregeRussellBooks.lean#L1175)
 
 若所有 M 是 F，所有 M 也是 G，并能取到一个 M，就有一项既 F 又 G。
 
@@ -5208,7 +5208,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2661
 
-反例　[`emptyMiddle`](../../PhilosophyLean/FregeRussellBooks.lean#L1117)
+反例　[`emptyMiddle`](../../PhilosophyLean/FregeRussellBooks.lean#L1180)
 
 在两元素域上可取三个谓词 M、F、G，使「凡 M 都是 F」与「凡 M 都是 G」同真，却没有一项兼为 F 和 G。
 
@@ -5230,7 +5230,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2679
 
-反例　[`encounter`](../../PhilosophyLean/FregeRussellBooks.lean#L12068)
+反例　[`encounter`](../../PhilosophyLean/FregeRussellBooks.lean#L12258)
 
 琼斯是人，我遇到了某个人，我却没遇到琼斯。这三件事可以同时成立。
 
@@ -5264,7 +5264,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2662
 
-辅助引理　[`descriptionByNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L1122)
+辅助引理　[`descriptionByNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L1185)
 
 给定任意 a。那个 F 是 G，恰当 F 的数等于只含 a 的类的数，且凡 F 皆 G。
 
@@ -5276,7 +5276,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2680
 
-概念与条件　[`self_description`](../../PhilosophyLean/FregeRussellBooks.lean#L12073)
+概念与条件　[`self_description`](../../PhilosophyLean/FregeRussellBooks.lean#L12263)
 
 断言「那个 F 同自身相同」成立当且仅当恰有一个 F。
 
@@ -5298,7 +5298,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2681
 
-例证　[`clues`](../../PhilosophyLean/FregeRussellBooks.lean#L12077)
+例证　[`clues`](../../PhilosophyLean/FregeRussellBooks.lean#L12267)
 
 两种案情中各有唯一作案者且他满足 P，却没有一个人两种案情都作案。
 
@@ -5332,7 +5332,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2663
 
-推论　[`kingScope`](../../PhilosophyLean/FregeRussellBooks.lean#L1135)
+推论　[`kingScope`](../../PhilosophyLean/FregeRussellBooks.lean#L1198)
 
 无人满足国王条件，便既不能断定「那个国王秃」，也不能断定「那个国王不秃」。两句的整句否定都真。
 
@@ -5346,7 +5346,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2713
 
-推论　[`scopeAtUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L1140)
+推论　[`scopeAtUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L1203)
 
 若恰有一个 F，则否定「那个 F 是 P」等价于断定「那个 F 是非 P」。
 
@@ -5368,7 +5368,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 ### 2664
 
-推论　[`classInvariant`](../../PhilosophyLean/FregeRussellBooks.lean#L1156)
+推论　[`classInvariant`](../../PhilosophyLean/FregeRussellBooks.lean#L1219)
 
 P、Q 对每个 x 同真同假，则「能在给定层次找到满足 K 的 P 的代表」与「能找到满足 K 的 Q 的代表」等价。
 
@@ -5380,7 +5380,7 @@ P、Q 对每个 x 同真同假，则「能在给定层次找到满足 K 的 P �
 
 ### 2682
 
-推论　[`least`](../../PhilosophyLean/FregeRussellBooks.lean#L12088)
+推论　[`least`](../../PhilosophyLean/FregeRussellBooks.lean#L12278)
 
 把 K 扩展成 K′，问有没有与手上这个表达式同外延、又满足 K 的表达式。K′ 对同外延替换稳定，保留原有 K，且包含在每一个这样保留 K 的稳定条件中。
 
@@ -5392,7 +5392,7 @@ P、Q 对每个 x 同真同假，则「能在给定层次找到满足 K 的 P �
 
 ### 2683
 
-例证　[`phoenix`](../../PhilosophyLean/FregeRussellBooks.lean#L12096)
+例证　[`phoenix`](../../PhilosophyLean/FregeRussellBooks.lean#L12286)
 
 两个表达式外延相同，信念条件可对第二个不成立，扩展后的条件却对它成立。
 
@@ -5412,7 +5412,7 @@ P、Q 对每个 x 同真同假，则「能在给定层次找到满足 K 的 P �
 
 ### 2714
 
-概念与条件　[`reductionCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L1164)
+概念与条件　[`reductionCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L1227)
 
 每个 P 都有 D 中的代表，等价于对每一 P 都能找到一个同外延、又满足恒真条件的代表。
 
@@ -5426,7 +5426,7 @@ P、Q 对每个 x 同真同假，则「能在给定层次找到满足 K 的 P �
 
 ### 2665
 
-推论　[`numberAsClass`](../../PhilosophyLean/FregeRussellBooks.lean#L1176)
+推论　[`numberAsClass`](../../PhilosophyLean/FregeRussellBooks.lean#L1239)
 
 若可化归，能找到 G 的代表与 F 配尽，当且仅当 G 和 F 的数外延相同。
 
@@ -5446,7 +5446,7 @@ P、Q 对每个 x 同真同假，则「能在给定层次找到满足 K 的 P �
 
 ### 2684
 
-反例　[`separates_but_not_reducible`](../../PhilosophyLean/FregeRussellBooks.lean#L12102)
+反例　[`separates_but_not_reducible`](../../PhilosophyLean/FregeRussellBooks.lean#L12292)
 
 有一组性质量得出任意两个不同对象的差别，却不能代表所有性质。
 
@@ -5468,7 +5468,7 @@ P、Q 对每个 x 同真同假，则「能在给定层次找到满足 K 的 P �
 
 ### 2666
 
-例证　[`differentWorlds`](../../PhilosophyLean/FregeRussellBooks.lean#L1201)
+例证　[`differentWorlds`](../../PhilosophyLean/FregeRussellBooks.lean#L1264)
 
 用自然数作个体，归纳数的后继可消去。取九个体，同样的消去律失败。
 
@@ -5488,7 +5488,7 @@ CancelLaw(ℕ) ∧ ¬CancelLaw(Fin(9))
 
 ### 2667
 
-推论　[`emptyWorld`](../../PhilosophyLean/FregeRussellBooks.lean#L1195)
+推论　[`emptyWorld`](../../PhilosophyLean/FregeRussellBooks.lean#L1258)
 
 若个体域为空，无论 F、G 如何规定，「凡 F 皆 G」成立，且没有 F。
 
@@ -5502,7 +5502,7 @@ CancelLaw(ℕ) ∧ ¬CancelLaw(Fin(9))
 
 ### 2685
 
-例证　[`higher_order`](../../PhilosophyLean/FregeRussellBooks.lean#L12111)
+例证　[`higher_order`](../../PhilosophyLean/FregeRussellBooks.lean#L12301)
 
 没有个体，仍有处处为真的一元谓词。而且「每一谓词都有实例」为假。
 
@@ -5524,7 +5524,7 @@ CancelLaw(ℕ) ∧ ¬CancelLaw(Fin(9))
 
 ### 2698
 
-辅助引理　[`termNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L785)
+辅助引理　[`termNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L848)
 
 从首项走 n 步所得的那一项属于 H 的数类。
 
@@ -5536,7 +5536,7 @@ CancelLaw(ℕ) ∧ ¬CancelLaw(Fin(9))
 
 ### 2699
 
-推论　[`termInj`](../../PhilosophyLean/FregeRussellBooks.lean#L790)
+推论　[`termInj`](../../PhilosophyLean/FregeRussellBooks.lean#L853)
 
 从首项走 i 步和 j 步若到达同一项，i 和 j 相同。
 
@@ -5548,7 +5548,7 @@ CancelLaw(ℕ) ∧ ¬CancelLaw(Fin(9))
 
 ### 2700
 
-推论　[`termOnto`](../../PhilosophyLean/FregeRussellBooks.lean#L802)
+推论　[`termOnto`](../../PhilosophyLean/FregeRussellBooks.lean#L865)
 
 H 的数类里每一项都能从首项经某个自然数次后继得到。
 
@@ -5560,7 +5560,7 @@ H 的数类里每一项都能从首项经某个自然数次后继得到。
 
 ### 2716
 
-辅助引理　[`atPlace`](../../PhilosophyLean/FregeRussellBooks.lean#L1771)
+辅助引理　[`atPlace`](../../PhilosophyLean/FregeRussellBooks.lean#L1788)
 
 取数 x 的位置，再取这一位置上的数，得到 x。
 
@@ -5572,7 +5572,7 @@ H 的数类里每一项都能从首项经某个自然数次后继得到。
 
 ### 2717
 
-辅助引理　[`placeAt`](../../PhilosophyLean/FregeRussellBooks.lean#L1774)
+辅助引理　[`placeAt`](../../PhilosophyLean/FregeRussellBooks.lean#L1791)
 
 先取第 i 个数，再查位置，得到 i。
 
@@ -5584,7 +5584,7 @@ H 的数类里每一项都能从首项经某个自然数次后继得到。
 
 ### 2718
 
-推论　[`placeAdvance`](../../PhilosophyLean/FregeRussellBooks.lean#L1782)
+推论　[`placeAdvance`](../../PhilosophyLean/FregeRussellBooks.lean#L1799)
 
 一个数的后继的位置等于它原来的位置加一。
 
@@ -5596,7 +5596,7 @@ H 的数类里每一项都能从首项经某个自然数次后继得到。
 
 ### 2719
 
-辅助引理　[`placeOrigin`](../../PhilosophyLean/FregeRussellBooks.lean#L1786)
+辅助引理　[`placeOrigin`](../../PhilosophyLean/FregeRussellBooks.lean#L1803)
 
 首项在第零位。
 
@@ -5608,7 +5608,7 @@ H 的数类里每一项都能从首项经某个自然数次后继得到。
 
 ### 2725
 
-推论　[`placeSeparation`](../../PhilosophyLean/FregeRussellBooks.lean#L2433)
+推论　[`placeSeparation`](../../PhilosophyLean/FregeRussellBooks.lean#L2490)
 
 数项不同，位号不同。
 
@@ -5628,7 +5628,7 @@ H 的数类里每一项都能从首项经某个自然数次后继得到。
 
 ### 2720
 
-推论　[`operationUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L1811)
+推论　[`operationUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L1828)
 
 两个二元运算在每一左项配首项时取值相同，且右项前进一步都由同一办法从左项与上次结果取值，则两运算相等。
 
@@ -5640,7 +5640,7 @@ H 的数类里每一项都能从首项经某个自然数次后继得到。
 
 ### 2721
 
-辅助引理　[`lookupAt`](../../PhilosophyLean/FregeRussellBooks.lean#L1843)
+辅助引理　[`lookupAt`](../../PhilosophyLean/FregeRussellBooks.lean#L1860)
 
 给定从自然数到 A 的无重复列，第 n 项反查位号得 n。
 
@@ -5660,7 +5660,7 @@ H 的数类里每一项都能从首项经某个自然数次后继得到。
 
 ### 2689
 
-概念与条件　[`classTest`](../../PhilosophyLean/FregeRussellBooks.lean#L524)
+概念与条件　[`classTest`](../../PhilosophyLean/FregeRussellBooks.lean#L587)
 
 G 属于 F 的数，当且仅当 G 的数与 F 的数是同一外延。
 
@@ -5672,7 +5672,7 @@ G 属于 F 的数，当且仅当 G 的数与 F 的数是同一外延。
 
 ### 2722
 
-推论　[`emptyBundleFails`](../../PhilosophyLean/FregeRussellBooks.lean#L1964)
+推论　[`emptyBundleFails`](../../PhilosophyLean/FregeRussellBooks.lean#L1981)
 
 一个类也不收的空族不可能是任一类的数。
 
@@ -5684,7 +5684,7 @@ G 属于 F 的数，当且仅当 G 的数与 F 的数是同一外延。
 
 ### 2690
 
-概念与条件　[`zeroClass`](../../PhilosophyLean/FregeRussellBooks.lean#L551)
+概念与条件　[`zeroClass`](../../PhilosophyLean/FregeRussellBooks.lean#L614)
 
 零收下 G，恰好当每一项都不在 G 中。
 
@@ -5704,7 +5704,7 @@ G 属于 F 的数，当且仅当 G 的数与 F 的数是同一外延。
 
 ### 2724
 
-推论　[`labelsNumeral`](../../PhilosophyLean/FregeRussellBooks.lean#L2044)
+推论　[`labelsNumeral`](../../PhilosophyLean/FregeRussellBooks.lean#L2061)
 
 用同一域中不重复的标签标出一至 n，所用标签组成的类的数为该域上的第 n 个数外延，从零数起。
 
@@ -5724,7 +5724,7 @@ G 属于 F 的数，当且仅当 G 的数与 F 的数是同一外延。
 
 ### 2691
 
-推论　[`incrementNeverZero`](../../PhilosophyLean/FregeRussellBooks.lean#L554)
+推论　[`incrementNeverZero`](../../PhilosophyLean/FregeRussellBooks.lean#L617)
 
 任一类族 n 的后继不同于零。
 
@@ -5736,7 +5736,7 @@ G 属于 F 的数，当且仅当 G 的数与 F 的数是同一外延。
 
 ### 2692
 
-推论　[`incrementTest`](../../PhilosophyLean/FregeRussellBooks.lean#L561)
+推论　[`incrementTest`](../../PhilosophyLean/FregeRussellBooks.lean#L624)
 
 G 属于 F 的数的后继，等价于用取走一点的关系说 G 的数紧随 F 的数。
 
@@ -5748,7 +5748,7 @@ G 属于 F 的数的后继，等价于用取走一点的关系说 G 的数紧随
 
 ### 2695
 
-推论　[`inductiveStep`](../../PhilosophyLean/FregeRussellBooks.lean#L622)
+推论　[`inductiveStep`](../../PhilosophyLean/FregeRussellBooks.lean#L685)
 
 n 在从零起的后裔里，n 的后继也在。
 
@@ -5768,7 +5768,7 @@ n 在从零起的后裔里，n 的后继也在。
 
 ### 2693
 
-推论　[`representFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L599)
+推论　[`representFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L662)
 
 若同一域内有无穷互异列，任一归纳数都可由一个类表示，且该类以外仍有无穷互异列。
 
@@ -5780,7 +5780,7 @@ n 在从零起的后裔里，n 的后继也在。
 
 ### 2694
 
-推论　[`incrementCancel`](../../PhilosophyLean/FregeRussellBooks.lean#L610)
+推论　[`incrementCancel`](../../PhilosophyLean/FregeRussellBooks.lean#L673)
 
 若对象域里有一列按自然数编号、各项互异的对象，则任意两个归纳数，只要后继相同就相等。
 
@@ -5800,7 +5800,7 @@ n 在从零起的后裔里，n 的后继也在。
 
 ### 2723
 
-推论　[`separatedBranches`](../../PhilosophyLean/FregeRussellBooks.lean#L2021)
+推论　[`separatedBranches`](../../PhilosophyLean/FregeRussellBooks.lean#L2038)
 
 若在左边这件事会沿 R 保持，x 在左而 y 不在，x 就不能作 y 的 R 祖先。
 
@@ -5812,7 +5812,7 @@ n 在从零起的后裔里，n 的后继也在。
 
 ### 2729
 
-推论　[`backwards`](../../PhilosophyLean/FregeRussellBooks.lean#L3255)
+推论　[`backwards`](../../PhilosophyLean/FregeRussellBooks.lean#L3337)
 
 若从 x 沿 R 至少走一步能到 y，从 y 沿逆关系至少走一步就能到 x。
 
@@ -5832,7 +5832,7 @@ n 在从零起的后裔里，n 的后继也在。
 
 ### 2696
 
-推论　[`asymmetric`](../../PhilosophyLean/FregeRussellBooks.lean#L654)
+推论　[`asymmetric`](../../PhilosophyLean/FregeRussellBooks.lean#L717)
 
 在一个严格全序里，x 在 y 前则 y 不在 x 前。
 
@@ -5844,7 +5844,7 @@ n 在从零起的后裔里，n 的后继也在。
 
 ### 2726
 
-推论　[`localIrrefl`](../../PhilosophyLean/FregeRussellBooks.lean#L2677)
+推论　[`localIrrefl`](../../PhilosophyLean/FregeRussellBooks.lean#L2734)
 
 介于关系满足选出的六条，若 x 在第 i 区，则区内比较不会把 x 放到 x 自己前面。
 
@@ -5856,7 +5856,7 @@ n 在从零起的后裔里，n 的后继也在。
 
 ### 2727
 
-概念与条件　[`forwardAnchors`](../../PhilosophyLean/FregeRussellBooks.lean#L2729)
+概念与条件　[`forwardAnchors`](../../PhilosophyLean/FregeRussellBooks.lean#L2786)
 
 分区时指定的第一点按此定义在第二点左边。
 
@@ -5868,7 +5868,7 @@ n 在从零起的后裔里，n 的后继也在。
 
 ### 2728
 
-例证　[`sparseSix`](../../PhilosophyLean/FregeRussellBooks.lean#L2815)
+例证　[`sparseSix`](../../PhilosophyLean/FregeRussellBooks.lean#L2872)
 
 只给西、甲、乙及甲、乙、东两组三点的介于事实及其端点反转，就能满足去掉第五条所留的六条。
 
@@ -5888,7 +5888,7 @@ SixLaws(Sparse)
 
 ### 2730
 
-辅助引理　[`squareRises`](../../PhilosophyLean/FregeRussellBooks.lean#L3505)
+辅助引理　[`squareRises`](../../PhilosophyLean/FregeRussellBooks.lean#L3587)
 
 自然数 m 小于 n，则 m 的平方小于 n 的平方。
 
@@ -5900,7 +5900,7 @@ SixLaws(Sparse)
 
 ### 2731
 
-推论　[`skip`](../../PhilosophyLean/FregeRussellBooks.lean#L3514)
+推论　[`skip`](../../PhilosophyLean/FregeRussellBooks.lean#L3596)
 
 若 f 在自然数上严格递增，把从 k 起的尾列仍送进这段且漏掉其中一项，逐行就给出尾列与其真部分的一一配对。
 
@@ -5912,7 +5912,7 @@ SixLaws(Sparse)
 
 ### 2732
 
-推论　[`revPerm`](../../PhilosophyLean/FregeRussellBooks.lean#L3569)
+推论　[`revPerm`](../../PhilosophyLean/FregeRussellBooks.lean#L3651)
 
 若 R 在 D 上为置换，把关系反过来仍是 D 上的置换。
 
@@ -5924,7 +5924,7 @@ SixLaws(Sparse)
 
 ### 2733
 
-辅助引理　[`composeOne`](../../PhilosophyLean/FregeRussellBooks.lean#L3573)
+辅助引理　[`composeOne`](../../PhilosophyLean/FregeRussellBooks.lean#L3655)
 
 先沿 R 再沿 S。若二者都是每个右项至多配一个左项，复合也如此。
 
@@ -5944,7 +5944,7 @@ SixLaws(Sparse)
 
 ### 2697
 
-推论　[`compareSegments`](../../PhilosophyLean/FregeRussellBooks.lean#L746)
+推论　[`compareSegments`](../../PhilosophyLean/FregeRussellBooks.lean#L809)
 
 严格全序里的任意两个向下闭、没有最大项的段必有一个包含在另一个中。
 
@@ -5956,7 +5956,7 @@ SixLaws(Sparse)
 
 ### 2702
 
-推论　[`boundaryUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L878)
+推论　[`boundaryUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L941)
 
 在严格全序中，若 a、b 同为 F 的界点，则 a＝b。
 
@@ -5976,7 +5976,7 @@ SixLaws(Sparse)
 
 ### 2701
 
-推论　[`movedOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L846)
+推论　[`movedOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L909)
 
 自然数从零起，任选 k 移到末尾，别的项按原大小排，所得仍是严格全序。
 
@@ -5996,7 +5996,7 @@ SixLaws(Sparse)
 
 ### 2703
 
-推论　[`continuousComposite`](../../PhilosophyLean/FregeRussellBooks.lean#L903)
+推论　[`continuousComposite`](../../PhilosophyLean/FregeRussellBooks.lean#L966)
 
 若 f 在 x 连续，g 在 f(x) 连续，先 f 后 g 的复合就在 x 连续。
 
@@ -6016,7 +6016,7 @@ SixLaws(Sparse)
 
 ### 2734
 
-推论　[`compositeDomain`](../../PhilosophyLean/FregeRussellBooks.lean#L3579)
+推论　[`compositeDomain`](../../PhilosophyLean/FregeRussellBooks.lean#L3661)
 
 若 R 和 S 都在 D 上给置换，其积的左域恰为 D。
 
@@ -6028,7 +6028,7 @@ SixLaws(Sparse)
 
 ### 2735
 
-推论　[`revProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L3592)
+推论　[`revProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L3674)
 
 R 后接 S 的逆关系，等于先走 S 的逆再走 R 的逆。
 
@@ -6040,7 +6040,7 @@ R 后接 S 的逆关系，等于先走 S 的逆再走 R 的逆。
 
 ### 2736
 
-例证　[`sixPerm`](../../PhilosophyLean/FregeRussellBooks.lean#L3655)
+例证　[`sixPerm`](../../PhilosophyLean/FregeRussellBooks.lean#L3737)
 
 三字母六种列法中，每种都使位置到字母的一一配对成为全体上的置换。
 
@@ -6060,7 +6060,7 @@ R 后接 S 的逆关系，等于先走 S 的逆再走 R 的逆。
 
 ### 2737
 
-推论　[`oneManyImage`](../../PhilosophyLean/FregeRussellBooks.lean#L4588)
+推论　[`oneManyImage`](../../PhilosophyLean/FregeRussellBooks.lean#L4739)
 
 若 P 到 Q 有全域同构，且 P 的每个右项至多配一个左项，则 Q 也如此。
 
@@ -6080,7 +6080,7 @@ R 后接 S 的逆关系，等于先走 S 的逆再走 R 的逆。
 
 ### 2738
 
-辅助引理　[`dropSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L4698)
+辅助引理　[`dropSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L4849)
 
 若 P 在 F 上成严格全序，删去 a 后限制在余类仍成严格全序。
 
@@ -6092,7 +6092,7 @@ R 后接 S 的逆关系，等于先走 S 的逆再走 R 的逆。
 
 ### 2739
 
-推论　[`firstExists`](../../PhilosophyLean/FregeRussellBooks.lean#L4705)
+推论　[`firstExists`](../../PhilosophyLean/FregeRussellBooks.lean#L4856)
 
 有 n 加一项的 F 若成严格全序，就有其中一项先于其余各项。
 
@@ -6104,7 +6104,7 @@ R 后接 S 的逆关系，等于先走 S 的逆再走 R 的逆。
 
 ### 2740
 
-推论　[`deleteAny`](../../PhilosophyLean/FregeRussellBooks.lean#L4728)
+推论　[`deleteAny`](../../PhilosophyLean/FregeRussellBooks.lean#L4879)
 
 F 属于 n 加一这个数的外延，删去它的任一成员，余类都属于 n。
 
@@ -6116,7 +6116,7 @@ F 属于 n 加一这个数的外延，删去它的任一成员，余类都属于
 
 ### 2741
 
-辅助引理　[`firstHasNoEarlier`](../../PhilosophyLean/FregeRussellBooks.lean#L4734)
+辅助引理　[`firstHasNoEarlier`](../../PhilosophyLean/FregeRussellBooks.lean#L4885)
 
 a 是 F 中最先的一项，若 F 上成严格全序，则余类中没有一项在 a 之前。
 
@@ -6128,7 +6128,7 @@ a 是 F 中最先的一项，若 F 上成严格全序，则余类中没有一项
 
 ### 2742
 
-推论　[`addFirst`](../../PhilosophyLean/FregeRussellBooks.lean#L4738)
+推论　[`addFirst`](../../PhilosophyLean/FregeRussellBooks.lean#L4889)
 
 两边成严格全序，去掉各自首项后恰有覆盖两余类的双向保序配对，便有覆盖原两类的双向保序配对。
 
@@ -6148,7 +6148,7 @@ a 是 F 中最先的一项，若 F 上成严格全序，则余类中没有一项
 
 ### 2743
 
-例证　[`tailSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L4819)
+例证　[`tailSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L4970)
 
 每个 n 的这种排法都成严格全序，每个自然数都参与关系。
 
@@ -6160,7 +6160,7 @@ a 是 F 中最先的一项，若 F 上成严格全序，则余类中没有一项
 
 ### 2744
 
-推论　[`tailBound`](../../PhilosophyLean/FregeRussellBooks.lean#L4836)
+推论　[`tailBound`](../../PhilosophyLean/FregeRussellBooks.lean#L4987)
 
 尾段长 n 的排法同长 k 的排法若有保序双射，便有 k 不超过 n。
 
@@ -6180,7 +6180,7 @@ a、b 先后定好，直线各点按它们同 a、b 的关系落进五个区域�
 
 ### 2745
 
-推论　[`zoneImage`](../../PhilosophyLean/FregeRussellBooks.lean#L4968)
+推论　[`zoneImage`](../../PhilosophyLean/FregeRussellBooks.lean#L5119)
 
 保持和反映介于的点双射使 x 在 a、b 所定的第 i 区，恰当它的像在两像所定的第 i 区。
 
@@ -6192,7 +6192,7 @@ a、b 先后定好，直线各点按它们同 a、b 的关系落进五个区域�
 
 ### 2746
 
-推论　[`localImage`](../../PhilosophyLean/FregeRussellBooks.lean#L4991)
+推论　[`localImage`](../../PhilosophyLean/FregeRussellBooks.lean#L5142)
 
 该双射下，固定区号的内部左于条件前后等价。
 
@@ -6212,7 +6212,7 @@ a、b 先后定好，直线各点按它们同 a、b 的关系落进五个区域�
 
 ### 2747
 
-例证　[`sameEnds`](../../PhilosophyLean/FregeRussellBooks.lean#L5040)
+例证　[`sameEnds`](../../PhilosophyLean/FregeRussellBooks.lean#L5191)
 
 七箭图和八箭图正域相等，逆域也相等，每一点都在各自的关系域中。
 
@@ -6224,7 +6224,7 @@ dom(seven) = dom(eight) ∧ dom(rev(seven)) = dom(rev(eight)) ∧ (∀(x : Fin(5
 
 ### 2748
 
-概念与条件　[`sourceMeaning`](../../PhilosophyLean/FregeRussellBooks.lean#L5145)
+概念与条件　[`sourceMeaning`](../../PhilosophyLean/FregeRussellBooks.lean#L5296)
 
 给任意赋值，程序里那句只含否定、合取、全称、同一和箭头的式子，恰说有一点指向每一异点。
 
@@ -6244,7 +6244,7 @@ dom(seven) = dom(eight) ∧ dom(rev(seven)) = dom(rev(eight)) ∧ (∀(x : Fin(5
 
 ### 2749
 
-推论　[`signReversal`](../../PhilosophyLean/FregeRussellBooks.lean#L5636)
+推论　[`signReversal`](../../PhilosophyLean/FregeRussellBooks.lean#L5858)
 
 负 m 步的关系两向都至多一值，反过来恰得正 m 步。
 
@@ -6264,7 +6264,7 @@ dom(seven) = dom(eight) ∧ dom(rev(seven)) = dom(rev(eight)) ∧ (∀(x : Fin(5
 
 ### 2750
 
-概念与条件　[`denominatorOne`](../../PhilosophyLean/FregeRussellBooks.lean#L5674)
+概念与条件　[`denominatorOne`](../../PhilosophyLean/FregeRussellBooks.lean#L5896)
 
 x 与 y 成 m 比一，当且仅当 x 是 m 乘 y。
 
@@ -6276,7 +6276,7 @@ x 与 y 成 m 比一，当且仅当 x 是 m 乘 y。
 
 ### 2751
 
-推论　[`extremeRatios`](../../PhilosophyLean/FregeRussellBooks.lean#L5686)
+推论　[`extremeRatios`](../../PhilosophyLean/FregeRussellBooks.lean#L5908)
 
 m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项为零。
 
@@ -6296,7 +6296,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2752
 
-辅助引理　[`crossTrans`](../../PhilosophyLean/FregeRussellBooks.lean#L5734)
+辅助引理　[`crossTrans`](../../PhilosophyLean/FregeRussellBooks.lean#L5956)
 
 若乙有效，甲乙的交叉积相等，乙丙的交叉积也相等，便有 af 等于 eb。
 
@@ -6308,7 +6308,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2753
 
-辅助引理　[`positiveFactors`](../../PhilosophyLean/FregeRussellBooks.lean#L5765)
+辅助引理　[`positiveFactors`](../../PhilosophyLean/FregeRussellBooks.lean#L5987)
 
 两个自然数之积若严格小于另两个的积，后一积的两个因子各自都正。
 
@@ -6320,7 +6320,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2754
 
-辅助引理　[`chainCross`](../../PhilosophyLean/FregeRussellBooks.lean#L5768)
+辅助引理　[`chainCross`](../../PhilosophyLean/FregeRussellBooks.lean#L5990)
 
 若 ad 小于 cb，且 cf 小于 ed，则 af 小于 eb。
 
@@ -6332,7 +6332,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2755
 
-推论　[`replaceRight`](../../PhilosophyLean/FregeRussellBooks.lean#L5777)
+推论　[`replaceRight`](../../PhilosophyLean/FregeRussellBooks.lean#L5999)
 
 若 ad 小于 cb，cf 等于 ed，且丙有效，则 af 小于 eb。
 
@@ -6344,7 +6344,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2756
 
-推论　[`replaceLeft`](../../PhilosophyLean/FregeRussellBooks.lean#L5793)
+推论　[`replaceLeft`](../../PhilosophyLean/FregeRussellBooks.lean#L6015)
 
 若 ad 等于 cb，甲有效，且 cf 小于 ed，则 af 小于 eb。
 
@@ -6356,7 +6356,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2757
 
-概念与条件　[`representatives`](../../PhilosophyLean/FregeRussellBooks.lean#L5807)
+概念与条件　[`representatives`](../../PhilosophyLean/FregeRussellBooks.lean#L6029)
 
 每一比对象都能写成某一有效整数对表示的关系。
 
@@ -6368,7 +6368,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2758
 
-推论　[`sameObject`](../../PhilosophyLean/FregeRussellBooks.lean#L5812)
+推论　[`sameObject`](../../PhilosophyLean/FregeRussellBooks.lean#L6034)
 
 两有效写法给出同一比对象，恰当 ad 等于 cb。
 
@@ -6380,7 +6380,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2759
 
-推论　[`compareFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L5829)
+推论　[`compareFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L6051)
 
 在两有效写法下，两比对象的先后恰可由 ad 小于 cb 判定。
 
@@ -6400,7 +6400,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2760
 
-辅助引理　[`mediant`](../../PhilosophyLean/FregeRussellBooks.lean#L5865)
+辅助引理　[`mediant`](../../PhilosophyLean/FregeRussellBooks.lean#L6087)
 
 若 ad 小于 cb，则 a 乘 (b+d) 小于 (a+c) 乘 b，且 (a+c) 乘 d 小于 c 乘 (b+d)。
 
@@ -6412,7 +6412,7 @@ m、n 都正时，零比 n 恰只要求左项为零，m 比零恰只要求右项
 
 ### 2761
 
-推论　[`noEndpoints`](../../PhilosophyLean/FregeRussellBooks.lean#L5879)
+推论　[`noEndpoints`](../../PhilosophyLean/FregeRussellBooks.lean#L6101)
 
 a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
@@ -6432,7 +6432,7 @@ a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
 ### 2762
 
-辅助引理　[`evenSquare`](../../PhilosophyLean/FregeRussellBooks.lean#L5913)
+辅助引理　[`evenSquare`](../../PhilosophyLean/FregeRussellBooks.lean#L6135)
 
 若 a 平方等于二倍某自然数 b，便有 p 使 a 等于二倍 p。
 
@@ -6444,7 +6444,7 @@ a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
 ### 2763
 
-推论　[`halfStep`](../../PhilosophyLean/FregeRussellBooks.lean#L5923)
+推论　[`halfStep`](../../PhilosophyLean/FregeRussellBooks.lean#L6145)
 
 若 a² 等于 2b²，便有 p 使 a 等于 2p 且 b² 等于 2p²。
 
@@ -6464,7 +6464,7 @@ a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
 ### 2764
 
-辅助引理　[`flipError`](../../PhilosophyLean/FregeRussellBooks.lean#L5943)
+辅助引理　[`flipError`](../../PhilosophyLean/FregeRussellBooks.lean#L6165)
 
 新分子平方加旧分子平方，等于二倍的新旧分母平方之和。
 
@@ -6476,7 +6476,7 @@ a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
 ### 2765
 
-辅助引理　[`improve`](../../PhilosophyLean/FregeRussellBooks.lean#L5948)
+辅助引理　[`improve`](../../PhilosophyLean/FregeRussellBooks.lean#L6170)
 
 走两次，t² 加 2n² 等于 2s² 加 m²。ms 小于 tn 恰当 m² 小于 2n²，tn 小于 ms 恰当 2n² 小于 m²。
 
@@ -6488,7 +6488,7 @@ a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
 ### 2795
 
-推论　[`unitError`](../../PhilosophyLean/FregeRussellBooks.lean#L6406)
+推论　[`unitError`](../../PhilosophyLean/FregeRussellBooks.lean#L6628)
 
 从 (1,1) 开始，每次走两步，第 i 项的 m² 加一等于 2n²，且分母 n 大于 i。
 
@@ -6508,7 +6508,7 @@ a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
 ### 2766
 
-概念与条件　[`writePoint`](../../PhilosophyLean/FregeRussellBooks.lean#L5975)
+概念与条件　[`writePoint`](../../PhilosophyLean/FregeRussellBooks.lean#L6197)
 
 每一点都有一种两项为正的写法。
 
@@ -6520,7 +6520,7 @@ a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
 ### 2767
 
-推论　[`pointEq`](../../PhilosophyLean/FregeRussellBooks.lean#L5979)
+推论　[`pointEq`](../../PhilosophyLean/FregeRussellBooks.lean#L6201)
 
 两种正写法给同一点，恰当交叉积相等。
 
@@ -6532,7 +6532,7 @@ a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
 ### 2768
 
-推论　[`pointLt`](../../PhilosophyLean/FregeRussellBooks.lean#L5983)
+推论　[`pointLt`](../../PhilosophyLean/FregeRussellBooks.lean#L6205)
 
 第一点早于第二点，恰当第一分子乘第二分母小于第二分子乘第一分母。
 
@@ -6544,7 +6544,7 @@ a、b 都正时，a 比二倍 b 在 a 比 b 前，二倍 a 比 b 在它后。
 
 ### 2769
 
-推论　[`pointSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L5986)
+推论　[`pointSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L6208)
 
 所有这些点按上述关系成严格全序。
 
@@ -6556,7 +6556,7 @@ Serial(lt)
 
 ### 2770
 
-推论　[`pointDense`](../../PhilosophyLean/FregeRussellBooks.lean#L5990)
+推论　[`pointDense`](../../PhilosophyLean/FregeRussellBooks.lean#L6212)
 
 两个点有严格先后，总有另一点在二者之间。
 
@@ -6568,7 +6568,7 @@ Serial(lt)
 
 ### 2771
 
-推论　[`pointOpen`](../../PhilosophyLean/FregeRussellBooks.lean#L5997)
+推论　[`pointOpen`](../../PhilosophyLean/FregeRussellBooks.lean#L6219)
 
 每一点都有较早的点，也有较晚的点。
 
@@ -6588,7 +6588,7 @@ Serial(lt)
 
 ### 2772
 
-辅助引理　[`squareDown`](../../PhilosophyLean/FregeRussellBooks.lean#L6003)
+辅助引理　[`squareDown`](../../PhilosophyLean/FregeRussellBooks.lean#L6225)
 
 若 b 为正、ad 不大于 cb 且 c² 小于 2d²，则 a² 小于 2b²。
 
@@ -6600,7 +6600,7 @@ Serial(lt)
 
 ### 2773
 
-推论　[`lowerTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6015)
+推论　[`lowerTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6237)
 
 给定正写法，所得点属下侧恰当它自己的分子平方小于两倍分母平方。
 
@@ -6612,7 +6612,7 @@ Serial(lt)
 
 ### 2774
 
-推论　[`upperTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6018)
+推论　[`upperTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6240)
 
 不在下侧恰当两倍分母平方严格小于分子平方。
 
@@ -6624,7 +6624,7 @@ Serial(lt)
 
 ### 2775
 
-推论　[`closerBelow`](../../PhilosophyLean/FregeRussellBooks.lean#L6028)
+推论　[`closerBelow`](../../PhilosophyLean/FregeRussellBooks.lean#L6250)
 
 对任一下侧正写法，走两次 T，所得点仍在下侧且严格变大。
 
@@ -6636,7 +6636,7 @@ Serial(lt)
 
 ### 2776
 
-推论　[`closerAbove`](../../PhilosophyLean/FregeRussellBooks.lean#L6037)
+推论　[`closerAbove`](../../PhilosophyLean/FregeRussellBooks.lean#L6259)
 
 对任一上侧正写法，走两次 T，所得点仍在上侧且严格变小。
 
@@ -6648,7 +6648,7 @@ Serial(lt)
 
 ### 2797
 
-推论　[`squareTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6520)
+推论　[`squareTest`](../../PhilosophyLean/FregeRussellBooks.lean#L6742)
 
 一点乘自身小于二，恰当该点属于下侧。
 
@@ -6660,7 +6660,7 @@ Serial(lt)
 
 ### 2798
 
-推论　[`squareCofinal`](../../PhilosophyLean/FregeRussellBooks.lean#L6525)
+推论　[`squareCofinal`](../../PhilosophyLean/FregeRussellBooks.lean#L6747)
 
 对每个小于二的正比 z，能找到一个下侧的正比 p，使 z＜p²＜2。
 
@@ -6680,7 +6680,7 @@ Serial(lt)
 
 ### 2777
 
-辅助引理　[`afterReversal`](../../PhilosophyLean/FregeRussellBooks.lean#L6087)
+辅助引理　[`afterReversal`](../../PhilosophyLean/FregeRussellBooks.lean#L6309)
 
 严格全序的逆关系仍是严格全序。
 
@@ -6692,7 +6692,7 @@ Serial(lt)
 
 ### 2778
 
-推论　[`segmentBorder`](../../PhilosophyLean/FregeRussellBooks.lean#L6090)
+推论　[`segmentBorder`](../../PhilosophyLean/FregeRussellBooks.lean#L6312)
 
 设 F 向下封闭，每个 F 项之后都还有 F 项。z 是 F 的界点，当且仅当 z 的前项恰好是全体 F 项。
 
@@ -6704,7 +6704,7 @@ Serial(lt)
 
 ### 2779
 
-推论　[`gapCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L6095)
+推论　[`gapCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L6317)
 
 若在严格全序中 F 是这样的下段，且 F 外每项在外面仍有更早一项，就没有 F 的界点。
 
@@ -6716,7 +6716,7 @@ Serial(lt)
 
 ### 2780
 
-推论　[`endpointSplit`](../../PhilosophyLean/FregeRussellBooks.lean#L6123)
+推论　[`endpointSplit`](../../PhilosophyLean/FregeRussellBooks.lean#L6345)
 
 在每一项都在场的稠密严格全序，z 是不晚于 z 的那些项的最后一项，又是所有比 z 晚的项的下极限。
 
@@ -6736,7 +6736,7 @@ Serial(lt)
 
 ### 2781
 
-推论　[`partSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L6153)
+推论　[`partSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L6375)
 
 在严格全序的开下段之间，用真包含比较得到严格全序。
 
@@ -6748,7 +6748,7 @@ Serial(lt)
 
 ### 2782
 
-推论　[`properFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L6211)
+推论　[`properFractions`](../../PhilosophyLean/FregeRussellBooks.lean#L6433)
 
 按一所得的下段，恰收分子小于分母的正比。
 
@@ -6760,7 +6760,7 @@ Serial(lt)
 
 ### 2783
 
-推论　[`rootUnion`](../../PhilosophyLean/FregeRussellBooks.lean#L6219)
+推论　[`rootUnion`](../../PhilosophyLean/FregeRussellBooks.lean#L6441)
 
 让每一个平方小于二的正比给出一个有理下段，把这些段取并，恰得平方小于二这整个段。
 
@@ -6780,7 +6780,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2784
 
-辅助引理　[`posExt`](../../PhilosophyLean/FregeRussellBooks.lean#L6257)
+辅助引理　[`posExt`](../../PhilosophyLean/FregeRussellBooks.lean#L6479)
 
 正整数对的分子相同、分母相同，便是同一正整数对。
 
@@ -6792,7 +6792,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2785
 
-辅助引理　[`plusComm`](../../PhilosophyLean/FregeRussellBooks.lean#L6264)
+辅助引理　[`plusComm`](../../PhilosophyLean/FregeRussellBooks.lean#L6486)
 
 上述加法交换两个输入，所得分子、分母仍分别相同。
 
@@ -6804,7 +6804,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2786
 
-辅助引理　[`timesComm`](../../PhilosophyLean/FregeRussellBooks.lean#L6267)
+辅助引理　[`timesComm`](../../PhilosophyLean/FregeRussellBooks.lean#L6489)
 
 相乘时交换输入也得到同一整数对。
 
@@ -6816,7 +6816,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2787
 
-推论　[`addComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L6270)
+推论　[`addComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L6492)
 
 给两正比各加同一正比，所得有严格先后当且仅当原来按同方向有严格先后。
 
@@ -6828,7 +6828,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2788
 
-推论　[`productComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L6280)
+推论　[`productComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L6502)
 
 两正比同乘一个正比，所得有严格先后当且仅当原来有相应先后。
 
@@ -6840,7 +6840,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2789
 
-推论　[`independent`](../../PhilosophyLean/FregeRussellBooks.lean#L6294)
+推论　[`independent`](../../PhilosophyLean/FregeRussellBooks.lean#L6516)
 
 若写法上的运算交换，且固定右项后保持并反映严格次序，换掉任一或两个输入的等值写法都不改变所得比。
 
@@ -6860,7 +6860,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2790
 
-辅助引理　[`cancelOver`](../../PhilosophyLean/FregeRussellBooks.lean#L6330)
+辅助引理　[`cancelOver`](../../PhilosophyLean/FregeRussellBooks.lean#L6552)
 
 正比 x 除以 y 再乘 y，所得与 x 是同一点。
 
@@ -6872,7 +6872,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2791
 
-辅助引理　[`distribute`](../../PhilosophyLean/FregeRussellBooks.lean#L6335)
+辅助引理　[`distribute`](../../PhilosophyLean/FregeRussellBooks.lean#L6557)
 
 正比 kx 与 ky 的和及 k 乘 x 与 y 的和给同一点。
 
@@ -6884,7 +6884,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2792
 
-推论　[`scaleLess`](../../PhilosophyLean/FregeRussellBooks.lean#L6341)
+推论　[`scaleLess`](../../PhilosophyLean/FregeRussellBooks.lean#L6563)
 
 正比 x 小于 y 时，令任一正比乘上 x 除以 y，结果严格变小。
 
@@ -6896,7 +6896,7 @@ cutUnion(rationalBelow) = rootCut
 
 ### 2793
 
-推论　[`splitsProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L6361)
+推论　[`splitsProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L6583)
 
 若正比 z 小于 pq，便能写成一积，第一因子严格小于 p，第二因子小于 q 或仍取 q。
 
@@ -6908,7 +6908,7 @@ Splits(times)
 
 ### 2794
 
-推论　[`valuesClosed`](../../PhilosophyLean/FregeRussellBooks.lean#L6370)
+推论　[`valuesClosed`](../../PhilosophyLean/FregeRussellBooks.lean#L6592)
 
 运算满足上述交换和比较条件，又能把较小结果拆成第一项较小、第二项不增的结果，则在任意两个开下段间收集所有运算结果仍得开下段。
 
@@ -6928,7 +6928,7 @@ Splits(times)
 
 ### 2796
 
-推论　[`imaginaryProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L6477)
+推论　[`imaginaryProduct`](../../PhilosophyLean/FregeRussellBooks.lean#L6699)
 
 在所列标量规则下，(0,y) 乘 (0,t) 所得为 (0 减 yt,0)。
 
@@ -6948,7 +6948,7 @@ Splits(times)
 
 ### 2799
 
-推论　[`reverse`](../../PhilosophyLean/FregeRussellBooks.lean#L7640)
+推论　[`reverse`](../../PhilosophyLean/FregeRussellBooks.lean#L7854)
 
 A 与 B 能用双射配尽，便有从 B 到 A 的双射。
 
@@ -6960,7 +6960,7 @@ A 与 B 能用双射配尽，便有从 B 到 A 的双射。
 
 ### 2800
 
-推论　[`compose`](../../PhilosophyLean/FregeRussellBooks.lean#L7647)
+推论　[`compose`](../../PhilosophyLean/FregeRussellBooks.lean#L7861)
 
 A 与 B、B 与 C 分别有双射，A 与 C 就有双射。
 
@@ -6972,7 +6972,7 @@ A 与 B、B 与 C 分别有双射，A 与 C 就有双射。
 
 ### 2801
 
-推论　[`sameNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L7656)
+推论　[`sameNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L7870)
 
 F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数外延相等。
 
@@ -6984,7 +6984,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2802
 
-推论　[`wholeSequence`](../../PhilosophyLean/FregeRussellBooks.lean#L7738)
+推论　[`wholeSequence`](../../PhilosophyLean/FregeRussellBooks.lean#L7952)
 
 满足五项条件的系统里，全体数能与自己的真部配尽，全体数的数不是归纳数。
 
@@ -6996,7 +6996,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2803
 
-推论　[`countedPart`](../../PhilosophyLean/FregeRussellBooks.lean#L7785)
+推论　[`countedPart`](../../PhilosophyLean/FregeRussellBooks.lean#L7999)
 
 任何单射都给出原域与全部实际像点之间的一一配对。
 
@@ -7016,7 +7016,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2804
 
-推论　[`fieldOfProgress`](../../PhilosophyLean/FregeRussellBooks.lean#L7809)
+推论　[`fieldOfProgress`](../../PhilosophyLean/FregeRussellBooks.lean#L8023)
 
 在一条进列里，正域与逆域的并恰是正域。
 
@@ -7028,7 +7028,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2805
 
-辅助引理　[`stepSpec`](../../PhilosophyLean/FregeRussellBooks.lean#L7818)
+辅助引理　[`stepSpec`](../../PhilosophyLean/FregeRussellBooks.lean#L8032)
 
 若 x 在 R 的正域里，x 确同所取的下一项有 R 关系。
 
@@ -7040,7 +7040,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2806
 
-推论　[`progressionOf`](../../PhilosophyLean/FregeRussellBooks.lean#L7852)
+推论　[`progressionOf`](../../PhilosophyLean/FregeRussellBooks.lean#L8066)
 
 从五项条件的数系统取「x 是数且 y 是 x 后继」为关系，以原首项起就得到进列。
 
@@ -7060,7 +7060,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2807
 
-推论　[`thinOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L7905)
+推论　[`thinOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L8119)
 
 若给任何 k 都有不小于 k 的保留项，原有自然数顺序同保留项的限制序同序。
 
@@ -7080,7 +7080,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2808
 
-辅助引理　[`earlierSum`](../../PhilosophyLean/FregeRussellBooks.lean#L7945)
+辅助引理　[`earlierSum`](../../PhilosophyLean/FregeRussellBooks.lean#L8159)
 
 第一个数对的和严格小于第二个的和，前一个的码必小。
 
@@ -7092,7 +7092,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2809
 
-辅助引理　[`pairCodeInj`](../../PhilosophyLean/FregeRussellBooks.lean#L7960)
+辅助引理　[`pairCodeInj`](../../PhilosophyLean/FregeRussellBooks.lean#L8174)
 
 码相同便有两个坐标分别相同。
 
@@ -7104,7 +7104,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2810
 
-推论　[`firstOccurrence`](../../PhilosophyLean/FregeRussellBooks.lean#L7967)
+推论　[`firstOccurrence`](../../PhilosophyLean/FregeRussellBooks.lean#L8181)
 
 每个正比都有一份写法的码不大于它的任何写法的码。
 
@@ -7116,7 +7116,7 @@ F、G 同在 A 中，它们的成员类型之间有双射，恰当它们的数�
 
 ### 2811
 
-推论　[`rankInj`](../../PhilosophyLean/FregeRussellBooks.lean#L7974)
+推论　[`rankInj`](../../PhilosophyLean/FregeRussellBooks.lean#L8188)
 
 两个正比最早出现的码相同，就必是同一点。
 
@@ -7128,7 +7128,7 @@ Inj(rank)
 
 ### 2812
 
-推论　[`ranksUnbounded`](../../PhilosophyLean/FregeRussellBooks.lean#L7985)
+推论　[`ranksUnbounded`](../../PhilosophyLean/FregeRussellBooks.lean#L8199)
 
 对任一 k 都有一个正比，其最早出现的码不小于 k。
 
@@ -7140,7 +7140,7 @@ Unbounded(λ(k : ℕ) . ∃(x : Point) . rank(x) = k)
 
 ### 2813
 
-推论　[`ratiosCounted`](../../PhilosophyLean/FregeRussellBooks.lean#L8008)
+推论　[`ratiosCounted`](../../PhilosophyLean/FregeRussellBooks.lean#L8222)
 
 自然数与正的有限比有双射。
 
@@ -7160,7 +7160,7 @@ Same(ℕ, Point)
 
 ### 2814
 
-辅助引理　[`splitInside`](../../PhilosophyLean/FregeRussellBooks.lean#L8052)
+辅助引理　[`splitInside`](../../PhilosophyLean/FregeRussellBooks.lean#L8266)
 
 设 R 稠密，区间 I 的两端为 a、b。选出的分点 c 满足 R(a,c) 和 R(c,b)。
 
@@ -7172,7 +7172,7 @@ Same(ℕ, Point)
 
 ### 2815
 
-推论　[`outside`](../../PhilosophyLean/FregeRussellBooks.lean#L8069)
+推论　[`outside`](../../PhilosophyLean/FregeRussellBooks.lean#L8283)
 
 在稠密严格全序中，从同一初始区间依同一自然数子集逐步缩小区间。若 n≤k，则晚于第 k 步左端的项都晚于第 n 步左端，早于第 k 步右端的项都早于第 n 步右端。
 
@@ -7184,7 +7184,7 @@ Same(ℕ, Point)
 
 ### 2816
 
-推论　[`roof`](../../PhilosophyLean/FregeRussellBooks.lean#L8090)
+推论　[`roof`](../../PhilosophyLean/FregeRussellBooks.lean#L8304)
 
 在稠密严格全序中，从同一初始区间依同一自然数子集逐步缩小区间。任取步数 n 和 k，第 n 步的左端都严格早于第 k 步的右端。
 
@@ -7196,7 +7196,7 @@ Same(ℕ, Point)
 
 ### 2817
 
-推论　[`readBit`](../../PhilosophyLean/FregeRussellBooks.lean#L8095)
+推论　[`readBit`](../../PhilosophyLean/FregeRussellBooks.lean#L8309)
 
 在稠密严格全序中，任取起始区间和自然数子集 P，按 P 逐步缩小区间，第 n 步所选第一个内点被记入下段，恰好当 n 属于 P。
 
@@ -7208,7 +7208,7 @@ Same(ℕ, Point)
 
 ### 2818
 
-推论　[`codeSegment`](../../PhilosophyLean/FregeRussellBooks.lean#L8110)
+推论　[`codeSegment`](../../PhilosophyLean/FregeRussellBooks.lean#L8324)
 
 在稠密严格全序上，任取起始区间和自然数子集，按逐步缩小区间的办法编码所得的类向下闭，且每个成员之后都有同类成员。
 
@@ -7220,7 +7220,7 @@ Same(ℕ, Point)
 
 ### 2819
 
-推论　[`codedBetween`](../../PhilosophyLean/FregeRussellBooks.lean#L8133)
+推论　[`codedBetween`](../../PhilosophyLean/FregeRussellBooks.lean#L8347)
 
 在稠密严格全序中，给定起始区间和自然数子集，按逐步缩小区间的办法编码所得的段包含初始左端的全部严格前项，又包含在初始右端的全部严格前项中。
 
@@ -7240,7 +7240,7 @@ Same(ℕ, Point)
 
 ### 2820
 
-推论　[`cutsIntoBits`](../../PhilosophyLean/FregeRussellBooks.lean#L8140)
+推论　[`cutsIntoBits`](../../PhilosophyLean/FregeRussellBooks.lean#L8354)
 
 从正比上全部开下段到自然数子类有单射。
 
@@ -7252,7 +7252,7 @@ Same(ℕ, Point)
 
 ### 2821
 
-推论　[`differentCardinals`](../../PhilosophyLean/FregeRussellBooks.lean#L8178)
+推论　[`differentCardinals`](../../PhilosophyLean/FregeRussellBooks.lean#L8392)
 
 正比同它们的全体开下段之间没有双射。
 
@@ -7264,7 +7264,7 @@ Same(ℕ, Point)
 
 ### 2822
 
-推论　[`plusFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L8190)
+推论　[`plusFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L8404)
 
 自然数和另外 n 个带标记的点合起来，仍能与自然数配尽。
 
@@ -7284,7 +7284,7 @@ Same(ℕ, Point)
 
 ### 2823
 
-推论　[`orbit`](../../PhilosophyLean/FregeRussellBooks.lean#L8295)
+推论　[`orbit`](../../PhilosophyLean/FregeRussellBooks.lean#L8509)
 
 若自映射不合并异项且漏掉 z，从 z 起反复应用此映射，得到的列从不重复。
 
@@ -7296,7 +7296,7 @@ Same(ℕ, Point)
 
 ### 2824
 
-推论　[`shiftRange`](../../PhilosophyLean/FregeRussellBooks.lean#L8321)
+推论　[`shiftRange`](../../PhilosophyLean/FregeRussellBooks.lean#L8535)
 
 若有从自然数到 F 成员的单射，F 可与自身某一真部配尽。
 
@@ -7308,7 +7308,7 @@ Same(ℕ, Point)
 
 ### 2825
 
-推论　[`nonemptyOther`](../../PhilosophyLean/FregeRussellBooks.lean#L8361)
+推论　[`nonemptyOther`](../../PhilosophyLean/FregeRussellBooks.lean#L8575)
 
 数不属归纳数的每一类至少有一项。
 
@@ -7328,7 +7328,7 @@ Same(ℕ, Point)
 
 ### 2826
 
-辅助引理　[`composeEmb`](../../PhilosophyLean/FregeRussellBooks.lean#L8436)
+辅助引理　[`composeEmb`](../../PhilosophyLean/FregeRussellBooks.lean#L8650)
 
 R 能嵌入 S，S 能嵌入 T，则 R 能嵌入 T。
 
@@ -7340,7 +7340,7 @@ R 能嵌入 S，S 能嵌入 T，则 R 能嵌入 T。
 
 ### 2827
 
-辅助引理　[`correlates`](../../PhilosophyLean/FregeRussellBooks.lean#L8441)
+辅助引理　[`correlates`](../../PhilosophyLean/FregeRussellBooks.lean#L8655)
 
 已有全域同构便有嵌入。
 
@@ -7360,7 +7360,7 @@ R 能嵌入 S，S 能嵌入 T，则 R 能嵌入 T。
 
 ### 2828
 
-推论　[`stabilizes`](../../PhilosophyLean/FregeRussellBooks.lean#L8499)
+推论　[`stabilizes`](../../PhilosophyLean/FregeRussellBooks.lean#L8713)
 
 若下标 x、y 都小于 2n，第 n 次移排中它们的次序已与先排偶下标、后排奇下标、各组内从小到大的次序一致。
 
@@ -7382,7 +7382,7 @@ R 能嵌入 S，S 能嵌入 T，则 R 能嵌入 T。
 
 ### 2829
 
-推论　[`natWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8504)
+推论　[`natWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8718)
 
 通常大小给自然数一个良序。
 
@@ -7394,7 +7394,7 @@ WellOrdered(usual)
 
 ### 2830
 
-推论　[`finWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8510)
+推论　[`finWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8724)
 
 前 n 个位号照自然数大小也良序。
 
@@ -7406,7 +7406,7 @@ WellOrdered(usual)
 
 ### 2831
 
-推论　[`sumWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8522)
+推论　[`sumWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8736)
 
 把一个良序接到另一个良序后，保留块内顺序，所得仍是良序。
 
@@ -7418,7 +7418,7 @@ WellOrdered(usual)
 
 ### 2837
 
-推论　[`transferWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8715)
+推论　[`transferWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8929)
 
 若 R 到 S 有全域同构且 R 是良序，S 也是良序。
 
@@ -7430,7 +7430,7 @@ WellOrdered(usual)
 
 ### 2838
 
-推论　[`noDenseWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8797)
+推论　[`noDenseWell`](../../PhilosophyLean/FregeRussellBooks.lean#L9011)
 
 良序中只要能举出一对严格有先后的项，就不稠密。
 
@@ -7450,7 +7450,7 @@ WellOrdered(usual)
 
 ### 2832
 
-推论　[`layersSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L8610)
+推论　[`layersSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L8824)
 
 块间和每一块内都成严格全序，逐块排下去所得也成严格全序。
 
@@ -7462,7 +7462,7 @@ WellOrdered(usual)
 
 ### 2833
 
-推论　[`layersWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8631)
+推论　[`layersWell`](../../PhilosophyLean/FregeRussellBooks.lean#L8845)
 
 块间与每块内均良序，逐块排下去便良序。
 
@@ -7474,7 +7474,7 @@ WellOrdered(usual)
 
 ### 2834
 
-推论　[`twoBlocks`](../../PhilosophyLean/FregeRussellBooks.lean#L8655)
+推论　[`twoBlocks`](../../PhilosophyLean/FregeRussellBooks.lean#L8869)
 
 两条进列前后相接，同先比二元块号、再比较自然数位号的顺序相似。
 
@@ -7486,7 +7486,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2835
 
-辅助引理　[`oddFactor`](../../PhilosophyLean/FregeRussellBooks.lean#L8681)
+辅助引理　[`oddFactor`](../../PhilosophyLean/FregeRussellBooks.lean#L8895)
 
 任一正整数可写成二的 i 次方乘第 j 个正奇数 2j 加一。
 
@@ -7498,7 +7498,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2836
 
-辅助引理　[`differentLayers`](../../PhilosophyLean/FregeRussellBooks.lean#L8689)
+辅助引理　[`differentLayers`](../../PhilosophyLean/FregeRussellBooks.lean#L8903)
 
 若 i 小于 j，第 i 层任一标号与第 j 层任一标号都不同。
 
@@ -7518,7 +7518,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2839
 
-辅助引理　[`inversePair`](../../PhilosophyLean/FregeRussellBooks.lean#L8829)
+辅助引理　[`inversePair`](../../PhilosophyLean/FregeRussellBooks.lean#L9043)
 
 给定从 A 到 B、从 B 到 A 的两个函数，先后合成各为恒等，便有双射。
 
@@ -7530,7 +7530,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2840
 
-辅助引理　[`forgetOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L8890)
+辅助引理　[`forgetOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L9104)
 
 有全域同构的两种关系，其底域可用双射配尽。
 
@@ -7550,7 +7550,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2841
 
-推论　[`withoutMaximum`](../../PhilosophyLean/FregeRussellBooks.lean#L9026)
+推论　[`withoutMaximum`](../../PhilosophyLean/FregeRussellBooks.lean#L9240)
 
 每项皆在场的严格全序中，若 F 没有最大项，则 F 包含在它规定的段里，该段向下闭且没有最大项。
 
@@ -7570,7 +7570,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2842
 
-辅助引理　[`powersGrow`](../../PhilosophyLean/FregeRussellBooks.lean#L9038)
+辅助引理　[`powersGrow`](../../PhilosophyLean/FregeRussellBooks.lean#L9252)
 
 每一自然数 k 都严格小于二的 k 次方。
 
@@ -7590,7 +7590,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2843
 
-推论　[`lexComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L9171)
+推论　[`lexComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L9385)
 
 第一坐标严格全序，两个坐标各能为每一子类给出边界，那么先看第一坐标再看第二的积也能。
 
@@ -7602,7 +7602,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2844
 
-推论　[`lexDense`](../../PhilosophyLean/FregeRussellBooks.lean#L9196)
+推论　[`lexDense`](../../PhilosophyLean/FregeRussellBooks.lean#L9410)
 
 两坐标的关系各都稠密，先比较第一坐标、相同时比较第二的关系也稠密。
 
@@ -7614,7 +7614,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2845
 
-推论　[`medianDense`](../../PhilosophyLean/FregeRussellBooks.lean#L9205)
+推论　[`medianDense`](../../PhilosophyLean/FregeRussellBooks.lean#L9419)
 
 若有一个类能在每对有先后的项中间提供一点，便稠密。
 
@@ -7626,7 +7626,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2846
 
-概念与条件　[`countableDense`](../../PhilosophyLean/FregeRussellBooks.lean#L9210)
+概念与条件　[`countableDense`](../../PhilosophyLean/FregeRussellBooks.lean#L9424)
 
 任一子类有边界且有可列无穷中介类的关系，必对任一子类有边界且稠密。
 
@@ -7646,7 +7646,7 @@ Nonempty(Correlator(twiceOmega, lex(finOrder(2), usual)))
 
 ### 2847
 
-推论　[`realSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L9216)
+推论　[`realSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L9430)
 
 正比开下段的全体按真包含成严格全序。
 
@@ -7658,7 +7658,7 @@ Serial(before)
 
 ### 2848
 
-推论　[`realComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L9217)
+推论　[`realComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L9431)
 
 这些下段所成的每一个子类都在此列中有一个界点。
 
@@ -7670,7 +7670,7 @@ Complete(before)
 
 ### 2849
 
-推论　[`medianReverse`](../../PhilosophyLean/FregeRussellBooks.lean#L9279)
+推论　[`medianReverse`](../../PhilosophyLean/FregeRussellBooks.lean#L9493)
 
 若有可列无穷中介类，倒排关系仍有这样的类。
 
@@ -7682,7 +7682,7 @@ Complete(before)
 
 ### 2850
 
-推论　[`fullMedian`](../../PhilosophyLean/FregeRussellBooks.lean#L9286)
+推论　[`fullMedian`](../../PhilosophyLean/FregeRussellBooks.lean#L9500)
 
 严格全序里若有可列无穷的中介类，每一项都在关系场里。
 
@@ -7694,7 +7694,7 @@ Complete(before)
 
 ### 2851
 
-辅助引理　[`ascendsAll`](../../PhilosophyLean/FregeRussellBooks.lean#L9294)
+辅助引理　[`ascendsAll`](../../PhilosophyLean/FregeRussellBooks.lean#L9508)
 
 严格全序中一列若每一项都早于紧接的一项，较小位号处就早于任意较大位号处。
 
@@ -7714,7 +7714,7 @@ Complete(before)
 
 ### 2852
 
-辅助引理　[`weakOr`](../../PhilosophyLean/FregeRussellBooks.lean#L10839)
+辅助引理　[`weakOr`](../../PhilosophyLean/FregeRussellBooks.lean#L11017)
 
 严格全序中，x 不晚于 y 或 y 严格早于 x。
 
@@ -7726,7 +7726,7 @@ Complete(before)
 
 ### 2853
 
-辅助引理　[`weakNot`](../../PhilosophyLean/FregeRussellBooks.lean#L10844)
+辅助引理　[`weakNot`](../../PhilosophyLean/FregeRussellBooks.lean#L11022)
 
 严格全序中，x 不晚于 y 排除 y 严格早于 x。
 
@@ -7738,7 +7738,7 @@ Complete(before)
 
 ### 2854
 
-辅助引理　[`beforeWeak`](../../PhilosophyLean/FregeRussellBooks.lean#L10849)
+辅助引理　[`beforeWeak`](../../PhilosophyLean/FregeRussellBooks.lean#L11027)
 
 严格全序中 t 早于 x、x 不晚于 y，则 t 早于 y。
 
@@ -7750,7 +7750,7 @@ Complete(before)
 
 ### 2855
 
-辅助引理　[`weakBefore`](../../PhilosophyLean/FregeRussellBooks.lean#L10854)
+辅助引理　[`weakBefore`](../../PhilosophyLean/FregeRussellBooks.lean#L11032)
 
 严格全序中 t 不晚于 x、x 早于 y，则 t 早于 y。
 
@@ -7762,7 +7762,7 @@ Complete(before)
 
 ### 2856
 
-概念与条件　[`tailStart`](../../PhilosophyLean/FregeRussellBooks.lean#L10859)
+概念与条件　[`tailStart`](../../PhilosophyLean/FregeRussellBooks.lean#L11037)
 
 只要 y 早于 a，它就在从它自身起到 a 以前的尾段里。
 
@@ -7774,7 +7774,7 @@ Complete(before)
 
 ### 2857
 
-推论　[`combine`](../../PhilosophyLean/FregeRussellBooks.lean#L10861)
+推论　[`combine`](../../PhilosophyLean/FregeRussellBooks.lean#L11039)
 
 变元成严格全序，H 终于成立，K 也终于成立，便有一个起点使此后到 a 以前二者一直都真。
 
@@ -7794,7 +7794,7 @@ Complete(before)
 
 ### 2858
 
-推论　[`intervalTest`](../../PhilosophyLean/FregeRussellBooks.lean#L10916)
+推论　[`intervalTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11094)
 
 设变元成严格全序，在 a 两侧凡有项就能再向 a 插一项，且值域中有项在 f(a) 之前，也有项在它之后。按开区间定义，f 在 a 连续，当且仅当 f(a) 同时满足左右极限条件。
 
@@ -7814,7 +7814,7 @@ Complete(before)
 
 ### 2859
 
-推论　[`sectionDown`](../../PhilosophyLean/FregeRussellBooks.lean#L10973)
+推论　[`sectionDown`](../../PhilosophyLean/FregeRussellBooks.lean#L11151)
 
 值列严格全序。若 b 在最终下截段内，凡比它早的 z 都在。
 
@@ -7826,7 +7826,7 @@ Complete(before)
 
 ### 2860
 
-推论　[`sideBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L10979)
+推论　[`sideBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L11157)
 
 两列严格全序且值列稠密，有左极限 b 就有 b 为最终下截段的界点。
 
@@ -7838,7 +7838,7 @@ Complete(before)
 
 ### 2861
 
-辅助引理　[`reverseDense`](../../PhilosophyLean/FregeRussellBooks.lean#L10992)
+辅助引理　[`reverseDense`](../../PhilosophyLean/FregeRussellBooks.lean#L11170)
 
 任一稠密关系反过来仍稠密。
 
@@ -7850,7 +7850,7 @@ Complete(before)
 
 ### 2862
 
-推论　[`beyondBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L10997)
+推论　[`beyondBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L11175)
 
 若值域有严格全序，b 是 f 在 a 处最终下截段的界点，且 b 严格早于 c，那么存在早于 a 的 y，使从 y 起（含 y）到 a 之前的整个尾段上，函数值都严格早于 c。
 
@@ -7862,7 +7862,7 @@ Complete(before)
 
 ### 2863
 
-推论　[`sideUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L11009)
+推论　[`sideUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L11187)
 
 变元和值都严格全序且值列稠密，同一趋近方向的两个极限必相等。
 
@@ -7882,7 +7882,7 @@ Complete(before)
 
 ### 2864
 
-推论　[`swingAtLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L11027)
+推论　[`swingAtLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L11205)
 
 值列严格全序且 b 已是左极限，若 z 在最终振荡中就有 z 等于 b。
 
@@ -7894,7 +7894,7 @@ Complete(before)
 
 ### 2865
 
-推论　[`sideFromEdge`](../../PhilosophyLean/FregeRussellBooks.lean#L11049)
+推论　[`sideFromEdge`](../../PhilosophyLean/FregeRussellBooks.lean#L11227)
 
 值列严格全序，最终振荡至多一项。若 b 是最终下截段的界点，它就是左极限。
 
@@ -7906,7 +7906,7 @@ Complete(before)
 
 ### 2866
 
-推论　[`edgeExists`](../../PhilosophyLean/FregeRussellBooks.lean#L11059)
+推论　[`edgeExists`](../../PhilosophyLean/FregeRussellBooks.lean#L11237)
 
 两列严格全序，值列中每一非空有上界的类有界点，且函数在某一左尾段被上下夹住，则最终下截段有界点。
 
@@ -7918,7 +7918,7 @@ Complete(before)
 
 ### 2867
 
-推论　[`boundedSide`](../../PhilosophyLean/FregeRussellBooks.lean#L11074)
+推论　[`boundedSide`](../../PhilosophyLean/FregeRussellBooks.lean#L11252)
 
 若变元按严格全序排列，f 在 a 处有左极限 b，陪域内在 b 两侧各有一点，就有一个左尾段，其上全部函数值都落在一对共同界内。
 
@@ -7930,7 +7930,7 @@ Complete(before)
 
 ### 2884
 
-推论　[`edgeOfSwing`](../../PhilosophyLean/FregeRussellBooks.lean#L11832)
+推论　[`edgeOfSwing`](../../PhilosophyLean/FregeRussellBooks.lean#L12010)
 
 值列严格全序。若 b 是最终下截段的界点，最终振荡又非空，b 就是振荡的上边界。
 
@@ -7942,7 +7942,7 @@ Complete(before)
 
 ### 2885
 
-推论　[`reverseComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L11854)
+推论　[`reverseComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L12032)
 
 严格全序中非空有上界的类皆有界点，则倒排后也如此。
 
@@ -7962,7 +7962,7 @@ Complete(before)
 
 ### 2868
 
-推论　[`pairBound`](../../PhilosophyLean/FregeRussellBooks.lean#L11108)
+推论　[`pairBound`](../../PhilosophyLean/FregeRussellBooks.lean#L11286)
 
 若每档容差在每点周围都有任两值相合的小区间，任给严格分开的两端总有一档能排除分居两端以外（含端点）的值对，且有一档在每点的相合值都有界，又若对每一档都存在一个趋近 a 的左尾段，其内任两函数值都相合，则有一个左尾段，其上函数值有共同上下界。
 
@@ -7974,7 +7974,7 @@ Complete(before)
 
 ### 2869
 
-推论　[`narrowSwing`](../../PhilosophyLean/FregeRussellBooks.lean#L11115)
+推论　[`narrowSwing`](../../PhilosophyLean/FregeRussellBooks.lean#L11293)
 
 若值域按严格全序排列，容差族满足每档在每点附近有小区间、可分开不同两点所隔的两侧且有一档的邻域逐点有界，并且对每档都能在 a 前找到界点，使此后趋近 a 的尾段上任两函数值落在该档容差内，则最终振荡类至多有一项。
 
@@ -7994,7 +7994,7 @@ Complete(before)
 
 ### 2870
 
-推论　[`extremumSection`](../../PhilosophyLean/FregeRussellBooks.lean#L11140)
+推论　[`extremumSection`](../../PhilosophyLean/FregeRussellBooks.lean#L11318)
 
 值列严格全序，a 前有项，前面所有值不超过 b 且任一左尾段都再取到 b，则 z 在最终下截段中恰当 z 不超过 b。
 
@@ -8006,7 +8006,7 @@ Complete(before)
 
 ### 2871
 
-推论　[`fixedValue`](../../PhilosophyLean/FregeRussellBooks.lean#L11229)
+推论　[`fixedValue`](../../PhilosophyLean/FregeRussellBooks.lean#L11407)
 
 只要 a 前有项，恒取 b 的函数从左趋向 b。
 
@@ -8018,7 +8018,7 @@ Complete(before)
 
 ### 2872
 
-推论　[`constantSwing`](../../PhilosophyLean/FregeRussellBooks.lean#L11233)
+推论　[`constantSwing`](../../PhilosophyLean/FregeRussellBooks.lean#L11411)
 
 若值列严格全序且 a 前有项，常值 b 的最终振荡只收 b，也确实收 b。
 
@@ -8030,7 +8030,7 @@ Complete(before)
 
 ### 2873
 
-推论　[`sameOnSide`](../../PhilosophyLean/FregeRussellBooks.lean#L11240)
+推论　[`sameOnSide`](../../PhilosophyLean/FregeRussellBooks.lean#L11418)
 
 f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g 也有同一左极限。
 
@@ -8050,7 +8050,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2874
 
-推论　[`packSequence`](../../PhilosophyLean/FregeRussellBooks.lean#L11457)
+推论　[`packSequence`](../../PhilosophyLean/FregeRussellBooks.lean#L11635)
 
 若 A 和所有自然数子类一样多，便能将每一条 A 值序列编码成一个 A，异列异码。
 
@@ -8062,7 +8062,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2875
 
-推论　[`discontinuousSize`](../../PhilosophyLean/FregeRussellBooks.lean#L11525)
+推论　[`discontinuousSize`](../../PhilosophyLean/FregeRussellBooks.lean#L11703)
 
 无端点稠密严格全序 A 与全体自然数子类等多，且能把 A 单射到某点以后的部分，则有间断的自映射同 A 的一切子类等多。
 
@@ -8082,7 +8082,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2876
 
-辅助引理　[`lineSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L11549)
+辅助引理　[`lineSerial`](../../PhilosophyLean/FregeRussellBooks.lean#L11727)
 
 用真包含把这两个段之间的段排成严格全序。
 
@@ -8094,7 +8094,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2877
 
-推论　[`lineOpen`](../../PhilosophyLean/FregeRussellBooks.lean#L11553)
+推论　[`lineOpen`](../../PhilosophyLean/FregeRussellBooks.lean#L11731)
 
 其中任一点的两侧都有同一区间里的点。
 
@@ -8106,7 +8106,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2878
 
-推论　[`lineSamples`](../../PhilosophyLean/FregeRussellBooks.lean#L11581)
+推论　[`lineSamples`](../../PhilosophyLean/FregeRussellBooks.lean#L11759)
 
 若两有理下段所由定出的比有严格先后，存在一张自然数表，能在其间任两个有严格先后的段中间给出表中一项。
 
@@ -8118,7 +8118,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2883
 
-推论　[`outsideList`](../../PhilosophyLean/FregeRussellBooks.lean#L11793)
+推论　[`outsideList`](../../PhilosophyLean/FregeRussellBooks.lean#L11971)
 
 无论怎样在这个域中给一张自然数表，给其中任意 l、r，只要 l 早于 r，都可在两者之间找到一个不在表中的点。
 
@@ -8138,7 +8138,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2879
 
-推论　[`aboveFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L11624)
+推论　[`aboveFinite`](../../PhilosophyLean/FregeRussellBooks.lean#L11802)
 
 严格全序中 D 非空且每一 D 项后还有 D 项。给任意表和 n，就有一 D 项晚于零到 n 号中全部入 D 的项。
 
@@ -8150,7 +8150,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2880
 
-推论　[`escapeInside`](../../PhilosophyLean/FregeRussellBooks.lean#L11650)
+推论　[`escapeInside`](../../PhilosophyLean/FregeRussellBooks.lean#L11828)
 
 在无端点的严格全序中，给出一张以自然数编号、在任意两有序点之间都有表项的表。对任意 a 都能作自映射 g，使得每给一个阈值 z，都有 y 在 a 之前，凡从 y 起到 a 之前的点 x 都有 g(x) 严格超过 z。
 
@@ -8162,7 +8162,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2882
 
-推论　[`increasingList`](../../PhilosophyLean/FregeRussellBooks.lean#L11720)
+推论　[`increasingList`](../../PhilosophyLean/FregeRussellBooks.lean#L11898)
 
 无端点的严格全序中，给出一张以自然数编号、在任意两有序点之间都有表项的表，就能找到一列逐步严格上升的点，且给定任意一点都有列中项在它后面。
 
@@ -8182,7 +8182,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 ### 2881
 
-推论　[`indicatorTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11691)
+推论　[`indicatorTest`](../../PhilosophyLean/FregeRussellBooks.lean#L11869)
 
 值列无端点且严格全序，b 早于 c。在 D 取 b、外面取 c 的函数在 a 连续，恰当有含 a 的开区间使每一 x 入 D 等价于 a 入 D。
 

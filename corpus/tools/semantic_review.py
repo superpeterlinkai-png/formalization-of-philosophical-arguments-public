@@ -6,6 +6,7 @@ import csv
 import json
 import re
 import sys
+from hashlib import sha256
 import tempfile
 from collections import Counter
 from pathlib import Path
@@ -27,6 +28,10 @@ def recount(notes, examples):
     numbered = {f"C{r['case']:02}": f"{i:04}" for i,(r,_) in enumerate(cases(),1) if r["case"]}
     require(numbered.keys() == items.keys(), "Case to numbered reading crosswalk")
     changes = revisions()
+    raw = (ROOT / "data/case_wording.json").read_bytes()
+    require(sha256(raw).hexdigest() == "4dd2a450443b1e97b9a804492c310c6a8e59892f05e483e175e74808f91d83a0", "Case wording crosswalk")
+    wording = json.loads(raw)
+    require(set(wording) <= set(items), "Unknown case in wording crosswalk")
     originals, controls, shared = [], [], []
     all_match, changed, counts = [], [], Counter()
     for key, item in items.items():
@@ -34,7 +39,13 @@ def recount(notes, examples):
         live = item.get("revision", {}).get("text", initial)
         number = numbered[key]
         check_reading(number, item["formula"], examples[key]["formula"], examples[key]["name"])
-        if number in changes:
+        if key in wording:
+            pair = wording[key]
+            require(number not in changes and pair["number"] == number and
+                    pair["archived"] == live and pair["current"] == notes[key]["back_translation"] and
+                    pair["archived"] != pair["current"] and pair["current"].strip(),
+                    "Wording change with unchanged formula " + key)
+        elif number in changes:
             record = changes[number]
             require((record["case_id"],record["prior_back"],record["case_back"]) ==
                     (key,live,notes[key]["back_translation"]), "Revised case " + key)
@@ -86,6 +97,8 @@ def guide(notes, examples):
             "Each entry starts with the problem in the text. The Chinese rendering states the premises and conclusion of the formula. The following note marks what the reconstruction assumes or leaves open. The source links lead to the edition or its catalogue entry.", "",
             "C16–C18 were first assessed as statements about functions. The [new reconstructions](HEGEL.md#哲学全书) follow the opening standpoint, the mediation of the premises in the three figures and the appearances in §§575–577.", "",
             "For C20–C21 the archived assessments concerned a transfer ceiling and assumed the same units for earnings and output. The [current readings](HEGEL.md#法哲学原理) follow §§245–246 on the consequences of each expedient and the search for consumers.", "",
+            "For C25–C29 the archived assessments concerned a two-number example and calculations with neighbourhoods. The [current readings](REVISIONS.md) examine the boundaries of regions in §88, existence, immediate succession and comparison in the series of finite numbers.", "",
+            "C35, C36, C38 and C39 retain their formulas. The [two Chinese readings of each](data/case_wording.json) distinguish the wording assessed earlier from the current text. C37 now follows the sequence from the groove to the symphony and back to a score in the 1922 printing of 4.0141. The archived assessment covers its previous formula.", "",
             "For C48–C50 the archived assessments concerned changes in the range of accessible histories. The [revised readings](REVISIONS.md) take up translation of an illustration, expression types in possible languages, and the status of triangularity in the absence of speakers.", "",
             "For C51–C53 the original assessment concerned an earlier set of sampling exercises. The [current readings](REVISIONS.md) use Velleman’s argument in chapter II.", "",
             "[How the translations were tested](SEMANTICS.md) · [Search all declarations](REVIEW.md)", ""]

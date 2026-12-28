@@ -4,79 +4,79 @@
 
 每组先列原典位置和本段的论证。编号下是按公式所作的中文回译，末段交代取值、所加的假设或被省略的步骤。编号沿用主库行号或分章号，按段落关系排列。同组条目可合读。原文短语用来定位，释义中的符号和条件可从 Lean 声明回查。
 
-## 逻辑学的方法来自内容本身的运动
+## 逻辑学须在自身内说明它所用的思维形式
 
-[《逻辑学》1812 年序言及导论，GW 11，7–8、15–16 页](<https://hegel.idealismedition.com/text?work=gw-11#page-18>)
+[GW 11，7–8、15–16 页](<https://hegel.idealismedition.com/text?work=gw-11#page-26>)
 
-> die immanente Seele des Inhaltes selbst
+> sie machen einen Theil ihres Inhalts aus
 
-借用另一科学的方法，会预先采用逻辑学自身要研究的思维规定。黑格尔要求展示内容如何自己规定其进程。下式从反面检查一套规则究竟用了哪些材料。
+别的科学可在开头借用定义、论证等现成形式。逻辑学考察思维，定义所用的思维规定也在考察之列。连科学本身的概念都要到末尾才有根据。第 7–8 页因而要求从内容自身的活动说方法。
 
 ### 1444
 
-反例　[`ruleNeedsMore`](../../PhilosophyLean/HegelLogicSystem.lean#L41)
+推论　[`theMethodIsPartOfWhatLogicMustGround`](../../PhilosophyLean/HegelLogicSystem.lean#L25)
 
-两处列出的规定逐项相同，若判断在一处成立另一处不成立，这一判断就不只依据所列规定。
+思维的形式和科学的方法都属于逻辑学的内容。若属于这一内容的每一项都须在逻辑学内部取得根据，而凡有待如此奠基的都不能预先认作已有根据，那么上述形式与方法都须在逻辑学中得到说明，不能把它们的效力当作现成的前提。
 
 ~~~text
-∀(X, F : 𝒰) (v : X → F → Prop) (judge : X → Prop) (x, y : X) . SameContent(v(x), v(y)) ⟶ judge(x) ⟶ ¬judge(y) ⟶ ¬ByContent(v, judge)
+∀(F : 𝒰) (formOfThought, methodOfScience, contentOfLogic, needsGroundingWithin, presupposedAsValid : F → Prop) . (∀(f : F) . formOfThought(f) ∨ methodOfScience(f) ⟶ contentOfLogic(f)) ⟶ (∀(f : F) . contentOfLogic(f) ⟶ needsGroundingWithin(f)) ⟶ (∀(f : F) . needsGroundingWithin(f) ⟶ ¬presupposedAsValid(f)) ⟶ (∀(f : F) . formOfThought(f) ∨ methodOfScience(f) ⟶ needsGroundingWithin(f) ∧ ¬presupposedAsValid(f))
 ~~~
 
-**范围**　逐项相同是外延判据。能通过这一检查，也还没有展示内容自身的活动。
+**范围**　限制的是把规则预先当作论证的根据。黑格尔在序言中还正面要求从内容自己的活动来说明方法。
 
-## 纯知经由中介而来，纯有作为开端是直接的
+## 纯知消失在自己的统一中，留下纯有
 
-[GW 11，15、20–21、33–36 页](<https://hegel.idealismedition.com/text?work=gw-11#page-50>)
+[GW 11，20–21、33–36 页](<https://hegel.idealismedition.com/text?work=gw-11#page-50>)
 
-> eben so absolut Vermitteltes
+> hat keinen Unterschied von ihr
 
-《精神现象学》的进程达到纯知，纯有是纯知回归其中的统一。黑格尔紧接着说，就其为开端又须只取为纯直接者。此处区分根据所属的序列。
+第 33 页回顾《精神现象学》而说纯有的来历。第 36 页把知同它的内容合在一起来讲。知已经消失在它同对象的统一中，便不再站在这统一之外给它加上规定。
 
 ### 1445
 
-推论　[`recollectionOutside`](../../PhilosophyLean/HegelLogicSystem.lean#L51)
+推论　[`pureKnowledgeAndTheImmediacyOfItsContent`](../../PhilosophyLean/HegelLogicSystem.lean#L37)
 
-一个开端确有根据且无属于本序列的先行根据，则确有序列外的根据，而且它的每项根据都在外。
+若纯知由意识的进程而来，作为结果的内容也经过这一中介，而知在与对象的统一中已不再同内容相区别，这一内容就是单纯直接性。按单纯直接性即纯有、另加规定须有与内容相对的知这两项前提，同一内容有其来历，以纯有为开端时却没有再从知得到一项规定。
 
 ~~~text
-∀(X : 𝒰) (internal : X → Prop) (grounds : X → X → Prop) (x : X) . (∃(y : X) . grounds(y, x)) ⟶ ¬PriorInside(internal, grounds, x) ⟶ (∃(y : X) . grounds(y, x) ∧ ¬internal(y)) ∧ (∀(y : X) . grounds(y, x) ⟶ ¬internal(y))
+∀(K, C : 𝒰) (resultOfConsciousness, pureKnowledge : K → Prop) (itsContent, standsApart, addsADetermination : K → C → Prop) (simpleImmediacy, pureBeing, mediatedAsResult : C → Prop) . (∀(k : K) . resultOfConsciousness(k) ⟶ pureKnowledge(k) ⟶ (∃(c : C) . itsContent(k,c) ∧ mediatedAsResult(c))) ⟶ (∀(k : K) (c : C) . pureKnowledge(k) ⟶ itsContent(k,c) ⟶ simpleImmediacy(c) ∧ ¬standsApart(k,c)) ⟶ (∀(k : K) (c : C) . addsADetermination(k,c) ⟶ standsApart(k,c)) ⟶ (∀(c : C) . simpleImmediacy(c) ⟶ pureBeing(c)) ⟶ (∀(k : K) . resultOfConsciousness(k) ⟶ pureKnowledge(k) ⟶ (∃(c : C) . itsContent(k,c) ∧ mediatedAsResult(c) ∧ pureBeing(c) ∧ ¬addsADetermination(k,c)))
 ~~~
 
-**范围**　先设「在本序列内」如何划界。序列外依然可以有哲学的根据，结论未判定《精神现象学》在体系中的最终位置。
+**范围**　mediatedAsResult 说回顾纯知的生成时所见的中介。simpleImmediacy 说这同一统一作为逻辑学的开端。
 
-## 规定的否定把所否定的事物保留在结果中
+## 规定的否定把所否定的这一内容保留在结果中
 
 [GW 11，24–25 页](<https://hegel.idealismedition.com/text?work=gw-11#page-37>)
 
 > die Negation der bestimmten Sache
 
-发生矛盾的是有其特殊内容的这一事物。否定以这个来源为规定，结果也包含从中产生它的东西。以能否逐项读回来源来试探「包含」的强度。
+回看意识的各个形态，形态的实现同时是它自己的解体。否定因它所否定的这一特定内容而有规定。黑格尔又从「结果」一词说明保存。若同所从来毫无关系，所得就只是直接者。
 
 ### 1446
 
-推论　[`determinateNegation`](../../PhilosophyLean/HegelLogicSystem.lean#L67)
+推论　[`theNegationOfThisParticularContent`](../../PhilosophyLean/HegelLogicSystem.lean#L54)
 
-若从否定结果可准确读回原内容，且等内容的结果读回相同内容，那么来源有一项此有彼无，两个否定结果就不能逐项相同。
+若一项规定解体时所得的是它自身的否定，凡结果都含有所从来，而抽象的无不含任何内容，则可以指出一个结果，它否定这一规定，又含有作为其来源的同一规定，因而有别于抽象的无。
 
 ~~~text
-∀(F, I : 𝒰) (neg : (F → Prop) → I → Prop) (read : (I → Prop) → F → Prop) . RetainsSource(neg, read) ⟶ (∀(p, q : F → Prop) . Difference(p, q) ⟶ ¬SameContent(neg(p), neg(q)))
+∀(C : 𝒰) (dissolves, emptyNothing : C → Prop) (resultsFrom, negates, contains : C → C → Prop) . (∀(x : C) . dissolves(x) ⟶ (∃(r : C) . resultsFrom(r,x) ∧ negates(r,x))) ⟶ (∀(r, x : C) . resultsFrom(r,x) ⟶ contains(r,x)) ⟶ (∀(r : C) . emptyNothing(r) ⟶ (∀(x : C) . ¬contains(r,x))) ⟶ (∀(x : C) . dissolves(x) ⟶ (∃(r : C) . resultsFrom(r,x) ∧ negates(r,x) ∧ contains(r,x) ∧ ¬emptyNothing(r)))
 ~~~
 
-**范围**　逐项可逆是强解释。黑格尔并未在这一句要求全部原规定原样保留为可恢复的数据。
+**范围**　同一个 x 在三处出现，分别是结果的来源、所否定者和结果中保存的环节。结果包含来源，依此页对「结果」一词的解释。
 
-**相关校读证明**　[WdL.retainingExactly](../companion/WdL.md#s1)
+**相关校读证明**　[WdL.theOppositeIncludedInTheRicherConcept](../companion/WdL.md#s1)
 
-## 分析开端的表象已经取用有与尚未有的联系
+## 第一开端不能含有已经中介的区别
 
-[GW 11，33、36–40 页](<https://hegel.idealismedition.com/text?work=gw-11#page-52>)
+[GW 11，33、36–38 页](<https://hegel.idealismedition.com/text?work=gw-11#page-46>)
 
-> Aber der Anfang soll nicht ein Resultat seyn
+> noch einen Grund haben
 
-若先分析「开端」这个表象，会在其中找到尚未有和已有的联系。把这些环节组成的具体者直接置于开头，便把它们的联系也当作给定。
+第 33 页先从纯知说到纯有，再反过来考察绝对开端。对外的规定须同别的东西相区别，内部的规定也带进不同者的联系。黑格尔把这种联系叫作中介，开端既不预设别的东西，也就排除了这样的中介。
 
 ### 1447
 
-推论　[`unmediatedBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L92) · [C22](../../READINGS.md#c22)
+推论　[`unmediatedBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L93) · [C22](../../READINGS.md#c22)
 
 若每项已有规定都作出对外或内部的区分，区分又须有相应中介，则两种中介都没有时，内容中无一项规定成立。
 
@@ -86,41 +86,57 @@
 
 **范围**　两类穷尽写入分析结构。补读 RevisitHegel 的开放分类版本可见，关键在每一区分都要中介。
 
+## 分析开端的表象已把要说明的联系当作已知
+
+[GW 11，36–38 页](<https://hegel.idealismedition.com/text?work=gw-11#page-51>)
+
+> durch die eigene Bewegung der Momente
+
+「已经开始」和「还未有」在开端的表象里同在。分析这表象可以把两个环节列出来。若两者的统一有其必然性，就要由它们自己的运动产生。作为这一运动的结果，它已不适合直接放在开头。
+
 ### 1448
 
-推论　[`richerName`](../../PhilosophyLean/HegelLogicSystem.lean#L105)
+推论　[`theMovementThatMakesAConcreteUnityNecessary`](../../PhilosophyLean/HegelLogicSystem.lean#L104)
 
-若第一项比第二项至少多一条规定，按第一项的分析，或有对外中介，或有内部中介。
+若具体统一的必然性须由各环节自己的运动产生，由这样的运动产生的统一又是一个结果，而绝对开端不能先有这样的结果，那么有必然联系的具体统一已是结果，不能充当绝对开端。
 
 ~~~text
-∀(F : 𝒰) (p, q : F → Prop) (a : Analysis(p)) . Difference(p, q) ⟶ mediated(a, outward) ∨ mediated(a, within)
+∀(U, M : 𝒰) (concrete, necessaryUnity, result, absoluteBeginning : U → Prop) (formedBy : U → M → Prop) (motionOfMoments : M → Prop) . (∀(u : U) . concrete(u) ⟶ necessaryUnity(u) ⟶ (∃(m : M) . motionOfMoments(m) ∧ formedBy(u,m))) ⟶ (∀(u : U) (m : M) . motionOfMoments(m) ⟶ formedBy(u,m) ⟶ result(u)) ⟶ (∀(u : U) . absoluteBeginning(u) ⟶ ¬result(u)) ⟶ (∀(u : U) . concrete(u) ⟶ necessaryUnity(u) ⟶ result(u) ∧ ¬absoluteBeginning(u))
 ~~~
 
-**范围**　差异有方向。称开端为永恒者、神圣者等须真的给它添了规定，单换名称不够。
+**范围**　这里的结果须由正在开始的这门科学本身来说明。第 36 页回顾纯知的来历时所说的中介见 1445。
 
-## 纯有与纯无都缺少规定和内容
+## 同样空的思维与两项内容的外延
 
-[GW 11，43–45 页](<https://hegel.idealismedition.com/text?work=gw-11#page-58>)
+[GW 11，43–44 页](<https://hegel.idealismedition.com/text?work=gw-11#page-58>)
 
-> Bestimmungs- und Inhaltslosigkeit
+> eben so wenig etwas in ihm zu denken
 
-在纯有中既没有内部区别，也找不到可直观可思的某一内容。纯无段另谈空的直观和思维。说二者相同，点出了这种无规定性，彼此立即消逝的运动还没有说出来。
+从纯有中找不出可思的某一内容。纯无段另从思维某物同什么也不思的区别说起，最后把无说成同纯有一样的空思维。下式只取两段各自说到的空。
 
 ### 1449
 
-推论　[`noCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L115)
+辅助引理　[`noCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L118)
 
-纯有与纯无的内容若都空，则每项规定在两处同真同假，没有纯有具备而纯无缺少的规定。
+若纯有和纯无都没有所列范围中的任何一项规定，则对每一项规定，两者都没有它，因而找不到纯有具有而纯无没有的规定。
 
 ~~~text
 ∀(F : 𝒰) (being, nothing : F → Prop) . EmptyContent(being) ⟶ EmptyContent(nothing) ⟶ SameContent(being, nothing) ∧ ¬Difference(being, nothing)
 ~~~
 
-**范围**　两处的无规定性都作前提。只比较真值，并未证明两个名称或两个环节数目上同一。
+**范围**　这里把两段分别说出的无规定性列成两个前提，按逐项相符来读相同。1450、1452 都用到这一步。
+
+## 纯无一节从思维和直观无说到同一无规定性
+
+[GW 11，33、43–44 页](<https://hegel.idealismedition.com/text?work=gw-11#page-58>)
+
+> das leere Anschauen und Denken selbst
+
+纯有段说，其中没有什么可供直观、思维。纯无段说，直观或思维无也有意义，随后把这种直观或思维说成同纯有一样的空。下式用 1447 得到开端这一面的空，另从纯无段取另一面的空。
 
 ### 1450
 
-推论　[`fromOpeningToSameness`](../../PhilosophyLean/HegelLogicSystem.lean#L124) · [C23](../../READINGS.md#c23)
+推论　[`fromOpeningToSameness`](../../PhilosophyLean/HegelLogicSystem.lean#L129) · [C23](../../READINGS.md#c23)
 
 由开端分析和纯有不含中介，另给纯无内容为空，可得两者逐项相同，找不到只属于纯无的规定。
 
@@ -130,29 +146,37 @@
 
 **范围**　此处证明纯有为空。纯无为空单独来自对纯无的解释，前一项没有产生后一项。
 
+## 纯无、某物的无和非有
+
+[GW 11，44–45 页](<https://hegel.idealismedition.com/text?work=gw-11#page-59>)
+
+> das Nichts von irgend Etwas
+
+这里的纯无取其未规定的单纯性。说到某物的无，所对的某物已有规定。说非有时，同有的关系也已经说出。黑格尔把后一种无放在变中。
+
 ### 1451
 
-推论　[`pureNothingNotEveryNegation`](../../PhilosophyLean/HegelLogicSystem.lean#L133)
+推论　[`nothingOfSomethingAndNonbeing`](../../PhilosophyLean/HegelLogicSystem.lean#L137)
 
-若否定容许逐项读回来源，且无中介开端的否定为空，那么对任何已有至少一条规定的内容，否定结果都非空。
+某物有规定，某物的无因此也是有规定的无。非有已把同有的关系说了出来，按原段属于变中的无。若纯无单就其未规定、尚未说出这层关系来取，则某物的无和非有都各有一点超出此处的纯无。
 
 ~~~text
-∀(F, I : 𝒰) (neg : (F → Prop) → I → Prop) (read : (I → Prop) → F → Prop) . RetainsSource(neg, read) ⟶ (∀(p, q : F → Prop) (a : Analysis(p)) . Unmediated(a) ⟶ (∃(i : F) . q(i)) ⟶ EmptyContent(neg(p)) ⟶ ¬EmptyContent(neg(q)))
+∀(N, X : 𝒰) (pure, determinateNothing, nonbeing, relatedToBeing, inBecoming : N → Prop) (nothingOf : N → X → Prop) (determinateSomething : X → Prop) . (∀(n : N) (x : X) . nothingOf(n,x) ⟶ determinateSomething(x) ⟶ determinateNothing(n)) ⟶ (∀(n : N) . nonbeing(n) ⟶ relatedToBeing(n)) ⟶ (∀(n : N) . nonbeing(n) ⟶ relatedToBeing(n) ⟶ inBecoming(n)) ⟶ (∀(n : N) . pure(n) ⟶ ¬determinateNothing(n) ∧ ¬relatedToBeing(n)) ⟶ (∀(n : N) (x : X) . nothingOf(n,x) ⟶ determinateSomething(x) ⟶ ¬pure(n)) ∧ (∀(n : N) . nonbeing(n) ⟶ inBecoming(n) ∧ ¬pure(n))
 ~~~
 
-**范围**　须加上首个否定结果为空。没有由「纯无」一词定义所有的否定。
+**范围**　pure 限于附释一开头所取的抽象规定。relatedToBeing 指「非有」一词已经把同有的关系说出。
 
-## 「已经过渡」与关系图
+## 「已经过渡」和各自立即消逝在对方中
 
-[GW 11，44–45 页，成为的第一段](<https://hegel.idealismedition.com/text?work=gw-11#page-58>)
+[GW 11，44、49–51 页](<https://hegel.idealismedition.com/text?work=gw-11#page-58>)
 
 > nicht übergeht, – sondern übergegangen ist
 
-这句话修正了把两个现成项放在过渡之前的说法。两者绝对有别，同时各立即消逝在对方中。试着只给两个名称的内容，看能否取得这一运动。
+第 44 页把「过渡」改作「已经过渡」，接着说各自立即在自己的对方中消逝。第 49–51 页从命题的表达和反思的开端继续解释这种消逝。此案把两个名称和规定表固定下来，另给两种关系。关于原段怎样把握差别和消逝，见 1453–1458 与 1466–1469。
 
 ### 1452
 
-例证　[`transitionUnderdetermined`](../../PhilosophyLean/HegelLogicSystem.lean#L153) · [C24](../../READINGS.md#c24)
+例证　[`transitionUnderdetermined`](../../PhilosophyLean/HegelLogicSystem.lean#L161) · [C24](../../READINGS.md#c24)
 
 可以给有、无两处逐项相同的内容，并有一种关系两向都通，另一种关系没有同时两向通。
 
@@ -162,2741 +186,3485 @@
 
 **范围**　量化的关系没有受内容约束。见证才用两个空内容，分别连异位和同位。它查明静态资料的不足，未重演原句的「已经」。
 
-**相关校读证明**　[WdL.twoCompletions](../companion/WdL.md#s2)
+**相关校读证明**　[WdL.vanishingInTheOther](../companion/WdL.md#s2)
 
-## 句子中已经说出了两个名称
+## 「有与无相同」这句话里说出的两项
 
-[GW 11，47–50 页](<https://hegel.idealismedition.com/text?work=gw-11#page-63>)
+[GW 11，48–49 页](<https://hegel.idealismedition.com/text?work=gw-11#page-63>)
 
 > der Satz spricht die beyden Bestimmungen
 
-「有与无是同一个」把重音落在同一上，句子却已经把这两项作为有别者说了出来。黑格尔由此指出，用简单命题表达这个思辨内容会有片面性。
+句子明说相同，说话时却还把有和无分列为两项。黑格尔说外在反思能在这个命题里认出它自身消解的运动，随后指出判断形式把主词与谓词说成同一，思辨内容中两者的不相同也同样重要。
 
 ### 1453
 
-推论　[`namedDifference`](../../PhilosophyLean/HegelLogicSystem.lean#L164)
+推论　[`twoDeterminationsInOneJudgment`](../../PhilosophyLean/HegelLogicSystem.lean#L174)
 
-若纯有未经中介而纯无为空，则哪一处名叫有，不能只从这两处所含的规定判定。
+若说出两个名称已把区别带入句中，而只断言同一、略去区别就不足以表达两者的运动，那么「有与无相同」这样说的时候，区别虽在命题里，命题的断言仍不足以表达两者的运动。
 
 ~~~text
-∀(F : 𝒰) (v : Pole → F → Prop) (a : Analysis(v(being))) . Unmediated(a) ⟶ EmptyContent(v(nothing)) ⟶ ¬ByContent(v, λ(slot : Pole) . slot = being)
+∀(J : 𝒰) (saysIdentity, namesBoth, containsDistinction, omitsDistinction, adequateToMovement : J → Prop) . (∀(j : J) . namesBoth(j) ⟶ containsDistinction(j)) ⟶ (∀(j : J) . saysIdentity(j) ⟶ omitsDistinction(j) ⟶ ¬adequateToMovement(j)) ⟶ (∀(j : J) . saysIdentity(j) ⟶ namesBoth(j) ⟶ omitsDistinction(j) ⟶ containsDistinction(j) ∧ ¬adequateToMovement(j))
 ~~~
 
-**范围**　名称位置由构造者先分成两种。证明能分名字所需的资料多于所列内容。
+**范围**　containsDistinction 指两项分别说出。omitsDistinction 指没有在所断言的关系中明说两项有别。这两点在第 49 页分开说。
 
-## 无规定性在同规定性相对时也成了一项规定
+## 反思说出无规定性自身的规定
 
 [GW 11，43、50–51 页](<https://hegel.idealismedition.com/text?work=gw-11#page-65>)
 
-> die Unbestimmtheit ist der Bestimmtheit entgegengesetzt
+> diese Unbestimmtheit ist das
 
-把开端同已有规定者相对，才把无规定性说成它的规定。为看清这一步，另设一项专记整组原规定是否为空。
+有在开头就其直接性说，尚无进一步规定。反思把无规定性与规定性相对。按此种相对关系，无规定性本身已有了否定的规定。黑格尔说把有等同于无的反思正是说出了这一点。
 
 ### 1454
 
-推论　[`reflectiveContrast`](../../PhilosophyLean/HegelLogicSystem.lean#L177)
+推论　[`theDeterminationOfIndeterminacy`](../../PhilosophyLean/HegelLogicSystem.lean#L185)
 
-无中介的第一项与至少有一条规定的第二项，反思后前者多出一条后者没有的说明。在原来的规定中，没有哪一项的成立等价于第一项为空。
+若反思把直接者的无规定性同规定性相对，而这样对立着的东西便因对立而有规定，且是一个否定者，那么对起初还无规定的直接者，可以指出其无规定性本身因对立而有规定，是否定的。
 
 ~~~text
-∀(F : 𝒰) (p, q : F → Prop) (a : Analysis(p)) . Unmediated(a) ⟶ (∃(i : F) . q(i)) ⟶ Difference(reflectContent(p), reflectContent(q)) ∧ ¬(∃(i : F) . p(i) ↔ EmptyContent(p))
+∀(X, D : 𝒰) (indeterminate : X → Prop) (absenceOfDetermination : D → X → Prop) (opposedToDetermination, determinedByOpposition, negative : D → Prop) . (∀(x : X) . indeterminate(x) ⟶ (∃(d : D) . absenceOfDetermination(d,x) ∧ opposedToDetermination(d))) ⟶ (∀(d : D) . opposedToDetermination(d) ⟶ determinedByOpposition(d)) ⟶ (∀(d : D) . determinedByOpposition(d) ⟶ negative(d)) ⟶ (∀(x : X) . indeterminate(x) ⟶ (∃(d : D) . absenceOfDetermination(d,x) ∧ determinedByOpposition(d) ∧ negative(d)))
 ~~~
 
-**范围**　增加的那条正是全体为空。原规定的范围不因作出这项判断而改变。
+**范围**　x 是起初所取的直接者。d 是反思说到的这项无规定性。把它同规定性相对是第一项前提所取的反思步骤。
+
+## 反思这个新开端仍同第一个开端相关
+
+[GW 11，34–35、50–51 页](<https://hegel.idealismedition.com/text?work=gw-11#page-65>)
+
+> denn er bezieht sich auf den ersten
+
+若只守住毫无规定的有，看不出还凭什么往前走，开头也就成了终点。黑格尔承认，把有等同于无的反思作为新开端出现。不过这个新开端所反思的恰是第一个。
 
 ### 1455
 
-推论　[`reflectionRespectsSameness`](../../PhilosophyLean/HegelLogicSystem.lean#L188)
+推论　[`theNewBeginningRefersToTheFirst`](../../PhilosophyLean/HegelLogicSystem.lean#L200)
 
-反思前逐项相同，保留原有各项、再记整体是否空之后，两组仍逐项相同。
+若反思虽然是新开端，反思第一开端就已经涉及它并以它为前提，而绝对开端不能先有这种关系，那么反思作为新开端仍预设第一开端，不能独自成为绝对开端。
 
 ~~~text
-∀(F : 𝒰) (p, q : F → Prop) . SameContent(p, q) ⟶ SameContent(reflectContent(p), reflectContent(q))
+∀(B : 𝒰) (newBeginning, absolute, presupposed : B → Prop) (reflectsOn, refersTo : B → B → Prop) (first, reflection : B) . newBeginning(reflection) ⟶ reflectsOn(reflection,first) ⟶ (∀(x, y : B) . reflectsOn(x,y) ⟶ refersTo(x,y)) ⟶ (∀(x, y : B) . refersTo(x,y) ⟶ presupposed(y)) ⟶ (∀(x : B) . absolute(x) ⟶ (∀(y : B) . ¬refersTo(x,y))) ⟶ newBeginning(reflection) ∧ presupposed(first) ∧ ¬absolute(reflection)
 ~~~
 
-**范围**　这项操作能分开空与非空，无法给两个空内容排定一个过渡方向。
+**范围**　refersTo 限于反思在开始时就有的关系。第 51 页先承认新开端，随即用这层关系限定它。
 
-## 「有是绝对者」中谓词的规定与言说的定在
+## 从「有是绝对者」到只说一个「有」字
 
 [GW 11，52–53 页](<https://hegel.idealismedition.com/text?work=gw-11#page-66>)
 
-> Das Seyn ist das Absolute
+> ein Sagen, das ein Nichts-Sagen ist
 
-说「有是绝对者」时，若谓词给主词添上规定，就须说明这些规定与纯直接性的关系。说出的语句自身还有经验的定在。下例把言说的发生和所言的内容分记。
+若绝对者是有以外的别一规定，联系已经出现。若把两词当作同义，便成了「有是有」。再删掉谓词和不起作用的「是」，剩下的感叹仍是某个主体说出来的一句话。
 
 ### 1456
 
-推论　[`assertionDilemma`](../../PhilosophyLean/HegelLogicSystem.lean#L200)
+推论　[`retainingTheAssertionOfBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L213)
 
-一项内容相对自身没有新增规定。若谓词相对主词有新增规定，那么该谓词的分析就不可能全无中介。
+在这几种表达里，若不同的谓词使有同他者发生关系，重言式又没有说出内容，那么要避开这层关系又不落在重言式，只剩下单说「有」。若说出的词属于主体，因而已有经验实存，这个「有」也已经有了这样的实存。
 
 ~~~text
-∀(F : 𝒰) (p, q : F → Prop) (a : Analysis(q)) . ¬Adds(p, p) ∧ (Adds(p, q) ⟶ ¬Unmediated(a))
+∀(E : 𝒰) (assertion, differentPredicate, relatedToOther, tautology, saysNothing, bareUtterance, spokenBySubject, empiricalExistence : E → Prop) . (∀(e : E) . assertion(e) ⟶ differentPredicate(e) ∨ tautology(e) ∨ bareUtterance(e)) ⟶ (∀(e : E) . differentPredicate(e) ⟶ relatedToOther(e)) ⟶ (∀(e : E) . tautology(e) ⟶ saysNothing(e)) ⟶ (∀(e : E) . bareUtterance(e) ⟶ spokenBySubject(e)) ⟶ (∀(e : E) . spokenBySubject(e) ⟶ empiricalExistence(e)) ⟶ (∀(e : E) . assertion(e) ⟶ ¬relatedToOther(e) ⟶ ¬saysNothing(e) ⟶ bareUtterance(e) ∧ empiricalExistence(e))
 ~~~
 
-**范围**　新增只须谓词有一项主词没有的规定。式中没有假定主词必为空。
+**范围**　第一项只分原文依次讨论的表达。「有是」居间，要看「是」有没有多说一层内容。说出的词同其中意指的有须分开。
+
+## 思维无时，所思的无同思维的有相联系
+
+[GW 11，53 页](<https://hegel.idealismedition.com/text?work=gw-11#page-67>)
+
+> daß das Nichts in Beziehung auf ein Seyn steht
+
+一说无被思维，因此有，异议便指出，有的是思维或表象。黑格尔接受二者有别，随即说被思的无由此还同某个有相关。关系本身包含统一的环节。
 
 ### 1457
 
-反例　[`thoughtOfNothing`](../../PhilosophyLean/HegelLogicSystem.lean#L211)
+推论　[`nothingAsAnObjectOfThinking`](../../PhilosophyLean/HegelLogicSystem.lean#L231)
 
-若纯无内容为空而确有一次说到了无，则这次言说存在，却不能说每次说及的每一项都具备某条内容规定。
+若确有一次思维无的活动，承认所思的无不同于这次活动，再取所思同思维活动的有相关、关系包含统一的环节这两项前提，那么无同这次思维有别，同时同思维的有相联，因而已有关系中的统一。
 
 ~~~text
-∀(X, F : 𝒰) (uttered : X → Prop) (says : X → Pole → Prop) (v : Pole → F → Prop) . EmptyContent(v(nothing)) ⟶ (∃(x : X) . uttered(x) ∧ says(x, nothing)) ⟶ (∃(x : X) . uttered(x) ∧ says(x, nothing)) ∧ ¬(∀(x : X) (p : Pole) . uttered(x) ⟶ says(x, p) ⟶ (∃(i : F) . v(p, i)))
+∀(A, O : 𝒰) (occurs : A → Prop) (thinks : A → O → Prop) (relatedToBeingOf, distinguishedFrom, unityInRelation : O → A → Prop) (nothing : O) . (∀(a : A) (x : O) . occurs(a) ⟶ thinks(a,x) ⟶ relatedToBeingOf(x,a)) ⟶ (∀(x : O) (a : A) . relatedToBeingOf(x,a) ⟶ unityInRelation(x,a)) ⟶ (∀(a : A) . occurs(a) ⟶ thinks(a,nothing) ⟶ distinguishedFrom(nothing,a) ⟶ distinguishedFrom(nothing,a) ∧ relatedToBeingOf(nothing,a) ∧ unityInRelation(nothing,a))
 ~~~
 
-**范围**　言说的发生和所说内容分别计入。原文也谈思维与表象，此例只取言说。
+**范围**　occurs 说思维活动存在。无是这次思维所思的内容。把关系本身理解成已含统一的环节，采用黑格尔回答异议时的判断。
 
-## 过渡与简单命题的表达限度
+## 补上有与无相异的命题，仍须把所说的合在一起
 
-[GW 11，49–55 页](<https://hegel.idealismedition.com/text?work=gw-11#page-68>)
+[GW 11，49、54 页](<https://hegel.idealismedition.com/text?work=gw-11#page-68>)
 
-> der Ausdruck speculativer Wahrheit
+> wie es zusammengefaßt werden soll
 
-第 54 页再论简单命题的不足。交换主词和谓词，或给每一句添上相反的话，仍要说明从这一规定向那一规定过渡的运动。以下考察单凭所给内容能够规定的去向。
+「有是无」「无是有」要补以「有不是无」「无不是有」，区别才明说出来。黑格尔承认这几句说全了应说的东西，却又把各自说出和在变中合为一个运动区别开来。
 
 ### 1458
 
-推论　[`reflectedPassage`](../../PhilosophyLean/HegelLogicSystem.lean#L229)
+概念与条件　[`whatTheTwoPairsOfSentencesExpress`](../../PhilosophyLean/HegelLogicSystem.lean#L244)
 
-纯有未经中介、纯无为空，若固定出发点后只凭反思后的目标内容判定通向哪里，则有无两向相通还要求各通自身。
+第一对命题只明说同一，第二对补说区别。以两项都明说为说全的标准，第一对还没有说全，两对合起来已经说全。若两对并列仍没有表达两项的共同运动，而变表达了这运动，则并列四句同说出变在这点上有别。
 
 ~~~text
-∀(F : 𝒰) (v : Pole → F → Prop) (a : Analysis(v(being))) . Unmediated(a) ⟶ EmptyContent(v(nothing)) ⟶ (∀(r : Pole → Pole → Prop) . TargetFromContent(λ(slot : Pole) . reflectContent(v(slot)), r) ⟶ BothWays(r) ⟶ r(being, being) ∧ r(nothing, nothing))
+∀(E : 𝒰) (saysIdentity, saysDifference, expressesBoth, expressesTheirMovement : E → Prop) (firstPair, bothPairs, becoming : E) . saysIdentity(firstPair) ⟶ ¬saysDifference(firstPair) ⟶ saysIdentity(bothPairs) ⟶ saysDifference(bothPairs) ⟶ ¬expressesTheirMovement(bothPairs) ⟶ expressesTheirMovement(becoming) ⟶ (∀(e : E) . expressesBoth(e) ↔ saysIdentity(e) ∧ saysDifference(e)) ⟶ (saysIdentity(firstPair) ∧ ¬expressesBoth(firstPair)) ∧ expressesBoth(bothPairs) ∧ ¬expressesTheirMovement(bothPairs) ∧ bothPairs ≠ becoming
 ~~~
 
-**范围**　若还坚持只通向异项，这组假设就不相容。被检验的是一种关系解释。
+**范围**　这里只辨明四句话各表达了什么。两对并列仍没有表达运动，取自第 54 页的评语。
 
-## 对照无规定性时所取的规定范围
+## 纯粹的光和纯粹的夜中都辨不出什么
 
-[GW 11，43、51 页](<https://hegel.idealismedition.com/text?work=gw-11#page-57>)
+[GW 11，50 页](<https://hegel.idealismedition.com/text?work=gw-11#page-64>)
 
-> nur im Gegensatze gegen das Bestimmte
+> Reines Licht und reine Finsterniß
 
-无规定性要对着规定性来讲。下面另取一个检验，要求各对照项至少有一条它所没有的规定，追踪由此判定它全无规定还须覆盖的范围。
+用纯光和纯夜来比喻有和无，原意是拿熟悉的感性差异把二者分开。黑格尔却转而说在其中能看见什么。须有暗的光、明的暗，才看得出差别。
 
 ### 1459
 
-推论　[`exactContrast`](../../PhilosophyLean/HegelLogicSystem.lean#L1745)
+例证　[`whatCanBeSeenInLightAndDarkness`](../../PhilosophyLean/HegelLogicSystem.lean#L1797)
 
-对任一内容，通过全部这类对照恰能判明为空，等价于每个对照都非空，且每条规定都能单独构成一个对照。
+若要辨出事物，光须带暗或暗须带明，纯光和纯暗又都排除了这两种情形，那么在纯光中和在纯暗中同样辨不出事物。
 
 ~~~text
-∀(F : 𝒰) (tests : (F → Prop) → Prop) . (∀(p : F → Prop) . OpposedTo(tests, p) ↔ reflectContent(p, none)) ↔ (∀(q : F → Prop) . tests(q) ⟶ (∃(i : F) . q(i))) ∧ (∀(i : F) . ∃(q : F → Prop) . tests(q) ∧ SameContent(q, λ(j : F) . j = i))
+∀(V, O : 𝒰) (pureLight, pureDarkness, determinedLight, determinedDarkness : V → Prop) (distinguishes : V → O → Prop) . (∀(v : V) (o : O) . distinguishes(v,o) ⟶ determinedLight(v) ∨ determinedDarkness(v)) ⟶ (∀(v : V) . pureLight(v) ∨ pureDarkness(v) ⟶ ¬determinedLight(v) ∧ ¬determinedDarkness(v)) ⟶ (∀(a, b : V) . pureLight(a) ⟶ pureDarkness(b) ⟶ ¬(∃(o : O) . distinguishes(a,o)) ∧ ¬(∃(o : O) . distinguishes(b,o)))
 ~~~
 
-**范围**　遍历所有内容才有这一必要性。容许单项内容属于逻辑模型的解释，逆向论证用经典逻辑。
+**范围**　这里随第 50 页考察这个比方中所设想的观看。determinedLight、determinedDarkness 各有对方在自身中作规定。
+
+## 直观无和思维无仍各有意义
+
+[GW 11，43–44 页](<https://hegel.idealismedition.com/text?work=gw-11#page-58>)
+
+> Nichts Anschauen oder Denken hat also eine Bedeutung
+
+说到直观和思维，黑格尔承认其中有东西和没有东西是有别的。随即改口，从无在我们的直观或思维中，说到无就是空的直观或思维本身。由此回到纯有段已经说过的空。
 
 ### 1460
 
-推论　[`contrastFromBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L1783)
+推论　[`theSameEmptyIntuition`](../../PhilosophyLean/HegelLogicSystem.lean#L1813)
 
-开端无中介时，若取全部非空内容作对照，则每一对照都有而该内容缺少某一条规定，恰在该内容与开端逐项相同时。
+承认直观或思维无有其意义。若直观或思维无就是空的直观或思维，而同一空的直观或思维也表达纯有，又以同在这空的活动中得到表达为无规定性相同的根据，就可以指明同一项活动，在此意义上纯有和纯无具有同一无规定性。
 
 ~~~text
-∀(F : 𝒰) (being : F → Prop) (a : Analysis(being)) . Unmediated(a) ⟶ (∀(p : F → Prop) . OpposedTo(λ(q : F → Prop) . ∃(i : F) . q(i), p) ↔ SameContent(p, being))
+∀(A, C : 𝒰) (intuitsOrThinks : A → C → Prop) (emptyAct : A → Prop) (expressedBy : C → A → Prop) (sameIndeterminacy : C → C → Prop) (being, nothing : C) . (∃(a : A) . intuitsOrThinks(a,nothing)) ⟶ (∀(a : A) . intuitsOrThinks(a,nothing) ⟶ emptyAct(a) ∧ expressedBy(nothing,a)) ⟶ (∀(a : A) . emptyAct(a) ⟶ expressedBy(being,a)) ⟶ (∀(x, y : C) (a : A) . emptyAct(a) ⟶ expressedBy(x,a) ⟶ expressedBy(y,a) ⟶ sameIndeterminacy(x,y)) ⟶ (∃(a : A) . emptyAct(a) ∧ expressedBy(being,a) ∧ expressedBy(nothing,a)) ∧ sameIndeterminacy(being,nothing)
 ~~~
 
-**范围**　各次所缺的那条可以不同。此处选用的对照范围满足上一条的条件。
+**范围**　a 按直观或思维呈现的内容来取。第二、三项前提记下原段把无、纯有同这种空的活动联系起来的两处判断，末一项限定相同的方面。
 
-## 否定信息与所指的位置
+## 说明具体事物的发生须有它的内容规定
 
-[GW 11，44、50–51 页](<https://hegel.idealismedition.com/text?work=gw-11#page-65>)
+[GW 11，54 页](<https://hegel.idealismedition.com/text?work=gw-11#page-68>)
 
-> diese Unbestimmtheit
+> die vollständige Bestimmtheit des Inhalts
 
-逐项报告所缺的规定，可能分辨内容又不能分辨它是从哪一项说出的。以下分开检验报告的内容和所指的位置。
+把「有是无」改说成「有的东西因为有而归于无」，已经引入根据关系。若这里指的是经验事物，说明这种事物就要保留它的具体内容。单说有无两项或它们的空关系，都还没有这些内容。
 
 ### 1461
 
-推论　[`reportDeterminesContent`](../../PhilosophyLean/HegelLogicSystem.lean#L1799)
+推论　[`theGroundOfAConcreteThing`](../../PhilosophyLean/HegelLogicSystem.lean#L1828)
 
-读出的位置确切报告原位缺少的每一条规定，便与原位的内容逐项相同。
+若具体事物至少有一项内容规定，要由根据认识这件事物就须在根据中有它的全部内容规定，那么有、非有或二者的关系若只按空的抽象来取，就不能独自充当这件事物的根据。
 
 ~~~text
-∀(F : 𝒰) (v : Pole → F → Prop) (read : Pole → Pole) . ReportsAbsence(v, read) ⟶ (∀(x : Pole) . SameContent(v(read(x)), v(x)))
+∀(G, X, D : 𝒰) (concrete : X → Prop) (grounds : G → X → Prop) (determinationOf : D → X → Prop) (contains : G → D → Prop) (bareAbstraction : G → Prop) . (∀(x : X) . concrete(x) ⟶ (∃(d : D) . determinationOf(d,x))) ⟶ (∀(g : G) (x : X) (d : D) . grounds(g,x) ⟶ determinationOf(d,x) ⟶ contains(g,d)) ⟶ (∀(g : G) . bareAbstraction(g) ⟶ (∀(d : D) . ¬contains(g,d))) ⟶ (∀(g : G) (x : X) . bareAbstraction(g) ⟶ concrete(x) ⟶ ¬grounds(g,x))
 ~~~
 
-**范围**　由同样的缺失反推正面内容用经典逻辑，到此还没有用有、无皆空。
+**范围**　这里随附释把「某物」取作具体的经验事物。根据须包含完整的内容规定，取自该页的明确要求。
+
+## 承认开始和终止时已经承认有无的统一
+
+[GW 11，55–56 页](<https://hegel.idealismedition.com/text?work=gw-11#page-69>)
+
+> die absolute Geschiedenheit des Seyns vom Nichts
+
+反对开始的论证说，已经有的东西用不着再开始，还没有的东西也不能开始。黑格尔指出，论证先把有与无绝对分开。通常的表象又承认有开始和终止，因而在它所承认的事情中已接受了两者的统一。
 
 ### 1462
 
-例证　[`twoFaithfulReadings`](../../PhilosophyLean/HegelLogicSystem.lean#L1817)
+推论　[`presupposingAbsoluteSeparation`](../../PhilosophyLean/HegelLogicSystem.lean#L1840)
 
-当纯有未经中介且纯无为空，照原位读能准确报告缺失。另可取一种每处都换位、做两次回原位的读法，也同样准确。
+若开始和终止都包含有与无的统一，绝对分离却排除任何这样的统一，那么只要承认有开始或有终止，便也承认至少有这种统一，不能再把有与无绝对分离当作前提。
 
 ~~~text
-∀(F : 𝒰) (v : Pole → F → Prop) (a : Analysis(v(being))) . Unmediated(a) ⟶ EmptyContent(v(nothing)) ⟶ ReportsAbsence(v, id) ∧ (∃(read : Pole → Pole) . ReportsAbsence(v, read) ∧ (∀(x : Pole) . read(x) ≠ x) ∧ (∀(x : Pole) . read(read(x)) = x))
+∀(E : 𝒰) (beginning, cessation, unityOfBeingAndNothing : E → Prop) (absoluteSeparation : Prop) . (∀(e : E) . beginning(e) ∨ cessation(e) ⟶ unityOfBeingAndNothing(e)) ⟶ (absoluteSeparation ⟶ (∀(e : E) . ¬unityOfBeingAndNothing(e))) ⟶ (∃(e : E) . beginning(e) ∨ cessation(e)) ⟶ (∃(e : E) . unityOfBeingAndNothing(e)) ∧ ¬absoluteSeparation
 ~~~
 
-**范围**　准确性只针对缺少哪些规定。若还要保留是从哪一个名称开始，换位读就有区别。
+**范围**　第一项根据前面对开始和终止的解释。第三项是黑格尔说通常的表象在实际判断中已经承认的事情。
 
-## 返回自身时才把直接者预设为已给
+## 设定的反思在返回中才有所从出
 
-[GW 11，51 页及 1813 年本质论 249–252 页](<https://hegel.idealismedition.com/text?work=gw-11#page-269>)
+[GW 11，250–252 页](<https://hegel.idealismedition.com/text?work=gw-11#page-268>)
 
-> diese Rückkehr ist erst das Voraussetzen
+> erst darin das ist, das anfängt oder das zurückkehrt
 
-第 51 页说进展同时是向根源的回溯。后来讲设定的反思，直接者像是先被找到，却在返回中才被预设。以下把依存关系抽出来，检验几种不同的「返回」读法。
+本质论回看「直接」一词。反思似乎由一个直接者开始。这个直接者却只是负者同自身合到一起，因而只在返回中才成为所从出者。
 
 ### 1463
 
-推论　[`presupposedByReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L2312)
+推论　[`theImmediatePresupposedOnlyInReturning`](../../PhilosophyLean/HegelLogicSystem.lean#L2317)
 
-能从实际达到的每个结果唯一地读回所对应的开端，恰在两段运动结果相同时它们要求的开端也相同。
+反思从某个直接者返回。若返回才设定这一直接者，在设定中又扬弃自己的设定，直接者亦不外在于返回而自存，那么依在设定中扬弃设定即为预设，这同一个直接者既是预设的又是设定的，离开返回不能自立。
 
 ~~~text
-∀(X, Y, D : 𝒰) (finish : X → Y) (begin : X → D) . (∃(read : {y : Y | ∃(z : X) . finish(z) = y} → D) . ∀(x : X) . read(achieved(finish, x)) = begin(x)) ↔ (∀(x, z : X) . finish(x) = finish(z) ⟶ begin(x) = begin(z))
+∀(R, I : 𝒰) (returnsFrom, posits, suspendsItsPositingOf, presupposes, independentOf : R → I → Prop) . (∀(r : R) (i : I) . returnsFrom(r,i) ⟶ posits(r,i)) ⟶ (∀(r : R) (i : I) . posits(r,i) ⟶ suspendsItsPositingOf(r,i) ∧ ¬independentOf(r,i)) ⟶ (∀(r : R) (i : I) . posits(r,i) ⟶ suspendsItsPositingOf(r,i) ⟶ presupposes(r,i)) ⟶ (∀(r : R) (i : I) . returnsFrom(r,i) ⟶ presupposes(r,i) ∧ posits(r,i) ∧ ¬independentOf(r,i))
 ~~~
 
-**范围**　只在实际结果的子类型上取函数。存在式给出一种读法，其取值由条件固定，未规定未达到的结果。
+**范围**　论域是本质论这里的设定反思。独立与否只就所从出者同这次返回的关系说。
+
+## 越过直接者正是回到这一直接者
+
+[GW 11，251–252 页](<https://hegel.idealismedition.com/text?work=gw-11#page-269>)
+
+> das Hinausgehen über das Unmittelbare ist das Ankommen bey demselben
+
+原文说，被发现的东西在离开它时才形成。这个已被扬弃的直接性又是本质归到自身，所以离开与到达在这里指向同一项。
 
 ### 1464
 
-推论　[`producedAndStable`](../../PhilosophyLean/HegelLogicSystem.lean#L2327)
+推论　[`goingBeyondWhatReflectionFinds`](../../PhilosophyLean/HegelLogicSystem.lean#L2330)
 
-若初项恰为所有返回值、再返回一次不变，等价于初项恰为返回时不动的项且每次返回都落在初项中。
+反思越过它所发现的直接者。若被发现者就在离开它时才形成，这一已被扬弃的直接性即为抵达，则凡有所发现的反思，都可就同一项说它发现了它、离开了它并抵达了它。
 
 ~~~text
-∀(X : 𝒰) (r : X → X) (initial : X → Prop) . (∀(y : X) . initial(y) ↔ (∃(x : X) . r(x) = y)) ∧ (∀(x : X) . r(r(x)) = r(x)) ↔ (∀(y : X) . initial(y) ↔ r(y) = y) ∧ (∀(x : X) . initial(r(x)))
+∀(R, I : 𝒰) (finds, leaves, arisesInLeaving, arrivesAt : R → I → Prop) . (∀(r : R) (x : I) . finds(r,x) ⟶ leaves(r,x)) ⟶ (∀(r : R) (x : I) . finds(r,x) ⟶ leaves(r,x) ⟶ arisesInLeaving(r,x)) ⟶ (∀(r : R) (x : I) . arisesInLeaving(r,x) ⟶ arrivesAt(r,x)) ⟶ (∀(r : R) . (∃(x : I) . finds(r,x)) ⟶ (∃(x : I) . finds(r,x) ∧ leaves(r,x) ∧ arrivesAt(r,x)))
 ~~~
 
-**范围**　同一个自映射可以重复施行是解释条件。「先行」在这里没有时间标号。
+**范围**　原文说绝对的反冲。证明始终用最初被发现的那一项作见证，「形成」说的是预设在反思中成立。
+
+## 外在反思的中项是有规定的直接者
+
+[GW 11，252–253 页](<https://hegel.idealismedition.com/text?work=gw-11#page-270>)
+
+> die Mitte desselben ist die Beziehung beyder, das bestimmte Unmittelbare
+
+外在反思从当作原有的东西开始。黑格尔用推论来叙述它。中项的直接性分属直接的一端，规定性或否定分属反思的一端。
 
 ### 1465
 
-反例　[`exchangeFails`](../../PhilosophyLean/HegelLogicSystem.lean#L2344)
+概念与条件　[`theMiddleInExternalReflection`](../../PhilosophyLean/HegelLogicSystem.lean#L2344)
 
-任何作两次复原又作两次等于作一次的操作都逐点不动。有与无的互换作两次复原且能到每一处，却不满足作两次等于作一次。
+只看直接性与规定性这两面。若起初各端各有一面，另一面不归它，而两面的关系把两者合在一起，那么中项既有直接性又有规定性，同单独看的任一端有别。
 
 ~~~text
-∀(X : 𝒰) . (∀(r : X → X) . (∀(x : X) . r(r(x)) = x) ⟶ (∀(x : X) . r(r(x)) = r(x)) ⟶ (∀(x : X) . r(x) = x)) ∧ (∃(flip : Pole → Pole) . (∀(x : Pole) . flip(flip(x)) = x) ∧ (∀(x : Pole) . ∃(y : Pole) . flip(y) = x) ∧ ¬(∀(x : Pole) . flip(flip(x)) = flip(x)))
+∀(X, F : 𝒰) (has : X → F → Prop) (given, reflection, middle : X) (immediacy, determination : F) . has(given,immediacy) ⟶ ¬has(given,determination) ⟶ has(reflection,determination) ⟶ ¬has(reflection,immediacy) ⟶ (∀(f : F) . has(given,f) ∨ has(reflection,f) ⟶ has(middle,f)) ⟶ (has(middle,immediacy) ∧ has(middle,determination)) ∧ middle ≠ given ∧ middle ≠ reflection
 ~~~
 
-**范围**　第二个见证在两名称上另取。方向交换和一次返回就稳定有不同的操作条件。
+**范围**　这是把反思当作外在于直接者时的分派。下文重新考察反思在预设中所做的事，分派也随之改变。
 
-## 发生与消逝中有、无的分量
+## 有和无在变中只作为消逝的环节
 
-[GW 11，56–59 页](<https://hegel.idealismedition.com/text?work=gw-11#page-71>)
+[GW 11，56–57 页](<https://hegel.idealismedition.com/text?work=gw-11#page-70>)
 
-> durchdringen und paralysiren sich gegenseitig
+> von der Selbstständigkeit zu Momenten
 
-从无出发是发生，从有出发是消逝。每边都包含反向，成为的消逝落在有和无静止的统一中。第 58 页说明扬弃的保存与终止两重词义。
+变是有和无的规定了的统一。说两者都在其中，须接着说各怎样在其中。各在与自己的他者的统一中失去独立。
 
 ### 1466
 
-推论　[`oppositeDirections`](../../PhilosophyLean/HegelLogicSystem.lean#L249)
+推论　[`howBothBelongToBecoming`](../../PhilosophyLean/HegelLogicSystem.lean#L258)
 
-若两向均通，每个连接异项的方向倒转后仍是方向，与原方向不同，所含环节却逐项相同。
+有在同无的统一中，无也在同有的统一中。若各由此属于变而失去单独的自立性，且以这样属于变的为环节，那么有和无都是变的环节，没有一个能独立自存。
 
 ~~~text
-∀(r : Pole → Pole → Prop) . BothWays(r) ⟶ (∀(d : Pole × Pole) . IsDirection(r, d) ⟶ IsDirection(r, ⟨π₂(d), π₁(d)⟩) ∧ d ≠ ⟨π₂(d), π₁(d)⟩ ∧ SameContent(MomentsOf(d), MomentsOf(⟨π₂(d), π₁(d)⟩)))
+∀(X : 𝒰) (inUnityWith : X → X → Prop) (belongs, subsistsAlone, moment : X → Prop) (being, nothing : X) . inUnityWith(being,nothing) ⟶ inUnityWith(nothing,being) ⟶ (∀(x, y : X) . inUnityWith(x,y) ⟶ belongs(x) ∧ ¬subsistsAlone(x)) ⟶ (∀(x : X) . moment(x) ↔ belongs(x) ∧ ¬subsistsAlone(x)) ⟶ moment(being) ∧ moment(nothing) ∧ ¬(subsistsAlone(being) ∨ subsistsAlone(nothing))
 ~~~
 
-**范围**　环节只记有无出现。次序是有序对提供的，反转的可行性依赖已给定的双向。
+**范围**　以「属于这个统一而不再独立」说明此处的环节。各在其中消逝，是作这一步的根据。
+
+## 消逝到无，正到发生的开头
+
+[GW 11，56–57 页](<https://hegel.idealismedition.com/text?work=gw-11#page-71>)
+
+> jedes hebt sich an sich selbst auf
+
+有过渡到无是消逝，所到的无本身却是向有过渡。发生所到的有也自行消逝。原文从每个方向本身说到它的反面。
 
 ### 1467
 
-反例　[`retainedMomentsLoseOrientation`](../../PhilosophyLean/HegelLogicSystem.lean#L263)
+推论　[`eachDirectionContainsItsOwnReversal`](../../PhilosophyLean/HegelLogicSystem.lean#L272)
 
-两向都通时，无法只凭保留哪些环节，在所有方向上判明是不是从有开始。
+有过渡到无，无过渡到有。若作过渡的这一项本身就是向另一项的过渡，那么消逝所到的就是向有过渡，发生所到的就是向无过渡。
 
 ~~~text
-∀(r : Pole → Pole → Prop) . BothWays(r) ⟶ ¬(∃(startsWithBeing : Pole × Pole → Prop) . ByContent(MomentsOf, startsWithBeing) ∧ (∀(d : Pole × Pole) . IsDirection(r, d) ⟶ (startsWithBeing(d) ↔ π₁(d) = being)))
+∀(X : 𝒰) (passesInto, isItselfTransitionTo : X → X → Prop) (being, nothing : X) . passesInto(being,nothing) ⟶ passesInto(nothing,being) ⟶ (∀(x, y : X) . passesInto(x,y) ⟶ isItselfTransitionTo(x,y)) ⟶ (∃(x : X) . passesInto(being,x) ∧ isItselfTransitionTo(x,being)) ∧ (∃(x : X) . passesInto(nothing,x) ∧ isItselfTransitionTo(x,nothing))
 ~~~
 
-**范围**　所遗失的正是开头和结尾的分工。原文还说运动自行消逝。
+**范围**　各方向都是原文所给。证明还用到「无本身就是向有过渡」及相应地对有所说的一句。两次各用到达的一项承担反向的过渡。
+
+## 变所依的区别消逝，变本身随之消逝
+
+[GW 11，57 页](<https://hegel.idealismedition.com/text?work=gw-11#page-71>)
+
+> Verschwinden des Verschwindens selbst
+
+变是有和无的消逝。变之所以仍是变，又靠有和无相区别。所依的区别消逝，变就归到静止的统一。
 
 ### 1468
 
-推论　[`onlyWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L2361)
+推论　[`theVanishingOfVanishing`](../../PhilosophyLean/HegelLogicSystem.lean#L2356)
 
-若两向都通，一组有向项非空、只含合格方向且随每项包含反向，恰在它逐项等于全部方向时。
+若变的结果仍是有和无的统一，而两者原有的区别已经消逝，变作为变又有赖于这一区别，那么变本身也不再继续。把变已经止息的统一叫作静止的统一，便得这一结果的规定。
 
 ~~~text
-∀(r : Pole → Pole → Prop) . BothWays(r) ⟶ (∀(p : Pole × Pole → Prop) . enclosed(r, p) ↔ SameContent(p, IsDirection(r)))
+∀(R : 𝒰) (resultOfBecoming, differencePersists, becomingPersists, unity, quietUnity : R → Prop) . (∀(r : R) . resultOfBecoming(r) ⟶ unity(r) ∧ ¬differencePersists(r)) ⟶ (∀(r : R) . becomingPersists(r) ⟶ differencePersists(r)) ⟶ (∀(r : R) . unity(r) ⟶ ¬becomingPersists(r) ⟶ quietUnity(r)) ⟶ (∀(r : R) . resultOfBecoming(r) ⟶ ¬becomingPersists(r) ∧ quietUnity(r))
 ~~~
 
-**范围**　只有有与无两个名称、同位不计方向。任意多项时一个反向对未必穷尽全部。
+**范围**　「变不能继续」只需用到区别的消逝和变的所依。原文还保留了统一，才可说到结果是什么。
+
+## 一同保存的两项在定有中另有规定
+
+[GW 11，57–58 页](<https://hegel.idealismedition.com/text?work=gw-11#page-71>)
+
+> die Gestalt der unmittelbaren Einheit dieser Momente hat
+
+结果若只是无，便退回到一个已被扬弃的规定。变中互相消逝的两个环节一起保存在一个有的、直接的统一中，这就是定有。附释说明扬弃一词兼有止息和保存两义。
 
 ### 1469
 
-推论　[`neitherOnePole`](../../PhilosophyLean/HegelLogicSystem.lean#L2384)
+概念与条件　[`theImmediacyOfDeterminateBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L2369)
 
-满足这样的封闭条件，则有和无都能在其中找到，却没有一项是其中所有方向共同的起点。
+若有和无都保存在所得的直接统一中，依此处定有的命名，它就是定有。可以指出保存在其中的环节，因而排除本无所保存的抽象的无。
 
 ~~~text
-∀(r : Pole → Pole → Prop) . BothWays(r) ⟶ (∀(p : Pole × Pole → Prop) . enclosed(r, p) ⟶ (∀(x : Pole) . ∃(d : Pole × Pole) . p(d) ∧ MomentsOf(d, x)) ∧ ¬(∃(x : Pole) . ∀(d : Pole × Pole) . p(d) ⟶ π₁(d) = x))
+∀(X : 𝒰) (keptIn : X → X → Prop) (immediateUnity, determinateBeing, abstractNothing : X → Prop) (being, nothing, result : X) . keptIn(being,result) ⟶ keptIn(nothing,result) ⟶ immediateUnity(result) ⟶ (∀(x : X) . abstractNothing(x) ⟶ (∀(m : X) . ¬keptIn(m,x))) ⟶ (∀(x : X) . immediateUnity(x) ⟶ keptIn(being,x) ⟶ keptIn(nothing,x) ⟶ determinateBeing(x)) ⟶ determinateBeing(result) ∧ ¬abstractNothing(result) ∧ (∃(m : X) . keptIn(m,result))
 ~~~
 
-**范围**　补证写出恰能保留的判断。到定有还多一步，原文让统一取得有的形态，不只存下两个方向。
+**范围**　直接的是新的统一。第 58 页说明，各环节所丧失的却是它们原先各自的直接性。
 
-**相关校读证明**　[WdL.survives](../companion/WdL.md#s3)
+**相关校读证明**　[WdL.immediacyOfTheUnity](../companion/WdL.md#s3)
 
-## 由定有到某物的界限
+## 他物自己也是某物，界限也把原来的某物排除在外
 
-[GW 11，59–70、79–82 页](<https://hegel.idealismedition.com/text?work=gw-11#page-83>)
+[GW 11，67–68 页](<https://hegel.idealismedition.com/text?work=gw-11#page-82>)
 
-> Etwas ist, was es ist, nur in seiner Grenze
+> das Andre ist selbst ein Etwas
 
-定有最初是含有非有的有。为他有与自在有作为内在区别留在统一中，至第 66 页才以自身关联说「某物」。界限既让它终止，又规定它是什么。以下先把界限缩成一项规定的有与缺。
+起先某物有界限，所止息的只是他物。把他物本身也看成某物，它便同样以这道界限挡住原来的某物。两者都在这一界限上止息。
 
 ### 1470
 
-推论　[`otherOfOther`](../../PhilosophyLean/HegelLogicSystem.lean#L281)
+推论　[`theOtherIsItselfSomething`](../../PhilosophyLean/HegelLogicSystem.lean#L282)
 
-甲具有某规定、乙没有，则换用否定的规定后乙居前、甲居后，而且两者不同。
+若某物对他物所立的界限使他物在这里止息，而他物本身作为某物又能以这道界限对待原来的某物，则两者都在同一界限上止息。
 
 ~~~text
-∀(X : 𝒰) (q : X → Prop) (x, y : X) . Limit(q, x, y) ⟶ Limit(λ(z : X) . ¬q(z), y, x) ∧ x ≠ y
+∀(X, L : 𝒰) (something : X → Prop) (against : L → X → X → Prop) (endsAt : X → L → Prop) . (∀(l : L) (x, y : X) . against(l,x,y) ⟶ something(y) ⟶ against(l,y,x)) ⟶ (∀(l : L) (x, y : X) . against(l,x,y) ⟶ endsAt(y,l)) ⟶ (∀(l : L) (x, y : X) . against(l,x,y) ⟶ something(y) ⟶ endsAt(y,l) ∧ endsAt(x,l))
 ~~~
 
-**范围**　否定规定的第二侧只需双重否定的引入。没有从此推得他者自己变为他者。
+**范围**　交换的是某物和他物的地位。黑格尔在第二步沿用原有的界限，才可对换位后的他物再用第一步。
+
+## 离开界限只剩一般的定有
+
+[GW 11，68–69 页](<https://hegel.idealismedition.com/text?work=gw-11#page-83>)
+
+> Etwas ist, was es ist, nur in seiner Grenze
+
+在界限之外，各方都可叫作某物，也都可叫作他物。要说出这个某物何以是它自身，须用到在其中止息的他有。
 
 ### 1471
 
-推论　[`boundaryRecovers`](../../PhilosophyLean/HegelLogicSystem.lean#L2402)
+推论　[`beingThisSomethingRequiresItsLimit`](../../PhilosophyLean/HegelLogicSystem.lean#L2380)
 
-已有一对分居界限两侧的实例时，两项规定给出完全相同的有向界限对，等价于它们在每个对象上同真同假。
+某物之所以是这一个有赖于内在的有。若内在的有须有他者在其中止息，而他者在其中止息便有对它的界限，那么这个某物必有一个他者在其中止息，且有正对这个他者的界限。
 
 ~~~text
-∀(X : 𝒰) (q, t : X → Prop) (a, b : X) . Limit(q, a, b) ⟶ ((∀(x, y : X) . Limit(q, x, y) ↔ Limit(t, x, y)) ↔ SameContent(q, t))
+∀(X, L : 𝒰) (isThis, beingWithinSelf : X → Prop) (otherCeasesIn : X → X → Prop) (limitAgainst : L → X → X → Prop) . (∀(x : X) . isThis(x) ⟶ beingWithinSelf(x)) ⟶ (∀(x : X) . beingWithinSelf(x) ⟶ (∃(y : X) . otherCeasesIn(y,x))) ⟶ (∀(x, y : X) . otherCeasesIn(y,x) ⟶ (∃(l : L) . limitAgainst(l,x,y))) ⟶ (∀(x : X) . isThis(x) ⟶ (∃(y : X) (l : L) . otherCeasesIn(y,x) ∧ limitAgainst(l,x,y)))
 ~~~
 
-**范围**　既有一正一反便能拿它们逐一检验。方向信息不能任意丢掉。
+**范围**　第 67 至 68 页以他有在某物中止息来说明内在的有。证明给出对这个他者的一道界限，尚未指定某种具体的质。
+
+## 点既是线止息处，又是线的开端
+
+[GW 11，68–69 页](<https://hegel.idealismedition.com/text?work=gw-11#page-83>)
+
+> im Punkte fängt die Linie auch an
+
+空间表象把线放在端点之外。黑格尔接着以点对线、线对面、面对体说明，界限也是它所限者的原理。第一百个一既限住一百，又是其中的一个一。
 
 ### 1472
 
-反例　[`noBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L2414)
+例证　[`thePointWhereTheLineBegins`](../../PhilosophyLean/HegelLogicSystem.lean#L2394)
 
-处处成立和处处不成立的两种规定，都没有跨界的有向对，二者的内容却不同。
+在点、线、面、体的次序中，若界限既是所限者的止处又是它的要素，线又在点上开始，则线在点上止息也在点上开始。以点为要素、止于点的这条线又作为面的要素，面作为体的要素。
 
 ~~~text
-(∀(x, y : 𝔹) . Limit(λ(x′ : 𝔹) . ⊤, x, y) ↔ Limit(λ(x′ : 𝔹) . ⊥, x, y)) ∧ ¬SameContent(λ(x : 𝔹) . ⊤, λ(x : 𝔹) . ⊥)
+∀(X : 𝒰) (boundaryOf, endsAt, beginsAt, elementOf : X → X → Prop) (point, line, surface, solid : X) . boundaryOf(point,line) ⟶ boundaryOf(line,surface) ⟶ boundaryOf(surface,solid) ⟶ (∀(x, y : X) . boundaryOf(x,y) ⟶ endsAt(y,x) ∧ elementOf(x,y)) ⟶ beginsAt(line,point) ⟶ (endsAt(line,point) ∧ beginsAt(line,point)) ∧ (∃(x : X) . elementOf(point,x) ∧ elementOf(x,surface) ∧ endsAt(x,point)) ∧ elementOf(surface,solid)
 ~~~
 
-**范围**　两个对象已足够。说明上一条为什么要先给一对实例。
+**范围**　由第 69 页抽出原理在三处的应用。要素指构成的原理，文中还以一百中的第一百个一作比。
 
-## 本有的规定和受外缘影响的性状
+## 性状在外在关系中显出，也属于某物本身
 
-[GW 11，70–73 页](<https://hegel.idealismedition.com/text?work=gw-11#page-86>)
+[GW 11，70–72 页](<https://hegel.idealismedition.com/text?work=gw-11#page-85>)
 
-> Uebereinstimmung der Beschaffenheit mit der Bestimmung
+> mit seiner Beschaffenheit ändert sich Etwas
 
-说某物好、坏，涉及性状与规定或概念是否相合。外在关系虽像偶然，性状也属于某物本身。以下细分两边的改变对这一判断的影响。
+界限收回到自身是本有的规定，作为为他之有则是性状。黑格尔先分别说二者，接着把在性状中显出的界限认作规定本身所含的界限，由此说明性状改变时事物也改变。
 
 ### 1473
 
-推论　[`changeOfResponse`](../../PhilosophyLean/HegelLogicSystem.lean#L2422)
+推论　[`constitutionAlsoBelongsToTheThing`](../../PhilosophyLean/HegelLogicSystem.lean#L2407)
 
-两次表现不同，则内在条件、外来影响至少一项不同。若外来影响相同，内部条件必有别。
+限于本段作为质来看的规定。若性状所显的规定同事物自身在这些方面所具的规定相合，且本性不变会保留原有的规定，那么性状上原有一项后来丧失，事物在相应方面也有改变。
 
 ~~~text
-∀(Y, I, D : 𝒰) (response : D → I → Y) (d, e : D) (i, j : I) . response(d, i) ≠ response(e, j) ⟶ (d ≠ e ∨ i ≠ j) ∧ (i = j ⟶ d ≠ e)
+∀(X, Q : 𝒰) (constitution, belongsToNature : X → Q → Prop) (sameNature : X → X → Prop) . (∀(x : X) (q : Q) . constitution(x,q) ↔ belongsToNature(x,q)) ⟶ (∀(x, y : X) . sameNature(x,y) ⟶ (∀(q : Q) . belongsToNature(x,q) ⟶ belongsToNature(y,q))) ⟶ (∀(x, y : X) (q : Q) . constitution(x,q) ⟶ ¬constitution(y,q) ⟶ ¬sameNature(x,y))
 ~~~
 
-**范围**　采用同一确定函数。未断言能由相同表现恢复原来的两个条件。
+**范围**　首项用了两个方向。由原来具有的性状推到本性所具，再依第 72 页「性状如何，事物也就如何」把相应的本性规定落实到后来的性状。
+
+## 草药的特性在同他物的关系中表现
+
+[GW 11，71 页](<https://hegel.idealismedition.com/text?work=gw-11#page-85>)
+
+> Eigenschaften z. B. von Kräutern
+
+外来的作用发生在草药身上，草药以自身特有的方式承受它。黑格尔从这种在同他物交往时显出的内在规定谈性质。
 
 ### 1474
 
-例证　[`variableExposure`](../../PhilosophyLean/HegelLogicSystem.lean#L2430)
+概念与条件　[`aPlantsPropertyInRelationToOtherThings`](../../PhilosophyLean/HegelLogicSystem.lean#L2417)
 
-可以固定一项改变另一项就必改变表现，但两项同时改变却保持表现。
+按草药的例子，把性质解作事物本有而又在同他物的关系中显出的规定。这样，一物有某种性质，当且仅当可以指出它本有的一项规定和一个他物，前者在同后者的关系中显出。
 
 ~~~text
-∃(response : 𝔹 → 𝔹 → 𝔹) . (∀(i : 𝔹) . response(true, i) ≠ response(false, i)) ∧ (∀(d : 𝔹) . response(d, true) ≠ response(d, false)) ∧ response(true, true) = response(false, false)
+∀(X, Q : 𝒰) (characteristicOf : Q → X → Prop) (manifestInRelation : Q → X → X → Prop) (propertyOf : Q → X → Prop) . (∀(q : Q) (x : X) . propertyOf(q,x) ↔ characteristicOf(q,x) ∧ (∃(y : X) . manifestInRelation(q,x,y))) ⟶ (∀(x : X) . (∃(q : Q) (y : X) . characteristicOf(q,x) ∧ manifestInRelation(q,x,y)) ↔ (∃(q : Q) . propertyOf(q,x)))
 ~~~
 
-**范围**　在二值上展示抵消。让两种条件都确实起作用，仍不能单由表现确定各自的值。
+**范围**　两处都要用同一个规定。在外来作用中显出的正是这味草药自身的特点。
 
-## 应当既越出限制又包含限制
+## 应当所缺的正是某物自己的规定
 
-[GW 11，74–75 页及说明](<https://hegel.idealismedition.com/text?work=gw-11#page-89>)
+[GW 11，74–75 页](<https://hegel.idealismedition.com/text?work=gw-11#page-88>)
 
-> Du kannst, weil du sollst
+> seine eigene Bestimmung ist auch seine Schranke
 
-在应当中，某物已经越出限制，同时应当又把限制作为限制保留下来。黑格尔由此前后写出“因为应当，所以能”和“正因为应当，所以不能”。下例把能暂按可达到来读。
+一般界限还没有成为限制。某物须把自己的界限当作非有并已越出它，才以此为限制。应当把同一规定既作为自在的规定又作为非有包含在自身。
 
 ### 1475
 
-推论　[`recoveryOfNorm`](../../PhilosophyLean/HegelLogicSystem.lean#L2444)
+推论　[`theSameDeterminationInOughtAndRestriction`](../../PhilosophyLean/HegelLogicSystem.lean#L2433)
 
-若凡已实现的都属于规定，就可用已实现的加上按规定尚缺的逐项还原规定，反过来也成立。
+若应当把一项规定既作为某物自己的规定又作为非有来把握，并已越出这个界限，依限制的含义，凡有应当，就有某物自己的一个规定同时是它的限制和它已越出者。
 
 ~~~text
-∀(I : 𝒰) (norm, real : I → Prop) . (∀(i : I) . real(i) ⟶ norm(i)) ↔ SameContent(norm, λ(i : I) . real(i) ∨ lack(norm, real, i))
+∀(X, Q : 𝒰) (ought, ownDetermination, presentAsNonBeing, beyond, restriction : X → Q → Prop) . (∀(x : X) (q : Q) . ought(x,q) ⟶ ownDetermination(x,q) ∧ presentAsNonBeing(x,q)) ⟶ (∀(x : X) (q : Q) . ought(x,q) ⟶ beyond(x,q)) ⟶ (∀(x : X) (q : Q) . ownDetermination(x,q) ⟶ presentAsNonBeing(x,q) ⟶ beyond(x,q) ⟶ restriction(x,q)) ⟶ (∀(x : X) . (∃(q : Q) . ought(x,q)) ⟶ (∃(q : Q) . ownDetermination(x,q) ∧ restriction(x,q) ∧ beyond(x,q)))
 ~~~
 
-**范围**　欠缺自身按规定定义。不能单凭观察到的成就和任意遗漏复原应当。
+**范围**　原文强调「在同一方面」是又不是。式中始终指向同一项规定，却把「本有的规定」和「作为非有」分作两个谓词，只处理两种说法同有所指这一层。
+
+## 「你能，因为你应当」与「你不能，正因为你应当」
+
+[GW 11，75 页](<https://hegel.idealismedition.com/text?work=gw-11#page-89>)
+
+> Du kannst nicht, eben weil du sollst
+
+附释先从应当越出限制说「能」，随即又从限制在应当中仍是限制说「不能」。下一段将这两面的不完全同一引向无穷进展。
 
 ### 1476
 
-反例　[`twoAbilities`](../../PhilosophyLean/HegelLogicSystem.lean#L2457)
+概念与条件　[`theTwoSayingsAboutAbility`](../../PhilosophyLean/HegelLogicSystem.lean#L2448)
 
-起点缺同一项所要求的实现，两种可达关系都准许停留。一种能通到实现了的情形，另一种不能。
+若同一限制在应当中已被越出，又仍作为限制存在，前一面给出说「能」的根据，后一面给出说「不能」的根据，那么同一个应当使两句话各有所据。
 
 ~~~text
-∃(real : 𝔹 → 𝟙 → Prop) (reach, blocked : 𝔹 → 𝔹 → Prop) . lack(λ(x : 𝟙) . ⊤, real(false), ⋆) ∧ (∀(x : 𝔹) . reach(x, x) ∧ blocked(x, x)) ∧ (∃(y : 𝔹) . reach(false, y) ∧ real(y, ⋆)) ∧ ¬(∃(y : 𝔹) . blocked(false, y) ∧ real(y, ⋆))
+∀(X, Q : 𝒰) (ought, beyond, remainsRestriction : X → Q → Prop) (groundForCan, groundForCannot : X → Prop) . (∀(x : X) (q : Q) . ought(x,q) ⟶ beyond(x,q) ∧ remainsRestriction(x,q)) ⟶ (∀(x : X) . (∃(q : Q) . beyond(x,q)) ⟶ groundForCan(x)) ⟶ (∀(x : X) . (∃(q : Q) . remainsRestriction(x,q)) ⟶ groundForCannot(x)) ⟶ (∀(x : X) . (∃(q : Q) . ought(x,q)) ⟶ groundForCan(x) ∧ groundForCannot(x))
 ~~~
 
-**范围**　同样欠缺，不同路径。以此提示先说明「能」的意义，未将原文的超出限制解释为未来一定做到。
+**范围**　式中以两句话各自的根据为结论。对于应做的事最终能否实行，此处没有另立可能性条件。
 
-## 「规定即否定」与实体的数目
+## 保留诸实在的规定也就保留诸否定
 
-[GW 11，76–77 页说明](<https://hegel.idealismedition.com/text?work=gw-11#page-90>)
+[GW 11，65、76 页](<https://hegel.idealismedition.com/text?work=gw-11#page-90>)
 
-> Einheit der Spinozistischen Substanz
+> Inbegriff aller Negationen
 
-这里读的是黑格尔如何从规定的否定性谈斯宾诺莎实体的统一。他还把思维与有说成属性。与《伦理学》本身的命题次序须分开核查。
+黑格尔回顾实在总和一说。撤去界限，实在随规定一同消失。若保留有规定的实在，又须连同每项实在赖以成立的否定一起保留。
 
 ### 1477
 
-反例　[`boundedPlurality`](../../PhilosophyLean/HegelLogicSystem.lean#L2479)
+推论　[`theSumOfDeterminateRealities`](../../PhilosophyLean/HegelLogicSystem.lean#L2474)
 
-可给两个不同对象设两项标记。每项标记都能适用于某一对象而不适用于另一对象。任取有别的两项 x、y，都有标记适用于 x 而不适用于 y。
+保留一切有规定的实在。若每项都凭界限成立，保留它也就收入作为否定的界限，则每项都有随它一道收入的否定。凡构成其中任一实在的界限，都在所收入的否定之列。
 
 ~~~text
-∃(mark : 𝔹 → 𝔹 → Prop) . (∀(i : 𝔹) . ∃(x, y : 𝔹) . Limit(mark(i), x, y)) ∧ (∀(x, y : 𝔹) . x ≠ y ⟶ (∃(i : 𝔹) . Limit(mark(i), x, y))) ∧ (∃(x, y : 𝔹) . x ≠ y)
+∀(R, L : 𝒰) (retained, determinateReality : R → Prop) (limitOf : L → R → Prop) (includedNegation : L → Prop) . (∀(r : R) . determinateReality(r) ⟶ retained(r)) ⟶ (∀(r : R) . determinateReality(r) ⟶ (∃(l : L) . limitOf(l,r))) ⟶ (∀(l : L) (r : R) . retained(r) ⟶ limitOf(l,r) ⟶ includedNegation(l)) ⟶ (∀(r : R) . determinateReality(r) ⟶ (∃(l : L) . limitOf(l,r) ∧ includedNegation(l))) ∧ (∀(l : L) . (∃(r : R) . determinateReality(r) ∧ limitOf(l,r)) ⟶ includedNegation(l))
 ~~~
 
-**范围**　这两个对象没有「实体不受他者限制」的额外资格。普遍有界这一点不足以确定数目。
+**范围**　全称的范围是这些实在的界限。由界限说到否定，依黑格尔在这里对斯宾诺莎命题的解释。
+
+## 相互限定的个体与实体的一
+
+[GW 11，68、76–77 页](<https://hegel.idealismedition.com/text?work=gw-11#page-90>)
+
+> diese Grenzen sind damit auch Grenzen seiner selbst
+
+黑格尔从规定即否定说到斯宾诺莎的唯一实体。随后的个体一段补出关键环节。个体给他物所立的界限也限住它自身，因而它同他物的关系已经进入它的定有。
 
 ### 1478
 
-推论　[`separateSubstances`](../../PhilosophyLean/HegelLogicSystem.lean#L2470)
+推论　[`boundedIndividualsAndOneSubstance`](../../PhilosophyLean/HegelLogicSystem.lean#L2462)
 
-若不同实体必能由有向界限分开，任意两实体间又不得有这样的界限，则任意两实体相同。
+若实体须凭自身而存，两个不同实体须彼此划界，而给他物划界使立界者的定有也有赖于他物，因而不能凭自身而存，那么两者同为实体与两者有别就不相容。
 
 ~~~text
-∀(X, I : 𝒰) (sub : X → Prop) (mark : I → X → Prop) . (∀(x, y : X) . sub(x) ⟶ sub(y) ⟶ x ≠ y ⟶ (∃(i : I) . Limit(mark(i), x, y))) ⟶ (∀(x, y : X) . sub(x) ⟶ sub(y) ⟶ (∀(i : I) . ¬Limit(mark(i), y, x))) ⟶ (∀(x, y : X) . sub(x) ⟶ sub(y) ⟶ x = y)
+∀(X, L : 𝒰) (substance, subsistsThroughItself : X → Prop) (setsLimit : X → X → L → Prop) (dependsOn : X → X → Prop) . (∀(x : X) . substance(x) ⟶ subsistsThroughItself(x)) ⟶ (∀(x, y : X) . substance(x) ⟶ substance(y) ⟶ x ≠ y ⟶ (∃(l : L) . setsLimit(x,y,l))) ⟶ (∀(x, y : X) (l : L) . setsLimit(x,y,l) ⟶ dependsOn(x,y)) ⟶ (∀(x, y : X) . dependsOn(x,y) ⟶ ¬subsistsThroughItself(x)) ⟶ (∀(x, y : X) . substance(x) ⟶ substance(y) ⟶ ¬(x ≠ y))
 ~~~
 
-**范围**　第二前提次序虽倒置，因两项都全称仍覆盖全部有向对。只得至多一个，存在性待给。
+**范围**　由个体一段补出划界的后果。还要承认凡作不同实体者也须这样相限。证明只排除复数，实体的存在另有所据。
 
-## 无穷进展反复越出有限又遇到新界限
+## 越出界限后出现的新界限又当越出
 
-[GW 11，79–85 页](<https://hegel.idealismedition.com/text?work=gw-11#page-96>)
+[GW 11，80–81 页](<https://hegel.idealismedition.com/text?work=gw-11#page-94>)
 
-> Rückkehr der Unendlichkeit in sich
+> Diese neue Grenze aber ist selbst nur ein solches
 
-每次超出有限而停在彼岸，彼岸又得一个新界限。黑格尔在这往复本身中辨认有限与无限怎样转成对方，追问回归自身的无限。用序号与所处的一边分记两种变化。
+把无穷定作彼岸，就把有限留在此岸。无穷由此也被限住。到达空的彼岸，又有界限出现，于是越出有限的动作又有了起点。
 
 ### 1479
 
-推论　[`endlessNewBounds`](../../PhilosophyLean/HegelLogicSystem.lean#L2499)
+推论　[`theNewLimitAgainToBeSurpassed`](../../PhilosophyLean/HegelLogicSystem.lean#L2492)
 
-每跨两步界限编号加一、所在的一边不变。自任意编号出发走两倍给定次数，编号恰增加该次数，再多一步按同一规则前进。
+从一个界限出发。若每一界限都可越到彼岸，每到彼岸又有界限出现，把这一往复计作一次，则任意有限次往复之后，仍有界限可越，又可到彼岸。
 
 ~~~text
-∀(n, k : ℕ) (side : 𝔹) . walk(2 · k, ⟨n, side⟩) = ⟨n + k, side⟩ ∧ walk(2 · k + 1, ⟨n, side⟩) = advance(⟨n + k, side⟩)
+∀(X : 𝒰) (limit, beyond : X → Prop) (crosses, yields : X → X → Prop) (after : ℕ → X → Prop) . (∀(x : X) . limit(x) ⟶ (∃(y : X) . crosses(x,y) ∧ beyond(y))) ⟶ (∀(y : X) . beyond(y) ⟶ (∃(x : X) . yields(y,x) ∧ limit(x))) ⟶ (∃(x : X) . after(0,x) ∧ limit(x)) ⟶ (∀(n : ℕ) (x, y, z : X) . after(n,x) ⟶ crosses(x,y) ⟶ yields(y,z) ⟶ after(n+1,z)) ⟶ (∀(n : ℕ) . (∃(x, y : X) . after(n,x) ∧ limit(x) ∧ crosses(x,y) ∧ beyond(y)))
 ~~~
 
-**范围**　编号只为记录反复。不能把自然数序列本身直接叫作这里的真无限。
+**范围**　计数只用于往复次数。「新」指再次出现，原文着重其规定仍旧相同。
+
+## 有限自身越出自身，无限之越出以有限为所越者
+
+[GW 11，81–82 页](<https://hegel.idealismedition.com/text?work=gw-11#page-96>)
+
+> Die Endlichkeit ist nur als Hinausgehen über sich
+
+无限进展反复把两项放在彼此外面。第 82 页回看越出本身。有限只作为自行越出者而是有限，无限也只有就所越出的有限而言才有意义。
 
 ### 1480
 
-推论　[`whatReturns`](../../PhilosophyLean/HegelLogicSystem.lean#L2513)
+概念与条件　[`howEachContainsItsOther`](../../PhilosophyLean/HegelLogicSystem.lean#L2513)
 
-每两步读数不变等价于只看所在的一边而无关编号。每一步读数不变则等价于所有读数同一。
+若有限自身就含有越出它的无限，无限又须联系到它所越出的有限，把同一越出看作两者各自规定中的环节，那么从任一项出发，都可指明它所包含的另一项，后者反过来也把它包含在自身中。
 
 ~~~text
-∀(D : 𝒰) (v : ℕ × 𝔹 → D) . ((∀(p : ℕ × 𝔹) . v(advance(advance(p))) = v(p)) ↔ (∀(n : ℕ) (b : 𝔹) . v(⟨n, b⟩) = v(⟨0, b⟩))) ∧ ((∀(p : ℕ × 𝔹) . v(advance(p)) = v(p)) ↔ (∀(p : ℕ × 𝔹) . v(p) = v(⟨0, false⟩)))
+∀(X : 𝒰) (finite, infinite : X → Prop) (goesBeyond, contains : X → X → Prop) . (∀(f : X) . finite(f) ⟶ (∃(i : X) . infinite(i) ∧ goesBeyond(i,f))) ⟶ (∀(i : X) . infinite(i) ⟶ (∃(f : X) . finite(f) ∧ goesBeyond(i,f))) ⟶ (∀(i, f : X) . goesBeyond(i,f) ⟶ contains(f,i) ∧ contains(i,f)) ⟶ (∀(f : X) . finite(f) ⟶ (∃(i : X) . infinite(i) ∧ contains(f,i) ∧ contains(i,f))) ∧ (∀(i : X) . infinite(i) ⟶ (∃(f : X) . finite(f) ∧ contains(i,f) ∧ contains(f,i)))
 ~~~
 
-**范围**　比较所有起点。忽略全部差别总能得到常值，因而常值本身不足以说明回到自身的内容。
+**范围**　「含有」说的是另一项已进入这一项的规定。原文继而把越出他有理解为否定之否定，才说到返回自身。
 
-## 为一而有与环节的归属
+## 问这是怎样的东西，所为的「一」仍是这个东西
 
-[GW 11，86–91 页](<https://hegel.idealismedition.com/text?work=gw-11#page-104>)
+[GW 11，87–88 页](<https://hegel.idealismedition.com/text?work=gw-11#page-102>)
 
-> Seyn-für-eines
+> was ist diß für ein Ding
 
-在自为有的观念性中，别的规定作为环节，为一而有。第 89 页以表象者和单子为例。这里先记每个环节所归的一体。
+黑格尔借德语 was für ein 说明为一而有。问这件东西是怎样的，所说的规定又收回到这件东西本身。原文明确把这个问法同问 A 对 B 是什么区分开。
 
 ### 1481
 
-推论　[`forOneReading`](../../PhilosophyLean/HegelLogicSystem.lean#L2548)
+例证　[`whatKindOfThing`](../../PhilosophyLean/HegelLogicSystem.lean#L2537)
 
-若一体正是各项的归处，且归入一次后再归不变，则同归一体的各项读值相同，恰在每项与其归处读值相同时。
+按黑格尔对德语问法的解释，所问的质是这件东西的规定，又是为这件东西而有的。因而给定所问的东西，便可就同一项规定同时指明这两层关系的所指。
 
 ~~~text
-∀(X, D : 𝒰) (u : X → X) (whole : X → Prop) . (∀(y : X) . whole(y) ↔ (∃(x : X) . u(x) = y)) ⟶ (∀(x : X) . u(u(x)) = u(x)) ⟶ (∀(read : X → D) . (∀(x, y : X) . u(x) = u(y) ⟶ read(x) = read(y)) ↔ (∀(x : X) . read(x) = read(u(x))))
+∀(X, Q : 𝒰) (asksFor, determinationOf, forOne : Q → X → Prop) . (∀(q : Q) (x : X) . asksFor(q,x) ⟶ determinationOf(q,x)) ⟶ (∀(q : Q) (x : X) . asksFor(q,x) ⟶ forOne(q,x)) ⟶ (∀(x : X) . (∃(q : Q) . asksFor(q,x)) ⟶ (∃(q : Q) . determinationOf(q,x) ∧ forOne(q,x)))
 ~~~
 
-**范围**　等式本身用到归入后稳定。「一体」谓词的刻画让归处另有名称。
+**范围**　两个位置都由原来所问的东西承担。这是原文对问法的哲学解释。
+
+## 他者若另有定有，就会构成界限
+
+[GW 11，88、90 页](<https://hegel.idealismedition.com/text?work=gw-11#page-102>)
+
+> Hätte das Andere ein Daseyn
+
+他者在自为之有里只作为已被扬弃者。若把它当作自立的某物，就会使无限有界限。第 90 页据此说，自为而有者在自己的他者中所关涉的仍是自身。
 
 ### 1482
 
-推论　[`separatePositions`](../../PhilosophyLean/HegelLogicSystem.lean#L2563)
+推论　[`noIndependentOtherForTheInfinite`](../../PhilosophyLean/HegelLogicSystem.lean#L2547)
 
-若再归一次不变，要能从实际归处准确找回每一原位置，恰要求每个位置已经归于自己。
+若他者自有定有就会给无限划界，而无限无此界限，则为无限而有的他者不能另自成立。再依此处对他者在无限中如何存在的说明，它只作为已被扬弃者在其中。
 
 ~~~text
-∀(X : 𝒰) (u : X → X) . (∀(x : X) . u(u(x)) = u(x)) ⟶ ((∃(identify : {y : X | ∃(x : X) . u(x) = y} → X) . ∀(x : X) . identify(achieved(u, x)) = x) ↔ (∀(x : X) . u(x) = x))
+∀(X : 𝒰) (infinite, independentExistence : X → Prop) (otherFor, limits, sublatedIn : X → X → Prop) . (∀(x, y : X) . otherFor(y,x) ⟶ independentExistence(y) ⟶ limits(y,x)) ⟶ (∀(x : X) . infinite(x) ⟶ (∀(y : X) . ¬limits(y,x))) ⟶ (∀(x, y : X) . otherFor(y,x) ⟶ ¬independentExistence(y) ⟶ sublatedIn(y,x)) ⟶ (∀(x, y : X) . infinite(x) ⟶ otherFor(y,x) ⟶ ¬independentExistence(y) ∧ sublatedIn(y,x))
 ~~~
 
-**范围**　保留指定内容和保留全部位置条件不同。这一检验要求无损地恢复位置。
+**范围**　排除他者独立的定有用反证。以扬弃说明它在其中的存在方式，还须原文的正面规定。
+
+## 一和空以同一个否定为规定
+
+[GW 11，91–92 页](<https://hegel.idealismedition.com/text?work=gw-11#page-106>)
+
+> dieselbe Negation, als Nichtseyn
+
+自为之有的环节归入简单的自同一而取得直接性的形式。一是这个否定作为有，空是它作为非有。一同空发生关系，所关涉的还是自身的否定。
 
 ### 1483
 
-反例　[`sameMarksDifferentWholes`](../../PhilosophyLean/HegelLogicSystem.lean#L2576)
+概念与条件　[`oneAndVoidAsTheSameNegation`](../../PhilosophyLean/HegelLogicSystem.lean#L2559)
 
-可使两处所有标记都相同，给出两种再作不变的归法，一种合并两处，另一种分开。后一种归属不能凭原标记判定。
+若同一个否定在一这里作为有，在空这里作为非有，两种形式都使承担它的项以这个否定为规定，那么可指明一和空共有的规定，并同时保留各自的形式。
 
 ~~~text
-∃(v : 𝔹 → 𝟙 → Prop) (u, w : 𝔹 → 𝔹) . (∀(x, y : 𝔹) . SameContent(v(x), v(y))) ∧ (∀(x : 𝔹) . u(u(x)) = u(x) ∧ w(w(x)) = w(x)) ∧ u(true) = u(false) ∧ w(true) ≠ w(false) ∧ ¬ByContent(v, λ(x : 𝔹) . w(x) = w(true))
+∀(X, N : 𝒰) (asBeing, asNonBeing, hasNegation : X → N → Prop) (one, void : X) . (∃(n : N) . asBeing(one,n) ∧ asNonBeing(void,n)) ⟶ (∀(x : X) (n : N) . asBeing(x,n) ∨ asNonBeing(x,n) ⟶ hasNegation(x,n)) ⟶ (∃(n : N) . hasNegation(one,n) ∧ hasNegation(void,n) ∧ asBeing(one,n) ∧ asNonBeing(void,n))
 ~~~
 
-**范围**　标记只设一种。由归法带进的区分需要另行解释其根据。
+**范围**　两者所共有的是同一个否定。第 92 页以一已经是纯粹界限来说明这一点，式中以此为前提。
 
-## 同时变化与相互依赖
+## 莱布尼茨的单子各自在内展开变化
 
-[GW 11，89、95–96 页，单子段](<https://hegel.idealismedition.com/text?work=gw-11#page-110>)
+[GW 11，95–96 页](<https://hegel.idealismedition.com/text?work=gw-11#page-109>)
 
-> Unabhängigkeit der Monaden
+> ein unabhängiges nur simultanes Werden
 
-单子的独立同多个单子之间的协调一并进入考察。先固定齐步变化的记录，检验它们对各自变化所依赖的条件提供了哪些信息。
+在黑格尔的叙述中，单子所表象的多样内容都在它自身。各自的变化可同时发生，多数却只被当作给定的。黑格尔由此指出，单子对自己的关系何以已包含多数，这里还没有说出。
 
 ### 1484
 
-反例　[`simultaneous`](../../PhilosophyLean/HegelLogicSystem.lean#L2938)
+概念与条件　[`simultaneousChangesOfMonads`](../../PhilosophyLean/HegelLogicSystem.lean#L2857)
 
-可有两套规则在每次同步翻转上都相合。固定第一项改动第二项时，一套的第一项结果从不变，另一套却必变。
+依黑格尔对单子论的叙述，单子的变化都在自身展开，因而不发源于别的单子。两个不同的单子在同一时刻变化，双方的变化就都不以对方为来源。
 
 ~~~text
-∃(f, g : 𝔹 × 𝔹 → 𝔹 × 𝔹) . (∀(n : ℕ) . f(inStep(n)) = inStep(n + 1) ∧ g(inStep(n)) = inStep(n + 1)) ∧ (∀(x, b, c : 𝔹) . π₁(f(⟨x, b⟩)) = π₁(f(⟨x, c⟩))) ∧ (∀(x : 𝔹) . π₁(g(⟨x, false⟩)) ≠ π₁(g(⟨x, true⟩)))
+∀(M, T : 𝒰) (changes, developsWithin : M → T → Prop) (arisesFromAnother : M → M → T → Prop) . (∀(m : M) (t : T) . changes(m,t) ⟶ developsWithin(m,t)) ⟶ (∀(m : M) (t : T) . developsWithin(m,t) ⟶ (∀(k : M) . k ≠ m ⟶ ¬arisesFromAnother(m,k,t))) ⟶ (∀(x, y : M) (t : T) . x ≠ y ⟶ changes(x,t) ⟶ changes(y,t) ⟶ ¬arisesFromAnother(x,y,t) ∧ ¬arisesFromAnother(y,x,t))
 ~~~
 
-**范围**　两条规则在偏离同步的输入上才分开。结论只明说第一项对第二项的依赖。
+**范围**　独立性取自他对单子内部变化的说明。同一时间只标示原文说的「同时」。
 
-## 原子论中空作为运动的源泉
+## 空作为运动的源泉
 
-[GW 11，92–93 页，原子论说明](<https://hegel.idealismedition.com/text?work=gw-11#page-107>)
+[GW 11，93 页](<https://hegel.idealismedition.com/text?work=gw-11#page-107>)
 
 > das Leere als der Quell der Bewegung
 
-黑格尔特别指出，把空说成运动的源泉，比说物能移入尚未占满的位置多说了一层。这里的空也有相对于一的规定。
+说某物只能移入空处，已经把运动当作现成的事。黑格尔看重原子论把空称为运动的源泉，在这句话中读出否定性是自行运动的根据。
 
 ### 1485
 
-例证　[`roomIsNotMotion`](../../PhilosophyLean/HegelLogicSystem.lean#L2590)
+概念与条件　[`theVoidAsSourceOfMotion`](../../PhilosophyLean/HegelLogicSystem.lean#L2570)
 
-可以移动必需有空位，确有移动，也确有无空位的情形，而是否移动仍不能凭有空位与否决定。
+若以一次已经发生的移动为据，凭「所入处须空」可指出一个空处。若这种解释已预设了运动，而追究此运动的根据须避免把它当作既成的事实，这一步就还没有追到根据。
 
 ~~~text
-∃(entry, moved : 𝔹 × 𝔹 → Prop) . Requires(moved, entry) ∧ (∃(x : 𝔹 × 𝔹) . moved(x)) ∧ (∃(x : 𝔹 × 𝔹) . ¬entry(x)) ∧ ¬ByContent(λ(x : 𝔹 × 𝔹) (x′ : 𝟙) . entry(x), moved)
+∀(A, S : 𝒰) (movesInto : A → S → Prop) (empty : S → Prop) (motionPresupposed, accountsForOrigin : A → Prop) . (∀(a : A) (s : S) . movesInto(a,s) ⟶ empty(s)) ⟶ (∀(a : A) . (∃(s : S) . movesInto(a,s)) ⟶ motionPresupposed(a)) ⟶ (∀(a : A) . accountsForOrigin(a) ⟶ ¬motionPresupposed(a)) ⟶ (∀(a : A) . (∃(s : S) . movesInto(a,s)) ⟶ (∃(s : S) . empty(s) ∧ movesInto(a,s)) ∧ ¬accountsForOrigin(a))
 ~~~
 
-**范围**　限制物能往哪里去与说明何以发生自运动的问题在此分开。只检验必要条件和充分条件。
+**范围**　最后一项要求依本段对这句话的批评。把空作为运动的源泉进一步解释成否定性，是黑格尔所看重的原子论思想。
 
-## 一的自我排斥与许多一的相互外在
+## 一排斥自身，所排出的仍是一
 
-[GW 11，94–96 页](<https://hegel.idealismedition.com/text?work=gw-11#page-108>)
+[GW 11，92、94 页](<https://hegel.idealismedition.com/text?work=gw-11#page-108>)
 
-> Viele Eins
+> Hier hingegen wird Eins nur zu Eins
 
-许多一互相外在而在规定上相同。黑格尔要说明这种多数如何归于一的自我排斥。先将异位同规定写入关系，再检查其力量。
+第 92 页把空和一说成同一个否定的两种形式。到第 94 页，一越出自身所向的他者就仍是一。黑格尔据此在「成为许多一」之后限定「成为」一词。
 
 ### 1486
 
-概念与条件　[`outwardWhen`](../../PhilosophyLean/HegelLogicSystem.lean#L2607)
+推论　[`whatIsRepelledIsAgainOne`](../../PhilosophyLean/HegelLogicSystem.lean#L2582)
 
-每一处都有与它等内容而位置不同的另一处，等价于不存在凭内容可唯一定位的位置。
+若一从自己排出的仍是一，因而在「一」这一规定上同它相同，过渡到相反规定又要求在此有别，那么所排出的仍是一，这一运动也就有别于开篇的过渡到对立项。
 
 ~~~text
-∀(X, F : 𝒰) (v : X → F → Prop) . (∀(x : X) . ∃(y : X) . apart(v, x, y)) ↔ ¬(∃(x : X) . ∀(y : X) . SameContent(v(x), v(y)) ⟶ x = y)
+∀(X : 𝒰) (one : X → Prop) (repelsFromItself, hasSameDetermination, passesIntoOpposite : X → X → Prop) . (∀(x, y : X) . one(x) ⟶ repelsFromItself(x,y) ⟶ one(y)) ⟶ (∀(x, y : X) . one(x) ⟶ one(y) ⟶ hasSameDetermination(x,y)) ⟶ (∀(x, y : X) . passesIntoOpposite(x,y) ⟶ ¬hasSameDetermination(x,y)) ⟶ (∀(x, y : X) . one(x) ⟶ repelsFromItself(x,y) ⟶ one(y) ∧ ¬passesIntoOpposite(x,y))
 ~~~
 
-**范围**　全域为空时两边仍成立。没有从一个孤立的一产生第二个一。
+**范围**　相同限于「一」这个规定。这里保留了许多一的说法。
+
+## 多数出自一自身，又外在于每一个直接的一
+
+[GW 11，94–95 页](<https://hegel.idealismedition.com/text?work=gw-11#page-109>)
+
+> die Vielheit des Eins ist das eigene Setzen des Eins
+
+从排斥说，多数就是一自己的设定。从每一个直接的一说，它同别的一之间起先只有空。黑格尔把这两句一并留在排斥的规定里。
 
 ### 1487
 
-推论　[`returnWithoutName`](../../PhilosophyLean/HegelLogicSystem.lean#L2622)
+推论　[`pluralityInSelfRepulsion`](../../PhilosophyLean/HegelLogicSystem.lean#L2594)
 
-若两处异位而规定相同，则每处都能沿此关系经某个中间项两步回到自身。单凭这些规定却不能只选出第一处。
+若多数由一自己的排斥而来，各一就其直接性说又没有为他之有，而彼此划界会使它们有为他之有，则一自身产生多数，作为直接的一又不受另一个一限定。
 
 ~~~text
-∀(X, F : 𝒰) (v : X → F → Prop) (x, y : X) . apart(v, x, y) ⟶ (Through(apart(v), apart(v), x, x) ∧ Through(apart(v), apart(v), y, y)) ∧ ¬ByContent(v, λ(t : X) . t = x)
+∀(X : 𝒰) (one, generatesPlurality : X → Prop) (otherImmediateOne, limits, isForAnother : X → X → Prop) . (∀(x : X) . one(x) ⟶ generatesPlurality(x)) ⟶ (∀(x, y : X) . otherImmediateOne(y,x) ⟶ ¬isForAnother(x,y)) ⟶ (∀(x, y : X) . limits(y,x) ⟶ isForAnother(x,y)) ⟶ (∀(x : X) . one(x) ⟶ generatesPlurality(x) ∧ (∀(y : X) . otherImmediateOne(y,x) ⟶ ¬limits(y,x)))
 ~~~
 
-**范围**　往返用到关系的对称性。返回没有赋予个别位置可辨认的性质。
+**范围**　「没有为他之有」只限于这里分别看的直接的一。下文在相互排斥中写出它们自己的分别。
+
+## 所排出的一取得另一个一的地位
+
+[GW 11，96 页](<https://hegel.idealismedition.com/text?work=gw-11#page-110>)
+
+> das Abgestossene ist einerseits zwar es selbst
+
+在一同自身的关系中被排出的仍是一。它作为直接的一，又带着原来那一的非有这个规定。现在从自我排斥走到一对另一个一的排斥。
 
 ### 1488
 
-例证　[`extentOfPlurality`](../../PhilosophyLean/HegelLogicSystem.lean#L2630)
+推论　[`theRepelledOneAsOther`](../../PhilosophyLean/HegelLogicSystem.lean#L2604)
 
-单一位置上可以全无排斥对。两个位置上可以人人有两步回路，却找不到三个两两排斥的位置。
+若从自身排出的是直接的一，又是原来的一的非有，兼具两项便是对原来的一而言的另一个一，那么从自身有所排出，就有一个直接的一作为另一个一而受它排斥。
 
 ~~~text
-(∃(v : 𝟙 → 𝟙 → Prop) . ∀(x, y : 𝟙) . ¬apart(v, x, y)) ∧ (∃(v : 𝔹 → 𝟙 → Prop) . (∀(x : 𝔹) . Through(apart(v), apart(v), x, x)) ∧ ¬(∃(a, b, c : 𝔹) . apart(v, a, b) ∧ apart(v, b, c) ∧ apart(v, a, c)))
+∀(X : 𝒰) (immediateOne : X → Prop) (repelsFromItself, isNonBeingOf, otherOne, excludes : X → X → Prop) . (∀(x, y : X) . repelsFromItself(x,y) ⟶ immediateOne(y) ∧ isNonBeingOf(y,x)) ⟶ (∀(x, y : X) . immediateOne(y) ⟶ isNonBeingOf(y,x) ⟶ otherOne(y,x)) ⟶ (∀(x, y : X) . repelsFromItself(x,y) ⟶ otherOne(y,x) ⟶ excludes(x,y)) ⟶ (∀(x : X) . (∃(y : X) . repelsFromItself(x,y)) ⟶ (∃(y : X) . immediateOne(y) ∧ otherOne(y,x) ∧ excludes(x,y)))
 ~~~
 
-**范围**　有限例排除单凭回路就断言有任意多的推法。
+**范围**　末步以黑格尔把对这个他者的排斥说成排除为据。两个规定须落在同一个被排出者上。
 
-## 相对排斥中的相互否定
+## 每一个一在别的一那里都是为他而有
 
 [GW 11，96–97 页](<https://hegel.idealismedition.com/text?work=gw-11#page-111>)
 
-> Sie negiren sich nemlich gegenseitig
+> Jedes wird von dem Andern repellirt
 
-相对排斥中，各个一同时也把自己置于对方所处的关系。用有来无往的一对检验有无单向剩余。
+排斥成为相互的排除。每一个一都把他者降作只为一而有者，因此每一个一也都在另一个一那里得到这个规定。
 
 ### 1489
 
-概念与条件　[`reciprocalCancellation`](../../PhilosophyLean/HegelLogicSystem.lean#L2650)
+推论　[`howEachOneBecomesForAnother`](../../PhilosophyLean/HegelLogicSystem.lean#L2618)
 
-没有任何一对只从后者通向前者却无反向，等价于每一条关系都有反向。
+若排除是相互的，每个一又把所排除者置为只对自己而有，那么只要这两个一处在这种排除中，每一个都在对方那里有了为他之有的规定。
 
 ~~~text
-∀(X : 𝒰) (r : X → X → Prop) . (∀(x, y : X) . ¬leftStanding(r, x, y)) ↔ (∀(x, y : X) . r(x, y) ⟶ r(y, x))
+∀(X : 𝒰) (excludes, forAnother : X → X → Prop) . (∀(x, y : X) . excludes(x,y) ⟶ excludes(y,x)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ forAnother(y,x)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ forAnother(x,y) ∧ forAnother(y,x))
 ~~~
 
-**范围**　关系可以是空的，也可以有自环。对称不自动产生吸引，更未消灭各个一。
+**范围**　第二项前提把所排除者放到「为他」关系的首位，因此要用相互排除才能说到双方。
+
+## 为他之有在他者那里成立，在自己这里又被扬弃
+
+[GW 11，97 页](<https://hegel.idealismedition.com/text?work=gw-11#page-111>)
+
+> in verschiedener Rücksicht gesetzt und aufgehoben
+
+黑格尔在第三步分明说出两个关系。作为受他者排斥者，一在别的一那里是为他而有的。作为对自身的关系，它又排斥这种为他而有。
 
 ### 1490
 
-推论　[`twoRespects`](../../PhilosophyLean/HegelLogicSystem.lean#L2660)
+推论　[`forAnotherInTheOtherAndSublatedAtHome`](../../PhilosophyLean/HegelLogicSystem.lean#L2627)
 
-关系每条都有反向且至少有一条时，确有对方的作用存在而无单向剩余的情形。说凡有这种作用就绝无反向也就不成立。
+依相互排除，每一个一都在另一个一那里是为他而有的。再依每个一在同自身的关系中排斥它从对方所得的为他之有，双方所得的也都在自己这里被扬弃。
 
 ~~~text
-∀(X : 𝒰) (r : X → X → Prop) . (∀(x, y : X) . r(x, y) ⟶ r(y, x)) ⟶ (∀(a, b : X) . r(a, b) ⟶ (∃(x, y : X) . r(y, x) ∧ ¬leftStanding(r, x, y)) ∧ ¬(∀(x, y : X) . r(y, x) ⟶ ¬r(x, y)))
+∀(X : 𝒰) (excludes, forAnother, cancelsInItself : X → X → Prop) . (∀(x, y : X) . excludes(x,y) ⟶ excludes(y,x)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ forAnother(y,x)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ forAnother(x,y) ⟶ cancelsInItself(x,y)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ (forAnother(x,y) ∧ cancelsInItself(x,y)) ∧ (forAnother(y,x) ∧ cancelsInItself(y,x)))
 ~~~
 
-**范围**　消去的是单向性，不能把反作用出现理解成前一关系不曾成立。
+**范围**　第三项前提所说的扬弃仍指向从对方所得的那个规定。这一步要用到一同自身的关系。
 
-## 吸引的一已在自身中扬弃多数
+## 排斥自己的为他之有，排斥转为吸引
 
-[GW 11，98–101 页](<https://hegel.idealismedition.com/text?work=gw-11#page-114>)
+[GW 11，97–98 页](<https://hegel.idealismedition.com/text?work=gw-11#page-112>)
 
-> es ist nicht eins der Vielen
+> Diese Repulsion der Repulsion ist somit, als sich selbst aufhebend, Attraction
 
-第 99 页曾把吸引的一同被吸引的许多一分列。第 100 页随即修正，前者已将多数扬弃于其中。先试把它仍当原位置之一，看能否在任意互换名称下保持这一选择。
+许多一在相互排斥中各成了为他而有者。实施排斥的本来就是这些一，它们作为对自身的无限关系又排斥从相互排斥中所得的规定。
 
 ### 1491
 
-辅助引理　[`switchBack`](../../PhilosophyLean/HegelLogicSystem.lean#L2674)
+推论　[`repulsionOfRepulsion`](../../PhilosophyLean/HegelLogicSystem.lean#L2638)
 
-在任一位置上连续交换同一对名称两次，结果是原来位置。
+若将在自己这里排斥所得的为他之有称作吸引，那么在相互排除中，每一个一都从另一个一那里受此规定，又自行扬弃它。由此两个一都对对方发生吸引。
 
 ~~~text
-∀(X : 𝒰) (inst : DecidableEq(X)) (a, b, z : X) . switch(a, b, switch(a, b, z)) = z
+∀(X : 𝒰) (excludes, forAnother, cancelsInItself, attracts : X → X → Prop) . (∀(x, y : X) . excludes(x,y) ⟶ excludes(y,x)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ forAnother(y,x)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ forAnother(x,y) ⟶ cancelsInItself(x,y)) ⟶ (∀(x, y : X) . forAnother(x,y) ⟶ cancelsInItself(x,y) ⟶ attracts(x,y)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ attracts(x,y) ∧ attracts(y,x))
 ~~~
 
-**范围**　使用位置的可判定相等。两名称相同也适用。
+**范围**　最后一项依「排斥的排斥」给吸引命名。这里沿用原来的两个一以及它们的相互排除。
+
+## 吸引的一从多数返回自身
+
+[GW 11，99–100 页](<https://hegel.idealismedition.com/text?work=gw-11#page-113>)
+
+> das Eins, das aus seiner Zerstreuung, aus der Vielheit in sich zurückkehrt
+
+第 99 页把直接的一同返回自身的一分开说。后者以被吸引的许多一作自己的环节。到第 100 页，同自身合在一起的一已有了连续性。
 
 ### 1492
 
-辅助引理　[`switchDistinct`](../../PhilosophyLean/HegelLogicSystem.lean#L2684)
+推论　[`theOneThatReturnsFromMany`](../../PhilosophyLean/HegelLogicSystem.lean#L2650)
 
-原来不同的两个位置经同一次互换后仍不同。
+若吸引的一从多数返回，这样返回便以原来的直接的一为自己的环节，并由合而为一取得连续性，那么它有连续性，且有被扬弃的一作为环节，和原来只具直接性的一有别。
 
 ~~~text
-∀(X : 𝒰) (inst : DecidableEq(X)) (a, b, x, y : X) . x ≠ y ⟶ switch(a, b, x) ≠ switch(a, b, y)
+∀(X : 𝒰) (returnsFromMany, attractingOne, immediateOnly, continuous : X → Prop) (momentIn : X → X → Prop) . (∀(x : X) . attractingOne(x) ⟶ returnsFromMany(x)) ⟶ (∀(x : X) . returnsFromMany(x) ⟶ (∃(y : X) . momentIn(y,x))) ⟶ (∀(x : X) . immediateOnly(x) ⟶ (∀(y : X) . ¬momentIn(y,x))) ⟶ (∀(x : X) . returnsFromMany(x) ⟶ continuous(x)) ⟶ (∀(x : X) . attractingOne(x) ⟶ continuous(x) ∧ ¬immediateOnly(x) ∧ (∃(y : X) . momentIn(y,x)))
 ~~~
 
-**范围**　由交换可逆推出。给后面逐项变换位置作准备。
+**范围**　环节专指从多数返回时保存在其中的直接的一。「连续性」依第 100 页对这种合一的说明。
+
+## 各一同样吸引
+
+[GW 11，100、102 页](<https://hegel.idealismedition.com/text?work=gw-11#page-114>)
+
+> Es sind daher alle gleich attrahirend
+
+起初似乎只有吸引的一能扬弃自己的为他之有，其余的保留这规定。若真如此，各一就须原已有直接的区别。第 102 页重申，每一个在排除其余各一上同它们相同。
 
 ### 1493
 
-推论　[`allCenters`](../../PhilosophyLean/HegelLogicSystem.lean#L2697)
+推论　[`allOnesEquallyAttract`](../../PhilosophyLean/HegelLogicSystem.lean#L2664)
 
-若成为吸引中心的条件在任意两位置互换后都不变，有一个中心就处处都是中心。
+若一者吸引、一者不吸引须以原有的直接区别为据，而各一之间并没有这种区别，那么既已有吸引的一，就可断定各一都吸引。
 
 ~~~text
-∀(X : 𝒰) (inst : DecidableEq(X)) (center : X → Prop) . anonymous(center) ⟶ (∃(x : X) . center(x)) ⟶ (∀(x : X) . center(x))
+∀(X : 𝒰) (one, attracts : X → Prop) (immediateDifference : X → X → Prop) . (∀(x, y : X) . one(x) ⟶ one(y) ⟶ attracts(x) ⟶ ¬attracts(y) ⟶ immediateDifference(x,y)) ⟶ (∀(x, y : X) . one(x) ⟶ one(y) ⟶ ¬immediateDifference(x,y)) ⟶ (∃(x : X) . one(x) ∧ attracts(x)) ⟶ (∀(y : X) . one(y) ⟶ attracts(y))
 ~~~
 
-**范围**　互换可把已有见证放到任一位置。存在前提不能略去。
+**范围**　「直接区别」指在吸引关系形成之前已有的区别。由不能有不吸引的一推到每个一都吸引，用了经典反证。
+
+## 许多一在吸引中得到保存
+
+[GW 11，100–101 页](<https://hegel.idealismedition.com/text?work=gw-11#page-115>)
+
+> Aber die Erhaltung der Vielen heißt nichts anderes
+
+若只剩孤零零的一个一，就退回到一和空。从多数返回的一仍以多数为它所排除者。第 101 页又把多数的保存解释为它们自身也在吸引。
 
 ### 1494
 
-反例　[`noPrivilegedCenter`](../../PhilosophyLean/HegelLogicSystem.lean#L2706)
+推论　[`howTheManyArePreserved`](../../PhilosophyLean/HegelLogicSystem.lean#L2675)
 
-至少两位置且恰有一处为中心，则中心资格不可能对一切换名都不变。
+承接各一之间没有原先差别的论证。若从多数返回的一已经吸引，而一个一自己也在吸引就使它保存在这一运动中，那么每一个一都吸引，也都得到保存。
 
 ~~~text
-∀(X : 𝒰) (inst : DecidableEq(X)) (center : X → Prop) (x, y : X) . x ≠ y ⟶ (∃(c : X) . center(c) ∧ (∀(d : X) . center(d) ⟶ d = c)) ⟶ ¬anonymous(center)
+∀(X : 𝒰) (one, attracts, preserved : X → Prop) (immediateDifference : X → X → Prop) . (∀(x, y : X) . one(x) ⟶ one(y) ⟶ attracts(x) ⟶ ¬attracts(y) ⟶ immediateDifference(x,y)) ⟶ (∀(x, y : X) . one(x) ⟶ one(y) ⟶ ¬immediateDifference(x,y)) ⟶ (∃(x : X) . one(x) ∧ attracts(x)) ⟶ (∀(x : X) . one(x) ⟶ attracts(x) ⟶ preserved(x)) ⟶ (∀(x : X) . one(x) ⟶ attracts(x) ∧ preserved(x))
 ~~~
 
-**范围**　只限制从原位中挑选。把吸引的一理解成多的统一，需另定对象。
+**范围**　「保存」依第 101 页紧接着的解释，指许多一自身也扬弃自己的为他之有。
 
-## 吸引和排斥在同一个一中的规定
+## 排斥以排除他者来保持自己
 
-[GW 11，96、99–102 页](<https://hegel.idealismedition.com/text?work=gw-11#page-115>)
+[GW 11，101 页](<https://hegel.idealismedition.com/text?work=gw-11#page-115>)
 
-> identisch und ununterscheidbar
+> diß Ausschliessen ist Setzen derselben als Seyender-für-Andere
 
-吸引的一又有排斥规定，各个一也都表现出吸引，黑格尔说两者在这里不可区分。若把这话解释为两个关系逐对相同，就需对各自所及的另一端再作规定。
+第 101 页分两次把排斥和吸引放在一起考察。先看别的一。排除它们就把它们置为为他而有者。吸引的一保存自身，也正对别的一做这件事。
 
 ### 1495
 
-推论　[`allPairs`](../../PhilosophyLean/HegelLogicSystem.lean#L2716)
+推论　[`whatExclusionDoes`](../../PhilosophyLean/HegelLogicSystem.lean#L2687)
 
-两端同时任意换名都保留关系时，一对异位之间有关系，就每一对异位之间都有关系。
+若排斥是排除他者，吸引的一则对他者保持自身，且这两种关系各自都把他者置为为他而有者，那么无论从排斥还是从吸引说，都可得到对他者所作的这一规定。
 
 ~~~text
-∀(X : 𝒰) (inst : DecidableEq(X)) (r : X → X → Prop) . uniform(r) ⟶ (∀(a, b : X) . a ≠ b ⟶ r(a, b) ⟶ (∀(x, y : X) . x ≠ y ⟶ r(x, y)))
+∀(X : 𝒰) (repels, attracts, excludes, preservesItselfAgainst, setsAsBeingForAnother : X → X → Prop) . (∀(x, y : X) . repels(x,y) ⟶ excludes(x,y)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ setsAsBeingForAnother(x,y)) ⟶ (∀(x, y : X) . attracts(x,y) ⟶ preservesItselfAgainst(x,y)) ⟶ (∀(x, y : X) . preservesItselfAgainst(x,y) ⟶ setsAsBeingForAnother(x,y)) ⟶ (∀(x, y : X) . repels(x,y) ∨ attracts(x,y) ⟶ setsAsBeingForAnother(x,y))
 ~~~
 
-**范围**　先换起点再换终点，不要求位置数有限。单有对称性还不够。
+**范围**　这是第 101 页先就他者说的共同规定。下一步还要看作排斥者自己所得的为他之有。
+
+## 一以扬弃自己的被否定而保持自身
+
+[GW 11，101 页](<https://hegel.idealismedition.com/text?work=gw-11#page-115>)
+
+> indem es sein Negirtwerden aufhebt
+
+排斥还有反过来的一面。它排斥自己从他者所得的为他之有。就此而言，排斥同吸引再次有同一规定。
 
 ### 1496
 
-推论　[`exclusionCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L2731)
+推论　[`whatTheOneCancelsInItself`](../../PhilosophyLean/HegelLogicSystem.lean#L2698)
 
-若关系确有实例并排除自返，对换名不变就等价于它恰把所有不同位置相连。
+沿用排除他者与对他者保持自己这两条说明。若排斥和吸引又都扬弃一自己所得的为他之有，那么从任一关系都能说出两项，一方面给他者以为他之有的规定，一方面扬弃自己所得的这一规定。
 
 ~~~text
-∀(X : 𝒰) (inst : DecidableEq(X)) (r : X → X → Prop) . (∀(x : X) . ¬r(x, x)) ⟶ (∃(a, b : X) . r(a, b)) ⟶ (uniform(r) ↔ (∀(x, y : X) . r(x, y) ↔ x ≠ y))
+∀(X : 𝒰) (repels, attracts, excludes, preservesItselfAgainst, setsAsBeingForAnother, cancelsItsOwnBeingForAnother : X → X → Prop) . (∀(x, y : X) . repels(x,y) ⟶ excludes(x,y)) ⟶ (∀(x, y : X) . excludes(x,y) ⟶ setsAsBeingForAnother(x,y)) ⟶ (∀(x, y : X) . attracts(x,y) ⟶ preservesItselfAgainst(x,y)) ⟶ (∀(x, y : X) . preservesItselfAgainst(x,y) ⟶ setsAsBeingForAnother(x,y)) ⟶ (∀(x, y : X) . repels(x,y) ⟶ cancelsItsOwnBeingForAnother(x,y)) ⟶ (∀(x, y : X) . attracts(x,y) ⟶ cancelsItsOwnBeingForAnother(x,y)) ⟶ (∀(x, y : X) . repels(x,y) ∨ attracts(x,y) ⟶ setsAsBeingForAnother(x,y) ∧ cancelsItsOwnBeingForAnother(x,y))
 ~~~
 
-**范围**　排除自返，才连同对角线一起确定关系。
+**范围**　前后两项所说的承担者有别。把他者置为为他而有，扬弃的则是自己由此所得的为他之有。
+
+## 吸引所要成为的那一个一也在被扬弃者之中
+
+[GW 11，101 页](<https://hegel.idealismedition.com/text?work=gw-11#page-115>)
+
+> unter den vielen Eins, die aufgehoben werden sollen, sind alle Eins begriffen
+
+吸引把许多一置为观念性的，成为一个自立的一。黑格尔接着指出，这里的许多一包括一切一，因而也包括吸引所要成为的那一个一。
 
 ### 1497
 
-推论　[`grouping`](../../PhilosophyLean/HegelLogicSystem.lean#L2746)
+推论　[`theOneIncludedAmongTheMany`](../../PhilosophyLean/HegelLogicSystem.lean#L2713)
 
-若同组与否不随换名而变，就只有完全不合并位置或所有位置同组两种可能。
+若吸引所要成为的是一个一，凡一都在许多一中，而这许多一都是被扬弃者，那么所要成为的那一个一也在其中，不能留下一个免于扬弃的结果。
 
 ~~~text
-∀(X, Y : 𝒰) (inst : DecidableEq(X)) (group : X → Y) . uniform(λ(a, b : X) . group(a) = group(b)) ⟶ (∀(x, y : X) . group(x) = group(y) ⟶ x = y) ∨ (∀(x, y : X) . group(x) = group(y))
+∀(X : 𝒰) (one, amongMany, sublated, resultOfAttraction : X → Prop) . (∀(x : X) . resultOfAttraction(x) ⟶ one(x)) ⟶ (∀(x : X) . one(x) ⟶ amongMany(x)) ⟶ (∀(x : X) . amongMany(x) ⟶ sublated(x)) ⟶ (∀(x : X) . resultOfAttraction(x) ⟶ amongMany(x) ∧ sublated(x)) ∧ ¬(∃(x : X) . resultOfAttraction(x) ∧ ¬sublated(x))
 ~~~
 
-**范围**　强不变性若仅对部分换名成立，中间分组仍可能。这里同组由组名相等定义。
+**范围**　中项是原文明确说的「一切一」。被扬弃的仍是这个一原有的直接性。
+
+## 扬弃为他之有也就扬弃置它于此的活动
+
+[GW 11，101–102 页](<https://hegel.idealismedition.com/text?work=gw-11#page-115>)
+
+> so hebt sie eben so sehr das Setzen
+
+第 101 页接着从活动一面重述。吸引把诸一置为为他而有者，又要扬弃一的为他之有。它由此连造成这一规定的设定本身也扬弃了。
 
 ### 1498
 
-推论　[`identityCost`](../../PhilosophyLean/HegelLogicSystem.lean#L2761)
+推论　[`howAttractionSublatesItsOwnAct`](../../PhilosophyLean/HegelLogicSystem.lean#L2727)
 
-两种关系都对换名不变、都排除自返且都有实例，就逐对相同。但全体相连也对换名不变，却不同于前者。
+吸引把一置为为他而有者，又扬弃这一为他之有。若扬弃这个规定也扬弃把它设定起来的活动，那么吸引便扬弃了自己的设定。
 
 ~~~text
-∀(X : 𝒰) (inst : DecidableEq(X)) (r, s : X → X → Prop) . uniform(r) ⟶ uniform(s) ⟶ (∀(x : X) . ¬r(x, x)) ⟶ (∀(x : X) . ¬s(x, x)) ⟶ (∃(a, b : X) . r(a, b)) ⟶ (∃(a, b : X) . s(a, b)) ⟶ (∀(x, y : X) . r(x, y) ↔ s(x, y)) ∧ (∃(t : X → X → Prop) . uniform(t) ∧ (∀(x, y : X) . t(x, y)) ∧ ¬(∀(x, y : X) . r(x, y) ↔ t(x, y)))
+∀(A, Q : 𝒰) (attraction : A → Prop) (posits, sublates : A → Q → Prop) (sublatesAct : A → A → Prop) . (∀(a : A) . attraction(a) ⟶ (∃(q : Q) . posits(a,q) ∧ sublates(a,q))) ⟶ (∀(a, b : A) (q : Q) . sublates(a,q) ⟶ posits(b,q) ⟶ sublatesAct(a,b)) ⟶ (∀(a : A) . attraction(a) ⟶ sublatesAct(a,a))
 ~~~
 
-**范围**　若将吸引理解为归于一组，同组包含自身。两者的同一需要说明这一点怎样处理。
+**范围**　由规定推到设定这一规定的活动，依第 101 页末段的说法。这里只就这次为他之有的设定而言。
 
-## 分析已有物质与从力构成物质
+## 从已给的物质推到二力
 
-[GW 11，102–104 页，论康德的构造](<https://hegel.idealismedition.com/text?work=gw-11#page-118>)
+[GW 11，102–104 页](<https://hegel.idealismedition.com/text?work=gw-11#page-117>)
 
-> höchstens ein analytisches Verdienst
+> Er setzt die Vorstellung der Materie voraus
 
-黑格尔肯定康德从力把握物质的思想，同时把从已给物质分析出吸引和排斥，同从这两种力构造物质分开。下例追踪先给物质的读法已用到的条件。
+按黑格尔的复述，康德从触觉所给的不可入性说到斥力。只有斥力又不能有我们所表象的物质，所以须加上引力。黑格尔指出两步都已经用了物质的表象。
 
 ### 1499
 
-推论　[`analysisAndConstruction`](../../PhilosophyLean/HegelLogicSystem.lean#L2778)
+推论　[`inferringTheForcesFromGivenMatter`](../../PhilosophyLean/HegelLogicSystem.lean#L2739)
 
-有物质必有斥力，若有斥力却无引力便无物质，则有物质必兼有二力。两者范围不等，恰在有二力齐备却无物质的例子时。
+若已给的物质不可入，由不可入性得斥力，而只有斥力没有引力就不会有这样的物质，那么从已给的物质可推出它兼具斥力和引力。
 
 ~~~text
-∀(X : 𝒰) (matter, repel, draw : X → Prop) . Requires(matter, repel) ⟶ (∀(x : X) . repel(x) ⟶ ¬draw(x) ⟶ ¬matter(x)) ⟶ Requires(matter, λ(x : X) . repel(x) ∧ draw(x)) ∧ (¬SameContent(matter, λ(x : X) . repel(x) ∧ draw(x)) ↔ (∃(x : X) . repel(x) ∧ draw(x) ∧ ¬matter(x)))
+∀(X : 𝒰) (matter, impenetrable, repulsion, attraction : X → Prop) . (∀(x : X) . matter(x) ⟶ impenetrable(x)) ⟶ (∀(x : X) . impenetrable(x) ⟶ repulsion(x)) ⟶ (∀(x : X) . repulsion(x) ⟶ ¬attraction(x) ⟶ ¬matter(x)) ⟶ (∀(x : X) . matter(x) ⟶ repulsion(x) ∧ attraction(x))
 ~~~
 
-**范围**　由反设排除而肯定引力用经典逻辑。前提只给必要条件。
+**范围**　这是黑格尔复述的康德推论。肯定引力用了经典反证，反证所据仍是已有这种物质。
+
+## 感知到物质的广延和凝聚，也可从中说到引力
+
+[GW 11，104 页](<https://hegel.idealismedition.com/text?work=gw-11#page-118>)
+
+> räumliche Ausdehnung und Zusammenhalt
+
+若从感觉给出的不可入性便可认取斥力，那么在感知到的广延和凝聚里也有根据认取引力。黑格尔在这一步说明他为何只承认这种构造有分析的功绩。
 
 ### 1500
 
-反例　[`jointNecessity`](../../PhilosophyLean/HegelLogicSystem.lean#L2798)
+推论　[`extensionAndCohesionAlsoPerceived`](../../PhilosophyLean/HegelLogicSystem.lean#L2749)
 
-可在四种情形中作如下安排。有物质必有斥力。有斥力而无引力便没有物质。确有物质存在，也有只具斥力的情形，兼有斥力与引力的范围却不等于有物质的范围。
+若感知物质时既感到不可入性，也感到广延和凝聚，且反思能从前者认取斥力，从后两者认取引力，则以所感知的物质为据，两种力都可得出。
 
 ~~~text
-∃(m, r, d : 𝔹 × 𝔹 → Prop) . (∃(x : 𝔹 × 𝔹) . m(x)) ∧ (∃(y : 𝔹 × 𝔹) . r(y) ∧ ¬d(y)) ∧ Requires(m, r) ∧ (∀(x : 𝔹 × 𝔹) . r(x) ⟶ ¬d(x) ⟶ ¬m(x)) ∧ ¬SameContent(m, λ(x : 𝔹 × 𝔹) . r(x) ∧ d(x))
+∀(X : 𝒰) (perceivedMatter, perceivedImpenetrability, perceivedExtension, perceivedCohesion, repulsion, attraction : X → Prop) . (∀(x : X) . perceivedMatter(x) ⟶ perceivedImpenetrability(x) ∧ perceivedExtension(x) ∧ perceivedCohesion(x)) ⟶ (∀(x : X) . perceivedImpenetrability(x) ⟶ repulsion(x)) ⟶ (∀(x : X) . perceivedExtension(x) ⟶ perceivedCohesion(x) ⟶ attraction(x)) ⟶ (∀(x : X) . perceivedMatter(x) ⟶ repulsion(x) ∧ attraction(x))
 ~~~
 
-**范围**　在四种真假组合上作逻辑检验。未断言自然界存在这种力的配置。
+**范围**　由广延、凝聚说到引力是黑格尔自己提出的一步，承接他对康德如何取得斥力的复述。
 
-## 按接触和距离划分力的作用
+## 相吸的各部分仍分立，吸引范围内就有排斥
 
-[GW 11，105–107 页](<https://hegel.idealismedition.com/text?work=gw-11#page-120>)
+[GW 11，105–106 页](<https://hegel.idealismedition.com/text?work=gw-11#page-120>)
 
-> Sich berührende Theile
+> innerhalb jener Sphäre der Attraction
 
-接触的部分仍可分立。考察吸引所及，须顾及其间仍存的间隔。第 107 页又用行星轨道上速度不等的现象检验两力的增减说明。
+把吸引理解为接近一点，排斥理解为远离一点。若被吸引者只受吸引，便消失在吸引点。既还说有彼此接触的不同部分，就已把它们看成也被保持在彼此外面。
 
 ### 1501
 
-推论　[`distinctParts`](../../PhilosophyLean/HegelLogicSystem.lean#L2814)
+推论　[`distinctPartsWithinTheSphereOfAttraction`](../../PhilosophyLean/HegelLogicSystem.lean#L2763)
 
-区内未被排斥者必与中心重合，被排斥者必不重合，则区内有受排斥的部分，等价于区内有部分还离开中心。
+若只受吸引而不受排斥的部分会归入吸引点，且还有一个受吸引的部分与该点分立，则这同一个部分也受排斥。
 
 ~~~text
-∀(X, Y : 𝒰) (inside, repelled : X → Prop) (point : X → Y) (center : Y) . (∀(x : X) . inside(x) ⟶ ¬repelled(x) ⟶ point(x) = center) ⟶ (∀(x : X) . inside(x) ⟶ repelled(x) ⟶ point(x) ≠ center) ⟶ ((∃(x : X) . inside(x) ∧ repelled(x)) ↔ (∃(x : X) . inside(x) ∧ point(x) ≠ center))
+∀(X, P : 𝒰) (attracted, repelled : X → Prop) (place : X → P) (centre : P) . (∀(x : X) . attracted(x) ⟶ ¬repelled(x) ⟶ place(x) = centre) ⟶ (∃(x : X) . attracted(x) ∧ place(x) ≠ centre) ⟶ (∃(x : X) . attracted(x) ∧ place(x) ≠ centre ∧ repelled(x))
 ~~~
 
-**范围**　要从距离反推排斥，须承认没有排斥就重合，且采用经典反证。位置相隔自身未给原因。
+**范围**　归入吸引点是原文讨论这种空间表象时所取的前提。由不能不受排斥推到受排斥，用了经典反证。
+
+## 隔着空处发生关系与填满空处
+
+[GW 11，106–107 页](<https://hegel.idealismedition.com/text?work=gw-11#page-120>)
+
+> sie erhält die Atome in einer negativen Beziehung auf einander
+
+把隔空作用归给引力，等于让它保持诸一的否定关系，先前这正是排斥的规定。又说斥力填满空间，则斥力撤掉空处，也就撤掉这一否定关系。
 
 ### 1502
 
-反例　[`distanceDoesNotNameForce`](../../PhilosophyLean/HegelLogicSystem.lean#L2827)
+推论　[`actingAcrossEmptySpace`](../../PhilosophyLean/HegelLogicSystem.lean#L2773)
 
-固定两个相异位置及受吸引者，两种解释都让排斥蕴含离开中心，一种承认受吸引者也受排斥，另一种不承认。
+若依所论说法，引力让间隔的空间空着，斥力填满空间，又按先前诸一的关系把留空解作保持否定关系，把填满解作撤去这关系，那么引力保持了原先归给排斥的规定，斥力却撤去了它。
 
 ~~~text
-∃(point : 𝔹 → 𝔹) (attracted, r, s : 𝔹 → Prop) . point(false) ≠ point(true) ∧ attracted(true) ∧ (∀(x : 𝔹) . r(x) ⟶ point(x) ≠ point(false)) ∧ (∀(x : 𝔹) . s(x) ⟶ point(x) ≠ point(false)) ∧ (∃(x : 𝔹) . attracted(x) ∧ r(x)) ∧ ¬(∃(x : 𝔹) . attracted(x) ∧ s(x))
+∀(X : 𝒰) (attraction, repulsion, leavesSpaceEmpty, fillsSpace, maintainsNegativeRelation, removesNegativeRelation : X → Prop) . (∀(x : X) . attraction(x) ⟶ leavesSpaceEmpty(x)) ⟶ (∀(x : X) . repulsion(x) ⟶ fillsSpace(x)) ⟶ (∀(x : X) . leavesSpaceEmpty(x) ⟶ maintainsNegativeRelation(x)) ⟶ (∀(x : X) . fillsSpace(x) ⟶ removesNegativeRelation(x)) ⟶ (∀(x : X) . attraction(x) ⟶ maintainsNegativeRelation(x)) ∧ (∀(x : X) . repulsion(x) ⟶ removesNegativeRelation(x))
 ~~~
 
-**范围**　后者允许处处没有排斥。仅保留距离的一个蕴含方向，仍无法识别具体作用。
+**范围**　前两步复述所批评的说法，后两步用黑格尔先论一和空时的「否定关系」来解释空间。
+
+## 行星沿轨道速度不等时，两力增减的解释
+
+[GW 11，107 页](<https://hegel.idealismedition.com/text?work=gw-11#page-121>)
+
+> die Größen derselben auseinander zu bringen
+
+黑格尔说，用向心力和离心力的一增一减来解释行星速度不等，原说在减的力同样可以说成在增。他在这里没有写出轨道方程。
 
 ### 1503
 
-推论　[`opposingTrends`](../../PhilosophyLean/HegelLogicSystem.lean#L2840)
+概念与条件　[`contraryAssignmentsOfTheIncreasingForce`](../../PhilosophyLean/HegelLogicSystem.lean#L2785)
 
-若对调两个分量不改观测值，一项增加另一项减少的两次观测也有第一项减少、第二项增加的解释。
+依黑格尔所说，同一速度不等现象容许两种说明，一种取向心力增、离心力减，另一种恰好相反。若同一力在同一说明中不能既增又减，那么无论指定哪一力增加，都有说明不这样说。两种说明有别，两力在说明中的位置也有别。
 
 ~~~text
-∀(D : 𝒰) (observe : ℕ → ℕ → D) . (∀(a, b : ℕ) . observe(a, b) = observe(b, a)) ⟶ (∀(a, b, c, d : ℕ) . a < c ⟶ d < b ⟶ (∃(a', b', c', d' : ℕ) . observe(a, b) = observe(a', b') ∧ observe(c, d) = observe(c', d') ∧ c' < a' ∧ b' < d'))
+∀(E, F : 𝒰) (explainsUnequalSpeed : E → Prop) (increases, decreases : E → F → Prop) (a, b : E) (centripetal, centrifugal : F) . (∀(e : E) (f : F) . increases(e,f) ⟶ ¬decreases(e,f)) ⟶ explainsUnequalSpeed(a) ⟶ explainsUnequalSpeed(b) ⟶ increases(a,centripetal) ⟶ decreases(a,centrifugal) ⟶ increases(b,centrifugal) ⟶ decreases(b,centripetal) ⟶ ¬(∀(e : E) . explainsUnequalSpeed(e) ⟶ increases(e,centripetal)) ∧ ¬(∀(e : E) . explainsUnequalSpeed(e) ⟶ increases(e,centrifugal)) ∧ a ≠ b ∧ centripetal ≠ centrifugal
 ~~~
 
-**范围**　用自然数记两个分量，以交换对称为充分条件。未指定行星运动的定量方程。
+**范围**　两种说明同样说得通是这里沿用的判断。原文没有给出足以证成这项判断的天体运动方程。
 
-## 田的面积变化和田地变为草地或树林
+## 田地改了大小仍是田地
 
-[GW 11，108–110 页，从质到量的过渡](<https://hegel.idealismedition.com/text?work=gw-11#page-124>)
+[GW 11，109–110 页](<https://hegel.idealismedition.com/text?work=gw-11#page-124>)
 
 > so bleibt er Acker vor wie nach
 
-一块田改变大小仍是田，改成草地或树林才改变了质。红色的强弱和由红变蓝也是黑格尔所举的例子。下文另列允许的变化，检验哪些规定贯穿这些变化。
+质的界限使某物成为这个某物。量的界限可变而所限者仍在。黑格尔先举一块田，改动它的大小仍是田，若改掉使它成为田的规定，它就成了草地、树林等。
 
 ### 1504
 
-推论　[`preservedKind`](../../PhilosophyLean/HegelLogicSystem.lean#L2857)
+例证　[`theFieldAfterItsBoundaryIsMoved`](../../PhilosophyLean/HegelLogicSystem.lean#L2797)
 
-类别在每次给定变化中保持，等价于在沿这些变化正反向接成的任意有限链上保持。
+若只改田地的大小仍是田地，而例中变成草地或树林就已不再是田地，则从田地到草地或树林的变化不能只是大小改变。
 
 ~~~text
-∀(X, D : 𝒰) (variations : X → X → Prop) (kind : X → D) . (∀(x, y : X) . variations(x, y) ⟶ kind(x) = kind(y)) ↔ (∀(x, y : X) . Linked(variations, x, y) ⟶ kind(x) = kind(y))
+∀(X : 𝒰) (field, meadow, forest : X → Prop) (altersExtentOnly : X → X → Prop) . (∀(x, y : X) . field(x) ⟶ altersExtentOnly(x,y) ⟶ field(y)) ⟶ (∀(y : X) . meadow(y) ∨ forest(y) ⟶ ¬field(y)) ⟶ (∀(x, y : X) . field(x) ⟶ meadow(y) ∨ forest(y) ⟶ ¬altersExtentOnly(x,y))
 ~~~
 
-**范围**　连通关系允许逆走和零步。比较类别相等无需实际变化可逆。
+**范围**　三种称呼按例中这块地前后的用途来取，排除田地仅就已经改成草地或树林说。
+
+## 红有强弱，变为蓝则红已止息
+
+[GW 11，110 页](<https://hegel.idealismedition.com/text?work=gw-11#page-124>)
+
+> Ein Roth, das intensiver oder schwächer ist, ist immer Roth
+
+紧接着田地的例子，原文说强一些或弱一些仍是红。若质有改变则不再红，例如变成蓝。量的规定这样可变，因为有在变化中保持的东西。
 
 ### 1505
 
-推论　[`indifferentBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L2872)
+例证　[`aRedThatVariesInIntensity`](../../PhilosophyLean/HegelLogicSystem.lean#L2806)
 
-两个对象由这样的链连接，当且仅当每一种在单步下不变的判断在两处都一致。
+从给定的红出发。若例中的强弱变化仍保持红，而变为蓝就不再红，那么增强或减弱后的颜色仍红，尚未变为蓝。
 
 ~~~text
-∀(X : 𝒰) (variations : X → X → Prop) (x, y : X) . Linked(variations, x, y) ↔ (∀(p : X → Prop) . (∀(a, b : X) . variations(a, b) ⟶ (p(a) ↔ p(b))) ⟶ (p(x) ↔ p(y)))
+∀(X : 𝒰) (red, blue : X → Prop) (strongerRed, weakerRed : X → X → Prop) (sample : X) . red(sample) ⟶ (∀(x, y : X) . red(x) ⟶ strongerRed(x,y) ∨ weakerRed(x,y) ⟶ red(y)) ⟶ (∀(x : X) . blue(x) ⟶ ¬red(x)) ⟶ (∀(y : X) . strongerRed(sample,y) ∨ weakerRed(sample,y) ⟶ red(y) ∧ ¬blue(y))
 ~~~
 
-**范围**　反向以从第一个对象可达为检验。若只承认少量感官性质作检验，逆推需重查。
+**范围**　强弱只取原文所说「较强或较弱的红」的范围。原文没有给这段范围规定数值。
+
+## 以可增可减来定义大小已经用到大小
+
+[GW 11，110 页](<https://hegel.idealismedition.com/text?work=gw-11#page-124>)
+
+> mehr groß, vermindern weniger groß machen
+
+增大解作使之更大，减小解作使之较小。由此可见大小这一规定已在定义中。黑格尔同时保留其中有用的一点，即同一事物对于自己的多些少些无所关切。
 
 ### 1506
 
-例证　[`labelOrNumber`](../../PhilosophyLean/HegelLogicSystem.lean#L2888)
+推论　[`greaterAndLessAlreadyUseMagnitude`](../../PhilosophyLean/HegelLogicSystem.lean#L2817)
 
-同一批中的两个不同编号可按编号分开，单位却一样。可取批内换号不变的读数，增添一份以后单位仍同而读数总变。
+若大小的定义至少用到增减之一，增减用到更大或更小，而更大更小都已用到大小，则沿用解释中的前提，增和减各自都预设了大小，用到其中一项的定义也就预设了大小。
 
 ~~~text
-∀(F : 𝒰) (u : F) . (∀(n : ℕ) (i, j : Fin(n)) . i ≠ j ⟶ Limit(λ(k : Fin(n)) . k = i, i, j) ∧ Copies(u, n, i) = Copies(u, n, j)) ∧ (∃(q : Π(n : ℕ) . Fin(n + 1) → ℕ) . (∀(n : ℕ) (a, b, i : Fin(n + 1)) . q(n, i) = q(n, switch(a, b, i))) ∧ (∀(n : ℕ) (i : Fin(n + 1)) (j : Fin(n + 2)) . Copies(u, n + 1, i) = Copies(u, n + 2, j) ∧ q(n, i) ≠ q(n + 1, j)))
+∀(D : 𝒰) (uses, presupposes : D → D → Prop) (definition, increase, decrease, greater, less, magnitude : D) . (uses(definition,increase) ∨ uses(definition,decrease)) ⟶ uses(increase,greater) ⟶ uses(decrease,less) ⟶ uses(greater,magnitude) ⟶ uses(less,magnitude) ⟶ (∀(x, y : D) . uses(x,y) ⟶ presupposes(x,y)) ⟶ (∀(x, y, z : D) . uses(x,y) ⟶ presupposes(y,z) ⟶ presupposes(x,z)) ⟶ (presupposes(increase,magnitude) ∧ presupposes(decrease,magnitude)) ∧ presupposes(definition,magnitude)
 ~~~
 
-**范围**　见证取总数。提前借用一定数量来比较两种不变，尚未从单位相同产生一个计数程序。
+**范围**　最后两项说明怎样把释词所用的规定逐层带回定义。
 
-## 纯量中的连续与离散
+## 吸引在量中成为连续性的环节
 
-[GW 11，111–112 页](<https://hegel.idealismedition.com/text?work=gw-11#page-125>)
+[GW 11，108–109、111 页](<https://hegel.idealismedition.com/text?work=gw-11#page-125>)
 
-> Sichselbstgleichheit des Aussereinanderseyns
+> Die Attraction ist auf diese Weise das Moment der Continuität
 
-离散的一使同一性伸展，伸展中许多一并不割断连续。这里先试把离散解作位置可分，把连续分别解作某种性质不变和各项逐步相接，列出这些读法舍下的联系。
+互相排斥的诸一已经合而为一。吸引使一同自身关联，排斥又使它同作为他者的自身关联。这样扩展开的统一中，互相外在的诸一仍有同一规定。
 
 ### 1507
 
-推论　[`commonReading`](../../PhilosophyLean/HegelLogicSystem.lean#L3094)
+推论　[`attractionAsContinuityInQuantity`](../../PhilosophyLean/HegelLogicSystem.lean#L2998)
 
-有一对异位相连且关系在交换名称下不变时，每处都有相连的另一个位置，任何沿关系不变的判断都不能划界分开这两处。
+若互相排斥的诸一合成的统一仍含有多数，诸一在其中相同又不被界限隔断，那么依此处对连续性的说明，这个统一既连续又含有多数。
 
 ~~~text
-∀(X : 𝒰) (inst : DecidableEq(X)) (r : X → X → Prop) . uniform(r) ⟶ (∀(a, b : X) . a ≠ b ⟶ r(a, b) ⟶ (∀(x : X) . ∃(y : X) . x ≠ y ∧ r(x, y) ∧ (∀(p : X → Prop) . (∀(i, j : X) . r(i, j) ⟶ (p(i) ↔ p(j))) ⟶ ¬Limit(p, x, y))))
+∀(X : 𝒰) (joined, many, selfEqual, uninterrupted, continuous : X → Prop) . (∀(x : X) . joined(x) ⟶ many(x) ∧ selfEqual(x)) ⟶ (∀(x : X) . joined(x) ⟶ uninterrupted(x)) ⟶ (∀(x : X) . many(x) ⟶ selfEqual(x) ⟶ uninterrupted(x) ⟶ continuous(x)) ⟶ (∀(x : X) . joined(x) ⟶ continuous(x) ∧ many(x))
 ~~~
 
-**范围**　全称对象限于该类判断。点名其中一个位置的判断未必属于这一类。
+**范围**　「合成的统一」承前文吸引所得。连续性在此指互相外在的诸一的自同性。
+
+## 离散留下可区别性，诸一之间没有空隙
+
+[GW 11，111–112 页](<https://hegel.idealismedition.com/text?work=gw-11#page-126>)
+
+> nur als Unterscheidbarkeit vorhanden
+
+排斥使自同一展开为多数。这里诸一已经连续，空不再充当它们的关系。黑格尔因而将这种离散说成彼此汇流的离散。
 
 ### 1508
 
-反例　[`twoPositionsStop`](../../PhilosophyLean/HegelLogicSystem.lean#L3110)
+推论　[`discretionAsDistinguishability`](../../PhilosophyLean/HegelLogicSystem.lean#L3010)
 
-可使每处都有异位而同规定的另一处，又有一个判断把两处隔开，使同侧的任何两位置都已相同。
+纯量中的离散既使诸一可以区别，又保持连续不断。若由空把诸一分开就会打断连续性，则这里既有可区别性，又无把诸一分开的空。
 
 ~~~text
-∃(v : 𝔹 → 𝟙 → Prop) . (∀(x : 𝔹) . ∃(y : 𝔹) . apart(v, x, y)) ∧ (∃(p : 𝔹 → Prop) . Limit(p, true, false) ∧ (∀(x, y : 𝔹) . (p(x) ↔ p(y)) ⟶ x = y))
+∀(X : 𝒰) (discreteMoment, distinguishable, separatedByVoid, interrupted : X → Prop) . (∀(x : X) . discreteMoment(x) ⟶ distinguishable(x) ∧ ¬interrupted(x)) ⟶ (∀(x : X) . separatedByVoid(x) ⟶ interrupted(x)) ⟶ (∀(x : X) . discreteMoment(x) ⟶ distinguishable(x) ∧ ¬separatedByVoid(x))
 ~~~
 
-**范围**　只取两个位置。可区别与保持单位相同，不足以保证区别之后还可以细分。
+**范围**　第一项专指量中的离散。前文讨论原子时曾把诸一设想为彼此隔着空。
+
+## 空间的彼此外在与时间的消逝
+
+[GW 11，113 页](<https://hegel.idealismedition.com/text?work=gw-11#page-127>)
+
+> ein Zunichtewerden, das stätig wieder das Zunichtewerden dieses Vergehens ist
+
+空间处处在自身之外而连续不绝。时间是消逝，这一消逝又不断地消逝。黑格尔借此说明，量的外在化仍是自身的产生。
 
 ### 1509
 
-推论　[`uniqueNext`](../../PhilosophyLean/HegelLogicSystem.lean#L3082)
+例证　[`spaceAndTimeAsExamplesOfPureQuantity`](../../PhilosophyLean/HegelLogicSystem.lean#L2986)
 
-关系对换名不变，每个起点至多有一个后继，且有一条通往异位的关系，则任何位置都是这两端之一。
+空间在彼此外在中连续不绝。时间也外在于自身，其中消逝本身又消逝。若后者使时间不断自行产生，以这种外在而连续的状态说明纯量，则空间和时间都显出纯量这一面。
 
 ~~~text
-∀(X : 𝒰) (inst : DecidableEq(X)) (r : X → X → Prop) . uniform(r) ⟶ (∀(x, y, z : X) . r(x, y) ⟶ r(x, z) ⟶ y = z) ⟶ (∀(a, b : X) . a ≠ b ⟶ r(a, b) ⟶ (∀(c : X) . c = a ∨ c = b))
+∀(X : 𝒰) (externalToItself, uninterrupted, vanishingOfVanishing, renewsItself, exhibitsPureQuantity : X → Prop) (space, time : X) . externalToItself(space) ⟶ uninterrupted(space) ⟶ externalToItself(time) ⟶ vanishingOfVanishing(time) ⟶ (∀(x : X) . vanishingOfVanishing(x) ⟶ renewsItself(x)) ⟶ (∀(x : X) . renewsItself(x) ⟶ uninterrupted(x)) ⟶ (∀(x : X) . externalToItself(x) ⟶ uninterrupted(x) ⟶ exhibitsPureQuantity(x)) ⟶ exhibitsPureQuantity(space) ∧ exhibitsPureQuantity(time)
 ~~~
 
-**范围**　把第 112 页不断延展的说法试读为单值后继，会同任意换名一起限制位置总数。没有要求每处预先都有后继。
+**范围**　「消逝又消逝」如何成为不断的自身产生，依原文对此例的解释。结论只说两者作为纯量例子的一面。
 
-## 引斯宾诺莎谈量的两种考察
+## 引斯宾诺莎论量在想象和理智中的两种考察
 
-[GW 11，112–113 页，引《伦理学》I 命题 15 附释](<https://hegel.idealismedition.com/text?work=gw-11#page-127>)
+[GW 11，112–113 页](<https://hegel.idealismedition.com/text?work=gw-11#page-127>)
 
-> infinita, unica et indivisibilis
+> infinita, unica et indivisibilis reperietur
 
-引文把想象中有限、可分、有部分的量，与理智就实体考察时无限、唯一、不可分的量联系起来。以下在两种考察中追踪同一项划分的去留。
+黑格尔引《伦理学》第一部命题十五附释。量在想象中有限、可分、由部分组成。理智把量作为实体来把握，所得是无限、唯一、不可分。
 
 ### 1510
 
-推论　[`cutSurvives`](../../PhilosophyLean/HegelLogicSystem.lean#L3123)
+概念与条件　[`quantityInImaginationAndIntellect`](../../PhilosophyLean/HegelLogicSystem.lean#L3022)
 
-能从实际保留下来的资料逐一重建原划分，恰当且仅当没有两个资料相同的对象处在划分的两边。
+依黑格尔所引拉丁文，同一个量在想象中有限、可分而且复合，作为实体来把握则无限、唯一而不可分。若不可分排除可分，这两种考察便有别，有限与复合、无限与唯一各归其位。
 
 ~~~text
-∀(X, D : 𝒰) (view : X → D) (p : X → Prop) . (∃(q : {d : D | ∃(x : X) . view(x) = d} → Prop) . ∀(x : X) . q(achieved(view, x)) = p(x)) ↔ ¬(∃(x, y : X) . view(x) = view(y) ∧ Limit(p, x, y))
+∀(M : 𝒰) (finite, divisible, composite, infinite, unique, indivisible : M → Prop) (inImagination, asSubstance : M) . finite(inImagination) ⟶ divisible(inImagination) ⟶ composite(inImagination) ⟶ infinite(asSubstance) ⟶ unique(asSubstance) ⟶ indivisible(asSubstance) ⟶ (∀(m : M) . indivisible(m) ⟶ ¬divisible(m)) ⟶ (finite(inImagination) ∧ composite(inImagination)) ∧ (infinite(asSubstance) ∧ unique(asSubstance)) ∧ inImagination ≠ asSubstance
 ~~~
 
-**范围**　取值只在资料的实际值域上定义。没有证明实体唯一、无限或不可分。
+**范围**　M 指考察同一量的方式。引文据本页黑格尔的转引。
 
-## 引莱布尼茨的口气与黑格尔的判断
+## 莱布尼茨论物质与量，黑格尔接着说明同一规定的存在方式
 
-[GW 11，113 页，第 6–33 行](<https://hegel.idealismedition.com/text?work=gw-11#page-127>)
+[GW 11，113 页](<https://hegel.idealismedition.com/text?work=gw-11#page-127>)
 
 > Non omnino improbabile est
 
-原引命题说物质与量实在同一并非全无可能。黑格尔接下来说量是纯思维规定，物质是这个规定在外在实存中。空间、时间、我也在本页出现。
+引文只说物质与量实在相同并非全无可能。接下来「事实上」一句才是黑格尔自己的判断，量为纯粹思想规定，物质则是同一规定在外在实存中。
 
 ### 1511
 
-例证　[`oneFormTwoModes`](../../PhilosophyLean/HegelLogicSystem.lean#L3139)
+概念与条件　[`matterAsQuantityInExternalExistence`](../../PhilosophyLean/HegelLogicSystem.lean#L3034)
 
-任取规定，在两种方式中都可令这同一规定出现而方式不同。于是只凭规定不能读回是哪一种方式。
+若量作为纯粹思想规定，同物质在外在实存中所呈现的是同一规定，那么可以就同一项说它是量的规定、物质的规定，并在物质中有外在实存。
 
 ~~~text
-∀(D : 𝒰) (d : D) . ∃(x, y : D × 𝔹) . π₁(x) = π₁(y) ∧ π₁(x) = d ∧ Limit(λ(z : D × 𝔹) . π₂(z) = true, x, y) ∧ ¬(∃(q : {t : D | ∃(z : D × 𝔹) . π₁(z) = t} → Prop) . ∀(z : D × 𝔹) . q(achieved(π₁, z)) = (π₂(z) = true))
+∀(F, X : 𝒰) (thoughtDetermination, inExternalExistence : F → X → Prop) (determinationOf : F → X → Prop) (quantity, matter : X) . (∃(d : F) . thoughtDetermination(d,quantity) ∧ inExternalExistence(d,matter)) ⟶ (∀(d : F) (x : X) . thoughtDetermination(d,x) ∨ inExternalExistence(d,x) ⟶ determinationOf(d,x)) ⟶ (∃(d : F) . determinationOf(d,quantity) ∧ determinationOf(d,matter) ∧ inExternalExistence(d,matter))
 ~~~
 
-**范围**　两种方式用独立标记给定。没有由两例同形证得物质与量的实在同一。
+**范围**　同一项作见证所据的是黑格尔自己的断语。所引莱布尼茨原句的口气较为审慎。
 
-## 墨水的组成与复合的说明
+## 问墨水由什么构成，仍答墨水
 
-[GW 11，114–116 页，第二二律背反正题](<https://hegel.idealismedition.com/text?work=gw-11#page-130>)
+[GW 11，115–116 页](<https://hegel.idealismedition.com/text?work=gw-11#page-130>)
 
 > daß die Dinte aus Dinte bestehe
 
-若说墨水由墨水组成，原来的规定便又出现在各部分中。即使分出与整体有别的其他复合者，也还须说明复合本身，以及从这样的分解到绝对单纯者的一步。
+黑格尔把说出某一个复合物的成分，同解释复合作为复合区分开来。若把所求的单纯者只当作相对单纯、仍是复合的东西，原来关于复合的提问就重现了。
 
 ### 1512
 
-反例　[`differentYetComposite`](../../PhilosophyLean/HegelLogicSystem.lean#L3159)
+概念与条件　[`whatTheInkAnswerRepeats`](../../PhilosophyLean/HegelLogicSystem.lean#L3046)
 
-给每条有限记录前添任一种标记，每个分支都严格加长，每处有两条有别的直接分支，始终没有无分支者。
+若复合者都还有待说明它由什么构成，而能从根本上说明复合的成分应当不再留下这个问题，那么为一个复合物指出另一复合物作成分时，这一问在两处都还成立，给出的成分没有说明复合本身。
 
 ~~~text
-(∀(x, y : List(𝔹)) . branches(x, y) ⟶ len(x) < len(y)) ∧ (∀(x : List(𝔹)) . ∃(y, z : List(𝔹)) . y ≠ z ∧ branches(x, y) ∧ branches(x, z)) ∧ ¬(∃(x : List(𝔹)) . Simple(branches, x))
+∀(X : 𝒰) (composite, callsForExplanation, settlesCompositionAsSuch : X → Prop) (proposedAsConstituent : X → X → Prop) . (∀(x : X) . composite(x) ⟶ callsForExplanation(x)) ⟶ (∀(x, y : X) . proposedAsConstituent(y,x) ⟶ settlesCompositionAsSuch(y) ⟶ ¬callsForExplanation(y)) ⟶ (∀(x, y : X) . composite(x) ⟶ proposedAsConstituent(y,x) ⟶ composite(y) ⟶ callsForExplanation(x) ∧ callsForExplanation(y) ∧ ¬settlesCompositionAsSuch(y))
 ~~~
 
-**范围**　定义中无分支才算单纯。模型提供无限可续的划分，复合有没有最后根据仍须另问。
+**范围**　按第 116 页，分析某种具体混合物时尽可指出仍然复合的成分。第二项要求只用于原文所说的「复合本身」。
 
-## 把一切组合在思想中一并撤去
+## 正题证明中括号里的理由
 
-[GW 11，116–118 页，参《纯粹理性批判》A434–435](<https://hegel.idealismedition.com/text?work=gw-11#page-131>)
+[GW 11，116–117 页](<https://hegel.idealismedition.com/text?work=gw-11#page-131>)
 
 > die Zusammensetzung nur zufällige Relation
 
-黑格尔把康德正题证明括号内关于实体与偶然组合的关系提到前面。撤去一切组合而仍保留实体，尤其取决于究竟把哪些联结收入「一切」之中。
+康德在括号里说，组合对实体只是偶然的关系，实体须能离开它而持存。黑格尔把这句移到推论开头，由此考察在思想中撤去一切组合后所余的东西。
 
 ### 1513
 
-推论　[`afterRemoval`](../../PhilosophyLean/HegelLogicSystem.lean#L3172)
+推论　[`whatRemainsWhenCompositionIsRemoved`](../../PhilosophyLean/HegelLogicSystem.lean#L3060)
 
-若有一个情形所有联结都已撤去，实体在一切情形仍在，而在场的复合者总须有某种联结，则每个实体都没有部分。
+若可在思想中撤去一切组合，仍有实体性的东西留下，留下的又不再是复合物，那么按实体性的东西无组合便单纯，可得有一个单纯的实体性余项。
 
 ~~~text
-∀(X, S, I : 𝒰) (part : X → X → Prop) (substance : X → Prop) (present : S → X → Prop) (bound : S → I → Prop) . (∃(s : S) . ∀(x : I) . ¬bound(s, x)) ⟶ (∀(s : S) (x : X) . substance(x) ⟶ present(s, x)) ⟶ (∀(s : S) (x, y : X) . present(s, x) ⟶ part(x, y) ⟶ (∃(i : I) . bound(s, i))) ⟶ (∀(x : X) . substance(x) ⟶ Simple(part, x))
+∀(X, S : 𝒰) (stripped : S → Prop) (substantial, simple, composite : X → Prop) (remains : S → X → Prop) . (∃(s : S) . stripped(s)) ⟶ (∀(s : S) . stripped(s) ⟶ (∃(x : X) . substantial(x) ∧ remains(s,x))) ⟶ (∀(s : S) (x : X) . stripped(s) ⟶ remains(s,x) ⟶ ¬composite(x)) ⟶ (∀(x : X) . substantial(x) ⟶ ¬composite(x) ⟶ simple(x)) ⟶ (∃(x : X) . substantial(x) ∧ simple(x))
 ~~~
 
-**范围**　部分关系固定，不随情形而改。结论对实体全称，尚未证明存在实体。
+**范围**　康德括号内所言参《纯粹理性批判》AA III 302 第 2 至 4 行。这里推出有所余且所余单纯。正题还说每个复合实体都由单纯部分构成。
+
+## 在结论中重现的组合偶然性
+
+[GW 11，117–118 页](<https://hegel.idealismedition.com/text?work=gw-11#page-131>)
+
+> die Zufälligkeit der Zusammensetzung als Folge aufgeführt
+
+黑格尔将括号内「组合只是偶然关系」同末句「组合只是一种外在状态」连读。它在撤去一切组合时已经派上用场，末句又列为结果。
 
 ### 1514
 
-反例　[`jointRemovalMatters`](../../PhilosophyLean/HegelLogicSystem.lean#L3186)
+概念与条件　[`theClaimUsedAgainInTheConclusion`](../../PhilosophyLean/HegelLogicSystem.lean#L3074)
 
-可以各条联结分别都可撤却不能一并撤去，各物始终在场，有部分时总还有一条联结，且有物并不单纯。
+末句凭单纯性而立，单纯性的证明要能撤去组合，能撤去组合又用了组合是偶然关系这一点。若论证沿用其根据的前提，则证明单纯性和最后下结论时都已用到组合的偶然性。
 
 ~~~text
-∃(part, present, bound : 𝔹 → 𝔹 → Prop) . (∀(s, x : 𝔹) . present(s, x)) ∧ (∀(s, x, y : 𝔹) . present(s, x) ⟶ part(x, y) ⟶ (∃(i : 𝔹) . bound(s, i))) ∧ (∀(i : 𝔹) . ∃(s : 𝔹) . ¬bound(s, i)) ∧ ¬(∃(s : 𝔹) . ∀(i : 𝔹) . ¬bound(s, i)) ∧ ¬(∀(x : 𝔹) . Simple(part, x))
+∀(P : 𝒰) (presupposes : P → P → Prop) (conclusion, simplicity, removal, contingency : P) . presupposes(conclusion,simplicity) ⟶ presupposes(simplicity,removal) ⟶ presupposes(removal,contingency) ⟶ (∀(a, b, c : P) . presupposes(a,b) ⟶ presupposes(b,c) ⟶ presupposes(a,c)) ⟶ presupposes(simplicity,contingency) ∧ presupposes(conclusion,contingency)
 ~~~
 
-**范围**　两个情形各留一条。把「每条都有可撤的情形」换成「一个情形可撤全部」会改变结论。
+**范围**　依黑格尔把前后措辞读作同一要求。可同康德 AA III 302 第 2 至 9 行对读。
 
-## 从空间的可分性推到占据空间的实体
+## 反题把单纯的实体性部分放进空间
 
-[GW 11，118–119 页，反题第一步，参康德 AA III 301](<https://hegel.idealismedition.com/text?work=gw-11#page-133>)
+[GW 11，118–119 页](<https://hegel.idealismedition.com/text?work=gw-11#page-132>)
 
-> Versetzung der Substanzen in den Raum
+> Also nimmt das Einfache einen Raum ein
 
-反题把实体安置在空间里，以空间没有单纯部分来论实体。黑格尔指出，单把实体放进空间，尚未表明空间的这些规定触及实体的本性。下例写出从所占区域的分割走到实体分割所用的前提。
+依所引反题证明，每一部分占有一段空间。凡实在地占有空间者都含有彼此外在的杂多，因而复合。若先说第一部分是单纯的，就会对同一部分说它既单纯又复合。
 
 ### 1515
 
-推论　[`transferredDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L3202)
+推论　[`anAllegedlySimplePartOccupyingSpace`](../../PhilosophyLean/HegelLogicSystem.lean#L3086)
 
-若每区下有子区，又凡所占区域的每一个子区都有物的一部分恰好占据，则每一物都有部分。
+若每一个实体性部分都占有空间，凡实在地占有空间者自身都含有彼此外在的杂多，因而复合，单纯者又排除复合，那么这些实体性部分没有一个单纯。
 
 ~~~text
-∀(X, D : 𝒰) (part : X → X → Prop) (subregion : D → D → Prop) (place : X → D) . (∀(d : D) . ∃(e : D) . subregion(d, e)) ⟶ (∀(x : X) (d : D) . subregion(place(x), d) ⟶ (∃(y : X) . part(x, y) ∧ place(y) = d)) ⟶ (∀(x : X) . ¬Simple(part, x))
+∀(X : 𝒰) (substantialPart, occupiesSpace, manifold, composite, simple : X → Prop) . (∀(x : X) . substantialPart(x) ⟶ occupiesSpace(x)) ⟶ (∀(x : X) . occupiesSpace(x) ⟶ manifold(x)) ⟶ (∀(x : X) . manifold(x) ⟶ composite(x)) ⟶ (∀(x : X) . simple(x) ⟶ ¬composite(x)) ⟶ (∀(x : X) . substantialPart(x) ⟶ ¬simple(x))
 ~~~
 
-**范围**　须给同一物的部分。只说每一子区有物占据，可能给出的总是别物。未要求子区严格较小。
+**范围**　论域取这段论证所说的实在者。「占有空间者自身含有杂多」依所引反题的明文，参康德 AA III 301、303。
+
+## 若组合是外在关系，空间性也随之成了外在关系
+
+[GW 11，118–119 页](<https://hegel.idealismedition.com/text?work=gw-11#page-132>)
+
+> die Räumlichkeit, als in der allein die Zusammensetzung möglich seyn soll
+
+黑格尔追问前提的用法。反题先把组合称为外在关系，再从这关系只在空间中可能，推到实体自身的组成。按他对「外在」的理解，空间关系便还触不到实体的本性。
 
 ### 1516
 
-反例　[`occupationAlone`](../../PhilosophyLean/HegelLogicSystem.lean#L3214)
+概念与条件　[`whatIsExternalToTheSubstances`](../../PhilosophyLean/HegelLogicSystem.lean#L3096)
 
-可让各区都有占据者且各区可再分，给两种部分关系，起点的直接部分相同且确有其物。按第一种无物单纯，按第二种每个直接部分都单纯。
+若组合对实体外在，空间性是这种组合的条件，又依黑格尔的读法把这一外在性也归给它的空间条件，那么空间性同样对实体外在，因而没有规定实体的本性。
 
 ~~~text
-∃(place : List(𝔹) → List(𝔹)) (p, q : List(𝔹) → List(𝔹) → Prop) . (∀(d : List(𝔹)) . ∃(x : List(𝔹)) . place(x) = d) ∧ (∀(d : List(𝔹)) . ∃(e : List(𝔹)) . branches(d, e)) ∧ (∀(y : List(𝔹)) . p([], y) ↔ q([], y)) ∧ (∃(y : List(𝔹)) . q([], y)) ∧ (∀(x : List(𝔹)) . ¬Simple(p, x)) ∧ (∀(y : List(𝔹)) . q([], y) ⟶ Simple(q, y))
+∀(R : 𝒰) (externalToSubstance, determinesNature : R → Prop) (conditionOf : R → R → Prop) (composition, spatiality : R) . externalToSubstance(composition) ⟶ conditionOf(spatiality,composition) ⟶ (∀(r : R) . conditionOf(r,composition) ⟶ externalToSubstance(composition) ⟶ externalToSubstance(r)) ⟶ (∀(r : R) . externalToSubstance(r) ⟶ ¬determinesNature(r)) ⟶ externalToSubstance(spatiality) ∧ ¬determinesNature(spatiality)
 ~~~
 
-**范围**　位置和区域分法未变。第二种没有把更深子区的占据者也算作相应部分。
+**范围**　把外在性从组合移到空间条件是黑格尔批评中的一步。康德 AA III 305 所论的限定是现象及其可能条件。
 
-## 未意识到杂多与杂多绝不可能
+## 黑格尔所说的显微镜与康德反题第二句
 
-[康德 A437，AA III 303，对读黑格尔 GW 11，119 页](<https://www.korpora.org/Kant/aa03/303.html>)
+[康德 AA III 303，第 3 至 22 行。对读 GW 11，119 页](<https://www.korpora.org/Kant/aa03/303.html>)
 
 > von dem Nichtbewußtsein eines solchen Mannigfaltigen
 
-康德质疑从不曾意识到杂多推向杂多绝不可能。黑格尔在本页末用感官检查没有碰到单纯者来概述反题。两句话指向的推断不同。以下检验康德提到的那一步。
+黑格尔用显微镜和细刀至今未遇单纯者来概述反题。康德另论反题第二句时要求说明，任何可能直观中都不可能有杂多。没有意识到杂多并不足以给出这项证明。
 
 ### 1517
 
-反例　[`silentInspection`](../../PhilosophyLean/HegelLogicSystem.lean#L3274)
+概念与条件　[`whatWouldCertifyAbsoluteSimplicity`](../../PhilosophyLean/HegelLogicSystem.lean#L3145)
 
-不论预定检查多少次，均可有两份前此记录相同的历程，一份从无标记，另一份某处有标记。
+若证成绝对单纯须证成在对象的任何直观中都不可能有杂多，而单凭没有意识到杂多不能证成这种不可能，那么单凭这一知觉也不能证成绝对单纯。
 
 ~~~text
-∀(n : ℕ) . ∃(x, y : Trace) . record(n, x) = record(n, y) ∧ (∀(i : ℕ) . x(i) = false) ∧ (∃(j : ℕ) . y(j) = true)
+∀(P : 𝒰) (noManifoldNoticed, showsImpossibilityOfManifold, certifiesSimplicity : P → Prop) . (∀(p : P) . certifiesSimplicity(p) ⟶ showsImpossibilityOfManifold(p)) ⟶ (∀(p : P) . noManifoldNoticed(p) ⟶ ¬showsImpossibilityOfManifold(p)) ⟶ (∀(p : P) . noManifoldNoticed(p) ⟶ ¬certifiesSimplicity(p))
 ~~~
 
-**范围**　以头若干个二值结果代一次有限检查。未曾发现、在任何可能直观中都不可能和对象没有部分各有不同条件。
+**范围**　依康德 AA III 303 第 3 至 22 行，结论关乎知觉足以证明什么。黑格尔引显微镜和细刀时说的是感官未遇单纯者，见 GW 11 第 119 页。
 
-**相关校读证明**　[WdL.silenceAtAnyDepth](../companion/WdL.md#s4)
+**相关校读证明**　[WdL.manifoldInAnyAdmissibleIntuition](../companion/WdL.md#s4)
 
-## 将正反两套条件用于同一对象
+## 正题所留下的实体与反题中的空间部分
 
 [GW 11，116–120 页](<https://hegel.idealismedition.com/text?work=gw-11#page-133>)
 
 > die Trennung und directe Behauptung
 
-黑格尔把正题中组合的偶然性和反题中空间的连续性还原为量的两个环节各自单独被肯定。以下列出让两套条件在同一对象上不相容所需的联系。
+黑格尔指出，正题把组合的偶然性放进证明，反题把实体放进连续的空间。合看两段推论，须另标明正题留下的东西是否也受反题对空间中实在者的规定。
 
 ### 1518
 
-推论　[`conflictOnOneSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L3229)
+推论　[`whatItTakesToApplyBothArgumentsToTheSameThing`](../../PhilosophyLean/HegelLogicSystem.lean#L3109)
 
-至少有一个实体，每个实体在每种情形下都在场。当时在场的物若有部分，该情形就有某项联结。每个区域都有子区，凡属一物所占区域的子区都有该物的某个部分恰好占据它。则不存在一切联结都撤去的情形。
+按正题的条件，撤去一切组合仍有单纯的实体性东西留下。按反题的空间条件，空间中的这些部分都不能单纯。两边若沿用同一对单纯、复合规定，就有一个正题所得的单纯者不在反题所论的空间部分之列。
 
 ~~~text
-∀(X, D, S, I : 𝒰) (part : X → X → Prop) (substance : X → Prop) (present : S → X → Prop) (bound : S → I → Prop) (subregion : D → D → Prop) (place : X → D) . (∃(x : X) . substance(x)) ⟶ (∀(s : S) (x : X) . substance(x) ⟶ present(s, x)) ⟶ (∀(s : S) (x, y : X) . present(s, x) ⟶ part(x, y) ⟶ (∃(i : I) . bound(s, i))) ⟶ (∀(d : D) . ∃(e : D) . subregion(d, e)) ⟶ (∀(x : X) (d : D) . subregion(place(x), d) ⟶ (∃(y : X) . part(x, y) ∧ place(y) = d)) ⟶ ¬(∃(s : S) . ∀(x : I) . ¬bound(s, x))
+∀(X, S : 𝒰) (stripped : S → Prop) (substantial, simple, composite : X → Prop) (remains : S → X → Prop) (spatialPart, occupiesSpace, manifold : X → Prop) . (∃(s : S) . stripped(s)) ⟶ (∀(s : S) . stripped(s) ⟶ (∃(x : X) . substantial(x) ∧ remains(s,x))) ⟶ (∀(s : S) (x : X) . stripped(s) ⟶ remains(s,x) ⟶ ¬composite(x)) ⟶ (∀(x : X) . substantial(x) ⟶ ¬composite(x) ⟶ simple(x)) ⟶ (∀(x : X) . spatialPart(x) ⟶ occupiesSpace(x)) ⟶ (∀(x : X) . occupiesSpace(x) ⟶ manifold(x)) ⟶ (∀(x : X) . manifold(x) ⟶ composite(x)) ⟶ (∀(x : X) . simple(x) ⟶ ¬composite(x)) ⟶ (∃(x : X) . substantial(x) ∧ simple(x) ∧ ¬spatialPart(x))
 ~~~
 
-**范围**　实体的存在、两侧谈同一对象且用同一部分关系都很要紧。没有从空间可分直接否定一切实体。
+**范围**　两段的共同用语使这一推断成立。论域的分别可同康德 AA III 304 至 305 页给正题、反题所加的说明对读。
 
-## 可再分与分毕
+## 分割仍是可分，所到之处还有分割的可能
 
-[GW 11，120 页](<https://hegel.idealismedition.com/text?work=gw-11#page-134>)
+[GW 11，119–120 页](<https://hegel.idealismedition.com/text?work=gw-11#page-134>)
 
 > das Theilen bleibt Theilbarkeit
 
-连续性中作为最后单元的一被扬弃，分割仍是可分的可能。把一层记录理解为一次有限划分，问是否已确定一条完整延续。
+按连续性说，作为单个的一只是被扬弃的环节。分割没有实际达到原子。按离散性说，诸一又全都相等，这种相等已经含有连续性。
 
 ### 1519
 
-例证　[`noLastDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L3283)
+推论　[`divisionWithoutAnUltimateAtom`](../../PhilosophyLean/HegelLogicSystem.lean#L3155)
 
-每一历程的任意有限段都有不同历程与它记录相同。但若另一历程在所有有限层都相同，它就是原历程。
+若连续量的每一段都可能再分出仍属连续量的一段，而不可分者没有可能的真部分，那么随取一段，都可指出一个可能分出的部分，它本身仍非不可分。
 
 ~~~text
-∀(x : Trace) . (∀(n : ℕ) . ∃(y : Trace) . y ≠ x ∧ record(n, y) = record(n, x)) ∧ (∀(y : Trace) . (∀(n : ℕ) . record(n, y) = record(n, x)) ↔ y = x)
+∀(X : 𝒰) (withinContinuum, indivisible : X → Prop) (possiblePart : X → X → Prop) . (∀(x : X) . withinContinuum(x) ⟶ (∃(y : X) . possiblePart(y,x) ∧ withinContinuum(y))) ⟶ (∀(x : X) . indivisible(x) ⟶ (∀(y : X) . ¬possiblePart(y,x))) ⟶ (∀(x : X) . withinContinuum(x) ⟶ (∃(y : X) . possiblePart(y,x) ∧ ¬indivisible(y)))
 ~~~
 
-**范围**　每层各有对照者和一个对照者在每层都相同，量词次序不同。模型以无限的是非序列作全部可能延续。
+**范围**　关系表示可以分出真部分。对所得者再用一次可分的前提，两次都保留可能的语气。
 
-## 连续量与离散量各含两个环节
+## 连续量和离散量各有两个环节
 
 [GW 11，121–122 页](<https://hegel.idealismedition.com/text?work=gw-11#page-136>)
 
 > jede dieser Größen beyde Momente
 
-称某量连续或离散，是把一个环节放在前面。黑格尔要求在每一种量中都看见两个环节。以下用一次区分与每一支仍有的多种延续来读。
+两种量的分别在于哪个环节作根本规定。连续量在自身之外展开，保留了一的可能。离散量的许多一有相同的单位，连续性正在其中。
 
 ### 1520
 
-例证　[`twoAspects`](../../PhilosophyLean/HegelLogicSystem.lean#L3315)
+推论　[`bothMagnitudesContainBothMoments`](../../PhilosophyLean/HegelLogicSystem.lean#L3178)
 
-任取一条历程与层数，其同记录范围可恰分成下层两个记录不同的范围，同时每条历程在下层仍有不同历程同记录。
+若连续量在连续中有立一的可能，离散量在离散中有共同单位，前者的可能性给出离散环节，后者的共同单位给出连续环节，那么任一类量都有连续和离散两项。
 
 ~~~text
-∀(x : Trace) (n : ℕ) . ∃(y : Trace) . record(n + 1, x) ≠ record(n + 1, y) ∧ (∀(z : Trace) . record(n, z) = record(n, x) ↔ record(n + 1, z) = record(n + 1, x) ∨ record(n + 1, z) = record(n + 1, y)) ∧ (∀(z : Trace) . ∃(w : Trace) . w ≠ z ∧ record(n + 1, w) = record(n + 1, z))
+∀(X : 𝒰) (continuousMagnitude, discreteMagnitude, hasContinuity, hasDiscretion, hasCommonUnit, makesOnePossible : X → Prop) . (∀(x : X) . continuousMagnitude(x) ⟶ hasContinuity(x) ∧ makesOnePossible(x)) ⟶ (∀(x : X) . discreteMagnitude(x) ⟶ hasDiscretion(x) ∧ hasCommonUnit(x)) ⟶ (∀(x : X) . makesOnePossible(x) ⟶ hasDiscretion(x)) ⟶ (∀(x : X) . hasCommonUnit(x) ⟶ hasContinuity(x)) ⟶ (∀(x : X) . continuousMagnitude(x) ∨ discreteMagnitude(x) ⟶ hasContinuity(x) ∧ hasDiscretion(x))
 ~~~
 
-**范围**　每步两个分支来自表示法。没有把原文连续性归结为这两支或推出实数连续统。
+**范围**　前后两个推论各有自己的根据，分别用到一的可能和诸一的相等。
+
+## 空间中处处可立一
+
+[GW 11，112、122 页](<https://hegel.idealismedition.com/text?work=gw-11#page-136>)
+
+> daß das Eins allenthalben an ihnen gesetzt werde
+
+这并非泛说此处也可有他物，例如石头所在处可以有一棵树。能处处立一，在于一的原则已经保存在连续量自身。
 
 ### 1521
 
-推论　[`divisionWithin`](../../PhilosophyLean/HegelLogicSystem.lean#L3298)
+概念与条件　[`onePossibleThroughoutTheContinuum`](../../PhilosophyLean/HegelLogicSystem.lean#L3167)
 
-在当前记录上添一个标记所得的每个直接分支，恰好可由一个仍属原范围的历程在下一层实现。
+若连续量保留一的原则，有此原则便能在其中任一处立一，那么连续量中没有一处可从这种可能中除去。
 
 ~~~text
-∀(x : Trace) (n : ℕ) (ys : List(𝔹)) . branches(record(n, x), ys) ↔ (∃(z : Trace) . record(n, z) = record(n, x) ∧ record(n + 1, z) = ys)
+∀(X, P : 𝒰) (continuous, retainsPrincipleOfOne : X → Prop) (placeIn, canSetOneAt : P → X → Prop) . (∀(x : X) . continuous(x) ⟶ retainsPrincipleOfOne(x)) ⟶ (∀(x : X) . retainsPrincipleOfOne(x) ⟶ (∀(p : P) . placeIn(p,x) ⟶ canSetOneAt(p,x))) ⟶ (∀(x : X) . continuous(x) ⟶ ¬(∃(p : P) . placeIn(p,x) ∧ ¬canSetOneAt(p,x)))
 ~~~
 
-**范围**　最新标记放在表头。允许全部二值历程，故不存在无法延续的分支。
+**范围**　以位置写出「处处」的范围。这里谈的是可立一，连续量并未预先分成许多个一。
 
-## 在统一内划界
+## 一在诸一的统一上成为界限
 
 [GW 11，122–123 页](<https://hegel.idealismedition.com/text?work=gw-11#page-137>)
 
 > das Eins wird an der Einheit zur Grenze
 
-一有所扩展，才能在统一上成为界限。它把许多一包举在内，其外又仍是同类的延续。下面逐层比较描述界限所需的资料。
+许多一若只合而为一，便仍是连续量。离散量还有否定这一面。这时一就成为统一上的界限，圈定的正是有共同单位的许多一。
 
 ### 1522
 
-推论　[`boundaryExactly`](../../PhilosophyLean/HegelLogicSystem.lean#L3337)
+推论　[`aLimitOnTheContinuityOfTheMany`](../../PhilosophyLean/HegelLogicSystem.lean#L3205)
 
-用第 m 层的实际记录能辨认是否与指定历程同属第 n 层，恰当且仅当 m 不小于 n。
+若离散量以一为原则，一又是落在统一上的否定，依此处对界限的说明，则对每个离散量都能指出这个一，它也就是统一上的界限。
 
 ~~~text
-∀(x : Trace) (n, m : ℕ) . (∃(q : {d : List(𝔹) | ∃(z : Trace) . record(m, z) = d} → Prop) . ∀(z : Trace) . q(achieved(record(m), z)) = (record(n, z) = record(n, x))) ↔ n ≤ m
+∀(X, L : 𝒰) (discrete : X → Prop) (itsOne, negatesAtUnity, isLimitOn : L → X → Prop) . (∀(x : X) . discrete(x) ⟶ (∃(l : L) . itsOne(l,x))) ⟶ (∀(l : L) (x : X) . itsOne(l,x) ⟶ negatesAtUnity(l,x)) ⟶ (∀(l : L) (x : X) . itsOne(l,x) ⟶ negatesAtUnity(l,x) ⟶ isLimitOn(l,x)) ⟶ (∀(x : X) . discrete(x) ⟶ (∃(l : L) . itsOne(l,x) ∧ isLimitOn(l,x)))
 ~~~
 
-**范围**　第零层把所有历程放在一起。层次的精细关系在此可以严格比较。
+**范围**　第二项说到的是用一来规定诸一的连续性这一步。界限的所依仍是这种连续性。
+
+## 界限把诸一包括在内，连续性又越出界限
+
+[GW 11，123–125 页](<https://hegel.idealismedition.com/text?work=gw-11#page-137>)
+
+> die über die Grenze und diß Eins hinausgeht
+
+界限本身作为一而同自身发生关系，因而可以围住诸一。所限的有作为连续性仍通到这个一之外。下面将由一所围住的许多一说成数目。
 
 ### 1523
 
-例证　[`enclosingOne`](../../PhilosophyLean/HegelLogicSystem.lean#L3354)
+概念与条件　[`continuityExtendsBeyondAnEnclosingLimit`](../../PhilosophyLean/HegelLogicSystem.lean#L3216)
 
-任到下一层，界内仍有异于原历程的同记录者，界外也有一条历程，且这一内一外在上一层同记录。
+若一界限圈住的量中有一项属于这连续性，越出它仍有一项属于同一连续性，且越出者不在所圈之内，则有相异的内外两项同属这一个连续性。
 
 ~~~text
-∀(x : Trace) (n : ℕ) . ∃(u, v : Trace) . u ≠ x ∧ record(n + 1, u) = record(n + 1, x) ∧ Limit(λ(z : Trace) . record(n + 1, z) = record(n + 1, x), x, v) ∧ record(n, u) = record(n, v)
+∀(X, L, U : 𝒰) (limitOn : L → X → Prop) (encloses, beyond : L → U → Prop) (belongsToContinuity : U → X → Prop) . (∀(l : L) (x : X) . limitOn(l,x) ⟶ (∃(i : U) . encloses(l,i) ∧ belongsToContinuity(i,x))) ⟶ (∀(l : L) (x : X) . limitOn(l,x) ⟶ (∃(j : U) . beyond(l,j) ∧ belongsToContinuity(j,x))) ⟶ (∀(l : L) (i : U) . beyond(l,i) ⟶ ¬encloses(l,i)) ⟶ (∀(l : L) (x : X) . limitOn(l,x) ⟶ (∃(i, j : U) . encloses(l,i) ∧ ¬encloses(l,j) ∧ belongsToContinuity(i,x) ∧ belongsToContinuity(j,x) ∧ i ≠ j))
 ~~~
 
-**范围**　可继续分的内侧和并未被消灭的外侧在同一次构造中取得。
+**范围**　取有所圈定的量，用内外两项说明原文所说「包括」和「越出」的关系。
+
+## 诸一共有的单位
+
+[GW 11，121、125–126 页](<https://hegel.idealismedition.com/text?work=gw-11#page-139>)
+
+> dieselbe Einheit haben
+
+离散量的连续性见于每一份都是同一个单位。数中的一既是单位，也扩展成多数。单位相同才可把这些份合起来说有多少。
 
 ### 1524
 
-概念与条件　[`manyOnes`](../../PhilosophyLean/HegelLogicSystem.lean#L289)
+辅助引理　[`theSameUnitInTheMany`](../../PhilosophyLean/HegelLogicSystem.lean#L292)
 
-同一单位的有限多份中，任意两个不同位置可由指定编号划开，但在两处所取的单位相同。
+若每一份都以同一个一为单位，那么任取其中两份，它们的单位相同。
 
 ~~~text
-∀(F : 𝒰) (u : F) (n : ℕ) (i, j : Fin(n)) . i ≠ j ⟶ Limit(λ(k : Fin(n)) . k = i, i, j) ∧ Copies(u, n, i) = Copies(u, n, j)
+∀(U, I : 𝒰) (unitOf : I → U) (u : U) . (∀(i : I) . unitOf(i) = u) ⟶ (∀(i, j : I) . unitOf(i) = unitOf(j))
 ~~~
 
-**范围**　编号和单位分属不同类型。空集或只有一个位置时找不到这样的两个见证。
+**范围**　单位相同是离散量中连续的一面。份和作为单位的一分开来写。
 
-## 从有界限的量进入数的规定
+## 量有了界限就是定量
 
 [GW 11，123–124 页](<https://hegel.idealismedition.com/text?work=gw-11#page-138>)
 
-> Quantität mit einer Bestimmtheit oder Grenze
+> an der continuirlichen ist die Grenze als Grenze der Continuität
 
-从量进入定量，先是有一界限，进而问怎样达到数这一更充分的规定。这里检验已选定的一支是否由它的内外之分确定。
+连续量的界限在其连续性上，离散量的界限则是在原先无差别的多数上的否定。两者到了成为定量这一步，都由量内在的一来规定。
 
 ### 1525
 
-推论　[`determinedCut`](../../PhilosophyLean/HegelLogicSystem.lean#L3509)
+概念与条件　[`howEachMagnitudeBecomesAQuantum`](../../PhilosophyLean/HegelLogicSystem.lean#L3362)
 
-下一层指定的支内有别的历程，内外有上一层同记录者。任一划分与它有完全相同的有向界限对，恰在成员逐一相同之时。上一层记录却无法辨认此支。
-
-~~~text
-∀(x : Trace) (n : ℕ) . (∃(u, v : Trace) . u ≠ x ∧ cell(x, n + 1, u) ∧ Limit(cell(x, n + 1), x, v) ∧ record(n, u) = record(n, v)) ∧ (∀(p : Trace → Prop) . (∀(a, b : Trace) . Limit(cell(x, n + 1), a, b) ↔ Limit(p, a, b)) ↔ SameContent(cell(x, n + 1), p)) ∧ ¬(∃(q : {d : List(𝔹) | ∃(z : Trace) . record(n, z) = d} → Prop) . ∀(z : Trace) . q(achieved(record(n), z)) = cell(x, n + 1, z))
-~~~
-
-**范围**　结合了内外见证、界限的刻画和材料不足三个结论。证明没有规定应选哪一支。
-
-### 1526
-
-推论　[`noPrivilegedCut`](../../PhilosophyLean/HegelLogicSystem.lean#L3523)
-
-每条历程在下一层仍有同记录的他者，指定的当前范围可分为包含原历程的一支和同出本层的另一支，两支不交且穷尽。
+若界定连续性和界定多数都使量有界限，依有界限的量即定量，给定这两种界限中的任何一种都得到定量。
 
 ~~~text
-∀(x : Trace) (n : ℕ) . (∀(a : Trace) . ∃(b : Trace) . b ≠ a ∧ cell(a, n + 1, b)) ∧ (∃(y : Trace) . cell(x, n, y) ∧ (∀(z : Trace) . ¬(cell(x, n + 1, z) ∧ cell(y, n + 1, z))) ∧ (∀(z : Trace) . cell(x, n, z) ↔ cell(x, n + 1, z) ∨ cell(y, n + 1, z)))
+∀(X, L : 𝒰) (limitsContinuity, limitsMany, limitOn : L → X → Prop) (quantum : X → Prop) . (∀(l : L) (x : X) . limitsContinuity(l,x) ∨ limitsMany(l,x) ⟶ limitOn(l,x)) ⟶ (∀(x : X) . quantum(x) ↔ (∃(l : L) . limitOn(l,x))) ⟶ (∀(x : X) . (∃(l : L) . limitsContinuity(l,x)) ∨ (∃(l : L) . limitsMany(l,x)) ⟶ quantum(x))
 ~~~
 
-**范围**　定理给出另一支和可再分性，没有作所有选择之间无偏好的价值判断。
+**范围**　对应第 124 页初说定量的两种情况。到定量有了充分的规定，才说它是数。
 
-**相关校读证明**　[WdL.anyAlphabet](../companion/WdL.md#s5)
-
-## 数中单位与数目的关系
+## 被包括的许多一构成数目，数目本身又划定这个数
 
 [GW 11，125–126 页](<https://hegel.idealismedition.com/text?work=gw-11#page-140>)
 
-> Diese Vielen machen die Anzahl der Zahl aus
+> die Anzahl macht selbst diese Begrenzung aus
 
-许多一合成划界的一，作为相同的单位又使数目可说。固定何层算一份，以代表清单逐条检查，界内的每个延续都须恰被计一次，界外一次都不计。
+数以一为单位。数目是这样的单位有多少。说一个十、一个百时，许多一既在界限之内，又正构成这一界限。
+
+### 1526
+
+辅助引理　[`theManyAreTheBoundaryOfTheNumber`](../../PhilosophyLean/HegelLogicSystem.lean#L3375)
+
+以同一单位重复若干份来表示数。以内含的份数为数目，那么两份列举的数目相同，当且仅当重复的次数相同。
+
+~~~text
+∀(U : 𝒰) (unit : U) (m, n : ℕ) . len(List.replicate(m,unit)) = len(List.replicate(n,unit)) ↔ m = n
+~~~
+
+**范围**　有限列举以长度表示数目，下文还要把这样所得的整个数当作一个单位。
+
+**相关校读证明**　[WdL.oneNumberAndItsUnits](../companion/WdL.md#s5)
+
+## 一个十与十个一
+
+[GW 11，126 页](<https://hegel.idealismedition.com/text?work=gw-11#page-140>)
+
+> Die Zahl hat also zu ihren Momenten die Einheit und die Anzahl
+
+说「一个十」时，把内含十个一的数再当作一。展开这个一，数目又是十。这样可在一次计数中分辨 Einheit 与 Anzahl。
 
 ### 1527
 
-推论　[`splitMark`](../../PhilosophyLean/HegelLogicSystem.lean#L3552)
+例证　[`oneTenAndTenOnes`](../../PhilosophyLean/HegelLogicSystem.lean#L3395)
 
-每个范围都能选另一支，使下层两支对每个延续的零一标记相加恰等于本层标记。
+把十个一合计为一个十，按十来计只有一份，把这份展开按原来的单位计则有十份。
 
 ~~~text
-∀(x : Trace) (n : ℕ) . ∃(y : Trace) . ∀(z : Trace) . mark(x, n + 1, z) + mark(y, n + 1, z) = mark(x, n, z)
+∀(U : 𝒰) (u : U) . len(List.replicate(1,List.replicate(10,u))) = 1 ∧ len(List.join(List.replicate(1,List.replicate(10,u)))) = 10
 ~~~
 
-**范围**　这里相加有效依赖互不重叠且无遗漏，不能照搬给任意两个相交范围。
+**范围**　前后用的单位不同，合看见出「一个十」的两层说法。
+
+## 数目使一个十和一个百有别
+
+[GW 11，126–127 页](<https://hegel.idealismedition.com/text?work=gw-11#page-140>)
+
+> die Unterscheidung der Zahl von andern
+
+十和百都可说是一个。把各自所含的许多一数出来，两个数的区别就已经在它们自己之内。
 
 ### 1528
 
-推论　[`countCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L3640)
+例证　[`theDeterminateCountWithinTheNumber`](../../PhilosophyLean/HegelLogicSystem.lean#L3434)
 
-用第 m 层的份组成这样一张有限清单以恰好覆盖第 n 层的指定范围，恰当且仅当 m 不小于 n。
+一个十和一个百各作为整体来数，份数相同。按它们内部同样的单位来数，份数有别。
 
 ~~~text
-∀(x : Trace) (n, m : ℕ) . (∃(xs : List(Trace)) . covers(x, n, m, xs)) ↔ n ≤ m
+∀(U : 𝒰) (u : U) . len(List.replicate(1,List.replicate(10,u))) = len(List.replicate(1,List.replicate(100,u))) ∧ len(List.replicate(10,u)) ≠ len(List.replicate(100,u))
 ~~~
 
-**范围**　成立的是与这些记录相合的整份覆盖。未许可将较大一份切去一部后仍算同层一份。
+**范围**　用原文的两个数作例。这里相同的是把一个整体计作一份。
+
+## 十个十合为一个百
+
+[GW 11，126 页](<https://hegel.idealismedition.com/text?work=gw-11#page-140>)
+
+> im Zehen, im Hundert
+
+同一确定的数目可按先前的一来计，也可以十为单位计。两个数目在一个百中合到一起。
 
 ### 1529
 
-推论　[`divisionCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3568)
+例证　[`aHundredAsTenTens`](../../PhilosophyLean/HegelLogicSystem.lean#L3403)
 
-比原来细 k 层时，存在恰好覆盖的清单，长度是二的 k 次方。
+十个十展开后同一百个一的数目相等，按十为单位数则只有十份。
 
 ~~~text
-∀(x : Trace) (n, k : ℕ) . ∃(xs : List(Trace)) . covers(x, n, n + k, xs) ∧ len(xs) = 2 ^ k
+∀(U : 𝒰) (u : U) . len(List.join(List.replicate(10,List.replicate(10,u)))) = len(List.replicate(100,u)) ∧ len(List.replicate(10,List.replicate(10,u))) = 10
 ~~~
 
-**范围**　指数底数二依赖每次二分，不来自「数」的概念。此条先构造一张。
+**范围**　以十、百两例作一次换算，说明把一个数作单位时数目的变化。
+
+## 用同一个单位计两组数目
+
+[GW 11，126、131–132 页](<https://hegel.idealismedition.com/text?work=gw-11#page-146>)
+
+> als Anzahl einer und derselben Einheit
+
+外延量的界限本身就是许多一。计入前后各一组时，两组的一相同，合在一起的数目可由两次数目相加而得。
 
 ### 1530
 
-辅助引理　[`exchangeCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3587)
+辅助引理　[`joiningNumbersOfOneUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L3412)
 
-两份有限清单按同层记录相合统计配对数，先查任一张结果相同。
+把同一单位的 m 份和 n 份顺次列在一起，所得正是以这一单位列出的 m 加 n 份。
 
 ~~~text
-∀(m : ℕ) (xs, ys : List(Trace)) . matchCount(m, ys, xs) = matchCount(m, xs, ys)
+∀(U : 𝒰) (u : U) (m, n : ℕ) . List.replicate(m,u) ++ List.replicate(n,u) = List.replicate(m+n,u)
 ~~~
 
-**范围**　即使两张都不合乎覆盖要求也成立。重复的条目按出现次数算。
+**范围**　两组同用一个单位。这里相加的是份数。
+
+## 单位既定时，内含的数目定出外延量
+
+[GW 11，126、131–132 页](<https://hegel.idealismedition.com/text?work=gw-11#page-145>)
+
+> Das Quantum hat seine Bestimmtheit als Grenze in der Anzahl
+
+取共同的单位，外延量的界限落在这样的单位有多少。把一个较大的单位还原成原先的若干个一，可以具体说明何时两次数目必相同。
 
 ### 1531
 
-推论　[`countUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L3613)
+推论　[`whichCountIsFixedByTheUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L3424)
 
-同一范围、同一层的两张合格清单长度相等。
+若大单位固定含有正数个原单位，那么两批按原单位展开的总份数相等，恰在所含大单位数目相等时。
 
 ~~~text
-∀(x : Trace) (n, m : ℕ) (xs, ys : List(Trace)) . covers(x, n, m, xs) ⟶ covers(x, n, m, ys) ⟶ len(xs) = len(ys)
+∀(U : 𝒰) (u : U) (m, a, b : ℕ) . 0 < m ⟶ (len(List.join(List.replicate(a,List.replicate(m,u)))) = len(List.join(List.replicate(b,List.replicate(m,u)))) ↔ a = b)
 ~~~
 
-**范围**　代表历程和排列可以不同。结合前面的构造才得所有合格清单的确切数目。
+**范围**　大单位含正数份是乘法消去的条件。式中只计有限多份。
 
-## 换算单位时数目也变
+## 同一量按不同单位来数
 
-[GW 11，124–127、179–182 页](<https://hegel.idealismedition.com/text?work=gw-11#page-140>)
+[GW 11，126、180–181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-194>)
 
-> dem Eins als der Einheit
+> der Unterschied der Einheit und der Anzahl
 
-把单位的一和有多少个一分开后，可以比较同一范围用不同单位来计，与同一单位下合并两个数目。
+单位与数目本是数自身的两个环节。到直接比，两者可以分别由比的两边承担。这里先把若干个旧单位合成一个新单位，写出相应的数目。
 
 ### 1532
 
-例证　[`differentUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L3663)
+推论　[`increasingTheUnitChangesTheCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3448)
 
-任给基准 x、范围 n、层差 k 和单位值 u，可在 n 加 k 这一层和再细一层，各列一张恰好覆盖同一指定范围的清单。细层的份数严格更多，粗层单位值取两倍 u、细层取 u 时，总值相等。
+以 k 个旧单位作一个新单位，取 n 个新单位同取 k 乘 n 个旧单位所得相等。若 k 大于一且 n 为正，则用旧单位计的份数严格更多。
 
 ~~~text
-∀(x : Trace) (n, k, u : ℕ) . ∃(xs, ys : List(Trace)) . covers(x, n, n + k, xs) ∧ covers(x, n, n + (k + 1), ys) ∧ len(xs) < len(ys) ∧ measured(u + u, len(xs)) = measured(u, len(ys))
+∀(u, k, n : ℕ) . 1 < k ⟶ 0 < n ⟶ measured(u · k,n) = measured(u,k · n) ∧ n < k · n
 ~~~
 
-**范围**　单位值作为任意自然数给定，零也允许。份数增加来自清单长度，未借用正单位约去。
+**范围**　合并单位是数例中的做法。两个大小条件只用于严格比较份数。
+
+## 同一单位下分计与合计
+
+[GW 11，126、131–132、180–181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-140>)
+
+> eine Anzahl solcher Einheiten
+
+数目是同一单位有多少。度量时若每一份计同一个值，分开计再相加同合计相符。
 
 ### 1533
 
-推论　[`sameUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L297)
+辅助引理　[`sameUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L304)
 
-以同一单位值乘合并的份数，等于分别测两批再相加。
+同一单位乘两个数目的和，等于分别乘两个数目后相加。
 
 ~~~text
 ∀(u, a, b : ℕ) . measured(u, a + b) = measured(u, a) + measured(u, b)
 ~~~
 
-**范围**　自然数分配律。没有检验两批是否重叠或实际测量对象能否相加。
+**范围**　自然数的分配律。下文换算比中的单位时还要用到。
 
-## 圆上各点等距与半径的数值
+## 用圆周各点与中心等距来规定圆
 
-[GW 11，127–128 页，圆例](<https://hegel.idealismedition.com/text?work=gw-11#page-142>)
+[GW 11，127–128 页](<https://hegel.idealismedition.com/text?work=gw-11#page-142>)
 
-> Gleichheit der Entfernung
+> auf der Gleichheit der Entfernung
 
-圆可用各点与中心等距来规定，这一比较无须给定半径的数值。以下试验保留等距、大小、加法以后是否只剩一种读数。
+几何学比较距离、边和角。黑格尔举圆为例，只要各点离中心相等，就已给出这里所需的规定，无须先写一个半径数值。
 
 ### 1534
 
-推论　[`sameComparisons`](../../PhilosophyLean/HegelLogicSystem.lean#L3678)
+推论　[`theCircleWithoutANumericalRadius`](../../PhilosophyLean/HegelLogicSystem.lean#L3457)
 
-两套读数作相等比较逐对一致，恰在各能从另一套实际出现的数值通过函数恢复时。
+若圆周上有一点，则任取圆周两点都离中心等远，恰在有同一个距离为各点所共有时。
 
 ~~~text
-∀(X : 𝒰) (d, e : X → ℕ) . (∀(x, y : X) . comparisons(d, x, y) ↔ comparisons(e, x, y)) ↔ (∃(f : {u : ℕ | ∃(x : X) . d(x) = u} → ℕ) . ∀(x : X) . f(achieved(d, x)) = e(x)) ∧ (∃(g : {u : ℕ | ∃(x : X) . e(x) = u} → ℕ) . ∀(x : X) . g(achieved(e, x)) = d(x))
+∀(P, D : 𝒰) (onCircle : P → Prop) (distanceFromCentre : P → D) . (∃(p : P) . onCircle(p)) ⟶ ((∀(p, q : P) . onCircle(p) ⟶ onCircle(q) ⟶ distanceFromCentre(p) = distanceFromCentre(q)) ↔ (∃(r : D) . (∀(p : P) . onCircle(p) ⟶ distanceFromCentre(p) = r)))
 ~~~
 
-**范围**　只问等值分组，不要求变换保序。未出现的值上也无须定义变换。
+**范围**　取一点的距离即可给出这个共同量，只用相等关系。式中单取等距这项规定，没有把圆周定义为全部等距点。
+
+## 三角形与四边形的边数
+
+[GW 11，128 页](<https://hegel.idealismedition.com/text?work=gw-11#page-142>)
+
+> Dreyeck, Viereck, ist die Zahl erforderlich
+
+等边、等角、等距都是比较。接着圆的例子，黑格尔又举三角形、四边形，指出规定这些图形还要用到数。
 
 ### 1535
 
-例证　[`comparisonsWithoutMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L3694)
+例证　[`triangleAndQuadrilateralRequireANumber`](../../PhilosophyLean/HegelLogicSystem.lean#L3471)
 
-任给一套读数，可另取一套，保留所有相等比较、严格大小和三项相加关系，原来为正的每一个数却都改变。
+若三角形的边数是三，四边形的边数是四，则三角形的边数较少，两种图形可由此区别。
 
 ~~~text
-∀(X : 𝒰) (d : X → ℕ) . ∃(e : X → ℕ) . (∀(x, y : X) . comparisons(d, x, y) ↔ comparisons(e, x, y)) ∧ (∀(x, y : X) . d(x) < d(y) ↔ e(x) < e(y)) ∧ (∀(x, y, z : X) . d(z) = d(x) + d(y) ↔ e(z) = e(x) + e(y)) ∧ (∀(x : X) . 0 < d(x) ⟶ d(x) ≠ e(x))
+∀(S, E : 𝒰) (sides : S → List(E)) (triangle, quadrilateral : S → Prop) . (∀(x : S) . triangle(x) ⟶ len(sides(x)) = 3) ⟶ (∀(x : S) . quadrilateral(x) ⟶ len(sides(x)) = 4) ⟶ (∀(x, y : S) . triangle(x) ⟶ quadrilateral(y) ⟶ len(sides(x)) < len(sides(y)) ∧ x ≠ y)
 ~~~
 
-**范围**　把读数加倍。若全为零，末项不保证发生任何改变。
+**范围**　每边计一次。原文举例是为指出规定图形时用到的数。
 
-**相关校读证明**　[WdL.normalizedScale](../companion/WdL.md#s6)
+**相关校读证明**　[WdL.equidistanceWhenTheUnitChanges](../companion/WdL.md#s6)
 
-## 数与运算的选定
+## 计算所用的联系从何而来
 
 [GW 11，128–129 页](<https://hegel.idealismedition.com/text?work=gw-11#page-143>)
 
 > durch die Reflexion selbst in ihn hineingelegt
 
-数之间采取什么关系，要经反思带入。给出两个数以后，选定运算的根据与运算所得的结果分开处理。
+在数的单位看来，和哪些单位联结以及怎样联结都在它以外。黑格尔以此说明算术的分析性质，计算处理的是反思放入数中的规定。
 
 ### 1536
 
-反例　[`operationNotFixed`](../../PhilosophyLean/HegelLogicSystem.lean#L3715)
+概念与条件　[`theRelationsUsedInCalculation`](../../PhilosophyLean/HegelLogicSystem.lean#L3485)
 
-有两种自然数二元运算都可交换，固定第一项时都随第二项严格增加，却在每一对输入上都给出不同结果。
+若计算处理的数的联系由反思放入，而作为数的单位对这种联结漠然，则在计算所用的联系中，没有一种由这些单位自身要求这样联结。
 
 ~~~text
-∃(f, g : ℕ → ℕ → ℕ) . (∀(x, y : ℕ) . f(x, y) = f(y, x) ∧ g(x, y) = g(y, x)) ∧ (∀(x, y, z : ℕ) . y < z ⟶ f(x, y) < f(x, z) ∧ g(x, y) < g(x, z)) ∧ (∀(x, y : ℕ) . f(x, y) ≠ g(x, y))
+∀(R, C : 𝒰) (uses : C → R → Prop) (calculation : C → Prop) (numericalRelation, introducedByReflection, requiredByUnits : R → Prop) . (∀(c : C) (r : R) . calculation(c) ⟶ uses(c,r) ⟶ numericalRelation(r)) ⟶ (∀(r : R) . numericalRelation(r) ⟶ introducedByReflection(r)) ⟶ (∀(r : R) . introducedByReflection(r) ⟶ ¬requiredByUnits(r)) ⟶ (∀(c : C) . calculation(c) ⟶ ¬(∃(r : R) . uses(c,r) ∧ requiredByUnits(r)))
 ~~~
 
-**范围**　两输入各加三后再分别作和与积。限制到大于二避免偶然相等。
+**范围**　这里所论的是联结的选取。第三项取黑格尔对数的一的说明，计算既定后结果如何另当别论。
 
-## 用数表示思想关系
+## 若计算是这样一种思维，读写也是
 
-[GW 11，129–130 页](<https://hegel.idealismedition.com/text?work=gw-11#page-144>)
+[GW 11，130 页](<https://hegel.idealismedition.com/text?work=gw-11#page-144>)
 
-> ihre Darstellung in Zahlen
+> Aber Lesen, Schreiben u.s.f. ist eben so sehr Denken
 
-黑格尔质疑用数表示丰富思想规定的办法。给每项规定配一个不同数码可以分辨它们。要据数码恢复它们自身的联系，另须说明如何建立这种对应。
+黑格尔引述把计算说成用同一性规定相对的多数。他承认按这个理由计算可算思维，并指出读与写也符合这条理由。
 
 ### 1537
 
-推论　[`preserveRelations`](../../PhilosophyLean/HegelLogicSystem.lean#L3734)
+概念与条件　[`calculationReadingAndWriting`](../../PhilosophyLean/HegelLogicSystem.lean#L3497)
 
-任何给定二元关系都能改写成对应编号之间的关系，恰当且仅当不同对象编号不同。
+若用同一性规定相对的多数就算思维，计算、读和写又都做了这件事，那么三者都算思维。
 
 ~~~text
-∀(X : 𝒰) (code : X → ℕ) . (∀(rel : X → X → Prop) . ∃(r : ℕ → ℕ → Prop) . ∀(a, b : X) . r(code(a), code(b)) ↔ rel(a, b)) ↔ (∀(a, b : X) . code(a) = code(b) ⟶ a = b)
+∀(A : 𝒰) (determinesMultiplicityByIdentity, thinking : A → Prop) (calculation, reading, writing : A) . (∀(a : A) . determinesMultiplicityByIdentity(a) ⟶ thinking(a)) ⟶ determinesMultiplicityByIdentity(calculation) ⟶ determinesMultiplicityByIdentity(reading) ⟶ determinesMultiplicityByIdentity(writing) ⟶ thinking(calculation) ∧ thinking(reading) ∧ thinking(writing)
 ~~~
 
-**范围**　每一关系可另选一套对照。编号本身没有指定哪种关系，更未由计算生成思想运动。
+**范围**　首项取黑格尔在这里暂予承认的理由。读、写两项是他自己接着说的。
+
+## 数的一个一没有显示它向三过渡的根据
+
+[GW 11，129–130 页](<https://hegel.idealismedition.com/text?work=gw-11#page-144>)
+
+> Eins Drey, und Drey Eins ist
+
+一、二、三、四还接近简单概念。到了要把一是三、三是一作为思想的运动来理解时，数的一本身却排斥那种由自身通到对方的联系。
 
 ### 1538
 
-例证　[`threeAsOne`](../../PhilosophyLean/HegelLogicSystem.lean#L3751)
+概念与条件　[`whyOneAndThreeResistTheTransition`](../../PhilosophyLean/HegelLogicSystem.lean#L3508)
 
-自然数一不等于三。若让三个不同位置呈现同一单位，则逐对相同，无法只由该单位复原原来所选位置。
+若数的一对于相异者本不含内在的联系，而自行显示向他者的过渡须有这联系，那么用相异的数一和三来说这过渡，一本身就没有显示它何以通向三。
 
 ~~~text
-∀(D : 𝒰) (unit : D) . 1 ≠ 3 ∧ (∀(i, j : Fin(3)) . Copies(unit, 3, i) = Copies(unit, 3, j)) ∧ ¬(∃(read : D → Fin(3)) . ∀(i : Fin(3)) . read(Copies(unit, 3, i)) = i)
+∀(N : 𝒰) (numericalOne : N → Prop) (internalRelation, showsTransitionTo : N → N → Prop) (one, three : N) . numericalOne(one) ⟶ one ≠ three ⟶ (∀(x, y : N) . numericalOne(x) ⟶ x ≠ y ⟶ ¬internalRelation(x,y)) ⟶ (∀(x, y : N) . showsTransitionTo(x,y) ⟶ internalRelation(x,y)) ⟶ ¬showsTransitionTo(one,three)
 ~~~
 
-**范围**　对应第 130 页的「一是三、三是一」例，区别数值相等、同一内容出现三次和由一展开为三的运动。
+**范围**　以数的一的无关系性为理由，依第 130 页。本段的困难在于以数表现思想怎样运动。
 
-## 反复列举相同单位
+## 同一单位的逐份累计
 
-[GW 11，130–132 页](<https://hegel.idealismedition.com/text?work=gw-11#page-145>)
+[GW 11，126、131–132 页](<https://hegel.idealismedition.com/text?work=gw-11#page-146>)
 
-> die Beschäftigung mit ihr
+> als Anzahl einer und derselben Einheit
 
-数可以通过逐份添入一来计算。第 131 页转入外延量，数量作为同一单位的多少给出确定性。下面写明一次读数与逐次计入相合的条件。
+外延量以同一单位的数目为规定。把每份同值和合并时相加这两个条件写出，可以由逐份累计得到总量。
 
 ### 1539
 
-推论　[`repeatedCounting`](../../PhilosophyLean/HegelLogicSystem.lean#L3765)
+辅助引理　[`repeatedCounting`](../../PhilosophyLean/HegelLogicSystem.lean#L3524)
 
-若清单接合时数值相加，且每个单项同值，则任一清单的读数就是反复加入这个值，亦等于单位值乘长度。
+若前后两段合并时数值相加，每份又都同值，那么任意多份的读数等于逐份累计，也等于一份的值乘份数。
 
 ~~~text
 ∀(X : 𝒰) (u : ℕ) (v : List(X) → ℕ) . (∀(a, b : List(X)) . v(a ++ b) = v(a) + v(b)) ⟶ (∀(x : X) . v(x ∷ []) = u) ⟶ (∀(xs : List(X)) . v(xs) = repeatUnit(u, xs) ∧ repeatUnit(u, xs) = measured(u, len(xs)))
 ~~~
 
-**范围**　可加性也使空表取零。项目可以重复，不需要先规定它们彼此不同。
+**范围**　把外延量的一种计量写成有限次相加，可加性也使零份读作零。
+
+## 外延量的界限本身含有多数
+
+[GW 11，131–132 页](<https://hegel.idealismedition.com/text?work=gw-11#page-145>)
+
+> Das Quantum hat seine Bestimmtheit als Grenze in der Anzahl
+
+一个单位和有多少个单位分别承担连续与离散两个环节。作为外延量，数目就在量自身之中。逐份加入同一单位，可以在每一步看见数目的改变。
 
 ### 1540
 
-推论　[`extensiveReading`](../../PhilosophyLean/HegelLogicSystem.lean#L3780)
+推论　[`theAmountInAnExtensiveQuantum`](../../PhilosophyLean/HegelLogicSystem.lean#L3539)
 
-同一支用细 k 层的单位恰好覆盖，每份同值、接合可加，则任一合格清单读得单位值乘二的 k 次方。
+若每一份同值而且值为正，前后两段合并时数值相加，那么外延量读数相同，恰在所含份数相同时。
 
 ~~~text
-∀(x : Trace) (n, k : ℕ) (xs : List(Trace)) . covers(x, n, n + k, xs) ⟶ (∀(u : ℕ) (v : List(Trace) → ℕ) . (∀(a, b : List(Trace)) . v(a ++ b) = v(a) + v(b)) ⟶ (∀(z : Trace) . v(z ∷ []) = u) ⟶ v(xs) = measured(u, 2 ^ k))
+∀(X : 𝒰) (u : ℕ) (v : List(X) → ℕ) . (∀(a, b : List(X)) . v(a ++ b) = v(a) + v(b)) ⟶ (∀(x : X) . v(x ∷ []) = u) ⟶ 0 < u ⟶ (∀(a, b : List(X)) . v(a) = v(b) ↔ len(a) = len(b))
 ~~~
 
-**范围**　覆盖条件先固定了份数。改用别的分割制度，二的幂要改。
+**范围**　先以逐份累计化为单位乘数目。用到正值的是由读数相同反推份数相同的一步。
+
+## 从量内的许多一到简单的度
+
+[GW 11，132–133 页](<https://hegel.idealismedition.com/text?work=gw-11#page-146>)
+
+> die Grenze oder Bestimmtheit als solche, die vorher als Anzahl war
+
+原先在量内彼此外在的诸一，现在就数自身的统一来说，合到一个简单规定中。这个规定仍然以数表示。第 133 页以第十、第二十说明。
 
 ### 1541
 
-反例　[`presenceLosesCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3790)
+推论　[`gatheringTheManyIntoOneDegree`](../../PhilosophyLean/HegelLogicSystem.lean#L3552)
 
-单位值为正时，任给一个项目都可作两张清单，出现过的项目完全相同，逐次累计的数值却不同。
+若把原来在量内的许多一合为一个度，度所表示的数仍是原来的份数，则同一个度必有同一份数，添入一份便改变度。
 
 ~~~text
-∀(X : 𝒰) (u : ℕ) . 0 < u ⟶ (∀(x : X) . ∃(xs, ys : List(X)) . (∀(z : X) . z ∈ xs ↔ z ∈ ys) ∧ repeatUnit(u, xs) ≠ repeatUnit(u, ys))
+∀(X, D : 𝒰) (asDegree : List(X) → D) (numberOf : D → ℕ) . (∀(a : List(X)) . numberOf(asDegree(a)) = len(a)) ⟶ (∀(a, b : List(X)) . asDegree(a) = asDegree(b) ⟶ len(a) = len(b)) ∧ (∀(x : X) (a : List(X)) . asDegree(x ∷ a) ≠ asDegree(a))
 ~~~
 
-**范围**　同一项一次和两次的差别。若没有可给的项目，式中不保证存在这两张清单。
+**范围**　从外延量到度的转移已由函数承担。度中仍有原来那个数的规定，依第 133 页对第十度、第二十度的说明。
 
-## 第十度和十个度
+## 第十度、第二十度
 
-[GW 11，133–135 页](<https://hegel.idealismedition.com/text?work=gw-11#page-147>)
+[GW 11，133–134 页](<https://hegel.idealismedition.com/text?work=gw-11#page-147>)
 
-> der zehente, zwanzigste Grad
+> nur Einer, der zehente, zwanzigste Grad
 
-说第十度、第二十度，数标出它在诸强度中的位置。这一个度不由所有比它低的度逐项加成。用从零开始的编号记它之前有几级，读为第几度时再加一。
+第十度是一个度，第二十度也是一个度。被收拢在简单规定中的十和二十仍旧有别。这个数在度的尺度中给出它同别的度的关系。
 
 ### 1542
 
-推论　[`rankUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L3805)
+例证　[`theTenthAndTheTwentieth`](../../PhilosophyLean/HegelLogicSystem.lean#L3565)
 
-两套自然数编号都精确表示同一严格比较，且每个编号都能取到，则它们在每一处都相同。
+以数十、二十分别表示第十度和第二十度。两次各只说一个度，所表示的数有大小之别，两个度也就有别。
 
 ~~~text
-∀(X : 𝒰) (lt : X → X → Prop) (i, j : X → ℕ) . scale(lt, i) ⟶ scale(lt, j) ⟶ (∀(d : X) . i(d) = j(d))
+∀(D : 𝒰) (expressedNumber : D → ℕ) (tenth, twentieth : D) . expressedNumber(tenth) = 10 ⟶ expressedNumber(twentieth) = 20 ⟶ (len(tenth ∷ []) = len(twentieth ∷ [])) ∧ expressedNumber(tenth) < expressedNumber(twentieth) ∧ tenth ≠ twentieth
 ~~~
 
-**范围**　同级可有多个对象。每一个自然数都出现，比只要求现有两级之间无跳号更强。
+**范围**　每次只列出一个度。度的数值说出的是它在诸度中的规定。
 
-**相关校读证明**　[WdL.finiteOrOpenRank](../companion/WdL.md#s7)
+**相关校读证明**　[WdL.namingADegreeAndCountingItsUnits](../companion/WdL.md#s7)
+
+## 度在同别的强度的连续关系中才有规定
+
+[GW 11，133–135 页](<https://hegel.idealismedition.com/text?work=gw-11#page-148>)
+
+> jede in dieser Continuität mit den andern ihre Bestimmtheit hat
+
+原本在外延量内部的许多一不再列在度内。度既简单又有确定数值，所依的多数便在它以外，以诸度相互的关系出现。
 
 ### 1543
 
-例证　[`displacedScale`](../../PhilosophyLean/HegelLogicSystem.lean#L3837)
+推论　[`theDegreeDeterminedAmongOtherDegrees`](../../PhilosophyLean/HegelLogicSystem.lean#L3597)
 
-任给一套自然数编号和一个正整数 k，总有另一套编号，逐对保留原来的严格小于关系，每处新读数都不同于原读数，且没有一处新读数为零。
+若数值确定的度有所依的他项，他项或作为部分在内，或在诸度的关系中起作用，而度的简单性排除在内的部分，则必有一项在同这一度的关系中规定它的数值，并不列作它的部分。
 
 ~~~text
-∀(X : 𝒰) (i : X → ℕ) (k : ℕ) . 0 < k ⟶ (∃(j : X → ℕ) . (∀(d, e : X) . i(d) < i(e) ↔ j(d) < j(e)) ∧ (∀(d : X) . i(d) ≠ j(d)) ∧ ¬(∃(d : X) . j(d) = 0))
+∀(D : 𝒰) (determinate, simple : D → Prop) (dependsForNumberOn, insideAsPart, inRelationTo : D → D → Prop) . (∀(d : D) . determinate(d) ⟶ (∃(e : D) . dependsForNumberOn(d,e))) ⟶ (∀(d, e : D) . dependsForNumberOn(d,e) ⟶ insideAsPart(e,d) ∨ inRelationTo(d,e)) ⟶ (∀(d : D) . simple(d) ⟶ (∀(e : D) . ¬insideAsPart(e,d))) ⟶ (∀(d : D) . simple(d) ⟶ determinate(d) ⟶ (∃(e : D) . dependsForNumberOn(d,e) ∧ inRelationTo(d,e) ∧ ¬insideAsPart(e,d)))
 ~~~
 
-**范围**　证明给每个读数加 k，命题留下的是顺序、读数变化和零不出现三项。若原论域为空，后两项没有实例。
+**范围**　原文所说的多数在内、在外，是从外延量到度的论述次序。这里把居于关系中的一项单列出来。
+
+## 第二十度自身含有二十
+
+[GW 11，134–135 页](<https://hegel.idealismedition.com/text?work=gw-11#page-149>)
+
+> Der zwanzigste Grad enthält die zwanzig an sich selbst
+
+第二十度通过第十九、第二十一等度来规定，所含的二十又是它自己的数目。因而强度量也有外延量的一面。
 
 ### 1544
 
-推论　[`noDiscreteScale`](../../PhilosophyLean/HegelLogicSystem.lean#L3850)
+例证　[`theTwentiethHasTwentyOfItsOwn`](../../PhilosophyLean/HegelLogicSystem.lean#L3610)
 
-若已有一对前后可比，且任意前后可比者之间总还有一级，则不存在让每次严格比较都变成严格增加的自然数编号。
-
-~~~text
-∀(X : 𝒰) (lt : X → X → Prop) . (∃(d, e : X) . lt(d, e)) ⟶ (∀(d, e : X) . lt(d, e) ⟶ (∃(c : X) . lt(d, c) ∧ lt(c, e))) ⟶ ¬(∃(i : X → ℕ) . ∀(d, e : X) . lt(d, e) ⟶ i(d) < i(e))
-~~~
-
-**范围**　只要求保留比较的一个方向。原文诸强度的连续关系不能不加说明就套用离散刻度。
-
-### 1545
-
-推论　[`degreeNotSum`](../../PhilosophyLean/HegelLogicSystem.lean#L3826)
-
-两套逐级无缺的同序标尺在第一级以上给出同一度数，而从第一级到本级的各个度数相加严格超过它。
+若三度各有十九、二十、二十一的数值，而各度作外延量看时所含的份数就是它自己的数，那么第二十度在第十九度和第二十一度之间，作外延量看又恰有二十份。
 
 ~~~text
-∀(X : 𝒰) (lt : X → X → Prop) (i, j : X → ℕ) . scale(lt, i) ⟶ scale(lt, j) ⟶ (∀(d : X) . 0 < i(d) ⟶ i(d) + 1 = j(d) + 1 ∧ j(d) + 1 < totalRanks(i(d) + 1))
+∀(D, U : 𝒰) (number : D → ℕ) (asAmount : D → List(U)) (nineteenth, twentieth, twentyFirst : D) . number(nineteenth) = 19 ⟶ number(twentieth) = 20 ⟶ number(twentyFirst) = 21 ⟶ (∀(d : D) . len(asAmount(d)) = number(d)) ⟶ number(nineteenth) < number(twentieth) ∧ number(twentieth) < number(twentyFirst) ∧ len(asAmount(twentieth)) = 20
 ~~~
 
-**范围**　如第二十度，比较的是二十和一至二十的总和。第一级时没有严格超出。
+**范围**　同邻度比较只用三个数值。二十是它自己的份数，还用了黑格尔在此承认的外延规定。
 
-## 物质部分的多少与充满空间的力的程度
+## 第十个数就是十
 
 [GW 11，135–136 页](<https://hegel.idealismedition.com/text?work=gw-11#page-150>)
 
-> Grad der raumerfüllenden Kraft
+> die zehente Zahl im Zahlensystem ist Zehen
 
-同一量有两种表现。物质以一定空间里的部分多少来讲，或以充满空间的力的程度来讲，数量的对应和解释的根据各须论证。
+「十」是数目，也能作「一个十」。说「第十」则用它在诸数中的位置来规定。第 136 页把十和第十、百和第一百直接并举。
+
+### 1545
+
+推论　[`theTenthNumberIsTen`](../../PhilosophyLean/HegelLogicSystem.lean#L3578)
+
+从一开始数，每进一位就加一，那么每个正序位上的数值都与序位相符。第十个数是十，第一百个数是一百。
+
+~~~text
+∀(valueAt : ℕ → ℕ) . valueAt(1) = 1 ⟶ (∀(n : ℕ) . 0 < n ⟶ valueAt(n+1) = valueAt(n)+1) ⟶ (∀(n : ℕ) . 0 < n ⟶ valueAt(n) = n) ∧ valueAt(10) = 10 ∧ valueAt(100) = 100
+~~~
+
+**范围**　始于一、逐一计入是这里依原例所取的数序。物理量的强度尺度另有所据。
+
+## 圆周的一度是计弧的单位
+
+[GW 11，136 页](<https://hegel.idealismedition.com/text?work=gw-11#page-150>)
+
+> Ein Quantum selbst vom Kreise ist ein Bogen
+
+在圆周上，一度本身要从这样的一有多少才得到规定。某一段弧的大小却是这样的度有若干个。黑格尔特意将「度」这个量的单位同前面的强度量分开来讲。
 
 ### 1546
 
-推论　[`twoForms`](../../PhilosophyLean/HegelLogicSystem.lean#L3869)
+例证　[`theDegreeOfACircleAsUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L3621)
 
-若外延份数全为正且每个正整数都出现，大小恰合度的顺序，又有逐级无缺的标尺，则份数恰为标尺编号加一。
+以圆周的一度为单位。若弧长相接时所含度数相加，那么再接一度就使原弧的度数增加一，所得弧长与先前有别。
 
 ~~~text
-∀(X : 𝒰) (many : X → ℕ) (lt : X → X → Prop) (i : X → ℕ) . (∀(d : X) . 0 < many(d)) ⟶ (∀(n : ℕ) . ∃(d : X) . many(d) = n + 1) ⟶ (∀(d, e : X) . lt(d, e) ↔ many(d) < many(e)) ⟶ scale(lt, i) ⟶ (∀(d : X) . many(d) = i(d) + 1)
+∀(A : 𝒰) (numberOfDegrees : A → ℕ) (joinArcs : A → A → A) (oneDegree : A) . numberOfDegrees(oneDegree) = 1 ⟶ (∀(a, b : A) . numberOfDegrees(joinArcs(a,b)) = numberOfDegrees(a)+numberOfDegrees(b)) ⟶ (∀(a : A) . numberOfDegrees(joinArcs(a,oneDegree)) = numberOfDegrees(a)+1 ∧ joinArcs(a,oneDegree) ≠ a)
 ~~~
 
-**范围**　要比较两套满刻度的离散表示。现实中只有少数读数，就可能有许多种换算。
+**范围**　只计整度的弧长。把弧长连续相加，不按绕回同一点计算。
+
+## 物质的部分与力的表现
+
+[GW 11，135–136 页](<https://hegel.idealismedition.com/text?work=gw-11#page-150>)
+
+> die quantitative Bestimmtheit, die dabey vorkommt
+
+谈密度，有人说一定空间内有多少部分，有人说充满空间的力有何程度。黑格尔把整体和部分、力和表现的关系留到后面。此处先看两种说法中都有的量的规定。
 
 ### 1547
 
-反例　[`missingExplanation`](../../PhilosophyLean/HegelLogicSystem.lean#L3891)
+概念与条件　[`quantityInAccountsOfTheFillingOfSpace`](../../PhilosophyLean/HegelLogicSystem.lean#L3634)
 
-在非空论域上，任给一套自然数读数，给各对象另配真假标记而让原读数忽略这个标记，总能选出第二套读数。两套读数对任意两个带标记的对象作出相同的等值比较，但把两套读数同时给出，仍无法对所有对象复原标记。
+若以部分的数目说量时先给出外延形式，以充满空间的力的程度说量时先给出强度形式，而同一量的规定可以两种形式出现，那么任一说法中的量都能在两面得到规定。
 
 ~~~text
-∀(X : 𝒰) (d : X → ℕ) (x : X) . ∃(e : X × 𝔹 → ℕ) . (∀(a, b : X × 𝔹) . comparisons(λ(z : X × 𝔹) . d(π₁(z)), a, b) ↔ comparisons(e, a, b)) ∧ ¬(∃(recover : ℕ → ℕ → 𝔹) . ∀(z : X × 𝔹) . recover(d(π₁(z)), e(z)) = π₂(z))
+∀(Q : 𝒰) (countOfParts, degreeOfForce, extensive, intensive : Q → Prop) . (∀(q : Q) . countOfParts(q) ⟶ extensive(q)) ⟶ (∀(q : Q) . degreeOfForce(q) ⟶ intensive(q)) ⟶ (∀(q : Q) . extensive(q) ↔ intensive(q)) ⟶ (∀(q : Q) . countOfParts(q) ∨ degreeOfForce(q) ⟶ extensive(q) ∧ intensive(q))
 ~~~
 
-**范围**　在同一对象上特意允许两种说明。数量没有决定该标记，未裁定关于物质的哪种说明成立。
+**范围**　末项承接第 135 页。结论只及所说的量。整体与部分和力与表现各指何种关系，原文另留后论。
 
-## 温度和温度计的长度
+## 温度较高，水银柱较长，陶土柱较细
 
-[GW 11，136–137 页](<https://hegel.idealismedition.com/text?work=gw-11#page-151>)
+[GW 11，137 页](<https://hegel.idealismedition.com/text?work=gw-11#page-151>)
 
-> des Quecksilbers im Thermometer
+> als eine längere Quecksilbersäule, oder als ein schmälerer Thoncylinder
 
-将圆周分成若干度的计量与温度的度数不能一概处理。这里再把热感、温度和水银柱的伸长分开，用能否读回强度来检验外延标志。
+热的程度是简单感受，也在水银、空气、陶土等的伸展中呈现。黑格尔并列两件仪器所显示的量，一件须看柱长，一件须看粗细。
 
 ### 1548
 
-例证　[`offsetAndAddition`](../../PhilosophyLean/HegelLogicSystem.lean#L3903)
+例证　[`mercuryAndClayAtHigherTemperature`](../../PhilosophyLean/HegelLogicSystem.lean#L3648)
 
-任给自然数单位值和正的偏移量，都可另取一种读数。对任意两份数，新读数和原测量给出的严格大小比较相同。原测量在两份数相加时可加，新读数对每一对份数都不满足加法等式。
+依原例，温度较高时水银柱较长而陶土柱较细。若没有一物比自己更长或更细，那么这两种外延量各自都能把这两次温度区别开。
 
 ~~~text
-∀(unit, offset : ℕ) . 0 < offset ⟶ (∃(v : ℕ → ℕ) . (∀(a, b : ℕ) . measured(unit, a) < measured(unit, b) ↔ v(a) < v(b)) ∧ (∀(a, b : ℕ) . measured(unit, a + b) = measured(unit, a) + measured(unit, b) ∧ v(a + b) ≠ v(a) + v(b)))
+∀(T, L, W : 𝒰) (hotter : T → T → Prop) (longer : L → L → Prop) (narrower : W → W → Prop) (length : T → L) (width : T → W) . (∀(u : L) . ¬longer(u,u)) ⟶ (∀(v : W) . ¬narrower(v,v)) ⟶ (∀(a, b : T) . hotter(a,b) ⟶ longer(length(a),length(b)) ∧ narrower(width(a),width(b))) ⟶ (∀(a, b : T) . hotter(a,b) ⟶ length(a) ≠ length(b) ∧ width(a) ≠ width(b))
 ~~~
 
-**范围**　证明把原读数平移给定偏移量。两次分别读数会多算一次偏移。式中只要求新读数具有所列两项性质。原单位值可为零。
+**范围**　柱长和粗细的变化方向取自本页，按历史上的例子读。推论只用严格的长短、粗细比较。
+
+## 磅数、压力的程度与能移动的重量
+
+[GW 11，137 页](<https://hegel.idealismedition.com/text?work=gw-11#page-151>)
+
+> eine gewisse Anzahl von Pfunden
+
+质量作重量看，可用若干磅表示，施加的压力则有一定的度。反过来，施加这一压力者能移动若干磅，因而也可据此度量。
 
 ### 1549
 
-推论　[`readIndicator`](../../PhilosophyLean/HegelLogicSystem.lean#L3919)
+例证　[`weightPressureAndDisplacement`](../../PhilosophyLean/HegelLogicSystem.lean#L3665)
 
-能从实际出现的每个外延值读回度数，恰在任意较低和较高度数对应的外延值有别时。
+按给定的磅数计一物的重量。若它施加一定程度的压力，施加这一压力者又能移动某一重量，则对这同一物可指明压力的度和所能移动的磅数。
 
 ~~~text
-∀(X : 𝒰) (degree, extent : X → ℕ) . (∃(read : {e : ℕ | ∃(x : X) . extent(x) = e} → ℕ) . ∀(x : X) . read(achieved(extent, x)) = degree(x)) ↔ (∀(x, y : X) . degree(x) < degree(y) ⟶ extent(x) ≠ extent(y))
+∀(M, D : 𝒰) (weighs, canMove : M → ℕ → Prop) (exerts : M → D → Prop) . (∀(m : M) . (∃(p : ℕ) . weighs(m,p)) ⟶ (∃(d : D) . exerts(m,d))) ⟶ (∀(m : M) (d : D) . exerts(m,d) ⟶ (∃(q : ℕ) . canMove(m,q))) ⟶ (∀(m : M) (p : ℕ) . weighs(m,p) ⟶ (∃(d : D) (q : ℕ) . exerts(m,d) ∧ canMove(m,q)))
 ~~~
 
-**范围**　并不要求水银柱随温度严格上升。只要求不同度数不共用读数，利用自然数可比。
+**范围**　原重量同所能移动的重量分列。原文说后者可作度量，没有给出两数间的换算律。
 
-**相关校读证明**　[WdL.checkingNeighbours](../companion/WdL.md#s8)
+**相关校读证明**　[WdL.pitchAndLoudness](../companion/WdL.md#s8)
 
-## 定量由别的量规定与定量自身的改变
+## 度从自己这一规定过渡到别的量
 
-[GW 11，137–139 页](<https://hegel.idealismedition.com/text?work=gw-11#page-152>)
+[GW 11，137–138 页](<https://hegel.idealismedition.com/text?work=gw-11#page-152>)
 
 > sie muß sich verändern
 
-定量须借别的量才有所规定，黑格尔由此谈到它自身必须改变。若将这句话读成时间上一定变动，就要说明何种展开才获准。
+度自身是简单规定，却须在别的量中有它的规定。黑格尔从这里说到规定本身外在于自身，因而必须改变，称量为正在成为的界限。
 
 ### 1550
 
-反例　[`dependenceAndChange`](../../PhilosophyLean/HegelLogicSystem.lean#L3935)
+推论　[`theDegreeAsABecomingLimit`](../../PhilosophyLean/HegelLogicSystem.lean#L3678)
 
-可以每一级都由哪些级低于它来唯一确定，每级都许可升高，却从每级也都有一条合法历程一直不变。
+若度在别的量中才有它的规定，这使规定外在于自身，且这种自身外在性使它过渡到另一量，那么度外在于自身，并有它所过渡到的别的量。
 
 ~~~text
-∃(R : ℕ → ℕ → Prop) . (∀(n, m : ℕ) . (∀(k : ℕ) . k < n ↔ k < m) ↔ n = m) ∧ (∀(n : ℕ) . ∃(m : ℕ) . n < m ∧ R(n, m)) ∧ (∀(n : ℕ) . ∃(path : ℕ → ℕ) . path(0) = n ∧ (∀(k : ℕ) . R(path(k), path(k + 1))) ∧ (∀(k : ℕ) . path(k) = n))
+∀(Q : 𝒰) (degree, externalToItself : Q → Prop) (isDeterminedIn, passesInto : Q → Q → Prop) . (∀(q : Q) . degree(q) ⟶ (∃(r : Q) . q ≠ r ∧ isDeterminedIn(q,r))) ⟶ (∀(q, r : Q) . q ≠ r ⟶ isDeterminedIn(q,r) ⟶ externalToItself(q)) ⟶ (∀(q : Q) . externalToItself(q) ⟶ (∃(r : Q) . q ≠ r ∧ passesInto(q,r))) ⟶ (∀(q : Q) . degree(q) ⟶ externalToItself(q) ∧ (∃(r : Q) . q ≠ r ∧ passesInto(q,r)))
 ~~~
 
-**范围**　规则另许停留。这个读法检验从依存到必然时间变化的推论，未排除范畴的内在过渡。
+**范围**　最后一项承担原文「必须改变」的分量。从在他项中才有规定到自身过渡，还用到黑格尔对这种外在性的理解。
+
+## 越出的结果仍是定量
+
+[GW 11，138–139 页](<https://hegel.idealismedition.com/text?work=gw-11#page-153>)
+
+> diß Andre, zu dem es wird, ist zunächst selbst ein Quantum
+
+一个定量增大或减小，所得的量起初又是定量。它既有界限，本身就仍是会越出自身的界限。这里从一个定量的变化说到了定量本身。
 
 ### 1551
 
-反例　[`alternatingLimits`](../../PhilosophyLean/HegelLogicSystem.lean#L3954)
+推论　[`theChangedLimitIsAQuantumAgain`](../../PhilosophyLean/HegelLogicSystem.lean#L3692)
 
-有一个序列每一步都变，每两步复原，且每一项都不超过二。
+若定量会过渡到与自己相异的量，过渡所得又仍是定量，那么无论从哪次这样的改变看，所到的都是定量，并还有它自己将过渡到的另一不同定量。
 
 ~~~text
-∃(f : ℕ → ℕ) . (∀(n : ℕ) . f(n) ≠ f(n + 1)) ∧ (∀(n : ℕ) . f(n + 2) = f(n)) ∧ (∀(n : ℕ) . f(n) ≤ 2)
+∀(Q : 𝒰) (quantum : Q → Prop) (becomes : Q → Q → Prop) . (∀(q : Q) . quantum(q) ⟶ (∃(r : Q) . becomes(q,r) ∧ q ≠ r)) ⟶ (∀(q, r : Q) . quantum(q) ⟶ becomes(q,r) ⟶ quantum(r)) ⟶ (∀(q, r : Q) . quantum(q) ⟶ becomes(q,r) ⟶ quantum(r) ∧ (∃(s : Q) . becomes(r,s) ∧ r ≠ s ∧ quantum(s)))
 ~~~
 
-**范围**　一和二交替。逐次变成另一个定量，还不能保证越出任意大界限。
+**范围**　变化包含增大和减小。第二次只说不同于刚刚所到的量。
 
-## 给定的界限与一切界限
+## 量的界限接续到它的彼岸
 
-[GW 11，139–141 页](<https://hegel.idealismedition.com/text?work=gw-11#page-153>)
+[GW 11，139–141 页](<https://hegel.idealismedition.com/text?work=gw-11#page-154>)
 
-> eine weitere Bestimmung dieser Veränderung
+> im Quantitativen sich die Grenze an ihr selbst in ihr Jenseits fortsetzt
 
-越出一个定量后达到的仍是定量。把界限和彼岸的角色与每一次的新界限分别记下，问无穷进展的量词怎样排列。
+质的有限和无限起先相对，二者的统一内在地构成根据。到量，越出一个界限已经又有定量。第 140 页说，无穷进展表达了这一矛盾。
 
 ### 1552
 
-推论　[`furtherAndFinal`](../../PhilosophyLean/HegelLogicSystem.lean#L3962)
+推论　[`theQuantitativeBeyondContinuesTheLimit`](../../PhilosophyLean/HegelLogicSystem.lean#L3704)
 
-从任一编号开始，每个给定上界都可经若干轮返回本侧而超过它。但没有一次返回会超过所有上界。
+若每个定量都有界限并有彼岸，而定量的彼岸仍是定量，那么每个定量都有这样一个彼岸，它仍有界限，也仍有自己的彼岸。
 
 ~~~text
-∀(n : ℕ) . (∀(bound : ℕ) . ∃(k : ℕ) . bound < π₁(walk(2 · k, ⟨n, false⟩)) ∧ π₂(walk(2 · k, ⟨n, false⟩)) = false) ∧ ¬(∃(k : ℕ) . ∀(bound : ℕ) . bound < π₁(walk(2 · k, ⟨n, false⟩)))
+∀(Q : 𝒰) (quantum, limited : Q → Prop) (beyond : Q → Q → Prop) . (∀(q : Q) . quantum(q) ⟶ limited(q) ∧ (∃(r : Q) . beyond(r,q))) ⟶ (∀(q, r : Q) . quantum(q) ⟶ beyond(r,q) ⟶ quantum(r)) ⟶ (∀(q : Q) . quantum(q) ⟶ (∃(r : Q) . beyond(r,q) ∧ limited(r) ∧ (∃(s : Q) . beyond(s,r))))
 ~~~
 
-**范围**　轮数依界限而定。每一轮只使界限编号加一。
+**范围**　由彼岸再得到定量，用的是界限延续到所越出者这一规定。
+
+## 重设的仍是定量的界限
+
+[GW 11，140–142 页](<https://hegel.idealismedition.com/text?work=gw-11#page-156>)
+
+> Setzen, Aufheben, und Wiedersetzen und Wiederaufheben
+
+第 141 页把越出后的彼岸称作已经成了此岸的东西。增大一个量尚未减小它同无限之间那个质的差别。每次重新立下的界限都重有一个彼岸。
 
 ### 1553
 
-推论　[`twoRoles`](../../PhilosophyLean/HegelLogicSystem.lean#L3977)
+推论　[`whyProgressRepeatsTheDetermination`](../../PhilosophyLean/HegelLogicSystem.lean#L3716)
 
-若读值两步不变，则从任一初始编号的本侧出发，走奇数步全读作初号彼侧，走正偶数步全读作初号本侧。一步也不变恰在这两个读值相等时。
+从定量开始，若每一步都越往前一步的彼岸，所到的又仍是定量，那么任取有限步，所得仍是定量，且还能指出在它以外的定量。
 
 ~~~text
-∀(D : 𝒰) (v : ℕ × 𝔹 → D) . (∀(p : ℕ × 𝔹) . v(advance(advance(p))) = v(p)) ⟶ (∀(n, k : ℕ) . v(walk(2 · k + 1, ⟨n, false⟩)) = v(⟨0, true⟩) ∧ v(walk(2 · k + 2, ⟨n, false⟩)) = v(⟨0, false⟩)) ∧ ((∀(p : ℕ × 𝔹) . v(advance(p)) = v(p)) ↔ v(⟨0, true⟩) = v(⟨0, false⟩))
+∀(Q : 𝒰) (quantum : Q → Prop) (beyond : Q → Q → Prop) (stage : ℕ → Q) . quantum(stage(0)) ⟶ (∀(n : ℕ) . beyond(stage(n+1),stage(n))) ⟶ (∀(q, r : Q) . quantum(q) ⟶ beyond(r,q) ⟶ quantum(r)) ⟶ (∀(n : ℕ) . quantum(stage(n)) ∧ (∃(r : Q) . quantum(r) ∧ beyond(r,stage(n))))
 ~~~
 
-**范围**　只保留角色可以略去编号。两种角色本身仍可能同值。
+**范围**　步数只计越出的次数。反复出现的是「仍为定量」这个规定。
 
-## 把无限大或无限小设成一个量
+## 把无限大或无限小当作一个量
 
 [GW 11，141–142 页](<https://hegel.idealismedition.com/text?work=gw-11#page-155>)
 
 > ein Unendlichgroßes oder Unendlichkleines
 
-定量被不断越过，越出本身又被说成有定大小的量，于是它也落回可以越过的系列中。以下只在正的整数比中检查。
+只要还是定量，所谓无限大、无限小就仍有越出它的量。取正整数之比作算例。把分子添一，或把分母添一，就分别得到更大和更小的正量。
 
 ### 1554
 
-推论　[`neitherExtreme`](../../PhilosophyLean/HegelLogicSystem.lean#L4002)
+例证　[`neitherExtreme`](../../PhilosophyLean/HegelLogicSystem.lean#L3740)
 
-每个分子分母均为正的比值，都有严格更小和更大的正比值。
+每个正整数之比都有严格更小和严格更大的正整数之比。
 
 ~~~text
 ∀(x : ℕ × ℕ) . proper(x) ⟶ (∃(a, b : ℕ × ℕ) . proper(a) ∧ proper(b) ∧ below(a, x) ∧ below(x, b))
 ~~~
 
-**范围**　比较用交叉乘积，不要求约分。论域不含另行定义的无穷量。
+**范围**　用交叉乘积比较，只及正的分数。取更小者时增大分母，取更大者时增大分子。
+
+## 每一个小量仍可越过
+
+[GW 11，141–142 页](<https://hegel.idealismedition.com/text?work=gw-11#page-155>)
+
+> als Kleines ein Quantum
+
+把分子固定为一、逐次增大分母，可以把「有更小者」与「对任一给定的量终将更小」分别写出。黑格尔在这里强调，增减定量并未改变它作为定量的规定。
 
 ### 1555
 
-推论　[`everSmaller`](../../PhilosophyLean/HegelLogicSystem.lean#L4011)
+例证　[`everSmaller`](../../PhilosophyLean/HegelLogicSystem.lean#L3748)
 
-分母依次从一增加的单位分数，每项都有更小正比值。给定任一正比值，序列到某项以后就一直小于它。
+以一、二、三等依次作分母的单位分数，每一项都有更小的正比。任给一个正比，从某项起这列分数始终小于它。
 
 ~~~text
 (∀(n : ℕ) . ∃(a : ℕ × ℕ) . proper(a) ∧ below(a, ⟨1, n + 1⟩)) ∧ (∀(b : ℕ × ℕ) . proper(b) ⟶ (∃(N : ℕ) . ∀(n : ℕ) . N ≤ n ⟶ below(⟨1, n + 1⟩, b)))
 ~~~
 
-**范围**　阈值可随所给比值变。没有取出一个同时小于全部正比值的正项。
+**范围**　可从给定比的分母取起算位置，所取位置随给定的比而定。
 
-## 数目累积与天文学的规律
+## 天文学所认识的度量关系与规律
 
-[GW 11，142–144 页，附注一](<https://hegel.idealismedition.com/text?work=gw-11#page-158>)
+[GW 11，143–144 页](<https://hegel.idealismedition.com/text?work=gw-11#page-158>)
 
-> Maaßverhältnisse und der Gesetze
+> um der Maaßverhältnisse und der Gesetze willen
 
-黑格尔先引康德和哈勒写层层增大的数，再指出天文学中的比例与规律使人看见另一种无限。以下在增长的系列里追踪能够保持的比例关系。
+从一个星球到另一个星球，无止境地增加知识，给人崇高感。黑格尔把天文学值得赞美之处落在理性已经认识的度量关系和规律上。
 
 ### 1556
 
-例证　[`growthWithoutLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L4031)
+概念与条件　[`lawsAndMeasuresInAstronomy`](../../PhilosophyLean/HegelLogicSystem.lean#L3762)
 
-有三个逐步严格增长的序列，第二与第一之比跨所有项相同，第三与第一之比每步都变。
+若度量关系和规律属于理性关系，而认识到对象中的理性关系便使这门科学显出理性的无限，那么天文学只要已有这样的发现，就有了黑格尔所举的理由。
 
 ~~~text
-∃(a, b, c : ℕ → ℕ) . (∀(n : ℕ) . a(n) < a(n + 1) ∧ b(n) < b(n + 1) ∧ c(n) < c(n + 1)) ∧ (∀(n, m : ℕ) . sameRatio(⟨b(n), a(n)⟩, ⟨b(m), a(m)⟩)) ∧ (∀(n : ℕ) . ¬sameRatio(⟨c(n), a(n)⟩, ⟨c(n + 1), a(n + 1)⟩))
+∀(S, L : 𝒰) (discovers : S → L → Prop) (measureOrLaw, rationalRelation : L → Prop) (exhibitsRationalInfinite : S → Prop) . (∀(l : L) . measureOrLaw(l) ⟶ rationalRelation(l)) ⟶ (∀(s : S) . (∃(l : L) . discovers(s,l) ∧ rationalRelation(l)) ⟶ exhibitsRationalInfinite(s)) ⟶ (∀(s : S) . (∃(l : L) . discovers(s,l) ∧ measureOrLaw(l)) ⟶ exhibitsRationalInfinite(s))
 ~~~
 
-**范围**　三列分别取序号加一、它的两倍和它再加一。变比的例子也有规律，不能把题名理解成全然无规律。
+**范围**　这是对第 144 页评价所举理由的展开，所据的是在对象上发现的关系。
 
-## 意志与道德法则的完全相合
+## 规定感性的意志自身也受感性所限
 
-[GW 11，144–146 页，参《实践理性批判》AA V 122–123](<https://hegel.idealismedition.com/text?work=gw-11#page-159>)
+[GW 11，144–146 页](<https://hegel.idealismedition.com/text?work=gw-11#page-159>)
 
-> die völlige Angemessenheit des Willens
+> begrenzt den Willen eben so sehr, als er sie begrenzt
 
-黑格尔在无穷进展的批评中谈到意志与道德法则的完全相合。以下把进展暂读成逐项达到要求，检验逐项达到和在同一时刻达到全体之间的关系。
+意志同道德法则的完全相合被移往无穷进展。黑格尔回到意志规定感性的动作本身。感性作为自立的规律系统，在受限制中还保持自己，反过来又限制意志。
 
 ### 1557
 
-例证　[`wholeAndMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L4049)
+推论　[`willingAgainstSensibility`](../../PhilosophyLean/HegelLogicSystem.lean#L3774)
 
-每项要求都能从某时起一直满足，每一步仍有新满足的一项，且没有一个时刻全部同时满足。
+若意志规定感性就是对感性加以限制，感性作为自立的规律系统在受限中仍保持自己，且正因此反过来限制意志，那么在这同一规定活动中，意志既限感性，又受仍旧自立的感性所限。
 
 ~~~text
-∃(done : ℕ → ℕ → Prop) . (∀(k : ℕ) . ∃(n : ℕ) . ∀(m : ℕ) . n ≤ m ⟶ done(m, k)) ∧ (∀(n : ℕ) . ∃(k : ℕ) . ¬done(n, k) ∧ done(n + 1, k)) ∧ ¬(∃(n : ℕ) . ∀(k : ℕ) . done(n, k))
+∀(W, N : 𝒰) (determines, limitsNature : W → N → Prop) (independent, persists : N → Prop) (limitsWill : N → W → Prop) . (∀(w : W) (n : N) . determines(w,n) ⟶ limitsNature(w,n)) ⟶ (∀(w : W) (n : N) . limitsNature(w,n) ⟶ independent(n) ⟶ persists(n)) ⟶ (∀(w : W) (n : N) . determines(w,n) ⟶ persists(n) ⟶ limitsWill(n,w)) ⟶ (∀(w : W) (n : N) . determines(w,n) ⟶ independent(n) ⟶ limitsNature(w,n) ∧ persists(n) ∧ limitsWill(n,w))
 ~~~
 
-**范围**　以可数清单表示诸要求是补设。没有把道德法则分割为清单，也未处理康德关于无限者如何看这一历程的论述。
+**范围**　前提取自黑格尔对这一道德进展说的分析。两次说到限制都指向同一个活动。
 
-## 只用量的差别说对立
+## 两个因素各占优势时所预设的区别
 
-[GW 11，146–147 页](<https://hegel.idealismedition.com/text?work=gw-11#page-160>)
+[GW 11，146 页](<https://hegel.idealismedition.com/text?work=gw-11#page-160>)
 
-> nur den quantitativen Unterschied
+> nur daß auf der einen Seite der eine Factor, auf der andern der andre überwiegend ist
 
-把对立的双方看作本质相同、只在分量上有别，还须分清总量和各自的分量。下例只记录总和。
+把对立降作量的差别时，两面都含两个因素，各有一项占优。黑格尔说，若先给不同的材料或活动，再比较孰多孰少，这些因素的区别已经被预设了。
 
 ### 1558
 
-反例　[`oppositeDominance`](../../PhilosophyLean/HegelLogicSystem.lean#L4060)
+概念与条件　[`predominancePresupposesTheTwoFactors`](../../PhilosophyLean/HegelLogicSystem.lean#L3788)
 
-任给下界，可取两组正数对，总和相同且超出下界，第一组前项占优，第二组前项不占优。所以无法仅看总和普遍判定前项占优。
+若在一面甲的数量大于乙，在另一面乙的数量大于甲，那么甲乙有别，两面也有别。
 
 ~~~text
-∀(k : ℕ) . ∃(a, b : ℕ × ℕ) . proper(a) ∧ proper(b) ∧ k < π₁(a) + π₂(a) ∧ π₁(a) + π₂(a) = π₁(b) + π₂(b) ∧ Limit(λ(p : ℕ × ℕ) . π₂(p) < π₁(p), a, b) ∧ ¬(∃(decideBySum : ℕ → Prop) . ∀(p : ℕ × ℕ) . proper(p) ⟶ (decideBySum(π₁(p) + π₂(p)) ↔ π₂(p) < π₁(p)))
+∀(S, F : 𝒰) (amount : S → F → ℕ) (left, right : S) (a, b : F) . amount(left,b) < amount(left,a) ⟶ amount(right,a) < amount(right,b) ⟶ a ≠ b ∧ left ≠ right
 ~~~
 
-**范围**　见证交换了两数，证明文本只要求后一组不占优。若保留分项资料，结论会不同。
+**范围**　用数量大小解释占优，依原文所说的一种用法。这里给出数量叙述所预设的分别，黑格尔接着还论两因素的统一本身。
 
-## 把当下看成时间系列的界限
+## 第一二律背反的正题怎样从已经流逝推到开端
 
-[GW 11，147–149 页，康德第一二律背反正题](<https://hegel.idealismedition.com/text?work=gw-11#page-161>)
+[GW 11，147 页](<https://hegel.idealismedition.com/text?work=gw-11#page-161>)
 
-> Unbegrenztheit der Welt in Zeit und Raum
+> durch successive Synthesis niemals vollendet seyn kann
 
-把现在以前的整个系列看成已流逝完成，把同时存在的空间部分也交给相继的综合。黑格尔问现在这个点究竟给了时间本身怎样的界限。
+按黑格尔所引正题，若世界没有开端，到给定时点就已有无穷系列流逝。随后的反证把业已流逝的系列看作已经完成，无穷系列却不能靠相继综合而完成。
 
 ### 1559
 
-例证　[`relativeNow`](../../PhilosophyLean/HegelLogicSystem.lean#L4081)
+推论　[`aBeginningAndAnElapsedWorldSeries`](../../PhilosophyLean/HegelLogicSystem.lean#L3802)
 
-在整数时间线上，当下恰是两侧的共同点，两侧合起来无遗漏。任一点之前还有更早点且可取在当下以前或当下，整条线没有最早点。
+若到给定时点已有一段过去流逝，流逝完毕就算相继综合已经完成，而无穷系列不能这样完成，则假定世界没有开端会在同一时点得出无穷系列已经完成的矛盾。由此推出有开端。
 
 ~~~text
-∀(now : ℤ) . (∀(t : ℤ) . t ≤ now ∧ now ≤ t ↔ t = now) ∧ (∀(t : ℤ) . t ≤ now ∨ now ≤ t) ∧ (∀(t : ℤ) . ∃(u : ℤ) . u < t ∧ u ≤ now) ∧ ¬(∃(t : ℤ) . ∀(u : ℤ) . t ≤ u)
+∀(T : 𝒰) (given, pastElapsed, infinitePast, synthesisCompleted : T → Prop) (hasBeginning : Prop) . (∃(t : T) . given(t)) ⟶ (∀(t : T) . given(t) ⟶ pastElapsed(t)) ⟶ (∀(t : T) . ¬hasBeginning ⟶ given(t) ⟶ infinitePast(t)) ⟶ (∀(t : T) . pastElapsed(t) ⟶ synthesisCompleted(t)) ⟶ (∀(t : T) . infinitePast(t) ⟶ ¬synthesisCompleted(t)) ⟶ hasBeginning
 ~~~
 
-**范围**　给过去一个终点不必给全时间一个起点。离散的整数只是检验这一推断。
+**范围**　把「已经流逝」用于「综合已经完成」是写明的前提。肯定有开端用了经典反证。
+
+## 现在联结过去和未来时，系列仍在继续
+
+[GW 11，148–149 页](<https://hegel.idealismedition.com/text?work=gw-11#page-162>)
+
+> an sich ist jeder Zeitpunkt die Beziehung der Vergangenheit und der Zukunft
+
+黑格尔把证明中所取的时点再看作未来的开头。若它真是某一过去的未来，两段时间即通过此刻相联，时间仍在流逝。正题所取的「完成」却要求在这里截断时间。
 
 ### 1560
 
-推论　[`earlierOutside`](../../PhilosophyLean/HegelLogicSystem.lean#L4097)
+推论　[`aNowThatRelatesPastAndFuture`](../../PhilosophyLean/HegelLogicSystem.lean#L3814)
 
-在传递、无自返、任意两项可比较且每项都有更早者的次序中，任一非空有限表外都有早于表内全部各项的一项。
+若现在把未来同过去相联，时间系列便继续流逝。依黑格尔的解释，原证明所谓完成却须有一个使时间不再延续的质的终点。那么这个现在既非这样的终点，系列也没有在此意义上完成。
 
 ~~~text
-∀(X : 𝒰) (lt : X → X → Prop) . (∀(a, b, c : X) . lt(a, b) ⟶ lt(b, c) ⟶ lt(a, c)) ⟶ (∀(x : X) . ¬lt(x, x)) ⟶ (∀(x : X) . ∃(y : X) . lt(y, x)) ⟶ (∀(x, y : X) . lt(x, y) ∨ x = y ∨ lt(y, x)) ⟶ (∀(x : X) (xs : List(X)) . ∃(y : X) . (∀(z : X) . z ∈ x ∷ xs ⟶ lt(y, z)) ∧ ¬(y ∈ x ∷ xs))
+∀(T : 𝒰) (relatesPastToFuture, continues, completedAt, qualitativeEnd : T → Prop) . (∀(t : T) . relatesPastToFuture(t) ⟶ continues(t)) ⟶ (∀(t : T) . completedAt(t) ⟶ qualitativeEnd(t)) ⟶ (∀(t : T) . qualitativeEnd(t) ⟶ ¬continues(t)) ⟶ (∀(t : T) . relatesPastToFuture(t) ⟶ ¬qualitativeEnd(t) ∧ ¬completedAt(t))
 ~~~
 
-**范围**　不需指定现在，表的排列和重复都无妨。所证限于有限列举。
+**范围**　把完成读作时间在此截断是黑格尔批评康德时的解释。
+
+## 反过来，截断过去也就给出一个绝对开头
+
+[GW 11，148 页](<https://hegel.idealismedition.com/text?work=gw-11#page-162>)
+
+> und zwar ist er absoluter Anfang für dieselbe
+
+若把现在取作过去完全截止的地方，就撤去了此刻以后那段时间同过去的联系。黑格尔说，这样它也不再只是相对于过去而言的未来，开头便是绝对的。
 
 ### 1561
 
-推论　[`synthesisNeedsFirst`](../../PhilosophyLean/HegelLogicSystem.lean#L4130)
+推论　[`aQualitativeEndAlreadyPositsABeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L3825)
 
-传递、无自返且可比较时，若某项以前的所有项都能放进一张有限表，整个次序中便有一个再无更早者的首项。
+若完成过去意味着截断连续性，截断又使以后的时间同过去不再相联，且这样无所承接的时间有绝对开头，那么所取的同一时点既被当作过去的终点，也已是以后这段时间的绝对开头。
 
 ~~~text
-∀(X : 𝒰) (lt : X → X → Prop) . (∀(a, b, c : X) . lt(a, b) ⟶ lt(b, c) ⟶ lt(a, c)) ⟶ (∀(x : X) . ¬lt(x, x)) ⟶ (∀(x, y : X) . lt(x, y) ∨ x = y ∨ lt(y, x)) ⟶ (∀(x : X) . (∃(xs : List(X)) . ∀(y : X) . lt(y, x) ⟶ y ∈ xs) ⟶ (∃(first : X) . ¬(∃(y : X) . lt(y, first))))
+∀(T : 𝒰) (given, completesPast, breaksContinuity, futureIndependentOfPast, absoluteBeginning : T → Prop) . (∃(t : T) . given(t) ∧ completesPast(t)) ⟶ (∀(t : T) . completesPast(t) ⟶ breaksContinuity(t)) ⟶ (∀(t : T) . breaksContinuity(t) ⟶ futureIndependentOfPast(t)) ⟶ (∀(t : T) . futureIndependentOfPast(t) ⟶ absoluteBeginning(t)) ⟶ (∃(t : T) . given(t) ∧ completesPast(t) ∧ absoluteBeginning(t))
 ~~~
 
-**范围**　明确加了有限列尽。一段时间已经过去是否意味着有这样的表，正是要查的前提。
+**范围**　最后一步依黑格尔对「未来」失去同过去的关系后只剩时间本身的说明。
+
+## 空间的正题借用了时间的证明
+
+[GW 11，147–148 页](<https://hegel.idealismedition.com/text?work=gw-11#page-162>)
+
+> Das Zusammenfassen der Theile einer im Raume unendlichen Welt
+
+要把空间中无穷世界的部分合到一起，需要无穷时间。若这个世界被当作已完成的整体而给出，这段时间也须算作已经过去，于是又用到时间论证。
 
 ### 1562
 
-反例　[`coexistWithoutList`](../../PhilosophyLean/HegelLogicSystem.lean#L4145)
+推论　[`howTheSpatialThesisUsesTime`](../../PhilosophyLean/HegelLogicSystem.lean#L3837)
 
-可以全部自然数所标的项同时在场，却没有一张有限表能列尽在场者。
+若合拢空间上无限的世界要无穷综合，又把作为完成整体而给出的世界所需的综合当作已经历过的时间，那么沿用无穷时间不能已经流逝完毕的前提，这样给出的世界就不能在空间上无限。
 
 ~~~text
-∃(present : ℕ → Prop) . (∀(z : ℕ) . present(z)) ∧ ¬(∃(xs : List(ℕ)) . ∀(z : ℕ) . present(z) ⟶ z ∈ xs)
+∀(W : 𝒰) (spatiallyInfinite, givenAsComplete, requiresInfiniteSynthesis, infiniteTimeElapsed : W → Prop) . (∀(w : W) . spatiallyInfinite(w) ⟶ requiresInfiniteSynthesis(w)) ⟶ (∀(w : W) . givenAsComplete(w) ⟶ requiresInfiniteSynthesis(w) ⟶ infiniteTimeElapsed(w)) ⟶ (∀(w : W) . ¬infiniteTimeElapsed(w)) ⟶ (∀(w : W) . givenAsComplete(w) ⟶ ¬spatiallyInfinite(w))
 ~~~
 
-**范围**　在场谓词取全体。只说明同时在场不蕴含有限列举，未由此推断世界事实上无限。
+**范围**　从整体的给出推到相继综合所需的时间已经过去，正是此处借用时间论证的一步。
 
-## 空时间中各部分的无区别
+## 空时间中没有使这一部分先于别处发生的条件
 
-[GW 11，149 页，反题的时间论证](<https://hegel.idealismedition.com/text?work=gw-11#page-163>)
+[GW 11，149 页](<https://hegel.idealismedition.com/text?work=gw-11#page-163>)
 
-> in einer leeren Zeit
+> kein Theil einer solchen Zeit vor einem andern
 
-空时间中的各部分都没有区别发生与不发生的条件。若要从中决定唯一的开端，给出的资料须让这一部分与其他部分有别。
+反题先把开端解释成在它之前有一段此物还不存在的时间。说世界有开端，就须取一段空时间。任何一部分都没有比其余部分更能说明存在的条件。
 
 ### 1563
 
-推论　[`noSelection`](../../PhilosophyLean/HegelLogicSystem.lean#L4159)
+推论　[`aBeginningInEmptyTime`](../../PhilosophyLean/HegelLogicSystem.lean#L3848)
 
-若任意两处条件逐项相同，发生与否又只依据这些条件，且至少有两处，则不可能恰有一处发生。
+若世界开始须先有一段空时间，开始又须在先前时间中有使存在有别于不存在的条件，而空时间中没有这样的条件，那么世界就不能这样开始。
 
 ~~~text
-∀(X, D : 𝒰) (facts : X → D → Prop) (arise : X → Prop) . (∀(a, b : X) . SameContent(facts(a), facts(b))) ⟶ ByContent(facts, arise) ⟶ (∃(a, b : X) . a ≠ b) ⟶ ¬(∃(a : X) . arise(a) ∧ (∀(b : X) . arise(b) ⟶ b = a))
+∀(T : 𝒰) (emptyTime, distinguishesExistence, beginningThere : T → Prop) (worldBegins : Prop) . (worldBegins ⟶ (∃(t : T) . emptyTime(t) ∧ beginningThere(t))) ⟶ (∀(t : T) . beginningThere(t) ⟶ distinguishesExistence(t)) ⟶ (∀(t : T) . emptyTime(t) ⟶ ¬distinguishesExistence(t)) ⟶ ¬worldBegins
 ~~~
 
-**范围**　处处发生和处处不发生都相容。得不出唯一开端还不足以断定没有发生。
+**范围**　「先有条件」是黑格尔在所引反题后特别提出的前提。时间变量指假定开端之前的时间。
 
-## 有界的世界与空空间
+## 同世界相联系的空空间
 
-[GW 11，149–150 页，参康德 A427、429](<https://hegel.idealismedition.com/text?work=gw-11#page-164>)
+[GW 11，149–150 页](<https://hegel.idealismedition.com/text?work=gw-11#page-164>)
 
-> in einem leeren Raume
+> der Raum zugleich als leer und zugleich als erfüllt
 
-若把有界的空间世界置放在空空间里，越出世界的关系已有了指向。再从这种指向走到界外有实存者，还得另立条件。
+反题在有限世界以外设无界的空空间，又说世界同它发生关系。黑格尔把这关系读作世界接续到彼处，在彼处有世界的定有。这样先说是空的地方又须说是充实的。
 
 ### 1564
 
-例证　[`emptyNeighbour`](../../PhilosophyLean/HegelLogicSystem.lean#L4171)
+推论　[`theWorldInRelationToEmptySpace`](../../PhilosophyLean/HegelLogicSystem.lean#L3859)
 
-可以一处有物、一处空，两处相邻，相邻对称且没有自身相邻。由有物处沿相邻走便不保证仍有物。
+若世界彼岸的空间既空又同世界相关，同世界相关又依黑格尔的读法使这空间为世界的定有所充实，而空排除充实，那么就没有同时合乎这些规定的彼岸空间。
 
 ~~~text
-∃(full : 𝔹 → Prop) (r : 𝔹 → 𝔹 → Prop) . Limit(full, true, false) ∧ r(true, false) ∧ (∀(a, b : 𝔹) . r(a, b) ↔ r(b, a)) ∧ (∀(a : 𝔹) . ¬r(a, a)) ∧ ¬(∀(a, b : 𝔹) . full(a) ⟶ r(a, b) ⟶ full(b))
+∀(S : 𝒰) (beyondWorld, empty, relatedToWorld, occupied : S → Prop) . (∀(s : S) . beyondWorld(s) ⟶ empty(s) ∧ relatedToWorld(s)) ⟶ (∀(s : S) . relatedToWorld(s) ⟶ occupied(s)) ⟶ (∀(s : S) . empty(s) ⟶ ¬occupied(s)) ⟶ ¬(∃(s : S) . beyondWorld(s))
 ~~~
 
-**范围**　关系两端取区域。若改作实存对象的关系，就已更换论域。
+**范围**　由相关推到世界在其中延续，特取黑格尔第 150 页的解释。所排除的是兼有这些规定的空间。
 
-## 经验回溯的规则与已经检查的有限段
+## 知觉与经验回溯的界限
 
-[GW 11，150 页，参康德 A506–507、518–523](<https://hegel.idealismedition.com/text?work=gw-11#page-164>)
+[康德 AA III 352，第 22 至 30 行。对读 GW 11，150 页](<https://www.korpora.org/Kant/aa03/352.html>)
 
-> Die Auflösung dieser Antinomien
+> zu dieser Bedingung weiter fortsetzen und so fortan
 
-黑格尔批评把矛盾归给进行直观的意识。康德关于经验回溯的规则则指示应当继续。以下只取已经检查的有限段，检验由此推出规则一直有效的限度。
+第 150 页概括先验的解决，把矛盾归到进行直观的意识。康德论经验回溯时则分别考虑两种情形。若没有一项知觉能限定整个回溯，尚无从认定完成。若有，它又处在已回溯的系列之外，还得回溯到它。
 
 ### 1565
 
-反例　[`regressRule`](../../PhilosophyLean/HegelLogicSystem.lean#L4183)
+推论　[`aPerceptionThatWouldBoundTheRegress`](../../PhilosophyLean/HegelLogicSystem.lean#L3870)
 
-任给有限长度，可有两串记录在此前全部相合，一串处处通行且无末项，另一串从这一长度起处处停止。
+若可把一段回溯算作完成，就须有能限定它的知觉。若这项知觉尚在已回溯者之外，又是回溯所须达到的条件，而完成要求一切这样的条件都已达到，便不能把这段回溯算作完成。
 
 ~~~text
-∀(n : ℕ) . ∃(a, b : ℕ → 𝔹) . (∀(k : ℕ) . k < n ⟶ a(k) = b(k)) ∧ (∀(k : ℕ) . a(k) = true) ∧ (∀(k : ℕ) . n ≤ k ⟶ b(k) = false) ∧ ¬(∃(last : ℕ) . ∀(k : ℕ) . a(k) = true ⟶ k ≤ last)
+∀(S, P : 𝒰) (bounds, covered, mustReach : P → S → Prop) (mayCountComplete : S → Prop) . (∀(s : S) . mayCountComplete(s) ⟶ (∃(p : P) . bounds(p,s))) ⟶ (∀(p : P) (s : S) . bounds(p,s) ⟶ ¬covered(p,s) ∧ mustReach(p,s)) ⟶ (∀(s : S) . mayCountComplete(s) ⟶ (∀(p : P) . mustReach(p,s) ⟶ covered(p,s))) ⟶ (∀(s : S) . ¬mayCountComplete(s))
 ~~~
 
-**范围**　两串同样符合已看过的结果，未必同样符合回溯的规则。未从有限检查反驳规则。
+**范围**　康德 AA III 352 第 22 至 30 行讨论应否把回溯看作完成。这里说的是继续回溯的要求。
 
-## 量越出给定数值时保留的比
+## 直接比中变的是两个量，保持的是比
 
-[GW 11，150–153 页](<https://hegel.idealismedition.com/text?work=gw-11#page-165>)
+[GW 11，153、179–181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-167>)
 
-> Die Wahrheit des unendlichen Progresses
+> die Beziehung auf das andere Quantum
 
-黑格尔讨论量和它的彼岸在一并被扬弃时的统一。先试让两项量同比变化，看在这种外在变化中能否保留比的规定。
+第 153 页把同另一量的关系说成定量自己的规定。到直接比章，比的指数保持时两边都能变。先按正整数之比给出同比扩大的例子。
 
 ### 1566
 
-推论　[`proportionalReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L4200)
+例证　[`proportionalReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L3884)
 
-任取正整数对，两项同乘大于一的自然数，仍都为正且各自变大，原比不变。
+任取两个正整数，同乘大于一的整数，两项都变大，所得两项仍为正，原比保持。
 
 ~~~text
 ∀(x : ℕ × ℕ) . proper(x) ⟶ (∀(k : ℕ) . 1 < k ⟶ proper(enlarge(k, x)) ∧ π₁(x) < π₁(enlarge(k, x)) ∧ π₂(x) < π₂(enlarge(k, x)) ∧ sameRatio(x, enlarge(k, x)))
 ~~~
 
-**范围**　用交叉相乘比较比值。同比变动是所选操作，尚未从越界本身取得。
+**范围**　用交叉乘积比较比值。同比扩大取自直接比的算例，变化方式在这里已经给定。
+
+## 两比相等时可以同到一对数
+
+[GW 11，153、179–181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-195>)
+
+> ohne die Bestimmtheit des Verhältnisses zu ändern
+
+固定比的规定，两边具体取什么数仍有余地。两个正整数对若表示同一比，分别取适当倍数，可以使两项一起相合。
 
 ### 1567
 
-推论　[`commonExpansion`](../../PhilosophyLean/HegelLogicSystem.lean#L4215)
+辅助引理　[`commonExpansion`](../../PhilosophyLean/HegelLogicSystem.lean#L3898)
 
-两个正整数对比值相同，等价于各有一个正整数倍，使放大后的两对逐项相同。
+两对正整数比值相同，当且仅当各取某个正整数倍后两对逐项相等。
 
 ~~~text
 ∀(a, b : ℕ × ℕ) . proper(a) ⟶ proper(b) ⟶ (sameRatio(a, b) ↔ (∃(k, l : ℕ) . 0 < k ∧ 0 < l ∧ enlarge(k, a) = enlarge(l, b)))
 ~~~
 
-**范围**　两倍数可以不同，可以为一。不需要先把分数各自约到最简。
+**范围**　倍数可以不同，可以为一。正向取对方的分母作倍数。
+
+## 重新立下的界限扬弃了彼岸
+
+[GW 11，150–152 页](<https://hegel.idealismedition.com/text?work=gw-11#page-165>)
+
+> die Negation dieser Negation
+
+越出一个定量，是这个量的否定。所到的彼岸本身成了定量就又有界限，因而也被否定。这次重复在第 151 页有了新的意思，连彼岸也被扬弃。
 
 ### 1568
 
-推论　[`invariantReading`](../../PhilosophyLean/HegelLogicSystem.lean#L4235)
+推论　[`howTheBeyondItselfIsNegated`](../../PhilosophyLean/HegelLogicSystem.lean#L3917)
 
-一个读值在任意正整数倍的同时放大下保持，恰在任意两个同值的正比上都读得相同时。
+若定量有一个彼岸，彼岸否定原定量又受到新的限定，而新立的界限否定这个彼岸并给出定量，那么从定量出发可见到对它的否定和对这否定的再否定，所得又是定量。
 
 ~~~text
-∀(D : 𝒰) (v : ℕ × ℕ → D) . (∀(x : ℕ × ℕ) . proper(x) ⟶ (∀(k : ℕ) . 0 < k ⟶ v(enlarge(k, x)) = v(x))) ↔ (∀(a, b : ℕ × ℕ) . proper(a) ⟶ proper(b) ⟶ sameRatio(a, b) ⟶ v(a) = v(b))
+∀(X : 𝒰) (quantum : X → Prop) (beyond, negates, newLimitOf : X → X → Prop) . (∀(x : X) . quantum(x) ⟶ (∃(y : X) . beyond(y,x))) ⟶ (∀(x, y : X) . beyond(y,x) ⟶ negates(y,x) ∧ (∃(z : X) . newLimitOf(z,y) ∧ quantum(z))) ⟶ (∀(y, z : X) . newLimitOf(z,y) ⟶ negates(z,y)) ⟶ (∀(x : X) . quantum(x) ⟶ (∃(y, z : X) . negates(y,x) ∧ negates(z,y) ∧ quantum(z)))
 ~~~
 
-**范围**　共同倍数连接各个表示。条件允许不同比值也取得相同读数。
+**范围**　用同一个彼岸接起两次否定。恢复的是定量的规定。
+
+## 量同另一量的关系成为它自己的质的规定
+
+[GW 11，152–153 页](<https://hegel.idealismedition.com/text?work=gw-11#page-167>)
+
+> Das Quantum aber, das als gleichgültige Grenze aufgehoben und qualitativ bestimmt ist, ist das quantitative Verhältniß
+
+越出自身原来像是定量的外在性。现在表明这个越出本身就属于定量，定量不再漠然于其外在关系。黑格尔由此说到质的恢复，把有这种规定的量叫作量比。
 
 ### 1569
 
-推论　[`ratioDiscerned`](../../PhilosophyLean/HegelLogicSystem.lean#L4249)
+推论　[`theQualitativeDeterminationOfRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L3930)
 
-两个正整数对同值，恰在所有对正整数倍同时放大不变的判断都不能区分它们时。
+若同另一量的关系已构成此量本身的规定，它便不再漠然于这关系。若在这一点上恢复质的规定，依本节对量比的说明，这样的量就既有质的规定又处在量比中。
 
 ~~~text
-∀(a, b : ℕ × ℕ) . proper(a) ⟶ proper(b) ⟶ (sameRatio(a, b) ↔ (∀(p : ℕ × ℕ → Prop) . (∀(x : ℕ × ℕ) . proper(x) ⟶ (∀(k : ℕ) . 0 < k ⟶ (p(enlarge(k, x)) ↔ p(x)))) ⟶ (p(a) ↔ p(b))))
+∀(X : 𝒰) (determinateThroughOther, indifferentToOther : X → X → Prop) (qualitativelyDetermined, inRatio : X → Prop) . (∀(x, y : X) . determinateThroughOther(x,y) ⟶ ¬indifferentToOther(x,y)) ⟶ (∀(x, y : X) . determinateThroughOther(x,y) ⟶ ¬indifferentToOther(x,y) ⟶ qualitativelyDetermined(x)) ⟶ (∀(x : X) . qualitativelyDetermined(x) ⟶ inRatio(x)) ⟶ (∀(x : X) . (∃(y : X) . determinateThroughOther(x,y)) ⟶ qualitativelyDetermined(x) ∧ inRatio(x))
 ~~~
 
-**范围**　允许拿「和这一对同值」作判断。换成某几个给定读数未必仍能判全。
+**范围**　论域取量的无限性一节末尾说的定量。这里初得比的一般规定，具体的比各有下文。
 
-## 两量相互规定与直接比所需的条件
+## 固定比和一项，另一项随之规定
 
-[GW 11，153、179–182 页](<https://hegel.idealismedition.com/text?work=gw-11#page-167>)
+[GW 11，153、179–181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-195>)
 
-> die Beziehung auf das andere Quantum
+> Wenn das eine bestimmt ist, ist auch das andere durch den Exponenten bestimmt
 
-同另一量的关系成为此量自身的规定。把依赖、可互相恢复、保持同一个比和相加的条件逐步分开，免得在刚出现关系时就替它定下比例律。
+对直接比而言，已给比的指数和一项，另一项就不能任意改变。把前项固定或把后项固定，可以分别作一次消去。
 
 ### 1570
 
-推论　[`otherTermMatters`](../../PhilosophyLean/HegelLogicSystem.lean#L4268)
+推论　[`otherTermMatters`](../../PhilosophyLean/HegelLogicSystem.lean#L3944)
 
-原两项均为正，固定前项而换后项，同值恰要求后项未变。固定后项换前项也如此。
+原来两项都正。固定前项而换后项，比不变当且仅当后项未变。固定后项换前项也如此。
 
 ~~~text
 ∀(a, b, c : ℕ) . 0 < a ⟶ 0 < b ⟶ (sameRatio(⟨a, b⟩, ⟨a, c⟩) ↔ b = c) ∧ (sameRatio(⟨a, b⟩, ⟨c, b⟩) ↔ a = c)
 ~~~
 
-**范围**　只核对交叉相乘的等式。新项未预设为正，等式成立才迫使它回到原值。
+**范围**　比相等以交叉乘积相等来写，作消去时用到固定项为正。
+
+## 比的一项取作数的一
+
+[GW 11，180–181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-195>)
+
+> als numerisches Eins ausgedrückt ist
+
+在直接比中，一项作单位，另一项作数目。若把作单位者写成数的一，另一项就是指数自身。以任意正整数作单位可据此恢复相应的数目一侧。
 
 ### 1571
 
-反例　[`relationNotYetProportion`](../../PhilosophyLean/HegelLogicSystem.lean#L4281)
+推论　[`theExponentWhenTheUnitIsOne`](../../PhilosophyLean/HegelLogicSystem.lean#L3956)
 
-可有一个函数总使数增大且从值能唯一找回原数，输入和输出可一起超过任意界限，但在一、二两处的比不同。
+若一边为正，且比可写成一个整数对一的比，那么原来另一边等于这个指数乘所取的单位，反过来也成立。对同一原比写出的两个这样的指数相同。
 
 ~~~text
-∃(f : ℕ → ℕ) . (∀(n : ℕ) . n < f(n)) ∧ (∀(n, m : ℕ) . f(n) = f(m) ↔ n = m) ∧ (∀(k : ℕ) . ∃(n : ℕ) . k < n ∧ k < f(n)) ∧ ¬sameRatio(⟨f(1), 1⟩, ⟨f(2), 2⟩)
+∀(unit, amount, exponent : ℕ) . 0 < unit ⟶ (sameRatio(⟨amount,unit⟩,⟨exponent,1⟩) ↔ amount = measured(exponent,unit)) ∧ (sameRatio(⟨amount,unit⟩,⟨exponent,1⟩) ⟶ (∀(b : ℕ) . sameRatio(⟨amount,unit⟩,⟨b,1⟩) ⟶ exponent = b))
 ~~~
 
-**范围**　见证取加一。能由一边确定另一边尚未规定是恒差还是恒比。
+**范围**　此处限于指数可用自然数表示的直接比。单位为正用于确定指数的唯一性。
+
+## 数的一与直接比的乘法规则
+
+[GW 11，180–181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-194>)
+
+> der Unterschied der Einheit und der Anzahl
+
+用自然数说明一边为单位、另一边为数目的关系时，可以把按同一倍数变换同计数时的可加性联系起来。
 
 ### 1572
 
-推论　[`additiveRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L4289)
+辅助引理　[`additiveRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L3968)
 
-自然数函数保持加法，恰在每个输出都等于输入 1 时的函数值乘当前输入时。
+自然数函数保持加法，当且仅当它在每个输入的值都等于它在一的值乘这一输入。
 
 ~~~text
 ∀(f : ℕ → ℕ) . (∀(a, b : ℕ) . f(a + b) = f(a) + f(b)) ↔ (∀(n : ℕ) . f(n) = measured(f(1), n))
 ~~~
 
-**范围**　可加性另给。单位的像可以为零，要说正比的正系数还须正值。
+**范围**　可加性是算术条件。函数在一的值可为零，若要用作正的比值还要另给正值。
 
-## 结果的正确性与微积分运算的根据
+## 新方法要得到通常方法还不能给出的结果
 
-[GW 11，153–155 页，数学无限附注](<https://hegel.idealismedition.com/text?work=gw-11#page-168>)
+[GW 11，153–155 页](<https://hegel.idealismedition.com/text?work=gw-11#page-169>)
 
-> Klarheit des Gegenstandes und der Operation
+> zu Resultaten zu gelangen, die durch diesen nicht geleistet werden können
 
-黑格尔指出，由其他途径证实结果正确，仍会留下对象和运算不清楚的困难，连方法适用的范围也难以划定。下例先查只比对部分输入的后果，再另造中间步骤彼此补偿而结果处处相同的情形。
+从另外的途径证实无穷计算所得的结果，是对结果的外部佐证。黑格尔指出，使用新方法的目的还包括通常途径不能达到的结果。对这一部分，这种佐证就没有着落。
 
 ### 1573
 
-推论　[`testsAndReach`](../../PhilosophyLean/HegelLogicSystem.lean#L4458)
+推论　[`resultsThatTheOrdinaryMethodCannotSupply`](../../PhilosophyLean/HegelLogicSystem.lean#L4133)
 
-就任意一个自然数函数，若考查集合可判定，则所有在考查处同值的函数都处处同值，当且仅当每个输入都考查了。
+若引入无穷计算还要取得至少一项通常方法不能给出的结果，而按两种答案相符来佐证需要通常方法也能给出该结果，则有一项所求结果无此佐证，因而这办法不能遍及所求的结果。
 
 ~~~text
-∀(tested : ℕ → Prop) (inst : DecidablePred(tested)) (f : ℕ → ℕ) . (∀(g : ℕ → ℕ) . (∀(x : ℕ) . tested(x) ⟶ g(x) = f(x)) ⟶ (∀(x : ℕ) . g(x) = f(x))) ↔ (∀(x : ℕ) . tested(x))
+∀(R : 𝒰) (sought, obtainableByOrdinaryMethod, checkedByAgreement : R → Prop) . (∃(r : R) . sought(r) ∧ ¬obtainableByOrdinaryMethod(r)) ⟶ (∀(r : R) . checkedByAgreement(r) ⟶ obtainableByOrdinaryMethod(r)) ⟶ (∃(r : R) . sought(r) ∧ ¬checkedByAgreement(r)) ∧ ¬(∀(r : R) . sought(r) ⟶ checkedByAgreement(r))
 ~~~
 
-**范围**　比较范围放开到一切函数。若事先证明函数可加，只核对单位在上一条的条件下就够。
+**范围**　存在前提依第 155 页所说的目的。已经有两种算法相符时，能否说明算法本身的根据还在下文。
+
+## 在一次运算中保留增量，又在另一步略去它
+
+[GW 11，154–155 页](<https://hegel.idealismedition.com/text?work=gw-11#page-169>)
+
+> nicht gleich Null, aber so unbeträchtlich
+
+原文指出，运算中有时添上无穷小量，有时又把其中一部分略去，所得答案却要求完全精确。只要仍把略去的看作非零的加项，就须另外说明如何得到这项精确性。
 
 ### 1574
 
-反例　[`compensated`](../../PhilosophyLean/HegelLogicSystem.lean#L4474)
+推论　[`theApparentInexactnessOfDroppingATerm`](../../PhilosophyLean/HegelLogicSystem.lean#L4145)
 
-任给函数和正数，可另取一个处处不同的中间结果，使每处再减去这个数就都等于原值。
+若所添的仍是通常的加项，添零不变，同一首项又可消去，那么略去所添的一项而在这一步仍严格相等，当且仅当该项是零。
 
 ~~~text
-∀(f : ℕ → ℕ) (k : ℕ) . 0 < k ⟶ (∃(g : ℕ → ℕ) . (∀(x : ℕ) . g(x) ≠ f(x)) ∧ (∀(x : ℕ) . g(x) ∸ k = f(x)))
+∀(Q : 𝒰) (add : Q → Q → Q) (zero : Q) . (∀(x : Q) . add(x,zero) = x) ⟶ (∀(x, y, z : Q) . add(x,y) = add(x,z) ⟶ y = z) ⟶ (∀(x, h : Q) . add(x,h) = x ↔ h = zero)
 ~~~
 
-**范围**　先加再减构造补偿。即使最终逐项相合，中间量也未必同义。没有断言历史上的算法都曾这样操作。
+**范围**　把增量当作通常的量来加，是这一推论的条件。后文还要转看在消逝中起作用的比。
 
-## 单位的倍数、量的上界与逐次综合
+## 改变计量单位，仍无最大的整数倍
 
-[GW 11，155–157 页，对读第一二律背反的说明](<https://hegel.idealismedition.com/text?work=gw-11#page-170>)
+[GW 11，155–157 页](<https://hegel.idealismedition.com/text?work=gw-11#page-170>)
 
-> Menge einer gegebenen Einheit
+> sein Verhältniß zu einer beliebig anzunehmenden Einheit
 
-以下限于正整数单位和正分数，分别写出存在最大量、超过给定单位的若干倍、逐次综合永远不能完成所用的条件。
+黑格尔引康德把无穷整体同可任选的单位联系起来。先限于正整数单位，比较两种单位所能量出的有限总值。
 
 ### 1575
 
-推论　[`exchangeUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L4482)
+例证　[`exchangeUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L4158)
 
-每一正比值既非最大也非最小。任给两种正单位，一方的任一有限总值都可被另一方若干份超过，反向也如此，且第一方全体总值没有统一上界。
+正比值没有最大或最小。任给两种正整数单位，一方任一有限总值都能被另一方的某个总值超过，反向亦然。第一方的全体总值没有统一上界。
 
 ~~~text
 ∀(u, v : ℕ) . 0 < u ⟶ 0 < v ⟶ (∀(x : ℕ × ℕ) . proper(x) ⟶ ¬((∀(y : ℕ × ℕ) . proper(y) ⟶ ¬below(x, y)) ∨ (∀(y : ℕ × ℕ) . proper(y) ⟶ ¬below(y, x)))) ∧ (∀(n : ℕ) . ∃(m : ℕ) . measured(u, n) < measured(v, m)) ∧ (∀(m : ℕ) . ∃(n : ℕ) . measured(v, m) < measured(u, n)) ∧ ¬(∃(k : ℕ) . ∀(n : ℕ) . measured(u, n) ≤ k)
 ~~~
 
-**范围**　互相超过不要求两套读数能逐项精确换算。这些性质也未产生一个已完成的无限数。
+**范围**　只算正整数单位的有限倍和正的整数比。康德所说的无穷整体没有作为其中一项放进来。
+
+## 计数中每次给出的量都还能被超过
+
+[GW 11，156–157 页](<https://hegel.idealismedition.com/text?work=gw-11#page-170>)
+
+> größer ist, als alle Zahl
+
+第 156 页引文用「大于一切数」说明相对于单位的关系。在通常计数范围内，随给定的项找到更大数，同有一个数超过所有项，量词的位置有别。
 
 ### 1576
 
-推论　[`scopeOfCounting`](../../PhilosophyLean/HegelLogicSystem.lean#L4501)
+概念与条件　[`scopeOfCounting`](../../PhilosophyLean/HegelLogicSystem.lean#L4176)
 
-单位为正时，每个给定份数的总值都有更大的数，但没有一个数大于所有份数的总值。
+以正整数为单位，每一个给定份数的总值都还有更大的数，却没有一个数大于所有份数的总值。
 
 ~~~text
 ∀(u : ℕ) . 0 < u ⟶ (∀(n : ℕ) . ∃(i : ℕ) . measured(u, n) < i) ∧ ¬(∃(i : ℕ) . ∀(n : ℕ) . measured(u, n) < i)
 ~~~
 
-**范围**　次序是对每个份数另取见证。换成一个对所有份数通用的见证就不成立。
+**范围**　量词都在自然数上。「再大一些」各随给定的数而取。
 
-## 七分之二的两个项与比
+## 二和七在分数中作为互相规定的两项
 
-[GW 11，158–159 页](<https://hegel.idealismedition.com/text?work=gw-11#page-172>)
+[GW 11，158、163 页](<https://hegel.idealismedition.com/text?work=gw-11#page-172>)
 
-> Der Bruch 2/7
+> 4 und 14, oder 6 und 21
 
-一边是数量，一边是单位，单位本身又是一个数。七和二各有自己的大小，在比中它们还共同规定同一个值。
+写成七分之二、十四分之四、二十一分之六，单看每一个数已经不同。作为分数的两项，它们的相互规定仍是原来那一个。原文还指出，离开这个比，二和七各自仍有通常的数值。
 
 ### 1577
 
-推论　[`seventhRepresentatives`](../../PhilosophyLean/HegelLogicSystem.lean#L4510)
+推论　[`seventhRepresentatives`](../../PhilosophyLean/HegelLogicSystem.lean#L4185)
 
-分母为正时，分数与七分之二同值，恰在分子、分母分别为二和七的同一正整数倍时。
+分母为正的自然数之比与七分之二相等，当且仅当分子分母分别为二和七的同一个正整数倍。
 
 ~~~text
 ∀(a, b : ℕ) . 0 < b ⟶ (sameRatio(⟨a, b⟩, ⟨2, 7⟩) ↔ (∃(k : ℕ) . 0 < k ∧ a = 2 · k ∧ b = 7 · k))
 ~~~
 
-**范围**　用自然数精确求出所有表示，未用向下取整的商代替分数。
+**范围**　由七倍分子等于二倍分母，先得分子必是偶数，再定出相应分母。
+
+## 随时可以换入更大的两项
+
+[GW 11，158、163 页](<https://hegel.idealismedition.com/text?work=gw-11#page-172>)
+
+> Es können unendlich viele andere an ihre Stelle gesetzt werden
+
+固定七分之二这个分数，可作替换的整数对没有末项。写作字母 a、b 时即便不指定数值，两项仍各可表示一个有限的量。
 
 ### 1578
 
-推论　[`lettersAndValue`](../../PhilosophyLean/HegelLogicSystem.lean#L4521)
+例证　[`theExamplesFourFourteenthsAndSixTwentyFirsts`](../../PhilosophyLean/HegelLogicSystem.lean#L4196)
 
-表示七分之二的两项可以同时超过任给界限。只看分子或只看分母，都无法在全部正整数对中判定是否此值。
+十四分之四、二十一分之六都同七分之二相等。任给一个数，还可取分子分母都大于它的另一个分数表示同一值。
 
 ~~~text
-[v : ℕ × ℕ → Prop ≔ λ(x : ℕ × ℕ) . sameRatio(x, ⟨2, 7⟩)] (∀(n : ℕ) . ∃(x : ℕ × ℕ) . proper(x) ∧ n < π₁(x) ∧ n < π₂(x) ∧ v(x)) ∧ ¬(∃(p : ℕ → Prop) . ∀(x : ℕ × ℕ) . proper(x) ⟶ (p(π₁(x)) ↔ v(x))) ∧ ¬(∃(q : ℕ → Prop) . ∀(x : ℕ × ℕ) . proper(x) ⟶ (q(π₂(x)) ↔ v(x)))
+∀(n : ℕ) . sameRatio(⟨4,14⟩,⟨2,7⟩) ∧ sameRatio(⟨6,21⟩,⟨2,7⟩) ∧ (∃(a, b : ℕ) . n < a ∧ n < b ∧ sameRatio(⟨a,b⟩,⟨2,7⟩))
 ~~~
 
-**范围**　关系不随同比放大而变，单看绝对大小会遗失另一项。
+**范围**　分别取给定数加一之后的二倍、七倍。离开比来看，所取两数各有自己的量值。
 
-## 小数省略号中的有限计算
+## 七分之二的小数写到第六位
 
 [1812 年初印本 215 页，GW 11，159–160 页](<https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=255>)
 
 > 0,285714
 
-黑格尔把七分之二写为一串小数，随后讨论用逐项相加表达一个关系。把前 n 位连写的整数和余数分开记，实际差额为余数除以 (7 × 10ⁿ)。
+黑格尔先写出六位小数，后接省略号。依除法把每次留下的余数带入下一步，可以同时说明这里的数字和此后的重复。
 
 ### 1579
 
-推论　[`decimalCycle`](../../PhilosophyLean/HegelLogicSystem.lean#L4544)
+推论　[`decimalCycle`](../../PhilosophyLean/HegelLogicSystem.lean#L4210)
 
-前六位为 285714，任一位置再移六位余数复原，新的数字串值等于原串乘一百万再加原余数乘一百万除以七的整数商。
+七分之二的小数前六位是 285714。任一位置再移六位，余数复原。新数字串的整数值等于旧值乘一百万，再加一百万乘原余数除以七所得的整数商。
 
 ~~~text
 ∀(n : ℕ) . digits(6) = 285714 ∧ rest(n + 6) = rest(n) ∧ digits(n + 6) = 1000000 · digits(n) + (1000000 · rest(n)) / 7
 ~~~
 
-**范围**　六步循环不等于已经证明最短周期。除法只用于取十进制位。
+**范围**　附证另由最初余数排除一至五步的共同周期。除法用来取十进制数字。
 
 **相关校读证明**　[WdL.leastReturn](../companion/WdL.md#s9)
 
+## 在已有的位数上还少多少
+
+[GW 11，159–161 页](<https://hegel.idealismedition.com/text?work=gw-11#page-173>)
+
+> fehlt immer etwas
+
+把小数看作已经逐项加起来的若干份，就可在每一步指出同原分数相比还缺的确数。位数的规则来自原分数和十进制写法两者。
+
 ### 1580
 
-推论　[`decimalShortfall`](../../PhilosophyLean/HegelLogicSystem.lean#L4559)
+推论　[`decimalShortfall`](../../PhilosophyLean/HegelLogicSystem.lean#L4227)
 
-七倍前 n 位整数加余数恰为二乘十的 n 次方，余数严格在零与七之间，每一有限截断都小于七分之二。
+若 D 为七分之二小数前 n 位连写的整数，r 为余数，则 7D 加 r 等于 2 乘 10 的 n 次方。余数严格介于零和七之间，每次有限截取都小于七分之二。
 
 ~~~text
 ∀(n : ℕ) . 7 · digits(n) + rest(n) = 2 · 10 ^ n ∧ 0 < rest(n) ∧ rest(n) < 7 ∧ below(⟨digits(n), 10 ^ n⟩, ⟨2, 7⟩)
 ~~~
 
-**范围**　n 可为零。此处短缺的始终是有限截断，不能把它移给整个无限小数。
+**范围**　按原位值还原，所缺正是 r 除以七倍的 10 的 n 次方。
+
+## 可以续写到所需精度
+
+[GW 11，159–160 页](<https://hegel.idealismedition.com/text?work=gw-11#page-174>)
+
+> so genau gemacht werden, als man nöthig hat
+
+每次有限截取有余项，并不妨碍把误差压到事先给定的范围内。这两句话在第 160 页相连，随后才说这种不精确同微分运算中表面的不精确有别。
 
 ### 1581
 
-推论　[`decimalPrecision`](../../PhilosophyLean/HegelLogicSystem.lean#L4580)
+推论　[`decimalPrecision`](../../PhilosophyLean/HegelLogicSystem.lean#L4248)
 
-任给正有理容差，从某位起所有截断的精确差额都小于该容差，且各截断仍不同于七分之二。
+任给正有理容差，从某一位起所有截取的误差都小于它，同时每一次截取都不等于七分之二。
 
 ~~~text
 ∀(e : ℕ × ℕ) . proper(e) ⟶ (∃(N : ℕ) . ∀(n : ℕ) . N ≤ n ⟶ below(⟨rest(n), 7 · 10 ^ n⟩, e) ∧ ¬sameRatio(⟨digits(n), 10 ^ n⟩, ⟨2, 7⟩))
 ~~~
 
-**范围**　开始位随容差而取。任意精度可以达到，等号不落在某个有限位上。
+**范围**　用上一条的精确余数式。原文对「应当」的说明还要看按项列举与作为比的分数各给出了什么。
+
+## 把每一次有限截取给出的范围合起来
+
+[GW 11，159–161 页](<https://hegel.idealismedition.com/text?work=gw-11#page-174>)
+
+> Das Gesetz des Fortgangs ist bekannt
+
+按原分数继续，每一位的取法已经给定。还可反过来检验这些取法合起来定出哪个数。取所有截取区间是这里加上的数学步骤。
 
 ### 1582
 
-推论　[`allDigits`](../../PhilosophyLean/HegelLogicSystem.lean#L4600)
+辅助引理　[`allDigits`](../../PhilosophyLean/HegelLogicSystem.lean#L4267)
 
-自然数分子、正分母给出的数，同时落在每一串前缀规定的左闭右开区间中，恰当且仅当与七分之二同值。
+自然数分子、正整数分母所给的分数，落在所有前缀确定的左闭右开区间内，恰当且仅当它等于七分之二。
 
 ~~~text
 ∀(a, b : ℕ) . 0 < b ⟶ (fitsDigits(a, b) ↔ sameRatio(⟨a, b⟩, ⟨2, 7⟩))
 ~~~
 
-**范围**　同取全部约束已经唯一确定一个有理值。论域不含任意实数和选择其他尾数表示的规则。
+**范围**　这是把所有位数的条件共同使用。任给分母 b，取 10 的 n 次方大于 7b，便能由整数间隔推出相等。
 
-## 把几何级数写作一个分式
+## 几何级数的有限恒等式
 
-[GW 11，159、161 页](<https://hegel.idealismedition.com/text?work=gw-11#page-173>)
+[GW 11，159–161 页](<https://hegel.idealismedition.com/text?work=gw-11#page-173>)
 
 > als 1 + a + a²
 
-黑格尔在小数旁紧接着写出几何级数。有限恒等式、可用分式表示、按部分和收敛，需要各自检查。
+紧接七分之二，黑格尔又把 1 除以一减 a 同几何级数并列。写到有限项，乘回去还多出一个幂。先把这项完整保留。
 
 ### 1583
 
-推论　[`finitePowers`](../../PhilosophyLean/HegelLogicSystem.lean#L4649)
+辅助引理　[`finitePowers`](../../PhilosophyLean/HegelLogicSystem.lean#L4316)
 
-从零次幂起取 n 项之和，再加 n 次幂，等于一加原和乘公比。
+从零次幂起取 n 项之和 S，则 S 加 a 的 n 次方等于一加 a 乘 S。
 
 ~~~text
 ∀(a, n : ℕ) . partialPowers(a, n) + a ^ n = 1 + a · partialPowers(a, n)
 ~~~
 
-**范围**　公比在此为自然数。恒等式不需要收敛假设，也没有把末项删去。
+**范围**　以自然数作代数计算。式中保留末项，未对公比作收敛假设。
+
+## 部分和加上所缺者恰等于分式
+
+[GW 11，159–161 页](<https://hegel.idealismedition.com/text?work=gw-11#page-175>)
+
+> zusammen mit dem was ihr fehlt
+
+在原式中取公比二分之一，写到二分之一的 n 次幂为止。同乘 2 的 n 次方以后，从末项往前看，分子就是一、二、四等的和，离二所对应的分子恰差一。
 
 ### 1584
 
-例证　[`summationLimit`](../../PhilosophyLean/HegelLogicSystem.lean#L4656)
+例证　[`theRemainingPartOfTheHalvingSeries`](../../PhilosophyLean/HegelLogicSystem.lean#L4325)
 
-公比二时，前 n 项和加一等于二的 n 次方，部分和无上界。另有二分之一可在某次十进制截断中精确写出。
+几何级数公比取二分之一，写到 n 次幂。以 2 的 n 次方为分母，分子就是从一到 2 的 n 次方各个二的幂之和，比分式值二所对应的分子少一。任给正整数 b，若 n 不小于 b，误差就小于 b 分之一。
 
 ~~~text
-(∀(n : ℕ) . partialPowers(2, n) + 1 = 2 ^ n) ∧ (∀(b : ℕ) . ∃(n : ℕ) . b < partialPowers(2, n)) ∧ (∃(n : ℕ) . sameRatio(⟨(1 · 10 ^ n) / 2, 10 ^ n⟩, ⟨1, 2⟩))
+∀(n : ℕ) . partialPowers(2,n+1) + 1 = 2 · 2 ^ n ∧ partialPowers(2,n+1) < 2 · 2 ^ n ∧ (∀(b : ℕ) . 0 < b ⟶ b ≤ n ⟶ below(⟨1,2 ^ n⟩,⟨1,b⟩))
 ~~~
 
-**范围**　两个例子分属不同表达式。形式上的分式记法无法保证收敛，七分之二的截不断也不适用于所有分数。
+**范围**　取公比二分之一是算例。逆序写出通分后的分子，用上一条的有限和恒等式。
 
-## 不等的两圆之间有界却不能以数穷尽的差别
+## 两个不等的偏心圆之间
 
-[GW 11，161–163 页，对读斯宾诺莎 1677 年《遗著》书信 XXIX，469 页](<https://hegel.idealismedition.com/text?work=gw-11#page-176>)
+[GW 11，161–163 页](<https://hegel.idealismedition.com/text?work=gw-11#page-176>)
 
 > zwischen zwey ungleichen Kreisen
 
-两个圆有大小、彼此不接触又不同心。黑格尔引用斯宾诺莎来追问为何有最大、最小仍不能以数穷尽。原信还提到取其中很小一部分也如此。图和不同量法见版本对读。
+黑格尔转引斯宾诺莎的两圆例。圆间空间大小确定，内部可能的差别却不能用有限数目穷尽。下面给出一族内圆上的点。补证另从内圆心作射线量两圆间的宽度。
 
 ### 1585
 
-例证　[`twoCircles`](../../PhilosophyLean/HegelLogicSystem.lean#L4681)
+例证　[`twoCircles`](../../PhilosophyLean/HegelLogicSystem.lean#L4349)
 
-外圆心取原点、半径四，内圆心取 (2,0)、半径一。指定的有理点在内圆上，它到原点的距离平方等于 (n²+9)/(n²+1)，严格在一和十六之间。
+外圆心在原点，半径四。内圆心在 (2,0)，半径一。按式取的有理点都在内圆上，到外圆心的距离平方等于 (n²+9)/(n²+1)，严格介于一和十六之间。
 
 ~~~text
 ∀(n : ℕ) . [x : ℕ ≔ n · n + 3] [y : ℕ ≔ 2 · n] [d : ℕ ≔ n · n + 1] innerPoint(x, y, d) ∧ sameRatio(⟨x · x + y · y, d · d⟩, radial(n)) ∧ below(⟨1, 1⟩, radial(n)) ∧ below(radial(n), ⟨16, 1⟩)
 ~~~
 
-**范围**　这个量先取内圆点到外圆心。补证另从内圆心发射线取两圆间宽度并检验端点。数值都由项目选定。
+**范围**　两圆位置、半径和取点法均为算例。这里计算的是内圆点到外圆心的距离平方。
 
 **相关校读证明**　[WdL.widthBounds](../companion/WdL.md#s12) · [WdL.outerFamily](../companion/WdL.md#s13)
 
+## 在既定界内有无穷多种差别
+
+[GW 11，162–163 页](<https://hegel.idealismedition.com/text?work=gw-11#page-176>)
+
+> seine Größe ist bestimmt und begrenzt
+
+沿用前一族点。随序号增加，距离平方逐次严格变小。所有值都在同一有界区间里，这给出黑格尔所引例子的一项数学说明。
+
 ### 1586
 
-推论　[`unequalRadii`](../../PhilosophyLean/HegelLogicSystem.lean#L4702)
+推论　[`unequalRadii`](../../PhilosophyLean/HegelLogicSystem.lean#L4372)
 
-任取自然数 m \< n，从指定的内圆点到外圆心，序号 n 的距离平方 (n²+9)/(n²+1) 严格小于序号 m 的距离平方 (m²+9)/(m²+1)。
+若自然数 m 小于 n，序号 n 的内圆点到外圆心的距离平方严格小于序号 m 的距离平方。
 
 ~~~text
 ∀(m, n : ℕ) . m < n ⟶ below(radial(n), radial(m))
 ~~~
 
-**范围**　因此同一界内有无穷多个不同读数。补证给出在最窄端任意小邻域中依然可分的另一族，不声称列尽一切点。
+**范围**　这一族已足以在界内给出无穷多个不同值。原信另说任取很小的部分，参版本对读与射线量法的补证。
 
 **相关校读证明**　[WdL.separateWidths](../companion/WdL.md#s14) · [WdL.widthTest](../companion/WdL.md#s15) · [WdL.nearNarrowEnd](../companion/WdL.md#s16) · [WdL.endDistance](../companion/WdL.md#s17)
 
-## 曲线中 y² 与 x 的比固定而 y 与 x 的比可变
+## 平方与横坐标的比固定，两坐标的直接比却可变
 
 [GW 11，163–164 页](<https://hegel.idealismedition.com/text?work=gw-11#page-177>)
 
 > y²/x = p
 
-从七分之二过渡到曲线，固定的可以是一个量与另一个量的平方之比，两个量本身的比却随取值而变。原文说给定 x，y 也取得一个定值，要看所取的数域和分支。
+二与七换成四与十四，作为分数的值不变。到曲线例，受规定的是 y 的平方同 x 的比。若两点的 x 与 y 之比也相等，消去之后两点便重合。
 
 ### 1587
 
-推论　[`changingRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L4715)
+推论　[`changingRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L4385)
 
-同一参数下满足 y² = px 的两组正整数解，横纵坐标的直接比相等，恰当且仅当两组坐标相同。
+同一参数下满足 y² = px 的两组正整数解，横纵坐标的直接比相等，当且仅当两组坐标相同。
 
 ~~~text
 ∀(p : ℕ) (a, b : ℕ × ℕ) . proper(a) ⟶ proper(b) ⟶ parabola(p, a) ⟶ parabola(p, b) ⟶ (sameRatio(a, b) ↔ a = b)
 ~~~
 
-**范围**　固定的是平方与横坐标之比。直接比相同的反推用正值消去，不能把原点当普通比。
+**范围**　反推坐标相同要用正值作消去。
+
+## 给定横坐标时纵坐标的取值
+
+[GW 11，163–164 页](<https://hegel.idealismedition.com/text?work=gw-11#page-178>)
+
+> Wenn dem x ein bestimmter Werth gegeben wird
+
+原文说给定 x，y 也取得定值。取 y² = px 为例，须看所给的 x 是否容许解，并说明取哪一支。
 
 ### 1588
 
-例证　[`branchCondition`](../../PhilosophyLean/HegelLogicSystem.lean#L4734)
+例证　[`branchCondition`](../../PhilosophyLean/HegelLogicSystem.lean#L4405)
 
-p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至多有一个 y，p 为一、x 为二时没有。在整数域却有两个不同的数平方都是四。
+正整数 p、n 给出正解 (pn²,pn)。在自然数中给定 x 至多有一个 y，但 p 为一、x 为二时没有。在整数中却有两个不同的数平方等于四。
 
 ~~~text
 ∀(p : ℕ) . 0 < p ⟶ (∀(n : ℕ) . 0 < n ⟶ proper(⟨p · (n · n), p · n⟩) ∧ parabola(p, ⟨p · (n · n), p · n⟩)) ∧ (∀(x, y, z : ℕ) . parabola(p, ⟨x, y⟩) ⟶ parabola(p, ⟨x, z⟩) ⟶ y = z) ∧ ¬(∃(y : ℕ) . parabola(1, ⟨2, y⟩)) ∧ (∃(y, z : ℤ) . y ≠ z ∧ y · y = 4 ∧ z · z = 4)
 ~~~
 
-**范围**　存在性、单值性和取哪一支必须分说。若容许任意实数，也须解释符号的选择。
+**范围**　数域和分支影响此处「取得定值」的含义。后两例分别显出存在与唯一所需的条件。
+
+## 直线和抛物线中的比
+
+[GW 11，163–164 页](<https://hegel.idealismedition.com/text?work=gw-11#page-178>)
+
+> In der Function der geraden Linie y = a x
+
+黑格尔接着写出直线。在直线上，横纵坐标的商本身固定。在抛物线上，给定的参数却规定一个量同另一个量的平方之比。
 
 ### 1589
 
-例证　[`lineAndOffset`](../../PhilosophyLean/HegelLogicSystem.lean#L4761)
+推论　[`lineAndParabolaAtTwoAbscissae`](../../PhilosophyLean/HegelLogicSystem.lean#L4432)
 
-任给自然数 a，在直线 y = ax 上任取两个自然数输入，直接比的交叉乘积相等。另有一个从自然数到自然数的函数 f，输出相同恰好当输入相同。f(1) 与一的比不同于 f(2) 与二的比，也找不到固定自然数 p 让每个正整数 n 都满足 f(n)² = pn。
+在同一抛物线上取两个横坐标不同的正整数点。用这两个横坐标代入直线 y = ax，所得纵横比相同，原来两点的直接比却不同。
 
 ~~~text
-∀(a : ℕ) . (∀(x, y : ℕ) . sameRatio(⟨x, a · x⟩, ⟨y, a · y⟩)) ∧ (∃(f : ℕ → ℕ) . (∀(n, m : ℕ) . f(n) = f(m) ↔ n = m) ∧ ¬sameRatio(⟨f(1), 1⟩, ⟨f(2), 2⟩) ∧ ¬(∃(p : ℕ) . ∀(n : ℕ) . 0 < n ⟶ parabola(p, ⟨n, f(n)⟩)))
+∀(a, p : ℕ) (u, v : ℕ × ℕ) . proper(u) ⟶ proper(v) ⟶ parabola(p,u) ⟶ parabola(p,v) ⟶ π₁(u) ≠ π₁(v) ⟶ sameRatio(⟨a · π₁(u),π₁(u)⟩,⟨a · π₁(v),π₁(v)⟩) ∧ ¬sameRatio(u,v)
 ~~~
 
-**范围**　后一个见证是加一。前一项包括零，只写乘积等式，此处未给零比零定义商。
+**范围**　从已给的曲线点取横坐标，分母都正。直线和抛物线的比较沿用第 164 页的两式。
 
-## 牛顿所说两量藉以消逝的比
+## 牛顿所说的「藉以消逝的比」
 
-[GW 11，165–167 页，黑格尔转述牛顿](<https://hegel.idealismedition.com/text?work=gw-11#page-180>)
+[GW 11，165–167 页](<https://hegel.idealismedition.com/text?work=gw-11#page-180>)
 
 > quacum evanescunt
 
-黑格尔在这里转述牛顿对最后比的说明。下例取 x = y²，给 y 一个正的有理增量 1/d，检验两个增量同时趋小而差商趋于确定值的情形。
+黑格尔转述牛顿，把最后比说成两量消逝时所循的比。沿用曲线例取 x = y²，令 y 增加正分数 1/d。先求两项增量尚在时的差商。
 
 ### 1590
 
-推论　[`squareSecant`](../../PhilosophyLean/HegelLogicSystem.lean#L4786)
+推论　[`squareSecant`](../../PhilosophyLean/HegelLogicSystem.lean#L4452)
 
-令 d 为序号加一。平方差展开后分子为 2yd+1，约去共同因子得到差商 (2yd+1)/d。它严格大于 2y 且随序号逐次减小。
+取 d 为 n 加一。先将平方差同乘 d²，所得为 2yd 加一。再除以原增量得差商 (2yd+1)/d，它严格大于 2y 且逐次减小。
 
 ~~~text
 ∀(y, n : ℕ) . [d : ℕ ≔ n + 1] (y · d + 1) · (y · d + 1) = (y · d) · (y · d) + π₁(secant(y, n)) ∧ sameRatio(⟨π₁(secant(y, n)) · d, d · d⟩, secant(y, n)) ∧ below(⟨2 · y, 1⟩, secant(y, n)) ∧ below(secant(y, n + 1), secant(y, n))
 ~~~
 
-**范围**　先同乘分母的平方再比较整数。取的是单侧特定步长，没有代入零步长。
+**范围**　特取正的单侧增量。除以增量写成消去分母后的乘积等式。
+
+## 两项增量同趋于零，差商趋于确定值
+
+[GW 11，166–167 页](<https://hegel.idealismedition.com/text?work=gw-11#page-181>)
+
+> die Grenzen des Verhältnisses
+
+原文转述牛顿，最后的比没有要求最后的、不可再分的量。就平方差商来看，两个增量可一同任意小，差商的目标仍旧明确。
 
 ### 1591
 
-推论　[`disappearingPair`](../../PhilosophyLean/HegelLogicSystem.lean#L4803)
+推论　[`disappearingPair`](../../PhilosophyLean/HegelLogicSystem.lean#L4469)
 
-该差商从上侧逼近 2y。任给一个正有理界，两个增量从同一步以后都小于它。
+给定正有理界，从某一步起两项增量都小于它。差商则从上方趋于 2y。
 
 ~~~text
 ∀(y : ℕ) . upperApproach(secant(y), ⟨2 · y, 1⟩) ∧ (∀(b : ℕ × ℕ) . proper(b) ⟶ (∃(N : ℕ) . ∀(n : ℕ) . N ≤ n ⟶ below(⟨1, n + 1⟩, b) ∧ below(⟨π₁(secant(y, n)), (n + 1) · (n + 1)⟩, b)))
 ~~~
 
-**范围**　差商逼近采用任给精度后最终满足的条件，终比是有理判准的目标。两个增量可任意小不表示二者相消成零。
+**范围**　从上方趋近的条件在这里按正有理误差写出。是对「最后比」所作的数学解释。
+
+## 这项终比的唯一性
+
+[GW 11，166–167 页](<https://hegel.idealismedition.com/text?work=gw-11#page-181>)
+
+> letzte Verhältniße der verschwindenden Größen
+
+就所选的上侧趋近说明，一个差商序列不可能在同样的意义下趋向两个不同的比值。不同的分子分母仍可以写出同一个比。
 
 ### 1592
 
-推论　[`uniqueApproach`](../../PhilosophyLean/HegelLogicSystem.lean#L4823)
+辅助引理　[`uniqueApproach`](../../PhilosophyLean/HegelLogicSystem.lean#L4488)
 
-同一列自然数对若依从上方逼近的条件趋向两个自然数对，则这两个目标的交叉乘积相等。
+同一列数对若按这里从上方趋近的条件趋向两个目标比，这两个目标的交叉乘积相等。
 
 ~~~text
 ∀(r : ℕ → ℕ × ℕ) (p, q : ℕ × ℕ) . upperApproach(r, p) ⟶ upperApproach(r, q) ⟶ sameRatio(p, q)
 ~~~
 
-**范围**　目标分母为正。唯一性是所表示的比值唯一，分子分母的写法仍可不同。
+**范围**　目标分母为正。唯一的是所表示的值。
 
-## 一粒沙的差别与数学上的精确
+## 沃尔夫量山高的例子
 
 [GW 11，168–169 页](<https://hegel.idealismedition.com/text?work=gw-11#page-182>)
 
-> ein Sandkörnchen
+> ein Sandkörnchen von der Spitze weggeweht
 
-风从山顶吹走一粒沙，量山高的人照样可以说量得准确。黑格尔借此把日常测量所容许的误差和微积分要说明的步骤区分开。
+风从山顶吹掉一粒沙，量山高的人仍可说量得同样准确。黑格尔指出，地面实测可以容许这样的误差，数学等式的精确性另有要求。
 
 ### 1593
 
-例证　[`grainAtBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L4870)
+例证　[`wolffsGrainOfSand`](../../PhilosophyLean/HegelLogicSystem.lean#L4528)
 
-分组宽度 k 大于一，任给下界 n，可取更大的高度 k(n+1)。添一确有改变而整数分组不变，减一却改了组。
+把测量容许的误差同高度都化成某一单位的整数倍。若吹掉的高度为正，且不超过原高度和容差，那么新高度加上容差仍不低于旧高度，新高度本身却已较低。
 
 ~~~text
-∀(k, n : ℕ) . 1 < k ⟶ ([base : ℕ ≔ k · (n + 1)] n < base ∧ base ≠ base + 1 ∧ base / k = (base + 1) / k ∧ (base ∸ 1) / k ≠ base / k)
+∀(height, grain, tolerance : ℕ) . 0 < grain ⟶ grain ≤ height ⟶ grain ≤ tolerance ⟶ (height ∸ grain) + tolerance ≥ height ∧ height ∸ grain < height
 ~~~
 
-**范围**　从边界往哪边动很要紧。分组内数值有差而仪器未显出，不能据此删去任意小项。
+**范围**　误差限是为说明沃尔夫例中实测准确的含义而加的。黑格尔随即回到数学运算所须的严格证明。
 
-## 把消逝的两项都写作零
+## 消逝的两项单作量看都成了零
 
-[GW 11，165、169–170 页，欧拉段](<https://hegel.idealismedition.com/text?work=gw-11#page-184>)
+[GW 11，165、169–170 页](<https://hegel.idealismedition.com/text?work=gw-11#page-184>)
 
 > nur Nullen wären
 
-黑格尔问把两项拆出关系、只当量看时的零，还能不能代表它们在微分系数中的职分。
+黑格尔论欧拉和拉格朗日时重申，两项当作量已经消逝，仍须作为比的环节来理解。取平方在一和二处的差商。都只写零和零，两个不同的终比就无从表现。
 
 ### 1594
 
-反例　[`zeroAndMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L4852)
+概念与条件　[`whatIsLostWhenBothTermsAreWrittenAsZero`](../../PhilosophyLean/HegelLogicSystem.lean#L4516)
 
-零对 (0,0) 与任意自然数对都符合交叉乘积等式。平方关系在 1 和 2 处的差商却没有共同的从上方逼近的终比。也没有一种给数对取自然数值的办法，使对所有自然数 a 和正整数 b，(a·0,b·0) 的读值乘 b 都等于 a。
+零对 (0,0) 与任一数对都满足交叉乘积等式，平方在一和二处的差商却不可能从上方趋向同一个目标比。
 
 ~~~text
-(∀(p : ℕ × ℕ) . sameRatio(⟨0, 0⟩, p)) ∧ ¬(∃(p : ℕ × ℕ) . upperApproach(secant(1), p) ∧ upperApproach(secant(2), p)) ∧ ¬(∃(value : ℕ × ℕ → ℕ) . ∀(a, b : ℕ) . 0 < b ⟶ value(⟨a · 0, b · 0⟩) · b = a)
+(∀(p : ℕ × ℕ) . sameRatio(⟨0,0⟩,p)) ∧ ¬(∃(q : ℕ × ℕ) . upperApproach(secant(1),q) ∧ upperApproach(secant(2),q))
 ~~~
 
-**范围**　最后一点单看自然数值域显得过弱，证明实际只需二比一和四比一。中项若有正分母，补证可恢复交叉相等的传递性。
+**范围**　前一句只看乘积等式。后一句把终比写成有正分母的数对，应用刚刚所得的唯一性。
 
 **相关校读证明**　[WdL.middleDenominator](../companion/WdL.md#s10)
 
-## 不同值的重合与一阶项的取出
+## 用幂展开的一次项确定系数
 
-[GW 11，170–172 页，朗登及有关算法的讨论](<https://hegel.idealismedition.com/text?work=gw-11#page-185>)
+[GW 11，171、174 页](<https://hegel.idealismedition.com/text?work=gw-11#page-188>)
 
-> zuerst verschiedene Werthe
+> durch das erste Glied der Reihe
 
-先用两个不同的值，后来令其重合。为查明保留一阶项所需的条件，以下另立一个代数判准。每个自然数步长 h 下，增量须恰写成 hd + h²r，余项系数 r 可随步长变动且是自然数。
+第 174 页以幂展开后同增量的一次项相应的部分说明微分。这里用自然数多项式的代数条件来取这一项，先证这样取出的系数唯一。
 
 ### 1595
 
-推论　[`firstUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L4888)
+辅助引理　[`firstUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L4541)
 
-同一函数同一点若有两个满足此判准的系数，二者相等。
+若在同一点，每个自然数步长 h 的增量都可以写成 h 乘 d 再加 h² 的自然数倍，这个 d 至多有一个。
 
 ~~~text
 ∀(f : ℕ → ℕ) (x, d, e : ℕ) . first(f, x, d) ⟶ first(f, x, e) ⟶ d = e
 ~~~
 
-**范围**　取比两个候选都大的步长，比较除以步长的余数。用大步长也能证唯一，表明这是整系数判准，和实函数局部极限有别。
+**范围**　这是为无负系数多项式所设的代数条件。它要求所有自然数步长的精确分解。
+
+## 先取两个不同值，再令它们相等
+
+[GW 11，171、175 页](<https://hegel.idealismedition.com/text?work=gw-11#page-185>)
+
+> zuerst verschiedene Werthe der veränderlichen Größen einführe
+
+拉格朗日谈兰登的方法，先用不同的变量值，随后令两值相等。以平方差为例，先作因式分解并除去共同增量，得到两值之和，再将两值取成相同。
 
 ### 1596
 
-反例　[`coincidingValues`](../../PhilosophyLean/HegelLogicSystem.lean#L4943)
+例证　[`equatingTheArgumentsAfterDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L4592)
 
-平方差的交叉相乘恒等式处处成立。可取另一规则在两数不同时给两者之和，在每个正数与自身重合时却不给两倍。
+平方差分解为步长 h 乘两自变量之和。h 正时，乘回去给出同一平方差的商只能是这个和。在所得的和中再置 h 为零，得原变量的两倍。
 
 ~~~text
-(∀(u, v : ℕ) . (u + v) · u + v · v = u · u + (u + v) · v) ∧ (∃(q : ℕ → ℕ → ℕ) . (∀(u, v : ℕ) . u ≠ v ⟶ q(u, v) = u + v) ∧ (∀(u : ℕ) . 0 < u ⟶ q(u, u) ≠ u + u))
+∀(x, h : ℕ) . (x+h) · (x+h) = x · x + h · ((x+h)+x) ∧ (0 < h ⟶ (∀(d : ℕ) . (x+h) · (x+h) = x · x + h · d ⟶ d = (x+h)+x)) ∧ (x+0)+x = 2 · x
 ~~~
 
-**范围**　异点规则未决定重合处的延拓。要取连续延拓或多项式延拓须再给条件。
+**范围**　最后代入零是在约去步长以后的式子里。兰登的步骤据黑格尔所述拉格朗日的报告。
+
+## 两个展开式相加
+
+[GW 11，171–174 页](<https://hegel.idealismedition.com/text?work=gw-11#page-188>)
+
+> die übrigen Glieder nicht berücksichtigt werden
+
+为读懂从展开式中取一次项的做法，先把两个增量精确相加。两个都含 h² 因子的余项相加仍然含 h²。
 
 ### 1597
 
-推论　[`firstSum`](../../PhilosophyLean/HegelLogicSystem.lean#L4903)
+辅助引理　[`firstSum`](../../PhilosophyLean/HegelLogicSystem.lean#L4556)
 
-两函数在同一点各有一阶系数，则两函数之和的一阶系数为原系数之和。
+若两函数在同一点各有上述一阶系数，则和函数也有，一阶系数为两系数之和。
 
 ~~~text
 ∀(f, g : ℕ → ℕ) (x, d, e : ℕ) . first(f, x, d) ⟶ first(g, x, e) ⟶ first(λ(u : ℕ) . f(u) + g(u), x, d + e)
 ~~~
 
-**范围**　余项也能逐项相加。这里按前述代数判准验证算法，未直接把微分记号解释为各自独立的数。
+**范围**　逐项相加后把两个余项一同收进 h² 的倍数中。
+
+## 乘积微分中保留的两项
+
+[GW 11，172–174 页](<https://hegel.idealismedition.com/text?work=gw-11#page-186>)
+
+> das Differential des Products
+
+乘积中有两个一次项，分别来自一个因子的增量乘另一个因子的原值。其余贡献都有 h² 作因子。由此可在同一个代数条件下看乘积法则。
 
 ### 1598
 
-推论　[`firstProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L4915)
+推论　[`firstProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L4568)
 
-两函数在同一点各有一阶系数 d、e，则积的一阶系数为第二个函数在该点的值乘 d 加第一个函数的值乘 e。
+若 f、g 在 x 处的一阶系数分别为 d、e，积函数在 x 处的一阶系数为 g(x) 乘 d 加 f(x) 乘 e。
 
 ~~~text
 ∀(f, g : ℕ → ℕ) (x, d, e : ℕ) . first(f, x, d) ⟶ first(g, x, e) ⟶ first(λ(u : ℕ) . f(u) · g(u), x, g(x) · d + f(x) · e)
 ~~~
 
-**范围**　保留全部乘积项。两个增量的乘积归于 h² 的倍数。
+**范围**　用精确展开收集 h² 的倍数，所说的一阶系数仍依自然数步长的条件。
+
+## 从乘积的微分到平方
+
+[GW 11，172、174 页](<https://hegel.idealismedition.com/text?work=gw-11#page-186>)
+
+> die Differentialien der Quotienten, Potenzen
+
+黑格尔在牛顿的乘积计算前说，由此容易取得幂的微分。把两因子同取为自变量，刚才的两项在平方这里合为两倍的自变量。
 
 ### 1599
 
-推论　[`firstComposition`](../../PhilosophyLean/HegelLogicSystem.lean#L4928)
+推论　[`theSquareFromTheProductRule`](../../PhilosophyLean/HegelLogicSystem.lean#L4581)
 
-内函数在 x 的一阶系数为 d，外函数在内函数取值处的一阶系数为 e，则复合函数在 x 的一阶系数为 de。
+两因子都取自变量，乘积的一阶系数就是原变量的两倍。
 
 ~~~text
-∀(f, g : ℕ → ℕ) (x, d, e : ℕ) . first(f, x, d) ⟶ first(g, f(x), e) ⟶ first(λ(u : ℕ) . g(f(u)), x, d · e)
+∀(x : ℕ) . first(λ(u : ℕ) . u · u,x,2 · x)
 ~~~
 
-**范围**　外函数用的步长是内函数的整个增量。在自然数模型中这个增量能由非负数表示。
+**范围**　自变量自身的一阶系数为一，余项为零，因而可在乘积公式中直接代入。
 
-## 牛顿的长方形与黑格尔质疑的等式
+## 牛顿的长方形和黑格尔质疑的等式
 
-[1812 年本 237–238 页，GW 11，172–173 页，参牛顿《原理》第二卷引理二例一](<https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=277>)
+[1812 年初印本 237–238 页，GW 11，172–173 页](<https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=277>)
 
 > Aber es ist unrichtig
 
-初印本第 237 页末说下一句不正确，反对的等式排在 238 页首。牛顿先说明矩不能当有限小块，再取中点两侧的乘积差。详见版本对读。
+初印本第 237 页末的否定管到下一页首。两边从中点各向前后取半个增量，乘积差中的交叉项相消。若把同一字母改作起点，向前取整个增量，算的已是另一对端点。
 
 ### 1600
 
-推论　[`centeredProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L4955)
+推论　[`centeredProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L4606)
 
-以 x、y 为中点各加减半个增量，乘积之差同乘四得 4(ya+xb)。若从 x、y 向前各增 a、b 再作差，同乘四会多出 4ab。两值相等恰要求至少一增量为零。
+以 x、y 为中点，各加减半个增量，乘积差同乘四得 4(ya+xb)。若以 x、y 为起点向前各增 a、b，所得差同乘四多出 4ab。两差相等恰在至少一个增量为零时。
 
 ~~~text
 ∀(x, y, a, b : ℤ) . [mid : ℤ ≔ (2 · x + a) · (2 · y + b) − (2 · x − a) · (2 · y − b)] [forward : ℤ ≔ (x + a) · (y + b) − x · y] mid = 4 · (y · a + x · b) ∧ 4 · forward = mid + 4 · (a · b) ∧ (mid = 4 · forward ↔ a = 0 ∨ b = 0)
 ~~~
 
-**范围**　按有限整数差验算。补证将中点移到两端的中间，保持端点相同则差恒等。原式不能冒充牛顿亲自写下的第二个等号。
+**范围**　按整数作有限差验算。补证把中点移到同一对端点之间。原式第二个等号是黑格尔提出异议时所列，参牛顿《原理》第二卷引理二例一。
 
 **相关校读证明**　[WdL.sameEndpoints](../companion/WdL.md#s11)
 
+## 前向乘积差中的一次项
+
+[GW 11，172–174 页](<https://hegel.idealismedition.com/text?work=gw-11#page-186>)
+
+> der Ueberschuß
+
+在同一对增量前加公因子 h，把乘积按 h 展开，一次项和两增量相乘的项便可分别看出。算有限差和取微分在此各用到哪几项，也随之明白。
+
 ### 1601
 
-推论　[`sameLinearPart`](../../PhilosophyLean/HegelLogicSystem.lean#L4969)
+推论　[`sameLinearPart`](../../PhilosophyLean/HegelLogicSystem.lean#L4619)
 
-若两增量是 ha、hb，前向乘积等于原积加 h(ya+xb) 再加 h²ab。整个乘积与只保留线性增量的函数在零处一阶系数相同。
+增量取 ha、hb，新乘积等于原积加 h(ya+xb) 再加 h²ab。新乘积和只取 h(ya+xb) 的函数在零处有同一阶系数。
 
 ~~~text
 ∀(x, y, a, b : ℕ) . [k : ℕ ≔ y · a + x · b] first(λ(h : ℕ) . (x + h · a) · (y + h · b), 0, k) ∧ first(λ(h : ℕ) . h · k, 0, k) ∧ (∀(h : ℕ) . (x + h · a) · (y + h · b) = (x · y + h · k) + (h · h) · (a · b))
 ~~~
 
-**范围**　这里改在自然数多项式上取系数。有限差不等同一阶项相同可以并存。
+**范围**　按自然数多项式的展开取系数，仍保留整个乘积差的精确等式。
+
+## 运动展开式的项各有其物理意义
+
+[GW 11，173 页](<https://hegel.idealismedition.com/text?work=gw-11#page-187>)
+
+> das erste Glied, oder die Erste Function
+
+据黑格尔所举力学例，第一项关系到速度，第二项关系到加速的力，第三项关系到力的阻抗。若所求恰由高次项给出，略去它便略去了所需的规定。
 
 ### 1602
 
-例证　[`anotherOrder`](../../PhilosophyLean/HegelLogicSystem.lean#L4983)
+例证　[`whichTermMattersForTheMotion`](../../PhilosophyLean/HegelLogicSystem.lean#L4633)
 
-任给起值和一阶系数，可作两个函数同时满足，后一函数恒比前者多 h²，故每个正步长处都严格更大。
+在 x+tv+t²a 中，零处一次项系数为 v。给定 x 和 v 后，任一正时刻的值还定出二次项系数。a 正时，去掉这一项就在每一正时刻都少算了一部分。
 
 ~~~text
-∀(x, v : ℕ) . ∃(f, g : ℕ → ℕ) . f(0) = x ∧ g(0) = x ∧ first(f, 0, v) ∧ first(g, 0, v) ∧ (∀(h : ℕ) . g(h) = f(h) + h · h) ∧ (∀(h : ℕ) . 0 < h ⟶ f(h) < g(h))
+∀(x, v, a : ℕ) . first(λ(t : ℕ) . x + t · v + t · t · a,0,v) ∧ (∀(t : ℕ) . 0 < t ⟶ (∀(b : ℕ) . x + t · v + t · t · a = x + t · v + t · t · b ⟶ a = b)) ∧ (0 < a ⟶ (∀(t : ℕ) . 0 < t ⟶ x + t · v < x + t · v + t · t · a))
 ~~~
 
-**范围**　只知道同起点、同一阶系数，还未知道更高阶差别。
+**范围**　二次式是据此所作的例子。a 记二次项系数，依通常力学记法加速度为它的两倍。
 
-## 幂的展开与首项为零的情形
+## 正整数次幂的微分
 
-[GW 11，174–175 页](<https://hegel.idealismedition.com/text?work=gw-11#page-188>)
+[GW 11，172–174 页](<https://hegel.idealismedition.com/text?work=gw-11#page-188>)
 
-> das erste Glied der Reihe
+> das Differential von xⁿ
 
-黑格尔指出不计余项的理由不能仅取自相对大小。下面依阶次取系数，另查在首项为零的点仍能得到的结果。
+由乘积的一次项逐次得到正整数次幂的一次项。第 174 页回到略去其余项的理由，指出所求的比已经在第一项中得到。
 
 ### 1603
 
-推论　[`powerCoefficient`](../../PhilosophyLean/HegelLogicSystem.lean#L4993)
+推论　[`powerCoefficient`](../../PhilosophyLean/HegelLogicSystem.lean#L4649)
 
-对每一正整数次幂，x 处满足代数判准的系数恰为指数乘 x 的前一次幂。
+任一正整数次幂在 x 处满足代数条件的一阶系数，恰为指数乘 x 的前一次幂。
 
 ~~~text
 ∀(n, x, d : ℕ) . first(λ(u : ℕ) . u ^ (n + 1), x, d) ↔ d = (n + 1) · x ^ n
 ~~~
 
-**范围**　由乘积公式归纳给出存在，再用唯一性。未推广到负指数或任意实数指数。
+**范围**　存在用乘积公式归纳得到，必要性用系数唯一。指数限于正整数。
+
+## 幂展开中一次项的有无
+
+[GW 11，173–175 页](<https://hegel.idealismedition.com/text?work=gw-11#page-188>)
+
+> nicht von ihrer relativen Kleinheit
+
+平方在一和零两处展开，二次项相同，一次项却在零处消失。高次项相对较小的说法，须连同展开点一道考虑。
 
 ### 1604
 
-例证　[`dominantTerm`](../../PhilosophyLean/HegelLogicSystem.lean#L5011)
+例证　[`dominantTerm`](../../PhilosophyLean/HegelLogicSystem.lean#L4666)
 
-取 k 大于一，1/k² 严格在零与 2/k 之间。平方在一处的一阶系数为二，在零处为零。
+k 大于一时，1/k² 严格介于零和 2/k 之间。平方在一处的一阶系数为二，在零处为零。
 
 ~~~text
 ∀(k : ℕ) . 1 < k ⟶ ([h2 : ℕ × ℕ ≔ ⟨1, k · k⟩] below(h2, ⟨2, k⟩) ∧ below(⟨0, k⟩, h2) ∧ first(λ(u : ℕ) . u ^ 2, 1, 2) ∧ first(λ(u : ℕ) . u ^ 2, 0, 0))
 ~~~
 
-**范围**　同一二次项和一次项的大小关系会随展开点变。分数比较与自然数系数提取分别证明。
+**范围**　先以分数比较一处展开两项的大小，再用自然数步长的条件分别取两处系数。
 
-## 曲线的切线方向与有定弦的方向
+## 弧的元素和切线的元素所保持的角
 
 [GW 11，175–177 页](<https://hegel.idealismedition.com/text?work=gw-11#page-190>)
 
-> der Bogen
+> als Hypotenuse in einem rechtwinklichten Dreyecke
 
-在几何应用中，弧线、切线和其他线段的量都能趋于消逝，各自留下的关系还要区别。用一条具体参数曲线检验。
+把弧的元素看作切线的元素，所据的是它同横纵坐标元素的关系保持。第 177 页说，构成这关系的角相同。给一条抛物线和一条直线，可以把一次项的比同弦的比分开算。
 
 ### 1605
 
-例证　[`tangentAndChord`](../../PhilosophyLean/HegelLogicSystem.lean#L5027)
+例证　[`tangentAndChord`](../../PhilosophyLean/HegelLogicSystem.lean#L4683)
 
-曲线 (3t,4t+t²) 和直线 (3t,4t) 在零处的一阶分量同为三、四。任何正自然数参数所得的弦都没有恰好三比四的方向。一阶分量平方和为二十五，交换分量会改变比。
+曲线 (3t,4t+t²) 和直线 (3t,4t) 在零处的一阶系数都是三、四。每个正整数参数所得的弦都没有恰好三比四的方向。两系数的平方和为二十五，交换两者又会改变比。
 
 ~~~text
 [x : ℕ → ℕ ≔ λ(t : ℕ) . 3 · t] [y : ℕ → ℕ ≔ λ(t : ℕ) . 4 · t + t · t] [tangentY : ℕ → ℕ ≔ λ(t : ℕ) . 4 · t] first(x, 0, 3) ∧ first(y, 0, 4) ∧ first(tangentY, 0, 4) ∧ (∀(t : ℕ) . 0 < t ⟶ ¬sameRatio(⟨x(t), y(t)⟩, ⟨3, 4⟩)) ∧ (∀(a, b : ℕ) . first(x, 0, a) ⟶ first(y, 0, b) ⟶ a · a + b · b = 5 · 5 ∧ ¬sameRatio(⟨a, b⟩, ⟨b, a⟩))
 ~~~
 
-**范围**　正参数遍历自然数。这里比较系数与有定弦，未把整个弧长替换为切线长。
+**范围**　曲线和三、四、五这些数是为说明原文所说角的关系而取的。计算比较一次项和弦的方向。
+
+## 彼此接近的是两条纵坐标，横纵坐标仍各有位置
+
+[GW 11，175–177 页](<https://hegel.idealismedition.com/text?work=gw-11#page-189>)
+
+> Es geht wesentlich nicht die Ordinate in die Abscisse
+
+原文一面允许把弧的元素按切线的方向处理，一面反对把横坐标的元素同纵坐标的元素任意互换。就正分量而言，交换后二者的比仍相同有很窄的条件。
 
 ### 1606
 
-反例　[`indiscriminate`](../../PhilosophyLean/HegelLogicSystem.lean#L5050)
+推论　[`exchangingAbscissaAndOrdinate`](../../PhilosophyLean/HegelLogicSystem.lean#L4706)
 
-若一个传递关系容纳所有交叉乘积相等的数对关系，连零对也不排除，则任意两对都被它联系。
+取方向的两个正整数分量。互换横纵分量后比值相同，当且仅当两个分量本来就相等。
 
 ~~~text
-∀(R : ℕ × ℕ → ℕ × ℕ → Prop) . (∀(a, b, c : ℕ × ℕ) . R(a, b) ⟶ R(b, c) ⟶ R(a, c)) ⟶ (∀(a, b : ℕ × ℕ) . sameRatio(a, b) ⟶ R(a, b)) ⟶ (∀(a, b : ℕ × ℕ) . R(a, b))
+∀(x, y : ℕ) . 0 < x ⟶ 0 < y ⟶ (sameRatio(⟨x,y⟩,⟨y,x⟩) ↔ x = y)
 ~~~
 
-**范围**　零对充当共同中项。若容许的比只取正分母，证明中的这一步就不可用。
+**范围**　能交换的特殊情形由两分量相等给出。第 175 页说消逝的是前后两条纵坐标或前后两条横坐标的有限差。
 
-## 数学推导物理定律时已经引入的量的关系
+## 物理定律的质的根据在数学证明中作前提
 
-[GW 11，178 页](<https://hegel.idealismedition.com/text?work=gw-11#page-192>)
+[GW 11，177–178 页](<https://hegel.idealismedition.com/text?work=gw-11#page-192>)
 
-> physische Gesetze
+> lemmatischerweise aus der Erfahrung aufgenommen
 
-黑格尔考察由数学推导证明物理定律时，量的关系和关系项的质的性质在哪一步已被引入。下例分别给出平方律的式型和有限读数，检验两者能确定的内容。
+黑格尔论牛顿与开普勒时，把量的推导追溯到关系项的质的本性。他认为数学本身不提供这层根据，在应用中须把从经验取得的规定当作先用的引理。
 
 ### 1607
 
-例证　[`lawAndData`](../../PhilosophyLean/HegelLogicSystem.lean#L5060)
+概念与条件　[`thePhysicalDeterminationsInAMathematicalProof`](../../PhilosophyLean/HegelLogicSystem.lean#L4724)
 
-若已取时间的平方乘常数为规律，在一时的读数足以定常数。给定任意有限时限和这样的常数，都有一张延长的表在时限加一以内符合它，却不通篇符合任何这样的平方律。
+若这里的物理定律须有关于关系项的质的规定，数学推导中所用的这种规定或取自经验或出自数学本身，而黑格尔排除后一来源，那么可以指出一项所需的规定已作为经验前提被采用。
 
 ~~~text
-∀(N, c : ℕ) . (∀(d : ℕ) . c · 1 ^ 2 = d · 1 ^ 2 ⟶ c = d) ∧ (∃(f : ℕ → ℕ) . (∀(t : ℕ) . t ≤ N + 1 ⟶ f(t) = c · t ^ 2) ∧ ¬(∃(d : ℕ) . ∀(t : ℕ) . f(t) = d · t ^ 2))
+∀(L, Q : 𝒰) (physicalLaw : L → Prop) (requires, assumesEmpirically : L → Q → Prop) (derivedFromMathematics : Q → Prop) . (∀(l : L) . physicalLaw(l) ⟶ (∃(q : Q) . requires(l,q))) ⟶ (∀(l : L) (q : Q) . requires(l,q) ⟶ assumesEmpirically(l,q) ∨ derivedFromMathematics(q)) ⟶ (∀(q : Q) . ¬derivedFromMathematics(q)) ⟶ (∀(l : L) . physicalLaw(l) ⟶ (∃(q : Q) . requires(l,q) ∧ assumesEmpirically(l,q)))
 ~~~
 
-**范围**　只改变后续某个读数便可构造。未排除根据具体物理假设或其他理由采用这种规律。
+**范围**　Q 只指这段所说的物理关系的质的根据。两种来源依黑格尔对应用数学的说明，他对牛顿证明的历史评价另须对读。
 
-## 比中的共同规定、单位与数目
+## 两项共有的规定是比的指数
 
-[GW 11，179–181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-194>)
+[GW 11，179–180 页](<https://hegel.idealismedition.com/text?work=gw-11#page-194>)
 
 > Eine gemeinschaftliche Bestimmtheit
 
-在比中，一个量能通过另一个量被规定。把共同规定暂读为能补出另一项，可以得到多种运算。直接比还区分单位和数目在式中的位置。
+孤立看两个量，各有自己的规定。在直接比中，两项共有一个指数。固定指数，充当单位的量可变，另一量随它而变。
 
 ### 1608
 
-例证　[`twoCommonRules`](../../PhilosophyLean/HegelLogicSystem.lean#L5083)
+推论　[`oneExponentForBothTerms`](../../PhilosophyLean/HegelLogicSystem.lean#L4736)
 
-给定一项，同和能相消，给定正的一项，同积也能相消。有两对正数同和不同积，也有两对正数同积不同和。
+取两个正整数作单位。两者乘同一倍数，所得与各自单位的比相等。反过来，若所得与各自单位的比相等，两个倍数也必相同。
 
 ~~~text
-(∀(a, b, c : ℕ) . a + b = a + c ↔ b = c) ∧ (∀(a, b, c : ℕ) . 0 < a ⟶ (a · b = a · c ↔ b = c)) ∧ (∃(a, b, c, d : ℕ) . proper(⟨a, b⟩) ∧ proper(⟨c, d⟩) ∧ a + b = c + d ∧ a · b ≠ c · d) ∧ (∃(a, b, c, d : ℕ) . proper(⟨a, b⟩) ∧ proper(⟨c, d⟩) ∧ a · b = c · d ∧ a + b ≠ c + d)
+∀(u, v, m : ℕ) . 0 < u ⟶ 0 < v ⟶ sameRatio(⟨measured(m,u),u⟩,⟨measured(m,v),v⟩) ∧ (∀(n : ℕ) . sameRatio(⟨measured(m,u),u⟩,⟨measured(n,v),v⟩) ⟶ m = n)
 ~~~
 
-**范围**　同一已知项决定另一项，未指定所用的运算。
+**范围**　用自然数乘数实现共同的指数。反向须消去两个正的单位。
+
+## 单位的反复计入与直接比
+
+[GW 11，180–181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-194>)
+
+> der Unterschied der Einheit und der Anzahl
+
+比的两面在这里取单位和数目的规定。按自然数逐次计入单位，可以把直接比同这种计数的可加性联系起来。
 
 ### 1609
 
-推论　[`directLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L5095)
+辅助引理　[`directLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L4749)
 
-自然数函数满足加法律，恰在零给零且各正自变量处函数值与自变量的比相同。
+自然数函数保持加法，当且仅当零给零且每一正输入处的函数值同输入之比相同。
 
 ~~~text
 ∀(f : ℕ → ℕ) . (∀(a, b : ℕ) . f(a + b) = f(a) + f(b)) ↔ f(0) = 0 ∧ (∀(a, b : ℕ) . 0 < a ⟶ 0 < b ⟶ sameRatio(⟨f(a), a⟩, ⟨f(b), b⟩))
 ~~~
 
-**范围**　由反复加一即得乘数。零点须另列，数域的选择也有作用。
+**范围**　反复加一决定乘数。零处不能用正分母的比来表示，须单列。
+
+## 取数的一为单位时的分数
+
+[GW 11，158、181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-195>)
+
+> als numerisches Eins ausgedrückt ist
+
+作单位的量取一，另一项就是指数。对七分之二要这样写，另一项须容许分数。若只取自然数，分母所受的限制很清楚。
 
 ### 1610
 
-例证　[`numericalOne`](../../PhilosophyLean/HegelLogicSystem.lean#L5113)
+例证　[`numericalOne`](../../PhilosophyLean/HegelLogicSystem.lean#L4767)
 
-以一为分母，同 m 比一的分子只能是 m。正分母下要用自然数分子表示七分之二，分母恰须为七的正倍数，取一不行。
+分母取一而值为 m 的分数，分子只能是 m。若要以自然数分子表示七分之二，正分母恰须是七的倍数，取一就不成。
 
 ~~~text
 ∀(m : ℕ) . (∀(a : ℕ) . sameRatio(⟨a, 1⟩, ⟨m, 1⟩) ↔ a = m) ∧ (∀(b : ℕ) . 0 < b ⟶ ((∃(a : ℕ) . sameRatio(⟨a, b⟩, ⟨2, 7⟩)) ↔ (∃(k : ℕ) . 0 < k ∧ b = 7 · k))) ∧ ¬(∃(a : ℕ) . sameRatio(⟨a, 1⟩, ⟨2, 7⟩))
 ~~~
 
-**范围**　限制分子取自然数才有这道障碍。选定数值一作单位时还要说明允许怎样的数目。
+**范围**　后一限制来自这里对分子取值的规定。
+
+## 直接比中两边如何同变
+
+[GW 11，181 页](<https://hegel.idealismedition.com/text?work=gw-11#page-195>)
+
+> um eben so viel vermehrt oder vermindert
+
+说单位变了，另一边也随之增减，随即要读原文「这就是说」之后的限定，数目作为比的指数保持。先写定乘数，便能分清同比变和两边加同一个数。
 
 ### 1611
 
-推论　[`proportionalChange`](../../PhilosophyLean/HegelLogicSystem.lean#L5131)
+推论　[`proportionalChange`](../../PhilosophyLean/HegelLogicSystem.lean#L4786)
 
-保持乘数 m，单位量由 u 增加正量 k，乘得的量就增加 km，恰在 m 为一时也增加 k。正单位量同乘正倍数时比不变。
+乘数 m 固定，单位 u 增加正量 k，乘得的量便增加 km。恰在 m 为一时两边同加 k。正单位同乘正倍数时比不变。
 
 ~~~text
 ∀(u, m, k, t : ℕ) . 0 < k ⟶ measured(u + k, m) = measured(u, m) + k · m ∧ (measured(u + k, m) = measured(u, m) + k ↔ m = 1) ∧ (0 < u ⟶ 0 < t ⟶ sameRatio(⟨measured(t · u, m), t · u⟩, ⟨measured(u, m), u⟩))
 ~~~
 
-**范围**　相同倍数的变化可以对应不同的绝对增量。
+**范围**　两边以相同倍数改变，绝对增量可以不同。
 
-## 一方增多少，另一方减多少
+## 初版的等量增减，次版的倍数增减
 
-[1812 年《逻辑学》，GW 11，181–183 页](<https://hegel.idealismedition.com/text?work=gw-11#page-196>)
+[GW 11，182–184 页](<https://hegel.idealismedition.com/text?work=gw-11#page-196>)
 
 > Um so viel die eine zunimmt, um so viel nimmt die andere ab
 
-1812 年本第 253 页说等量增减。后出的第二版 GW 21，313–316 页改用积和倍数说法。依照各自的字句，把一增一减、等量转移、定积逐一分开。
+1812 年本第 182 页说一方增多少另一方减多少，第 184 页指明两项之和。第二版 GW 21 第 313、315 页改说积和倍数。先用定积为六的情形说明，增减方向相反时，总和还会有变化。
 
 ### 1612
 
-反例　[`reverseOrder`](../../PhilosophyLean/HegelLogicSystem.lean#L5150)
+例证　[`reverseOrder`](../../PhilosophyLean/HegelLogicSystem.lean#L4807)
 
-积为六对换两项仍成立。给定第一项至多配一个第二项，第一项增加时第二项严格减少，仍能找到这样两对数而总和不同。
+积为六，交换两项仍合条件。给定第一项，第二项至多有一个。第一项增加时第二项严格减少，仍能找到总和不同的两对。
 
 ~~~text
 [r : ℕ → ℕ → Prop ≔ λ(a, b : ℕ) . a · b = 6] (∀(a, b : ℕ) . r(a, b) ⟶ r(b, a)) ∧ (∀(a, b, c : ℕ) . r(a, b) ⟶ r(a, c) ⟶ b = c) ∧ (∀(a, b, c, d : ℕ) . r(a, b) ⟶ r(c, d) ⟶ a < c ⟶ d < b) ∧ (∃(a, b, c, d : ℕ) . r(a, b) ∧ r(c, d) ∧ a < c ∧ a + b ≠ c + d)
 ~~~
 
-**范围**　每个自然数都能配搭的要求未写入。这个反例也可用来检查第二版的读法。
+**范围**　取定积为例是为同次版对读。初版本段的等量增减另按总和计算。
 
 **相关校读证明**　[WdL.productBoundary](../companion/WdL.md#s18)
 
+## 一方所得恰是另一方所失
+
+[GW 11，182–184 页](<https://hegel.idealismedition.com/text?work=gw-11#page-196>)
+
+> jede ist so groß als der andern abgeht
+
+依初版所说的增减，移给这一边多少，另一边就失去多少。按自然数计，这种移动保全两项的总和，反过来总和相同的两对也能这样相接。
+
 ### 1613
 
-推论　[`conservedSum`](../../PhilosophyLean/HegelLogicSystem.lean#L5172)
+推论　[`conservedSum`](../../PhilosophyLean/HegelLogicSystem.lean#L4830)
 
-两对自然数之和相等，恰在从其中一对向另一对，可以把第二项的一定数量移给第一项。
+两对自然数之和相同，当且仅当可以从其中一对出发，把第二项中的一定数量移给第一项而得到另一对。
 
 ~~~text
 ∀(a, b, c, d : ℕ) . a + b = c + d ↔ transfer(a, b, c, d) ∨ transfer(c, d, a, b)
 ~~~
 
-**范围**　两对谁作起点可互换。移零也允许，兼顾原样未动。
+**范围**　起点可依第一项的大小选定，两对相同时所移为零。
+
+## 全体作为和规定每一次增减
+
+[GW 11，182–184 页](<https://hegel.idealismedition.com/text?work=gw-11#page-198>)
+
+> die Summe der beyden Seiten
+
+初版把两面作为有的量时，全体就是和。由这一共同界限可以逐项写出，第一个量增加多少，另一个量就减少多少。
 
 ### 1614
 
-推论　[`readsWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L5184)
+推论　[`theExtentOfReciprocalIncreaseAndDecrease`](../../PhilosophyLean/HegelLogicSystem.lean#L4841)
 
-一个取值在所有正数对间等量转移时保持不变，恰在这些数对的取值都可由总和给出。
+若 a+b 和 c+d 表示同一全体，那么 c 比 a 多 k 恰在 b 比 d 多 k 时。第一项增与第二项减、第一项不变与第二项不变也分别相当。
 
 ~~~text
-∀(V : 𝒰) (v : ℕ → ℕ → V) . (∀(a, b, c, d : ℕ) . proper(⟨a, b⟩) ⟶ proper(⟨c, d⟩) ⟶ transfer(a, b, c, d) ⟶ v(a, b) = v(c, d)) ↔ (∃(f : ℕ → V) . ∀(a, b : ℕ) . proper(⟨a, b⟩) ⟶ v(a, b) = f(a + b))
+∀(a, b, c, d, k : ℕ) . a+b = c+d ⟶ (c = a+k ↔ b = d+k) ∧ (a < c ↔ d < b) ∧ (a = c ↔ b = d)
 ~~~
 
-**范围**　同一总和用一个代表来读。不能从所得值反求唯一总和，例如恒值也合条件。
+**范围**　这里依 1812 年本第 184 页明说的和，解释第 182 页的增减语句。
 
-## 一项趋近全体时另一项所占的量
+## 一项趋近全体时另一项还剩多少
 
-[GW 11，183 页](<https://hegel.idealismedition.com/text?work=gw-11#page-197>)
+[GW 11，183–184 页](<https://hegel.idealismedition.com/text?work=gw-11#page-197>)
 
 > dem sie sich unendlich nähern
 
-一个量能否独自达到全体，要看全体怎样规定两项，也要看另一项还有没有量。
+总和固定时，这一项要达到全体，另一项就得为零。若保持另一项仍为正，是否可以无限接近还取决于容许什么量。补证另列次版用积时的结果。
 
 ### 1615
 
-例证　[`wholeAndApproach`](../../PhilosophyLean/HegelLogicSystem.lean#L5200)
+例证　[`wholeAndApproach`](../../PhilosophyLean/HegelLogicSystem.lean#L4850)
 
-总和为正整数 q 时，若第二项是正整数，第一项至少差一。改取分数 q(n+1)/(n+2)，补 q/(n+2) 得 q，第一项严格递增且小于 q，所缺终于小于任给正分数。容许零便可取到 q。
+全体为正整数 q。另一项若是正整数，这一项至少还差一。若取 q(n+1)/(n+2) 并以 q/(n+2) 补足，前项严格递增而小于 q，所缺终于小于任给正分数。容许零则能取到 q。
 
 ~~~text
 ∀(q : ℕ) . 0 < q ⟶ (∀(a, b : ℕ) . 0 < b ⟶ a + b = q ⟶ a + 1 ≤ q) ∧ (∀(n : ℕ) . q · (n + 1) + q = q · (n + 2) ∧ below(⟨q · (n + 1), n + 2⟩, ⟨q, 1⟩) ∧ below(⟨q · (n + 1), n + 2⟩, ⟨q · (n + 2), n + 3⟩)) ∧ (∀(e : ℕ × ℕ) . proper(e) ⟶ (∃(N : ℕ) . ∀(n : ℕ) . N ≤ n ⟶ below(⟨q, n + 2⟩, e))) ∧ (∃(a, b : ℕ) . a + b = q ∧ a = q)
 ~~~
 
-**范围**　前后的整数量与中间的分数量须分读。后出版本改用定积，另见本条的两种补法检验。
+**范围**　按初版的和来算。由整数转到分数使任意接近成为可能，是否允许取到则要看另一项可否为零。
 
 **相关校读证明**　[WdL.noProductCeiling](../companion/WdL.md#s19) · [WdL.differentRemainders](../companion/WdL.md#s20)
 
-## 由各自所缺到两项相等
+## 双方互为所缺
 
-[GW 11，184–185 页](<https://hegel.idealismedition.com/text?work=gw-11#page-198>)
+[GW 11，183–184 页](<https://hegel.idealismedition.com/text?work=gw-11#page-198>)
 
-> Summe der beyden Seiten
+> jede ist so groß, als der andern fehlt
 
-先把全体说作两边的和，再以一方是另一方所缺来写双方同全体的关系。若进一步以同一量作单位和数目，需要追问这一步加了什么。
+每一面都以另一面为自己的非有。这句话在全体作和时有很直接的算法。给出全体和一边，另一边恰补它所缺，反过来亦然。
 
 ### 1616
 
-推论　[`twoDeficits`](../../PhilosophyLean/HegelLogicSystem.lean#L5224)
+推论　[`eachSideAsWhatTheOtherLacks`](../../PhilosophyLean/HegelLogicSystem.lean#L4873)
 
-a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其所缺便回到 a。若改选全体，所缺可超过任给数。
+若 a 小于给定的全体 q，所缺的 q 减 a 为正，是使两项合为 q 的唯一补数。以 q 为全体再取补数就回到 a。
 
 ~~~text
-∀(q, a : ℕ) . a < q ⟶ 0 < q ∸ a ∧ q ∸ (q ∸ a) = a ∧ a + (q ∸ a) = q ∧ (∀(b : ℕ) . a + b = q ↔ b = q ∸ a) ∧ (∀(n : ℕ) . ∃(r : ℕ) . a < r ∧ n < r ∸ a)
+∀(q, a : ℕ) . a < q ⟶ 0 < q ∸ a ∧ a+(q ∸ a) = q ∧ (∀(b : ℕ) . a+b = q ⟶ b = q ∸ a) ∧ q ∸ (q ∸ a) = a
 ~~~
 
-**范围**　最后一个存在量词另选了全体，固定 q 时没有这样的任意性。
+**范围**　两次补足都用同一个全体。严格小于使所缺之量保持为正。
+
+## 一边消失的量在另一边仍在
+
+[GW 11，184–185 页](<https://hegel.idealismedition.com/text?work=gw-11#page-198>)
+
+> was von der andern verschwindet, wächst ihr zu
+
+一边的非有正是另一边所有的。增减的分别归于全体，作为根据的整个范围在这种变动中保存下来。下文还要把作数目的量规定为作单位的量本身。
 
 ### 1617
 
-反例　[`diagonalChoice`](../../PhilosophyLean/HegelLogicSystem.lean#L5234)
+推论　[`restoringTheWholeThroughTheOtherSide`](../../PhilosophyLean/HegelLogicSystem.lean#L4881)
 
-对每个正数 a，总和取两倍 a 可得另一项仍为 a，总和再加一则另一项为 a 加一。两例再补一次都回到 a，乘积却不同，后一总和也无法等分成两个自然数。
+两项合为一个全体。取不超过第二项的 k 转给第一项，新两项的和仍是原全体，各自又都等于全体减去另一项。
 
 ~~~text
-∀(a : ℕ) . 0 < a ⟶ ((a + a) ∸ a = a ∧ (a + a) ∸ ((a + a) ∸ a) = a) ∧ ((a + (a + 1)) ∸ a = a + 1 ∧ (a + (a + 1)) ∸ ((a + (a + 1)) ∸ a) = a) ∧ measured(a, a + 1) ≠ measured(a, a) ∧ ¬(∃(b : ℕ) . b + b = a + (a + 1))
+∀(whole, a, b, k : ℕ) . a+b = whole ⟶ k ≤ b ⟶ (a+k)+(b ∸ k) = whole ∧ whole ∸ (a+k) = b ∸ k ∧ whole ∸ (b ∸ k) = a+k
 ~~~
 
-**范围**　仅凭互补和两次复原不能得出两项重合。等分的限制还依赖数域。
+**范围**　这里说的是转移后仍然互为所缺。幂比中的单位和数目同由一个量来充当，是下一步的规定。
 
-## 一个数在两个位置上
+## 同一个量作单位也作数目
 
-[GW 11，185–187 页](<https://hegel.idealismedition.com/text?work=gw-11#page-199>)
+[GW 11，185–186 页](<https://hegel.idealismedition.com/text?work=gw-11#page-199>)
 
 > daß die Anzahl die Einheit selbst
 
-幂比让作数目的与作单位的量相同。用平方检验这种同一在改变单位时怎样表现，同时查清从表现回推时还少什么条件。
+在幂比中，这个量既是单位，又规定有多少个这样的单位。先把放大一个位置的做法同放大两个位置的做法分别算出，后者才出现平方因子。
 
 ### 1618
 
-推论　[`ratios`](../../PhilosophyLean/HegelLogicSystem.lean#L302)
+推论　[`ratios`](../../PhilosophyLean/HegelLogicSystem.lean#L311)
 
-把倍数并进单位和并进数目，所量一样。若两处都用放大后的同一个量，所量就按倍数的平方放大。
+把倍数并进单位和并进数目，所得相同。若同一个量同时作单位和数目，放大它就使所得按放大倍数的平方变化。
 
 ~~~text
 ∀(u, n, k : ℕ) . measured(u · k, n) = measured(u, k · n) ∧ measured(u · k, u · k) = measured(u, u) · (k · k)
 ~~~
 
-**范围**　第一式用乘法结合律，第二式需重排两因子，一处只改一个位置。
+**范围**　前式用乘法结合律，后式要把来自两个位置的倍数合在一起。
+
+## 每一份都有全体所取的这个数目
+
+[GW 11，185 页](<https://hegel.idealismedition.com/text?work=gw-11#page-199>)
+
+> die Potenz ist eine Menge, von der jedes diese Menge selbst ist
+
+以平方说明这里的幂。若单位含 u 个一，数目又正是 u，就有 u 份各含 u 个一。按指定的正单位来分解平方，也能找回原来那个数目。
 
 ### 1619
 
-推论　[`squareScaling`](../../PhilosophyLean/HegelLogicSystem.lean#L5247)
+例证　[`whenTheCountIsTheUnitItself`](../../PhilosophyLean/HegelLogicSystem.lean#L4889)
 
-以 u 作单位，取 g(u) 个。所量随单位放大 k 倍而变为原来的 k² 倍，对所有自然数 u、k 成立，恰在每个正 u 都有 g(u) 等于 u 乘 g(1)。
+以正整数 u 为单位，取 n 份，所得等于 u 的平方，当且仅当数目 n 也是 u。
 
 ~~~text
-∀(g : ℕ → ℕ) . (∀(u, k : ℕ) . measured(u · k, g(u · k)) = measured(u, g(u)) · (k · k)) ↔ (∀(u : ℕ) . 0 < u ⟶ g(u) = u · g(1))
+∀(u, n : ℕ) . 0 < u ⟶ (measured(u,n) = u ^ 2 ↔ n = u)
 ~~~
 
-**范围**　零作单位时乘积总为零，从所量无法决定 g(0)。
+**范围**　以平方说明本段。反推数目已给定单位，且要用单位为正。
+
+## 作了别的量时仍在两个位置上同自己相合
+
+[GW 11，185–186 页](<https://hegel.idealismedition.com/text?work=gw-11#page-199>)
+
+> die Einheit, welche Anzahl an ihr selbst ist
+
+幂比的一项不再从外面指定另一数作自己的数目。把这个量扩大以后，新单位所对应的数目仍是这个量本身。
 
 ### 1620
 
-例证　[`squareOrDouble`](../../PhilosophyLean/HegelLogicSystem.lean#L5269)
+推论　[`scalingTheSameUnitAndCount`](../../PhilosophyLean/HegelLogicSystem.lean#L4898)
 
-满足平方缩放且 g(1) 为一，就处处量得 u²。有另一种计数同样满足平方缩放，在所有正 u 处都不给 u²。
+单位 u 和倍数 k 均正。以 uk 为新单位，要使所得等于原来 u 份 u 的 k² 倍，恰须把数目也取作 uk。
 
 ~~~text
-∀(g : ℕ → ℕ) . g(1) = 1 ⟶ (∀(u, k : ℕ) . measured(u · k, g(u · k)) = measured(u, g(u)) · (k · k)) ⟶ (∀(u : ℕ) . measured(u, g(u)) = u ^ 2) ∧ (∃(f : ℕ → ℕ) . (∀(u, k : ℕ) . measured(u · k, f(u · k)) = measured(u, f(u)) · (k · k)) ∧ (∀(u : ℕ) . 0 < u ⟶ measured(u, f(u)) ≠ u ^ 2))
+∀(u, k, n : ℕ) . 0 < u ⟶ 0 < k ⟶ (measured(u · k,n) = measured(u,u) · (k · k) ↔ n = u · k)
 ~~~
 
-**范围**　取两倍 u 作数目即可。定出单位处的值才排除这类自由度。
+**范围**　原来两个位置已同取 u。先用平方的放大式，再以正的新单位作消去。
 
-## 用幂标记概念的阶段
+## 以头三次幂标记概念的环节
 
-[GW 11，187–188 页附释](<https://hegel.idealismedition.com/text?work=gw-11#page-201>)
+[GW 11，187–188 页](<https://hegel.idealismedition.com/text?work=gw-11#page-201>)
 
-> nur als Symbol
+> nicht der Unterschied des Begriffs selbst
 
-用幂标记直接性、差别和返回自身，仍须从各规定的内容说明它们的联系。这里在同一套标记下变动各项的规定。
+附释说，直接性、差别和返回自身曾依次叫作第一、第二、第三次幂。黑格尔指出，幂所表现的规定是量自身的区别。数目和单位的分别何以同属一量，前面已经说明。
 
 ### 1621
 
-校读　[`symbolicPowers`](../../PhilosophyLean/HegelLogicSystem.lean#L5290)
+概念与条件　[`whatPowersExpressAboutQuantity`](../../PhilosophyLean/HegelLogicSystem.lean#L4906)
 
-取正自然数为底，对指数的任意二元关系都能找到一个幂值间的关系逐对原样读出，恰在底大于一时。
+若幂所表达的单位和数目的区别属于量的规定，这种区别又还没有概念特有的否定性，而表达概念本身的区别须有这种否定性，那么这项规定表达了量的区别，却不足以表达概念本身的区别。
 
 ~~~text
-∀(u : ℕ) . 0 < u ⟶ ((∀(rel : ℕ → ℕ → Prop) . ∃(r : ℕ → ℕ → Prop) . ∀(a, b : ℕ) . r(u ^ a, u ^ b) ↔ rel(a, b)) ↔ 1 < u)
+∀(D : 𝒰) (expressesUnitAndCount, determinationOfQuantity, expressesConceptAsSuch, containsProperNegativity : D → Prop) . (∀(d : D) . expressesUnitAndCount(d) ⟶ determinationOfQuantity(d)) ⟶ (∀(d : D) . determinationOfQuantity(d) ⟶ ¬containsProperNegativity(d)) ⟶ (∀(d : D) . expressesConceptAsSuch(d) ⟶ containsProperNegativity(d)) ⟶ (∀(d : D) . expressesUnitAndCount(d) ⟶ determinationOfQuantity(d) ∧ ¬expressesConceptAsSuch(d))
 ~~~
 
-**范围**　各幂互异容许搬入任意关系，连相冲突的读法都可分别搬入。用一个符号没有选定其中哪一种。
+**范围**　第二项取本页对量中否定性的判断。用幂作符号，仍须另由概念说明各环节。
 
-## 一种质的「多少」
+## 量作为某物自身的规定
 
-[GW 11，190 页](<https://hegel.idealismedition.com/text?work=gw-11#page-204>)
+[GW 11，190、192–193 页](<https://hegel.idealismedition.com/text?work=gw-11#page-206>)
 
-> in dem Mehr oder Weniger
+> wenn sie geändert würde
 
-尺度要说明某物连同它所特有的多少才是这种东西。把质、量各记一栏，还须知道两栏怎样相属。
+量已经属于这个事物的规定。黑格尔说增加或减少到越出其度，这个东西便毁灭。能增减的量与这个事物还容许的增减有了区别。
 
 ### 1622
 
-概念与条件　[`twoDescriptions`](../../PhilosophyLean/HegelLogicSystem.lean#L5315)
+推论　[`qualityBoundToItsMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L4919)
 
-任意关于量的判断都能通过关于质的判断逐物读出，当且仅当同质必同量。另用真假和自然数作两栏，可以取出甲、乙、丙，使甲乙同质异量，甲丙同量异质。
+若越出此度的过与不及都会毁掉某质，则保存此质的状态既无过也无不及。另有状态越出任一端，它就失去此质，也异于先前状态。
 
 ~~~text
-∀(A, Q : 𝒰) (q : A → Q) (n : A → ℕ) . ((∀(p : ℕ → Prop) . ∃(r : Q → Prop) . ∀(a : A) . r(q(a)) ↔ p(n(a))) ↔ (∀(a, b : A) . q(a) = q(b) ⟶ n(a) = n(b))) ∧ (∃(a, b, c : 𝔹 × ℕ) . π₁(a) = π₁(b) ∧ π₂(a) ≠ π₂(b) ∧ π₂(a) = π₂(c) ∧ π₁(a) ≠ π₁(c))
+∀(X : 𝒰) (hasQuality, excess, deficiency : X → Prop) . (∀(x : X) . excess(x) ⟶ ¬hasQuality(x)) ⟶ (∀(x : X) . deficiency(x) ⟶ ¬hasQuality(x)) ⟶ (∀(x : X) . hasQuality(x) ⟶ ¬excess(x) ∧ ¬deficiency(x)) ∧ (∀(x, y : X) . hasQuality(x) ⟶ (excess(y) ∨ deficiency(y)) ⟶ x ≠ y ∧ ¬hasQuality(y))
 ~~~
 
-**范围**　全体判断包含辨认某个数值的判断。要求一个质只许一个量很强，下面还会出现整个范围。
+**范围**　过与不及指越出这个事物的度。原文没有说每次数量增减都会毁掉这种质。
 
-## 保持同一质的变动范围与量尺的选择
+## 摆长用作量尺时所取的分数
 
-[GW 11，192–193 页](<https://hegel.idealismedition.com/text?work=gw-11#page-207>)
+[GW 11，193 页](<https://hegel.idealismedition.com/text?work=gw-11#page-207>)
 
-> Maaßstab im gewöhnlichen Sinne
+> den wievielsten Theil des Erddurchmessers oder der Pendellänge
 
-事物改变到某处就不再是原来的事物。通常意义的尺却可另选一个量作单位。分别考察保持某质的范围和换尺后的比较。
+地径或摆长有其自身的量。用它量别物，还得选取它的几分之一。即使摆长固定，等分数仍随选择而异。
 
 ### 1623
 
-推论　[`initialRange`](../../PhilosophyLean/HegelLogicSystem.lean#L5331)
+例证　[`choosingAPartOfThePendulum`](../../PhilosophyLean/HegelLogicSystem.lean#L4931)
 
-从零起成立的可判定性状，若有不成立处，且成立总蕴涵在较小数上成立，就有 k 使其恰在不大于 k 时成立，失去这一性状的相邻过渡也恰从 k 开始。
+正长度分别作 m 等分和 n 等分，各取足原来的份数，同得原长。两种单位相等恰在等分数相同，等分数较大的一种单位较小。
 
 ~~~text
-∀(q : ℕ → Prop) (inst : DecidablePred(q)) . q(0) ⟶ (∃(n : ℕ) . ¬q(n)) ⟶ (∀(i, j : ℕ) . i ≤ j ⟶ q(j) ⟶ q(i)) ⟶ (∃(k : ℕ) . (∀(n : ℕ) . q(n) ↔ n ≤ k) ∧ (∀(j : ℕ) . Knot(q, j) ↔ j = k))
+∀(length, m, n : ℕ) . 0 < length ⟶ 0 < m ⟶ 0 < n ⟶ sameRatio(⟨length · m, m⟩, ⟨length · n, n⟩) ∧ (sameRatio(⟨length, m⟩, ⟨length, n⟩) ↔ m = n) ∧ (below(⟨length, m⟩, ⟨length, n⟩) ↔ n < m)
 ~~~
 
-**范围**　方向已选定。初段封闭排除了重现，原文所说有尺度本身还不够。
+**范围**　固定取摆长的地点和摆长。以正分母的数对表示分数单位。
+
+## 换尺后的外在比较
+
+[GW 11，193 页](<https://hegel.idealismedition.com/text?work=gw-11#page-207>)
+
+> für die äusserliche Vergleichung
+
+量尺要对所比的各物共用。地径也好，摆长也好，换一个单位，读数随之改变，两个量的大小次序依旧。
 
 ### 1624
 
-推论　[`measuringStick`](../../PhilosophyLean/HegelLogicSystem.lean#L5348)
+推论　[`measuringStick`](../../PhilosophyLean/HegelLogicSystem.lean#L4944)
 
-用同一把正单位的尺比较正量 a 与量 b，改用另一把正单位的尺，小于和相等的判断都不变。a 的两个读数相等恰在两尺的单位相等时。
+共用一把尺来比较 a、b 两量，换另一把尺，小于和相等的判断都不变。若 a 为正，a 的两次读数相等恰在两尺的单位相等时。
 
 ~~~text
 ∀(a, b, u, v : ℕ) . 0 < a ⟶ 0 < u ⟶ 0 < v ⟶ (below(⟨a, u⟩, ⟨b, u⟩) ↔ below(⟨a, v⟩, ⟨b, v⟩)) ∧ (sameRatio(⟨a, u⟩, ⟨b, u⟩) ↔ sameRatio(⟨a, v⟩, ⟨b, v⟩)) ∧ (sameRatio(⟨a, u⟩, ⟨a, v⟩) ↔ u = v)
 ~~~
 
-**范围**　换尺作用于两边。若 a 是零，便无从读出尺的区别。
+**范围**　两尺的单位都取正数。a 若为零，在两尺上的读数都为零。
 
-## 外来量的等步增加与特定的变化规则
+## 外在量的算术级数
 
-[GW 11，193–195 页](<https://hegel.idealismedition.com/text?work=gw-11#page-208>)
+[GW 11，194–195 页](<https://hegel.idealismedition.com/text?work=gw-11#page-209>)
 
-> auf eine constante Weise specificirt
+> in arithmetischer Progression
 
-一种量按稳定的方式接受外来的多少。先试等步长，再试外来每增一，所得每次的增量各不相同。
+黑格尔从逐个添一写起。每步加同一个数时，给定初值与步长就可写出任一步的量。
 
 ### 1625
 
-推论　[`equalSteps`](../../PhilosophyLean/HegelLogicSystem.lean#L5361)
+推论　[`equalSteps`](../../PhilosophyLean/HegelLogicSystem.lean#L4956)
 
 每走一步函数值加 v，恰在任意 n 步后为初值加 n 个 v 时。
 
@@ -2904,11 +3672,19 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 ∀(f : ℕ → ℕ) (v : ℕ) . (∀(n : ℕ) . f(n + 1) = f(n) + v) ↔ (∀(n : ℕ) . f(n) = f(0) + measured(v, n))
 ~~~
 
-**范围**　初值可不为零。每步加同一个量比有一条确定规则更强。
+**范围**　原文从每次添一说起。把一步所加的量写成固定的 v，容许不同初值和步长。
+
+## 外在量增一时平方数列的变化
+
+[GW 11，194–195、199 页](<https://hegel.idealismedition.com/text?work=gw-11#page-213>)
+
+> die entsprechenden Quadrate
+
+同一外来增量，按这个量自身的幂来规定，才有另一列数。以黑格尔接着举的平方为例，增量随原数而定。
 
 ### 1626
 
-例证　[`specifiedSteps`](../../PhilosophyLean/HegelLogicSystem.lean#L5374)
+例证　[`specifiedSteps`](../../PhilosophyLean/HegelLogicSystem.lean#L4969)
 
 平方数相邻之差为两倍序号加一，相邻两差又相差二。没有固定步长，也没有把序号乘以某个定数就总能得到平方的办法。
 
@@ -2916,1217 +3692,1489 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 ∀(n : ℕ) . (n + 1) ^ 2 = n ^ 2 + (2 · n + 1) ∧ (n + 2) ^ 2 + n ^ 2 = ((n + 1) ^ 2 + (n + 1) ^ 2) + 2 ∧ ¬(∃(v : ℕ) . ∀(i : ℕ) . (i + 1) ^ 2 = i ^ 2 + v) ∧ ¬(∃(k : ℕ) . ∀(i : ℕ) . i ^ 2 = measured(k, i))
 ~~~
 
-**范围**　二次差恒定仍可保持规则。这里只挑一个非线性算例。
+**范围**　用整数平方列写出一条增量随位置改变的规则。这里不涉及两个数值的不可通约性。
 
-## 从反应看特性
+## 比热随温度变化
 
-[GW 11，195–198 页](<https://hegel.idealismedition.com/text?work=gw-11#page-211>)
+[GW 11，197 页](<https://hegel.idealismedition.com/text?work=gw-11#page-211>)
 
-> seine Natur besteht in dieser Regel
+> Aber die Capacitäten der Körper ändern sich in verschiedenen Temperaturen
 
-前面把温度当外来量，随后还须问是哪一种东西的温度。若要从应对各个量的方式看出某物的特性，试看需要多少资料。
+黑格尔先在同一温度比较各物体所得的比数，再让温度变化。若两个温度下的比数已经不同，这两个物体之间就用不上贯穿各温度的固定比数。
 
 ### 1627
 
-概念与条件　[`knownByRule`](../../PhilosophyLean/HegelLogicSystem.lean#L5397)
+推论　[`capacitiesAtDifferentTemperatures`](../../PhilosophyLean/HegelLogicSystem.lean#L4991)
 
-关于各质的每一个判断都能从对应的整个反应函数读出，恰在任意两项逐个输入有相同反应就为同一项时。
+两种物体在两个温度下的热量比不同，且两次作分母的量均为正，就没有一个固定分数可表示所有分母为正时的热量比。
 
 ~~~text
-∀(Q : 𝒰) (respond : Q → ℕ → ℕ) . (∀(p : Q → Prop) . ∃(read : (ℕ → ℕ) → Prop) . ∀(q : Q) . read(respond(q)) ↔ p(q)) ↔ (∀(a, b : Q) . (∀(n : ℕ) . respond(a, n) = respond(b, n)) ⟶ a = b)
+∀(heatA, heatB : ℕ → ℕ) (s, t : ℕ) . 0 < heatB(s) ⟶ 0 < heatB(t) ⟶ ¬sameRatio(⟨heatA(s), heatB(s)⟩, ⟨heatA(t), heatB(t)⟩) ⟶ ¬(∃(p, q : ℕ) . 0 < q ∧ (∀(u : ℕ) . 0 < heatB(u) ⟶ sameRatio(⟨heatA(u), heatB(u)⟩, ⟨p, q⟩)))
 ~~~
 
-**范围**　用了所有输入和任意判断，没有给从有限观测识别的程序。
+**范围**　比数有变取自对原例的理解。公式只推到固定比数不能沿用，没有给出比热随温度变化的定律。
+
+## 横坐标均匀增加时的曲线
+
+[GW 11，197 页](<https://hegel.idealismedition.com/text?work=gw-11#page-211>)
+
+> eine krumme Linie beschrieben werden
+
+上文比较两个物体，此处将外界温度当作横坐标，以物体方面的温度作纵坐标。黑格尔说横坐标等步增加会画出曲线。
 
 ### 1628
 
-例证　[`unequalResponses`](../../PhilosophyLean/HegelLogicSystem.lean#L5414)
+推论　[`curvatureUnderEqualIncrements`](../../PhilosophyLean/HegelLogicSystem.lean#L5007)
 
-在一处平方和立方相等。正整数 n 处立方与平方之比为 n 比一，下一处这个比就不同。
+外界温度等步增加，若物体温度在其中两步的增量不等，整列物体温度便不能由初值按同一自然数步长累加得到。
 
 ~~~text
-∀(n : ℕ) . 0 < n ⟶ 1 ^ 2 = 1 ^ 3 ∧ sameRatio(⟨n ^ 3, n ^ 2⟩, ⟨n, 1⟩) ∧ ¬sameRatio(⟨n ^ 3, n ^ 2⟩, ⟨(n + 1) ^ 3, (n + 1) ^ 2⟩)
+∀(body : ℕ → ℕ) (s, t : ℕ) . body(s+1)+body(t) ≠ body(t+1)+body(s) ⟶ ¬(∃(v : ℕ) . ∀(i : ℕ) . body(i) = body(0) + measured(v, i))
 ~~~
 
-**范围**　在一个输入上读数相合不足以给出整个变化方式。
+**范围**　横坐标按等步编号。用交叉相加表示增量不等，曲线只取偏离等差数列这一点。
+
+## 空气也有自己的特定温度
+
+[GW 11，197–198 页](<https://hegel.idealismedition.com/text?work=gw-11#page-211>)
+
+> Temperatur der Luft
+
+先前算作外在温度的一方，本身就是空气或别的物体的温度。两边都有特定的度，彼此的比例还要看双方怎样变化。
 
 ### 1629
 
-概念与条件　[`twoResponses`](../../PhilosophyLean/HegelLogicSystem.lean#L5433)
+例证　[`airItselfHasASpecificTemperature`](../../PhilosophyLean/HegelLogicSystem.lean#L5018)
 
-把同一对象的两个读数并记，给定第一读数至多配一个第二读数，恰在任何两对象的第一读数相等都保证第二读数相等时。
+物体温度同空气温度之比在两种情形下不变，恰在物体温度变化的倍数同空气温度变化的倍数相同。
 
 ~~~text
-∀(A : 𝒰) (f, g : A → ℕ) . (∀(i, j, k : ℕ) . jointlyRead(f, g, i, j) ⟶ jointlyRead(f, g, i, k) ⟶ j = k) ↔ (∀(x, y : A) . f(x) = f(y) ⟶ g(x) = g(y))
+∀(air, body : ℕ → ℕ) (s, t : ℕ) . 0 < air(s) ⟶ 0 < air(t) ⟶ 0 < body(s) ⟶ (sameRatio(⟨body(s), air(s)⟩, ⟨body(t), air(t)⟩) ↔ sameRatio(⟨body(t), body(s)⟩, ⟨air(t), air(s)⟩))
 ~~~
 
-**范围**　共同取自同一对象是配对条件。没有说每一个候选数都能作第一读数。
+**范围**　双方的数值都可以变化。选定数值标度，各处分母取正，温标的零点由这次计算预先给定。
 
-## 落体与天体运动中的平方和立方
+## 取根或取平方作等步增加的一方
 
-[GW 11，199–200 页](<https://hegel.idealismedition.com/text?work=gw-11#page-214>)
+[GW 11，199 页](<https://hegel.idealismedition.com/text?work=gw-11#page-213>)
 
-> jene als Quadrat, diese als Kubus
+> die entsprechenden Wurzeln
 
-下落取时间作根、路程作平方。天体运动则取周期的平方和距离的立方。能倒过来求值、一道增大，都还未指定这些幂次。
+只就量看，可以让根成等差数列，另一边列出相应的平方。也可以叫平方那一边等步增加，另一边就得按根来取数。
 
 ### 1630
 
-例证　[`rootOrSquare`](../../PhilosophyLean/HegelLogicSystem.lean#L5444)
+例证　[`choosingTheRootOrTheSquare`](../../PhilosophyLean/HegelLogicSystem.lean#L5029)
 
-把自然数和其平方配对，两个方向都至多有一个相应值。但以二作平方读数找不到相应的自然数。
+三个根以同一正步长 d 递增。平方列的二次差为二倍的 d²，所以平方列不能同时等步递增。
 
 ~~~text
-[f : ℕ → ℕ ≔ λ(n : ℕ) . n] [g : ℕ → ℕ ≔ λ(n : ℕ) . n ^ 2] (∀(i, j, k : ℕ) . jointlyRead(f, g, i, j) ⟶ jointlyRead(f, g, i, k) ⟶ j = k) ∧ (∀(i, j, k : ℕ) . jointlyRead(g, f, i, j) ⟶ jointlyRead(g, f, i, k) ⟶ j = k) ∧ ¬(∃(j : ℕ) . jointlyRead(g, f, 2, j))
+∀(a, b, c, d : ℕ) . 0 < d ⟶ b = a+d ⟶ c = b+d ⟶ a ^ 2 + c ^ 2 = b ^ 2 + b ^ 2 + 2 · (d ^ 2) ∧ a ^ 2 + c ^ 2 ≠ b ^ 2 + b ^ 2
 ~~~
 
-**范围**　关系单值不等于反向函数在整个数域都有定义。
+**范围**　只取三个整数根。反过来，若其平方数列等步增加，根就不能按同一正步长增加。
+
+## 以时间为单位，以路程为数目
+
+[GW 11，199–200 页](<https://hegel.idealismedition.com/text?work=gw-11#page-214>)
+
+> Zeit als Nenner
+
+速度是路程和经过的时间之比。把时间放在分母，路程放在分子，给定速度时路程就按时间的倍数改变。
 
 ### 1631
 
-例证　[`orderAndPower`](../../PhilosophyLean/HegelLogicSystem.lean#L5464)
+推论　[`velocityAsDistancePerTime`](../../PhilosophyLean/HegelLogicSystem.lean#L5043)
 
-平方和立方在一处相等，都严格随自变量增大，到二处却已不同。
+时间为正，乘正倍数 k。路程也乘 k，恰能使路程对时间之比不变。原路程为正且 k 大于一，这个结果就小于按 k² 放大的路程。
 
 ~~~text
-∃(f, g : ℕ → ℕ) . f(1) = g(1) ∧ (∀(a, b : ℕ) . a < b ⟶ f(a) < f(b) ∧ g(a) < g(b)) ∧ (∀(k : ℕ) . f(k) = k · k ∧ g(k) = (k · k) · k) ∧ f(2) ≠ g(2)
+∀(s, t, k, d : ℕ) . 0 < t ⟶ 0 < k ⟶ (sameRatio(⟨s, t⟩, ⟨d, t · k⟩) ↔ d = s · k) ∧ (0 < s ⟶ 1 < k ⟶ s · k < s · (k · k))
 ~~~
 
-**范围**　保持次序和约定一处的值不能选出具体幂次。
+**范围**　时间取作分母。等比和平方两种变化都可计算，黑格尔以时间作单位的质的理由仍在原文中。
+
+## 落体的时间与路程，天体的周期与距离
+
+[GW 11，200–201 页](<https://hegel.idealismedition.com/text?work=gw-11#page-214>)
+
+> jene als Quadrat, diese als Kubus
+
+落体以时间为根，路程取平方。天体运动则使周期的平方与距离的立方成比。黑格尔在下一页分说了测得经验数、将数立为法则、从质的规定证明法则这几步。
 
 ### 1632
 
-推论　[`twoLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L5479)
+推论　[`twoLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L5057)
 
-设路程为常数乘时间平方，距离立方为 b 倍周期平方。时间乘 k，路程乘 k²。周期乘 k³、距离乘 k² 仍合后一式。正周期、正距离时 b 为正，立方与平方之比等于 b 比一，也等于其倒比恰在 b 为一时。
+设落体路程为常数乘时间平方，天体距离的立方为 b 倍周期的平方。前者时间乘 k 时，路程乘 k²。后者周期乘 k³、距离乘 k²，仍合原式。正周期、正距离时，立方同平方之比为正，即 b。它等于倒比恰在 b 为一时。
 
 ~~~text
 ∀(s : ℕ → ℕ) (a, b, d, t, k : ℕ) . (∀(n : ℕ) . s(n) = a · (n · n)) ⟶ (d · d) · d = b · (t · t) ⟶ s(t · k) = s(t) · (k · k) ∧ ((d · (k · k)) · (d · (k · k))) · (d · (k · k)) = b · ((t · ((k · k) · k)) · (t · ((k · k) · k))) ∧ (0 < t ⟶ 0 < d ⟶ 0 < b ∧ sameRatio(⟨(d · d) · d, t · t⟩, ⟨b, 1⟩) ∧ (sameRatio(⟨(d · d) · d, t · t⟩, ⟨1, b⟩) ↔ b = 1))
 ~~~
 
-**范围**　两条规律作为前提。共用字母 t 不表示两种运动用同一个物理时间。倒比检查有助辨清哪一项作分子。
+**范围**　两条规律已当前提。黑格尔在这里要求从时间、空间及其关系的概念证明这些幂次，等式的换算只用到已经选定的幂次。
 
-## 以一时间单位所对应的空间作计量单位
+## 变动的两个数目与不变的单位
 
-[GW 11，201–204 页](<https://hegel.idealismedition.com/text?work=gw-11#page-217>)
+[GW 11，202–203 页](<https://hegel.idealismedition.com/text?work=gw-11#page-217>)
 
-> einer Zeiteinheit entspricht
+> die Einheiten, bestimmt gegen einander
 
-黑格尔以与一时间单位相应的一段空间作空间一边的单位。改变计数时，先在一单位处重合的量可以服从不同的比例。
+时间依次计数，路程的数目则随时间的平方改变。单位之间的比例一直保留在这些不同的数目里。
 
 ### 1633
 
-例证　[`countAndUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L5509)
+例证　[`countAndUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L5088)
 
-用正单位 u、v 记两量 un² 和 vn。正 n 时第一量对第二量平方的比为 u 比 v²。普通比在两次计数相等恰须计数相同。从一次到两次，第一量没有仅仅加倍。
+取正的单位 u、v，两量记为 un² 和 vn。正 n 时，第一量同第二量平方之比为 u 比 v²。两次计数所得普通比相等恰须计数相同。从一次到两次，第一量没有仅仅加倍。
 
 ~~~text
 ∀(u, v : ℕ) . 0 < u ⟶ 0 < v ⟶ (∀(n : ℕ) . 0 < n ⟶ sameRatio(⟨π₁(pairOfMeasures(u, v, n)), π₂(pairOfMeasures(u, v, n)) ^ 2⟩, ⟨u, v · v⟩)) ∧ (∀(m, n : ℕ) . 0 < m ⟶ 0 < n ⟶ (sameRatio(pairOfMeasures(u, v, m), pairOfMeasures(u, v, n)) ↔ m = n)) ∧ π₁(pairOfMeasures(u, v, 2)) ≠ π₁(pairOfMeasures(u, v, 1)) · 2
 ~~~
 
-**范围**　两种单位都固定。取平方的运算落在整个第二量上，单位也要平方。
+**范围**　单位值固定。取平方落在整个第二量上，也就包括它的单位。末一项只写出与两倍不等。
+
+## 一个时间单位所对应的空间
+
+[GW 11，202–203 页](<https://hegel.idealismedition.com/text?work=gw-11#page-217>)
+
+> einer Zeiteinheit entspricht
+
+最初这一段路程，此后仍拿来作路程的单位。究竟有多少个这样的单位，须按运动的规律来取。
 
 ### 1634
 
-推论　[`oneTimeUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L5533)
+例证　[`oneTimeUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L5113)
 
-两单位值都取自然数，第一单位值为正。计数为一时，二量恰为各一单位。计数超过一，第一量便严格大于按第一单位匀速累加的量。
+计数为一时，二量恰为各一单位。计数超过一，按平方计的路程就严格大于按第一单位匀速累加的路程。
 
 ~~~text
 ∀(u, v : ℕ) . 0 < u ⟶ pairOfMeasures(u, v, 1) = ⟨measured(u, 1), measured(v, 1)⟩ ∧ (∀(n : ℕ) . 1 < n ⟶ measured(u, n) < π₁(pairOfMeasures(u, v, n)))
 ~~~
 
-**范围**　只要求第一单位为正。这个比较不需要第二单位也为正。
+**范围**　把路程单位取为正数。这个不等式只比较路程，不用时间单位为正。
+
+## 数目变动时单位留在直接比中
+
+[GW 11，203–204 页](<https://hegel.idealismedition.com/text?work=gw-11#page-217>)
+
+> die Einheiten
+
+第一时间单位所对应的路程仍作第二、第三等时段的计量单位。每段的路程有多少个这样的单位，要按计数平方的变化来定。
 
 ### 1635
 
-推论　[`separateMeasures`](../../PhilosophyLean/HegelLogicSystem.lean#L5544)
+推论　[`unitPersistsThroughTheSeries`](../../PhilosophyLean/HegelLogicSystem.lean#L5123)
 
-两种计数在一处都取一，第一单位为正。若处处量得相同，恰须单位相同且两种计数处处相同。另换单位可以用原计数得到原单位配双倍计数所得的量。
+路程按平方计，时间按一次计。每加一个时间单位 v，就添上二倍原计数加一那么多个路程单位 u。
 
 ~~~text
-∀(u, v : ℕ) . 0 < u ⟶ (∀(a, b : ℕ → ℕ) . a(1) = 1 ⟶ b(1) = 1 ⟶ ((∀(n : ℕ) . measured(u, a(n)) = measured(v, b(n))) ↔ u = v ∧ (∀(n : ℕ) . a(n) = b(n))) ∧ (∃(w : ℕ) . w ≠ u ∧ (∀(n : ℕ) . measured(w, a(n)) = measured(u, 2 · a(n)))))
+∀(u, v, n : ℕ) . π₁(pairOfMeasures(u,v,n+1)) = π₁(pairOfMeasures(u,v,n)) + measured(u,2 · n + 1) ∧ π₂(pairOfMeasures(u,v,n+1)) = π₂(pairOfMeasures(u,v,n)) + v
 ~~~
 
-**范围**　第一段用归一化。后一段把倍数转给单位，更改了比较的条件。
+**范围**　每段路程的单位仍是 u，各段所含单位数则成奇数列。
 
-## 比重与相合后的体积
+## 比重与混合后的体积
 
 [GW 11，206–207、214–215 页](<https://hegel.idealismedition.com/text?work=gw-11#page-229>)
 
-> das Volumen auch des Gemisches
+> nicht von gleicher Größe mit der Summe des Volumens
 
-比重是重量和体积的比。各取一份并在一起，若径把原有体积相加，已经预断了一个还可查验的问题。
+比重先是物体自身的重量和体积之比。黑格尔说即使互不起化学反应的液体相混，混合后的体积也会不同于原来两体积之和。
 
 ### 1636
 
-推论　[`combinedWeight`](../../PhilosophyLean/HegelLogicSystem.lean#L6004)
+例证　[`combinedWeight`](../../PhilosophyLean/HegelLogicSystem.lean#L5574)
 
-两比重一小一大，各取正体积，重量、体积分别相加时新比重严格居中。合重不变，换正的总体积仍得同一比重，恰在总体积等于原来两体积之和时。
+两物各取正体积，单位体积的重量一小一大。两项重量与两项体积各自相加，算出的比重严格居中。合重不变，另取一个正的总体积，比重仍同原来算出的相等，恰在总体积等于两体积之和时。
 
 ~~~text
 ∀(a, b, u, v : ℕ) . a < b ⟶ 0 < u ⟶ 0 < v ⟶ ([w : ℕ ≔ a · u + b · v] sameRatio(⟨a · u, u⟩, ⟨a, 1⟩) ∧ sameRatio(⟨b · v, v⟩, ⟨b, 1⟩) ∧ below(⟨a, 1⟩, ⟨w, u + v⟩) ∧ below(⟨w, u + v⟩, ⟨b, 1⟩) ∧ (∀(d : ℕ) . 0 < d ⟶ (sameRatio(⟨w, d⟩, ⟨w, u + v⟩) ↔ d = u + v)))
 ~~~
 
-**范围**　体积改变后居中与否并未断定。黑格尔恰在附注说到相合后体积会有出入。
+**范围**　把体积之和取作比较的基数。原文正说混合后的实测体积会与它不同。
+
+## 合重不变，体积相异
+
+[GW 11，214–215 页](<https://hegel.idealismedition.com/text?work=gw-11#page-229>)
+
+> eine Verhältnißzahl, die verrückbar
+
+以相加的体积先算出比重。再看混合物，若总体积比相加得的小，比重就会比先前算得的大。反向变化亦然。
 
 ### 1637
 
-例证　[`contribution`](../../PhilosophyLean/HegelLogicSystem.lean#L6021)
+推论　[`densityOfTheMixture`](../../PhilosophyLean/HegelLogicSystem.lean#L5591)
 
-给定两份正体积，保持后一个比重时，比重合值相同恰须前一个相同。若允许两者同时变，可以两组都按从小到大排列、对应各项都不同而合值仍同。
+合重 w 为正且保持不变，混合后体积 d 小于两体积之和等价于比重较高，大于两体积之和等价于比重较低。只要体积不同，比重就不同。
 
 ~~~text
-∀(u, v : ℕ) . 0 < u ⟶ 0 < v ⟶ (∀(a, b, c : ℕ) . sameRatio(⟨a · u + b · v, u + v⟩, ⟨c · u + b · v, u + v⟩) ↔ a = c) ∧ (∃(a, b, c, d : ℕ) . a < b ∧ c < d ∧ a ≠ c ∧ b ≠ d ∧ sameRatio(⟨a · u + b · v, u + v⟩, ⟨c · u + d · v, u + v⟩))
+∀(w, u, v, d : ℕ) . 0 < w ⟶ 0 < u ⟶ 0 < v ⟶ 0 < d ⟶ (d < u+v ↔ below(⟨w,u+v⟩,⟨w,d⟩)) ∧ (u+v < d ↔ below(⟨w,d⟩,⟨w,u+v⟩)) ∧ (d ≠ u+v ⟶ ¬sameRatio(⟨w,d⟩,⟨w,u+v⟩))
 ~~~
 
-**范围**　只看到一次合值不能分别恢复两方。运算仍假定体积可加。
+**范围**　原文写体积有别。大小两种方向是以同一合重所作的推算。
 
-## 从一次中和到同一系列他物的结合
+## 以同一物作单位的中和数列
 
-[GW 11，207 页](<https://hegel.idealismedition.com/text?work=gw-11#page-221>)
+[GW 11，207–208、212–213 页](<https://hegel.idealismedition.com/text?work=gw-11#page-222>)
 
-> die Neutralität mit andern
+> eine Reihe von specifischem Verhalten zu andern
 
-在与他物中和的关系中显出自己的规定，进而要看它同一系列他物结合的情形。每一种都有搭配还不足以给出这样的系列。
+同一种酸可以分别同几种碱中和。以这种酸为单位，另一边的数目随与之结合的碱而异。每一个数都要连同相应的中和关系来看。
 
 ### 1638
 
-反例　[`partners`](../../PhilosophyLean/HegelLogicSystem.lean#L6039)
+推论　[`oneSubstanceAndItsSeries`](../../PhilosophyLean/HegelLogicSystem.lean#L5603)
 
-两序号各加一再相乘记结果。只许同号配搭时，每项都有唯一搭档，且都是放开限制后的合法配搭。去掉同号限制，每项都有两个不同搭档，结果也各异。
+一单位的酸与各碱各有一个恰好中和的量，若数列中两项不同，便有两种不同的碱分别同这份单位的酸中和。没有一个量可通用于全列。
 
 ~~~text
-[one : ℕ → ℕ → ℕ → Prop ≔ λ(i, j, k : ℕ) . i = j ∧ k = (i + 1) · (j + 1)] [many : ℕ → ℕ → ℕ → Prop ≔ λ(i, j, k : ℕ) . k = (i + 1) · (j + 1)] (∀(i : ℕ) . ∃(j, k : ℕ) . one(i, j, k)) ∧ (∀(i, j, k : ℕ) . one(i, j, k) ⟶ many(i, j, k)) ∧ (∀(i, j, l, k, h : ℕ) . one(i, j, k) ⟶ one(i, l, h) ⟶ j = l) ∧ (∀(i : ℕ) . ∃(j, l, k, h : ℕ) . j ≠ l ∧ k ≠ h ∧ many(i, j, k) ∧ many(i, l, h))
+∀(B : 𝒰) (neutral : B → ℕ → Prop) (amount : B → ℕ) . (∀(b : B) . neutral(b,amount(b))) ⟶ (∀(b : B) (m, n : ℕ) . neutral(b,m) ⟶ neutral(b,n) ⟶ m = n) ⟶ (∃(b, c : B) . amount(b) ≠ amount(c)) ⟶ (∃(b, c : B) . b ≠ c ∧ neutral(b,amount(b)) ∧ neutral(c,amount(c))) ∧ ¬(∃(n : ℕ) . ∀(b : B) . neutral(b,n))
 ~~~
 
-**范围**　配搭资格与计算结果的算法分列。这是形式上的独立性检验。
+**范围**　沿用黑格尔所说的多种中和及有别的比数。量的唯一性限定在一种酸和与它结合的一种碱之间。
 
-## 两边各有一列比例数
+## 两列数的共同单位
 
-[GW 11，208–210 页](<https://hegel.idealismedition.com/text?work=gw-11#page-222>)
+[GW 11，208–209、213 页](<https://hegel.idealismedition.com/text?work=gw-11#page-222>)
 
-> die Reihe dieser verschiedenen Anzahlen
+> ihre gemeinschaftliche Einheit
 
-用行记不同的酸，用列记不同的碱。每格表示中和单位量该列之碱所需该行之酸的数量。比较各列的比是否随行改变。
+要拿两种酸互比，把它们各自同一列碱的中和量列出。若这一列内部各项的比对两种酸都一样，这列数就成了它们的共同单位。碱对酸亦然。
 
 ### 1639
 
-推论　[`referenceSeries`](../../PhilosophyLean/HegelLogicSystem.lean#L6100)
+推论　[`referenceSeries`](../../PhilosophyLean/HegelLogicSystem.lean#L5662)
 
-各格为正，选定一行一列。以此行为第二行、此列为第二列的所有交叉检验通过，恰在列间的比处处与行无关，也恰在每个格乘基准格等于另两角的积时。行列互换仍有共同比。
+正数表任定一行一列为参照。凡与这行这列配成的交叉都满足交换条件，等价于列间之比处处与行无关，也等价于每格与参照格之积等于另两角的积。行列互换仍有共同比。
 
 ~~~text
 ∀(A, B : 𝒰) (t : A → B → ℕ) . (∀(i : A) (j : B) . 0 < t(i, j)) ⟶ (∀(a : A) (b : B) . ((∀(i : A) (j : B) . exchangeAt(t, i, a, j, b)) ↔ commonSeries(t)) ∧ (commonSeries(t) ⟶ commonSeries(λ(j : B) (i : A) . t(i, j))) ∧ (commonSeries(t) ↔ (∀(i : A) (j : B) . t(i, j) · t(a, b) = t(a, j) · t(i, b))))
 ~~~
 
-**范围**　须有一行一列可供选择。正性使得从基准推出一般比较时可以约去共同因子。
+**范围**　这里每格记中和一单位碱所需的酸量。若改记一单位酸所需的碱量，就要两处同取倒比。交换条件见下文第 1642 项。
 
 **相关校读证明**　[WdL.twoLists](../companion/WdL.md#s27) · [WdL.entriesDiffer](../companion/WdL.md#s29) · [WdL.columnRatio](../companion/WdL.md#s30) · [WdL.sameCheckDistinctReadings](../companion/WdL.md#s31)
 
+## 一方的中和数就是另一方的比较数
+
+[GW 11，208–209 页](<https://hegel.idealismedition.com/text?work=gw-11#page-223>)
+
+> die Vergleichungszahlen jener
+
+以同一种碱作单位可比较两种酸的用量。有了共同的比例数列，换另一种碱，两个数值可以都变，比较所得的比却不变。
+
 ### 1640
 
-推论　[`compareRows`](../../PhilosophyLean/HegelLogicSystem.lean#L6124)
+推论　[`compareRows`](../../PhilosophyLean/HegelLogicSystem.lean#L5687)
 
-正数表满足上述比例，在指定列上两行相等或严格有序，各自等价于在所有列上皆如此。两行数值的比也不随列改变。
+正数表有共同的列间比。指定一列，两行在这一列相等或前者较小，分别等价于所有列都如此。两行数值之比也不随列改变。
 
 ~~~text
 ∀(A, B : 𝒰) (t : A → B → ℕ) . (∀(i : A) (j : B) . 0 < t(i, j)) ⟶ commonSeries(t) ⟶ (∀(i, k : A) (b : B) . (t(i, b) = t(k, b) ↔ (∀(j : B) . t(i, j) = t(k, j))) ∧ (t(i, b) < t(k, b) ↔ (∀(j : B) . t(i, j) < t(k, j))) ∧ (∀(j, l : B) . sameRatio(⟨t(i, j), t(k, j)⟩, ⟨t(i, l), t(k, l)⟩)))
 ~~~
 
-**范围**　先要有跨行的共同比，单凭一列的顺序还不能推广。
+**范围**　两行都以同一种碱为单位，且每格都是正数。由一个比较数的等或不等推广到各列，用到了共同的比。
 
-## 选择亲和性中的结合和排除
+## 选择亲和性所要求的量
 
-[GW 11，210–211 页](<https://hegel.idealismedition.com/text?work=gw-11#page-224>)
+[GW 11，210–211、213 页](<https://hegel.idealismedition.com/text?work=gw-11#page-227>)
 
-> Wahlverwandtschaft
+> auch in dem Quantum vorhanden ist
 
-选择亲和性牵涉结合一方、排除另一方。即使各自的能力数已知，还须查明排他性凭什么出现。
+黑格尔说明选择亲和性时说，较强的酸若已有足量能使这份碱饱和，它就独自同碱化合。这里要一并看亲和性与足量两个规定。
 
 ### 1641
 
-例证　[`priority`](../../PhilosophyLean/HegelLogicSystem.lean#L6143)
+推论　[`strongerAcidAndSufficientAmount`](../../PhilosophyLean/HegelLogicSystem.lean#L5706)
 
-每份贡献 a 大于 b，二者皆正，要达到 2ab 可单取其中一种，也可各取一些。够数的搭配总份数至少 2b，恰在只用前一种时取到下界，此时用量为 2b。
+依照这里转述的选择亲和性说法，较强的酸足量时它起作用，较弱的酸不发生作用。仍照此说法，若较弱者起了作用，就能推出较强者未足量。
 
 ~~~text
-∀(a, b : ℕ) . b < a ⟶ 0 < b ⟶ ([target : ℕ ≔ a · (2 · b)] target = b · (2 · a) ∧ a · b + b · a = target ∧ (∀(x, y : ℕ) . a · x + b · y = target ⟶ 2 · b ≤ x + y ∧ (x + y = 2 · b ↔ y = 0) ∧ (y = 0 ⟶ x = 2 · b)))
+∀(A : 𝒰) (closer : A → A → Prop) (available, needed : A → ℕ) (acts, excluded : A → Prop) . (∀(a, b : A) . closer(a,b) ⟶ needed(a) ≤ available(a) ⟶ acts(a) ∧ excluded(b)) ⟶ (∀(b : A) . excluded(b) ⟶ ¬acts(b)) ⟶ (∀(a, b : A) . closer(a,b) ⟶ (needed(a) ≤ available(a) ⟶ acts(a) ∧ ¬acts(b)) ∧ (acts(b) ⟶ available(a) < needed(a)))
 ~~~
 
-**范围**　若另定总份数最少才可据此选出一种。没有把这种要求归给原文。
+**范围**　足量以使眼前这一份碱饱和为准。下一页贝托莱的解释会改变排他这一条件。
 
-## 混合之后若发生分离
+## 中性溶液混合而发生分离时
 
-[GW 11，213 页附注](<https://hegel.idealismedition.com/text?work=gw-11#page-227>)
+[GW 11，213 页](<https://hegel.idealismedition.com/text?work=gw-11#page-227>)
 
 > und dadurch eine Scheidung entsteht
 
-黑格尔在转述中性溶液混合的说法时，明写发生分离这个条件，随后推出一整列共同的比例。检验必须交代哪些组合真的受到了约束。
+黑格尔转述里希特和居伊通所发现的规律，两种中性溶液混合，若由此发生分离，产物也中性。他随即推到两种碱同不同酸中和所需数量之比保持不变。
 
 ### 1642
 
-概念与条件　[`exchangeTest`](../../PhilosophyLean/HegelLogicSystem.lean#L6063)
+概念与条件　[`exchangeTest`](../../PhilosophyLean/HegelLogicSystem.lean#L5627)
 
-正数表中，每两行两列任取正的两份碱，若第一行原有的酸恰能配另一份碱，则第二行原有的酸也恰能配第一份。这个全称条件等价于各列的比与行无关。
+各格为正。任取两行两列和两份正的碱量，若第一行原有的酸恰能中和另一份碱，第二行原有的酸也恰能中和第一份。这个全称条件等价于列间之比与行无关。
 
 ~~~text
 ∀(A, B : 𝒰) (t : A → B → ℕ) . (∀(i : A) (j : B) . 0 < t(i, j)) ⟶ ((∀(i, k : A) (j, l : B) . exchangeAt(t, i, k, j, l)) ↔ commonSeries(t))
 ~~~
 
-**范围**　用全部交叉和全数交换解读。只对发生分离者作断言，还要说明哪些组确有分离。
+**范围**　形式化假定两份酸碱可以全数交叉换配，把条件遍及每一组行列和用量。原文有「发生分离」的条件，适用范围另见下一项。
 
-**相关校读证明**　[WdL.propagateRatio](../companion/WdL.md#s21) · [WdL.linkedTests](../companion/WdL.md#s22) · [WdL.oneBalance](../companion/WdL.md#s24) · [WdL.reversedPair](../companion/WdL.md#s26) · [WdL.fourthEntry](../companion/WdL.md#s28)
+**相关校读证明**　[WdL.propagateRatio](../companion/WdL.md#s21) · [WdL.linkedTests](../companion/WdL.md#s22) · [WdL.oneBalance](../companion/WdL.md#s24) · [WdL.fourthEntry](../companion/WdL.md#s28)
+
+## 由发生分离的一组用量推出比例
+
+[GW 11，213 页](<https://hegel.idealismedition.com/text?work=gw-11#page-227>)
+
+> die Produkte gleichfalls neutral sind
+
+从一组实际发生分离的中性溶液出发。若两份原料各自全数换配，两种产物又都中性，分别写出两个等式，消去两份用量，就得到这一组的比例。
 
 ### 1643
 
-反例　[`missingExchange`](../../PhilosophyLean/HegelLogicSystem.lean#L6081)
+概念与条件　[`separationAndBothProducts`](../../PhilosophyLean/HegelLogicSystem.lean#L5645)
 
-两行正数表可以在所有正编号列之间都通过交叉检验，却不具有整表的共同比。
+若每次发生分离都有完全换配下的两条中和等式，对指定的两种酸与两种碱，只要有一组正用量实际发生这样的分离，这一组对应的交叉积就相等。
 
 ~~~text
-∃(t : 𝔹 → ℕ → ℕ) . (∀(i : 𝔹) (j : ℕ) . 0 < t(i, j)) ∧ (∀(i, k : 𝔹) (j, l : ℕ) . 0 < j ⟶ 0 < l ⟶ exchangeAt(t, i, k, j, l)) ∧ ¬commonSeries(t)
+∀(A, B : 𝒰) (t : A → B → ℕ) (separates : A → A → B → B → ℕ → ℕ → Prop) . (∀(i, k : A) (j, l : B) (u, v : ℕ) . separates(i,k,j,l,u,v) ⟶ t(i,j) · u = t(i,l) · v ∧ t(k,l) · v = t(k,j) · u) ⟶ (∀(i, k : A) (j, l : B) . (∃(u, v : ℕ) . 0 < u ∧ 0 < v ∧ separates(i,k,j,l,u,v)) ⟶ sameRatio(⟨t(i,j), t(i,l)⟩,⟨t(k,j), t(k,l)⟩))
 ~~~
 
-**范围**　零号列缺检就够。原书提到由费舍尔整理系列，姓名和出处不能补上缺检的交叉。
+**范围**　用两式解释中性产物还加了完全换配的条件。要推到全表，另须相应各组都有实例，或能经由已经比较过的各组相连。
 
-**相关校读证明**　[WdL.exactlyEnough](../companion/WdL.md#s23) · [WdL.spanningChains](../companion/WdL.md#s25)
+**相关校读证明**　[WdL.exactlyEnough](../companion/WdL.md#s23) · [WdL.spanningChains](../companion/WdL.md#s25) · [WdL.commonSeriesThroughActualSeparations](../companion/WdL.md#s26)
 
-## 可参与的量也影响结果
+## 贝托莱论可用量和饱和能力
 
-[GW 11，213–215 页](<https://hegel.idealismedition.com/text?work=gw-11#page-228>)
+[GW 11，213–214 页](<https://hegel.idealismedition.com/text?work=gw-11#page-228>)
 
-> die Wirksamkeit der chemischen Masse
+> ihrer vorhandenen Menge und ihrer Sättigungsfähigkeit
 
-这里转述贝托莱关于已有的量、饱和能力以及在特定情形下作用被排除的讨论。凝聚、可溶性和温度使「能否参与」也成为条件。
+贝托莱把两酸的可用量也计入效力之比。设每一方都以量乘饱和能力来计效力，便可以写出两种能力和两种用量互相补偿的关系。
 
 ### 1644
 
-例证　[`availableMass`](../../PhilosophyLean/HegelLogicSystem.lean#L6166)
+概念与条件　[`massAndSaturatingPower`](../../PhilosophyLean/HegelLogicSystem.lean#L5718)
 
-规定贡献等于每份能力乘可用量。两种能力都为正，且前者较强。固定较强者的任一正可用量，总能给较弱者选一个正可用量，使前者份额严格处于零与一半之间。此时若排除较弱者的作用，前者便占全部。
+两种能力 a、b 和用量 x、y 均为正，效力 ax、by 也为正。两者相等，恰在 a 比 b 等于 y 比 x。前者效力较大，恰在能力之比大于用量的倒比。两者效力相等时，能力大的用量较小。
 
 ~~~text
-∀(a, b, x : ℕ) . b < a ⟶ 0 < b ⟶ 0 < x ⟶ ([effective : ℕ → 𝔹 → ℕ × ℕ ≔ λ(y : ℕ) (blocked : 𝔹) . ⟨a · x, a · x + (if blocked = true then 0 else b · y)⟩] ∃(y : ℕ) . 0 < y ∧ below(⟨0, 1⟩, effective(y, false)) ∧ below(effective(y, false), ⟨1, 2⟩) ∧ sameRatio(effective(y, true), ⟨1, 1⟩))
+∀(a, b, x, y : ℕ) . 0 < a ⟶ 0 < b ⟶ 0 < x ⟶ 0 < y ⟶ proper(⟨a · x,b · y⟩) ∧ (a · x = b · y ↔ sameRatio(⟨a,b⟩,⟨y,x⟩)) ∧ (b · y < a · x ↔ below(⟨y,x⟩,⟨a,b⟩)) ∧ (b < a ⟶ a · x = b · y ⟶ x < y)
 ~~~
 
-**范围**　后一个结果来自把贡献直接置零。算例没有从物质本性推出何时发生排除。
+**范围**　依照贝托莱的说法，把合成的比写成能力之比与用量之比相乘。还得排除下文所说的阻碍。
+
+## 温度可使妨碍共同作用的条件失效
+
+[GW 11，214 页](<https://hegel.idealismedition.com/text?work=gw-11#page-228>)
+
+> die Temperatur in ihrer Wirkung aufgehoben werden können
+
+有的盐不溶于水，或凝聚力起作用，会出现一种酸把另一种酸排除的情形。黑格尔转述贝托莱说，这类条件的作用还可能因温度等情况消除。
 
 ### 1645
 
-反例　[`orderedSamples`](../../PhilosophyLean/HegelLogicSystem.lean#L6178)
+推论　[`removalOfTheObstacle`](../../PhilosophyLean/HegelLogicSystem.lean#L5736)
 
-给定任意有限编号 n，两条严格递增的数列可直到 n 都相同，以后每一步第二条都大于第一条。
+固定这两种酸和用量。若阻碍有效时较弱的酸不起作用，阻碍消除它就能起作用，那么前有阻碍、后已消除时，较弱者先不起作用而后起作用。两种情形有别，排除也就不能通用于一切情形。
 
 ~~~text
-∀(n : ℕ) . ∃(f, g : ℕ → ℕ) . (∀(i : ℕ) . i ≤ n ⟶ f(i) = g(i)) ∧ (∀(i : ℕ) . n < i ⟶ f(i) < g(i)) ∧ (∀(i, j : ℕ) . i < j ⟶ f(i) < f(j) ∧ g(i) < g(j))
+∀(C : 𝒰) (obstructs, weakerActs : C → Prop) (before, after : C) . (∀(c : C) . obstructs(c) ⟶ ¬weakerActs(c)) ⟶ (∀(c : C) . ¬obstructs(c) ⟶ weakerActs(c)) ⟶ obstructs(before) ⟶ ¬obstructs(after) ⟶ ¬weakerActs(before) ∧ weakerActs(after) ∧ before ≠ after ∧ ¬(∀(c : C) . ¬weakerActs(c))
 ~~~
 
-**范围**　譬如整理比重时，按顺序且已知一段，仍不定后面的数值。
+**范围**　无阻碍须理解为相关阻碍都已消除。温度只是黑格尔举的一种可能因素。
 
-## 尺度的节点线上相继发生的质变
+## 一物容许量变而不失其质的幅度
 
-[GW 11，215–217 页](<https://hegel.idealismedition.com/text?work=gw-11#page-230>)
+[GW 11，216–217 页](<https://hegel.idealismedition.com/text?work=gw-11#page-230>)
 
-> Knotenlinie von Maaßen
+> Es hat eine Weite
 
-一个尺度关系仍在变动中维持自己，到某处它的质改变，沿量的进程又出现另一个尺度。先分清「至少一次」和「只到这里」。
+外来情形可以改变事物的量，它在一定幅度内保持原质。到一个点，量的关系成了另一种度，就有了新的质。先在有限多项记载上看原质的失去。
 
 ### 1646
 
-推论　[`aKnot`](../../PhilosophyLean/HegelLogicSystem.lean#L316)
+概念与条件　[`aKnot`](../../PhilosophyLean/HegelLogicSystem.lean#L328)
 
-对可判定的性状，零处成立，在第 n 处不成立，就有某个小于 n 的 k，使 k 处仍成立，紧接的 k 加一处不成立。
+逐项可判定的性状在零处成立，在第 n 处不成立，就有小于 n 的 k，使 k 处仍有此性状，紧接的 k 加一处已无。
 
 ~~~text
 ∀(q : ℕ → Prop) (inst : DecidablePred(q)) . q(0) ⟶ (∀(n : ℕ) . ¬q(n) ⟶ (∃(k : ℕ) . k < n ∧ Knot(q, k)))
 ~~~
 
-**范围**　只考察到 n 的有限段。后来可以重新成立，过渡也可不止一次。
+**范围**　有限次取样中必有这样一步。两次取样之间发生的过程和新质的内容另当别论。
+
+## 原质持续到第一次失去
+
+[GW 11，216–217 页](<https://hegel.idealismedition.com/text?work=gw-11#page-230>)
+
+> innerhalb deren es gegen diese Veränderung gleichgültig bleibt
+
+从起初保持原质的那段变化说起，到第一次失去为止。这个幅度只取相继记录的开头一段。
 
 ### 1647
 
-推论　[`exactRange`](../../PhilosophyLean/HegelLogicSystem.lean#L6188)
+概念与条件　[`firstDepartureFromARange`](../../PhilosophyLean/HegelLogicSystem.lean#L5748)
 
-性状 q 逐项可判定，在 0 处成立而到 n 已不成立。q 的成立向较小编号传递，当且仅当有 k 小于 n，q 恰在不超过 k 的各项成立，并且从有到无的相邻过渡恰发生在 k 与下一项之间。
+每项可判定，原质在零处有而在第 n 项已无。则存在小于 n 的 k，从零到 k 各项都有原质，下一项已无，而且任何从有到无的相邻变化都不会比这一步更早。
 
 ~~~text
-∀(q : ℕ → Prop) (inst : DecidablePred(q)) . q(0) ⟶ (∀(n : ℕ) . ¬q(n) ⟶ ((∀(i, j : ℕ) . i ≤ j ⟶ q(j) ⟶ q(i)) ↔ (∃(k : ℕ) . k < n ∧ (∀(i : ℕ) . q(i) ↔ i ≤ k) ∧ (∀(j : ℕ) . Knot(q, j) ↔ j = k))))
+∀(q : ℕ → Prop) (_inst : DecidablePred(q)) (n : ℕ) . q(0) ⟶ ¬q(n) ⟶ (∃(k : ℕ) . k < n ∧ (∀(i : ℕ) . i ≤ k ⟶ q(i)) ∧ Knot(q,k) ∧ (∀(j : ℕ) . Knot(q,j) ⟶ k ≤ j))
 ~~~
 
-**范围**　整体范围也在结论中。只有一处从有到无，尚容许后来从无变有而再不消失。
+**范围**　只求第一段的终点。后面可以再有别的变化。
+
+## 渐次接近与质的更改
+
+[GW 11，217 页](<https://hegel.idealismedition.com/text?work=gw-11#page-231>)
+
+> das dem folgenden unendlich nahe ist
+
+按多少来比，可以越来越近。黑格尔仍说在节点前极近的量的关系还是另一现实。分数可以示范这里的接近。
 
 ### 1648
 
-例证　[`closeToBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L6207)
+例证　[`closeToBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L5773)
 
-给任意正分数界，可以在一两侧取 n/(n+1)、(n+2)/(n+1)，使二者间距小于此界。任一小于 1 的正分数与 1 之间还可插入一个正分数。
+任给正分数界，可在一的两侧取 n/(n+1)、(n+2)/(n+1)，使二者间距小于此界。任一小于一的正分数与一之间还可插入正分数。
 
 ~~~text
 (∀(e : ℕ × ℕ) . proper(e) ⟶ (∃(n : ℕ) . 0 < n ∧ below(⟨n, n + 1⟩, ⟨1, 1⟩) ∧ below(⟨1, 1⟩, ⟨n + 2, n + 1⟩) ∧ below(⟨2, n + 1⟩, e))) ∧ (∀(x : ℕ × ℕ) . proper(x) ⟶ below(x, ⟨1, 1⟩) ⟶ (∃(z : ℕ × ℕ) . proper(z) ∧ below(x, z) ∧ below(z, ⟨1, 1⟩)))
 ~~~
 
-**范围**　正分数没有紧邻的一前一后。把读数任意靠近不等于在二者之间找到一个过渡状态。
+**范围**　把界取作一，以正分数说明可无限接近。这个计算没有给出两侧各有什么质。
 
-## 数、音程和相继出现的产物
+## 等步加一时出现倍数和幂的关系
 
-[GW 11，217–219 页附注](<https://hegel.idealismedition.com/text?work=gw-11#page-232>)
+[GW 11，217–218 页](<https://hegel.idealismedition.com/text?work=gw-11#page-232>)
 
-> Potenz oder Wurzel
+> oder Potenz oder Wurzel zu seyn
 
-沿自然数列每次加一，相对于别的数却会有幂等不同关系。黑格尔还谈到音程，以及一定配比下才有的产物。两组算例只取其中的间断性。
+自然数与相邻数相差一。此外，一个数还可与隔了好几项的另一个数有倍数、幂或根的关系。平方数的间隔正可说明后一点。
 
 ### 1649
 
-例证　[`squareGaps`](../../PhilosophyLean/HegelLogicSystem.lean#L6228)
+例证　[`squareGaps`](../../PhilosophyLean/HegelLogicSystem.lean#L5793)
 
-从 n² 到下一平方增加 2n+1，严格在这两数之间的自然数都不是平方。还有偶数无法写成平方。
+从 n² 到下一平方增加 2n+1，严格在两数之间的自然数都不是平方。还有二的倍数无法写成平方。
 
 ~~~text
 ∀(n : ℕ) . (n + 1) ^ 2 = (n ^ 2 + 2 · n) + 1 ∧ (∀(i : ℕ) . n ^ 2 < i ⟶ i < (n + 1) ^ 2 ⟶ ¬(∃(r : ℕ) . i = r ^ 2)) ∧ (∃(i : ℕ) . (∃(k : ℕ) . i = 2 · k) ∧ ¬(∃(r : ℕ) . i = r ^ 2))
 ~~~
 
-**范围**　最后一项只取一个见证，未说偶数与平方相斥。两种判准各自取值。
+**范围**　倍数和幂都是原文举出的特定关系。选取平方列和二的倍数作例。
+
+## 铅的氧化物与一定的配比
+
+[GW 11，218 页](<https://hegel.idealismedition.com/text?work=gw-11#page-232>)
+
+> die Bleyoxide
+
+黑格尔说，铅在一定氧化比例才生成颜色等性质各异的产物。落在相邻两种比例之间，按这个例子的说法，便没有这样一种特定化合物。
 
 ### 1650
 
-例证　[`betweenProducts`](../../PhilosophyLean/HegelLogicSystem.lean#L6242)
+概念与条件　[`productsAtDefiniteProportions`](../../PhilosophyLean/HegelLogicSystem.lean#L5807)
 
-先后两种产物只在编号 a、b 处各自出现，且 b 大于 a 加一。第一种在 a 后一步消失，第二种尚未出现，中间各处都无这两种，到 b 才有第二种而无第一种。
+两种产物各在自己的特定比例生成，且两比例一小一大，则二者有别，不能在对方的比例生成。若本组产物的特定比例都不落在两者之间，中间各处就没有本组的产物生成。
 
 ~~~text
-∀(a, b : ℕ) . a + 1 < b ⟶ ([p : ℕ → Prop ≔ λ(i : ℕ) . i = a] [q : ℕ → Prop ≔ λ(i : ℕ) . i = b] Knot(p, a) ∧ ¬q(a + 1) ∧ (∀(i : ℕ) . a < i ⟶ i < b ⟶ ¬p(i) ∧ ¬q(i)) ∧ q(b) ∧ ¬p(b))
+∀(P : 𝒰) (forms : P → ℕ → Prop) (ratio : P → ℕ) (a, b : P) . (∀(p : P) (n : ℕ) . forms(p,n) ⟶ n = ratio(p)) ⟶ forms(a,ratio(a)) ⟶ forms(b,ratio(b)) ⟶ ratio(a) < ratio(b) ⟶ (∀(p : P) . ratio(p) ≤ ratio(a) ∨ ratio(b) ≤ ratio(p)) ⟶ a ≠ b ∧ forms(a,ratio(a)) ∧ ¬forms(b,ratio(a)) ∧ forms(b,ratio(b)) ∧ ¬forms(a,ratio(b)) ∧ (∀(n : ℕ) . ratio(a) < n ⟶ n < ratio(b) ⟶ ¬(∃(p : P) . forms(p,n)))
 ~~~
 
-**范围**　用两个单点规定出现条件，故失去一种同获得另一种可以错开。其余可能的产物没有被排除。
+**范围**　比例只按次序编号。各产物限于固定比例，取自黑格尔对这一组化合物的叙述。
 
-## 温度逐变与状态之变
+## 冰点时静置的水与轻微震动
 
 [GW 11，219 页](<https://hegel.idealismedition.com/text?work=gw-11#page-233>)
 
-> der Eintritt eines andern Zustandes ist ein Sprung
+> eine geringe Erschütterung
 
-水的例子在温度的逐步增减中区分硬、滴状流体、弹性流体。把新出现的东西说成先已存在而小到看不见，会预先承认所要说明的东西已经存在。
+黑格尔说水已冷到冰点，静置着仍完全流动，轻微震动便使它凝固。他用这个经过说明从流动转为坚硬的那一步。
 
 ### 1651
 
-反例　[`sameTemperature`](../../PhilosophyLean/HegelLogicSystem.lean#L6253)
+概念与条件　[`waterAtTheIcePoint`](../../PhilosophyLean/HegelLogicSystem.lean#L5824)
 
-任定分界温度。仅在温度低于分界，或恰等于分界且标记为真时，才算硬，满足任一条件也就算硬。单凭温度不能逐项判准，温度和标记都相同则硬与否也相同。
+按书中这个例子，静置的水已到冰点仍完全流动，稍受震动就变硬。若硬与完全流动不相容，便有先流动而未硬、后变硬而不再完全流动的两个不同状态。
 
 ~~~text
-∀(point : ℕ) . [hard : ℕ × 𝔹 → Prop ≔ λ(x : ℕ × 𝔹) . π₁(x) < point ∨ π₁(x) = point ∧ π₂(x) = true] ¬(∃(f : ℕ → Prop) . ∀(x : ℕ × 𝔹) . f(π₁(x)) ↔ hard(x)) ∧ (∀(x, y : ℕ × 𝔹) . π₁(x) = π₁(y) ⟶ π₂(x) = π₂(y) ⟶ (hard(x) ↔ hard(y)))
+∀(S : 𝒰) (atIcePoint, still, liquid, hard : S → Prop) (jar : S → S) . (∀(s : S) . atIcePoint(s) ⟶ still(s) ⟶ liquid(s)) ⟶ (∀(s : S) . atIcePoint(s) ⟶ still(s) ⟶ liquid(s) ⟶ hard(jar(s))) ⟶ (∀(s : S) . hard(s) ⟶ ¬liquid(s)) ⟶ (∀(s : S) . atIcePoint(s) ⟶ still(s) ⟶ liquid(s) ∧ ¬hard(s) ∧ hard(jar(s)) ∧ ¬liquid(jar(s)) ∧ s ≠ jar(s))
 ~~~
 
-**范围**　这个标记特意允许临界处有两种情形，既没有指定物理成因，也没有描述另外两态之间的过渡。
+**范围**　只规定这一次震动前后的情形，未另设震动后的温度，也不推广为水在所有条件下的规律。
+
+## 尚小而未觉察的东西已经在那里
+
+[GW 11，219 页](<https://hegel.idealismedition.com/text?work=gw-11#page-233>)
+
+> nur wegen seiner Kleinheit noch nicht wahrnehmbar
+
+把发生说成原已实有的东西由小变大，起先小到觉察不出，后来才觉察得到，发生本身就从这种说明中消失了。黑格尔在这里把自在地包含着与已有定在分开。
 
 ### 1652
 
-反例　[`hiddenOrNew`](../../PhilosophyLean/HegelLogicSystem.lean#L6267)
+概念与条件　[`smallAlreadyExistingAndComingToBe`](../../PhilosophyLean/HegelLogicSystem.lean#L5837)
 
-有两列量超过给定正门槛的时刻完全相同，都恰在编号大于门槛时超过，门槛的下一项两数相等。但一列起初已有正量，另一列直到门槛都为零。
+若先前小到觉察不到的东西已有定在，后来觉察得到的东西也有定在，前后便是从不可觉察到可觉察。两时都有定在，说不出从尚无定在到有定在。
 
 ~~~text
-∀(k : ℕ) . 0 < k ⟶ (∃(f, g : ℕ → ℕ) . (∀(n : ℕ) . (k < f(n) ↔ k < g(n)) ∧ (k < g(n) ↔ k < n)) ∧ f(0) > 0 ∧ (∀(n : ℕ) . n ≤ k ⟶ g(n) = 0) ∧ f(k + 1) = g(k + 1))
+∀(S : 𝒰) (existsThere, perceptible, tooSmall : S → Prop) (before, after : S) . (∀(s : S) . tooSmall(s) ⟶ existsThere(s) ∧ ¬perceptible(s)) ⟶ (∀(s : S) . perceptible(s) ⟶ existsThere(s)) ⟶ tooSmall(before) ⟶ perceptible(after) ⟶ (¬perceptible(before) ∧ perceptible(after)) ∧ (existsThere(before) ∧ existsThere(after)) ∧ ¬(¬existsThere(before) ∧ existsThere(after))
 ~~~
 
-**范围**　越线的记录不能判断此前已潜藏还是后来才有。要说明产生仍需多于记录。
+**范围**　推论的关键是把「太小」解释为已有定在。黑格尔另说的自在地包含在先前之物中，没有这个前提。
+
+## 同一政制下国家规模的扩大
+
+[GW 11，219–220 页](<https://hegel.idealismedition.com/text?work=gw-11#page-234>)
+
+> unter derselben Verfassung
+
+其余情形取作相同，国家的地域、人口扩大到一定程度，原使它强盛的政制仍在，国家却会失去维系。黑格尔把这个例子接在出生、死亡和水的变化之后。
 
 ### 1653
 
-推论　[`scaleCrossing`](../../PhilosophyLean/HegelLogicSystem.lean#L327)
+概念与条件　[`sameConstitutionAtAnotherExtent`](../../PhilosophyLean/HegelLogicSystem.lean#L340)
 
-固定单位计数，起初具有某质，到 n 次量取时不再具有，则在此前有一步，添一单位后具有相反规定，添前没有这项相反规定。
+其余情形相同，若在原政制下超出国家规模的度会瓦解，而瓦解与强盛不相容，那么强盛之时还没有越出这个度。后来在同一政制下扩大到越出此度，国家便瓦解，强盛不再，前后两种情形有别。
 
 ~~~text
-∀(q : ℕ → Prop) (inst : DecidablePred(q)) (unit, n : ℕ) . q(measured(unit, 0)) ⟶ ¬q(measured(unit, n)) ⟶ (∃(k : ℕ) . k < n ∧ Limit(λ(z : ℕ) . ¬q(z), measured(unit, k) + measured(unit, 1), measured(unit, k)))
+∀(S, C : 𝒰) (constitution : S → C) (beyond, strong, disintegrates : S → Prop) (earlier, enlarged : S) . (∀(s : S) . constitution(s) = constitution(earlier) ⟶ beyond(s) ⟶ disintegrates(s)) ⟶ (∀(s : S) . disintegrates(s) ⟶ ¬strong(s)) ⟶ strong(earlier) ⟶ constitution(enlarged) = constitution(earlier) ⟶ beyond(enlarged) ⟶ ¬beyond(earlier) ∧ disintegrates(enlarged) ∧ ¬strong(enlarged) ∧ earlier ≠ enlarged
 ~~~
 
-**范围**　结论按后一处、前一处的次序写相反规定。固定间隔采样只查到这一步两端。
+**范围**　以黑格尔的政治例子为条件。这里没有设定人口或地域的具体界值，也不比较政制的优劣。
 
-## 尺度的越过与后续的尺度
+## 度转入无度，量的关系又取得规定
 
-[GW 11，220–221 页](<https://hegel.idealismedition.com/text?work=gw-11#page-234>)
+[GW 11，217、220 页](<https://hegel.idealismedition.com/text?work=gw-11#page-234>)
 
-> DAS MAASSLOSE
+> das maaßlose quantitative Verhältniß selbst wieder zu einem specifischen wird
 
-超过某个尺度，此前起规定作用的关系不再维持。黑格尔沿节点线考察另一种有规定的关系如何接续。
+越出此度，先见到量的关系。它又成为规定着质的关系。就这种越出与复得一再相续而言，黑格尔先称之为坏的无限。
 
 ### 1654
 
-例证　[`interruption`](../../PhilosophyLean/HegelLogicSystem.lean#L6281)
+概念与条件　[`renewedMeasureAfterTheMeasureless`](../../PhilosophyLean/HegelLogicSystem.lean#L5849)
 
-以命中平方数为准，过任给编号还能见到命中、落空、再命中依次出现。另有判准在中间的落空以前连同该处都和它相合，此后却永远不命中。
+开头已有特定的度。若每个这样的关系后来都转入单纯量的关系，后者又总会取得特定的度，那么任给一个序号，从它或更后的某处还可依次遇到度、无度和再成的度。
 
 ~~~text
-∀(n : ℕ) . [hit : ℕ → Prop ≔ λ(i : ℕ) . ∃(j : ℕ) . i = j ^ 2] ∃(l, m, r : ℕ) . n < l ∧ l < m ∧ m < r ∧ hit(l) ∧ ¬hit(m) ∧ hit(r) ∧ (∃(h : ℕ → Prop) . (∀(i : ℕ) . i ≤ m ⟶ (h(i) ↔ hit(i))) ∧ (∀(i : ℕ) . m ≤ i ⟶ ¬h(i)))
+∀(specific : ℕ → Prop) . specific(0) ⟶ (∀(i : ℕ) . specific(i) ⟶ (∃(j : ℕ) . i < j ∧ ¬specific(j))) ⟶ (∀(j : ℕ) . ¬specific(j) ⟶ (∃(k : ℕ) . j < k ∧ specific(k))) ⟶ (∀(n : ℕ) . ∃(i, j, k : ℕ) . n ≤ i ∧ specific(i) ∧ i < j ∧ ¬specific(j) ∧ j < k ∧ specific(k))
 ~~~
 
-**范围**　任意长的既往和眼下的一次落空，都不足以判定还会不会再显出这种关系。
+**范围**　序号只记先后。这一项取原文先说的坏的无限。下文还要否定这种量的进展本身。
 
-## 状态的更替与独立性的规定
+## 无度也消去它自己
 
-[GW 11，222–224 页](<https://hegel.idealismedition.com/text?work=gw-11#page-237>)
+[GW 11，220–222 页](<https://hegel.idealismedition.com/text?work=gw-11#page-235>)
 
-> zum Zustande herabgesetzt
+> Keins von beyden ist also absolutes Bestimmtseyn
 
-各自独立的质降成了状态，独立性本身通过自己的否定同自身相中介。下列各式只追踪历次改变中保持不变的判断。
+度转入量的关系而失去特性。可这单纯量的关系本身又成为特定的度。黑格尔说双方都还不是绝对的规定。
 
 ### 1655
 
-概念与条件　[`commonSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L6310)
+概念与条件　[`neitherSideSubsistsByItself`](../../PhilosophyLean/HegelLogicSystem.lean#L5869)
 
-固定一个后继函数。凡前进一次都保持真假的判断，在两点上都相同，恰在这两点各走有限多步能够相遇时。
+特定的度转入单纯量的关系，单纯量的关系又成为特定的度。若孤立取一项作绝对规定就不能再过渡到有别的一项，这两项便都不能单独作绝对规定。
 
 ~~~text
-∀(X : 𝒰) (s : X → X) (x, y : X) . (∀(p : X → Prop) . preserved(s, p) ⟶ (p(x) ↔ p(y))) ↔ meet(s, x, y)
+∀(D : 𝒰) (specific, merelyQuantitative, absolute : D → Prop) (passes : D → D → Prop) . (∀(x : D) . specific(x) ⟶ ¬merelyQuantitative(x)) ⟶ (∀(x : D) . specific(x) ⟶ (∃(y : D) . passes(x,y) ∧ merelyQuantitative(y))) ⟶ (∀(x : D) . merelyQuantitative(x) ⟶ (∃(y : D) . passes(x,y) ∧ specific(y))) ⟶ (∀(x, y : D) . absolute(x) ⟶ passes(x,y) ⟶ x = y) ⟶ (∀(x : D) . (specific(x) ∨ merelyQuantitative(x)) ⟶ ¬absolute(x))
 ~~~
 
-**范围**　两边步数不必一样。判断遍及全部谓词，路径却规定了唯一后继。这个等价不预设状态下面有实体。
+**范围**　特定与「仅仅是量」在这段过渡中相区别。下文要说的绝对统一，不能原样归给其中某项。
+
+## 先前独立的度降为状态
+
+[GW 11，222–223 页](<https://hegel.idealismedition.com/text?work=gw-11#page-236>)
+
+> die Veränderung ist nur Aenderung eines Zustandes
+
+质与量各在向对方的过渡中与自己相合。这样看，改变的便是状态，经历这番变化的东西自在地还是同一的。
 
 ### 1656
 
-反例　[`twoCourses`](../../PhilosophyLean/HegelLogicSystem.lean#L6340)
+概念与条件　[`whatChangesIsAState`](../../PhilosophyLean/HegelLogicSystem.lean#L5884)
 
-有一个在四点间的后继函数，处处改变，两步回到原处，仍有指定两点怎样往前都不会相遇。
+若过渡时经历变化的东西同一，原来的一种质却失去了，便有了同一承受者的两种不同状态。这种原来的质并不见于它的所有状态。
 
 ~~~text
-∃(s : 𝔹 × 𝔹 → 𝔹 × 𝔹) . (∀(x : 𝔹 × 𝔹) . s(x) ≠ x ∧ s(s(x)) = x) ∧ ¬meet(s, ⟨false, false⟩, ⟨true, false⟩)
+∀(S, X : 𝒰) (bearer : S → X) (transition : S → S → Prop) (quality : S → Prop) . (∀(a, b : S) . transition(a,b) ⟶ bearer(a) = bearer(b)) ⟶ (∀(a, b : S) . transition(a,b) ⟶ quality(a) ⟶ ¬quality(b) ⟶ a ≠ b ∧ (∃(x : X) . bearer(a) = x ∧ bearer(b) = x) ∧ ¬(∀(s : S) . bearer(s) = bearer(a) ⟶ quality(s)))
 ~~~
 
-**范围**　各自循环没有使两个历程合成一个历程。
+**范围**　黑格尔由相互过渡说到同一性。这里把这一步作为前提，区分状态与处于该状态的东西。
+
+## 无差别还把差别留在对面
+
+[GW 11，224–225 页](<https://hegel.idealismedition.com/text?work=gw-11#page-238>)
+
+> noch nicht die für-sich-seyende Selbstständigkeit
+
+无差别从质与量的运动中得出，却还将这运动留在背后。两者的差别仍同它相对，这个统一本身还缺少否定性。
 
 ### 1657
 
-反例　[`directionLost`](../../PhilosophyLean/HegelLogicSystem.lean#L6354)
+推论　[`indifferenceStillHasTheDifferenceOverAgainstIt`](../../PhilosophyLean/HegelLogicSystem.lean#L5895)
 
-在三点上有两种后继，处处给出不同的下一步，所保持的判断却完全相同。两种走法下任意两点都能相遇。
+无差别若还把差别留在自己对面，就缺少绝对独立性所要求的内在否定性。于是这种无差别仍有与它相对的差别，尚未达到绝对独立性。
 
 ~~~text
-∃(s, t : Fin(3) → Fin(3)) . (∀(x : Fin(3)) . s(x) ≠ t(x)) ∧ (∀(p : Fin(3) → Prop) . preserved(s, p) ↔ preserved(t, p)) ∧ (∀(x, y : Fin(3)) . meet(s, x, y) ∧ meet(t, x, y))
+∀(U : 𝒰) (indifferent, differenceOutside, containsNegativity, absolute : U → Prop) . (∀(x : U) . indifferent(x) ⟶ differenceOutside(x)) ⟶ (∀(x : U) . differenceOutside(x) ⟶ ¬containsNegativity(x)) ⟶ (∀(x : U) . absolute(x) ⟶ containsNegativity(x)) ⟶ (∀(x : U) . indifferent(x) ⟶ differenceOutside(x) ∧ ¬absolute(x))
 ~~~
 
-**范围**　所有不变判断连同能否相遇，还不足以定方向。
+**范围**　限于这一节开始时的无差别。把双方重新作为它自身的环节，正要改变这里的规定。
 
-## 因素的数量与质的相互制约
+## 双方只及对方所及
 
-[GW 11，225–228 页](<https://hegel.idealismedition.com/text?work=gw-11#page-241>)
+[GW 11，226–228 页](<https://hegel.idealismedition.com/text?work=gw-11#page-241>)
 
 > so reicht jede nur so weit, als die andere
 
-两因素的量一增一减，作为互为条件的质，每方又被说成只及另一方所及。以下把后一要求试读为双方满足相同的每一道数量界限，检查这样读还容许的增减。
+一方若比另一方多，多出来的部分在另一方就没有与之相应的东西。若双方就其质而言仅在彼此关系中才有意义，这种多出来的部分便无从成立。
 
 ### 1658
 
-校读　[`sharedExtent`](../../PhilosophyLean/HegelLogicSystem.lean#L6383)
+概念与条件　[`noExcessOutsideTheRelation`](../../PhilosophyLean/HegelLogicSystem.lean#L5905)
 
-两量超过的自然数完全相同，恰在它们相等时。两对数若各具这种共同范围且总和相同，就对应相等。只要求同为正或同非正，则能有不等的两项，可由转移把位置互换。
+若任一方多出的部分都会失去与对方的关系，而双方都不能有这种余量，则两者等量。另有一对也等量且总和相同，前后两对就逐项相等。
 
 ~~~text
-∀(a, b : ℕ) . ((∀(k : ℕ) . k < a ↔ k < b) ↔ a = b) ∧ (∀(c, d : ℕ) . a + b = c + d ⟶ (∀(k : ℕ) . k < a ↔ k < b) ⟶ (∀(k : ℕ) . k < c ↔ k < d) ⟶ a = c ∧ b = d) ∧ (∃(i, j : ℕ) . (0 < i ↔ 0 < j) ∧ i ≠ j ∧ transfer(i, j, j, i))
+∀(a, b : ℕ) (outsideA, outsideB : Prop) . (b < a ⟶ outsideA) ⟶ (a < b ⟶ outsideB) ⟶ ¬outsideA ⟶ ¬outsideB ⟶ a = b ∧ (∀(c, d : ℕ) . c = d ⟶ a+b = c+d ⟶ a = c ∧ b = d)
 ~~~
 
-**范围**　逐个界限相同已等于定了等量。相互不可缺只给共同存在的要求，两者强度有别。
+**范围**　这里要把相互依存落实到每一部分，尤其落实到多出的那部分。原文在第 228 页借力的例子明说了这一步。
+
+## 总数和两个因素的比例
+
+[GW 11，226–227 页](<https://hegel.idealismedition.com/text?work=gw-11#page-241>)
+
+> in demselben Verhältnisse zu- oder abnähme
+
+就量看，全体先取作两因素之和。若还要求双方照同一比例增减，使彼此的比不变，这两项要求合用就把双方的数量都固定了。
 
 ### 1659
 
-推论　[`sumAndProportion`](../../PhilosophyLean/HegelLogicSystem.lean#L6400)
+推论　[`sumAndProportion`](../../PhilosophyLean/HegelLogicSystem.lean#L5915)
 
-一对数第二项为正，另给同和的一对。两对的交叉乘积相等恰在对应项都相等时。
+两对数总和相同，第一对的第二项为正。两对交叉积相等，恰在对应两项都相等时。
 
 ~~~text
 ∀(a, b, c, d : ℕ) . 0 < b ⟶ a + b = c + d ⟶ (sameRatio(⟨a, b⟩, ⟨c, d⟩) ↔ a = c ∧ b = d)
 ~~~
 
-**范围**　若和与比例都不动，就没有让两因素再一增一减的余地。
+**范围**　这里把同比例增减写成两项之比不变。交叉相乘只须有一项为正即可消去总和，不要求两处分母都非零。
+
+## 一方占了优势后独取全体
+
+[GW 11，227 页](<https://hegel.idealismedition.com/text?work=gw-11#page-241>)
+
+> zum einzigen Selbstständigen macht
+
+黑格尔另从一方已经较大说起。若这方取得的全来自另一方，较弱的一方又继续减少，强的一方将独得全体，原来作为因素的区别也就失效。
 
 ### 1660
 
-推论　[`exhaustion`](../../PhilosophyLean/HegelLogicSystem.lean#L6417)
+概念与条件　[`predominanceAndAbsorption`](../../PhilosophyLean/HegelLogicSystem.lean#L5931)
 
-两列自然数在各步的和保持不变，第二列当步为正时下一步严格减小。至迟经过第二列初值那么多步，第二列会取零，第一列取得全和。另有一列与第二列初值相同，且只要当前值为正，下一步就恰减一。
+两整数之和不变，起初第一项较大。若第二项只要为正且居劣势就继续减小，那么至迟经过第二项初值那么多步，它便归零，第一项独得全和。在此之前第一项一直较大，每步一增一减。
 
 ~~~text
-∀(a, b : ℕ → ℕ) . (∀(i : ℕ) . a(i) + b(i) = a(0) + b(0)) ⟶ (∀(i : ℕ) . 0 < b(i) ⟶ b(i + 1) < b(i)) ⟶ (∃(k : ℕ) . k ≤ b(0) ∧ b(k) = 0 ∧ a(k) = a(0) + b(0)) ∧ (∃(g : ℕ → ℕ) . g(0) = b(0) ∧ (∀(i : ℕ) . 0 < g(i) ⟶ g(i + 1) + 1 = g(i)))
+∀(a, b : ℕ → ℕ) . b(0) < a(0) ⟶ (∀(i : ℕ) . a(i)+b(i) = a(0)+b(0)) ⟶ (∀(i : ℕ) . b(i) < a(i) ⟶ 0 < b(i) ⟶ b(i+1) < b(i)) ⟶ (∃(k : ℕ) . k ≤ b(0) ∧ b(k) = 0 ∧ a(k) = a(0)+b(0) ∧ (∀(j : ℕ) . j < k ⟶ b(j) < a(j) ∧ b(j+1) < b(j) ∧ a(j) < a(j+1)))
 ~~~
 
-**范围**　只保证某步到零，没要求零之后停住。严格下降用的是离散量，实际力的变化还须另立法则。
+**范围**　劣势方继续减小是另取的前提。有限步归零依靠整数单位。原文还说到加速减小，这里没有规定速度。
 
-## 近日点附近两种力的消长与运动折返
+## 近日点附近的折返与假定的两种力
 
-[GW 11，228–229 页](<https://hegel.idealismedition.com/text?work=gw-11#page-242>)
+[GW 11，228–229 页](<https://hegel.idealismedition.com/text?work=gw-11#page-243>)
 
-> dem Perihelium nähert
+> eine fremde Kraft wäre
 
-黑格尔针对这样一种说明提出异议。若接近近日点时向心力增加，离心力等量减少，较弱的一方就无力使天体重新远离中心。下例只保留过去的增减、此刻的大小和总和，检验这些数值条件对下一步的限制。
+黑格尔转述一种两力消长的说明。若向心力占优后还照原样增加，离心力相应减少，它们原有的优势关系就不能倒过来。原书由此说到还得借助外来的力。
 
 ### 1661
 
-反例　[`possibleTurn`](../../PhilosophyLean/HegelLogicSystem.lean#L6439)
+概念与条件　[`reversalNearPerihelion`](../../PhilosophyLean/HegelLogicSystem.lean#L5962)
 
-任给正 k，两列正数对可直到 k 完全相同，第一项一路升，第二项一路降，到 k 第一项较大，两列始终同和为 k 加六。下一步第一列的第一项转小，第二列却继续变大。
+向心力起初占优。若在无外力而仍占优时它不减、离心力不增，那么到某一步它已不占优，就能推出此前有一步另有力介入。
 
 ~~~text
-∀(k : ℕ) . 0 < k ⟶ (∃(f, g : ℕ → ℕ × ℕ) . (∀(i : ℕ) . i ≤ k ⟶ f(i) = g(i)) ∧ (∀(i : ℕ) . i < k ⟶ π₁(f(i)) < π₁(f(i + 1)) ∧ π₂(f(i + 1)) < π₂(f(i))) ∧ (∀(i : ℕ) . proper(f(i)) ∧ proper(g(i)) ∧ π₁(f(i)) + π₂(f(i)) = k + 6 ∧ π₁(g(i)) + π₂(g(i)) = k + 6) ∧ π₂(f(k)) < π₁(f(k)) ∧ π₁(f(k + 1)) < π₁(f(k)) ∧ π₁(g(k)) < π₁(g(k + 1)))
+∀(inward, outward : ℕ → ℕ) (external : ℕ → Prop) (n : ℕ) . outward(0) < inward(0) ⟶ (∀(i : ℕ) . ¬external(i) ⟶ outward(i) < inward(i) ⟶ inward(i) ≤ inward(i+1) ∧ outward(i+1) ≤ outward(i)) ⟶ inward(n) ≤ outward(n) ⟶ (∃(j : ℕ) . j < n ∧ external(j))
 ~~~
 
-**范围**　同和及已有趋势未定下一步。构造没有速度、方向或运动方程，不直接充当天体力学。
+**范围**　关键在无外力时原有消长方向会持续。按黑格尔所批评的说明把这个条件明列出来。椭圆轨道本身并没有从这里推出。
 
-## 有经由自己的否定而返回自身
+## 否定另一因素也取消自己作为因素的独立性
 
-[GW 11，230–232 页](<https://hegel.idealismedition.com/text?work=gw-11#page-245>)
+[GW 11，226–227、230 页](<https://hegel.idealismedition.com/text?work=gw-11#page-244>)
 
-> vermittelt mit sich durch seine Negation
+> Negation der eignen specifischen Selbstständigkeit
 
-试以一种关系读返回。选一批项，先求出被它们共同排斥的全部对象，再收回所有也排斥这些对象的项。看这个操作怎样保存原来所含、又能怎样超过它。
+双方各自只在同对方的关系中是这个特定的因素。把另一方取消，胜出的一方虽占了全体，却也失去了凭对方成立的那一种独立性。
 
 ### 1662
 
-推论　[`mediatedResult`](../../PhilosophyLean/HegelLogicSystem.lean#L6470)
+推论　[`negationOfTheOtherFactor`](../../PhilosophyLean/HegelLogicSystem.lean#L5982)
 
-原来每一项都在返回所得中。由返回所得再求共同排斥的对象，和起初一样。再作一次完整返回，所得也一样。
+若对立的两因素各凭对方才有其特定的独立性，这种依存又要求对方仍在，那么任一方消失都会使另一方失去这种独立性。
 
 ~~~text
-∀(A, B : 𝒰) (R : A → B → Prop) (p : A → Prop) . (∀(x : A) . p(x) ⟶ back(R, p, x)) ∧ SameContent(against(R, back(R, p)), against(R, p)) ∧ SameContent(back(R, back(R, p)), back(R, p))
+∀(F : 𝒰) (opposed, depends : F → F → Prop) (remains, specific : F → Prop) . (∀(x, y : F) . opposed(x,y) ⟶ depends(x,y) ∧ depends(y,x)) ⟶ (∀(x, y : F) . depends(x,y) ⟶ specific(x) ⟶ remains(y)) ⟶ (∀(x, y : F) . opposed(x,y) ⟶ (¬remains(y) ⟶ ¬specific(x)) ∧ (¬remains(x) ⟶ ¬specific(y)))
 ~~~
 
-**范围**　关系预先给定。没有给出规定自己产生其否定的过程。
+**范围**　所失的是「作为与另一方相对的这个因素」的地位。第 227 页说取得全体的一方仍在，已经不再是原来的那个因素。
+
+## 取消直接性何以成为否定之否定
+
+[GW 11，230–231 页](<https://hegel.idealismedition.com/text?work=gw-11#page-245>)
+
+> derselben als Negation
+
+自在的独立性起初是直接的。直接性本身已有规定，是无差别的否定。因而取消这个最初的直接性，也就是把本已是否定的一项作为否定来取消。
 
 ### 1663
 
-概念与条件　[`leastResult`](../../PhilosophyLean/HegelLogicSystem.lean#L6484)
+概念与条件　[`firstImmediacyAsANegation`](../../PhilosophyLean/HegelLogicSystem.lean#L5994)
 
-某项在返回所得中，恰在任何包含原有各项且经返回不再改变的范围内都有它时。
+若这里最初的直接性本身是规定，作为规定又是对无差别的否定，则结果所扬弃的东西可以指明为同一项，即既直接、又有规定、又是否定的这一项。
 
 ~~~text
-∀(A, B : 𝒰) (R : A → B → Prop) (p : A → Prop) (a : A) . back(R, p, a) ↔ (∀(q : A → Prop) . (∀(x : A) . p(x) ⟶ q(x)) ⟶ SameContent(back(R, q), q) ⟶ q(a))
+∀(D : 𝒰) (immediate, determinate : D → Prop) (negationOf, sublates : D → D → Prop) (first, indifference, result : D) . (∀(x : D) . immediate(x) ⟶ determinate(x)) ⟶ (∀(x : D) . immediate(x) ⟶ determinate(x) ⟶ negationOf(x,indifference)) ⟶ immediate(first) ⟶ sublates(result,first) ⟶ (∃(x : D) . immediate(x) ∧ determinate(x) ∧ negationOf(x,indifference) ∧ sublates(result,x))
 ~~~
 
-**范围**　由此给出最小的这类范围。「最小」是按包含说的，没有在几个解释之间按优劣排序。
+**范围**　把否定、扬弃分别写成规定之间的关系。只说明「否定之否定」中作为对象的那一否定由哪一项担任。
+
+## 作为有自身的运动的回忆
+
+[GW 11，231–232、241 页](<https://hegel.idealismedition.com/text?work=gw-11#page-257>)
+
+> dieser Gang ist die Bewegung des Seyns selbst
+
+《存在论》末句把回到自身的有称为本质。《本质论》开头又从认识说起，认识须从有出发才达到本质。黑格尔随即把这段行程归给有自身。
 
 ### 1664
 
-校读　[`negationScope`](../../PhilosophyLean/HegelLogicSystem.lean#L6525)
+概念与条件　[`theMovementOfBeingItself`](../../PhilosophyLean/HegelLogicSystem.lean#L6021)
 
-一个可判定命题不会等价于自己的否定，双重否定与它等价。若记录有两个位置，只凭第一位置决定所排斥者，另一条与起点不等的记录也可落在返回之中。
+若这里认识所走的路就是有回到自身的运动，而这一运动属于有，从有到本质，那么同一段从有到本质的行程既是认识的路又属于有。
 
 ~~~text
-∀(p : Prop) (inst : Decidable(p)) . ¬(p ↔ ¬p) ∧ (¬(¬p) ↔ p) ∧ (∃(x, y : 𝔹 × 𝔹) . back(contrast, λ(z : 𝔹 × 𝔹) . z = x, y) ∧ ¬(¬(¬(y = x))))
+∀(M, D : 𝒰) (starts, endsAt, belongsTo : M → D → Prop) (returnIntoSelf, wayOfKnowing : M → Prop) (being, essence : D) . (∀(m : M) . returnIntoSelf(m) ⟶ starts(m,being) ∧ endsAt(m,essence)) ⟶ (∀(m : M) . returnIntoSelf(m) ⟶ belongsTo(m,being)) ⟶ (∃(m : M) . wayOfKnowing(m) ∧ returnIntoSelf(m)) ⟶ (∃(m : M) . wayOfKnowing(m) ∧ starts(m,being) ∧ endsAt(m,essence) ∧ belongsTo(m,being))
 ~~~
 
-**范围**　后一记录甚至不满足「并非不等于原记录」。关系的两次往返并非命题连用两次否定。
+**范围**　同一运动的认定取自两卷的接合处。原文把本质称作无时间地过去了的有，这里的先后只取论证次序。
 
-## 把规定移到另一处的抽象
+## 抽象只把规定从剩下的统一中拿走
 
-[1813 年《逻辑学》本质论，GW 11，241–243 页](<https://hegel.idealismedition.com/text?work=gw-11#page-259>)
+[GW 11，241–242 页](<https://hegel.idealismedition.com/text?work=gw-11#page-259>)
 
-> an einen andern Ort
+> nur an einen andern Ort
 
-抽象若只把规定移到另一处，留下的统一便无规定，被拿走的东西也仍然存在。黑格尔要解释的是本质怎样由自身的否定性而是其所是。
+从有抽去一切有限规定，留下无规定的统一。黑格尔说如此拿掉的规定仍作为有者同这个统一相对，只是相对于这个统一才被扬弃。
 
 ### 1665
 
-例证　[`externalRemoval`](../../PhilosophyLean/HegelLogicSystem.lean#L6538)
+推论　[`abstractionRemovesOnlyRelatively`](../../PhilosophyLean/HegelLogicSystem.lean#L6035)
 
-把一个判断在第一处全部清掉、在第二处原样保存。由两处总可恢复它，单由第一处则没有对任意原判断都有效的读法。
+把原有规定全从剩下的统一中拿掉，这个统一里便不再有原先的规定。若如此抽去仍让所抽去的规定作为有者存在，原先又确有规定，就有规定仍存在而不在这个统一里。
 
 ~~~text
-[move : (𝔹 → Prop) → (𝔹 → Prop) × (𝔹 → Prop) ≔ λ(p : 𝔹 → Prop) . ⟨λ(x : 𝔹) . ⊥, p⟩] (∀(p : 𝔹 → Prop) . EmptyContent(π₁(move(p))) ∧ SameContent(π₂(move(p)), p)) ∧ (∃(read : (𝔹 → Prop) × (𝔹 → Prop) → 𝔹 → Prop) . ∀(p : 𝔹 → Prop) . SameContent(read(move(p)), p)) ∧ ¬(∃(read : (𝔹 → Prop) → 𝔹 → Prop) . ∀(p : 𝔹 → Prop) . SameContent(read(π₁(move(p))), p))
+∀(D : 𝒰) (given, removed, retainedInUnity, stillIs : D → Prop) . (∀(d : D) . given(d) ⟶ removed(d)) ⟶ (∀(d : D) . removed(d) ⟶ ¬retainedInUnity(d) ∧ stillIs(d)) ⟶ (∃(d : D) . given(d)) ⟶ ¬(∃(d : D) . given(d) ∧ retainedInUnity(d)) ∧ (∃(d : D) . given(d) ∧ stillIs(d) ∧ ¬retainedInUnity(d))
 ~~~
 
-**范围**　用两个位置表示外在移置。空的一面看不出先前有什么，内容仍在另一面。
+**范围**　「拿走」只表示相对这个统一而被取消。存在结论还用到起初确有规定。
+
+## 抽象的产物仍是通过另一者而有
+
+[GW 11，242 页](<https://hegel.idealismedition.com/text?work=gw-11#page-259>)
+
+> nur Product, ein gemachtes
+
+抽象把规定安放在外面，所余的本质却得凭这种外来的反思才能成立。那些还在它对面的有者，又正是它所对的另一方。
 
 ### 1666
 
-例证　[`retainedMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L6499)
+概念与条件　[`anEssenceMadeByAbstraction`](../../PhilosophyLean/HegelLogicSystem.lean#L6007)
 
-在两处真假记录里，若只用首位不同判排斥，则从一条记录返回正得同首位的全体，其中有不同于原条的记录。没有从所得统一恢复任意原记录的方法。
+抽象后所余的本质若凭外来的抽象活动才有，又仅为对面的有者而有，那么依这两条限定，它既非自在也非自为。
 
 ~~~text
-∀(x : 𝔹 × 𝔹) . (∀(y : 𝔹 × 𝔹) . back(contrast, λ(z : 𝔹 × 𝔹) . z = x, y) ↔ π₁(y) = π₁(x)) ∧ (∃(y : 𝔹 × 𝔹) . y ≠ x ∧ back(contrast, λ(z : 𝔹 × 𝔹) . z = x, y)) ∧ ¬(∃(recover : (𝔹 × 𝔹 → Prop) → 𝔹 × 𝔹) . ∀(a : 𝔹 × 𝔹) . recover(back(contrast, λ(z : 𝔹 × 𝔹) . z = a)) = a)
+∀(X : 𝒰) (throughAnotherAlone, merelyForAnother, facesExternally : X → X → Prop) (inItself, forItself : X → Prop) (remainder, abstraction, other : X) . (∀(x, y : X) . throughAnotherAlone(x,y) ⟶ x ≠ y ⟶ ¬inItself(x)) ⟶ (∀(x, y : X) . facesExternally(x,y) ⟶ merelyForAnother(x,y)) ⟶ (∀(x, y : X) . merelyForAnother(x,y) ⟶ x ≠ y ⟶ ¬forItself(x)) ⟶ throughAnotherAlone(remainder,abstraction) ⟶ remainder ≠ abstraction ⟶ facesExternally(remainder,other) ⟶ remainder ≠ other ⟶ ¬inItself(remainder) ∧ merelyForAnother(remainder,other) ∧ ¬forItself(remainder)
 ~~~
 
-**范围**　保住某一规定同保住全部区别要分开。取首位为准是例子的设计。
+**范围**　这里的「通过」与「为他」都取外在依赖的意义。黑格尔评说的是抽象所制成的本质。
+
+## 本质把自在地包含的规定设定在自身内
+
+[GW 11，242–243 页](<https://hegel.idealismedition.com/text?work=gw-11#page-260>)
+
+> durch das Wesen selbst gesetzt
+
+从有回到自身的本质，先自在地包含诸规定。它自己把这些规定区别开，规定也只在同本质的统一的关系中成立。这就是反思规定的来处。
 
 ### 1667
 
-概念与条件　[`internalDistinction`](../../PhilosophyLean/HegelLogicSystem.lean#L6551)
+概念与条件　[`determinationsPositedByEssence`](../../PhilosophyLean/HegelLogicSystem.lean#L6048)
 
-一项不在返回中，恰在有原来共同排斥的对象而此项不排斥它时。若根本没有共同排斥的对象，任一项都在返回中。
+本质把自在地包含的规定区别开并加以设定，而这些规定只在同本质统一的关系中成立。于是起初自在地包含的规定经过这番区别而被设定，仍同本质的统一相关，不能离它而独立。
 
 ~~~text
-∀(A, B : 𝒰) (R : A → B → Prop) (p : A → Prop) (a : A) . (¬back(R, p, a) ↔ (∃(b : B) . against(R, p, b) ∧ ¬R(a, b))) ∧ ((∀(b : B) . ¬against(R, p, b)) ⟶ (∀(x : A) . back(R, p, x)))
+∀(D : 𝒰) (implicit, distinguished, posited, relatedToUnity, independent : D → Prop) . (∀(d : D) . implicit(d) ⟶ distinguished(d)) ⟶ (∀(d : D) . distinguished(d) ⟶ posited(d)) ⟶ (∀(d : D) . posited(d) ⟶ relatedToUnity(d) ∧ ¬independent(d)) ⟶ (∀(d : D) . implicit(d) ⟶ posited(d) ∧ relatedToUnity(d) ∧ ¬independent(d))
 ~~~
 
-**范围**　后一全称是空条件造成的，不能据此认定各项已积极地得到说明。
+**范围**　条件依论述展开的次序相接。起初自在地包含着，不等于起初便已明白设定。
 
-## 本质与非本质的外在划分依赖第三者
+## 在一定关系中区分本质的与非本质的
 
-[GW 11，245 页](<https://hegel.idealismedition.com/text?work=gw-11#page-262>)
+[GW 11，244–245 页](<https://hegel.idealismedition.com/text?work=gw-11#page-262>)
 
-> eine Trennung, die in ein Drittes fällt
+> derselbe Inhalt deswegen bald als wesentlich, bald als unwesentlich
 
-若将现成的两部分外在地分列，哪部分算本质便取决于在它们以外作比较的一方。
+若把本质也当作直接有者，就又回到两个定在彼此相对。一项何以算本质的，须待外加的考察方面而定。同一内容由此可时而算作本质的，时而算作非本质的。
 
 ### 1668
 
-例证　[`thirdStandpoint`](../../PhilosophyLean/HegelLogicSystem.lean#L6565)
+推论　[`essentialInAGivenRespect`](../../PhilosophyLean/HegelLogicSystem.lean#L6060)
 
-两标记的相异在同时翻转下不变。单项判断若也不变，便不能只肯定真标记而否定假标记。加入一个随之翻转的参照，则有不变关系每次只选与参照相同的一边。
+同一内容在某一方面算本质的，在另一方面算非本质的。若同一方面不能兼有这两种判定，则这两方面有别，而且没有一个只取内容的谓词可在所有方面表达这种「本质的」。
 
 ~~~text
-[apart : 𝔹 → 𝔹 → Prop ≔ λ(a, b : 𝔹) . a ≠ b] (∀(i, j : 𝔹) . apart(i, j) ↔ apart(notᵦ(i), notᵦ(j))) ∧ (∀(p : 𝔹 → Prop) . (∀(i : 𝔹) . p(i) ↔ p(notᵦ(i))) ⟶ ¬(p(true) ∧ ¬p(false))) ∧ (∃(p : 𝔹 → 𝔹 → Prop) . (∀(i, j : 𝔹) . p(i, j) ↔ p(notᵦ(i), notᵦ(j))) ∧ p(true, true) ∧ ¬p(false, true) ∧ p(false, false) ∧ ¬p(true, false))
+∀(C, R : 𝒰) (essential, inessential : C → R → Prop) . (∀(c : C) (r : R) . inessential(c,r) ⟶ ¬essential(c,r)) ⟶ (∃(c : C) (r, s : R) . essential(c,r) ∧ inessential(c,s)) ⟶ (∃(c : C) (r, s : R) . r ≠ s ∧ essential(c,r) ∧ ¬essential(c,s)) ∧ ¬(∃(p : C → Prop) . ∀(c : C) (r : R) . essential(c,r) ↔ p(c))
 ~~~
 
-**范围**　参照给出了选择条件，未说明被选者为何自身是本质。
+**范围**　同一内容有不同归属是本段的前提。结论只及于从定在外面作的这一划分。
 
-## 把丰富内容移到假象之内
+## 怀疑论将原有的丰富内容移入假象
 
-[GW 11，246–248 页](<https://hegel.idealismedition.com/text?work=gw-11#page-264>)
+[GW 11，246–247 页](<https://hegel.idealismedition.com/text?work=gw-11#page-264>)
 
-> aus dem Seyn in den Schein übersetzt
+> nur aus dem Seyn in den Schein übersetzt worden
 
-黑格尔问怀疑论留下的假象、唯心论保留的现象还有什么内容。若保留一切原有的杂多，只改它是不是物的说法，问题还在。
+按黑格尔对怀疑论的叙述，怀疑论不肯说「它是」，却让世界的丰富内容全进入假象。给出什么内容，假象便有什么内容。规定彼此的直接区别也随之保留。
 
 ### 1669
 
-例证　[`residualContent`](../../PhilosophyLean/HegelLogicSystem.lean#L6578)
+概念与条件　[`scepticalSeemingRetainsItsContent`](../../PhilosophyLean/HegelLogicSystem.lean#L6075)
 
-若有两种不同内容，把内容与物的标志各记一栏。每一内容都容许相反标志。只定标志不能定内容，反过来也不行。
+假象若接受所给的一切规定，又是直接就有它们，原来所给内容里互为他者的两项，便仍以这种区别直接同在假象之内。
 
 ~~~text
-∀(X : 𝒰) (u, v : X) . u ≠ v ⟶ ([showWhat : X × 𝔹 → X ≔ λ(x : X × 𝔹) . π₁(x)] [asThing : X × 𝔹 → 𝔹 ≔ λ(x : X × 𝔹) . π₂(x)] (∀(a : X) . ∃(x, y : X × 𝔹) . showWhat(x) = a ∧ showWhat(y) = a ∧ asThing(x) ≠ asThing(y)) ∧ ¬(∀(x, y : X × 𝔹) . asThing(x) = asThing(y) ⟶ showWhat(x) = showWhat(y)) ∧ ¬(∀(x, y : X × 𝔹) . showWhat(x) = showWhat(y) ⟶ asThing(x) = asThing(y)))
+∀(D : 𝒰) (given, inSeeming, immediatelyThere : D → Prop) (other : D → D → Prop) . (∀(x : D) . given(x) ⟶ inSeeming(x)) ⟶ (∀(x : D) . inSeeming(x) ⟶ immediatelyThere(x)) ⟶ (∃(x, y : D) . given(x) ∧ given(y) ∧ other(x,y)) ⟶ (∃(x, y : D) . inSeeming(x) ∧ inSeeming(y) ∧ immediatelyThere(x) ∧ immediatelyThere(y) ∧ other(x,y))
 ~~~
 
-**范围**　两栏允许任意组合，这才保证独立。未由这一构造裁定各派怎样理解现象。
+**范围**　依黑格尔对怀疑论的叙述，用同一批规定表示移入假象的内容。「不肯说它是」没有写成断定它不存在。
+
+## 假象用以区别自身的规定也是本质的规定
+
+[GW 11，247–248 页](<https://hegel.idealismedition.com/text?work=gw-11#page-265>)
+
+> die Momente des Wesens selbst
+
+有已经整个回到本质。还待说明的是假象的两个环节。它的虚无性即本质自身的否定性，它的直接性则是本质同自身相等的直接性。
 
 ### 1670
 
-推论　[`appearanceAndBasis`](../../PhilosophyLean/HegelLogicSystem.lean#L6591)
+推论　[`theTwoMomentsOfSeeming`](../../PhilosophyLean/HegelLogicSystem.lean#L6088)
 
-在固定关系下，两组项共同排斥的对象完全相同，恰在两组返回所得内容相同时。
+若假象的环节尽于虚无性和反思的直接性，前者即本质的否定性，后者即本质的自身相等，那么假象的每一环节都是本质自身的规定。
 
 ~~~text
-∀(A, B : 𝒰) (R : A → B → Prop) (p, q : A → Prop) . SameContent(against(R, p), against(R, q)) ↔ SameContent(back(R, p), back(R, q))
+∀(D : 𝒰) (momentOfSeeming, ofEssence : D → Prop) (nullity, immediacy, negativity, equalityWithSelf : D) . (∀(d : D) . momentOfSeeming(d) ⟶ d = nullity ∨ d = immediacy) ⟶ nullity = negativity ⟶ immediacy = equalityWithSelf ⟶ ofEssence(negativity) ⟶ ofEssence(equalityWithSelf) ⟶ (∀(d : D) . momentOfSeeming(d) ⟶ ofEssence(d))
 ~~~
 
-**范围**　等价依赖使用同一关系，不要求起初两组相同。
+**范围**　两个等同各取自原文。论域中的项是规定，直接性在这里已是经过中介的直接性。
+
+## 反思在返回中才预设它从之返回的直接者
+
+[GW 11，249–252 页](<https://hegel.idealismedition.com/text?work=gw-11#page-269>)
+
+> die Voraussetzung der Rückkehr in sich
+
+反思像是已经找到了一个直接者，从那里返回。但直接者作为出发处的地位，正是这番返回自己给它的。设定在自身内扬弃设定，成为预设。
 
 ### 1671
 
-反例　[`twoMediations`](../../PhilosophyLean/HegelLogicSystem.lean#L6604)
+概念与条件　[`positingThatPresupposes`](../../PhilosophyLean/HegelLogicSystem.lean#L6100)
 
-把真假两值上的不等和相等分别作中介，任何原范围的返回结果都一样。可是从单项出发两种中介第一步所得恰好相反。
+反思在返回中设定它从之返回的直接者，又扬弃自己的设定。若这在设定中扬弃设定就是预设，那么反思所预设的这个直接者也正由它设定。
 
 ~~~text
-[r : 𝔹 → 𝔹 → Prop ≔ λ(x, y : 𝔹) . x ≠ y] [t : 𝔹 → 𝔹 → Prop ≔ λ(x, y : 𝔹) . x = y] (∀(p : 𝔹 → Prop) . SameContent(back(r, p), back(t, p))) ∧ (∀(x, y : 𝔹) . against(r, λ(z : 𝔹) . z = x, y) ↔ ¬against(t, λ(z : 𝔹) . z = x, y))
+∀(M, D : 𝒰) (returnsFrom, posits, suspendsItsPositing, presupposes : M → D → Prop) . (∀(m : M) (d : D) . returnsFrom(m,d) ⟶ posits(m,d)) ⟶ (∀(m : M) (d : D) . returnsFrom(m,d) ⟶ suspendsItsPositing(m,d)) ⟶ (∀(m : M) (d : D) . posits(m,d) ⟶ suspendsItsPositing(m,d) ⟶ presupposes(m,d)) ⟶ (∀(m : M) (d : D) . returnsFrom(m,d) ⟶ presupposes(m,d) ∧ posits(m,d))
 ~~~
 
-**范围**　能看见返回的结果，仍不能唯一反推出中介。
+**范围**　「扬弃其设定」另作一个关系写出。它规定设定的方式，不能直译成「没有设定」。
 
-## 从外在反思转到直接者自身的反思
+## 外在反思也设定自己的直接起点
 
-[GW 11，253–257 页](<https://hegel.idealismedition.com/text?work=gw-11#page-271>)
+[GW 11，252–254 页](<https://hegel.idealismedition.com/text?work=gw-11#page-271>)
 
 > immanente Reflexion der Unmittelbarkeit selbst
 
-外在反思把直接者当作已给，仿佛规定是自己另外带来的。下例只取一项判别，检查同一给定能否得到不同的规定。
+外在反思把直接有当作现成的前提。细看其活动，把直接者规定为反思的他者，又否定这一规定，直接者才在这个开端中成为它的开端。
 
 ### 1672
 
-概念与条件　[`reflectedRule`](../../PhilosophyLean/HegelLogicSystem.lean#L2902)
+概念与条件　[`externalReflectionAndItsBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L2832)
 
-有一种读法能从每个实际给出的值取回相应规则，恰在没有两个情形给出的值一样而规则不同的反例时。
+若外在反思把起点设为它的他者，又否定这个设定，由此同这个直接者相合，而这种相合表明反思内在于直接者自身，那么它正是在这个起点上相合并成为内在的反思。
 
 ~~~text
-∀(X, D, Y : 𝒰) (given : X → Y) (rule : X → D) . (∃(read : {y : Y | ∃(x : X) . given(x) = y} → D) . ∀(x : X) . read(achieved(given, x)) = rule(x)) ↔ ¬(∃(a, b : X) . given(a) = given(b) ∧ rule(a) ≠ rule(b))
+∀(M, D : 𝒰) (beginsFrom, positsAsOther, negatesThisPositing, coincidesWith, immanentIn : M → D → Prop) . (∀(m : M) (d : D) . beginsFrom(m,d) ⟶ positsAsOther(m,d) ∧ negatesThisPositing(m,d)) ⟶ (∀(m : M) (d : D) . positsAsOther(m,d) ⟶ negatesThisPositing(m,d) ⟶ coincidesWith(m,d)) ⟶ (∀(m : M) (d : D) . coincidesWith(m,d) ⟶ immanentIn(m,d)) ⟶ (∀(m : M) (d : D) . beginsFrom(m,d) ⟶ coincidesWith(m,d) ∧ immanentIn(m,d))
 ~~~
 
-**范围**　只对出现过的值定义读法，也没有推出这项活动无须反思。
+**范围**　由否定自己的设定到相合，取原文的一步为前提。康德的反思判断力是在随后的附释中说的。
+
+## 被设定与反思到自身
+
+[GW 11，255–257 页](<https://hegel.idealismedition.com/text?work=gw-11#page-274>)
+
+> ihr Gesetztseyn ist vielmehr ihr Aufgehobenseyn
+
+反思规定有两面。就被设定说，它是被扬弃的。就反思到自身说，它得到持存。合起来看，它同他在的关系就在它自身。
 
 ### 1673
 
-推论　[`internalRelation`](../../PhilosophyLean/HegelLogicSystem.lean#L2916)
+概念与条件　[`theTwoSidesOfReflectedDetermination`](../../PhilosophyLean/HegelLogicSystem.lean#L2845)
 
-在可判同一的域上，若关系排除自己且联系一切异项，单从每个实际标记恢复该项的整行关系，恰须同标记者同一。
+同一个反思规定既被设定，又反思到自身。依前者说它被扬弃，依后者说它持存，合二者而说它自身包含同他在的关系。
 
 ~~~text
-∀(X, D : 𝒰) (inst : DecidableEq(X)) (mark : X → D) (r : X → X → Prop) . (∀(x : X) . ¬r(x, x)) ⟶ (∀(x, y : X) . x ≠ y ⟶ r(x, y)) ⟶ ((∃(read : {y : D | ∃(x : X) . mark(x) = y} → X → Prop) . ∀(x : X) . read(achieved(mark, x)) = r(x)) ↔ (∀(x, y : X) . mark(x) = mark(y) ⟶ x = y))
+∀(D : 𝒰) (reflected, posited, reflectedIntoSelf, sublated, subsists, hasOthernessWithin : D → Prop) . (∀(d : D) . reflected(d) ⟶ posited(d) ∧ reflectedIntoSelf(d)) ⟶ (∀(d : D) . posited(d) ⟶ sublated(d)) ⟶ (∀(d : D) . reflectedIntoSelf(d) ⟶ subsists(d)) ⟶ (∀(d : D) . posited(d) ⟶ reflectedIntoSelf(d) ⟶ hasOthernessWithin(d)) ⟶ (∀(d : D) . reflected(d) ⟶ sublated(d) ∧ subsists(d) ∧ hasOthernessWithin(d))
 ~~~
 
-**范围**　关系自己已能分开任意两项。换成较粗的关系，互异的项也可能同一行。
+**范围**　「被扬弃」和「持存」分别接在原文所说的两方面之下，没有把二者写成逻辑上的互相否定。
 
-## 抽象同一与同一对区别的关联
+## 在自身中建立起来的同一
 
-[GW 11，259–262 页及附注一](<https://hegel.idealismedition.com/text?work=gw-11#page-278>)
+[GW 11，241–242、260–261 页](<https://hegel.idealismedition.com/text?work=gw-11#page-277>)
 
-> die abstracte Identität
+> aus und in sich selbst
 
-比较时说一物与自己处处相同、两物不能处处相同、同一须包含同区别的关联，各有自己的要求。关系返回也有单向和双向的差别。
+《本质论》先说「同一」是反思的直接性。规定在自身中扬弃，才回到这种自身相等。外在抽象把有差别者留在同一之外，留下的只是抽象的同一。
 
 ### 1674
 
-概念与条件　[`determined`](../../PhilosophyLean/HegelLogicSystem.lean#L8165)
+概念与条件　[`identityProducedWithinReflection`](../../PhilosophyLean/HegelLogicSystem.lean#L7913)
 
-任意项依所有给定比较都与自己相合。处处相合必为同一项，恰须每两异项都能找出一处给定比较将它们区别。
+外在抽象拿走一切给定的规定，却让它们独立留在统一之外。若在自身中扬弃便不再如此存留，原先又确有规定，那么就有仍独立在外、未在自身中扬弃的规定。这种抽象就做不到让一切规定在自身中扬弃。
 
 ~~~text
-∀(A, B, I : 𝒰) (f : I → A → B) . (∀(x : A) . Agrees(f, x, x)) ∧ ((∀(x, y : A) . Agrees(f, x, y) ⟶ x = y) ↔ (∀(x, y : A) . x ≠ y ⟶ (∃(i : I) . f(i, x) ≠ f(i, y))))
+∀(D : 𝒰) (given, removed, retainedInUnity, standsOutside, sublatesItself : D → Prop) . (∀(d : D) . given(d) ⟶ removed(d)) ⟶ (∀(d : D) . removed(d) ⟶ ¬retainedInUnity(d) ∧ standsOutside(d)) ⟶ (∃(d : D) . given(d)) ⟶ (∀(d : D) . sublatesItself(d) ⟶ ¬standsOutside(d)) ⟶ (∃(d : D) . given(d) ∧ standsOutside(d) ∧ ¬sublatesItself(d)) ∧ ¬(∀(d : D) . given(d) ⟶ sublatesItself(d))
 ~~~
 
-**范围**　前句对任何比较族都成立，后句牵涉它是否足够丰富。
+**范围**　调用前文对抽象的解释。这里说的是作为有者留在外面，仍须同作为环节而保存区别开。
+
+## 区别在发生中消逝
+
+[GW 11，261–262 页](<https://hegel.idealismedition.com/text?work=gw-11#page-278>)
+
+> Aufheben des Andern, und somit des Unterscheidens selbst
+
+作区别把他者的非有设定出来。正因这是他者的非有，他者本身被扬弃，区别也失去那个使它能保持为区别的他者。
 
 ### 1675
 
-反例　[`asymmetricReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L8199)
+概念与条件　[`distinguishingCancelsItself`](../../PhilosophyLean/HegelLogicSystem.lean#L7951)
 
-存在两值关系，每项至少关联一项，从假标记返回时包含真标记，从真标记返回却不包含假标记。
+若这里所说的区别设定他者的非有，因而扬弃该他者，且这一区别要保持下来就还得有那个他者，那么它扬弃他者，也就不能自身保持为这样一个区别。
 
 ~~~text
-∃(R : 𝔹 → 𝔹 → Prop) . (∀(x : 𝔹) . ∃(b : 𝔹) . R(x, b)) ∧ inside(R, false, true) ∧ ¬inside(R, true, false)
+∀(D : 𝒰) (distinguishes, positsNonbeingOf, sublatesOther : D → D → Prop) (remainsAsDifference : D → Prop) . (∀(m, x : D) . distinguishes(m,x) ⟶ positsNonbeingOf(m,x)) ⟶ (∀(m, x : D) . positsNonbeingOf(m,x) ⟶ sublatesOther(m,x)) ⟶ (∀(m, x : D) . distinguishes(m,x) ⟶ remainsAsDifference(m) ⟶ ¬sublatesOther(m,x)) ⟶ (∀(m, x : D) . distinguishes(m,x) ⟶ sublatesOther(m,x) ∧ ¬remainsAsDifference(m))
 ~~~
 
-**范围**　互相可达没有由单向的返回给出。
+**范围**　限于原文所说同一内部的区别活动。把「因而」所赖的关系补作条件，即这一区别须以所区别的他者为依托。
+
+## 同一既是全体又把自己设为环节
+
+[GW 11，262、266 页](<https://hegel.idealismedition.com/text?work=gw-11#page-279>)
+
+> als ihr eigenes Moment
+
+同一先指整个反思。反思把自身设为环节，同一才作为同区别相对的规定出现。黑格尔到「区别」一节又将全体与环节这一关系用于区别自身。
 
 ### 1676
 
-概念与条件　[`twoDirections`](../../PhilosophyLean/HegelLogicSystem.lean#L8187)
+概念与条件　[`identityAsWholeAndMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L7936)
 
-相互都落在对方单项的返回内，恰在两行关系所及相同时。这又等价于两项各自的整个返回范围相同。
+同一和区别各作为反思而为全体，各把自己设为环节，又各以对方为另一环节。于是同一作为全体有同一与区别两个环节，区别作为全体也有区别与同一两个环节。
 
 ~~~text
-∀(A, B : 𝒰) (R : A → B → Prop) (x, y : A) . (inside(R, x, y) ∧ inside(R, y, x) ↔ SameContent(R(x), R(y))) ∧ (SameContent(R(x), R(y)) ↔ SameContent(inside(R, x), inside(R, y)))
+∀(D : 𝒰) (reflects, whole : D → Prop) (momentOf, otherMoment : D → D → Prop) (identity, difference : D) . (∀(x : D) . reflects(x) ⟶ whole(x) ∧ momentOf(x,x)) ⟶ (∀(x, y : D) . whole(x) ⟶ otherMoment(x,y) ⟶ momentOf(y,x)) ⟶ reflects(identity) ⟶ reflects(difference) ⟶ otherMoment(identity,difference) ⟶ otherMoment(difference,identity) ⟶ (whole(identity) ∧ momentOf(identity,identity) ∧ momentOf(difference,identity)) ∧ (whole(difference) ∧ momentOf(difference,difference) ∧ momentOf(identity,difference))
 ~~~
 
-**范围**　两行可相同而原项有别。若要再得同一，仍需能分开的条件。
+**范围**　合读第 262、266 页。环节表示一项在反思中所处的地位，和一个整体的真部分意思不同。
 
-## 一株植物就是一株植物
+## 「植物是……植物」
 
-[GW 11，264–266 页附注二](<https://hegel.idealismedition.com/text?work=gw-11#page-281>)
+[GW 11，264 页](<https://hegel.idealismedition.com/text?work=gw-11#page-281>)
 
 > eine Pflanze ist – eine Pflanze
 
-回答“一株植物就是一株植物”，说出一句真话，听者仍未得到植物的具体规定。黑格尔接着分析 A 与非 A 中已经用到的否定。
+黑格尔自己问「什么是植物？」答句说到「植物是……」，在场的人等着一个仍未说出的规定。结尾只把植物重复了一次，听者承认这话真，也同意它什么也没说。
 
 ### 1677
 
-例证　[`plantAnswer`](../../PhilosophyLean/HegelLogicSystem.lean#L8213)
+概念与条件　[`thePlantIsAPlant`](../../PhilosophyLean/HegelLogicSystem.lean#L7964)
 
-有两个都满足 D 的可能对象，其中一个有某性质，另一个没有。给 D 再加上「若 D 则 D」仍是原范围，不能定下该性质。若加入性质本身，剩下者便在这一点上相同。
+「植物是植物」成立。任取另一规定，能凭重复两次的「是植物」而推出它，恰在原来一次「是植物」已经足以推出它时。
 
 ~~~text
-∀(A : 𝒰) (D, p : A → Prop) (a, b : A) . D(a) ⟶ D(b) ⟶ p(a) ⟶ ¬p(b) ⟶ SameContent(λ(x : A) . D(x) ∧ (D(x) ⟶ D(x)), D) ∧ ¬settles(λ(x : A) . D(x) ∧ (D(x) ⟶ D(x)), p) ∧ settles(λ(x : A) . D(x) ∧ p(x), p)
+∀(X : 𝒰) (plant, further : X → Prop) . (∀(x : X) . plant(x) ⟶ plant(x)) ∧ ((∀(x : X) . plant(x) ∧ plant(x) ⟶ further(x)) ↔ (∀(x : X) . plant(x) ⟶ further(x)))
 ~~~
 
-**范围**　例子要求先有两种待分情形。确定一个性质也只回答了这一点。
+**范围**　重复以同一谓词自合取来表示。这只说明重复没有增添规定。句子开头引起的期待与落空，仍须从原文的句式去看。
+
+## 同一律的否定说法
+
+[GW 11，265–266 页](<https://hegel.idealismedition.com/text?work=gw-11#page-282>)
+
+> A kann nicht zugleich A und Nicht-A seyn
+
+作否定说法时，A 与非 A 都说了出来。黑格尔特别指出，两者回指同一个 A。区别的根据是这一规定自身的否定。
 
 ### 1678
 
-概念与条件　[`sameGround`](../../PhilosophyLean/HegelLogicSystem.lean#L8224)
+概念与条件　[`theNegationRefersToTheSameA`](../../PhilosophyLean/HegelLogicSystem.lean#L7972)
 
-各项都不同时满足 p 和非 q，恰在每一满足 p 的项都要求 q 时。
+同一个对象不能既有规定 A 又没有规定 A。有 A 就排除非 A。若一项有 A 而另一项没有 A，两项便有别。
 
 ~~~text
-∀(A : 𝒰) (p, q : A → Prop) . (∀(a : A) . ¬(p(a) ∧ ¬q(a))) ↔ Requires(p, q)
+∀(X : 𝒰) (a : X → Prop) . (∀(x : X) . ¬(a(x) ∧ ¬a(x))) ∧ (∀(x : X) . a(x) ⟶ ¬¬a(x)) ∧ (∀(x, y : X) . a(x) ⟶ ¬a(y) ⟶ x ≠ y)
 ~~~
 
-**范围**　此处从不能有反例到正面要求用经典反证。若 q 与 p 相同，后一方向就不再有新内容。
+**范围**　前两式只读出否定的作用，末式补明「同一个」这个条件。原文还由句式说到反思的运动。
 
-## 比较所依据的方面
+## 相等与不等所依的方面
 
-[GW 11，268–271 页](<https://hegel.idealismedition.com/text?work=gw-11#page-286>)
+[GW 11，268–269 页](<https://hegel.idealismedition.com/text?work=gw-11#page-286>)
 
-> Gleichheit und Ungleichheit
+> nach der einen Seite einander gleich
 
-同一对东西可以就一个方面说相等，就另一个方面说不等。把比较所据的方面记下来，才能看清相等与不等在同一次比较中的联系。
+比较同样的两件东西，说它们在此方面相等、彼方面不等。「就此而言」把两项判定分开，却已经将它们用在同一对对象上。
 
 ### 1679
 
-推论　[`completeComparison`](../../PhilosophyLean/HegelLogicSystem.lean#L8235)
+推论　[`aspectsInOneComparison`](../../PhilosophyLean/HegelLogicSystem.lean#L7981)
 
-固定两项和一组方面。两套读法给出的相等范围相同，恰在它们给出的不等范围相同时。同一读法在同一方面上相等就排除不等。
+同一对事物在某方面相等，在某方面不等，则这两件事物有别，并且各自给出相等与不等的两个方面也有别。
 
 ~~~text
-∀(A, B, I : 𝒰) (f, g : I → A → B) (x, y : A) . (SameContent(sameAt(f, x, y), sameAt(g, x, y)) ↔ SameContent(unlikeAt(f, x, y), unlikeAt(g, x, y))) ∧ Excludes(sameAt(f, x, y), unlikeAt(f, x, y))
+∀(A, I, B : 𝒰) (f : I → A → B) (x, y : A) . (∃(i : I) . f(i,x) = f(i,y)) ⟶ (∃(j : I) . f(j,x) ≠ f(j,y)) ⟶ x ≠ y ∧ (∃(i, j : I) . i ≠ j ∧ f(i,x) = f(i,y) ∧ f(j,x) ≠ f(j,y))
 ~~~
 
-**范围**　因为每个方面上的不等按相等之否定来定。没有把不同方面的结果归并在同一个谓词里。
+**范围**　固定比较对象的一对，分列两个方面。这是外在反思先作的区别，下一步还要说明相等、不等两规定的联系。
+
+## 莱布尼茨寻叶逸事中的「完全相等」
+
+[GW 11，270–271 页](<https://hegel.idealismedition.com/text?work=gw-11#page-287>)
+
+> nicht zwey Dinge, die einander vollkommen gleich sind
+
+「有两件东西」只给出数的多数。说没有两件东西完全相等，还须给出规定上的区别。黑格尔借传闻中莱布尼茨在宫廷引人寻叶的故事说明这句话多说了一层。
 
 ### 1680
 
-例证　[`twoLeaves`](../../PhilosophyLean/HegelLogicSystem.lean#L8246)
+概念与条件　[`noTwoThingsCompletelyAlike`](../../PhilosophyLean/HegelLogicSystem.lean#L7992)
 
-两张二位记录首位相同而末位不同。只查首位便相合，查两位便能分开任何两张异记录。对这两张，一方面相同，一方面不同，前一方面相同也不要求在它上面不同。
+若完全相等指在所有给定方面都相等，那么「没有两件不同的东西完全相等」就等于说，每两件不同的东西至少在某个方面有规定的差别。
 
 ~~~text
-[a : 𝔹 × 𝔹 ≔ ⟨false, false⟩] [b : 𝔹 × 𝔹 ≔ ⟨false, true⟩] a ≠ b ∧ Agrees(λ(x : 𝔹) . π₁, a, b) ∧ (∀(x, y : 𝔹 × 𝔹) . Agrees(leaf, x, y) ⟶ x = y) ∧ sameAt(leaf, a, b, false) ∧ unlikeAt(leaf, a, b, true) ∧ ¬Requires(sameAt(leaf, a, b), unlikeAt(leaf, a, b))
+∀(A, I, B : 𝒰) (f : I → A → B) . (∀(x, y : A) . x ≠ y ⟶ ¬(∀(i : I) . f(i,x) = f(i,y))) ↔ (∀(x, y : A) . x ≠ y ⟶ (∃(i : I) . f(i,x) ≠ f(i,y)))
 ~~~
 
-**范围**　此例由记录的构成保证判准齐备。GW 11，271 页用轶事语气说树叶。莱布尼茨致克拉克第四文 §4、第五文 §§23–26 另有当事者和模态的限定。
+**范围**　由并非处处相等找出一处差别，用经典反证。这是把所需证明的内容展开，还没有证明所有事物都符合这条原则。
 
-## 一起比较时的相依
+## 每一件都是一个东西
 
 [GW 11，271–272 页](<https://hegel.idealismedition.com/text?work=gw-11#page-288>)
 
-> die numerische Mehrheit
+> jedes ist ein Ding und ein Eins
 
-说数目上有二，还未列出规定的差别。比较同一对东西，须把各在哪一方面相等、在哪一方面不等放在一起读。相等和不等都牵涉同一比较活动。
+两物已经在「都是东西、各是一个」这点上相同。不完全相等则是前一句给出的假定。两个方面由同一次比较联结起来。
 
 ### 1681
 
-推论　[`comparedTogether`](../../PhilosophyLean/HegelLogicSystem.lean#L8260)
+推论　[`bothThingsAreOneEach`](../../PhilosophyLean/HegelLogicSystem.lean#L8007)
 
-假定既有相同的方面又有不同的方面。把每个相同方面与每个不同方面配成有向的一对，二者必异。可以由这种配合分别刻画两端，却不能要求在同一方面相同与不同互为必要条件。
+若每件东西都算作一，另假定没有两件不同的东西完全相等，那么两件不同的东西在「各是一」这点相同，另有一点与此有别，使两者不相等。
 
 ~~~text
-∀(A, B, I : 𝒰) (f : I → A → B) (x, y : A) . (∃(i : I) . sameAt(f, x, y, i)) ⟶ (∃(j : I) . unlikeAt(f, x, y, j)) ⟶ Relational(λ(i, j : I) . sameAt(f, x, y, i) ∧ unlikeAt(f, x, y, j) ∧ i ≠ j, sameAt(f, x, y), unlikeAt(f, x, y)) ∧ ¬(Requires(sameAt(f, x, y), unlikeAt(f, x, y)) ∧ Requires(unlikeAt(f, x, y), sameAt(f, x, y)))
+∀(A, I, B : 𝒰) (f : I → A → B) (thing : A → Prop) (asOne : I) (one : B) (x, y : A) . (∀(z : A) . thing(z) ⟶ f(asOne,z) = one) ⟶ thing(x) ⟶ thing(y) ⟶ x ≠ y ⟶ (∀(a, b : A) . a ≠ b ⟶ ¬(∀(i : I) . f(i,a) = f(i,b))) ⟶ (∃(i : I) . i ≠ asOne ∧ f(asOne,x) = f(asOne,y) ∧ f(i,x) ≠ f(i,y))
 ~~~
 
-**范围**　首句的两个见证缺一不可。配合关系本身按两端规定构成，未从一端单独产生另一端。
+**范围**　相同由「各是一」取得，不等之处则要调用上项所展开的命题。单有数的多数还缺这一步。
 
-## 矛盾、排斥与另一端
+## 对立项排除自己的独立性
 
-[GW 11，279–283 页](<https://hegel.idealismedition.com/text?work=gw-11#page-298>)
+[GW 11，279–281 页](<https://hegel.idealismedition.com/text?work=gw-11#page-296>)
 
-> auch das Positive
+> in derselben Rüksicht, als sie die andere enthält
 
-正项与负项各自要求独立，又由排斥对项才是自己。只给相依和排斥两个词，还须看把它们安在哪些项上。
+每一项把另一项包括在自己内，才成为完整而独立的对立关系。可是它又在同一方面排除另一项。它所排除的也就包括自己的独立性赖以成立的条件。
 
 ### 1682
 
-推论　[`neitherIsolated`](../../PhilosophyLean/HegelLogicSystem.lean#L348)
+概念与条件　[`exclusionOfItsOwnIndependence`](../../PhilosophyLean/HegelLogicSystem.lean#L354)
 
-若每个承载者有 p 便须有 q，有 q 便须有 p，而有 p 又不容有 q，就没有承载者能有其中任一项。
+对立中的一项若要独立自立，既须包含另一项，又须在同一方面排除它。若在这方面排除便不能在这方面包含，这一项如此理解的独立性就不能成立。
 
 ~~~text
-∀(X : 𝒰) (p, q : X → Prop) . Requires(p, q) ⟶ Requires(q, p) ⟶ Excludes(p, q) ⟶ EmptyContent(p) ∧ EmptyContent(q)
+∀(D, R : 𝒰) (opposed : D → D → Prop) (fixedAlone : D → R → Prop) (includes, excludes : D → D → R → Prop) . (∀(x, y : D) (r : R) . opposed(x,y) ⟶ fixedAlone(x,r) ⟶ includes(x,y,r)) ⟶ (∀(x, y : D) (r : R) . opposed(x,y) ⟶ fixedAlone(x,r) ⟶ excludes(x,y,r)) ⟶ (∀(x, y : D) (r : R) . excludes(x,y,r) ⟶ ¬includes(x,y,r)) ⟶ (∀(x, y : D) (r : R) . opposed(x,y) ⟶ ¬fixedAlone(x,r))
 ~~~
 
-**范围**　两种要求放在同一承载者上才得空。由此还得不到原文所谓解决中所含的肯定面。
+**范围**　两个条件用同一对关系项和同一方面。这里失效的是把对立项各自固定为独立的那种规定。
+
+## 对立回到根据
+
+[GW 11，281–282、291 页](<https://hegel.idealismedition.com/text?work=gw-11#page-299>)
+
+> in seinen Grund zurückgegangen
+
+消去的是正负双方被设为独立的那种地位。排除的反思自己造成被设定性，还扬弃它所造成的被设定性。否定归于自身，本质由此取得根据的规定。
 
 ### 1683
 
-推论　[`opposedTerms`](../../PhilosophyLean/HegelLogicSystem.lean#L358)
+概念与条件　[`oppositionReturnsIntoGround`](../../PhilosophyLean/HegelLogicSystem.lean#L366)
 
-若在指定关系中两端各恰由与对端实例相联来规定，同一项又不能兼当两端，给出第一端一例，必有与它不同且由它联系的第二端实例。
+排除的反思若把要扬弃的否定规定设为自己的规定，又加以扬弃，就由此回到自身。若这种排除的反思回到自身的统一就是根据，所得便是作为根据的本质。
 
 ~~~text
-∀(X : 𝒰) (r : X → X → Prop) (p, q : X → Prop) . Relational(r, p, q) ⟶ Excludes(p, q) ⟶ (∀(x : X) . p(x) ⟶ (∃(y : X) . q(y) ∧ x ≠ y ∧ r(x, y)))
+∀(E, D : 𝒰) (excludes, positsAsItsOwn, sublates : E → D → Prop) (returnsToItself, ground : E → Prop) . (∀(e : E) (d : D) . excludes(e,d) ⟶ positsAsItsOwn(e,d) ∧ sublates(e,d)) ⟶ (∀(e : E) (d : D) . positsAsItsOwn(e,d) ⟶ sublates(e,d) ⟶ returnsToItself(e)) ⟶ (∀(e : E) . returnsToItself(e) ⟶ (∃(d : D) . excludes(e,d)) ⟶ ground(e)) ⟶ (∀(e : E) (d : D) . excludes(e,d) ⟶ returnsToItself(e) ∧ ground(e))
 ~~~
 
-**范围**　公式从第一端出发，反向可以另证。此处已允许关系所及的两项有别，自立的矛盾因此还没有说明。
+**范围**　所涉的否定规定是对立项被设为独立的那种规定。由扬弃自己的被设定性到返回自身、由此到根据，都各有原文的前提。
 
-**相关校读证明**　[WdL.otherEndpoint](../companion/WdL.md#s32) · [WdL.selectedLinks](../companion/WdL.md#s33)
+**相关校读证明**　[WdL.theNegativeItPositsAndSublates](../companion/WdL.md#s32) · [WdL.bothDeterminationsInTheReturnToGround](../companion/WdL.md#s33)
 
-## 只记父与子两组人
+## 父之为父在同子的关系中
 
-[GW 11，288–293 页附注三](<https://hegel.idealismedition.com/text?work=gw-11#page-305>)
+[GW 11，288 页](<https://hegel.idealismedition.com/text?work=gw-11#page-305>)
 
-> Vater und Sohn
+> sondern ein Mann überhaupt
 
-在父子关系之外仍可称此人为人，称他为父则要牵涉子。这里仅取父与子两组人，查原来的配对能够恢复到什么程度。
+黑格尔的例子把父亲和男人分开说。撇开同子的关系，他还是一个男人。而父亲这个规定则须有他所相对的儿子。
 
 ### 1684
 
-反例　[`differentFamilies`](../../PhilosophyLean/HegelLogicSystem.lean#L7488)
+概念与条件　[`fatherInRelationToSon`](../../PhilosophyLean/HegelLogicSystem.lean#L6992)
 
-分别拿两值为两端编号。一种配合同号相连，另一种异号相连。两种配合在每一端都包括全部编号，却没有一对相同。
+就父子这一关系说，若父指有相应儿子的男人，而没有人是自己的父亲，那么父本身是男人，且有异于他的子与他相对。只保留男人而撇开同子的关系，就没有这层父的规定。
 
 ~~~text
-[r : 𝔹 → 𝔹 → Prop ≔ λ(a, b : 𝔹) . a = b] [s : 𝔹 → 𝔹 → Prop ≔ λ(a, b : 𝔹) . a ≠ b] (∀(a : 𝔹) . (∃(b : 𝔹) . r(a, b)) ∧ (∃(b : 𝔹) . s(a, b))) ∧ (∀(b : 𝔹) . (∃(a : 𝔹) . r(a, b)) ∧ (∃(a : 𝔹) . s(a, b))) ∧ ¬(∃(a, b : 𝔹) . r(a, b) ∧ s(a, b))
+∀(P : 𝒰) (man, father, son : P → Prop) (fatherOf : P → P → Prop) . (∀(x : P) . father(x) ↔ man(x) ∧ (∃(y : P) . fatherOf(x,y) ∧ son(y))) ⟶ (∀(x : P) . ¬fatherOf(x,x)) ⟶ (∀(x : P) . father(x) ⟶ man(x) ∧ (∃(y : P) . y ≠ x ∧ fatherOf(x,y) ∧ son(y))) ∧ (∀(x : P) . man(x) ⟶ ¬(∃(y : P) . fatherOf(x,y) ∧ son(y)) ⟶ ¬father(x))
 ~~~
 
-**范围**　两端用两套编号。只保住父与子各自的范围不足以认出谁是谁的父亲。
+**范围**　限于这个例子里相对于子的父。一个男人在另一关系中也可以是子。未把父与子划成互斥的两群人。
 
-**相关校读证明**　[WdL.someFamilies](../companion/WdL.md#s34)
+**相关校读证明**　[WdL.aboveAndBelowInOneRelation](../companion/WdL.md#s34)
 
-## 根据与被根据者的位置
+## 以相吸的力说明地球绕日
 
-[GW 11，302–312 页](<https://hegel.idealismedition.com/text?work=gw-11#page-321>)
+[GW 11，304–305 页](<https://hegel.idealismedition.com/text?work=gw-11#page-321>)
 
-> der formelle Grund
+> die identische Grundlage des Grundes und des Begründeten
 
-同一内容在根据与被根据者两个位置出现，把这份内容单独写下来就丢失了说明的方向。
+黑格尔自己举例，先用地球和太阳相吸的力解释运动，问到这是什么力，答说是使地球绕太阳运转的力。这样的答复把已经给出的内容换成根据的形式。
 
 ### 1685
 
-推论　[`reversibleExplanation`](../../PhilosophyLean/HegelLogicSystem.lean#L370)
+概念与条件　[`attractiveForceWithTheContentOfMotion`](../../PhilosophyLean/HegelLogicSystem.lean#L380)
 
-把形式根据限定为在各处恰好同真同假，则以第一项为第二项的形式根据，就能反过来以第二项为第一项的形式根据。
+若这个答复把运动的内容全放到吸引力中，又没有别的内容，那么适用于前者一切内容的判断也适用于后者的一切内容，反之亦然。找不到独属于所举根据的规定。
 
 ~~~text
-∀(X : 𝒰) (g, p : X → Prop) . FormalGround(g, p) ⟶ FormalGround(p, g)
+∀(D : 𝒰) (motion, attraction : D → Prop) . (∀(d : D) . motion(d) ⟶ attraction(d)) ⟶ (∀(d : D) . attraction(d) ⟶ motion(d)) ⟶ (∀(p : D → Prop) . (∀(d : D) . motion(d) ⟶ p(d)) ↔ (∀(d : D) . attraction(d) ⟶ p(d))) ∧ ¬(∃(d : D) . attraction(d) ∧ ¬motion(d))
 ~~~
 
-**范围**　这是逐项等价的对称性。实在根据与整项事情的根据还须说明不同内容如何相连。
+**范围**　内容相同是黑格尔对这种答话的分析。由此可交换的是同一内容的两种说法，不能由此倒转根据与所根据者的地位。
 
-## 散在现成情状中的条件与无关内容
+## 事物的内容散在现成条件中
 
-[GW 11，314–321 页](<https://hegel.idealismedition.com/text?work=gw-11#page-336>)
+[GW 11，317–320 页](<https://hegel.idealismedition.com/text?work=gw-11#page-336>)
 
 > vermischt mit Ausserwesentlichem
 
-一件事的条件散在许多现成情状之中，还混着无关的东西。下例先指定相关条件，检验两个场合只在这些方面相合时，条件齐备的判断能否沿用。
+同事物的根据相对，条件呈为外在的杂多。黑格尔说事物的全部内容在这里都有了，却还同不属于这件事的其他情状混在一起。
 
 ### 1686
 
-推论　[`transferConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L384)
+概念与条件　[`contentDispersedAmongConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L391)
 
-若两处在每一所需条件的有无上都相合，且前一处的所需条件已齐备，则后一处的所需条件也齐备。
+若事物的每个内容规定都见于某个条件并与此事相关，反过来条件中与此事有关的规定又都属于其内容，那么合起来正好得到事物的全部内容。凡不属于这一内容的规定，即使在某些条件里见到，也与此事无关。
 
 ~~~text
-∀(X, I : 𝒰) (need : I → Prop) (present : X → I → Prop) (x, y : X) . SameRelevant(need, present, x, y) ⟶ Complete(need, present, x) ⟶ Complete(need, present, y)
+∀(C, D : 𝒰) (condition : C → Prop) (contains, relevant : C → D → Prop) (content : D → Prop) . (∀(d : D) . content(d) ⟶ (∃(c : C) . condition(c) ∧ contains(c,d) ∧ relevant(c,d))) ⟶ (∀(c : C) (d : D) . condition(c) ⟶ contains(c,d) ⟶ relevant(c,d) ⟶ content(d)) ⟶ (∀(d : D) . content(d) ↔ (∃(c : C) . condition(c) ∧ contains(c,d) ∧ relevant(c,d))) ∧ (∀(d : D) . ¬content(d) ⟶ (∀(c : C) . condition(c) ⟶ contains(c,d) ⟶ ¬relevant(c,d)))
 ~~~
 
-**范围**　所需项目由参数选定。结论还没有说事情已发生。
+**范围**　前提分列内容齐备与相关性。这只是内容一面的对应。黑格尔另从根据一面说明事物的形式。
 
-## 性质的显现和规律
+## 现象中同规律共有的内容与形式的运动
 
-[GW 11，327–333、342–347 页](<https://hegel.idealismedition.com/text?work=gw-11#page-362>)
+[GW 11，345–346 页](<https://hegel.idealismedition.com/text?work=gw-11#page-363>)
 
-> Erscheinung
+> das Moment der sich selbst bewegenden Form
 
-一件东西在同其他东西的关联中表现其性质。若想把表现中保持的关系写作条件律，就要说明由结果到条件和由条件到结果各用什么。
+规律是现象自身的环节。现象有规律所含的规定，同时还在变换、转入对立面、返回统一。黑格尔在此用「静止的内容」说规律，将形式本身的运动留在现象一边。
 
 ### 1687
 
-推论　[`lawOfAppearance`](../../PhilosophyLean/HegelLogicSystem.lean#L395)
+概念与条件　[`lawWithinAppearance`](../../PhilosophyLean/HegelLogicSystem.lean#L404)
 
-设事情发生要求条件齐备，且齐备即足以发生。两场合在所需各项上的有无相合，发生与否也相合。
+若现象包含规律，又包含此时规律所没有的形式运动，且确有这种运动，就有现象所有而规律所无的规定。凡适用于现象全部规定的判断，也适用于规律中的规定。
 
 ~~~text
-∀(X, I : 𝒰) (need : I → Prop) (present : X → I → Prop) (occurs : X → Prop) . ConditionLaw(need, present, occurs) ⟶ (∀(x, y : X) . SameRelevant(need, present, x, y) ⟶ (occurs(x) ↔ occurs(y)))
+∀(D : 𝒰) (law, appearance, movement : D → Prop) . (∀(d : D) . law(d) ⟶ appearance(d)) ⟶ (∀(d : D) . movement(d) ⟶ appearance(d) ∧ ¬law(d)) ⟶ (∃(d : D) . movement(d)) ⟶ (∃(d : D) . appearance(d) ∧ ¬law(d)) ∧ (∀(p : D → Prop) . (∀(d : D) . appearance(d) ⟶ p(d)) ⟶ (∀(d : D) . law(d) ⟶ p(d)))
 ~~~
 
-**范围**　把两向都给作前提。没有从观察到的先后自动得到这个规律。
+**范围**　这里只就规律初被说成静止内容的地方立论。所多出的是形式的运动，不能只当作几条尚未收集的资料。
 
-## 整体与部分
+## 全体与部分互为条件
 
-[GW 11，354–359 页](<https://hegel.idealismedition.com/text?work=gw-11#page-372>)
+[GW 11，355–357 页](<https://hegel.idealismedition.com/text?work=gw-11#page-373>)
 
-> das Ganze
+> ohne Ganzes gibt es keine Theile
 
-部分既按其自身看，又在它们构成的整体中才算部分。以固定必要项目表考察缺失，所取是一个特定方向。
+全体以那些部分为自己的持存，部分之为部分又须有全体。说全体等于部分，已经是把这些部分合起来说。这个「合在一起」正用上了它们的统一。
 
 ### 1688
 
-推论　[`missingPart`](../../PhilosophyLean/HegelLogicSystem.lean#L402)
+概念与条件　[`wholeAndPartsConditionEachOther`](../../PhilosophyLean/HegelLogicSystem.lean#L416)
 
-给定双向条件律，某场合缺少一个必需项目，事情就不会在这里发生。
+作为此全体的部分与全体互为条件，则有全体恰在有其部分时。再假定全体和合起来的诸部分所含相同，而合起来即就统一而言，那么与全体内容相等的是诸部分的统一。
 
 ~~~text
-∀(X, I : 𝒰) (need : I → Prop) (present : X → I → Prop) (occurs : X → Prop) . ConditionLaw(need, present, occurs) ⟶ (∀(i : I) (x : X) . need(i) ⟶ ¬present(x, i) ⟶ ¬occurs(x))
+∀(P, D : 𝒰) (part : P → Prop) (whole : Prop) (inWhole, inPartsTogether, inUnity : D → Prop) . (whole ⟶ (∃(p : P) . part(p))) ⟶ (∀(p : P) . part(p) ⟶ whole) ⟶ (∀(d : D) . inWhole(d) ⟶ inPartsTogether(d)) ⟶ (∀(d : D) . inPartsTogether(d) ⟶ inWhole(d)) ⟶ (∀(d : D) . inPartsTogether(d) ↔ inUnity(d)) ⟶ (whole ↔ (∃(p : P) . part(p))) ∧ (∀(d : D) . inWhole(d) ↔ inUnity(d))
 ~~~
 
-**范围**　只用发生须具足的方向。没有给出哪些部分可替代、怎样组合，也未说明部分如何依整体而定。
+**范围**　相互依存本身还没有给出两边的内容相合。后一式调用两向的内容关系，点出「合在一起」已预用的统一。
 
-## 由外在表现读回内在
+## 全体与部分的统一起初还只是内在的
 
-[GW 11，359–369 页](<https://hegel.idealismedition.com/text?work=gw-11#page-383>)
+[GW 11，366–368 页](<https://hegel.idealismedition.com/text?work=gw-11#page-384>)
 
-> ein Inneres
+> das Verhältniß des Ganzen und der Theile
 
-从力与表现到内外，黑格尔还追问只算内在的东西为何恰有外在性。先试一种使表现足以读回内在的条件。
+黑格尔举正在论述的本质关系为例。还没有经过力的中介时，全体与部分的统一只在概念中，双方因而各自直接存在，显为外在的关系。
 
 ### 1689
 
-推论　[`manifestDifference`](../../PhilosophyLean/HegelLogicSystem.lean#L408)
+概念与条件　[`theRelationAtItsBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L429)
 
-如果有固定的读法从各项外在表现复得内在规定，两个内在规定不同的项就必表现得不同。
+全体与部分这初始的关系未曾经过力的中介，若因此统一只在内部，而这样的统一使双方仍彼此外在，则同一个关系的统一还只是内在的，双方却以外在方式存立。
 
 ~~~text
-∀(X, F, I : 𝒰) (inside : X → I) (outside : X → F) (read : F → I) . (∀(x : X) . read(outside(x)) = inside(x)) ⟶ (∀(x, y : X) . inside(x) ≠ inside(y) ⟶ outside(x) ≠ outside(y))
+∀(R : 𝒰) (initial, mediatedByForce, unityInnerOnly, sidesExternal : R → Prop) . (∀(r : R) . initial(r) ⟶ ¬mediatedByForce(r)) ⟶ (∀(r : R) . initial(r) ⟶ ¬mediatedByForce(r) ⟶ unityInnerOnly(r)) ⟶ (∀(r : R) . unityInnerOnly(r) ⟶ sidesExternal(r)) ⟶ (∀(r : R) . initial(r) ⟶ unityInnerOnly(r) ∧ sidesExternal(r))
 ~~~
 
-**范围**　一个内在规定可以有多种表现，反方向的差别没有保证。
+**范围**　内在说的是统一，外在说的是双方存立的方式。这是附释回看本质关系的开头，此后才说内外两种同一属于一个总体。
 
-## 表露中的否定性与自身活动
+## 方式作为绝对者自己的运动
 
-[GW 11，370–381 页](<https://hegel.idealismedition.com/text?work=gw-11#page-392>)
+[GW 11，374–375 页](<https://hegel.idealismedition.com/text?work=gw-11#page-392>)
 
-> Negativität
+> die reflectirende eigene Bewegung des Absoluten
 
-表露若只让另一方可以从中读回自身，还须问它的变化怎样是自己的活动。
+从绝对的同一到属性再到方式，看似把外来规定收回。黑格尔说开头那个静止的同一本身已是规定了的绝对者，亦即属性。到了方式，绝对者所示的便是它自己的活动。
 
 ### 1690
 
-反例　[`twoMovements`](../../PhilosophyLean/HegelLogicSystem.lean#L7566)
+推论　[`theModeAsTheAbsolutesOwnMovement`](../../PhilosophyLean/HegelLogicSystem.lean#L7121)
 
-在两值上保持原样地表露。内在、外在过程都保持不变可使两路一致，都逐步翻转也可使两路一致。保持与翻转确为不同的过程。
+若展开之初所取尚未反思的绝对同一本身就是属性，而属性又是绝对者自己的规定，那么展开一开始便已有来自绝对者自身的规定。不能把出发的规定都算作外来。
 
 ~~~text
-continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ id ≠ notᵦ
+∀(D : 𝒰) (stationaryIdentity, isAttribute, determinedWithin, startingPoint : D → Prop) . (∀(d : D) . stationaryIdentity(d) ⟶ isAttribute(d)) ⟶ (∀(d : D) . isAttribute(d) ⟶ determinedWithin(d)) ⟶ (∃(d : D) . startingPoint(d) ∧ stationaryIdentity(d)) ⟶ (∃(d : D) . startingPoint(d) ∧ isAttribute(d) ∧ determinedWithin(d)) ∧ ¬(∀(d : D) . startingPoint(d) ⟶ ¬determinedWithin(d))
 ~~~
 
-**范围**　每次都能读回，仍需另给过程。这个例子不足以概括黑格尔对斯宾诺莎或莱布尼茨的整个评议。
+**范围**　取第 375 页第三层理由，说明开头的规定来自哪里。后面说方式是自身的显示，还用到前文对方式的分析。
 
-## 实在的可能性所依的全部条件
+## 实在可能性已有现实的条件
 
-[GW 11，381–393 页](<https://hegel.idealismedition.com/text?work=gw-11#page-403>)
+[GW 11，386–388 页](<https://hegel.idealismedition.com/text?work=gw-11#page-404>)
 
-> Umstände, Bedingungen einer Sache
+> Wenn alle Bedingungen einer Sache vollständig vorhanden sind
 
-实在的可能性涉及事情所处的全部情形。下例把有关情状固定，检验在这些条件下所得的必然性。
+就实在可能性说，呈在眼前的是同这件事相关的实际情状。若所需条件已经齐备，事情就进入现实。黑格尔说在这些条件之下不能另有别的结果。
 
 ### 1691
 
-概念与条件　[`realPossibility`](../../PhilosophyLean/HegelLogicSystem.lean#L420)
+概念与条件　[`actualityOfTheFullConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L441)
 
-在发生与条件齐备互为充分必要条件的设定下，某处条件齐备，恰在一切与该处相关条件有无相同的场合都发生时。
+若所需条件齐备就使事情成为现实，且这里已经齐备，那么事情在这里成为现实。在所需条件的有无与这里相同的任何场合，它也成为现实。
 
 ~~~text
-∀(X, I : 𝒰) (need : I → Prop) (present : X → I → Prop) (occurs : X → Prop) . ConditionLaw(need, present, occurs) ⟶ (∀(x : X) . Complete(need, present, x) ↔ RelativeNecessity(need, present, occurs, x))
+∀(I, X : 𝒰) (condition : I → Prop) (present : X → I → Prop) (actual : X → Prop) (here : X) . (∀(x : X) . (∀(i : I) . condition(i) ⟶ present(x,i)) ⟶ actual(x)) ⟶ (∀(i : I) . condition(i) ⟶ present(here,i)) ⟶ actual(here) ∧ (∀(y : X) . (∀(i : I) . condition(i) ⟶ (present(here,i) ↔ present(y,i))) ⟶ actual(y))
 ~~~
 
-**范围**　反推要把原处本身也算进去。这一读法没有说明条件自身从哪里来。
+**范围**　「条件齐备则成为现实」是本段前提。只固定此事的条件，混杂其间的别种情状可以改变。
+
+## 实在必然性从偶然者出发
+
+[GW 11，388–389 页](<https://hegel.idealismedition.com/text?work=gw-11#page-405>)
+
+> sie hat an dem Zufälligen ihren Ausgangspunkt
+
+在这些条件下必然的事，仍从尚未由它自身设定的现成情状出发。黑格尔称这种必然性为相对的，又说它在另一种关系中仍是偶然的。
 
 ### 1692
 
-反例　[`necessityStillRelative`](../../PhilosophyLean/HegelLogicSystem.lean#L428)
+概念与条件　[`contingentPointOfDeparture`](../../PhilosophyLean/HegelLogicSystem.lean#L452)
 
-只用一个必需条件便可使双向条件律成立，结果在保持真标记处条件的所有场合成立，却在假标记处不成立。
+条件齐备足以使事情成为现实，眼前的条件也已齐备。若其中一个不可少的条件在另一处可以没有，则保持同样条件之处必有此事，而另有不同的情形并无此事。
 
 ~~~text
-∃(n : 𝟙 → Prop) (p : 𝔹 → 𝟙 → Prop) (a : 𝔹 → Prop) . ConditionLaw(n, p, a) ∧ RelativeNecessity(n, p, a, true) ∧ ¬a(false)
+∀(I, X : 𝒰) (condition : I → Prop) (present : X → I → Prop) (actual : X → Prop) (here : X) . (∀(x : X) . (∀(i : I) . condition(i) ⟶ present(x,i)) ⟶ actual(x)) ⟶ (∀(i : I) . condition(i) ⟶ present(here,i)) ⟶ (∃(i : I) . condition(i) ∧ (∀(x : X) . actual(x) ⟶ present(x,i)) ∧ (∃(z : X) . ¬present(z,i))) ⟶ (∀(y : X) . (∀(i : I) . condition(i) ⟶ (present(here,i) ↔ present(y,i))) ⟶ actual(y)) ∧ (∃(z : X) . ¬actual(z) ∧ z ≠ here)
 ~~~
 
-**范围**　假标记处缺了条件。固定条件的必然未遍及所有场合。
+**范围**　把出发点的偶然性具体读成一个必要条件容许缺失。这个变动另有前提，原文「另一种关系」的含义宽于这个情形。
 
-## 因果的返回与概念
+## 雨与湿所说的是同一水
 
-[GW 11，394–409 页至 GW 12，11–16 页](<https://hegel.idealismedition.com/text?work=gw-11#page-425>)
+[GW 11，398–399 页](<https://hegel.idealismedition.com/text?work=gw-11#page-416>)
 
-> Die Wechselwirkung
+> dasselbe Wasser
 
-原因作用于另一端，结果又回到原因。若只把相互作用记作图中的关系，就须另问有后继、会返回和返回可逆之间各差了哪些条件。
+黑格尔先说原因只有发生作用才是原因。再取有限因果关系，雨是原因，湿是结果。同一水作为雨是独立的一物，作为湿则成了别物的规定。
 
 ### 1693
 
-推论　[`reciprocal`](../../PhilosophyLean/HegelLogicSystem.lean#L443)
+概念与条件　[`theSameWaterAsRainAndWetness`](../../PhilosophyLean/HegelLogicSystem.lean#L466)
 
-若 x 作用于 y，y 也作用于 x，则从 x 和从 y 出发各有一条两步返回自身的路。
+雨作为一物独立存在，湿作为别物的规定。若这两种形式相异而所说的是同一水，则雨与湿有别，二者却有同一水为内容。只就这个水所作的判断在两种形式下相合。
 
 ~~~text
-∀(X : 𝒰) (r : X → X → Prop) (x, y : X) . r(x, y) ⟶ r(y, x) ⟶ Through(r, r, x, x) ∧ Through(r, r, y, y)
+∀(W, F : 𝒰) (water : F → W) (independent, propertyOfAnother : F → Prop) (rain, wetness : F) . water(rain) = water(wetness) ⟶ independent(rain) ⟶ propertyOfAnother(wetness) ⟶ (∀(f : F) . propertyOfAnother(f) ⟶ ¬independent(f)) ⟶ rain ≠ wetness ∧ (∃(w : W) . water(rain) = w ∧ water(wetness) = w) ∧ (∀(p : W → Prop) . p(water(rain)) ↔ p(water(wetness)))
 ~~~
 
-**范围**　没有指定两项有别。也没有从普通因果关系推出第二向。
+**范围**　分开水与说水的形式。同一内容是黑格尔对这个例子的解释。
+
+## 反作用恰好针对先前的原因
+
+[GW 11，406–407 页](<https://hegel.idealismedition.com/text?work=gw-11#page-423>)
+
+> gegen die erste wirkende Ursache
+
+受作用的实体成为原因。它在自己内扬弃的，正是最先那个原因的作用。因而反作用又及于那一个原因，使先前主动的一方成了受作用的一方。
 
 ### 1694
 
-反例　[`serialWithoutReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L447)
+概念与条件　[`reactionAgainstTheFirstCause`](../../PhilosophyLean/HegelLogicSystem.lean#L477)
 
-自然数上有一种关系，每项都有后继，却没有任何项能沿它两步回到自身。
+若受作用的一方在自身中扬弃先前原因所生的那个作用，这又构成对该原因的反作用，那么受作用者也成为原因，最先施加作用的实体又是反作用的承受者。
 
 ~~~text
-∃(r : ℕ → ℕ → Prop) . (∀(x : ℕ) . ∃(y : ℕ) . r(x, y)) ∧ (∀(x : ℕ) . ¬Through(r, r, x, x))
+∀(S, E : 𝒰) (acts : S → S → E → Prop) (cancels : S → E → Prop) (reacts : S → S → Prop) (cause, passive : S → Prop) . (∀(a, b : S) (e : E) . acts(a,b,e) ⟶ passive(b) ∧ cancels(b,e)) ⟶ (∀(a, b : S) (e : E) . acts(a,b,e) ⟶ cancels(b,e) ⟶ reacts(b,a)) ⟶ (∀(b, a : S) . reacts(b,a) ⟶ cause(b) ∧ passive(a)) ⟶ (∀(a, b : S) (e : E) . acts(a,b,e) ⟶ passive(b) ∧ cause(b) ∧ reacts(b,a) ∧ passive(a))
 ~~~
 
-**范围**　例子排除了两步返回。定理只提出这一长度的要求。
+**范围**　两次都指同一个作用。由扬弃它到反作用针对原来的原因，取有条件的因果关系这一段的说明为前提。
+
+## 相互作用中必然性的显露
+
+[GW 11，407–409 页](<https://hegel.idealismedition.com/text?work=gw-11#page-426>)
+
+> daß nur ihre noch innre Identität manifestirt wird
+
+两个实体不再各守原来的主动或被动地位。相互作用把原因在作用中同自身的关系表现出来。黑格尔说必然性那还在内部的同一至此才显露出来，它正是在这里成为自由。
 
 ### 1695
 
-推论　[`uniqueReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L7585)
+概念与条件　[`necessityRevealedInReciprocity`](../../PhilosophyLean/HegelLogicSystem.lean#L7163)
 
-若先从表现返回、再表现能还原每个表现，又有一种读法能由表现还原每个起点，则两种返回对每个表现给出同一项。
+若相互作用使原因在作用中同自己相联系，并扬弃双方单纯外在的存立，由此显露必然性内部的同一，而这种显露就是必然性成为自由，那么在相互作用中便有这种自身关系、同一的显露和自由。
 
 ~~~text
-∀(X, A : 𝒰) (f : X → A) (g, h : A → X) . (∀(a : A) . f(g(a)) = a) ⟶ (∀(x : X) . h(f(x)) = x) ⟶ (∀(a : A) . g(a) = h(a))
+∀(R : 𝒰) (reciprocal, causeRelatesToSelf, merelyExternal, innerIdentityManifest, free : R → Prop) . (∀(r : R) . reciprocal(r) ⟶ causeRelatesToSelf(r) ∧ ¬merelyExternal(r)) ⟶ (∀(r : R) . causeRelatesToSelf(r) ⟶ ¬merelyExternal(r) ⟶ innerIdentityManifest(r)) ⟶ (∀(r : R) . innerIdentityManifest(r) ⟶ free(r)) ⟶ (∀(r : R) . reciprocal(r) ⟶ causeRelatesToSelf(r) ∧ innerIdentityManifest(r) ∧ free(r))
 ~~~
 
-**范围**　共用同一个去程函数。单有一个回路给不出这些反演条件，更未由此推得自由。
+**范围**　把必然性的显露读作自由，取自向概念过渡的原句。这里的自由专指这一环节。
 
-## 划分的完整性与各个种之间的排他关系
+## 选言判断中各个种彼此排斥并穷尽全属
 
-[1816 年《逻辑学》概念论，GW 12，32–52、80–83 页](<https://hegel.idealismedition.com/text?work=gw-12#page-86>)
+[GW 12，37–38、80–83 页](<https://hegel.idealismedition.com/text?work=gw-12#page-86>)
 
-> subjective Vollständigkeit
+> Entweder Oder schließt jede weitere aus
 
-已经发现了这些种，与用「非此即彼」排尽别的种之间有距离。此处把属种关系中的覆盖、属内性、相互排他逐一列作条件。
+已发现的种彼此排斥，还须说明不会再有别的种，才能说「非此即彼」。黑格尔又从属自身的区别原则说明这种完整性。
 
 ### 1696
 
-推论　[`uniqueSpecies`](../../PhilosophyLean/HegelLogicSystem.lean#L470)
+推论　[`uniqueSpecies`](../../PhilosophyLean/HegelLogicSystem.lean#L505)
 
-若属内各项都有所归种，各种只在属内且彼此排他，则每个属内个体恰归入一个种。
+若属内各项都有所归的种，各种只在属内且彼此排他，则每个属内个体恰归入一个种。
 
 ~~~text
 ∀(X, S : 𝒰) (genus : X → Prop) (species : S → X → Prop) . Division(genus, species) ⟶ (∀(x : X) . genus(x) ⟶ (∃(s : S) . species(s, x) ∧ (∀(t : S) . species(t, x) ⟶ t = s)))
 ~~~
 
-**范围**　这一步只需覆盖和排他。不能由此证明种已列全，也没有规定每种都有实例。
+**范围**　证明用到穷尽和排他。原文区别已经发现的种和出于属自身原则的划分，这里将穷尽另列为前提。
 
-## 玫瑰不红，玫瑰不是象
+## 民事争讼与犯罪中的否定
 
-[GW 12，68–71 页](<https://hegel.idealismedition.com/text?work=gw-12#page-73>)
+[GW 12，68–70 页](<https://hegel.idealismedition.com/text?work=gw-12#page-75>)
 
-> die Rose ist nicht roth
+> die allgemeine Sphäre, das Recht
 
-否定玫瑰为红仍保留颜色这一范围。第 70 页列出玫瑰不是象、知性不是桌子等说法。黑格尔称这些话虽正确却荒谬无味，继而说它们连判断也算不上。下例只比较共同领域的保留与失去。
+民事争讼中，否认的是此物归对方所有，争的一方仍承认对方若有权利，这东西便应归他。犯罪的例子中，被否定的还包括法本身。
 
 ### 1697
 
-推论　[`negationInSphere`](../../PhilosophyLean/HegelLogicSystem.lean#L476)
+概念与条件　[`denialOfATitleAndOfRight`](../../PhilosophyLean/HegelLogicSystem.lean#L512)
 
-在给定的完整划分下，一个属内项不在指定种，就在某个别种。若连属也不在，则一切列出的种都不在。
+民事争讼与犯罪这两例都否定了一项具体权利主张。若否定法本身就排除对法的承认，则前者仍承认法，后者不承认，两种行为有别。
 
 ~~~text
-∀(X, S : 𝒰) (genus : X → Prop) (species : S → X → Prop) . Division(genus, species) ⟶ (∀(s : S) (x : X) . (genus(x) ⟶ ¬species(s, x) ⟶ (∃(t : S) . t ≠ s ∧ species(t, x))) ∧ (¬genus(x) ⟶ (∀(t : S) . ¬species(t, x))))
+∀(A : 𝒰) (civilDispute, crime, deniesClaim, acknowledgesRight, deniesRight : A → Prop) . (∀(a : A) . civilDispute(a) ⟶ deniesClaim(a) ∧ acknowledgesRight(a)) ⟶ (∀(a : A) . crime(a) ⟶ deniesClaim(a) ∧ deniesRight(a)) ⟶ (∀(a : A) . deniesRight(a) ⟶ ¬acknowledgesRight(a)) ⟶ (∀(a, b : A) . civilDispute(a) ⟶ crime(b) ⟶ deniesClaim(a) ∧ deniesClaim(b) ∧ acknowledgesRight(a) ∧ ¬acknowledgesRight(b) ∧ a ≠ b)
 ~~~
 
-**范围**　第一句有属内前提。第二句只说明此表的项都不适用，无从确定另一领域有何规定。
+**范围**　这里限于黑格尔用来说明否定判断和否定的无限判断的两例。「法」译这两例所共指的一般领域 Recht。
 
-## 反思判断从个别走向全体
+## 从「这个」到「一些人」
 
-[GW 12，71–81 页](<https://hegel.idealismedition.com/text?work=gw-12#page-80>)
+[GW 12，72–74 页](<https://hegel.idealismedition.com/text?work=gw-12#page-78>)
 
-> die Allheit
+> Einige Caji
 
-反思判断从个别推向全体，还得问全体若只是把一个又一个个别合起来，普遍性如何取得。
+从单称判断过渡到特称，主词由「这个」扩大到「一些」。盖乌斯这个专名只指这一个人，因而「一些」还得有「人」一类的普遍内容。
 
 ### 1698
 
-反例　[`oneSubjectDoesNotExhaust`](../../PhilosophyLean/HegelLogicSystem.lean#L486)
+概念与条件　[`notSeveralCaiuses`](../../PhilosophyLean/HegelLogicSystem.lean#L527)
 
-可有一个属和一个性质，某个体同时具备二者，却没有该属每个体都具备该性质的关系。
+人中若有一组含两个相异的项，其中至少有一人不是盖乌斯。不能让两个不同的主词都指盖乌斯本人。
 
 ~~~text
-∃(g, q : 𝔹 → Prop) . (∃(x : 𝔹) . g(x) ∧ q(x)) ∧ ¬Requires(g, q)
+∀(X : 𝒰) (person : X → Prop) (caius : X) . (∀(group : X → Prop) . (∀(x : X) . group(x) ⟶ person(x)) ⟶ (∃(x, y : X) . group(x) ∧ group(y) ∧ x ≠ y) ⟶ (∃(z : X) . group(z) ∧ person(z) ∧ z ≠ caius)) ∧ ¬(∃(x, y : X) . x = caius ∧ y = caius ∧ x ≠ y)
 ~~~
 
-**范围**　该项只反驳由一个例子推广的推法，没有论证所给性质与属不相容。
+**范围**　专名只指原文这一个人。这里把「一些这些」按原文的复数来读，未规定通常逻辑的特称量词至少要有几个实例。
 
-## 这样的房子是好的
+## 如此构造的房子与它所应是的样子
 
-[GW 12，84–89 页](<https://hegel.idealismedition.com/text?work=gw-12#page-92>)
+[GW 12，85–88 页](<https://hegel.idealismedition.com/text?work=gw-12#page-92>)
 
 > das Haus so und so beschaffen ist gut
 
-判断中指明房子有怎样的构造，才问这些规定同房子应当怎样有何关系。模型用各个种的必要条件来试。
+开头只断言「这座房子不好」。要断定房子好不好，还须看它究竟怎样构造。到了必然判断（apodiktisches Urteil），主词同时指明它应当是什么和实有何种性状，后者给评断以根据。
 
 ### 1699
 
-推论　[`assessmentFails`](../../PhilosophyLean/HegelLogicSystem.lean#L497)
+概念与条件　[`theHouseAsItOughtToBe`](../../PhilosophyLean/HegelLogicSystem.lean#L544)
 
-给完整划分及个体的所属种，若个体缺了该种标准要求的一项，就找不到它所归的另一个或同一个种使它满足该种的全部要求。
+若把「好」读作实际性状具备一切应有规定，那么说房子不合这一评断，就等于有某项应有规定在它身上缺少。
 
 ~~~text
-∀(X, I, S : 𝒰) (present : X → I → Prop) (genus : X → Prop) (species : S → X → Prop) . Division(genus, species) ⟶ (∀(s : S) (x : X) . species(s, x) ⟶ (∀(norm : S → I → Prop) (i : I) . norm(s, i) ⟶ ¬present(x, i) ⟶ ¬(∃(t : S) . species(t, x) ∧ Adequate(norm, present, t, x))))
+∀(H, D : 𝒰) (ought, actual : H → D → Prop) (good : H → Prop) . (∀(h : H) . good(h) ↔ (∀(d : D) . ought(h,d) ⟶ actual(h,d))) ⟶ (∀(h : H) . (¬good(h) ↔ (∃(d : D) . ought(h,d) ∧ ¬actual(h,d))))
 ~~~
 
-**范围**　须由实际所属来选标准。缺项已使评价落空，只用划分的排他性，未规定好房子的具体要求。
+**范围**　把合乎概念具体读成应有的规定逐项得到满足，是这里采用的解释。从并不全备到指出有一项欠缺，用了经典反证。
 
-## 推论的中项
+## 第一格中的人、盖乌斯和有死
 
-[GW 12，90–105 页](<https://hegel.idealismedition.com/text?work=gw-12#page-100>)
+[GW 12，93–95 页](<https://hegel.idealismedition.com/text?work=gw-12#page-100>)
 
 > Cajus ist ein Mensch
 
-以人作中项，从一切人皆有死和盖乌斯是人得出他有死。改让个别者作中项，须分辨两个规定在这个别者身上的共现与两规定之间普遍的联结。
+一切人都有死，盖乌斯是人，所以盖乌斯有死。「人」在一处被述说，在另一处承受谓词。黑格尔还说，事物的理性不会自己先排出两个分立的前提，再添上第三句话。
 
 ### 1700
 
-推论　[`firstFigure`](../../PhilosophyLean/HegelLogicSystem.lean#L507)
+推论　[`firstFigure`](../../PhilosophyLean/HegelLogicSystem.lean#L558)
 
 若 x 在某种内，且该种的每一项都满足 q，则 x 满足 q。
 
@@ -4134,359 +5182,423 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 ∀(X, S : 𝒰) (species : S → X → Prop) (x : X) (s : S) (q : X → Prop) . species(s, x) ⟶ Requires(species(s), q) ⟶ q(x)
 ~~~
 
-**范围**　仅使用归种和一个全称前提，尚未说明为何这项种别同 q 有必然联系。
+**范围**　取原文分句写出的形式。以人为中项的这次推论直接使用全称大前提，尚未说明这种联系的必然性。
+
+## 个别者作中项所得的特称结论
+
+[GW 12，99–102 页](<https://hegel.idealismedition.com/text?work=gw-12#page-106>)
+
+> der Medius Terminus ist daher beydemal subsumirt
+
+黑格尔所称第二格，照通常次序列作第三格。个别者两次受涵摄，同一主词承受两个谓词。把这种联系倒过来用，结论只能限于特称。
 
 ### 1701
 
-反例　[`singularMiddleFails`](../../PhilosophyLean/HegelLogicSystem.lean#L511)
+概念与条件　[`oneIndividualMediatesAParticularConclusion`](../../PhilosophyLean/HegelLogicSystem.lean#L563)
 
-有两个关于自然数的规定，某个数兼有二者，但由哪一个都不能普遍推出另一个。
+同一个别者受 B 和 A 涵摄，便有某个 B 是 A，也有某个 A 是 B。不能说凡 B 都不是 A。
 
 ~~~text
-∃(p, q : ℕ → Prop) . (∃(x : ℕ) . p(x) ∧ q(x)) ∧ ¬Requires(p, q) ∧ ¬Requires(q, p)
+∀(X : 𝒰) (b, a : X → Prop) (e : X) . b(e) ⟶ a(e) ⟶ (∃(x : X) . b(x) ∧ a(x)) ∧ (∃(x : X) . a(x) ∧ b(x)) ∧ ¬(∀(x : X) . b(x) ⟶ ¬a(x))
 ~~~
 
-**范围**　共同实例给出存在联系，反例保留了该实例。
+**范围**　这里只取特称结论肯定的一面。若按第 73 页的说法另含并非一切，仍须说明那一否定从哪里来。
+
+## 数学推论中同一个第三项
+
+[GW 12，104–105 页](<https://hegel.idealismedition.com/text?work=gw-12#page-109>)
+
+> Wenn zwey Dinge oder Bestimmungen einem Dritten gleich sind
+
+两物或两规定各与同一个第三项相等，它们也彼此相等。黑格尔说这里抽去了质的差别。用三角形和正方形相等举例，相等说的是大小。
 
 ### 1702
 
-推论　[`quantityOnly`](../../PhilosophyLean/HegelLogicSystem.lean#L518)
+推论　[`quantityOnly`](../../PhilosophyLean/HegelLogicSystem.lean#L571)
 
-两项的量各等于同一个中项的量，则两项的量相等。
+两项的量各等于同一中项的量，则两项的量相等。
 
 ~~~text
 ∀(X : 𝒰) (size : X → ℕ) (x, y, m : X) . size(x) = size(m) ⟶ size(y) = size(m) ⟶ size(x) = size(y)
 ~~~
 
-**范围**　只把所量数值放入等式。关于东西本身是否同一，式中没有条件。
+**范围**　以自然数记量，结论只及于大小。第 105 页的三角形、正方形各自的形状保留区别。
 
-## 中项写成所有个别者
+## 归纳中的全体仍待完成
 
-[GW 12，111–115 页](<https://hegel.idealismedition.com/text?work=gw-12#page-119>)
+[GW 12，113–115 页](<https://hegel.idealismedition.com/text?work=gw-12#page-119>)
 
-> Alle Einzelne
+> die Wahrnehmung zugestandenermaßen nicht vollendet ist
 
-归纳用被检的个别者承载推论。以下把可推广的判断范围放大到任意谓词，再考察遗漏一项时的后果。
+逐个知觉归拢为经验时，中项本该包括全体。黑格尔说知觉尚未完成却承认这种经验有效，已预先相信不会遇到相反的例子。
 
 ### 1703
 
-概念与条件　[`inductionCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L522)
+概念与条件　[`inductionAndTheRemainingCases`](../../PhilosophyLean/HegelLogicSystem.lean#L576)
 
-任意判断只要在该属已见的各项上成立，就在整个属内成立，恰在该属各项都已见时。
+若已知觉到的属内个体都有这项标志，那么说全属都有它，便等于说未被知觉到的属内个体中没有缺少它的。
 
 ~~~text
-∀(X : 𝒰) (seen, g : X → Prop) . (∀(p : X → Prop) . (∀(x : X) . g(x) ⟶ seen(x) ⟶ p(x)) ⟶ Requires(g, p)) ↔ Requires(g, seen)
+∀(X : 𝒰) (genus, perceived, mark : X → Prop) . (∀(x : X) . genus(x) ⟶ perceived(x) ⟶ mark(x)) ⟶ ((∀(x : X) . genus(x) ⟶ mark(x)) ↔ ¬(∃(x : X) . genus(x) ∧ ¬perceived(x) ∧ ¬mark(x)))
 ~~~
 
-**范围**　反向可取「已经见过」本身作判断。若另限可推广的性质，或只求一定可信程度，不受这个结论直接支配。
+**范围**　固定这个属和这项标志。由没有反例到全称结论用经典反证。式中写出对尚未见到的场合所负担的断言。
 
-## 类比中已经相似的标志与所推的规定
+## 地球作为这个天体和作为天体一般
 
-[GW 12，115–121 页](<https://hegel.idealismedition.com/text?work=gw-12#page-121>)
+[GW 12，115–117 页](<https://hegel.idealismedition.com/text?work=gw-12#page-122>)
 
-> in einigen Merkmahlen ähnlich
+> die Erde als Weltkörper überhaupt
 
-类比若只说几处相似，不能交代为何所比的规定也该相同。以条件律给出一种足够强的根据。
+类比推论以有居民的地球为中项，又说月球也是一个这样的地球。黑格尔追究地球有居民这一规定究竟出于天体一般的本性，还是出于这个天体的特殊性。
 
 ### 1704
 
-推论　[`groundedAnalogy`](../../PhilosophyLean/HegelLogicSystem.lean#L529)
+概念与条件　[`theEarthAsIndividualAndAsGenus`](../../PhilosophyLean/HegelLogicSystem.lean#L590)
 
-若有双向条件律，两项在每个所需条件上同具同缺，且第一项有结果，则第二项也有该结果。
+地球有居民，地球和月球同属。若能从地球有居民追到属上的一个规定，而凡属具此规定的个体便有居民，那么月球以及同属的任何个体都有居民。
 
 ~~~text
-∀(X, I : 𝒰) (need : I → Prop) (present : X → I → Prop) (occurs : X → Prop) . ConditionLaw(need, present, occurs) ⟶ (∀(x, y : X) . SameRelevant(need, present, x, y) ⟶ occurs(x) ⟶ occurs(y))
+∀(X, G : 𝒰) (kind : X → G) (inhabited : X → Prop) (earth, moon : X) . inhabited(earth) ⟶ kind(earth) = kind(moon) ⟶ (∃(ground : G → Prop) . (inhabited(earth) ⟶ ground(kind(earth))) ∧ (∀(x : X) . ground(kind(x)) ⟶ inhabited(x))) ⟶ inhabited(moon) ∧ (∀(x : X) . kind(x) = kind(earth) ⟶ inhabited(x))
 ~~~
 
-**范围**　挑选相关条件和证明其足够的工作都在前提中。相似的地方多没有替代它们。
+**范围**　第三个前提写出这次类比要成立所需的属的根据。黑格尔说，这个前提在类比中尚未确定。
 
-## 选言推论和对象性
+## 选言推论从排除其他种到肯定这一种
 
-[GW 12，121–129 页](<https://hegel.idealismedition.com/text?work=gw-12#page-129>)
+[GW 12，81、124–125 页](<https://hegel.idealismedition.com/text?work=gw-12#page-129>)
 
-> im disjunctiven Schlusse
+> Also ist es B
 
-按自己的各个种完整展开的普遍者，允许借排除作断定。下一段转到概念与对象性，提到从神的概念到其定在的证明，并追问说的究竟是哪一种有。
+A 或为 B 或为 C 或为 D。若 A 不是 C 也不是 D，它就是 B。原文还反过来，从 A 是 B 推出 A 既不是 C 也不是 D。
 
 ### 1705
 
-推论　[`disjunctive`](../../PhilosophyLean/HegelLogicSystem.lean#L534)
+推论　[`disjunctive`](../../PhilosophyLean/HegelLogicSystem.lean#L603)
 
-给定完整划分，种别可判同一。属内一项若不落入指定种以外任何一种，就落入该种，并具备该种所要求的任一性质。
+给定完整划分且种的同一可以判定。属内一项若不落入指定种以外的种，就属于指定种，并具备由这一种普遍断定的性质。
 
 ~~~text
 ∀(X, S : 𝒰) (genus : X → Prop) (species : S → X → Prop) . Division(genus, species) ⟶ (∀(x : X) (s : S) (inst : DecidableEq(S)) . genus(x) ⟶ (∀(t : S) . t ≠ s ⟶ ¬species(t, x)) ⟶ (∀(q : X → Prop) . Requires(species(s), q) ⟶ species(s, x) ∧ q(x)))
 ~~~
 
-**范围**　至少属于某种来自穷尽前提。排除列外可能性的工作无法由排除列内各项自动完成。
+**范围**　第一步用到至少有一种适用。末一步再把所得种别用作第一格的中项，是同前面推论的衔接。
+
+## 从作为中认识活的神
+
+[GW 12，127–129 页](<https://hegel.idealismedition.com/text?work=gw-12#page-133>)
+
+> nur in seinem Thun erkannt
+
+说从神的概念到它的有，黑格尔先说明在判断中仅以名称和谓词规定对象所达到的程度。接着说，从神的作为中才引出所谓属性，其中也包含它的有。
 
 ### 1706
 
-反例　[`noSensoryInstance`](../../PhilosophyLean/HegelLogicSystem.lean#L7734)
+概念与条件　[`knowingTheLivingGodInHisWorks`](../../PhilosophyLean/HegelLogicSystem.lean#L7392)
 
-可以在单元素域中用函数为每项恰好指定一个真假标号，确实都有标号，却没有任何一项被记作已感知。
+若称为神的属性的规定各从某一作为中显出，而作为中又包含神的有，则对每项这样的属性，都有一个作为同时显出该属性并包含神的有。
 
 ~~~text
-∃(p : 𝟙 → 𝔹 → Prop) (f : 𝟙 → 𝔹) (recorded : 𝟙 → Prop) . (∀(x : 𝟙) (i : 𝔹) . p(x, i) ↔ f(x) = i) ∧ (∀(x : 𝟙) . ∃(i : 𝔹) . p(x, i)) ∧ ¬(∃(x : 𝟙) . recorded(x))
+∀(W, D : 𝒰) (work : W → Prop) (revealedIn : D → W → Prop) (divineAttribute : D → Prop) (beingIn : W → Prop) . (∀(d : D) . divineAttribute(d) ⟶ (∃(w : W) . work(w) ∧ revealedIn(d,w))) ⟶ (∀(w : W) . work(w) ⟶ beingIn(w)) ⟶ (∀(d : D) . divineAttribute(d) ⟶ (∃(w : W) . work(w) ∧ revealedIn(d,w) ∧ beingIn(w)))
 ~~~
 
-**范围**　记作已感知是另一个谓词。模型只显示函数取值不保证感性登记，未把黑格尔说的对象性等同于感知。
+**范围**　把第 128 页关于从作为中认识的说法列作前提。下一页所说按外在感觉经验取有，另有特定含义。
 
-## 机械过程中规定在客体之间的传递
+## 传达的同一规定在客体中分殊
 
-[GW 12，133–146 页](<https://hegel.idealismedition.com/text?work=gw-12#page-144>)
+[GW 12，137–139 页](<https://hegel.idealismedition.com/text?work=gw-12#page-144>)
 
-> Mittheilung
+> die Particularisation derselben
 
-机械过程中一个规定由一个客体传到另一个。在这个限度内可用两段承接，分段考察什么条件到了下一项。
+法律、习俗可以通行于许多人，运动、热等也可以传给各物。就传达说，一物的规定取得普遍形式。就分配说，原来独占这规定的一物自身也成为一种特殊的承受者。
 
 ### 1707
 
-推论　[`communication`](../../PhilosophyLean/HegelLogicSystem.lean#L555)
+概念与条件　[`communicationAndParticularization`](../../PhilosophyLean/HegelLogicSystem.lean#L617)
 
-若第一种联系把起始规定传成中间规定，第二种联系又从中间规定传成末项规定，那么经过同一中项的复合联系总从起始规定传到末项规定。
+若传出者有这一规定，接受者得到普遍形式与之相同的规定，则有同一普遍者分别在双方的规定中表现出来。
 
 ~~~text
-∀(X : 𝒰) (r, s : X → X → Prop) (p, q, t : X → Prop) . Carries(r, p, q) ⟶ Carries(s, q, t) ⟶ Carries(Through(r, s), p, t)
+∀(X, D, U : 𝒰) (bears : X → D → Prop) (form : D → U) (communicated : X → X → D → Prop) . (∀(x, y : X) (d : D) . communicated(x,y,d) ⟶ bears(x,d)) ⟶ (∀(x, y : X) (d : D) . communicated(x,y,d) ⟶ (∃(e : D) . bears(y,e) ∧ form(e) = form(d))) ⟶ (∀(x, y : X) (d : D) . communicated(x,y,d) ⟶ (∃(u : U) . (∃(e : D) . bears(x,e) ∧ form(e) = u) ∧ (∃(f : D) . bears(y,f) ∧ form(f) = u)))
 ~~~
 
-**范围**　没有答应每一处都能找到中项。若没有路，沿全部路的保证仍然成立。
+**范围**　把各物承受的特殊规定与规定的普遍形式分开。传达中普遍形式保持同一，是这一读法所用的前提。
 
-## 化学过程里的中性
+## 中性产物中成分的性质与能力
 
-[GW 12，148–153 页](<https://hegel.idealismedition.com/text?work=gw-12#page-156>)
+[GW 12，149–151 页](<https://hegel.idealismedition.com/text?work=gw-12#page-155>)
 
-> ruhige Neutralität
+> die Fähigkeit ihrer vorigen Selbstständigkeit und Spannung
 
-在产物中原来有别的两端归于中性，中性本身后来又成为再现对立的可能性。取某一项规定，检查它是否原样传下去。
+化学过程中相互补足的双方在产物中失去张力，随之失去仅在张力中才有的性质。各成分仍保有恢复先前独立性和张力的能力。这一点使中性产物能成为第二个过程的中项。
 
 ### 1708
 
-推论　[`neutralization`](../../PhilosophyLean/HegelLogicSystem.lean#L562)
+推论　[`theIngredientsOfANeutralProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L629)
 
-起点有某规定，有一次所考察的过程把它带到没有这项规定的终点，则该过程并不普遍保留此规定。
+若中性产物的成分不再处于张力中而仍能恢复它，凡特属于张力状态的性质又以现实的张力为条件，那么各成分虽有恢复的能力，却已失去所有这类性质。
 
 ~~~text
-∀(X : 𝒰) (r : X → X → Prop) (p : X → Prop) (x, z : X) . p(x) ⟶ r(x, z) ⟶ ¬p(z) ⟶ ¬Carries(r, p, p)
+∀(I, P, D : 𝒰) (ingredient, tense, canRecover : I → P → Prop) (neutral : P → Prop) (characteristic : D → Prop) (exhibits : I → P → D → Prop) . (∀(p : P) (i : I) . neutral(p) ⟶ ingredient(i,p) ⟶ ¬tense(i,p) ∧ canRecover(i,p)) ⟶ (∀(i : I) (p : P) (d : D) . characteristic(d) ⟶ exhibits(i,p,d) ⟶ tense(i,p)) ⟶ (∀(p : P) (i : I) . neutral(p) ⟶ ingredient(i,p) ⟶ canRecover(i,p) ∧ (∀(d : D) . characteristic(d) ⟶ ¬exhibits(i,p,d)))
 ~~~
 
-**范围**　已有一个失去规定的实例。没有从化学性推出所有差别都消失，也未说明怎样再生。
+**范围**　依原文「作为处在张力中的成分」的限制，只论这种状态所特有的性质。
 
-## 目的把工具插入自身与对象之间
+## 有限目的把另一客体置于自己和对象之间
 
-[GW 12，154–172 页](<https://hegel.idealismedition.com/text?work=gw-12#page-171>)
+[GW 12，162–166 页](<https://hegel.idealismedition.com/text?work=gw-12#page-171>)
 
-> Das Werkzeug erhält sich
+> zwischen sich und dasselbe ein anderes Object einschiebt
 
-有限目的需要手段。工具在外物之间承受作用，直接享受过去了，工具却可保存。下面明确列出使每一段活动都能达到预期结果的额外前提。
+目的取一客体作手段，由这客体代它承受机械的作用和消磨。黑格尔把目的在这种外在活动中保存自己称为理性的机巧，又说目的正是这一过程的规定。
 
 ### 1709
 
-推论　[`realized`](../../PhilosophyLean/HegelLogicSystem.lean#L578)
+推论　[`theObjectInterposedAsAMeans`](../../PhilosophyLean/HegelLogicSystem.lean#L641)
 
-设合格起点都有准备步骤，所准备的都合用，合用的都能行动，行动的结果全部达标。则每个合格起点都有经过中项达到目标的终点。
+若有限目的在这类劳动中借助客体作手段，手段受目的规定又作用于对象，这类外在作用又使施力者经受消磨，就有同一客体承受目的的规定、作用于对象且经受消磨。
 
 ~~~text
-∀(X : 𝒰) (r, s : X → X → Prop) (p, m, goal : X → Prop) . Means(r, s, p, m, goal) ⟶ (∀(x : X) . p(x) ⟶ (∃(z : X) . Through(r, s, x, z) ∧ goal(z)))
+∀(P, O : 𝒰) (actsThrough : P → O → O → Prop) (determines : P → O → Prop) (actsOn : O → O → Prop) (exposed : O → Prop) (finiteWork : P → O → Prop) . (∀(p : P) (o : O) . finiteWork(p,o) ⟶ (∃(m : O) . actsThrough(p,m,o))) ⟶ (∀(p : P) (m, o : O) . actsThrough(p,m,o) ⟶ determines(p,m) ∧ actsOn(m,o)) ⟶ (∀(m, o : O) . actsOn(m,o) ⟶ exposed(m)) ⟶ (∀(p : P) (o : O) . finiteWork(p,o) ⟶ (∃(m : O) . determines(p,m) ∧ actsOn(m,o) ∧ exposed(m)))
 ~~~
 
-**范围**　结论说有一路，前提却保证每路都成。也没要求同一工具在使用之后仍在。
+**范围**　依据第 166 页的外在劳动来读作用。经受消磨仍容许工具在一次享受过去后保存下来。
 
-**相关校读证明**　[WdL.noFailure](../companion/WdL.md#s35) · [WdL.fallibleUse](../companion/WdL.md#s36)
+**相关校读证明**　[WdL.theImplementBearsTheMechanicalAction](../companion/WdL.md#s35) · [WdL.finishedPurposeServingAFurtherPurpose](../companion/WdL.md#s36)
 
-## 从维持生命到类
+## 同化和个体的再生产
 
-[GW 12，173–192 页](<https://hegel.idealismedition.com/text?work=gw-12#page-194>)
+[GW 12，187–189 页](<https://hegel.idealismedition.com/text?work=gw-12#page-194>)
 
-> DIE GATTUNG
+> Diese Assimilation tritt damit in eins zusammen
 
-个体把外在对象纳入自己的过程，再生产自己，继而出现另一个个体。把一次结束后还能继续和产生另一个个体分别写出。
+个体占有外物，使它失去原有的特殊性而成为自己的手段。机械和化学过程的产物转入活的个体自身，生产就在这个意义上成为再生产。
 
 ### 1710
 
-推论　[`reproduction`](../../PhilosophyLean/HegelLogicSystem.lean#L596)
+概念与条件　[`assimilationAndSelfReproduction`](../../PhilosophyLean/HegelLogicSystem.lean#L656)
 
-若上一步两段手段的目标就是起始规定，则从有此规定的项出发，任给自然数轮次，都能走完这些轮，终点仍有此规定。
+若个体占有外物时把它同化为自己的手段，同化所得又是这一个体本身，那么有这种占有的地方便能指出一份成为手段的外物，借它产生的仍是占有它的个体。
 
 ~~~text
-∀(X : 𝒰) (r, s : X → X → Prop) (p, m : X → Prop) . Means(r, s, p, m, p) ⟶ (∀(x : X) . p(x) ⟶ (∀(n : ℕ) . ∃(y : X) . Rounds(Through(r, s), n, x, y) ∧ p(y)))
+∀(L, O : 𝒰) (appropriates, assimilates, uses : L → O → Prop) (produces : L → O → L → Prop) . (∀(l : L) (o : O) . appropriates(l,o) ⟶ assimilates(l,o) ∧ uses(l,o)) ⟶ (∀(l : L) (o : O) . assimilates(l,o) ⟶ produces(l,o,l)) ⟶ (∀(l : L) . (∃(o : O) . appropriates(l,o)) ⟶ (∃(o : O) . appropriates(l,o) ∧ uses(l,o) ∧ produces(l,o,l)))
 ~~~
 
-**范围**　零轮可留原处。各轮可以选不同的项，也可以全不变。没有得出同一个个体永存。
+**范围**　在生产关系的两处写入同一个体，表示第 189 页再生产中的自身同一。
 
-**相关校读证明**　[WdL.standstill](../companion/WdL.md#s37) · [WdL.countedWear](../companion/WdL.md#s38) · [WdL.laterExhaustion](../companion/WdL.md#s39)
+**相关校读证明**　[WdL.appropriationTransformsTheObject](../companion/WdL.md#s37) · [WdL.externalConflictInTheInternalProcess](../companion/WdL.md#s38) · [WdL.anotherLivingIndividualAsObject](../companion/WdL.md#s39)
+
+## 在另一活的个体中与自己相联系
+
+[GW 12，189–190 页](<https://hegel.idealismedition.com/text?work=gw-12#page-195>)
+
+> die Verdopplung des Individuums
+
+在类的关系里，外在于个体的东西本身就是一个活的整体。个体在对方继续独立存在时才有自身的确信。直接出现于它面前的还是另一个体，关系于是相互的。
 
 ### 1711
 
-推论　[`genusContinues`](../../PhilosophyLean/HegelLogicSystem.lean#L607)
+概念与条件　[`theGenusInAnotherLivingIndividual`](../../PhilosophyLean/HegelLogicSystem.lean#L668)
 
-给定完整划分，若已经有异于 x 的 y 属于某一种，就有异于 x 而在属内的项。
+若类的关系发生在同类而有别的个体间并且相互，则对处在这种关系中的个体，能指出同一类在它和另一独立个体身上的体现以及双方相互的关系。
 
 ~~~text
-∀(X, S : 𝒰) (genus : X → Prop) (species : S → X → Prop) . Division(genus, species) ⟶ (∀(s : S) (x, y : X) . y ≠ x ⟶ species(s, y) ⟶ (∃(z : X) . genus(z) ∧ z ≠ x))
+∀(X, G : 𝒰) (kind : X → G) (related : X → X → Prop) . (∀(x, y : X) . related(x,y) ⟶ kind(x) = kind(y) ∧ x ≠ y) ⟶ (∀(x, y : X) . related(x,y) ⟶ related(y,x)) ⟶ (∀(x : X) . (∃(y : X) . related(x,y)) ⟶ (∃(g : G) (y : X) . kind(x) = g ∧ kind(y) = g ∧ x ≠ y ∧ related(x,y) ∧ related(y,x)))
 ~~~
 
-**范围**　见证就是 y。没有假定 x 本属此类，未证明产生 y 的过程，也没有把死亡写进前提。
+**范围**　只写直接的类关系中的双重化和相互性。在这里，个体的对象还是另一个活的个体。
+
+## 概念以概念本身为对象
+
+[GW 12，191–192 页](<https://hegel.idealismedition.com/text?work=gw-12#page-197>)
+
+> der Gegenstand des Begriffes der Begriff selbst ist
+
+类的过程又使各个分离的个别性消逝。类在这个否定的统一中回到自身，它的现实本身取得普遍形式。认识一章起首据此说，概念的对象是概念自己。
 
 ### 1712
 
-概念与条件　[`genusReflexivity`](../../PhilosophyLean/HegelLogicSystem.lean#L7847)
+概念与条件　[`theConceptAsItsOwnObject`](../../PhilosophyLean/HegelLogicSystem.lean#L7564)
 
-若每一类都有实例，并且在类上操作同在个体上操作后取类一致，则类上操作逐项不变，恰在个体经操作后所属类不变时。
+若认识中的概念在自己之内区别出一个有普遍形式的环节，这个环节又是作为对象的概念自己，那么概念以自己为对象，自身具有普遍形式，并在所区别的环节中以这种形式成为对象。
 
 ~~~text
-∀(X, A : 𝒰) (kind : X → A) (view : X → X) (act : A → A) . (∀(a : A) . ∃(x : X) . kind(x) = a) ⟶ (∀(x : X) . act(kind(x)) = kind(view(x))) ⟶ ((∀(a : A) . act(a) = a) ↔ (∀(x : X) . kind(view(x)) = kind(x)))
+∀(C : 𝒰) (distinguished, objectOf : C → C → Prop) (knowing, universal : C → Prop) . (∀(c : C) . knowing(c) ⟶ (∃(d : C) . distinguished(c,d) ∧ universal(d))) ⟶ (∀(c, d : C) . knowing(c) ⟶ distinguished(c,d) ⟶ universal(d) ⟶ objectOf(c,d) ∧ d = c) ⟶ (∀(c : C) . knowing(c) ⟶ objectOf(c,c) ∧ universal(c) ∧ (∃(d : C) . distinguished(c,d) ∧ objectOf(c,d) ∧ universal(d)))
 ~~~
 
-**范围**　从类的全部实例读回去才需覆盖。维持分类没有说明类怎样以自身为对象。
+**范围**　第二前提取认识一章起首所作的认同。内在的区别由关系表示，在这里与概念的自身同一并存。
 
-## 经由划分的证明
+## 划分中种的列举与属的范围
 
-[GW 12，199–220 页](<https://hegel.idealismedition.com/text?work=gw-12#page-222>)
+[GW 12，215、217–219 页](<https://hegel.idealismedition.com/text?work=gw-12#page-223>)
 
-> Bey der Eintheilung
+> alle Arten vollständig aufgeführt werden sollen
 
-综合认识展开为定义、划分和定理。要把关于各特殊者的证明合成对普遍者的证明，划分的范围会影响所得结论。
+原文说即使在六十七种鹦鹉之外再发现十二种，发现的数目也无从说明是否穷尽了属。若先有完整划分，就能在属与种之间传递全称判断。
 
 ### 1713
 
-概念与条件　[`byDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L614)
+概念与条件　[`byDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L680)
 
-给定完整划分，属中凡物都有某规定，恰在逐个种看也都如此时。
+若已有属的完整划分，属中每一项都有某规定，当且仅当各种之内的每一项都有它。
 
 ~~~text
 ∀(X, S : 𝒰) (genus : X → Prop) (species : S → X → Prop) . Division(genus, species) ⟶ (∀(p : X → Prop) . Requires(genus, p) ↔ (∀(s : S) . Requires(species(s), p)))
 ~~~
 
-**范围**　由属到种只用属内性，由各种到属只用覆盖。互斥性并非两步所需。
+**范围**　从属到种用到每一种都在属内，从各种到属用到穷尽。这个前提正是经验上继续发现若干种还不能提供的。
 
-## 善的实行还有障碍
+## 善的实行所遇到的阻碍
 
-[GW 12，220–236 页](<https://hegel.idealismedition.com/text?work=gw-12#page-238>)
+[GW 12，231–233 页](<https://hegel.idealismedition.com/text?work=gw-12#page-238>)
 
-> Ausführung des Guten Hindernissen
+> die Ausführung des Guten Hindernissen
 
-善作为目的并不保证实现。客观世界自有进程，善甚至可能只剩应当。把行动、对象具备的规定、认识者所得分开，看须添哪些条件。
+善已在主观目的中有效，实行所给的是外在的定在。若固定善的有限性，所预设的客观世界又自行其是，阻力就可能使这个目的无从实行，善停在应当。
 
 ### 1714
 
-推论　[`fromKindsToGoal`](../../PhilosophyLean/HegelLogicSystem.lean#L628)
+概念与条件　[`theGoodAndTheWorldItPresupposes`](../../PhilosophyLean/HegelLogicSystem.lean#L691)
 
-若每个种的实例都实际具备目标所需的每项规定，在给定完整划分下，每一属内实例就已具备目标的全部条件。
+若足以阻断实行的障碍使目的在该情境中不能实现，而一项已有效的善的目的在某次尝试中遇到这样的障碍，则有一次它虽有效却未实现，也就并非每次尝试都实现了它。
 
 ~~~text
-∀(X, I, S : 𝒰) (need : I → Prop) (present : X → I → Prop) (genus : X → Prop) (species : S → X → Prop) . Division(genus, species) ⟶ (∀(s : S) (i : I) . need(i) ⟶ Requires(species(s), λ(x : X) . present(x, i))) ⟶ Requires(genus, Complete(need, present))
+∀(P, W : 𝒰) (valid : P → Prop) (attempt, blocked, carriedOut : P → W → Prop) . (∀(p : P) (w : W) . blocked(p,w) ⟶ ¬carriedOut(p,w)) ⟶ (∀(p : P) . valid(p) ⟶ (∃(w : W) . attempt(p,w) ∧ blocked(p,w)) ⟶ (∃(w : W) . attempt(p,w) ∧ valid(p) ∧ ¬carriedOut(p,w)) ∧ ¬(∀(w : W) . attempt(p,w) ⟶ carriedOut(p,w)))
 ~~~
 
-**范围**　性质在各个种处已给定，推论负责合并。条件齐备还没有给出现实活动。
+**范围**　取第 233 页说的极端情形，即实行已不可能。判断限于把世界预设为独立于目的的这一阶段。
+
+## 行动结果中认识与实践理念的结合
+
+[GW 12，233–236 页](<https://hegel.idealismedition.com/text?work=gw-12#page-240>)
+
+> das Erkennen hergestellt, und mit der praktischen Idee vereinigt
+
+理论认识以现实为所与，实践理念把它看成应受规定的东西。目的改变现实，也就改变了实践起先对现实的规定。结果中所见的现实正是目的实行所得，认识由此同实践理念结合起来。
 
 ### 1715
 
-推论　[`recognizedResult`](../../PhilosophyLean/HegelLogicSystem.lean#L635)
+概念与条件　[`cognitionRestoredInTheResultOfAction`](../../PhilosophyLean/HegelLogicSystem.lean#L703)
 
-假定各个种都在属内，互不重叠且穷尽全属。每个属员都能进入准备步骤，准备的结果都是手段，每个手段都能起作用，所得结果又都归入该属。若各种的每个实例都具备所需的每项规定，且所知与实际逐项相合，从属内任一点出发走任给轮数，就总有一条路使末项所知的规定包含所需各项。
+若这种行动改变现实，在其中实现目的又使现实被设定为自身实有，而认识在这样的现实中把握已实行的目的，那么便有同一现实既是目的实现之处，也是认识把握这目的之处。
 
 ~~~text
-∀(X, I, S : 𝒰) (need : I → Prop) (present : X → I → Prop) (genus : X → Prop) (species : S → X → Prop) . Division(genus, species) ⟶ (∀(r, s : X → X → Prop) (means : X → Prop) . Means(r, s, genus, means, genus) ⟶ (∀(t : S) (i : I) . need(i) ⟶ Requires(species(t), λ(x : X) . present(x, i))) ⟶ (∀(known : X → I → Prop) . Accurate(known, present) ⟶ (∀(x : X) . genus(x) ⟶ (∀(n : ℕ) . ∃(y : X) . Rounds(Through(r, s), n, x, y) ∧ Complete(need, known, y)))))
+∀(P, W : 𝒰) (changes, achievedIn, knownIn : P → W → Prop) (objective : W → Prop) . (∀(p : P) (w : W) . changes(p,w) ⟶ achievedIn(p,w) ∧ objective(w)) ⟶ (∀(p : P) (w : W) . objective(w) ⟶ achievedIn(p,w) ⟶ knownIn(p,w)) ⟶ (∀(p : P) . (∃(w : W) . changes(p,w)) ⟶ (∃(w : W) . objective(w) ∧ achievedIn(p,w) ∧ knownIn(p,w)))
 ~~~
 
-**范围**　手段有效和认识准确预先给了。结论没有从善的要求排除障碍，也不是对一切目的的保证。
+**范围**　第一前提取第 235 页对行动结果的反思，第二前提取认识在这个结果中的恢复。两项都限定在这里的中介已经完成之处。
 
-## 向前规定与开端的保存
+## 结果包含开端又添一个规定
 
-[GW 11，35 页及 GW 12，242、249–253 页](<https://hegel.idealismedition.com/text?work=gw-12#page-255>)
+[GW 12，249–250 页](<https://hegel.idealismedition.com/text?work=gw-12#page-255>)
 
-> erhält sich in seinem Andersseyn
+> das Resultat enthält seinen Anfang
 
-方法在向前规定时把已有内容带到新阶段。把保存读成每一原谓词仍照原义适用，会限制终点与开端之间可能发生的差异。
+结果含有自己的开端。过程还使它添得一个规定，结果就借这个规定有别于先前的起点。黑格尔把这一面称为内容的扩展，接着又谈每个新规定都是向自身的反思。
 
 ### 1716
 
-推论　[`preservedAlong`](../../PhilosophyLean/HegelLogicSystem.lean#L652)
+概念与条件　[`enrichmentOfTheBeginningInItsResult`](../../PhilosophyLean/HegelLogicSystem.lean#L717)
 
-给定每一步都保留原有各项规定的关系。沿任何有限多步的路，起点所有的每一规定在终点也有。
+若结果保存自己的开端，并取得一个开端中尚未显出的规定，所得规定又是结果中显出的内容，那么结果虽保存开端，却有别于开端，且有一个在开端处尚未显出的规定。
 
 ~~~text
-∀(X, F : 𝒰) (v : X → F → Prop) (r : X → X → Prop) . Preserves(v, r) ⟶ (∀(x, y : X) (n : ℕ) . Rounds(r, n, x, y) ⟶ (∀(f : F) . v(x, f) ⟶ v(y, f)))
+∀(X, D : 𝒰) (result : X → X → Prop) (content, acquired : X → D → Prop) (retains : X → X → Prop) . (∀(a, r : X) . result(a,r) ⟶ retains(r,a)) ⟶ (∀(a, r : X) . result(a,r) ⟶ (∃(d : D) . acquired(r,d) ∧ ¬content(a,d))) ⟶ (∀(r : X) (d : D) . acquired(r,d) ⟶ content(r,d)) ⟶ (∀(a, r : X) . result(a,r) ⟶ retains(r,a) ∧ r ≠ a ∧ (∃(d : D) . content(r,d) ∧ ¬content(a,d)))
 ~~~
 
-**范围**　所用规定表始终同一。若规定的作用与意义在后一步已改变，这种保留条件就须重写。
+**范围**　把保存开端写成结果对它所含环节的关系。「新」就已经显出的内容而言。
+
+## 向前规定同回溯奠基相合
+
+[GW 12，250–252 页](<https://hegel.idealismedition.com/text?work=gw-12#page-256>)
+
+> das rückwarts gehende Begründen des Anfangs
+
+每一个更进一步的规定也是向自身的反思。开端借从它出发的中介得到根据。黑格尔随即说明，在时间中展开的叙述开头还不能把开端已经推导出来这件事提前说出。
 
 ### 1717
 
-推论　[`returnCannotErase`](../../PhilosophyLean/HegelLogicSystem.lean#L665)
+概念与条件　[`furtherDeterminationAndGroundingTheBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L730)
 
-在每步都保留的前提下，若从开头到了中间，多出一项原来没有的规定，再走到终点，则开头各项仍有，终点与开头的内容又不全同。
+若每一个进一步规定都是向自身的反思，这种反思又参与对开端的奠基，那么凡有进一步规定，便可指出同一规定既从开端向前展开，又通过反思给这个开端以根据。
 
 ~~~text
-∀(X, F : 𝒰) (v : X → F → Prop) (r : X → X → Prop) . Preserves(v, r) ⟶ (∀(start, middle, finish : X) (m, n : ℕ) . Rounds(r, m, start, middle) ⟶ Rounds(r, n, middle, finish) ⟶ Difference(v(middle), v(start)) ⟶ (∀(f : F) . v(start, f) ⟶ v(finish, f)) ∧ ¬SameContent(v(start), v(finish)))
+∀(X, D : 𝒰) (advance : X → D → Prop) (reflects : D → Prop) (grounds : D → X → Prop) . (∀(a : X) (d : D) . advance(a,d) ⟶ reflects(d)) ⟶ (∀(a : X) (d : D) . advance(a,d) ⟶ reflects(d) ⟶ grounds(d,a)) ⟶ (∀(a : X) . (∃(d : D) . advance(a,d)) ⟶ (∃(d : D) . advance(a,d) ∧ reflects(d) ∧ grounds(d,a)))
 ~~~
 
-**范围**　同一个新增项作区别的证据。返回最初问题不必让这一项又失掉。
+**范围**　回指开端说的是展示它的根据。证明用到第 251 页赋予反思的这一作用。
 
-## 理念自由地放出自身
+## 纯粹理念自由地放出自身
 
 [GW 12，252–253 页](<https://hegel.idealismedition.com/text?work=gw-12#page-258>)
 
 > die Idee sich selbst frey entläßt
 
-末尾谈到自然时，黑格尔把理念自由地放出自身同此前主观概念向对象性的过渡区别开来。下例另取逻辑上的闭合与从外在者回读的条件，查它们对外在关系的约束。
+逻辑学的展开仍在纯粹思想中。理念收回到有的直接性，作为这一形式中的总体就是自然。黑格尔称这种规定为自由地放出自身，随即把规定的自由形式说成空间和时间的外在性。
 
 ### 1718
 
-反例　[`releaseUnderdetermined`](../../PhilosophyLean/HegelLogicSystem.lean#L7992)
+概念与条件　[`natureAsTheFreelyReleasedIdea`](../../PhilosophyLean/HegelLogicSystem.lean#L7738)
 
-若两点经有限承接能互达，从二者可得的范围相同。把每项配一个真假位，就有可读回的放出和两种不同外部关系，二者经回读取像都恰给原来的可达关系。
+若绝对理念是自由的总体，总体在有的直接形式中就是自然，而自由在自然中使规定取得空间和时间的外在形式，那么绝对理念在有的直接形式中既是自然，仍是总体，又有时空的外在形式。
 
 ~~~text
-∀(X : 𝒰) (r : X → X → Prop) (x, y : X) . Arises(r, x, y) ⟶ Arises(r, y, x) ⟶ (∀(z : X) . Arises(r, x, z) ↔ Arises(r, y, z)) ∧ (∃(emit : X → X × 𝔹) (readBack : X × 𝔹 → X) (s, t : X × 𝔹 → X × 𝔹 → Prop) . (∀(a : X) . readBack(emit(a)) = a) ∧ (∀(a, c : X) . (∃(u, v : X × 𝔹) . readBack(u) = a ∧ readBack(v) = c ∧ s(u, v)) ↔ Arises(r, a, c)) ∧ (∀(a, c : X) . (∃(u, v : X × 𝔹) . readBack(u) = a ∧ readBack(v) = c ∧ t(u, v)) ↔ Arises(r, a, c)) ∧ s ≠ t)
+∀(I : 𝒰) (absoluteIdea, free, inImmediateBeing, totality, nature, externalInSpaceAndTime : I → Prop) . (∀(i : I) . absoluteIdea(i) ⟶ free(i) ∧ totality(i)) ⟶ (∀(i : I) . totality(i) ⟶ inImmediateBeing(i) ⟶ nature(i)) ⟶ (∀(i : I) . free(i) ⟶ nature(i) ⟶ externalInSpaceAndTime(i)) ⟶ (∀(i : I) . absoluteIdea(i) ⟶ inImmediateBeing(i) ⟶ nature(i) ∧ totality(i) ∧ externalInSpaceAndTime(i))
 ~~~
 
-**范围**　取像问有无一对代表相联，不要求每对代表都相联。这个自由度不足以规定空间、时间与自然自身的形态。
+**范围**　由自由到这种外在形式的联系明列为第 253 页的前提。黑格尔在此把自由放出自身同先前主观概念向客观性的过渡区分开来。
 
-## 再读同一和差异的两个命题
+## 同一律与差异律被各自孤立时
 
-[GW 11，258–272 页](<https://hegel.idealismedition.com/text?work=gw-11#page-277>)
+[GW 11，258–260、270 页](<https://hegel.idealismedition.com/text?work=gw-11#page-277>)
 
-> Identität, der Verschiedenheit
+> Wenn Alles identisch mit sich ist, so ist es nicht verschieden
 
-一项和自身相同，两个项因比较而显出不同，既能同时成立，又各有条件。这里把所许的整张属性表和用来区分它们的编号分开。
+黑格尔批评把思维规律逐条开列，各自当作绝对的。依他在这里所说的那种孤立读法，同一就排除差异，于是同一律同承认有差异的另一命题相抵触。
 
 ### 1719
 
-例证　[`twoLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L7448)
+概念与条件　[`theReadingThatSeparatesTheLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L6934)
 
-有一种真假值函数，每项的值都与它自己相等，异项的值又相异。
+若把自身同一解作排除与任何他物的差异，再说每一项与自身同一，便连有一对有差异的东西也不能承认。
 
 ~~~text
-∃(f : 𝔹 → 𝔹) . (∀(x : 𝔹) . f(x) = f(x)) ∧ (∀(x, y : 𝔹) . x ≠ y ⟶ f(x) ≠ f(y))
+∀(A : 𝒰) (selfIdentical : A → Prop) (differs : A → A → Prop) . (∀(x, y : A) . selfIdentical(x) ⟶ ¬differs(x,y)) ⟶ (∀(x : A) . selfIdentical(x)) ⟶ ¬(∃(x, y : A) . differs(x,y))
 ~~~
 
-**范围**　可直接取恒等函数。这只验两句可同真，未证明后一条件由前一条件推出。
+**范围**　第一条正是此处所批评的读法。单凭等号的自反性得不到这条排除。
+
+## 经验里的同一伴随差异
+
+[GW 11，263–264 页](<https://hegel.idealismedition.com/text?work=gw-11#page-280>)
+
+> die Erfahrung nicht gelassen wie sie ist
+
+黑格尔考察以经验担保同一律的说法。从具体判断中分析出简单同一时，经验中同时存在的差异已被抽去，原有内容也就有所改变。
 
 ### 1720
 
-例证　[`twoLeaves`](../../PhilosophyLean/HegelLogicSystem.lean#L7453)
+概念与条件　[`experienceAndAbstractIdentity`](../../PhilosophyLean/HegelLogicSystem.lean#L6942)
 
-给任意所列方面上的性质表，都能以不同的两个编号各配同样内容的表，第一张正是所给表。
+若分析所保留的规定都来自经验，分析又将差异抽去，而原来经验中确有差异，就有原先存在、后来不再保留的规定。两边所含不再全同，留下来的仍是原有规定中排除了差异的部分。
 
 ~~~text
-∀(I : 𝒰) (p : I → Prop) . ∃(v : 𝔹 → I → Prop) (x, y : 𝔹) . x ≠ y ∧ v(x) = p ∧ SameContent(v(x), v(y))
+∀(D : 𝒰) (inExperience, retained, difference : D → Prop) . (∀(d : D) . retained(d) ⟶ inExperience(d)) ⟶ (∀(d : D) . difference(d) ⟶ ¬retained(d)) ⟶ (∃(d : D) . inExperience(d) ∧ difference(d)) ⟶ (∃(d : D) . inExperience(d) ∧ ¬retained(d)) ∧ ¬(∀(d : D) . inExperience(d) ↔ retained(d)) ∧ (∀(d : D) . retained(d) ⟶ inExperience(d) ∧ ¬difference(d))
 ~~~
 
-**范围**　另一条同名的树叶例允许再看一项就分开。这里不再添方面，也没有由编号有别证实自然中确有完全相同的叶子。
+**范围**　按原文这一种从具体应用中抽出同一的分析方式立式。经验同时含有差异是黑格尔在这里所持的看法。
 
-## 向东走过的路与负号的作用
+## 向东一小时，向西一小时
 
-[GW 11，273–278 页](<https://hegel.idealismedition.com/text?work=gw-11#page-293>)
+[GW 11，276–277 页](<https://hegel.idealismedition.com/text?work=gw-11#page-293>)
 
 > Eine Stunde Wegs nach Osten
 
-向东走一段再向西走回来，位移、这段路本身的长度和所付的两次功夫有不同算法。随后加减法的符号又进到乘法之中。
+向东走了一段路再原路返回，朝东走出的那段位移就抵消了。所走的是同一段路。若数两次所费的功夫或时间，则有两份。
 
 ### 1721
 
-例证　[`oneRoad`](../../PhilosophyLean/HegelLogicSystem.lean#L7459)
+例证　[`oneRoad`](../../PhilosophyLean/HegelLogicSystem.lean#L6956)
 
 正长 d 减去自身得零，加到自身得两倍。零小于 d，d 又小于两倍。
 
@@ -4494,51 +5606,59 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 ∀(d : ℕ) . 0 < d ⟶ d ∸ d = 0 ∧ d + d = 2 · d ∧ d ∸ d < d ∧ d < d + d
 ~~~
 
-**范围**　把行程两次都按同一长度计。没有把功夫、用时和位移混作一种量。
+**范围**　用等长的往返路段分计位移、同一段路和两次行程。功夫和时间是原文另举的两次支出。
+
+## 负数乘正数与正数乘负数
+
+[GW 11，277–278 页](<https://hegel.idealismedition.com/text?work=gw-11#page-295>)
+
+> die bestimmtere Bedeutung von Positivem und Negativem
+
+若只说正负互为对方，颠倒数目和单位的位置就容易推错符号。黑格尔写出两种次序，指出负号使所取的量变号，正号没有这个作用。
 
 ### 1722
 
-例证　[`signAction`](../../PhilosophyLean/HegelLogicSystem.lean#L7463)
+例证　[`signsInMultiplication`](../../PhilosophyLean/HegelLogicSystem.lean#L6961)
 
-取正号的作用为保持、负号的作用为翻转。所得二元运算可交换，两个负号得正。把正号自己翻转则得不到正。
+a 为正整数时，负 a 乘 a 与 a 乘负 a 都得负的 a²。后一式不能算成正的 a²。两个负 a 相乘则为正的 a²。
 
 ~~~text
-[f : 𝔹 → 𝔹 → 𝔹 ≔ λ(x, y : 𝔹) . if x = true then y else notᵦ(y)] (∀(x, y : 𝔹) . f(x, y) = f(y, x)) ∧ f(false, false) = true ∧ notᵦ(true) ≠ true
+∀(a : ℤ) . 0 < a ⟶ (−a) · a = −(a · a) ∧ a · (−a) = −(a · a) ∧ a · (−a) ≠ a · a ∧ (−a) · (−a) = a · a
 ~~~
 
-**范围**　只算符号。保持与翻转的选法是模型的输入，没有由交换性独自导出整张表。
+**范围**　用整数乘法核算第 278 页明举的两种次序及其错误推论。原文对数目、单位和正负规定的解释另有一步。
 
-## 由两端各自的记录重建相互联系
+## 上下、左右的关系规定
 
-[GW 11，279–283 页](<https://hegel.idealismedition.com/text?work=gw-11#page-298>)
+[GW 11，288 页](<https://hegel.idealismedition.com/text?work=gw-11#page-305>)
 
-> Der Widerspruch
+> Oben ist bestimmt nur diß, nicht Unten zu seyn
 
-只保留互相支持的角色，又想回到原来的联系。检验把两端分别投影之后，重建时是否还在用原关系。
+说某处是上，它与下面有别，同时只有对着一个下面才成其为上。拿去这个关系，余下的还可以是地点，却失去了上、下的规定。
 
 ### 1723
 
-概念与条件　[`restorePairs`](../../PhilosophyLean/HegelLogicSystem.lean#L7474)
+概念与条件　[`aboveAndBelowInOneRelation`](../../PhilosophyLean/HegelLogicSystem.lean#L6970)
 
-先取起点有 p、终点有 q 且由 r 相连的各对。分别取出能配上的起点和终点，仍用 r 配合，逐对恰好复得原来的那些对。
+若上、下各由同一个「在……上方」关系中的位置规定，且没有地点在自身上方，那么给一个上，就有与它有别并同它相对的下。给一个下也就有相对的上。
 
 ~~~text
-∀(X : 𝒰) (r : X → X → Prop) (p, q : X → Prop) (x, y : X) . pairCore(r, λ(a : X) . ∃(b : X) . pairCore(r, p, q, a, b), λ(b : X) . ∃(a : X) . pairCore(r, p, q, a, b), x, y) ↔ pairCore(r, p, q, x, y)
+∀(P : 𝒰) (above : P → P → Prop) (upper, lower : P → Prop) . (∀(x : P) . upper(x) ↔ (∃(y : P) . above(x,y))) ⟶ (∀(y : P) . lower(y) ↔ (∃(x : P) . above(x,y))) ⟶ (∀(x : P) . ¬above(x,x)) ⟶ (∀(x : P) . upper(x) ⟶ (∃(y : P) . lower(y) ∧ x ≠ y ∧ above(x,y))) ∧ (∀(y : P) . lower(y) ⟶ (∃(x : P) . upper(x) ∧ x ≠ y ∧ above(x,y)))
 ~~~
 
-**范围**　若删掉 r，仅有两端名单就没有这个结论。也没有取回从未配成的孤项。
+**范围**　区别限在同一次关系中。一处地点可以对这处在上、对另一处在下。
 
-## 天真无过也可以尚无德性
+## 无辜者也可缺少德性
 
-[GW 11，284–288 页](<https://hegel.idealismedition.com/text?work=gw-11#page-301>)
+[GW 11，284 页](<https://hegel.idealismedition.com/text?work=gw-11#page-301>)
 
 > auch die Unschuld ist dieser Mangel
 
-黑格尔说德性还包含斗争，恶习有自己的对立活动。天真也缺少这种德性，不能就说是恶习。
+原文说德性包含同恶的斗争。恶习又有主动同善相抗的规定。只取缺少德性这一点，无辜也有此缺少。
 
 ### 1724
 
-推论　[`lackIsNotVice`](../../PhilosophyLean/HegelLogicSystem.lean#L7483)
+推论　[`lackIsNotVice`](../../PhilosophyLean/HegelLogicSystem.lean#L6986)
 
 若有一例既无德性也无恶习，则由无德性不能普遍推出有恶习。
 
@@ -4546,1014 +5666,1270 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 ∀(X : 𝒰) (virtue, vice : X → Prop) (x : X) . ¬virtue(x) ∧ ¬vice(x) ⟶ ¬Requires(λ(y : X) . ¬virtue(y), vice)
 ~~~
 
-**范围**　这个见证由原文的天真例提供线索。推论不另定义德性或恶习的积极内容。
+**范围**　原文以无辜举例。这个推论只取缺少这一层，恶习积极同善相抗的规定还须另说。
 
-## 形式、质料与实在根据
+## 所见所触是一定的质料
 
-[GW 11，294–313 页](<https://hegel.idealismedition.com/text?work=gw-11#page-314>)
+[GW 11，297–299 页](<https://hegel.idealismedition.com/text?work=gw-11#page-314>)
 
-> Form und Materie
+> eine Einheit der Materie und der Form
 
-把一种质料随不同形式而出现，同从已经在一物中相联的规定推出另一物中的联系，分开检查。
+抽去一个东西的一切形式，留下无规定的质料。黑格尔接着说，能看见、触到的已是一定的质料，因而已有形式。随后他才说形式自身怎样归入这个基础。
 
 ### 1725
 
-推论　[`matterNeedsForm`](../../PhilosophyLean/HegelLogicSystem.lean#L7499)
+推论　[`seeingDeterminateMatter`](../../PhilosophyLean/HegelLogicSystem.lean#L7007)
 
-若每次把质料与形式合成的结果都能读回所用形式，则固定质料，取不同形式必得不同结果。
+若所见或所触的都是一定的质料，而一定的质料已有形式，那么所见所触都有形式。抽掉一切形式后所余的质料本身便不能看见，也不能触到。
 
 ~~~text
-∀(X, A, B : 𝒰) (encode : A → B → X) (read : X → B) . (∀(a : A) (b : B) . read(encode(a, b)) = b) ⟶ (∀(a : A) (u, v : B) . u ≠ v ⟶ encode(a, u) ≠ encode(a, v))
+∀(M, F : 𝒰) (seen, felt, determinate, abstractMatter : M → Prop) (hasForm : M → F → Prop) . (∀(m : M) . seen(m) ∨ felt(m) ⟶ determinate(m)) ⟶ (∀(m : M) . determinate(m) ⟶ (∃(f : F) . hasForm(m,f))) ⟶ (∀(m : M) . abstractMatter(m) ⟶ ¬(∃(f : F) . hasForm(m,f))) ⟶ (∀(m : M) . seen(m) ∨ felt(m) ⟶ (∃(f : F) . hasForm(m,f)) ∧ ¬abstractMatter(m)) ∧ (∀(m : M) . abstractMatter(m) ⟶ ¬seen(m) ∧ ¬felt(m))
 ~~~
 
-**范围**　把第二个参数读作形式。结论依赖能从成品读回的前提，未说明形式如何使质料自身成形。
+**范围**　取第 297 页括号中的说明。后文还要说明形式和质料相互预设以及彼此规定的运动。
+
+## 房屋的地基与下落的石头
+
+[GW 11，309 页](<https://hegel.idealismedition.com/text?work=gw-11#page-326>)
+
+> Grund, daß ein Haus steht
+
+房屋立在基础上，石头向下落，二者都以重为根据。重自身并未规定房屋怎样安排才成为居室，也未规定石头先前在什么位置。
 
 ### 1726
 
-概念与条件　[`realLink`](../../PhilosophyLean/HegelLogicSystem.lean#L7505)
+概念与条件　[`theWeightOfHouseAndStone`](../../PhilosophyLean/HegelLogicSystem.lean#L7020)
 
-若已有一个 p、q 兼具的实例，那么允许从任何一个这样的实例把 q 推给任何有 p 的项，恰等于预设凡 p 都有 q。
+房屋与石头都有重。居室的那种安排见于房屋而不见于这块石头。若仅凭重就有根据的规定须见于一切重物，那么二者有别，居室安排虽与重同见于房屋，单凭重仍不能给它以根据。
 
 ~~~text
-∀(X : 𝒰) (p, q : X → Prop) . (∃(x : X) . p(x) ∧ q(x)) ⟶ ((∀(x, y : X) . p(x) ⟶ q(x) ⟶ p(y) ⟶ q(y)) ↔ Requires(p, q))
+∀(X, D : 𝒰) (heavy : X → Prop) (has : X → D → Prop) (groundedInWeight : D → Prop) (house, stone : X) (arrangement : D) . heavy(house) ⟶ heavy(stone) ⟶ has(house,arrangement) ⟶ ¬has(stone,arrangement) ⟶ (∀(d : D) . groundedInWeight(d) ⟶ (∀(x : X) . heavy(x) ⟶ has(x,d))) ⟶ house ≠ stone ∧ ¬groundedInWeight(arrangement) ∧ (∃(x : X) . heavy(x) ∧ has(x,arrangement) ∧ ¬groundedInWeight(arrangement))
 ~~~
 
-**范围**　没有最初的共同实例，前一普遍许可就可能为空。归纳联系从何而来仍须交代。
+**范围**　用同页的房屋和石头说明「单凭重」这个条件。把居室的安排限于房屋，把充分根据读成在一切具此根据者上成立。
+
+## 刑罚的报偿、警戒与改善
+
+[GW 11，310–311 页](<https://hegel.idealismedition.com/text?work=gw-11#page-327>)
+
+> Die Strafe z. B. hat die mannichfaltigen Bestimmungen
+
+刑罚有报偿、警戒、使犯罪者改过等规定。取其中一项作根据时，其他规定仍同它联结在刑罚这一整体中。黑格尔说，另几项并不就有了以这一项为根据的关系。
 
 ### 1727
 
-反例　[`coPresence`](../../PhilosophyLean/HegelLogicSystem.lean#L7511)
+概念与条件　[`severalGroundsOfPunishment`](../../PhilosophyLean/HegelLogicSystem.lean#L7033)
 
-可有一处兼具 p、q，另一处仍有 p 却无 q。
+取报偿作刑罚的根据。若与它联结的其他规定并不以它为根据，而警戒正是一项这样的规定，就有了同属刑罚、又不能由所取根据说明的一项内容。因此单凭报偿未能说明刑罚的一切规定。
 
 ~~~text
-∃(p, q : 𝔹 → Prop) . p(true) ∧ q(true) ∧ p(false) ∧ ¬q(false)
+∀(D : 𝒰) (inPunishment, takenAsGround : D → Prop) (grounds : D → D → Prop) (retribution, deterrence : D) . inPunishment(retribution) ⟶ inPunishment(deterrence) ⟶ retribution ≠ deterrence ⟶ takenAsGround(retribution) ⟶ (∀(d : D) . inPunishment(d) ⟶ d ≠ retribution ⟶ ¬grounds(retribution,d)) ⟶ (∃(g, d : D) . takenAsGround(g) ∧ inPunishment(g) ∧ inPunishment(d) ∧ ¬grounds(g,d)) ∧ ¬(∀(d : D) . inPunishment(d) ⟶ grounds(retribution,d))
 ~~~
 
-**范围**　一次同现本身没有使任一项成为另一项的充分根据。
+**范围**　选取报偿只是顺着原文列举的几项之一。未以它为根据这一点也取自原文，不能只凭规定有别就推出。
 
-## 试验条件下物的性质的显现
+## 性质须在相应的他物上表现
 
-[GW 11，321–330 页](<https://hegel.idealismedition.com/text?work=gw-11#page-344>)
+[GW 11，330–331 页](<https://hegel.idealismedition.com/text?work=gw-11#page-347>)
 
-> DAS DING UND SEINE EIGENSCHAFTEN
+> unter der Bedingung einer entsprechenden Beschaffenheit
 
-下例把性质的表现写成物具有相应性状且试验条件得到满足，检验这些条件至少有一次能实现的作用。
+物以特有的方式在别物上发生作用，只有别物也具备相应的情状，这项性质才表现出来。性质在这样的为他关系中仍是物自己的规定。
 
 ### 1728
 
-概念与条件　[`testsRecover`](../../PhilosophyLean/HegelLogicSystem.lean#L7516)
+推论　[`propertyInRelationToAnotherThing`](../../PhilosophyLean/HegelLogicSystem.lean#L7045)
 
-在每种试验下，「p 且合条件」与「q 且合条件」同真假，恰等价于只要存在一次合条件的试验，p、q 就同真假。
+若性质表现时，物本身具有该性质，他物也具备相应情状，那么他物的情状不相应时便没有这次表现。若确有表现，则物本身有这项性质，也有具相应情状的他物。
 
 ~~~text
-∀(I : 𝒰) (tests : I → Prop) (p, q : Prop) . (∀(i : I) . p ∧ tests(i) ↔ q ∧ tests(i)) ↔ (∃(i : I) . tests(i)) ⟶ (p ↔ q)
+∀(X, P : 𝒰) (shows : X → P → X → Prop) (possesses, suited : X → P → Prop) . (∀(x, y : X) (p : P) . shows(x,p,y) ⟶ possesses(x,p) ∧ suited(y,p)) ⟶ (∀(x, y : X) (p : P) . ¬suited(y,p) ⟶ ¬shows(x,p,y)) ∧ (∀(x : X) (p : P) . (∃(y : X) . shows(x,p,y)) ⟶ possesses(x,p) ∧ (∃(y : X) . suited(y,p)))
 ~~~
 
-**范围**　若从无可行试验，两边的表现都空，p、q 仍可有别。这里假定在适当条件下性状必定表现。
+**范围**　他物具相应情状是必要条件。没有把「只在这种条件下」译成「一有这种条件就」。
 
-## 两种质料在同一点
+## 一种质料贯入另一种质料时也被贯入
 
-[GW 11，331–340 页](<https://hegel.idealismedition.com/text?work=gw-11#page-356>)
+[GW 11，338–339 页](<https://hegel.idealismedition.com/text?work=gw-11#page-356>)
 
-> Porosität
+> das Durchdringende in demselben Puncte auch durchdrungen ist
 
-以孔隙解释物中多种质料，一面要求它们到处互入，一面又坚持互斥。下列构造改变所取范围的大小，检查两项要求针对同一点时的后果。
+黑格尔先谈孔隙和微粒，继而提到水汽在空气里的扩散。他把论点推进到同一点，若两种质料各自连续，又在同一处，贯入者在这里也成了被贯入者。
 
 ### 1729
 
-推论　[`noOccupiedPoint`](../../PhilosophyLean/HegelLogicSystem.lean#L7525)
+概念与条件　[`matterAtTheSamePoint`](../../PhilosophyLean/HegelLogicSystem.lean#L7056)
 
-若两项占有完全相同的点，却在每一点上又彼此排斥，则没有一点被其中任何一项占有。
+若相异的质料同在一点就算一方贯入另一方，且这两种质料确有共有的一点，那么在同一点上二者彼此贯入，所占的位置不可能处处相离。
 
 ~~~text
-∀(X : 𝒰) (p, q : X → Prop) . SameContent(p, q) ⟶ Excludes(p, q) ⟶ EmptyContent(p) ∧ EmptyContent(q)
+∀(M, P : 𝒰) (occupies : M → P → Prop) (penetrates : M → M → P → Prop) (a, b : M) . a ≠ b ⟶ (∀(x, y : M) (p : P) . x ≠ y ⟶ occupies(x,p) ⟶ occupies(y,p) ⟶ penetrates(x,y,p)) ⟶ (∃(p : P) . occupies(a,p) ∧ occupies(b,p)) ⟶ (∃(p : P) . penetrates(a,b,p) ∧ penetrates(b,a,p)) ∧ ¬(∀(p : P) . occupies(a,p) ⟶ ¬occupies(b,p))
 ~~~
 
-**范围**　在同一个物中各有所在，比逐点同在的条件弱得多。点选得多小无关此推论。
+**范围**　同一点是原文对物的进一步规定，比在同一容积中扩散更强。水汽与空气的例子本身只说到后一层。
 
-## 现象、法则与相反的世界
+## 规律中路程与时间的联系
 
-[GW 11，341–353 页](<https://hegel.idealismedition.com/text?work=gw-11#page-363>)
+[GW 11，346–347 页](<https://hegel.idealismedition.com/text?work=gw-11#page-363>)
 
-> im Gesetze der Bewegung des Falls
+> die durchloffenen Räume verhalten sich wie die Quadrate der verflossenen Zeiten
 
-用时间与空间说明规律中的联系，再看两个相对的世界能否仅由一一对应来理解。
+黑格尔再取落体举例。时间、路程作为运动的两项都在这里。走过的路程何以按时间的平方成比，他说从经验知道这个规律之后还须证明。
 
 ### 1730
 
-例证　[`fallData`](../../PhilosophyLean/HegelLogicSystem.lean#L7530)
+概念与条件　[`theProportionInTheLawOfFall`](../../PhilosophyLean/HegelLogicSystem.lean#L7068)
 
-自然数时间零和一处，时间与时间的平方相等。到二处二者就不等。
+正整数时间上，路程如时间的平方成比，按交叉相乘来读，等价于任一时刻所走路程为单位时间所走路程乘这个时刻计数的平方。
 
 ~~~text
-(∀(t : ℕ) . t ≤ 1 ⟶ t = t · t) ∧ 2 ≠ 2 · 2
+∀(s : ℕ → ℕ) . (∀(t, u : ℕ) . 0 < t ⟶ 0 < u ⟶ s(t) · u ^ 2 = s(u) · t ^ 2) ↔ (∀(t : ℕ) . 0 < t ⟶ s(t) = s(1) · t ^ 2)
 ~~~
 
-**范围**　有限的相同表现未定直线还是平方。未重做下落的物理证明。
+**范围**　用一作比较的时间就定出了系数。这是改写已知的规律。黑格尔在这里说，规律自身还没有给出它何以必然的证明。
+
+## 颠倒的世界仍有现象的形式
+
+[GW 11，350–352 页](<https://hegel.idealismedition.com/text?work=gw-11#page-368>)
+
+> selbst erscheinende Welt
+
+黑格尔先举磁极、电性为例，把现象世界中的正与自在自为世界中的负相应。再看这种相应，自在自为世界也只在同它的另一方的关系中成立，从而本身带有现象的形式。
 
 ### 1731
 
-例证　[`invertedPoles`](../../PhilosophyLean/HegelLogicSystem.lean#L7537)
+概念与条件　[`theInversionOfTheTwoWorlds`](../../PhilosophyLean/HegelLogicSystem.lean#L7081)
 
-把两个极用真假表示。翻转两次总回原极，翻转一次总不同。
+若两世界各凭另一方而持存，凭另一方持存呈现出现象的形式，而经由同样依存于自己的另一方返回就取得本质性，那么两边都各有现象与本质的规定。
 
 ~~~text
-∀(p : 𝔹) . notᵦ(notᵦ(p)) = p ∧ notᵦ(p) ≠ p
+∀(W : 𝒰) (standsThrough : W → W → Prop) (appearing, essential : W → Prop) (manifest, inverted : W) . (∀(w, v : W) . standsThrough(w,v) ⟶ appearing(w)) ⟶ (∀(w, v : W) . standsThrough(w,v) ⟶ standsThrough(v,w) ⟶ essential(w)) ⟶ standsThrough(manifest,inverted) ⟶ standsThrough(inverted,manifest) ⟶ (appearing(manifest) ∧ essential(manifest)) ∧ (essential(inverted) ∧ appearing(inverted))
 ~~~
 
-**范围**　GW 11，351 页用磁极和电作例。能逆转的对应在每一点上都可改变规定。
+**范围**　把通过同样依赖自身的对方而返回读作本质性，是第 351 页的论证环节。磁极、电性的颠倒只是开头的例子。
 
-## 部分、外现和后续
+## 部分被看作独立者时又成了全体
 
-[GW 11，354–375 页](<https://hegel.idealismedition.com/text?work=gw-11#page-374>)
+[GW 11，358–359 页](<https://hegel.idealismedition.com/text?work=gw-11#page-376>)
 
-> Das Ganze
+> Der Theil aber so für sich
 
-整体与部分彼此规定，力表现为外在的变化。分别追问不断分下去与根据外在的一步继续下去的条件。
+部分唯有对全体才是部分。若把它独自拿出来，正要抛开这层关系。黑格尔说，在只许有全体或部分两种规定的这个考察中，它就又被当作全体，于是又有部分。
 
 ### 1732
 
-例证　[`divisionDepth`](../../PhilosophyLean/HegelLogicSystem.lean#L7540)
+概念与条件　[`aPartTakenOnItsOwnBecomesWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L7093)
 
-自然数上有一项关系，没有一项是自身的部分，而每一项各有一部分，这个部分又有部分。
+若部分之为部分须有对全体的关系，把一个成分独立来看却撇去这层关系，而且在此只许全体、部分两种规定，那么原先的成分在这一考察下已不再是部分，只能是全体。若全体总有部分，它就又有部分。
 
 ~~~text
-∃(part : ℕ → ℕ → Prop) . (∀(n : ℕ) . ¬part(n, n)) ∧ (∀(n : ℕ) . ∃(m : ℕ) . part(m, n) ∧ (∃(k : ℕ) . part(k, m)))
+∀(X : 𝒰) (whole, part, onItsOwn, relatedToWhole : X → Prop) (hasPart : X → X → Prop) . (∀(x : X) . part(x) ⟶ relatedToWhole(x)) ⟶ (∀(x : X) . onItsOwn(x) ⟶ ¬relatedToWhole(x) ∧ (whole(x) ∨ part(x))) ⟶ (∀(x : X) . whole(x) ⟶ (∃(y : X) . hasPart(x,y))) ⟶ (∀(x, y : X) . hasPart(x,y) ⟶ onItsOwn(y) ⟶ ¬part(y) ∧ whole(y) ∧ (∃(z : X) . hasPart(y,z)))
 ~~~
 
-**范围**　结论只要求两层，且对每个起点都可再用。这里没有要求部分关系传递或满足材料上的分割条件。
+**范围**　先前所属的全体与独立考察时的地位分别写出。只留两种规定是黑格尔解释这个进展时明列的条件。
+
+## 每一力都引起它所受到的激发
+
+[GW 11，362–364 页](<https://hegel.idealismedition.com/text?work=gw-11#page-380>)
+
+> der Anstoß, den sie erhält, ist von ihr selbst sollicitirt
+
+一力似乎只给出刺激，另一力只承受。黑格尔说前一力只有在自身被激发时才激发另一力。后者又正以这种激发为自己的活动。
 
 ### 1733
 
-概念与条件　[`manifestation`](../../PhilosophyLean/HegelLogicSystem.lean#L7551)
+推论　[`eachForceSolicitsItsSolicitation`](../../PhilosophyLean/HegelLogicSystem.lean#L7106)
 
-给出表现函数和内在的下一步。能在表现上定义统一的下一步，同先行内在一步再表现处处吻合，恰在当前同表现必保证下一步也同表现时。
+若一力只有受对方激发才激发对方，这种既激发又被激发的关系就是力通过对方而活动，那么从一方激发另一方出发，可推出双方都激发、都受激发，也都通过对方而活动。
 
 ~~~text
-∀(X, A : 𝒰) (s : X → A) (m : X → X) . (∃(f : A → A) . continueBy(s, m, f)) ↔ (∀(x, y : X) . s(x) = s(y) ⟶ s(m(x)) = s(m(y)))
+∀(F : 𝒰) (solicits, solicitedBy, actsThrough : F → F → Prop) . (∀(x, y : F) . solicits(x,y) ⟶ solicitedBy(x,y)) ⟶ (∀(x, y : F) . solicitedBy(x,y) ⟶ solicits(y,x)) ⟶ (∀(x, y : F) . solicits(x,y) ⟶ solicitedBy(x,y) ⟶ actsThrough(x,y)) ⟶ (∀(x, y : F) . solicits(x,y) ⟶ solicitedBy(x,y) ∧ solicits(y,x) ∧ solicitedBy(y,x) ∧ actsThrough(x,y) ∧ actsThrough(y,x))
 ~~~
 
-**范围**　对未曾出现的表现值也要配去向，证明对它们取原值。条件不保证能从表现读回全部内在规定。
+**范围**　互相激发限在同一对力上。第 363 页以此说明每一力所受刺激同自身表现的联系。
 
-## 条件与因果的进一步要求
+## 实在必然性已在形式中包含偶然性
 
-[GW 11，381–404 页](<https://hegel.idealismedition.com/text?work=gw-11#page-406>)
+[GW 11，388–389 页](<https://hegel.idealismedition.com/text?work=gw-11#page-406>)
 
-> Nothwendigkeit
+> auch in der Form der realen Nothwendigkeit ist die Zufälligkeit enthalten
 
-实在必然性还带着预设，转向绝对必然性时涉及预设自身如何被设定。下列推理只把先决条件的适用范围扩展到一切场合。
+实在必然性所预设的现实，正以另一件事的可能性的地位出现。这样，现实与可能彼此外在的关系也进到了必然性的形式中。
 
 ### 1734
 
-概念与条件　[`allConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L7572)
+概念与条件　[`contingencyWithinRealNecessity`](../../PhilosophyLean/HegelLogicSystem.lean#L7136)
 
-在双向条件律下，结果处处发生，恰在每一所需项处处出现时。
+若实在必然性预设了一种同时又是他物之可能性的现实，而这种现实具有偶然性，那么实在必然性就有一个偶然的前提。若这样的预设使偶然性也进入形式，实在必然性的形式中便已含有偶然性。
 
 ~~~text
-∀(X, I : 𝒰) (n : I → Prop) (p : X → I → Prop) (a : X → Prop) . ConditionLaw(n, p, a) ⟶ ((∀(x : X) . a(x)) ↔ (∀(i : I) . n(i) ⟶ (∀(x : X) . p(x, i))))
+∀(N, C : 𝒰) (realNecessity, contingencyInForm : N → Prop) (presupposes : N → C → Prop) (actual, possibilityOfAnother, contingent : C → Prop) . (∀(n : N) . realNecessity(n) ⟶ (∃(c : C) . presupposes(n,c) ∧ actual(c) ∧ possibilityOfAnother(c))) ⟶ (∀(c : C) . actual(c) ⟶ possibilityOfAnother(c) ⟶ contingent(c)) ⟶ (∀(n : N) (c : C) . presupposes(n,c) ⟶ contingent(c) ⟶ contingencyInForm(n)) ⟶ (∀(n : N) . realNecessity(n) ⟶ (∃(c : C) . presupposes(n,c) ∧ contingent(c)) ∧ contingencyInForm(n))
 ~~~
 
-**范围**　把「所有场合」加上去只是加强前提。没有由此说明条件怎样成为结果自身的设定。
+**范围**　区别地列出从现实兼为他物的可能性到偶然性，以及偶然的前提进入形式这两步。原文还另说内容本身有限制。
+
+## 有限的原因本身也是结果
+
+[GW 11，402–403 页](<https://hegel.idealismedition.com/text?work=gw-11#page-420>)
+
+> Warum hat die Ursache wieder eine Ursache
+
+黑格尔在这里问，原因何以又有原因。刚才作为原因的那一方本身是有限的规定，因而有被设定性。作为结果，便须回溯它的原因。
 
 ### 1735
 
-推论　[`transmitted`](../../PhilosophyLean/HegelLogicSystem.lean#L7579)
+推论　[`finiteCauseInTurnAnEffect`](../../PhilosophyLean/HegelLogicSystem.lean#L7150)
 
-若两种联系都把起点的每个规定保留到终点，则先后经过它们且共用中项的复合联系也保留各项规定。
+若在有限因果关系中原因都是有限规定，因而是被设定的，又就这点成了结果，而结果又各有原因，那么先取的原因本身是结果，还有一个以它为结果的原因。后者也仍是结果。
 
 ~~~text
-∀(X, I : 𝒰) (r, t : X → X → Prop) (p : X → I → Prop) . Preserves(p, r) ⟶ Preserves(p, t) ⟶ Preserves(p, Through(r, t))
+∀(X : 𝒰) (causes : X → X → Prop) (finite, posited, effect : X → Prop) . (∀(x, y : X) . causes(x,y) ⟶ finite(x)) ⟶ (∀(x : X) . finite(x) ⟶ posited(x)) ⟶ (∀(x : X) . posited(x) ⟶ effect(x)) ⟶ (∀(x : X) . effect(x) ⟶ (∃(z : X) . causes(z,x))) ⟶ (∀(x, y : X) . causes(x,y) ⟶ effect(x) ∧ (∃(z : X) . causes(z,x) ∧ effect(z)))
 ~~~
 
-**范围**　只取所列规定的传递。原因、作用所及的东西以及由此发生的改变还没有区分。
+**范围**　从有限到被设定、再到结果，是书中说明何以还要追溯原因的两步。未加上各个原因必须互异的要求。
 
-## 概念作为实体的真理与知识对对象的符合
+## 实体向概念的过渡与对斯宾诺莎的反驳
 
-[GW 12，11–28 页「论概念一般」](<https://hegel.idealismedition.com/text?work=gw-12#page-17>)
+[GW 12，12–15 页](<https://hegel.idealismedition.com/text?work=gw-12#page-20>)
 
-> die Wahrheit der Substanz
+> in den Umkreis seiner Stärke
 
-黑格尔从实体在必然性中的运动说到概念，又在讨论康德时考察以知识和对象相合说明真理的说法。下文先检验保留已有内容并有所增加的条件，再查只凭判断一端评定符合的限制。
+实体关系从本质的运动中产生。它自身的必然性显露出来，概念便作为实体的真理出现。黑格尔说，这样先承认实体立场的必然性、再由它自身上升，才是对斯宾诺莎的反驳。
 
 ### 1736
 
-概念与条件　[`preserveAndExceed`](../../PhilosophyLean/HegelLogicSystem.lean#L7596)
+概念与条件　[`substanceInTheGenesisOfTheConcept`](../../PhilosophyLean/HegelLogicSystem.lean#L7184)
 
-假定旧范围整个保留于新范围，反向不普遍成立，恰在可指出一个只在新范围的项，并且旧范围仍整个保留时。
+若实体立场有其本质性和必然性，且能由自身发展到更高的概念立场，那么依黑格尔所说的条件，实体立场既有本质性和必然性，又在这种发展中得到了内在的反驳。
 
 ~~~text
-∀(X : 𝒰) (old, new : X → Prop) . (∀(x : X) . old(x) ⟶ new(x)) ⟶ (¬(∀(x : X) . new(x) ⟶ old(x)) ↔ (∃(x : X) . new(x) ∧ ¬old(x) ∧ (∀(y : X) . old(y) ⟶ new(y))))
+∀(S : 𝒰) (essential, necessary, higher, refutedFromWithin : S → Prop) (developsInto : S → S → Prop) (substance, concept : S) . essential(substance) ⟶ necessary(substance) ⟶ developsInto(substance,concept) ⟶ higher(concept) ⟶ (∀(s : S) . essential(s) ⟶ necessary(s) ⟶ (∃(t : S) . developsInto(s,t) ∧ higher(t)) ⟶ refutedFromWithin(s)) ⟶ essential(substance) ∧ necessary(substance) ∧ refutedFromWithin(substance)
 ~~~
 
-**范围**　由否定全称得到新项用经典反证。这对照了两个范围，未展示实体怎样由自身成为概念。
+**范围**　实体自身向概念的过渡取自《本质论》末尾。本项说明黑格尔给「反驳」的具体意义。
+
+## 符合须有两项
+
+[GW 12，26–27 页](<https://hegel.idealismedition.com/text?work=gw-12#page-32>)
+
+> da zur Uebereinstimmung wesentlich Zwey gehören
+
+黑格尔引康德关于真理的名义解释和一般标志的讨论，接着将符合这一点用于形式本身。倘若形式抽掉所有内容，连对象也没有，它就缺少符合所需的另一项。
 
 ### 1737
 
-反例　[`contentFreeCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L7606)
+概念与条件　[`emptyFormAndAgreement`](../../PhilosophyLean/HegelLogicSystem.lean#L7196)
 
-只有两个可能值时，若任由对象取值，没有一种只检判断值的标准能对每一对值恰好检出二者相合。
+若真理要求知识同对象相合，符合又须有知识的对象，那么撇去一切对象的空形式便无从有所符合，也无从在这个意义上为真。
 
 ~~~text
-¬(∃(test : 𝔹 → Prop) . ∀(a, b : 𝔹) . test(a) ↔ a = b)
+∀(K, O : 𝒰) (trueKnowledge, emptyForm : K → Prop) (hasObject, agrees : K → O → Prop) . (∀(k : K) . trueKnowledge(k) ⟶ (∃(o : O) . agrees(k,o))) ⟶ (∀(k : K) (o : O) . agrees(k,o) ⟶ hasObject(k,o)) ⟶ (∀(k : K) . emptyForm(k) ⟶ ¬(∃(o : O) . hasObject(k,o))) ⟶ (∀(k : K) . emptyForm(k) ⟶ ¬(∃(o : O) . agrees(k,o)) ∧ ¬trueKnowledge(k))
 ~~~
 
-**范围**　对象值可独立变化才会这样。没有把康德的统觉说成这种检验。
+**范围**　这里推的是黑格尔对空形式的判断。康德原文分别讨论内容方面的普遍标志和形式方面的必要条件，见《纯粹理性批判》AA III 79–80 页。
 
-## 属贯穿各个种与属在某一划分中的位置
+## 同一属在它的诸种中
 
-[GW 12，29–39 页](<https://hegel.idealismedition.com/text?work=gw-12#page-42>)
+[GW 12，37–38 页](<https://hegel.idealismedition.com/text?work=gw-12#page-42>)
 
 > die Gattung ist unverändert in ihren Arten
 
-普遍在各个种中仍是普遍。把它在一项区分中占的位置，同它贯穿各个特殊者的地位分开读。
+特殊者包含构成它的普遍性。一个种同另一个种有别，属却贯穿这些种。黑格尔接着还要区别种的简单齐全同普遍者自身的规定。
 
 ### 1738
 
-推论　[`genusAsMember`](../../PhilosophyLean/HegelLogicSystem.lean#L7613)
+概念与条件　[`theSameGenusInItsSpecies`](../../PhilosophyLean/HegelLogicSystem.lean#L7207)
 
-若种内各项都在属内，同时又要属内无一在该种，就没有这个种的实例。
+若各种都在同一属内，不同的种又互相排斥，那么分属两种的两个个体都在这个属内，却各不属于对方的种。
 
 ~~~text
-∀(X : 𝒰) (g, s : X → Prop) . (∀(x : X) . s(x) ⟶ g(x)) ⟶ (∀(x : X) . g(x) ⟶ ¬s(x)) ⟶ ¬(∃(x : X) . s(x))
+∀(X, S : 𝒰) (genus : X → Prop) (species : S → X → Prop) . (∀(s : S) (x : X) . species(s,x) ⟶ genus(x)) ⟶ (∀(s, t : S) (x : X) . species(s,x) ⟶ species(t,x) ⟶ s = t) ⟶ (∀(s, t : S) (x, y : X) . s ≠ t ⟶ species(s,x) ⟶ species(t,y) ⟶ genus(x) ∧ genus(y) ∧ ¬species(t,x) ∧ ¬species(s,y))
 ~~~
 
-**范围**　一面说涵摄，一面按同层的两个互斥种来排，正是待查的混用。
+**范围**　这里只推已经划分后的外延关系。第 38 页还须从普遍者本身说出差别怎样产生。
 
-## 记下当前项的符号与未写出的变换
+## 图形的外在关系与概念的规定
 
-[GW 12，40–52、109 页](<https://hegel.idealismedition.com/text?work=gw-12#page-52>)
+[GW 12，47–48 页](<https://hegel.idealismedition.com/text?work=gw-12#page-52>)
 
-> die Natur des Zeichens
+> die unterschiedene Bestimmtheit der einen Seite
 
-这里批评把概念规定的关系交给图形和记号。先试一个只写下当前项、完全不给出所用变换的符号。
+黑格尔提到欧拉、朗贝尔用线和图形表示概念。他说概念一方的有别规定也内在于另一方，线与线的规定却彼此外在。图示遇到的困难由此而来。
 
 ### 1739
 
-反例　[`noStaticCalculus`](../../PhilosophyLean/HegelLogicSystem.lean#L7619)
+概念与条件　[`whatTheDiagramLeavesExternal`](../../PhilosophyLean/HegelLogicSystem.lean#L7218)
 
-任给真假值的编码，都没有一种只读当前编码的解法，能给出任意真假变换作用于该值后的结果。
+若一方概念环节所具有的规定也内在于另一方，而它对图中的另一方仍是外在的，则后一概念环节有此内在规定，图示却未能保存全部这类规定。
 
 ~~~text
-∀(A : 𝒰) (encode : 𝔹 → A) . ¬(∃(decode : A → 𝔹) . ∀(m : 𝔹 → 𝔹) (x : 𝔹) . decode(encode(x)) = m(x))
+∀(C, F, D : 𝒰) (internal : C → D → Prop) (intrinsicToFigure : F → D → Prop) (draw : C → F) (x, y : C) (d : D) . internal(x,d) ⟶ (internal(x,d) ⟶ internal(y,d)) ⟶ ¬intrinsicToFigure(draw(y),d) ⟶ internal(y,d) ∧ ¬(∀(z : C) (p : D) . internal(z,p) ⟶ intrinsicToFigure(draw(z),p))
 ~~~
 
-**范围**　同一输入要求对保持和翻转同时正确。已知变换且按规则演算并没有受到这个反例的反驳。
+**范围**　把规定外在于图形这一点列作前提，取自黑格尔对这里所讨论的表示法的判断。结论限定于具有此种情形的图示。
 
-## 主谓相连和否定后留下的领域
+## 「玫瑰是香的」
 
-[GW 12，53–70 页](<https://hegel.idealismedition.com/text?work=gw-12#page-73>)
+[GW 12，61–62 页](<https://hegel.idealismedition.com/text?work=gw-12#page-67>)
 
-> die allgemeine Sphäre, die Farbe
+> die Rose ist wohlriechend
 
-判断将主词与谓词用「是」连起来。否定玫瑰的某一种颜色时，更大的颜色范围仍可保留。下列检验把这种保留所需的前提单列。
+香只是玫瑰许多性质中的一种。拿来作谓词，把它从同主词长在一起的许多规定中抽出来。而在这句判断里，香又正是这朵玫瑰的香。
 
 ### 1740
 
-推论　[`predicationNotIdentity`](../../PhilosophyLean/HegelLogicSystem.lean#L7625)
+推论　[`fragranceOfTheRose`](../../PhilosophyLean/HegelLogicSystem.lean#L7229)
 
-若两个不同对象都有某性质，则第一个对象有这性质，但具有此性质并不恰等于就是第一个对象。
+若香是玫瑰的一个规定，这个谓词只说出香，而玫瑰还有别的性质，那么谓词所说出的确属玫瑰，却还有玫瑰的规定未被它说出。
 
 ~~~text
-∀(X : 𝒰) (p : X → Prop) (x, y : X) . p(x) ⟶ p(y) ⟶ x ≠ y ⟶ p(x) ∧ ¬(∀(z : X) . p(z) ↔ z = x)
+∀(D : 𝒰) (ofRose, expressed : D → Prop) (fragrance : D) . ofRose(fragrance) ⟶ (∀(d : D) . expressed(d) ↔ d = fragrance) ⟶ (∃(d : D) . ofRose(d) ∧ d ≠ fragrance) ⟶ (∀(d : D) . expressed(d) ⟶ ofRose(d)) ∧ (∃(d : D) . ofRose(d) ∧ ¬expressed(d)) ∧ expressed(fragrance)
 ~~~
 
-**范围**　谓述没有给出对象与谓词的数值同一。这里明确给出了第二个实例。
+**范围**　论域取具体事物的规定。以谓词只说出其中一项表达黑格尔所说的个别化。
+
+## 玫瑰不红时保留了颜色的领域
+
+[GW 12，68–70 页](<https://hegel.idealismedition.com/text?work=gw-12#page-73>)
+
+> die allgemeine Sphäre, die Farbe, ist erhalten
+
+在「玫瑰不红」中，黑格尔明说已经假定玫瑰有颜色。否定了红，仍留下某种颜色。说「玫瑰不是象」时连谓词的一般领域也未保留。
 
 ### 1741
 
-概念与条件　[`otherColour`](../../PhilosophyLean/HegelLogicSystem.lean#L7630)
+推论　[`anotherColourOfTheRose`](../../PhilosophyLean/HegelLogicSystem.lean#L7240)
 
-若红色不在被取到的颜色之中，则有一种颜色被取到，恰在有一种异于红的颜色被取到时。
+已经假定玫瑰有一种颜色。若它不红，就有异于红的颜色属于它。
 
 ~~~text
-∀(I : 𝒰) (p : I → Prop) (red : I) . ¬p(red) ⟶ ((∃(i : I) . p(i)) ↔ (∃(i : I) . p(i) ∧ i ≠ red))
+∀(C : 𝒰) (hasColour : C → Prop) (red : C) . (∃(c : C) . hasColour(c)) ⟶ ¬hasColour(red) ⟶ (∃(c : C) . c ≠ red ∧ hasColour(c))
 ~~~
 
-**范围**　仍有颜色这点不是由不红产生的。两个存在判断可能一起为假。
+**范围**　颜色存在是原文明说的预设。没有列举一套完整色表，也没有限定只能有一种颜色。
 
-## 「一些」的限制
+## 「一些人幸福」的特称限制
 
-[GW 12，71–75 页](<https://hegel.idealismedition.com/text?work=gw-12#page-78>)
+[GW 12，73 页](<https://hegel.idealismedition.com/text?work=gw-12#page-78>)
 
-> einige Menschen sind glückseelig
+> einige Menschen sind nicht glückseelig
 
-特称判断同时有肯定和否定的一面。黑格尔把有些人不幸福称为有些人幸福的直接后果。检验在译出否定的一面前后各能推出什么。
+黑格尔从「一些人幸福」说到紧接着的「一些人不幸福」。他说这种判断同时有肯定与否定。「一些」在这里带着没有遍及全体的限制。
 
 ### 1742
 
-反例　[`someAndOnlySome`](../../PhilosophyLean/HegelLogicSystem.lean#L7639)
+概念与条件　[`particularJudgementIncludesItsRestriction`](../../PhilosophyLean/HegelLogicSystem.lean#L7250)
 
-在单元素域上，并非任意性质只要有一个实例就有一个反例。
+若有人幸福而又并非人人幸福，就有两位相异的人，一位幸福，一位不幸福。
 
 ~~~text
-¬(∀(p : 𝟙 → Prop) . (∃(x : 𝟙) . p(x)) ⟶ (∃(x : 𝟙) . ¬p(x)))
+∀(X : 𝒰) (person, happy : X → Prop) . (∃(x : X) . person(x) ∧ happy(x)) ⟶ ¬(∀(x : X) . person(x) ⟶ happy(x)) ⟶ (∃(x, y : X) . person(x) ∧ person(y) ∧ happy(x) ∧ ¬happy(y) ∧ x ≠ y)
 ~~~
 
-**范围**　取人人满足的性质即可。此处只检验把「一些」译为至少一例的办法。「并非全体」的读法另附证明。
+**范围**　把这里特称所含的「没有遍及全体」明列为另一个前提。从并非人人到有人不，用经典反证。
 
 **相关校读证明**　[WdL.properSome](../companion/WdL.md#s40) · [WdL.twoSubjects](../companion/WdL.md#s41) · [WdL.firstMissing](../companion/WdL.md#s43) · [WdL.strengthOfWitness](../companion/WdL.md#s44)
 
+## 从二项式到多项式，重复使用同一条规则
+
+[GW 12，74–75 页](<https://hegel.idealismedition.com/text?work=gw-12#page-80>)
+
+> eine und dieselbe Function zu Grunde liegen bleibt
+
+黑格尔把「凡」与项数的增加分开。若每次从前项得到下一项都用同一条规则，那么二项间已经说明的方法，继续展开时只是重复运用。
+
 ### 1743
 
-反例　[`unseen`](../../PhilosophyLean/HegelLogicSystem.lean#L7646)
+例证　[`theSameRuleForFurtherTerms`](../../PhilosophyLean/HegelLogicSystem.lean#L7264)
 
-若在该种中还有未见的某项，就有一个判断对所有已见者成立，却不对整个种成立。
+若同一变换 f 使两种逐项规则相合，两边的首项也相合，以后每步都照各自的同一规则从前项得到后项，那么两列各项经 f 逐项相合。
 
 ~~~text
-∀(X : 𝒰) (seen, kind : X → Prop) (x : X) . kind(x) ⟶ ¬seen(x) ⟶ (∃(p : X → Prop) . (∀(y : X) . seen(y) ⟶ p(y)) ∧ ¬(∀(y : X) . kind(y) ⟶ p(y)))
+∀(A, B : 𝒰) (step : A → A) (next : B → B) (f : A → B) (a : ℕ → A) (b : ℕ → B) . (∀(x : A) . f(step(x)) = next(f(x))) ⟶ f(a(0)) = b(0) ⟶ (∀(n : ℕ) . a(n+1) = step(a(n))) ⟶ (∀(n : ℕ) . b(n+1) = next(b(n))) ⟶ (∀(n : ℕ) . f(a(n)) = b(n))
 ~~~
 
-**范围**　可直接以已见本身作判断。未见的个体究竟有无某一种具体性质并没有判定。
+**范围**　以递推写出原文限定的情形，即一项依赖另一项的关系始终相同。每步用到规则的一般性。这里未展开某个特定多项式。
 
-## 从假言到选言再到评价
+## 假言判断设定两端之间的联系
 
-[GW 12，79–89 页](<https://hegel.idealismedition.com/text?work=gw-12#page-84>)
+[GW 12，79、121–122 页](<https://hegel.idealismedition.com/text?work=gw-12#page-84>)
 
-> Wenn A ist, so ist B
+> nur der Zusammenhang der Extreme ist gesetzt
 
-假言判断主张两规定之间的联系，选言判断另有完整分化的要求。到评价事物是否合宜，还要说明它的构造同所用标准。
+「若 A 有，B 就有。」黑格尔说这里肯定了联系，还没有断定 A 有或 B 有。到假言推论时，A 有被另作一项前提提出来。
 
 ### 1744
 
-反例　[`conditionalWithoutAlternatives`](../../PhilosophyLean/HegelLogicSystem.lean#L7651)
+概念与条件　[`whatTheHypotheticalJudgementPosits`](../../PhilosophyLean/HegelLogicSystem.lean#L7277)
 
-存在两个命题，从第一个可推出第二个，却并无一个成立。
+给定「若 A 则 B」，再肯定 A 并保留这个联系，就等于 A 与 B 都成立。若 B 不成立，A 也不能成立。
 
 ~~~text
-∃(p, q : Prop) . (p ⟶ q) ∧ ¬(p ∨ q)
+∀(P, Q : Prop) . (P ⟶ Q) ⟶ ((P ∧ (P ⟶ Q)) ↔ (P ∧ Q)) ∧ (¬Q ⟶ ¬P)
 ~~~
 
-**范围**　取二者皆假。这只检验普通蕴涵，原文的必然联系没有因此化归为真假值。
+**范围**　联系先按蕴涵读。前件的成立须另外给出，正如后文假言推论的小前提。联系的必然性没有由此得到证明。
+
+## 主词的性状给评断以根据
+
+[GW 12，86–89 页](<https://hegel.idealismedition.com/text?work=gw-12#page-92>)
+
+> enthält den Grund
+
+前一句只把评断联到主词上。主词再展开为这件事物的应当与性状，性状怎样合乎所应有的规定，才把主词和谓词联接起来。
 
 ### 1745
 
-概念与条件　[`groundOfAssessment`](../../PhilosophyLean/HegelLogicSystem.lean#L7655)
+概念与条件　[`theGroundInTheSubjectsConstitution`](../../PhilosophyLean/HegelLogicSystem.lean#L7284)
 
-能按实有构造与标准这一对值判断每个对象好不好，恰在同构造同标准时，这一项若评为好，那一项也评为好。
+按性状合乎一切应有规定来读「好」，符合便可给肯定判断以根据。若此物好而彼物不合这项评断，且彼物应有的规定此物也都应有，则有一项彼物应有的规定，此物有而彼物没有。
 
 ~~~text
-∀(X, A, B : 𝒰) (shape : X → A) (norm : X → B) (good : X → Prop) . (∃(fits : A → B → Prop) . ∀(x : X) . good(x) ↔ fits(shape(x), norm(x))) ↔ (∀(x, y : X) . shape(x) = shape(y) ⟶ norm(x) = norm(y) ⟶ good(x) ⟶ good(y))
+∀(X, D : 𝒰) (ought, constitution : X → D → Prop) (good : X → Prop) (x : X) . (∀(a : X) . good(a) ↔ (∀(d : D) . ought(a,d) ⟶ constitution(a,d))) ⟶ ((∀(d : D) . ought(x,d) ⟶ constitution(x,d)) ⟶ good(x)) ∧ (∀(y : X) . good(x) ⟶ ¬good(y) ⟶ (∀(d : D) . ought(y,d) ⟶ ought(x,d)) ⟶ (∃(d : D) . ought(y,d) ∧ constitution(x,d) ∧ ¬constitution(y,d)))
 ~~~
 
-**范围**　由左到右是同输入同结果。反向可以从实际评价收集关系，不保证这种评价正确。
+**范围**　借前面的房屋例把性状之别具体写出。两物所应具备的规定之间的包含关系是比较时另需的条件。
 
-## 换一个中项
+## 涂蓝又涂黄的墙
 
-[GW 12，90–109 页](<https://hegel.idealismedition.com/text?work=gw-12#page-101>)
+[GW 12，95–96 页](<https://hegel.idealismedition.com/text?work=gw-12#page-101>)
 
-> eine Wand blau angestrichen
+> eine Wand blau angestrichen worden
 
-同一堵墙可以油漆过不止一次。分别抽取曾涂蓝漆和曾涂黄漆作中项，若大前提各自无条件地规定现色，墙的两次涂漆就在前提中被排除了。
+这堵墙曾漆成蓝色，以此为中项，单独看会推出蓝色。墙上若又涂过黄漆，单取这个中项会推出黄色。墙却可能显为绿色。质的规定有许多，取哪一种居中还带着偶然性。
 
 ### 1746
 
-推论　[`rivalMiddles`](../../PhilosophyLean/HegelLogicSystem.lean#L7668)
+概念与条件　[`theRepaintedWall`](../../PhilosophyLean/HegelLogicSystem.lean#L7299)
 
-若这堵墙真兼具两项条件，就不能第一项普遍保证某个结果，第二项又普遍保证它的否定。
+若同一堵墙涂过蓝漆又涂过黄漆，现呈绿色，且绿与蓝、黄各异，则由涂过蓝漆一概推出现呈蓝色、由涂过黄漆一概推出现呈黄色，都有反例。
 
 ~~~text
-∀(X : 𝒰) (b, y, result : X → Prop) (x : X) . b(x) ⟶ y(x) ⟶ ¬((∀(z : X) . b(z) ⟶ result(z)) ∧ (∀(z : X) . y(z) ⟶ ¬result(z)))
+∀(X, C : 𝒰) (painted : X → C → Prop) (appears : X → C) (w : X) (blue, yellow, green : C) . painted(w,blue) ⟶ painted(w,yellow) ⟶ appears(w) = green ⟶ green ≠ blue ⟶ green ≠ yellow ⟶ ¬(∀(x : X) . painted(x,blue) ⟶ appears(x) = blue) ∧ ¬(∀(x : X) . painted(x,yellow) ⟶ appears(x) = yellow)
 ~~~
 
-**范围**　只排除两条无例外规则共同成立，没有从两种涂料算出墙色。
+**范围**　原文说墙可能为绿。证明只在这一情形下考察分别取两个中项的推论。
+
+## 第三格中的否定前提和否定结论
+
+[GW 12，102–104 页](<https://hegel.idealismedition.com/text?work=gw-12#page-108>)
+
+> aber die Conclusion nothwendig negativ
+
+以普遍者为中项，一端受它涵摄，另一端与它相斥。黑格尔说明，否定判断中交换主词和谓词不影响排斥，因此在此格里也能交换两端。
 
 ### 1747
 
-反例　[`sharedSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L7673)
+推论　[`negativeConclusionOfTheThirdFigure`](../../PhilosophyLean/HegelLogicSystem.lean#L7309)
 
-有两个谓词在同一个个体上相合，却存在有第一项而无第二项的个体。
+凡 E 都是 A，凡 B 都不是 A，于是凡 E 都不是 B，凡 B 都不是 E。
 
 ~~~text
-∃(p, q : 𝔹 → Prop) . (∃(x : 𝔹) . p(x) ∧ q(x)) ∧ ¬(∀(x : 𝔹) . p(x) ⟶ q(x))
+∀(X : 𝒰) (e, a, b : X → Prop) . (∀(x : X) . e(x) ⟶ a(x)) ⟶ (∀(x : X) . b(x) ⟶ ¬a(x)) ⟶ (∀(x : X) . e(x) ⟶ ¬b(x)) ∧ (∀(x : X) . b(x) ⟶ ¬e(x))
 ~~~
 
-**范围**　共同主词只能保证有交集，这条只检一个方向的推广。
+**范围**　用个体所属的范围解释涵摄，写出否定关系的换位。
+
+## 三角形和正方形相等
+
+[GW 12，104–105 页](<https://hegel.idealismedition.com/text?work=gw-12#page-110>)
+
+> ein Dreyeck wird einem Quadrate gleich gesetzt
+
+数学推论保留量的相等或不等，抽去了形的区别。黑格尔举三角形同正方形相等为例，说明这个看似直接的推论已经预先作了抽象。
 
 ### 1748
 
-概念与条件　[`quantitativeMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7679)
+概念与条件　[`triangleAndSquareEqualInMagnitude`](../../PhilosophyLean/HegelLogicSystem.lean#L7317)
 
-若两项各与第三项同量就必为同一项，这恰等于量值本身足以区别原域的一切异项。
+三角形和正方形的量各等于同一个第三项的量，且形不同，则它们量相等而仍为有别的图形。
 
 ~~~text
-∀(X, A : 𝒰) (size : X → A) . (∀(x, y, z : X) . size(x) = size(z) ⟶ size(y) = size(z) ⟶ x = y) ↔ (∀(x, y : X) . size(x) = size(y) ⟶ x = y)
+∀(X, S : 𝒰) (size : X → ℕ) (shape : X → S) (triangle, square, middle : X) . size(triangle) = size(middle) ⟶ size(square) = size(middle) ⟶ shape(triangle) ≠ shape(square) ⟶ size(triangle) = size(square) ∧ triangle ≠ square
 ~~~
 
-**范围**　让第三项就是前两项之一可得必要性。要由同量得同物，量值须能逐物辨认。
+**范围**　形异由例子给出。以自然数记录比较的量，沿用前面数学推论的结果。
 
-## 普卢凯演算中“人”的范围与结论的括注
+## 普卢凯演算中「人」所受的限定
 
 [GW 12，110 页](<https://hegel.idealismedition.com/text?work=gw-12#page-115>)
 
-> nur diejenigen Menschen bedeuten
+> nur diejenigen Menschen bedeuten, welche Christen sind
 
-黑格尔转述“所有基督徒都是人”时，把谓词限于基督徒所构成的那部分人。后面的荒谬结论有一段括注，把“人”的范围重新限回基督徒。下例专查漏读这个限制所造成的推论变化。
+黑格尔转述普卢凯把「所有基督徒都是人」中的谓词限于那些是基督徒的人。他在结论后加上括注，把所否定的范围明写出来。这种限制使演算只重复了原先对主词的规定。
 
 ### 1749
 
-例证　[`restrictedPredicate`](../../PhilosophyLean/HegelLogicSystem.lean#L7685)
+概念与条件　[`humanityRestrictedByTheSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L7326)
 
-有一个非空群体，其中成员都是人。另有一人不满足「是人且在该群体中」，仍然是人。
+按所引例子的两个前提，基督徒都是人，例中犹太人不属基督徒。于是「既是人又是基督徒」与「是基督徒」同范围。例中对犹太人否定的是这个受限谓词。
 
 ~~~text
-∃(group, person : 𝔹 → Prop) . (∀(x : 𝔹) . group(x) ⟶ person(x)) ∧ (∃(x : 𝔹) . group(x)) ∧ (∃(y : 𝔹) . ¬(person(y) ∧ group(y)) ∧ person(y))
+∀(X : 𝒰) (christian, human, jewish : X → Prop) . (∀(x : X) . christian(x) ⟶ human(x)) ⟶ (∀(x : X) . jewish(x) ⟶ ¬christian(x)) ⟶ (∀(x : X) . christian(x) ↔ human(x) ∧ christian(x)) ∧ (∀(x : X) . jewish(x) ⟶ ¬(human(x) ∧ christian(x)))
 ~~~
 
-**范围**　例子用两位都属于人的对象。删去限制才会把不属某一群体误读为不属人。
+**范围**　第二个前提属于黑格尔所述的演算例。结论照录括注所限的范围。
 
 **相关校读证明**　[WdL.qualification](../companion/WdL.md#s42)
 
-## 逐人列举“凡人皆有死”已包括盖乌斯
+## 全称大前提中已含盖乌斯的有死
 
-[GW 12，111–120 页](<https://hegel.idealismedition.com/text?work=gw-12#page-117>)
+[GW 12，111–113 页](<https://hegel.idealismedition.com/text?work=gw-12#page-117>)
 
 > Alle Menschen sind sterblich
 
-若大前提凭逐人列举得出，其中已有正在询问的这一个。若另寻一般根据，须说明它怎样同所要传递的性质相连。
+「凡人皆有死」若以一切个别者的汇集为其根据，盖乌斯的有死已经包含在内。黑格尔随即以归纳说明，所给出的个别者怎样还要成为全体。
 
 ### 1750
 
-概念与条件　[`caseInMajor`](../../PhilosophyLean/HegelLogicSystem.lean#L7692)
+概念与条件　[`caseInMajor`](../../PhilosophyLean/HegelLogicSystem.lean#L7335)
 
-给定盖乌斯是人，凡人皆有死恰等于他有死并且其余每一个人也都有死。
+若盖乌斯是人，则人皆有死当且仅当盖乌斯有死并且其余每一个人都有死。
 
 ~~~text
 ∀(X : 𝒰) (human, mortal : X → Prop) (c : X) . human(c) ⟶ ((∀(x : X) . human(x) ⟶ mortal(x)) ↔ mortal(c) ∧ (∀(x : X) . x ≠ c ⟶ human(x) ⟶ mortal(x)))
 ~~~
 
-**范围**　这个分解揭示逐例枚举可能凭借待证例。另有根据证明全称判断时，单靠分解不能指为循环。
+**范围**　把全称判断按这个人与其余人分开，表示以个体汇集成全体时，大前提如何已经包含结论。
+
+## 类比中前提本身要求中介
+
+[GW 12，117–118 页](<https://hegel.idealismedition.com/text?work=gw-12#page-122>)
+
+> auch jene Prämisse ein solcher sey
+
+「地球有居民」同结论「月球有居民」一样，都把一个规定说到个别者身上。前提本身也要求中介。黑格尔把从个别者的直接性中解脱出来的属留作中项。
 
 ### 1751
 
-概念与条件　[`analogy`](../../PhilosophyLean/HegelLogicSystem.lean#L7700)
+概念与条件　[`predicateMediatedThroughTheGenus`](../../PhilosophyLean/HegelLogicSystem.lean#L7345)
 
-同类之间某性质能从任何一项传到另一项，恰在可直接对类别作一判断，使每个体具备该性质与其类别通过该判断完全相合时。
+性质可由任一项传到同属的任一项，等价于有一个关于属的条件，凡有该性质的个体都给出这个条件，而这个条件又使属中每项都有该性质。
 
 ~~~text
-∀(X, A : 𝒰) (kind : X → A) (p : X → Prop) . (∀(x, y : X) . kind(x) = kind(y) ⟶ p(x) ⟶ p(y)) ↔ (∃(f : A → Prop) . ∀(x : X) . p(x) ↔ f(kind(x)))
+∀(X, G : 𝒰) (kind : X → G) (p : X → Prop) . (∀(x, y : X) . kind(x) = kind(y) ⟶ p(x) ⟶ p(y)) ↔ (∃(inKind : G → Prop) . (∀(x : X) . p(x) ⟶ inKind(kind(x))) ∧ (∀(x : X) . inKind(kind(x)) ⟶ p(x)))
 ~~~
 
-**范围**　同类时处处一致就是强前提。任取一种表面相似还不具备它。
+**范围**　证明从各个体的一致性回构条件时，只用到属内有一项具此性质。这样所得的是范围上的一致，原文所说的属的本性另有内容。
 
-## 假言推论的条件与选言推论的穷尽
+## 假言推论中条件的全体与现实
 
-[GW 12，121–126 页](<https://hegel.idealismedition.com/text?work=gw-12#page-129>)
+[GW 12，121–123 页](<https://hegel.idealismedition.com/text?work=gw-12#page-127>)
 
-> im disjunctiven Schlusse
+> Totalität der Bedingungen
 
-假言推论要求条件全备，选言推论以普遍者的特殊化为中项。考察各项既排他又穷尽时，为何可直接配给一项。
+「若 A 则 B」只写必然联系。小前提「现在 A 是」把 A 的有加进来。以条件和有条件者来读，A 作为条件之全体，又作使 B 成为现实的中项。
 
 ### 1752
 
-概念与条件　[`hypotheticalMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7710)
+推论　[`actualConditionsOfTheHypotheticalSyllogism`](../../PhilosophyLean/HegelLogicSystem.lean#L7358)
 
-给定发生与条件相互规定的法则，某处具有每项所需条件恰在该处发生时。
+给定若 A 则 B，且 A 所说的是所需条件全都具备。再给出这些条件果真具备，便得到 A 并由此得到 B。
 
 ~~~text
-∀(X, I : 𝒰) (n : I → Prop) (p : X → I → Prop) (a : X → Prop) . ConditionLaw(n, p, a) ⟶ (∀(x : X) . (∀(i : I) . n(i) ⟶ p(x, i)) ↔ a(x))
+∀(I : 𝒰) (required, holds : I → Prop) (a, b : Prop) . (a ⟶ b) ⟶ (a ↔ (∀(i : I) . required(i) ⟶ holds(i))) ⟶ (∀(i : I) . required(i) ⟶ holds(i)) ⟶ a ∧ b
 ~~~
 
-**范围**　两向均为从给定条件律取出的内容，未证明这些条件在某处真的具备。
+**范围**　明确分写假言判断、A 作为条件全体的解释和小前提所加的有。
+
+## 选言推论肯定一种和排除其余各式
+
+[GW 12，123–125 页](<https://hegel.idealismedition.com/text?work=gw-12#page-129>)
+
+> Also ist A nicht C noch D
+
+A 或为 B，或为 C，或为 D。已知 A 是 B，便排除 C、D。反过来，从排除 C、D 能肯定 B，须用到属已分尽为这些种。
 
 ### 1753
 
-概念与条件　[`disjunctiveMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7715)
+推论　[`disjunctiveMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7367)
 
-有一项成立且至多一项成立，则任取一项，它成立恰在其他每项都不成立时。
+各分支至少一项成立且至多一项成立时，任取一项，它成立恰在其他各项都不成立时。
 
 ~~~text
 ∀(I : 𝒰) (p : I → Prop) . (∃(i : I) . p(i)) ⟶ (∀(i, j : I) . p(i) ⟶ p(j) ⟶ i = j) ⟶ (∀(i : I) . p(i) ↔ (∀(j : I) . j ≠ i ⟶ ¬p(j)))
 ~~~
 
-**范围**　由排掉其他项到肯定这一项用到了确有一项，不能省去。
+**范围**　从肯定到排除用互斥，从排除到肯定还用穷尽。
+
+## 被中介的规定中已有作中项的属
+
+[GW 12，124–126 页](<https://hegel.idealismedition.com/text?work=gw-12#page-130>)
+
+> wesentliches Moment seines Vermittelnden
+
+选言推论中同一 A 既是属，又已分尽为自己的种，还作为这个确定者出现。被中介的东西原已是中介者的环节。到客观性的过渡处，黑格尔称所得为经过扬弃中介而来的直接性。
 
 ### 1754
 
-推论　[`immediateResult`](../../PhilosophyLean/HegelLogicSystem.lean#L7726)
+概念与条件　[`theGenusPresentInTheMediatedDetermination`](../../PhilosophyLean/HegelLogicSystem.lean#L7379)
 
-若每个对象都有且至多有一个相配的项，就有直接配给的函数，原关系逐对恰是这个函数的取值关系。
+若各个种穷尽全属，种仅在属内且互斥，则属于某一种恰等于属于这个作中项的属且排除其余各种。
 
 ~~~text
-∀(X, I : 𝒰) (p : X → I → Prop) . (∀(x : X) . ∃(i : I) . p(x, i)) ⟶ (∀(x : X) (i, j : I) . p(x, i) ⟶ p(x, j) ⟶ i = j) ⟶ (∃(direct : X → I) . ∀(x : X) (i : I) . p(x, i) ↔ direct(x) = i)
+∀(X, I : 𝒰) (genus : X → Prop) (species : I → X → Prop) . (∀(x : X) . genus(x) ⟶ (∃(i : I) . species(i,x))) ⟶ (∀(i : I) (x : X) . species(i,x) ⟶ genus(x)) ⟶ (∀(i, j : I) (x : X) . species(i,x) ⟶ species(j,x) ⟶ i = j) ⟶ (∀(i : I) (x : X) . species(i,x) ↔ genus(x) ∧ (∀(j : I) . j ≠ i ⟶ ¬species(j,x)))
 ~~~
 
-**范围**　函数是由配给的存在唯一性选择出来的。将中介写为直接取值，还未说明对象的产生。
+**范围**　从确定的种属关系中再读出作中项的属。原文第 126 页还由中介本身的扬弃说明所得的直接性。
 
-## 传递、抵抗与中心
+## 反作用与各客体所分得的特殊份额
 
-[GW 12，133–147 页](<https://hegel.idealismedition.com/text?work=gw-12#page-146>)
+[GW 12，138–139 页](<https://hegel.idealismedition.com/text?work=gw-12#page-144>)
 
-> Widerstand leisten
+> jedes Object gibt daher nicht die ganze Action nur zurück
 
-相互传递的双方能接纳同一规定，才谈得上抵抗与改造传来的规定。到中心关系时再问哪些连结保持同一中心。
+反作用起初显为把所受的冲击还给对方。考虑传来的规定怎样在各物中分殊，各物就都有自己的份额。原文随后又说，客体排除他物在自己身上的设定，作用归于静止。
 
 ### 1755
 
-推论　[`exchange`](../../PhilosophyLean/HegelLogicSystem.lean#L7747)
+概念与条件　[`reactionAndTheSpecificShare`](../../PhilosophyLean/HegelLogicSystem.lean#L7411)
 
-若沿某种联系都能保持给定规定，而两项之间两个方向的联系都有，则它们在这项规定上同真同假。
+若所受作用在接受者的特殊份额中保有传来的普遍形式，接受者又以这份额反作用，则两物所分得的规定同具最初传来的普遍形式。
 
 ~~~text
-∀(X : 𝒰) (r : X → X → Prop) (p : X → Prop) . Carries(r, p, p) ⟶ (∀(x, y : X) . r(x, y) ⟶ r(y, x) ⟶ (p(x) ↔ p(y)))
+∀(X, D, U : 𝒰) (share : X → D) (form : D → U) (action : X → X → D → Prop) . (∀(x, y : X) (d : D) . action(x,y,d) ⟶ form(share(y)) = form(d)) ⟶ (∀(x, y : X) (d : D) . action(x,y,d) ⟶ action(y,x,share(y))) ⟶ (∀(x, y : X) (d : D) . action(x,y,d) ⟶ action(y,x,share(y)) ∧ form(share(x)) = form(share(y)) ∧ form(share(x)) = form(d))
 ~~~
 
-**范围**　来回联系都给出才有双向。它不能保证一切性质相同。
+**范围**　把第 139 页所说的第二层写成条件，份额只表示规定在各物中的特殊化。
+
+## 抵抗以能接受所传之物为条件
+
+[GW 12，140–141 页](<https://hegel.idealismedition.com/text?work=gw-12#page-146>)
+
+> Wenn sie sich nicht in Einer Sphäre befänden
+
+抵抗开始于把传来的普遍者特殊化为自己的规定。双方若全然不同域，传达无从发生，因而也谈不上这种抵抗。
 
 ### 1756
 
-推论　[`resistance`](../../PhilosophyLean/HegelLogicSystem.lean#L7752)
+推论　[`resistance`](../../PhilosophyLean/HegelLogicSystem.lean#L7423)
 
-设传递要求同一领域，抵抗又以传递为条件。那么领域不同的两者，按所取次序既无抵抗也无传递。
+若传达要求同一领域，而抵抗又以传达为条件，则不同域的双方既无此种抵抗，也没有传达。
 
 ~~~text
 ∀(X, A : 𝒰) (domain : X → A) (send, resist : X → X → Prop) . (∀(x, y : X) . send(x, y) ⟶ domain(x) = domain(y)) ⟶ (∀(x, y : X) . resist(x, y) ⟶ send(x, y)) ⟶ (∀(x, y : X) . domain(x) ≠ domain(y) ⟶ ¬resist(x, y) ∧ ¬send(x, y))
 ~~~
 
-**范围**　两项前提都只给必要条件。共同领域还不保证有力的作用。
+**范围**　用同域表示原文的必要条件，抵抗取对传来之物加以特殊化的意思。
+
+## 既受涵摄又涵摄他物的相对中心
+
+[GW 12，143–145 页](<https://hegel.idealismedition.com/text?work=gw-12#page-149>)
+
+> Die relativen Centralindividuen
+
+在关于中心的第二个推论里，相对中心之上有绝对中心，它自身又是非独立客体的中心。第三个推论再从这些客体看相对中心怎样在外在性中趋向绝对中心。
 
 ### 1757
 
-推论　[`centerInvariant`](../../PhilosophyLean/HegelLogicSystem.lean#L7759)
+推论　[`relativeCentresMediateDependentObjects`](../../PhilosophyLean/HegelLogicSystem.lean#L7431)
 
-若每次直接相联都保持中心相同，则沿任何有限步的联系，首尾也有同一中心。
+相对中心受绝对中心涵摄。非独立客体各受一个相对中心涵摄。因而对每个这样的客体，能指出居中的相对中心和它向两端的两重联系。
 
 ~~~text
-∀(X, A : 𝒰) (center : X → A) (r : X → X → Prop) . (∀(x, y : X) . r(x, y) ⟶ center(x) = center(y)) ⟶ (∀(n : ℕ) (x, y : X) . Rounds(r, n, x, y) ⟶ center(x) = center(y))
+∀(X : 𝒰) (relative, dependent : X → Prop) (under : X → X → Prop) (centre : X) . (∀(r : X) . relative(r) ⟶ under(r,centre)) ⟶ (∀(x : X) . dependent(x) ⟶ (∃(r : X) . relative(r) ∧ under(x,r))) ⟶ (∀(x : X) . dependent(x) ⟶ (∃(r : X) . relative(r) ∧ under(x,r) ∧ under(r,centre)))
 ~~~
 
-**范围**　已有中心指派。没有从相互作用中生成中心或证明只有一个中心。
+**范围**　取第 144 页第二个推论。保留两重涵摄，以显出居中的个体。
 
-## 共同中心和相互需要
+## 趋向特定的对方
 
-[GW 12，147–153 页](<https://hegel.idealismedition.com/text?work=gw-12#page-152>)
+[GW 12，146–148 页](<https://hegel.idealismedition.com/text?work=gw-12#page-152>)
 
-> Selbstständigkeit
+> ein Streben nach dem bestimmt ihm entgegengesetzten Object
 
-由机械的中心关系要转到客体自身须有相对者。即便能向同一中心去，相互配合也还没有给出。化学过程中有了中性产物，仍要追问怎样重新开始。
+中心的法则原是内在的，差别还只在法则自身之中。这个内在差别规定了客体的定在时，趋向中心就取得了确定的对方。黑格尔从这里转到化学性。
 
 ### 1758
 
-反例　[`noPartner`](../../PhilosophyLean/HegelLogicSystem.lean#L7767)
+概念与条件　[`theOpposedObjectOfStriving`](../../PhilosophyLean/HegelLogicSystem.lean#L7442)
 
-可让每项都指向自己的中心，并使全部中心相同，却找不到两个不同的项彼此相指。
+若每一已具现的规定都有具现于客体的相反规定，又以规定的这种对立指引趋求，那么原客体便趋求一个持有相反规定的客体。
 
 ~~~text
-∃(center : 𝔹 → 𝔹) (go : 𝔹 → 𝔹 → Prop) . (∀(x : 𝔹) . go(x, center(x))) ∧ (∀(x, y : 𝔹) . center(x) = center(y)) ∧ ¬(∃(x, y : 𝔹) . x ≠ y ∧ go(x, y) ∧ go(y, x))
+∀(X, D : 𝒰) (bears : X → D → Prop) (opposed : D → D → Prop) (seeks : X → X → Prop) . (∀(x : X) (d : D) . bears(x,d) ⟶ (∃(e : D) . opposed(d,e) ∧ (∃(y : X) . bears(y,e)))) ⟶ (∀(x, y : X) (d, e : D) . bears(x,d) ⟶ opposed(d,e) ⟶ bears(y,e) ⟶ seeks(x,y)) ⟶ (∀(x : X) (d : D) . bears(x,d) ⟶ (∃(y : X) (e : D) . seeks(x,y) ∧ bears(y,e) ∧ opposed(d,e)))
 ~~~
 
-**范围**　取二者都指向第一项。中心自己可以指自己，未要求每一项都有与它不同的相对者。
+**范围**　分别列出法则的差别已见于客体和这种差别决定趋向两个前提。按这种读法，中间的环节是对立获得了客观存在。
+
+## 中性产物再分化的外在条件
+
+[GW 12，150–153 页](<https://hegel.idealismedition.com/text?work=gw-12#page-157>)
+
+> eine äusserlich hinzukommende Differentiirung
+
+在以差别为前提的第一个过程中，差别已随中和消失。中性产物要再走到分化，还须另有活动加到它身上。黑格尔区分了形式中性、现实中性在两个过程里所居的位置。
 
 ### 1759
 
-例证　[`restart`](../../PhilosophyLean/HegelLogicSystem.lean#L7776)
+推论　[`redifferentiationOfTheNeutralProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L7454)
 
-有一种两值过程，未触发时活跃态进入静止，静止态仍静止。触发时静止态转为活跃。
+若这种产物的再分化要有外来的活动加到它身上，则在一切作用于它的活动都不具这种外来性质时，不能发生再分化。
 
 ~~~text
-∃(move : 𝔹 → 𝔹 → 𝔹) . move(false, true) = false ∧ move(false, false) = false ∧ move(true, false) = true
+∀(P, A : 𝒰) (product, divides : P → Prop) (worksOn : A → P → Prop) (external : A → Prop) . (∀(p : P) . product(p) ⟶ divides(p) ⟶ (∃(a : A) . worksOn(a,p) ∧ external(a))) ⟶ (∀(p : P) . product(p) ⟶ (∀(a : A) . worksOn(a,p) ⟶ ¬external(a)) ⟶ ¬divides(p))
 ~~~
 
-**范围**　分别只限定三种输入。另加的触发没有由静止本身给出。
+**范围**　限于以差别为前提、随中和而止的过程。第三个推论谈到客体自己产生所需的前提。
+
+## 客体自己生成结合所需的条件
+
+[GW 12，151–153 页](<https://hegel.idealismedition.com/text?work=gw-12#page-157>)
+
+> eine höhere Oxydation
+
+黑格尔举一种化学变化为例。物体的一部分氧化程度提高，另一部分的氧化程度随之降低。后者到这时才适于同外加的物体中和。以此说明过程怎样给自己产生一个中项。
 
 ### 1760
 
-推论　[`renewedCondition`](../../PhilosophyLean/HegelLogicSystem.lean#L7782)
+概念与条件　[`differentiatedDegreesOfOxidation`](../../PhilosophyLean/HegelLogicSystem.lean#L7464)
 
-若手段两段都能继续，所准备者合用而且成果再有原规定，则任给起点和轮数，从有原规定处可到达仍有原规定的一项，且可再准备出一件合用手段。
+若同一物体的一部分氧化程度提高，随之有另一个部分氧化程度降低，且降低使后者从不能结合变成可以结合，则能在该物体内指出两处相应的改变和新获得的结合条件。
 
 ~~~text
-∀(X : 𝒰) (p, m : X → Prop) (r, s : X → X → Prop) . Means(r, s, p, m, p) ⟶ (∀(x : X) . p(x) ⟶ (∀(n : ℕ) . ∃(y, z : X) . Rounds(Through(r, s), n, x, y) ∧ p(y) ∧ r(y, z) ∧ m(z)))
+∀(B, P, D : 𝒰) (part : P → B → Prop) (higher, lower : P → Prop) (readyAtFirst, readyAfter : P → D → Prop) (body : B) (other : D) . (∃(p : P) . part(p,body) ∧ higher(p)) ⟶ (∀(p : P) . part(p,body) ⟶ higher(p) ⟶ (∃(q : P) . part(q,body) ∧ q ≠ p ∧ lower(q))) ⟶ (∀(q : P) . part(q,body) ⟶ lower(q) ⟶ ¬readyAtFirst(q,other) ∧ readyAfter(q,other)) ⟶ (∃(p, q : P) . part(p,body) ∧ part(q,body) ∧ p ≠ q ∧ higher(p) ∧ lower(q) ∧ ¬readyAtFirst(q,other) ∧ readyAfter(q,other))
 ~~~
 
-**范围**　用到的更新条件没有自动适用于一切中性产物。任意轮次后再找到可用的步骤，比一次成功强。
+**范围**　限定原文所举物体和相遇的对方。降低的发生及由此获得的感受性取自这个例子的叙述。
 
-## 重读康德的两条准则
+## 机械解释和目的解释的两条准则
 
-[GW 12，154–159 页](<https://hegel.idealismedition.com/text?work=gw-12#page-163>)
+[GW 12，157–159 页](<https://hegel.idealismedition.com/text?work=gw-12#page-163>)
 
-> subjective Maximen
+> nach dem Princip des blossen Naturmechanismus reflectiren
 
-黑格尔复述判断力的二律背反和康德把两条要求理解为主观准则的解法。下例检验普遍按机械规律研究和有时还须从目的来反思能否并行。
+黑格尔先转述两个涉及产生之可能性的命题，再转述康德关于反思的两条准则。康德在《判断力批判》§70 说，某些自然形式还须依终因来考察。黑格尔接着追问把对立移入反思准则是否触及原则自身的真理。
 
 ### 1761
 
-例证　[`maxims`](../../PhilosophyLean/HegelLogicSystem.lean#L7790)
+概念与条件　[`objectivePrinciplesAndReflectiveMaxims`](../../PhilosophyLean/HegelLogicSystem.lean#L7478)
 
-可以有两个场合，两处都寻求机械解释，至少一处也寻求目的解释。因此不能说凡寻求机械解释之处都没有寻求目的解释。
+把两项都读成关于产生之可能性的断言，则凡是物质的都可由机械规律产生，同有些不能这样产生相抵触。按反思准则读，若一切都应探求机制，有些还应探求终因，则有些形式须同时作这两种考察。
 
 ~~~text
-∃(seekM, seekT : 𝔹 → Prop) . (∀(x : 𝔹) . seekM(x)) ∧ (∃(x : 𝔹) . seekT(x)) ∧ ¬(∀(x : 𝔹) . seekM(x) ⟶ ¬seekT(x))
+∀(X : 𝒰) (material, mechanicallyPossible, seekMechanism, seekEnds : X → Prop) . ¬((∀(x : X) . material(x) ⟶ mechanicallyPossible(x)) ∧ (∃(x : X) . material(x) ∧ ¬mechanicallyPossible(x))) ∧ (((∀(x : X) . material(x) ⟶ seekMechanism(x)) ∧ (∃(x : X) . material(x) ∧ seekEnds(x))) ⟶ (∃(x : X) . material(x) ∧ seekMechanism(x) ∧ seekEnds(x)))
 ~~~
 
-**范围**　这里记录两种探究实际并行的情形。关于事物本身的两种说明是否相容，还需另行判断。
+**范围**　第二层照《判断力批判》AA V，387–388 页的说明读。这里只推出两项要求落在同一对象上。黑格尔所追问的原则之真理仍须另论。
 
-## 工具的存留与目的的实现
+## 犁和由它预备的享受
 
-[GW 12，160–172 页](<https://hegel.idealismedition.com/text?work=gw-12#page-171>)
+[GW 12，166 页](<https://hegel.idealismedition.com/text?work=gw-12#page-171>)
 
 > der Pflug ist ehrenvoller
 
-直接享用以后，用具还可继续供目的使用。先列出保证实现所需的强条件，再检查所得结果能否回作开头。
+犁替人预备直接的享受。享受过去，工具却还能存留。黑格尔从工具说明，人即使在有限目的上受自然支配，也能借工具获得作用于外在自然的力量。
 
 ### 1762
 
-概念与条件　[`adequateMeans`](../../PhilosophyLean/HegelLogicSystem.lean#L7797)
+概念与条件　[`thePloughAndTheEnjoymentItPrepares`](../../PhilosophyLean/HegelLogicSystem.lean#L7493)
 
-存在一类手段满足准备与作用的四条要求，恰在每个合格起点都能准备东西，且从那里凡准备出的东西都有结果并且结果一律合目的时。
+若犁是工具，又确为某次直接享受作了准备，且例中享受过去时工具还在，就能指出这样一次享受，它已过去，犁仍在，两者有别。
 
 ~~~text
-∀(X : 𝒰) (r, s : X → X → Prop) (start, goal : X → Prop) . (∃(m : X → Prop) . Means(r, s, start, m, goal)) ↔ Enabled(r, start) ∧ (∀(x, y : X) . start(x) ⟶ r(x, y) ⟶ (∃(z : X) . s(y, z)) ∧ (∀(z : X) . s(y, z) ⟶ goal(z)))
+∀(X : 𝒰) (prepares : X → X → Prop) (implement, enjoyment, remains : X → Prop) (plough : X) . implement(plough) ⟶ (∃(x : X) . enjoyment(x) ∧ prepares(plough,x)) ⟶ (∀(m, x : X) . implement(m) ⟶ enjoyment(x) ⟶ prepares(m,x) ⟶ remains(m) ∧ ¬remains(x)) ⟶ (∃(x : X) . enjoyment(x) ∧ prepares(plough,x) ∧ remains(plough) ∧ ¬remains(x) ∧ plough ≠ x)
 ~~~
 
-**范围**　有一件能用同凡准备出的都能用并不等强。若准备一项包括筛选，须把筛选过程也说出来。
+**范围**　只写原文采用的存留时间之别。手段何以更高，还要从理性在外在性中保存自身来说明。
+
+## 房屋和钟表还在使用与磨损中实现目的
+
+[GW 12，168–169 页](<https://hegel.idealismedition.com/text?work=gw-12#page-174>)
+
+> durch ihren Gebrauch und Abnutzung
+
+房屋和钟表相对于制作它们的工具，显为已经达到的目的。石料、梁木、轮和轴还要承受压力、风化或摩擦，才在使用中实现规定。成品又以这种方式充作手段。
 
 ### 1763
 
-推论　[`endAsBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L7810)
+概念与条件　[`theUseAndWearOfTheFinishedObject`](../../PhilosophyLean/HegelLogicSystem.lean#L7505)
 
-既有从 p 经手段到 g 的保证，若所有达成 g 的也满足 p，就能由同一手段保证再达到 p。
+若成品的使用要有部件发挥功用，而所说部件只在经受磨损时才能发挥功用，那么成品使用中有部件既发挥功用又经受磨损，不能所有部件都免于磨损。
 
 ~~~text
-∀(X : 𝒰) (r, s : X → X → Prop) (p, m, g : X → Prop) . Means(r, s, p, m, g) ⟶ (∀(z : X) . g(z) ⟶ p(z)) ⟶ Means(r, s, p, m, p)
+∀(O, C : 𝒰) (part : C → O → Prop) (serves, worn : C → Prop) (inUse : O → Prop) . (∀(x : O) . inUse(x) ⟶ (∃(c : C) . part(c,x) ∧ serves(c))) ⟶ (∀(c : C) . serves(c) ⟶ worn(c)) ⟶ (∀(x : O) . inUse(x) ⟶ (∃(c : C) . part(c,x) ∧ serves(c) ∧ worn(c)) ∧ ¬(∀(c : C) . part(c,x) ⟶ ¬worn(c)))
 ~~~
 
-**范围**　房屋与钟表在使用中耗损，见 GW 12，169 页。能完成眼下目的还不能证明另加的回用条件。
+**范围**　第二个前提限于例中工作的部件。这里已从制作成品进到使用成品。
 
-## 最坏的国家、肢体和痛
+## 最坏的国家仍然存在之时
 
-[GW 12，173–189 页](<https://hegel.idealismedition.com/text?work=gw-12#page-181>)
+[GW 12，175–176 页](<https://hegel.idealismedition.com/text?work=gw-12#page-181>)
 
 > schlechteste Staat
 
-一个整体还在，容得下它的某些方面不符合概念。读到有机体和痛时，还须交代哪个整体维持着自己，它怎样把分裂感受为自己的。
+若国家的现实和它的概念全然分离，现实所含的自觉个体便散开，国家也就消亡。黑格尔以仍然存在的最坏国家为例，说个人在其中仍服从一个有力量的概念。
 
 ### 1764
 
-例证　[`leastAdequacy`](../../PhilosophyLean/HegelLogicSystem.lean#L7815)
+推论　[`theWorstStateWhileItStillExists`](../../PhilosophyLean/HegelLogicSystem.lean#L7517)
 
-对两项要求可以满足指定一项，却没有满足全部。
+若全无相应便会使国家散为个体，且这种离散会使国家不复存在，那么仍存在的国家尚未如此离散，其现实同概念仍有某种相应。
 
 ~~~text
-∃(havePart : 𝔹 → Prop) . havePart(true) ∧ ¬(∀(i : 𝔹) . havePart(i))
+∀(S : 𝒰) (subsists, someCorrespondence, disintegrates : S → Prop) . (∀(s : S) . ¬someCorrespondence(s) ⟶ disintegrates(s)) ⟶ (∀(s : S) . disintegrates(s) ⟶ ¬subsists(s)) ⟶ (∀(s : S) . subsists(s) ⟶ ¬disintegrates(s) ∧ someCorrespondence(s))
 ~~~
 
-**范围**　用指定一项象征维持为国家所需的最低联系，哪一种联系真有这种作用不由算例决定。
+**范围**　最坏的国家用于说明仍然存在这一限制。证明由排除全不相应得到某种相应，用经典反证。
+
+## 肢体分离后复归机械和化学关系
+
+[GW 12，183–184 页](<https://hegel.idealismedition.com/text?work=gw-12#page-189>)
+
+> nur in der Individualität bestehen
+
+肢体作为肢体存在于活的个体之中。就其外在性说，可以把它分离出来。一经分离，它就回到通常客观性的机械关系和化学关系之下。
 
 ### 1765
 
-推论　[`organ`](../../PhilosophyLean/HegelLogicSystem.lean#L7820)
+推论　[`aLimbSeparatedFromTheLivingIndividual`](../../PhilosophyLean/HegelLogicSystem.lean#L7527)
 
-若具有某种肢体职能要求整体存在，那么材料还在而整体已不在处，材料存在却无此职能。
+若作为肢体须在这个活的个体中，而分离使它脱离个体并复归通常的机械、化学关系，那么分离后它已不再是这个个体的活肢体，仍处在上述两类关系之下。
 
 ~~~text
-∀(X : 𝒰) (whole, material, role : X → Prop) . (∀(x : X) . role(x) ⟶ whole(x)) ⟶ (∀(x : X) . material(x) ⟶ ¬whole(x) ⟶ material(x) ∧ ¬role(x))
+∀(L, O : 𝒰) (limbOf, within, separatedFrom : L → O → Prop) (mechanical, chemical : L → Prop) . (∀(l : L) (o : O) . limbOf(l,o) ⟶ within(l,o)) ⟶ (∀(l : L) (o : O) . separatedFrom(l,o) ⟶ ¬within(l,o) ∧ mechanical(l) ∧ chemical(l)) ⟶ (∀(l : L) (o : O) . separatedFrom(l,o) ⟶ ¬limbOf(l,o) ∧ mechanical(l) ∧ chemical(l))
 ~~~
 
-**范围**　只考察同一场合，材料能否留下已作前提。不能由材料在就认定职能仍在。
+**范围**　分离所取消的是这一部分同活的个体的联系，结论限于这个联系。
+
+## 活物感到自己的分裂
+
+[GW 12，187–188 页](<https://hegel.idealismedition.com/text?work=gw-12#page-192>)
+
+> das Gefühl dieses Widerspruchs, welches der Schmerz ist
+
+活物在需要中把自己置于否定之下，又在这种失去自己的处境中维持自身。分裂为同一个活物所感，黑格尔称之为痛。下一页说，需要和冲动由痛开始。
 
 ### 1766
 
-推论　[`lackAndReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L7825)
+概念与条件　[`painAsFeltDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L7538)
 
-若两种情形按自我标志相同，所需的一项在前者没有、后者有，则两情形有别，任何只看自我标志的判断都不能处处复得这项规定。
+若活物维持自身并感到自己的分裂就是痛，而冲动从痛开始，那么凡在分裂中维持自己又感到这种分裂的活物，便在所维持的同一个自身中有痛和冲动。
 
 ~~~text
-∀(X, A : 𝒰) (p : X → Prop) (x, y : X) (self : X → A) . self(x) = self(y) ⟶ ¬p(x) ⟶ p(y) ⟶ x ≠ y ∧ ¬(∃(judge : A → Prop) . ∀(z : X) . p(z) ↔ judge(self(z)))
+∀(L, D : 𝒰) (division, endures, feels, pain : L → D → Prop) (impulse : L → Prop) . (∀(l : L) (d : D) . division(l,d) ⟶ endures(l,d) ⟶ feels(l,d) ⟶ pain(l,d)) ⟶ (∀(l : L) (d : D) . pain(l,d) ⟶ impulse(l)) ⟶ (∀(l : L) . (∃(d : D) . division(l,d) ∧ endures(l,d) ∧ feels(l,d)) ⟶ (∃(d : D) . division(l,d) ∧ endures(l,d) ∧ pain(l,d)) ∧ impulse(l))
 ~~~
 
-**范围**　用前后作解释，公式自身没有时间箭头。GW 12，187–188 页还写到感受这种矛盾为痛，例子没有由缺乏推出痛感。
+**范围**　分裂、在分裂中维持自己、感到这分裂，均系于同一活物。借这几种关系写出原文所称的矛盾。
+
+## 胚芽与个体直接性的重现
+
+[GW 12，190–191 页](<https://hegel.idealismedition.com/text?work=gw-12#page-196>)
+
+> der Keim ist so das ganze Lebendige
+
+胚芽中个体的差别尚未展开，活物的整体已以内在形式存在。类经繁殖取得现实，也就在这个方面又回到个别性。黑格尔说从这一面看仍有重复和无穷进展。
 
 ### 1767
 
-反例　[`repetitionWithoutSelfKnowledge`](../../PhilosophyLean/HegelLogicSystem.lean#L7837)
+概念与条件　[`generationAndTheReturnToImmediacy`](../../PhilosophyLean/HegelLogicSystem.lean#L7550)
 
-可让各个个体都有一个不同而同类的另一项，且各类都有实例，仍没有哪一类把自己作为对象。
+若类所产生的胚芽是本类一个个体的胚芽，胚芽中的个体性又取直接形式，那么经这样的产生，类便重新在一个直接的个体中取得现实。
 
 ~~~text
-∃(kind : 𝔹 × 𝔹 → 𝔹) (other : 𝔹 × 𝔹 → 𝔹 × 𝔹) (object : 𝔹 → 𝔹 → Prop) . (∀(x : 𝔹 × 𝔹) . other(x) ≠ x ∧ kind(other(x)) = kind(x)) ∧ (∀(a : 𝔹) . ∃(x : 𝔹 × 𝔹) . kind(x) = a) ∧ (∀(a : 𝔹) . ¬object(a, a))
+∀(G, S, L : 𝒰) (generates : G → S → Prop) (germOf : S → L → Prop) (member : L → G → Prop) (immediate : L → Prop) . (∀(g : G) (s : S) . generates(g,s) ⟶ (∃(l : L) . germOf(s,l) ∧ member(l,g))) ⟶ (∀(s : S) (l : L) . germOf(s,l) ⟶ immediate(l)) ⟶ (∀(g : G) . (∃(s : S) . generates(g,s)) ⟶ (∃(l : L) . member(l,g) ∧ immediate(l) ∧ (∃(s : S) . generates(g,s) ∧ germOf(s,l))))
 ~~~
 
-**范围**　用关系的对角线表示自为对象，没有给这个关系和同类延续之间的连接原则。
+**范围**　个体性取胚芽中尚未展开的形式。这里只写第 191 页从繁殖来看的这一面。
 
-## 分析抽出的联系与算术中的连续计数
+## 分析所得规定的抽象形式和对象中的根据
 
-[GW 12，199–208 页](<https://hegel.idealismedition.com/text?work=gw-12#page-207>)
+[GW 12，202–204 页](<https://hegel.idealismedition.com/text?work=gw-12#page-209>)
 
-> Das analytische Erkennen
+> beyde Momente sind nicht zu trennen
 
-若分析只问有无某项联系，可能遗漏与谁相联。紧接着黑格尔在算术中还以五加七讨论合在一起和连续计数。
+分析从给定的具体对象中提出概念规定。规定属于对象，分析将其提出时的抽象形式却只在认识中具有。黑格尔在这里谈到设定怎样同时又是预设。
 
 ### 1768
 
-反例　[`analysisLosesLink`](../../PhilosophyLean/HegelLogicSystem.lean#L7864)
+概念与条件　[`theTwoMomentsOfAnalysis`](../../PhilosophyLean/HegelLogicSystem.lean#L7584)
 
-两种两值关系可使每个起点有没有去向的答案都相同，却只有一种把真标记同自身联系起来。
+若分析提出对象本有的规定并赋予它抽象形式，而这种形式在认识中才有，那么每个分析所得的规定都属于对象，也都有一个由认识给出的形式。
 
 ~~~text
-∃(a, b : 𝔹 → 𝔹 → Prop) . (∀(x : 𝔹) . (∃(y : 𝔹) . a(x, y)) ↔ (∃(y : 𝔹) . b(x, y))) ∧ a(true, true) ∧ ¬b(true, true)
+∀(O, D, F : 𝒰) (analysis : O → D → F → Prop) (belongs : D → O → Prop) (abstracted : D → F → Prop) (inKnowing : F → Prop) . (∀(o : O) (d : D) (f : F) . analysis(o,d,f) ⟶ belongs(d,o) ∧ abstracted(d,f)) ⟶ (∀(d : D) (f : F) . abstracted(d,f) ⟶ inKnowing(f)) ⟶ (∀(o : O) (d : D) . (∃(f : F) . analysis(o,d,f)) ⟶ belongs(d,o) ∧ (∃(f : F) . analysis(o,d,f) ∧ inKnowing(f)))
 ~~~
 
-**范围**　只保住「有某个」必然容许不同见证，不是对一切分析活动的描述。
+**范围**　按第 203–204 页分别写规定所属和形式所在。两个归属落在同一分析结果的不同方面。
+
+## 从五再数七个一
+
+[GW 12，205–207 页](<https://hegel.idealismedition.com/text?work=gw-12#page-211>)
+
+> 5+7 und 12 sind durchaus ganz derselbe Inhalt
+
+黑格尔说，五本是把一个个一数到这里停下所得。五加七要求再以同样的操作往下数七个一。十二写成一个数，原来的两个数和操作写在等式另一边。
 
 ### 1769
 
-推论　[`countContinuously`](../../PhilosophyLean/HegelLogicSystem.lean#L7875)
+推论　[`countContinuously`](../../PhilosophyLean/HegelLogicSystem.lean#L7601)
 
-从任意自然数 x 依次取后继 n 次，得到 x 加 n。特别从五继续七次得十二。
+从自然数 x 开始续数 n 个一，所得为 x 加 n。特别地，从五续数七个一便得到十二。
 
 ~~~text
 (∀(x, n : ℕ) . countOn(x, n) = x + n) ∧ countOn(5, 7) = 12
 ~~~
 
-**范围**　续数和加法在这里都按后继递归。核到 GW 12，206 页的算例，没有解决康德所论直观如何参与数的给予。
+**范围**　续数和加法都按后继递归。这里核对原文所指的操作，康德关于数的给予和直观的论述另有前提。
 
-## 定义与分类的根据
+## 定义中的区别标志与耳垂之例
 
-[GW 12，209–219 页](<https://hegel.idealismedition.com/text?work=gw-12#page-217>)
+[GW 12，212–213 页](<https://hegel.idealismedition.com/text?work=gw-12#page-218>)
 
-> Definitionen concreter Objecte
+> das Ohrläppchen
 
-给自然或精神中的具体东西下定义，同为自己制作的物件说明用途有别。所见例子的范围与分类所据的规定都要查。
+黑格尔转述布卢门巴赫关于耳垂的说法。让这个特征为人所共有又为别的动物所无，便可用来区别，但具体整体所要求的本质规定还要从整体的构成说明。
 
 ### 1770
 
-反例　[`badExemplar`](../../PhilosophyLean/HegelLogicSystem.lean#L7884)
+概念与条件　[`aDistinctiveMarkInTheDefinitionOfMan`](../../PhilosophyLean/HegelLogicSystem.lean#L7611)
 
-若已有一项属于该种却没受检查，可找一个标记，对受检各项恰同归种判断相合，凡有标记的也确属此种，却漏掉了这个实例。
+若人是具有某标志的动物，而其他动物都没有这一标志，则是人恰与是有这标志的动物范围相合。
 
 ~~~text
-∀(X : 𝒰) (kind, tested : X → Prop) (x : X) . kind(x) ⟶ ¬tested(x) ⟶ (∃(mark : X → Prop) . (∀(y : X) . tested(y) ⟶ (kind(y) ↔ mark(y))) ∧ (∀(y : X) . mark(y) ⟶ kind(y)) ∧ kind(x) ∧ ¬mark(x))
+∀(X : 𝒰) (animal, human, mark : X → Prop) . (∀(x : X) . human(x) ⟶ animal(x) ∧ mark(x)) ⟶ (∀(x : X) . animal(x) ⟶ ¬human(x) ⟶ ¬mark(x)) ⟶ (∀(x : X) . human(x) ↔ animal(x) ∧ mark(x))
 ~~~
 
-**范围**　有充分条件且通过所做检查，仍能漏掉必要性。反例用未受检的种内实例构造。
+**范围**　标志取黑格尔转述布卢门巴赫时所举的耳垂。逆向用经典反证。由整体构成说明本质，是原文对定义另加的要求。
+
+## 新发现的种不合原定属征
+
+[GW 12，218–219 页](<https://hegel.idealismedition.com/text?work=gw-12#page-223>)
+
+> In solchem Falle müßte die Gattung geändert
+
+按整体样态想归在一起的种，可能不具有明定为属征的那个标志。黑格尔逐项说明，收入这材料就得改定属，保留原有的规定便要把它排除在外。
 
 ### 1771
 
-反例　[`rivalDivisions`](../../PhilosophyLean/HegelLogicSystem.lean#L7891)
+概念与条件　[`aNewSpeciesAndTheEarlierGenericMark`](../../PhilosophyLean/HegelLogicSystem.lean#L7620)
 
-在四项上有两套都完整、排他的两分法。某两项在第一套同属一个种，在第二套没有共同的种。
+若归入原属的种都具旧标志，新见的一种却没有，则它不在原属。若改定的属收入它，旧标志便不再是必要条件，前后两属的范围也有别。
 
 ~~~text
-∃(p, q : 𝔹 → 𝔹 × 𝔹 → Prop) . Division(λ(x : 𝔹 × 𝔹) . ⊤, p) ∧ Division(λ(x : 𝔹 × 𝔹) . ⊤, q) ∧ (∃(x, y : 𝔹 × 𝔹) . (∃(i : 𝔹) . p(i, x) ∧ p(i, y)) ∧ ¬(∃(i : 𝔹) . q(i, x) ∧ q(i, y)))
+∀(X : 𝒰) (oldGenus, revisedGenus, mark : X → Prop) (s : X) . (∀(x : X) . oldGenus(x) ⟶ mark(x)) ⟶ ¬mark(s) ⟶ ¬oldGenus(s) ∧ (revisedGenus(s) ⟶ ¬(∀(x : X) . revisedGenus(x) ⟶ mark(x)) ∧ ¬(∀(x : X) . revisedGenus(x) ↔ oldGenus(x)))
 ~~~
 
-**范围**　分别看第一位和第二位。联系这样分类的目的及被分者的性质，才谈得上哪套适当。
+**范围**　以种为归类对象，只处理依经验标志划分时原文所述的情形。
 
-## 两边及其夹角对三角形的规定
+## 三角形的两边及其夹角
 
-[GW 12，220–230 页](<https://hegel.idealismedition.com/text?work=gw-12#page-228>)
+[GW 12，222–224 页](<https://hegel.idealismedition.com/text?work=gw-12#page-228>)
 
 > die zwey Seiten und der eingeschlossene Winkel
 
-三角形的两边及其夹角对知性足以定出三角形。再看靠理论挑出合适材料时，形式上哪些结论已经被选择过程保证了。
+黑格尔把重合的操作回读为规定关系。两边及夹角给定，对知性来说整个三角形就已规定。图形的现实里还呈现第三边和其余两角。
 
 ### 1772
 
-概念与条件　[`recovery`](../../PhilosophyLean/HegelLogicSystem.lean#L7903)
+概念与条件　[`theDeterminingPartsOfTheTriangle`](../../PhilosophyLean/HegelLogicSystem.lean#L7630)
 
-给一项默认的其余值。两对象的给定部分一样就必有相同的其余部分，恰在存在一个函数能由给定部分恢复每个对象的其余部分时。
+若两边及其夹角相应相等便全等，而全等三角形其余对应部分也相等，那么这两边及夹角就规定了第三边和其余两角。
 
 ~~~text
-∀(X, A, B : 𝒰) (given : X → A) (remaining : X → B) (fallback : B) . (∀(x, y : X) . given(x) = given(y) ⟶ remaining(x) = remaining(y)) ↔ (∃(recover : A → B) . ∀(x : X) . recover(given(x)) = remaining(x))
+∀(T, L, A : 𝒰) (sideOne, sideTwo, base : T → L) (included, left, right : T → A) (congruent : T → T → Prop) . (∀(x, y : T) . sideOne(x) = sideOne(y) ⟶ sideTwo(x) = sideTwo(y) ⟶ included(x) = included(y) ⟶ congruent(x,y)) ⟶ (∀(x, y : T) . congruent(x,y) ⟶ base(x) = base(y) ∧ left(x) = left(y) ∧ right(x) = right(y)) ⟶ (∀(x, y : T) . sideOne(x) = sideOne(y) ⟶ sideTwo(x) = sideTwo(y) ⟶ included(x) = included(y) ⟶ base(x) = base(y) ∧ left(x) = left(y) ∧ right(x) = right(y))
 ~~~
 
-**范围**　函数存在未提供求边角的具体算法。无对象对应的输入可用默认值补足。
+**范围**　把几何学的全等判据及其对对应部分的意义列作前提，写出黑格尔从重合读出的规定关系。
+
+## 从具体经验中只取合于理论的一面
+
+[GW 12，227–228 页](<https://hegel.idealismedition.com/text?work=gw-12#page-232>)
+
+> nach der für die Hypothesen und Theorie brauchbaren Seite
+
+黑格尔说，把知觉先按假设来取舍，再把取出的材料当作例证，原来由经验支持的前提就显得像是经验本身的根据。他要把这个次序倒转回来，核查由知觉到思想的改造。
 
 ### 1773
 
-反例　[`selectedEvidence`](../../PhilosophyLean/HegelLogicSystem.lean#L7919)
+概念与条件　[`theSideOfExperienceAdmittedByTheTheory`](../../PhilosophyLean/HegelLogicSystem.lean#L7642)
 
-若记录中有一例不合理论，则虽可断言凡已记录又合理论者都合理论，全体记录却并非如此。
+若所展示的各面都合于理论，而某次经验中有不相合的一面，则这一面没有被展示，这次经验的全部内容也没有得到展示。
 
 ~~~text
-∀(X : 𝒰) (recorded, fits : X → Prop) (x : X) . recorded(x) ⟶ ¬fits(x) ⟶ (∀(y : X) . recorded(y) ∧ fits(y) ⟶ fits(y)) ∧ ¬(∀(y : X) . recorded(y) ⟶ fits(y))
+∀(E, D : 𝒰) (belongs, shown : E → D → Prop) (fits : D → Prop) . (∀(e : E) (d : D) . shown(e,d) ⟶ fits(d)) ⟶ (∀(e : E) . (∃(d : D) . belongs(e,d) ∧ ¬fits(d)) ⟶ (∃(d : D) . belongs(e,d) ∧ ¬shown(e,d) ∧ ¬fits(d)) ∧ ¬(∀(d : D) . belongs(e,d) ⟶ shown(e,d)))
 ~~~
 
-**范围**　前句由筛选条件直接成立。GW 12，228 页要求回看具体知觉怎样被展示，不能让事先的取舍代替检验。
+**范围**　依原文把取舍放在同一具体经验的不同方面。有不相合的一面作为条件提出。
 
-## 实践中的特殊目的与认识
+## 各种善自身的冲突
 
-[GW 12，231–236 页](<https://hegel.idealismedition.com/text?work=gw-12#page-236>)
+[GW 12，232–233 页](<https://hegel.idealismedition.com/text?work=gw-12#page-237>)
 
-> DIE IDEE DES GUTEN
+> durch die Collision und den Widerstreit des Guten selbst
 
-善进入特殊目的，遇到其他目的与现实的进程。善的现实化与认识的关系也还要说明。
+善被固定在有限的内容中，便有多种特殊的善。一个已经存在的善除了遭受外在偶然性和恶的损害，还可能因另一个善而受损。
 
 ### 1774
 
-反例　[`conflictOfEnds`](../../PhilosophyLean/HegelLogicSystem.lean#L7924)
+概念与条件　[`collisionAmongParticularGoods`](../../PhilosophyLean/HegelLogicSystem.lean#L7653)
 
-可以每个目的各有能满足它的结果，却没有一个结果能满足所有目的。
+若两个特殊的善有这样的冲突，实现后者便排除前者，而后者确已实现，则有善已实现而另一个善未实现的场合，也没有全部善同在其中实现的场合。
 
 ~~~text
-∃(g : 𝔹 → 𝔹 → Prop) . (∀(aim : 𝔹) . ∃(x : 𝔹) . g(aim, x)) ∧ ¬(∃(x : 𝔹) . ∀(aim : 𝔹) . g(aim, x))
+∀(P, W : 𝒰) (good : P → Prop) (realized : P → W → Prop) (conflicts : P → P → Prop) . (∀(p, q : P) (w : W) . conflicts(p,q) ⟶ realized(q,w) ⟶ ¬realized(p,w)) ⟶ (∀(p, q : P) . good(p) ⟶ good(q) ⟶ conflicts(p,q) ⟶ (∃(w : W) . realized(q,w)) ⟶ (∃(w : W) . realized(q,w) ∧ ¬realized(p,w)) ∧ ¬(∃(w : W) . ∀(r : P) . good(r) ⟶ realized(r,w)))
 ~~~
 
-**范围**　真假两种目标各要求相同的结果标记。不能由两者冲突便推出应选择哪一个。
+**范围**　取冲突造成互不相容的强情形。原文所说的可能性在式中列为条件。
+
+## 实行之后重作尚未实行的预设
+
+[GW 12，234–235 页](<https://hegel.idealismedition.com/text?work=gw-12#page-239>)
+
+> nach der wirklichen Ausführung des Zweckes
+
+黑格尔在这里说的是目的实际已经实行。若忘了对抽象现实的扬弃，便把目的尚未实行的预设又带回结果，行动就仍然只显为一次孤立的行动。
 
 ### 1775
 
-推论　[`unacknowledged`](../../PhilosophyLean/HegelLogicSystem.lean#L7932)
+概念与条件　[`repeatingThePresuppositionAfterAction`](../../PhilosophyLean/HegelLogicSystem.lean#L7664)
 
-若事情所需的项目在某处全都实际具备，所知却不齐，便有一项所需者实际有而未被认识。
+若目的已实行，此后再把它看成尚未实行，就既遗忘了发生的改变，又让行动显为孤立的一次。若还保持对改变的认识，便排除了这种回复原先预设的看法。
 
 ~~~text
-∀(X, I : 𝒰) (need : I → Prop) (present, known : X → I → Prop) (x : X) . Complete(need, present, x) ⟶ ¬Complete(need, known, x) ⟶ (∃(i : I) . need(i) ∧ present(x, i) ∧ ¬known(x, i))
+∀(P : 𝒰) (executed, initialView, forgottenChange, appearsIsolated : P → Prop) . (∀(p : P) . executed(p) ⟶ initialView(p) ⟶ forgottenChange(p)) ⟶ (∀(p : P) . executed(p) ⟶ initialView(p) ⟶ appearsIsolated(p)) ⟶ (∀(p : P) . executed(p) ⟶ (initialView(p) ⟶ forgottenChange(p) ∧ appearsIsolated(p)) ∧ (¬forgottenChange(p) ⟶ ¬initialView(p)))
 ~~~
 
-**范围**　由不齐提出一项缺失用经典反证。结果只辨认出认识的缺口，并不说现实必待承认才具足。
+**范围**　把重新看作未实行写成主体的看法。这里和第 233 页所说的实行受阻相隔着行动已经完成这一条件。
 
-## 开端、本身的他者与两次否定
+## 开始的普遍者在自身中给出进一步规定
 
-[GW 12，236–248 页](<https://hegel.idealismedition.com/text?work=gw-12#page-251>)
+[GW 12，241–242 页](<https://hegel.idealismedition.com/text?work=gw-12#page-247>)
 
-> das dialektische Moment
+> ihres anfänglichen Allgemeinen ganz allein in ihm findet
 
-方法须从已有规定的内容展开。先给定承接规则能排除哪些随意增项，再查若把第二否定写作机械复原会怎样。
+方法在开始的普遍者自身中找到进一步规定，黑格尔从这一点说方法是分析的。正是凭着本有的规定，这一简单的普遍者显出为他者，方法又是综合的。
 
 ### 1776
 
-概念与条件　[`internalContent`](../../PhilosophyLean/HegelLogicSystem.lean#L7945)
+概念与条件　[`theFurtherDeterminationOfTheInitialUniversal`](../../PhilosophyLean/HegelLogicSystem.lean#L7675)
 
-给定开头与规则。一项能由开头经有限承接产生，恰在任何包含开头且依规则封闭的范围里都能找到它时。
+若开头的普遍者有进一步规定，规定在它自身中找到，又正使它显为他者，那么能指出同一个规定既内在于原来的普遍者，又是它显为他者的根据。
 
 ~~~text
-∀(X : 𝒰) (rule : X → X → Prop) (start, y : X) . Arises(rule, start, y) ↔ (∀(p : X → Prop) . p(start) ⟶ (∀(a, b : X) . p(a) ⟶ rule(a, b) ⟶ p(b)) ⟶ p(y))
+∀(U, D : 𝒰) (initial : U → Prop) (further, immanent : U → D → Prop) (appearsOtherThrough : U → D → Prop) . (∀(u : U) . initial(u) ⟶ (∃(d : D) . further(u,d))) ⟶ (∀(u : U) (d : D) . further(u,d) ⟶ immanent(u,d)) ⟶ (∀(u : U) (d : D) . further(u,d) ⟶ immanent(u,d) ⟶ appearsOtherThrough(u,d)) ⟶ (∀(u : U) . initial(u) ⟶ (∃(d : D) . further(u,d) ∧ immanent(u,d) ∧ appearsOtherThrough(u,d)))
 ~~~
 
-**范围**　可走零步。固定规则有助排除额外结果，不说明规则本身如何从内容取得。
+**范围**　把进一步规定的出现和作用列作前提。两处使用同一规定，表示这里分析和综合的联系。
+
+## 第二项是第一项的他者
+
+[GW 12，244–245 页](<https://hegel.idealismedition.com/text?work=gw-12#page-250>)
+
+> das Andere des Ersten
+
+最初的直接者在第二项中消逝，第二项却是这个直接者的否定，因此是中介了的，并把第一项的规定包含在内。黑格尔说在结果中保持前提的内容是理性认识最重要的事。
 
 ### 1777
 
-概念与条件　[`determinateOther`](../../PhilosophyLean/HegelLogicSystem.lean#L7956)
+概念与条件　[`theOtherOfThisFirstDetermination`](../../PhilosophyLean/HegelLogicSystem.lean#L7688)
 
-有一个可用的起点作默认值时，凡否定结果相同就须来源相同，恰等于存在从每一已得结果恢复其起点的函数。
+若此项是第一项的他者，因而是中介的，并保存第一项的规定，那么只要第一项确有规定，结果里就有从第一项保存来的内容，不能说所保存的全空。
 
 ~~~text
-∀(X, A : 𝒰) (neg : X → A) (base : X) . (∀(x, y : X) . neg(x) = neg(y) ⟶ x = y) ↔ (∃(fromWhat : A → X) . ∀(x : X) . fromWhat(neg(x)) = x)
+∀(X, D : 𝒰) (otherOf : X → X → Prop) (determination, retained : X → D → Prop) (mediated : X → Prop) . (∀(x, y : X) . otherOf(y,x) ⟶ mediated(y)) ⟶ (∀(x, y : X) (d : D) . otherOf(y,x) ⟶ determination(x,d) ⟶ retained(y,d)) ⟶ (∀(x, y : X) . otherOf(y,x) ⟶ (∃(d : D) . determination(x,d)) ⟶ mediated(y) ∧ (∃(d : D) . determination(x,d) ∧ retained(y,d)) ∧ ¬(∀(d : D) . ¬retained(y,d)))
 ~~~
 
-**范围**　能认出来源比留下某一方面更强。默认值只为未产生的输入所需。
+**范围**　保存本身是黑格尔在第 245 页提出的实质判断。把保存在结果中与起初作为直接规定分别表示。
+
+## 第二次否定所得的直接性
+
+[GW 12，245–248 页](<https://hegel.idealismedition.com/text?work=gw-12#page-252>)
+
+> die Einheit des ersten und zweyten Moments
+
+第一步使直接者中所含的区别显出。第二项已是区别或关系，现在要把其中所含的统一设定出来。经过自身否定的否定性恢复简单普遍性，所得直接性统一着直接者和中介者。
 
 ### 1778
 
-推论　[`involutionStalls`](../../PhilosophyLean/HegelLogicSystem.lean#L7961)
+概念与条件　[`theSecondNegationAndTheTwoMoments`](../../PhilosophyLean/HegelLogicSystem.lean#L7701)
 
-若否定两次总复原，每次否定又保留原来一切规定，则每项同它的第一次否定已具有完全相同的所列规定。
+若第一否定起中介作用，对这中介者的否定恢复直接性，且这次否定把前两项统一起来，那么结果就兼具直接性以及把开头和中介者统一于自身的两重关系。
 
 ~~~text
-∀(X, I : 𝒰) (neg : X → X) (p : X → I → Prop) . (∀(x : X) . neg(neg(x)) = x) ⟶ (∀(x : X) (i : I) . p(x, i) ⟶ p(neg(x), i)) ⟶ (∀(x : X) . SameContent(p(x), p(neg(x))))
+∀(X : 𝒰) (negativeOf, unifies : X → X → Prop) (mediating, immediate : X → Prop) . (∀(m, a : X) . negativeOf(m,a) ⟶ mediating(m)) ⟶ (∀(r, m : X) . negativeOf(r,m) ⟶ mediating(m) ⟶ immediate(r)) ⟶ (∀(a, m, r : X) . negativeOf(m,a) ⟶ negativeOf(r,m) ⟶ unifies(r,a) ∧ unifies(r,m)) ⟶ (∀(a, m, r : X) . negativeOf(m,a) ⟶ negativeOf(r,m) ⟶ immediate(r) ∧ unifies(r,a) ∧ unifies(r,m))
 ~~~
 
-**范围**　反向包含从再走一步取得。若要有实质新增，这种复原和无条件原样保留就不能兼用。
+**范围**　以结果对两环节的关系写统一。恢复直接性和两环节在统一中出现均为原文在此所作的判断。
 
-## 结果再作开端时保留的范围和增加的规定
+## 又作开端的结果已有推导出的内容
 
-[GW 12，248–252 页](<https://hegel.idealismedition.com/text?work=gw-12#page-255>)
+[GW 12，248–250 页](<https://hegel.idealismedition.com/text?work=gw-12#page-254>)
 
-> den unmittelbaren Anfang zu einem Vermittelten macht
+> ihre Unmittelbarkeit ist nur Form
 
-结果再次成为开端。能够走到相同的范围、当下所得有更多规定，分开用两项关系来读。
+结果以简单的自身关系重得直接形式，因而可以重新开始。作为新基础，它原是结果，内容已经推导和证明。这时方法借内容的环节扩展为体系。
 
 ### 1779
 
-推论　[`newBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L7971)
+概念与条件　[`aDerivedContentAsANewBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L7712)
 
-若由 x 能到 y，则由 y 能到的各项也都可从 x 到。两处可达范围相同恰在还能从 y 回到 x 时。
+若结果具有简单形式和推导所得的内容，而这种简单形式容许它重新开始，便有同一结果既能作新开端，又在简单形式中具有推导所得的内容。
 
 ~~~text
-∀(X : 𝒰) (r : X → X → Prop) (x, y : X) . Arises(r, x, y) ⟶ (∀(z : X) . Arises(r, y, z) ⟶ Arises(r, x, z)) ∧ ((∀(z : X) . Arises(r, x, z) ↔ Arises(r, y, z)) ↔ Arises(r, y, x))
+∀(X : 𝒰) (resultOf : X → X → Prop) (simple, canBegin, derived : X → Prop) . (∀(r, a : X) . resultOf(r,a) ⟶ simple(r) ∧ derived(r)) ⟶ (∀(r : X) . simple(r) ⟶ canBegin(r)) ⟶ (∀(a : X) . (∃(r : X) . resultOf(r,a)) ⟶ (∃(r : X) . resultOf(r,a) ∧ canBegin(r) ∧ simple(r) ∧ derived(r)))
 ~~~
 
-**范围**　借助可走零步，x 也在从 x 可达的范围中。没有说每条路能倒走。
+**范围**　第二前提所说的简单是方法在结果中所得的简单自身关系。「可以作开端」照第 248 页保留可能的语气。
+
+## 各门科学在自己的结尾显示后续
+
+[GW 12，251–253 页](<https://hegel.idealismedition.com/text?work=gw-12#page-257>)
+
+> in ihrem Schlusse selbst ihr Nach zeigt
+
+黑格尔以「圆圈的圆圈」说明各环节。一个环节返回自身的开端，同时成为新环节的开始。接着便以逻辑学为例，说明结尾的简单统一是经由中介而充实了的有。
 
 ### 1780
 
-例证　[`foundedAndEnriched`](../../PhilosophyLean/HegelLogicSystem.lean#L7980)
+概念与条件　[`eachScienceShowsItsSuccessorInItsConclusion`](../../PhilosophyLean/HegelLogicSystem.lean#L7724)
 
-可以安排两个位置，分别标为假和真。两处互相可达，可达范围也相同。假位有的规定，真位都有，真位还至少多出一项。
+若一门科学的结尾返回它自己的开端，又在这一返回中开出另一环节，那么能指出同一内容既收束这一门、回到它的开端，又开始后续的一门。
 
 ~~~text
-∃(r, p : 𝔹 → 𝔹 → Prop) . Arises(r, false, true) ∧ Arises(r, true, false) ∧ (∀(z : 𝔹) . Arises(r, false, z) ↔ Arises(r, true, z)) ∧ (∀(i : 𝔹) . p(false, i) ⟶ p(true, i)) ∧ Difference(p(true), p(false))
+∀(S, C : 𝒰) (conclusion, beginning : S → C → Prop) (returnsToStart : C → S → Prop) . (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s)) ⟶ (∀(s : S) (c : C) . conclusion(s,c) ⟶ returnsToStart(c,s) ⟶ (∃(t : S) . beginning(t,c))) ⟶ (∀(s : S) . (∃(c : C) . conclusion(s,c)) ⟶ (∃(c : C) (t : S) . conclusion(s,c) ∧ returnsToStart(c,s) ∧ beginning(t,c)))
 ~~~
 
-**范围**　这里没有再要求反向每一步也保留全部规定。可达关系和各处的内容表分列。
+**范围**　把结尾和开端分别系于科学和它的内容。两者共用的内容取自第 252 页对体系环节的说明。
 
-## 附稿中的静止和重新开始
+## 附稿中过程保存自身的静止
 
-[GW 12 附稿，271–280 页，尤见 274 页](<https://hegel.idealismedition.com/text?work=gw-12#page-281>)
+[GW 12 附稿，273–274 页](<https://hegel.idealismedition.com/text?work=gw-12#page-281>)
 
 > unmittelbares Wiederbeginnen des Processes
 
-正文在 253 页结束，255 页后是附录。这里把关于过程的附稿与正文涉及中性的论证对读。要说静止本身就是重新开始，须分别查一次能再开始与随时能再开始。
+《论机械性、化学性、有机体和认识》附稿先说，化学过程消失在中性产物中。再说到能保存自己的过程，它向外运动即是自我维持，静止本身就是过程立即重新开始。
 
 ### 1781
 
-推论　[`restAndRenewal`](../../PhilosophyLean/HegelLogicSystem.lean#L8018)
+概念与条件　[`theRestInWhichTheProcessMaintainsItself`](../../PhilosophyLean/HegelLogicSystem.lean#L7761)
 
-从 x 起，只要每一可达项都有后继，则任给自然数 n，总能找到一个可达项，可由 x 恰走 n 步到达它。
+若所说有机活动的向外运动就是自我维持，在自身中是本质性的静止，这种静止又是立即重新开始，则同一活动兼有自我维持、静止、重新开始三项规定。
 
 ~~~text
-∀(X : 𝒰) (x : X) (r : X → X → Prop) . (∀(y : X) . Arises(r, x, y) ⟶ (∃(z : X) . r(y, z))) ⟶ (∀(n : ℕ) . ∃(y : X) . Rounds(r, n, x, y) ∧ Arises(r, x, y))
+∀(X : 𝒰) (organic, outward, selfMaintenance, essentialRest, recommencement : X → Prop) . (∀(x : X) . organic(x) ⟶ outward(x) ⟶ selfMaintenance(x) ∧ essentialRest(x)) ⟶ (∀(x : X) . essentialRest(x) ⟶ recommencement(x)) ⟶ (∀(x : X) . organic(x) ⟶ outward(x) ⟶ selfMaintenance(x) ∧ essentialRest(x) ∧ recommencement(x))
 ~~~
 
-**范围**　这一条件足够。任意长的路可以每回另选，不能反过来保证每个可达阶段都有后继。
+**范围**　据 GW 12 第 259–298 页所收附稿。这里「静止」限于过程在其中保存自己的那一种。
 
-**相关校读证明**　[WdL.arbitraryLengths](../companion/WdL.md#s45) · [WdL.noEndlessRoute](../companion/WdL.md#s46) · [WdL.restartEverywhere](../companion/WdL.md#s47)
+**相关校读证明**　[WdL.theRestOfTheNeutralProduct](../companion/WdL.md#s45) · [WdL.oppositionPreservedInRest](../companion/WdL.md#s46) · [WdL.returnWithinTheOrganicShape](../companion/WdL.md#s47)
 
-## 附稿中玫瑰和彗星的推论
+## 附稿中玫瑰的红和颜色
 
-[GW 12 附稿，299–309 页](<https://hegel.idealismedition.com/text?work=gw-12#page-306>)
+[GW 12 附稿，299–300、309 页](<https://hegel.idealismedition.com/text?work=gw-12#page-306>)
 
 > Die Rose ist roth
 
-关于玫瑰有颜色的写法牵涉谓词的范围。309 页又问「这个」返回过的彗星怎样作一般的彗星。限制在原主词内的换位不能拿来任意扩大范围。
+《论推论》附稿以红为中项。红是颜色，玫瑰是红的，玫瑰因而有颜色。结论里的普遍者经过红这一规定而受限。第 309 页另取一颗彗星的返回来说明个别者怎样在普遍意义上作中项。
 
 ### 1782
 
-推论　[`limitedConversion`](../../PhilosophyLean/HegelLogicSystem.lean#L8029)
+推论　[`theRoseAndTheDeterminationOfColour`](../../PhilosophyLean/HegelLogicSystem.lean#L7773)
 
-若主词实例都满足谓词，又有谓词实例不属这一主词，则主词恰与「满足谓词且在主词范围内」相合，无限制的反向蕴涵不成立。
+就例中所指的玫瑰说，若它是红的，红的又有颜色，就可说它有颜色。把谓词限于例中主词及所经的红，这一范围与主词相合。若确有实例，还可换位说有的有色者是玫瑰。
 
 ~~~text
-∀(X : 𝒰) (subject, predicate : X → Prop) . (∀(x : X) . subject(x) ⟶ predicate(x)) ⟶ (∃(x : X) . predicate(x) ∧ ¬subject(x)) ⟶ (∀(x : X) . subject(x) ↔ predicate(x) ∧ subject(x)) ∧ ¬(∀(x : X) . predicate(x) ⟶ subject(x))
+∀(X : 𝒰) (rose, red, coloured : X → Prop) . (∀(x : X) . rose(x) ⟶ red(x)) ⟶ (∀(x : X) . red(x) ⟶ coloured(x)) ⟶ (∀(x : X) . rose(x) ⟶ coloured(x)) ∧ (∀(x : X) . rose(x) ↔ rose(x) ∧ red(x) ∧ coloured(x)) ∧ ((∃(x : X) . rose(x)) ⟶ (∃(x : X) . coloured(x) ∧ rose(x)))
 ~~~
 
-**范围**　已有一个范围较宽的见证。这不是在断言彗星返回的天文规律。
+**范围**　只取这例中的玫瑰。特称换位补出存在条件。第 309 页的彗星另属归纳推论。
 
-## 辅助证明中有限次二分的记录次序
+## 合成物的成分与空间的部分
 
-[GW 11，119–123 页的二分模型](<https://hegel.idealismedition.com/text?work=gw-11#page-134>)
+[康德 AA III 304，第 3 至 11 行。对读 GW 11，117–119 页](<https://www.korpora.org/Kant/aa03/304.html>)
 
-> Nach der Continuität
+> weil die Theile desselben nur im Ganzen
 
-先把每一步的回答记成真假，编号从零算。长度 m 的记录把第 m 减一项放在表首。这个方向服务于递归，二分办法和回答规则都是模型的选择。
+黑格尔要求在组合的名目下认真考虑连续性。康德给正题的说明已区分实体性的合成物与空间这个整体。前者的成分可以分开给出，后者的部分只有在整体中才可能。
 
 ### 1783
 
-辅助引理　[`beforeChange`](../../PhilosophyLean/HegelLogicSystem.lean#L3254)
+概念与条件　[`compositionAndThePartsOfSpace`](../../PhilosophyLean/HegelLogicSystem.lean#L3124)
 
-将第 n 个编号的回答翻转，长 k 的记录在 k 不大于 n 时保持不变。
+若合成物的成分至少在思想中可先于这个整体分开给出，而空间的部分只有在空间整体中才可能，那么空间的部分不能照这种意义当作先给的成分。
 
 ~~~text
-∀(x : Trace) (k, n : ℕ) . k ≤ n ⟶ record(k, changeAt(x, n)) = record(k, x)
+∀(X : 𝒰) (constituentOfComposite, spatialPart, separatelyGiven, possibleOnlyWithinWhole : X → Prop) . (∀(x : X) . constituentOfComposite(x) ⟶ separatelyGiven(x)) ⟶ (∀(x : X) . spatialPart(x) ⟶ possibleOnlyWithinWhole(x)) ⟶ (∀(x : X) . possibleOnlyWithinWhole(x) ⟶ ¬separatelyGiven(x)) ⟶ (∀(x : X) . spatialPart(x) ⟶ ¬constituentOfComposite(x))
 ~~~
 
-**范围**　第 n 号第一次被记录要到长度 n 加一。
+**范围**　依康德 AA III 304 第 3 至 11 行，独立与否是就这一整体而言。与黑格尔第 117 页对组合和连续性的评论对读。
+
+## 去掉空间的组合，连点也不留下
+
+[康德 AA III 304，第 12 至 16 行。对读 GW 11，118–119 页](<https://www.korpora.org/Kant/aa03/304.html>)
+
+> auch nicht einmal der Punkt
+
+康德在正题的说明里举点为例。点只作为空间的界限才可能。若把空间中的一切组合撤去，就不能把点当作仍旧留下的单纯部分。
 
 ### 1784
 
-辅助引理　[`differentNext`](../../PhilosophyLean/HegelLogicSystem.lean#L3263)
+概念与条件　[`thePointRequiresASpace`](../../PhilosophyLean/HegelLogicSystem.lean#L3134)
 
-翻转第 n 号回答，长度 n 加一的新旧记录必定不同。
+若留下一个点就须留有以它为界限的空间，而撤去空间中的一切组合已不留下空间，那么也不会留下一个点。
 
 ~~~text
-∀(x : Trace) (n : ℕ) . record(n + 1, changeAt(x, n)) ≠ record(n + 1, x)
+∀(P, S : 𝒰) (pointRemains : P → Prop) (spaceRemains : S → Prop) (boundaryOf : P → S → Prop) . (∀(p : P) . pointRemains(p) ⟶ (∃(s : S) . spaceRemains(s) ∧ boundaryOf(p,s))) ⟶ ¬(∃(s : S) . spaceRemains(s)) ⟶ ¬(∃(p : P) . pointRemains(p))
 ~~~
 
-**范围**　只改一项且取两值。增添一次询问并不必然造成两条任意路径分开。
+**范围**　点依空间才可能和撤去组合不再留下空间，两项都用康德给正题的说明，见 AA III 304 第 12 至 16 行。
+
+## 康德把空间条件限于现象
+
+[康德 AA III 305，第 24 至 34 行。对读 GW 11，119 页](<https://www.korpora.org/Kant/aa03/305.html>)
+
+> daß es in dieser Frage nur um Erscheinungen
+
+黑格尔也提到康德在反题说明中所加的限定。若所说的实体只是作为现象的物体，那么所论就是感官所知觉的物体。康德由此限制数学论证的适用处。
 
 ### 1785
 
-辅助引理　[`earlierRecord`](../../PhilosophyLean/HegelLogicSystem.lean#L3328)
+概念与条件　[`whatTheSpatialConditionAppliesTo`](../../PhilosophyLean/HegelLogicSystem.lean#L3195)
 
-两条回答规则长度 m 的记录相同，则长度 n 不超过 m 时，长度 n 的记录也相同。
+就经验直观所给的整体而论，若给出单纯部分还须有单纯者的直观，而按感性条件无此直观，那么即使有单纯者的概念，也未给出这样的部分。
 
 ~~~text
-∀(x, y : Trace) (n, m : ℕ) . n ≤ m ⟶ record(m, x) = record(m, y) ⟶ record(n, x) = record(n, y)
+∀(X : 𝒰) (empiricalWhole, conceptOfSimple, intuitionOfSimple, simplePartGiven : X → Prop) . (∀(x : X) . empiricalWhole(x) ⟶ simplePartGiven(x) ⟶ intuitionOfSimple(x)) ⟶ (∀(x : X) . empiricalWhole(x) ⟶ ¬intuitionOfSimple(x)) ⟶ (∀(x : X) . empiricalWhole(x) ⟶ conceptOfSimple(x) ⟶ conceptOfSimple(x) ∧ ¬simplePartGiven(x))
 ~~~
 
-**范围**　递归剥去最近补上的表首。两条完整规则仍可在以后不同。
+**范围**　依康德 AA III 305 第 24 至 34 行，所缺的是直观。暂许有相应概念，结论只及经验整体的部分。
+
+## 把若干份共作一个单位再计数
+
+[GW 11，126、131 页](<https://hegel.idealismedition.com/text?work=gw-11#page-140>)
+
+> Ein Zwey, Ein Zehen, Ein Hundert
+
+原文说一个二、一个十、一个百。每个数自己是一个，又包含它的数目。把一个这样的数用作单位，逐份展开便能回到先前的单位来计数。
 
 ### 1786
 
-辅助引理　[`joinHits`](../../PhilosophyLean/HegelLogicSystem.lean#L3544)
+辅助引理　[`countingSeveralEqualGroups`](../../PhilosophyLean/HegelLogicSystem.lean#L3383)
 
-把两串代表接起来，在指定记录长度上和给定规则同记录的命中数就是两串各自命中数之和。
+把 m 个一合成一个单位，取 n 个这样的单位，再展开来数原先的一，共有 m 乘 n 个。
 
 ~~~text
-∀(m : ℕ) (z : Trace) (xs, ys : List(Trace)) . hits(m, z, xs ++ ys) = hits(m, z, xs) + hits(m, z, ys)
+∀(U : 𝒰) (unit : U) (m, n : ℕ) . len(List.join(List.replicate(n,List.replicate(m,unit)))) = m · n
 ~~~
 
-**范围**　按列表中的出现次数计，未将重复的代表消去。
+**范围**　以相同的份组成每一组。分组计数用来说明一个数既有自己的数目，又可整个当作一。
 
-## 辅助证明中的单向返回
+## 区别所据的同一方面
 
-[GW 11，260–262 页的排斥关系模型](<https://hegel.idealismedition.com/text?work=gw-11#page-278>)
+[GW 11，266 页](<https://hegel.idealismedition.com/text?work=gw-11#page-283>)
 
-> Identität
+> in einer und derselben Rücksicht
 
-对固定关系，从一个单项出发，先取它所排斥的对象，再取同样排斥这些对象的所有项。
+黑格尔说，指出两物「在这一点上」有区别，已经说到共同的规定根据。将同一个规定分别用于两物，可把这一层关系写出。
 
 ### 1787
 
-概念与条件　[`oneDirection`](../../PhilosophyLean/HegelLogicSystem.lean#L8179)
+概念与条件　[`differenceInACommonRespect`](../../PhilosophyLean/HegelLogicSystem.lean#L7927)
 
-从 x 返回时含有 y，恰在 x 所排斥的每一项 y 也都排斥时。
+若有一项规定为此物所有、为彼物所无，则两物有别，并且有同一项规定用到两物时结果不合。
 
 ~~~text
-∀(A, B : 𝒰) (R : A → B → Prop) (x, y : A) . inside(R, x, y) ↔ (∀(b : B) . R(x, b) ⟶ R(y, b))
+∀(X, R : 𝒰) (has : X → R → Prop) (x, y : X) . (∃(r : R) . has(x,r) ∧ ¬has(y,r)) ⟶ x ≠ y ∧ (∃(r : R) . ¬(has(x,r) ↔ has(y,r)))
 ~~~
 
-**范围**　这是包含方向。要得到两行相同还需要反向。
+**范围**　用一个方面的有无举例。原文以共同的规定根据解释「在这一点上」，绝对区别的全部含义并不止于比较。

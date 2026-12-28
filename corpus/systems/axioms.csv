@@ -6,11 +6,11 @@ SystemTransitions.Desire.renewedKind,
 SystemTransitions.Desire.renewalWithoutSurvival,
 SystemTransitions.Desire.missingActs,
 SystemTransitions.Desire.requiredActs,
-SystemTransitions.Tools.selection,
-SystemTransitions.Tools.oneSuitable,
+SystemTransitions.Tools.survivesUse,
+SystemTransitions.Tools.workingParts,
 SystemTransitions.Witness.localJudgment,
 SystemTransitions.Witness.aSecondSpeaker,
-SystemConstruction.parenthesesAtFour,
+SystemConstruction.reassociatePositiveSums,
 SystemConstruction.numberAtOneClass,"Quot.sound, propext"
 SystemConstruction.allClassComparisons,"Quot.sound, propext"
 SystemConstruction.tableUsesKeys,propext
@@ -200,9 +200,9 @@ Read.Hegel.repeated,"propext, Classical.choice, Quot.sound"
 Read.Hegel.feet,
 Read.Hegel.grains,"Classical.choice, propext, Quot.sound"
 Read.Hegel.relation,"propext, Classical.choice, Quot.sound"
-Read.Hegel.together,"propext, Classical.choice, Quot.sound"
+Read.Hegel.together,
 Read.Hegel.rose,
-Read.Hegel.practical,"Classical.choice, propext, Quot.sound"
+Read.Hegel.practical,
 Read.Hegel.ellipse,"propext, Quot.sound, Classical.choice"
 Read.Hegel.hours,
 Read.Hegel.tools,

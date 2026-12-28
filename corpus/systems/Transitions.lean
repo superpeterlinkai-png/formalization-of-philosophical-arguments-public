@@ -109,40 +109,36 @@ theorem requiredActs (act : A → A → Prop) (lord servant : A)
   ⟨fun h => ⟨h.1 ls,h.2 ss⟩,fun h => ⟨fun _ => h.1,fun _ => h.2⟩⟩
 end Desire
 namespace Tools
-open PhilosophyLean.HegelLogic
-variable {X : Type}
 
-/- WL, The Doctrine of the Concept, Teleology. The old 'prepare' may
-   record tools selected for use or the entire stock. Quantifying over
-   a suitable restriction expresses selection without assuming that
-   *every* available tool realizes the end. -/
-def CanChoose (stock act : X → X → Prop) (start goal : X → Prop) : Prop :=
-  ∀ x, start x → ∃ y, stock x y ∧ (∃ z, act y z) ∧ ∀ z, act y z → goal z
+/- GW 12, 166. Hegel describes both the wear of the means and the duration
+of the plough beyond an enjoyment it prepares. Use natural numbers only to
+order observations. The instant at which the enjoyment ends is given. -/
+theorem survivesUse (remains worn : Nat → Prop) (finish : Nat)
+    (earlier : ∀ i j, i ≤ j → remains j → remains i)
+    (wear : ∃ t, t ≤ finish ∧ worn t)
+    (lasts : ∃ t, finish < t ∧ remains t) :
+    ∃ t u, t ≤ finish ∧ finish < u ∧ worn t ∧ remains t ∧ remains u := by
+  obtain ⟨t,before,w⟩ := wear
+  obtain ⟨u,after,r⟩ := lasts
+  exact ⟨t,u,before,after,w,earlier t u (Nat.le_trans before (Nat.le_of_lt after)) r,r⟩
 
-theorem selection (stock act : X → X → Prop) (start goal : X → Prop) :
-    CanChoose stock act start goal ↔
-    ∃ (prepare : X → X → Prop) (tool : X → Prop),
-      (∀ x y, prepare x y → stock x y) ∧ Means prepare act start tool goal := by
-  constructor
-  · intro h
-    let fit := fun y => (∃ z, act y z) ∧ ∀ z, act y z → goal z
-    refine ⟨fun x y => stock x y ∧ fit y, fit, fun _ _ h => h.1,
-      ?_, fun _ _ _ h => h.2, fun _ h => h.1, fun _ z h => h.2 z⟩
-    exact h
-  · rintro ⟨prepare, tool, stocked, route⟩ x hx
-    obtain ⟨y, candidate⟩ := route.available x hx
-    have use := route.suitable x y hx candidate
-    exact ⟨y, stocked x y candidate, route.effective y use, fun z => route.produces y z use⟩
-
-/- Two tools, both capable of an effect. Only one achieves this end. -/
-theorem oneSuitable :
-    ∃ (stock act : Bool → Bool → Prop) (start goal : Bool → Prop),
-      CanChoose stock act start goal ∧
-      (∀ y, ∃ z, act y z) ∧ ¬ ∃ tool, Means stock act start tool goal := by
-  refine ⟨fun _ _ => True, Eq, fun _ => True, fun z => true = z,
-    fun _ _ => ⟨true, trivial, ⟨true, rfl⟩, fun _ h => h⟩, fun y => ⟨y, rfl⟩, ?_⟩
-  rintro ⟨_, route⟩
-  cases route.produces false false (route.suitable true false trivial trivial) rfl
+/- GW 12, 169. Stones and beams under pressure, wheels and axles in friction.
+The premise follows the working parts, without requiring every part of the
+product to undergo the same process. -/
+theorem workingParts {X P : Type} (part bears wears : P → X → Prop)
+    (fulfils : X → Prop)
+    (requires : ∀ x, fulfils x → ∃ p, part p x ∧ bears p x)
+    (use : ∀ p x, part p x → bears p x → wears p x) (x : X) :
+    (fulfils x → ∃ p, part p x ∧ bears p x ∧ wears p x) ∧
+    ((∀ p, part p x → ¬ wears p x) → ¬ fulfils x) := by
+  have working : fulfils x → ∃ p, part p x ∧ bears p x ∧ wears p x := by
+    intro h
+    obtain ⟨p,m,b⟩ := requires x h
+    exact ⟨p,m,b,use p x m b⟩
+  refine ⟨working,?_⟩
+  intro untouched h
+  obtain ⟨p,m,_,w⟩ := working h
+  exact untouched p m w
 
 end Tools
 end SystemTransitions

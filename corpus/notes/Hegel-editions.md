@@ -6,13 +6,13 @@
 
 翻到 [1812 年本第 25 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=67)「C. Werden」。在说纯有与纯无相同之后，黑格尔立即收回一句容易误解的话中的动词时态。读「nicht übergeht, – sondern übergegangen ist」时，要把两个方向都带入这个完成式。他接着还说，两者绝对有别，每一个都立即在其对方中消逝。[GW 11，44 页](https://hegel.idealismedition.com/text?work=gw-11#page-58)和[第二版 GW 21，69 页](https://hegel.idealismedition.com/text?work=gw-21#page-77)都能核到这一处。不能据这处相同，把早本往下的段落号和例证全套移到后本。
 
-[noCriterion](../PhilosophyLean/HegelLogicSystem.lean#L115)只比较两处的内容。为使问题具体，假定每处恰有一个去向且全部所列规定都保留，[twoCompletions](checks/WdL.lean#L31)仍给出两种图，一种两处互换，一种各留原处。若把只能有两个位置、一定有去处、不能留原处都写入条件，[twoPositions](../RevisitHegel.lean#L143)连内容也不用就给出两向。[survives](checks/WdL.lean#L54)又核对了忘掉方向还能说什么。这几步把由图自身设定的结果标出，纯有和纯无各自消逝的根据仍须从黑格尔对两者的规定读出。
+[noCriterion](../PhilosophyLean/HegelLogicSystem.lean#L118)从两者同样没有规定得到所列内容的一致。第 44 页把这种一致、两者的区别以及每一方都立即消逝在另一方中的运动连在一起。[vanishingInTheOther](checks/WdL.lean#L18)取这几项为前提，分别写出消逝所至的对方及其无规定性。到[第 57 页](https://hegel.idealismedition.com/text?work=gw-11#page-71)和[下一页](https://hegel.idealismedition.com/text?work=gw-11#page-72)，有和无在新的统一中都作为环节被保存。黑格尔把[结果的直接性](checks/WdL.lean#L30)归于这个统一，各环节原来独立的直接性已经扬弃。
 
 ## 七分之二的循环小数与有限截断的余数
 
 [1812 年本第 215 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=255)将 2/7、0.285714… 和几何级数写在一起。检读时，先把每一个有限写到的值同全部位数的共同条件分开。
 
-第 n 次截断乘回 7，还需要补上余数除以 10ⁿ。[余数计算](../PhilosophyLean/HegelLogicSystem.lean#L4544)和[最小正周期](checks/WdL.lean#L161)给出六步复原，每次有限截断仍有正的短缺。若把每一段前缀解作一个左闭右开的区间，一项非负有理数同时符合全部区间，[allDigits](../PhilosophyLean/HegelLogicSystem.lean#L4600)证明它恰为 2/7。说一项一项总有欠缺，与说整串数字未能确定一个值，用的是两种命题。黑格尔还在问，把关系写作不断接续的数目，哪一种规定失去了直接表达。
+第 n 次截断乘回 7，还需要补上余数除以 10ⁿ。[余数计算](../PhilosophyLean/HegelLogicSystem.lean#L4210)和[最小正周期](checks/WdL.lean#L91)给出六步复原，每次有限截断仍有正的短缺。若把每一段前缀解作一个左闭右开的区间，一项非负有理数同时符合全部区间，[allDigits](../PhilosophyLean/HegelLogicSystem.lean#L4267)证明它恰为 2/7。[GW 11 第 159 页](https://hegel.idealismedition.com/text?work=gw-11#page-173)说，写成逐项相加的数目时，分数作为比的那一面就消失了。构成小数的每一项本身仍是分数，但取它们作和的各项，恰好抽去了它们是比这一点。
 
 ## 斯宾诺莎的两个不同心圆与《遗著》的编排
 
@@ -24,12 +24,12 @@
 
 图重新选了朝向和尺寸。外圆心 O = (4, 0)，半径 4。内圆心 I = (6, 0)，半径 1。取由 I 发出的射线，依次在 Q、P 遇见内、外圆。沿它量得的宽度是 IP 减一。这是对「不等」选定的一种读法。原信还提到在其间运动的物质所受的各种变化，图解没有用这一个长度替代那些变化。
 
-1. 先定界。外圆上的点写成 (x/d, y/d)，d 为正。圆方程等价于 x² + y² = 8xd。由此 0 ≤ x ≤ 8d，IP² 在 4 和 36 之间，两端由 (8,0) 和 (0,0) 取到。[widthBounds](checks/WdL.lean#L202)检查去分母后的不等式，还单独检查自然数减法没有截断。对非负距离开方，沿射线扣去内圆半径，所得区间是 1 至 5。
-2. 再取点。第 n 个点令 d = n² + 1，x = 8n²，y = 8n。[outerFamily](checks/WdL.lean#L225)验证它在外圆上，IP² = 4 + 32/d。第零个点是 A。图中 n = 2 时，IP² = 52/5。
-3. 比较两次。若 m < n，试取有理数 1 + 8/(m² + 3)。[separateWidths](checks/WdL.lean#L253)证明第 m 次宽度严格超过它，第 n 次不超过它。[widthTest](checks/WdL.lean#L283)把这道检验接回圆上距离平方的比较，避免取近似根号。
-4. 把范围缩小。[endDistance](checks/WdL.lean#L308)给出 P 到 D 的距离平方 64/(n² + 1)。[nearNarrowEnd](checks/WdL.lean#L293)表明对每个正整数 k，从第 64k 项往后，距离平方都小于 1/k，逐对区别的证明也仍适用。
+1. 先定界。外圆上的点写成 (x/d, y/d)，d 为正。圆方程等价于 x² + y² = 8xd。由此 0 ≤ x ≤ 8d，IP² 在 4 和 36 之间，两端由 (8,0) 和 (0,0) 取到。[widthBounds](checks/WdL.lean#L132)检查去分母后的不等式，还单独检查自然数减法没有截断。对非负距离开方，沿射线扣去内圆半径，所得区间是 1 至 5。
+2. 再取点。第 n 个点令 d = n² + 1，x = 8n²，y = 8n。[outerFamily](checks/WdL.lean#L155)验证它在外圆上，IP² = 4 + 32/d。第零个点是 A。图中 n = 2 时，IP² = 52/5。
+3. 比较两次。若 m < n，试取有理数 1 + 8/(m² + 3)。[separateWidths](checks/WdL.lean#L183)证明第 m 次宽度严格超过它，第 n 次不超过它。[widthTest](checks/WdL.lean#L213)把这道检验接回圆上距离平方的比较，避免取近似根号。
+4. 把范围缩小。[endDistance](checks/WdL.lean#L238)给出 P 到 D 的距离平方 64/(n² + 1)。[nearNarrowEnd](checks/WdL.lean#L223)表明对每个正整数 k，从第 64k 项往后，距离平方都小于 1/k，逐对区别的证明也仍适用。
 
-这给出了任意靠近 D 的小段内仍有无穷多种宽度的证据。没有主张列尽整段所有宽度，也没有用一个点列决定连续体的大小。旧例 [boundedVariation](../systems/arguments/Spinoza.lean#L118) 只用严格递增的分数，[twoCircles](../PhilosophyLean/HegelLogicSystem.lean#L4681)取的是内圆点到外圆心的距离平方，三处量法可以直接比较。
+这给出了任意靠近 D 的小段内仍有无穷多种宽度的证据。没有主张列尽整段所有宽度，也没有用一个点列决定连续体的大小。旧例 [boundedVariation](../systems/arguments/Spinoza.lean#L118) 只用严格递增的分数，[twoCircles](../PhilosophyLean/HegelLogicSystem.lean#L4349)取的是内圆点到外圆心的距离平方，三处量法可以直接比较。
 
 ## 一道等式前面的否定在上一页
 
@@ -43,19 +43,19 @@
 | (x, y) 到 (x+a, y+b) | ya + xb + ab |
 | 仍从 (x, y) 到 (x+a, y+b)，改以 (x+a/2, y+b/2) 为中点 | (y+b/2)a + (x+a/2)b = ya + xb + ab |
 
-若把它们都当普通有限差，头两行拿同一组字母在一处指中点，在另一处指起点。[centeredProduct](../PhilosophyLean/HegelLogicSystem.lean#L4955)说明两值相同恰要求 a 或 b 为零。[sameEndpoints](checks/WdL.lean#L183)再把中点调到第三行，端点相同，两式便相等。两个证明都在整数上同乘四，避开整除的误差。
+若把它们都当普通有限差，头两行拿同一组字母在一处指中点，在另一处指起点。[centeredProduct](../PhilosophyLean/HegelLogicSystem.lean#L4606)说明两值相同恰要求 a 或 b 为零。[sameEndpoints](checks/WdL.lean#L113)再把中点调到第三行，端点相同，两式便相等。两个证明都在整数上同乘四，避开整除的误差。
 
-还要问一阶项。令两个增量同时带上参数 h。向前差成为 h(ya+xb) + h²ab。[sameLinearPart](../PhilosophyLean/HegelLogicSystem.lean#L4969)说明在这个自然数多项式模型中，两者的一阶系数相同。黑格尔质疑的有限差等式不能当作牛顿原文又写出的一道等式。有限差不同，也没有推翻微分的乘积法则。若要解释矩、初生、消逝，这两次验算仍留下原著的概念问题。
+令两个增量同时带上参数 h。向前差成为 h(ya+xb) + h²ab。[sameLinearPart](../PhilosophyLean/HegelLogicSystem.lean#L4619)说明在这个自然数多项式模型中，两种算法对 h 给出相同的一次系数 ya+xb。前一个等式所说的有限差依赖所取的端点。牛顿把初生和消逝的比作为「矩」的限定，须连同引理开头的文字来读。
 
 ## 省去常数与已知重根
 
-在[《逻辑学》存在论附注二](https://www.hegel-system.de/de/werke/05/05-01.htm#A646)末尾，黑格尔写道，省去常数之所以无碍于确定根的值，有一个限定，*im Falle ihrer Gleichheit*，即诸根相等时。他随即说，常数也是根的函数。二次方程 x²＝ax＋b 已知有重根 x，取 a 的一半就够了，b 也同时被规定成 −x²。[constantAtDoubleRoot](checks/WdL.lean#L767) 取整数，先给 2x＝a，再把任意整数 t 代回去，方程化成 (t−x)²＝0。这里能先写 2x＝a 的根据见[已知一根时的计算](../systems/arguments/Hegel.lean#L201)。
+在[《逻辑学》存在论附注二](https://www.hegel-system.de/de/werke/05/05-01.htm#A646)末尾，黑格尔写道，省去常数之所以无碍于确定根的值，有一个限定，*im Falle ihrer Gleichheit*，即诸根相等时。他随即说，常数也是根的函数。二次方程 x²＝ax＋b 已知有重根 x，取 a 的一半就够了，b 也同时被规定成 −x²。[constantAtDoubleRoot](checks/WdL.lean#L658) 取整数，先给 2x＝a，再把任意整数 t 代回去，方程化成 (t−x)²＝0。这里能先写 2x＝a 的根据见[已知一根时的计算](../systems/arguments/Hegel.lean#L201)。
 
-[constantExample](checks/WdL.lean#L786) 是据这段话另作的验算。a 都取六。常数 b 为负九时只有三这一个根，换成负八，原式的根变成二与四。导式 2x−6 在三仍为零。要从导式找到原方程的根，原文所说的相等条件确实在起作用。
+[constantExample](checks/WdL.lean#L677) 是据这段话另作的验算。a 都取六。常数 b 为负九时只有三这一个根，换成负八，原式的根变成二与四。导式 2x−6 在三仍为零。要从导式找到原方程的根，原文所说的相等条件确实在起作用。
 
 ## 「反比」的两种算式
 
-1812 年本[第 253 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=293)说一方增加多少，另一方减少多少。下读至[第 256 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=296)，可以直接读到「Summe der beyden Seiten」。核对 [GW 11，182 页](https://hegel.idealismedition.com/text?work=gw-11#page-196)和[184 页](https://hegel.idealismedition.com/text?work=gw-11#page-198)。称这里的共同规定为 q，两边为 x、y，在非负数上可写 x + y = q。若保持 q，增加的一边就从另一边取得同样多。若 y 须为正，x 达不到 q。若允许 y 等于零，x 可以取 q。[conservedSum](../PhilosophyLean/HegelLogicSystem.lean#L5172)和[wholeAndApproach](../PhilosophyLean/HegelLogicSystem.lean#L5200)分别追究等量转移和趋近的条件。
+1812 年本[第 253 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=293)说一方增加多少，另一方减少多少。下读至[第 256 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=296)，可以直接读到「Summe der beyden Seiten」。核对 [GW 11，182 页](https://hegel.idealismedition.com/text?work=gw-11#page-196)和[184 页](https://hegel.idealismedition.com/text?work=gw-11#page-198)。称这里的共同规定为 q，两边为 x、y，在非负数上可写 x + y = q。若保持 q，增加的一边就从另一边取得同样多。若 y 须为正，x 达不到 q。若允许 y 等于零，x 可以取 q。[conservedSum](../PhilosophyLean/HegelLogicSystem.lean#L4830)和[wholeAndApproach](../PhilosophyLean/HegelLogicSystem.lean#L4850)分别追究等量转移和趋近的条件。
 
 第二版 [GW 21，313 页](https://hegel.idealismedition.com/text?work=gw-21#page-321)改称两项的积。[315 页](https://hegel.idealismedition.com/text?work=gw-21#page-323)用「um so vielmal kleiner」，多了说倍数的 mal。此处也说每一项以这个共同规定为其最大限度。[316 页](https://hegel.idealismedition.com/text?work=gw-21#page-324)接着说另一量成为零，这一量自身也消逝，又说只能无限靠近。可对照友人版 1833 年重印的[第 386 页](https://hegel.net/hegelwerke/Hegel_Werke_Bd03_WdL_Bd1_Seyn_1aufl_1833.pdf#page=391)和[第 387 页](https://hegel.net/hegelwerke/Hegel_Werke_Bd03_WdL_Bd1_Seyn_1aufl_1833.pdf#page=392)。
 
@@ -67,9 +67,9 @@
 | 4 | 2 | 3/2 |
 | 6 | 0 | 1 |
 
-若 x 还要增加，后一列可取 x = 12、y = 1/2。[noProductCeiling](checks/WdL.lean#L340)给出突破任何自然数上界的构造。若希望两边都小于 q，须逐一说明允许什么因数。[productBoundary](checks/WdL.lean#L320)用交叉相乘给出 x < q 恰在 y > 1 时，x = q 恰在 y = 1 时。把二者都限制为大于一，可以解释严格上界。此时须有 q > 1，若更只取自然数，能取的因数又只剩有限多个。
+若 x 还要增加，后一列可取 x = 12、y = 1/2。[noProductCeiling](checks/WdL.lean#L270)给出突破任何自然数上界的构造。若希望两边都小于 q，须逐一说明允许什么因数。[productBoundary](checks/WdL.lean#L250)用交叉相乘给出 x < q 恰在 y > 1 时，x = q 恰在 y = 1 时。把二者都限制为大于一，可以解释严格上界。此时须有 q > 1，若更只取自然数，能取的因数又只剩有限多个。
 
-还有一个能直接比较的检验。令第一项为 q(n+1)/(n+2)，逐次接近 q。为保持和，要给它配 q/(n+2)。为保持积，要配 (n+2)/(n+1)，比 1 多出 1/(n+1)。[differentRemainders](checks/WdL.lean#L348)对正整数 q 检查每步以及后一差最终小于任一正分数。落到数字，消去的是超过一的部分。原文在说 Null 之后随即解释，为何第一项本身也消逝。它只有作为关系的环节才是所说的那一项。若据此把消逝解释为失去作为环节的规定，就需要说明「零」在这里如何使用。单从积算不出另一因数的数值是零。
+还有一个能直接比较的检验。令第一项为 q(n+1)/(n+2)，逐次接近 q。为保持和，要给它配 q/(n+2)。为保持积，要配 (n+2)/(n+1)，比 1 多出 1/(n+1)。[differentRemainders](checks/WdL.lean#L278)对正整数 q 检查每步以及后一差最终小于任一正分数。落到数字，消去的是超过一的部分。原文在说 Null 之后随即解释，为何第一项本身也消逝。它只有作为关系的环节才是所说的那一项。若据此把消逝解释为失去作为环节的规定，就需要说明「零」在这里如何使用。单从积算不出另一因数的数值是零。
 
 ## 从有分离的情形到整列的比例
 
@@ -81,12 +81,12 @@
 
 * [德本第 229 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=245)转引里希特时说「fast ohne Ausnahme」，[法本第 134 页](https://www.e-rara.ch/download/pdf/6473012.pdf#page=147)也作「presque sans exception」，几乎无例外。两本随后都谈到金属盐和「中性」一词的适用范围，再就酸与碱性基质的范围提出较强的说法。黑格尔的句子开头已经限定酸与碱，不能单因少了「几乎」就说他取消了一切范围。
 * [德本第 230 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=246)先谈沉淀或结晶，继而明确取实际交换的两份。设 Aa 与 Bb 中的 a、b 换了位置，成为 Ab 与 Ba。[法本第 135 页](https://www.e-rara.ch/download/pdf/6473012.pdf#page=148)写「ils changent complètement de base」。只看分离一词，不能看出全数换位的假定。
-* [德本第 231 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=247)正好讨论 Aa、Bb 不交换时怎么办。费舍尔说可以反过来取 Ab、Ba，断言这时必换。于是已知四个比例中的三个便可计算第四个。这里有两个不同的问题。[reversedPair](checks/WdL.lean#L462)证实在同一张正数表里反向配平与原交叉等价。[fourthEntry](checks/WdL.lean#L486)给出从 a、b、c 求 d 的算式 d = bc/a，若限整数还需整除。两道计算都推不出反过来必发生交换。
+* [德本第 231 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=247)写到 Aa、Bb 不交换的情形。费舍尔说可以反过来取 Ab、Ba，断言这时必换。于是已知四个比例中的三个便可计算第四个。[fourthEntry](checks/WdL.lean#L426)从配平等式算出 d = bc/a，若限整数还需整除。反向一定发生交换是费舍尔另给的判断。
 * [德本第 232 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=248)才是黑格尔点名的表。到[第 233 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=249)，费舍尔又说用这些数解释和计算亲和现象还有不足。关于把各数排进等差、等比数列便自以为找到了规律的困难，见[德本第 234–235 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=250)及[法本第 138 页](https://www.e-rara.ch/download/pdf/6473012.pdf#page=151)。排列本身要同数字所代表的事物分开考察。
 
 ### 比例相同，格值却可以不同
 
-把德本第 232 页同法本第 136 页的[苏黎世本](https://www.e-rara.ch/download/pdf/6473012.pdf#page=149)、[另一影印本](https://archive.org/download/essaidestatiquec01bert/essaidestatiquec01bert.pdf#page=148)逐数相对。依两列各自的次序，碱列八数与酸列十三数都已录在 [entriesDiffer](checks/WdL.lean#L501) 前。Kali 格首字印得不清，表下接连用 1605 解释它，下一页又用 859 比 1605，录为 1605。以下特列酸栏末三项供核读。
+把德本第 232 页同法本第 136 页的[苏黎世本](https://www.e-rara.ch/download/pdf/6473012.pdf#page=149)、[另一影印本](https://archive.org/download/essaidestatiquec01bert/essaidestatiquec01bert.pdf#page=148)逐数相对。依两列各自的次序，碱列八数与酸列十三数都已录在 [entriesDiffer](checks/WdL.lean#L441) 前。Kali 格首字印得不清，表下接连用 1605 解释它，下一页又用 859 比 1605，录为 1605。以下特列酸栏末三项供核读。
 
 | 德本用名 | 1802 年读数 | 法本用名 | 1803 年读数 |
 | --- | --- | --- | --- |
@@ -94,7 +94,7 @@
 | Citronsäure | 1583 | Citrique | 1683 |
 | Weinsteinsäure | 1694 | Tartareux | 1694 |
 
-没有据这个差异判定哪一次是印误、订正或另有根据。这里有一个只靠数学检查不出的事实。按表下的例子，若碱量 b 对应酸量 a，则每单位碱对应 a/b。同种酸对 Kali 和 Natron 两列所得两格值之比为 (a/1605) ÷ (a/859)，总得 859/1605。将 a 换成 1583 或 1683 都如此，然而这一行每一格的值全变了。[columnRatio](checks/WdL.lean#L510)和[sameCheckDistinctReadings](checks/WdL.lean#L518)同时验证了这两句话。按同一对数字列重建的表天然同比例，拿这张重建表回证比例规则会把译录中最需要查的一行放过去。反过来，[twoLists](checks/WdL.lean#L469)说明有基准行列的正整数表何时可以精确压成两串数和一个公因子。
+没有据这个差异判定哪一次是印误、订正或另有根据。这里有一个只靠数学检查不出的事实。按表下的例子，若碱量 b 对应酸量 a，则每单位碱对应 a/b。同种酸对 Kali 和 Natron 两列所得两格值之比为 (a/1605) ÷ (a/859)，总得 859/1605。将 a 换成 1583 或 1683 都如此，然而这一行每一格的值全变了。[columnRatio](checks/WdL.lean#L450)和[sameCheckDistinctReadings](checks/WdL.lean#L458)同时验证了这两句话。按同一对数字列重建的表天然同比例，拿这张重建表回证比例规则会把译录中最需要查的一行放过去。反过来，[twoLists](checks/WdL.lean#L409)说明有基准行列的正整数表何时可以精确压成两串数和一个公因子。
 
 ### 从相邻两列的配平到整表的比例
 
@@ -105,27 +105,21 @@
 | 第一行 | 2 | 3 | 6 |
 | 第二行 | 4 | 6 | 12 |
 
-甲取三份，乙取两份。第一行有 2 × 3 = 3 × 2，第二行有 4 × 3 = 6 × 2。要在同一个交叉上换用别的正份数 u、v，条件是 2u = 3v，随即也有 4u = 6v。[oneBalance](checks/WdL.lean#L427)给出一般证明。一次配平足够的前提，是同一张精确数表下按份数成比例地计量。测量误差、未进两份产物的余量都未入式。
+甲取三份，乙取两份。第一行有 2 × 3 = 3 × 2，第二行有 4 × 3 = 6 × 2。要在同一个交叉上换用别的正份数 u、v，条件是 2u = 3v，随即也有 4u = 6v。[oneBalance](checks/WdL.lean#L357)给出一般证明。一次配平足够的前提，是同一张精确数表下按份数成比例地计量。测量误差、未进两份产物的余量都未入式。
 
-甲与丙的比例可以经乙传递。给定甲乙、乙丙两次比较，两行在甲乙上的比相同，在乙丙上的比也相同。消去同一个正的中间量即可得到甲丙的比。更一般地，可以沿着任意有限条比较接过去。[spanningChains](checks/WdL.lean#L448)把这件事同一个等价条件联系起来。凡在每次比较两端都保持的判断，都要在全部列上保持。[linkedTests](checks/WdL.lean#L388)还容许不同列对借助不同的行来接续。
+甲与丙的比例可以经乙传递。给定甲乙、乙丙两次比较，两行在甲乙上的比相同，在乙丙上的比也相同。消去同一个正的中间量即可得到甲丙的比。更一般地，可以沿着任意有限条比较接过去。[spanningChains](checks/WdL.lean#L378)把这件事同一个等价条件联系起来。凡在每次比较两端都保持的判断，都要在全部列上保持。[linkedTests](checks/WdL.lean#L318)还容许不同列对借助不同的行来接续。[commonSeriesThroughActualSeparations](checks/WdL.lean#L392)把实际发生分离的范围列入前提。只要所选列对能把各列接起来，各对上每两行都有给出两条中和等式的分离，整个数表就能给出共同的比例序列。
 
-若只比较甲乙，可以把 12 改成 11。已比较的地方全对，甲丙的比却改变了。[exactlyEnough](checks/WdL.lean#L407)证明一项必要性。每个已选列对都比过两行时，要使任意两行正数表都能由已选检验推出整表的比例，恰须所有列能由这些比较接起来。某一张真表即便只比较一次也可能恰巧处处有同比。检验的是论证还有多大保证。要回到历史的论断，仍须查当时说的分离包括哪些情形，测得的量怎样被订正和整理。
+若只比较甲乙，可以把 12 改成 11。已比较的地方全对，甲丙的比却改变了。[exactlyEnough](checks/WdL.lean#L337)证明一项必要性。每个已选列对都比过两行时，要使任意两行正数表都能由已选检验推出整表的比例，恰须所有列能由这些比较接起来。某一张真表即便只比较一次也可能恰巧处处有同比。检验的是论证还有多大保证。要回到历史的论断，仍须查当时说的分离包括哪些情形，测得的量怎样被订正和整理。
 
 ## 1816 年正文的收束与附稿的起点
 
 [GW 12，253 页](https://hegel.idealismedition.com/text?work=gw-12#page-258)结束 1816 年正文。[255 页](https://hegel.idealismedition.com/text?work=gw-12#page-260)的标题是 Beilagen。两处页数较大的引证在附稿中，读它们可以对照正文，不拿来续写正文的次序。
 
-[274 页](https://hegel.idealismedition.com/text?work=gw-12#page-281)说到与另一物发生关系时的静止，这一静止又是过程的直接重新开始。[restAndRenewal](../PhilosophyLean/HegelLogicSystem.lean#L8018)从「处处都可以再开始」推到「任给多少步都能走完」。要看方向，设第一步任选自然数，以后只能逐个倒数，到零便停。
+[附稿第 273 页](https://hegel.idealismedition.com/text?work=gw-12#page-280)说化学过程消逝在中性产物中。产物的[静止](checks/WdL.lean#L624)指示过程所缺少的返回自身这一环节。黑格尔随即写到过程在其中保存自身的静止，其中各项规定仍有[相互对立并引起运动的力量](checks/WdL.lean#L632)。
 
-| 想走的步数 | 第一步所选 | 可走的路 |
-| --- | --- | --- |
-| 1 | 0 | 起点 → 0 |
-| 2 | 1 | 起点 → 1 → 0 |
-| 4 | 3 | 起点 → 3 → 2 → 1 → 0 |
+到[第 274 页](https://hegel.idealismedition.com/text?work=gw-12#page-281)，向外的运动本身就是自我维持。对他物发生关系已包含静止，这个静止又是[过程的直接重新开始](../PhilosophyLean/HegelLogicSystem.lean#L7761)。[第 275 页](https://hegel.idealismedition.com/text?work=gw-12#page-282)论有机形态时接着说，它同他物发生机械和化学的关系，这个活动也就是[返回自身](checks/WdL.lean#L643)。
 
-每次换个初选，想走多长都办得到，还有一条只需一步就停的路。[arbitraryLengths](checks/WdL.lean#L699)由此检验逆推为什么不行。若要求同一条路能一直走下去，[noEndlessRoute](checks/WdL.lean#L718)把第一次选定的数记作 k。第 n+1 步剩下的数加 n 始终等于 k，取 n 为 k+1 便矛盾。若每一个可达阶段都能再走一步，用经典选择固定各处的后继，就从每一个这样的阶段都能构造出无穷的路。[restartEverywhere](checks/WdL.lean#L744)给出等价式。这个关系模型没有说一切静止都是生机，也没有把附稿的全部讨论化成有无后继。
-
-再读[299 页](https://hegel.idealismedition.com/text?work=gw-12#page-306)玫瑰的红和有色，至[309 页](https://hegel.idealismedition.com/text?work=gw-12#page-316)「Dieser Komet ist zurükgekehrt」。读完这句话还要看紧随的「Dieser Komet ist Komet überhaupt」。由一颗返回的彗星到一切彗星，负担一般性的恰在把这里的个别当成代表何物。只许在原主词范围内进行的[换位](../PhilosophyLean/HegelLogicSystem.lean#L8029)，不能省掉这一步。另对照[1816 年本第 165 页](https://hegel.net/hegelwerke/Hegel1816-Wissenschaft_der_Logik-Bd3.pdf#page=175)关于普卢凯的括注。
+[第 299 页](https://hegel.idealismedition.com/text?work=gw-12#page-306)起另收论推论的附稿。「玫瑰是红的」「红是一种颜色」中，红这一规定中介了[玫瑰有色](../PhilosophyLean/HegelLogicSystem.lean#L7773)这一结论。到[第 309 页](https://hegel.idealismedition.com/text?work=gw-12#page-316)论归纳，黑格尔在「Dieser Komet ist zurükgekehrt」后又写「Dieser Komet ist Komet überhaupt」。以这颗彗星的返回谈彗星一般的返回，还用到了后一项。
 
 ## 《哲学全书》§96 在第三版中的末句
 

@@ -161,11 +161,11 @@
 
 ![图二的七支箭和添加 ae 之后的八支箭](arrows.svg)
 
-左图依[第 60 页图二](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=72>)重画，右图依[下一页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=73>)首句加一支弯箭。对着同名的五个点，所有旧有的边都保住了。可是「有一点指向其余每一点」现在真了。左图没有任何一点办得到。即使另想一种配点的办法也无效。主库 [`counterpartLimit`](../PhilosophyLean/FregeRussellBooks.lean#L5157) 把这个判断写成一句完全不用 a 或 e 作专名的话。
+左图依[第 60 页图二](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=72>)重画，右图依[下一页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=73>)首句加一支弯箭。对着同名的五个点，所有旧有的边都保住了。可是「有一点指向其余每一点」现在真了。左图没有任何一点办得到。即使另想一种配点的办法也无效。主库 [`counterpartLimit`](../PhilosophyLean/FregeRussellBooks.lean#L5308) 把这个判断写成一句完全不用 a 或 e 作专名的话。
 
 罗素在第 61 页紧接着谈现象及其客观对应项。他说在他所说的假设之下，一切有可传达意义的命题应当在两个世界同真同假。[第 62 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=74>) 还提到有人根本不承认这样的对应。要把前一句当作可逐式查的判断，得说明所谓对应涉及哪些关系，「可传达」又收进哪些句子。
 
-* 主库 [`translation`](../PhilosophyLean/FregeRussellBooks.lean#L4622) 选一个二元关系、同一号、否定、合取、全称量词。两个域之间若有一一且双向保边的满对应，变量的值一并送过去，每个式子真假不变。
+* 主库 [`translation`](../PhilosophyLean/FregeRussellBooks.lean#L4773) 选一个二元关系、同一号、否定、合取、全称量词。两个域之间若有一一且双向保边的满对应，变量的值一并送过去，每个式子真假不变。
 * [`allFormulas`](checks/Russell.lean#L1063) 从另一头查。先给满射。如果凡式子在旧赋值下真，它就会在相应的新赋值下真，试不等式便知没有两项被合并。试原子关系和它的否定便知不仅旧边留下，原来不连线的也仍旧不连。这一步要能指定每个变量的值。没有声称两个结构只要同意一切闭句就同构。
 
 ## 从三英尺外和半英里外看同一次皱眉
@@ -269,7 +269,7 @@
 
 ### 康托尔给超限基数和无穷集合下的定义
 
-[《导论》第 79 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=91>) 说康托尔以加一不变定义超限基数，[第 88 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=100>) 又说他用与真部配尽来定义无穷。在有代表的数束上，这两个条件确能相互推出，见 [reflectionTest](../PhilosophyLean/FregeRussellBooks.lean#L7704)。一个命题可以用来认出某物。作者当初把哪句话写作定义，还得查行文的先后。把这一说法落到《超限集合论基础论稿》第一篇的第六节看，实际次序如下。
+[《导论》第 79 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=91>) 说康托尔以加一不变定义超限基数，[第 88 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=100>) 又说他用与真部配尽来定义无穷。在有代表的数束上，这两个条件确能相互推出，见 [reflectionTest](../PhilosophyLean/FregeRussellBooks.lean#L7918)。一个命题可以用来认出某物。作者当初把哪句话写作定义，还得查行文的先后。把这一说法落到《超限集合论基础论稿》第一篇的第六节看，实际次序如下。
 
 1. [1895 年第 492 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0046/LOG_0044.pdf#page=13>) 把有有限基数的集合叫有限集，其余叫超限集，对应的基数叫超限基数。给全体有限基数的基数命名为 ℵ₀。再给这一列添一个新项，旧项各向后让一位，证明 ℵ₀＋1＝ℵ₀。用上一节已得的有限基数加一必变，推出 ℵ₀ 不等于任何有限基数。
 2. [第 493 页命题 A](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0046/LOG_0044.pdf#page=14>) 说每个超限集都有具 ℵ₀ 项的部分。他让人从 T 里按规则取有限多个不同的项，余者还多，接着写出一列。读者须问，任意给定一次所需的有限长度都能办到，是否已经取得一条共同的无尽列。命题 B 随后用所取得的列证明任一超限基数加一不变。
@@ -281,7 +281,7 @@
 
 [罗伊斯《世界与个人》第一辑补论第 503–507 页](<https://en.wikisource.org/wiki/The_World_and_the_Individual%2C_First_Series/Supplementary_Essay#503>) 先规定何谓精确。自然的和人工的轮廓都要画出来。发现图中最后一幅，便知道这条要求没有贯彻到底。他承认人手不能实际画完，接着将逐步制作换成一个已经满足要求的系统来考察。说到聚到一个极限点时，他带上了投影的条件。到[第 532 页](<https://en.wikisource.org/wiki/The_World_and_the_Individual%2C_First_Series/Supplementary_Essay#532>) 又问一次的自我表示为什么能规定这整个序列。
 
-[罗素第 80 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=92>) 明说这层兴趣暂时可以放下。他要人看，在给部分配项的同一规则下，部分也会配给更小的部分。[nestedMaps](../PhilosophyLean/FregeRussellBooks.lean#L7768) 说明一步漏掉 a 时，第 n＋1 次的像就在第 n 次的像中漏掉迭代 n 次的 a。若再问每一层都留下什么，加一和加倍的答案已经不同，见 [successorMisses、doubleKeeps](checks/Selections.lean)。两例只问集合交集。没有投影和距离，谈不上检验几何极限。
+[罗素第 80 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=92>) 明说这层兴趣暂时可以放下。他要人看，在给部分配项的同一规则下，部分也会配给更小的部分。[nestedMaps](../PhilosophyLean/FregeRussellBooks.lean#L7982) 说明一步漏掉 a 时，第 n＋1 次的像就在第 n 次的像中漏掉迭代 n 次的 a。若再问每一层都留下什么，加一和加倍的答案已经不同，见 [successorMisses、doubleKeeps](checks/Selections.lean)。两例只问集合交集。没有投影和距离，谈不上检验几何极限。
 
 ## 看起来隔得很远的紧邻
 
@@ -295,7 +295,7 @@
 
 [罗素第 85 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=97>) 把每一行取一的位置收成子类。若写 T(z,x) 表示 x 属于给 z 配的子类，方才那张表就读作 T(z,x) 当且仅当 φ(x,z)＝1。注意两个参数的先后。g 取一的位置，恰是罗素的 β，即使这类为空也照样漏配。原书要求所试的配对一一，实际在反证中只用它把每一行配给一个指标并把每个子类列到。重复列行也无济于事。
 
-[diagonal](../PhilosophyLean/FregeRussellBooks.lean#L835) 只需命题与否定不能等价。[flipDiagonal、flipClass](checks/Selections.lean) 直接检查从二值表到这一子类的路。反过来要给任意谓词制成一张能逐项回答真假的表，原有 [powerSetSize](../PhilosophyLean/FregeRussellBooks.lean#L8015) 用到经典的判定。不能把制表所用的一切前提都归给对角反证。
+[diagonal](../PhilosophyLean/FregeRussellBooks.lean#L898) 只需命题与否定不能等价。[flipDiagonal、flipClass](checks/Selections.lean) 直接检查从二值表到这一子类的路。反过来要给任意谓词制成一张能逐项回答真假的表，原有 [powerSetSize](../PhilosophyLean/FregeRussellBooks.lean#L8229) 用到经典的判定。不能把制表所用的一切前提都归给对角反证。
 ## 无穷个对子和两条无穷的列
 
 [第九章专页](Powers.md) 用同一张表查三处先后。两列前后相接，或在每行排两项，所得次序有别。把 2 乘 ω 写在表边，还须查罗素与康托尔 1895 年的记号各用哪个因子指块数。重读[第 95 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=107>)照印的幂律时，还得把卷二 [*176·57](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=482>) 的首异位手续做一遍。专页另核“最小的无穷序列数”的两种读法，并从 [第 93 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=105>)的十进小数重做正整数的一种稠密排列。

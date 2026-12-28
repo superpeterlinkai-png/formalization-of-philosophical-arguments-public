@@ -36,7 +36,7 @@
 
 讨论物理规律与这些感觉的关系时，[第 126 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=22>)把物理方面到感觉的配属记作 Z。相位差和振动方向各异的许多振动形式，可以配到同一种颜色感觉。要从起始感觉推到结果感觉，先沿 Z 倒查可能的物理条件，再循物理决定律 P 得到各自的结果，最后由 Z 把结果换回感觉。卡尔纳普据倒查时得到的多项，判断三步合起来只能给出限制律。
 
-沿这个关系积往下算，[从物理条件到感觉](../notes/CarnapExamples.md#物理条件怎样配到感觉)可以说得更确切。只要那些配到同一起始感觉的物理条件经过 P 以后又都配到同一种感觉，结果仍然是唯一的。反过来，若每种起始感觉至多得到一种结果，这个条件就必定成立。因而相位差能否改变最后配到的感觉，要看它在 P 中起什么作用。若只求得到一条限制律，至少还须有一种感觉组合在代入后被排除。
+沿这个关系积往下算，[从物理条件到感觉](../notes/CarnapExamples.md#颜色感觉与相应的物理条件)可以说得更确切。只要那些配到同一起始感觉的物理条件经过 P 以后又都配到同一种感觉，结果仍然是唯一的。反过来，若每种起始感觉至多得到一种结果，这个条件就必定成立。因而相位差能否改变最后配到的感觉，要看它在 P 中起什么作用。若只求得到一条限制律，至少还须有一种感觉组合在代入后被排除。
 
 [第 127–128 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=23>)还说明，物理决定律所用的条件常常连这套代入都做不完。把配有感觉的物理项合称为 g。就一位观察者说，卡尔纳普先取他眼下感到的那些物面。暂设条件与结果至少相隔千分之一秒才会对应于不同的原初项，按文中所用的物理学，条件就须覆盖半径三百公里的球，其中绝大部分落在 g 之外。
 
@@ -56,13 +56,13 @@
 
 [§14 第 17 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=28>)给一张变形到认不出西伯利亚铁路的地图。站名全抹掉了，手边另有一张标着站名的图。假定有二十个枢纽各通八条线。先沿八条线分别数到下一个枢纽有多少站。若还有两个枢纽难分，再看周围八个枢纽彼此怎么通车。如果铁路网仍不够，卡尔纳普建议添上道路网、电话网等。§15 接着提醒，要靠一项结构描述指明对象，符合描述的对象存在并且只有一个，还得凭经验查明。
 
-[structuralValidity](../PhilosophyLean/LanguageConstruction.lean#L3383) 在只谈相连、相等及其逻辑组合的语言里证明，沿着保留全部连接的双射换图，把句中各变项所指的站也一同换过去，真假不变。于是若凭结构唯一认出一站，所有把原图映回自身的这种变换都得把它留在原位，见 [designationFixed](../PhilosophyLean/LanguageConstruction.lean#L414)。若只有两点，各自只与自身相连，[indistinguishablePair](../PhilosophyLean/LanguageConstruction.lean#L420) 把两点对换，便知这样的描述挑不出其中一点。
+[structuralValidity](../PhilosophyLean/LanguageConstruction.lean#L3685) 在只谈相连、相等及其逻辑组合的语言里证明，沿着保留全部连接的双射换图，把句中各变项所指的站也一同换过去，真假不变。于是若凭结构唯一认出一站，所有把原图映回自身的这种变换都得把它留在原位，见 [designationFixed](../PhilosophyLean/LanguageConstruction.lean#L477)。若只有两点，各自只与自身相连，[indistinguishablePair](../PhilosophyLean/LanguageConstruction.lean#L483) 把两点对换，便知这样的描述挑不出其中一点。
 
 [§§32–33](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=53>) 把构造系统所需的翻译演给读者看。卡尔纳普暂且假定「人」「有理性的动物」「无羽的两足动物」用于同一批对象，给它们配同一个外延记号 me。若说 d 属于 me，可以写回「d 是人」，也可写回「d 是无羽的两足动物」。若说类 a 包含在类 b 中，就逐项说，凡满足前一谓词的，也满足后一谓词。两处用到的字母各可取同外延的别种谓词。这里的 ⊂ 容许两类恰好相同。把记号换回原来的表达，写下的字句可以有别，读到的真假却相同。
 
 因而说类是准对象，随之就有一项工作要做。每新增一种用类记号说话的方式，就得给出消去这记号的规则。连「不属于」也得留意代入的范围。§§28–31 用「……是德国的一座城市」说明允许代入的范围。把巴黎填进去得到假句，按书中的分域办法，月亮连这个位置都不能填。若 g 根本不能作这个谓词的论元，就不能把它收进补类。在每次准许的代入都有确定真假的条件下，类与补类的并才恰好给出元素的对象域。[外延记号的回译](../notes/ExtensionSigns.md)逐式给出这种规则，并由基本的归属句反查替换所需的条件。
 
-[§35 第 46–47 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=57>)把通用变换规则用到涉及某个对象的语句。本节提到 2/7，§40 给出 2/3 的关系写法。沿用这个办法，[twoSevenths](../PhilosophyLean/LanguageConstruction.lean#L1511) 将“正整数对 s、t 满足 2/7 所表示的关系”改写成 7s = 2t。取 4/14 也得到同一关系。「分子写成二」只适用于前一种写法，因而单看关系无从判定。回译「每个分数」这类说法，还要处理量词。[eliminateFractionQuantifiers](../PhilosophyLean/LanguageConstruction.lean#L3963) 让分母、分子分别遍历正整数，允许嵌套加、乘、取倒数，整句回译保真。[quantifiedSubstitution](../PhilosophyLean/LanguageConstruction.lean#L3997) 再证自由变元若从 2、7 换成 4、14 等同比例的代表，回译结果仍然同真同假。
+[§35 第 46–47 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=57>)把通用变换规则用到涉及某个对象的语句。本节提到 2/7，§40 给出 2/3 的关系写法。沿用这个办法，[twoSevenths](../PhilosophyLean/LanguageConstruction.lean#L1582) 将“正整数对 s、t 满足 2/7 所表示的关系”改写成 7s = 2t。取 4/14 也得到同一关系。「分子写成二」只适用于前一种写法，因而单看关系无从判定。回译「每个分数」这类说法，还要处理量词。[eliminateFractionQuantifiers](../PhilosophyLean/LanguageConstruction.lean#L4265) 让分母、分子分别遍历正整数，允许嵌套加、乘、取倒数，整句回译保真。[quantifiedSubstitution](../PhilosophyLean/LanguageConstruction.lean#L4299) 再证自由变元若从 2、7 换成 4、14 等同比例的代表，回译结果仍然同真同假。
 
 [§§43–45](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=70>)检验同外延替换能走多远。「人都有死」中的「人」，可以换成假定同外延的「有理性的动物」。把原句置于「我相信」之后，我的信念却可能从来没涉及后一个概念。[第 62 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=73>)改用存在句，把德文和拉丁文的「x 是人」同「x 是有理性的动物」并列。三式都有同一批满足者，前两式还表达同一意义。若说我相信有东西满足第一式，他容许换成第二式，换成第三式就没有保证。他据此说，这次信念报告谈的是命题函数的意义。凡真正谈及命题函数本身的陈述，都允许用同外延的命题函数替换。他在下一页将此推广为「一切陈述都是外延的」，也交代这次推广略去了进一步论证。
 
@@ -78,7 +78,7 @@
 
 [§§98–100](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=28>)说明第四部并排写下的四种表述各做什么。符号定义和文字转述规定新记号的用法。实在论的事态描述告诉读者，构造结果要认回日常或科学中熟悉的哪个对象。虚拟构造则把定义改述成构造者 A 能照办的操作。卡尔纳普另举看房子的情形。认出眼前是那座熟悉的房子时，我们通常连没看到的背面也一起想到，很少有意识地作一连串推论。让 A 把材料全留住，随后再加工，是为演示理性重构所作的设想。
 
-[§§108–110](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=41>) 让构造者拿到一份编号对清单。我们知道 x Er y 表示在体验 y 时，凭记忆认出较早的体验 x 与之部分相似。A 知道哪些编号成对，却不知道这个关系的含义。单靠清单就可以检查有没有一对编号正反两个方向都出现。书中把 Er 非对称列作经验命题 L1。把方向抹去，给清单上出现的项补上自身对，便有了部分相似关系 Ae。Ae 对称并且对表中参与的每一项都自反，这两条仅凭定义就成立。到 §111，把两两相似的体验收在一起，凡能同全组各项保持相似的都加入，就有了相似圈。[circleMaximal](../PhilosophyLean/LanguageConstruction.lean#L500) 说一圈若包含另一圈，两圈成员就完全相同。这容许圈有大有小，也容许它们交叠。
+[§§108–110](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=41>) 让构造者拿到一份编号对清单。我们知道 x Er y 表示在体验 y 时，凭记忆认出较早的体验 x 与之部分相似。A 知道哪些编号成对，却不知道这个关系的含义。单靠清单就可以检查有没有一对编号正反两个方向都出现。书中把 Er 非对称列作经验命题 L1。把方向抹去，给清单上出现的项补上自身对，便有了部分相似关系 Ae。Ae 对称并且对表中参与的每一项都自反，这两条仅凭定义就成立。到 §111，把两两相似的体验收在一起，凡能同全组各项保持相似的都加入，就有了相似圈。[circleMaximal](../PhilosophyLean/LanguageConstruction.lean#L563) 说一圈若包含另一圈，两圈成员就完全相同。这容许圈有大有小，也容许它们交叠。
 
 §112 第 153 页要从重叠中取出代表共同性质的类。若候选类有够大的一部分在某圈里，整个类就得在里面。类外每项又都得能由某个包住全类的圈排除。书中试图用第一条容忍两种质偶尔同时出现造成的小块交叠，用第二条保证挑出具备这一特点的尽可能大的类。
 
@@ -88,17 +88,17 @@
 
 [版次页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=2>)列这册为 1966 年第三版，注明未改。[德文转写](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=44>)和[英文转写第 181 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1e%20part2.pdf#page=57>)也都保留构造式与释文在等号上的出入。先前[§81 第 115 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=6>)只说要有「相当一部分」，未定怎样处置恰好一半。
 
-一个圈恰好收进 k 的一半，照释文就该把 k 整个收进来。只收了一半，显然做不到。照构造式，只有超过一半才会提出这项要求。因此按释文合格的类都符合构造式，见 [proseImpliesFormula](../PhilosophyLean/LanguageConstruction.lean#L626)。[halfAtWork](../PhilosophyLean/LanguageConstruction.lean#L5475) 把临界处的影响算到分割所得的余部上。若两圈各有两项，只共中间一项，取第一圈为候选，第二圈恰好收进一半。照虚拟构造切开，外侧那一项单独成类，按哪种写法都不符合定义的第二条，因为凡包住它的圈也都包住了中间一项。
+一个圈恰好收进 k 的一半，照释文就该把 k 整个收进来。只收了一半，显然做不到。照构造式，只有超过一半才会提出这项要求。因此按释文合格的类都符合构造式，见 [proseImpliesFormula](../PhilosophyLean/LanguageConstruction.lean#L689)。[halfAtWork](../PhilosophyLean/LanguageConstruction.lean#L5888) 把临界处的影响算到分割所得的余部上。若两圈各有两项，只共中间一项，取第一圈为候选，第二圈恰好收进一半。照虚拟构造切开，外侧那一项单独成类，按哪种写法都不符合定义的第二条，因为凡包住它的圈也都包住了中间一项。
 
-这一处会影响[§113 的部分相同关系 Gl](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=88>)。[转写说明](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20notes.pdf>)所涉版本在公式中有缺字，影印页上可以直接核对。两次体验同属一个质类就算部分相同。若只因比例的写法有异便失去这个类，两次体验又恰无别的共同质类，就会失去 Gl 的联系。[partialEqualityImpliesSimilarity](../PhilosophyLean/LanguageConstruction.lean#L657) 从部分相同推出部分相似，用的是整个质类都在某个相似圈中。
+这一处会影响[§113 的部分相同关系 Gl](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=88>)。[转写说明](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20notes.pdf>)所涉版本在公式中有缺字，影印页上可以直接核对。两次体验同属一个质类就算部分相同。若只因比例的写法有异便失去这个类，两次体验又恰无别的共同质类，就会失去 Gl 的联系。[partialEqualityImpliesSimilarity](../PhilosophyLean/LanguageConstruction.lean#L720) 从部分相同推出部分相似，用的是整个质类都在某个相似圈中。
 
-[smallerSide](arguments/Carnap.lean#L5) 再把虚拟构造和定义各自所用的分母列出来。设交集和两块余部都不空。只要交集达到小圈的一半，A 就要分割。可是若拿大圈本身作候选，交集还不到大圈的一半，小圈便无须把它整个收进来。这就是说，在同一对圈上，达到分割比例同能否保留大圈作候选还须分两次计算。[missedByCutting](../PhilosophyLean/LanguageConstruction.lean#L5446) 还说明，交叠很少，按要求不作分割时，交集本身倒可能符合定义的两条规定。
+[smallerSide](arguments/Carnap.lean#L5) 再把虚拟构造和定义各自所用的分母列出来。设交集和两块余部都不空。只要交集达到小圈的一半，A 就要分割。可是若拿大圈本身作候选，交集还不到大圈的一半，小圈便无须把它整个收进来。这就是说，在同一对圈上，达到分割比例同能否保留大圈作候选还须分两次计算。[missedByCutting](../PhilosophyLean/LanguageConstruction.lean#L5859) 还说明，交叠很少，按要求不作分割时，交集本身倒可能符合定义的两条规定。
 
-第二条要求逐一排除类外的体验。对每个不在 k 中的 x，找出一个圈把 k 整个包住，又把 x 留在外面。这样一个圈也许不能排除别的类外项，另找一个就行。把所有包住 k 的圈交起来，留下的就恰是 k，反过来亦然，见 [outsideTest](arguments/Carnap.lean#L16)。只要有类外项，就能借它取得一个包围圈，见 [coverOfOutsider](../PhilosophyLean/LanguageConstruction.lean#L632)。
+第二条要求逐一排除类外的体验。对每个不在 k 中的 x，找出一个圈把 k 整个包住，又把 x 留在外面。这样一个圈也许不能排除别的类外项，另找一个就行。把所有包住 k 的圈交起来，留下的就恰是 k，反过来亦然，见 [outsideTest](arguments/Carnap.lean#L16)。只要有类外项，就能借它取得一个包围圈，见 [coverOfOutsider](../PhilosophyLean/LanguageConstruction.lean#L695)。
 
-若把所有体验都收入 k，第二条便没有要排除的项。[fullClassCounterexample](../PhilosophyLean/LanguageConstruction.lean#L725) 指出，若这时每一圈又都不到全体的一半，第一条也不会要求哪一圈把 k 包住。这样的 k 内部可以有互不相似的体验。
+若把所有体验都收入 k，第二条便没有要排除的项。[fullClassCounterexample](../PhilosophyLean/LanguageConstruction.lean#L788) 指出，若这时每一圈又都不到全体的一半，第一条也不会要求哪一圈把 k 包住。这样的 k 内部可以有互不相似的体验。
 
-到 §114，卡尔纳普规定，两个质类之间，凡从一边和另一边各取一次体验都部分相似，就称这两个质相似，记作 Aq。随即他把 Aq 的对称和自反列作分析命题 L4。若质类各自都有圈包住，类内任取两项也部分相似，[qualityReflexive](../PhilosophyLean/LanguageConstruction.lean#L653) 便给出 Aq 自反。这也说明了 §113 那一步所需的条件。本库把非空和有包围圈明列在质类的规定中。要只凭书中两条规定推出这些性质，还须结合 §§70–72、81 对正常体验、偶合和实际分割过程的说明。
+到 §114，卡尔纳普规定，两个质类之间，凡从一边和另一边各取一次体验都部分相似，就称这两个质相似，记作 Aq。随即他把 Aq 的对称和自反列作分析命题 L4。若质类各自都有圈包住，类内任取两项也部分相似，[qualityReflexive](../PhilosophyLean/LanguageConstruction.lean#L716) 便给出 Aq 自反。这也说明了 §113 那一步所需的条件。本库把非空和有包围圈明列在质类的规定中。要只凭书中两条规定推出这些性质，还须结合 §§70–72、81 对正常体验、偶合和实际分割过程的说明。
 
 [§81](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=6>)说第二条还要保证选出尽可能大的类。逐项排除和极大性的差别，在[条目 3496](../notes/entries/11-Carnap.md#3496)的两圈交集上看得很清楚。左右两圈只共一项，记作 {2}，不到任何一圈的一半。两圈各自都符合两条规定。单验交集，它也符合。第一条容易满足，因为两个圈都把它整个收进去了。它以外的项又至少被一个圈排除。这个交集明明还能扩大，第二条却没有排掉它。
 
@@ -112,11 +112,11 @@
 
 [§119 第 159 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=90>)要把「α 和 β 都是质类」代回定义，先拿 α、再拿 β 代入候选位置 ζ。照 §112 的第二条，考察 β 时，应当拿包含 β 的圈逐项排掉 β 外的体验。印出的式 (3) 和 (5) 到这里却还写着 α。于是只要有一项属于 α 却不属于 β，既要把它排掉，又得把 α 整个收进那个圈。在已经合格且有圈覆盖的质类上，照印字所得的关系恰是 α 包含于 β。上例就只能从 {2} 走到左圈，不能由左圈回到 {2}。包含具有传递性，沿这样的关系取链也无法返回。[§121](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=91>)和[§155](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=115>)又沿用了这个字母。[第 160 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=91>)说明这里用回译作演示，旨在表明 L6 可改写为基本关系的一项形式性质。按 §112、§114 的定义逐次代入，主库让候选位置的字母随代入一同改变。[照印字重算的证明](../notes/Aufbau.md)另保留这项差别。
 
-[§120](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=91>) 排时间又要用有向的 Er。[obligatoryOrder](../PhilosophyLean/LanguageConstruction.lean#L4794) 证明，沿一个或多个箭头走得到的那些先后关系，恰好是每个包含原箭头的传递关系都得保留的部分。[timeUnderdetermined](../PhilosophyLean/LanguageConstruction.lean#L4806) 给六次体验分配两套日期，三个互不相连的编号对都保持方向，编号 0 和 2 谁在先却变了。若把每个箭头解释成实际的先后，就没有一条链能从某个编号返回它自身。单查 L1 不够，三个箭头绕成环，也没有反向成对的箭头。卡尔纳普还要借外界的规律补足这项初步排列。
+[§120](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=91>) 排时间又要用有向的 Er。[obligatoryOrder](../PhilosophyLean/LanguageConstruction.lean#L5207) 证明，沿一个或多个箭头走得到的那些先后关系，恰好是每个包含原箭头的传递关系都得保留的部分。[timeUnderdetermined](../PhilosophyLean/LanguageConstruction.lean#L5219) 给六次体验分配两套日期，三个互不相连的编号对都保持方向，编号 0 和 2 谁在先却变了。若把每个箭头解释成实际的先后，就没有一条链能从某个编号返回它自身。单查 L1 不够，三个箭头绕成环，也没有反向成对的箭头。卡尔纳普还要借外界的规律补足这项初步排列。
 
 ## 给世界点配色与认出自己的身体
 
-[§124](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=55>)回头修正了 1924 年的论文。那时卡尔纳普把视野的二维次序视为原初给定，现在连二维视野也是 §117 才构造出来的。到了从视野转向可见事物的空间这一步，他又谈到罗素用一物各个侧面构成这物的办法。罗素把可能的侧面也算在内。从基本体验出发，未曾给出的侧面本身就很难构造。[allViewsDetermine](../PhilosophyLean/LanguageConstruction.lean#L6802) 写出其中一个条件。若把物当作点的任意集合，凭各侧面显露的部分辨清这些集合，就须每一点至少在某一侧面中露过面。
+[§124](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=55>)回头修正了 1924 年的论文。那时卡尔纳普把视野的二维次序视为原初给定，现在连二维视野也是 §117 才构造出来的。到了从视野转向可见事物的空间这一步，他又谈到罗素用一物各个侧面构成这物的办法。罗素把可能的侧面也算在内。从基本体验出发，未曾给出的侧面本身就很难构造。[allViewsDetermine](../PhilosophyLean/LanguageConstruction.lean#L7295) 写出其中一个条件。若把物当作点的任意集合，凭各侧面显露的部分辨清这些集合，就须每一点至少在某一侧面中露过面。
 
 卡尔纳普选择把全部可见世界连同其中的变化一起构造。[§125](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=56>)先用 n 个实数表示一个世界点。第一项是时间，其余是空间。n 取能完成下文配色的最小数。由视野二维，配上时间，先得 n 至少为三。由物在视野中消失又重现，他又取 n 至少为四。四维确实够用，他说这是经验上得知的。
 
@@ -126,11 +126,11 @@
 
 [§127 第 11 条](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=60>)把选取世界线时的几项要求译回谈物体的语言。无须改变速度和方向就尽量让物体保持原有的运动，观察并不要求它动时又尽量认作静止。几次同见的相邻点，在看不见的那段时间也尽量让它们留在彼此近旁。于是[§128](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=61>)可以把一束世界线上长时保持大致相同的邻近关系的点认作一个可见的物。取它在某个时刻的截面，就得这物的一个状态。各点之间的距离也保持不变时，叫作刚体。
 
-这些要求还留有选择的余地。只用遮挡和连续性，能把看不见的点配在不同深度，见 [occludedTwice](../PhilosophyLean/LanguageConstruction.lean#L7049)。保持速度和尽量慢也未必要求同一种运动。[条目 3339](../notes/entries/11-Carnap.md#3339)另列了两项要求在续接一条轨迹时各起什么作用。第二版序所说只给出一般原则，正可以在这里体会。
+这些要求还留有选择的余地。只用遮挡和连续性，能把看不见的点配在不同深度，见 [occludedTwice](../PhilosophyLean/LanguageConstruction.lean#L7542)。保持速度和尽量慢也未必要求同一种运动。[条目 3339](../notes/entries/11-Carnap.md#3339)另列了两项要求在续接一条轨迹时各起什么作用。第二版序所说只给出一般原则，正可以在这里体会。
 
 [§129](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=62>)要从这些可见的物中认出我的身体。任何身体在一次观察中所见的表面都不闭合。就我的身体，即使把各次能见到的部分合起来，仍有眼睛、背部等看不见的地方。它总在眼睛近旁，碰到它的某处，体验中就出现相应的压觉，它的某些运动又同动觉相配。
 
-[touchSelects](../PhilosophyLean/LanguageConstruction.lean#L7240) 给出了凭接触和压觉认准它的一种充分条件。假定碰触以外不会有相应的压觉。若另一个外观上也合格的物体，曾在我的身体未受触的部位和时刻受触，那次没有压觉就能排除它。凡外观相合的别的物体都有这样一次接触，便能唯一认出我的身体。反过来，书中还用身体来标出哪些感觉是压觉和动觉，继而借助感觉器官辨认其余感觉类。
+[touchSelects](../PhilosophyLean/LanguageConstruction.lean#L7733) 给出了凭接触和压觉认准它的一种充分条件。假定碰触以外不会有相应的压觉。若另一个外观上也合格的物体，曾在我的身体未受触的部位和时刻受触，那次没有压觉就能排除它。凡外观相合的别的物体都有这样一次接触，便能唯一认出我的身体。反过来，书中还用身体来标出哪些感觉是压觉和动觉，继而借助感觉器官辨认其余感觉类。
 
 [§136](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=72>)说明从知觉世界转到物理学的世界有什么好处。给物理世界的点配上服从定律的数值，计算起来就简便得多。两个世界的点一一相配，所用的度量可以不同。[从数值到质的配属](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=73>)有方向之分。给出某点及其邻域的数值结构，相应的知觉世界点就有一定的质，或至少能无矛盾地配上这种质。反过来，给定质只能限定一类数值结构。
 
@@ -140,21 +140,21 @@
 
 [§138](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=75>)先在我的身体上建立表达关系。某类心理过程经常与身体上某些可观察的过程同时发生，后一类过程就被配作前一类的表达。这里取的是面容、手势、动作等。若中枢神经系统的配属已经查得足够清楚，作者也容许用它来构造他人的心理。
 
-§§139–140 把这样得到的关系用到已辨认的他人身体上。若表现都来自他人身体，解释和续推都只引入已知性质，[embodied](../PhilosophyLean/LanguageConstruction.lean#L7717) 就能把每次归属追溯到这个人的某个表现。这个追溯只说明归属从何处来。表现的解读是否准确，还要继续同其他表现相核。
+§§139–140 把这样得到的关系用到已辨认的他人身体上。若表现都来自他人身体，解释和续推都只引入已知性质，[embodied](../PhilosophyLean/LanguageConstruction.lean#L8210) 就能把每次归属追溯到这个人的某个表现。这个追溯只说明归属从何处来。表现的解读是否准确，还要继续同其他表现相核。
 
 他人的话还有一层解释工作。[§142](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=81>)以「卡尔打弗里茨」为例。两个名字各指一项，动词指两项间的关系。把三个词分别指向这些对象的权重相乘，是卡尔纳普考虑的一种算法。他还给整件事是否成立更大的权重。若已知卡尔在打弗里茨，这种读法得到的支持比事情尚未查明时大，对整句理解的把握又会影响对各词的解释。§143 把所理解的内容对表达的依赖同实际理解时的心理过程分开。§144 再检验说出的内容是否可靠。得知一件事，和把这件事记在说话者知道的事情之列，是利用他人陈述的两种办法。后一种用法给下一步提供了材料。
 
 [§§145–148](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=84>)在我的系统 S 内构造出 M 的系统。把基本关系换成在 M 的体验中构造的相似回忆，再沿已有的定义往上走。M 在自己的系统里也能照 §129 找到「我的身体」，他找到的却是我这里的另一个人。反过来，他作为别人认出的那个身体，恰可与我在这里认出的自己对应。这里说各项能一一对应，按 §147 末尾的说明，是说一边已经构造出来的任何一项，只要另一边继续构造下去，也能得到与它对应的项。
 
-下面的证明进一步假定各系统已分别与同一个参照系统建立了保持并反映关系的双射。据此，[oneInEach](../PhilosophyLean/LanguageConstruction.lean#L7920) 就给每个对象在每个系统里找到唯一对应项。[classPredicate](../PhilosophyLean/LanguageConstruction.lean#L7946) 证明，要把一种说法用于整个对应类，恰好须它对彼此对应的项同真同假。[把判准用于“我的身体”](Construction.lean#L104)，得到的充要条件是各人以第一人称挑出的身体全都对应于同一物。原例中的我和 M 已经不满足这一点。[observerParameter](../PhilosophyLean/LanguageConstruction.lean#L7961) 则固定是谁说的“我”，各系统都换回这个人那里去判断，便能对整个类说话。
+下面的证明进一步假定各系统已分别与同一个参照系统建立了保持并反映关系的双射。据此，[oneInEach](../PhilosophyLean/LanguageConstruction.lean#L8413) 就给每个对象在每个系统里找到唯一对应项。[classPredicate](../PhilosophyLean/LanguageConstruction.lean#L8439) 证明，要把一种说法用于整个对应类，恰好须它对彼此对应的项同真同假。[把判准用于“我的身体”](Construction.lean#L104)，得到的充要条件是各人以第一人称挑出的身体全都对应于同一物。原例中的我和 M 已经不满足这一点。[observerParameter](../PhilosophyLean/LanguageConstruction.lean#L8454) 则固定是谁说的“我”，各系统都换回这个人那里去判断，便能对整个类说话。
 
-[§150](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=92>)把脱帽致意放在一个群体的一定时期内考察。习俗表现在成员的心理倾向中，遇到某种场合便会生出某种意愿。原文没有给成员和场合定出比例。[occasions](../PhilosophyLean/LanguageConstruction.lean#L7987) 暂取人人在每个相应场合都有此意愿的读法。有成员且还有另一个相应场合时，即使这一次全员都有意愿，另一次仍可能落空。§151 说到国家、社团等，同一份成员名单可以属于两个不同的团体，因而还要表示成员之间的关系。国家的例子尤其提到，有些成员的意志行动会成为另一些成员采取行动的条件。
+[§150](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=92>)把脱帽致意放在一个群体的一定时期内考察。习俗表现在成员的心理倾向中，遇到某种场合便会生出某种意愿。原文没有给成员和场合定出比例。[occasions](../PhilosophyLean/LanguageConstruction.lean#L8480) 暂取人人在每个相应场合都有此意愿的读法。有成员且还有另一个相应场合时，即使这一次全员都有意愿，另一次仍可能落空。§151 说到国家、社团等，同一份成员名单可以属于两个不同的团体，因而还要表示成员之间的关系。国家的例子尤其提到，有些成员的意志行动会成为另一些成员采取行动的条件。
 
 [§152](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=95>)以良心、义务、责任等体验作为构造伦理价值的材料，以欣赏和创作中的体验作为构造审美价值的材料。各类体验究竟有什么特征，还要靠价值现象学去分析。换成实在论语言，价值是价值感受所意指的对象，可以独立于这次感受而存在。构造论在这里保留的是价值怎样由体验的性质确定，对这种实在论说法中的形而上学成分保持中立。
 
 [§§153–155](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=97>)把唯一指认的要求用到 Er 本身。把各层定义都代回去，还有 Er 这一个非逻辑常项。若能从高层的一条经验规律中唯一认出它，连这个名字也能消去。§154 先说出难处。把体验的编号一一置换，再依新编号重写整张表，关系的结构不变。由表逐级构造出来的对象虽然改变了，原来谈结构的陈述依旧成立。于是他把候选限于「有根据的」关系，所配的项之间要有可在体验中指出的联系。他试把有根据性列作逻辑的基本概念，明说这个问题尚未解决。
 
-[§155](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=115>)试用色体三维这条经验命题 L6 挑出有根据的基本关系。可是，从相似回忆走到部分相似时，方向已经消失了。[reversalOfL6](../PhilosophyLean/LanguageConstruction.lean#L8079) 固定维数判据等参数，若 Er 有单向的边，而反向关系也算有根据，两者便不同，L6 却始终同真同假。这时 L6 不能唯一指认 Er。反向关系是否准入，还得按有根据性的要求检查。[§156 第 6、9 条](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=101>)把只要一种基本关系就够、可以恰好选 Er 作这一种关系，都明列为猜想。
+[§155](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=115>)试用色体三维这条经验命题 L6 挑出有根据的基本关系。可是，从相似回忆走到部分相似时，方向已经消失了。[reversalOfL6](../PhilosophyLean/LanguageConstruction.lean#L8572) 固定维数判据等参数，若 Er 有单向的边，而反向关系也算有根据，两者便不同，L6 却始终同真同假。这时 L6 不能唯一指认 Er。反向关系是否准入，还得按有根据性的要求检查。[§156 第 6、9 条](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=101>)把只要一种基本关系就够、可以恰好选 Er 作这一种关系，都明列为猜想。
 
 ## 对象的同一与身心过程的配属
 
@@ -168,15 +168,15 @@
 
 [§§170–172](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=129>)先让一组视觉经验排成某个可见的物在一段时间内的样子。这已经使它具有能问现实与否的形式。若进一步能把它按照知觉世界的规律同其他事物一起排进去，才算现实的物。梦中所见可能在这一步落空。他人的报告有时能帮助判定。心理过程要能编入自身的心理历程，或归给某个现实的他人。对习俗这类初级文化对象，须检查它借以显现的心理活动是否现实。§171 从中归纳出三个共同标志，即属于有规律的系统，本身已是主体间对象或可直接得到主体间的对应，另有时间上的位置。
 
-[§176](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=137>)考察实在论和唯心论争执的另一种实在性，即独立于认识的意识。他试把独立解释为不随我的意愿改变。照此读，连实在论者也得说手中能随意挪动的东西不实在，连唯心论者也得承认技术所不及的月坑实在。[wishAndReach](../PhilosophyLean/LanguageConstruction.lean#L9886) 把两个例子中意愿能否发生作用的条件写了出来。这样规定的独立性没有切中双方所指。卡尔纳普更进一步主张，换用别的认识论构造系统也构造不出双方所指的实在性。
+[§176](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=137>)考察实在论和唯心论争执的另一种实在性，即独立于认识的意识。他试把独立解释为不随我的意愿改变。照此读，连实在论者也得说手中能随意挪动的东西不实在，连唯心论者也得承认技术所不及的月坑实在。[wishAndReach](../PhilosophyLean/LanguageConstruction.lean#L10463) 把两个例子中意愿能否发生作用的条件写了出来。这样规定的独立性没有切中双方所指。卡尔纳普更进一步主张，换用别的认识论构造系统也构造不出双方所指的实在性。
 
-同年[《哲学中的假问题》§10](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-2.pdf#page=39>)设想派一位实在论者和一位唯心论者到非洲，查某地传闻中的山究竟有没有。卡尔纳普设定两位地理学家经充分调查，对山的存在与否、位置、形状、高度等都能达成一致。对已经共同确认的山，前者还说它实在，后者却说实在的是我们的知觉等意识过程。两项哲学判断相互冲突，单凭已经取得的地理学结果却不能解决这场冲突，见 [neutralAndDisagreement](../PhilosophyLean/LanguageConstruction.lean#L9904)。
+同年[《哲学中的假问题》§10](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-2.pdf#page=39>)设想派一位实在论者和一位唯心论者到非洲，查某地传闻中的山究竟有没有。卡尔纳普设定两位地理学家经充分调查，对山的存在与否、位置、形状、高度等都能达成一致。对已经共同确认的山，前者还说它实在，后者却说实在的是我们的知觉等意识过程。两项哲学判断相互冲突，单凭已经取得的地理学结果却不能解决这场冲突，见 [neutralAndDisagreement](../PhilosophyLean/LanguageConstruction.lean#L10481)。
 
 [卡尔纳普接着考察](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-2.pdf#page=40>)双方各能拿出什么证据。双方既未提出可以共同进行的判别实验，也没有指出怎样的体验能够支持自己的论断。按书中以经验上可给出根据为有意义的条件，这两项哲学论断都不能在科学中判真或判假。至于哲学立场对研究者的实际活动会不会有影响，他特地留了下来。
 
 [《构造》§180](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=146>)主张科学问题原则上都能回答。他把所用概念设想在已经纳入构造系统的阶段，将句中的定义逐层代回，直到只剩逻辑记号和基本关系。若每个基本关系在任意给定两项间是否成立原则上都查得出，所涉基本体验的数目又有限，他便认为可以用有限步判定原句。[§181](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=148>)另提一项判据，把同已有知识发生证实或抵触关系的内容纳入知识领域，再从扩大的范围接着查下去。三只、两只、合起来四只苹果的例子，旨在说明算术句能和一组经验报告发生抵触。这里按两份苹果分开计数。判据用来划知识的范围，具体哪一句真还要另查。
 
-[第 260–261 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=151>) 举出「死亡之谜」。他人死亡带来的震动，或对自己死亡的恐惧，使我们面临怎样承受这种处境、怎样让这次震动甚至对日后的生活有所助益的任务。关于死亡的生物学问题当时只解答了很少一部分。即使这些问题全有解答，能否克服恐惧、承受丧失，仍待实际生活中的应对。卡尔纳普说，关于科学问题原则上皆可回答的论点，并没有断定这样的局面总能应付得来。[answerAndAct](../PhilosophyLean/LanguageConstruction.lean#L10033) 把有限范围内逐式核对答案和按所处条件考察行动结果分开。
+[第 260–261 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=151>) 举出「死亡之谜」。他人死亡带来的震动，或对自己死亡的恐惧，使我们面临怎样承受这种处境、怎样让这次震动甚至对日后的生活有所助益的任务。关于死亡的生物学问题当时只解答了很少一部分。即使这些问题全有解答，能否克服恐惧、承受丧失，仍待实际生活中的应对。卡尔纳普说，关于科学问题原则上皆可回答的论点，并没有断定这样的局面总能应付得来。[answerAndAct](../PhilosophyLean/LanguageConstruction.lean#L10610) 把有限范围内逐式核对答案和按所处条件考察行动结果分开。
 
 在[1929 年《科学的世界观》](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1929-5.pdf#page=2>) 里，这项工作还有公开合作的一面。通过协会、课堂和会议，组织参与者共同检查概念秩序，推广可以公开检验的研究方法。献给石里克的小册子还把经济社会关系的改变、教育的更新和科学世界观说成有内在亲缘。小册子以马赫协会名义出版，没有按个人署名。教育与社会的主张应按这份以团体名义发表的公开纲领来读。
 
@@ -190,7 +190,7 @@
 
 [第 6 节](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1932-1.pdf#page=28>)把要求客观有效的伦理学和美学也列了进来。按他的判据，若能给「好」「美」指定经验标志，所得的是可以查证的事实句。若要断言某个价值或规范具有客观效力，他认为连主张这种效力的人也承认，它既不能由经验验证，也不能从经验句演绎出来。因此他把这种表述判作伪句。
 
-《构造》§152 从价值体验入手，所要构造的是凭这类体验可规定的价值对象。[valueAndExistence](../PhilosophyLean/LanguageConstruction.lean#L8022) 把这层还原同另一项关于根据的判断分开。若价值对象能由体验构造，体验又能由更低层的材料构造，各项翻译就可接续使用。若一项判断在全部体验相同的情况下仍能有真有假，体验的描述就不能给出与它等价的译句。后一条件须另有依据。卡尔纳普在这里所据的是他对客观效力的理解。
+《构造》§152 从价值体验入手，所要构造的是凭这类体验可规定的价值对象。[valueAndExistence](../PhilosophyLean/LanguageConstruction.lean#L8515) 把这层还原同另一项关于根据的判断分开。若价值对象能由体验构造，体验又能由更低层的材料构造，各项翻译就可接续使用。若一项判断在全部体验相同的情况下仍能有真有假，体验的描述就不能给出与它等价的译句。后一条件须另有依据。卡尔纳普在这里所据的是他对客观效力的理解。
 
 [第 6 节末](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1932-1.pdf#page=29>)他自己问，既然有所断言的句子都属于经验科学，哲学还剩下什么？他的回答是逻辑分析这种方法。清除伪句是这篇文章展示的用法，澄清科学中有意义的概念和语句、考察数学和经验科学的逻辑基础，则是他认为更有成果的一面。
 

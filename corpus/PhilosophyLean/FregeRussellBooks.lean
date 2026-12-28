@@ -13,74 +13,120 @@ open PhilosophyLean.Frege
 universe u v
 variable {A : Type u} {B : Type v}
 
-/-- §§1–4. 被解释的判断用 P 编码。逻辑初始真理、专门领域的一般律、个别事实
-分别作为证明来源。旧演算直接指定哪些转写获得许可，GeneralProof 只检查其前件。
-下文 Admission.extend 另把引进新记号的许可根据列作证明的一个分支。 -/
+/- 《算术基础》§§3–4。按证明追到初始真理，分别记普遍的逻辑律、
+   属于某个领域的一般律和个别事实。尚非起点的判断没有 initial 值。
+   树表示已成立的推理。引入依赖专门论证的定义时，展开式与论证定义
+   可用的命题各占一枝。两类二前提过渡是本书读者采用的记法。 -/
+inductive Origin where
+  | logic
+  | law
+  | fact
+
 structure Calculus (P : Type u) where
-  logical : P → Prop
-  specialLaw : P → Prop
-  fact : P → Prop
-  licenses : P → P → Prop
+  initial : P → Option Origin
+  introduces : P → P → P → Prop
   combines : P → P → P → Prop
 
 inductive ProofTree {P : Type u} (S : Calculus P) : P → Type u
-  | logic {p} : S.logical p → ProofTree S p
-  | special {p} : S.specialLaw p → ProofTree S p
-  | observed {p} : S.fact p → ProofTree S p
-  | define {p q} : S.licenses p q → ProofTree S p → ProofTree S q
-  | infer {p q r} : S.combines p q r → ProofTree S p → ProofTree S q → ProofTree S r
+  | root {p k} : S.initial p = some k → ProofTree S p
+  | define {b w p} : S.introduces b w p → ProofTree S b → ProofTree S w → ProofTree S p
+  | infer {a b p} : S.combines a b p → ProofTree S a → ProofTree S b → ProofTree S p
 
-/-- strict 为真时只许逻辑根据，否则亦许专门领域的一般律。 -/
-def GeneralProof {P : Type u} {S : Calculus P} (strict : Bool) {p : P} :
-    ProofTree S p → Prop
-  | .logic _ => True
-  | .special _ => strict = false
-  | .observed _ => False
-  | .define _ t => GeneralProof strict t
-  | .infer _ l r => GeneralProof strict l ∧ GeneralProof strict r
+def cited {P : Type u} {S : Calculus P} {p : P} : ProofTree S p → P → Prop
+  | .root (p := a) _ => fun x => x = a
+  | .define _ l r => fun x => cited l x ∨ cited r x
+  | .infer _ l r => fun x => cited l x ∨ cited r x
 
-def Analytic {P : Type u} (S : Calculus P) (p : P) := ∃ t : ProofTree S p, GeneralProof true t
-def Apriori {P : Type u} (S : Calculus P) (p : P) := ∃ t : ProofTree S p, GeneralProof false t
+def restsOn {P : Type u} {S : Calculus P} (bases : P → Prop) {p : P} (t : ProofTree S p) :=
+  ∀ q, cited t q → bases q
 
-theorem analyticApriori {P : Type u} {S : Calculus P} {p : P} (h : Analytic S p) :
-    Apriori S p := by
+def grounded {P : Type u} (S : Calculus P) (bases : P → Prop) (p : P) :=
+  ∃ t : ProofTree S p, restsOn bases t
+
+def Analytic {P : Type u} (S : Calculus P) (p : P) :=
+  grounded S (fun q => S.initial q = some Origin.logic) p
+
+def Apriori {P : Type u} (S : Calculus P) (p : P) :=
+  grounded S (fun q => S.initial q ≠ some Origin.fact) p
+
+def Aposteriori {P : Type u} (S : Calculus P) (p : P) :=
+  Nonempty (ProofTree S p) ∧ ∀ t : ProofTree S p, ∃ q, cited t q ∧ S.initial q = some Origin.fact
+
+def Synthetic {P : Type u} (S : Calculus P) (p : P) :=
+  Nonempty (ProofTree S p) ∧ ∀ t : ProofTree S p, ∃ q, cited t q ∧ S.initial q ≠ some Origin.logic
+
+/-- §§2–4, pp. 2–5, §12, p. 17. The tree includes any grounds needed to introduce definitions.
+Its terminal premises have a single source each. A special general law would suffice for the a
+priori classification but does not itself count as a logical law. -/
+theorem logicalGroundsAreGeneral :
+    ∀ (P : Type u) (S : (Calculus P)) (p : P), (Analytic S p) → (Apriori S p) ∧ ¬Aposteriori S p := by
+  intro P S p h
   obtain ⟨t,ht⟩ := h
-  refine ⟨t,?_⟩
-  induction t with
-  | logic _ => exact True.intro
-  | special _ => exact rfl
-  | observed _ => exact ht
-  | define _ _ ih => exact ih ht
-  | infer _ _ _ il ir => exact ⟨il ht.1,ir ht.2⟩
+  have excludes (q : P) (hq : cited t q) : S.initial q ≠ some Origin.fact := by
+    rw [ht q hq]
+    intro e
+    cases e
+  refine ⟨⟨t,excludes⟩,?_⟩
+  intro posterior
+  obtain ⟨q,c,f⟩ := posterior.2 t
+  exact excludes q c f
 
-/-- §3 判定后天性要排除每条纯一般律证明。一个以事实为据的证明和一个分析证明
-可以有同一结论，前者本身不足以排除先天性。 -/
-theorem twoJustifications {P : Type u} {S : Calculus P} {p : P}
-    (l : S.logical p) (f : S.fact p) :
-    Apriori S p ∧ ∃ t : ProofTree S p, ¬ GeneralProof false t :=
-  ⟨analyticApriori ⟨.logic l,True.intro⟩, .observed f,id⟩
+/-- §3, pp. 3–4, §12, p. 17. The restriction to a judgment with grounds respects Frege’s
+refusal in §3 to classify an error in these terms. The inference to a particular cited fact
+uses classical logic. -/
+theorem factsIndispensable :
+    ∀ (P : Type u) (S : (Calculus P)) (p : P), (Nonempty ((ProofTree S p))) → ((Aposteriori S p) ↔
+      ¬Apriori S p) := by
+  intro P S p hasProof
+  constructor
+  · rintro h ⟨t,ht⟩
+    obtain ⟨q,hq,f⟩ := h.2 t
+    exact ht q hq f
+  · intro none
+    refine ⟨hasProof,fun t => ?_⟩
+    exact Classical.byContradiction fun h => none ⟨t,fun q c e => h ⟨q,c,e⟩⟩
 
-/- §§1–6. 定义、替换和另需的运算律。用任意二元运算重演莱布尼茨的推导。
-   把第一个“一”解释成 true，运算取 NAND，三条定义仍然成立，结论失败。 -/
+/- §6。将莱布尼茨三项定义代回，留下加一时移括号这一步。 -/
 theorem leibnizStep (op : A → A → A) (one two three four : A)
     (d₂ : two = op one one) (d₃ : three = op two one) (d₄ : four = op three one) :
     op two two = four ↔ op two (op one one) = op (op two one) one := by
   rw [d₄, d₃, d₂]
 
-theorem definitionsAloneFail :
-    ∃ (op : Bool → Bool → Bool) (a b c d : Bool),
-      b = op a a ∧ c = op b a ∧ d = op c a ∧ op b b ≠ d :=
-  ⟨fun x y => !(x && y), true, false, true, false, rfl, rfl, rfl, by decide⟩
+/-- §6, pp. 7–8. The added law is the form with final argument one used on p. 8. Its instance
+at two and one supplies the line Frege inserts between the substitutions on p. 7. -/
+theorem fourByUnitStep :
+    ∀ (A : Type u) (add : A → A → A) (one two three four : A), two = (add one one) → three = (add
+      two one) → four = (add three one) → (∀ (a b : A), (add a ((add b one))) = (add ((add a b))
+      one)) → (add two two) = four := by
+  intro A add one two three four d₂ d₃ d₄ step
+  exact (leibnizStep add one two three four d₂ d₃ d₄).mpr (step two one)
 
-/-- §§7–17 的一个有限检验。给定任何观察截止点，另一个运算可在该段内和加法
-逐项相合，在段外却违背交换律。这里检验枚举的不足，未分析康德的直观理论。 -/
-theorem finiteAgreement (k : Nat) :
-    ∃ f : Nat → Nat → Nat, (∀ a b, a ≤ k → b ≤ k → f a b = a+b) ∧
-      f (k+1) 0 ≠ f 0 (k+1) := by
-  refine ⟨fun x y => if x ≤ k then x+y else 0, ?_, ?_⟩
-  · intro a b h _
-    exact if_pos h
-  · simp
+/-- §10, pp. 14–16. The readings are indexed by sample depth. Only the increase is retained
+from Frege’s example. He goes on to point out that the formation of numbers, unlike the
+succession of strata, may afford a proof. -/
+theorem temperatureBelowObservedDepth :
+    ∀ (T : Type u) (warmer : T → T → Prop) (reading : Nat → T) (d : Nat), (∀ (t : T), ¬warmer t t)
+      → (∀ (i : Nat), i < d → (warmer ((reading (i + 1))) ((reading i)))) → (∃ (t : T), (warmer t
+      ((reading d)))) → (∃ (rise level : Nat → T), (∀ (i : Nat), i ≤ d → (rise i) = (reading i) ∧
+      (level i) = (reading i)) ∧ (∀ (i : Nat), i ≤ d → (warmer ((rise (i + 1))) ((rise i)))) ∧
+      ¬(warmer ((level (d + 1))) ((level d)))) := by
+  intro T warmer reading d irref rises above
+  obtain ⟨hot,h⟩ := above
+  let fill (x : T) (i : Nat) := if i ≤ d then reading i else x
+  refine ⟨fill hot,fill (reading d),fun i hi => ⟨if_pos hi,if_pos hi⟩,?_,?_⟩
+  · intro i hi
+    dsimp only [fill]
+    rw [if_pos hi]
+    by_cases hlt : i < d
+    · rw [if_pos (show i+1 ≤ d from hlt)]
+      exact rises i hlt
+    · have e : i = d := by omega
+      subst i
+      rw [if_neg (Nat.not_succ_le_self d)]
+      exact h
+  · dsimp only [fill]
+    rw [if_neg (Nat.not_succ_le_self d),if_pos (Nat.le_refl d)]
+    exact irref _
 
 /-- §§18–54. 一个共同的概念可有相异实例。若抹掉区别的标记充当完整的一一对应，
 任意两个实例就须相同。§§43–46 的记号 1 与计数对象由此分开。 -/
@@ -102,21 +148,29 @@ def extensionCounting (A : Type u) : Counting A ((A → Prop) → Prop) where
   count := numberExtension
   criterion _ _ := ⟨equinumerousOfEqualNumberExtensions, equalNumberExtensions⟩
 
-/-- §§56、66–67、107 的欠决定性。两个命名方案对内部相等判断完全一致，
-但把同一数同一个预先指定的对象比较时给出不同答案。 -/
-theorem mixedIdentity (C : Counting A B) (F : A → Prop) :
-    ∃ c d : Counting A (B × Bool), ∃ outsider : B × Bool,
-      c.count F = outsider ∧ d.count F ≠ outsider := by
-  let tag : Bool → Counting A (B × Bool) := fun t =>
-    { count := fun G => (C.count G,t)
-      criterion := fun G H => by
-        constructor
-        · intro eq
-          exact (C.criterion G H).mp (congrArg Prod.fst eq)
-        · intro h
-          exact congrArg (fun b => (b,t)) ((C.criterion G H).mpr h) }
-  exact ⟨tag true, tag false, (C.count F,true), rfl,
-    fun eq => Bool.false_ne_true (congrArg Prod.snd eq)⟩
+/-- §56, p. 68, using §§68–73, pp. 79–87. Substitute the very same concept on both sides.
+Identity matching forces any two numbers attributed to it to coincide. The existence premise
+is supplied separately, and the proof selects representatives by choice. -/
+theorem numericalAttributionIsSingleValued :
+    ∀ (A : Type u) (B : Type v) (has : (A → Prop) → B → Prop), (∀ (F : A → Prop), ∃ (a : B), (has
+      F a)) → ((∀ (F G : A → Prop) (a b : B), (has F a) → (has G b) → (a = b ↔ (Equinumerous F
+      G))) ↔ (∃ (C : (Counting A B)), ∀ (F : A → Prop) (a : B), (has F a) ↔ a = (Counting.count C
+      F))) := by
+  intro A B has total
+  constructor
+  · intro criterion
+    let value := fun F => Classical.choose (total F)
+    have atF (F) : has F (value F) := Classical.choose_spec (total F)
+    refine ⟨⟨value,fun F G => criterion F G _ _ (atF F) (atF G)⟩,fun F a => ?_⟩
+    constructor
+    · intro h
+      exact (criterion F F a (value F) h (atF F)).mpr
+        (((extensionCounting A).criterion F F).mp rfl)
+    · rintro rfl
+      exact atF F
+  · rintro ⟨C,h⟩ F G a b fa gb
+    rw [(h F _).mp fa,(h G _).mp gb]
+    exact C.criterion F G
 
 theorem subEquality {F : A → Prop} {x y : Subtype F} (h : x.val = y.val) : x = y := by
   cases x
@@ -294,21 +348,30 @@ theorem oneIff (a : A) (F : A → Prop) :
       h.2 (unique x b h.1 hb),rfl⟩ (C.singletonStep a)
 end Counting
 
-/-- §§22–23、46。弗雷格对同一景象说“一丛树”和“五棵树”，借此指出所用概念发生更换。
-这里分别数全域和各单件构成的类，只检验覆盖相同与分组的数不同可以并存。 -/
-theorem sameAggregate {a b : A} (ne : a ≠ b) :
-    ∃ U V : (A → Prop) → Prop,
-      (∀ x, (∃ F, U F ∧ F x) ↔ ∃ F, V F ∧ F x) ∧ numberExtension U ≠ numberExtension V := by
-  let whole := fun _ : A => True
-  let V := fun F : A → Prop => ∃ y, F = (fun x => x = y)
-  refine ⟨fun F => F = whole,V,?_,?_⟩
+/-- §22, pp. 28–29, cf. §46, pp. 59–60. The complete games are given as distinct groups of
+cards. The argument needs only their distinctness. It does not specify the conventions for a
+game or the point values in Skat. -/
+theorem packAndCompleteGames :
+    ∀ (A : Type u) (first second : A → Prop), first ≠ second → (∀ (x : A), (∃ (game : A → Prop),
+      (game = first ∨ game = second) ∧ (game x)) ↔ (first x) ∨ (second x)) ∧ (numberExtension (fun
+      (game : A → Prop) => game = first ∨ game = second)) ≠ (numberExtension (fun (pack : A →
+      Prop) => pack = (fun (x : A) => (first x) ∨ (second x)))) := by
+  intro A first second diff
+  constructor
   · intro x
-    exact ⟨fun _ => ⟨_,⟨x,rfl⟩,rfl⟩,fun _ => ⟨whole,rfl,True.intro⟩⟩
-  · intro e
-    have unique := (((extensionCounting (A → Prop)).oneIff whole V).mp e.symm).2
-    have eq : (fun x => x = a) = (fun x => x = b) :=
-      unique _ _ ⟨a,rfl⟩ ⟨b,rfl⟩
-    exact ne ((Iff.of_eq (congrFun eq a)).mp rfl)
+    constructor
+    · rintro ⟨game,h,hx⟩
+      rcases h with rfl | rfl
+      · exact Or.inl hx
+      · exact Or.inr hx
+    · rintro (h|h)
+      · exact ⟨first,Or.inl rfl,h⟩
+      · exact ⟨second,Or.inr rfl,h⟩
+  · intro eq
+    let pack := fun x => first x ∨ second x
+    let games := fun f : A → Prop => f = first ∨ f = second
+    have uniq := (((extensionCounting (A → Prop)).oneIff pack games).mp eq).2
+    exact diff (uniq first second (Or.inl rfl) (Or.inr rfl))
 
 /- §§79–81. 严格的“跟随”从直接后继开始；把起点放回去才得到包含自身的系列。
    量化所有遗传性质，不以 Nat 上的路径长定义。 -/
@@ -1217,6 +1280,7 @@ end PhilosophyLean.Russell.Book
 自然数归纳和经典选择，不能用这一模型证明算术对逻辑的可还原性。
 -/
 namespace PhilosophyLean.Frege.Book.ObjectModel
+universe u
 open PhilosophyLean.Frege PhilosophyLean.Frege.Book PhilosophyLean.Russell.Book
 
 def numbered (E : Bundle Nat) := ∃ n, E = numeral Nat n
@@ -1509,23 +1573,21 @@ theorem finiteDomainImpossible (k : Nat) : ¬ EncodableNumbers (Fin k) := by
   exact collapse.1 (incrementCancel (forcesInfinity C)
     (numeralInductive _ k) (numeralInductive _ (k+1)) collapse.2)
 
-/-- 同一模型内重命名代码，专门检验 §56 的混合同一性问题。 -/
-noncomputable def relabel (C : Counting A A) (a b : A) : Counting A A where
-  count F := swap a b (C.count F)
-  criterion F G := by
-    rw [← C.criterion]
-    constructor
-    · intro e
-      exact (swapTwice a b _).symm.trans
-        ((congrArg (swap a b) e).trans (swapTwice a b _))
-    · exact congrArg (swap a b)
-
-theorem sameDomainAmbiguity :
-    sameDomain.zero = 1 ∧ (relabel sameDomain 1 2).zero ≠ 1 := by
-  refine ⟨zeroCode,?_⟩
-  change swap 1 2 sameDomain.zero ≠ 1
-  rw [zeroCode]
-  simp [swap]
+/-- §§56, 68, 74–77, 107, pp. 68, 79–80, 87–90, 117, same-domain construction. Use the empty
+concept for zero. For succession the same concept and the same deleted object witness both
+readings. The objects counted remain fixed. -/
+theorem zeroAndSuccessorUnderANewAssignment :
+    ∀ (A : Type u) (K J : (Counting A A)) (f : A → A), (∀ (a b : A), (f a) = (f b) → a = b) → (∀
+      (F : A → Prop), (Counting.count J F) = (f ((Counting.count K F)))) → (Counting.zero J) = (f
+      ((Counting.zero K))) ∧ (∀ (a b : A), (Counting.Next K a b) ↔ (Counting.Next J ((f a)) ((f
+      b)))) := by
+  intro A K J f inj same
+  refine ⟨same _,fun a b => ?_⟩
+  constructor
+  · rintro ⟨F,x,h,u,v⟩
+    exact ⟨F,x,h,(same _).trans (congrArg f u),(same _).trans (congrArg f v)⟩
+  · rintro ⟨F,x,h,u,v⟩
+    exact ⟨F,x,h,inj _ _ ((same _).symm.trans u),inj _ _ ((same _).symm.trans v)⟩
 
 end PhilosophyLean.Frege.Book.ObjectModel
 
@@ -1560,140 +1622,100 @@ end PhilosophyLean.Frege.Book.ObjectModel
 namespace PhilosophyLean.Frege.Book.Admission
 open PhilosophyLean.Frege.Book
 universe u
-variable {P : Type u} (S : Calculus P) (body warrant : P)
-
-/- 导言 IX、§3 原书第 3–4 页、§4 第 4–5 页，PDF 18、26–28。
-补设一条条件式定义规则。some p 沿用旧判断，none 是一个新记号所表达的判断。
-body 是其展开式，warrant 是本次引入另需证明的许可命题。二者都用旧语言书写。
-旧演算的许可仍依旧规则。本次引入须并列给出两棵证明树，展开则直接还原原式。
-此处只处理一个完整判断的缩写，不把本演算归给《概念文字》。 -/
-def extend : Calculus (Option P) where
-  logical | some p => S.logical p | none => False
-  specialLaw | some p => S.specialLaw p | none => False
-  fact | some p => S.fact p | none => False
-  licenses
-    | some p, some q => S.licenses p q
-    | none, some q => body = q
-    | _, none => False
-  combines
-    | some p, some q, some r => S.combines p q r
-    | some p, some q, none => p = body ∧ q = warrant
-    | _, _, _ => False
-
-def grounded (strict : Bool) (p : P) := ∃ t : ProofTree S p, GeneralProof strict t
-
-def required (strict : Bool) : Option P → Prop
-  | some p => grounded S strict p
-  | none => grounded S strict body ∧ grounded S strict warrant
-
-/-- §4 第 4 页。按最后一条推理逐层解开，消去新记号，并追溯许可的根据。 -/
-theorem traceBack (strict : Bool) {p} (t : ProofTree (extend S body warrant) p)
-    (ok : GeneralProof strict t) : required S body warrant strict p := by
+/-- §§3–4, pp. 3–5, §90, p. 102. Each derivation is finite. At an introduction by definition
+the second branch gives the grounds of admissibility and is traced as well. -/
+theorem traceInitialTruths :
+    ∀ (P : Type u) (S : (Calculus P)) (p : P) (t : (ProofTree S p)), (∃ (q : P), (cited t q)) ∧ (∀
+      (q : P), (cited t q) → (∃ (k : Origin), (Calculus.initial S q) = (some k))) := by
+  intro P S p t
   induction t with
-  | @logic p h =>
-    cases p with
-    | none => exact False.elim h
-    | some p => exact ⟨.logic h, ok⟩
-  | @special p h =>
-    cases p with
-    | none => exact False.elim h
-    | some p => exact ⟨.special h, ok⟩
-  | observed _ => exact False.elim ok
-  | @define p q h t ih =>
-    cases q with
-    | none => cases p <;> exact False.elim h
-    | some q =>
-      cases p with
-      | none =>
-        change body = q at h
-        subst q
-        exact (ih ok).1
-      | some p =>
-        obtain ⟨a,ha⟩ := ih ok
-        exact ⟨.define h a,ha⟩
-  | @infer p q r h l k il ik =>
-    cases p with
-    | none => cases q <;> cases r <;> exact False.elim h
-    | some p =>
-      cases q with
-      | none => cases r <;> exact False.elim h
-      | some q =>
-        cases r with
-        | none =>
-          change p = body ∧ q = warrant at h
-          obtain ⟨rfl,rfl⟩ := h
-          exact ⟨il ok.1,ik ok.2⟩
-        | some r =>
-          obtain ⟨a,ha⟩ := il ok.1
-          obtain ⟨b,hb⟩ := ik ok.2
-          exact ⟨.infer h a b,ha,hb⟩
+  | @root p k e =>
+    exact ⟨⟨p,rfl⟩,fun _ h => ⟨k,(show _ = p from h).symm ▸ e⟩⟩
+  | define _ _ _ ih jh | infer _ _ _ ih jh =>
+    obtain ⟨q,h⟩ := ih.1
+    refine ⟨⟨q,Or.inl h⟩,fun x hx => ?_⟩
+    exact Or.elim hx (ih.2 x) (jh.2 x)
 
-theorem liftOld (strict : Bool) {p} (h : grounded S strict p) :
-    grounded (extend S body warrant) strict (some p) := by
-  obtain ⟨t,ok⟩ := h
+/-- §§2–4, pp. 2–5, §90, p. 102. At a definition both the account of the defined expression
+and the warrant for introducing it are preserved. The induction constructs a proof in the same
+calculus. -/
+theorem replaceTerminalGrounds :
+    ∀ (P : Type u) (S : (Calculus P)) (p : P) (t : (ProofTree S p)) (bases : P → Prop), (∀ (q :
+      P), (cited t q) → (grounded S bases q)) → (grounded S bases p) := by
+  intro P S p t bases
   induction t with
-  | logic h => exact ⟨.logic h,ok⟩
-  | special h => exact ⟨.special h,ok⟩
-  | observed _ => exact False.elim ok
-  | @define p q h t ih =>
-    obtain ⟨a,ha⟩ := ih ok
-    exact ⟨.define (p := some p) h a,ha⟩
-  | @infer p q r h l k il ik =>
-    obtain ⟨a,ha⟩ := il ok.1
-    obtain ⟨b,hb⟩ := ik ok.2
-    exact ⟨.infer (p := some p) (q := some q) h a b,ha,hb⟩
+  | @root p k e => exact fun h => h p rfl
+  | define e _ _ il ir =>
+    intro h
+    obtain ⟨l,hl⟩ := il (fun q c => h q (Or.inl c))
+    obtain ⟨r,hr⟩ := ir (fun q c => h q (Or.inr c))
+    exact ⟨.define e l r,fun q c => Or.elim c (hl q) (hr q)⟩
+  | infer e _ _ il ir =>
+    intro h
+    obtain ⟨l,hl⟩ := il (fun q c => h q (Or.inl c))
+    obtain ⟨r,hr⟩ := ir (fun q c => h q (Or.inr c))
+    exact ⟨.infer e l r,fun q c => Or.elim c (hl q) (hr q)⟩
 
-/-- §§3–4 第 4 页。此扩充对旧判断的分析性和先天性均保守。 -/
-theorem conservative (strict : Bool) (p : P) :
-    grounded (extend S body warrant) strict (some p) ↔ grounded S strict p :=
-  ⟨fun ⟨t,ht⟩ => traceBack S body warrant strict t ht, liftOld S body warrant strict⟩
+/-- §§2–4, pp. 2–5, §90, p. 102. The substitution is performed at the terminal premises of the
+exhibited tree. This does not assume that all the proposed premises are needed in it. -/
+theorem groundThroughIntermediateClaims :
+    ∀ (P : Type u) (S : (Calculus P)) (intermediate bases : P → Prop) (p : P), (grounded S
+      intermediate p) → (∀ (q : P), (intermediate q) → (grounded S bases q)) → (grounded S bases
+      p) := by
+  intro P S middle bases p h justify
+  obtain ⟨t,uses⟩ := h
+  exact replaceTerminalGrounds P S p t bases (fun q hq => justify q (uses q hq))
 
-/-- §3 第 4 页。strict 为真得分析性判准，为假得先天性判准。 -/
-theorem admissionTest (strict : Bool) :
-    grounded (extend S body warrant) strict none ↔
-      grounded S strict body ∧ grounded S strict warrant := by
+/-- §3, p. 4, §6, p. 8. The equivalence concerns this particular final step. It applies when a
+separate justification is required, as in the discussion of the existence and uniqueness
+needed for a sum. -/
+theorem groundsOfDefinition :
+    ∀ (P : Type u) (S : (Calculus P)) (body warrant p : P) (step : (Calculus.introduces S body
+      warrant p)) (bases : P → Prop), (∃ (t : (ProofTree S body)) (u : (ProofTree S warrant)),
+      (restsOn bases ((ProofTree.define step t u)))) ↔ (grounded S bases body) ∧ (grounded S bases
+      warrant) := by
+  intro P S body warrant p step bases
   constructor
-  · rintro ⟨t,ht⟩
-    exact traceBack S body warrant strict t ht
-  · rintro ⟨h,k⟩
-    obtain ⟨a,ha⟩ := liftOld S body warrant strict h
-    obtain ⟨b,hb⟩ := liftOld S body warrant strict k
-    exact ⟨.infer (p := some body) (q := some warrant) ⟨rfl,rfl⟩ a b,ha,hb⟩
+  · rintro ⟨t,u,ht⟩
+    exact ⟨⟨t,fun q c => ht q (Or.inl c)⟩,⟨u,fun q c => ht q (Or.inr c)⟩⟩
+  · rintro ⟨⟨t,a⟩,⟨u,b⟩⟩
+    exact ⟨t,u,fun q h => Or.elim h (a q) (b q)⟩
 
-/-- §3 第 4 页、§12 第 17 页。两个判断代码分别表示逻辑原理和专门领域的一般律。
-此例没有其他公理或推理途径。 -/
-def twoSources : Calculus Bool where
-  logical p := p = true
-  specialLaw p := p = false
-  fact _ := False
-  licenses _ _ := False
-  combines _ _ _ := False
+/-- §3, pp. 3–4, §12, p. 17. This is a classification of judgments having a derivation in the
+given calculus. The analytic case uses only logical grounds after the justification of
+definitions is included. -/
+theorem classesOfEstablishedTruth :
+    ∀ (P : Type u) (S : (Calculus P)) (p : P), (Nonempty ((ProofTree S p))) → ((Analytic S p) ∧
+      (Apriori S p)) ∨ ((Synthetic S p) ∧ (Apriori S p)) ∨ ((Synthetic S p) ∧ (Aposteriori S p)) := by
+  intro P S p hasProof
+  by_cases a : Analytic S p
+  · exact Or.inl ⟨a,(logicalGroundsAreGeneral _ _ _ a).1⟩
+  have syn : Synthetic S p := by
+    refine ⟨hasProof,fun t => ?_⟩
+    exact Classical.byContradiction fun hn => a ⟨t,fun q c =>
+      Classical.byContradiction fun h => hn ⟨q,c,h⟩⟩
+  by_cases g : Apriori S p
+  · exact Or.inr (Or.inl ⟨syn,g⟩)
+  · exact Or.inr (Or.inr ⟨syn,(factsIndispensable _ _ _ hasProof).mpr g⟩)
 
-/-- 补设的反例。若只核查展开式，会漏掉许可命题所需的专门一般律。 -/
-theorem specialWarrant :
-    Analytic twoSources true ∧ Apriori (extend twoSources true false) none ∧
-    ¬ Analytic (extend twoSources true false) none := by
-  refine ⟨⟨.logic rfl,True.intro⟩,
-    (admissionTest twoSources true false false).2
-      ⟨⟨.logic rfl,True.intro⟩,⟨.special rfl,rfl⟩⟩,?_⟩
-  intro h
-  obtain ⟨t,ht⟩ := ((admissionTest twoSources true false true).1 h).2
-  cases t with
-  | logic e => exact Bool.false_ne_true e
-  | special _ => exact Bool.false_ne_true (Eq.symm ht)
-  | observed e => exact e
-  | define e _ => exact e
-  | infer e _ _ => exact e
-
-/-- §6 第 8 页，PDF 31。只取引文中的递推式，在自选的正整数列上试验。
-用 n 编码第 n+1 项，故这里的 0 是首项的下标。加一独立地取下标后继。
-格拉斯曼 1861 年本第 7–9、15 条合读的双向列，另见 notes/checks/Frege.lean。 -/
+/-- §6 第 8 页，PDF 31。沿正数段从正单位起编号，右下标加一对应取紧邻后项。
+格拉斯曼 1861 年本第 7–9、15、17 条合读的双向列见 notes/checks/Frege.lean。 -/
 def rightStep (op : Nat → Nat → Nat) :=
   ∀ a b, op a (b+1) = op a b + 1
 
-theorem grassmannAmbiguity :
-    ∃ f g, rightStep f ∧ rightStep g ∧ f 0 0 ≠ g 0 0 :=
-  ⟨fun _ b => b,fun a b => a+1+b,fun _ _ => rfl,fun _ _ => rfl,by decide⟩
+/-- §6, p. 8 and footnote, Grassmann (1861), nos. 7–9, 15. Index zero names the positive unit.
+The second index counts successor steps from it. Grassmann's earlier clause on adding the unit
+determines the remaining initial values. -/
+theorem valuesFromUnit :
+    ∀ (f : Nat → Nat → Nat), (rightStep f) ↔ (∀ (a b : Nat), (f a b) = (f a 0) + b) := by
+  intro f
+  constructor
+  · intro h a b
+    induction b with
+    | zero => rfl
+    | succ b ih => exact (h a b).trans (congrArg Nat.succ ih)
+  · intro h a b
+    rw [h a (b+1),h a b,Nat.add_assoc]
 
 /-- §6 第 8 页。补入首项条款后同时构造运算、证明唯一。归纳用 Lean 自然数。 -/
 theorem additionAdmission :
@@ -1702,9 +1724,7 @@ theorem additionAdmission :
   refine ⟨fun a b => a+1+b,⟨fun _ _ => rfl,fun _ => rfl⟩,?_⟩
   intro g s init
   funext a b
-  induction b with
-  | zero => exact init a
-  | succ b ih => exact (s a b).trans (congrArg Nat.succ ih)
+  exact ((valuesFromUnit g).mp s a b).trans (congrArg (fun t => t+b) (init a))
 
 /-- §91 第 103–104 页，PDF 126–127。对照书中所引《概念文字》式 133。
 若 x 有唯一的直接后继 y，则严格在 x 后的每一项均可从 y 达到（含 y）。 -/
@@ -1731,28 +1751,25 @@ theorem formula133 {A : Type u} {R : A → A → Prop}
     · exact Or.inr (Or.inr after)
 
 
-/-- §17 第 23–24 页，PDF 46–47。把事实叶保留为条件，只收集实际使用的事实。
-专门领域的律另列为条件，防止把尚未作逻辑还原的律当作纯逻辑。 -/
-def conditions (v : P → Prop) {p} : ProofTree S p → Prop
-  | .logic _ => True
-  | .special (p := q) _ => v q
-  | .observed (p := q) _ => v q
-  | .define _ t => conditions v t
-  | .infer _ l k => conditions v l ∧ conditions v k
-
-/-- §17。解释 v 只须承认逻辑原理，并使旧演算两种过渡保真。
-对每棵证明树，凡满足所列条件的解释都满足结论。 -/
-theorem conditionalize (v : P → Prop)
-    (logic : ∀ p, S.logical p → v p)
-    (defn : ∀ p q, S.licenses p q → v p → v q)
-    (rule : ∀ p q r, S.combines p q r → v p → v q → v r)
-    {p} (t : ProofTree S p) : conditions S v t → v p := by
+/-- §17, pp. 23–24. Only the cited grounds have to be supplied. Special general laws left
+unreduced in the calculus are carried as conditions along with particular facts. -/
+theorem factsAsConditions :
+    ∀ (P : Type u) (S : (Calculus P)) (v : P → Prop) (p : P) (t : (ProofTree S p)), (∀ (q : P),
+      (Calculus.initial S q) = (some Origin.logic) → (v q)) → (∀ (a b q : P), (Calculus.introduces
+      S a b q) → (v a) → (v b) → (v q)) → (∀ (a b q : P), (Calculus.combines S a b q) → (v a) → (v
+      b) → (v q)) → (∀ (q : P), (cited t q) → (Calculus.initial S q) ≠ (some Origin.logic) → (v
+      q)) → (v p) := by
+  intro P S v p t logic defn combine
   induction t with
-  | logic h => exact fun _ => logic _ h
-  | special _ => exact id
-  | observed _ => exact id
-  | define h _ ih => exact fun a => defn _ _ h (ih a)
-  | infer h _ _ il ik => exact fun a => rule _ _ _ h (il a.1) (ik a.2)
+  | @root p k e =>
+    intro h
+    by_cases l : S.initial p = some Origin.logic
+    · exact logic p l
+    · exact h p rfl l
+  | define step _ _ l r =>
+    exact fun h => defn _ _ _ step (l fun q c => h q (Or.inl c)) (r fun q c => h q (Or.inr c))
+  | infer step _ _ l r =>
+    exact fun h => combine _ _ _ step (l fun q c => h q (Or.inl c)) (r fun q c => h q (Or.inr c))
 
 end PhilosophyLean.Frege.Book.Admission
 
@@ -2161,61 +2178,89 @@ theorem integralTest {n p u v : Nat} (hn : 0 < n) (hu : 0 < u) (hv : 0 < v) :
     exact ⟨fun e => congrArg (fun z => z*v) (Nat.eq_of_mul_eq_mul_right hu e),
       fun e => congrArg (fun z => z*u) (Nat.eq_of_mul_eq_mul_right hv e)⟩
 
-/-- §§20–21，原页26–28。把设定的内容保持为同一个 a，按发生位置区分次数。
-两个位置都承载同一内容，位置的数却不同于该内容独自成类时的数。 -/
-theorem oneActManyPlaces (C : Counting A B) {a b : A} (ne : a ≠ b) :
-    ∃ mark : A → A, (∀ i, mark i = a) ∧
-      C.count (fun i => mark i = a) ≠ C.count (fun i => i = a) := by
-  refine ⟨fun _ => a,fun _ => rfl,?_⟩
-  intro eq
-  exact ne (((C.oneIff a _).mp eq).2 a b rfl rfl)
+/-- §20, pp. 26–27, using §76, pp. 89–90. The objects counted are the acts of positing the
+same object. The proof uses Frege’s later criterion for immediate succession, keeping the
+content of the act fixed throughout. -/
+theorem repetitionsOfOneObject :
+    ∀ (A : Type u) (B : Type v) (C : (Counting A B)) (a b c : A), a ≠ b → a ≠ c → b ≠ c →
+      (Counting.Next C ((Counting.count C (fun (i : A) => i = a))) ((Counting.count C (fun (i : A)
+      => i = a ∨ i = b)))) ∧ (Counting.Next C ((Counting.count C (fun (i : A) => i = a ∨ i = b)))
+      ((Counting.count C (fun (i : A) => i = a ∨ i = b ∨ i = c)))) := by
+  intro A B C a b c ab ac bc
+  constructor
+  · refine ⟨fun i => i = a ∨ i = b,b,Or.inr rfl,?_,rfl⟩
+    apply congrArg C.count
+    funext i
+    exact propext ⟨fun h => h.1.resolve_right h.2,fun e => ⟨Or.inl e,e.symm ▸ ab⟩⟩
+  · refine ⟨fun i => i = a ∨ i = b ∨ i = c,c,Or.inr (Or.inr rfl),?_,rfl⟩
+    apply congrArg C.count
+    funext i
+    apply propext
+    constructor
+    · rintro ⟨h,d⟩
+      exact h.elim Or.inl (fun k => Or.inr (k.resolve_right d))
+    · rintro (rfl|rfl)
+      · exact ⟨Or.inl rfl,ac⟩
+      · exact ⟨Or.inr (Or.inl rfl),bc⟩
 
-/-- §§22、23、25，原页28–30、32–33。若交付的一包东西本身就决定计数，
-任何分组的数都应能经该组的并集读出。沿用同一总和的两种分组反驳。 -/
-theorem noReadingOfHeap {a b : A} (ne : a ≠ b) :
-    ¬ ∃ read : (A → Prop) → ((A → Prop) → Prop) → Prop,
-      ∀ U : (A → Prop) → Prop, read (fun x => ∃ F, U F ∧ F x) = numberExtension U := by
-  rintro ⟨read,h⟩
-  obtain ⟨U,V,e,d⟩ := sameAggregate ne
-  exact d ((h U).symm.trans ((congrArg read (funext fun x => propext (e x))).trans (h V)))
-
-/-- §24，原页31–32。题设为每个所指都有记号，容许异号同指。
-显式给出两号一物。相反，指定双射后才可以沿这个对应转移数量。 -/
-theorem allNamedYetUnequal :
-    ∃ name : Bool → Bool, (∀ i, name i = true) ∧
-      (∀ y, y = true → ∃ i, name i = y) ∧
-      numberExtension (fun _ : Bool => True) ≠ numberExtension (fun y => y = true) := by
-  refine ⟨fun _ => true,fun _ => rfl,fun y e => ⟨false,e.symm⟩,?_⟩
+/-- §25, pp. 32–33. Each single boot is represented by its singleton. This lets us apply the
+grouping argument of §22 directly to the example in §25. -/
+theorem bootsAndPair :
+    ∀ (A : Type u) (left right : A), left ≠ right → (∀ (x : A), (∃ (boot : A → Prop), (boot = (fun
+      (y : A) => y = left) ∨ boot = (fun (y : A) => y = right)) ∧ (boot x)) ↔ x = left ∨ x =
+      right) ∧ (numberExtension (fun (boot : A → Prop) => boot = (fun (y : A) => y = left) ∨ boot
+      = (fun (y : A) => y = right))) ≠ (numberExtension (fun (pair : A → Prop) => pair = (fun (y :
+      A) => y = left ∨ y = right))) := by
+  intro A left right ne
+  apply packAndCompleteGames
   intro eq
-  have h := (((extensionCounting Bool).oneIff true (fun _ => True)).mp eq).2
-  exact Bool.false_ne_true (h false true True.intro True.intro)
+  exact ne ((Iff.of_eq (congrFun eq left)).mp rfl)
+
+/-- §24, p. 32, using §§71–73, pp. 83–87. Four is taken from the example sentence on p. 32.
+The result is conditional on the correspondence and makes no attribution of a particular
+inventory of figures to Aristotle. -/
+theorem fourFiguresAndTheirSigns :
+    ∀ (Sign Figure : Type), (Nonempty ((Matching Sign Figure))) → ((Nonempty ((Matching Sign ((Fin
+      4))))) ↔ (Nonempty ((Matching Figure ((Fin 4)))))) := by
+  rintro Sign Figure ⟨denotes⟩
+  constructor
+  · rintro ⟨four⟩
+    exact ⟨denotes.reverse.compose four⟩
+  · rintro ⟨four⟩
+    exact ⟨denotes.compose four⟩
 
 theorem countThroughSigns (C : Counting A B) (F G : A → Prop)
     (name : Subtype F → Subtype G) (faithful : ∀ i j, name i = name j → i = j)
     (full : ∀ y, ∃ i, name i = y) : C.count F = C.count G :=
   (C.criterion F G).mpr ⟨graph name (fun e => faithful _ _ e) full⟩
 
-/-- §26，原页34–36。以三个点共线的平面对偶类例检验对偶转换。
-只补设两个点线关联系统之间反转关联的映射和直线像的遍及性。 -/
-theorem dualJudgment {P L Q M : Type u} (on₁ : P → L → Prop) (on₂ : Q → M → Prop)
-    (dualPoint : P → M) (dualLine : L → Q)
-    (inc : ∀ p l, on₁ p l ↔ on₂ (dualLine l) (dualPoint p))
-    (cover : ∀ q, ∃ l, dualLine l = q) (a b c : P) :
-    (∃ l, on₁ a l ∧ on₁ b l ∧ on₁ c l) ↔
-    (∃ q, on₂ q (dualPoint a) ∧ on₂ q (dualPoint b) ∧ on₂ q (dualPoint c)) := by
+/-- §26, pp. 35–36. The pair in Frege’s example is point and plane. Only the incidence
+statement about four points is translated here. -/
+theorem coplanarityAndConcurrentPlanes :
+    ∀ (Point Plane OtherPoint OtherPlane : Type u) (on : Point → Plane → Prop) (lies : OtherPoint
+      → OtherPlane → Prop) (asPlane : Point → OtherPlane) (asPoint : Plane → OtherPoint), (∀ (x :
+      Point) (s : Plane), (on x s) ↔ (lies ((asPoint s)) ((asPlane x)))) → (∀ (y : OtherPoint), ∃
+      (s : Plane), (asPoint s) = y) → (∀ (a b c d : Point), (∃ (s : Plane), (on a s) ∧ (on b s) ∧
+      (on c s) ∧ (on d s)) ↔ (∃ (y : OtherPoint), (lies y ((asPlane a))) ∧ (lies y ((asPlane b)))
+      ∧ (lies y ((asPlane c))) ∧ (lies y ((asPlane d))))) := by
+  intro P H Q K on lies asPlane asPoint inc cover a b c d
   constructor
-  · rintro ⟨l,h,k,j⟩
-    exact ⟨_,(inc _ _).mp h,(inc _ _).mp k,(inc _ _).mp j⟩
-  · rintro ⟨q,h,k,j⟩
-    obtain ⟨l,rfl⟩ := cover q
-    exact ⟨l,(inc _ _).mpr h,(inc _ _).mpr k,(inc _ _).mpr j⟩
+  · rintro ⟨s,ha,hb,hc,hd⟩
+    exact ⟨asPoint s,(inc a s).mp ha,(inc b s).mp hb,(inc c s).mp hc,(inc d s).mp hd⟩
+  · rintro ⟨y,ha,hb,hc,hd⟩
+    obtain ⟨s,rfl⟩ := cover y
+    exact ⟨s,(inc a s).mpr ha,(inc b s).mpr hb,(inc c s).mpr hc,(inc d s).mpr hd⟩
 
-/-- §27，原页36–38。表象按拥有者个体化时，同一计数值不能就是两人的私人表象。
-补设共享的是经一一对应判定的数，未从心理过程推出共享。 -/
-theorem privateTokens (C : Counting A B) {F G : A → Prop} (e : Equinumerous F G)
-    (owner : B → A) {a b : A} (d : a ≠ b) :
-    ¬ (owner (C.count F) = a ∧ owner (C.count G) = b) :=
-  fun h => d (h.1.symm.trans ((congrArg owner ((C.criterion _ _).mpr e)).trans h.2))
+/-- §27, pp. 36–38, using §§68–73, pp. 79–87. The two maps express the separate roles of
+belonging to a thinker and presenting a number. The equality criterion for numbers comes from
+the later account. -/
+theorem imagesOfTheSameNumber :
+    ∀ (A Person Image : Type u) (B : Type v) (C : (Counting A B)) (F G : A → Prop) (owner : Image
+      → Person) (meant : Image → B) (mine yours : Image), (owner mine) ≠ (owner yours) → (meant
+      mine) = (Counting.count C F) → (meant yours) = (Counting.count C G) → (Equinumerous F G) →
+      mine ≠ yours ∧ (meant mine) = (meant yours) := by
+  intro A Person Image B C F G owner meant mine yours diff a b pair
+  exact ⟨fun e => diff (congrArg owner e),a.trans (((C.criterion F G).mpr pair).trans b.symm)⟩
 
 /-- §28，原页38–39。把“多数”明确作至少两个不同实例，精确求出其适用范围。 -/
 theorem plurality (C : Counting A B) (a : A) (F : A → Prop) :
@@ -2270,19 +2315,15 @@ theorem distributiveFails (C : Counting A B) {s t : A} (d : s ≠ t) :
   · exact fun x => C.nextUnique (C.singletonStep x) (C.singletonStep s)
   · exact ((plurality C s _).mp ⟨s,t,Or.inl rfl,Or.inr rfl,d⟩).2
 
-/-- §91，原页103。若去掉后继的唯一性，一棵树中的两个分支就反驳式133。
-以 0 连接每一个正数，正数没有直接后继。 -/
-theorem branching :
-    ∃ R : Nat → Nat → Prop, Follows R 0 1 ∧ Follows R 0 2 ∧
-      ¬ (Follows R 2 1 ∨ (2 : Nat) = 1 ∨ Follows R 1 2) := by
-  let R := fun x y : Nat => x = 0 ∧ 0 < y
-  have stop (a b : Nat) (ha : a ≠ 0) (f : Follows R a b) : False :=
-    f (fun _ => False) (fun _ e => ha e.1) (fun _ _ h _ => h)
-  refine ⟨R,edge ⟨rfl,by decide⟩,edge ⟨rfl,by decide⟩,?_⟩
-  rintro (p | e | q)
-  · exact stop 2 1 (by decide) p
-  · exact (by decide : (2 : Nat) ≠ 1) e
-  · exact stop 1 2 (by decide) q
+/-- Begriffsschrift §§24, 26, pp. 58, 62 n. *, cf. Grundlagen §91, p. 103. The order of the
+two arguments is Frege’s on p. 58. His note on p. 62 includes branching family trees among
+series. Formula (133) adds single-valuedness to what is required to form such a series. -/
+theorem branchesOfAFamily :
+    ∀ (A : Type u) (child : A → A → Prop) (parent y z : A), (child parent y) → (child parent z) →
+      y ≠ z → (Follows child parent y) ∧ (Follows child parent z) ∧ ¬(∀ (p m n : A), (child p m) →
+      (child p n) → m = n) := by
+  intro A child parent y z hy hz different
+  exact ⟨edge hy,edge hz,fun single => different (single parent y z hy hz)⟩
 
 end PhilosophyLean.Frege.Book.Measure
 
@@ -2320,23 +2361,39 @@ theorem wholeDays : Nonempty (Matching (Fin 3 × Fin 24) (Fin 72)) := by
     change y.val/24*24+y.val%24=y.val
     omega
 
-/-- §§34–35，原页45–46。共同概念并不消除实例在某方面的差异。 -/
-theorem twoCats (C : Counting A B) (cat white : A → Prop) {p q : A}
-    (cp : cat p) (cq : cat q) (w : white p) (b : ¬ white q) :
-    C.count cat ≠ C.zero ∧ C.count cat ≠ C.count (fun x => x = p) :=
-  (Measure.plurality C p cat).mp ⟨p,q,cp,cq,fun e => b (e ▸ w)⟩
+/-- §§34–35, pp. 44–46. The predicate is restricted to these two cats. The difference in
+colour is used only to distinguish the two instances. The count then uses the definition of
+succession in §76. -/
+theorem whiteAndBlackCat :
+    ∀ (A : Type u) (B : Type v) (C : (Counting A B)) (cat white black : A → Prop) (p q : A), (cat
+      p) → (cat q) → (white p) → (black q) → ((black q) → ¬white q) → p ≠ q ∧ (Counting.Next C
+      ((Counting.count C (fun (x : A) => x = p))) ((Counting.count C (fun (x : A) => (cat x) ∧ (x
+      = p ∨ x = q))))) := by
+  intro A B C cat white black p q cp cq wp bq nq
+  have ne : p ≠ q := fun e => nq bq (e ▸ wp)
+  refine ⟨ne,fun x => cat x ∧ (x = p ∨ x = q),q,⟨cq,Or.inr rfl⟩,?_,rfl⟩
+  apply congrArg C.count
+  funext x
+  apply propext
+  constructor
+  · exact fun h => h.1.2.resolve_right h.2
+  · rintro rfl
+    exact ⟨⟨cp,Or.inl rfl⟩,ne⟩
 
-/-- §36，原页46–48。两个位置所指组成的类何时只含一个对象？ -/
-theorem repeatedOne (C : Counting A B) (name : Bool → A) :
-    C.count (fun x => ∃ i, name i = x) = C.count (fun x => x = name true) ↔
-      name false = name true := by
+/-- §§36–38, pp. 47–50. Frege reads “one and one and one” as an enumeration when “and” has the
+force that it has between two names. The plus sign in the equation on p. 50 is used
+differently. -/
+theorem oneNamedThreeTimes :
+    ∀ (A : Type u) (B : Type v) (C : (Counting A B)) (x y z : A), (Counting.count C (fun (a : A)
+      => a = x ∨ a = y ∨ a = z)) = (Counting.count C (fun (a : A) => a = x)) ↔ x = y ∧ y = z := by
+  intro A B C x y z
   rw [C.oneIff]
   constructor
-  · exact fun h => h.2 _ _ ⟨false,rfl⟩ ⟨true,rfl⟩
-  · intro e
-    refine ⟨⟨_,true,rfl⟩,?_⟩
-    rintro _ _ ⟨i,rfl⟩ ⟨j,rfl⟩
-    cases i <;> cases j <;> simp [e]
+  · rintro ⟨_,h⟩
+    exact ⟨h x y (Or.inl rfl) (Or.inr (Or.inl rfl)),
+      h y z (Or.inr (Or.inl rfl)) (Or.inr (Or.inr rfl))⟩
+  · rintro ⟨rfl,rfl⟩
+    simp
 
 /-- §56 的模型检验。顺着原域中已有的无穷列右移，列外固定。 -/
 noncomputable def shift (f : Nat → A) (x : A) : A := by
@@ -2851,8 +2908,7 @@ open PhilosophyLean.Frege PhilosophyLean.Frege.Book
 universe u v
 variable {A : Type u} {B : Type v}
 
-/-- §§37–39，原页48–51。若集合观念只记所指，非空的若干次重复
-只得到一个对象，当且仅当所有位置同指。沿用§36的两个位置模型，放开位置类型。 -/
+/- §§37–39。把三项列举推广到任意非空的一族名称。 -/
 theorem coalescence (C : Counting A B) {I : Type v} (name : I → A) (i : I) :
     C.count (fun x => ∃ j, name j = x) = C.count (fun x => x = name i) ↔
       ∀ j, name j = name i := by
@@ -2941,18 +2997,14 @@ theorem removalNotSubtraction (C : Counting Nat B) :
   have bad := ((C.oneIff 1 _).mp l).2 1 2 (by simp [entries]) (by simp [entries])
   omega
 
-/-- §38，原页49–50。用原文的三根2、5、4和另一组三项对照。
-无重复根的数量不能决定根的和。未假定某个具体方程。 -/
-theorem rootsNotSum (C : Counting Nat B) :
-    ¬ ∃ s : B → Nat, ∀ a b c : Nat, once [a,b,c] →
-      s (C.count (entries [a,b,c])) = a+b+c := by
-  rintro ⟨s,h⟩
-  have l := h 2 5 4 (by simp [once,entries])
-  have r := h 1 2 3 (by simp [once,entries])
-  have e := (countByStrokes C (xs:=[2,5,4]) (ys:=[1,2,3])
-    (by simp [once,entries]) (by simp [once,entries])).mpr rfl
-  rw [e,r] at l
-  contradiction
+/-- §38, pp. 49–50. The three roots are exactly those given in §38. The correspondence counts
+distinct roots, while the addition uses their values. -/
+theorem threeRootsAndEleven :
+    ∀ (B : Type v) (C : (Counting Nat B)), (Counting.count C ((entries (2 :: 5 :: 4 :: [])))) =
+      (Counting.count C ((entries (1 :: 2 :: 3 :: [])))) ∧ 2 + 5 + 4 = 11 ∧ 2 + 5 + 4 ≠ 1 + 1 + 1 := by
+  intro B C
+  exact ⟨(countByStrokes C (xs:=[2,5,4]) (ys:=[1,2,3])
+    (by simp [once,entries]) (by simp [once,entries])).mpr rfl,rfl,by decide⟩
 
 /-- §§40–41，原页51–54。数字只作位置编码。等数不限制两时刻的正间隔。 -/
 theorem intervalFree (C : Counting Nat B) (i j : Nat) :
@@ -2968,16 +3020,21 @@ theorem unfaithfulStrokes (C : Counting A B) {a b : A} (ne : a ≠ b) :
   intro h
   exact ne (((C.oneIff a _).mp h.symm).2 a b (Or.inl rfl) (Or.inr (Or.inl rfl)))
 
-/-- §43。字形1记作真值真，连接号记作假，不预设连接号是加法运算。 -/
-def writing : Nat → List Bool
-  | 0 => []
-  | 1 => [true]
-  | n+2 => true :: false :: writing (n+1)
+/- §43，原页 54–55。施罗德引文用 1 和 + 两个字形。
+   加号把一道道划记隔开。空表表示什么都不写。 -/
+inductive Stroke where
+  | one
+  | plus
 
-def readOnes : List Bool → Nat
+def writing : Nat → List Stroke
+  | 0 => []
+  | 1 => [.one]
+  | n+2 => .one :: .plus :: writing (n+1)
+
+def readOnes : List Stroke → Nat
   | [] => 0
-  | true :: xs => readOnes xs + 1
-  | false :: xs => readOnes xs
+  | .one :: xs => readOnes xs + 1
+  | .plus :: xs => readOnes xs
 
 theorem readWriting (n : Nat) : readOnes (writing n) = n := by
   induction n with
@@ -3059,8 +3116,7 @@ theorem poleCountermodels (C : Counting Nat B) :
     omega
   · exact ⟨entries [0,1],0,0,Or.inl rfl,Or.inl rfl,rfl,rfl⟩
 
-/-- §§46、48，原页59–61。时间为参数。数值若变，必有某个对象的隶属发生变化。
-反向不能无条件成立，两个时刻先后各有一名成员即可反驳。 -/
+/-- §46，原页 59–60。数值若变，必有某个对象的隶属发生变化。 -/
 theorem membershipChange (C : Counting A B) {T : Type v} (memberOf : T → A → Prop)
     (t r : T) (diff : C.count (memberOf t) ≠ C.count (memberOf r)) :
     ∃ x, ¬ (memberOf t x ↔ memberOf r x) := by
@@ -3071,27 +3127,43 @@ theorem membershipChange (C : Counting A B) {T : Type v} (memberOf : T → A →
   funext x
   exact propext (Classical.byContradiction (fun e => no ⟨x,e⟩))
 
-theorem exchangeMembers (C : Counting A B) {a b : A} (d : a ≠ b) :
-    ∃ F G : A → Prop, (F a ∧ ¬ G a) ∧ (G b ∧ ¬ F b) ∧ C.count F = C.count G :=
-  ⟨fun x => x = a,fun x => x = b,⟨rfl,d⟩,⟨rfl,d.symm⟩,
-    C.nextUnique (C.singletonStep a) (C.singletonStep b)⟩
+/-- §46, pp. 59–60. The utterance time varies, while the time to which membership is referred
+is fixed. Equality of the extensions suffices for equality of the numbers. -/
+theorem membershipAtTheTurnOf1883 :
+    ∀ (A : Type u) (B Time : Type v) (C : (Counting A B)) (member thenMember : Time → A → Prop)
+      (berlin1883 : Time), (∀ (t : Time) (x : A), (thenMember t x) ↔ (member berlin1883 x)) → (∀
+      (t r : Time), (Counting.count C ((thenMember t))) = (Counting.count C ((thenMember r)))) := by
+  intro A B Time C member thenMember berlin1883 fixed t r
+  apply congrArg C.count
+  funext x
+  exact propext ((fixed t x).trans (fixed r x).symm)
 
-/-- §47。弗雷格指出从“凡鲸皆为哺乳动物”转到眼前这只动物还须知道它是鲸。
-把结论推广到任意上位概念，才能用鲸概念本身作代入项，得到这里的逆推。 -/
-theorem subsumptionTest (whale : A → Prop) (a : A) :
-    (∀ mammal : A → Prop, (∀ x, whale x → mammal x) → mammal a) ↔ whale a :=
-  ⟨fun h => h whale (fun _ => id),fun ha _ incl => incl a ha⟩
+/-- §47, pp. 60–61. The instance premise is exactly the further premise Frege identifies. The
+claim about the content of the universal judgment is independent of the observations that
+establish it. -/
+theorem aWhaleBeforeUs :
+    ∀ (A : Type u) (whale mammal : A → Prop) (a : A), (∀ (x : A), (whale x) → (mammal x)) → (whale
+      a) → (mammal a) := by
+  intro A whale mammal a subsumption instanceOfWhale
+  exact subsumption a instanceOfWhale
 
-/-- §§49–51，原页62–64。用两项可分别满足的标志限定概念。
-它们可合而无实例，亦可合而只有一例。存在与否须另查二者能否同时满足。 -/
-theorem twoMarks (C : Counting A B) {a b : A} (d : a ≠ b) :
-    ∃ P Q R : A → Prop, P a ∧ Q b ∧ R a ∧ R b ∧
-      C.count (fun x => P x ∧ Q x) = C.zero ∧
-      C.count (fun x => P x ∧ R x) = C.count (fun x => x = a) := by
-  refine ⟨fun x => x = a,fun x => x = b,fun x => x = a ∨ x = b,
-    rfl,rfl,Or.inl rfl,Or.inr rfl,?_,?_⟩
-  · exact (C.zeroIff _).mpr (fun _ h => d (h.1.symm.trans h.2))
-  · exact (C.oneIff a _).mpr ⟨⟨a,rfl,Or.inl rfl⟩,fun _ _ h k => h.1.trans k.1.symm⟩
+/-- §49, p. 62, using §76, pp. 89–90. The example is Spinoza’s as quoted by Frege. The proof
+uses the common concept of a coin in the hand and removes the imperial, in accordance with
+§76. -/
+theorem twoCoinsInHand :
+    ∀ (A : Type u) (B : Type v) (C : (Counting A B)) (held coin : A → Prop) (sesterce imperial :
+      A), sesterce ≠ imperial → (∀ (x : A), (held x) ↔ x = sesterce ∨ x = imperial) → (coin
+      sesterce) → (coin imperial) → (Counting.Next C ((Counting.count C (fun (x : A) => x =
+      sesterce))) ((Counting.count C (fun (x : A) => (held x) ∧ (coin x))))) := by
+  intro A B C held coin s i d hand sCoin iCoin
+  refine ⟨fun x => held x ∧ coin x,i,⟨(hand i).mpr (Or.inr rfl),iCoin⟩,?_,rfl⟩
+  apply congrArg C.count
+  funext x
+  apply propext
+  constructor
+  · exact fun h => ((hand x).mp h.1.1).resolve_right h.2
+  · rintro rfl
+    exact ⟨⟨(hand _).mpr (Or.inl rfl),sCoin⟩,d⟩
 
 /-- §52，原页64。“四匹骏马”的四不能充当逐一检验的形容词。
 以下选定任何至少有两个实例的目标概念，并容许只在非空子概念上检验此翻译。 -/
@@ -3105,25 +3177,39 @@ theorem noNumericalAdjective (C : Counting A B) (F : A → Prop) {a b : A}
     (fun _ eq => eq.symm ▸ all a fa)
   exact (Measure.plurality C a F).mp ⟨a,b,fa,fb,d⟩ |>.2 e.symm
 
-/-- §53，原页64–65。几何论证只取等边三角形三角相等、直角为90度、
-平面直线三角形内角和为180度。角度用自然数表示，仅为检验这组数值的矛盾。 -/
-theorem noRightEquilateral (C : Counting A B) (triangle : A → Prop)
-    (p q r : A → Nat) (sum : ∀ x, triangle x → p x + q x + r x = 180) :
-    C.count (fun x => triangle x ∧ p x = 90 ∧ p x = q x ∧ q x = r x) = C.zero := by
+/-- §53, p. 64, using §§74–75, pp. 87–89. The geometric laws enter as premises. Measures are
+integral in a common unit with positive measure for a right angle. The proof allows the right
+angle at any vertex. -/
+theorem zeroRightEquilateralTriangles :
+    ∀ (A : Type u) (B : Type v) (C : (Counting A B)) (triangle equilateral : A → Prop) (p q r : A
+      → Nat) (right : Nat), 0 < right → (∀ (x : A), (triangle x) → (p x) + (q x) + (r x) = right +
+      right) → (∀ (x : A), (triangle x) → (equilateral x) → (p x) = (q x) ∧ (q x) = (r x)) →
+      (Counting.count C (fun (x : A) => (triangle x) ∧ (equilateral x) ∧ ((p x) = right ∨ (q x) =
+      right ∨ (r x) = right))) = (Counting.zero C) := by
+  intro A B C triangle equilateral p q r right pos sum angles
   apply (C.zeroIff _).mpr
-  rintro x ⟨t,e,h,k⟩
-  have eq := sum x t
+  rintro x ⟨t,e,h⟩
+  have k := sum x t
+  have a := angles x t e
   omega
 
-/-- §53，原页65。对每个实例加上某个标志的条件句能在空概念上成立。
-另给出由方程解出存在且唯一的例子，以保留原文有关间接推论的让步。 -/
-theorem conditionalAndWitness (C : Counting Nat B) :
-    (∀ P : Nat → Prop, ∃ F : Nat → Prop, (∀ x, F x → P x) ∧ ¬ ∃ x, F x) ∧
-    C.count (fun x => 2*x = 8) = C.count (fun x => x = 4) := by
+/-- §53, p. 65, using §§75–78, pp. 88–91. The mark applies to any instance already given.
+Getting an instance or proving it unique uses the separate cardinal criteria. The singleton at
+a represents one. -/
+theorem existenceAndTheMarks :
+    ∀ (A : Type u) (B : Type v) (C : (Counting A B)) (F mark : A → Prop) (a : A), (∀ (x : A), (F
+      x) → (mark x)) → ((∃ (x : A), (F x) ∧ (mark x)) ↔ (Counting.count C F) ≠ (Counting.zero C))
+      ∧ ((∃ (x : A), (F x) ∧ (mark x) ∧ (∀ (y : A), (F y) → y = x)) ↔ (Counting.count C F) =
+      (Counting.count C (fun (x : A) => x = a))) := by
+  intro A B C F mark a has
+  rw [← C.existsIff,C.oneIff]
   constructor
-  · exact fun _ => ⟨fun _ => False,fun _ e => False.elim e,fun h => h.elim (fun _ => id)⟩
-  · apply (C.oneIff _ _).mpr
-    exact ⟨⟨4,rfl⟩,fun _ _ e h => by omega⟩
+  · exact ⟨fun ⟨x,h,_⟩ => ⟨x,h⟩,fun ⟨x,h⟩ => ⟨x,h,has x h⟩⟩
+  · constructor
+    · rintro ⟨x,h,_,uniq⟩
+      exact ⟨⟨x,h⟩,fun y z k l => (uniq y k).trans (uniq z l).symm⟩
+    · rintro ⟨⟨x,h⟩,uniq⟩
+      exact ⟨x,h,has x h,fun y k => uniq y x k h⟩
 
 /-- §53。若高阶概念是“恰有一例”，则地球的卫星概念可落入它；
 天体概念即使是后者的上位概念，也未必落入。此处把天体中另有一物明列为前提。 -/
@@ -3217,23 +3303,19 @@ theorem divisibilityExcludesFinite (C : Counting A B) (F : A → Prop) (part : A
     ¬ C.Finite (C.count F) :=
   fun fin => finiteBound C fin F rfl (descent F part ir tr start split)
 
-/-- §54 的界限。一个合格整体有两个合格真部分，仍不妨碍其数为有限。
-例取整体0、部分1和2，只作一层。 -/
-theorem singleDivision (C : Counting Nat B) :
-    ∃ (F : Nat → Prop) (part : Nat → Nat → Prop), C.Finite (C.count F) ∧
-      (∀ a, ¬ part a a) ∧ (∀ a b c, part a b → part b c → part a c) ∧
-      F 0 ∧ F 1 ∧ F 2 ∧ part 1 0 ∧ part 2 0 := by
-  have z : C.Finite (C.count (entries [])) :=
-    Or.inl ((C.zeroIff (entries [])).mpr (fun _ => id)).symm
-  have one := C.finiteNext z (freshStep C (a:=2) (by simp [entries]))
-  have two := C.finiteNext one (freshStep C (a:=1) (by simp [entries]))
-  have three := C.finiteNext two (freshStep C (a:=0) (by simp [entries]))
-  refine ⟨entries [0,1,2],fun x y => (x = 1 ∨ x = 2) ∧ y = 0,three,?_,?_,?_⟩
-  · intro a h
-    omega
-  · intro a b c h k
-    omega
-  · simp [entries]
+/-- §54, p. 66. This spells out the restriction on arbitrary division under an irreflexive and
+transitive proper-part relation. It concerns division into further instances of this very
+concept. -/
+theorem anUndividedInstance :
+    ∀ (A : Type u) (B : Type v) (C : (Counting A B)) (F : A → Prop) (part : A → A → Prop), (∀ (a :
+      A), ¬part a a) → (∀ (a b c : A), (part a b) → (part b c) → (part a c)) → (∃ (a : A), (F a))
+      → (Counting.Finite C ((Counting.count C F))) → (∃ (a : A), (F a) ∧ ¬(∃ (b : A), (F b) ∧
+      (part b a))) := by
+  intro A B C F part ir tr has fin
+  apply Classical.byContradiction
+  intro no
+  exact divisibilityExcludesFinite C F part ir tr has
+    (fun a ha => Classical.byContradiction fun h => no ⟨a,ha,h⟩) fin
 
 end PhilosophyLean.Frege.Book.Concepts
 
@@ -3773,19 +3855,25 @@ theorem saysOne (F : A → Prop) :
     intro no
     exact has (fun x hx => no ⟨x,hx,fun y hy => hy.2 (unique y x hy.1 hx)⟩)
 
-/-- 即使把递推加强为对任意标签的双条件，仍可有两条平行的标签列。
-规定的零、一和任意一次加一均满足条款，同一空概念却有两个赋值。
-这只检验没有穷尽条款和单值条款的解释。 -/
-theorem duplicateValues (A : Type u) :
-    ∃ (has : (A → Prop) → Nat × Bool → Prop) (s : Nat × Bool → Nat × Bool),
-      (∀ F, has F (0,false) ↔ ∀ x, ¬ F x) ∧
-      (∀ F, has F (1,false) ↔ (¬ ∀ x, ¬ F x) ∧ ∀ x y, F x → F y → x = y) ∧
-      s (0,false) = (1,false) ∧
-      (∀ F n, has F (s n) ↔ ∃ x, F x ∧ has (without F x) n) ∧
-      ∃ F i j, has F i ∧ has F j ∧ i ≠ j :=
-  ⟨fun F n => says n.1 F,fun p => (p.1+1,p.2),fun _ => Iff.rfl,saysOne,
-    rfl,fun _ _ => Iff.rfl,fun _ => False,(0,false),(0,true),fun _ => id,
-    fun _ => id,by decide⟩
+/-- §§55–56, pp. 67–68. Frege expressly grants this successive explanation in §56. The
+quantifier ranges over steps in forming the expressions. No exhaustion of the object domain by
+those expressions is assumed. -/
+theorem clausesForSuccessiveNumerals :
+    ∀ (A : Type u) (N : Type v) (has : (A → Prop) → N → Prop) (term : Nat → N), (∀ (F : A → Prop),
+      (has F ((term 0))) ↔ (∀ (x : A), ¬F x)) → (∀ (F : A → Prop) (n : Nat), (has F ((term (n +
+      1)))) ↔ (∃ (x : A), (F x) ∧ (has ((without F x)) ((term n))))) → (∀ (n : Nat) (F : A →
+      Prop), (has F ((term n))) ↔ (says n F)) := by
+  intro A N has term base step n
+  induction n with
+  | zero => exact base
+  | succ n ih =>
+    intro F
+    rw [step]
+    constructor
+    · rintro ⟨x,hx,h⟩
+      exact ⟨x,hx,(ih _).mp h⟩
+    · rintro ⟨x,hx,h⟩
+      exact ⟨x,hx,(ih _).mpr h⟩
 
 /-- §§55–57 回读 §§76–83。这里借用后文的后继定理和同域计数，
 把逐句递推换成对象等式。这些输入超出 §55 的尝试。 -/
@@ -3809,15 +3897,26 @@ theorem saysIffCount (C : Counting A A) (n : Nat) (F : A → Prop) :
       obtain ⟨x,hx⟩ := (C.existsIff F).mpr nz
       exact ⟨x,hx,(ih _).mpr (C.previousUnique ⟨F,x,hx,rfl,rfl⟩ step)⟩
 
-/-- §58，原页70。固定印字，分别询问全部字母和大写字母。
-后一问为对照所加。这里标识的是互异字母，没有把心理图像编码为字符串。 -/
-theorem gold (C : Counting Char B) :
-    "Gold".toList.length = 4 ∧
-    C.count (Concepts.entries "Gold".toList) ≠ C.count (Concepts.entries ['G']) := by
-  have h : Concepts.once ['G','o','l','d'] := by simp [Concepts.once,Concepts.entries]
-  have k : Concepts.once ['G'] := by simp [Concepts.once,Concepts.entries]
-  exact ⟨rfl,fun e => (show (4 : Nat) ≠ 1 by decide)
-    ((Concepts.countByStrokes C h k).mp e)⟩
+open PhilosophyLean.Frege.Book.Concepts
+
+/-- §58, pp. 69–70, using §55, p. 67. The proof lists G, o, l and d, and removes them one
+after another. No letter recurs in this word, so the predicate of occurring letters suffices
+for this example. -/
+theorem fourLettersInGold :
+    (List.length ((String.toList ("Gold")))) = 4 ∧ (once ((String.toList ("Gold")))) ∧ (says 4
+      ((entries ((String.toList ("Gold")))))) := by
+  change ['G','o','l','d'].length = 4 ∧ Concepts.once ['G','o','l','d'] ∧
+    says 4 (Concepts.entries ['G','o','l','d'])
+  refine ⟨rfl,by simp [Concepts.once,Concepts.entries],'G',by simp [Concepts.entries],
+    'o',by simp [without,Concepts.entries],'l',by simp [without,Concepts.entries],
+    'd',by simp [without,Concepts.entries],?_⟩
+  rintro x ⟨⟨⟨⟨h,a⟩,b⟩,c⟩,d⟩
+  rcases h with h|h|h|h|h
+  · exact a h
+  · exact b h
+  · exact c h
+  · exact d h
+  · exact h
 
 /- §§60、62–67。一个有限句法片段。左支是“a 的方向”或“F 的数”，
    右支是一般专名。两支的所指同属 B，故可以提出混合等式。
@@ -3886,15 +3985,16 @@ theorem directionTest (R : A → A → Prop) :
       fun zy => common z x y zy xy⟩
   · exact fun e => (Iff.of_eq (congrFun e x)).mp (self x)
 
-/-- 自反、对称仍不足。0 与 2 都同 1 相联而彼此不联。
-这个三点关系仅用于检验条件，不声称它是几何平行。 -/
-theorem noDirection :
-    ∃ R : Nat → Nat → Prop, (∀ x, R x x) ∧ (∀ x y, R x y → R y x) ∧
-      ∀ d : Nat → B, ¬ presents R d := by
-  let R := fun x y : Nat => x ≤ y+1 ∧ y ≤ x+1
-  refine ⟨R,fun x => ⟨Nat.le_succ _,Nat.le_succ _⟩,fun _ _ e => ⟨e.2,e.1⟩,?_⟩
-  intro d h
-  exact (show ¬ R 0 2 by decide) ((necessary h).2 0 2 1 (by decide) (by decide))
+/-- §64, p. 75. Frege explicitly states this conditional on p. 75. The argument uses
+transitivity and symmetry of equality to explain the dependence of the proposed analysis on
+the geometric law. -/
+theorem parallelToAThirdLine :
+    ∀ (Line : Type u) (Direction : Type v) (parallel : Line → Line → Prop) (a b c : Line),
+      (parallel a c) → (parallel b c) → ¬parallel a b → ¬(∃ (d : Line → Direction), (presents
+      parallel d)) := by
+  intro Line Direction parallel a b c ac bc notAB
+  rintro ⟨d,criterion⟩
+  exact notAB ((necessary criterion).2 a b c ac bc)
 
 /-- §65。拟以 P 给方向增加述谓。P 真能写成方向本身的一个性质，
 当且仅当更换平行的代表线不影响 P。只保证值域内有确定用法。 -/
@@ -3927,21 +4027,18 @@ theorem replaceEverywhere {R : A → A → Prop} {d : A → B} (h : presents R d
   · intro all
     exact (h x y).mpr ((all (.eq (.inl (some x)) (.inl none))).mp rfl)
 
-/-- §66，原页77–78。仅凭两条线平行的判准，怎样处理“英国等于地轴的方向”？
-此例改变名字是否落在方向值域内。保持值域不变的检验见 RevisitLanguage.directionWithoutIdentification。 -/
-theorem england {R : A → A → Prop} (ok : conditions R) (axis : A) :
-    ∃ (d e : A → ((A → Prop) × Bool)) (name : Unit → ((A → Prop) × Bool)),
-      presents R d ∧ presents R e ∧
-      (∀ p, internal p → (truth d name p ↔ truth e name p)) ∧
-      truth d name (.eq (.inl axis) (.inr ())) ∧
-      ∀ x, ¬ truth e name (.eq (.inl x) (.inr ())) := by
-  let code := fun t : Bool => fun x => (extent R x,t)
-  have h (t) : presents R (code t) := by
-    intro x y
-    rw [(directionTest R).mpr ok x y]
-    exact ⟨fun a => congrArg (fun b => (b,t)) a,fun a => congrArg Prod.fst a⟩
-  exact ⟨code true,code false,fun _ => code true axis,h _,h _,
-    internalAgreement (h _) (h _) _,rfl,fun _ e => Bool.false_ne_true (congrArg Prod.snd e)⟩
+/-- §66, pp. 77–78. This displays the equality involving q that has to be used again on the
+right. Frege’s objection concerns attempting to introduce this very sort of judgment by the
+proposed test. -/
+theorem recognitionOfADirection :
+    ∀ (Line : Type u) (A : Type v) (parallel : Line → Line → Prop) (direction : Line → A),
+      (presents parallel direction) → (∀ (axis : Line) (q : A), (direction axis) = q ↔ (∃ (b :
+      Line), (direction b) = q ∧ (parallel axis b))) := by
+  intro Line A parallel direction criterion axis q
+  constructor
+  · exact fun e => ⟨axis,e,(criterion axis axis).mpr rfl⟩
+  · rintro ⟨b,h,r⟩
+    exact ((criterion axis b).mp r).trans h
 
 /-- §56 问恺撒是否为数。以下借 §§62、66 的重认问题，把 §56 的尝试加强为同域计数。
 保留普通专名的解释、数与数的等式及其条件句，只改变混合等式的真值。 -/
@@ -3973,35 +4070,31 @@ open PhilosophyLean.Russell.Book
 universe u v
 variable {A : Type u} {B : Type v}
 
-/-- §68 注88讨论同外延的概念可能有别。以下另设一族记号 I，限制用来比较等数的概念。
-若有两个等数类都无代表，检验就无法区分它们。 -/
-def tested {I : Type v} (read : I → A → Prop) (F : A → Prop) :=
-  fun i => numberExtension F (read i)
+/-- §68, p. 80 n., §73, p. 86. Concepts are supplied separately from their extensions. The
+proof identifies their extensions, without an inference to identity of concepts. -/
+theorem countingCoextensiveConcepts :
+    ∀ (A : Type u) (Concept : Type v) (falls : Concept → A → Prop) (F G : Concept), (∀ (x : A),
+      (falls F x) ↔ (falls G x)) → (numberExtension ((falls F))) = (numberExtension ((falls G))) ∧
+      (∀ (H : Concept), (Equinumerous ((falls H)) ((falls F))) ↔ (Equinumerous ((falls H)) ((falls
+      G)))) := by
+  intro A Concept falls F G same
+  have e : falls F = falls G := funext fun x => propext (same x)
+  rw [e]
+  exact ⟨rfl,fun _ => Iff.rfl⟩
 
-theorem restrictedExtensions {I : Type v} (read : I → A → Prop) (F G : A → Prop) :
-    tested read F = tested read G ↔
-      Equinumerous F G ∨ ((∀ i, ¬ tested read F i) ∧ ∀ i, ¬ tested read G i) := by
+/-- §68, pp. 79–80 and n., §73, p. 86. The argument uses identity matching on F. It does not
+need a one-to-one correspondence between concepts and their extensions. -/
+theorem comparisonWithEveryConcept :
+    ∀ (A : Type u) (Concept : Type v) (falls : Concept → A → Prop) (F G : Concept), (∀ (H :
+      Concept), (Equinumerous ((falls H)) ((falls F))) ↔ (Equinumerous ((falls H)) ((falls G)))) ↔
+      (numberExtension ((falls F))) = (numberExtension ((falls G))) := by
+  intro A Concept falls F G
   constructor
-  · intro same
-    by_cases h : ∃ i, tested read F i
-    · obtain ⟨i,hi⟩ := h
-      have gi : tested read G i := (Iff.of_eq (congrFun same i)).mp hi
-      exact Or.inl (equinumerousOfEqualNumberExtensions
-        (((classTest _ _).mp hi).symm.trans ((classTest _ _).mp gi)))
-    · exact Or.inr ⟨fun i p => h ⟨i,p⟩,fun i p => h ⟨i,(Iff.of_eq (congrFun same i)).mpr p⟩⟩
-  · rintro (e | ⟨l,r⟩)
-    · exact funext fun i => propext (sameMembersOfNumberExtension e (read i))
-    · exact funext fun i => propext (iff_of_false (l i) (r i))
-
-/-- §68 注88的对照。每个外延都可有两个异名，与等数的判准并不冲突。
-这并未把概念的思想内容还原为名称。 -/
-theorem doubledConcepts (F G : A → Prop) :
-    ((F,false) ≠ (F,true)) ∧
-    (tested (fun p : (A → Prop) × Bool => p.1) F =
-     tested (fun p : (A → Prop) × Bool => p.1) G ↔ Equinumerous F G) := by
-  refine ⟨fun e => Bool.false_ne_true (congrArg Prod.snd e),?_⟩
-  rw [restrictedExtensions]
-  exact ⟨fun h => h.resolve_right fun k => k.1 (F,false) ((classTest F F).mpr rfl),Or.inl⟩
+  · intro h
+    apply equalNumberExtensions
+    exact (h F).mp (((extensionCounting A).criterion _ _).mp rfl)
+  · intro eq H
+    exact Iff.of_eq (congrFun eq (falls H))
 
 /-- §69，原页80–81。任一数外延都真包含空外延。原域非空时，
 它又真包含于全外延，且全外延也不是数。 -/
@@ -4078,16 +4171,17 @@ theorem unrestricted (F G : A → Prop) :
       obtain ⟨x,f,xy⟩ := r y.val y.property
       exact ⟨⟨x,f⟩,xy⟩
 
-/-- §70 侍者例的限度。若把“右邻”弱化为两边都找到邻物，
-一件物品可以被两处共用。这里只检验覆盖条件，未规定实物摆放的几何。 -/
-theorem coverageAlone :
-    ∃ F G : Bool → Prop, (∃ R, covers F G R) ∧ ¬ Equinumerous F G := by
-  let C := extensionCounting Bool
-  refine ⟨fun _ => True,fun y => y = true,⟨fun _ _ => True,
-    fun _ _ => ⟨true,rfl,True.intro⟩,fun _ _ => ⟨true,True.intro,True.intro⟩⟩,?_⟩
-  intro eq
-  exact Bool.false_ne_true (((C.oneIff true _).mp ((C.criterion _ _).mpr eq)).2
-    false true True.intro True.intro)
+/-- §§70–72, pp. 81–85. The knife fills the first place in the relation of being to the right
+of. Frege treats the arrangement as one-to-one. The proof states the uniqueness requirements
+separately, as in §72. -/
+theorem knivesBesidePlates :
+    ∀ (A : Type u) (knife plate : A → Prop) (rightOf : A → A → Prop), (∀ (p : A), (plate p) → (∃
+      (k : A), (knife k) ∧ (rightOf k p))) → (∀ (k : A), (knife k) → (∃ (p : A), (plate p) ∧
+      (rightOf k p))) → (uniqueBoth rightOf) → (Equinumerous knife plate) ∧ (numberExtension
+      knife) = (numberExtension plate) := by
+  intro A knife plate rightOf eachPlate eachKnife unique
+  have matching := (unrestricted knife plate).mpr ⟨rightOf,⟨eachKnife,eachPlate⟩,unique⟩
+  exact ⟨matching,equalNumberExtensions matching⟩
 
 /-- §73，原页86图式 H ψ F φ G。两条全域关系的合成仍然双向唯一。
 合成定义本身不必把中项限制在 F，两个覆盖前提已能给出符合 F 的见证。 -/
@@ -4148,18 +4242,20 @@ theorem emptyWitness {F : A → Prop} (h : ∀ x, ¬ F x) (G : A → Prop) :
   rw [unrestricted]
   exact ⟨cov,u,fun ⟨_,p,_⟩ => (cov _).mp p,fun e => ⟨Eq,(cov _).mpr e,u⟩⟩
 
-/-- §§76–78。只有一个对象时外延计数仍符合两项唯一性。
-一有前项零，却没有后继，故需要另证后继存在。 -/
-theorem oneObject :
-    let C := extensionCounting Unit
-    let k := C.count (fun x => x = ())
-    C.Next C.zero k ∧ (∀ n, ¬ C.Next k n) ∧ uniqueBoth C.Next := by
-  let C := extensionCounting Unit
-  refine ⟨C.singletonStep (),?_,fun _ _ _ => C.nextUnique,fun _ _ _ => C.previousUnique⟩
-  rintro n ⟨F,x,_,e,_⟩
-  have z : C.count (without F x) = C.zero :=
-    (C.zeroIff _).mpr (fun y p => p.2 (Subsingleton.elim y x))
-  exact (C.zeroIff _).mp (e.symm.trans z) () rfl
+/-- §78(5–6), pp. 91–92, using §§75–76, pp. 88–90. This combines items 5 and 6 of §78 with the
+absence of a predecessor of zero. It applies to any number of a concept. -/
+theorem immediatePredecessorExactlyOffZero :
+    ∀ (A : Type u) (B : Type v) (C : (Counting A B)), (uniqueBoth ((Counting.Next C))) ∧ (∀ (F : A
+      → Prop), (Counting.count C F) ≠ (Counting.zero C) ↔ (∃ (m : B), (Counting.Next C m
+      ((Counting.count C F))) ∧ (∀ (k : B), (Counting.Next C k ((Counting.count C F))) → k = m))) := by
+  intro A B C
+  refine ⟨⟨fun _ _ _ => C.nextUnique,fun _ _ _ => C.previousUnique⟩,fun F => ?_⟩
+  constructor
+  · intro h
+    obtain ⟨m,e⟩ := C.preceding F h
+    exact ⟨m,e,fun _ k => C.previousUnique k e⟩
+  · rintro ⟨m,e,_⟩ z
+    exact C.noBeforeZero (z ▸ e)
 
 end PhilosophyLean.Frege.Book.Correspondence
 
@@ -4284,20 +4380,14 @@ theorem twoReadings :
   have b := firstEven 1 2 (by decide) (by decide) rfl (by decide)
   exact ⟨⟨a.1,a.2.2⟩,fun h => Nat.not_succ_le_zero _ h.2.1,b.1,b.2.2⟩
 
-/-- §87 回读 §§3、17。若一棵树只用逻辑初始真理和获准的定义、推理，
-任何承认这些初始真理并保持两种过渡的解释都使结论成立。 -/
-theorem analyticApplication {P : Type u} (S : Calculus P) {p} (h : Analytic S p)
-    (v : P → Prop) (logic : ∀ q, S.logical q → v q)
-    (defn : ∀ q r, S.licenses q r → v q → v r)
-    (rule : ∀ q r s, S.combines q r s → v q → v r → v s) : v p := by
-  obtain ⟨t,good⟩ := h
-  apply Admission.conditionalize S v logic defn rule t
-  induction t with
-  | logic _ => exact True.intro
-  | observed _ => exact False.elim good
-  | special _ => contradiction
-  | define _ _ ih => exact ih good
-  | infer _ _ _ l r => exact ⟨l good.1,r good.2⟩
+/-- §9, p. 13, §§17, 87, pp. 23–24, 99. This restricts the measurements to whole units at a
+common scale. The arithmetic is independent of the empirical premise required for this
+particular application. -/
+theorem sevenMeasuresOfLiquid :
+    ∀ (A : Type u) (volume : A → Nat) (first second mixture : A), (volume first) = 5 → (volume
+      second) = 2 → ((volume mixture) = 7 ↔ (volume mixture) = (volume first) + (volume second)) := by
+  intro A volume first second mixture h k
+  rw [h,k]
 
 /-- §88，原页100–101，注103。限定“并列标志”为用给定的一元标志
 反复取交和并。与之前已经给出的二元关系作比较。 -/
@@ -4319,13 +4409,52 @@ theorem sameMarks {I : Type u} (test : I → B → Prop) (x y : B)
   | meet _ _ l r => exact and_congr l r
   | join _ _ l r => exact or_congr l r
 
-theorem newBoundary {I : Type u} (C : Counting A A) (test : I → A → Prop)
-    (same : ∀ i, test i C.zero ↔ test i (one C)) :
-    ¬ ∃ m : Marks I, ∀ x, satisfies test x m ↔ ∃ d, C.Next d x := by
-  rintro ⟨m,h⟩
-  have atOne := (h (one C)).mpr ⟨C.zero,C.singletonStep C.zero⟩
-  obtain ⟨_,e⟩ := (h C.zero).mp ((sameMarks test _ _ same m).mpr atOne)
-  exact C.noBeforeZero e
+def usedMark {I : Type u} (i : I) : Marks I → Prop
+  | .atom j => i = j
+  | .meet m n => usedMark i m ∨ usedMark i n
+  | .join m n => usedMark i m ∨ usedMark i n
+def boundaryAt (N : (A → Prop) → Prop) (x : A) (P : A → Prop) :=
+  ∀ U, N U → ∃ y, U y ∧ ¬(P y ↔ P x)
+
+/-- §88, pp. 99–101, p. 100 n. **. Frege’s geometrical comparison is rendered locally. At a
+boundary point membership varies in every neighbourhood. Finite intersection of neighbourhoods
+lets us combine two local constancy claims. -/
+theorem boundaryFromConstituentMarks :
+    ∀ (A I : Type u) (test : I → A → Prop) (N : (A → Prop) → Prop) (x : A) (m : (Marks I)), (∀ (U
+      V : A → Prop), (N U) → (N V) → (N (fun (y : A) => (U y) ∧ (V y)))) → (boundaryAt N x (fun (y
+      : A) => (satisfies test y m))) → (∃ (i : I), (usedMark i m) ∧ (boundaryAt N x ((test i)))) := by
+  intro A I test N x m inter
+  have split (P Q S : A → Prop) (preserve : ∀ y, (P y ↔ P x) → (Q y ↔ Q x) → (S y ↔ S x))
+      (h : boundaryAt N x S) : boundaryAt N x P ∨ boundaryAt N x Q := by
+    by_cases l : boundaryAt N x P
+    · exact Or.inl l
+    right
+    intro V hv
+    apply Classical.byContradiction
+    intro stable
+    apply l
+    intro U hu
+    obtain ⟨y,⟨a,b⟩,change⟩ := h _ (inter U V hu hv)
+    refine ⟨y,a,fun p => change (preserve y p ?_)⟩
+    exact Classical.byContradiction fun q => stable ⟨y,b,q⟩
+  induction m with
+  | atom i => exact fun h => ⟨i,rfl,h⟩
+  | meet m n l r =>
+    intro h
+    rcases split (fun y => satisfies test y m) (fun y => satisfies test y n)
+        (fun y => satisfies test y (.meet m n)) (fun _ => and_congr) h with a|b
+    · obtain ⟨i,u,v⟩ := l a
+      exact ⟨i,Or.inl u,v⟩
+    · obtain ⟨i,u,v⟩ := r b
+      exact ⟨i,Or.inr u,v⟩
+  | join m n l r =>
+    intro h
+    rcases split (fun y => satisfies test y m) (fun y => satisfies test y n)
+        (fun y => satisfies test y (.join m n)) (fun _ => or_congr) h with a|b
+    · obtain ⟨i,u,v⟩ := l a
+      exact ⟨i,Or.inl u,v⟩
+    · obtain ⟨i,u,v⟩ := r b
+      exact ⟨i,Or.inr u,v⟩
 
 end PhilosophyLean.Frege.Book.Series
 
@@ -4334,11 +4463,23 @@ open PhilosophyLean.Frege PhilosophyLean.Frege.Book
 universe u v
 variable {A : Type u} {B : Type v}
 
-/-- §§94、97、102。允许任意一种合格的辅助构造参与推理。
-若要对一切不含辅助项的结论都能消去该假设，恰须至少有一个见证。 -/
-theorem auxiliary (suitable : A → Prop) :
-    (∀ Q : Prop, (∀ x, suitable x → Q) → Q) ↔ ∃ x, suitable x :=
-  ⟨fun h => h _ (fun x p => ⟨x,p⟩),fun ⟨x,p⟩ _ f => f x p⟩
+/-- §§94, 97, 102, pp. 105–106, 108, 112, Euclid I.18. For a fixed triangle with AC longer
+than AB take the cut and the joining line as existence premises. The angle facts are also
+premises. Only the use of the two constructions and the comparison are proved here. -/
+theorem euclidCutAndJoin :
+    ∀ (P L M V : Type u) (A B C : P) (between : P → P → P → Prop) (length : P → P → M) (joins : L
+      → P → P → Prop) (angle : P → P → P → V) (larger : V → V → Prop), (∃ (D : P), (between A D C)
+      ∧ (length A D) = (length A B)) → (∀ (D : P), (between A D C) → (∃ (l : L), (joins l B D))) →
+      (∀ (D : P) (l : L), (between A D C) → (joins l B D) → (length A D) = (length A B) → (angle A
+      B D) = (angle A D B)) → (∀ (D : P) (l : L), (between A D C) → (joins l B D) → (larger
+      ((angle A D B)) ((angle A C B))) ∧ (larger ((angle A B C)) ((angle A B D)))) → (∀ (x y z :
+      V), (larger x y) → (larger y z) → (larger x z)) → (larger ((angle A B C)) ((angle A C B))) := by
+  intro P L M V A B C between length joins angle larger cut connect bases compare trans
+  obtain ⟨D,onAC,eq⟩ := cut
+  obtain ⟨l,bd⟩ := connect D onAC
+  obtain ⟨exterior,part⟩ := compare D l onAC bd
+  rw [bases D l onAC bd eq] at part
+  exact trans _ _ _ part exterior
 
 /-- §96。即便容许扩域，只要保留 1+1=2、2+1≠1 和结合律，
 两式便不能同有一解。无需假定全域有唯一的减法。 -/
@@ -4350,11 +4491,21 @@ theorem conflictingExtension (add : A → A → A) (u d : A)
   apply three
   rw [← h,assoc,twice,k]
 
-/-- 放弃 2+1≠1 后按模二相加。此时符号 2 等于零，已改变旧等式的解释。 -/
-theorem paritySolution :
-    (∀ x y z, Bool.xor (Bool.xor x y) z = Bool.xor x (Bool.xor y z)) ∧
-    Bool.xor true true = false ∧ ∃ x, Bool.xor x true = false ∧ Bool.xor x false = true :=
-  ⟨by intro x y z; cases x <;> cases y <;> cases z <;> rfl,rfl,true,rfl,rfl⟩
+def coordinateSum (plus : A → A → A) (z w : A × A) :=
+  (plus z.1 w.1, plus z.2 w.2)
+
+/-- §96, pp. 107–108, cf. §§100–101, pp. 110–111. The contradiction uses associativity, one
+plus one equals two, and two plus one differs from one. No assumption about a choice of square
+root is involved. -/
+theorem simultaneousComplexSums :
+    ∀ (K : Type u) (plus : K → K → K) (zero one two : K), (plus one one) = two → (plus two one) ≠
+      one → (∀ (a b c : K), (plus ((plus a b)) c) = (plus a ((plus b c)))) → ¬(∃ (z : K × K),
+      (coordinateSum plus z ((one , zero))) = (two , zero) ∧ (coordinateSum plus z ((two , zero)))
+      = (one , zero)) := by
+  intro K plus zero one two eq ne assoc
+  rintro ⟨z,h,k⟩
+  exact conflictingExtension plus one two eq ne assoc
+    ⟨z.1,congrArg Prod.fst h,congrArg Prod.fst k⟩
 
 /-- §§98–99。将单值逆运算强化成在全域上每个右平移都可唯一逆解。
 这里预先给出整数域，考察运算的确定性。 -/
@@ -5222,126 +5373,123 @@ theorem representable : (∃ E : A → Bundle A, Represents E) ↔ ObjectModel.E
     exact ⟨fromCount C,fun F =>
       ⟨C.count F,(readBack _ _ _).mpr rfl,fun _ h => ((readBack _ _ _).mp h).symm⟩⟩
 
-/- 在 Nat 域检验一种较大的许可范围。用第 i 位表示是否收进原模型
-sameDomain 的第 i 个等数类。这里的 i 是旧编码，0 对应无限数，1 对应零。 -/
-open ObjectModel
+/-- §§68, 107, pp. 79–80, 117. In the reverse construction a plays the role of the common
+number. Its identity is fixed by any one concept in the family. -/
+theorem membersOfACountedFamily :
+    ∀ (A : Type u) (C : (Counting A A)) (a : A) (F : A → Prop), (fromCount C a F) → (∀ (H : A →
+      Prop), (fromCount C a H) ↔ (Equinumerous H F)) := by
+  intro A C a F h H
+  exact Iff.of_eq (congrFun ((readBack C F a).mpr h) H)
 
-noncomputable def readBits (a : Nat) : Bundle Nat :=
-  fun F => a.testBit (sameDomain.count F) = true
-
-theorem bitPosition (i j : Nat) : Nat.testBit (2^i) j = true ↔ j = i := by
-  have e := Nat.testBit_mul_pow_two (i := i) (a := 1) (j := j)
-  rw [Nat.mul_one] at e
-  rw [e, Bool.and_eq_true, decide_eq_true_eq]
+/-- §68, p. 80, §107, p. 117. Each candidate F can be checked against the same criterion. This
+spells out the condition for the given object to be among the values of this count. -/
+theorem extensionsFromTheCount :
+    ∀ (A : Type u) (C : (Counting A A)) (a : A), (∃ (F : A → Prop), (fromCount C a) =
+      (numberExtension F)) ↔ (∃ (F : A → Prop), (Counting.count C F) = a) := by
+  intro A C a
   constructor
-  · rintro ⟨h,t⟩
-    cases sub : j-i with
-    | zero => omega
-    | succ k =>
-      rw [sub,Nat.testBit_succ,show (1:Nat)/2 = 0 from rfl,Nat.zero_testBit] at t
-      contradiction
-  · rintro rfl
-    exact ⟨Nat.le_refl _,by rw [Nat.sub_self,Nat.testBit_one_zero]⟩
-
-theorem readOnly (F : Nat → Prop) :
-    readBits (2 ^ sameDomain.count F) = numberExtension F := by
-  exact funext fun H => propext ((bitPosition _ _).trans (sameDomain.criterion H F))
-
-theorem differentBits {a b : Nat} (h : readBits a = readBits b) : a = b := by
-  apply Nat.eq_of_testBit_eq
-  intro i
-  obtain ⟨F,e⟩ := everyObjectIsNumber i
-  rw [← e]
-  exact Bool.eq_iff_iff.mpr (Iff.of_eq (congrFun h F))
-
-theorem bitModel : Represents readBits := by
-  intro F
-  exact ⟨_,readOnly F,fun _ h => differentBits (h.trans (readOnly F).symm)⟩
-
-/-- 单个数外延、有限并和空并共用同一成员解释。 -/
-noncomputable def pack : List (Nat → Prop) → Nat
-  | [] => 0
-  | F :: L => (2 ^ sameDomain.count F) ||| pack L
-
-theorem finiteUnions (L : List (Nat → Prop)) (H : Nat → Prop) :
-    readBits (pack L) H ↔ ∃ F, F ∈ L ∧ Equinumerous H F := by
-  induction L with
-  | nil => simp [readBits,pack]
-  | cons F L ih =>
-    change (((2 ^ sameDomain.count F) ||| pack L).testBit (sameDomain.count H) = true) ↔ _
-    rw [Nat.testBit_or, Bool.or_eq_true, bitPosition, sameDomain.criterion]
-    change Equinumerous H F ∨ readBits (pack L) H ↔ _
-    rw [ih]
-    constructor
-    · rintro (h | ⟨G,m,e⟩)
-      · exact ⟨F,List.mem_cons_self _ _,h⟩
-      · exact ⟨G,List.mem_cons_of_mem _ m,e⟩
-    · rintro ⟨G,m,e⟩
-      rcases List.mem_cons.mp m with rfl | h
-      · exact Or.inl e
-      · exact Or.inr ⟨G,h,e⟩
-
-/-- §69 的非数例，零与一的数外延之并严格包含零的数外延。 -/
-theorem largerThanZero :
-    let F := fun n : Nat => n ≠ n
-    let G := fun n : Nat => n = 0
-    let a := pack [F,G]
-    (∀ H, numberExtension F H → readBits a H) ∧
-    readBits a G ∧ ¬ numberExtension F G ∧ ¬ IsNumber (readBits a) := by
-  intro F G a
-  have inF (H) (e : Equinumerous H F) := (finiteUnions [F,G] H).mpr ⟨F,by simp,e⟩
-  have inG : readBits a G := (finiteUnions [F,G] G).mpr
-    ⟨G,by simp,(sameDomain.criterion G G).mp rfl⟩
-  have d : ¬ numberExtension F G := fun h =>
-    ((sameDomain.zeroIff G).mp ((sameDomain.criterion G F).mpr h)) 0 rfl
-  refine ⟨inF,inG,d,?_⟩
-  rintro ⟨J,e⟩
-  have h : Equinumerous F J := (Iff.of_eq (congrFun e F)).mpr
-    (inF F ((sameDomain.criterion F F).mp rfl))
-  exact d ((Iff.of_eq (congrFun ((equalNumberExtensions h).trans e) G)).mpr inG)
-
-/-- 若把上述许可扩充到任意并，只取正的旧代码即已过多。
-每个被选中的类都是某一有限数的外延，外延中成员的身份只与等数有关。 -/
-theorem arbitraryUnionsFail (E : Nat → Bundle Nat) :
-    ¬ ∀ I : Nat → Prop, ∃ a, ∀ F,
-      E a F ↔ ∃ n, I n ∧ sameDomain.count F = n+1 := by
-  intro all
-  let D := fun n => ¬ ∃ G, sameDomain.count G = n+1 ∧ E n G
-  obtain ⟨a,h⟩ := all D
-  have avoid : D a := by
-    rintro ⟨G,e,m⟩
-    obtain ⟨n,d,g⟩ := (h G).mp m
-    have eq := Nat.succ.inj (g.symm.trans e)
-    subst n
-    exact d ⟨G,e,m⟩
-  obtain ⟨F,e⟩ := everyObjectIsNumber (a+1)
-  exact avoid ⟨F,e,(h F).mpr ⟨a,avoid,e⟩⟩
-
-/-- 即使两套读法表示的外延完全相同，若不固定读法，仍未解决恺撒疑难。 -/
-theorem sameExtentsDifferentObject :
-    ∃ E : Nat → Bundle Nat, Represents E ∧
-      (∀ H, (∃ a, E a = H) ↔ ∃ a, readBits a = H) ∧
-      E 0 = numberExtension (fun n : Nat => n ≠ n) ∧ ¬ IsNumber (readBits 0) := by
-  let p := swap 0 2
-  have inv (n) : p (p n) = n := swapTwice _ _ _
-  refine ⟨fun n => readBits (p n),?_,?_,?_,?_⟩
-  · intro F
-    obtain ⟨a,h,k⟩ := bitModel F
-    refine ⟨p a,(congrArg readBits (inv a)).trans h,?_⟩
-    intro b hb
-    exact (inv b).symm.trans (congrArg p (k _ hb))
-  · intro H
-    exact ⟨fun ⟨a,h⟩ => ⟨p a,h⟩,fun ⟨a,h⟩ => ⟨p a,(congrArg readBits (inv a)).trans h⟩⟩
-  · have h := readOnly (fun n : Nat => n ≠ n)
-    change readBits (2 ^ sameDomain.zero) = _ at h
-    rw [zeroCode] at h
-    have e : p 0 = 2 := by simp [p,swap]
-    change readBits (p 0) = _
-    rw [e]
-    exact h
   · rintro ⟨F,h⟩
-    have m : readBits 0 F := (Iff.of_eq (congrFun h F)).mp ((sameDomain.criterion F F).mp rfl)
-    simp [readBits] at m
+    exact ⟨F,(readBack C F a).mp h⟩
+  · rintro ⟨F,h⟩
+    exact ⟨F,(readBack C F a).mpr h⟩
+
+/-- §§68, 107, pp. 79–80, 117. The existence qualification matters for objects to which no
+concept is assigned. For an actual common member both equalities concern the very same count. -/
+theorem aCommonConceptDeterminesTheNumber :
+    ∀ (A : Type u) (C : (Counting A A)) (a b : A), (∃ (F : A → Prop), (fromCount C a F) ∧
+      (fromCount C b F)) ↔ a = b ∧ (∃ (F : A → Prop), (Counting.count C F) = a) := by
+  intro A C a b
+  constructor
+  · rintro ⟨F,h,k⟩
+    exact ⟨Eq.trans (Eq.symm h) k,F,h⟩
+  · rintro ⟨rfl,F,h⟩
+    exact ⟨F,h,h⟩
+
+/-- §§68–69, pp. 79–81, §107, p. 117. The representative is recovered by applying the count to
+F. If a second object represents the same extension, both families contain F, which forces the
+two objects to coincide. -/
+theorem numberExtensionsHaveRepresentatives :
+    ∀ (A : Type u) (C : (Counting A A)), (Represents ((fromCount C))) ∧ (∀ (F : A → Prop) (a : A),
+      (fromCount C a) = (numberExtension F) ↔ (Counting.count C F) = a) := by
+  intro A C
+  refine ⟨fun F => ?_,readBack C⟩
+  refine ⟨C.count F,(readBack C F _).mpr rfl,fun b hb => ?_⟩
+  exact ((aCommonConceptDeterminesTheNumber A C b (C.count F)).mp
+    ⟨F,(readBack C F b).mp hb,rfl⟩).1
+
+/-- §§68–69, pp. 79–81. For the reverse implication choose a member F. Mutual equinumerosity
+and closure identify all and only the concepts equinumerous with F. -/
+theorem whichFamiliesAreNumbers :
+    ∀ (A : Type u) (family : (A → Prop) → Prop), (∃ (F : A → Prop), family = (numberExtension F))
+      ↔ (∃ (F : A → Prop), (family F)) ∧ (∀ (F G : A → Prop), (family F) → (family G) →
+      (Equinumerous F G)) ∧ (∀ (F G : A → Prop), (family F) → (Equinumerous F G) → (family G)) := by
+  intro A family
+  let C := extensionCounting A
+  constructor
+  · rintro ⟨F,rfl⟩
+    refine ⟨⟨F,(C.criterion F F).mp rfl⟩,?_,?_⟩
+    · intro G H g h
+      exact (C.criterion G H).mp (((C.criterion G F).mpr g).trans ((C.criterion H F).mpr h).symm)
+    · intro G H g h
+      exact (C.criterion H F).mp (((C.criterion G H).mpr h).symm.trans ((C.criterion G F).mpr g))
+  · rintro ⟨⟨F,hF⟩,same,closed⟩
+    refine ⟨F,funext fun G => propext ⟨fun h => same G F h hF,fun h => ?_⟩⟩
+    exact closed F G hF ((C.criterion F G).mp ((C.criterion G F).mpr h).symm)
+
+/-- §69, p. 81, using §§74–77, pp. 87–90. The union contains a concept with no instances and a
+concept with one instance. Those two concepts are not equinumerous, violating the condition in
+§69. -/
+theorem extensionContainingZeroAndOne :
+    ∀ (A : Type u) (a : A), let Z : A → Prop := fun (x : A) => x ≠ x; let U : A → Prop := fun (x :
+      A) => x = a; let E : (A → Prop) → Prop := fun (H : A → Prop) => (numberExtension Z H) ∨
+      (numberExtension U H); (∀ (H : A → Prop), (numberExtension Z H) → (E H)) ∧ (E U) ∧
+      ¬numberExtension Z U ∧ ¬(∃ (F : A → Prop), E = (numberExtension F)) := by
+  intro A a
+  let Z := fun x : A => x ≠ x
+  let U := fun x : A => x = a
+  let C := extensionCounting A
+  have z : Equinumerous Z Z := (C.criterion Z Z).mp rfl
+  have u : Equinumerous U U := (C.criterion U U).mp rfl
+  have ne : ¬ Equinumerous U Z := fun h => (C.zeroIff U).mp ((C.criterion U Z).mpr h) a rfl
+  refine ⟨fun _ => Or.inl,Or.inr u,ne,?_⟩
+  intro h
+  exact ne (((whichFamiliesAreNumbers A _).mp h).2.1 U Z (Or.inr u) (Or.inl z))
+
+/-- §69, pp. 80–81. The two directions of inclusion use the same result of §69. Containment
+between number extensions entails equality. -/
+theorem properExtentIsNotANumber :
+    ∀ (A : Type u) (F : A → Prop) (E : (A → Prop) → Prop), ((∀ (H : A → Prop), (numberExtension F
+      H) → (E H)) ∨ (∀ (H : A → Prop), (E H) → (numberExtension F H))) → E ≠ (numberExtension F) →
+      ¬(∃ (G : A → Prop), E = (numberExtension G)) := by
+  intro A F E inclusion different
+  rintro ⟨G,rfl⟩
+  apply different
+  rcases inclusion with left|right
+  · exact ((Measure.inclusionCollapses G F).mp left).symm
+  · exact (Measure.inclusionCollapses F G).mp right
+
+/-- §107, p. 117, using §§68–69, pp. 79–81. This expresses the negative mixed judgment by
+giving a witness to disagreement. The implication from inequality to a distinguishing member
+uses classical logic. -/
+theorem unequalByMembership :
+    ∀ (A : Type u) (E : A → (A → Prop) → Prop) (a : A) (F : A → Prop), (numberExtension F) ≠ (E a)
+      ↔ (∃ (H : A → Prop), ((Equinumerous H F) ∧ ¬E a H) ∨ ((E a H) ∧ ¬Equinumerous H F)) := by
+  intro A E a F
+  constructor
+  · intro diff
+    apply Classical.byContradiction
+    intro no
+    apply diff
+    funext H
+    apply propext
+    constructor
+    · exact fun h => Classical.byContradiction fun k => no ⟨H,Or.inl ⟨h,k⟩⟩
+    · exact fun h => Classical.byContradiction fun k => no ⟨H,Or.inr ⟨h,k⟩⟩
+  · rintro ⟨H,h⟩ e
+    have same := Iff.of_eq (congrFun e H)
+    rcases h with ⟨l,r⟩|⟨l,r⟩
+    · exact r (same.mp l)
+    · exact r (same.mpr l)
 
 end PhilosophyLean.Frege.Book.ExtensionTest
 
@@ -5353,10 +5501,8 @@ https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#pag
 参校 Heck, A Note on the Major Results of Begriffsschrift, §2，
 https://rkheck.frege.org/philosophy/pdf/notes/begriffsschrift.pdf#page=5 。
 
-以下按所引编号重建实质推导，保留严格跟随、含起点的系列及两处谓词代入。
-line 是早期简证的内部标签。若干处取的是别号的结论或额外引理，尤其是
-82、102、105、107、110、111、113、128。按原式查阅请用下文 Original133.n
-和 notes/Replay.md。这里另用相等替换、全称引入与消去、经典反证等。
+这里译写系列论的主要推断。字母、同一式两端及条件次序有时重排。
+逐式的条件次序见下文 Original133.n。字母代入、记号与推演步骤见 notes/Replay.md。
 -/
 namespace PhilosophyLean.Frege.Book.Begriffsschrift
 universe u
@@ -5400,15 +5546,21 @@ theorem line77 (p : Follows R x y) (step : Hereditary R P) (start : First R x P)
 theorem line81 (p : Follows R x y) (step : Hereditary R P) (base : P x) :
     P y := line77 p step (inheritance.mp step x base)
 
-theorem line82 {h g : Prop} (base : h) : EitherOf h g :=
-  fun denied => False.elim (denied base)
+/-- Begriffsschrift §27, p. 64, (82), shortened derivation. Formula (82) inserts a condition a
+that implies P at x. Formula (83) uses h at x in this position and substitutes the whole
+conditional property. -/
+theorem supplyTheInitialProperty82 :
+    ∀ (A : Type u) (R : A → A → Prop) (x y : A) (P : A → Prop) (a : Prop), (a → (P x)) →
+      (Hereditary R P) → a → (Follows R x y) → (P y) := by
+  intro A R x y P a start step given after
+  exact line81 after step (start given)
 
-/-- 式 83，原页 65。只要求析取整体遗传。上行 line82 是式 36 的用法。
-原页 86 将 h、g 换成方向相反、强弱有别的系列关系。 -/
+/-- 式 83，原页 65。起点有 h，按式 36 推出复合性质在起点成立。 -/
 theorem line83 (h g : A → Prop)
     (step : Hereditary R (fun t => EitherOf (h t) (g t)))
     (p : Follows R x y) (hx : h x) : EitherOf (h y) (g y) :=
-  line81 (P := fun t => EitherOf (h t) (g t)) p step (line82 hx)
+  supplyTheInitialProperty82 A R x y (fun t => EitherOf (h t) (g t)) (h x)
+    (fun a no => False.elim (no a)) step hx p
 
 /-- 式 85–88，原页 66–67。在定义内部多走一步，保留任意的 P 作参数。 -/
 theorem line88 (e : R y z) (p : Follows R x y) (step : Hereditary R P)
@@ -5424,41 +5576,73 @@ theorem line92 (e : R y z) (same : x = y) : Follows R x z :=
 theorem line96 (e : R y z) (p : Follows R x y) : Follows R x z :=
   fun _ first step => line88 e p step first
 
-/-- 式 99–102，原页 71–72。排除严格跟随时，含起点的关系只剩同一。 -/
-theorem line102 (e : R y z) (w : Weak R x y) (no : ¬ Follows R x y) :
-    Follows R x z := line92 e (w no)
-
-/-- 合并式 102 的两支（原页 72）。下文 line107 用式 106（原页 73）。 -/
-theorem line105 (e : R y z) (w : Weak R x y) : Follows R x z := by
+/-- Begriffsschrift §29, pp. 72–73, (102), shortened derivation. Both cases of formula (102)
+are used. If y already follows x, append a step by (96). Otherwise y coincides with x and (92)
+applies. -/
+theorem stepInside102 :
+    ∀ (A : Type u) (R : A → A → Prop) (x y z : A), (Weak R x y) → (R y z) → (Follows R x z) := by
+  intro A R x y z member step
   by_cases p : Follows R x y
-  · exact line96 e p
-  · exact line102 e w p
+  · exact line96 step p
+  · exact line92 step (member p)
 
-theorem line107 (p : Follows R x z) : Weak R x z := line82 p
+/-- Begriffsschrift §30, p. 73, (105), shortened derivation. This contracts the left side of
+formula (99). Symmetry of identity is needed here only because the short proof writes the
+identity in reverse order. -/
+theorem foldWeak105 :
+    ∀ (A : Type u) (R : A → A → Prop) (x z : A), (¬Follows R x z → z = x) → (Weak R x z) := by
+  intro A R x z recover denied
+  exact (recover denied).symm
+
+/-- Begriffsschrift §30, pp. 73–74, (106)–(107), shortened derivation. Use the implication in
+(106) by applying (105) to the consequence that follows on denying a given strict follower.
+Formula (107) still has the entire inference to strict following as an antecedent. -/
+theorem changeConclusion107 :
+    ∀ (A : Type u) (R : A → A → Prop) (x y z : A), ((Weak R x y) → (R y z) → (Follows R x z)) →
+      (Weak R x y) → (R y z) → (Weak R x z) := by
+  intro A R x y z strict member step
+  have h := strict member step
+  exact foldWeak105 A R x z (fun no => False.elim (no h))
 
 theorem line108 (e : R y z) (w : Weak R x y) : Weak R x z :=
-  line107 (line105 e w)
+  changeConclusion107 A R x y z (stepInside102 A R x y z) w e
 
 /-- 式 109，原页 74。含起点的系列本身是可代入的遗传性质。 -/
 theorem line109 (R : A → A → Prop) (m : A) : Hereditary R (Weak R m) :=
   inheritance.mpr fun _ w _ e => line108 e w
 
-theorem line110 (e : R x z) (no : ¬ Weak R m z) : ¬ Weak R m x :=
-  fun w => no (line108 e w)
+/-- Begriffsschrift §30, p. 75, (110), shortened derivation. Formula (109) gives the
+hereditary property. Apply (77) at m with the first layer based at y. In (124), single-
+valuedness will supply that first layer. -/
+theorem transferMembership110 :
+    ∀ (A : Type u) (R : A → A → Prop) (x y m : A), (First R y ((Weak R x))) → (Follows R y m) →
+      (Weak R x m) := by
+  intro A R x y m first after
+  exact line77 after (line109 R x) first
 
-/-- 对应第 75 页式 111 中从系列内推进的一路。line110 另取了 108 的逆否。
-原式 110 用于 124。下文 line113 是 112 加对称性，原式 113 另有前件。 -/
-theorem line111 (e : R x z) (d : Comparable R m x) (no : ¬ Follows R x m) :
-    Weak R m z :=
-  Classical.byContradiction fun out => line110 e out (d no)
+/-- Begriffsschrift §30, p. 75, (111), shortened derivation. The last two clauses form the
+comparison of z with m. Formula (108) already supplies membership, so (111) can add the
+negative antecedent by the rule in (1). -/
+theorem compareFromMembership111 :
+    ∀ (A : Type u) (R : A → A → Prop) (x z m : A), (Weak R m x) → (R x z) → ¬Follows R z m → (Weak
+      R m z) := by
+  intro A R x z m member step _
+  exact line108 step member
 
 theorem line112 (h : x = y) : Weak R x y := fun _ => h
-theorem line113 (h : x = y) : Weak R y x := line112 h.symm
+/-- Begriffsschrift §30, p. 76, (113), shortened derivation. Here the antecedent later
+supplied by (104) is retained as a whole. Use (112) to turn its identity conclusion into the
+required membership. -/
+theorem reversedMembership113 :
+    ∀ (A : Type u) (R : A → A → Prop) (z m : A), ((Weak R z m) → ¬Follows R z m → z = m) → (Weak R
+      z m) → ¬Follows R z m → (Weak R m z) := by
+  intro A R z m getEq member denied
+  exact line112 (getEq member denied).symm
 
 /-- 式 114，原页 76–77。已知 m 在以 z 为首的系列中。若不严格在 z 之后，
 用同一的对称性把两端倒转。 -/
 theorem line114 (h : Weak R z m) : Comparable R m z :=
-  fun no => line113 (h no)
+  reversedMembership113 A R z m (fun w no => w no) h
 
 /-- 式 115–120，原页 77–78。eindeutig 限制两个可能的输出，无存在要求。 -/
 theorem line120 (u : Unique R) (e : R x z) (a : R x y) : z = y :=
@@ -5467,10 +5651,9 @@ theorem line120 (u : Unique R) (e : R x z) (a : R x y) : z = y :=
 theorem line122 (u : Unique R) (e : R x z) : First R x (Weak R z) :=
   fun _ a => line112 (line120 u e a)
 
-/-- 式 123–124，原页 79–80。把式 77 的性质指定为“在以 z 为首的系列中”。
-式 122 给第一层，式 109 给遗传性。 -/
+/-- 式 123–124，原页 79–80。式 122 给出第一层，用 110 传至 m。 -/
 theorem line124 (e : R x z) (u : Unique R) (p : Follows R x m) : Weak R z m :=
-  line77 p (line109 R z) (line122 u e)
+  transferMembership110 A R z x m (line122 u e) p
 
 theorem line125 (e : R x z) (u : Unique R)
     (pass : Weak R z m → Comparable R m z) (p : Follows R x m) :
@@ -5482,118 +5665,157 @@ theorem line126 (e : R x z) (u : Unique R) (p : Follows R x m) :
 theorem line127 (e : R x z) (u : Unique R) (no : ¬ Follows R z m)
     (p : Follows R x m) : Weak R m z := line126 e u p no
 
-/-- 式 128 见原页 83，用到原页 50 的式 51。此处另取一般的排中分情况法。 -/
-theorem byCases51 {a b : Prop} (yes : a → b) (no : ¬ a → b) : b := by
-  by_cases h : a
-  · exact yes h
-  · exact no h
+/-- Begriffsschrift, p. 50, (51), cf. §31, p. 83, (128). The fourth premise is the form of
+disjunction Frege uses in comparison. Formula (128) takes a to be single-valuedness. The
+shorter proof uses a classical split on b. -/
+theorem combineUnderA51 :
+    ∀ (a b c d : Prop), (a → b → c) → (d → c) → a → (¬b → d) → c := by
+  intro a b c d first second given other
+  by_cases hb : b
+  · exact first given hb
+  · exact second (other hb)
 
-theorem line128 (e : R x z) (u : Unique R) (no : ¬ Follows R z m)
-    (other : ¬ Follows R x m → Weak R m z) : Weak R m z :=
-  byCases51 (line127 e u no) other
+/-- Begriffsschrift §31, p. 83, (128), shortened derivation. In formula (51) take b as m
+following x, d as membership of x in the series beginning with m, and c as the conditional
+from the direct step to comparison. Formula (127) supplies the first route. -/
+theorem combineComparisons128 :
+    ∀ (A : Type u) (R : A → A → Prop) (x z m : A), ((Weak R m x) → (R x z) → (Comparable R m z)) →
+      (Unique R) → (Comparable R m x) → (R x z) → (Comparable R m z) := by
+  intro A R x z m second
+  exact combineUnderA51 (Unique R) (Follows R x m) (R x z → Comparable R m z) (Weak R m x)
+    (fun u after step no => line127 step u no after) second
 
 theorem line129 (e : R x z) (u : Unique R) (d : Comparable R m x) :
-    Comparable R m z := fun no => line128 e u no (line111 e d)
+    Comparable R m z := combineComparisons128 A R x z m
+      (compareFromMembership111 A R x z m) u d e
 
-/-- 式 130–131，原页 84–85。改排条件，普遍化两个对象位置。 -/
-theorem line130 (u : Unique R) (d : Comparable R m x) :
-    First R x (Comparable R m) := fun _ e => line129 e u d
+/-- Begriffsschrift §31, p. 84, (130), shortened derivation. Generalize the two argument
+positions in formula (129). The initial implication is left for the application of (75) in the
+next step. -/
+theorem collectComparison130 :
+    ∀ (A : Type u) (R : A → A → Prop) (m : A), ((∀ (x : A), (Comparable R m x) → (First R x
+      ((Comparable R m)))) → (Hereditary R ((Comparable R m)))) → (Unique R) → (Hereditary R
+      ((Comparable R m))) := by
+  intro A R m collect single
+  exact collect (fun _ given _ step => line129 step single given)
 
 theorem line131 (u : Unique R) (m : A) : Hereditary R (Comparable R m) :=
-  inheritance.mpr fun _ d => line130 u d
+  collectComparison130 A R m inheritance.mpr u
 
-/-- 式 132–133，原页 86。固定 m，沿从 x 到 y 的严格跟随传递整个析取。 -/
-theorem line132 (u : Unique R) (m : A)
-    (useStep : Hereditary R (Comparable R m) → Follows R x y →
-       Follows R x m → Comparable R m y) :
-    Follows R x y → Follows R x m → Comparable R m y :=
-  useStep (line131 u m)
+/-- Begriffsschrift §31, p. 86, (132), shortened derivation. Formula (131) supplies heredity.
+Formula (132) retains the conditional that (83) supplies at the final step, with m following x
+before y following x. -/
+theorem insertHeredity132 :
+    ∀ (A : Type u) (R : A → A → Prop) (x y m : A), ((Hereditary R ((Comparable R m))) → (Follows R
+      x m) → (Follows R x y) → (Comparable R m y)) → (Unique R) → (Follows R x m) → (Follows R x
+      y) → (Comparable R m y) := by
+  intro A R x y m useStep single
+  exact useStep (line131 single m)
 
 theorem line133 (u : Unique R) (py : Follows R x y) (pm : Follows R x m) :
     Comparable R m y :=
-  line132 u m (line83 (fun t => Follows R t m) (Weak R m)) py pm
+  insertHeredity132 A R x y m
+    (fun step a b => line83 (fun t => Follows R t m) (Weak R m) step b a) u pm py
 
 theorem reading1884 (u : Unique R) (pm : Follows R x m) (py : Follows R x y) :
     Follows R y m ∨ y = m ∨ Follows R m y :=
   comparisonMeaning.mp (line133 u py pm)
 
-/-- 自环使三支同时成立。原文“或”不蕴涵互斥。 -/
-theorem simultaneous (C : Counting A A) :
-    let k := C.count C.Finite
-    Follows C.Next k k ∧ k = k ∧ Follows C.Next k k := by
-  have p := line91 (infiniteCount C).1
-  exact ⟨p,rfl,p⟩
+/-- §§83–84, pp. 96–97, cf. §91, p. 103. Section 84 specifies the meaning of the equation with
+infinity-one by two-way matching. The remaining two conjuncts record what the argument about
+the number of finite numbers has already established. -/
+theorem numberOfFiniteNumbers :
+    ∀ (A : Type u) (C : (Counting A A)) (F : A → Prop), (Equinumerous F ((Counting.Finite C))) ↔
+      (Counting.count C F) = (Counting.count C ((Counting.Finite C))) ∧ (Follows ((Counting.Next
+      C)) ((Counting.count C F)) ((Counting.count C F))) ∧ ¬(Counting.Finite C ((Counting.count C
+      F))) := by
+  intro A C F
+  constructor
+  · intro pair
+    have eq := (C.criterion _ _).mpr pair
+    rw [eq]
+    exact ⟨rfl, line91 (infiniteCount C).1, (infiniteCount C).2⟩
+  · exact fun h => (C.criterion _ _).mp h.1
 
-/- 解释者的限制量化试验。将式 76 的全体谓词改成给定谓词族，
-比较只允许式 124 所需的代入、再允许式 133 所需的代入这两种情形。 -/
-def After (allowed : (A → Prop) → Prop) (R : A → A → Prop) (x y : A) :=
-  ∀ P, allowed P → First R x P → Hereditary R P → P y
-def Start (allowed : (A → Prop) → Prop) (R : A → A → Prop) (x y : A) :=
-  x = y ∨ After allowed R x y
-def Compare (allowed : (A → Prop) → Prop) (R : A → A → Prop) (m t : A) :=
-  After allowed R t m ∨ Start allowed R m t
+/-- Begriffsschrift §24, pp. 55–58, (69). The two letters in Frege’s example are ordered so
+that the second person is a child of the first. This unpacks the abbreviation in (69) using
+the example on p. 58. -/
+theorem humanityIsHereditary :
+    ∀ (A : Type u) (child : A → A → Prop) (human : A → Prop), (Hereditary child human) ↔ (∀ (m n :
+      A), (human m) → (child m n) → (human n)) := by
+  intro A child human
+  rw [inheritance]
+  exact ⟨fun h m n hm e => h m hm n e,fun h m hm n e => h m n hm e⟩
 
-variable {D : (A → Prop) → Prop}
+open PhilosophyLean.Frege.Book.Concepts
+def takeBean (pile rest : A → Prop) : Prop := ∃ a, pile a ∧ rest = without pile a
 
-theorem keepStart (D : (A → Prop) → Prop) (R : A → A → Prop) (m : A) :
-    Hereditary R (Start D R m) := by
-  intro a b h e
-  right
-  intro P hP first step
-  rcases h with rfl | p
-  · exact first b e
-  · exact step a b (p P hP first step) e
-
-theorem restricted124 (u : Unique R) (e : R x z) (lic : D (Start D R z))
-    (p : After D R x m) : Start D R z m :=
-  p _ lic (fun _ a => Or.inl (u _ _ _ e a)) (keepStart D R z)
-
-theorem restricted133 (u : Unique R) (starts : ∀ z, D (Start D R z))
-    (both : D (Compare D R m)) (pm : After D R x m) (py : After D R x y) :
-    Compare D R m y := by
-  have step : Hereditary R (Compare D R m) := by
-    intro a b d e
-    rcases d with p | w
-    · rcases restricted124 u e (starts b) p with eq | q
-      · exact Or.inr (Or.inl eq.symm)
-      · exact Or.inl q
-    · exact Or.inr (keepStart D R m _ _ w e)
-  exact py _ both (inheritance.mp step x (Or.inl pm)) step
-
-inductive Point where
-  | stem | left | right
-open Point
-
-def loopOnly (a b : Point) := a = stem ∧ b = stem
-def tests (P : Point → Prop) := P stem → ∀ t, P t
-
-theorem limitedAfter (a b : Point) :
-    After tests loopOnly a b ↔ a = stem := by
+/-- Begriffsschrift §27, p. 64, after (81). The clause ‘and nothing else’ on p. 64 requires
+equality of the remainder with the collection obtained by removal. The order of the list
+merely specifies a bean to be taken away. -/
+theorem discardNamedBean :
+    ∀ (A : Type u) (a : A) (xs : (List A)), ¬entries xs a → (takeBean ((entries ((List.cons a
+      xs)))) ((entries xs))) := by
+  intro A a xs fresh
+  refine ⟨a,Or.inl rfl,?_⟩
+  funext b
+  apply propext
   constructor
   · intro h
-    by_cases e : a = stem
-    · exact e
-    · exact False.elim (h (fun _ => False) (fun h _ => h)
-        (fun _ e' => e e'.1) (fun _ _ h _ => h))
-  · rintro rfl P all first _
-    exact all (first stem ⟨rfl,rfl⟩) b
+    exact ⟨Or.inr h,fun e => fresh (e ▸ h)⟩
+  · rintro ⟨same|h,diff⟩
+    · exact False.elim (diff same)
+    · exact h
 
-/-- 自环之外的两点都被误计为严格后项，彼此却无从到达。
-每个含起点的系列仍获准代入，唯独这里所用的比较性质被拒。 -/
-theorem missingComparison :
-    Unique loopOnly ∧ (∀ z, tests (Start tests loopOnly z)) ∧
-    After tests loopOnly stem left ∧ After tests loopOnly stem right ∧
-    ¬ Compare tests loopOnly left right ∧ ¬ tests (Compare tests loopOnly left) := by
-  have u : Unique loopOnly := fun _ _ _ h k => h.2.trans k.2.symm
-  have ok (z) : tests (Start tests loopOnly z) := by
-    intro p t
-    right
-    exact (limitedAfter z t).mpr (p.elim id (limitedAfter z stem).mp)
-  have p := (limitedAfter stem left).mpr rfl
-  have q := (limitedAfter stem right).mpr rfl
-  have no : ¬ Compare tests loopOnly left right := by
-    simp [Compare,Start,limitedAfter]
-  exact ⟨u,ok,p,q,no,fun both => no (restricted133 u ok both p q)⟩
+/-- Begriffsschrift §§24, 26–27, pp. 58, 62, 64. Use the reading of the parent-child example
+on p. 58 as the hereditary premise of formula (81). A relation can have more than one direct
+result here, as the note on p. 62 illustrates. -/
+theorem descentFromHumanParents :
+    ∀ (A : Type u) (child : A → A → Prop) (human : A → Prop) (parent desc : A), (∀ (m n : A),
+      (human m) → (child m n) → (human n)) → (human parent) → (Follows child parent desc) → (human
+      desc) := by
+  intro A child human parent desc children start after
+  exact line81 after ((humanityIsHereditary A child human).mpr children) start
+
+/-- Begriffsschrift §27, p. 64, after (81). This supplies the route presupposed by the
+application on p. 64. Including the start allows the one-bean case at the base of the
+induction. -/
+theorem reachOneBean :
+    ∀ (A : Type u) (a : A) (xs : (List A)), (once ((List.cons a xs))) → (∃ (b : A), (Reach
+      takeBean ((entries ((List.cons a xs)))) (fun (t : A) => t = b))) := by
+  intro A a xs
+  induction xs generalizing a with
+  | nil =>
+    intro _
+    refine ⟨a,Or.inl ?_⟩
+    funext b
+    exact propext ⟨fun h => h.elim id False.elim,Or.inl⟩
+  | cons d tail ih =>
+    intro once
+    have start := edge (discardNamedBean A a (d :: tail) once.1)
+    obtain ⟨b,reach⟩ := ih d once.2
+    refine ⟨b,Or.inr ?_⟩
+    rcases reach with equal|after
+    · rw [← equal]
+      exact start
+    · exact followsTrans start after
+
+/-- Begriffsschrift §27, p. 64, after (81). Frege explicitly questions the universal premise
+because in some cases the predicate is indeterminate. The proof treats the application as
+conditional. Listing the distinct beans lets us derive both endpoints without assuming a
+numerical boundary for a heap. -/
+theorem heapAfterRemovals :
+    ∀ (A : Type u) (a : A) (xs : (List A)) (heap : (A → Prop) → Prop), (once ((List.cons a xs))) →
+      (heap ((entries ((List.cons a xs))))) → (Hereditary takeBean heap) → (∃ (b : A), (heap (fun
+      (t : A) => t = b))) ∧ (heap (fun (_ : A) => False)) := by
+  intro A a xs heap distinct start pass
+  obtain ⟨b,atOne⟩ := reachOneBean A a xs distinct
+  have one := reachInduction atOne heap start pass
+  have last : takeBean (fun t => t = b) (fun _ => False) := by
+    refine ⟨b,rfl,?_⟩
+    funext t
+    exact propext ⟨False.elim,fun h => h.2 h.1⟩
+  exact ⟨⟨b,one⟩,pass _ _ one last⟩
 
 end PhilosophyLean.Frege.Book.Begriffsschrift
 
@@ -6856,11 +7078,7 @@ theorem exclusiveOnFinite (K : Counting A A) (hy : Follows K.Next x y)
   · exact Or.inr (Or.inr ⟨h,fun e => nc (e.symm ▸ h),fun q => nc (followsTrans q h)⟩)
 end PhilosophyLean.Frege.Book.Original133
 
-/-!
-§§56、68–69、77、107。以下为解释者的两项试验。先不给原域任何标记，要求
-互换对象连同概念的参数时，成员判断随之保存。再给原域一个有首项的单向序列，
-用“等数于全域或一个严格初段”解释成员判断，先证其存在唯一，最后才引入计数。
--/
+/- §§68–69、73、107。由等数配对考察替换。下文另用有首项的单向序列构成数外延。 -/
 namespace PhilosophyLean.Frege.Book.Independent
 open PhilosophyLean.Frege ExtensionTest ObjectModel
 variable {A : Type} {F G T : A → Prop}
@@ -6872,40 +7090,28 @@ theorem symmMatch (fg : Equinumerous F G) : Equinumerous G F :=
 theorem chainMatch (fg : Equinumerous F G) (gt : Equinumerous G T) : Equinumerous F T :=
   fg.elim fun h => gt.elim fun k => ⟨h.compose k⟩
 
-/-- §107 的替换要求涉及相等者。这里有意另加“互换原域对象并同步
-移动谓词，成员判断保持”的要求，检验没有额外结构的引入方案。 -/
-def Equivariant (E : A → (A → Prop) → Prop) :=
-  ∀ a b x F, E (swap a b x) F ↔ E x (fun t => F (swap a b t))
+/-- §73, pp. 85–86, §107, p. 117. For necessity compare F with itself. For sufficiency compose
+the given pairing in either direction. -/
+theorem sameComparisonsOfNumber :
+    ∀ (A : Type) (F G : A → Prop), (∀ (H : A → Prop), (Equinumerous H F) ↔ (Equinumerous H G)) ↔
+      (Equinumerous F G) := by
+  intro A F G
+  constructor
+  · exact fun h => (h F).mp (reflMatch F)
+  · exact fun fg H => ⟨fun hf => chainMatch hf fg,fun hg => chainMatch hg (symmMatch fg)⟩
 
-theorem transportSwap (a b : A) (F : A → Prop) : Equinumerous (fun t => F (swap a b t)) F := by
-  let f := fun x : Subtype (fun t => F (swap a b t)) => (⟨swap a b x.val,x.property⟩ : Subtype F)
-  refine ⟨graph f ?_ ?_⟩
-  · intro x y e
-    exact subEquality ((swapTwice a b _).symm.trans
-      ((congrArg (swap a b) (congrArg Subtype.val e)).trans (swapTwice a b _)))
-  · intro y
-    refine ⟨⟨swap a b y.val,?_⟩,subEquality (swapTwice a b _)⟩
-    exact (swapTwice a b _).symm ▸ y.property
-
-theorem noNeutralReading (E : A → (A → Prop) → Prop) (rep : Represents E) :
-    ¬Equivariant E := by
-  intro natural
-  let empty := fun _ : A => False
-  obtain ⟨a,ha,ua⟩ := rep empty
-  have all (b : A) : b = a := by
-    apply ua
-    funext F
-    apply propext
-    have h := natural a b a F
-    rw [show swap a b a = b by simp [swap],ha] at h
-    exact h.trans ⟨fun k => chainMatch (symmMatch (transportSwap a b F)) k,
-      fun k => chainMatch (transportSwap a b F) k⟩
-  let single := fun t => t = a
-  obtain ⟨b,hb,_⟩ := rep single
-  rw [all b,ha] at hb
-  obtain ⟨w⟩ := equinumerousOfEqualNumberExtensions hb
-  obtain ⟨x,_⟩ := w.hasLeft ⟨a,rfl⟩
-  exact x.property
+/-- §§65, 107, pp. 76–77, 116–117. The test is restricted to number identities, the starting
+point recalled in §107. The justification uses the composition of one-to-one correspondences. -/
+theorem substitutionInNumberIdentities :
+    ∀ (A : Type) (C : (Counting A A)) (F G : A → Prop), (Equinumerous F G) ↔ (∀ (H : A → Prop),
+      (Counting.count C H) = (Counting.count C F) ↔ (Counting.count C H) = (Counting.count C G)) := by
+  intro A C F G
+  rw [← sameComparisonsOfNumber A F G]
+  constructor
+  · intro h H
+    exact (C.criterion H F).trans ((h H).trans (C.criterion H G).symm)
+  · intro h H
+    exact (C.criterion H F).symm.trans ((h H).trans (C.criterion H G))
 
 /-- 明列所加结构。没有给每个概念指定一个数，也没有给外延指定代码。
 全体性质上的归纳已经很强，不能说它来自 §§68、107。 -/
@@ -7141,40 +7347,56 @@ theorem locateValues : ∃ K : Counting A A, K.count (fun _ => True) = L.root �
       exact (h _ _).mpr (reflMatch _)
     exact (afterZero K oneAt).symm.trans e
 
-/-- 若删去“穷尽原域”，双轨上的两个起点都没有严格前项。首项不在值域、后继单射两条均保留。 -/
-def tracks (x : Nat × Bool) := (x.1+1,x.2)
-theorem twoStarts : (∀ x y, tracks x = tracks y → x = y) ∧
-    (∀ x, tracks x ≠ (0,false)) ∧
-    ∀ b, ¬Follows (fun i j => tracks i = j) b (0,true) := by
-  refine ⟨?_,?_,?_⟩
-  · rintro ⟨i,b⟩ ⟨j,c⟩ e
-    simp [tracks] at e
-    exact Prod.ext e.1 e.2
-  · exact fun x e => Nat.succ_ne_zero _ (congrArg Prod.fst e)
-  · intro b p
-    obtain ⟨z,_,e⟩ := lastEdge p
-    exact Nat.succ_ne_zero _ (congrArg Prod.fst e)
-
-def trackSection (a t : Nat × Bool) :=
-  a = (0,false) ∨ ∃ x, a = tracks x ∧ Follows (fun i j => tracks i = j) t x
-
-theorem missingExhaustion :
-    ¬ExtensionTest.Represents (fun a F => Equinumerous F (trackSection a)) := by
-  intro h
-  let empty := fun _ : Nat × Bool => False
-  have e (c : Bool) : trackSection (tracks (0,c)) = empty := by
-    funext t
+/-- §§76, 82–83, pp. 89, 94–96, model. Delete term n from the segment of length n + 1. The two
+counts now stand in exactly the relation of §76. -/
+theorem sectionSuccessor :
+    ∀ (A : Type) (L : (Ray A)) (K : (Counting A A)), (∀ (F : A → Prop) (x : A), (Counting.count K
+      F) = x ↔ (Equinumerous F ((sectionAt L x)))) → (∀ (n : Nat), (Counting.Next K ((pos L (n +
+      1))) ((pos L (n + 2))))) := by
+  intro A L K bySection n
+  have mem (j i : Nat) : L.sectionAt (L.pos (j+1)) (L.pos i) ↔ i < j :=
+    Iff.of_eq (congrFun (L.sectionTest (j+1)) i)
+  have del : without (L.sectionAt (L.pos (n+2))) (L.pos n) = L.sectionAt (L.pos (n+1)) := by
+    funext x
+    obtain ⟨i,rfl⟩ := L.posOnto x
     apply propext
-    refine ⟨?_,False.elim⟩
-    rintro (impossible|⟨x,eq,p⟩)
-    · exact twoStarts.2.1 _ impossible
-    · have hx := twoStarts.1 _ _ eq
-      subst x
-      obtain ⟨z,_,q⟩ := lastEdge p
-      exact Nat.succ_ne_zero _ (congrArg Prod.fst q)
-  obtain ⟨z,_,uniq⟩ := h empty
-  have both (c : Bool) := uniq (tracks (0,c)) (congrArg numberExtension (e c))
-  exact Bool.false_ne_true (congrArg Prod.snd ((both false).trans (both true).symm))
+    have eq : L.pos i = L.pos n ↔ i = n := ⟨L.posInj,congrArg L.pos⟩
+    simp only [without,mem,ne_eq,eq]
+    omega
+  refine ⟨_,L.pos n,(mem (n+1) n).mpr (Nat.lt_succ_self _),?_,(bySection _ _).mpr (reflMatch _)⟩
+  rw [del]
+  exact (bySection _ _).mpr (reflMatch _)
+
+
+/-- §§76, 83–84, pp. 89, 95–97, model. A finite initial segment followed by an extra term
+realizes §76. Thus every position after the root is finite. Apply §84 to exclude those
+positions for the number of finite numbers. -/
+theorem finiteNumbersAtRoot :
+    ∀ (A : Type) (L : (Ray A)) (K : (Counting A A)), (∀ (F : A → Prop) (x : A), (Counting.count K
+      F) = x ↔ (Equinumerous F ((sectionAt L x)))) → (Counting.count K ((Counting.Finite K))) =
+      (root L) ∧ (Counting.Next K ((root L)) ((root L))) ∧ ¬(Counting.Finite K ((root L))) := by
+  intro A L K bySection
+  have finite (n : Nat) : K.Finite (L.pos (n+1)) := by
+    induction n with
+    | zero =>
+      have z : L.pos 1 = K.zero := by
+        have e := (bySection _ (L.pos 1)).mpr (reflMatch _)
+        apply e.symm.trans
+        apply (K.zeroIff _).mpr
+        intro x hx
+        obtain ⟨i,rfl⟩ := L.posOnto x
+        exact Nat.not_lt_zero i ((Iff.of_eq (congrFun (L.sectionTest 1) i)).mp hx)
+      rw [z]
+      exact Or.inl rfl
+    | succ n ih => exact K.finiteNext ih (sectionSuccessor A L K bySection n)
+  have inf := infiniteCount K
+  have e : K.count K.Finite = L.root := by
+    obtain ⟨n,h⟩ := L.posOnto (K.count K.Finite)
+    cases n with
+    | zero => exact h.symm
+    | succ n => exact False.elim (inf.2 (h ▸ finite n))
+  rw [e] at inf
+  exact ⟨e,inf⟩
 end PhilosophyLean.Frege.Book.Independent.Ray
 
 /-!
@@ -7324,16 +7546,19 @@ theorem complexReading (right : ∀ x, D.mul x D.unit = x)
   exact ⟨fun e => ⟨congrArg Prod.fst (faithful _ _ e),congrArg Prod.snd (faithful _ _ e)⟩,
     fun h => congrArg encode (Prod.ext h.1 h.2)⟩
 
-/-- 若删除有关负数的要求，用第一投影作减法。
-乘法与实部条件照旧成立，编码却抹去了虚部。 -/
-def ignoresRight : ScalarRules Nat :=
-  ⟨0,1,Nat.add,(fun x _ => x),Nat.mul,rfl,fun _ => rfl,
-    Nat.mul_zero,Nat.zero_mul,rfl⟩
-theorem lostImaginary :
-    (∀ x, ignoresRight.mul x ignoresRight.unit = x) ∧
-    (∀ x y, (fregeProduct ignoresRight x y).1 = x.1*y.1) ∧
-    ∃ x y : Nat × Nat, x.1 = y.1 ∧ x ≠ y :=
-  ⟨Nat.mul_one,fun _ _ => rfl,(0,0),(0,1),rfl,by decide⟩
+/-- §§100–101, p. 111, conditional calculation. Only the extraction of the real equation from
+the complex one is formalized. The notation c(n), s(n) stands for the two coordinates, and the
+complex identity remains a premise. -/
+theorem cosineMultipleStep :
+    ∀ (K B : Type) (D : (ScalarRules K)) (encode : K × K → B) (timesB : B → B → B) (c s : Nat →
+      K), (∀ (x y : K × K), (encode ((fregeProduct D x y))) = (timesB ((encode x)) ((encode y))))
+      → (∀ (x y : K × K), (encode x) = (encode y) → (Prod.fst x) = (Prod.fst y)) → (∀ (n : Nat),
+      (encode (((c (n + 1)) , (s (n + 1))))) = (timesB ((encode (((c n) , (s n))))) ((encode (((c
+      1) , (s 1))))))) → (∀ (n : Nat), (c (n + 1)) = (ScalarRules.sub D ((ScalarRules.mul D ((c
+      n)) ((c 1)))) ((ScalarRules.mul D ((s n)) ((s 1)))))) := by
+  intro K B D encode timesB c s product real mult n
+  have expr := (mult n).trans (product (c n,s n) (c 1,s 1)).symm
+  exact real _ _ expr
 
 /-- §104 回到 §68。把已指定的混合比较交给任意共同对象域。
 同一关系的自反及“同与第三者相同”足够给出外延解释；若要求旧名
@@ -7382,65 +7607,54 @@ theorem mixedTest {O N : Type} (names : O → B) (R : Sum O N → Sum O N → Pr
 
 end PhilosophyLean.Frege.Book.NewNumbers
 
-/-!
-§§11–17、31、44、54、59–61、105。把心理必要条件与证明中的根据分别放在
-发现条件、判断的解释与证明树上。以下反例只检验推理，不据模型裁决心理事实。
--/
+/- §§11–17。感觉引发思考、证明所引的事实、记号的应用。 -/
 namespace PhilosophyLean.Frege.Book.Discovery
 open Context Concepts
 variable {A B N : Type}
 
-/-- §11 引语与 §105 注124。把“若没有感觉刺激，就不会想到”读作接触
-事实以后才可开始推理。只检查本次发现的门槛，不把门槛写成一个证明叶。
-同一观察下，分析判断和仅有专属原理担保的判断都能被发现。 -/
-def available (S : Calculus A) (stimulus : Prop) (p : A) :=
-  stimulus ∧ Nonempty (ProofTree S p)
-theorem stimulusTest :
-    (∀ p, ¬available Admission.twoSources False p) ∧
-    available Admission.twoSources True true ∧ available Admission.twoSources True false ∧
-    Analytic Admission.twoSources true ∧ ¬Analytic Admission.twoSources false := by
-  refine ⟨fun _ h => h.1,⟨True.intro,⟨.logic rfl⟩⟩,⟨True.intro,⟨.special rfl⟩⟩,
-    Admission.specialWarrant.1,?_⟩
-  intro h
-  exact Admission.specialWarrant.2.2
-    ((Admission.admissionTest _ _ _ _).mpr ⟨Admission.specialWarrant.1,h⟩)
+/-- §§11, 17, 77, pp. 17, 23, 90–91. Only statements reporting the observations can be cited
+in this representation. The sensory events themselves belong to the account of discovery. -/
+theorem occasionsOutsideTheProof :
+    ∀ (P : Type) (S : (Calculus P)) (p : P) (report : P → Prop), (∀ (q : P), (report q) →
+      (Calculus.initial S q) = (some Origin.fact)) → (Apriori S p) → (∃ (t : (ProofTree S p)),
+      (restsOn (fun (q : P) => ¬report q) t)) := by
+  intro P S p report fact a
+  obtain ⟨t,h⟩ := a
+  exact ⟨t,fun q c r => h q c (fact q r)⟩
 
-/-- §§12–13。若把能由一点代表全体的根据解释为在许可的变换下保真，
-则能否从这个点出发到达每一点，是对全部这类性质推广的充要条件。 -/
-theorem representative (R : A → A → Prop) (x : A) :
-    (∀ P : A → Prop, Hereditary R P → P x → ∀ y, P y) ↔ ∀ y, Reach R x y :=
-  ⟨fun h => h (Reach R x) (fun _ _ t e => Or.inr (reachStep t e)) (Or.inl rfl),
-   fun h P k p y => reachInduction (h y) P p k⟩
+open Series (Marks satisfies)
 
-/-- 若允许任意换位，各点都能代表全体。要求保零和后继时，任何自映射
-已逐一固定各个自然数。这个差别取决于保留了哪种结构。 -/
-theorem structuralContrast (n : Nat) :
-    (∀ P : Nat → Prop, (∀ a b x, P x → P (swap a b x)) → P n → ∀ m, P m) ∧
-    (∀ f : Nat → Nat, f 0 = 0 → (∀ k, f (k+1) = f k + 1) → ∀ k, f k = k) ∧
-    ∃ P : Nat → Prop, P n ∧ ¬P (n+1) ∧
-      ∀ f : Nat → Nat, f 0 = 0 → (∀ k, f (k+1) = f k + 1) → ∀ k, P k → P (f k) := by
-  have fixed (f : Nat → Nat) (h : f 0 = 0) (s : ∀ k, f (k+1) = f k + 1) (k) : f k = k := by
-    induction k with
-    | zero => exact h
-    | succ k ih => rw [s,ih]
-  refine ⟨fun _ t h m => ?_,fixed,fun k => k = n,rfl,Nat.succ_ne_self _,?_⟩
-  · simpa [swap] using t n m n h
-  · exact fun f h s k e => (fixed f h s k).trans e
+/-- §§12–13, pp. 18–20, cf. §88, p. 100. This narrows the representative role in §13 to a
+class of predicates. It uses the conjunctions and disjunctions mentioned in §88 and the
+footnote there. -/
+theorem propertiesOfAnArbitraryPoint :
+    ∀ (A I : Type) (mark : I → A → Prop) (x : A), (∀ (i : I) (y : A), (mark i x) ↔ (mark i y)) →
+      (∀ (m : (Marks I)), (satisfies mark x m) ↔ (∀ (y : A), (satisfies mark y m))) := by
+  intro A I mark x same m
+  exact ⟨fun h y => (Series.sameMarks mark x y (fun i => same i y) m).mp h,fun h => h x⟩
 
-/-- §§14–15。能有一个保真解释使某判断为假，便可排除该演算中它的
-分析证明。反向不能把论域宽泛当成可证性。例中专属律与逻辑律的解释
-在每个对象处都真，仍有判断仅由专属律担保。 -/
-theorem rangeTest (W : Type) :
-    ∃ v : Bool → W → Prop, (∀ p, Analytic Admission.twoSources p → ∀ w, v p w) ∧
-      (∃ p, Apriori Admission.twoSources p ∧ (∀ w, v p w) ∧ ¬Analytic Admission.twoSources p) ∧
-      ¬Analytic Admission.twoSources false := by
-  refine ⟨fun p w => p = true ∨ w = w,fun _ _ _ => Or.inr rfl,
-    ⟨false,⟨.special rfl,rfl⟩,fun _ => Or.inr rfl,
-    stimulusTest.2.2.2.2⟩,?_⟩
-  intro h
-  have := Series.analyticApplication Admission.twoSources h (fun p => p = true)
-    (fun _ h => h) (fun _ _ h => False.elim h) (fun _ _ _ h => False.elim h)
-  exact Bool.false_ne_true this
+/-- §10, pp. 14–15, §13, p. 20. Frege quotes Leibniz on even numbers and triangular numbers in
+§10. Comparing these two properties makes concrete the qualification in §13 about a number
+representing others. -/
+theorem triangularThreeAndSix :
+    3 = 1 + 2 ∧ 6 = 1 + 2 + 3 ∧ (∃ (n : Nat), 6 = n + n) ∧ ¬(∃ (n : Nat), 3 = n + n) := by
+  refine ⟨rfl,rfl,⟨3,rfl⟩,?_⟩
+  rintro ⟨n,h⟩
+  omega
+
+/-- §14, pp. 20–21. This gives a sufficient semantic condition for the independence argument.
+Providing an interpretation for a particular geometry is a separate part of such an argument. -/
+theorem independenceOfAGeometricAxiom :
+    ∀ (P : Type) (S : (Calculus P)) (other v : P → Prop) (p : P), (∀ (q : P), (Calculus.initial S
+      q) = (some Origin.logic) → (v q)) → (∀ (a b q : P), (Calculus.introduces S a b q) → (v a) →
+      (v b) → (v q)) → (∀ (a b q : P), (Calculus.combines S a b q) → (v a) → (v b) → (v q)) → (∀
+      (q : P), (other q) → (v q)) → ¬v p → ¬(grounded S (fun (q : P) => (Calculus.initial S q) =
+      (some Origin.logic) ∨ (other q)) p) := by
+  intro P S other v p logic defn combine ok bad
+  rintro ⟨t,h⟩
+  apply bad
+  exact Admission.factsAsConditions P S v p t logic defn combine
+    (fun q c nonlogical => ok q ((h q c).resolve_left nonlogical))
 
 /-- §16 回读 §§59–61。给两类词换记号，沿整句递归。
 包括一侧为普通名字的等式。 -/
@@ -7461,32 +7675,32 @@ theorem changeTruth {X Y : Type} (g : A → X) (h : N → Y) (u : X → B) (v : 
   | absurd => exact Iff.rfl
   | imp p q l r => exact ⟨fun f x => r.mp (f (l.mpr x)),fun f x => r.mpr (f (l.mp x))⟩
 
-/-- 即使每一项都伴有某个表象，若试图直接按表象相同解释等式，
-这套读法能保全片段的真值恰好要求表象与所指划分出相同的类。 -/
-theorem pictures (u : A → B) (v : N → B) (i : A → Bool) (j : N → Bool) :
-    (∀ p, truth u v p ↔ truth i j p) ↔
-    ∀ x y, value u v x = value u v y ↔ value i j x = value i j y := by
-  constructor
-  · exact fun h x y => h (.eq x y)
-  · intro h p
-    induction p with
-    | eq l r => exact h l r
-    | absurd => exact Iff.rfl
-    | imp p q l r => exact ⟨fun f x => r.mp (f (l.mpr x)),fun f x => r.mpr (f (l.mp x))⟩
+/-- §§58–60, pp. 70–72, using §§74–75, pp. 87–89. The predicate concerns visibility at the
+time of the judgment. A cloudy sky is Frege’s example of an image that might prompt this
+judgment, not one of its logical constituents. -/
+theorem noVisibleStars :
+    ∀ (A B : Type) (C : (Counting A B)) (star visible : A → Prop), (Counting.count C (fun (x : A)
+      => (star x) ∧ (visible x))) = (Counting.zero C) ↔ (∀ (x : A), (star x) → ¬visible x) := by
+  intro A B C star visible
+  rw [C.zeroIff]
+  exact ⟨fun h x s v => h x ⟨s,v⟩,fun h x t => h x t.1 t.2⟩
 
-/-- §31。两个不同场合各有一项，一对多也可以区分。若反应还记下场合，
-两次单项反应可以不同。若只给一对多的反应，则不同场合会被合并。
-这两种记录均未给出作出判断所用的心智能力。 -/
-theorem twoOccasions :
-    ∃ r s : Bool → Bool → Nat,
-      (∀ c, r c true ≠ r c false ∧ s c true ≠ s c false) ∧
-      r true true ≠ r false true ∧ s true true = s false true ∧
-      says 1 (fun a => a = true) ∧ says 1 (fun a => a = false) := by
-  refine ⟨fun c b => (if c then 2 else 0) + (if b then 1 else 0),
-    fun _ b => if b then 1 else 0,?_,by decide,rfl,
-    ⟨true,rfl,fun _ e => e.2 e.1⟩,⟨false,rfl,fun _ e => e.2 e.1⟩⟩
-  intro c
-  cases c <;> decide
+/-- §31, pp. 41–42, using §§55–56, pp. 67–68. The predicates are restricted to the incidents
+Frege describes. The statement identifies what the two cases have in common. Frege’s doubt
+about the animal’s awareness of it remains a judgment about the animal. -/
+theorem oneDogAndOneCat :
+    ∀ (Animal : Type) (bites chased : Animal → Prop) (dog cat : Animal), dog ≠ cat → (∀ (x :
+      Animal), (bites x) ↔ x = dog) → (∀ (x : Animal), (chased x) ↔ x = cat) → bites ≠ chased ∧
+      (says 1 bites) ∧ (says 1 chased) ∧ (Equinumerous bites chased) := by
+  intro Animal bites chased dog cat diff first second
+  have eq₁ : bites = (fun x => x = dog) := funext fun x => propext (first x)
+  have eq₂ : chased = (fun x => x = cat) := funext fun x => propext (second x)
+  rw [eq₁,eq₂]
+  refine ⟨fun eq => diff ((Iff.of_eq (congrFun eq dog)).mp rfl),
+    ⟨dog,rfl,fun _ h => h.2 h.1⟩,⟨cat,rfl,fun _ h => h.2 h.1⟩,?_⟩
+  have e := (extensionCounting Animal).oneIff cat (fun x => x = dog)
+  exact ((extensionCounting Animal).criterion _ _).mp
+    (e.mpr ⟨⟨dog,rfl⟩,fun _ _ a b => a.trans b.symm⟩)
 
 /-- §44，补一个允许逐步留下记录的算法。后来的同一对象若已经出现，
 就不再增添。元语言中的相等判定是这个算法额外所需的能力。 -/
@@ -9431,94 +9645,79 @@ theorem splitOneSided : Serial splitOrder ∧ ¬ Dense splitOrder ∧
 
 end PhilosophyLean.Russell.Book.Infinite
 
-/-!
-《算术基础》§§3、11–17、59–62、67、80、88–91。区别三个问题。
-一、哪些条件一直留到结论里，哪些另有证明？二、哪些式子在规定的一轮内能取到？
-三、两种给法能不能把已有判断移到另一项上？轮数例是检验读法用的模型。
-下文 D 是上文据 1879 年《概念文字》重建的有类型演算。只用它证明条件句时，
-不把条件句的前件也列入已证式。
--/
+/- 《算术基础》§§17、67、77、88。条件式一段借用上文 1879 年式 1、2、5。 -/
 namespace PhilosophyLean.Frege.Book.Recognition
 open PhilosophyLean.Frege Original133
 open Original133.D (mp)
 
-variable {A : Type} {a b c : Prop}
+/-- §§74–78, pp. 87–91, §88, p. 101. The displayed conjunction links the calculation in §77 to
+§78(1). It instantiates the existential clause for immediate succession with the object zero
+itself. -/
+theorem oneFromRemovalOfZero :
+    ∀ (A : Type) (C : (Counting A A)), (Counting.count C ((without (fun (x : A) => x =
+      (Counting.zero C)) ((Counting.zero C))))) = (Counting.zero C) ∧ (Counting.Next C
+      ((Counting.zero C)) ((one C))) ∧ (∀ (n : A), (Counting.Next C ((Counting.zero C)) n) ↔ n =
+      (one C)) := by
+  intro A C
+  have z : C.count (without (fun x => x = C.zero) C.zero) = C.zero :=
+    (C.zeroIff _).mpr (fun _ h => h.2 h.1)
+  have step : C.Next C.zero (one C) := ⟨fun x => x = C.zero,C.zero,rfl,z,rfl⟩
+  exact ⟨z,step,fun _ => ⟨afterZero C,fun e => e.symm ▸ step⟩⟩
 
-/-- §§3、17、88，原页 4、23–24、101。两次引名。每次都可任取一个旧值作
-定义项，随后两个新名等同。公式只用替换。存在唯一另证，以免把任意要求当成定义。 -/
-theorem jointDefinition (x y z : A) :
-    D (x = y → z = y → x = z) ∧
-    (∃ t, t = y ∧ ∀ u, u = y → u = t) ∧
-    (∃ t u, (t = y ∧ u = y) ∧ ∀ p q, p = y → q = y → p = t ∧ q = u) :=
-  ⟨mp (mp n7 n55) (n57 (fun t => z = t)),
-    ⟨y,rfl,fun _ e => e⟩,⟨y,y,⟨rfl,rfl⟩,fun _ _ p q => ⟨p,q⟩⟩⟩
+/-- §§75–78, pp. 88–91, §88, p. 101. The forward proof uses existence and uniqueness in
+§78(2–3). In the reverse direction the instance and the remainder witness the immediate
+succession of the number of F to zero. -/
+theorem removingTheOnlyObject :
+    ∀ (A : Type) (C : (Counting A A)) (F : A → Prop), (Counting.count C F) = (one C) ↔ (∃ (x : A),
+      (F x) ∧ (Counting.count C ((without F x))) = (Counting.zero C)) := by
+  intro A C F
+  constructor
+  · intro h
+    obtain ⟨⟨x,hx⟩,uniq⟩ := (C.oneIff C.zero F).mp h
+    exact ⟨x,hx,(C.zeroIff _).mpr (fun y hy => hy.2 (uniq y x hy.1 hx))⟩
+  · rintro ⟨x,hx,z⟩
+    exact ((oneFromRemovalOfZero A C).2.2 _).mp ⟨F,x,hx,z,rfl⟩
 
-/-- 只保留一项规定，都还有让两名异指的解释。两项一起则排除它们。 -/
-theorem neitherAlone :
-    (∃ x y z : Bool, x = y ∧ x ≠ z) ∧ (∃ x y z : Bool, z = y ∧ x ≠ z) ∧
-    ∀ x y z : Bool, x = y → z = y → x = z :=
-  ⟨⟨false,false,true,rfl,by decide⟩,⟨false,true,true,rfl,by decide⟩,
-    fun x y z => sound (jointDefinition x y z).1⟩
+/-- §17, pp. 23–24, with Begriffsschrift (2), (5). Formula (5) attaches h to the first premise
+of the rule. Formula (2) then uses the other consequence of h. -/
+theorem commonAntecedent :
+    ∀ (a b p h : Prop), (D (a → b → p)) → (D (h → a)) → (D (h → b)) → (D (h → p)) := by
+  intro a b p h step ha hb
+  exact mp (mp n2 (mp (mp n5 step) ha)) hb
 
-/-- §§16–17、62、67。一个名字序列，起初可用的判断止于相邻两名和自同一。
-一轮可把两条已有的相等判断接起来。以树高限制推演，不限制各层宽度。 -/
-def near (i j : Nat) := i ≤ j+1 ∧ j ≤ i+1
-def seen : Nat → Nat → Nat → Prop
-  | 0, i, j => near i j
-  | k+1, i, j => ∃ t, seen k i t ∧ seen k t j
+/-- §17, pp. 23–24, with Begriffsschrift (1), (2), (5). The letter h collects the outstanding
+conditions. This reconstruction uses the propositions and rules in our typed reading of the
+1879 calculus. It applies to rules and definition steps already rendered there. -/
+theorem proofUnderACondition :
+    ∀ (S : (Calculus Prop)) (h p : Prop) (t : (ProofTree S p)), (∀ (q : Prop), (Calculus.initial S
+      q) = (some Origin.logic) → (D q)) → (∀ (a b q : Prop), (Calculus.introduces S a b q) ∨
+      (Calculus.combines S a b q) → (D (a → b → q))) → (∀ (q : Prop), (cited t q) →
+      (Calculus.initial S q) ≠ (some Origin.logic) → (D (h → q))) → (D (h → p)) ∧ ((D h) → (D p)) := by
+  intro S h p t logic rule premise
+  suffices claim : D (h → p) from ⟨claim,mp claim⟩
+  induction t with
+  | @root p k e =>
+    by_cases l : S.initial p = some Origin.logic
+    · exact mp n1 (logic p l)
+    · exact premise p rfl l
+  | define step _ _ l r =>
+    exact commonAntecedent _ _ _ _ (rule _ _ _ (Or.inl step))
+      (l fun q c => premise q (Or.inl c)) (r fun q c => premise q (Or.inr c))
+  | infer step _ _ l r =>
+    exact commonAntecedent _ _ _ _ (rule _ _ _ (Or.inr step))
+      (l fun q c => premise q (Or.inl c)) (r fun q c => premise q (Or.inr c))
 
-def span : Nat → Nat
-  | 0 => 1
-  | k+1 => span k + span k
+/-- §§76–78, pp. 89–91, §88, p. 101. This uses both directions of uniqueness in §78(5)
+together with existence at one and the zero criterion. The final observation in §78
+distinguishes uniqueness from the claim of existence at every term. -/
+theorem predecessorOfOne :
+    ∀ (A : Type) (C : (Counting A A)) (m : A), ((Counting.Next C m ((one C))) ↔ m = (Counting.zero
+      C)) ∧ ¬(Counting.Next C m ((Counting.zero C))) := by
+  intro A C m
+  have step := (oneFromRemovalOfZero A C).2.1
+  exact ⟨⟨fun prev => C.previousUnique prev step,fun e => e.symm ▸ step⟩,C.noBeforeZero⟩
 
-theorem exactRound (k i j : Nat) :
-    seen k i j ↔ i ≤ j+span k ∧ j ≤ i+span k := by
-  induction k generalizing i j with
-  | zero => exact Iff.rfl
-  | succ k ih =>
-    simp only [seen,ih,span]
-    constructor
-    · rintro ⟨t,⟨l,r⟩,u,v⟩
-      omega
-    · rintro ⟨l,r⟩
-      refine ⟨(i+j)/2,?_⟩
-      omega
-
-/-- 把每个相邻判断都留作条件。在逻辑式里用一条全称前件合记。
-相等传递由式52导出，合并两个条件证明时用式5及式2。 -/
-abbrev LocalLink := {p : Nat × Nat // near p.1 p.2}
-def given (d : Nat → A) := ∀ p : LocalLink, d p.val.1 = d p.val.2
-
-theorem replay (d : Nat → A) {k i j} (h : seen k i j) :
-    D (given d → d i = d j) := by
-  induction k generalizing i j with
-  | zero => exact n58 (fun p : LocalLink => d p.val.1 = d p.val.2) ⟨(i,j),h⟩
-  | succ k ih =>
-    obtain ⟨t,l,r⟩ := h
-    have join : D (d t = d j → d i = d t → d i = d j) := n52 (fun x => d i = x)
-    exact mp (mp n2 (mp (mp n5 join) (ih r))) (ih l)
-
-/-- 对判断的解释作限制：接受前件的解释加上结论前后，范围相同。
-任给考察轮数却仍有一个判断，恰好到下一轮才能按上面的办法认出。 -/
-theorem moreRecognized (k : Nat) :
-    ∃ j, ¬seen k 0 j ∧ seen (k+1) 0 j ∧
-      ∀ d : Nat → A, D (given d → d 0 = d j) ∧
-        (given d ↔ given d ∧ d 0 = d j) := by
-  have positive (n) : 0 < span n := by
-    induction n with
-    | zero => exact Nat.zero_lt_one
-    | succ n ih => exact Nat.add_pos_left ih _
-  have next : seen (k+1) 0 (span k + 1) := by
-    rw [exactRound,span]
-    have := positive k
-    omega
-  refine ⟨span k+1,?_,next,fun d => ⟨replay d next,
-    fun w => ⟨w,sound (replay d next) w⟩,And.left⟩⟩
-  rw [exactRound]
-  omega
-
-/-- §§59–62、67、73。对名称 i 取“等于 i 的对象的数”。即使没有任何相邻
-记录，任意两个单例也可直接配对。这是同一结论的另一种证法。 -/
+/- §67 参看 §77。「等于 i」同「等于 j」两概念的数。 -/
 def singled (i : Nat) := fun t => t = i
 def object (i : Nat) := numberExtension (singled i)
 
@@ -9529,18 +9728,20 @@ theorem directComparison (i j : Nat) : object i = object j := by
   exact ⟨graph (fun _ => ⟨j,rfl⟩) (fun _ => uniq _ _ _)
     (fun y => ⟨⟨i,rfl⟩,uniq _ _ y⟩)⟩
 
-theorem twoPresentations (k : Nat) :
-    ∃ j, singled 0 ≠ singled j ∧ object 0 = object j ∧
-      ¬seen k 0 j ∧ seen (k+1) 0 j ∧
-      (∀ P : ((Nat → Prop) → Prop) → Prop, P (object 0) → P (object j)) ∧
-      D (given object → object 0 = object j) := by
-  obtain ⟨j,no,fresh,p⟩ := moreRecognized (A := (Nat → Prop) → Prop) k
-  refine ⟨j,?_,directComparison _ _,no,fresh,fun _ h => directComparison 0 j ▸ h,
-    (p object).1⟩
-  intro e
-  have eq : 0 = j := (Iff.of_eq (congrFun e 0)).mp rfl
-  subst j
-  exact no ((exactRound _ _ _).mpr ⟨Nat.zero_le _,Nat.zero_le _⟩)
+/-- §§67–68, pp. 78–80, §77, p. 90. This applies §67 to number extensions. An extensional
+property survives substitution of the second presentation for the first, while the
+specification of a particular singleton does not. -/
+theorem differentWaysOfGivingOne :
+    ∀ (i j : Nat), i ≠ j → (singled i) ≠ (singled j) ∧ (object i) = (object j) ∧ (∀ (P : ((Nat →
+      Prop) → Prop) → Prop), (P ((object i))) ↔ (P ((object j)))) ∧ ¬(∃ (P : ((Nat → Prop) → Prop)
+      → Prop), ∀ (k : Nat), (P ((object k))) ↔ (singled k) = (singled i)) := by
+  intro i j ne
+  have diff : singled i ≠ singled j := fun e => ne ((Iff.of_eq (congrFun e i)).mp rfl)
+  have eq := directComparison i j
+  refine ⟨diff,eq,fun P => Iff.of_eq (congrArg P eq),?_⟩
+  rintro ⟨P,h⟩
+  have pp : P (object i) := (h i).mpr rfl
+  exact diff ((h j).mp (eq ▸ pp)).symm
 
 /-- §§17、90–91，注107。允许把相等传递与式133的三次运用分离都写成
 一次推理。新规则可以任意嵌套，用过它们的推演都能还原成原演算的推演。 -/
@@ -9560,37 +9761,30 @@ theorem expand {p} (h : Brief p) : D p := by
 
 theorem shorter (p : Prop) : Brief p ↔ D p := ⟨expand,Brief.old⟩
 
-/-- 削掉单值条件就不是上述省写。0 指向 1 和 2，后两项均无后项。 -/
-def fork (x y : Nat) := x = 0 ∧ (y = 1 ∨ y = 2)
-theorem missingCondition :
-    S fork 0 1 ∧ S fork 0 2 ∧ ¬C fork 1 2 ∧
-    ¬Brief (S fork 0 1 → S fork 0 2 → C fork 1 2) := by
-  have l : S fork 0 1 := strictOrder.mpr (edge ⟨rfl,Or.inl rfl⟩)
-  have r : S fork 0 2 := strictOrder.mpr (edge ⟨rfl,Or.inr rfl⟩)
-  have terminal {x y : Nat} (nz : x ≠ 0) : ¬Follows fork x y :=
-    fun h => h (fun _ => False) (fun _ e => nz e.1) (fun _ _ a _ => a)
-  have bad : ¬C fork 1 2 := by
-    intro c
-    rcases (Begriffsschrift.unpack _ _).mp c with h|h
-    · exact terminal (by decide) (strictOrder.mp h)
-    · rcases includeOrder.mp h with h|h
-      · contradiction
-      · exact terminal (by decide) h
-  exact ⟨l,r,bad,fun h => bad (sound (expand h) l r)⟩
+/-- §§6, 91, pp. 7–8, 104 n. *, cf. Begriffsschrift (52), (54). We apply the derived rule for
+joining equalities to the calculation discussed on p. 7. Formula (52) makes both changes
+within a sum explicit. The change of parentheses remains a separate premise. -/
+theorem expandTheAdditionOfTwoAndTwo :
+    ∀ (A : Type) (add : A → A → A) (one two three four : A), (Brief (two = (add one one))) →
+      (Brief ((add two ((add one one))) = (add ((add two one)) one))) → (Brief ((add two one) =
+      three)) → (Brief ((add three one) = four)) → (D ((add two two) = four)) := by
+  intro A add one two three four d₂ step d₃ d₄
+  have top : Brief (add two two = add two (add one one)) :=
+    .applyTo (.applyTo (.old (n52 (fun t => add two two = add two t))) d₂)
+      (.old (n54 (add two two)))
+  have lower : Brief (add (add two one) one = add three one) :=
+    .applyTo (.applyTo (.old (n52 (fun t => add (add two one) one = add t one))) d₃)
+      (.old (n54 (add (add two one) one)))
+  exact expand (.join (.join top step) (.join lower d₄))
 
 end PhilosophyLean.Frege.Book.Recognition
 
-/-!
-§§56、68 注88、73、79–81、107–108。一方面，由跟随和双向唯一关系的
-定义取出实际需要的推理。另一方面，检验若指定恺撒不作任何数，原域中能否留下
-他的位置。后项是模型附加要求。仅以一个名字指定他，既不说他是数也不说他非数。
--/
+/- §§56、68–69、73、79–81、107–108。先求外延的成员与严格跟随的条件，再给出列上计数的另一种解释。 -/
 namespace PhilosophyLean.Frege.Book.Reserved
 open PhilosophyLean.Frege Independent ExtensionTest Original133
 variable {A : Type}
 
-/-- 不取代表，不用谓词相等。问两个数外延的成员是不是逐一相同。
-反向仅须把左边的 F 自己代入测试。 -/
+/-- §69。以 F 自身为例，从两个数外延的成员逐一相同推出等数。 -/
 theorem members (F G : A → Prop) :
     (∀ H, numberExtension F H ↔ numberExtension G H) ↔ Equinumerous F G :=
   ⟨fun h => (h F).mp (reflMatch F),fun e => sameMembersOfNumberExtension e⟩
@@ -9666,58 +9860,42 @@ theorem countOnlyNow (inj : ∀ x y, f x = f y → x = y) :
     ⟨fun ⟨F,m⟩ => ⟨F,(criterion F a).mp m⟩,fun ⟨F,m⟩ => ⟨F,(criterion F a).mpr m⟩⟩).trans
     (noEntry L f a)
 
-variable (c : A)
-noncomputable def save (x : A) := swap L.root c (L.step x)
 
-theorem saveTest :
-    (∀ x y, save L c x = save L c y → x = y) ∧
-    ∀ a, (∃ x, save L c x = a) ↔ a ≠ c := by
-  have inv := swapTwice L.root c
-  have atRoot : swap L.root c L.root = c := by simp [swap]
-  refine ⟨fun x y e => L.cancel x y ((inv _).symm.trans
-      ((congrArg (swap L.root c) e).trans (inv _))),fun a => ?_⟩
+/-- §§79–81, 107, pp. 92–94, 117, model. The exhaustion premise gives reachability from the
+root. A distinct reachable term has a final step into it. -/
+theorem stepRange :
+    ∀ (A : Type) (L : (Ray A)) (a : A), (∃ (x : A), (Ray.step L x) = a) ↔ a ≠ (Ray.root L) := by
+  intro A L a
   constructor
-  · rintro ⟨x,rfl⟩ e
-    exact L.missed x ((inv _).symm.trans
-      ((congrArg (swap L.root c) (e.trans atRoot.symm)).trans (inv _)))
-  · intro d
-    have cover := (exhaustion L.step L.root).mp L.exhaust (swap L.root c a)
-    rcases cover with eq|p
-    · exact False.elim (d ((inv _).symm.trans ((congrArg _ eq.symm).trans atRoot)))
-    · obtain ⟨x,_,e⟩ := lastEdge p
-      exact ⟨x,(congrArg (swap L.root c) e).trans (inv _)⟩
+  · rintro ⟨x,rfl⟩
+    exact L.missed x
+  · intro ne
+    have h := (exhaustion L.step L.root).mp L.exhaust a
+    obtain ⟨x,_,e⟩ := lastEdge (h.resolve_left (Ne.symm ne))
+    exact ⟨x,e⟩
 
-/-- 在原域内恰好留下已指定的 c。成员条件不以计数作参数，适用于任意 F。
-c 的外延为空，这与空概念的数不同，后者至少把空概念本身收为成员。 -/
-theorem caesar :
-    Represents (staged L (save L c)) ∧
-    (∀ F, ¬staged L (save L c) c F) ∧
-    ∃ K : Counting A A, (∀ F a, K.count F = a ↔ staged L (save L c) a F) ∧
-      ∀ a, (∃ F, K.count F = a) ↔ a ≠ c := by
-  obtain ⟨inj,range⟩ := saveTest L c
-  obtain ⟨K,t,r⟩ := countOnlyNow L _ inj
-  exact ⟨shifted L _ inj,fun F h => (range c).mp ((noEntry _ _ _).mp ⟨F,h⟩) rfl,
-    K,t,fun a => (r a).trans (range a)⟩
+/-- §§56, 68–69, 107, pp. 68, 80–81, 117, model. This specifies an interpretation for mixed
+identities, including a named object outside the range. The arrangement of the given series is
+an extra premise. -/
+theorem shiftedNumberRange :
+    ∀ (A : Type) (L : (Ray A)), ∃ (K : (Counting A A)), (∀ (F : A → Prop) (a : A), (Counting.count
+      K F) = a ↔ (staged L ((Ray.step L)) a F)) ∧ (∀ (a : A), (∃ (F : A → Prop), (Counting.count K
+      F) = a) ↔ a ≠ (Ray.root L)) := by
+  intro A L
+  obtain ⟨K,crit,ran⟩ := countOnlyNow L L.step L.cancel
+  exact ⟨K,crit,fun a => (ran a).trans (stepRange A L a)⟩
 
-/-- §§68、107。即使指定 c 非数，若其余对象之间仍可任意互换，
-空概念的数也无法唯一指定。只使用固定 c 而互换两个数的置换。 -/
-def neutralOff (E : A → (A → Prop) → Prop) :=
-  ∀ a b x F, a ≠ c → b ≠ c → (E (swap a b x) F ↔ E x (fun t => F (swap a b t)))
 
-theorem singleNameNotEnough (E : A → (A → Prop) → Prop)
-    (rep : Represents E) (miss : ∀ F, E c ≠ numberExtension F) : ¬neutralOff c E := by
-  intro neutral
-  let none := fun _ : A => False
-  let only := fun t => t = c
-  obtain ⟨a,ea,_⟩ := rep none
-  obtain ⟨b,eb,_⟩ := rep only
-  have da : a ≠ c := fun e => miss none (e ▸ ea)
-  have db : b ≠ c := fun e => miss only (e ▸ eb)
-  have change := neutral a b a none da db
-  rw [show swap a b a = b by simp [swap],ea,eb] at change
-  obtain ⟨m⟩ := change.mpr (reflMatch none)
-  obtain ⟨z,_⟩ := m.hasLeft ⟨c,rfl⟩
-  exact z.property
+/-- §§56, 68–69, 77, 107, pp. 68, 80–81, 90, 117, model. Use the range just computed. The
+number of the singleton of the root immediately succeeds zero and hence is one by §77. -/
+theorem nonNumberSingleton :
+    ∀ (A : Type) (L : (Ray A)), ∃ (K : (Counting A A)), (∀ (F : A → Prop), (Counting.count K F) ≠
+      (Ray.root L)) ∧ (Counting.count K (fun (x : A) => x = (Ray.root L))) = (one K) ∧ (one K) ≠
+      (Ray.root L) := by
+  intro A L
+  obtain ⟨K,_,ran⟩ := shiftedNumberRange A L
+  have miss (F) : K.count F ≠ L.root := fun h => (ran L.root).mp ⟨F,h⟩ rfl
+  exact ⟨K,miss,afterZero K (K.singletonStep L.root),miss _⟩
 
 end PhilosophyLean.Frege.Book.Reserved
 
@@ -11904,66 +12082,78 @@ theorem relatedEndpoints (qt : ∀ {x y z}, Q x y → Q y z → Q x z)
 
 end PhilosophyLean.Russell.Book.Oscillation
 
-namespace PhilosophyLean.Frege.Book.Neighbourhood
-open PhilosophyLean.Frege.Book.Series
-variable {X Y Z : Type}
+namespace PhilosophyLean.Frege.Book.Definitions
 
-/- §88 原页 100–101。原书只举连续性作例。以下用邻域族展开，
-并不把现代定义归给弗雷格。输入邻域可随输出邻域改变。 -/
-def atPoint (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop)
-    (f : X → Y) (x : X) :=
-  ∀ t, V (f x) t → ∃ s, U x s ∧ ∀ a, s a → t (f a)
 
-/-- 将两次定义展开，先取中间邻域，再取输入邻域。这里连邻域系公理都不需要。 -/
-theorem composite (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop)
-    (W : Z → (Z → Prop) → Prop) (f : X → Y) (g : Y → Z) (x : X)
-    (hf : atPoint U V f x) (hg : atPoint V W g (f x)) :
-    atPoint U W (fun a => g (f a)) x := by
-  intro t h
-  obtain ⟨s,hs,step⟩ := hg t h
-  obtain ⟨r,hr,first⟩ := hf s hs
-  exact ⟨r,hr,fun a ha => step _ (first a ha)⟩
-
-def near (x : Bool × Bool) (s : (Bool × Bool) → Prop) :=
-  ∀ a, a.1 = x.1 → s a
-def disc (x : Bool) (t : Bool → Prop) := t x
-def hits (b : Bool) (f : Bool × Bool → Bool) := ∃ a, f a = b
-
-/-- 两投影在基点同值，值域相同。给定的值域标志经任意有限次交并
-也看不出第一坐标附近的变化。换成更丰富的初始标志，这个结论不再自动成立。 -/
-theorem richerTest :
-    (∀ m, satisfies hits Prod.fst m ↔ satisfies hits Prod.snd m) ∧
-    atPoint near disc Prod.fst (false,false) ∧
-    ¬ atPoint near disc Prod.snd (false,false) := by
-  refine ⟨fun m => sameMarks hits _ _ ?_ m,?_,?_⟩
-  · exact fun b => ⟨fun _ => ⟨(b,b),rfl⟩,fun _ => ⟨(b,b),rfl⟩⟩
-  · intro t h
-    exact ⟨fun a => a.1 = false,fun _ e => e,fun _ e => e.symm ▸ (show t false from h)⟩
-  · intro h
-    obtain ⟨s,u,v⟩ := h (fun b => b = false) rfl
-    exact (Ne.symm Bool.false_ne_true) (v _ (u (false,true) rfl))
-
-/-- §90 要求检清算术证明的每一步。以下检验本项目的邻域简写。
-输入邻域对扩张封闭足以让“逆像包含一个邻域”推出“逆像本身是邻域”。 -/
-theorem inverseImage (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop)
-    (f : X → Y) (x : X)
-    (up : ∀ s t, U x s → (∀ a, s a → t a) → U x t) :
-    atPoint U V f x ↔ ∀ t, V (f x) t → U x (fun a => t (f a)) := by
+/-- §§73, 76, 78, pp. 85–86, 89–92, read with §88, p. 101. Section 76 supplies an unspecified
+concept with the number of G. A matching carries its distinguished object to G. Removing the
+matched objects preserves equinumerosity. This is an application of several earlier
+definitions in the sense of §88. -/
+theorem successionByDeletingFromTheGivenConcept :
+    ∀ (A B : Type) (C : (Counting A B)) (F G : A → Prop), (Counting.Next C ((Counting.count C F))
+      ((Counting.count C G))) ↔ (∃ (x : A), (G x) ∧ (Equinumerous ((without G x)) F)) := by
+  intro A B C F G
   constructor
-  · intro h t ht
-    obtain ⟨s,u,v⟩ := h t ht
-    exact up s _ u v
-  · exact fun h t ht => ⟨_,h t ht,fun _ ha => ha⟩
+  · rintro ⟨H,a,ha,rest,e⟩
+    obtain ⟨m⟩ := (C.criterion H G).mp e
+    obtain ⟨x,_⟩ := m.hasRight ⟨a,ha⟩
+    have after := cancelPoint ha x.property (show Equinumerous H G from ⟨m⟩)
+    exact ⟨x.val,x.property,(C.criterion _ _).mp (((C.criterion _ _).mpr after).symm.trans rest)⟩
+  · rintro ⟨x,hx,e⟩
+    exact ⟨G,x,hx,(C.criterion _ _).mpr e,rfl⟩
 
-theorem expansionLimit :
-    ∃ U : Bool → (Bool → Prop) → Prop,
-      atPoint U disc id false ∧ ¬ (∀ t, disc false t → U false (fun a => t (id a))) := by
-  refine ⟨fun x s => s x ∧ ¬ s (!x),?_,?_⟩
-  · intro t ht
-    exact ⟨fun b => b = false,⟨rfl,(Ne.symm Bool.false_ne_true)⟩,by rintro _ rfl; exact ht⟩
-  · exact fun h => (h (fun _ => True) trivial).2 trivial
 
-end PhilosophyLean.Frege.Book.Neighbourhood
+/-- §§53, 88, pp. 64–65, 99–100, using §§74–75, pp. 87–89. This applies Frege’s treatment of
+existence in §53 to the judgment forms discussed in §88. The first quantifies over instances.
+The second asserts that the combined concept has instances. -/
+theorem universalAndExistentialJudgments :
+    ∀ (A B : Type) (C : (Counting A B)) (F P : A → Prop), ((∀ (x : A), (F x) → (P x)) ↔
+      (Counting.count C (fun (x : A) => (F x) ∧ ¬P x)) = (Counting.zero C)) ∧ ((∃ (x : A), (F x) ∧
+      (P x)) ↔ (Counting.count C (fun (x : A) => (F x) ∧ (P x))) ≠ (Counting.zero C)) := by
+  intro A B C F P
+  refine ⟨?_,C.existsIff _⟩
+  rw [C.zeroIff]
+  constructor
+  · exact fun h x hx => hx.2 (h x hx.1)
+  · exact fun no x hx => Classical.byContradiction fun hp => no x ⟨hx,hp⟩
+
+/-- §§76, 83–84, 88, pp. 89–90, 95–97, 101. Use the deletion criterion with F in both places.
+Self-succession rules out finiteness by §83. Frege says in §84 that the number of finite
+numbers follows itself. Deleting zero is our way of proving this by a single step. -/
+theorem selfSuccessionAndInfinity :
+    ∀ (A B : Type) (C : (Counting A B)) (F : A → Prop), (∃ (x : A), (F x) ∧ (Equinumerous
+      ((without F x)) F)) ↔ (Counting.Next C ((Counting.count C F)) ((Counting.count C F))) ∧
+      ¬(Counting.Finite C ((Counting.count C F))) := by
+  intro A B C F
+  rw [← successionByDeletingFromTheGivenConcept A B C F F]
+  exact ⟨fun h => ⟨h,fun fin => C.noCycle fin (edge h)⟩,fun h => h.1⟩
+
+/-- §§81–83, 91, pp. 94–96, 103–104, with Begriffsschrift (133), pp. 86–87. Frege cites
+formula (133) for comparability after a common start. We apply it to finite numbers. Since
+membership of the series includes identity, the proof treats zero separately, then uses
+transitivity. -/
+theorem nestedSegmentsOfFiniteNumbers :
+    ∀ (A : Type) (C : (Counting A A)) (m y : A), (Counting.Finite C m) → (Counting.Finite C y) →
+      (∀ (z : A), (Reach ((Counting.Next C)) z m) → (Reach ((Counting.Next C)) z y)) ∨ (∀ (z : A),
+      (Reach ((Counting.Next C)) z y) → (Reach ((Counting.Next C)) z m)) := by
+  intro A C m y fm fy
+  have grow (a b : A) (h : Reach C.Next a b) : ∀ z, Reach C.Next z a → Reach C.Next z b := by
+    intro z k
+    rcases h with rfl|ab
+    · exact k
+    rcases k with rfl|za
+    · exact Or.inr ab
+    exact Or.inr (followsTrans za ab)
+  rcases fm with rfl|hm
+  · exact Or.inl (grow _ _ fy)
+  rcases fy with rfl|hy
+  · exact Or.inr (grow _ _ (Or.inr hm))
+  rcases Original133.backTo1884 (R:=C.Next) (fun _ _ _ => C.nextUnique) hm hy with before|e|after
+  · exact Or.inr (grow _ _ (Or.inr before))
+  · exact Or.inr (grow _ _ (Or.inl e))
+  · exact Or.inl (grow _ _ (Or.inr after))
+
+end PhilosophyLean.Frege.Book.Definitions
 
 namespace PhilosophyLean.Russell.Book.Conclusion
 open PhilosophyLean.Russell PhilosophyLean.Frege

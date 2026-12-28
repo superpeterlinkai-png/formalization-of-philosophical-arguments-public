@@ -96,7 +96,7 @@
     "note": "把第 k 轮的位置数改作轮数的两倍。",
     "counter": "第三轮有八个待证位置。改写为 2k，第三轮只得到六个。",
     "test": "Scope.Hegel.altered_doubled",
-    "line": 401
+    "line": 386
   },
   {
     "theorem": "Read.Hegel.relief",
@@ -105,7 +105,7 @@
     "note": "只要新增购买吸收了新增产品，就认为旧的滞销也消失。",
     "counter": "原有两件只卖一件，再产一件又卖一件，未售量仍为一件。",
     "test": "Scope.Hegel.altered_relief",
-    "line": 407
+    "line": 392
   },
   {
     "theorem": "Read.Hume.otherSource",

@@ -64,7 +64,7 @@
 
 ### shared
 
-[《逻辑哲学论》5.5302，参《数学原理》第一卷第 176–177 页 ✸13·01、✸13·101](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 93 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L93) · [Lean 第 366 行](../arguments/Wittgenstein.lean#L366)
+[《逻辑哲学论》5.5302，参《数学原理》第一卷第 176–177 页 ✸13·01、✸13·101](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 155 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L155) · [Lean 第 366 行](../arguments/Wittgenstein.lean#L366)
 
 > alle Eigenschaften gemeinsam
 
@@ -82,7 +82,7 @@
 
 ### diagonal
 
-[《逻辑哲学论》5.532](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 95 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L95) · [Lean 第 315 行](../arguments/Wittgenstein.lean#L315)
+[《逻辑哲学论》5.532](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L157) · [Lean 第 315 行](../arguments/Wittgenstein.lean#L315)
 
 > statt des Russell’schen
 
@@ -100,7 +100,7 @@
 
 ### onePlace
 
-[《逻辑哲学论》5.532，第一例及括号内的改写](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 95 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L95) · [Lean 第 326 行](../arguments/Wittgenstein.lean#L326)
+[《逻辑哲学论》5.532，第一例及括号内的改写](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L157) · [Lean 第 326 行](../arguments/Wittgenstein.lean#L326)
 
 > f (x, x)
 
@@ -118,7 +118,7 @@
 
 ### noneOrJust
 
-[《逻辑哲学论》5.5321，前一改写](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 97 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L97) · [Lean 第 341 行](../arguments/Wittgenstein.lean#L341)
+[《逻辑哲学论》5.5321，前一改写](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L159) · [Lean 第 341 行](../arguments/Wittgenstein.lean#L341)
 
 > (∃x) . fx. ⊃ .fa
 
@@ -136,7 +136,7 @@
 
 ### exactlyOne
 
-[《逻辑哲学论》5.5321，后一改写](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 97 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L97) · [Lean 第 351 行](../arguments/Wittgenstein.lean#L351)
+[《逻辑哲学论》5.5321，后一改写](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L159) · [Lean 第 351 行](../arguments/Wittgenstein.lean#L351)
 
 > nur Ein x
 
@@ -156,7 +156,7 @@
 
 ### glove
 
-[《逻辑哲学论》6.36111，1922 年德文第 178 页，扫描 PDF 第 181 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=181>) · [正文第 141 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L141) · [Lean 第 667 行](../arguments/Wittgenstein.lean#L667)
+[《逻辑哲学论》6.36111，1922 年德文第 178 页，扫描 PDF 第 181 页](<https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=181>) · [正文第 285 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L285) · [Lean 第 667 行](../arguments/Wittgenstein.lean#L667)
 
 > Den rechten Handschuh
 
@@ -176,7 +176,7 @@
 
 ### routes
 
-[〈伦理学讲演〉英文本，往格兰切斯特的路，电子本 PDF 第 8 页](<https://books.wittgensteinproject.org/pdf/english/Lecture%20on%20Ethics.pdf#page=8>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L177) · [Lean 第 51 行](../arguments/Wittgenstein.lean#L51)
+[〈伦理学讲演〉英文本，往格兰切斯特的路，电子本 PDF 第 8 页](<https://books.wittgensteinproject.org/pdf/english/Lecture%20on%20Ethics.pdf#page=8>) · [正文第 327 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L327) · [Lean 第 51 行](../arguments/Wittgenstein.lean#L51)
 
 > in the shortest time
 
@@ -196,7 +196,7 @@
 
 ### twice
 
-[〈逻辑形式略论〉1929，167–168 页](<https://www.wittgensteinproject.org/w/index.php/Some_Remarks_on_Logical_Form>) · [正文第 197 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L197) · [Lean 第 6 行](../arguments/Wittgenstein.lean#L6)
+[〈逻辑形式略论〉1929，167–168 页](<https://www.wittgensteinproject.org/w/index.php/Some_Remarks_on_Logical_Form>) · [正文第 347 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L347) · [Lean 第 6 行](../arguments/Wittgenstein.lean#L6)
 
 > E(b) & E(b)
 
@@ -214,7 +214,7 @@
 
 ### rows
 
-[〈逻辑形式略论〉168–171 页，RPT 与 BPT](<https://www.wittgensteinproject.org/w/index.php/Some_Remarks_on_Logical_Form>) · [正文第 201 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L201) · [Lean 第 26 行](../arguments/Wittgenstein.lean#L26)
+[〈逻辑形式略论〉168–171 页，RPT 与 BPT](<https://www.wittgensteinproject.org/w/index.php/Some_Remarks_on_Logical_Form>) · [正文第 351 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L351) · [Lean 第 26 行](../arguments/Wittgenstein.lean#L26)
 
 > The true possibilities
 
@@ -234,7 +234,7 @@ RPT 和 BPT 各在同一时刻 T 给视野中的同一位置 P 指派颜色。�
 
 ### school
 
-[《小学词典》序言稿 Ts-205，PDF 第 6–7 页，交换作业本](<https://books.wittgensteinproject.org/pdf/german/W%C3%B6rterbuch%20f%C3%BCr%20Volksschulen.pdf#page=7>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L211) · [Lean 第 409 行](../arguments/Wittgenstein.lean#L409)
+[《小学词典》序言稿 Ts-205，PDF 第 6–7 页，交换作业本](<https://books.wittgensteinproject.org/pdf/german/W%C3%B6rterbuch%20f%C3%BCr%20Volksschulen.pdf#page=7>) · [正文第 361 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L361) · [Lean 第 409 行](../arguments/Wittgenstein.lean#L409)
 
 > gegenseitige Verbesserung
 
@@ -252,7 +252,7 @@ RPT 和 BPT 各在同一时刻 T 给视野中的同一位置 P 指派颜色。�
 
 ### dictionary
 
-[《小学词典》序言稿 Ts-205，PDF 第 10–11 页。参同一电子本 PDF 第 20 页的词表](<https://books.wittgensteinproject.org/pdf/german/W%C3%B6rterbuch%20f%C3%BCr%20Volksschulen.pdf#page=11>) · [正文第 219 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L219) · [Lean 第 392 行](../arguments/Wittgenstein.lean#L392)
+[《小学词典》序言稿 Ts-205，PDF 第 10–11 页。参同一电子本 PDF 第 20 页的词表](<https://books.wittgensteinproject.org/pdf/german/W%C3%B6rterbuch%20f%C3%BCr%20Volksschulen.pdf#page=11>) · [正文第 369 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L369) · [Lean 第 392 行](../arguments/Wittgenstein.lean#L392)
 
 > das Alter
 
@@ -272,7 +272,7 @@ Selection = Proposed ∧ Selection.join ≠ Alphabetic ∧ Selection.join ≠ To
 
 ### rain
 
-[《评弗雷泽〈金枝〉》第一部分，求雨段](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20Frazers%20%E2%80%9CThe%20Golden%20Bough%E2%80%9D.pdf#page=8>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L229) · [Lean 第 429 行](../arguments/Wittgenstein.lean#L429)
+[《评弗雷泽〈金枝〉》第一部分，求雨段](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20Frazers%20%E2%80%9CThe%20Golden%20Bough%E2%80%9D.pdf#page=8>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L379) · [Lean 第 429 行](../arguments/Wittgenstein.lean#L429)
 
 > ohnehin früher oder später regnet
 
@@ -290,7 +290,7 @@ Selection = Proposed ∧ Selection.join ≠ Alphabetic ∧ Selection.join ≠ To
 
 ### intermediates
 
-[《评弗雷泽〈金枝〉》第一部分，PDF 第 17 页，圆形与椭圆。参《哲学研究》§122](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20Frazers%20%E2%80%9CThe%20Golden%20Bough%E2%80%9D.pdf#page=17>) · [正文第 235 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L235) · [Lean 第 443 行](../arguments/Wittgenstein.lean#L443)
+[《评弗雷泽〈金枝〉》第一部分，PDF 第 17 页，圆形与椭圆。参《哲学研究》§122](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20Frazers%20%E2%80%9CThe%20Golden%20Bough%E2%80%9D.pdf#page=17>) · [正文第 385 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L385) · [Lean 第 443 行](../arguments/Wittgenstein.lean#L443)
 
 > Kreisform zur Ellipse
 
@@ -310,7 +310,7 @@ Selection = Proposed ∧ Selection.join ≠ Alphabetic ∧ Selection.join ≠ To
 
 ### slabs
 
-[《棕皮书》第一部，语言练习 2，Ts-310 规范化本 PDF 第 9 页](<https://books.wittgensteinproject.org/pdf/english/Brown%20Book.pdf#page=9>) · [正文第 247 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L247) · [Lean 第 91 行](../arguments/Wittgenstein.lean#L91)
+[《棕皮书》第一部，语言练习 2，Ts-310 规范化本 PDF 第 9 页](<https://books.wittgensteinproject.org/pdf/english/Brown%20Book.pdf#page=9>) · [正文第 397 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L397) · [Lean 第 91 行](../arguments/Wittgenstein.lean#L91)
 
 > Five slabs!
 
@@ -330,7 +330,7 @@ Selection = Proposed ∧ Selection.join ≠ Alphabetic ∧ Selection.join ≠ To
 
 ### squares
 
-[《哲学研究》§48，PDF 第 45 页的编号和字母串、第 46 页的彩图及两种计数](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=45>) · [正文第 265 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L265) · [Lean 第 137 行](../arguments/Wittgenstein.lean#L137)
+[《哲学研究》§48，PDF 第 45 页的编号和字母串、第 46 页的彩图及两种计数](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=45>) · [正文第 415 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L415) · [Lean 第 137 行](../arguments/Wittgenstein.lean#L137)
 
 > RRSGGGRWW
 
@@ -350,7 +350,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### family
 
-[《哲学研究》§66 末至 §67，PDF 第 59–60 页](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=59>) · [正文第 285 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L285) · [Lean 第 152 行](../arguments/Wittgenstein.lean#L152)
+[《哲学研究》§66 末至 §67，PDF 第 59–60 页](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=59>) · [正文第 435 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L435) · [Lean 第 152 行](../arguments/Wittgenstein.lean#L152)
 
 > die einander übergreifen und kreuzen
 
@@ -370,7 +370,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### pupil
 
-[《哲学研究》§185，接写数列](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=128>) · [正文第 301 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L301) · [Lean 第 174 行](../arguments/Wittgenstein.lean#L174)
+[《哲学研究》§185，接写数列](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=128>) · [正文第 451 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L451) · [Lean 第 174 行](../arguments/Wittgenstein.lean#L174)
 
 > 1000, 1004, 1008, 1012
 
@@ -398,7 +398,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### wood
 
-[《数学基础研究札记》第一部 §§149–150，Ts-222 117[2]、118[1]、118[2]](<https://www.wittgensteinnachlass.com/w-rfm-1/>) · [正文第 325 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L325) · [Lean 第 223 行](../arguments/Wittgenstein.lean#L223)
+[《数学基础研究札记》第一部 §§149–150，Ts-222 117[2]、118[1]、118[2]](<https://www.wittgensteinnachlass.com/w-rfm-1/>) · [正文第 475 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L475) · [Lean 第 223 行](../arguments/Wittgenstein.lean#L223)
 
 > proportional der Grundfläche
 
@@ -416,7 +416,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### floorTiles
 
-[《数学基础研究札记》第七部，Ms-124 113[3]–114[1]](<https://www.wittgensteinnachlass.com/w-rfm-7/>) · [正文第 327 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L327) · [Lean 第 243 行](../arguments/Wittgenstein.lean#L243)
+[《数学基础研究札记》第七部，Ms-124 113[3]–114[1]](<https://www.wittgensteinnachlass.com/w-rfm-7/>) · [正文第 477 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L477) · [Lean 第 243 行](../arguments/Wittgenstein.lean#L243)
 
 > Bring 15 × 18 Platten
 
@@ -436,7 +436,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### escape
 
-[《数学基础研究札记》第二部 §§7–9，Ms-117 100[4]–102[1]](<https://www.wittgensteinnachlass.com/w-rfm-2/>) · [正文第 345 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L345) · [Lean 第 468 行](../arguments/Wittgenstein.lean#L468)
+[《数学基础研究札记》第二部 §§7–9，Ms-117 100[4]–102[1]](<https://www.wittgensteinnachlass.com/w-rfm-2/>) · [正文第 495 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L495) · [Lean 第 468 行](../arguments/Wittgenstein.lean#L468)
 
 > ausweichen
 
@@ -454,7 +454,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### unfinished
 
-[《数学基础研究札记》第二部 §9，Ms-117 101[3]–102[1]，推迟加减的决定](<https://www.wittgensteinnachlass.com/w-rfm-2/>) · [正文第 349 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L349) · [Lean 第 483 行](../arguments/Wittgenstein.lean#L483)
+[《数学基础研究札记》第二部 §9，Ms-117 101[3]–102[1]，推迟加减的决定](<https://www.wittgensteinnachlass.com/w-rfm-2/>) · [正文第 499 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L499) · [Lean 第 483 行](../arguments/Wittgenstein.lean#L483)
 
 > die Entwicklung der andern Reihen nie ein
 
@@ -472,7 +472,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### visible
 
-[《数学基础研究札记》第三部 §§1–2，Ms-122 5r[2]–7v[2]，1939 年 10 月 25 日、27 日](<https://www.wittgensteinnachlass.com/w-rfm-3/>) · [正文第 353 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L353) · [Lean 第 515 行](../arguments/Wittgenstein.lean#L515)
+[《数学基础研究札记》第三部 §§1–2，Ms-122 5r[2]–7v[2]，1939 年 10 月 25 日、27 日](<https://www.wittgensteinnachlass.com/w-rfm-3/>) · [正文第 503 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L503) · [Lean 第 515 行](../arguments/Wittgenstein.lean#L515)
 
 > was dem Beweise wesentlich ist
 
@@ -492,7 +492,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### diary
 
-[《哲学研究》§270，E 与压力计](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=161>) · [正文第 373 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L373) · [Lean 第 199 行](../arguments/Wittgenstein.lean#L199)
+[《哲学研究》§270，E 与压力计](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=161>) · [正文第 523 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L523) · [Lean 第 199 行](../arguments/Wittgenstein.lean#L199)
 
 > daß mein Blutdruck steigt
 
@@ -518,7 +518,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### boxes
 
-[《哲学研究》§293，盒中甲虫](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=170>) · [正文第 381 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L381) · [Lean 第 214 行](../arguments/Wittgenstein.lean#L214)
+[《哲学研究》§293，盒中甲虫](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=170>) · [正文第 531 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L531) · [Lean 第 214 行](../arguments/Wittgenstein.lean#L214)
 
 > die Schachtel könnte auch leer sein
 
@@ -538,7 +538,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### signal
 
-[《纸条集》§§53–57，PDF 第 20–21 页](<https://books.wittgensteinproject.org/pdf/german/Zettel.pdf#page=20>) · [正文第 401 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L401) · [Lean 第 559 行](../arguments/Wittgenstein.lean#L559)
+[《纸条集》§§53–57，PDF 第 20–21 页](<https://books.wittgensteinproject.org/pdf/german/Zettel.pdf#page=20>) · [正文第 551 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L551) · [Lean 第 559 行](../arguments/Wittgenstein.lean#L559)
 
 > den Gegenstand der Erwartung anzeigt
 
@@ -558,7 +558,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### phrase
 
-[《哲学研究》§§527、531–534](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=241>) · [正文第 409 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L409) · [Lean 第 540 行](../arguments/Wittgenstein.lean#L540)
+[《哲学研究》§§527、531–534](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=241>) · [正文第 559 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L559) · [Lean 第 540 行](../arguments/Wittgenstein.lean#L540)
 
 > in diesen Stellungen
 
@@ -578,7 +578,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### sky
 
-[《关于颜色的札记》I §§1–2，参 III §§131–132](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=6>) · [正文第 431 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L431) · [Lean 第 579 行](../arguments/Wittgenstein.lean#L579)
+[《关于颜色的札记》I §§1–2，参 III §§131–132](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=6>) · [正文第 581 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L581) · [Lean 第 579 行](../arguments/Wittgenstein.lean#L579)
 
 > heller als
 
@@ -596,7 +596,7 @@ ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,T
 
 ### glass
 
-[《关于颜色的札记》III §§136–138，参 I §§20、25–31、47](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=53>) · [正文第 439 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L439) · [Lean 第 600 行](../arguments/Wittgenstein.lean#L600)
+[《关于颜色的札记》III §§136–138，参 I §§20、25–31、47](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=53>) · [正文第 589 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L589) · [Lean 第 600 行](../arguments/Wittgenstein.lean#L600)
 
 > Töne von Grau
 
@@ -614,7 +614,7 @@ III §136 从别种透明玻璃类推，隔着透明白玻璃看，黑仍黑，�
 
 ### contextLevels
 
-[《关于颜色的札记》I §§49–50，PDF 第 15 页](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=15>) · [正文第 443 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L443) · [Lean 第 625 行](../arguments/Wittgenstein.lean#L625)
+[《关于颜色的札记》I §§49–50，PDF 第 15 页](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=15>) · [正文第 593 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L593) · [Lean 第 625 行](../arguments/Wittgenstein.lean#L625)
 
 > schlechter Beleuchtung
 
@@ -634,7 +634,7 @@ I §49 谈两处同色的地方在各自环境里显成照明不足的白和照�
 
 ### report
 
-[《论确实性》§§341–345，问颜色](<https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=67>) · [正文第 455 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L455) · [Lean 第 252 行](../arguments/Wittgenstein.lean#L252)
+[《论确实性》§§341–345，问颜色](<https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=67>) · [正文第 605 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L605) · [Lean 第 252 行](../arguments/Wittgenstein.lean#L252)
 
 > ob der Angeredete Deutsch versteht
 
@@ -652,7 +652,7 @@ I §49 谈两处同色的地方在各自环境里显成照明不足的白和照�
 
 ### sleeping
 
-[《论确实性》§676，PDF 第 135–136 页](<https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=136>) · [正文第 465 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L465) · [Lean 第 648 行](../arguments/Wittgenstein.lean#L648)
+[《论确实性》§676，PDF 第 135–136 页](<https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=136>) · [正文第 615 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L615) · [Lean 第 648 行](../arguments/Wittgenstein.lean#L648)
 
 > im Traum
 

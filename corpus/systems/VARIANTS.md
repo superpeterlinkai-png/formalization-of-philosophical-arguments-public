@@ -8,7 +8,7 @@
 
 ## V1
 
-`SystemTransitions.Parts.linkedIffOutgoing`　[康德正文第 273 行](Kant.md#L273) · [Lean 声明与证明](../systems/Transitions.lean#L28)
+`SystemTransitions.Parts.linkedIffOutgoing`　[康德正文第 295 行](Kant.md#L295) · [Lean 声明与证明](../systems/Transitions.lean#L28)
 
 对给定产物 d，每一部分都能经至少一步参与形成任何另一部分，当且仅当没有一个非空真子类对 d 的直接形成关系向外封闭。
 
@@ -28,7 +28,7 @@
 
 ## V2
 
-`SystemTransitions.Parts.localPartnersOnly`　[康德正文第 273 行](Kant.md#L273) · [Lean 声明与证明](../systems/Transitions.lean#L46)
+`SystemTransitions.Parts.localPartnersOnly`　[康德正文第 295 行](Kant.md#L295) · [Lean 声明与证明](../systems/Transitions.lean#L46)
 
 给定的两对部分构成的 pairs 满足组织条件，却不满足每个非空真子类都有形成关系通到外面的条件。
 
@@ -48,7 +48,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V3
 
-`SystemTransitions.Parts.fromWhole`　[康德正文第 273 行](Kant.md#L273) · [Lean 声明与证明](../systems/Transitions.lean#L53)
+`SystemTransitions.Parts.fromWhole`　[康德正文第 295 行](Kant.md#L295) · [Lean 声明与证明](../systems/Transitions.lean#L53)
 
 若任意相异部分之间都有形成的通路，每一部分都有其用途，而且每一部分都有另一部分与它相异，则该产物满足组织条件。
 
@@ -148,47 +148,47 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V8
 
-`SystemTransitions.Tools.selection`　[黑格尔正文第 311 行](Hegel.md#L311) · [Lean 声明与证明](../systems/Transitions.lean#L122)
+`SystemTransitions.Tools.survivesUse`　[黑格尔正文第 311 行](Hegel.md#L311) · [Lean 声明与证明](../systems/Transitions.lean#L116)
 
-给定备选关系、使用关系、起点和目标。每个起点都能选到一个可用且凡使用都达到目标的备选项，当且仅当备选关系中有一个子关系与某一工具条件一起满足手段的各项要求。
+若犁存留到某一时刻就也存留于更早各时刻，享用结束时或此前它已受消磨，结束后它仍存留，那么有一次它经受消磨时仍在，享用终了以后又有一刻它仍在。
 
-**范围**　黑格尔《逻辑学》目的论。选取落实为一个准备关系，在一个起点可保留多个合用项。
+**范围**　《逻辑学》GW 12，166 页。黑格尔说手段经受消磨，又说犁留存得比享用久。以自然数给时刻排序，假定消磨发生在享用结束以前或结束时，并明列存留的连续性。
 
 ~~~text
-∀ {X : Type} (stock act : X → X → Prop) (start goal : X → Prop), SystemTransitions.Tools.CanChoose stock act start goal ↔ ∃ (prepare : X → X → Prop), ∃ (tool : X → Prop), (∀ (x y : X), prepare x y → stock x y) ∧ PhilosophyLean.HegelLogic.Means prepare act start tool goal
+∀ (remains worn : Nat → Prop) (finish : Nat), (∀ (i j : Nat), i ≤ j → remains j → remains i) → (∃ (t : Nat), t ≤ finish ∧ worn t) → (∃ (t : Nat), finish < t ∧ remains t) → ∃ (t : Nat), ∃ (u : Nat), t ≤ finish ∧ finish < u ∧ worn t ∧ remains t ∧ remains u
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (stock act : X → X → Prop) (start goal : X → Prop), Iff (@SystemTransitions.Tools.CanChoose X stock act start goal) (@Exists (X → X → Prop) fun (prepare : X → X → Prop) => @Exists (X → Prop) fun (tool : X → Prop) => And (∀ (x y : X), prepare x y → stock x y) (@PhilosophyLean.HegelLogic.Means X prepare act start tool goal))
+∀ (remains worn : Nat → Prop) (finish : Nat), (∀ (i j : Nat), @LE.le Nat instLENat i j → remains j → remains i) → (@Exists Nat fun (t : Nat) => And (@LE.le Nat instLENat t finish) (worn t)) → (@Exists Nat fun (t : Nat) => And (@LT.lt Nat instLTNat finish t) (remains t)) → @Exists Nat fun (t : Nat) => @Exists Nat fun (u : Nat) => And (@LE.le Nat instLENat t finish) (And (@LT.lt Nat instLTNat finish u) (And (worn t) (And (remains t) (remains u))))
 ~~~
 
 </details>
 
 ## V9
 
-`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 311 行](Hegel.md#L311) · [Lean 声明与证明](../systems/Transitions.lean#L138)
+`SystemTransitions.Tools.workingParts`　[黑格尔正文第 313 行](Hegel.md#L313) · [Lean 声明与证明](../systems/Transitions.lean#L128)
 
-在两项的域中，可让每个起点都有合用的备选项，且每项都至少有一种使用结果，却找不到一个工具条件，能以整个备选关系作为准备关系而满足手段的全部要求。
+若成品实现用途须有部件承受作用，承受作用的部件也受损耗，那么实现用途时有部件既承受作用又受损耗。若各部件全无损耗，便未实现这种用途。
 
-**范围**　有可选取的工具，仍须分清实际选用的范围和全部库存。
+**范围**　《逻辑学》GW 12，169 页。受压、受化学作用与摩擦依部件而异。只要求其中有部件在实际使用中承受相应作用。
 
 ~~~text
-∃ (stock : Bool → Bool → Prop), ∃ (act : Bool → Bool → Prop), ∃ (start : Bool → Prop), ∃ (goal : Bool → Prop), SystemTransitions.Tools.CanChoose stock act start goal ∧ (∀ (y : Bool), ∃ (z : Bool), act y z) ∧ ¬∃ (tool : Bool → Prop), PhilosophyLean.HegelLogic.Means stock act start tool goal
+∀ {X P : Type} (part bears wears : P → X → Prop) (fulfils : X → Prop), (∀ (x : X), fulfils x → ∃ (p : P), part p x ∧ bears p x) → (∀ (p : P) (x : X), part p x → bears p x → wears p x) → ∀ (x : X), (fulfils x → ∃ (p : P), part p x ∧ bears p x ∧ wears p x) ∧ ((∀ (p : P), part p x → ¬wears p x) → ¬fulfils x)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Bool → Prop) fun (stock : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (act : Bool → Bool → Prop) => @Exists (Bool → Prop) fun (start : Bool → Prop) => @Exists (Bool → Prop) fun (goal : Bool → Prop) => And (@SystemTransitions.Tools.CanChoose Bool stock act start goal) (And (∀ (y : Bool), @Exists Bool fun (z : Bool) => act y z) (Not (@Exists (Bool → Prop) fun (tool : Bool → Prop) => @PhilosophyLean.HegelLogic.Means Bool stock act start tool goal)))
+∀ {X P : Type} (part bears wears : P → X → Prop) (fulfils : X → Prop), (∀ (x : X), fulfils x → @Exists P fun (p : P) => And (part p x) (bears p x)) → (∀ (p : P) (x : X), part p x → bears p x → wears p x) → ∀ (x : X), And (fulfils x → @Exists P fun (p : P) => And (part p x) (And (bears p x) (wears p x))) ((∀ (p : P), part p x → Not (wears p x)) → Not (fulfils x))
 ~~~
 
 </details>
 
 ## V10
 
-`SystemTransitions.Witness.localJudgment`　[康德正文第 161 行](Kant.md#L161) · [Lean 声明与证明](../systems/Transitions.lean#L161)
+`SystemTransitions.Witness.localJudgment`　[康德正文第 183 行](Kant.md#L183) · [Lean 声明与证明](../systems/Transitions.lean#L157)
 
 若这名当事人和两个威胁下的行动满足 PairOfThreats，则他能在第二种威胁下拒绝，但并未预言自己会拒绝。并非对他来说凡能做的都有助益，而且第一种威胁下克制与第二种威胁下拒绝是不同的情形与行动组合。
 
@@ -208,7 +208,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V11
 
-`SystemTransitions.Witness.aSecondSpeaker`　[康德正文第 161 行](Kant.md#L161) · [Lean 声明与证明](../systems/Transitions.lean#L174)
+`SystemTransitions.Witness.aSecondSpeaker`　[康德正文第 183 行](Kant.md#L183) · [Lean 声明与证明](../systems/Transitions.lean#L170)
 
 可以让人、情形和行动各取两个值。甲（false）满足从第一情形中克制到第二情形中拒绝的两例条件，而乙（true）有在第二情形中拒绝的义务，却不具备拒绝的能力。
 
@@ -228,20 +228,20 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V12
 
-`SystemConstruction.parenthesesAtFour`　[弗雷格正文第 80 行](Frege.md#L80) · [Lean 声明与证明](../systems/Construction.lean#L10)
+`SystemConstruction.reassociatePositiveSums`　[弗雷格正文第 80 行](Frege.md#L80) · [Lean 声明与证明](../systems/Construction.lean#L10)
 
-在自然数上可以两次选取运算 ⊕，都使 1⊕1=2、2⊕1=3、3⊕1=4。第一种有 2⊕2≠4，第二种有 2⊕2=4 但 1⊕(1⊕1)≠(1⊕1)⊕1。
+各项都从正单位逐次加一生成。若对任意 a、b 有 a＋(b＋1)＝(a＋b)＋1，则对任意 a、b、c 有 a＋(b＋c)＝(a＋b)＋c。
 
-**范围**　弗雷格《算术基础》§6。检验把连续加一的几条等式用到另一种括号位置时所需的条件。
+**范围**　《算术基础》§6 先提出一般结合律，随后转到格拉斯曼所给的递推式。这里沿正数段对 c 归纳，生成条件另列。
 
 ~~~text
-(∃ (op : Nat → Nat → Nat), 2 = op 1 1 ∧ 3 = op 2 1 ∧ 4 = op 3 1 ∧ op 2 2 ≠ 4) ∧ ∃ (op : Nat → Nat → Nat), 2 = op 1 1 ∧ 3 = op 2 1 ∧ 4 = op 3 1 ∧ op 2 2 = 4 ∧ op 1 (op 1 1) ≠ op (op 1 1) 1
+∀ {A : Type} (one : A) (add : A → A → A), (∀ (a b : A), add a (add b one) = add (add a b) one) → (∀ (P : A → Prop), P one → (∀ (b : A), P b → P (add b one)) → ∀ (c : A), P c) → ∀ (a b c : A), add a (add b c) = add (add a b) c
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Nat 2 (op 1 1)) (And (@Eq Nat 3 (op 2 1)) (And (@Eq Nat 4 (op 3 1)) (@Ne Nat (op 2 2) 4)))) (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Nat 2 (op 1 1)) (And (@Eq Nat 3 (op 2 1)) (And (@Eq Nat 4 (op 3 1)) (And (@Eq Nat (op 2 2) 4) (@Ne Nat (op 1 (op 1 1)) (op (op 1 1) 1))))))
+∀ {A : Type} (one : A) (add : A → A → A), (∀ (a b : A), @Eq A (add a (add b one)) (add (add a b) one)) → (∀ (P : A → Prop), P one → (∀ (b : A), P b → P (add b one)) → ∀ (c : A), P c) → ∀ (a b c : A), @Eq A (add a (add b c)) (add (add a b) c)
 ~~~
 
 </details>
@@ -288,7 +288,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V15
 
-`SystemConstruction.tableUsesKeys`　[维特根斯坦正文第 127 行](Wittgenstein.md#L127) · [Lean 声明与证明](../systems/Construction.lean#L54)
+`SystemConstruction.tableUsesKeys`　[维特根斯坦正文第 225 行](Wittgenstein.md#L225) · [Lean 声明与证明](../systems/Construction.lean#L54)
 
 若字母的相等可判定，给定种子字母、布尔检验和有限字母表，两个赋值在所列字母上逐一相同，则不论制表的初始赋值是什么，它们对所制公式都给出同一值。
 
@@ -308,7 +308,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V16
 
-`SystemConstruction.finiteDenialCriterion`　[维特根斯坦正文第 127 行](Wittgenstein.md#L127) · [Lean 声明与证明](../systems/Construction.lean#L73)
+`SystemConstruction.finiteDenialCriterion`　[维特根斯坦正文第 225 行](Wittgenstein.md#L225) · [Lean 声明与证明](../systems/Construction.lean#L73)
 
 给定一个字母及一族公式。有一棵有限的 N 运算树在每个赋值下都表达这一族的共同否定，当且仅当有一张有限字母表，使在表上逐项相同的任意两赋值对这一共同否定给出相同真假。
 

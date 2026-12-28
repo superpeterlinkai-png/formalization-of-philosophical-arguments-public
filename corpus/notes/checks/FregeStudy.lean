@@ -8,23 +8,42 @@ variable {X : Type}
 def wording (P Q : X → Prop) (a b : X) :=
   (∀ x, x ≠ a → P x → Q x) ∧ (∀ x, x ≠ b → Q x → P x)
 
-/-- 印式 V′ 在概念上的取值条件。 -/
+/-- 印式 V′ 等号右方。限于概念，以落入条件等价表示两个真值相同。 -/
+def printed (P Q : X → Prop) (a b : X) :=
+  ∀ x, ¬(x ≠ b → x = a) → (P x ↔ Q x)
+
 def displayed (P Q : X → Prop) (a b : X) :=
   ∀ x, x ≠ a → x ≠ b → (P x ↔ Q x)
 
-/-- 前一检验能给出后一检验。两处外延已同一时，后一检验也能给出前一检验。 -/
-theorem comparison (P Q : X → Prop) (a b : X) :
-    (wording P Q a b → displayed P Q a b) ∧
-    (a = b → displayed P Q a b → wording P Q a b) := by
-  refine ⟨fun h x u v => ⟨h.1 x u, h.2 x v⟩, ?_⟩
-  rintro rfl h
-  exact ⟨fun x u => (h x u u).mp, fun x u => (h x u u).mpr⟩
+/-- 两条短否定划各有自己的辖域。用经典否定化简这整个条件。 -/
+theorem twoNegationStrokes (P Q : X → Prop) (a b : X) :
+    printed P Q a b ↔ displayed P Q a b := by
+  constructor
+  · exact fun h x u v => h x (fun k => u (k v))
+  · intro h x n
+    have u : x ≠ a := fun e => n (fun _ => e)
+    have v : x ≠ b := Classical.byContradiction fun e => n (fun y => False.elim (e y))
+    exact h x u v
 
-/-- 尚未断定 a = b 时，两种取值条件并不等价。让 P 只收 b，Q 为空。 -/
-theorem beforeEquality (a b : X) (ne : a ≠ b) :
-    displayed (fun x => x = b) (fun _ => False) a b ∧
-    ¬ wording (fun x => x = b) (fun _ => False) a b :=
-  ⟨fun _ _ v => ⟨v,False.elim⟩, fun h => h.1 b (Ne.symm ne) rfl⟩
+/-- 第 262 页右栏的两个从句，在 a 与 b 相异时还各留一个方向。 -/
+theorem exceptionClauses (P Q : X → Prop) (a b : X) :
+    wording P Q a b ↔
+    printed P Q a b ∧ (b ≠ a → P b → Q b) ∧ (a ≠ b → Q a → P a) := by
+  constructor
+  · intro h
+    have d : displayed P Q a b := fun x u v => ⟨h.1 x u,h.2 x v⟩
+    exact ⟨(twoNegationStrokes _ _ _ _).mpr d,h.1 b,h.2 a⟩
+  · rintro ⟨k,f,g⟩
+    have d := (twoNegationStrokes _ _ _ _).mp k
+    constructor
+    · intro x u
+      by_cases e : x = b
+      · subst x; exact f u
+      · exact (d x u e).mp
+    · intro x v
+      by_cases e : x = a
+      · subst x; exact g v
+      · exact (d x e v).mpr
 
 /-- 卷一 §10 给真和假的两条约定都在卷二后记第 263 页保留。
     只要 P、Q 各自只收自己的外延，两种检验就都通过。
@@ -36,7 +55,7 @@ theorem singletonClash (P Q : X → Prop) (a b : X) (ne : a ≠ b)
   have w : wording P Q a b :=
     ⟨fun x n h => False.elim (n ((soleP x).mp h)),
      fun x n h => False.elim (n ((soleQ x).mp h))⟩
-  have d := (comparison P Q a b).1 w
+  have d := (twoNegationStrokes _ _ _ _).mp ((exceptionClauses _ _ _ _).mp w).1
   exact ⟨w,d,fun rule => ne (rule w),fun rule => ne (rule d)⟩
 
 /-- 只保留 Va 与 V′b、V′c，在所有这类单件概念之间都成立。
@@ -104,65 +123,120 @@ theorem commonNormal (perp : L → L → Prop)
   obtain ⟨k,a,b,c⟩ := col
   exact ⟨k,bisect l k u v s uv a b, bisect m k v w t vw b c⟩
 
-/- 验算下述有限构形。点用整数坐标，直线只给出本次用到的六条。
-   反射只检查给定的一对点，未假定每条轴都把整个整点格映回自身。 -/
-abbrev Pt := Int × Int
+/- F.6–10。另读相邻辅助点两两相异的情形。以下全是条件证明。
+   用已有的平面复坐标复核 F.10，不能把这种办法用于从头引进复数。
+   z x y 为有向线段的坐标。反射线 l 的方向给出一个非零系数 factor l，
+   两端都按 l 反射，使 z 变为 factor l 乘其共轭。 -/
+structure Coordinates (M : L → X → X → Prop) (K : Type) where
+  z : X → X → K
+  zero : K
+  sub : K → K → K
+  mul : K → K → K
+  bar : K → K
+  factor : L → K
+  vecSub : ∀ o a b, z a b = sub (z o b) (z o a)
+  reverseVec : ∀ a b, z b a = sub zero (z a b)
+  vecZero : ∀ a b, z a b = zero ↔ a = b
+  subZero : ∀ a b, sub a b = zero ↔ a = b
+  switch : ∀ a b c d, sub a b = sub c d → sub a c = sub b d
+  comm : ∀ a b, mul a b = mul b a
+  assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+  cancel : ∀ a b c, a ≠ zero → mul a b = mul a c → b = c
+  nzMul : ∀ a b, a ≠ zero → b ≠ zero → mul a b ≠ zero
+  zeroMul : ∀ b, mul zero b = zero
+  mulSub : ∀ a b c, mul a (sub b c) = sub (mul a b) (mul a c)
+  subMul : ∀ a b c, mul (sub a b) c = sub (mul a c) (mul b c)
+  barSub : ∀ a b, bar (sub a b) = sub (bar a) (bar b)
+  barMul : ∀ a b, bar (mul a b) = mul (bar a) (bar b)
+  barBar : ∀ a, bar (bar a) = a
+  nzBar : ∀ a, a ≠ zero → bar a ≠ zero
+  nzFactor : ∀ l, factor l ≠ zero
+  crossing : ∀ p i l, intersection M p i l → factor i ≠ factor l
+  flip : ∀ l a b, M l a b → M l b a
+  reflect : ∀ l a b c d, M l a c → M l b d → z c d = mul (factor l) (bar (z a b))
 
-inductive Axis where
-  | horizontal | vertical | first | second | target | through
-  deriving DecidableEq
+def moved (l m : L) :=
+  ∃ u v w, M l u v ∧ M m v w ∧ collinear M u v w ∧ u ≠ v ∧ v ≠ w
 
-open Axis
+def representsWithMovement (o a p q r b : X) :=
+  ∃ (i j l m : L) (c d : X),
+    intersection M a i l ∧ intersection M c i m ∧
+    intersection M b j l ∧ intersection M d j m ∧
+    moved M l m ∧ intersection M o i j ∧
+    o ≠ a ∧ o ≠ b ∧ o ≠ c ∧ congruent M o c d p q r
 
-/-- 每个名字给出直线 a x + b y = c 的三个系数。 -/
-def coeff : Axis → Int × Int × Int
-  | horizontal => (0,1,0)
-  | vertical => (1,0,0)
-  | first => (2,1,2)
-  | second => (3,1,3)
-  | target => (1,1,5)
-  | through => (-1,1,-1)
+variable {K : Type} (T : Coordinates M K)
 
-/-- 中点在轴上，点差与法向量平行。 -/
-abbrev mirror (l : Axis) (x y : Pt) :=
-  let (a,b,c) := coeff l
-  a * (x.1 + y.1) + b * (x.2 + y.2) = 2 * c ∧
-  a * (y.2 - x.2) = b * (y.1 - x.1)
+/-- F.6、F.8。两对辅助点均相异，便可各消去一条非零线段的共轭。
+    得 l、m 的反射系数相同。再用 A 为 i、l 的交点得出两对截距的比例式。 -/
+theorem parallelIntercepts {i j l m : L} {o a b c d : X}
+    (al : intersection M a i l) (cm : intersection M c i m)
+    (bl : intersection M b j l) (dm : intersection M d j m)
+    (motion : moved M l m) (meet : intersection M o i j) :
+    T.mul (T.z o a) (T.z o d) = T.mul (T.z o b) (T.z o c) := by
+  have on (s : L) (x y : X) (xs : onLine M x s) (ys : onLine M y s) :
+      T.z x y = T.mul (T.factor s) (T.bar (T.z x y)) := T.reflect s x y x y xs ys
+  have normal (s k : L) (x y : X) (xy : M s x y) (ne : x ≠ y)
+      (xk : onLine M x k) (yk : onLine M y k) :
+      T.factor s = T.sub T.zero (T.factor k) := by
+    apply T.cancel (T.bar (T.z x y)) _ _ (T.nzBar _ (fun e => ne ((T.vecZero _ _).mp e)))
+    rw [T.comm _ (T.factor s),T.comm _ (T.sub _ _),T.subMul,T.zeroMul,
+      ← on k x y xk yk, ← T.reflect s x y y x xy (T.flip _ _ _ xy),T.reverseVec x y]
+  obtain ⟨u,v,w,uv,vw,⟨k,uk,vk,wk⟩,du,dv⟩ := motion
+  have same := (normal l k u v uv du uk vk).trans (normal m k v w vw dv vk wk).symm
+  have cut (s : L) (x y : X) (xi : intersection M x i s) (yj : intersection M y j s) :
+      T.mul (T.sub (T.factor j) (T.factor s)) (T.bar (T.z o y)) =
+      T.mul (T.sub (T.factor i) (T.factor s)) (T.bar (T.z o x)) := by
+    have h := on s x y xi.2.1 yj.2.1
+    rw [T.vecSub o x y,T.barSub,T.mulSub] at h
+    rw [T.subMul,T.subMul,← on j o y meet.2.1 yj.1,← on i o x meet.1 xi.1]
+    exact T.switch _ _ _ _ h
+  have ab := cut l a b al bl
+  have cd := cut m c d cm dm
+  rw [← same] at cd
+  have ne : T.sub (T.factor i) (T.factor l) ≠ T.zero :=
+    fun e => T.crossing a i l al ((T.subZero _ _).mp e)
+  have h : T.mul (T.bar (T.z o a)) (T.bar (T.z o d)) =
+      T.mul (T.bar (T.z o b)) (T.bar (T.z o c)) := by
+    apply T.cancel _ _ _ ne
+    rw [← T.assoc,← ab,T.assoc,T.comm (T.bar (T.z o b)) (T.bar (T.z o d)),
+      ← T.assoc,cd,T.assoc,T.comm (T.bar (T.z o c)) (T.bar (T.z o b))]
+  have e := congrArg T.bar h
+  simpa only [T.barMul,T.barBar] using e
 
-abbrev O : Pt := (0,0)
-abbrev A : Pt := (1,0)
-abbrev C : Pt := (5,0)
-abbrev D : Pt := (0,5)
+/-- F.2–4。连续两次轴反射，两个共轭互相抵消，三角形上两条有向线段
+    的坐标都乘上同一个非零因子。 -/
+theorem sameFactorForTwoSides {o c d p q r : X} (h : congruent M o c d p q r) :
+    ∃ t, t ≠ T.zero ∧ T.z p q = T.mul t (T.z o c) ∧ T.z p r = T.mul t (T.z o d) := by
+  obtain ⟨x,y,w,⟨i,ox,cy,dw⟩,⟨j,xp,yq,wr⟩⟩ := h
+  refine ⟨T.mul (T.factor j) (T.bar (T.factor i)),T.nzMul _ _ (T.nzFactor j)
+    (T.nzBar _ (T.nzFactor i)),?_,?_⟩
+  · rw [T.reflect j x y p q xp yq,T.reflect i o c x y ox cy,T.barMul,T.barBar,T.assoc]
+  · rw [T.reflect j x w p r xp wr,T.reflect i o d x w ox dw,T.barMul,T.barBar,T.assoc]
 
-theorem nonparallel :
-    intersection mirror (-3,8) first target ∧ intersection mirror (-1,6) second target ∧
-    parallel mirror first target ∧ parallel mirror second target := by
-  refine ⟨?_,?_,?_,?_⟩
-  · unfold intersection onLine
-    decide
-  · unfold intersection onLine
-    decide
-  · apply fixedFirst mirror first target through A (5,4) <;> (try unfold onLine) <;> decide
-  · apply fixedFirst mirror second target through A (5,4) <;> (try unfold onLine) <;> decide
-
-/-- 两次用同一横轴反射，三点先到下方的像，再回到自身。 -/
-theorem twice : congruent mirror O C D O C D := by
-  refine ⟨O, C, (0,-5), ⟨horizontal,?_⟩, ⟨horizontal,?_⟩⟩ <;> decide
-
-/-- 两个不同点都满足 F.9 中同一对有向线段的比。每个三角形的三个顶点
-    不共线，重复的点只出现在 F.6 的辅助构造里。 -/
-theorem twoRepresentatives :
-    O ≠ A ∧ represents mirror O A O C D (0,2) ∧
-    represents mirror O A O C D (0,3) ∧ (0,2) ≠ ((0,3) : Pt) := by
-  refine ⟨by decide,?_,?_,by decide⟩
-  · exact ⟨horizontal,vertical,first,target,C,D,by unfold intersection onLine; decide,
-      by unfold intersection onLine; decide, by unfold intersection onLine; decide,
-      by unfold intersection onLine; decide,nonparallel.2.2.1,
-      by unfold intersection onLine; decide, by decide, by decide, by decide, twice⟩
-  · exact ⟨horizontal,vertical,second,target,C,D,by unfold intersection onLine; decide,
-      by unfold intersection onLine; decide, by unfold intersection onLine; decide,
-      by unfold intersection onLine; decide,nonparallel.2.2.2,
-      by unfold intersection onLine; decide, by decide, by decide, by decide, twice⟩
+/-- 在以上坐标条件下，以两次反射都移动辅助点的构图代表同一个比，
+    OA、PQR 固定，则所得 B 唯一。只证唯一性，未断言每一比都有这种构图。 -/
+theorem uniquenessWithMovedPoints (o a p q r : X) (T : Coordinates M K) :
+    (∀ b, representsWithMovement M o a p q r b →
+      T.z p q ≠ T.zero ∧ T.mul (T.z o a) (T.z p r) = T.mul (T.z o b) (T.z p q)) ∧
+    (∀ b e, representsWithMovement M o a p q r b →
+      representsWithMovement M o a p q r e → e = b) := by
+  have equation (b : X) (w : representsWithMovement M o a p q r b) :
+      T.z p q ≠ T.zero ∧ T.mul (T.z o a) (T.z p r) = T.mul (T.z o b) (T.z p q) := by
+    obtain ⟨i,j,l,m,c,d,al,cm,bl,dm,move,meet,_,_,oc,h⟩ := w
+    have cut := parallelIntercepts M T al cm bl dm move meet
+    obtain ⟨t,nz,pq,pr⟩ := sameFactorForTwoSides M T h
+    rw [pq,pr]
+    refine ⟨T.nzMul _ _ nz (fun e => oc ((T.vecZero _ _).mp e)),?_⟩
+    rw [← T.assoc,T.comm (T.z o a) t,T.assoc,cut,← T.assoc,T.comm t (T.z o b),T.assoc]
+  refine ⟨equation,?_⟩
+  intro b e h g
+  have coord : T.z o e = T.z o b := by
+    apply T.cancel _ _ _ (equation b h).1
+    rw [T.comm,T.comm (T.z p q) (T.z o b),← (equation e g).2,(equation b h).2]
+  apply (T.vecZero e b).mp
+  rw [T.vecSub o e b]
+  exact (T.subZero _ _).mpr coord.symm
 
 /- 〈论几何学基础〉1906 年第三篇第 426–429 页，试行一段词表替换。
    取含专名、一阶一元概念词、同一和条件句的片段。 -/

@@ -1,18 +1,18 @@
 # 《概念文字》从条件推演到系列的比较
 
-[弗雷格的著作脉络](../systems/Frege.md) · [逐式对照 1–133](Replay-lines.md) · [1879 年本](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=36) · [Lean 重演](Replay.lean) · [校读用的几个小模型](checks/Frege.lean#L315)
+[弗雷格的著作脉络](../systems/Frege.md) · [逐式对照 1–133](Replay-lines.md) · [1879 年本](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=36) · [Lean 重演](Replay.lean) · [校读用的几个小模型](checks/Frege.lean#L320)
 
 ## 给一条规则留好位置
 
 按下电键，导线中有电流，铁块便有了磁性。把两句话连起来就可以说，按下电键，铁块有了磁性。初版[第 33 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=44)给式 5 举这个例子。铁块被磁化、导线中有电流、电键被按下这三个情形在纸上依次叫 a、b、c。式 5 留下的是一条由「b 则 a」和「c 则 b」走到「c 则 a」的路。弗雷格特地讲明，若事情有因果联系，便可用充分条件的说法解读它。下一次用这式子时，b 的位置上可以放整段推理。
 
-到[第 64 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=75)，事情似乎容易得多。把一堆豆子取去一粒，其余的还是一堆。反复取下去，剩一粒甚至一粒都没有，也还是一堆吗？要在式 81 用这句话，就得让「是一堆」这项性质沿着「比原来少一粒，其余全同」传过去。弗雷格说，有些 z 是不是一堆，凭这个不确定的概念无从判断。读者若只管把「一堆」写成 F，再把 F 放进所有值都已确定的谓词类型里，恰好越过了他指出的这处麻烦。
+[第 64 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=75)用豆堆说明式 81 的前提。弗雷格把关系写得很细，后面的一堆比前面少一粒豆子，其余全同。若「是一堆」沿着这个关系遗传，从起先那一堆就会推到只余一粒，最后推到一粒也没有。弗雷格指出，「一堆」的界限不定，给定 z 有时无从判定它算不算一堆。[按每次去掉一粒来计算](../PhilosophyLean/FregeRussellBooks.lean#L5783)时，遗传性须另给。
 
 推演为这样的检查留了一个位置。给出 F(x)，还须给出 H(F)，即从任何一个有 F 的对象出发，每个直接结果也有 F。再说 y 跟随 x，才能有 F(y)。第 81 式本身不替人承担 H(F)。式 76 对「跟随」的规定又使另一条路可走。即使起点 x 自己无 F，只要第一步所及全有 F，并有 H(F)，每个跟随者仍有 F。[77](Replay-lines.md#n77) 走这条路，[81](Replay-lines.md#n81) 从起点有 F 走到第一层。两段各自的条件在式 83 和 110 还要用到。
 
-再往后，起点以后的两个成员能否比较，要看直接关系 f。[第 62 页脚注](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=73)既提家谱的分枝，也提合流和绕回自身。式 115 到这里才加入单值性。两个结果若属于同一输入，它们相同。于是从 y 出发若确有一步到 x，y 的每一直接结果都属于始于 x 的系列，式 110 就把这点传到所有跟随 y 的 m。即使有一个输入无结果，单值性也仍可满足。[无边的例子](checks/Frege.lean#L374)把这件事放在非空论域上试了一次。
+再往后，起点以后的两个成员能否比较，要看直接关系 f。[第 62 页脚注](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=73)既提家谱的分枝，也提合流和绕回自身。式 115 到这里才加入单值性。两个结果若属于同一输入，它们相同。于是从 y 出发若确有一步到 x，y 的每一直接结果都属于始于 x 的系列，式 110 就把这点传到所有跟随 y 的 m。单值性只比较已有的结果。若连一个直接结果也没有，[式 76 的定义](checks/Frege.lean#L362)会给出没有任何项跟随的结论。取一个没有对象满足的性质，它既遗传，又及于全部直接结果。
 
-式 129 找到可以传递的整个性质。固定 m，说一个 t 属于始于 m 的系列，或 t 在 m 之前。若 y 已满足后一项，m 跟随 y，刚才的推理就派得上用场。若 y 已在始于 m 的系列中，再走一步也还在。到 [133](Replay-lines.md#n133)，所给的是同在 x 之后的 m、y。拿「m 跟随 t」作 [83](Replay-lines.md#n83) 中的 h(t)，拿「t 在始于 m 的系列中」作 g(t)。由 h(x) 起步，整项性质便可送到 y。这样读「或」，几项容许同时成立。只含两个点、每次都走到另一点的[回环](checks/Frege.lean#L364)里，两点相异，却各在另一点之后。
+式 129 找到可以传递的整个性质。固定 m，说一个 t 属于始于 m 的系列，或 t 在 m 之前。若 y 已满足后一项，m 跟随 y，刚才的推理就派得上用场。若 y 已在始于 m 的系列中，再走一步也还在。到 [133](Replay-lines.md#n133)，所给的是同在 x 之后的 m、y。拿「m 跟随 t」作 [83](Replay-lines.md#n83) 中的 h(t)，拿「t 在始于 m 的系列中」作 g(t)。由 h(x) 起步，整项性质便可送到 y。这样读「或」，几项容许同时成立。按第 62 页注所说的回环，若单值的 f 使 x 一步到相异的 y，[x 跟随自身](checks/Frege.lean#L354)恰好意味着 x 与 y 互相跟随。
 
 ## 对着图读
 
@@ -33,15 +33,17 @@
 
 以下都指 Göttingen 藏本 PPN538957069。本次核对的是这部扫描件中的字样。没有足够材料判定哪一处出于作者、排字或印刷。页码是纸面页，链接依 PDF 的顺序多计前面 11 页。
 
-1. [第 60 页，75](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71)。上栏重印 69，德文 d 的凹口在大分枝之前，a 的凹口在它之后。下方所得 75 的前件却在相同位置依次标 a、d。依 [§11，第 20–22 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=31)限定的辖域，逐笔摊开就会读到 `∀𝔞 (F(𝔡) → ∀𝔡 (f(𝔡,𝔞) → F(𝔞)))`。前一个 𝔡 已落在自己的凹口之外。这里保留印本字序的记录，校读则采用上栏 69、左侧代入表和紧随的德文解释所给的 `∀𝔡 (F(𝔡) → ∀𝔞 (f(𝔡,𝔞) → F(𝔞)))`。把 75 用到 97、109、131 时，分别在 [71](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82)、[74](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85)、[84](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=95) 页可以看到 d、a 的次序。若勉强把掉在外头的 d 读成另给的参数，[二值例](checks/Frege.lean#L332)让它不具备 F，那么前件空真而遗传性失败。若把两个凹口都挪到大分枝之前，连同下枝一并约束，[另证](checks/Frege.lean#L341)可得等价判断。这一挪动改变了原图。
+1. [第 60 页，75](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71)。上栏重印 69，德文 d 的凹口在大分枝之前，a 的凹口在它之后。下方所得 75 的前件却在相同位置依次标 a、d。依 [§11，第 20–22 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=31)限定的辖域，逐笔摊开就会读到 `∀𝔞 (F(𝔡) → ∀𝔡 (f(𝔡,𝔞) → F(𝔞)))`。前一个 𝔡 已落在自己的凹口之外。这里保留印本字序的记录，校读则采用上栏 69、左侧代入表和紧随的德文解释所给的 `∀𝔡 (F(𝔡) → ∀𝔞 (f(𝔡,𝔞) → F(𝔞)))`。把 75 用到 97、109、131 时，分别在 [71](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=82)、[74](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85)、[84](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=95) 页可以看到 d、a 的次序。[以第 70、75 式分别推演](checks/Frege.lean#L333)，得到遗传性与校读所得前件的相互蕴涵。[另把两个全称都移到前面](checks/Frege.lean#L338)，让两处 d 仍受同一全称约束，也可得等价判断。
 2. [第 63 页，79 左边的代入表](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=74)。给 2 的 c 栏里，遗传记号内上行印 F(y)。左旁却仍标 δ、α。看第 57 页如何由希腊字母恢复相应的位置，再看右边 78 和 79 的遗传记号，两处都是 F(α)。本次同右栏。
-3. [第 64 页第一行，解释 81](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=75)。所指的局部条件句印成 `f(x,y) → F(x)`。第 60 页 74 实为 `f(x,y) → F(y)`。唯有后者对 y 概括才给 80 要求的第一层。[只试这两条子句](checks/Frege.lean#L346)时，可以给 x 以 F，同时不给直接结果以 F。
-4. [第 74 页首行，106 的换字实例](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85)。上支终项 v，下支终项 y。左栏指定把原 z 换作 v。107 所需的也是从 S(z,v) 到 W(z,v)。若真读为 S(z,y) 即可得到 W(z,v)，只要在一个点上画一圈、另留一个孤点就有[反例](checks/Frege.lean#L351)。
+3. [第 64 页第一行，解释 81](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=75)。所指的局部条件句印成 `f(x,y) → F(x)`。第 60 页 74 实为 `f(x,y) → F(y)`。唯有后者对 y 概括才给 80 要求的第一层。[从第 74 式至第 80 式](checks/Frege.lean#L343)可见两次使用的是同一个 y。
+4. [第 74 页首行，106 的换字实例](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85)。上支终项 v，下支终项 y。左栏指定把原 z 换作 v。107 所需的也是从 S(z,v) 到 W(z,v)。[由第 102 式到第 107 式](checks/Frege.lean#L349)，中间点才是 y。
 5. [第 81 页，125](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=92)。大式中段单值记号里的 f(δ,　) 在逗号后留白。同页左栏 e、上方 124 和下方 126 均有 ε。转写据此作 U(f)。
+
+正文里还有几处字母可与相邻各式互校。第 67 页上半页末段的 F-Reihe，依同式所用的关系字母读 f-Reihe。第 69 页顶端对式 91 的说明重述了「x 的每个直接结果都具有这一性质」。第 68 页的代入表还显示，给定 f(x,y)，由这项全称判断可取出 y 具有该性质。第 82 页的 f-Reise，依同页所用术语读作 f-Reihe。
 
 ## 在 Lean 中保留原式的构造
 
-[原声明](../PhilosophyLean/FregeRussellBooks.lean#L6579)把可判断内容解释成 Lean 的命题，D p 记录有推演通到 p。[sound](../PhilosophyLean/FregeRussellBooks.lean#L6599) 由各条规则逐步证明 p。但若允许解释者从演算外面调用命题外延性，给任何已经证明的 p 都能贴上 D，见 [extensionalShortcut](checks/Frege.lean#L315)。甚至能从 54 改写到 [27 与 42 两个内容的等式](Replay.lean#L306)。只看末项类型，无法得知推演曾经经过哪些判断。
+[原声明](../PhilosophyLean/FregeRussellBooks.lean#L6801)把可判断内容解释成 Lean 的命题，D p 记录有推演通到 p。[sound](../PhilosophyLean/FregeRussellBooks.lean#L6821) 由各条规则逐步证明 p。但若允许解释者从演算外面调用命题外延性，给任何已经证明的 p 都能贴上 D，见 [extensionalShortcut](checks/Frege.lean#L320)。甚至能从 54 改写到 [27 与 42 两个内容的等式](Replay.lean#L306)。只看末项类型，无法得知推演曾经经过哪些判断。
 
 [第二套推演](Replay.lean#L41)让每一行对任意给定的构式解释都适用。把条件、否定、同一、对象全称、性质全称保留下来，得到写下来的树。给它们通常的逻辑解释，经 [forget](Replay.lean#L74) 可以读回 D。再给每个真假判断附一个记号，记下最外面是否为条件。逐条验证规则仍然保真，但 27、42 的记号不同，于是[不能统一推出两者的内容同一](Replay.lean#L341)。这只是辨别两种记录能力的一项试验。它没有替 1879 年的弗雷格决定「概念内容」究竟容许哪些同一判断，也不把他后来说的真值安到旧符号上。
 

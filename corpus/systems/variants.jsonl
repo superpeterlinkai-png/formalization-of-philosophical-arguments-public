@@ -5,11 +5,11 @@
 {"name":"SystemTransitions.Desire.renewalWithoutSurvival","back":"在两个对象、一个种类的安排中，可有在场对象被消去，每个被消去者都有同类后来在场，自己则后来不在场，而且没有任何原先在场者后来还在场。","limit":"这一例让同类再现与原物消失同时成立。"}
 {"name":"SystemTransitions.Desire.missingActs","back":"设主人对仆人、仆人对自己都作了所说的行动，主人对自己、仆人对主人却都没有做。则两项回应要求合在一起不成立，分开来看也各不成立。","limit":"第 191 段列出缺的两个方向。只取同一种关系作用于谁，未给行动赋予额外的心理动机。"}
 {"name":"SystemTransitions.Desire.requiredActs","back":"若主人对仆人、仆人对自己已经作了这种行动，两项回应要求同时满足，恰当主人也向自己、仆人也向主人作了这种行动。","limit":"第 182、183、191 段。这里核对行动的方向。彼此都看见对方在做什么，仍是另一层规定。"}
-{"name":"SystemTransitions.Tools.selection","back":"给定备选关系、使用关系、起点和目标。每个起点都能选到一个可用且凡使用都达到目标的备选项，当且仅当备选关系中有一个子关系与某一工具条件一起满足手段的各项要求。","limit":"黑格尔《逻辑学》目的论。选取落实为一个准备关系，在一个起点可保留多个合用项。"}
-{"name":"SystemTransitions.Tools.oneSuitable","back":"在两项的域中，可让每个起点都有合用的备选项，且每项都至少有一种使用结果，却找不到一个工具条件，能以整个备选关系作为准备关系而满足手段的全部要求。","limit":"有可选取的工具，仍须分清实际选用的范围和全部库存。"}
+{"name":"SystemTransitions.Tools.survivesUse","back":"若犁存留到某一时刻就也存留于更早各时刻，享用结束时或此前它已受消磨，结束后它仍存留，那么有一次它经受消磨时仍在，享用终了以后又有一刻它仍在。","limit":"《逻辑学》GW 12，166 页。黑格尔说手段经受消磨，又说犁留存得比享用久。以自然数给时刻排序，假定消磨发生在享用结束以前或结束时，并明列存留的连续性。"}
+{"name":"SystemTransitions.Tools.workingParts","back":"若成品实现用途须有部件承受作用，承受作用的部件也受损耗，那么实现用途时有部件既承受作用又受损耗。若各部件全无损耗，便未实现这种用途。","limit":"《逻辑学》GW 12，169 页。受压、受化学作用与摩擦依部件而异。只要求其中有部件在实际使用中承受相应作用。"}
 {"name":"SystemTransitions.Witness.localJudgment","back":"若这名当事人和两个威胁下的行动满足 PairOfThreats，则他能在第二种威胁下拒绝，但并未预言自己会拒绝。并非对他来说凡能做的都有助益，而且第一种威胁下克制与第二种威胁下拒绝是不同的情形与行动组合。","limit":"康德《实践理性批判》AA V 30。对行动能力的结论在第二个例子里从应当取得。"}
 {"name":"SystemTransitions.Witness.aSecondSpeaker","back":"可以让人、情形和行动各取两个值。甲（false）满足从第一情形中克制到第二情形中拒绝的两例条件，而乙（true）有在第二情形中拒绝的义务，却不具备拒绝的能力。","limit":"PairOfThreats 只给第一位说话者在此事上由应当到能够的条件。"}
-{"name":"SystemConstruction.parenthesesAtFour","back":"在自然数上可以两次选取运算 ⊕，都使 1⊕1=2、2⊕1=3、3⊕1=4。第一种有 2⊕2≠4，第二种有 2⊕2=4 但 1⊕(1⊕1)≠(1⊕1)⊕1。","limit":"弗雷格《算术基础》§6。检验把连续加一的几条等式用到另一种括号位置时所需的条件。"}
+{"name":"SystemConstruction.reassociatePositiveSums","back":"各项都从正单位逐次加一生成。若对任意 a、b 有 a＋(b＋1)＝(a＋b)＋1，则对任意 a、b、c 有 a＋(b＋c)＝(a＋b)＋c。","limit":"《算术基础》§6 先提出一般结合律，随后转到格拉斯曼所给的递推式。这里沿正数段对 c 归纳，生成条件另列。"}
 {"name":"SystemConstruction.numberAtOneClass","back":"给定表示关系 sat 和类 G。对每个 F，「有表示 G 的 d 且 d 所表的类同 F 等势」与「G 和 F 的数外延相等」等价，这项全称判断当且仅当 G 有表示者才成立。","limit":"罗素以代表谈类的办法。反推只须把 F 取成 G 本身。"}
 {"name":"SystemConstruction.allClassComparisons","back":"给定表示关系 sat。任意 G、F 都满足「有表示 G 的 d 且所表的类同 F 等势，当且仅当 G、F 的数外延相同」，这恰好要求每个类都有表示者。","limit":"此处才让被表示的 G 也遍历所有类。还原条件的范围相应扩大。"}
 {"name":"SystemConstruction.tableUsesKeys","back":"若字母的相等可判定，给定种子字母、布尔检验和有限字母表，两个赋值在所列字母上逐一相同，则不论制表的初始赋值是什么，它们对所制公式都给出同一值。","limit":"这里的表列出实际依赖的字母。没有要求两赋值在表外也相同。"}

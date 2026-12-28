@@ -19,13 +19,13 @@ theorem necessaryOnly (hasSense : (A → Bool) → Prop) (q : Formula A)
   obtain ⟨v,h⟩ := fails
   exact ⟨v,fun hv => h (needs v hv)⟩
 
-/-- 反向的保证不够。q 的确可真可假，句子仍可处处有义。 -/
-theorem sufficientOnly :
-    let q : Formula Bool := .atom true
-    let hasSense := fun (_ : Bool → Bool) => True
-    (∀ v, Ground q v → hasSense v) ∧ (∃ v, ¬ Ground q v) ∧
-    (∃ v, Ground q v) ∧ (∀ v, hasSense v) := by
-  exact ⟨fun _ _ => trivial,⟨fun _ => false,by change ¬ false = true; decide⟩,⟨fun _ => true,rfl⟩,fun _ => trivial⟩
+/-- 2.0201，3.24。描述失实的这一处直接给出假例。若另有同真处，合取仍可真可假。 -/
+theorem falseWithSense (q p : Formula A) (w : A → Bool) (h : ¬ Ground q w) :
+    eval w (both q p) = false ∧ (Bipolar (both q p) ↔ ∃ u, Ground q u ∧ Ground p u) := by
+  refine ⟨PhilosophyLean.TractatusForm.failedDescription q p w h, ?_, ?_⟩
+  · exact fun ⟨⟨u,t⟩,_⟩ => ⟨u,(bothGround q p u).mp t⟩
+  · rintro ⟨u,t⟩
+    exact ⟨⟨u,(bothGround q p u).mpr t⟩,w,fun e => h ((bothGround q p w).mp e).1⟩
 
 /-! 2.02331。求能把 a 唯一挑出的有限句的充要条件。保留原库的四种构式。
 语法中没有无参数的恒真句。下文在需要处明确给一项 i。 -/
@@ -122,7 +122,7 @@ def version (allowed : K → Prop) (app : K → A → B)
     (e : B → Prop) (inner : K) (u : A) :=
   ∃ g, allowed g ∧ e (app g u) ∧ app g u = app inner u
 
-/-- 1921 印字的左项若仍读出 fx，右项另用 u，检验等价需要什么？ -/
+/-- 1921 年印本左项保留 fx，右项另用 u。给定右项的见证后，等价取决于两处外层判定。 -/
 theorem print1921 (allowed : K → Prop) (app : K → A → B) (inner : K)
     (outer e : B → Prop) (fx u : A)
     (realised : ∃ g, allowed g ∧ app g u = app inner u) :

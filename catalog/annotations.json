@@ -7,10 +7,6 @@
     "original": "∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence, freedom) ∧ ¬Settled(SameEvidence, necessaryGround)",
     "formula": "∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence[E:=E], freedom) ∧ ¬Settled(SameEvidence[E:=E], necessaryGround)"
   },
-  "PhilosophyLean.HegelLogic.Mediation.twoMovements": {
-    "original": "continueBy(id, id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ id ≠ notᵦ",
-    "formula": "continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ id ≠ notᵦ"
-  },
   "PhilosophyLean.Frege.Book.Correspondence.emptyWitness": {
     "original": "∀(A : 𝒰[u]) (F : A → Prop) . (∀(x : A) . ¬F(x)) ⟶ (∀(G : A → Prop) . (∀(R : A → A → Prop) . covers(F, G, R) ↔ (∀(y : A) . ¬G(y))) ∧ uniqueBoth(Eq) ∧ (Equinumerous(F, G) ↔ (∀(y : A) . ¬G(y))))",
     "formula": "∀(A : 𝒰[u]) (F : A → Prop) . (∀(x : A) . ¬F(x)) ⟶ (∀(G : A → Prop) . (∀(R : A → A → Prop) . covers(F, G, R) ↔ (∀(y : A) . ¬G(y))) ∧ uniqueBoth(Eq[α:=A]) ∧ (Equinumerous(F, G) ↔ (∀(y : A) . ¬G(y))))"
@@ -50,14 +46,6 @@
   "PhilosophyLean.Russell.Book.Oscillation.lineSerial": {
     "original": "∀(x, y : Point) . Serial(prior)",
     "formula": "∀(x, y : Point) . Serial(prior[x:=x,y:=y])"
-  },
-  "PhilosophyLean.TractatusProjection.oneWorkTwoSpellings": {
-    "original": "[disc : 𝔹 × 𝔹 → 𝔹 ≔ λ(p : 𝔹 × 𝔹) . π₁(p)] recoverable(disc, π₁) ∧ recoverable(id, π₁) ∧ ¬recoverable(disc, id)",
-    "formula": "[disc : 𝔹 × 𝔹 → 𝔹 ≔ λ(p : 𝔹 × 𝔹) . π₁(p)] recoverable(disc, π₁) ∧ recoverable(id, (π₁ : 𝔹 × 𝔹 → 𝔹)) ∧ ¬recoverable(disc, id)"
-  },
-  "PhilosophyLean.TractatusAnalysis.Projection.ornament": {
-    "original": "readable(id, π₁) ∧ ¬readable(π₁, id)",
-    "formula": "readable(id, (π₁ : 𝔹 × 𝔹 → 𝔹)) ∧ ¬readable((π₁ : 𝔹 × 𝔹 → 𝔹), id)"
   },
   "PhilosophyLean.AufbauObjects.timeUnderdetermined": {
     "original": "(∀(x, y : Fin(6)) . threePairs(x, y) ⟶ val(x) < val(y) ∧ otherDate(x) < otherDate(y)) ∧ (∀(x, y : Fin(6)) . otherDate(x) = otherDate(y) ⟶ x = y) ∧ val(0) < val(2) ∧ otherDate(2) < otherDate(0) ∧ ¬Chain(threePairs, 0, 2) ∧ ¬Chain(threePairs, 2, 0)",

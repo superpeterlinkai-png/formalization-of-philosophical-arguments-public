@@ -125,7 +125,7 @@ open Wittgenstein TractatusAnalysis.Projection TractatusProjection
 variable {S Groove Work Score A : Type}
 
 /-- 《逻辑哲学论》4.013–4.0141。沿用指定的读盘、记谱规则。先从刻纹得到作品，
-再按规则写出谱。两处旧定义的存在量词现在由这条具体路径满足。 -/
+再按规则写出谱。以此给出 readable 和 recoverable 中所需的函数。 -/
 theorem notationFromRule (groove : S → Groove) (music : S → Work)
     (play : Groove → Option Work) (write : Work → Score)
     (rule : ∀ s, play (groove s) = some (music s)) :
@@ -137,15 +137,15 @@ theorem notationFromRule (groove : S → Groove) (music : S → Work)
     rfl
   exact ⟨h,h⟩
 
-/-- 扩展例。设刻纹另外保留了原稿记号。由刻纹可以取回原稿，
-按作品重写的指定规则却仍可能改掉记号。 -/
-theorem recoverableByAnotherRule (w : Work) {Mark : Type} (a b : Mark) (ne : a ≠ b) :
-    let groove : Work × Mark → Work × Mark := id
-    let play : Work × Mark → Work := Prod.fst
-    let write := fun work : Work => (work,a)
-    recoverable groove id ∧ write (play (groove (w,b))) ≠ (w,b) ∧
-      play (write (play (groove (w,b)))) = w :=
-  ⟨⟨some,fun _ => rfl⟩,fun eq => ne (congrArg Prod.snd eq), rfl⟩
+/-- 4.0141 末句是从音符语言到唱片语言的翻译。从刻纹出发写成谱再译回，
+恰在原刻纹也能由一份依规则写成的谱译出时，重得原有的记法。 -/
+theorem projectionBackToGrooves (read : Score → Work) (play : Groove → Work)
+    (write : Work → Score) (record : Score → Groove)
+    (notes : ∀ m, read (write m) = m) (disc : ∀ s, play (record s) = read s) (g : Groove) :
+    record (write (play g)) = g ↔ ∃ m, record (write m) = g := by
+  refine ⟨fun e => ⟨play g,e⟩,?_⟩
+  rintro ⟨m,rfl⟩
+  rw [disc,notes]
 
 /-- 5.11、5.13–5.1311。把两个前提改写后，逐一保留使它们同真的赋值。
 因而从同一批前提能推出什么也逐一保留。 -/

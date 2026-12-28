@@ -200,45 +200,45 @@ times ⟨3,0⟩ ⟨4,1⟩ = ⟨12,1⟩ ∧ times ⟨3,1⟩ ⟨4,1⟩ = ⟨12,2�
 
 ### foundation
 
-[《逻辑学》本质论，第一篇第三章，规定了的根据，实在根据，TWA 6 住房例](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1040>) · [正文第 275 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L275) · [Lean 第 18 行](../arguments/Hegel.lean#L18)
+[《逻辑学》本质论，实在根据，GW 11，309 页](<https://hegel.idealismedition.com/text?work=gw-11#page-326>) · [正文第 275 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L275) · [Lean 第 15 行](../arguments/Hegel.lean#L15)
 
 > wohl Grundlage, aber nicht Grund derselben
 
-诚然是基础，却并非那些规定的根据。
+诚然是基础，却并非这些规定的根据。
 
-房基和房屋都由有重量的材料构成。黑格尔把重性既列为房屋能立住的根据，也列为石头下落的根据。从这种共同规定到房屋的用途和布置还须说明关联。和前文形式根据的批评合读。
+以重性说明房屋的立稳。构成居室的特定安排还有其他内容，它同重性的关系是外在的。
 
 ~~~lean
-∀ {X B P N : Type} (b : X → B) (p : X → P) (n : B → N), (∃ x y, b x = b y ∧ p x ≠ p y) → ¬ Fixes (fun x => n (b x)) p ∧ ∀ f : X → N, Fixes b f → ¬ Fixes f p
+∀ {D : Type} (supports explains externalToWeight : D → Prop) (standing arrangement : D), explains standing → supports arrangement → externalToWeight arrangement → (∀ d, externalToWeight d → ¬ explains d) → standing ≠ arrangement ∧ (∃ d, supports d ∧ ¬ explains d) ∧ ¬ (∀ d, supports d → explains d)
 ~~~
 
-**回译**　只要有两种情形的基础记录相同而布置不同，给基础另起名称便不能决定布置。任何随基础相同而相同的指标也不能决定布置。
+**回译**　若重性足以说明立稳，为居室的安排提供基础，安排本身却外在于重性，那么按外在于重性的规定不能单凭它来说明这一前提，立稳与安排有别，重性给某项规定提供基础也不足以说它说明了这项规定。
 
-**范围**　以相同输入是否总有相同输出检验一种充分性。房屋例里的差异作为见证明列在前提中。可决定也未必能解释，重力对二者的具体作用还未建模。
+**范围**　supports 指提供物质基础，explains 指单凭重性为这项规定给出根据。两处都说同一个房屋。
 
 ### together
 
-[《逻辑学》本质论，事情进入实存，TWA 6 122](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1062>) · [正文第 279 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L279) · [Lean 第 267 行](../arguments/Hegel.lean#L267)
+[《逻辑学》本质论，事情进入实存，GW 11，321 页](<https://hegel.idealismedition.com/text?work=gw-11#page-338>) · [正文第 279 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L279) · [Lean 第 268 行](../arguments/Hegel.lean#L268)
 
-> Wenn alle Bedingungen einer Sache vorhanden sind
+> Die ganze Sache muß in ihren Bedingungen da seyn
 
-当一件事的一切条件具备时。
+整个事情必须在它的条件中存在。
 
-诸条件都曾具备和它们在同一时刻齐备有时间差。这里另设具备以后能够保持，逐项检查齐备的范围。
+黑格尔说，事情在进入实存以前，已有其在条件中的定在。取出那些散见于条件中的内容，便可以同事情整体的内容相对读。
 
 ~~~lean
-∀ R : Nat → Nat → Prop, (∀ c t u, t ≤ u → R c t → R c u) → (∀ c, ∃ t, R c t) → (∀ n, ∃ t, ∀ c, c < n → R c t) ∧ (∃ F : Nat → Nat → Prop, (∀ c t u, t ≤ u → F c t → F c u) ∧ (∀ c, ∃ t, F c t) ∧ ¬ (∃ t, ∀ c, F c t))
+∀ {C D : Type} (condition present : C → Prop) (belongs : D → Prop) (inCondition : D → C → Prop), (∀ d, belongs d → ∃ c, condition c ∧ inCondition d c) → (∀ d c, condition c → inCondition d c → belongs d) → (∀ c, condition c → present c) → ∀ d, belongs d ↔ ∃ c, condition c ∧ present c ∧ inCondition d c
 ~~~
 
-**回译**　条件一经具备便保持，且每项终能具备，则任取有限初段总有同一时刻全部齐备。若扩及整个无穷表，即使仍然保持，也可能没有这种时刻。
+**回译**　若事情的每项规定都能在某项条件中找到，在条件中如此列入的内容也都属于这件事，则条件齐备时，属于这件事的规定恰是能在已具备的条件里找到的这些规定。
 
-**范围**　把具备临时放到时间序列中试读。黑格尔在说事情的内容怎样在条件的总体中已有，并追究根据与条件的关系。不能把实存论证缩作排期问题。
+**范围**　inCondition 只记条件中就此事而取的那部分内容。原文还要从分散在诸条件中的多样性进到它们的统一。
 
 ## 从判断到推论，中项的规定
 
 ### rose
 
-[《逻辑学》概念论，否定判断与无限判断，TWA 6 322–325](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1437>) · [正文第 289 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L289) · [Lean 第 289 行](../arguments/Hegel.lean#L289)
+[《逻辑学》概念论，否定判断与无限判断，TWA 6 322–325](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1437>) · [正文第 289 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L289) · [Lean 第 283 行](../arguments/Hegel.lean#L283)
 
 > die allgemeine Sphäre, die Farbe, ist erhalten
 
@@ -296,33 +296,33 @@ wall true false = Hue.blue ∧ wall false true = Hue.yellow ∧ wall true true =
 ∀ k n : Nat, Demand k n ↔ n = 2 * k
 ~~~
 
-[反例与反证](../arguments/Hegel.lean#L401)　第三轮有八个待证位置。改写为 2k，第三轮只得到六个。
+[反例与反证](../arguments/Hegel.lean#L386)　第三轮有八个待证位置。改写为 2k，第三轮只得到六个。
 
 ## 目的的实现、生命与认识
 
 ### practical
 
-[《逻辑学》概念论，善的理念，TWA 6 545–548](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1817>) · [正文第 323 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L323) · [Lean 第 302 行](../arguments/Hegel.lean#L302)
+[《逻辑学》主观逻辑，善的理念，GW 12，234–235 页](<https://hegel.idealismedition.com/text?work=gw-12#page-239>) · [正文第 323 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L323) · [Lean 第 295 行](../arguments/Hegel.lean#L295)
 
-> daß er sich von dem Erkennen trennt
+> Wiederhohlung der Voraussetzung des nicht ausgeführten Zweckes
 
-由于意志把自己同认识分开。
+重复那个目的尚未实行的预设。
 
-目的要经手段实现。以下把所处情形分开，检验选择适合该情形的手段还须能从所见中分辨什么。
+目的已有实际的实行。若立刻又回到实行以前的预设，客观概念的主观态度便被保存下来，目的的实现也就只显为个别的一次。
 
 ~~~lean
-∀ {O : Type} (s : Bool → O), ((∃ f : O → Bool, ∀ i, achieves i (f (s i))) ↔ s true ≠ s false) ∧ (∀ i, ∃ a, achieves i a) ∧ ¬ (∃ a, ∀ i, achieves i a)
+∀ {A : Type} (realized repeats forgets appearsSingle reflects : A → Prop), (∀ a, realized a → repeats a → forgets a ∧ appearsSingle a) → (∀ a, reflects a → ¬ forgets a) → ∀ a, realized a → (repeats a → appearsSingle a) ∧ (reflects a → ¬ repeats a)
 ~~~
 
-**回译**　两种情形各需相应做法。按所见行事而总能成功，当且仅当所见能分辨两种情形。每一情形有办法，却没有一个做法在两处都行。
+**回译**　若实行后仍重复原先的预设便忘却了已成的改变，使实行只显为一个个别行动，而反思这一实行就不会忘却该改变，那么在已经实行的条件下，重复预设使行动显为个别，反思实行则排除这一重复。
 
-**范围**　用能分辨的资料来表现认识的一种作用。善的内容、意志怎样改造给定世界和两种理念的统一仍在式外。
+**范围**　第 234 页写预设的重复，第 235 页写对实行本身的反思。两项判断都以前述目的确已实行为限。
 
 ## 地点、落体与行星运动
 
 ### ellipse
 
-[《哲学全书》自然哲学 §270 附释，GW 20 268 起，关于开普勒第三定律的第一点](<https://www.hegel-system.de/de/werke/09/09-01.htm#A620>) · [正文第 395 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L395) · [Lean 第 322 行](../arguments/Hegel.lean#L322)
+[《哲学全书》自然哲学 §270 附释，GW 20 268 起，关于开普勒第三定律的第一点](<https://www.hegel-system.de/de/werke/09/09-01.htm#A620>) · [正文第 395 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L395) · [Lean 第 307 行](../arguments/Hegel.lean#L307)
 
 > A³/T² das Konstante
 
@@ -362,7 +362,7 @@ A³/T² 是那个不变量。
 
 ### hours
 
-[《法哲学原理》§§66–67，初印本 68–70 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P67>) · [正文第 487 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L487) · [Lean 第 338 行](../arguments/Hegel.lean#L338)
+[《法哲学原理》§§66–67，初印本 68–70 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P67>) · [正文第 487 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L487) · [Lean 第 323 行](../arguments/Hegel.lean#L323)
 
 > ganzen durch die Arbeit konkreten Zeit
 
@@ -402,7 +402,7 @@ A³/T² 是那个不变量。
 
 ### tools
 
-[《法哲学原理》§127 附释，初印本 123–124 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#A447>) · [正文第 521 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L521) · [Lean 第 352 行](../arguments/Hegel.lean#L352)
+[《法哲学原理》§127 附释，初印本 123–124 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#A447>) · [正文第 521 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L521) · [Lean 第 337 行](../arguments/Hegel.lean#L337)
 
 > daß einem Schuldner Handwerkszeuge
 
@@ -422,7 +422,7 @@ A³/T² 是那个不变量。
 
 ### divided
 
-[《法哲学原理》§§196–199，初印本 198–200 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P198>) · [正文第 561 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L561) · [Lean 第 361 行](../arguments/Hegel.lean#L361)
+[《法哲学原理》§§196–199，初印本 198–200 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P198>) · [正文第 561 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L561) · [Lean 第 346 行](../arguments/Hegel.lean#L346)
 
 > die Abhängigkeit und die Wechselbeziehung
 
@@ -442,7 +442,7 @@ A³/T² 是那个不变量。
 
 ### sentence
 
-[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 571 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L571) · [Lean 第 375 行](../arguments/Hegel.lean#L375)
+[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 571 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L571) · [Lean 第 360 行](../arguments/Hegel.lean#L360)
 
 > ein Tag Gefängnis zuviel oder zuwenig
 
@@ -484,13 +484,13 @@ A³/T² 是那个不变量。
 ∀ s d m b : Nat, d ≤ s → (s - d < (s + m) - (d + b) ↔ b < m) ∧ ((s + m) - (d + b) = 0 ↔ m ≤ b)
 ~~~
 
-[反例与反证](../arguments/Hegel.lean#L407)　原有两件只卖一件，再产一件又卖一件，未售量仍为一件。
+[反例与反证](../arguments/Hegel.lean#L392)　原有两件只卖一件，再产一件又卖一件，未售量仍为一件。
 
 ## 等级会议与舆论
 
 ### boroughs
 
-[《论英国改革法案》1831，TWA 11，84–85 页](<https://www.hegel-system.de/de/werke/11/11-01.htm#A110>) · [正文第 651 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L651) · [Lean 第 387 行](../arguments/Hegel.lean#L387)
+[《论英国改革法案》1831，TWA 11，84–85 页](<https://www.hegel-system.de/de/werke/11/11-01.htm#A110>) · [正文第 651 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L651) · [Lean 第 372 行](../arguments/Hegel.lean#L372)
 
 > auf zwei bis drei Einwohner (und zwar Pächter) herabgekommene Flecken
 

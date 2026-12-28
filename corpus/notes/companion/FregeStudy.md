@@ -4,47 +4,47 @@
 
 ## S1
 
-`Recheck.FregeStudy.comparison`　[Lean 声明与证明](../checks/FregeStudy.lean#L16)
+`Recheck.FregeStudy.twoNegationStrokes`　[Lean 声明与证明](../checks/FregeStudy.lean#L19)
 
-若除 a 外 P 都推出 Q，除 b 外 Q 都推出 P，则在既非 a 又非 b 的对象上 P、Q 同值。若再有 a=b，后一个检验也能推出前一个检验。
+只看概念 P、Q，各自的外延记作 a、b。印式右边说，对每个 x，若「x 不等于 b 就有 x 等于 a」为假，则 P(x) 与 Q(x) 同值。它等价于在 a、b 以外处处同值。
 
-**范围**　逐向适用文字中的例外，便能分辨两个例外在印式里怎样合在一起。
+**范围**　第 262 页 V′。取值相同在这里读为落入条件等价。把否定条件句化简用经典逻辑。
 
 ~~~text
-∀ {X : Type} (P Q : X → Prop) (a b : X), (Recheck.FregeStudy.wording P Q a b → Recheck.FregeStudy.displayed P Q a b) ∧ (a = b → Recheck.FregeStudy.displayed P Q a b → Recheck.FregeStudy.wording P Q a b)
+∀ {X : Type} (P Q : X → Prop) (a b : X), Recheck.FregeStudy.printed P Q a b ↔ Recheck.FregeStudy.displayed P Q a b
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (P Q : X → Prop) (a b : X), And (@Recheck.FregeStudy.wording X P Q a b → @Recheck.FregeStudy.displayed X P Q a b) (@Eq X a b → @Recheck.FregeStudy.displayed X P Q a b → @Recheck.FregeStudy.wording X P Q a b)
+∀ {X : Type} (P Q : X → Prop) (a b : X), Iff (@Recheck.FregeStudy.printed X P Q a b) (@Recheck.FregeStudy.displayed X P Q a b)
 ~~~
 
 </details>
 
 ## S2
 
-`Recheck.FregeStudy.beforeEquality`　[Lean 声明与证明](../checks/FregeStudy.lean#L24)
+`Recheck.FregeStudy.exceptionClauses`　[Lean 声明与证明](../checks/FregeStudy.lean#L29)
 
-a、b 不同时，令 P 只收 b，Q 为空。在两者以外逐点核对的印式通过，分别除去 a 和 b 作两个方向的文字检验却不通过。
+按文字的两个从句逐向检查，恰好等于印式右边的条件，再加上 a 与 b 相异时由 P(b) 得 Q(b)、由 Q(a) 得 P(a)。
 
-**范围**　在 b 处仍须检查由 P 到 Q 的方向，这一项恰好失败。
+**范围**　若 a＝b，余下两项的前件都不成立。若用这些条件判定外延相同，比较条件时须保留两种可能。
 
 ~~~text
-∀ {X : Type} (a b : X), a ≠ b → Recheck.FregeStudy.displayed (fun (x : X) => x = b) (fun (x : X) => False) a b ∧ ¬Recheck.FregeStudy.wording (fun (x : X) => x = b) (fun (x : X) => False) a b
+∀ {X : Type} (P Q : X → Prop) (a b : X), Recheck.FregeStudy.wording P Q a b ↔ Recheck.FregeStudy.printed P Q a b ∧ (b ≠ a → P b → Q b) ∧ (a ≠ b → Q a → P a)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (a b : X), @Ne X a b → And (@Recheck.FregeStudy.displayed X (fun (x : X) => @Eq X x b) (fun (x : X) => False) a b) (Not (@Recheck.FregeStudy.wording X (fun (x : X) => @Eq X x b) (fun (x : X) => False) a b))
+∀ {X : Type} (P Q : X → Prop) (a b : X), Iff (@Recheck.FregeStudy.wording X P Q a b) (And (@Recheck.FregeStudy.printed X P Q a b) (And (@Ne X b a → P b → Q b) (@Ne X a b → Q a → P a)))
 ~~~
 
 </details>
 
 ## S3
 
-`Recheck.FregeStudy.singletonClash`　[Lean 声明与证明](../checks/FregeStudy.lean#L32)
+`Recheck.FregeStudy.singletonClash`　[Lean 声明与证明](../checks/FregeStudy.lean#L51)
 
 a、b 不同，P 只收 a，Q 只收 b。文字检验与印式检验都通过。声称前一种通过就有 a=b、或后一种通过就有 a=b，这两个条件句都不成立。
 
@@ -64,7 +64,7 @@ a、b 不同，P 只收 a，Q 只收 b。文字检验与印式检验都通过。
 
 ## S4
 
-`Recheck.FregeStudy.retainedDirections`　[Lean 声明与证明](../checks/FregeStudy.lean#L44)
+`Recheck.FregeStudy.retainedDirections`　[Lean 声明与证明](../checks/FregeStudy.lean#L63)
 
 对以 a 和 b 为唯一成员的两个概念，若每处同值就有 a=b。反过来 a=b 足以保证在 a 以外处处同值，也足以保证在 b 以外处处同值。
 
@@ -84,7 +84,7 @@ a、b 不同，P 只收 a，Q 只收 b。文字检验与印式检验都通过。
 
 ## S5
 
-`Recheck.FregeStudy.fixedFirst`　[Lean 声明与证明](../checks/FregeStudy.lean#L81)
+`Recheck.FregeStudy.fixedFirst`　[Lean 声明与证明](../checks/FregeStudy.lean#L100)
 
 v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l、m 通过 F.6 的平行检验。
 
@@ -104,7 +104,7 @@ v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l�
 
 ## S6
 
-`Recheck.FregeStudy.anyAxes`　[Lean 声明与证明](../checks/FregeStudy.lean#L87)
+`Recheck.FregeStudy.anyAxes`　[Lean 声明与证明](../checks/FregeStudy.lean#L106)
 
 若每条轴上有点、每一点都有关于每条轴的像、每对点共处某条直线，则每两条轴都通过这里的 F.6 检验。
 
@@ -124,7 +124,7 @@ v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l�
 
 ## S7
 
-`Recheck.FregeStudy.commonNormal`　[Lean 声明与证明](../checks/FregeStudy.lean#L98)
+`Recheck.FregeStudy.commonNormal`　[Lean 声明与证明](../checks/FregeStudy.lean#L117)
 
 设反射把一点移到不同的像时，反射轴垂直于每条通过这两点的线。若沿 l 将 u 映到 v，沿 m 将 v 映到 w，u、v 和 v、w 各不相同且三点共线，则 l、m 有一条共同的垂线。
 
@@ -144,67 +144,67 @@ v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l�
 
 ## S8
 
-`Recheck.FregeStudy.nonparallel`　[Lean 声明与证明](../checks/FregeStudy.lean#L137)
+`Recheck.FregeStudy.parallelIntercepts`　[Lean 声明与证明](../checks/FregeStudy.lean#L172)
 
-在给定的整点反射例中，2x+y=2 和 3x+y=3 分别在 (−3,8)、(−1,6) 与 x+y=5 相交，两条线却各自与这条目标线通过 F.6 的平行检验。
+按所列有向线段的坐标及反射规律，令两相交线的交点为 O，l 交两线于 A、B，m 交两线于 C、D。F.6 的两次反射若都使点移动，则 OA·OD＝OB·OC。
 
-**范围**　交点与反射见证都按给定坐标验算。F.6 在这次代入中容许辅助点重复。
+**范围**　每一段都以复坐标表示。两次以不同的相邻点为证，才可各消去一个非零量，得 l、m 的反射系数相同。再由 A 是第一线与 l 的交点，得两者系数之差不为零。
 
 ~~~text
-Recheck.FregeStudy.intersection Recheck.FregeStudy.mirror (-3, 8) Recheck.FregeStudy.Axis.first Recheck.FregeStudy.Axis.target ∧ Recheck.FregeStudy.intersection Recheck.FregeStudy.mirror (-1, 6) Recheck.FregeStudy.Axis.second Recheck.FregeStudy.Axis.target ∧ Recheck.FregeStudy.parallel Recheck.FregeStudy.mirror Recheck.FregeStudy.Axis.first Recheck.FregeStudy.Axis.target ∧ Recheck.FregeStudy.parallel Recheck.FregeStudy.mirror Recheck.FregeStudy.Axis.second Recheck.FregeStudy.Axis.target
+∀ {X L : Type} (M : L → X → X → Prop) {K : Type} (T : Recheck.FregeStudy.Coordinates M K) {i j l m : L} {o a b c d : X}, Recheck.FregeStudy.intersection M a i l → Recheck.FregeStudy.intersection M c i m → Recheck.FregeStudy.intersection M b j l → Recheck.FregeStudy.intersection M d j m → Recheck.FregeStudy.moved M l m → Recheck.FregeStudy.intersection M o i j → T.mul (T.z o a) (T.z o d) = T.mul (T.z o b) (T.z o c)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-And (@Recheck.FregeStudy.intersection Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror (@Prod.mk Int Int (-3) 8) Recheck.FregeStudy.Axis.first Recheck.FregeStudy.Axis.target) (And (@Recheck.FregeStudy.intersection Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror (@Prod.mk Int Int (-1) 6) Recheck.FregeStudy.Axis.second Recheck.FregeStudy.Axis.target) (And (@Recheck.FregeStudy.parallel Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.Axis.first Recheck.FregeStudy.Axis.target) (@Recheck.FregeStudy.parallel Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.Axis.second Recheck.FregeStudy.Axis.target)))
+∀ {X L : Type} (M : L → X → X → Prop) {K : Type} (T : @Recheck.FregeStudy.Coordinates X L M K) {i j l m : L} {o a b c d : X}, @Recheck.FregeStudy.intersection X L M a i l → @Recheck.FregeStudy.intersection X L M c i m → @Recheck.FregeStudy.intersection X L M b j l → @Recheck.FregeStudy.intersection X L M d j m → @Recheck.FregeStudy.moved X L M l m → @Recheck.FregeStudy.intersection X L M o i j → @Eq K (@Recheck.FregeStudy.Coordinates.mul X L M K T (@Recheck.FregeStudy.Coordinates.z X L M K T o a) (@Recheck.FregeStudy.Coordinates.z X L M K T o d)) (@Recheck.FregeStudy.Coordinates.mul X L M K T (@Recheck.FregeStudy.Coordinates.z X L M K T o b) (@Recheck.FregeStudy.Coordinates.z X L M K T o c))
 ~~~
 
 </details>
 
 ## S9
 
-`Recheck.FregeStudy.twice`　[Lean 声明与证明](../checks/FregeStudy.lean#L149)
+`Recheck.FregeStudy.sameFactorForTwoSides`　[Lean 声明与证明](../checks/FregeStudy.lean#L209)
 
-按以两次轴对称定义的全等，三点 O、C、D 与自己按原次序全等。
+按所列坐标规律，若由连续两次轴反射使三角形 OCD 成为 PQR，则有同一非零因子 t，使 PQ＝t·OC、PR＝t·OD。
 
-**范围**　取 O=(0,0)、C=(5,0)、D=(0,5)。先关于横轴反射，再按原轴反射回来。
+**范围**　以复坐标记线段。两次取共轭回到原值，t 是第二轴的反射系数与第一轴系数的共轭的积。
 
 ~~~text
-Recheck.FregeStudy.congruent Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D
+∀ {X L : Type} (M : L → X → X → Prop) {K : Type} (T : Recheck.FregeStudy.Coordinates M K) {o c d p q r : X}, Recheck.FregeStudy.congruent M o c d p q r → ∃ (t : K), t ≠ T.zero ∧ T.z p q = T.mul t (T.z o c) ∧ T.z p r = T.mul t (T.z o d)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Recheck.FregeStudy.congruent Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D
+∀ {X L : Type} (M : L → X → X → Prop) {K : Type} (T : @Recheck.FregeStudy.Coordinates X L M K) {o c d p q r : X}, @Recheck.FregeStudy.congruent X L M o c d p q r → @Exists K fun (t : K) => And (@Ne K t (@Recheck.FregeStudy.Coordinates.zero X L M K T)) (And (@Eq K (@Recheck.FregeStudy.Coordinates.z X L M K T p q) (@Recheck.FregeStudy.Coordinates.mul X L M K T t (@Recheck.FregeStudy.Coordinates.z X L M K T o c))) (@Eq K (@Recheck.FregeStudy.Coordinates.z X L M K T p r) (@Recheck.FregeStudy.Coordinates.mul X L M K T t (@Recheck.FregeStudy.Coordinates.z X L M K T o d))))
 ~~~
 
 </details>
 
 ## S10
 
-`Recheck.FregeStudy.twoRepresentatives`　[Lean 声明与证明](../checks/FregeStudy.lean#L154)
+`Recheck.FregeStudy.uniquenessWithMovedPoints`　[Lean 声明与证明](../checks/FregeStudy.lean#L219)
 
-O 与 A 不同。对给定的 O、A 和三点 O、C、D，(0,2) 与 (0,3) 都满足 F.9 中比的表示条件，且两点不同。
+给定 O、A 和三角形 PQR。若 F.6 的两次反射都移动辅助点，按 F.8、F.9 得到的每个表示点 B 都满足 PQ≠0 及 OA·PR＝OB·PQ。由同样的条件得到的点都相同。
 
-**范围**　每个三角形的三个顶点都不共线。辅助构造中仍准许 F.6 的相邻两点重合。
+**范围**　这次用已有的复坐标检验构图，并把坐标运算和反射规律列作前提。消去的是 PQ，非零由 F.8 的 O≠C 与两次反射得到。没有据此给复数奠基。
 
 ~~~text
-Recheck.FregeStudy.O ≠ Recheck.FregeStudy.A ∧ Recheck.FregeStudy.represents Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.A Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D (0, 2) ∧ Recheck.FregeStudy.represents Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.A Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D (0, 3) ∧ (0, 2) ≠ (0, 3)
+∀ {X L : Type} (M : L → X → X → Prop) {K : Type} (o a p q r : X) (T : Recheck.FregeStudy.Coordinates M K), (∀ (b : X), Recheck.FregeStudy.representsWithMovement M o a p q r b → T.z p q ≠ T.zero ∧ T.mul (T.z o a) (T.z p r) = T.mul (T.z o b) (T.z p q)) ∧ ∀ (b e : X), Recheck.FregeStudy.representsWithMovement M o a p q r b → Recheck.FregeStudy.representsWithMovement M o a p q r e → e = b
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-And (@Ne Recheck.FregeStudy.Pt Recheck.FregeStudy.O Recheck.FregeStudy.A) (And (@Recheck.FregeStudy.represents Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.A Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D (@Prod.mk Int Int 0 2)) (And (@Recheck.FregeStudy.represents Recheck.FregeStudy.Pt Recheck.FregeStudy.Axis Recheck.FregeStudy.mirror Recheck.FregeStudy.O Recheck.FregeStudy.A Recheck.FregeStudy.O Recheck.FregeStudy.C Recheck.FregeStudy.D (@Prod.mk Int Int 0 3)) (@Ne (Prod Int Int) (@Prod.mk Int Int 0 2) (@Prod.mk Int Int 0 3))))
+∀ {X L : Type} (M : L → X → X → Prop) {K : Type} (o a p q r : X) (T : @Recheck.FregeStudy.Coordinates X L M K), And (∀ (b : X), @Recheck.FregeStudy.representsWithMovement X L M o a p q r b → And (@Ne K (@Recheck.FregeStudy.Coordinates.z X L M K T p q) (@Recheck.FregeStudy.Coordinates.zero X L M K T)) (@Eq K (@Recheck.FregeStudy.Coordinates.mul X L M K T (@Recheck.FregeStudy.Coordinates.z X L M K T o a) (@Recheck.FregeStudy.Coordinates.z X L M K T p r)) (@Recheck.FregeStudy.Coordinates.mul X L M K T (@Recheck.FregeStudy.Coordinates.z X L M K T o b) (@Recheck.FregeStudy.Coordinates.z X L M K T p q)))) (∀ (b e : X), @Recheck.FregeStudy.representsWithMovement X L M o a p q r b → @Recheck.FregeStudy.representsWithMovement X L M o a p q r e → @Eq X e b)
 ~~~
 
 </details>
 
 ## S11
 
-`Recheck.FregeStudy.Vocabulary.transfer`　[Lean 声明与证明](../checks/FregeStudy.lean#L193)
+`Recheck.FregeStudy.Vocabulary.transfer`　[Lean 声明与证明](../checks/FregeStudy.lean#L267)
 
 用 f 换名称、g 换概念。若 H 中每条前提的译句都在 K 中，那么凡有 H 下证明的 s，其译句都有 K 下的证明。
 
@@ -224,7 +224,7 @@ And (@Ne Recheck.FregeStudy.Pt Recheck.FregeStudy.O Recheck.FregeStudy.A) (And (
 
 ## S12
 
-`Recheck.FregeStudy.Vocabulary.sound`　[Lean 声明与证明](../checks/FregeStudy.lean#L207)
+`Recheck.FregeStudy.Vocabulary.sound`　[Lean 声明与证明](../checks/FregeStudy.lean#L281)
 
 给定名称与概念的解释，若 K 中各前提都真，且 t 有该片段中以 K 为前提的证明，则 t 在该解释下也真。
 
@@ -244,7 +244,7 @@ And (@Ne Recheck.FregeStudy.Pt Recheck.FregeStudy.O Recheck.FregeStudy.A) (And (
 
 ## S13
 
-`Recheck.FregeStudy.Vocabulary.independent`　[Lean 声明与证明](../checks/FregeStudy.lean#L217)
+`Recheck.FregeStudy.Vocabulary.independent`　[Lean 声明与证明](../checks/FregeStudy.lean#L291)
 
 若按给定两张词表和一份解释，H 中每一前提的译句都真而 s 的译句假，则原句 s 在这一片段中没有从 H 出发的证明。
 
@@ -264,7 +264,7 @@ And (@Ne Recheck.FregeStudy.Pt Recheck.FregeStudy.O Recheck.FregeStudy.A) (And (
 
 ## S14
 
-`Recheck.FregeStudy.Vocabulary.identityForced`　[Lean 声明与证明](../checks/FregeStudy.lean#L233)
+`Recheck.FregeStudy.Vocabulary.identityForced`　[Lean 声明与证明](../checks/FregeStudy.lean#L307)
 
 用所有对象作名称、所有一元谓词作概念。若把同一号读作关系 R 时，每一份从真前提出发的片段证明仍保真，则任意 a、b 满足 R 当且仅当 a=b。
 

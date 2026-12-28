@@ -14,7 +14,7 @@
 
 ### 0934
 
-推论　[`evilOnlyInDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L1622)
+推论　[`evilOnlyInDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L1685)
 
 若神的实体性统一是善本身，其中没有分裂，恶又只在分裂中，那么神中就排除了恶。说善与恶在神中同一，或说神的本性中有善恶之别，都得先把恶放在神中，因而这两种说法都不成立。到人身上，善恶有别之处就有恶，也有分裂。
 
@@ -34,7 +34,7 @@
 
 ### 0935
 
-推论　[`experienceWider`](../../PhilosophyLean/HegelLogicSystem.lean#L692)
+推论　[`experienceWider`](../../PhilosophyLean/HegelLogicSystem.lean#L755)
 
 若凡进入意识的都属经验，且确有进入意识而非感性的内容，就有经验而非感性的内容。
 
@@ -54,7 +54,7 @@
 
 ### 0936
 
-推论　[`examiningCognitionIsKnowing`](../../PhilosophyLean/HegelLogicSystem.lean#L1638)
+推论　[`examiningCognitionIsKnowing`](../../PhilosophyLean/HegelLogicSystem.lean#L1701)
 
 若辩明认识力须考察认识，考察认识本身就是在认识，而先于一切认识的活动还没有在认识，那么每一次这样的辩明都已在认识，因而不能先于一切认识。
 
@@ -74,7 +74,7 @@
 
 ### 0937
 
-概念与条件　[`determinationsOfTheConcrete`](../../PhilosophyLean/HegelLogicSystem.lean#L701)
+概念与条件　[`determinationsOfTheConcrete`](../../PhilosophyLean/HegelLogicSystem.lean#L764)
 
 若具体的真理在自身中展开并把自身统摄在一起，又若这展开使自身的各项差别得到规定，那么凡这样的真理既维持着自身的统一，它自己的每一项差别也都得到规定。
 
@@ -94,7 +94,7 @@
 
 ### 0938
 
-推论　[`theCircleOfCircles`](../../PhilosophyLean/HegelLogicSystem.lean#L1650)
+推论　[`theCircleOfCircles`](../../PhilosophyLean/HegelLogicSystem.lean#L1713)
 
 若哲学的每一部分都是处在一种特有要素中的整体，又是体系的必要环节，而部分正因自成整体才突破这要素的限制并由此奠定更广的领域，那么每一部分既自成整体，又是必要环节，并且恰就它在其中成为整体的那个要素而言，它还要越出限制而奠定更广的领域。
 
@@ -114,7 +114,7 @@
 
 ### 1097
 
-推论　[`theStandpointRecoveredInScience`](../../PhilosophyLean/HegelLogicSystem.lean#L1571) · [C16](../../READINGS.md#c16)
+推论　[`theStandpointRecoveredInScience`](../../PhilosophyLean/HegelLogicSystem.lean#L1634) · [C16](../../READINGS.md#c16)
 
 若哲学开头所取的立场起初显为直接的，且在科学中成为最后的结果，又若作为结果的这一立场的普遍性已在具体内容中得到证实，那么就开头的同一立场，便能指出它起初显出的直接性、它作为结果的地位和证实其普遍性的内容。
 
@@ -134,7 +134,7 @@
 
 ### 0939
 
-推论　[`theDivisionAsAnticipated`](../../PhilosophyLean/HegelLogicSystem.lean#L1666)
+推论　[`theDivisionAsAnticipated`](../../PhilosophyLean/HegelLogicSystem.lean#L1729)
 
 若理解科学的分部须从理念的展示中取得，而只有科学全体才是理念的展示，那么懂得这分部的根据就须凭科学全体。开头给的概说既还没有展现科学全体，就还不能使这分部得到这样的理解。
 
@@ -156,7 +156,7 @@
 
 ### 0940
 
-推论　[`connectedByTheBareAlso`](../../PhilosophyLean/HegelLogicSystem.lean#L1849)
+推论　[`connectedByTheBareAlso`](../../PhilosophyLean/HegelLogicSystem.lean#L1858)
 
 造物主、全智、全能都用来说上帝。若表象只是依次加上这些规定，所加的规定彼此外在，那么造物主和全智、全智和全能虽都连在同一主词上，在这种表象里仍未由内容本身联结起来。
 
@@ -176,7 +176,7 @@
 
 ### 0941
 
-推论　[`theUniversalityOfSayingI`](../../PhilosophyLean/HegelLogicSystem.lean#L1863)
+推论　[`theUniversalityOfSayingI`](../../PhilosophyLean/HegelLogicSystem.lean#L1872)
 
 若说「我」各自意指自身而排除他人，说「我」的又无一不是我，那么不同的两人说「我」时，各自意指自己，排除了对方，而两人都在所说的「我」之内。
 
@@ -196,7 +196,7 @@
 
 ### 0942
 
-推论　[`reflectionChangesTheInitialForm`](../../PhilosophyLean/HegelLogicSystem.lean#L1876)
+推论　[`reflectionChangesTheInitialForm`](../../PhilosophyLean/HegelLogicSystem.lean#L1885)
 
 若事物的真实本性进入意识须经过反思，反思要改变内容最初呈现的方式，那么在真实本性显现时，至少有一种原有的呈现方式已被改变。若各种原有的方式全都保持不动，便还没有这种显现。
 
@@ -216,7 +216,7 @@
 
 ### 0943
 
-推论　[`myThinkingAndTheNatureOfTheThing`](../../PhilosophyLean/HegelLogicSystem.lean#L1892)
+推论　[`myThinkingAndTheNatureOfTheThing`](../../PhilosophyLean/HegelLogicSystem.lean#L1901)
 
 设反思一件事会产生说出事情本性的思想。若这一反思是我作为思维主体的自由活动，它的产物就是我的思维的产物，那么恰是这个产物说出了事情的本性。照第 24 节给的说明，它就可称为客观思想。
 
@@ -236,7 +236,7 @@
 
 ### 0944
 
-推论　[`thoughtConfinedToFiniteDeterminations`](../../PhilosophyLean/HegelLogicSystem.lean#L1909)
+推论　[`thoughtConfinedToFiniteDeterminations`](../../PhilosophyLean/HegelLogicSystem.lean#L1918)
 
 若思想规定只停留在主观方面或因内容受限而固守对立，这样固定在对立中的规定都不适合真理，而真理进入思维总要有适合它的规定，那么只在这两种有限规定中活动的思维就容纳不了真理。
 
@@ -256,7 +256,7 @@
 
 ### 0945
 
-推论　[`theLimitedContentOfAPredicate`](../../PhilosophyLean/HegelLogicSystem.lean#L712)
+推论　[`theLimitedContentOfAPredicate`](../../PhilosophyLean/HegelLogicSystem.lean#L775)
 
 若一个有限谓词总会遗漏这个主词的表象中已有的某项规定，而说尽表象的内容就须把其中各项都说出来，那么这样的谓词独自一个便说不尽这表象。
 
@@ -276,7 +276,7 @@
 
 ### 0946
 
-推论　[`manyNamesOfTheSameSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L1923)
+推论　[`manyNamesOfTheSameSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L1932)
 
 设列举的神名只靠说同一个主词才联系起来。若以这种方式并列的不同内容仍彼此外在，那么列出的神名只要有两个说的内容不同，就能指出两项规定，既靠同一个主词联在一起，就其内容说又还彼此外在。
 
@@ -296,7 +296,7 @@
 
 ### 0947
 
-推论　[`theSubjectDeterminedByItsPredicate`](../../PhilosophyLean/HegelLogicSystem.lean#L1937)
+推论　[`theSubjectDeterminedByItsPredicate`](../../PhilosophyLean/HegelLogicSystem.lean#L1946)
 
 把开头的表象当作判断谓词是否合适的尺度。若谓词才说出这个主词是什么，因而表象本身还得借思维来确定，那么拿来当尺度的恰是本身还须经思维确定、并未预先确定的那个表象。
 
@@ -316,7 +316,7 @@
 
 ### 0948
 
-推论　[`divineAttributesRaisedBeyondDetermination`](../../PhilosophyLean/HegelLogicSystem.lean#L1949)
+推论　[`divineAttributesRaisedBeyondDetermination`](../../PhilosophyLean/HegelLogicSystem.lean#L1958)
 
 若神相对于有限处境的属性本身也属有限，而对它的无限性要求在这种神学里只好靠量的提高来满足，提高到无规定就使属性丧失原有内容而只留下名字，那么这种有限而又被要求为无限的属性，照此处理便只余其名。
 
@@ -336,7 +336,7 @@
 
 ### 0949
 
-推论　[`repeatedPerceptionsAndNecessity`](../../PhilosophyLean/HegelLogicSystem.lean#L725)
+推论　[`repeatedPerceptionsAndNecessity`](../../PhilosophyLean/HegelLogicSystem.lean#L788)
 
 若单凭许多相同知觉还得不到普遍性的根据，单凭前后相继的知觉也还得不到必然联系的根据，而要使一条规律成立须具备这两种根据，那么只诉诸知觉的重复，或只诉诸知觉到的相继，都还不足以给这条规律以根据。
 
@@ -356,7 +356,7 @@
 
 ### 0950
 
-推论　[`lawsReducedToHabit`](../../PhilosophyLean/HegelLogicSystem.lean#L1963)
+推论　[`lawsReducedToHabit`](../../PhilosophyLean/HegelLogicSystem.lean#L1972)
 
 若只以知觉为真理的根据，普遍规律的普遍性又不在知觉中，那么按这一原则规律就没有这样的根据。若留下来的联系遂被看成单纯习惯，而习惯只具有主观偶然性，那么在这种解释下规律也就失去客观性。
 
@@ -376,7 +376,7 @@
 
 ### 0951
 
-推论　[`spontaneityAndTheFormOfExperience`](../../PhilosophyLean/HegelLogicSystem.lean#L1996)
+推论　[`spontaneityAndTheFormOfExperience`](../../PhilosophyLean/HegelLogicSystem.lean#L2005)
 
 经验中不可少的普遍和必然关系并不来自知觉本身。若依黑格尔所述的批判哲学把这种形式归给思维的自发性，并以它为经验认识的客观方面，而相对于物自身又把整个经验归入主观方面，那么同一形式出自思维的自发性，在经验以内是客观的，相对于物自身又属主观。
 
@@ -396,7 +396,7 @@
 
 ### 0952
 
-推论　[`formsOfOriginalCombination`](../../PhilosophyLean/HegelLogicSystem.lean#L1981)
+推论　[`formsOfOriginalCombination`](../../PhilosophyLean/HegelLogicSystem.lean#L1990)
 
 若我把感性杂多统一在一个意识中就使它有了原初的联系，而这种联系有其确定的方式，确定的联系方式就是范畴，那么在这个意识中统一起来的杂多就有了原初联系，且存在一种范畴是它的联系方式。
 
@@ -416,7 +416,7 @@
 
 ### 0953
 
-推论　[`categoriesAndTheGivenFormsOfJudgment`](../../PhilosophyLean/HegelLogicSystem.lean#L2011)
+推论　[`categoriesAndTheGivenFormsOfJudgment`](../../PhilosophyLean/HegelLogicSystem.lean#L2020)
 
 若一范畴只从现成列出的某种判断形式中取得，所得就还只是一项经验的列举，未曾从思维自身推演出来。而若要显示思维规定的必然性须有这样的推演，那么这样取得的范畴还没有由此显示其必然性。
 
@@ -436,7 +436,7 @@
 
 ### 0954
 
-推论　[`theLimitOfTheUseOfCategories`](../../PhilosophyLean/HegelLogicSystem.lean#L739)
+推论　[`theLimitOfTheUseOfCategories`](../../PhilosophyLean/HegelLogicSystem.lean#L802)
 
 若范畴的规定作用须有知觉所给的材料，运用于所给的材料就使知觉上升为经验，而绝对者并没有在知觉中给出，那么每个范畴虽使它所规定的知觉内容上升为经验，却不能如此规定绝对者。
 
@@ -456,7 +456,7 @@
 
 ### 0955
 
-推论　[`theBeyondAsAProductOfAbstraction`](../../PhilosophyLean/HegelLogicSystem.lean#L2026)
+推论　[`theBeyondAsAProductOfAbstraction`](../../PhilosophyLean/HegelLogicSystem.lean#L2035)
 
 若抽去对象对意识所具有的一切感觉规定和确定思想，这一抽象又是思维自己的活动，那么它的产物按第 44 节的解释可以认作那个空的彼岸。若认识确定内容须有一项这样的内容规定留下，单就这个抽象结果便还没有对确定内容的认识。
 
@@ -476,7 +476,7 @@
 
 ### 0956
 
-推论　[`theChangeOfDeterminationsInPsychologyAndExperience`](../../PhilosophyLean/HegelLogicSystem.lean#L2044)
+推论　[`theChangeOfDeterminationsInPsychologyAndExperience`](../../PhilosophyLean/HegelLogicSystem.lean#L2053)
 
 旧心理学把我在意识杂多中的同一换成灵魂在不同时间的数的同一。若经验规定与思维规定有别，而取得经验也须把知觉的规定转成思维规定，那么在旧心理学的替换中前后两项确有区别，形成经验时也有这种前后两项有别的转换。
 
@@ -496,7 +496,7 @@
 
 ### 0957
 
-推论　[`reasonAndNecessaryAntinomy`](../../PhilosophyLean/HegelLogicSystem.lean#L2060)
+推论　[`reasonAndNecessaryAntinomy`](../../PhilosophyLean/HegelLogicSystem.lean#L2069)
 
 若理性要认识世界的无条件者只能使用范畴，而这样使用范畴就得对同一对象断言两个相反的命题，那么理性作这种认识就得作这两项断言。放弃范畴的运用，也就放弃了这里所说的认识。
 
@@ -516,7 +516,7 @@
 
 ### 0958
 
-推论　[`theMediationOfTheAscent`](../../PhilosophyLean/HegelLogicSystem.lean#L2072)
+推论　[`theMediationOfTheAscent`](../../PhilosophyLean/HegelLogicSystem.lean#L2081)
 
 世界有存在，又作为偶然者成为上升的出发点。若它的偶然性表明这还不是真实的存在，而这样的出发点只作为消逝者起中介作用，因而中介也随之扬弃，那么上升中既承认世界有存在，又否定它是真实的存在，世界作为中介也就在这一中介中消逝。
 
@@ -536,7 +536,7 @@
 
 ### 0959
 
-推论　[`theConceptAndThePoorestDetermination`](../../PhilosophyLean/HegelLogicSystem.lean#L2087)
+推论　[`theConceptAndThePoorestDetermination`](../../PhilosophyLean/HegelLogicSystem.lean#L2096)
 
 若概念至少包含一项从中介的扬弃中产生的自我关系，这种关系因而是直接的自我关系，而这样的规定就叫作最抽象的「有」，那么概念即使取最抽象的意思，也已经包含「有」这一规定。
 
@@ -556,7 +556,7 @@
 
 ### 0960
 
-推论　[`practicalReasonDemandsTheGoodInTheWorld`](../../PhilosophyLean/HegelLogicSystem.lean#L2134)
+推论　[`practicalReasonDemandsTheGoodInTheWorld`](../../PhilosophyLean/HegelLogicSystem.lean#L2143)
 
 若理性在严格的实践意义上既设定善，又要求善在世界中有实存，而这后一要求就是要求善有客观性，那么实践理性设定善并要求它有客观性，便不止于在自身之内设定善。
 
@@ -576,7 +576,7 @@
 
 ### 0961
 
-推论　[`theParticularInAnIntuitiveUnderstanding`](../../PhilosophyLean/HegelLogicSystem.lean#L2148)
+推论　[`theParticularInAnIntuitiveUnderstanding`](../../PhilosophyLean/HegelLogicSystem.lean#L2157)
 
 就艺术作品或有机自然中经验到的这种统一说，若普遍者自己规定特殊者，而抽象同一不能规定特殊者，能这样规定特殊者的普遍者又是自身具体的，那么这里的普遍者是自身具体的，不能只当作抽象同一。
 
@@ -596,7 +596,7 @@
 
 ### 0962
 
-推论　[`theGeniusAndTheAestheticIdea`](../../PhilosophyLean/HegelLogicSystem.lean#L2163)
+推论　[`theGeniusAndTheAestheticIdea`](../../PhilosophyLean/HegelLogicSystem.lean#L2172)
 
 若天才在发挥这种能力时产生审美理念，而审美理念是服务于理念、使人思想、其内容不能由一个概念表达的表象，那么在这样的创作中，恰有同一表象既服务于理念、使人思想，又没有一个概念能把它的内容表达出来。
 
@@ -616,7 +616,7 @@
 
 ### 0963
 
-推论　[`theMembersOfALivingWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L2178)
+推论　[`theMembersOfALivingWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L2187)
 
 若目的在生命体的材料之中起作用，各肢体因而互为手段，而为某一肢体作手段就以它为目的，那么对同一生命体中不同的两个肢体，各是对方的手段，也各是对方的目的。这里的目的已不能只看作外来的形式。
 
@@ -636,7 +636,7 @@
 
 ### 0964
 
-推论　[`thePowerThatSetsAndRealizesTheEnd`](../../PhilosophyLean/HegelLogicSystem.lean#L2194)
+推论　[`thePowerThatSetsAndRealizesTheEnd`](../../PhilosophyLean/HegelLogicSystem.lean#L2203)
 
 按第 59 节对完整理念的说明，设定终极目的的神圣力量也在世界中实现这一目的。若实现使目的具有外在客观性，那么在这个设想之下，善就具有实践理性所要求的客观性，设定善和实现善的也是同一力量。
 
@@ -656,7 +656,7 @@
 
 ### 0965
 
-推论　[`thePracticalUseOfFinalEnd`](../../PhilosophyLean/HegelLogicSystem.lean#L2208)
+推论　[`thePracticalUseOfFinalEnd`](../../PhilosophyLean/HegelLogicSystem.lean#L2217)
 
 若终极目的这一概念只可用于依道德法则活动的实践理性，而单为理论地评判自然不属于此种用途，那么便没有一种合乎这里限定的用法是把它单用于自然的理论评判。
 
@@ -676,7 +676,7 @@
 
 ### 0966
 
-概念与条件　[`conformityToOurMorality`](../../PhilosophyLean/HegelLogicSystem.lean#L2220)
+概念与条件　[`conformityToOurMorality`](../../PhilosophyLean/HegelLogicSystem.lean#L2229)
 
 若善限于我们的道德上的善，这里的和谐意指世界状况和其中发生的事都同这善相符，那么在这样的和谐中，世界状况符合这善，也没有一件发生在其中的事同这善不符。
 
@@ -696,7 +696,7 @@
 
 ### 0967
 
-推论　[`theHarmonyAsAnOught`](../../PhilosophyLean/HegelLogicSystem.lean#L2287)
+推论　[`theHarmonyAsAnOught`](../../PhilosophyLean/HegelLogicSystem.lean#L2296)
 
 若和谐的内容已克服主观与客观的对立，这和谐本身却只被当作应然和信念，因而只有主观确信，缺少相应的客观性，那么依黑格尔的判断，这样规定和谐的地位又恢复了它在内容上克服的那个对立。
 
@@ -716,7 +716,7 @@
 
 ### 0968
 
-推论　[`postponingTheHarmony`](../../PhilosophyLean/HegelLogicSystem.lean#L2233)
+推论　[`postponingTheHarmony`](../../PhilosophyLean/HegelLogicSystem.lean#L2242)
 
 把实现一再推到将来。若在这无限进展的每一步，和谐都仍属应然，尚未实现，并且还有这样理解的后一步，而应当实现却尚未实现构成这里的冲突，那么在任一步中都有冲突，还能指出后一步也有这个冲突。
 
@@ -736,7 +736,7 @@
 
 ### 0969
 
-推论　[`painInTheLivingSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L2271)
+推论　[`painInTheLivingSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L2280)
 
 痛感中，若活物感到某项个别规定否定自己，自己又维持在其中，而这种维持有赖于普遍的生命感，那么感到痛的这个主体既有普遍的生命感，又有一项否定它的个别规定。这两者的冲突正在它维持自身的这个规定中。
 
@@ -756,7 +756,7 @@
 
 ### 0970
 
-推论　[`knowingALimitationAsSuch`](../../PhilosophyLean/HegelLogicSystem.lean#L2246)
+推论　[`knowingALimitationAsSuch`](../../PhilosophyLean/HegelLogicSystem.lean#L2255)
 
 认识的限度要被知道为限度，若须同完整者的理念比较，参加比较的东西又须在意识中，而同完整者相比就已超出这个限度，那么认识限度的当下，意识中已有一个完整者的理念用来比较，意识也已在这一层意义上超出限度。
 
@@ -776,7 +776,7 @@
 
 ### 0971
 
-推论　[`theIndependenceOfReason`](../../PhilosophyLean/HegelLogicSystem.lean#L2260)
+推论　[`theIndependenceOfReason`](../../PhilosophyLean/HegelLogicSystem.lean#L2269)
 
 若抽象的理性自身不能产生确定的知识或道德法则，而独立的理性又拒绝让外在的东西对自己有效，那么一种知识或道德法则若能为它接受，就既非抽象的理性所能产生，也不能带有这种外在的性质。
 
@@ -796,7 +796,7 @@
 
 ### 0972
 
-推论　[`conditionedConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L2959)
+推论　[`conditionedConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L2873)
 
 若在这种解释里说明一物就是指出中介它的另一物，且充当条件的每一项本身又有条件，那么每次解释都能指出另一项有条件者为条件，在这些条件之中找不到无条件者。
 
@@ -818,7 +818,7 @@
 
 ### 0973
 
-推论　[`faithAsImmediateKnowledge`](../../PhilosophyLean/HegelLogicSystem.lean#L2972)
+推论　[`faithAsImmediateKnowledge`](../../PhilosophyLean/HegelLogicSystem.lean#L2886)
 
 若有中介的知只有有限的内容，关于神的知却没有这样的有限内容，那么按这里的分类，关于神的知便没有中介，属直接的知。这种知称为信仰时，信仰在这个意义上已被认作一种知。
 
@@ -838,7 +838,7 @@
 
 ### 0974
 
-推论　[`theMathematiciansReadySolution`](../../PhilosophyLean/HegelLogicSystem.lean#L2986)
+推论　[`theMathematiciansReadySolution`](../../PhilosophyLean/HegelLogicSystem.lean#L2900)
 
 设有第 66 节所举的那种熟习的解答，它当下便在数学家眼前，同时又出自复杂分析。若这样的分析是有中介的活动，则依第 984 项，恰有这一解答既当下呈现又经中介获得，直接呈现就不能一概排除中介。
 
@@ -858,7 +858,7 @@
 
 ### 0984
 
-推论　[`immediacyAsTheResultOfMediation`](../../PhilosophyLean/HegelLogicSystem.lean#L752)
+推论　[`immediacyAsTheResultOfMediation`](../../PhilosophyLean/HegelLogicSystem.lean#L815)
 
 若一项当下就呈现的知是有中介的活动的结果，这项知就既直接在场，又经中介而获得，因而不能说凡直接在场的知都排除了取得它的中介。
 
@@ -878,7 +878,7 @@
 
 ### 0975
 
-推论　[`educationAndImmediateConviction`](../../PhilosophyLean/HegelLogicSystem.lean#L3003)
+推论　[`educationAndImmediateConviction`](../../PhilosophyLean/HegelLogicSystem.lean#L2917)
 
 若宗教和伦理的内容成为自觉的知须有一种教养，这种教养又是中介，那么这样的知即使是直接的，也有一种教养既是它所必需的条件又是它的中介。
 
@@ -898,7 +898,7 @@
 
 ### 0976
 
-推论　[`theIdeaAndBeingThroughOneAnother`](../../PhilosophyLean/HegelLogicSystem.lean#L3016)
+推论　[`theIdeaAndBeingThroughOneAnother`](../../PhilosophyLean/HegelLogicSystem.lean#L2930)
 
 若理念同存在在统一中为真，单取任何一项却都还不真，而在这个统一中，理念因而要由存在才为真，存在也要由理念才为真，那么按黑格尔所说的中介，理念以存在为中介，存在又以理念为中介。
 
@@ -918,7 +918,7 @@
 
 ### 0977
 
-推论　[`consensusAndNecessity`](../../PhilosophyLean/HegelLogicSystem.lean#L3028)
+推论　[`consensusAndNecessity`](../../PhilosophyLean/HegelLogicSystem.lean#L2942)
 
 假定人人都在意识中发现这一内容。若这种同意使人有根据推想它属于意识的本性，而知道它的必然性须先把偶然成分分离出来，那么在这项反思还没有做的时候，已有这样的推想，却还没有对必然性的认识。
 
@@ -938,7 +938,7 @@
 
 ### 0978
 
-推论　[`knowingGodAsSpirit`](../../PhilosophyLean/HegelLogicSystem.lean#L3040)
+推论　[`knowingGodAsSpirit`](../../PhilosophyLean/HegelLogicSystem.lean#L2954)
 
 若要把神知道为精神，就须知道神自身同自己中介，而这样的知也就包含中介，那么知道神是精神必然包含中介。只知神存在并以此排除中介的知，便还没有把神知道为精神。
 
@@ -958,7 +958,7 @@
 
 ### 0979
 
-推论　[`mediationThatSublatesItself`](../../PhilosophyLean/HegelLogicSystem.lean#L3053)
+推论　[`mediationThatSublatesItself`](../../PhilosophyLean/HegelLogicSystem.lean#L2967)
 
 若真的内容不是有限者，靠别的东西来中介的则是有限者，那么真的内容就不靠别的东西来中介。若它由此而自身中介，自身中介又是对自身的直接关系，那么在这内容上便同时有自身中介和对自身的直接关系。
 
@@ -978,7 +978,7 @@
 
 ### 0980
 
-推论　[`theContingentExistenceOfExternalThings`](../../PhilosophyLean/HegelLogicSystem.lean#L3369)
+推论　[`theContingentExistenceOfExternalThings`](../../PhilosophyLean/HegelLogicSystem.lean#L3236)
 
 若感性外物的存在是偶然的，偶然的实存可以同它的概念分开，而必然的实存须同概念不可分，那么这样的外物只有偶然的、同概念可分的实存，没有这里所说的必然的实存。
 
@@ -1000,7 +1000,7 @@
 
 ### 0981
 
-推论　[`fromImmediateBeginningToFurtherKnowledge`](../../PhilosophyLean/HegelLogicSystem.lean#L3383)
+推论　[`fromImmediateBeginningToFurtherKnowledge`](../../PhilosophyLean/HegelLogicSystem.lean#L3250)
 
 按第 76 节所说的直接性，两个立场有共同的开端。笛卡尔的哲学由此继续展开认识。近代直接知识的立场则认为循有限中介所得的知只及有限者。若以此要求关于神的意识停在抽象信仰上，那么在它规定的这个范围里，关于神的知就停在开端，不再继续展开。
 
@@ -1020,7 +1020,7 @@
 
 ### 0982
 
-推论　[`theOnlyMethodKnown`](../../PhilosophyLean/HegelLogicSystem.lean#L3398)
+推论　[`theOnlyMethodKnown`](../../PhilosophyLean/HegelLogicSystem.lean#L3265)
 
 这一立场把寻常的科学方法用于有限内容，却拒绝把它用于无限内容。若所承认的方法得是它知道的，它又只知道这一种方法，那么在有限内容上它还使用方法，对无限内容的知却不再承认任何方法。
 
@@ -1040,7 +1040,7 @@
 
 ### 0983
 
-推论　[`settingAsideThePresupposedOpposition`](../../PhilosophyLean/HegelLogicSystem.lean#L3411)
+推论　[`settingAsideThePresupposedOpposition`](../../PhilosophyLean/HegelLogicSystem.lean#L3278)
 
 若直接性同中介各自独立、互不相容这一断言还是预设，而预设须在科学内部接受考察，不能在开头便当作已有定论，那么这项断言也还须考察，进入科学时要先搁下它。
 
@@ -1060,7 +1060,7 @@
 
 ### 1146
 
-推论　[`settingAsideAssumptionsAtEntry`](../../PhilosophyLean/HegelLogicSystem.lean#L3425)
+推论　[`settingAsideAssumptionsAtEntry`](../../PhilosophyLean/HegelLogicSystem.lean#L3292)
 
 设凡预先假定的规定都有待科学考察。若决心纯思就能把这些预设放下，放下的又不再作为定论，那么作此决断时，每一预设的规定都还要考察，都不先当成定论。
 
@@ -1080,7 +1080,7 @@
 
 ### 0985
 
-推论　[`theMomentsAcrossTheDivisions`](../../PhilosophyLean/HegelLogicSystem.lean#L3448)
+推论　[`theMomentsAcrossTheDivisions`](../../PhilosophyLean/HegelLogicSystem.lean#L3315)
 
 若处在直接性、中介或返回自身中的思想都是逻辑的内容，每一逻辑内容都有知性、辩证、思辨三面，则在这三部所及的任何有内容的领域之内，都有同一项内容兼具这三面。
 
@@ -1102,7 +1102,7 @@
 
 ### 0986
 
-推论　[`theLimitAsTheDeterminationsOwnNegation`](../../PhilosophyLean/HegelLogicSystem.lean#L3436)
+推论　[`theLimitAsTheDeterminationsOwnNegation`](../../PhilosophyLean/HegelLogicSystem.lean#L3303)
 
 若有限规定都有限制，这限制就是该规定自身的否定，而自我否定使它过渡到一个对立规定，那么任一有限规定都会否定自身，并由此过渡到与它对立的一项规定。
 
@@ -1122,7 +1122,7 @@
 
 ### 1147
 
-推论　[`isolatingTheDialecticalMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L3477)
+推论　[`isolatingTheDialecticalMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L3344)
 
 若把辩证环节孤立起来就只见否定，因而看不到结果的特定内容，领会结果肯定的一面又须认出这个内容，那么孤立地取辩证环节就不能领会这肯定的一面，凡领会了它的，也就越出了这种孤立看法。
 
@@ -1142,7 +1142,7 @@
 
 ### 0987
 
-推论　[`whatRemainsInDeterminateNegation`](../../PhilosophyLean/HegelLogicSystem.lean#L3462)
+推论　[`whatRemainsInDeterminateNegation`](../../PhilosophyLean/HegelLogicSystem.lean#L3329)
 
 辩证的结果总是对一定规定的否定。若结果中还含有它所否定的规定，含有规定即有内容，那么在每一这样的结果中，都能指明一项被否定而仍包含在内的规定，结果因而有内容，不能是空无。
 
@@ -1164,7 +1164,7 @@
 
 ### 0988
 
-推论　[`theFormOfFurtherDeterminationInBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L4312)
+推论　[`theFormOfFurtherDeterminationInBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L3991)
 
 若辩证的进一步规定就是过渡到对立的规定，在有的领域中这样的规定又彼此为他者，那么从其中一项过渡到另一项时，所到者是出发者的他者，出发者对所到者也是他者。
 
@@ -1184,7 +1184,7 @@
 
 ### 0989
 
-推论　[`oneAdvanceDevelopsTheConceptAndDeepensBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L4323)
+推论　[`oneAdvanceDevelopsTheConceptAndDeepensBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L4002)
 
 若有的进一步规定使自在的概念显出来，同时使有深入自身，而使概念显出来也就展开了概念，那么展开概念和有的深入发生在同一次进展中。依第 84 节末句，这一展开达到有的总体时，有的直接性也就被扬弃了。
 
@@ -1206,7 +1206,7 @@
 
 ### 0990
 
-推论　[`theReturnToSimpleSelfRelation`](../../PhilosophyLean/HegelLogicSystem.lean#L4337)
+推论　[`theReturnToSimpleSelfRelation`](../../PhilosophyLean/HegelLogicSystem.lean#L4016)
 
 若首项有单纯的自身关系，第三项由差别返回这样的关系，第二项则是处在差别中的领域，按单纯自身关系可用来规定绝对者、差别中的领域用来规定有限者这一读法，首项和第三项都可作绝对者的定义，第二项则规定有限者。
 
@@ -1228,7 +1228,7 @@
 
 ### 1148
 
-概念与条件　[`thePredicateExpressesTheMetaphysicalDefinition`](../../PhilosophyLean/HegelLogicSystem.lean#L4353)
+概念与条件　[`thePredicateExpressesTheMetaphysicalDefinition`](../../PhilosophyLean/HegelLogicSystem.lean#L4032)
 
 设定义中说出的规定恰由主词或谓词提供。若这里只被意指的基底自身尚未规定，不能提供这些规定中的任何一种，那么整个定义说出的规定恰是谓词说出的规定。
 
@@ -1250,7 +1250,7 @@
 
 ### 0991
 
-推论　[`whyMediatedFormsPresupposeABeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L4366)
+推论　[`whyMediatedFormsPresupposeABeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L4045)
 
 有中介的形式总已预设一个出发点，第一开端又不能预设任何出发点，所以含有中介的形式不能充当第一开端。若所提形式或带着中介，或只按直接性来取，而按纯粹直接性取就只是有，那么在这两种读法中，能作第一开端的就只是有。
 
@@ -1272,7 +1272,7 @@
 
 ### 0992
 
-推论　[`fixingBeingChangesTheBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L4382)
+推论　[`fixingBeingChangesTheBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L4061)
 
 若把有理解为变化中的持存者，或理解为可无限规定的质料，都已经添入某项规定，而开端的「纯有」还不带任何进一步规定，那么这两种理解都已越过开端的纯有。
 
@@ -1292,7 +1292,7 @@
 
 ### 1149
 
-推论　[`pureAbstractionAsImmediateNegativity`](../../PhilosophyLean/HegelLogicSystem.lean#L4395)
+推论　[`pureAbstractionAsImmediateNegativity`](../../PhilosophyLean/HegelLogicSystem.lean#L4074)
 
 就开端的抽象而言，纯有是纯抽象，又是直接的。若纯抽象是绝对否定的东西，而绝对否定的东西直接取来就是无，便可由有说到无。若无是直接而同自身相等的，这又给出有的规定，便也可由无说到有。
 
@@ -1312,7 +1312,7 @@
 
 ### 0993
 
-推论　[`anUnexpressedDifferenceAtTheBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L4413)
+推论　[`anUnexpressedDifferenceAtTheBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L4092)
 
 若有与无处在对立中，开端处已有的规定却都为两者共有，而说出差别要有一方独有的规定，那么对立虽被说到，这里还没有一项规定能说出差别所在。
 
@@ -1332,7 +1332,7 @@
 
 ### 0994
 
-推论　[`thePresupposedEndsOfAConcreteContent`](../../PhilosophyLean/HegelLogicSystem.lean#L4428)
+推论　[`thePresupposedEndsOfAConcreteContent`](../../PhilosophyLean/HegelLogicSystem.lean#L4107)
 
 若一物的有无在用处上有分别，就要以某个相关目的为有效。若开端的抽象不依赖这种目的，用处上的分别便已越出那种抽象。所有相关目的都不予承认时，这项用处上的分别也就失去根据。
 
@@ -1352,7 +1352,7 @@
 
 ### 0995
 
-推论　[`puttingWhatTheConceptContains`](../../PhilosophyLean/HegelLogicSystem.lean#L5567)
+推论　[`puttingWhatTheConceptContains`](../../PhilosophyLean/HegelLogicSystem.lean#L5141)
 
 若必然的阐明只把概念中已经含有的规定设定出来，那么从两端都能这样阐明的同一结果，所明示的规定必为两端共有。若有一项明示的规定原来未含在出发的概念中，这一步就不符合此处所说的必然进展。
 
@@ -1374,7 +1374,7 @@
 
 ### 0996
 
-推论　[`beingAndNothingInTheRepresentationOfBecoming`](../../PhilosophyLean/HegelLogicSystem.lean#L5580)
+推论　[`beingAndNothingInTheRepresentationOfBecoming`](../../PhilosophyLean/HegelLogicSystem.lean#L5154)
 
 设已有变易的表象，分析这个表象可以发现有与无都包含在其中而且不相分离。若这两个规定在同一表象中不可分离就已表象了它们的统一，那么手头就有这样的表象，不能说完全没有。
 
@@ -1394,7 +1394,7 @@
 
 ### 0997
 
-推论　[`beginningAlreadyContainsBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L5595)
+推论　[`beginningAlreadyContainsBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L5169)
 
 若事情在自己的开端中尚未形成，开端中已有它的有，又指向继续进展，而这件事的纯无不含它的有，那么开端既不能说是这件事已然形成，也不能说只是它的无。它已经含有这件事的有，并指向事情的继续展开。
 
@@ -1414,7 +1414,7 @@
 
 ### 0998
 
-推论　[`theExpressionBecoming`](../../PhilosophyLean/HegelLogicSystem.lean#L5608)
+推论　[`theExpressionBecoming`](../../PhilosophyLean/HegelLogicSystem.lean#L5182)
 
 若表达这项结果须同时说出统一与差别，单说「同一个」虽说出统一，却没有明说差别。「变易」若既说出统一，又以自身的不安说出差别，便符合要求。单说统一因而还不够。
 
@@ -1434,7 +1434,7 @@
 
 ### 0999
 
-概念与条件　[`theTwoDirectionsExcludedByPersistence`](../../PhilosophyLean/HegelLogicSystem.lean#L5621)
+概念与条件　[`theTwoDirectionsExcludedByPersistence`](../../PhilosophyLean/HegelLogicSystem.lean#L5195)
 
 若在这些格言里「无」排除「某物」，「从无只生无」和「某物只从某物生成」各自都排除从无到某物的发生。再加上「从某物只生某物」，从某物到无的消灭也被排除了。
 
@@ -1454,7 +1454,7 @@
 
 ### 1000
 
-推论　[`whatBecomingLeavesInDeterminateBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L5637)
+推论　[`whatBecomingLeavesInDeterminateBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L5211)
 
 取第 82 节的说明，辩证结果含有它所否定的规定，因而有内容，空无则没有内容。定在是变易的结果，扬弃了有和无各自的直接性，因而把两者都作为环节含在自身之中，所得不能是空无。
 
@@ -1474,7 +1474,7 @@
 
 ### 1001
 
-推论　[`theQualityOfDeterminateBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L766)
+推论　[`theQualityOfDeterminateBeing`](../../PhilosophyLean/HegelLogicSystem.lean#L829)
 
 若定在总有一种直接的规定性，这种规定性就是质，定在在自己的质中反映到自身就成为某物，那么每一定在都有这样一种质，在这同一个规定中反映到自身时便是某物。
 
@@ -1494,7 +1494,7 @@
 
 ### 1002
 
-推论　[`othernessBelongsToTheQuality`](../../PhilosophyLean/HegelLogicSystem.lean#L5650)
+推论　[`othernessBelongsToTheQuality`](../../PhilosophyLean/HegelLogicSystem.lean#L5224)
 
 若事物的质中所含的否定是它自身的规定，而在定在中这个否定成为他在，属于事物自己的他在又给出为他存在，那么同一事物便有为他的方面。其中可指出一项规定，既是所含的否定，又是属于自身的他在。
 
@@ -1514,7 +1514,7 @@
 
 ### 1003
 
-推论　[`finitudeAndChangeBelongToSomething`](../../PhilosophyLean/HegelLogicSystem.lean#L5665)
+推论　[`finitudeAndChangeBelongToSomething`](../../PhilosophyLean/HegelLogicSystem.lean#L5239)
 
 若某物必有质，质作为否定就是自己的界限，由此它有限，又有属于自身的他在，而自身含有他在就意味着可变，那么某物既有限又可变，二者都可追溯到它自身的同一规定。
 
@@ -1534,7 +1534,7 @@
 
 ### 1004
 
-推论　[`alwaysAnother`](../../PhilosophyLean/HegelLogicSystem.lean#L5685)
+推论　[`alwaysAnother`](../../PhilosophyLean/HegelLogicSystem.lean#L5259)
 
 若每一某物都能转成与它不同的另一某物，那么从任一某物出发，无论给出多少有限步，总能到达仍是某物的一项。
 
@@ -1554,7 +1554,7 @@
 
 ### 1005
 
-推论　[`otherToOneAnotherInThePassage`](../../PhilosophyLean/HegelLogicSystem.lean#L5699)
+推论　[`otherToOneAnotherInThePassage`](../../PhilosophyLean/HegelLogicSystem.lean#L5273)
 
 若某物所变成的是它的他者，而一方对另一方为他者时反过来也如此，凡相对于一项是他者的就有「是一个他者」这一规定，那么在同一次过渡中两端彼此为他者，两端也都有这同一个规定。
 
@@ -1574,7 +1574,7 @@
 
 ### 1006
 
-推论　[`theInfiniteBesideTheFiniteIsLimited`](../../PhilosophyLean/HegelLogicSystem.lean#L5712)
+推论　[`theInfiniteBesideTheFiniteIsLimited`](../../PhilosophyLean/HegelLogicSystem.lean#L5286)
 
 若同另一特殊者并列而各自独立的特殊者以对方为界，有界限的就是有限的，那么处在这种并列关系中的一方也就有限，不能是它本该是的无限者。真正的无限者因而不能同一个有限者这样彼此隔绝。
 
@@ -1594,7 +1594,7 @@
 
 ### 1007
 
-推论　[`whatIsSublatedInTrueInfinity`](../../PhilosophyLean/HegelLogicSystem.lean#L5726)
+推论　[`whatIsSublatedInTrueInfinity`](../../PhilosophyLean/HegelLogicSystem.lean#L5300)
 
 若片面自立的一方失去独立性，有限者正是这样的一方，而真无限作为肯定者保持自身，便有有限者的独立性被扬弃、真无限保存自身。真无限不能也算作这样的片面项，两者便不会一同失去独立性。
 
@@ -1614,7 +1614,7 @@
 
 ### 1008
 
-推论　[`repulsionPositsManyOnes`](../../PhilosophyLean/HegelLogicSystem.lean#L5744)
+推论　[`repulsionPositsManyOnes`](../../PhilosophyLean/HegelLogicSystem.lean#L5318)
 
 若一的否定关系使一从自身区别出来，这种区别通过排斥设定又一个一，诸一作为存在者的排斥又成为彼此排除，那么对每一个一都可指出另一个与它彼此排除的一。
 
@@ -1634,7 +1634,7 @@
 
 ### 1009
 
-推论　[`attractionWithinRepulsion`](../../PhilosophyLean/HegelLogicSystem.lean#L5757)
+推论　[`attractionWithinRepulsion`](../../PhilosophyLean/HegelLogicSystem.lean#L5331)
 
 若排斥本身已经是一种关系，一在同为一的对方中就同自己的规定相关，而这种自身关系构成吸引，那么对另一个一的排斥里便已有自身关系和吸引。
 
@@ -1654,7 +1654,7 @@
 
 ### 1010
 
-概念与条件　[`quantityLeavesTheQualityIntact`](../../PhilosophyLean/HegelLogicSystem.lean#L5770)
+概念与条件　[`quantityLeavesTheQualityIntact`](../../PhilosophyLean/HegelLogicSystem.lean#L5344)
 
 若只就量而言的增减改变大小而不损及质，前后便有同一种质表现于两种不同的量。若连质也已改变，就不能再按这里的单纯增减来读。
 
@@ -1674,7 +1674,7 @@
 
 ### 1011
 
-推论　[`continuityAndDiscretenessOfTheSameWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L5796)
+推论　[`continuityAndDiscretenessOfTheSameWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L5370)
 
 连续是多的连续，多已含有分立的规定。分立的诸一有共同单位，这个相同的一又是它们的连续。按这两层联系，从哪一面着眼，同一个整体都含有多和共同的单位，两项规定相互蕴涵。
 
@@ -1694,7 +1694,7 @@
 
 ### 1012
 
-推论　[`theOneSidedDivisionOfSpaceAndTime`](../../PhilosophyLean/HegelLogicSystem.lean#L780)
+推论　[`theOneSidedDivisionOfSpaceAndTime`](../../PhilosophyLean/HegelLogicSystem.lean#L843)
 
 若只按连续来取足以说尽这个整体，就可断定它连续而无分立。只按分立来取同理。由同一整体的连续与分立相互蕴涵可知，这两种单取一面的处理都不能说尽这个整体。
 
@@ -1714,7 +1714,7 @@
 
 ### 1013
 
-推论　[`equalBlocks`](../../PhilosophyLean/HegelLogicSystem.lean#L5787)
+推论　[`equalBlocks`](../../PhilosophyLean/HegelLogicSystem.lean#L5361)
 
 把同一个单位值列出若干遍再相加，所得为遍数乘单位值。
 
@@ -1734,7 +1734,7 @@
 
 ### 1014
 
-推论　[`rowsOfNumbers`](../../PhilosophyLean/HegelLogicSystem.lean#L5811)
+推论　[`rowsOfNumbers`](../../PhilosophyLean/HegelLogicSystem.lean#L5385)
 
 给定非空自然数列，或有两个加数不等，或全列同值而值异于项数，或全列同值且值等于项数。
 
@@ -1754,7 +1754,7 @@
 
 ### 1015
 
-推论　[`countingTheUnitAndTheNumberOfUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L5838)
+推论　[`countingTheUnitAndTheNumberOfUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L5412)
 
 数 n 个一，得 n。数 n 个 u 与数 u 个 n 的合计相同。数目与单位同为 n 时合计为 n 的平方。数 n 个 n 的 k 次幂，得 n 的下一次幂。
 
@@ -1774,7 +1774,7 @@
 
 ### 1016
 
-推论　[`resolvingByTheSameDeterminations`](../../PhilosophyLean/HegelLogicSystem.lean#L5849)
+推论　[`resolvingByTheSameDeterminations`](../../PhilosophyLean/HegelLogicSystem.lean#L5423)
 
 在自然数里，给定合计和一个加数，余下的加数若存在便唯一。给定合计和正的单位，可取的份数至多一种。若要求份数等于单位，符合的数也至多一个。
 
@@ -1794,7 +1794,7 @@
 
 ### 1017
 
-推论　[`theWholeQuantumAndItsLimit`](../../PhilosophyLean/HegelLogicSystem.lean#L5874)
+推论　[`theWholeQuantumAndItsLimit`](../../PhilosophyLean/HegelLogicSystem.lean#L5448)
 
 若同一定量的界限既可就内含的多重规定看，又可就单纯的规定性看，前一面给出广延量，后一面给出强度量，那么每一定量都兼有这两个方面，不能分出只属其中一面的定量。
 
@@ -1814,7 +1814,7 @@
 
 ### 1018
 
-推论　[`degreeAndItsDeterminationInOtherMagnitudes`](../../PhilosophyLean/HegelLogicSystem.lean#L5893)
+推论　[`degreeAndItsDeterminationInOtherMagnitudes`](../../PhilosophyLean/HegelLogicSystem.lean#L5467)
 
 若按程度（Grad）来看的每一定量都有单纯的界限，又只能在别的量中取得规定，那么取来说明它的另一量自身又有单纯的界限，又要在别的量中取得规定。这里没有只在自身中取得规定的定量。
 
@@ -1834,7 +1834,7 @@
 
 ### 1019
 
-概念与条件　[`readByRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L5913)
+概念与条件　[`readByRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L5487)
 
 分母为正时，分子分母同乘正整数而保持取值，恰好等于交叉积相等的两对数都取同值。
 
@@ -1854,7 +1854,7 @@
 
 ### 1020
 
-推论　[`increaseWithinAMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L5928)
+推论　[`increaseWithinAMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L5502)
 
 若确有单纯量的增减，这种增减既不改质，也不使作为规则的度失效，就有大小不同、质仍相同的两种情形适用同一度。
 
@@ -1874,7 +1874,7 @@
 
 ### 1021
 
-推论　[`quantitativeAlterationAsAChangeOfQuality`](../../PhilosophyLean/HegelLogicSystem.lean#L799)
+推论　[`quantitativeAlterationAsAChangeOfQuality`](../../PhilosophyLean/HegelLogicSystem.lean#L862)
 
 若这个度把定在系于一种确定的质，原来合于它的定在经过量的变化连质也改变了，就不再合于原来的规则。按第 109 节开头的规定，这次量变便已越出原来的度。
 
@@ -1894,7 +1894,7 @@
 
 ### 1022
 
-推论　[`theMeasurelessIsAgainAMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L5942)
+推论　[`theMeasurelessIsAgainAMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L5516)
 
 若越出原来那个度的量的关系本身也有质，而有质的量的关系就是度，那么这个关系自身又是度。这里的「无度」仍是对原来的度而言。
 
@@ -1914,7 +1914,7 @@
 
 ### 1023
 
-推论　[`theImmediacySublatedInMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L5960)
+推论　[`theImmediacySublatedInMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L5534)
 
 若越出第一个度的量的关系否定了它，自己却同样有质，因而本身也是度，那么质与量的统一既存在于原来的度中，也存在于它的否定中。
 
@@ -1934,7 +1934,7 @@
 
 ### 1024
 
-推论　[`immediacyMediatedWithItself`](../../PhilosophyLean/HegelLogicSystem.lean#L5973)
+推论　[`immediacyMediatedWithItself`](../../PhilosophyLean/HegelLogicSystem.lean#L5547)
 
 质与量原来直接的统一在自己的否定中恢复。若这种恢复既扬弃原有的直接性，又使有通过自己的否定同自身中介，而有在这样的中介中就是本质，那么直接性在这里已被扬弃，有也就进入本质。
 
@@ -1954,7 +1954,7 @@
 
 ### 1025
 
-推论　[`relationToSelfThroughAMediatedOther`](../../PhilosophyLean/HegelLogicSystem.lean#L8042)
+推论　[`relationToSelfThroughAMediatedOther`](../../PhilosophyLean/HegelLogicSystem.lean#L7793)
 
 若本质的自身关系须含有对一个被设定的他者的关系，而这样的他者已经过中介，本质便在同自身相关时同有中介的他者相关。把这种中介一概抽去，也就失去了这里所说的本质的规定。
 
@@ -1974,7 +1974,7 @@
 
 ### 1105
 
-概念与条件　[`theSubjectAndPredicateOfAbstractIdentity`](../../PhilosophyLean/HegelLogicSystem.lean#L6645)
+概念与条件　[`theSubjectAndPredicateOfAbstractIdentity`](../../PhilosophyLean/HegelLogicSystem.lean#L6131)
 
 若纯粹重复的谓词所明说的规定都已在主词处说出，而给出区别要在谓词处说出一项主词处尚未说出的规定，那么纯粹重复就没有给出这种区别。
 
@@ -1994,7 +1994,7 @@
 
 ### 1026
 
-推论　[`comparisonAndDeterminateDifference`](../../PhilosophyLean/HegelLogicSystem.lean#L8062)
+推论　[`comparisonAndDeterminateDifference`](../../PhilosophyLean/HegelLogicSystem.lean#L7813)
 
 若只属于外部比较的差异不能算作事物自身的规定，而事物自身的区别总由它自己的规定性而来，那么要对一切事物说它们本身有别，就得把各自的区别都理解为规定了的区别，不能把差异全归给比较。
 
@@ -2014,7 +2014,7 @@
 
 ### 1027
 
-例证　[`sixMilesWithEitherDirection`](../../PhilosophyLean/HegelLogicSystem.lean#L8073)
+例证　[`sixMilesWithEitherDirection`](../../PhilosophyLean/HegelLogicSystem.lean#L7824)
 
 若向西六里记为正六，向东六里记为负六，那么两个带方向的量不同，带符号相加为零，而每一项各取绝对值都是六。
 
@@ -2034,7 +2034,7 @@
 
 ### 1028
 
-推论　[`eachOppositeHasItsOwnOther`](../../PhilosophyLean/HegelLogicSystem.lean#L812)
+推论　[`eachOppositeHasItsOwnOther`](../../PhilosophyLean/HegelLogicSystem.lean#L875)
 
 若正项只在同负项的对立中是正项，负项同样以正项为对方，则有正项当且仅当有负项。又若正项自身排除负的规定，那么它所要求的负项就在与它有别的另一项上。
 
@@ -2054,7 +2054,7 @@
 
 ### 1106
 
-例证　[`centerAndCircumferenceInTheConceptOfACircle`](../../PhilosophyLean/HegelLogicSystem.lean#L6657)
+例证　[`centerAndCircumferenceInTheConceptOfACircle`](../../PhilosophyLean/HegelLogicSystem.lean#L6143)
 
 若圆心和圆周互相对立，却都是圆的本质规定，因而都属于圆的概念，就不能一概排除对立的两项规定同属一个概念。
 
@@ -2074,7 +2074,7 @@
 
 ### 1029
 
-推论　[`aGroundBecomingAnActiveMotive`](../../PhilosophyLean/HegelLogicSystem.lean#L8082)
+推论　[`aGroundBecomingAnActiveMotive`](../../PhilosophyLean/HegelLogicSystem.lean#L7833)
 
 若所举的理由有可肯定的一面，按本节抽象的用法就能称为好理由。在行动一例中，若意志接纳这样的理由使它成为能动的动机，并因而成为原因，那么经意志接纳，这同一个好理由便是起作用的动机和原因。
 
@@ -2094,7 +2094,7 @@
 
 ### 1030
 
-推论　[`theThingAndTheIndependenceOfItsMatters`](../../PhilosophyLean/HegelLogicSystem.lean#L8099)
+推论　[`theThingAndTheIndependenceOfItsMatters`](../../PhilosophyLean/HegelLogicSystem.lean#L7850)
 
 若物由质料构成，构成它的质料有独立性，物的统一又把同一质料降为属性，那么总有构成这物的质料兼具这两重地位。若本质性的实存这样扬弃自身就是现象，物便是现象。
 
@@ -2114,7 +2114,7 @@
 
 ### 1031
 
-推论　[`appearanceHasItsGroundInAnotherAppearance`](../../PhilosophyLean/HegelLogicSystem.lean#L8114)
+推论　[`appearanceHasItsGroundInAnotherAppearance`](../../PhilosophyLean/HegelLogicSystem.lean#L7865)
 
 若现象的根据在形式的另一项规定中，这样的根据本身也是现象，那么由一个现象求得根据，又可以就这个根据求得同样显现的根据。没有一个现象的根据全在现象以外。
 
@@ -2134,7 +2134,7 @@
 
 ### 1032
 
-推论　[`theFormThatConstitutesContent`](../../PhilosophyLean/HegelLogicSystem.lean#L8138)
+推论　[`theFormThatConstitutesContent`](../../PhilosophyLean/HegelLogicSystem.lean#L7889)
 
 若内容总有反映到自身的形式，这种形式内在于内容，形式又以外在于内容的方式出现，那么同一内容既有反映到自身的内在形式，也有外在形式，因而没有全然无形式的内容。
 
@@ -2154,7 +2154,7 @@
 
 ### 1033
 
-推论　[`thePartsInTheirRelationToOneAnother`](../../PhilosophyLean/HegelLogicSystem.lean#L834)
+推论　[`thePartsInTheirRelationToOneAnother`](../../PhilosophyLean/HegelLogicSystem.lean#L897)
 
 若部分总是整体的部分，并且只在同别的部分共同组成这个整体时才是部分，那么凡作为部分的，都能指出它所同属的整体以及同它相联的另一部分。完全离开这种联系，它就失去作为部分的规定。
 
@@ -2174,7 +2174,7 @@
 
 ### 1034
 
-推论　[`theManifestationOfForce`](../../PhilosophyLean/HegelLogicSystem.lean#L852)
+推论　[`theManifestationOfForce`](../../PhilosophyLean/HegelLogicSystem.lean#L915)
 
 若现实的力总有所表现，正是经由表现回到自身，内外的内容又逐项相同，那么现实的力在表现中返回自身，内在的每一项内容都见于它的表现。
 
@@ -2194,7 +2194,7 @@
 
 ### 1107
 
-概念与条件　[`theThingItselfAmongItsConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L6668)
+概念与条件　[`theThingItselfAmongItsConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L6154)
 
 若事情本身也是它的一个条件，条件全部具足就意味着事情作为内在内容已被预设，其余各项条件也都已具备，反过来这两者合起来就给出全体条件。按第 147 节，事情于是成为现实。
 
@@ -2214,7 +2214,7 @@
 
 ### 1035
 
-推论　[`theUseOfTheConditionsGivesTheThingExistence`](../../PhilosophyLean/HegelLogicSystem.lean#L872)
+推论　[`theUseOfTheConditionsGivesTheThingExistence`](../../PhilosophyLean/HegelLogicSystem.lean#L935)
 
 若一切条件具足便有活动展开，活动把这些条件用作材料，经此使用又使事情获得实存，那么在条件具足时，能指出把这些条件用起来的同一活动，事情也就实现了。
 
@@ -2234,7 +2234,7 @@
 
 ### 1036
 
-推论　[`reactingAsSubstance`](../../PhilosophyLean/HegelLogicSystem.lean#L887)
+推论　[`reactingAsSubstance`](../../PhilosophyLean/HegelLogicSystem.lean#L950)
 
 若受作用的一方就此而言是被动的，作为实体又是能动的，因而对先来的作用发生反作用，而这又是施加于原先一方的作用，那么两个实体各自都有能动和被动的规定。
 
@@ -2254,7 +2254,7 @@
 
 ### 1037
 
-推论　[`independenceInReciprocalAction`](../../PhilosophyLean/HegelLogicSystem.lean#L6685)
+推论　[`independenceInReciprocalAction`](../../PhilosophyLean/HegelLogicSystem.lean#L6171)
 
 若相互作用自己设定差别又在这种运动中保持自身，这样就显出先前隐而未显的必然性。若这种显露了的必然性在差别中仍与自身同在就具有自由的自身关系，那么相互作用达到这个规定时，必然性既已显明，其真理就是自由。
 
@@ -2274,7 +2274,7 @@
 
 ### 1108
 
-概念与条件　[`rose`](../../PhilosophyLean/HegelLogicSystem.lean#L6700)
+概念与条件　[`rose`](../../PhilosophyLean/HegelLogicSystem.lean#L6186)
 
 在没有取红色值的条件下，取某个别的颜色值恰好等于确有颜色值。
 
@@ -2294,7 +2294,7 @@
 
 ### 1042
 
-推论　[`theConstitutionOfThisHouse`](../../PhilosophyLean/HegelLogicSystem.lean#L2100)
+推论　[`theConstitutionOfThisHouse`](../../PhilosophyLean/HegelLogicSystem.lean#L2109)
 
 若房屋的具体构造把这所房屋同房屋这一属联结起来，构造与属的规定相称又给肯定的评价以根据，那么只要能说明这所房屋具备合于房屋规定的构造，就能指出介于个别者与属之间的这一项特殊规定，并据此断定它好。
 
@@ -2334,7 +2334,7 @@
 
 ### 1109
 
-推论　[`groundingTheSelectionOfAMiddleTerm`](../../PhilosophyLean/HegelLogicSystem.lean#L6713)
+推论　[`groundingTheSelectionOfAMiddleTerm`](../../PhilosophyLean/HegelLogicSystem.lean#L6199)
 
 若把某个规定说成本质的，须由主词的一个方面来支持，而对用作支持的方面也提出同样的本质性要求，那么为这次选择作根据的规定本身又要求一个方面来作根据。
 
@@ -2436,7 +2436,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1039
 
-概念与条件　[`premiseMediationByAnotherFigure`](../../PhilosophyLean/HegelLogicSystem.lean#L941)
+概念与条件　[`premiseMediationByAnotherFigure`](../../PhilosophyLean/HegelLogicSystem.lean#L1004)
 
 在三格中任取 f 和 g。g 所中介的联系是 f 的前提之一，恰当且仅当 g 是 f 以外的一格。
 
@@ -2456,7 +2456,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1040
 
-辅助引理　[`identifyingTheMediatingFigure`](../../PhilosophyLean/HegelLogicSystem.lean#L950)
+辅助引理　[`identifyingTheMediatingFigure`](../../PhilosophyLean/HegelLogicSystem.lean#L1013)
 
 这三格中，若两格所中介的两端相同，便是同一格。
 
@@ -2476,7 +2476,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1098
 
-推论　[`theCircleOfMediations`](../../PhilosophyLean/HegelLogicSystem.lean#L1584) · [C17](../../READINGS.md#c17)
+推论　[`theCircleOfMediations`](../../PhilosophyLean/HegelLogicSystem.lean#L1647) · [C17](../../READINGS.md#c17)
 
 在原书列出的三格中，若已取入至少一格，且每取入一格，也取入中介其两个前提的格，那么三格都在其中。
 
@@ -2496,7 +2496,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1150
 
-概念与条件　[`theFiguresMediateOneAnothersPremises`](../../PhilosophyLean/HegelLogicSystem.lean#L6631)
+概念与条件　[`theFiguresMediateOneAnothersPremises`](../../PhilosophyLean/HegelLogicSystem.lean#L6117)
 
 任取一格，它的前后两个前提所联系的两项分别由另外两格中介。这两格又各自以原来那一格所中介的联系为前提之一。
 
@@ -2516,7 +2516,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1041
 
-推论　[`whatAnEmpiricalMajorPremisePresupposes`](../../PhilosophyLean/HegelLogicSystem.lean#L958)
+推论　[`whatAnEmpiricalMajorPremisePresupposes`](../../PhilosophyLean/HegelLogicSystem.lean#L1021)
 
 若大前提的根据在于已经逐个查明每一个体的情形，那么对于其中任一个体，大前提有了这种根据，就须已查明这一例。只要这一例还未查明，大前提就还缺少这样的根据。
 
@@ -2536,7 +2536,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1038
 
-推论　[`judgmentByKind`](../../PhilosophyLean/HegelLogicSystem.lean#L899)
+推论　[`judgmentByKind`](../../PhilosophyLean/HegelLogicSystem.lean#L962)
 
 若诸种划分一属，且属内的个体不落在指定种以外的任何一种中，它就落在指定种中。
 
@@ -2556,7 +2556,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1043
 
-推论　[`anselmOnWhatCannotBeInThoughtAlone`](../../PhilosophyLean/HegelLogicSystem.lean#L6727)
+推论　[`anselmOnWhatCannotBeInThoughtAlone`](../../PhilosophyLean/HegelLogicSystem.lean#L6213)
 
 设已有无可设想比它更大者的思想。若仅在理智中就仍可设想也在实在中，这样又可设想比仅在理智中更大的，那么所说的这一项就不能只在理智中。给定它在理智中，便得到它并非不在实在中。
 
@@ -2576,7 +2576,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1044
 
-概念与条件　[`theThreeMiddlesOfAbsoluteMechanism`](../../PhilosophyLean/HegelLogicSystem.lean#L969)
+概念与条件　[`theThreeMiddlesOfAbsoluteMechanism`](../../PhilosophyLean/HegelLogicSystem.lean#L1032)
 
 相对中心兼有中心性和依存性，因而中介绝对中心与依存的客体。客体的依存性又使两个中心分列为两端而彼此相关。绝对中心以其个别性使相对中心与依存的客体分开，以普遍重力把它们联在一起。按这种区分而又联结两端的作用，客体与绝对中心也各居中项。
 
@@ -2596,7 +2596,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1045
 
-推论　[`separationIsExternalToNeutralization`](../../PhilosophyLean/HegelLogicSystem.lean#L987)
+推论　[`separationIsExternalToNeutralization`](../../PhilosophyLean/HegelLogicSystem.lean#L1050)
 
 若产生中性物的过程没有使其重新分化的能动原则，而使这个产物分离的过程须有这项原则，那么所取的同一产物是中性的，使之分离的过程又必有别于产生它的过程。
 
@@ -2616,7 +2616,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1046
 
-推论　[`aRealizedFiniteEndIsAvailableForOtherEnds`](../../PhilosophyLean/HegelLogicSystem.lean#L1001)
+推论　[`aRealizedFiniteEndIsAvailableForOtherEnds`](../../PhilosophyLean/HegelLogicSystem.lean#L1064)
 
 若有限目的实现时只给材料加上外在形式，这样的产品就又可作别的目的的手段或材料。再依第 212 节对这一步的说明，同一产品因为只被规定为手段或材料，也已经显出它在这一关系中的不独立。
 
@@ -2636,7 +2636,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1047
 
-推论　[`theLivingSubjectReproducesItself`](../../PhilosophyLean/HegelLogicSystem.lean#L1015)
+推论　[`theLivingSubjectReproducesItself`](../../PhilosophyLean/HegelLogicSystem.lean#L1078)
 
 若活的主体有肢体在作生产活动，各肢体的生产又全归于这个主体的活动，因而所生产的就是它自身，那么既能指出一项肢体所作而属于主体的活动，也能说在这过程中主体再生产自身。
 
@@ -2656,7 +2656,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1048
 
-推论　[`theGoodAndThePresuppositionOfKnowing`](../../PhilosophyLean/HegelLogicSystem.lean#L1029)
+推论　[`theGoodAndThePresuppositionOfKnowing`](../../PhilosophyLean/HegelLogicSystem.lean#L1092)
 
 若实现善的活动是实践的，并扬弃目的的片面主观性，这一步又使人忆及对象本身有真实内容，便重新包含了理论认识的环节。按第 235 节的说明，这一活动遂有理论和实践的统一。
 
@@ -2676,7 +2676,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1049
 
-推论　[`bothMomentsPreservedInTheEnd`](../../PhilosophyLean/HegelLogicSystem.lean#L6743)
+推论　[`bothMomentsPreservedInTheEnd`](../../PhilosophyLean/HegelLogicSystem.lean#L6229)
 
 若终点的统一扬弃开端与它的否定，而被扬弃的规定正是作为环节被保存的规定，那么开端和它的否定都保存在这个统一里，也都取得环节的地位。
 
@@ -2696,7 +2696,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1050
 
-推论　[`theIdeaReleasesItselfAsNature`](../../PhilosophyLean/HegelLogicSystem.lean#L2115)
+推论　[`theIdeaReleasesItselfAsNature`](../../PhilosophyLean/HegelLogicSystem.lean#L2124)
 
 若思维自身的理念决意把他在环节释放出来，它便把自己作为自然释放出来。若自然是处在他在形式中的理念，而这种形式使外在性成为自身的规定，那么同一自然既是理念的他在，外在性又属于它本身。
 
@@ -2716,7 +2716,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1056
 
-推论　[`empiricalPhysicsAndTheExpositionOfNature`](../../PhilosophyLean/HegelLogicSystem.lean#L6762)
+推论　[`empiricalPhysicsAndTheExpositionOfNature`](../../PhilosophyLean/HegelLogicSystem.lean#L6248)
 
 若自然哲学的陈述既要按照概念规定给出对象，又须指明确与之相应的经验现象，那么可以指出这一现象并说明它与概念规定相应。依第 246 节对必然性根据的限定，这一现象虽在陈述之内，仍不充当内容之必然性的根据。
 
@@ -2736,7 +2736,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1051
 
-推论　[`developmentAndExistingMetamorphosis`](../../PhilosophyLean/HegelLogicSystem.lean#L1044)
+推论　[`developmentAndExistingMetamorphosis`](../../PhilosophyLean/HegelLogicSystem.lean#L1107)
 
 若只有概念的变化才是发展，变形也就只属于概念。概念在自然中或只是内在的，或作为活的个体而存在。这样，现实存在的变形便只发生在活的个体身上。
 
@@ -2756,7 +2756,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1052
 
-推论　[`thePlaceAsASpatialNow`](../../PhilosophyLean/HegelLogicSystem.lean#L1058)
+推论　[`thePlaceAsASpatialNow`](../../PhilosophyLean/HegelLogicSystem.lean#L1121)
 
 若地点是空间中的现在，这个现在消逝时空间规定又在另一地点重新产生，消逝与重新产生构成运动，那么一个地点在运动中通向另一个地点，后者本身也有现在这个时间规定。
 
@@ -2776,7 +2776,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1110
 
-推论　[`massAndSpeedInTheQuantityOfMotion`](../../PhilosophyLean/HegelLogicSystem.lean#L6775)
+推论　[`massAndSpeedInTheQuantityOfMotion`](../../PhilosophyLean/HegelLogicSystem.lean#L6261)
 
 取正的质量 m。改以 k 倍质量和速度 w 来算，所得乘积同原先的质量乘速度 v 相等，恰好当 v 是 w 的 k 倍。若 w 为正、k 大于一，这时质量确已增加、速度确已减少，而乘积不变。
 
@@ -2796,7 +2796,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1053
 
-推论　[`communicationOfMotionAndResistance`](../../PhilosophyLean/HegelLogicSystem.lean#L1070)
+推论　[`communicationOfMotionAndResistance`](../../PhilosophyLean/HegelLogicSystem.lean#L1133)
 
 若运动中相接的两物体作为质量只有量的区别，因而暂成一体并有共同的运动，同时又各是独立的一，因而彼此抵抗，那么运动的传递和相互抵抗就同在这一次接触中。
 
@@ -2816,7 +2816,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1054
 
-推论　[`fallScaling`](../../PhilosophyLean/HegelLogicSystem.lean#L1087)
+推论　[`fallScaling`](../../PhilosophyLean/HegelLogicSystem.lean#L1150)
 
 若路程恒为给定常数乘时间平方，时间乘任一自然数，路程便乘该数的平方。
 
@@ -2836,7 +2836,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1111
 
-推论　[`theTwoTermsOfTheFallIncrement`](../../PhilosophyLean/HegelLogicSystem.lean#L6793)
+推论　[`theTwoTermsOfTheFallIncrement`](../../PhilosophyLean/HegelLogicSystem.lean#L6279)
 
 若落体路程是时间平方的 b 倍，把时刻 t 增加 h，所得总路程就是原路程加上 2bth 和 bh² 两项。
 
@@ -2856,7 +2856,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1055
 
-推论　[`orbitScaling`](../../PhilosophyLean/HegelLogicSystem.lean#L1094)
+推论　[`orbitScaling`](../../PhilosophyLean/HegelLogicSystem.lean#L1157)
 
 若距离的立方等于周期的平方乘固定系数，距离乘某数的平方、周期乘其立方以后仍满足同一等式。
 
@@ -2878,7 +2878,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1145
 
-推论　[`keplersRatioAndTheInverseSquare`](../../PhilosophyLean/HegelLogicSystem.lean#L7419)
+推论　[`keplersRatioAndTheInverseSquare`](../../PhilosophyLean/HegelLogicSystem.lean#L6905)
 
 若正的距离参数 a、b 和周期 t、u 符合同一常数下的开普勒第三定律，那么 a 除以 t²、b 除以 u² 分别乘上相应的距离平方，所得相等。若 a 小于 b，前一个比值就较大。若 b 小于 a，后一个就较大。
 
@@ -2898,7 +2898,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1112
 
-推论　[`planesOfTwoReflections`](../../PhilosophyLean/HegelLogicSystem.lean#L6807)
+推论　[`planesOfTwoReflections`](../../PhilosophyLean/HegelLogicSystem.lean#L6293)
 
 若每次的入射面和反射面重合，按黑格尔所说，第二次反射仍有完全亮度须两次反射共面，那么最初的入射面同末次的反射面重合。若这两面垂直，按他另给的判断便会变暗，也不合于完全亮度的条件。
 
@@ -2918,7 +2918,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1113
 
-推论　[`theElementsWithinTheMeteorologicalProcess`](../../PhilosophyLean/HegelLogicSystem.lean#L6821)
+推论　[`theElementsWithinTheMeteorologicalProcess`](../../PhilosophyLean/HegelLogicSystem.lean#L6307)
 
 若这些元素都是地球的气象过程的环节，作为这种环节又在过程中取得存立并被产生出来，那么任取其中两个，都可就同一个过程说明它们在其中的产生和存立。
 
@@ -2938,7 +2938,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1057
 
-推论　[`densityScaling`](../../PhilosophyLean/HegelLogicSystem.lean#L1107)
+推论　[`densityScaling`](../../PhilosophyLean/HegelLogicSystem.lean#L1170)
 
 体积为正时，重量和体积同乘一个正数，所得比重相等。
 
@@ -2958,7 +2958,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1114
 
-校读　[`densityOnTheTwoSidesOfABendingRod`](../../PhilosophyLean/HegelLogicSystem.lean#L6837)
+校读　[`densityOnTheTwoSidesOfABendingRod`](../../PhilosophyLean/HegelLogicSystem.lean#L6323)
 
 若取正而相同的重量与截面积，弯曲后内侧比原来短，外侧比原来长，体积便从内侧、原长到外侧依次增大。把重量同各体积交叉相乘可见，比重依次减小。
 
@@ -2978,7 +2978,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1059
 
-推论　[`theNegationInTheAlternationOfSound`](../../PhilosophyLean/HegelLogicSystem.lean#L6849)
+推论　[`theNegationInTheAlternationOfSound`](../../PhilosophyLean/HegelLogicSystem.lean#L6335)
 
 若发声物体有这种交替，交替本身又是对物质特殊存立的否定，而这样的否定就是黑格尔所说比重和凝聚的实在的观念性，他又将它规定为热，那么发声中就有对这种特殊存立的否定，也有与声音一同出现的热。
 
@@ -2998,7 +2998,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1058
 
-推论　[`expansionAltersDensity`](../../PhilosophyLean/HegelLogicSystem.lean#L1113)
+推论　[`expansionAltersDensity`](../../PhilosophyLean/HegelLogicSystem.lean#L1176)
 
 若同一正重量所占的体积增加，前后比重就不满足相等条件。
 
@@ -3020,7 +3020,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1115
 
-推论　[`likePolesByTheirRelationToAThird`](../../PhilosophyLean/HegelLogicSystem.lean#L6862)
+推论　[`likePolesByTheirRelationToAThird`](../../PhilosophyLean/HegelLogicSystem.lean#L6348)
 
 若两极同名就在于同受第三极吸引或同受它排斥，第三极的规定也只在它与别的极的吸引或排斥中，那么用来说明同名的那个第三极，自己也从这同一作用中取得规定。
 
@@ -3040,7 +3040,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1116
 
-推论　[`theOppositeActionsOfTheTwoEnds`](../../PhilosophyLean/HegelLogicSystem.lean#L6876)
+推论　[`theOppositeActionsOfTheTwoEnds`](../../PhilosophyLean/HegelLogicSystem.lean#L6362)
 
 若一端吸引同一个第三极而另一端排斥它，吸引和排斥又各自相互，同一对极在这次作用中不能又吸引又排斥，那么按同名的两极应同受这个第三极吸引或同受它排斥的条件，磁体的两端就彼此有别，且不同名。
 
@@ -3060,7 +3060,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1117
 
-推论　[`theSurfaceInElectricalTension`](../../PhilosophyLean/HegelLogicSystem.lean#L6894)
+推论　[`theSurfaceInElectricalTension`](../../PhilosophyLean/HegelLogicSystem.lean#L6380)
 
 在黑格尔所说的电接触中，若一物的物理差别传给另一物而二者仍机械地独立，由这两项条件便产生对立的张力。若这种独立性又使具体的物理本性没有整个进入电过程，那么就已有张力而物体尚未整个进入过程。
 
@@ -3080,7 +3080,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1118
 
-推论　[`productsAsConditionsOfAnotherProcess`](../../PhilosophyLean/HegelLogicSystem.lean#L6908)
+推论　[`productsAsConditionsOfAnotherProcess`](../../PhilosophyLean/HegelLogicSystem.lean#L6394)
 
 若一种物体在某个过程里作条件，在另一个过程中又是产品，而每一过程以其条件为出发点，在自己的产品中结束，那么同一物体便处在一个过程的终点，同时是另一个过程的起始条件。
 
@@ -3100,7 +3100,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1060
 
-推论　[`theChemicalProcessAndSelfRenewal`](../../PhilosophyLean/HegelLogicSystem.lean#L1121)
+推论　[`theChemicalProcessAndSelfRenewal`](../../PhilosophyLean/HegelLogicSystem.lean#L1184)
 
 若某个有限的化学过程在其中性产物里熄灭而不自行重启，有机过程却须在终点自行重建开端，那么只取这个在中性物中熄灭的过程，还没有有机过程的规定。
 
@@ -3120,7 +3120,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1061
 
-推论　[`theEarthAsPresuppositionOfLivingActivity`](../../PhilosophyLean/HegelLogicSystem.lean#L1133)
+推论　[`theEarthAsPresuppositionOfLivingActivity`](../../PhilosophyLean/HegelLogicSystem.lean#L1196)
 
 若生命作为主体须有同自身中介的活动，地球作为直接的有机形态尚无此活动，而活的主体以地球为前提并由此取得材料，那么地球虽是生命活动的前提和材料来源，就这项规定说还不是活物，也有别于这个活的主体。
 
@@ -3140,7 +3140,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1062
 
-推论　[`theBudIsAlsoAWholePlant`](../../PhilosophyLean/HegelLogicSystem.lean#L1147)
+推论　[`theBudIsAlsoAWholePlant`](../../PhilosophyLean/HegelLogicSystem.lean#L1210)
 
 若植物生长中形成的芽既是它的部分，本身又是整株植物，那么这株植物在长出这样的部分时也就产生了植物个体。
 
@@ -3160,7 +3160,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1119
 
-推论　[`theFeelingOfLack`](../../PhilosophyLean/HegelLogicSystem.lean#L6921)
+推论　[`theFeelingOfLack`](../../PhilosophyLean/HegelLogicSystem.lean#L6407)
 
 若感到缺乏就已在自身中同时有界限和越出界限的一面，而在自然中这样统一两面的只有活物，那么能感到缺乏的必是活物。它要消除的正是所感到的那一缺乏。没有生命的东西也就没有这样的缺乏感。
 
@@ -3180,7 +3180,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1063
 
-推论　[`needReturnsAfterParticularSatisfaction`](../../PhilosophyLean/HegelLogicSystem.lean#L1162)
+推论　[`needReturnsAfterParticularSatisfaction`](../../PhilosophyLean/HegelLogicSystem.lean#L1225)
 
 若动物的满足总限于特定的此时此地，这样的实现与它的概念尚不相称，因而使需要再度出现，那么在每一次这样的满足中都可见其局限，也可说满足后这个动物还要回到需要中。
 
@@ -3200,7 +3200,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1064
 
-推论　[`theGenusInTheOffspring`](../../PhilosophyLean/HegelLogicSystem.lean#L1175)
+推论　[`theGenusInTheOffspring`](../../PhilosophyLean/HegelLogicSystem.lean#L1238)
 
 若后代同产生它的个体属于同一类，自身又是与之有别的直接个体，而这样的自然个体都可消逝，那么类便在另一个可消逝的个体中存在。这个新个体既属同一类，又同样可消逝。
 
@@ -3220,7 +3220,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1065
 
-推论　[`theConceptForItselfAtTheEndOfNature`](../../PhilosophyLean/HegelLogicSystem.lean#L6939)
+推论　[`theConceptForItselfAtTheEndOfNature`](../../PhilosophyLean/HegelLogicSystem.lean#L6425)
 
 就生命理念中的主体性而言，若它的现实摆脱直接性就同自身相合，这种同自身相合使概念成为自为的，而这样以概念为自身现实的就是精神，那么主体性便经此返回而具有精神的规定。
 
@@ -3240,7 +3240,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1120
 
-推论　[`theFirstAppearanceOfAContentInFeeling`](../../PhilosophyLean/HegelLogicSystem.lean#L6958)
+推论　[`theFirstAppearanceOfAContentInFeeling`](../../PhilosophyLean/HegelLogicSystem.lean#L6444)
 
 若感觉是内容最初直接显现的方式，恶的内容也会在感觉中显现，而恶并非善，那么这种最初呈现里就有不善的内容。凡在感觉中呈现就算善的说法因而不能成立。
 
@@ -3260,7 +3260,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1121
 
-推论　[`forgottenRepresentationsCanReappear`](../../PhilosophyLean/HegelLogicSystem.lean#L6972)
+推论　[`forgottenRepresentationsCanReappear`](../../PhilosophyLean/HegelLogicSystem.lean#L6458)
 
 设有久已遗忘的表象在病中再现。在这以前，表象既未呈现于意识，也不能由主体取用。若再现表明它原已保存，就有虽已保存而先前既未意识到又不能取用的表象，保存因而并不足以保证当时能取用。
 
@@ -3280,7 +3280,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1066
 
-推论　[`habitLeavesRoomForFurtherActivity`](../../PhilosophyLean/HegelLogicSystem.lean#L1194)
+推论　[`habitLeavesRoomForFurtherActivity`](../../PhilosophyLean/HegelLogicSystem.lean#L1257)
 
 若成为习惯的规定已由灵魂掌握而不再占去它的心力，这样的掌握又使它能从事别的活动，那么在习惯中它一方面保有这项规定，另一方面仍对进一步的活动开放。
 
@@ -3300,7 +3300,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1067
 
-推论　[`theBodyAsTheSoulsFirstSign`](../../PhilosophyLean/HegelLogicSystem.lean#L1206)
+推论　[`theBodyAsTheSoulsFirstSign`](../../PhilosophyLean/HegelLogicSystem.lean#L1269)
 
 若灵魂塑成并据为己有的身体成为它的记号，同时仍有自然形态的直接性，这样的记号就还有不确定处。若这种不确定性使它不能表现精神作为普遍者的样子，那么身体虽表示灵魂，还不能作那样的表现。
 
@@ -3320,7 +3320,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1122
 
-推论　[`hereAndNowBelongToIntuition`](../../PhilosophyLean/HegelLogicSystem.lean#L6987)
+推论　[`hereAndNowBelongToIntuition`](../../PhilosophyLean/HegelLogicSystem.lean#L6473)
 
 对象就它对意识的关系说是外在于意识的。若又把同一内容规定为这里和现在，它就有了时空规定，因而还须作为直观的内容来理解。
 
@@ -3340,7 +3340,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1068
 
-推论　[`theInnerDifferenceOfTheLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L1219)
+推论　[`theInnerDifferenceOfTheLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L1282)
 
 若知性所把握的现象有内在的区别，这区别既包含在现象的内在者中又属于规律，并在现象的变换中保持自身，那么变换前后可以指出同一个内在规定，在两处都属于规律。
 
@@ -3360,7 +3360,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1069
 
-推论　[`deathBlocksRecognition`](../../PhilosophyLean/HegelLogicSystem.lean#L1238)
+推论　[`deathBlocksRecognition`](../../PhilosophyLean/HegelLogicSystem.lean#L1301)
 
 若只有活着的才可作承认者，一方死了便不可能有双方当下的相互承认。
 
@@ -3380,7 +3380,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1070
 
-推论　[`theOneSidedOutcomeOfTheStruggle`](../../PhilosophyLean/HegelLogicSystem.lean#L1245)
+推论　[`theOneSidedOutcomeOfTheStruggle`](../../PhilosophyLean/HegelLogicSystem.lean#L1308)
 
 若一方为保存生命而屈服，承认对方却放弃自己被承认，成了对方的仆人，而主人要以仆人为统治的手段就须维持他的生命，那么在承认仍属单向的关系中，主仆双方已须共同关心需要的满足。
 
@@ -3400,7 +3400,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1071
 
-推论　[`durableMeansAndWorkInService`](../../PhilosophyLean/HegelLogicSystem.lean#L6999)
+推论　[`durableMeansAndWorkInService`](../../PhilosophyLean/HegelLogicSystem.lean#L6485)
 
 若服役关系带来满足需要的共同关切，从而使仆人加工并保存对象，而这样的对象可作持久的手段，那么就能在同一个对象上看到加工、保存和持久使用。若服役中的劳动还使劳动者克服欲望的直接性，仆人自己也经历这种改变。
 
@@ -3420,7 +3420,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1123
 
-推论　[`knowingOneselfRecognizedInAFreeOther`](../../PhilosophyLean/HegelLogicSystem.lean#L7014)
+推论　[`knowingOneselfRecognizedInAFreeOther`](../../PhilosophyLean/HegelLogicSystem.lean#L6500)
 
 若知道自己为对方承认包含确实得到承认，而按第 436 节这种知道还以自己承认对方、知道对方自由为条件，那么能这样知道自己时就已有双方的承认。若自己并不承认对方，也就还没有这种知道。
 
@@ -3440,7 +3440,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1072
 
-推论　[`theImageAndTheReturnedIntuition`](../../PhilosophyLean/HegelLogicSystem.lean#L1260)
+推论　[`theImageAndTheReturnedIntuition`](../../PhilosophyLean/HegelLogicSystem.lean#L1323)
 
 若把一项现前的直观归到所存的同一内容的形象之下，智能便认出这直观原已是自己的，内在形象也在这直观中得到印证。若形象由此归智能支配，能受支配的形象又可由内部再现，那么与这次再认相连的还有再现形象的能力。
 
@@ -3460,7 +3460,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1124
 
-概念与条件　[`changingClassificationsAndChemicalNames`](../../PhilosophyLean/HegelLogicSystem.lean#L7030)
+概念与条件　[`changingClassificationsAndChemicalNames`](../../PhilosophyLean/HegelLogicSystem.lean#L6516)
 
 若名称是按种属规定组成并要把这规定说出来的，一个这样的名称又只表达一个固定的定义内容，那么同一对象的种属规定改变，照此形成的名称也得跟着改变。
 
@@ -3480,7 +3480,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1125
 
-推论　[`signsOfSignsAndFluentReading`](../../PhilosophyLean/HegelLogicSystem.lean#L7042)
+推论　[`signsOfSignsAndFluentReading`](../../PhilosophyLean/HegelLogicSystem.lean#L6528)
 
 若字母文字中的词标出声音，而这个声音本身又表示一个内容，那么对熟练读者而言，只要阅读已经无须有意识地经过发音，就有以声音作中介的记号关系仍在、意识中却不必呈现这项中介的情形。
 
@@ -3500,7 +3500,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1073
 
-推论　[`theNameAsAnImagelessRepresentation`](../../PhilosophyLean/HegelLogicSystem.lean#L1277)
+推论　[`theNameAsAnImagelessRepresentation`](../../PhilosophyLean/HegelLogicSystem.lean#L1340)
 
 若记忆把名称和意义的结合保存为持久的联系，再现的记忆凭这种联系能从名称知道事情，也能由事情想起名称，而理解一个名称无须唤起形象，那么在这个已掌握的联系中，两个方向都通，而且图像并非必要。
 
@@ -3520,7 +3520,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1074
 
-推论　[`willingTheAgreementOfPurposeAndExistence`](../../PhilosophyLean/HegelLogicSystem.lean#L1291)
+推论　[`willingTheAgreementOfPurposeAndExistence`](../../PhilosophyLean/HegelLogicSystem.lean#L1354)
 
 若意志作为自我规定得到满足，须由它自己造成内在规定和定在的相合，那么这种满足中既有相合，又不能只说偶然遇上。单就现成找到的符合说，还没有这种意志的满足。
 
@@ -3540,7 +3540,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1127
 
-推论　[`theContentOfHappinessInTheDrives`](../../PhilosophyLean/HegelLogicSystem.lean#L7072)
+推论　[`theContentOfHappinessInTheDrives`](../../PhilosophyLean/HegelLogicSystem.lean#L6558)
 
 若幸福的肯定内容只能由冲动提供，哪一项满足算作幸福又取决于主观感受的取舍，那么凡具体说出幸福在于什么，都可指出有关的一项冲动，它的满足被这样选取，给幸福提供了内容。
 
@@ -3560,7 +3560,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1075
 
-推论　[`freedomAsTheWillsOwnKnownEnd`](../../PhilosophyLean/HegelLogicSystem.lean#L1307)
+推论　[`freedomAsTheWillsOwnKnownEnd`](../../PhilosophyLean/HegelLogicSystem.lean#L1370)
 
 若意志以自由本身为目的就须知道自己的概念，这种知道使它有理论精神的一面，意欲自由又是实践活动，要在客观世界实现自由，那么意志以自由为目的时就兼有理论与实践两面，并指向自由的客观实现。
 
@@ -3580,7 +3580,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1076
 
-推论　[`oneContentAsRightAndDuty`](../../PhilosophyLean/HegelLogicSystem.lean#L1320)
+推论　[`oneContentAsRightAndDuty`](../../PhilosophyLean/HegelLogicSystem.lean#L1383)
 
 以主体和自由意志的内容为准，凡这种内容取得定在便是权利，就主体应实现它而言便是义务。若二者都按这种内容来定，则同一主体在同一内容上有权利也就有义务，反过来也成立。无权利与无义务亦相应。
 
@@ -3602,7 +3602,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1128
 
-推论　[`theOwnersDutyAndRespectByOthers`](../../PhilosophyLean/HegelLogicSystem.lean#L7089)
+推论　[`theOwnersDutyAndRespectByOthers`](../../PhilosophyLean/HegelLogicSystem.lean#L6575)
 
 若所有者有把物作为人格的财产来占有的义务，这项规定在同别人的关系中又成为他人须尊重该权利的义务，那么对同一物既可说出所有者自身的义务，也可说出相关他人对所有者的义务。
 
@@ -3622,7 +3622,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1077
 
-推论　[`twoWillsInTheTransferOfProperty`](../../PhilosophyLean/HegelLogicSystem.lean#L1334)
+推论　[`twoWillsInTheTransferOfProperty`](../../PhilosophyLean/HegelLogicSystem.lean#L1397)
 
 若经契约转让财产须由原主从物中撤回意志，并由受让者把物纳入自己的意志，这两件事各须本人的意愿，那么每次转让都须原主愿意让出、受让者愿意取得同一物。
 
@@ -3642,7 +3642,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1078
 
-推论　[`theRegressOfPerformanceAsGround`](../../PhilosophyLean/HegelLogicSystem.lean#L1347)
+推论　[`theRegressOfPerformanceAsGround`](../../PhilosophyLean/HegelLogicSystem.lean#L1410)
 
 把作为根据的在先关系看作可以传递，且没有一项能先于自身。若履约须先有契约的效力，契约生效反过来又须先有履行，那么每一项履行都以另一项在先的履行为条件，没有第一项履行。
 
@@ -3662,7 +3662,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1126
 
-推论　[`theWordAsDeedInStipulation`](../../PhilosophyLean/HegelLogicSystem.lean#L7055)
+推论　[`theWordAsDeedInStipulation`](../../PhilosophyLean/HegelLogicSystem.lean#L6541)
 
 若约定已包含一方实际放弃和另一方接受财产，约定中的话就完备地表达了合致的意志。若这样的表达本身就是行为，足以使契约有效，便可指出订约时说出的话既是意志的表达，也是使契约生效的行为。履行由此成为应尽之事。
 
@@ -3682,7 +3682,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1079
 
-推论　[`appearanceAndContentInFraud`](../../PhilosophyLean/HegelLogicSystem.lean#L1370)
+推论　[`appearanceAndContentInFraud`](../../PhilosophyLean/HegelLogicSystem.lean#L1433)
 
 若有意以法的外观反对法本身是保留形式承认而侵犯法的内容，无意的不法仍肯定法本身，第 499 节的犯罪连外在承认也一并否定，那么欺诈保留承认的形式、损害其内容，因而同前后两种不法各有一处不同。
 
@@ -3702,7 +3702,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1129
 
-推论　[`revengeAsARenewedInjury`](../../PhilosophyLean/HegelLogicSystem.lean#L7101)
+推论　[`revengeAsARenewedInjury`](../../PhilosophyLean/HegelLogicSystem.lean#L6587)
 
 若报复出于私人利害，以这种利害回击侵害又构成侵害，而由法庭依照法本身作出的回应排除私人利害、施以刑罚，那么报复本身会构成新侵害，合乎这里所说第三个判断的刑罚则不属报复。
 
@@ -3722,7 +3722,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1080
 
-推论　[`theDeedAndWhatTheAgentAcknowledges`](../../PhilosophyLean/HegelLogicSystem.lean#L1382)
+推论　[`theDeedAndWhatTheAgentAcknowledges`](../../PhilosophyLean/HegelLogicSystem.lean#L1445)
 
 凡主体引起的改变都属于其所做的事。若主体承认是自己的行动须原已知道而且愿意，所引起的变化只要有一项原先不知或不愿，就有这一项属于其所做的事，却不在这样承认的范围内。
 
@@ -3742,7 +3742,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1081
 
-推论　[`dutyExcludedInAResolution`](../../PhilosophyLean/HegelLogicSystem.lean#L1393)
+推论　[`dutyExcludedInAResolution`](../../PhilosophyLean/HegelLogicSystem.lean#L1456)
 
 若一项义务绝对有效意味着有关的每次决断都得把它纳入，而在这场冲突中每次决断又都排除了某项义务，那么对每次决断都可指出一项被它排除、因而失去这种绝对效力的义务。
 
@@ -3762,7 +3762,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1082
 
-推论　[`provisionForOneselfAndTheCommonProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L7128)
+推论　[`provisionForOneselfAndTheCommonProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L6614)
 
 若个人为自己而进行的活动以他所属的伦理整体为条件，并且在这种联系中汇入整体的普遍产品，那么对每项这样的活动都可以指出同一个整体，个人属于它，活动受它制约，又对它有所贡献。
 
@@ -3782,7 +3782,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1130
 
-推论　[`dutiesWithinEthicalRelations`](../../PhilosophyLean/HegelLogicSystem.lean#L7116)
+推论　[`dutiesWithinEthicalRelations`](../../PhilosophyLean/HegelLogicSystem.lean#L6602)
 
 若个人的义务由他身处的伦理关系规定，而有第 514 节所说伦理心志的人把义务当作自己的事来做，那么凡他所处关系对他有的一项要求，就既是他的义务，也是他当作己事去做的事。
 
@@ -3802,7 +3802,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1083
 
-推论　[`educationAndLeavingTheFamily`](../../PhilosophyLean/HegelLogicSystem.lean#L1404)
+推论　[`educationAndLeavingTheFamily`](../../PhilosophyLean/HegelLogicSystem.lean#L1467)
 
 若在原家庭中达到教养的目的使子女成为独立人格，独立便使他们脱离原家庭中作为子女的生活，并由此有了自己建立家庭的规定，那么这种教养完成时，既有脱离旧家庭的一面，也有指向新家庭的一面。
 
@@ -3822,7 +3822,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1131
 
-推论　[`acquiringTheMeansOfSatisfaction`](../../PhilosophyLean/HegelLogicSystem.lean#L7141)
+推论　[`acquiringTheMeansOfSatisfaction`](../../PhilosophyLean/HegelLogicSystem.lean#L6627)
 
 若靠交换取得所需物品须有所有者同意，又须自己有可换取此物的手段，这手段来自本人的劳动，那么在同一次取得中可以同时指出同意让与的所有者和由取得者生产、用作交换的物品。
 
@@ -3842,7 +3842,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1084
 
-推论　[`theNarrowingOfSkillInDividedLabour`](../../PhilosophyLean/HegelLogicSystem.lean#L1417)
+推论　[`theNarrowingOfSkillInDividedLabour`](../../PhilosophyLean/HegelLogicSystem.lean#L1480)
 
 若抽象化的劳动趋于单调，也限制在一种技能上，单调使产量增加，单一技能加深社会依赖并趋于机械化，机械化使机器可能代劳，那么这种劳动同时带来产量增加、依赖加深和机器代劳的可能。
 
@@ -3862,7 +3862,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1132
 
-概念与条件　[`furtherSubdivisionOfTheTerm`](../../PhilosophyLean/HegelLogicSystem.lean#L7156)
+概念与条件　[`furtherSubdivisionOfTheTerm`](../../PhilosophyLean/HegelLogicSystem.lean#L6642)
 
 把年数写作非负分数。给定任何少于三年的年数，都能在它和三年之间再取一个严格居中的分数年。
 
@@ -3884,7 +3884,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1085
 
-推论　[`rightInItselfAndThePossibilityOfProof`](../../PhilosophyLean/HegelLogicSystem.lean#L1431)
+推论　[`rightInItselfAndThePossibilityOfProof`](../../PhilosophyLean/HegelLogicSystem.lean#L1494)
 
 若法庭要确认一项权利，须有本案可用的材料足以证明它，那么在一项权利本来成立而现有材料都不足为证的情形下，它本身成立，法庭却不能凭这些材料确认它。
 
@@ -3904,7 +3904,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1133
 
-推论　[`findingFactsAndApplyingLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L7168)
+推论　[`findingFactsAndApplyingLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L6654)
 
 若一项裁判既要判断案情，又要把法律适用于所认定的事实，这两种判断属于不同职能，而职能不同就应分开行使，那么在同一项合乎要求的裁判中，就同一事实应有分开行使的两种判断。
 
@@ -3924,7 +3924,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1086
 
-推论　[`securityThroughTheCorporation`](../../PhilosophyLean/HegelLogicSystem.lean#L1444)
+推论　[`securityThroughTheCorporation`](../../PhilosophyLean/HegelLogicSystem.lean#L1507)
 
 若行会保障成员的资财，成员又为本行的一个共同目的活动，而这样活动使他超出自己的私人利益，那么在使他获得保障的同一行会中，他也超出私利，并能指出他自觉服务的共同目的。
 
@@ -3946,7 +3946,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1087
 
-推论　[`constitutionalLifeAndConsciousPrinciples`](../../PhilosophyLean/HegelLogicSystem.lean#L1457)
+推论　[`constitutionalLifeAndConsciousPrinciples`](../../PhilosophyLean/HegelLogicSystem.lean#L1520)
 
 若切合民族精神的宪制以民族意识到自身原则为前提，而对这些原则的确定意识又要求它们体现于本民族的现实组织中，那么有这种意识同有相应的宪制彼此预设。有这样的宪制，因而也就须有体现这些原则的现实组织。
 
@@ -3966,7 +3966,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1134
 
-推论　[`actualIndividualityOfTheDecidingWill`](../../PhilosophyLean/HegelLogicSystem.lean#L7184)
+推论　[`actualIndividualityOfTheDecidingWill`](../../PhilosophyLean/HegelLogicSystem.lean#L6670)
 
 若发展完备的国家要求有统一的决断意志，而且这主体性本身须取得现实存在，再依黑格尔的规定，把它的现实存在限于承担最后决断的一个个人，并把这种宪制称为君主制，那么这样的国家为君主制，且有唯一承担最后决断的个人。
 
@@ -3986,7 +3986,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1088
 
-推论　[`recognitionAndThePossibilityOfPeace`](../../PhilosophyLean/HegelLogicSystem.lean#L1476)
+推论　[`recognitionAndThePossibilityOfPeace`](../../PhilosophyLean/HegelLogicSystem.lean#L1539)
 
 若万国法以承认各国为原则，按这原则行事就须留下和平的可能，并把私人同国家分开，那么让和平成为不可能或抹去私人同国家的区别的行为，都越出了万国法的限制。
 
@@ -4006,7 +4006,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1135
 
-推论　[`thePermanenceRequiredOfPeaceTreaties`](../../PhilosophyLean/HegelLogicSystem.lean#L7199)
+推论　[`thePermanenceRequiredOfPeaceTreaties`](../../PhilosophyLean/HegelLogicSystem.lean#L6685)
 
 若和约应当永续，而两国在和约中约定的权利就其根据在于条约而言，还缺少普遍的法的真正现实性，那么对每一项约定的权利，和约应当永续的要求和这项权利在现实性上的限制同时成立。
 
@@ -4026,7 +4026,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1090
 
-推论　[`theObjectOfAHistoryAndItsSelectionOfEvents`](../../PhilosophyLean/HegelLogicSystem.lean#L7211)
+推论　[`theObjectOfAHistoryAndItsSelectionOfEvents`](../../PhilosophyLean/HegelLogicSystem.lean#L6697)
 
 若每部历史都有对象，对象就是据以判断取舍的目的，事件的重要性又在于同目的有关系，那么对每一部历史都能指出其叙述所据的目的。这个目的就是它所写的对象，凡在这部历史中算作重要的事件都同它有关。
 
@@ -4046,7 +4046,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1089
 
-推论　[`theStageBorneByAParticularPeople`](../../PhilosophyLean/HegelLogicSystem.lean#L1489)
+推论　[`theStageBorneByAParticularPeople`](../../PhilosophyLean/HegelLogicSystem.lean#L1552)
 
 若每个由其特殊原则规定的民族精神在世界史中只担任一个阶段，而世界精神越过某阶段就进入另一阶段，那么原来的承担者已不承担后一阶段，后者的承担者与它有别。
 
@@ -4066,7 +4066,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1136
 
-推论　[`religionAsTheTruthOfEthicalLife`](../../PhilosophyLean/HegelLogicSystem.lean#L7225)
+推论　[`religionAsTheTruthOfEthicalLife`](../../PhilosophyLean/HegelLogicSystem.lean#L6711)
 
 若真正的宗教从伦理生活中产生，作为结果又是这伦理生活的真理，而国家作为这种伦理生活的实现以它的真理为实体性根据，那么可指出同一种伦理生活，宗教从中产生又是它的真理，并由此成为实现了它的国家的根据。
 
@@ -4086,7 +4086,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1137
 
-推论　[`conscienceAndTheEnactmentOfLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L7239)
+推论　[`conscienceAndTheEnactmentOfLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L6725)
 
 若法律能长久施行须有负责执行且能维持它的人，而在这里的宗教冲突中每个执行者的良心都反对这条法律，这种反对又使他无法长期执行，那么处在这种冲突中的法律就无法持久。
 
@@ -4106,7 +4106,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1091
 
-推论　[`faithAndTheEndOfWorship`](../../PhilosophyLean/HegelLogicSystem.lean#L1499)
+推论　[`faithAndTheEndOfWorship`](../../PhilosophyLean/HegelLogicSystem.lean#L1562)
 
 若信仰在直接确信中也包含主体和所信真理的对立，由此展开的礼拜旨在通过克服对立来证实这确信，而它的具体规定就是和解，那么礼拜所要证实的正是信仰已有的确信，要在同一内容上达到和解。
 
@@ -4126,7 +4126,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1092
 
-推论　[`theHumanFigureAsTheBodilyExpressionOfSpirit`](../../PhilosophyLean/HegelLogicSystem.lean#L1513)
+推论　[`theHumanFigureAsTheBodilyExpressionOfSpirit`](../../PhilosophyLean/HegelLogicSystem.lean#L1576)
 
 若精神在自身身体中的直观表达须有适合自己的身体，只有人的形体才能成为这样的身体，那么这里所用的是人的形体。它也属于自然形态，因而用于这种表达时，还须按它对精神所具有的意味来把握。
 
@@ -4146,7 +4146,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1138
 
-推论　[`classicalBeautyAndTheTwoKindsOfInadequacy`](../../PhilosophyLean/HegelLogicSystem.lean#L7256)
+推论　[`classicalBeautyAndTheTwoKindsOfInadequacy`](../../PhilosophyLean/HegelLogicSystem.lean#L6742)
 
 古典艺术的美在直接和解中达到完成。若象征型艺术中的思想还在为自己寻求形象，浪漫型艺术中的神却已在精神内部找到唯一相称的形态，那么这两种艺术的外在形象虽都还不相称，前者仍在向外寻求，后者已放下这种寻求。
 
@@ -4166,7 +4166,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1139
 
-推论　[`spiritManifestsItselfToSpirit`](../../PhilosophyLean/HegelLogicSystem.lean#L7272)
+推论　[`spiritManifestsItselfToSpirit`](../../PhilosophyLean/HegelLogicSystem.lean#L6758)
 
 若以绝对精神为内容的宗教中，精神所显现的就是自身，而这就叫作由它启示，那么凡这样的宗教，它的内容、显现者和启示者就是同一精神。
 
@@ -4186,7 +4186,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1093
 
-推论　[`theObjectiveUnityOfUniversalAndIndividual`](../../PhilosophyLean/HegelLogicSystem.lean#L1527)
+推论　[`theObjectiveUnityOfUniversalAndIndividual`](../../PhilosophyLean/HegelLogicSystem.lean#L1590)
 
 若进入时间的子起初直接同本质合一，在死亡的否定性中又作为无限主体性同自身保持同一，依黑格尔所说的返回，原来直接的统一便成为自为的统一，由此有了客观的和解。
 
@@ -4206,7 +4206,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1094
 
-推论　[`theUnityBelievedAndKnownAsOnesOwn`](../../PhilosophyLean/HegelLogicSystem.lean#L1541)
+推论　[`theUnityBelievedAndKnownAsOnesOwn`](../../PhilosophyLean/HegelLogicSystem.lean#L1604)
 
 有限主体相信一个起初作为他者呈现、已自在完成的统一。若这种信仰引导主体以它为榜样，而效法时也放下自己直接的意志便使主体认识到自身的合一，那么在这种放下中，起初作为他者的那个统一正是主体仿效而又认出自己也在其中的统一。
 
@@ -4226,7 +4226,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1095
 
-推论　[`successionInRepresentationAndConnectionInThought`](../../PhilosophyLean/HegelLogicSystem.lean#L7285)
+推论　[`successionInRepresentationAndConnectionInThought`](../../PhilosophyLean/HegelLogicSystem.lean#L6771)
 
 若同一中介过程在表象中相继显现的环节到了思想中仍都得到展开，而思想又把这一展开知道为不可分的联系，那么相继显现的两环节都在思想中保留，并在它们的联系中被认识。
 
@@ -4246,7 +4246,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1141
 
-推论　[`objectivityInTheResultOfMediation`](../../PhilosophyLean/HegelLogicSystem.lean#L7313)
+推论　[`objectivityInTheResultOfMediation`](../../PhilosophyLean/HegelLogicSystem.lean#L6799)
 
 若把中介的结果抽去精神的客观展开来理解，就只剩自我意识的形式，而这形式能任意撤换自己的内容，因而落入任意，那么这样理解结果就落入任意，达不到原文所说的自由思想。
 
@@ -4266,7 +4266,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1096
 
-推论　[`theConceptOfArtAndReligion`](../../PhilosophyLean/HegelLogicSystem.lean#L1556)
+推论　[`theConceptOfArtAndReligion`](../../PhilosophyLean/HegelLogicSystem.lean#L1619)
 
 若艺术和宗教中有别的规定在精神直观中取得统一，并在哲学中提升为概念的认识，概念又使这些规定被认识为必要的、这种必要性被认识为自由的，那么两种形式中的规定都在自觉的思想中被这样理解。
 
@@ -4286,7 +4286,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1140
 
-推论　[`theWitnessOfSpiritInHumanUnderstanding`](../../PhilosophyLean/HegelLogicSystem.lean#L7301)
+推论　[`theWitnessOfSpiritInHumanUnderstanding`](../../PhilosophyLean/HegelLogicSystem.lean#L6787)
 
 若精神的见证在开始阐明自身时要借用日常知性的范畴，而这种范畴是有限的，那么每项这样阐明的内容都已在某种有限形式中表达出来。
 
@@ -4306,7 +4306,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1142
 
-概念与条件　[`philosophicalContentBeyondTheReligiousSphere`](../../PhilosophyLean/HegelLogicSystem.lean#L7326)
+概念与条件　[`philosophicalContentBeyondTheReligiousSphere`](../../PhilosophyLean/HegelLogicSystem.lean#L6812)
 
 依第 573 节的限定，把外在自然和有限精神另有的内容列作这里仅有的两类例外。这样，哲学中超出宗教范围的恰是这些内容，扣除它们，余下的哲学内容同宗教内容相合。
 
@@ -4326,7 +4326,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1143
 
-概念与条件　[`theSunAmongTheHeavenlyBodies`](../../PhilosophyLean/HegelLogicSystem.lean#L7350)
+概念与条件　[`theSunAmongTheHeavenlyBodies`](../../PhilosophyLean/HegelLogicSystem.lean#L6836)
 
 按黑格尔的解释，所引诗句从一类事物中举出一个被看作本质的存在者。若「在星辰之中」这一句举出的是太阳，又有别的星辰，便有这一句未曾指名的星辰，不能把这一句读成逐一指称所有星辰。
 
@@ -4346,7 +4346,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1144
 
-推论　[`theOneAndTheManyInTheImageOfPearls`](../../PhilosophyLean/HegelLogicSystem.lean#L7365)
+推论　[`theOneAndTheManyInTheImageOfPearls`](../../PhilosophyLean/HegelLogicSystem.lean#L6851)
 
 若一者是神，神有实体性，而有限事物作为偶性依存于这一者，自身没有实体性，那么各个有限者都依存于一者，又有别于它，本身也都不在这个实体性的意义上是神。
 
@@ -4366,7 +4366,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1100
 
-推论　[`theLogicalAsTheResultOfScience`](../../PhilosophyLean/HegelLogicSystem.lean#L1679)
+推论　[`theLogicalAsTheResultOfScience`](../../PhilosophyLean/HegelLogicSystem.lean#L1742)
 
 若自思的理念在全书终点已有具体内容作为它的现实性，普遍性也就在其中得到证实，而经这样证实的开端便成为科学的结果，那么起初的逻辑原则被把握为自思的理念时，既是结果，又有具体内容可指出其普遍性在何处得到证实。
 
@@ -4386,7 +4386,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1101
 
-推论　[`natureAsTheMiddleOfTheFirstSyllogism`](../../PhilosophyLean/HegelLogicSystem.lean#L1692)
+推论　[`natureAsTheMiddleOfTheFirstSyllogism`](../../PhilosophyLean/HegelLogicSystem.lean#L1755)
 
 若逻辑的东西成为自然，自然又成为精神，这两次过渡使自然把两端联在一起。自然自身是处在他在中的理念，因而未独立在两端之外。中介所显出的形式却仍是外在的过渡。依第 575 节末句，科学显为必然性的行程，概念同自身结合的自由只在一个端项上被设定出来。
 
@@ -4406,7 +4406,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1102
 
-推论　[`spiritAsTheMiddleOfTheSecondSyllogism`](../../PhilosophyLean/HegelLogicSystem.lean#L1712)
+推论　[`spiritAsTheMiddleOfTheSecondSyllogism`](../../PhilosophyLean/HegelLogicSystem.lean#L1775)
 
 若精神从自己的立场把自然同逻辑的东西中介起来，它就以自然为前提，科学则在这一中介中显为精神自身的认识。依第 576 节末句，可以在同一精神的同一认识活动中指出，自由是它的目的，它本身就是取得自由的道路。
 
@@ -4426,7 +4426,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1099
 
-概念与条件　[`natureAndSpiritInTheThreeSyllogisms`](../../PhilosophyLean/HegelLogicSystem.lean#L1603) · [C18](../../READINGS.md#c18)
+概念与条件　[`natureAndSpiritInTheThreeSyllogisms`](../../PhilosophyLean/HegelLogicSystem.lean#L1666) · [C18](../../READINGS.md#c18)
 
 自然在第一次推论中居中。精神在第二次居中并以自然为前提。若第三次以自知的理性为中项，并按第 577 节规定精神、自然与前两种显现的位置，就能沿三次推论指认出同一自然先居中、继为前提、终为普遍端项，同一精神先居中而后为前提。前两种显现又都是这同一理性的显现。
 
@@ -4446,7 +4446,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1103
 
-推论　[`theTwoManifestationsOfSelfKnowingReason`](../../PhilosophyLean/HegelLogicSystem.lean#L7379)
+推论　[`theTwoManifestationsOfSelfKnowingReason`](../../PhilosophyLean/HegelLogicSystem.lean#L6865)
 
 若第三次推论以自知的理性为中项，由它把精神置为前提、自然置为普遍的端项，在精神和自然中分别有理念的主观活动和客观过程，而理性自我区分而成的两种形态正是前两次推论，那么先以自然为中项、再以精神为中项的两种形态，都是同一理性的显现。
 
@@ -4466,7 +4466,7 @@ E 指个别，B 指特殊，A 指普遍。第一格 E–B–A 以 B 为中项，
 
 ### 1104
 
-推论　[`theMovementOfTheConceptAsKnowing`](../../PhilosophyLean/HegelLogicSystem.lean#L7403)
+推论　[`theMovementOfTheConceptAsKnowing`](../../PhilosophyLean/HegelLogicSystem.lean#L6889)
 
 若自知的理念有其内容自身的运动，而这运动是内在于内容的方法，这种方法又是认识这一内容的活动，那么在自知的理念中，内容本身的发展、内在的方法和认识活动可指认作同一运动。
 

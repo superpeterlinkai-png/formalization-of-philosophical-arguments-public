@@ -6,25 +6,67 @@ GW 11（1812、1813）及 GW 12（1816）以正文为限，GW 12 第 255 页后�
 GW 20 据 1830 年版。以下使用正文及作者附释，后编的 Zusätze 另有来源。
 
 两部书分别立论。同一数学结构在第二部书再用时，重述该处的解释前提。
-这里区分三件事。其一，规定如何表示。其二，采用这种表示后某个论证能走多远。
-其三，为什么原文要求从一种规定转入下一种。标为「待证」的地方属于第三问。
-下文各处存在量词的见证、反例及归纳均在 Lean 中构造。自然数只用于离散实例。
+《逻辑学》各条从本段的规定和例证取出可单列的推论，卷页随条标出。
+证明所用的形式前提见各条的类型。数学例证中另加的计量方法和定义
+只用于相应的计算。各书的上下文与所据的德文短句见逐条读本。
 -/
 
 namespace PhilosophyLean.HegelLogic
 
-/-! ## 一　序言、导论与存在论（GW 11，1812）
+/-! ## 《逻辑学》初版（GW 11、12）中的开端和方法
 
-第 7–8 页把产生规定的活动归于内容自身。第 15 页说明不能将有待奠定的
-思维规则当作现成前提。第 20–21、33 页又回顾《精神现象学》向纯知的历程。
-这涉及两种不同的「在先」。纯知有它的来历，不能因此就给逻辑学的首项
-添加一个要先行证明它的逻辑命题。第 34–36 页明说同一开端有两面。
+序言从内容自身的运动说明科学的进展。纯知有《精神现象学》所述的来历，
+从纯知回到简单的直接性，才有逻辑学所取的纯有。导论又把结果的内容
+同它否定的那一项联系起来。末章再从方法的全程说明开端怎样得到根据。 -/
 
-以下分三层。先检查什么可算开端中已有的规定。其次考察说它「无规定」时，
-这种说法与其中的一项规定有何区别。最后检验在这两层上能否恢复变的两个方向。
--/
+/-- GW 11, 7–8, 15–16. The restriction concerns taking a rule as a settled ground of the
+exposition. In the preface Hegel calls the activity that produces the determinations the immanent
+soul of the content. -/
+theorem theMethodIsPartOfWhatLogicMustGround :
+    ∀ (F : Type) (formOfThought methodOfScience contentOfLogic needsGroundingWithin
+      presupposedAsValid : F → Prop), (∀ (f : F), (formOfThought f) ∨ (methodOfScience f) →
+      (contentOfLogic f)) → (∀ (f : F), (contentOfLogic f) → (needsGroundingWithin f)) → (∀ (f :
+      F), (needsGroundingWithin f) → ¬presupposedAsValid f) → (∀ (f : F), (formOfThought f) ∨
+      (methodOfScience f) → (needsGroundingWithin f) ∧ ¬presupposedAsValid f) := by
+  intro F formOfThought methodOfScience contentOfLogic needsGroundingWithin presupposedAsValid internal grounds later f h
+  have need := grounds f (internal f h)
+  exact ⟨need,later f need⟩
 
-variable {X F I S : Type}
+/-- GW 11, 20–21, 33–36. The first account on page 33 looks back to the Phenomenology. Page 36
+identifies the very unity in which knowing has disappeared as the content to be taken immediately. -/
+theorem pureKnowledgeAndTheImmediacyOfItsContent :
+    ∀ (K C : Type) (resultOfConsciousness pureKnowledge : K → Prop) (itsContent standsApart
+      addsADetermination : K → C → Prop) (simpleImmediacy pureBeing mediatedAsResult : C → Prop),
+      (∀ (k : K), (resultOfConsciousness k) → (pureKnowledge k) → (∃ (c : C), (itsContent k c) ∧
+      (mediatedAsResult c))) → (∀ (k : K) (c : C), (pureKnowledge k) → (itsContent k c) →
+      (simpleImmediacy c) ∧ ¬standsApart k c) → (∀ (k : K) (c : C), (addsADetermination k c) →
+      (standsApart k c)) → (∀ (c : C), (simpleImmediacy c) → (pureBeing c)) → (∀ (k : K),
+      (resultOfConsciousness k) → (pureKnowledge k) → (∃ (c : C), (itsContent k c) ∧
+      (mediatedAsResult c) ∧ (pureBeing c) ∧ ¬addsADetermination k c)) := by
+  intro K C resultOfConsciousness pureKnowledge itsContent standsApart addsADetermination simpleImmediacy pureBeing mediatedAsResult origin unity further immediate k history pure
+  obtain ⟨c,h,via⟩ := origin k history pure
+  obtain ⟨simple,within⟩ := unity k c pure h
+  exact ⟨c,h,via,immediate c simple,fun a => within (further k c a)⟩
+
+/-- GW 11, 24–25. The second premise gives Hegel’s explanation of a result as containing that from
+which it results. The same x occurs as the source, the term negated and a moment retained in the
+result. -/
+theorem theNegationOfThisParticularContent :
+    ∀ (C : Type) (dissolves emptyNothing : C → Prop) (resultsFrom negates contains : C → C →
+      Prop), (∀ (x : C), (dissolves x) → (∃ (r : C), (resultsFrom r x) ∧ (negates r x))) → (∀ (r x
+      : C), (resultsFrom r x) → (contains r x)) → (∀ (r : C), (emptyNothing r) → (∀ (x : C),
+      ¬contains r x)) → (∀ (x : C), (dissolves x) → (∃ (r : C), (resultsFrom r x) ∧ (negates r x)
+      ∧ (contains r x) ∧ ¬emptyNothing r)) := by
+  intro C dissolves emptyNothing resultsFrom negates contains own source empty x h
+  obtain ⟨r,a,b⟩ := own x h
+  have kept := source r x a
+  exact ⟨r,a,b,kept,fun e => empty r e x kept⟩
+
+/- C22–24 对开端、纯有与纯无所取的模型。比较的范围是所列的规定。
+Contrast 把对外和内部的区别列尽，Analysis 另给每种区别与中介的关系。
+原文第 33 页从不同者的联系谈中介，第 43–44 页才分别讲纯有和纯无。 -/
+
+variable {X F S : Type}
 
 def EmptyContent (p : F → Prop) := ∀ f, ¬ p f
 
@@ -32,49 +74,6 @@ def SameContent (p q : F → Prop) := ∀ f, p f ↔ q f
 
 def Difference (p q : F → Prop) := ∃ f, p f ∧ ¬ q f
 
-/-- 「单凭内容」的一种最低要求。同一批规定逐项成立时，判断也须相同。
-这只检验一种外延解释，后文将检验这种解释对思辨判断的限制。 -/
-def ByContent (v : X → F → Prop) (judge : X → Prop) :=
-  ∀ x y, SameContent (v x) (v y) → (judge x ↔ judge y)
-
--- GW 11, 7–8、15–16　序言与导论｜若某条规则把内容完全相同的两个场合分开，它就另用了所列内容以外的区别。
-theorem ruleNeedsMore {v : X → F → Prop} {judge : X → Prop} {x y : X}
-    (agree : SameContent (v x) (v y)) (yes : judge x) (no : ¬ judge y) :
-    ¬ ByContent v judge := fun rule => no ((rule x y agree).mp yes)
-
-/-- grounds 是回溯已有的论证，internal 只计入同一门科学之内的先行根据。
-这一限制区分开端的展示顺序与其来历，不假设黑格尔已完成《现象学》的演绎。 -/
-def PriorInside (internal : X → Prop) (grounds : X → X → Prop) (x : X) :=
-  ∃ y, internal y ∧ grounds y x
-
--- GW 11, 15、20–21、33–36　纯知的来历与逻辑开端｜若开端有来历而在本科学中没有先行根据，那么给出其来历的每一项都在这一根据序列之外。
-theorem recollectionOutside {internal : X → Prop} {grounds : X → X → Prop} {x : X}
-    (origin : ∃ y, grounds y x) (first : ¬ PriorInside internal grounds x) :
-    (∃ y, grounds y x ∧ ¬ internal y) ∧ ∀ y, grounds y x → ¬ internal y := by
-  have outside : ∀ y, grounds y x → ¬ internal y :=
-    fun y comes belongs => first ⟨y, belongs, comes⟩
-  obtain ⟨y, comes⟩ := origin
-  exact ⟨⟨y, comes, outside y comes⟩, outside⟩
-
-/-- 第 25 页的 bestimmte Negation 指向特定来源，结果中还含有其所由出。
-先按「从结果可找回来源的规定」检验一个较强的保存条件。 -/
-def RetainsSource (neg : (F → Prop) → I → Prop)
-    (read : (I → Prop) → F → Prop) :=
-  (∀ p, SameContent (read (neg p)) p) ∧
-  ∀ p q, SameContent p q → SameContent (read p) (read q)
-
--- GW 11, 24–25　规定的否定｜若能从结果找回来源的规定，且判读只看结果内容，两个有内容差异的来源就不能都消解成同一个空结果。
-theorem determinateNegation {neg : (F → Prop) → I → Prop}
-    {read : (I → Prop) → F → Prop} (retains : RetainsSource neg read)
-    {p q : F → Prop} (distinguished : Difference p q) :
-    ¬ SameContent (neg p) (neg q) := by
-  intro collapsed
-  obtain ⟨i, yes, no⟩ := distinguished
-  have inResult := (retains.1 p i).mpr yes
-  exact no ((retains.1 q i).mp ((retains.2 _ _ collapsed i).mp inResult))
-
-/-- GW 11, 33、36–38。分析开端的表象会把内在关系当成现成的东西。
-Contrast 列举两个方向。RevisitHegel.lean 让区分方式的范围保持开放。 -/
 inductive Contrast where
   | outward
   | within
@@ -88,7 +87,9 @@ structure Analysis (p : F → Prop) where
 def Unmediated {p : F → Prop} (a : Analysis p) :=
   ¬ a.mediated .outward ∧ ¬ a.mediated .within
 
--- GW 11, 33、36–38。marked 要求每项规定有所区分，relates 要求对应中介。此处只谈开端的呈现，其来历见 recollectionOutside。
+/-- GW 11, 33, 36–38. C22. The argument about the beginning is modeled with two modes of
+distinction. Every positive determination must yield a distinction, and each such distinction
+would require mediation. -/
 theorem unmediatedBeginning {p : F → Prop} (a : Analysis p) (first : Unmediated a) :
     EmptyContent p := by
   intro i hi
@@ -98,20 +99,22 @@ theorem unmediatedBeginning {p : F → Prop} (a : Analysis p) (first : Unmediate
   | outward => exact first.1 med
   | within => exact first.2 med
 
-/- 第 36–37 页暂把「开端」理解为尚无而应当有，遂可在这一表象里析出
-有与无。原文随即指出，这预先承认开端是含有关系的具体统一。
-把开端叫作「我」或「绝对者」（第 38–40 页）也遇到同一问题。 -/
--- GW 11, 36–40　分析开端的表象｜若换名以后确能从某一项内容区分新旧开端，那个新开端就已经含有中介。
-theorem richerName {p q : F → Prop} (a : Analysis p) (extra : Difference p q) :
-    a.mediated .outward ∨ a.mediated .within := by
-  obtain ⟨i, marked, _⟩ := extra
-  obtain ⟨mode, why⟩ := a.marked i marked
-  have med := a.relates i mode why
-  cases mode with
-  | outward => exact Or.inl med
-  | within => exact Or.inr med
+/-- GW 11, 36–38. Hegel’s example is the analysis of the familiar representation of a beginning.
+The result here would have to be justified within the very exposition that was to begin with it. -/
+theorem theMovementThatMakesAConcreteUnityNecessary :
+    ∀ (U M : Type) (concrete necessaryUnity result absoluteBeginning : U → Prop) (formedBy : U → M
+      → Prop) (motionOfMoments : M → Prop), (∀ (u : U), (concrete u) → (necessaryUnity u) → (∃ (m
+      : M), (motionOfMoments m) ∧ (formedBy u m))) → (∀ (u : U) (m : M), (motionOfMoments m) →
+      (formedBy u m) → (result u)) → (∀ (u : U), (absoluteBeginning u) → ¬result u) → (∀ (u : U),
+      (concrete u) → (necessaryUnity u) → (result u) ∧ ¬absoluteBeginning u) := by
+  intro U M concrete necessaryUnity result absoluteBeginning formedBy motionOfMoments produced consequence first u c h
+  obtain ⟨m,p,q⟩ := produced u c h
+  have r := consequence u m p q
+  exact ⟨r,fun a => first u a r⟩
 
--- GW 11, 43–44　纯有与纯无｜两者若都无任何内容规定，就找不到使一方成立而另一方不成立的规定。
+/-- GW 11, 43–44. Given the absence of every listed determination on either side, pure being and
+pure nothing agree with respect to each of them. This supplies the extensional step in C23 and
+C24. -/
 theorem noCriterion {being nothing : F → Prop}
     (b : EmptyContent being) (n : EmptyContent nothing) :
     SameContent being nothing ∧ ¬ Difference being nothing := by
@@ -120,27 +123,31 @@ theorem noCriterion {being nothing : F → Prop}
   · rintro ⟨f, yes, _⟩
     exact b f yes
 
--- GW 11, 43–45。B 节另行描写纯无的空。empty 来自这一步。SameContent 只比较列出的规定，未涉及两项如何各自消逝。
+/-- GW 11, 33, 43–44. C23. The absence of determinations for pure nothing comes from section B.
+This premise joins the result for the beginning in C22 to give agreement of the listed
+determinations. -/
 theorem fromOpeningToSameness {being nothing : F → Prop}
     (a : Analysis being) (first : Unmediated a) (empty : EmptyContent nothing) :
     SameContent being nothing ∧ ¬ Difference nothing being :=
   ⟨(noCriterion (unmediatedBeginning a first) empty).1,
    (noCriterion empty (unmediatedBeginning a first)).2⟩
 
-/- 第 45 页明分纯无、某物的无与已经涉及有的非有。如果把第 25 页的
-规定否定直接等同于每次都产生纯无的操作，来源差异就不能保留。 -/
--- GW 11, 25、44–45　纯无与规定的否定｜如果否定的结果能保存来源的差别，否定一个已有规定的对象与否定无规定的开端便不能同样只剩纯无。
-theorem pureNothingNotEveryNegation {neg : (F → Prop) → I → Prop}
-    {read : (I → Prop) → F → Prop} (retain : RetainsSource neg read)
-    {p q : F → Prop} (a : Analysis p) (first : Unmediated a)
-    (marked : ∃ i, q i) (emptyResult : EmptyContent (neg p)) :
-    ¬ EmptyContent (neg q) := by
-  obtain ⟨i, yes⟩ := marked
-  have diff : Difference q p := ⟨i, yes, unmediatedBeginning a first i⟩
-  exact fun collapsed => determinateNegation retain diff (noCriterion collapsed emptyResult).1
+/-- GW 11, 44–45. Here pure means taken in abstraction from all such reference, as at the start of
+the first remark on becoming. Relatedness is an explicit determination in the expression nonbeing. -/
+theorem nothingOfSomethingAndNonbeing :
+    ∀ (N X : Type) (pure determinateNothing nonbeing relatedToBeing inBecoming : N → Prop)
+      (nothingOf : N → X → Prop) (determinateSomething : X → Prop), (∀ (n : N) (x : X), (nothingOf
+      n x) → (determinateSomething x) → (determinateNothing n)) → (∀ (n : N), (nonbeing n) →
+      (relatedToBeing n)) → (∀ (n : N), (nonbeing n) → (relatedToBeing n) → (inBecoming n)) → (∀
+      (n : N), (pure n) → ¬determinateNothing n ∧ ¬relatedToBeing n) → (∀ (n : N) (x : X),
+      (nothingOf n x) → (determinateSomething x) → ¬pure n) ∧ (∀ (n : N), (nonbeing n) →
+      (inBecoming n) ∧ ¬pure n) := by
+  intro N X pure determinateNothing nonbeing relatedToBeing inBecoming nothingOf determinateSomething special refers already initial
+  exact ⟨fun n x h s p => (initial n p).1 (special n x h s),fun n h => ⟨already n h (refers n h),fun p => (initial n p).2 (refers n h)⟩⟩
 
-/- GW 11, 44。原文先说已经过渡（übergegangen ist），又说双方各自消逝。
-Pole 标识两处名称。两个不同的位置和允许画哪些关系均属这一试验的设置。 -/
+/- 两个名称对应两个位置。这里额外给出位置之间的关系。
+原文区分内容的空与两者各自消逝在对方中的运动，另见 Opening。 -/
+
 inductive Pole where
   | being
   | nothing
@@ -149,7 +156,8 @@ inductive Pole where
 def BothWays (r : Pole → Pole → Prop) :=
   r .nothing .being ∧ r .being .nothing
 
--- GW 11, 44–45。两种关系都只连接内容相同的位置。允许留在原位与否由模型决定，详见 RevisitHegel.lean。
+/-- GW 11, 44, 49–51. C24. The model fixes two positions with empty contents and varies a
+separately supplied relation. In the text each vanishes immediately in the other. -/
 theorem transitionUnderdetermined :
     ∃ v : Pole → Bool → Prop, SameContent (v .being) (v .nothing) ∧
       ∃ r s, BothWays r ∧ ¬ BothWays s := by
@@ -160,145 +168,146 @@ theorem transitionUnderdetermined :
     fun x y => SameContent (v x) (v y) ∧ x = y,
     ⟨⟨eqv .nothing .being, by decide⟩, ⟨eqv .being .nothing, by decide⟩⟩, fun h => by cases h.1.2⟩
 
--- GW 11, 47–50　被说出的区别｜句子可以指明哪一项叫作「有」，但这个指认无法只凭开端与纯无的内容作出。
-theorem namedDifference {v : Pole → F → Prop} (a : Analysis (v .being))
-    (first : Unmediated a) (empty : EmptyContent (v .nothing)) :
-    ¬ ByContent v (fun slot => slot = .being) :=
-  ruleNeedsMore (fromOpeningToSameness a first empty).1 rfl (by decide)
+/-- GW 11, 48–49. Contains concerns the two determinations actually named. Omits concerns what is
+explicitly asserted of them. Hegel makes this distinction between what is in the sentence and what
+the form of judgment says. -/
+theorem twoDeterminationsInOneJudgment :
+    ∀ (J : Type) (saysIdentity namesBoth containsDistinction omitsDistinction adequateToMovement :
+      J → Prop), (∀ (j : J), (namesBoth j) → (containsDistinction j)) → (∀ (j : J), (saysIdentity
+      j) → (omitsDistinction j) → ¬adequateToMovement j) → (∀ (j : J), (saysIdentity j) →
+      (namesBoth j) → (omitsDistinction j) → (containsDistinction j) ∧ ¬adequateToMovement j) := by
+  intro J saysIdentity namesBoth containsDistinction omitsDistinction adequateToMovement both expression j same two missing
+  exact ⟨both j two,expression j same missing⟩
 
-/- 第 43、51 页说，无规定性恰因与有规定者相对而有了规定性。
-用两层语言检验。原有的可列举规定是 F。把「无任何原有规定」作为
-关于整组规定的判断记作 none，原有各项则记作 some i。 -/
-def reflectContent (p : F → Prop) : Option F → Prop
-  | none => EmptyContent p
-  | some i => p i
+/-- GW 11, 43, 50–51. The first premise renders the move made in reflection. What has no further
+content and the indeterminacy that reflection sets against determinacy occupy different places in
+the formulation. -/
+theorem theDeterminationOfIndeterminacy :
+    ∀ (X D : Type) (indeterminate : X → Prop) (absenceOfDetermination : D → X → Prop)
+      (opposedToDetermination determinedByOpposition negative : D → Prop), (∀ (x : X),
+      (indeterminate x) → (∃ (d : D), (absenceOfDetermination d x) ∧ (opposedToDetermination d)))
+      → (∀ (d : D), (opposedToDetermination d) → (determinedByOpposition d)) → (∀ (d : D),
+      (determinedByOpposition d) → (negative d)) → (∀ (x : X), (indeterminate x) → (∃ (d : D),
+      (absenceOfDetermination d x) ∧ (determinedByOpposition d) ∧ (negative d))) := by
+  intro X D indeterminate absenceOfDetermination opposedToDetermination determinedByOpposition negative reflects determines negation x h
+  obtain ⟨d,a,b⟩ := reflects x h
+  have c := determines d b
+  exact ⟨d,a,c,negation d c⟩
 
--- GW 11, 43、50–51　无规定性作为规定｜无规定性可把开端与任何已有规定的对象区别开来，但若把它当作开端原有的一项规定，便与原先的无规定性冲突。
-theorem reflectiveContrast {p q : F → Prop} (a : Analysis p) (first : Unmediated a)
-    (determined : ∃ i, q i) :
-    Difference (reflectContent p) (reflectContent q) ∧
-    ¬ ∃ i, p i ↔ EmptyContent p := by
-  have empty := unmediatedBeginning a first
-  obtain ⟨i, qi⟩ := determined
-  refine ⟨⟨none, empty, fun e => e i qi⟩, ?_⟩
-  rintro ⟨j, records⟩
-  exact empty j (records.mpr empty)
+/-- GW 11, 34–35, 50–51. The exclusion is drawn on the conception of an absolute beginning at
+issue on pages 50 and 51. The dependence concerns the relation of reflection to what it reflects
+upon. -/
+theorem theNewBeginningRefersToTheFirst :
+    ∀ (B : Type) (newBeginning absolute presupposed : B → Prop) (reflectsOn refersTo : B → B →
+      Prop) (first reflection : B), (newBeginning reflection) → (reflectsOn reflection first) → (∀
+      (x y : B), (reflectsOn x y) → (refersTo x y)) → (∀ (x y : B), (refersTo x y) → (presupposed
+      y)) → (∀ (x : B), (absolute x) → (∀ (y : B), ¬refersTo x y)) → (newBeginning reflection) ∧
+      (presupposed first) ∧ ¬absolute reflection := by
+  intro B newBeginning absolute presupposed reflectsOn refersTo first reflection fresh looks relation assumes initial
+  have r := relation reflection first looks
+  exact ⟨fresh,assumes reflection first r,fun a => initial reflection a first r⟩
 
--- GW 11, 50–51　反思的限度｜把无规定性说出来仍会同时适用于纯有和纯无。任一同值内容在增添这项反思规定后仍同值。
-theorem reflectionRespectsSameness {p q : F → Prop} (same : SameContent p q) :
-    SameContent (reflectContent p) (reflectContent q) := by
-  intro slot
-  cases slot with
-  | some i => exact same i
-  | none => exact ⟨fun e i h => e i ((same i).mpr h), fun e i h => e i ((same i).mp h)⟩
+/-- GW 11, 52–53. The alternatives summarize the stages of Hegel’s discussion of the claim that
+being is the absolute. The intermediate form being is is treated according to whether its last
+word contributes anything. -/
+theorem retainingTheAssertionOfBeing :
+    ∀ (E : Type) (assertion differentPredicate relatedToOther tautology saysNothing bareUtterance
+      spokenBySubject empiricalExistence : E → Prop), (∀ (e : E), (assertion e) →
+      (differentPredicate e) ∨ (tautology e) ∨ (bareUtterance e)) → (∀ (e : E),
+      (differentPredicate e) → (relatedToOther e)) → (∀ (e : E), (tautology e) → (saysNothing e))
+      → (∀ (e : E), (bareUtterance e) → (spokenBySubject e)) → (∀ (e : E), (spokenBySubject e) →
+      (empiricalExistence e)) → (∀ (e : E), (assertion e) → ¬relatedToOther e → ¬saysNothing e →
+      (bareUtterance e) ∧ (empiricalExistence e)) := by
+  intro E assertion differentPredicate relatedToOther tautology saysNothing bareUtterance spokenBySubject empiricalExistence kinds other empty says existsHere e first noOther noIdle
+  have bare : bareUtterance e := by
+    rcases kinds e first with d|t|b
+    · exact False.elim (noOther (other e d))
+    · exact False.elim (noIdle (empty e t))
+    · exact b
+  exact ⟨bare,existsHere e (says e bare)⟩
 
-/-- 在第 49、52–53 页讨论的表达层次，作出一个判断和判断能说出哪一项
-规定也须区别。这里采用最弱的语义条件，即一个真切的内容增量须有见证。 -/
-def Adds (subject predicate : F → Prop) := Difference predicate subject
+/-- GW 11, 53. The being ascribed to the act and the object in that act are kept apart. The second
+premise states Hegel’s reading of a relation as already including unity. -/
+theorem nothingAsAnObjectOfThinking :
+    ∀ (A O : Type) (occurs : A → Prop) (thinks : A → O → Prop) (relatedToBeingOf distinguishedFrom
+      unityInRelation : O → A → Prop) (nothing : O), (∀ (a : A) (x : O), (occurs a) → (thinks a x)
+      → (relatedToBeingOf x a)) → (∀ (x : O) (a : A), (relatedToBeingOf x a) → (unityInRelation x
+      a)) → (∀ (a : A), (occurs a) → (thinks a nothing) → (distinguishedFrom nothing a) →
+      (distinguishedFrom nothing a) ∧ (relatedToBeingOf nothing a) ∧ (unityInRelation nothing a)) := by
+  intro A O occurs thinks relatedToBeingOf distinguishedFrom unityInRelation nothing relation unity a actual thought apart
+  have r := relation a nothing actual thought
+  exact ⟨apart,r,unity nothing a r⟩
 
--- GW 11, 52–53　说出纯有与纯无｜重复「有是有」没有增加规定。若改述确实给空内容增加了一项，所得谓词便不再适合作无中介的开端。
-theorem assertionDilemma {p q : F → Prop} (a : Analysis q) :
-    ¬ Adds p p ∧ (Adds p q → ¬ Unmediated a) := by
-  constructor
-  · rintro ⟨i, h, no⟩
-    exact no h
-  · intro gain first
-    exact (richerName a gain).elim first.1 first.2
+/-- GW 11, 49, 54. The predicates concern what the sentences express. These are not four
+object-level propositions asserted together. That the conjunction leaves out the movement is
+Hegel’s own assessment on page 54. -/
+theorem whatTheTwoPairsOfSentencesExpress :
+    ∀ (E : Type) (saysIdentity saysDifference expressesBoth expressesTheirMovement : E → Prop)
+      (firstPair bothPairs becoming : E), (saysIdentity firstPair) → ¬saysDifference firstPair →
+      (saysIdentity bothPairs) → (saysDifference bothPairs) → ¬expressesTheirMovement bothPairs →
+      (expressesTheirMovement becoming) → (∀ (e : E), (expressesBoth e) ↔ (saysIdentity e) ∧
+      (saysDifference e)) → ((saysIdentity firstPair) ∧ ¬expressesBoth firstPair) ∧ (expressesBoth
+      bothPairs) ∧ ¬expressesTheirMovement bothPairs ∧ bothPairs ≠ becoming := by
+  intro E saysIdentity saysDifference expressesBoth expressesTheirMovement firstPair bothPairs becoming first missing same different apart motion both
+  refine ⟨⟨first, fun h => missing ((both firstPair).mp h).2⟩,(both bothPairs).mpr ⟨same,different⟩,apart,?_⟩
+  intro eq
+  exact apart (eq.symm ▸ motion)
 
-/- 第 53 页讨论「无被思、被说」时特意论及一种异议，即这里存在的是
-思维或表象。把出现的行为与它表达的内容分开，能在次一层精确地推出关系。 -/
--- GW 11, 53　无在思维中的有｜一个表达纯无的实际行为足以使纯无与某个存在着的行为相关，即使这个行为所表达的内容没有任何一项规定。
-theorem thoughtOfNothing {uttered : X → Prop} {says : X → Pole → Prop}
-    {v : Pole → F → Prop} (empty : EmptyContent (v .nothing))
-    (thought : ∃ x, uttered x ∧ says x .nothing) :
-    (∃ x, uttered x ∧ says x .nothing) ∧
-    ¬ ∀ x p, uttered x → says x p → ∃ i, v p i := by
-  refine ⟨thought, ?_⟩
-  intro all
-  obtain ⟨x, existsAct, speaks⟩ := thought
-  obtain ⟨i, mark⟩ := all x .nothing existsAct speaks
-  exact empty i mark
+/-- GW 11, 56–57. The account of belonging without separate subsistence condenses the description
+of each term as vanishing in its unity with the other. -/
+theorem howBothBelongToBecoming :
+    ∀ (X : Type) (inUnityWith : X → X → Prop) (belongs subsistsAlone moment : X → Prop) (being
+      nothing : X), (inUnityWith being nothing) → (inUnityWith nothing being) → (∀ (x y : X),
+      (inUnityWith x y) → (belongs x) ∧ ¬subsistsAlone x) → (∀ (x : X), (moment x) ↔ (belongs x) ∧
+      ¬subsistsAlone x) → (moment being) ∧ (moment nothing) ∧ ¬((subsistsAlone being) ∨
+      (subsistsAlone nothing)) := by
+  intro X inUnityWith belongs subsistsAlone moment being nothing bn nb within asMoment
+  have b := within being nothing bn
+  have n := within nothing being nb
+  exact ⟨(asMoment being).mpr b,(asMoment nothing).mpr n,fun h => h.elim b.2 n.2⟩
 
-/-- 第 54–55 页提醒不能先把有和无拆成两个已独立的条件，再求外力使之
-相联。下面只检验把过渡当作普通严格二元关系的读法。若过渡真由所列内容
-决定，固定出发项后能否通向某一项，必须在目标内容相同处给出同一判断。 -/
-def TargetFromContent (v : Pole → F → Prop) (r : Pole → Pole → Prop) :=
-  ∀ fromPole, ByContent v (r fromPole)
+/-- GW 11, 56–57. Both directions are textual premises. The further premise takes seriously the
+predication that nothing itself is the transition into being and likewise for being. No second
+action from outside is required. -/
+theorem eachDirectionContainsItsOwnReversal :
+    ∀ (X : Type) (passesInto isItselfTransitionTo : X → X → Prop) (being nothing : X), (passesInto
+      being nothing) → (passesInto nothing being) → (∀ (x y : X), (passesInto x y) →
+      (isItselfTransitionTo x y)) → (∃ (x : X), (passesInto being x) ∧ (isItselfTransitionTo x
+      being)) ∧ (∃ (x : X), (passesInto nothing x) ∧ (isItselfTransitionTo x nothing)) := by
+  intro X passesInto isItselfTransitionTo being nothing ceasing arising itself
+  exact ⟨⟨nothing,ceasing,itself nothing being arising⟩,⟨being,arising,itself being nothing ceasing⟩⟩
 
--- GW 11, 49–55　严格过渡的困难｜若过渡只看反思后列出的目标内容，两向过渡亦会分别成为向自身的过渡，因而与严格排除自返的读法不相容。
-theorem reflectedPassage {v : Pole → F → Prop} (a : Analysis (v .being))
-    (first : Unmediated a) (empty : EmptyContent (v .nothing))
-    {r : Pole → Pole → Prop}
-    (byTarget : TargetFromContent (fun slot => reflectContent (v slot)) r)
-    (cross : BothWays r) : r .being .being ∧ r .nothing .nothing := by
-  have reflected := reflectionRespectsSameness (fromOpeningToSameness a first empty).1
-  exact ⟨(byTarget .being _ _ reflected).mpr cross.2,
-         (byTarget .nothing _ _ reflected).mp cross.1⟩
+/-- GW 11, 67–68. The interchange of roles at a common limit is a premise from the second step of
+the argument on page 68. The first step gives cessation only on the side of the other. -/
+theorem theOtherIsItselfSomething :
+    ∀ (X L : Type) (something : X → Prop) (against : L → X → X → Prop) (endsAt : X → L → Prop), (∀
+      (l : L) (x y : X), (against l x y) → (something y) → (against l y x)) → (∀ (l : L) (x y :
+      X), (against l x y) → (endsAt y l)) → (∀ (l : L) (x y : X), (against l x y) → (something y)
+      → (endsAt y l) ∧ (endsAt x l)) := by
+  intro X L something against endsAt reciprocal stop l x y lim s
+  exact ⟨stop l x y lim,stop l y x (reciprocal l x y lim s)⟩
 
--- 待证 GW 11, 44、50–55　已经过渡｜无规定性可以反思为对有规定者的否定。若要按第 51 页把这种否定认作有本身的纯否定性，还须解释这个对立如何由有自身产生，以及它为何表现为向无的过渡。
+/-- GW 11, 121, 125–126. The common unit expresses continuity in discrete magnitude. The positions
+of the ones are left distinct from the units they exemplify. -/
+theorem theSameUnitInTheMany :
+    ∀ (U I : Type) (unitOf : I → U) (u : U), (∀ (i : I), (unitOf i) = u) → (∀ (i j : I), (unitOf
+      i) = (unitOf j)) := by
+  intro U I unitOf u common i j
+  exact (common i).trans (common j).symm
 
-/- 第 56–58 页把 Entstehen、Vergehen 分作双向，又提出每一方向本身
-包含反向。给定双向运动后，考察将双方作为环节保存、放弃方向的结果。
-这里可以证明保留了什么和舍弃了什么，不能由静态投影替代运动自行停止。 -/
-def MomentsOf (d : Pole × Pole) (p : Pole) := p = d.1 ∨ p = d.2
+/- 计量的合并和缩放。单位由自然数表示。 -/
 
-def IsDirection (r : Pole → Pole → Prop) (d : Pole × Pole) :=
-  r d.1 d.2 ∧ d.1 ≠ d.2
-
--- GW 11, 56–57　发生与消逝｜给定双向过渡，每个方向都可反转成另一方向，且两者逐项保留同一对环节。
-theorem oppositeDirections {r : Pole → Pole → Prop} (both : BothWays r)
-    {d : Pole × Pole} (valid : IsDirection r d) :
-    IsDirection r (d.2, d.1) ∧ d ≠ (d.2, d.1) ∧
-    SameContent (MomentsOf d) (MomentsOf (d.2,d.1)) := by
-  refine ⟨⟨?_, valid.2.symm⟩, fun eq => valid.2 (congrArg Prod.fst eq), ?_⟩
-  · obtain ⟨x,y⟩ := d
-    cases x <;> cases y
-    · exact (valid.2 rfl).elim
-    · exact both.1
-    · exact both.2
-    · exact (valid.2 rfl).elim
-  · exact fun _ => ⟨fun h => h.elim Or.inr Or.inl, fun h => h.elim Or.inr Or.inl⟩
-
--- GW 11, 57–59　保存环节与方向的消失｜若结果只保留发生、消逝共有的环节，按保留内容便无法重构原先朝哪个方向运动。
-theorem retainedMomentsLoseOrientation {r : Pole → Pole → Prop} (both : BothWays r) :
-    ¬ ∃ startsWithBeing : Pole × Pole → Prop,
-      ByContent MomentsOf startsWithBeing ∧
-      ∀ d, IsDirection r d → (startsWithBeing d ↔ d.1 = .being) := by
-  rintro ⟨distinguish, rule, reads⟩
-  have forward : IsDirection r (.being, .nothing) := ⟨both.2, by decide⟩
-  obtain ⟨reverse, _, same⟩ := oppositeDirections both forward
-  have yes := (reads _ forward).mpr rfl
-  have no : ¬ distinguish (.nothing, .being) := fun h =>
-    (by decide : Pole.nothing ≠ Pole.being) ((reads _ reverse).mp h)
-  exact ruleNeedsMore same yes no rule
-
--- 待证 GW 11, 57–59　变的扬弃｜把两方向共有的环节保留下来会失去原先的方向。变为何自行失去支撑它的区别，所得统一又为何具有直接存在的形式，仍待解释。
-
-/-- 以某项规定为界。改变界线两侧的次序，正、反关系一同交换。 -/
-def Limit (q : X → Prop) (x y : X) := q x ∧ ¬ q y
-
--- GW 11, 67–75、79–82　界限与有限｜使某物有别于他物的界限，也使它成为对方的他物。这里用相反规定交换两方。
-theorem otherOfOther {q : X → Prop} {x y : X} (h : Limit q x y) :
-    Limit (fun z => ¬ q z) y x ∧ x ≠ y := by
-  exact ⟨⟨h.2, fun no => no h.1⟩, fun eq => h.2 (eq ▸ h.1)⟩
-
-/-- 多个一就其排斥而相异，就计量单位而相同。标号只表示位置。 -/
-def Copies (unit : F) (n : Nat) : Fin n → F := fun _ => unit
-
--- GW 11, 91–99、108、121–125　诸一与数｜两位置彼此排斥仍可共用一个单位。量的离散方面由位置给出。
-theorem manyOnes (u : F) {n : Nat} {i j : Fin n} (d : i ≠ j) :
-    Limit (fun k => k = i) i j ∧ Copies u n i = Copies u n j :=
-  ⟨⟨rfl, fun h => d h.symm⟩, rfl⟩
-
-/-- 把计量写成单位乘个数，固定单位就是正比的一种读法。 -/
 def measured (unit count : Nat) := unit * count
 
--- GW 11, 124–127、179–182　单位、数目与正比｜把一组同单位的数目分为两部分再测量，所得的和等于合并测量值。
+/-- GW 11, 126, 131–132, 180–181. Measuring a sum of counts in the same unit agrees with adding
+the separate totals. -/
 theorem sameUnit (u a b : Nat) :
     measured u (a+b) = measured u a + measured u b :=
   Nat.mul_add u a b
 
--- GW 11，182–187 页为定和到幂比。定积另见第二版 GW 21，313–316 页。第一式只验因子重排，第二式在单位与数目相同处验平方缩放。
+/-- GW 11, 185–186. Multiplying a unit by a factor has the same effect as multiplying the count by
+it. When a quantity supplies both the unit and the count, scaling both multiplies the result by
+the square of that factor. -/
 theorem ratios (u n k : Nat) :
     measured (u*k) n = measured u (k*n) ∧
     measured (u*k) (u*k) = measured u u * (k*k) := by
@@ -308,11 +317,14 @@ theorem ratios (u n k : Nat) :
   · rw [Nat.mul_assoc u k (u*k), ← Nat.mul_assoc k u k,
         Nat.mul_comm k u, Nat.mul_assoc u k k, ← Nat.mul_assoc u u (k*k)]
 
-/-- 一条离散变化序列中，至少有一步使起初的质失效。归纳只用有限段上
-规定的可判定性，不预设节点的位置、唯一性或临界值之后的单调性。 -/
+/- 在可判定的有限序列中写出越过质的界限的一步。 -/
+
+def Limit (q : X → Prop) (x y : X) := q x ∧ ¬ q y
+
 def Knot (q : Nat → Prop) (n : Nat) := Limit q n (n+1)
 
--- GW 11, 192–198、215–220　尺度与节点线｜初项有某质而末项失去它，有限可判定序列中必有相邻两项跨过此界。
+/-- GW 11, 216–217. With a decidable quality present at the first index and absent at a later one,
+some intervening step passes from its presence to its absence. -/
 theorem aKnot (q : Nat → Prop) [DecidablePred q] (start : q 0)
     (n : Nat) (finish : ¬ q n) : ∃ k, k < n ∧ Knot q k := by
   induction n with
@@ -323,142 +335,164 @@ theorem aKnot (q : Nat → Prop) [DecidablePred q] (start : q 0)
     · obtain ⟨k, lt, node⟩ := ih h
       exact ⟨k, Nat.lt_succ_of_lt lt, node⟩
 
--- GW 11, 217–224　原尺度的丧失｜同一数量步骤从旧质看是越界，从相反规定看取得新界。这里仅刻画相反规定。
-theorem scaleCrossing (q : Nat → Prop) [DecidablePred q] (unit n : Nat)
-    (start : q (measured unit 0)) (finish : ¬ q (measured unit n)) :
-    ∃ k, k < n ∧ Limit (fun z => ¬ q z)
-       (measured unit k + measured unit 1) (measured unit k) := by
-  obtain ⟨k, lt, h⟩ := aKnot (fun i => q (measured unit i)) start n finish
-  refine ⟨k, lt, ?_⟩
-  rw [← sameUnit]
-  exact ⟨h.2, fun no => no h.1⟩
+/-- GW 11, 219–220. The first premise is Hegel's political example in the sphere of being. The
+formula supplies neither a numerical limit nor a general comparison of constitutions. -/
+theorem sameConstitutionAtAnotherExtent :
+    ∀ (S C : Type) (constitution : S → C) (beyond strong disintegrates : S → Prop) (earlier
+      enlarged : S), (∀ (s : S), (constitution s) = (constitution earlier) → (beyond s) →
+      (disintegrates s)) → (∀ (s : S), (disintegrates s) → ¬strong s) → (strong earlier) →
+      (constitution enlarged) = (constitution earlier) → (beyond enlarged) → ¬beyond earlier ∧
+      (disintegrates enlarged) ∧ ¬strong enlarged ∧ earlier ≠ enlarged := by
+  intro S C law beyond strong breaks earlier enlarged ruin incompatible vigor same exceeded
+  have now := ruin enlarged same exceeded
+  have lost := incompatible enlarged now
+  exact ⟨fun h => incompatible earlier (ruin earlier rfl h) vigor,now,lost,fun h => lost (h ▸ vigor)⟩
 
--- 待证 GW 11, 224–231、241　向本质的过渡｜相反规定不能说明质与量何以同降为无差别的环节，更没有产生反思。
+/-- GW 11, 279–281. The same term, counterpart and respect occur in both requirements. The proof
+concerns their fixed independent standing, not the disappearance of the terms or a denial of their
+relation. -/
+theorem exclusionOfItsOwnIndependence :
+    ∀ (D R : Type) (opposed : D → D → Prop) (fixedAlone : D → R → Prop) (includes excludes : D → D
+      → R → Prop), (∀ (x y : D) (r : R), (opposed x y) → (fixedAlone x r) → (includes x y r)) → (∀
+      (x y : D) (r : R), (opposed x y) → (fixedAlone x r) → (excludes x y r)) → (∀ (x y : D) (r :
+      R), (excludes x y r) → ¬includes x y r) → (∀ (x y : D) (r : R), (opposed x y) → ¬fixedAlone
+      x r) := by
+  intro D R opposed fixed includes excludes needs castsOut incompatible x y r opposition stands
+  exact incompatible x y r (castsOut x y r opposition stands) (needs x y r opposition stands)
 
-/-! ## 二　本质论（GW 11，1813）
+/-- GW 11, 281–282, 291. The excluded determination is the posited independence at issue in the
+passage. The account of self-return and its identification with ground are substantive premises.
+They do not follow from logical inconsistency alone. -/
+theorem oppositionReturnsIntoGround :
+    ∀ (E D : Type) (excludes positsAsItsOwn sublates : E → D → Prop) (returnsToItself ground : E →
+      Prop), (∀ (e : E) (d : D), (excludes e d) → (positsAsItsOwn e d) ∧ (sublates e d)) → (∀ (e :
+      E) (d : D), (positsAsItsOwn e d) → (sublates e d) → (returnsToItself e)) → (∀ (e : E),
+      (returnsToItself e) → (∃ (d : D), (excludes e d)) → (ground e)) → (∀ (e : E) (d : D),
+      (excludes e d) → (returnsToItself e) ∧ (ground e)) := by
+  intro E D excludes sets sublates returns ground own unites identifies e d action
+  obtain ⟨p,s⟩ := own e d action
+  have back := unites e d p s
+  exact ⟨back,identifies e back ⟨d,action⟩⟩
 
-第 249–257 页将反思自身与过渡到另一个直接者区别开来。以下只就一个
-反思规定如何预设对方工作。依存表示成立所需的条件，排斥表示不容共同成立。
-同一层面兼用两者会出现什么后果，可以先检验。 -/
+/-- GW 11, 304–305. Sameness of content is Hegel's diagnosis of this particular answer. The
+relation of giving a ground is not identified with the symmetric relation of having the same
+content. -/
+theorem attractiveForceWithTheContentOfMotion :
+    ∀ (D : Type) (motion attraction : D → Prop), (∀ (d : D), (motion d) → (attraction d)) → (∀ (d
+      : D), (attraction d) → (motion d)) → (∀ (p : D → Prop), (∀ (d : D), (motion d) → (p d)) ↔ (∀
+      (d : D), (attraction d) → (p d))) ∧ ¬(∃ (d : D), (attraction d) ∧ ¬motion d) := by
+  intro D motion attraction reflected repeated
+  exact ⟨fun p => ⟨fun h d a => h d (repeated d a),fun h d m => h d (reflected d m)⟩,
+    fun ⟨d,a,no⟩ => no (repeated d a)⟩
+
+/-- GW 11, 317–320. The premises articulate completeness and relevance separately. The formula
+concerns how content is distributed. It does not produce the matter's form from a collection of
+circumstances. -/
+theorem contentDispersedAmongConditions :
+    ∀ (C D : Type) (condition : C → Prop) (contains relevant : C → D → Prop) (content : D → Prop),
+      (∀ (d : D), (content d) → (∃ (c : C), (condition c) ∧ (contains c d) ∧ (relevant c d))) → (∀
+      (c : C) (d : D), (condition c) → (contains c d) → (relevant c d) → (content d)) → (∀ (d :
+      D), (content d) ↔ (∃ (c : C), (condition c) ∧ (contains c d) ∧ (relevant c d))) ∧ (∀ (d :
+      D), ¬content d → (∀ (c : C), (condition c) → (contains c d) → ¬relevant c d)) := by
+  intro C D condition has relevant content all fits
+  refine ⟨fun d => ⟨all d,?_⟩,fun d no c hc hd rel => no (fits c d hc hd rel)⟩
+  rintro ⟨c,hc,hd,rel⟩
+  exact fits c d hc hd rel
+
+/-- GW 11, 345–346. The comparison is made at the first presentation of law as the resting content
+of appearance. The movement is a feature of form, not a missing item of empirical data. -/
+theorem lawWithinAppearance :
+    ∀ (D : Type) (law appearance movement : D → Prop), (∀ (d : D), (law d) → (appearance d)) → (∀
+      (d : D), (movement d) → (appearance d) ∧ ¬law d) → (∃ (d : D), (movement d)) → (∃ (d : D),
+      (appearance d) ∧ ¬law d) ∧ (∀ (p : D → Prop), (∀ (d : D), (appearance d) → (p d)) → (∀ (d :
+      D), (law d) → (p d))) := by
+  intro D law appearance movement within moves given
+  obtain ⟨d,h⟩ := given
+  exact ⟨⟨d,moves d h⟩,fun _ p d inLaw => p d (within d inLaw)⟩
+
+/-- GW 11, 355–357. The two content inclusions are premises distinct from mutual conditioning.
+Taking the parts together already invokes the unity that the formula of equality sets out to
+describe. -/
+theorem wholeAndPartsConditionEachOther :
+    ∀ (P D : Type) (part : P → Prop) (whole : Prop) (inWhole inPartsTogether inUnity : D → Prop),
+      (whole → (∃ (p : P), (part p))) → (∀ (p : P), (part p) → whole) → (∀ (d : D), (inWhole d) →
+      (inPartsTogether d)) → (∀ (d : D), (inPartsTogether d) → (inWhole d)) → (∀ (d : D),
+      (inPartsTogether d) ↔ (inUnity d)) → (whole ↔ (∃ (p : P), (part p))) ∧ (∀ (d : D), (inWhole
+      d) ↔ (inUnity d)) := by
+  intro P D part whole inWhole inParts inUnity requires parts cover within together
+  exact ⟨⟨requires,fun ⟨p,h⟩ => parts p h⟩,
+    fun d => Iff.trans ⟨cover d,within d⟩ (together d)⟩
+
+/-- GW 11, 366–368. The first characterization concerns the unity and the second the way its sides
+subsist. The proof uses Hegel's own retrospective example in the remark, before the more developed
+identity of inner and outer. -/
+theorem theRelationAtItsBeginning :
+    ∀ (R : Type) (initial mediatedByForce unityInnerOnly sidesExternal : R → Prop), (∀ (r : R),
+      (initial r) → ¬mediatedByForce r) → (∀ (r : R), (initial r) → ¬mediatedByForce r →
+      (unityInnerOnly r)) → (∀ (r : R), (unityInnerOnly r) → (sidesExternal r)) → (∀ (r : R),
+      (initial r) → (unityInnerOnly r) ∧ (sidesExternal r)) := by
+  intro R initial mediated inner external first undeveloped apart r start
+  have within := undeveloped r start (first r start)
+  exact ⟨within,apart r within⟩
+
+/-- GW 11, 386–388. The rule carrying complete conditions into actuality is a premise. The
+conclusion holds the conditions of this particular matter fixed and does not require sameness of
+every incidental circumstance. -/
+theorem actualityOfTheFullConditions :
+    ∀ (I X : Type) (condition : I → Prop) (present : X → I → Prop) (actual : X → Prop) (here : X),
+      (∀ (x : X), (∀ (i : I), (condition i) → (present x i)) → (actual x)) → (∀ (i : I),
+      (condition i) → (present here i)) → (actual here) ∧ (∀ (y : X), (∀ (i : I), (condition i) →
+      ((present here i) ↔ (present y i))) → (actual y)) := by
+  intro I X condition present actual here enough full
+  exact ⟨enough here full,fun y same => enough y (fun i hi => (same i hi).mp (full i hi))⟩
+
+/-- GW 11, 388–389. Variation of an indispensable condition gives a specific reading of
+contingency at the point of departure. The argument is conditional and does not deduce varying
+circumstances from the mere definition of necessity. -/
+theorem contingentPointOfDeparture :
+    ∀ (I X : Type) (condition : I → Prop) (present : X → I → Prop) (actual : X → Prop) (here : X),
+      (∀ (x : X), (∀ (i : I), (condition i) → (present x i)) → (actual x)) → (∀ (i : I),
+      (condition i) → (present here i)) → (∃ (i : I), (condition i) ∧ (∀ (x : X), (actual x) →
+      (present x i)) ∧ (∃ (z : X), ¬present z i)) → (∀ (y : X), (∀ (i : I), (condition i) →
+      ((present here i) ↔ (present y i))) → (actual y)) ∧ (∃ (z : X), ¬actual z ∧ z ≠ here) := by
+  intro I X needed hereAt actual here law full contingent
+  obtain ⟨i,need,indispensable,z,missing⟩ := contingent
+  have fixed := actualityOfTheFullConditions I X needed hereAt actual here law full
+  exact ⟨fixed.2,⟨z,fun h => missing (indispensable z h),
+    fun e => missing (e.symm ▸ full i need)⟩⟩
+
+/-- GW 11, 398–399. The two sorts distinguish the water from its presentation as cause and effect.
+The premise of identity of content is Hegel's reading of the example. -/
+theorem theSameWaterAsRainAndWetness :
+    ∀ (W F : Type) (water : F → W) (independent propertyOfAnother : F → Prop) (rain wetness : F),
+      (water rain) = (water wetness) → (independent rain) → (propertyOfAnother wetness) → (∀ (f :
+      F), (propertyOfAnother f) → ¬independent f) → rain ≠ wetness ∧ (∃ (w : W), (water rain) = w
+      ∧ (water wetness) = w) ∧ (∀ (p : W → Prop), (p ((water rain))) ↔ (p ((water wetness)))) := by
+  intro W F water independent property rain wet same thing adjective excludes
+  have no := excludes wet adjective
+  exact ⟨fun e => no (e ▸ thing),⟨water wet,same,rfl⟩,fun p => by rw [same]⟩
+
+/-- GW 11, 406–407. The shared effect is explicit. The implication from its cancellation to
+reaction directed at the first cause is Hegel's substantive premise for conditioned causality. -/
+theorem reactionAgainstTheFirstCause :
+    ∀ (S E : Type) (acts : S → S → E → Prop) (cancels : S → E → Prop) (reacts : S → S → Prop)
+      (cause passive : S → Prop), (∀ (a b : S) (e : E), (acts a b e) → (passive b) ∧ (cancels b
+      e)) → (∀ (a b : S) (e : E), (acts a b e) → (cancels b e) → (reacts b a)) → (∀ (b a : S),
+      (reacts b a) → (cause b) ∧ (passive a)) → (∀ (a b : S) (e : E), (acts a b e) → (passive b) ∧
+      (cause b) ∧ (reacts b a) ∧ (passive a)) := by
+  intro S E acts cancels reacts cause passive effect reversal roles a b e h
+  obtain ⟨recipient,removed⟩ := effect a b e h
+  have back := reversal a b e h removed
+  have next := roles b a back
+  exact ⟨recipient,next.1,back,next.2⟩
+
+/-! ## 《主观逻辑》中的判断、推论和理念
+
+选言判断要求属的种已经分尽，并且各个种互相排斥。这里分列三项关系，
+以下分别用它们处理从属到种、从种到属和选言推论。 -/
 
 def Requires (p q : X → Prop) := ∀ x, p x → q x
-def Excludes (p q : X → Prop) := ∀ x, p x → ¬ q x
 
--- GW 11, 258–272、279–281　对立和矛盾｜若正、反互为成立条件，又在同一承载者上相斥，则两者都没有独立实例。
-theorem neitherIsolated {p q : X → Prop} (pq : Requires p q)
-    (qp : Requires q p) (ex : Excludes p q) : EmptyContent p ∧ EmptyContent q :=
-  ⟨fun x h => ex x h (pq x h), fun x h => ex x (qp x h) h⟩
-
-/- 第 281 页强调结果亦有肯定面。用「以对方为关系项」区别于「对方谓词也
-适用于我」。给定关联后，从各自一端都能找到另一端。只给两组人还不能重建谁同谁关联，见 differentFamilies。 -/
-def Relational (r : X → X → Prop) (p q : X → Prop) :=
-  (∀ x, p x ↔ ∃ y, r x y ∧ q y) ∧ (∀ y, q y ↔ ∃ x, r x y ∧ p x)
-
--- GW 11，279–283、291 页　若两端相斥且各须有另一关系项，那么给出 p 的一例，就可找到与之相连而有别的 q 的一例。
-theorem opposedTerms {r : X → X → Prop} {p q : X → Prop}
-    (rel : Relational r p q) (ex : Excludes p q) (x : X) (px : p x) :
-    ∃ y, q y ∧ x ≠ y ∧ r x y := by
-  obtain ⟨y, edge, hy⟩ := (rel.1 x).mp px
-  exact ⟨y, hy, (otherOfOther (q := q) (x := y) (y := x) ⟨hy, ex x px⟩).2.symm, edge⟩
-
--- 待证 GW 11, 281–294　矛盾的解决｜语义区分给出了正反相依的读法。反思规定自身的独立性如何消解为根据仍待重构。
-
-/-- 形式根据和被说明者具有同样的适用范围。 -/
-def FormalGround (g p : X → Prop) := SameContent g p
-
--- GW 11, 302–312　形式根据与实在根据｜若根据与结果在每一场合同值，单凭这层关系反向说明同样成立，无法选出解释方向。
-theorem reversibleExplanation {g p : X → Prop} (h : FormalGround g p) :
-    FormalGround p g := fun x => (h x).symm
-
-/-- 第 319 页特别区分入口条件和混在其间的无关情状。need 选出所需项，
-present 记录某情状中实有的项。充足性须另外给出。 -/
-def Complete (need : I → Prop) (present : X → I → Prop) (x : X) :=
-  ∀ i, need i → present x i
-
-def SameRelevant (need : I → Prop) (present : X → I → Prop) (x y : X) :=
-  ∀ i, need i → (present x i ↔ present y i)
-
-variable {need : I → Prop} {present : X → I → Prop} {occurs : X → Prop}
-
--- GW 11, 314–321　条件与实存｜若两个场合在所需各项上一致，其中一处具足的条件可在另一处逐项重建。
-theorem transferConditions {x y : X} (same : SameRelevant need present x y)
-    (all : Complete need present x) : Complete need present y :=
-  fun i hi => (same i hi).mp (all i hi)
-
-/-- 可见性质由一组必要且合起来充足的条件刻画。 -/
-structure ConditionLaw (need : I → Prop) (present : X → I → Prop)
-    (occurs : X → Prop) : Prop where
-  necessary : ∀ x, occurs x → Complete need present x
-  sufficient : ∀ x, Complete need present x → occurs x
-
--- GW 11, 327–333、342–347　物的属性与现象的规律｜条件既各自必要又联合充分时，改变无关情状不改变性质是否显现。
-theorem lawOfAppearance (law : ConditionLaw need present occurs)
-    {x y : X} (same : SameRelevant need present x y) : occurs x ↔ occurs y :=
-  ⟨fun h => law.sufficient y (transferConditions same (law.necessary x h)),
-   fun h => law.sufficient x (transferConditions (fun i hi => (same i hi).symm)
-     (law.necessary y h))⟩
-
--- GW 11, 354–359　整体与部分｜若某一必要部分缺席，其他部分即使齐备也不足以构成这个整体。
-theorem missingPart (law : ConditionLaw need present occurs)
-    {i : I} {x : X} (required : need i) (absent : ¬ present x i) : ¬ occurs x :=
-  fun hx => absent (law.necessary x hx i required)
-
-/-- 不同的外在表现若能经同一判读恢复内在规定，可由表现反推内在差异。 -/
--- GW 11, 359–369　力、表现与内外｜内在规定可从外部表现恢复时，内在规定不同的两个场合不可能具有相同的表现。
-theorem manifestDifference {inside : X → I} {outside : X → F} {read : F → I}
-    (recover : ∀ x, read (outside x) = inside x) {x y : X}
-    (different : inside x ≠ inside y) : outside x ≠ outside y := by
-  intro h
-  exact different ((recover x).symm.trans ((congrArg read h).trans (recover y)))
-
--- 待证 GW 11, 370–381　绝对者、属性与样式｜可恢复的表象关系尚须说明为绝对者自己的显现。
-
-def RelativeNecessity (need : I → Prop) (present : X → I → Prop)
-    (p : X → Prop) (x : X) := ∀ y, SameRelevant need present x y → p y
-
--- GW 11, 381–389　实在可能与相对必然｜全体条件满足，恰好等于结果在保留相关条件的所有场合成立。缺项的其他场合仍可失败。
-theorem realPossibility (law : ConditionLaw need present occurs) (x : X) :
-    Complete need present x ↔ RelativeNecessity need present occurs x := by
-  constructor
-  · intro all y same
-    exact (lawOfAppearance law same).mp (law.sufficient x all)
-  · exact fun h => law.necessary x (h x (fun _ _ => Iff.rfl))
-
--- GW 11, 387–393　相对性的检验｜在一个条件有时具备、有时缺失的两场合模型中，相对必然与无条件成立分离。
-theorem necessityStillRelative :
-    ∃ (n : Unit → Prop) (p : Bool → Unit → Prop) (a : Bool → Prop),
-      ConditionLaw n p a ∧ RelativeNecessity n p a true ∧ ¬ a false := by
-  let n := fun _ : Unit => True
-  let p := fun x : Bool => fun _ : Unit => x = true
-  let a := fun x : Bool => x = true
-  have law : ConditionLaw n p a :=
-    ⟨fun _ h _ _ => h, fun _ h => h () True.intro⟩
-  exact ⟨n, p, a, law, (realPossibility law true).mp (fun _ _ => rfl),
-    missingPart (i := ()) law True.intro (by decide)⟩
-
-def Through {A B C : Type} (r : A → B → Prop) (s : B → C → Prop) (a : A) (c : C) :=
-  ∃ b, r a b ∧ s b c
-
--- GW 11, 394–409　原因、反作用与交互作用｜限定因果链只要求有后效，反作用另要求回到原项。两项互相作用时各自都经对方返回。
-theorem reciprocal {r : X → X → Prop} {x y : X} (act : r x y) (react : r y x) :
-    Through r r x x ∧ Through r r y y := ⟨⟨y, act, react⟩, ⟨x, react, act⟩⟩
-
--- GW 11, 407–409　无穷进展｜每一项都有后效和后效返回原因可以分离。自然数后继关系给出反例。
-theorem serialWithoutReturn :
-    ∃ r : Nat → Nat → Prop, (∀ x, ∃ y, r x y) ∧ ∀ x, ¬ Through r r x x := by
-  refine ⟨fun x y => y = x+1, fun x => ⟨_, rfl⟩, ?_⟩
-  rintro x ⟨y, a, b⟩
-  change y = x+1 at a
-  change x = y+1 at b
-  omega
-
--- 待证 GW 11, 409 至 GW 12, 11–16　从实体到概念｜相互作用的回路没有说明必然性如何在显现自身时成为自由。
-
-/-! ## 三　概念论（GW 12，1816）
-
-主观性。保留某个具体个体、涵摄它的种、在其各个种中保持的属。
-原文第 81 页区分「发现了这些种」和「再无其他种」。下列三项分别标出
-总括、归属和排他，避免从枚举直接得到穷尽。 -/
 structure Division (genus : X → Prop) (species : S → X → Prop) : Prop where
   total : ∀ x, genus x → ∃ s, species s x
   within : ∀ s x, species s x → genus x
@@ -466,71 +500,106 @@ structure Division (genus : X → Prop) (species : S → X → Prop) : Prop wher
 
 variable {genus : X → Prop} {species : S → X → Prop}
 
--- GW 12, 32–52、80–83　普遍、特殊与个别｜属穷尽于种且种彼此排斥时，每个属内个体恰归入一个种。
+/-- GW 12, 37–38, 80–83. In an exhaustive division with mutually exclusive species, each member of
+the genus belongs to exactly one species. -/
 theorem uniqueSpecies (d : Division genus species) {x : X} (g : genus x) :
     ∃ s, species s x ∧ ∀ t, species t x → t = s := by
   obtain ⟨s, h⟩ := d.total x g
   exact ⟨s, h, fun t ht => d.apart t s x ht h⟩
 
--- GW 12, 59–71　否定判断和无限判断｜在属内否定一种能推出另有一种，连属也否定时所有种一同排除。
-theorem negationInSphere (d : Division genus species) (s : S) (x : X) :
-    (genus x → ¬ species s x → ∃ t, t ≠ s ∧ species t x) ∧
-    (¬ genus x → ∀ t, ¬ species t x) := by
+/-- GW 12, 68–70. This is the contrast Hegel draws in illustrating negative and negatively
+infinite judgement. It concerns the stipulated acts and their relation to right. -/
+theorem denialOfATitleAndOfRight :
+    ∀ (A : Type) (civilDispute crime deniesClaim acknowledgesRight deniesRight : A → Prop), (∀ (a
+      : A), (civilDispute a) → (deniesClaim a) ∧ (acknowledgesRight a)) → (∀ (a : A), (crime a) →
+      (deniesClaim a) ∧ (deniesRight a)) → (∀ (a : A), (deniesRight a) → ¬acknowledgesRight a) →
+      (∀ (a b : A), (civilDispute a) → (crime b) → (deniesClaim a) ∧ (deniesClaim b) ∧
+      (acknowledgesRight a) ∧ ¬acknowledgesRight b ∧ a ≠ b) := by
+  intro A civil crime denial acknowledges deniesRight title violates excludes a b dispute offence
+  obtain ⟨part,right⟩ := title a dispute
+  obtain ⟨also,all⟩ := violates b offence
+  have no := excludes b all
+  exact ⟨part,also,right,no,fun e => no (e ▸ right)⟩
+
+/-- GW 12, 72–74. A proper name here stands for a single individual. The first clause concerns the
+passage's plurality of subjects. It makes no numerical claim about the extension of a particular
+judgement in formal logic. -/
+theorem notSeveralCaiuses :
+    ∀ (X : Type) (person : X → Prop) (caius : X), (∀ (group : X → Prop), (∀ (x : X), (group x) →
+      (person x)) → (∃ (x y : X), (group x) ∧ (group y) ∧ x ≠ y) → (∃ (z : X), (group z) ∧ (person
+      z) ∧ z ≠ caius)) ∧ ¬(∃ (x y : X), x = caius ∧ y = caius ∧ x ≠ y) := by
+  intro X person caius
   constructor
-  · intro gx no
-    obtain ⟨t, h, _⟩ := uniqueSpecies d gx
-    exact ⟨t, fun eq => no (eq ▸ h), h⟩
-  · exact fun no t h => no (d.within t x h)
+  · intro group human several
+    obtain ⟨x,y,hx,hy,ne⟩ := several
+    by_cases e : x=caius
+    · exact ⟨y,hy,human y hy,fun h => ne (e.trans h.symm)⟩
+    · exact ⟨x,hx,human x hx,e⟩
+  · rintro ⟨x,y,h,k,ne⟩
+    exact ne (h.trans k.symm)
 
--- GW 12, 71–81　从特称到全称｜一个个体有某规定，尚可有同属的另一对象不具此规定。
-theorem oneSubjectDoesNotExhaust :
-    ∃ (g q : Bool → Prop), (∃ x, g x ∧ q x) ∧ ¬ Requires g q :=
-  ⟨fun _ => True, fun x => x = true, ⟨true, True.intro, rfl⟩,
-    fun h => Bool.false_ne_true (h false True.intro)⟩
+/-- GW 12, 85–88. The universal condition is one interpretation of correspondence between
+constitution and concept. Extracting a defect from failure of the judgement uses classical
+reasoning. Hegel gives no list of construction requirements. -/
+theorem theHouseAsItOughtToBe :
+    ∀ (H D : Type) (ought actual : H → D → Prop) (good : H → Prop), (∀ (h : H), (good h) ↔ (∀ (d :
+      D), (ought h d) → (actual h d))) → (∀ (h : H), (¬good h ↔ (∃ (d : D), (ought h d) ∧ ¬actual
+      h d))) := by
+  intro H D ought actual good fits h
+  constructor
+  · intro no
+    exact Classical.byContradiction (fun none => no ((fits h).mpr
+      (fun d req => Classical.byContradiction (fun missing => none ⟨d,req,missing⟩))))
+  · rintro ⟨d,req,absent⟩ yes
+    exact absent ((fits h).mp yes d req)
 
-/-- 按第 87–88 页把评价谓词展开为对象的应有规定和实有性状的符合。
-这里的符合限于所有要求得到满足，容许额外性质。 -/
-def Adequate (norm : S → I → Prop) (actual : X → I → Prop) (s : S) (x : X) :=
-  Complete (norm s) actual x
-
--- GW 12, 84–89　概念的判断｜若称某物合宜的标准由其种规定，性状中缺一必需项即排除此评价，不能靠另选一标准挽回。
-theorem assessmentFails (d : Division genus species)
-    {s : S} {x : X} (kind : species s x) {norm : S → I → Prop}
-    {i : I} (required : norm s i) (absent : ¬ present x i) :
-    ¬ ∃ t, species t x ∧ Adequate norm present t x := by
-  rintro ⟨t, ht, fits⟩
-  have eq := d.apart t s x ht kind
-  subst t
-  exact absent (fits i required)
-
--- GW 12, 90–99　第一格推论｜由个体属某种、该种诸个体皆有某规定，推出这个体有此规定。
+/-- GW 12, 93–95. Given membership of an individual in a species and the predication of a property
+of every member of that species, the property holds of the individual. -/
 theorem firstFigure {x : X} {s : S} {q : X → Prop}
     (minor : species s x) (major : Requires (species s) q) : q x := major x minor
 
--- GW 12, 99–105　格的变换｜两个谓词同属一个体只能给出交集有实例。反例将它与一个谓词普遍涵摄另一个区别开。
-theorem singularMiddleFails :
-    ∃ p q : Nat → Prop, (∃ x, p x ∧ q x) ∧ ¬ Requires p q ∧ ¬ Requires q p := by
-  refine ⟨fun x => x ≤ 1, fun x => 1 ≤ x, ⟨1, by decide, by decide⟩, ?_, ?_⟩
-  · exact fun h => (by decide : ¬ 1 ≤ 0) (h 0 (by decide))
-  · exact fun h => (by decide : ¬ 2 ≤ 1) (h 2 (by decide))
+/-- GW 12, 99–102. This takes just the positive part of the particular conclusion. Reading some as
+less than all would require the further negative determination discussed on page 73. -/
+theorem oneIndividualMediatesAParticularConclusion :
+    ∀ (X : Type) (b a : X → Prop) (e : X), (b e) → (a e) → (∃ (x : X), (b x) ∧ (a x)) ∧ (∃ (x :
+      X), (a x) ∧ (b x)) ∧ ¬(∀ (x : X), (b x) → ¬a x) := by
+  intro X b a e hb ha
+  exact ⟨⟨e,hb,ha⟩,⟨e,ha,hb⟩,fun all => all e hb ha⟩
 
--- GW 12, 104–106　数学推论｜两项与同一项等量即可推出彼此等量，质的同一并不在结论中。
+/-- GW 12, 104–105. Equality of the magnitudes of two things to the magnitude of a common third
+implies equality of their magnitudes. -/
 theorem quantityOnly (size : X → Nat) {x y m : X}
     (a : size x = size m) (b : size y = size m) : size x = size y := a.trans b.symm
 
--- GW 12, 111–115　全体性与归纳｜若一切从已考察对象向整个属的推广都有效，取「已考察」自身作谓词便可推出考察已穷尽全属。
-theorem inductionCriterion (seen g : X → Prop) :
-    (∀ p : X → Prop, (∀ x, g x → seen x → p x) → Requires g p) ↔ Requires g seen := by
+/-- GW 12, 113–115. The mark and genus are fixed. The converse uses classical reasoning. This
+makes explicit the commitment concerning further cases in Hegel's account of induction. -/
+theorem inductionAndTheRemainingCases :
+    ∀ (X : Type) (genus perceived mark : X → Prop), (∀ (x : X), (genus x) → (perceived x) → (mark
+      x)) → ((∀ (x : X), (genus x) → (mark x)) ↔ ¬(∃ (x : X), (genus x) ∧ ¬perceived x ∧ ¬mark x)) := by
+  intro X genus seen mark observed
   constructor
-  · exact fun h => h seen (fun _ _ hx => hx)
-  · exact fun all _ tested x gx => tested x gx (all x gx)
+  · rintro all ⟨x,g,_,no⟩
+    exact no (all x g)
+  · intro none x gx
+    exact Classical.byContradiction (fun no =>
+      none ⟨x,gx,fun yes => no (observed x gx yes),no⟩)
 
--- GW 12, 115–121　类比与必然性｜若相同的是某性质的全部相关条件，本质论的条件规律才允许从一例转移到另一例。
-theorem groundedAnalogy (law : ConditionLaw need present occurs)
-    {x y : X} (like : SameRelevant need present x y) (hx : occurs x) : occurs y :=
-  (lawOfAppearance law like).mp hx
+/-- GW 12, 115–117. The existential premise gives the particular determination a generic ground.
+Hegel leaves it unsettled whether habitation is due to this nature or to the particularity of
+Earth. -/
+theorem theEarthAsIndividualAndAsGenus :
+    ∀ (X G : Type) (kind : X → G) (inhabited : X → Prop) (earth moon : X), (inhabited earth) →
+      (kind earth) = (kind moon) → (∃ (ground : G → Prop), ((inhabited earth) → (ground ((kind
+      earth)))) ∧ (∀ (x : X), (ground ((kind x))) → (inhabited x))) → (inhabited moon) ∧ (∀ (x :
+      X), (kind x) = (kind earth) → (inhabited x)) := by
+  intro X G kind inhabited earth moon h same
+  rintro ⟨ground,toKind,fromKind⟩
+  have k := toKind h
+  exact ⟨fromKind moon (same ▸ k),fun x hx => fromKind x (hx.symm ▸ k)⟩
 
--- GW 12, 121–126　假言与选言推论｜穷尽分类中排除其他种，可确定剩下的一种。用它作中项，再得此种的一项规定。
+/-- GW 12, 81, 124–125. In an exhaustive division, a member of the genus excluded from every other
+species belongs to the indicated species. A property predicated of that species then applies to
+the member. -/
 theorem disjunctive (d : Division genus species) {x : X} {s : S}
     [DecidableEq S] (gx : genus x) (exclude : ∀ t, t ≠ s → ¬ species t x)
     {q : X → Prop} (major : Requires (species s) q) : species s x ∧ q x := by
@@ -541,76 +610,73 @@ theorem disjunctive (d : Division genus species) {x : X} {s : S}
     · exact (exclude t eq h).elim
   exact ⟨selected, firstFigure selected major⟩
 
--- 待证 GW 12, 126–133　从推论到客观性｜以上推论都要给出个体。由概念自身的中介如何产生客观性，尚未由这些规则解释。
+/-! ### 机械的传达、化学过程与目的 -/
 
-/-! ### 客观性
+/-- GW 12, 137–139. A determination as borne by a particular object and its universal form are
+recorded separately. The common form is a premise about the communication. -/
+theorem communicationAndParticularization :
+    ∀ (X D U : Type) (bears : X → D → Prop) (form : D → U) (communicated : X → X → D → Prop), (∀
+      (x y : X) (d : D), (communicated x y d) → (bears x d)) → (∀ (x y : X) (d : D), (communicated
+      x y d) → (∃ (e : D), (bears y e) ∧ (form e) = (form d))) → (∀ (x y : X) (d : D),
+      (communicated x y d) → (∃ (u : U), (∃ (e : D), (bears x e) ∧ (form e) = u) ∧ (∃ (f : D),
+      (bears y f) ∧ (form f) = u))) := by
+  intro X D U bears form sent source reception x y d h
+  obtain ⟨e,he,eq⟩ := reception x y d h
+  exact ⟨form d,⟨d,source x y d h,rfl⟩,⟨e,he,eq⟩⟩
 
-机械过程考察传递，化学过程考察哪一种差异在产品中消失。用中介关系把
-两者与目的论连接。特别区分存在一条成功路径和任意一条路径均达到目的。 -/
+/-- GW 12, 149–151. The first premise separates retained capacity from present tension. Only the
+properties Hegel assigns to the ingredients as tense are at issue. -/
+theorem theIngredientsOfANeutralProduct :
+    ∀ (I P D : Type) (ingredient tense canRecover : I → P → Prop) (neutral : P → Prop)
+      (characteristic : D → Prop) (exhibits : I → P → D → Prop), (∀ (p : P) (i : I), (neutral p) →
+      (ingredient i p) → ¬tense i p ∧ (canRecover i p)) → (∀ (i : I) (p : P) (d : D),
+      (characteristic d) → (exhibits i p d) → (tense i p)) → (∀ (p : P) (i : I), (neutral p) →
+      (ingredient i p) → (canRecover i p) ∧ (∀ (d : D), (characteristic d) → ¬exhibits i p d)) := by
+  intro I P D ingredient tense canRecover neutral characteristic exhibits product needs p i n member
+  obtain ⟨gone,able⟩ := product p i n member
+  exact ⟨able,fun d hd h => gone (needs i p d hd h)⟩
 
-def Carries (r : X → X → Prop) (p q : X → Prop) :=
-  ∀ x y, p x → r x y → q y
+/-- GW 12, 162–166. The premises read the means as an interposed object and the action as the kind
+of external work described on page 166. Exposure to wear need not mean immediate consumption. -/
+theorem theObjectInterposedAsAMeans :
+    ∀ (P O : Type) (actsThrough : P → O → O → Prop) (determines : P → O → Prop) (actsOn : O → O →
+      Prop) (exposed : O → Prop) (finiteWork : P → O → Prop), (∀ (p : P) (o : O), (finiteWork p o)
+      → (∃ (m : O), (actsThrough p m o))) → (∀ (p : P) (m o : O), (actsThrough p m o) →
+      (determines p m) ∧ (actsOn m o)) → (∀ (m o : O), (actsOn m o) → (exposed m)) → (∀ (p : P) (o
+      : O), (finiteWork p o) → (∃ (m : O), (determines p m) ∧ (actsOn m o) ∧ (exposed m))) := by
+  intro P O through determines actsOn exposed work tool mediates wear p o h
+  obtain ⟨m,hm⟩ := tool p o h
+  obtain ⟨directed,act⟩ := mediates p m o hm
+  exact ⟨m,directed,act,wear m o act⟩
 
--- GW 12, 133–146　机械过程与中心｜通过一个共同中项传递的规定可分两段检验。中项的选取由关系给出。
-theorem communication {r s : X → X → Prop} {p q t : X → Prop}
-    (left : Carries r p q) (right : Carries s q t) :
-    Carries (Through r s) p t := by
-  rintro x z hx ⟨y, xy, yz⟩
-  exact right y z (left x y hx xy) yz
+/-! ### 生命、认识和实践理念 -/
 
--- GW 12, 148–153　化学过程｜相反规定在中性产物中消失。若某一过程要求保留原有的这项规定，它就不能同时完成这种中和。
-theorem neutralization {r : X → X → Prop} {p : X → Prop}
-    {x z : X} (before : p x) (edge : r x z) (neutral : ¬ p z) :
-    ¬ Carries r p p := fun keep => neutral (keep x z before edge)
+/-- GW 12, 187–189. The repeated argument in the production relation records individual identity
+through reproduction in the sense of page 189. -/
+theorem assimilationAndSelfReproduction :
+    ∀ (L O : Type) (appropriates assimilates uses : L → O → Prop) (produces : L → O → L → Prop),
+      (∀ (l : L) (o : O), (appropriates l o) → (assimilates l o) ∧ (uses l o)) → (∀ (l : L) (o :
+      O), (assimilates l o) → (produces l o l)) → (∀ (l : L), (∃ (o : O), (appropriates l o)) → (∃
+      (o : O), (appropriates l o) ∧ (uses l o) ∧ (produces l o l))) := by
+  intro L O takes assimilates uses produces appropriation returns l
+  rintro ⟨o,h⟩
+  obtain ⟨a,m⟩ := appropriation l o h
+  exact ⟨o,h,m,returns l o a⟩
 
-/-- 有目的的行动须能找到手段，手段还须能实际作用。只说凡有结果就合目的，
-在没有可用手段时也会为真。 -/
-def Enabled (r : X → X → Prop) (p : X → Prop) :=
-  ∀ x, p x → ∃ y, r x y
+/-- GW 12, 189–190. This records the doubling and reciprocity in the immediate genus relation. The
+individual has another living individual for its object at this stage. -/
+theorem theGenusInAnotherLivingIndividual :
+    ∀ (X G : Type) (kind : X → G) (related : X → X → Prop), (∀ (x y : X), (related x y) → (kind x)
+      = (kind y) ∧ x ≠ y) → (∀ (x y : X), (related x y) → (related y x)) → (∀ (x : X), (∃ (y : X),
+      (related x y)) → (∃ (g : G) (y : X), (kind x) = g ∧ (kind y) = g ∧ x ≠ y ∧ (related x y) ∧
+      (related y x))) := by
+  intro X G kind related same reciprocal x
+  rintro ⟨y,h⟩
+  obtain ⟨eq,diff⟩ := same x y h
+  exact ⟨kind x,y,rfl,eq.symm,diff,h,reciprocal x y h⟩
 
-structure Means (prepare act : X → X → Prop) (start tool goal : X → Prop) : Prop where
-  available : Enabled prepare start
-  suitable : Carries prepare start tool
-  effective : Enabled act tool
-  produces : Carries act tool goal
-
--- GW 12, 154–172　主观目的、手段与实现｜能选取适用手段且手段能起作用时，从每个合格起点都有通向目的的实际路径。
-theorem realized {r s : X → X → Prop} {p m goal : X → Prop}
-    (means : Means r s p m goal) {x : X} (hx : p x) :
-    ∃ z, Through r s x z ∧ goal z := by
-  obtain ⟨y, a⟩ := means.available x hx
-  obtain ⟨z, b⟩ := means.effective y (means.suitable x y hx a)
-  have link : Through r s x z := ⟨y, a, b⟩
-  exact ⟨z, link, communication means.suitable means.produces x z hx link⟩
-
-/-! ### 理念
-
-第 182、187–190 页，生命过程把外在对象变为自己的手段，产品须能重新作
-自身活动的起点。这里从个体出发，允许每一轮换取不同的手段。
-有限轮数并不约定个体永生。 -/
-def Rounds (r : X → X → Prop) : Nat → X → X → Prop
-  | 0, x, y => x = y
-  | n+1, x, y => ∃ z, Rounds r n x z ∧ r z y
-
--- GW 12, 173–189　生命、同化与再生产｜把已实现的规定重新用作活动条件，就能构造任意给定有限轮数的自我维持路径。
-theorem reproduction {r s : X → X → Prop} {p m : X → Prop}
-    (self : Means r s p m p) {x : X} (hx : p x) (n : Nat) :
-    ∃ y, Rounds (Through r s) n x y ∧ p y := by
-  induction n with
-  | zero => exact ⟨x, rfl, hx⟩
-  | succ n ih =>
-    obtain ⟨z, partialRun, hz⟩ := ih
-    obtain ⟨y, last, hy⟩ := realized self hz
-    exact ⟨y, ⟨z, partialRun, last⟩, hy⟩
-
--- GW 12, 189–192　类与个体｜同属可以在别的个体上延续。若类中尚有另一成员，失去指定个体后这个类仍有实例。
-theorem genusContinues (d : Division genus species) {s : S} {x y : X}
-    (different : y ≠ x) (hy : species s y) : ∃ z, genus z ∧ z ≠ x :=
-  ⟨y, firstFigure hy (d.within s), different⟩
-
--- 待证 GW 12, 191–199　从生命到认识｜类有别的实例，仍未说明类如何以自身为对象。
-
--- GW 12, 199–220　分析、定义、划分和定理｜定义和划分给定后，全属的断言等价于对每一种分别证明。正向用归属，反向用穷尽。
+/-- GW 12, 215, 217–219. Given a division, a predicate holds throughout the genus exactly when it
+holds throughout each species. -/
 theorem byDivision (d : Division genus species) (p : X → Prop) :
     Requires genus p ↔ ∀ s, Requires (species s) p := by
   constructor
@@ -619,60 +685,57 @@ theorem byDivision (d : Division genus species) (p : X → Prop) :
     obtain ⟨s, hs, _⟩ := uniqueSpecies d gx
     exact firstFigure hs (casesByKind s)
 
-/-- 理论活动从对象取出规定，实践活动把规定带到对象。特地让获知的规定与
-实际具备的规定分开。能用同一内容说明二者需要认识的恰当性。 -/
-def Accurate (known actual : X → I → Prop) :=
-  ∀ x, SameContent (known x) (actual x)
+/-- GW 12, 231–233. Here blocked represents the limiting case of impossibility on page 233. The
+premise concerns a particular situation at the stage where the world is still taken as
+independently given. -/
+theorem theGoodAndTheWorldItPresupposes :
+    ∀ (P W : Type) (valid : P → Prop) (attempt blocked carriedOut : P → W → Prop), (∀ (p : P) (w :
+      W), (blocked p w) → ¬carriedOut p w) → (∀ (p : P), (valid p) → (∃ (w : W), (attempt p w) ∧
+      (blocked p w)) → (∃ (w : W), (attempt p w) ∧ (valid p) ∧ ¬carriedOut p w) ∧ ¬(∀ (w : W),
+      (attempt p w) → (carriedOut p w))) := by
+  intro P W valid attempt blocked carriedOut prevents p h
+  rintro ⟨w,act,obstacle⟩
+  have unfulfilled := prevents p w obstacle
+  exact ⟨⟨w,act,h,unfulfilled⟩,fun all => unfulfilled (all w act)⟩
 
--- GW 12, 220–235　真与善｜若从各个种的性状分别能证明目的所需的每一项，划分就给出整个属的适合性。
-theorem fromKindsToGoal (d : Division genus species)
-    (each : ∀ s i, need i → Requires (species s) (fun x => present x i)) :
-    Requires genus (Complete need present) := by
-  intro x gx i hi
-  exact ((byDivision d (fun y => present y i)).mpr (fun s => each s i hi)) x gx
+/-- GW 12, 233–236. The first premise concerns the transformation in Hegel's argument on page 235.
+The second states the return of cognition. These are claims about the result of this mediation. -/
+theorem cognitionRestoredInTheResultOfAction :
+    ∀ (P W : Type) (changes achievedIn knownIn : P → W → Prop) (objective : W → Prop), (∀ (p : P)
+      (w : W), (changes p w) → (achievedIn p w) ∧ (objective w)) → (∀ (p : P) (w : W), (objective
+      w) → (achievedIn p w) → (knownIn p w)) → (∀ (p : P), (∃ (w : W), (changes p w)) → (∃ (w :
+      W), (objective w) ∧ (achievedIn p w) ∧ (knownIn p w))) := by
+  intro P W changes achieved known objective transformed cognition p
+  rintro ⟨w,h⟩
+  obtain ⟨done,obj⟩ := transformed p w h
+  exact ⟨w,obj,done,cognition p w obj done⟩
 
--- GW 12, 231–236　理论与实践的会合｜实践反复产出合格对象，对象按穷尽的种类满足要求，认识又逐项准确，则在结果上可认出全部目的规定。
-theorem recognizedResult (d : Division genus species)
-    {r s : X → X → Prop} {means : X → Prop} (cycle : Means r s genus means genus)
-    (each : ∀ t i, need i → Requires (species t) (fun x => present x i))
-    {known : X → I → Prop} (readout : Accurate known present)
-    {x : X} (gx : genus x) (n : Nat) :
-    ∃ y, Rounds (Through r s) n x y ∧ Complete need known y := by
-  obtain ⟨y, path, gy⟩ := reproduction cycle gx n
-  have full := fromKindsToGoal d each y gy
-  exact ⟨y, path, fun i hi => (readout y i).mpr (full i hi)⟩
+/-! ### 方法中向前的规定与对开端的奠基 -/
 
-/-- 第 249–252 页，先前结果是新步骤的起点，开端又在结果中被恢复。
-下面检验一种精确读法。若先前规定在每一步都逐项保留，「返回」就不能
-解释成末项与首项的规定逐项无差别，否则展开中没有取得新的规定。 -/
-def Preserves (v : X → F → Prop) (r : X → X → Prop) :=
-  ∀ x y, r x y → ∀ f, v x f → v y f
+/-- GW 12, 249–250. The reading concerns explicit content. Retaining the beginning is a relation
+to it as a moment of the result and is distinct from attributing its determinations to the result. -/
+theorem enrichmentOfTheBeginningInItsResult :
+    ∀ (X D : Type) (result : X → X → Prop) (content acquired : X → D → Prop) (retains : X → X →
+      Prop), (∀ (a r : X), (result a r) → (retains r a)) → (∀ (a r : X), (result a r) → (∃ (d :
+      D), (acquired r d) ∧ ¬content a d)) → (∀ (r : X) (d : D), (acquired r d) → (content r d)) →
+      (∀ (a r : X), (result a r) → (retains r a) ∧ r ≠ a ∧ (∃ (d : D), (content r d) ∧ ¬content a
+      d)) := by
+  intro X D result content acquired retains keeps enriches shows a r h
+  obtain ⟨d,new,missing⟩ := enriches a r h
+  have now := shows r d new
+  exact ⟨keeps a r h,fun same => missing (same ▸ now),d,now,missing⟩
 
--- GW 12, 242、249–251　方法与内容｜若每一步都保留已有规定，则此前任一阶段的规定沿有限展开一直保留。
-theorem preservedAlong {v : X → F → Prop} {r : X → X → Prop}
-    (keep : Preserves v r) {x y : X} {n : Nat} (path : Rounds r n x y) :
-    ∀ f, v x f → v y f := by
-  induction n generalizing y with
-  | zero =>
-    change x = y at path
-    subst y
-    exact fun _ h => h
-  | succ n ih =>
-    obtain ⟨z, prior, last⟩ := path
-    exact fun f h => keep z y last f (ih prior f h)
-
--- GW 11, 35 与 GW 12, 249–253　返回开端｜有内容增长且逐步保留时，末项不可能在原有意义上恢复空内容。开端作为被中介的环节与原封复原须分开。
-theorem returnCannotErase {v : X → F → Prop} {r : X → X → Prop}
-    (keep : Preserves v r) {start middle finish : X} {m n : Nat}
-    (before : Rounds r m start middle) (after : Rounds r n middle finish)
-    (gain : Difference (v middle) (v start)) :
-    (∀ f, v start f → v finish f) ∧ ¬ SameContent (v start) (v finish) := by
-  obtain ⟨f, acquired, absent⟩ := gain
-  have left := preservedAlong keep before
-  have right := preservedAlong keep after
-  exact ⟨fun i h => right i (left i h), fun eq => absent ((eq f).mpr (right f acquired))⟩
-
--- 待证 GW 12, 236–253　绝对理念｜末两项检验限定的「会合」与「返回」读法。概念自身如何产生方法及其内容、理念如何自由放出自然，仍未重构。
+/-- GW 12, 250–252. The backward reference is to the beginning as ground to be exhibited. The
+premises are drawn from the account of determinations as reflections into self on page 251. -/
+theorem furtherDeterminationAndGroundingTheBeginning :
+    ∀ (X D : Type) (advance : X → D → Prop) (reflects : D → Prop) (grounds : D → X → Prop), (∀ (a
+      : X) (d : D), (advance a d) → (reflects d)) → (∀ (a : X) (d : D), (advance a d) → (reflects
+      d) → (grounds d a)) → (∀ (a : X), (∃ (d : D), (advance a d)) → (∃ (d : D), (advance a d) ∧
+      (reflects d) ∧ (grounds d a))) := by
+  intro X D advance reflects grounds inward back a
+  rintro ⟨d,h⟩
+  have r := inward a d h
+  exact ⟨d,h,r,back a d h r⟩
 
 end PhilosophyLean.HegelLogic
 
@@ -1727,116 +1790,62 @@ end PhilosophyLean.HegelEncyclopedia.Introduction
 
 namespace PhilosophyLean.HegelLogic.Opening
 
-open PhilosophyLean.HegelLogic
+/-! ## 纯无、空的直观和命题的表达 -/
 
-variable {F : Type}
+/-- GW 11, 50. The terms describe seeing as imagined in Hegel’s illustration. He uses the image to
+reverse the intended appeal to a familiar sensible difference. -/
+theorem whatCanBeSeenInLightAndDarkness :
+    ∀ (V O : Type) (pureLight pureDarkness determinedLight determinedDarkness : V → Prop)
+      (distinguishes : V → O → Prop), (∀ (v : V) (o : O), (distinguishes v o) → (determinedLight
+      v) ∨ (determinedDarkness v)) → (∀ (v : V), (pureLight v) ∨ (pureDarkness v) →
+      ¬determinedLight v ∧ ¬determinedDarkness v) → (∀ (a b : V), (pureLight a) → (pureDarkness b)
+      → ¬(∃ (o : O), (distinguishes a o)) ∧ ¬(∃ (o : O), (distinguishes b o))) := by
+  intro V O pureLight pureDarkness determinedLight determinedDarkness distinguishes visible pure a b light dark
+  have empty (v : V) (h : pureLight v ∨ pureDarkness v) : ¬∃ o, distinguishes v o := by
+    rintro ⟨o,d⟩
+    obtain ⟨p,q⟩ := pure v h
+    exact (visible v o d).elim p q
+  exact ⟨empty a (.inl light),empty b (.inr dark)⟩
 
-/- GW 11, 43、50–51（尤其第 51 页第 12–23 行）
-反思回指第一开端，所说的否定性应能在第一开端自身找到。沿用前文
-Difference，暂把「与有规定者相对」读成每个对照项都有一项规定为开端所无。
-tests 指可作对照的内容。允许任意一组规定构成一个内容，是这里的补设。
-不先把纯无列入对照项，也不把反思所得当作一项原有规定。 -/
-def OpposedTo (tests : (F → Prop) → Prop) (p : F → Prop) :=
-  ∀ q, tests q → Difference q p
+/-- GW 11, 43–44. Here an act is taken in respect of what it presents. The second and third
+premises spell out the identification on page 44. The last states the respect in which sameness
+follows. -/
+theorem theSameEmptyIntuition :
+    ∀ (A C : Type) (intuitsOrThinks : A → C → Prop) (emptyAct : A → Prop) (expressedBy : C → A →
+      Prop) (sameIndeterminacy : C → C → Prop) (being nothing : C), (∃ (a : A), (intuitsOrThinks a
+      nothing)) → (∀ (a : A), (intuitsOrThinks a nothing) → (emptyAct a) ∧ (expressedBy nothing
+      a)) → (∀ (a : A), (emptyAct a) → (expressedBy being a)) → (∀ (x y : C) (a : A), (emptyAct a)
+      → (expressedBy x a) → (expressedBy y a) → (sameIndeterminacy x y)) → (∃ (a : A), (emptyAct
+      a) ∧ (expressedBy being a) ∧ (expressedBy nothing a)) ∧ (sameIndeterminacy being nothing) := by
+  intro A C intuitsOrThinks emptyAct expressedBy sameIndeterminacy being nothing meaningful empty pure common
+  obtain ⟨a,h⟩ := meaningful
+  obtain ⟨bare,n⟩ := empty a h
+  have b := pure a bare
+  exact ⟨⟨a,bare,b,n⟩,common being nothing a bare b n⟩
 
-/-- GW 11, 43、51　对照能够刻画无规定性的确切条件。
-每一对照项须有内容，且每一规定都要能单独拿来对照。必要性用只含 i
-的内容检验。若这也通过所有对照，便会把它错判为空。此逆推用经典逻辑。 -/
-theorem exactContrast (tests : (F → Prop) → Prop) :
-    (∀ p, OpposedTo tests p ↔ reflectContent p none) ↔
-    (∀ q, tests q → ∃ i, q i) ∧
-    (∀ i : F, ∃ q, tests q ∧ SameContent q (fun j => j = i)) := by
-  constructor
-  · intro exactness
-    constructor
-    · intro q hq
-      obtain ⟨i, hi, _⟩ := (exactness (fun _ => False)).mpr (fun _ h => h) q hq
-      exact ⟨i, hi⟩
-    · intro i
-      let single := fun j : F => j = i
-      have hi : single i := rfl
-      have fail : ¬ OpposedTo tests single :=
-        fun pass => (exactness single).mp pass i hi
-      apply Classical.byContradiction
-      intro missing
-      apply fail
-      intro q hq
-      apply Classical.byContradiction
-      intro noDiff
-      have sub : ∀ j, q j → j = i := fun j hj =>
-        Classical.byContradiction (fun neq => noDiff ⟨j, hj, neq⟩)
-      obtain ⟨k, hk, _⟩ := (exactness (fun _ => False)).mpr (fun _ h => h) q hq
-      have qi : q i := (sub k hk) ▸ hk
-      exact missing ⟨q, hq, fun j => ⟨sub j, fun eq => eq.symm ▸ qi⟩⟩
-  · rintro ⟨marked, isolates⟩ p
-    constructor
-    · intro pass i hi
-      obtain ⟨q, hq, one⟩ := isolates i
-      obtain ⟨j, hj, absent⟩ := pass q hq
-      exact absent (((one j).mp hj).symm ▸ hi)
-    · intro empty q hq
-      obtain ⟨i, hi⟩ := marked q hq
-      exact ⟨i, hi, empty i⟩
+/-- GW 11, 54. The reference of the subject has changed to a concrete empirical thing. The
+requirement on the ground is the one Hegel gives for understanding this thing through it. -/
+theorem theGroundOfAConcreteThing :
+    ∀ (G X D : Type) (concrete : X → Prop) (grounds : G → X → Prop) (determinationOf : D → X →
+      Prop) (contains : G → D → Prop) (bareAbstraction : G → Prop), (∀ (x : X), (concrete x) → (∃
+      (d : D), (determinationOf d x))) → (∀ (g : G) (x : X) (d : D), (grounds g x) →
+      (determinationOf d x) → (contains g d)) → (∀ (g : G), (bareAbstraction g) → (∀ (d : D),
+      ¬contains g d)) → (∀ (g : G) (x : X), (bareAbstraction g) → (concrete x) → ¬grounds g x) := by
+  intro G X D concrete grounds determinationOf contains bareAbstraction someD complete empty g x abstracted real sufficient
+  obtain ⟨d,h⟩ := someD x real
+  exact empty g abstracted d (complete g x d sufficient h)
 
-/-- GW 11, 43、51　若每一非空内容都可作对照，仅凭绝对开端的条件
-即可得到这种反思规定。反过来，任何合格者都与第一开端逐项同值。 -/
-theorem contrastFromBeginning {being : F → Prop} (a : Analysis being)
-    (first : Unmediated a) (p : F → Prop) :
-    OpposedTo (fun q => ∃ i, q i) p ↔ SameContent p being := by
-  have criterion := (exactContrast (F := F) (fun q => ∃ i, q i)).mpr
-    ⟨fun _ h => h, fun i => ⟨fun j => j = i, ⟨i, rfl⟩, fun _ => Iff.rfl⟩⟩
-  have empty := unmediatedBeginning a first
-  exact ⟨fun h => (noCriterion ((criterion p).mp h) empty).1,
-    fun same => (criterion p).mpr (fun i hi => empty i ((same i).mp hi))⟩
-
-/-- GW 11, 44、50–51　让第二次表述逐项忠实地报告第一项所缺的规定。
-右侧对照项只含 i。read 是表述所选的位置，未规定它是否更换名称。 -/
-def ReportsAbsence (v : Pole → F → Prop) (read : Pole → Pole) :=
-  ∀ x i, ¬ v (read x) i ↔ Difference (fun j => j = i) (v x)
-
-/-- GW 11, 51　逐项表述所缺的规定，即已确定每一项原有规定的真值。
-这里的经典逆推适用于任意内容，尚未代入两端的空性。 -/
-theorem reportDeterminesContent {v : Pole → F → Prop} {read : Pole → Pole}
-    (reports : ReportsAbsence v read) (x : Pole) :
-    SameContent (v (read x)) (v x) := by
-  intro i
-  constructor
-  · intro marked
-    apply Classical.byContradiction
-    intro absent
-    exact (reports x i).mpr ⟨i, rfl, absent⟩ marked
-  · intro marked
-    apply Classical.byContradiction
-    intro absent
-    obtain ⟨j, eq, missing⟩ := (reports x i).mp absent
-    exact missing (eq.symm ▸ marked)
-
-/-- GW 11, 44、51　第二次表述即使完全受第一项内容约束，仍有两种
-相反的读法。保留原位与交换两位都逐项正确，交换时两次表述又回到原位。
-两种读法都是模型的见证，交换在此没有被规定为变。 -/
-theorem twoFaithfulReadings {v : Pole → F → Prop} (a : Analysis (v .being))
-    (first : Unmediated a) (nothing : EmptyContent (v .nothing)) :
-    ReportsAbsence v id ∧
-    ∃ read, ReportsAbsence v read ∧ (∀ x, read x ≠ x) ∧ (∀ x, read (read x) = x) := by
-  have empty : ∀ x, EmptyContent (v x) := by
-    intro x
-    cases x with
-    | being => exact unmediatedBeginning a first
-    | nothing => exact nothing
-  have reports : ∀ read, ReportsAbsence v read := fun read x i =>
-    ⟨fun _ => ⟨i, rfl, empty x i⟩, fun _ => empty (read x) i⟩
-  let flip : Pole → Pole := fun x => match x with
-    | .being => .nothing
-    | .nothing => .being
-  refine ⟨reports id, flip, reports flip, ?_, ?_⟩
-  · intro x
-    cases x <;> intro eq <;> cases eq
-  · intro x
-    cases x <;> rfl
-
-/- 待证 GW 11, 44、51、53　反思能逐项说出第一开端的空，但在第 51 页
-「本质的反思」中隐而未显的中介，何以在直接的展示中表现为一端消逝于另一端？
-第 53 页还把纯无与相对于肯定者的否定者区分开。不能以名称交换代替这一步。 -/
+/-- GW 11, 55–56. The characterization of beginning and ceasing comes from the preceding analysis.
+That either occurs is what Hegel says ordinary representation itself concedes. -/
+theorem presupposingAbsoluteSeparation :
+    ∀ (E : Type) (beginning cessation unityOfBeingAndNothing : E → Prop) (absoluteSeparation :
+      Prop), (∀ (e : E), (beginning e) ∨ (cessation e) → (unityOfBeingAndNothing e)) →
+      (absoluteSeparation → (∀ (e : E), ¬unityOfBeingAndNothing e)) → (∃ (e : E), (beginning e) ∨
+      (cessation e)) → (∃ (e : E), (unityOfBeingAndNothing e)) ∧ ¬absoluteSeparation := by
+  intro E beginning cessation unityOfBeingAndNothing absoluteSeparation unity excludes occurs
+  obtain ⟨e,a⟩ := occurs
+  have h := unity e a
+  exact ⟨⟨e,h⟩,fun sep => excludes sep e h⟩
 
 end PhilosophyLean.HegelLogic.Opening
 
@@ -2300,654 +2309,559 @@ end PhilosophyLean.HegelEncyclopedia.Harmony
 
 namespace PhilosophyLean.HegelLogic.ReturnAndLimit
 
-variable {X Y I D : Type}
+/-! ## 变的消逝，定在、界限与无限 -/
 
-/- GW 11, 51、249–252。以运动 X 为原项。begin 是从该运动回读的出发点，
-finish 是返回所得。若惟一根据是返回所得，则即使两条运动不同，同一所得
-也不能要求两种起点。只在实际取得的结果上判读，无须给空域补一个起点。
-以下是依存关系的检验，不把反思设作某个基体沿时间往返。 -/
-def achieved (finish : X → Y) (x : X) : {y : Y // ∃ z, finish z = y} :=
-  ⟨finish x, x, rfl⟩
+/-- GW 11, 250–252. The second premise is restricted to positing reflection. The last premise
+spells out what Hegel calls presupposition on page 251. Independence concerns the source of this
+return. -/
+theorem theImmediatePresupposedOnlyInReturning :
+    ∀ (R I : Type) (returnsFrom posits suspendsItsPositingOf presupposes independentOf : R → I →
+      Prop), (∀ (r : R) (i : I), (returnsFrom r i) → (posits r i)) → (∀ (r : R) (i : I), (posits r
+      i) → (suspendsItsPositingOf r i) ∧ ¬independentOf r i) → (∀ (r : R) (i : I), (posits r i) →
+      (suspendsItsPositingOf r i) → (presupposes r i)) → (∀ (r : R) (i : I), (returnsFrom r i) →
+      (presupposes r i) ∧ (posits r i) ∧ ¬independentOf r i) := by
+  intro R I returnsFrom posits suspendsItsPositingOf presupposes independentOf cameToBe selfNegation asPresupposition r i ret
+  have p := cameToBe r i ret
+  obtain ⟨s,n⟩ := selfNegation r i p
+  exact ⟨asPresupposition r i p s,p,n⟩
 
-theorem presupposedByReturn (finish : X → Y) (begin : X → D) :
-    (∃ read : {y : Y // ∃ z, finish z = y} → D,
-      ∀ x, read (achieved finish x) = begin x) ↔
-      ∀ x z, finish x = finish z → begin x = begin z := by
+/-- GW 11, 251–252. The common witness expresses the point of the Gegenstoß. Arising here is the
+constitution of a presupposition in reflection. -/
+theorem goingBeyondWhatReflectionFinds :
+    ∀ (R I : Type) (finds leaves arisesInLeaving arrivesAt : R → I → Prop), (∀ (r : R) (x : I),
+      (finds r x) → (leaves r x)) → (∀ (r : R) (x : I), (finds r x) → (leaves r x) →
+      (arisesInLeaving r x)) → (∀ (r : R) (x : I), (arisesInLeaving r x) → (arrivesAt r x)) → (∀
+      (r : R), (∃ (x : I), (finds r x)) → (∃ (x : I), (finds r x) ∧ (leaves r x) ∧ (arrivesAt r
+      x))) := by
+  intro R I finds leaves arisesInLeaving arrivesAt departs arises reaches r h
+  obtain ⟨x,f⟩ := h
+  have d := departs r x f
+  exact ⟨x,f,d,reaches r x (arises r x f d)⟩
+
+/-- GW 11, 252–253. Restrict F to the two respects named in the account of the middle. The
+exclusions represent the first, external way of taking the relation, which Hegel proceeds to
+examine. -/
+theorem theMiddleInExternalReflection :
+    ∀ (X F : Type) (has : X → F → Prop) (given reflection middle : X) (immediacy determination :
+      F), (has given immediacy) → ¬has given determination → (has reflection determination) → ¬has
+      reflection immediacy → (∀ (f : F), (has given f) ∨ (has reflection f) → (has middle f)) →
+      ((has middle immediacy) ∧ (has middle determination)) ∧ middle ≠ given ∧ middle ≠ reflection := by
+  intro X F has given reflection middle immediacy determination gi gn rd rn joins
+  have i := joins immediacy (.inl gi)
+  have d := joins determination (.inr rd)
+  exact ⟨⟨i,d⟩,fun e => gn (e ▸ d),fun e => rn (e ▸ i)⟩
+
+/-- GW 11, 57. The first premise retains the unity of both moments in the result. The negative
+conclusion about becoming alone would leave the positive content of the result unsettled. -/
+theorem theVanishingOfVanishing :
+    ∀ (R : Type) (resultOfBecoming differencePersists becomingPersists unity quietUnity : R →
+      Prop), (∀ (r : R), (resultOfBecoming r) → (unity r) ∧ ¬differencePersists r) → (∀ (r : R),
+      (becomingPersists r) → (differencePersists r)) → (∀ (r : R), (unity r) → ¬becomingPersists r
+      → (quietUnity r)) → (∀ (r : R), (resultOfBecoming r) → ¬becomingPersists r ∧ (quietUnity r)) := by
+  intro R resultOfBecoming differencePersists becomingPersists unity quietUnity result depends atRest r h
+  obtain ⟨u,n⟩ := result r h
+  have gone : ¬becomingPersists r := fun q => n (depends r q)
+  exact ⟨gone,atRest r u gone⟩
+
+/-- GW 11, 57–58. The immediacy belongs to the unity in the result. It is not the separate
+immediacy lost by each sublated moment. The last premise follows Hegel’s introduction of Daseyn on
+page 57. -/
+theorem theImmediacyOfDeterminateBeing :
+    ∀ (X : Type) (keptIn : X → X → Prop) (immediateUnity determinateBeing abstractNothing : X →
+      Prop) (being nothing result : X), (keptIn being result) → (keptIn nothing result) →
+      (immediateUnity result) → (∀ (x : X), (abstractNothing x) → (∀ (m : X), ¬keptIn m x)) → (∀
+      (x : X), (immediateUnity x) → (keptIn being x) → (keptIn nothing x) → (determinateBeing x))
+      → (determinateBeing result) ∧ ¬abstractNothing result ∧ (∃ (m : X), (keptIn m result)) := by
+  intro X keptIn immediateUnity determinateBeing abstractNothing being nothing result b n u empty dasein
+  exact ⟨dasein result u b n,fun h => empty result h being b,being,b⟩
+
+/-- GW 11, 68–69. The witness y is taken from the account of being within itself on pages 67–68.
+The proof shows the need for a limit, leaving open how a particular quality is specified. -/
+theorem beingThisSomethingRequiresItsLimit :
+    ∀ (X L : Type) (isThis beingWithinSelf : X → Prop) (otherCeasesIn : X → X → Prop)
+      (limitAgainst : L → X → X → Prop), (∀ (x : X), (isThis x) → (beingWithinSelf x)) → (∀ (x :
+      X), (beingWithinSelf x) → (∃ (y : X), (otherCeasesIn y x))) → (∀ (x y : X), (otherCeasesIn y
+      x) → (∃ (l : L), (limitAgainst l x y))) → (∀ (x : X), (isThis x) → (∃ (y : X) (l : L),
+      (otherCeasesIn y x) ∧ (limitAgainst l x y))) := by
+  intro X L isThis beingWithinSelf otherCeasesIn limitAgainst within neg lim x h
+  obtain ⟨y,o⟩ := neg x (within x h)
+  obtain ⟨l,b⟩ := lim x y o
+  exact ⟨y,l,o,b⟩
+
+/-- GW 11, 68–69. Hegel’s description of a boundary as both termination and element is the premise
+used at each step. Element here names a constitutive principle. No decomposition into point sets
+is assumed. -/
+theorem thePointWhereTheLineBegins :
+    ∀ (X : Type) (boundaryOf endsAt beginsAt elementOf : X → X → Prop) (point line surface solid :
+      X), (boundaryOf point line) → (boundaryOf line surface) → (boundaryOf surface solid) → (∀ (x
+      y : X), (boundaryOf x y) → (endsAt y x) ∧ (elementOf x y)) → (beginsAt line point) →
+      ((endsAt line point) ∧ (beginsAt line point)) ∧ (∃ (x : X), (elementOf point x) ∧ (elementOf
+      x surface) ∧ (endsAt x point)) ∧ (elementOf surface solid) := by
+  intro X boundaryOf endsAt beginsAt elementOf point line surface solid p l s principle start
+  obtain ⟨stop,part⟩ := principle point line p
+  exact ⟨⟨stop,start⟩,⟨line,part,(principle line surface l).2,stop⟩,(principle surface solid s).2⟩
+
+/-- GW 11, 70–72. Q is restricted to the determinations Hegel treats as constitutive in this
+account of quality. The converse in the first premise reads page 72 as requiring what belongs to
+the thing in these respects to be present in its constitution. -/
+theorem constitutionAlsoBelongsToTheThing :
+    ∀ (X Q : Type) (constitution belongsToNature : X → Q → Prop) (sameNature : X → X → Prop), (∀
+      (x : X) (q : Q), (constitution x q) ↔ (belongsToNature x q)) → (∀ (x y : X), (sameNature x
+      y) → (∀ (q : Q), (belongsToNature x q) → (belongsToNature y q))) → (∀ (x y : X) (q : Q),
+      (constitution x q) → ¬constitution y q → ¬sameNature x y) := by
+  intro X Q constitution belongsToNature sameNature corresponds preserves x y q before after same
+  exact after ((corresponds y q).mpr (preserves x y same q ((corresponds x q).mp before)))
+
+/-- GW 11, 71. The two clauses follow the example of herbs. The same determination, not merely
+some further one, must be manifested in the relation. -/
+theorem aPlantsPropertyInRelationToOtherThings :
+    ∀ (X Q : Type) (characteristicOf : Q → X → Prop) (manifestInRelation : Q → X → X → Prop)
+      (propertyOf : Q → X → Prop), (∀ (q : Q) (x : X), (propertyOf q x) ↔ (characteristicOf q x) ∧
+      (∃ (y : X), (manifestInRelation q x y))) → (∀ (x : X), (∃ (q : Q) (y : X), (characteristicOf
+      q x) ∧ (manifestInRelation q x y)) ↔ (∃ (q : Q), (propertyOf q x))) := by
+  intro X Q characteristicOf manifestInRelation propertyOf account x
   constructor
-  · rintro ⟨read,ok⟩ x z e
-    have same : achieved finish x = achieved finish z := Subtype.eq e
-    exact (ok x).symm.trans ((congrArg read same).trans (ok z))
-  · intro stable
-    exact ⟨fun y => begin (Classical.choose y.property), fun x =>
-      stable _ x (Classical.choose_spec (achieved finish x).property)⟩
+  · rintro ⟨q,y,c,m⟩
+    exact ⟨q,(account q x).mpr ⟨c,y,m⟩⟩
+  · rintro ⟨q,h⟩
+    obtain ⟨c,y,m⟩ := (account q x).mp h
+    exact ⟨q,y,c,m⟩
 
-/-- GW 11, 251–252。暂按同一类型考察预设和结果。若返回结果正好穷尽
-预设，且重新按返回读一次不改变结果，则预设恰是那些不再改变的项。
-反向仅由这一刻画即推出复读的稳定性。 -/
-theorem producedAndStable (r : X → X) (initial : X → Prop) :
-    ((∀ y, initial y ↔ ∃ x, r x = y) ∧ (∀ x, r (r x) = r x)) ↔
-    (∀ y, initial y ↔ r y = y) ∧ (∀ x, initial (r x)) := by
+/-- GW 11, 74–75. The single q is essential. Hegel says the determination is and is not in one and
+the same respect. Distinct predicates for the two descriptions preserve the common reference but
+formalize only part of that claim. -/
+theorem theSameDeterminationInOughtAndRestriction :
+    ∀ (X Q : Type) (ought ownDetermination presentAsNonBeing beyond restriction : X → Q → Prop),
+      (∀ (x : X) (q : Q), (ought x q) → (ownDetermination x q) ∧ (presentAsNonBeing x q)) → (∀ (x
+      : X) (q : Q), (ought x q) → (beyond x q)) → (∀ (x : X) (q : Q), (ownDetermination x q) →
+      (presentAsNonBeing x q) → (beyond x q) → (restriction x q)) → (∀ (x : X), (∃ (q : Q), (ought
+      x q)) → (∃ (q : Q), (ownDetermination x q) ∧ (restriction x q) ∧ (beyond x q))) := by
+  intro X Q ought ownDetermination presentAsNonBeing beyond restriction two transcends asRestriction x h
+  obtain ⟨q,o⟩ := h
+  obtain ⟨d,n⟩ := two x q o
+  have b := transcends x q o
+  exact ⟨q,d,asRestriction x q d n b,b⟩
+
+/-- GW 11, 75. The predicates record Hegel’s reasons for each saying. The formal conclusion
+concerns the availability of the two reasons, without identifying ability with any particular
+relation of accessibility. -/
+theorem theTwoSayingsAboutAbility :
+    ∀ (X Q : Type) (ought beyond remainsRestriction : X → Q → Prop) (groundForCan groundForCannot
+      : X → Prop), (∀ (x : X) (q : Q), (ought x q) → (beyond x q) ∧ (remainsRestriction x q)) → (∀
+      (x : X), (∃ (q : Q), (beyond x q)) → (groundForCan x)) → (∀ (x : X), (∃ (q : Q),
+      (remainsRestriction x q)) → (groundForCannot x)) → (∀ (x : X), (∃ (q : Q), (ought x q)) →
+      (groundForCan x) ∧ (groundForCannot x)) := by
+  intro X Q ought beyond remainsRestriction groundForCan groundForCannot two positive negative x h
+  obtain ⟨q,o⟩ := h
+  obtain ⟨b,r⟩ := two x q o
+  exact ⟨positive x ⟨q,b⟩,negative x ⟨q,r⟩⟩
+
+/-- GW 11, 68, 76–77. This reconstruction supplies the bridge from the discussion of limited
+individuals to the assertion about substance. It yields incompatibility with plurality. Existence
+is a separate commitment. -/
+theorem boundedIndividualsAndOneSubstance :
+    ∀ (X L : Type) (substance subsistsThroughItself : X → Prop) (setsLimit : X → X → L → Prop)
+      (dependsOn : X → X → Prop), (∀ (x : X), (substance x) → (subsistsThroughItself x)) → (∀ (x y
+      : X), (substance x) → (substance y) → x ≠ y → (∃ (l : L), (setsLimit x y l))) → (∀ (x y : X)
+      (l : L), (setsLimit x y l) → (dependsOn x y)) → (∀ (x y : X), (dependsOn x y) →
+      ¬subsistsThroughItself x) → (∀ (x y : X), (substance x) → (substance y) → ¬(x ≠ y)) := by
+  intro X L substance subsistsThroughItself setsLimit dependsOn itself apart bounds excludes x y sx sy d
+  obtain ⟨l,b⟩ := apart x y sx sy d
+  exact excludes x y (bounds x y l b) (itself x sx)
+
+/-- GW 11, 65, 76. The scope of every negation is made explicit by requiring a reality of which it
+is a limit. The last premise reads determinacy as negation in Hegel’s discussion of Spinoza. -/
+theorem theSumOfDeterminateRealities :
+    ∀ (R L : Type) (retained determinateReality : R → Prop) (limitOf : L → R → Prop)
+      (includedNegation : L → Prop), (∀ (r : R), (determinateReality r) → (retained r)) → (∀ (r :
+      R), (determinateReality r) → (∃ (l : L), (limitOf l r))) → (∀ (l : L) (r : R), (retained r)
+      → (limitOf l r) → (includedNegation l)) → (∀ (r : R), (determinateReality r) → (∃ (l : L),
+      (limitOf l r) ∧ (includedNegation l))) ∧ (∀ (l : L), (∃ (r : R), (determinateReality r) ∧
+      (limitOf l r)) → (includedNegation l)) := by
+  intro R L retained determinateReality limitOf includedNegation keep bounded neg
   constructor
-  · rintro ⟨produced, stable⟩
-    refine ⟨fun y => ⟨?_, fun e => (produced y).mpr ⟨y,e⟩⟩,
-      fun x => (produced _).mpr ⟨x,rfl⟩⟩
-    intro h
-    obtain ⟨x,rfl⟩ := (produced y).mp h
-    exact stable x
-  · rintro ⟨fixed,ok⟩
-    refine ⟨fun y => ⟨fun h => ⟨y,(fixed y).mp h⟩, ?_⟩, fun x => (fixed _).mp (ok x)⟩
-    rintro ⟨x,rfl⟩
-    exact ok x
+  · intro r d
+    obtain ⟨l,h⟩ := bounded r d
+    exact ⟨l,h,neg l r (keep r d) h⟩
+  · rintro l ⟨r,d,h⟩
+    exact neg l r (keep r d) h
 
-/-- GW 11, 44、51、251。两处互换也能两次返回原位，且每处都能成为
-结果。若又要求上面的稳定性，任何这样的两次返回只能逐项原地不动。 -/
-theorem exchangeFails :
-    (∀ r : X → X, (∀ x, r (r x) = x) → (∀ x, r (r x) = r x) → ∀ x, r x = x) ∧
-    ∃ flip : Pole → Pole, (∀ x, flip (flip x) = x) ∧
-      (∀ x, ∃ y, flip y = x) ∧ ¬ (∀ x, flip (flip x) = flip x) := by
-  let flip : Pole → Pole := fun x => match x with
-    | .being => .nothing
-    | .nothing => .being
-  have back : ∀ x, flip (flip x) = x := by intro x; cases x <;> rfl
-  exact ⟨fun _ h k x => (k x).symm.trans (h x), flip, back,
-    fun x => ⟨flip x,back x⟩, fun h => (by decide : Pole.being ≠ Pole.nothing) (h .being)⟩
+/-- GW 11, 80–81. The natural number counts repetitions of going beyond and finding a limit again.
+There is no numerical measure of the limits, and a new occurrence need not have a new qualitative
+content. -/
+theorem theNewLimitAgainToBeSurpassed :
+    ∀ (X : Type) (limit beyond : X → Prop) (crosses yields : X → X → Prop) (after : Nat → X →
+      Prop), (∀ (x : X), (limit x) → (∃ (y : X), (crosses x y) ∧ (beyond y))) → (∀ (y : X),
+      (beyond y) → (∃ (x : X), (yields y x) ∧ (limit x))) → (∃ (x : X), (after 0 x) ∧ (limit x)) →
+      (∀ (n : Nat) (x y z : X), (after n x) → (crosses x y) → (yields y z) → (after (n + 1) z)) →
+      (∀ (n : Nat), (∃ (x y : X), (after n x) ∧ (limit x) ∧ (crosses x y) ∧ (beyond y))) := by
+  intro X limit beyond crosses yields after go arise start extend n
+  induction n with
+  | zero =>
+    obtain ⟨x,a,l⟩ := start
+    obtain ⟨y,c,b⟩ := go x l
+    exact ⟨x,y,a,l,c,b⟩
+  | succ n ih =>
+    obtain ⟨x,y,a,_,c,b⟩ := ih
+    obtain ⟨z,r,l⟩ := arise y b
+    obtain ⟨w,d,t⟩ := go z l
+    exact ⟨z,w,extend n x y z a c r,l,d,t⟩
 
-/- GW 11, 56–58。把一个方向内含的另一方向计入同一整体。此处的
-封闭要求是对“每一方向在自身是其对方”的补读。保留两环节指仍可
-在整体中找出见证，不把直接性或定有的存在藏进定义。 -/
-def enclosed (r : Pole → Pole → Prop) (p : Pole × Pole → Prop) :=
-  (∃ d, p d) ∧ (∀ d, p d → IsDirection r d) ∧ ∀ d, p d → p (d.2,d.1)
-
-theorem onlyWhole {r : Pole → Pole → Prop} (both : BothWays r)
-    (p : Pole × Pole → Prop) :
-    enclosed r p ↔ SameContent p (IsDirection r) := by
+/-- GW 11, 81–82. The last premise reads the very same going beyond from both sides. Containment
+means that the other enters into the determination in question. The return to self further
+requires the negation of otherness. -/
+theorem howEachContainsItsOther :
+    ∀ (X : Type) (finite infinite : X → Prop) (goesBeyond contains : X → X → Prop), (∀ (f : X),
+      (finite f) → (∃ (i : X), (infinite i) ∧ (goesBeyond i f))) → (∀ (i : X), (infinite i) → (∃
+      (f : X), (finite f) ∧ (goesBeyond i f))) → (∀ (i f : X), (goesBeyond i f) → (contains f i) ∧
+      (contains i f)) → (∀ (f : X), (finite f) → (∃ (i : X), (infinite i) ∧ (contains f i) ∧
+      (contains i f))) ∧ (∀ (i : X), (infinite i) → (∃ (f : X), (finite f) ∧ (contains i f) ∧
+      (contains f i))) := by
+  intro X finite infinite goesBeyond contains fin inf asMoments
   constructor
-  · rintro ⟨⟨⟨x,y⟩,h⟩,valid,back⟩ d
-    refine ⟨valid d, ?_⟩
-    have diff : x ≠ y := (valid _ h).2
-    have rev : p (y,x) := back _ h
-    obtain ⟨u,v⟩ := d
-    intro allowed
-    have ne : u ≠ v := allowed.2
-    cases x <;> cases y <;> cases u <;> cases v <;> first
-      | exact (diff rfl).elim
-      | exact (ne rfl).elim
-      | exact h
-      | exact rev
-  · intro eq
-    refine ⟨⟨(.being,.nothing), (eq _).mpr ⟨both.2,by decide⟩⟩,
-      fun d => (eq d).mp, fun d h => (eq _).mpr ?_⟩
-    exact (oppositeDirections both ((eq d).mp h)).1
-
-/-- GW 11, 57–58。完整的方向整体保留两端，又没有统一的起始端。
-这仍允许两向继续交替，不能代替“消逝的消逝”。 -/
-theorem neitherOnePole {r : Pole → Pole → Prop} (both : BothWays r)
-    {p : Pole × Pole → Prop} (closed : enclosed r p) :
-    (∀ x, ∃ d, p d ∧ MomentsOf d x) ∧ ¬ ∃ x, ∀ d, p d → d.1 = x := by
-  have eq := (onlyWhole both p).mp closed
-  have a : p (.being,.nothing) := (eq _).mpr ⟨both.2,by decide⟩
-  have b := closed.2.2 _ a
-  constructor
-  · intro x
-    refine ⟨(.being,.nothing),a,?_⟩
-    cases x
-    · exact Or.inl rfl
-    · exact Or.inr rfl
-  · rintro ⟨x,h⟩
-    exact (by decide : Pole.being ≠ Pole.nothing) ((h _ a).trans (h _ b).symm)
-
-/-- GW 11, 67–70。对一条确实隔开双方的界限，所有有向分界关系足以
-复原某物的这一规定；反之相同规定给出同一组关系。只以某一方是否成立
-界定分界，尚未把界限解释成一个独立的空间部分。 -/
-theorem boundaryRecovers {q t : X → Prop} {a b : X} (ab : Limit q a b) :
-    (∀ x y, Limit q x y ↔ Limit t x y) ↔ SameContent q t := by
-  constructor
-  · intro h x
-    have other := (otherOfOther ((h a b).mp ab)).1
-    exact ⟨fun hx => ((h x b).mp ⟨hx,ab.2⟩).1,
-      fun hx => ((h x b).mpr ⟨hx,other.1⟩).1⟩
-  · intro h x y
-    exact ⟨fun lim => ⟨(h x).mp lim.1, fun hy => lim.2 ((h y).mpr hy)⟩,
-      fun lim => ⟨(h x).mpr lim.1, fun hy => lim.2 ((h y).mp hy)⟩⟩
-
--- GW 11, 68–69。外延全满和全空都不给出分界，不得删掉分界见证。
-theorem noBoundary :
-    (∀ x y : Bool, Limit (fun _ => True) x y ↔ Limit (fun _ => False) x y) ∧
-    ¬ SameContent (fun _ : Bool => True) (fun _ => False) :=
-  ⟨fun _ _ => ⟨fun h => (h.2 trivial).elim, fun h => h.1.elim⟩,fun h => (h true).mp trivial⟩
-
-/-- GW 11, 70–73。借草药例，把内在规定暂读作面对不同作用时的整个
-反应方式。某次性状的改变可能来自所受作用的改变，固定作用才能反推
-方式有异。用反应方式作同一性标准是补设。 -/
-theorem changeOfResponse (response : D → I → Y) {d e : D} {i j : I}
-    (change : response d i ≠ response e j) :
-    (d ≠ e ∨ i ≠ j) ∧ (i = j → d ≠ e) := by
-  have h : i = j → d ≠ e := by
-    rintro rfl rfl
-    exact change rfl
-  exact ⟨by by_cases eq : i = j; exact Or.inl (h eq); exact Or.inr eq,h⟩
-
-theorem variableExposure :
-    ∃ response : Bool → Bool → Bool,
-      (∀ i, response true i ≠ response false i) ∧
-      (∀ d, response d true ≠ response d false) ∧
-      response true true = response false false := by
-  refine ⟨fun d i => decide (d = i), ?_, ?_,rfl⟩
-  · intro i; cases i <;> decide
-  · intro d; cases d <;> decide
-
-/- GW 11, 74–77。规定与未实现同指一项。保留指向规定的欠缺，超出限制
-暂按能够到达弥补这项欠缺的情形来检验。原文并未把 Sollen 化约成这种
-可能性，更没有把两层明确分作时间先后。 -/
-def lack (norm real : I → Prop) (i : I) := norm i ∧ ¬ real i
-
-theorem recoveryOfNorm (norm real : I → Prop) :
-    (∀ i, real i → norm i) ↔
-      SameContent norm (fun i => real i ∨ lack norm real i) := by
-  constructor
-  · intro h i
-    constructor
-    · intro n
-      by_cases p : real i
-      · exact Or.inl p
-      · exact Or.inr ⟨n,p⟩
-    · exact fun e => e.elim (h i) And.left
-  · exact fun h i y => (h i).mpr (Or.inl y)
-
-theorem twoAbilities :
-    ∃ (real : Bool → Unit → Prop) (reach blocked : Bool → Bool → Prop),
-      lack (fun _ => True) (real false) () ∧
-      (∀ x, reach x x ∧ blocked x x) ∧
-      (∃ y, reach false y ∧ real y ()) ∧ ¬ ∃ y, blocked false y ∧ real y () := by
-  refine ⟨fun x _ => x = true, fun _ _ => True, Eq, ⟨trivial,by decide⟩,
-    fun _ => ⟨trivial,rfl⟩, ⟨true,trivial,rfl⟩, ?_⟩
-  rintro ⟨y,e,h⟩
-  exact Bool.false_ne_true (e.trans h)
-
-/- GW 11, 76–80。每项实有均为有界规定，未保证实体只一。
-以下对一条可能的论证补入两项：不同实体可由某项规定分开，实体则
-不得由另一实体限制。仅得至多一个，存在还要另给。 -/
-theorem separateSubstances (sub : X → Prop) (mark : I → X → Prop)
-    (discern : ∀ x y, sub x → sub y → x ≠ y → ∃ i, Limit (mark i) x y)
-    (free : ∀ x y, sub x → sub y → ∀ i, ¬ Limit (mark i) y x)
-    {x y : X} (sx : sub x) (sy : sub y) : x = y := by
-  apply Classical.byContradiction
-  intro ne
-  obtain ⟨i,h⟩ := discern x y sx sy ne
-  exact free y x sy sx i h
-
-theorem boundedPlurality :
-    ∃ mark : Bool → Bool → Prop, (∀ i, ∃ x y, Limit (mark i) x y) ∧
-      (∀ x y, x ≠ y → ∃ i, Limit (mark i) x y) ∧
-      ∃ x y : Bool, x ≠ y := by
-  refine ⟨fun i x => i = x,?_,fun x y ne => ⟨x,rfl,ne⟩,false,true,by decide⟩
-  intro i
-  exact ⟨i,!i,rfl,by cases i <;> decide⟩
-
-
-/- GW 11, 79–85。坏无限里“新界限”可在数目上总是新的。在此补入每
-次从彼岸折回就把界限编号增一的规则，分开考察位置与规定。此编号
-是检验同一交替的手段，不是用量来奠定质。 -/
-def advance : Nat × Bool → Nat × Bool
-  | (n,false) => (n,true)
-  | (n,true) => (n+1,false)
-
-def walk : Nat → Nat × Bool → Nat × Bool
-  | 0,x => x
-  | n+1,x => advance (walk n x)
-
-theorem endlessNewBounds (n k : Nat) (side : Bool) :
-    walk (2*k) (n,side) = (n+k,side) ∧
-    walk (2*k+1) (n,side) = advance (n+k,side) := by
-  induction k with
-  | zero => simp [walk]
-  | succ k ih =>
-    have next : walk (2*(k+1)) (n,side) = (n+(k+1),side) := by
-      rw [Nat.mul_succ,show 2*k+2 = 2*k+1+1 from rfl,walk,ih.2]
-      cases side <;> rfl
-    exact ⟨next, by rw [walk,next]⟩
-
-/-- GW 11, 81–85。若一种判读须在每次越出与折返中都保持，
-它连不同界限都不能分开。若只在两步之后不变，恰好可保留两种
-方位。这检验两种不变性，并未证明真无限只是一个常值。 -/
-theorem whatReturns (v : Nat × Bool → D) :
-    ((∀ p, v (advance (advance p)) = v p) ↔
-      ∀ n b, v (n,b) = v (0,b)) ∧
-    ((∀ p, v (advance p) = v p) ↔ ∀ p, v p = v (0,false)) := by
-  have two : (∀ p, v (advance (advance p)) = v p) ↔
-      ∀ n b, v (n,b) = v (0,b) := by
-    constructor
-    · intro h n b
-      induction n with
-      | zero => rfl
-      | succ n ih => cases b <;> exact (h (n,_)).trans ih
-    · rintro h ⟨n,b⟩
-      cases b
-      · exact (h (n+1) false).trans (h n false).symm
-      · exact (h (n+1) true).trans (h n true).symm
-  refine ⟨two, ?_⟩
-  constructor
-  · rintro h ⟨n,b⟩
-    have eq := two.mp (fun p => (h (advance p)).trans (h p)) n b
-    cases b
-    · exact eq
-    · exact eq.trans (h (0,false))
-  · exact fun h p => (h _).trans (h p).symm
+  · intro f h
+    obtain ⟨i,iInf,g⟩ := fin f h
+    exact ⟨i,iInf,asMoments i f g⟩
+  · intro i h
+    obtain ⟨f,fFin,g⟩ := inf i h
+    exact ⟨f,fFin,(asMoments i f g).2,(asMoments i f g).1⟩
 
 end PhilosophyLean.HegelLogic.ReturnAndLimit
 
 namespace PhilosophyLean.HegelLogic.OneAndMany
-open PhilosophyLean.HegelLogic.ReturnAndLimit
 
-variable {X D F Y : Type}
+/-! ## 一与多，排斥与吸引 -/
 
-/- GW 11，86–90，兼看74、77、82、253。用每个环节所归的一体归整
-各环节。u x 是环节所归的一体，和标记位置 x 采用同一类型只为能复用
-前文的反思检验。先检验同一体内各环节的判读能否保持，
-再检验原有位置可否恢复。并不先要求每一位置就是一独立存在的东西。 -/
-theorem forOneReading (u : X → X) (whole : X → Prop)
-    (produced : ∀ y, whole y ↔ ∃ x, u x = y)
-    (stable : ∀ x, u (u x) = u x) (read : X → D) :
-    (∀ x y, u x = u y → read x = read y) ↔
-      ∀ x, read x = read (u x) := by
-  have fixed := (producedAndStable u whole).mp ⟨produced,stable⟩
-  constructor
-  · intro h x
-    exact h _ _ ((fixed.1 _).mp (fixed.2 x)).symm
-  · intro h x y same
-    exact (h x).trans ((congrArg read same).trans (h y).symm)
+/-- GW 11, 87–88. The two clauses present a philosophical gloss on the question about quality.
+Their shared x captures the point of the example. -/
+theorem whatKindOfThing :
+    ∀ (X Q : Type) (asksFor determinationOf forOne : Q → X → Prop), (∀ (q : Q) (x : X), (asksFor q
+      x) → (determinationOf q x)) → (∀ (q : Q) (x : X), (asksFor q x) → (forOne q x)) → (∀ (x :
+      X), (∃ (q : Q), (asksFor q x)) → (∃ (q : Q), (determinationOf q x) ∧ (forOne q x))) := by
+  intro X Q asksFor determinationOf forOne ofThing forThing x h
+  obtain ⟨q,a⟩ := h
+  exact ⟨q,ofThing q x a,forThing q x a⟩
 
-/-- GW 11，88–90。即使每个环节各归于某一整体，若又要求由所归的
-整体逐个恢复环节的位置，结果会把不同环节混同。反向也成立。
-这里所失只指位置，并非主张黑格尔抹去了环节的区分。 -/
-theorem separatePositions (u : X → X) (stable : ∀ x, u (u x) = u x) :
-    (∃ identify : {y : X // ∃ x, u x = y} → X,
-      ∀ x, identify (achieved u x) = x) ↔ ∀ x, u x = x := by
-  change (∃ identify : {y : X // ∃ x, u x = y} → X,
-      ∀ x, identify (achieved u x) = id x) ↔ _
-  rw [presupposedByReturn]
-  constructor
-  · exact fun h x => h (u x) x (stable x)
-  · exact fun h x y same => (h x).symm.trans (same.trans (h y))
+/-- GW 11, 88, 90. The last premise states the positive reading of the other which is present
+without a separate existence. The absence of a limit supplies the negative step. -/
+theorem noIndependentOtherForTheInfinite :
+    ∀ (X : Type) (infinite independentExistence : X → Prop) (otherFor limits sublatedIn : X → X →
+      Prop), (∀ (x y : X), (otherFor y x) → (independentExistence y) → (limits y x)) → (∀ (x : X),
+      (infinite x) → (∀ (y : X), ¬limits y x)) → (∀ (x y : X), (otherFor y x) →
+      ¬independentExistence y → (sublatedIn y x)) → (∀ (x y : X), (infinite x) → (otherFor y x) →
+      ¬independentExistence y ∧ (sublatedIn y x)) := by
+  intro X infinite independentExistence otherFor limits sublatedIn bound free kept x y i o
+  have n : ¬independentExistence y := fun d => free x i y (bound x y o d)
+  exact ⟨n,kept x y o n⟩
 
-/-- GW 11，88–91、95。对照两种结构。一个整体内可有两个位置，
-也可给每个位置一个独立整体。两种安排在原有规定下无从区分。
-前者仍能另加关于环节的判断，故位置差异不等于多个独立的一。 -/
-theorem sameMarksDifferentWholes :
-    ∃ (v : Bool → Unit → Prop) (u w : Bool → Bool),
-      (∀ x y, SameContent (v x) (v y)) ∧
-      (∀ x, u (u x) = u x ∧ w (w x) = w x) ∧
-      u true = u false ∧ w true ≠ w false ∧
-      ¬ ByContent v (fun x => w x = w true) := by
-  let v : Bool → Unit → Prop := fun _ _ => True
-  refine ⟨v,fun _ => false,id,fun _ _ _ => Iff.rfl,fun _ => ⟨rfl,rfl⟩,
-    rfl,by decide,?_⟩
-  exact ruleNeedsMore (x := true) (y := false) (fun _ => Iff.rfl) rfl (by decide)
+/-- GW 11, 91–92. The initial premise takes over the identification of the negation on page 92. It
+does not identify the one with the void without qualification. -/
+theorem oneAndVoidAsTheSameNegation :
+    ∀ (X N : Type) (asBeing asNonBeing hasNegation : X → N → Prop) (one void : X), (∃ (n : N),
+      (asBeing one n) ∧ (asNonBeing void n)) → (∀ (x : X) (n : N), (asBeing x n) ∨ (asNonBeing x
+      n) → (hasNegation x n)) → (∃ (n : N), (hasNegation one n) ∧ (hasNegation void n) ∧ (asBeing
+      one n) ∧ (asNonBeing void n)) := by
+  intro X N asBeing asNonBeing hasNegation one void both form
+  obtain ⟨n,b,v⟩ := both
+  exact ⟨n,form one n (.inl b),form void n (.inr v),b,v⟩
 
-/- GW 11，92–93。空不是最初的纯无。附注另问，允许物移入的空
-能否说明运动由何发生？用 entry 记有空位，用 moved 记实际移动。
-把“根据”暂按足以产生该结果来检验，黑格尔说的自运动还强于此。 -/
-theorem roomIsNotMotion :
-    ∃ entry moved : Bool × Bool → Prop, Requires moved entry ∧
-      (∃ x, moved x) ∧ (∃ x, ¬ entry x) ∧
-      ¬ ByContent (fun x (_ : Unit) => entry x) moved := by
-  let openPlace := fun x : Bool × Bool => x.1 = true
-  let moving := fun x : Bool × Bool => openPlace x ∧ x.2 = true
-  refine ⟨openPlace,moving,fun _ h => h.1,⟨(true,true),rfl,rfl⟩,
-    ⟨(false,true),Bool.false_ne_true⟩,?_⟩
-  exact ruleNeedsMore (x := (true,true)) (y := (true,false))
-    (fun _ => Iff.rfl) ⟨rfl,rfl⟩ (fun h => Bool.false_ne_true h.2)
+/-- GW 11, 93. The last premise is a requirement on an explanation of motion in this passage. The
+further interpretation of the void as negativity belongs to Hegel’s own assessment of atomism. -/
+theorem theVoidAsSourceOfMotion :
+    ∀ (A S : Type) (movesInto : A → S → Prop) (empty : S → Prop) (motionPresupposed
+      accountsForOrigin : A → Prop), (∀ (a : A) (s : S), (movesInto a s) → (empty s)) → (∀ (a :
+      A), (∃ (s : S), (movesInto a s)) → (motionPresupposed a)) → (∀ (a : A), (accountsForOrigin
+      a) → ¬motionPresupposed a) → (∀ (a : A), (∃ (s : S), (movesInto a s)) → (∃ (s : S), (empty
+      s) ∧ (movesInto a s)) ∧ ¬accountsForOrigin a) := by
+  intro A S movesInto empty motionPresupposed accountsForOrigin free assumes requires a h
+  obtain ⟨s,m⟩ := h
+  exact ⟨⟨s,free a s m,m⟩,fun g => requires a g (assumes a ⟨s,m⟩)⟩
 
-/- GW 11，94–97。一仍然成为一。暂令被排斥者与出发者具有同一组
-质的规定，但占不同位置。仅当没有单独占据一组规定的位置，才处处
-找得到这样的被排斥者。异位与规定相同分别是两个条件。 -/
-def apart (v : X → F → Prop) (x y : X) :=
-  x ≠ y ∧ SameContent (v x) (v y)
+/-- GW 11, 92, 94. Sameness concerns the determination one. No premise identifies the immediate
+ones with one another as individuals. -/
+theorem whatIsRepelledIsAgainOne :
+    ∀ (X : Type) (one : X → Prop) (repelsFromItself hasSameDetermination passesIntoOpposite : X →
+      X → Prop), (∀ (x y : X), (one x) → (repelsFromItself x y) → (one y)) → (∀ (x y : X), (one x)
+      → (one y) → (hasSameDetermination x y)) → (∀ (x y : X), (passesIntoOpposite x y) →
+      ¬hasSameDetermination x y) → (∀ (x y : X), (one x) → (repelsFromItself x y) → (one y) ∧
+      ¬passesIntoOpposite x y) := by
+  intro X one repelsFromItself hasSameDetermination passesIntoOpposite again same opposite x y h r
+  have a := again x y h r
+  exact ⟨a,fun p => opposite x y p (same x y h a)⟩
 
-theorem outwardWhen (v : X → F → Prop) :
-    (∀ x, ∃ y, apart v x y) ↔
-    ¬ ∃ x, ∀ y, SameContent (v x) (v y) → x = y := by
-  constructor
-  · rintro h ⟨x,alone⟩
-    obtain ⟨y,ne,eq⟩ := h x
-    exact ne (alone y eq)
-  · intro no x
-    apply Classical.byContradiction
-    intro none
-    exact no ⟨x,fun y eq => Classical.byContradiction (fun ne => none ⟨y,ne,eq⟩)⟩
+/-- GW 11, 94–95. The first premise states the source of plurality. The second marks the initial
+abstraction of the immediate ones before Hegel turns to reciprocal repulsion. -/
+theorem pluralityInSelfRepulsion :
+    ∀ (X : Type) (one generatesPlurality : X → Prop) (otherImmediateOne limits isForAnother : X →
+      X → Prop), (∀ (x : X), (one x) → (generatesPlurality x)) → (∀ (x y : X), (otherImmediateOne
+      y x) → ¬isForAnother x y) → (∀ (x y : X), (limits y x) → (isForAnother x y)) → (∀ (x : X),
+      (one x) → (generatesPlurality x) ∧ (∀ (y : X), (otherImmediateOne y x) → ¬limits y x)) := by
+  intro X one generatesPlurality otherImmediateOne limits isForAnother fromItself apart relation x h
+  exact ⟨fromItself x h,fun y other l => apart x y other (relation x y l)⟩
 
-/-- GW 11，89、94–96。给定两个被排斥的位置，可以经对方返回，
-却不能仅按规定判定哪一个是本位。另外，经对方返回也可能成立于
-只有两项的结构，不能由此得到任意多个一。 -/
-theorem returnWithoutName {v : X → F → Prop} {x y : X} (p : apart v x y) :
-    (Through (apart v) (apart v) x x ∧ Through (apart v) (apart v) y y) ∧
-      ¬ ByContent v (fun t => t = x) :=
-  ⟨reciprocal p ⟨p.1.symm,fun i => (p.2 i).symm⟩,
-    ruleNeedsMore p.2 rfl p.1.symm⟩
+/-- GW 11, 96. The argument needs the two determinations together. Self-repulsion is read as
+exclusion of another only after they have been brought together in the same term. -/
+theorem theRepelledOneAsOther :
+    ∀ (X : Type) (immediateOne : X → Prop) (repelsFromItself isNonBeingOf otherOne excludes : X →
+      X → Prop), (∀ (x y : X), (repelsFromItself x y) → (immediateOne y) ∧ (isNonBeingOf y x)) →
+      (∀ (x y : X), (immediateOne y) → (isNonBeingOf y x) → (otherOne y x)) → (∀ (x y : X),
+      (repelsFromItself x y) → (otherOne y x) → (excludes x y)) → (∀ (x : X), (∃ (y : X),
+      (repelsFromItself x y)) → (∃ (y : X), (immediateOne y) ∧ (otherOne y x) ∧ (excludes x y))) := by
+  intro X immediateOne repelsFromItself isNonBeingOf otherOne excludes both other external x h
+  obtain ⟨y,r⟩ := h
+  obtain ⟨i,n⟩ := both x y r
+  have o := other x y i n
+  exact ⟨y,i,o,external x y r o⟩
 
-/-- GW 11，94–97。仅有一处时仍可有自相关。两处时即使每处能向外
-排斥并回到自身，也没有第三处。无穷扩展的要求不能来自这些条件。 -/
-theorem extentOfPlurality :
-    (∃ v : Unit → Unit → Prop, ∀ x y, ¬ apart v x y) ∧
-    ∃ v : Bool → Unit → Prop, (∀ x, Through (apart v) (apart v) x x) ∧
-      ¬ ∃ a b c, apart v a b ∧ apart v b c ∧ apart v a c := by
-  let v : Bool → Unit → Prop := fun _ _ => True
-  refine ⟨⟨fun _ _ => True,fun x y p => p.1 (Subsingleton.elim x y)⟩,v,?_,?_⟩
-  · intro x
-    have p : apart v x (!x) := ⟨by cases x <;> decide,fun _ => Iff.rfl⟩
-    exact (returnWithoutName p).1.1
-  · rintro ⟨a,b,c,h,k,l⟩
-    cases a <;> cases b <;> cases c <;> first
-      | exact h.1 rfl
-      | exact k.1 rfl
-      | exact l.1 rfl
+/-- GW 11, 96–97. The first premise is restricted to reciprocal exclusion. The reversal of
+arguments in the second records whose being for another is at issue. -/
+theorem howEachOneBecomesForAnother :
+    ∀ (X : Type) (excludes forAnother : X → X → Prop), (∀ (x y : X), (excludes x y) → (excludes y
+      x)) → (∀ (x y : X), (excludes x y) → (forAnother y x)) → (∀ (x y : X), (excludes x y) →
+      (forAnother x y) ∧ (forAnother y x)) := by
+  intro X excludes forAnother reciprocal sets x y h
+  exact ⟨sets y x (reciprocal x y h),sets x y h⟩
 
-/- GW 11，96–98。r x y 说 x 把 y 置为只对别的一而有。把对方的
-处置在本位仍有效，暂解释为没有由本位反向排斥。这一区分依第97页
-第21–29行。并未把已发生的处置改作未发生。 -/
-def leftStanding (r : X → X → Prop) (x y : X) := r y x ∧ ¬ r x y
+/-- GW 11, 97. The positive relations come from reciprocal exclusion. Cancellation in the one’s
+self-relation is a further textual premise, indexed by the same other in each case. -/
+theorem forAnotherInTheOtherAndSublatedAtHome :
+    ∀ (X : Type) (excludes forAnother cancelsInItself : X → X → Prop), (∀ (x y : X), (excludes x
+      y) → (excludes y x)) → (∀ (x y : X), (excludes x y) → (forAnother y x)) → (∀ (x y : X),
+      (excludes x y) → (forAnother x y) → (cancelsInItself x y)) → (∀ (x y : X), (excludes x y) →
+      ((forAnother x y) ∧ (cancelsInItself x y)) ∧ ((forAnother y x) ∧ (cancelsInItself y x))) := by
+  intro X excludes forAnother cancelsInItself reciprocal sets cancels x y h
+  obtain ⟨a,b⟩ := howEachOneBecomesForAnother X excludes forAnother reciprocal sets x y h
+  exact ⟨⟨a,cancels x y h a⟩,⟨b,cancels y x (reciprocal x y h) b⟩⟩
 
-theorem reciprocalCancellation (r : X → X → Prop) :
-    (∀ x y, ¬ leftStanding r x y) ↔ ∀ x y, r x y → r y x := by
-  constructor
-  · intro h x y xy
-    exact Classical.byContradiction (fun no => h y x ⟨xy,no⟩)
-  · exact fun h x y witness => witness.2 (h y x witness.1)
+/-- GW 11, 97–98. The last premise gives the meaning assigned here to repulsion of repulsion. It
+is a relation between the same ones that excluded each other. -/
+theorem repulsionOfRepulsion :
+    ∀ (X : Type) (excludes forAnother cancelsInItself attracts : X → X → Prop), (∀ (x y : X),
+      (excludes x y) → (excludes y x)) → (∀ (x y : X), (excludes x y) → (forAnother y x)) → (∀ (x
+      y : X), (excludes x y) → (forAnother x y) → (cancelsInItself x y)) → (∀ (x y : X),
+      (forAnother x y) → (cancelsInItself x y) → (attracts x y)) → (∀ (x y : X), (excludes x y) →
+      (attracts x y) ∧ (attracts y x)) := by
+  intro X excludes forAnother cancelsInItself attracts reciprocal sets cancels attraction x y h
+  obtain ⟨⟨a,c⟩,⟨b,d⟩⟩ := forAnotherInTheOtherAndSublatedAtHome X excludes forAnother cancelsInItself reciprocal sets cancels x y h
+  exact ⟨attraction x y a c,attraction y x b d⟩
 
-/-- GW 11，97。若同一事态在同一关系中既必须发生又被排除，
-则找不到任何排斥。分开“在别的一那里”与“在自己这里尚有效”
-即可同时保留实际的排斥与对其效力的取消。 -/
-theorem twoRespects (r : X → X → Prop) (returns : ∀ x y, r x y → r y x)
-    {a b : X} (ab : r a b) :
-    (∃ x y, r y x ∧ ¬ leftStanding r x y) ∧ ¬ (∀ x y, r y x → ¬ r x y) :=
-  ⟨⟨b,a,ab,(reciprocalCancellation r).mpr returns b a⟩,
-    fun h => h b a ab (returns a b ab)⟩
+/-- GW 11, 99–100. The moments here are the immediate ones as sublated in the return. The
+continuity premise expresses the interpretation Hegel gives to this coming together on page 100. -/
+theorem theOneThatReturnsFromMany :
+    ∀ (X : Type) (returnsFromMany attractingOne immediateOnly continuous : X → Prop) (momentIn : X
+      → X → Prop), (∀ (x : X), (attractingOne x) → (returnsFromMany x)) → (∀ (x : X),
+      (returnsFromMany x) → (∃ (y : X), (momentIn y x))) → (∀ (x : X), (immediateOnly x) → (∀ (y :
+      X), ¬momentIn y x)) → (∀ (x : X), (returnsFromMany x) → (continuous x)) → (∀ (x : X),
+      (attractingOne x) → (continuous x) ∧ ¬immediateOnly x ∧ (∃ (y : X), (momentIn y x))) := by
+  intro X returnsFromMany attractingOne immediateOnly continuous momentIn returns keeps simple joins x a
+  have r := returns x a
+  obtain ⟨y,m⟩ := keeps x r
+  exact ⟨joins x r,fun i => simple x i y m,y,m⟩
 
-/- GW 11，98–102。诸一原无可据以优待其一的差别。
-把理由不能只来自编号的要求加强为交换任意两个编号时判定不变。
-只需有限次交换，不要求 X 有限。位置可判等是此处编写换位的方便。 -/
-variable [DecidableEq X]
+/-- GW 11, 100, 102. The difference would have to precede the relation of attraction. The proof
+uses classical reasoning to pass from the impossibility of a non-attracting one to attraction by
+each. -/
+theorem allOnesEquallyAttract :
+    ∀ (X : Type) (one attracts : X → Prop) (immediateDifference : X → X → Prop), (∀ (x y : X),
+      (one x) → (one y) → (attracts x) → ¬attracts y → (immediateDifference x y)) → (∀ (x y : X),
+      (one x) → (one y) → ¬immediateDifference x y) → (∃ (x : X), (one x) ∧ (attracts x)) → (∀ (y
+      : X), (one y) → (attracts y)) := by
+  intro X one attracts immediateDifference needs none existsOne y hy
+  obtain ⟨x,hx,a⟩ := existsOne
+  exact Classical.byContradiction (fun h => none x y hx hy (needs x y hx hy a h))
 
-def switch (a b z : X) : X :=
-  if z = a then b else if z = b then a else z
+/-- GW 11, 100–101. The conclusion uses the characterization of preservation on page 101. It
+concerns the many as themselves attracting, rather than a persistence of their initial immediacy. -/
+theorem howTheManyArePreserved :
+    ∀ (X : Type) (one attracts preserved : X → Prop) (immediateDifference : X → X → Prop), (∀ (x y
+      : X), (one x) → (one y) → (attracts x) → ¬attracts y → (immediateDifference x y)) → (∀ (x y
+      : X), (one x) → (one y) → ¬immediateDifference x y) → (∃ (x : X), (one x) ∧ (attracts x)) →
+      (∀ (x : X), (one x) → (attracts x) → (preserved x)) → (∀ (x : X), (one x) → (attracts x) ∧
+      (preserved x)) := by
+  intro X one attracts preserved immediateDifference needs none existsOne kept x h
+  have a := allOnesEquallyAttract X one attracts immediateDifference needs none existsOne x h
+  exact ⟨a,kept x h a⟩
 
-theorem switchBack (a b z : X) : switch a b (switch a b z) = z := by
-  by_cases e : z = a
-  · subst z
-    by_cases h : b = a
-    · subst b; simp [switch]
-    · simp [switch,h]
-  · by_cases h : z = b
-    · subst z; simp [switch,e]
-    · simp [switch,e,h]
+/-- GW 11, 101. The two premises about the other give one common determination. Hegel next
+considers the being for another which the first one itself receives. -/
+theorem whatExclusionDoes :
+    ∀ (X : Type) (repels attracts excludes preservesItselfAgainst setsAsBeingForAnother : X → X →
+      Prop), (∀ (x y : X), (repels x y) → (excludes x y)) → (∀ (x y : X), (excludes x y) →
+      (setsAsBeingForAnother x y)) → (∀ (x y : X), (attracts x y) → (preservesItselfAgainst x y))
+      → (∀ (x y : X), (preservesItselfAgainst x y) → (setsAsBeingForAnother x y)) → (∀ (x y : X),
+      (repels x y) ∨ (attracts x y) → (setsAsBeingForAnother x y)) := by
+  intro X repels attracts excludes preservesItselfAgainst setsAsBeingForAnother rep exclude att preserve x y h
+  exact h.elim (fun r => exclude x y (rep x y r)) (fun a => preserve x y (att x y a))
 
-theorem switchDistinct (a b : X) {x y : X} (ne : x ≠ y) :
-    switch a b x ≠ switch a b y := by
-  intro e
-  apply ne
-  exact (switchBack a b x).symm.trans
-    ((congrArg (switch a b) e).trans (switchBack a b y))
+/-- GW 11, 101. The two conclusions concern different terms. The one sets a determination in the
+other and sublates what is thereby set in itself. -/
+theorem whatTheOneCancelsInItself :
+    ∀ (X : Type) (repels attracts excludes preservesItselfAgainst setsAsBeingForAnother
+      cancelsItsOwnBeingForAnother : X → X → Prop), (∀ (x y : X), (repels x y) → (excludes x y)) →
+      (∀ (x y : X), (excludes x y) → (setsAsBeingForAnother x y)) → (∀ (x y : X), (attracts x y) →
+      (preservesItselfAgainst x y)) → (∀ (x y : X), (preservesItselfAgainst x y) →
+      (setsAsBeingForAnother x y)) → (∀ (x y : X), (repels x y) → (cancelsItsOwnBeingForAnother x
+      y)) → (∀ (x y : X), (attracts x y) → (cancelsItsOwnBeingForAnother x y)) → (∀ (x y : X),
+      (repels x y) ∨ (attracts x y) → (setsAsBeingForAnother x y) ∧ (cancelsItsOwnBeingForAnother
+      x y)) := by
+  intro X repels attracts excludes preservesItselfAgainst setsAsBeingForAnother cancelsItsOwnBeingForAnother rep exclude att preserve cancelR cancelA x y h
+  have prior := whatExclusionDoes X repels attracts excludes preservesItselfAgainst setsAsBeingForAnother rep exclude att preserve x y h
+  exact ⟨prior,h.elim (cancelR x y) (cancelA x y)⟩
 
-def anonymous (p : X → Prop) := ∀ a b x, p x ↔ p (switch a b x)
-def uniform (r : X → X → Prop) :=
-  ∀ a b x y, r x y ↔ r (switch a b x) (switch a b y)
+/-- GW 11, 101. The middle premise is Hegel’s explicit inclusion of all the ones. The conclusion
+concerns the status of this one as an immediate one. -/
+theorem theOneIncludedAmongTheMany :
+    ∀ (X : Type) (one amongMany sublated resultOfAttraction : X → Prop), (∀ (x : X),
+      (resultOfAttraction x) → (one x)) → (∀ (x : X), (one x) → (amongMany x)) → (∀ (x : X),
+      (amongMany x) → (sublated x)) → (∀ (x : X), (resultOfAttraction x) → (amongMany x) ∧
+      (sublated x)) ∧ ¬(∃ (x : X), (resultOfAttraction x) ∧ ¬sublated x) := by
+  intro X one amongMany sublated resultOfAttraction becomes allOnes cancel
+  have included : ∀ x, resultOfAttraction x → amongMany x ∧ sublated x := by
+    intro x r
+    have m := allOnes x (becomes x r)
+    exact ⟨m,cancel x m⟩
+  exact ⟨included,fun ⟨x,r,n⟩ => n (included x r).2⟩
 
-/-- GW 11，98–100。只要有一个吸引者且根据不随换名而变，每个
-位置都如此。此处不给存在作担保，也没有挑出一个特殊位置。 -/
-theorem allCenters {center : X → Prop} (equal : anonymous center)
-    (existsOne : ∃ x, center x) : ∀ x, center x := by
-  obtain ⟨x,hx⟩ := existsOne
-  intro y
-  have h := (equal x y x).mp hx
-  simpa [switch] using h
+/-- GW 11, 101–102. The second premise is restricted to the positing of this being for another. It
+supplies the inference from the fate of a determination to that of the act. -/
+theorem howAttractionSublatesItsOwnAct :
+    ∀ (A Q : Type) (attraction : A → Prop) (posits sublates : A → Q → Prop) (sublatesAct : A → A →
+      Prop), (∀ (a : A), (attraction a) → (∃ (q : Q), (posits a q) ∧ (sublates a q))) → (∀ (a b :
+      A) (q : Q), (sublates a q) → (posits b q) → (sublatesAct a b)) → (∀ (a : A), (attraction a)
+      → (sublatesAct a a)) := by
+  intro A Q attraction posits sublates sublatesAct both act a h
+  obtain ⟨q,p,s⟩ := both a h
+  exact act a a q s p
 
-/-- GW 11，98–100。若把“一个一”理解成有且仅有一个旧位置成为
-中心，则在实际有多个一时，至少有一次换位会改变判定。 -/
-theorem noPrivilegedCenter {center : X → Prop} {x y : X} (ne : x ≠ y)
-    (unique : ∃ c, center c ∧ ∀ d, center d → d = c) : ¬ anonymous center := by
-  intro equal
-  obtain ⟨c,hc,alone⟩ := unique
-  have h := allCenters equal ⟨c,hc⟩
-  exact ne ((alone x (h x)).trans (alone y (h y)).symm)
+/-- GW 11, 102–104. This is Hegel’s reconstruction of Kant. The third premise denies matter under
+repulsion without attraction. The direction of inference is from matter to the forces, with a
+classical step for attraction. -/
+theorem inferringTheForcesFromGivenMatter :
+    ∀ (X : Type) (matter impenetrable repulsion attraction : X → Prop), (∀ (x : X), (matter x) →
+      (impenetrable x)) → (∀ (x : X), (impenetrable x) → (repulsion x)) → (∀ (x : X), (repulsion
+      x) → ¬attraction x → ¬matter x) → (∀ (x : X), (matter x) → (repulsion x) ∧ (attraction x)) := by
+  intro X matter impenetrable repulsion attraction touch rep alone x m
+  have r := rep x (touch x m)
+  exact ⟨r,Classical.byContradiction (fun no => alone x r no m)⟩
 
-/-- GW 11，96、100–102。先把起点换到目标起点，然后交换余下的
-端点。第二换位保留第一结果。这就把一个异位见证推广到任意异位对，
-无需另假设处处排斥。 -/
-theorem allPairs {r : X → X → Prop} (symm : uniform r)
-    {a b : X} (ne : a ≠ b) (h : r a b) {x y : X} (xy : x ≠ y) : r x y := by
-  let z := switch a x b
-  have xz : x ≠ z := by
-    have d := switchDistinct a x ne
-    simpa [z,switch] using d
-  have one : r x z := by
-    have s := (symm a x a b).mp h
-    simpa [z,switch] using s
-  have two := (symm z y x z).mp one
-  simpa [switch,xz,xy] using two
+/-- GW 11, 104. The third premise is Hegel’s proposal that extension and cohesion make attraction
+as available to reflection as impenetrability makes repulsion. -/
+theorem extensionAndCohesionAlsoPerceived :
+    ∀ (X : Type) (perceivedMatter perceivedImpenetrability perceivedExtension perceivedCohesion
+      repulsion attraction : X → Prop), (∀ (x : X), (perceivedMatter x) →
+      (perceivedImpenetrability x) ∧ (perceivedExtension x) ∧ (perceivedCohesion x)) → (∀ (x : X),
+      (perceivedImpenetrability x) → (repulsion x)) → (∀ (x : X), (perceivedExtension x) →
+      (perceivedCohesion x) → (attraction x)) → (∀ (x : X), (perceivedMatter x) → (repulsion x) ∧
+      (attraction x)) := by
+  intro X perceivedMatter perceivedImpenetrability perceivedExtension perceivedCohesion repulsion attraction senses rep att x m
+  obtain ⟨i,e,c⟩ := senses x m
+  exact ⟨rep x i,att x e c⟩
 
-/-- GW 11，96–102。若一项异位排斥有见证，不允许自身排斥同一位置，
-则交换不变性恰足以得到排斥关系就是异位。此处相互排斥已在位置层面，
-不能反过来解释94页何以自我排斥。 -/
-theorem exclusionCriterion (r : X → X → Prop) (off : ∀ x, ¬ r x x)
-    (witness : ∃ a b, r a b) :
-    uniform r ↔ ∀ x y, r x y ↔ x ≠ y := by
-  obtain ⟨a,b,h⟩ := witness
-  have ne : a ≠ b := by rintro rfl; exact off a h
-  constructor
-  · intro eq x y
-    exact ⟨fun k e => off y (e ▸ k),allPairs eq ne h⟩
-  · intro rule a b x y
-    rw [rule,rule]
-    exact ⟨switchDistinct a b,fun k e => k (congrArg (switch a b) e)⟩
+/-- GW 11, 105–106. The collapse premise belongs to the spatial picture considered by Hegel. The
+conclusion uses classical reasoning and retains the very part that was given apart from the
+centre. -/
+theorem distinctPartsWithinTheSphereOfAttraction :
+    ∀ (X P : Type) (attracted repelled : X → Prop) (place : X → P) (centre : P), (∀ (x : X),
+      (attracted x) → ¬repelled x → (place x) = centre) → (∃ (x : X), (attracted x) ∧ (place x) ≠
+      centre) → (∃ (x : X), (attracted x) ∧ (place x) ≠ centre ∧ (repelled x)) := by
+  intro X P attracted repelled place centre collapse separate
+  obtain ⟨x,a,n⟩ := separate
+  exact ⟨x,a,n,Classical.byContradiction (fun h => n (collapse x a h))⟩
 
-/-- GW 11，100–102。把吸引读成合并位置时，若合并结果中的“同组”
-不随换名而变，只要确实合并过任意两个异位，就必须把所有位置归在
-同一组。若没有这种见证，逐一保留也满足交换不变。 -/
-theorem grouping (group : X → Y) (neutral : uniform (fun a b => group a = group b)) :
-    (∀ x y, group x = group y → x = y) ∨ (∀ x y, group x = group y) := by
-  by_cases merged : ∃ a b, a ≠ b ∧ group a = group b
-  · obtain ⟨a,b,ne,h⟩ := merged
-    right
-    intro x y
-    by_cases eq : x = y
-    · exact congrArg group eq
-    · exact allPairs neutral ne h eq
-  · exact Or.inl (fun x y h => Classical.byContradiction (fun ne => merged ⟨x,y,ne,h⟩))
+/-- GW 11, 106–107. The first two premises report the account Hegel is examining. The other two
+read empty space in terms of the earlier logical relation of the ones. -/
+theorem actingAcrossEmptySpace :
+    ∀ (X : Type) (attraction repulsion leavesSpaceEmpty fillsSpace maintainsNegativeRelation
+      removesNegativeRelation : X → Prop), (∀ (x : X), (attraction x) → (leavesSpaceEmpty x)) → (∀
+      (x : X), (repulsion x) → (fillsSpace x)) → (∀ (x : X), (leavesSpaceEmpty x) →
+      (maintainsNegativeRelation x)) → (∀ (x : X), (fillsSpace x) → (removesNegativeRelation x)) →
+      (∀ (x : X), (attraction x) → (maintainsNegativeRelation x)) ∧ (∀ (x : X), (repulsion x) →
+      (removesNegativeRelation x)) := by
+  intro X attraction repulsion leavesSpaceEmpty fillsSpace maintainsNegativeRelation removesNegativeRelation leaves fills negative gone
+  exact ⟨fun x a => negative x (leaves x a),fun x r => gone x (fills x r)⟩
 
-/-- GW 11，100–102。若把吸引也解释成一个异位关系，而且有与排斥
-完全对称的限制，二者必然同延。另一方面，全同组的解释包含同位对，
-虽一样不受位置标签影响，却与排斥异延。可见把吸引也当作严格异位
-关系是实质补设。 -/
-theorem identityCost {r s : X → X → Prop} (hr : uniform r) (hs : uniform s)
-    (ir : ∀ x, ¬ r x x) (is : ∀ x, ¬ s x x)
-    (er : ∃ a b, r a b) (es : ∃ a b, s a b) :
-    (∀ x y, r x y ↔ s x y) ∧
-    ∃ t : X → X → Prop, uniform t ∧ (∀ x y, t x y) ∧ ¬ ∀ x y, r x y ↔ t x y := by
-  have a := (exclusionCriterion r ir er).mp hr
-  have b := (exclusionCriterion s is es).mp hs
-  obtain ⟨x,_,_⟩ := er
-  exact ⟨fun i j => (a i j).trans (b i j).symm,
-    fun _ _ => True,fun _ _ _ _ => Iff.rfl,fun _ _ => trivial,
-    fun eq => ir x ((eq x x).mpr trivial)⟩
+/-- GW 11, 107. The two accounts are assumed on Hegel’s testimony. No orbital dynamics is supplied
+on this page to establish their equal admissibility. -/
+theorem contraryAssignmentsOfTheIncreasingForce :
+    ∀ (E F : Type) (explainsUnequalSpeed : E → Prop) (increases decreases : E → F → Prop) (a b :
+      E) (centripetal centrifugal : F), (∀ (e : E) (f : F), (increases e f) → ¬decreases e f) →
+      (explainsUnequalSpeed a) → (explainsUnequalSpeed b) → (increases a centripetal) → (decreases
+      a centrifugal) → (increases b centrifugal) → (decreases b centripetal) → ¬(∀ (e : E),
+      (explainsUnequalSpeed e) → (increases e centripetal)) ∧ ¬(∀ (e : E), (explainsUnequalSpeed
+      e) → (increases e centrifugal)) ∧ a ≠ b ∧ centripetal ≠ centrifugal := by
+  intro E F explainsUnequalSpeed increases decreases a b centripetal centrifugal conflict ea eb ia da ib db
+  exact ⟨fun h => conflict b centripetal (h b eb) db,fun h => conflict a centrifugal (h a ea) da,fun eq => conflict a centrifugal (eq.symm ▸ ib) da,fun eq => conflict a centripetal ia (eq.symm ▸ da)⟩
 
+/-- GW 11, 109–110. The predicates name the uses of this land contrasted in Hegel’s example. Their
+exclusion is local to a change described as the field becoming a meadow or a forest. -/
+theorem theFieldAfterItsBoundaryIsMoved :
+    ∀ (X : Type) (field meadow forest : X → Prop) (altersExtentOnly : X → X → Prop), (∀ (x y : X),
+      (field x) → (altersExtentOnly x y) → (field y)) → (∀ (y : X), (meadow y) ∨ (forest y) →
+      ¬field y) → (∀ (x y : X), (field x) → (meadow y) ∨ (forest y) → ¬altersExtentOnly x y) := by
+  intro X field meadow forest altersExtentOnly remains changed x y f h a
+  exact changed y h (remains x y f a)
 
-/- GW 11，102–104。以下按黑格尔在附注中转述的论证，不径作康德的
-原句。若物质须有排斥，单有排斥又不能构成物质，则凡物质兼有吸引。
-逆推物质的构成还要什么？先把缺失见证移到有两种力而无物质的场合。
-这只检验共现条件，连充分条件也不会直接给出产生的理由。 -/
-theorem analysisAndConstruction (matter repel draw : X → Prop)
-    (touch : Requires matter repel)
-    (alone : ∀ x, repel x → ¬ draw x → ¬ matter x) :
-    Requires matter (fun x => repel x ∧ draw x) ∧
-      (¬ SameContent matter (fun x => repel x ∧ draw x) ↔
-        ∃ x, repel x ∧ draw x ∧ ¬ matter x) := by
-  have both : Requires matter (fun x => repel x ∧ draw x) := fun x h =>
-    ⟨touch x h,Classical.byContradiction (fun no => alone x (touch x h) no h)⟩
-  refine ⟨both,?_⟩
-  constructor
-  · intro fail
-    apply Classical.byContradiction
-    intro none
-    exact fail (fun x => ⟨both x,fun h =>
-      Classical.byContradiction (fun no => none ⟨x,h.1,h.2,no⟩)⟩)
-  · rintro ⟨x,r,d,no⟩ all
-    exact no ((all x).mpr ⟨r,d⟩)
+/-- GW 11, 110. The variation is restricted to the range Hegel calls a more or less intense red.
+He supplies no numerical measure of that range. -/
+theorem aRedThatVariesInIntensity :
+    ∀ (X : Type) (red blue : X → Prop) (strongerRed weakerRed : X → X → Prop) (sample : X), (red
+      sample) → (∀ (x y : X), (red x) → (strongerRed x y) ∨ (weakerRed x y) → (red y)) → (∀ (x :
+      X), (blue x) → ¬red x) → (∀ (y : X), (strongerRed sample y) ∨ (weakerRed sample y) → (red y)
+      ∧ ¬blue y) := by
+  intro X red blue strongerRed weakerRed sample r remains distinct y h
+  have s := remains sample y r h
+  exact ⟨s,fun b => distinct y b s⟩
 
-/-- GW 11，103–104。一例有物质，一例只有排斥，另有一例两项条件
-齐备却没有物质。反例检验分析的推力，不断言存在这样的物理世界。 -/
-theorem jointNecessity :
-    ∃ m r d : Bool × Bool → Prop,
-      (∃ x, m x) ∧ (∃ y, r y ∧ ¬ d y) ∧ Requires m r ∧
-      (∀ x, r x → ¬ d x → ¬ m x) ∧ ¬ SameContent m (fun x => r x ∧ d x) := by
-  let m := fun p : Bool × Bool => p.1 = true ∧ p.2 = true
-  let r := fun p : Bool × Bool => p.1 = true ∨ p.2 = true
-  let d := fun p : Bool × Bool => p.2 = true
-  have must : Requires m r := fun _ h => Or.inl h.1
-  have alone : ∀ x, r x → ¬ d x → ¬ m x := fun _ _ no h => no h.2
-  exact ⟨m,r,d, ⟨(true,true),rfl,rfl⟩,⟨(true,false),Or.inl rfl,Bool.false_ne_true⟩,
-    must,alone,(analysisAndConstruction m r d must alone).2.mpr
-      ⟨(false,true),Or.inr rfl,rfl,fun h => Bool.false_ne_true h.1⟩⟩
+/-- GW 11, 110. The last two premises say how the use of a term in an explanation carries over its
+own definitional commitments. -/
+theorem greaterAndLessAlreadyUseMagnitude :
+    ∀ (D : Type) (uses presupposes : D → D → Prop) (definition increase decrease greater less
+      magnitude : D), ((uses definition increase) ∨ (uses definition decrease)) → (uses increase
+      greater) → (uses decrease less) → (uses greater magnitude) → (uses less magnitude) → (∀ (x y
+      : D), (uses x y) → (presupposes x y)) → (∀ (x y z : D), (uses x y) → (presupposes y z) →
+      (presupposes x z)) → ((presupposes increase magnitude) ∧ (presupposes decrease magnitude)) ∧
+      (presupposes definition magnitude) := by
+  intro D uses presupposes definition increase decrease greater less magnitude eitherUse g l gm lm direct through
+  have a := through increase greater magnitude g (direct greater magnitude gm)
+  have b := through decrease less magnitude l (direct less magnitude lm)
+  exact ⟨⟨a,b⟩,eitherUse.elim (fun h => through definition increase magnitude h a) (fun h => through definition decrease magnitude h b)⟩
 
-/-- GW 11，105–106。接触处相隔，吸引区内仍有可分的部分。
-若每一个未同中心重合的部分都只能由排斥而保持距离，内有排斥
-当且仅当有一部分未并到中心。正反方向的前提分列。 -/
-theorem distinctParts (inside repelled : X → Prop) (point : X → Y) (center : Y)
-    (collapse : ∀ x, inside x → ¬ repelled x → point x = center)
-    (keepsAway : ∀ x, inside x → repelled x → point x ≠ center) :
-    (∃ x, inside x ∧ repelled x) ↔ ∃ x, inside x ∧ point x ≠ center := by
-  constructor
-  · rintro ⟨x,h,r⟩
-    exact ⟨x,h,keepsAway x h r⟩
-  · rintro ⟨x,h,ne⟩
-    exact ⟨x,h,Classical.byContradiction (fun no => ne (collapse x h no))⟩
+/-- GW 11, 252–254. The premise about coincidence expresses Hegel's account of self-negating
+positing. Immanence refers to the immediate itself. The examples of reflective judgement occur in
+the subsequent remark. -/
+theorem externalReflectionAndItsBeginning :
+    ∀ (M D : Type) (beginsFrom positsAsOther negatesThisPositing coincidesWith immanentIn : M → D
+      → Prop), (∀ (m : M) (d : D), (beginsFrom m d) → (positsAsOther m d) ∧ (negatesThisPositing m
+      d)) → (∀ (m : M) (d : D), (positsAsOther m d) → (negatesThisPositing m d) → (coincidesWith m
+      d)) → (∀ (m : M) (d : D), (coincidesWith m d) → (immanentIn m d)) → (∀ (m : M) (d : D),
+      (beginsFrom m d) → (coincidesWith m d) ∧ (immanentIn m d)) := by
+  intro M D starts posits cancels agrees internal action same inside m d h
+  obtain ⟨p,n⟩ := action m d h
+  have c := same m d p n
+  exact ⟨c,inside m d c⟩
 
-/-- GW 11，105–106。给定两处一直不同，向中心的联系可不变。
-只改变“保持分离”的判读便足以使有无排斥不同。前证的塌缩假设
-不能从空间异位本身取得。 -/
-theorem distanceDoesNotNameForce :
-    ∃ (point : Bool → Bool) (attracted r s : Bool → Prop),
-      point false ≠ point true ∧ attracted true ∧
-      (∀ x, r x → point x ≠ point false) ∧ (∀ x, s x → point x ≠ point false) ∧
-      (∃ x, attracted x ∧ r x) ∧ ¬ ∃ x, attracted x ∧ s x := by
-  refine ⟨id,fun x => x = true,fun x => x = true,fun _ => False,
-    Bool.false_ne_true,rfl,?_,fun _ h => h.elim,⟨true,rfl,rfl⟩,?_⟩
-  · rintro _ rfl; decide
-  · rintro ⟨_,_,h⟩; exact h
+/-- GW 11, 255–257. Sublation in respect of positedness and subsistence through self-reflection
+are separately specified. Neither is treated as the logical negation of the other. -/
+theorem theTwoSidesOfReflectedDetermination :
+    ∀ (D : Type) (reflected posited reflectedIntoSelf sublated subsists hasOthernessWithin : D →
+      Prop), (∀ (d : D), (reflected d) → (posited d) ∧ (reflectedIntoSelf d)) → (∀ (d : D),
+      (posited d) → (sublated d)) → (∀ (d : D), (reflectedIntoSelf d) → (subsists d)) → (∀ (d :
+      D), (posited d) → (reflectedIntoSelf d) → (hasOthernessWithin d)) → (∀ (d : D), (reflected
+      d) → (sublated d) ∧ (subsists d) ∧ (hasOthernessWithin d)) := by
+  intro D reflected posited intoSelf sublated subsists within both suspended holds includes d h
+  obtain ⟨p,r⟩ := both d h
+  exact ⟨suspended d p,holds d r,includes d p r⟩
 
-/-- GW 11，107。若观测只取决于两种分量而且在交换分量后不变，
-则相反的增减趋势都合乎同一组观测。交换不变是这里检验的充分条件，
-没有把它当作行星运动规律。 -/
-theorem opposingTrends (observe : Nat → Nat → D)
-    (blind : ∀ a b, observe a b = observe b a)
-    {a b c d : Nat} (up : a < c) (down : d < b) :
-    ∃ a' b' c' d', observe a b = observe a' b' ∧ observe c d = observe c' d' ∧
-      c' < a' ∧ b' < d' :=
-  ⟨b,a,d,c,blind a b,blind c d,down,up⟩
-
-/- GW 11，108–110。田的边界改变仍可为田，若变成林地便另当别论。
-用 kind 表示所问的质；以 variations x y 表示获准的数量变化。不是
-所有变化都预先算作数量变化。下面检验给定变化所能支持的结论。
-不用“更多”或“更少”定义量。 -/
-inductive Linked (variations : X → X → Prop) : X → X → Prop where
-  | refl (x : X) : Linked variations x x
-  | edge {x y} : variations x y → Linked variations x y
-  | symm {x y} : Linked variations x y → Linked variations y x
-  | join {x y z} : Linked variations x y → Linked variations y z → Linked variations x z
-
-theorem preservedKind (variations : X → X → Prop) (kind : X → D) :
-    (∀ x y, variations x y → kind x = kind y) ↔
-    (∀ x y, Linked variations x y → kind x = kind y) := by
-  constructor
-  · intro law x y path
-    induction path with
-    | refl => rfl
-    | edge h => exact law _ _ h
-    | symm _ ih => exact ih.symm
-    | join _ _ ih jk => exact ih.trans jk
-  · exact fun law x y link => law x y (.edge link)
-
-/-- GW 11，108–110。只靠给出的数量变化，能否迫使每种沿变化保持
-的判断在两项处相同？充要条件是有一条可正反走的有限链。逆向以
-“能从第一项到达”这一判断本身来检验。 -/
-theorem indifferentBoundary (variations : X → X → Prop) (x y : X) :
-    Linked variations x y ↔
-    ∀ p : X → Prop, (∀ a b, variations a b → (p a ↔ p b)) → (p x ↔ p y) := by
-  constructor
-  · intro path p invariant
-    have eq := (preservedKind variations p).mp
-      (fun a b h => propext (invariant a b h)) x y path
-    exact Iff.of_eq eq
-  · intro all
-    have keeps : ∀ a b, variations a b → (Linked variations x a ↔ Linked variations x b) :=
-      fun _ _ h => ⟨fun p => .join p (.edge h),fun p => .join p (.symm (.edge h))⟩
-    exact (all (Linked variations x) keeps).mp (.refl _)
-
-/-- GW 11，100、108–110。每种数目内部都允许任意交换编号，且每一
-份都是相同的单位。保留数目与忽略数目仍都符合这些要求。计数的读法
-向后借用，不能用此证明纯粹量已是一确定数量。 -/
-theorem labelOrNumber (u : F) :
-    (∀ n (i j : Fin n), i ≠ j → Limit (fun k => k = i) i j ∧ Copies u n i = Copies u n j) ∧
-    ∃ q : (n : Nat) → Fin (n+1) → Nat,
-      (∀ n a b i, q n i = q n (switch a b i)) ∧
-      (∀ n (i : Fin (n+1)) (j : Fin (n+2)),
-        Copies u (n+1) i = Copies u (n+2) j ∧ q n i ≠ q (n+1) j) := by
-  refine ⟨fun _ _ _ ne => manyOnes u ne,fun n _ => n+1,fun _ _ _ _ => rfl,?_⟩
-  intro n i j
-  exact ⟨rfl,Nat.ne_of_lt (Nat.lt_succ_self (n+1))⟩
-
-/- GW 11，253–254 对照86–90。外在反思一面把直接者当作预先存在，
-一面以普遍规则规定它为特殊。用“符合规则的特殊者”记录两者的
-联结。如果同一给定者容许不等的规则，不能只由给定者读出这条规则。
-即便可读回，它何以是给定者自己的本质仍待说明。 -/
-theorem reflectedRule (given : X → Y) (rule : X → D) :
-    (∃ read : {y : Y // ∃ x, given x = y} → D, ∀ x, read (achieved given x) = rule x) ↔
-    ¬ ∃ a b, given a = given b ∧ rule a ≠ rule b := by
-  rw [presupposedByReturn]
-  constructor
-  · rintro unique ⟨a,b,e,ne⟩
-    exact ne (unique a b e)
-  · exact fun none a b e => Classical.byContradiction (fun ne => none ⟨a,b,e,ne⟩)
-
-
-/-- GW 11，255–257。反思规定看似不受相互吸引排斥的独立本质，
-却在自身中有其关系。把后一条件弱读为从每个规定本身读出它的全部
-对待关系。在诸一刚才的异位模型中，若原有规定等同，反求关系
-便不可能；须在规定中保留足够的差异。用实际出现的规定作定义域。 -/
-theorem internalRelation (mark : X → D) (r : X → X → Prop)
-    (off : ∀ x, ¬ r x x) (distinct : ∀ x y, x ≠ y → r x y) :
-    (∃ read : {y : D // ∃ x, mark x = y} → X → Prop,
-      ∀ x, read (achieved mark x) = r x) ↔ ∀ x y, mark x = mark y → x = y := by
-  rw [reflectedRule]
-  constructor
-  · intro none x y same
-    by_cases eq : x = y
-    · exact eq
-    · exact (none ⟨x,y,same,fun h =>
-        off y (Eq.mp (congrFun h y) (distinct x y eq))⟩).elim
-  · rintro injective ⟨x,y,same,ne⟩
-    exact ne (congrArg r (injective x y same))
-
-/-- GW 11，89、95–96。两个位置的状态同时改变，既可各由自身
-决定，也可每个都取决于对方。沿共同轨迹无从判明；偏离它以后
-才出现可分的结果。这是对黑格尔所谓独立而同时发生的检验。 -/
-def inStep (n : Nat) : Bool × Bool :=
-  match n with
-  | 0 => (false,false)
-  | k+1 => (!(inStep k).1,!(inStep k).2)
-
-theorem simultaneous :
-    ∃ f g : Bool × Bool → Bool × Bool,
-      (∀ n, f (inStep n) = inStep (n+1) ∧ g (inStep n) = inStep (n+1)) ∧
-      (∀ x b c, (f (x,b)).1 = (f (x,c)).1) ∧
-      (∀ x, (g (x,false)).1 ≠ (g (x,true)).1) := by
-  refine ⟨fun p => (!p.1,!p.2),fun p => (!p.2,!p.1),?_,fun _ _ _ => rfl,
-    fun _ => Ne.symm Bool.false_ne_true⟩
-  intro n
-  have h : (inStep n).1 = (inStep n).2 := by
-    induction n with
-    | zero => rfl
-    | succ n ih => exact congrArg Bool.not ih
-  exact ⟨rfl,Prod.ext (congrArg Bool.not h.symm) (congrArg Bool.not h)⟩
+/-- GW 11, 95–96. This is Hegel’s reading of Leibniz. Independence comes from the premise about
+internal development. The shared time marks the simultaneity he mentions. -/
+theorem simultaneousChangesOfMonads :
+    ∀ (M T : Type) (changes developsWithin : M → T → Prop) (arisesFromAnother : M → M → T → Prop),
+      (∀ (m : M) (t : T), (changes m t) → (developsWithin m t)) → (∀ (m : M) (t : T),
+      (developsWithin m t) → (∀ (k : M), k ≠ m → ¬arisesFromAnother m k t)) → (∀ (x y : M) (t :
+      T), x ≠ y → (changes x t) → (changes y t) → ¬arisesFromAnother x y t ∧ ¬arisesFromAnother y
+      x t) := by
+  intro M T changes developsWithin arisesFromAnother internal free x y t ne a b
+  exact ⟨free x t (internal x t a) y (Ne.symm ne),free y t (internal y t b) x ne⟩
 
 end PhilosophyLean.HegelLogic.OneAndMany
 
@@ -3065,299 +2979,252 @@ end PhilosophyLean.HegelEncyclopedia.DirectKnowledge
 
 namespace PhilosophyLean.HegelLogic.PureQuantity
 
-open PhilosophyLean.HegelLogic
-open PhilosophyLean.HegelLogic.OneAndMany
+/-! ## 纯量与可分性。第二二律背反对读康德《纯粹理性批判》 -/
 
-/-! GW 11，1812 年《存在论》，第二篇第一章，111–123 页。
-A 的 1–3 以连续和离散为环节，B 分别以其中一项为基本规定，
-C 又说界限所包举的统一仍越出界限。下文先检验前章的异位解释，
-再改问每一条已作出的区分能否在其内继续分。后一个问题得另给构造。
-两种检验都没有把连续性预先规定为实数直线的性质。 -/
+/-- GW 11, 113. The premises state why Hegel treats time as continuous in its passing. The
+predicate of pure quantity selects the aspect in which space and time are examples here. -/
+theorem spaceAndTimeAsExamplesOfPureQuantity :
+    ∀ (X : Type) (externalToItself uninterrupted vanishingOfVanishing renewsItself
+      exhibitsPureQuantity : X → Prop) (space time : X), (externalToItself space) → (uninterrupted
+      space) → (externalToItself time) → (vanishingOfVanishing time) → (∀ (x : X),
+      (vanishingOfVanishing x) → (renewsItself x)) → (∀ (x : X), (renewsItself x) → (uninterrupted
+      x)) → (∀ (x : X), (externalToItself x) → (uninterrupted x) → (exhibitsPureQuantity x)) →
+      (exhibitsPureQuantity space) ∧ (exhibitsPureQuantity time) := by
+  intro X externalToItself uninterrupted vanishingOfVanishing renewsItself exhibitsPureQuantity space time se sc te v renew flow sample
+  exact ⟨sample space se sc,sample time te (flow time (renew time v))⟩
 
-variable {X D S I : Type}
+/-- GW 11, 108–109, 111. Joined names the unity reached in the discussion of attraction.
+Continuity here means the self-equality of what is outside itself in the many. -/
+theorem attractionAsContinuityInQuantity :
+    ∀ (X : Type) (joined many selfEqual uninterrupted continuous : X → Prop), (∀ (x : X), (joined
+      x) → (many x) ∧ (selfEqual x)) → (∀ (x : X), (joined x) → (uninterrupted x)) → (∀ (x : X),
+      (many x) → (selfEqual x) → (uninterrupted x) → (continuous x)) → (∀ (x : X), (joined x) →
+      (continuous x) ∧ (many x)) := by
+  intro X joined many selfEqual uninterrupted continuous unity noBreak account x j
+  obtain ⟨m,s⟩ := unity x j
+  exact ⟨account x m s (noBreak x j),m⟩
 
-/-- GW 11，94、97–101、112 行8–14。试把“产生着的自身延续”读成
-从每个位置转向唯一下一处。若这一步对任意换名都不变，一次异位转移
-就排除了任何第三处。单值性是待检验的读法，不归给黑格尔。 -/
-theorem uniqueNext [DecidableEq X] {r : X → X → Prop} (neutral : uniform r)
-    (single : ∀ x y z, r x y → r x z → y = z)
-    {a b : X} (different : a ≠ b) (move : r a b) :
-    ∀ c, c = a ∨ c = b := by
-  intro c
-  by_cases eq : c = a
-  · exact Or.inl eq
-  · exact Or.inr (single a c b (allPairs neutral different move (Ne.symm eq)) move)
+/-- GW 11, 111–112. The first premise restricts discretion to the moment of the continuous
+quantity under discussion. The second makes explicit why the earlier figure of ones in the void no
+longer applies. -/
+theorem discretionAsDistinguishability :
+    ∀ (X : Type) (discreteMoment distinguishable separatedByVoid interrupted : X → Prop), (∀ (x :
+      X), (discreteMoment x) → (distinguishable x) ∧ ¬interrupted x) → (∀ (x : X),
+      (separatedByVoid x) → (interrupted x)) → (∀ (x : X), (discreteMoment x) → (distinguishable
+      x) ∧ ¬separatedByVoid x) := by
+  intro X discreteMoment distinguishable separatedByVoid interrupted here gap x h
+  obtain ⟨d,c⟩ := here x h
+  exact ⟨d,fun v => c (gap x v)⟩
 
-/-- GW 11，100、108、111 行5–28。把保留下来的诸一作为可区分的位置。
-只给一对相异位置的关系与换名不变性，再由前章的换位和连通判据推出
-每处均有别处，且任何沿关系保持的判断都不能拿这两处划界。 -/
-theorem commonReading [DecidableEq X] {r : X → X → Prop} (neutral : uniform r)
-    {a b : X} (different : a ≠ b) (move : r a b) :
-    ∀ x, ∃ y, x ≠ y ∧ r x y ∧
-      ∀ p : X → Prop, (∀ i j, r i j → (p i ↔ p j)) → ¬ Limit p x y := by
-  intro x
-  obtain ⟨y, ne⟩ : ∃ y, x ≠ y := by
-    by_cases h : x = a
-    · exact ⟨b, h ▸ different⟩
-    · exact ⟨a,h⟩
-  have xy := allPairs neutral different move ne
-  exact ⟨y,ne,xy,fun p law cut =>
-    cut.2 (((indifferentBoundary r x y).mp (.edge xy) p law).mp cut.1)⟩
+/-- GW 11, 112–113. M indexes ways of considering the same quantity. The six descriptions are
+taken from the Latin quoted by Hegel, who introduces it as a contrast between conception and mere
+representation. -/
+theorem quantityInImaginationAndIntellect :
+    ∀ (M : Type) (finite divisible composite infinite unique indivisible : M → Prop)
+      (inImagination asSubstance : M), (finite inImagination) → (divisible inImagination) →
+      (composite inImagination) → (infinite asSubstance) → (unique asSubstance) → (indivisible
+      asSubstance) → (∀ (m : M), (indivisible m) → ¬divisible m) → ((finite inImagination) ∧
+      (composite inImagination)) ∧ ((infinite asSubstance) ∧ (unique asSubstance)) ∧ inImagination
+      ≠ asSubstance := by
+  intro M finite divisible composite infinite unique indivisible inImagination asSubstance f d c i u n excludes
+  exact ⟨⟨f,c⟩,⟨i,u⟩,fun eq => excludes asSubstance n (eq ▸ d)⟩
 
-/-- GW 11，111 行29 至 112 行31。相同单位、相异位置还不足以给出
-无尽的再分。两位置之间可作真实区分，一经分开，两侧内部都不再
-有异位可分。所用判断允许指认位置，故不属于上一条的不变判断。 -/
-theorem twoPositionsStop :
-    ∃ v : Bool → Unit → Prop, (∀ x, ∃ y, apart v x y) ∧
-      ∃ p : Bool → Prop, Limit p true false ∧
-        ∀ x y, (p x ↔ p y) → x = y := by
-  refine ⟨fun _ _ => True,fun x => ⟨!x,by cases x <;> decide,fun _ => Iff.rfl⟩,
-    fun x => x = true,⟨rfl,Bool.false_ne_true⟩,?_⟩
-  intro x y
-  cases x <;> cases y <;> decide
+/-- GW 11, 113. The common witness belongs to Hegel’s own gloss. Leibniz’s sentence as quoted only
+calls real identity not altogether improbable. -/
+theorem matterAsQuantityInExternalExistence :
+    ∀ (F X : Type) (thoughtDetermination inExternalExistence : F → X → Prop) (determinationOf : F
+      → X → Prop) (quantity matter : X), (∃ (d : F), (thoughtDetermination d quantity) ∧
+      (inExternalExistence d matter)) → (∀ (d : F) (x : X), (thoughtDetermination d x) ∨
+      (inExternalExistence d x) → (determinationOf d x)) → (∃ (d : F), (determinationOf d
+      quantity) ∧ (determinationOf d matter) ∧ (inExternalExistence d matter)) := by
+  intro F X thoughtDetermination inExternalExistence determinationOf quantity matter same form
+  obtain ⟨d,q,m⟩ := same
+  exact ⟨d,form d quantity (.inl q),form d matter (.inr m),m⟩
 
-/- GW 11，112 行32 至 113 行5。引《伦理学》I 命题15附释时，想象中的
-量与作为实体由理智把握的量分属两种考察。以 view 表示在后一考察中
-保留的内容。仅检验某一划分能否由该内容读回。实际给出哪一种内容、
-它是否唯一或无限，不能从判读条件推出。 -/
-theorem cutSurvives (view : X → D) (p : X → Prop) :
-    (∃ q : {d : D // ∃ x, view x = d} → Prop,
-      ∀ x, q (ReturnAndLimit.achieved view x) = p x) ↔
-      ¬ ∃ x y, view x = view y ∧ Limit p x y := by
-  rw [reflectedRule]
-  constructor
-  · rintro no ⟨x,y,same,yes,absent⟩
-    exact no ⟨x,y,same,fun eq => absent (eq ▸ yes)⟩
-  · rintro no ⟨x,y,same,ne⟩
-    apply ne
-    exact propext ⟨fun h => Classical.byContradiction (fun k => no ⟨x,y,same,h,k⟩),
-      fun h => Classical.byContradiction (fun k => no ⟨y,x,same.symm,h,k⟩)⟩
+/-- GW 11, 115–116. The second premise concerns explaining composition as such. Hegel allows that
+in the case of a particular compound the constituent named may itself be composite. -/
+theorem whatTheInkAnswerRepeats :
+    ∀ (X : Type) (composite callsForExplanation settlesCompositionAsSuch : X → Prop)
+      (proposedAsConstituent : X → X → Prop), (∀ (x : X), (composite x) → (callsForExplanation x))
+      → (∀ (x y : X), (proposedAsConstituent y x) → (settlesCompositionAsSuch y) →
+      ¬callsForExplanation y) → (∀ (x y : X), (composite x) → (proposedAsConstituent y x) →
+      (composite y) → (callsForExplanation x) ∧ (callsForExplanation y) ∧
+      ¬settlesCompositionAsSuch y) := by
+  intro X composite callsForExplanation settlesCompositionAsSuch proposedAsConstituent asks settles x y cx yx cy
+  have c := asks y cy
+  exact ⟨asks x cx,c,fun h => settles x y yx h c⟩
 
-/-- GW 11，113 行18–24。引文的 non omnino improbabile 与黑格尔自己的
-肯定判断须分开。这里另用一项标志记录思想规定与外在实存的差别。
-同一规定可在两种方式中重现，却不能仅从这一规定读回标志。 -/
-theorem oneFormTwoModes (d : D) :
-    ∃ x y : D × Bool, x.1 = y.1 ∧ x.1 = d ∧
-      Limit (fun z => z.2 = true) x y ∧
-      ¬ ∃ q : {t : D // ∃ z : D × Bool, z.1 = t} → Prop,
-        ∀ z : D × Bool, q (ReturnAndLimit.achieved Prod.fst z) = (z.2 = true) := by
-  refine ⟨(d,true),(d,false),rfl,rfl,⟨rfl,Bool.false_ne_true⟩,?_⟩
-  rw [cutSurvives Prod.fst (fun z : D × Bool => z.2 = true)]
-  exact fun no => no ⟨(d,true),(d,false),rfl,rfl,Bool.false_ne_true⟩
+/-- GW 11, 116–117. This inference isolates the commitment in the parenthesis identified by Hegel.
+It establishes a simple remainder. A distribution of such parts over every given composite is a
+further claim. -/
+theorem whatRemainsWhenCompositionIsRemoved :
+    ∀ (X S : Type) (stripped : S → Prop) (substantial simple composite : X → Prop) (remains : S →
+      X → Prop), (∃ (s : S), (stripped s)) → (∀ (s : S), (stripped s) → (∃ (x : X), (substantial
+      x) ∧ (remains s x))) → (∀ (s : S) (x : X), (stripped s) → (remains s x) → ¬composite x) → (∀
+      (x : X), (substantial x) → ¬composite x → (simple x)) → (∃ (x : X), (substantial x) ∧
+      (simple x)) := by
+  intro X S stripped substantial simple composite remains possible stays gone basic
+  obtain ⟨s,p⟩ := possible
+  obtain ⟨x,h,r⟩ := stays s p
+  exact ⟨x,h,basic x h (gone s x p r)⟩
 
-/- GW 11，113 行34 至 120 行11。按第114页的方法先抽去物质、空间等
-载体。part x y 表示 y 是 x 的真部分。把没有真部分叫作简单。
-只有给定了何者算作部分，才可以用此定义。以下检验与康德的比读限于
-同项目 A 版第434–441、523–526页的相关段落，不据此判定黑格尔所用版本。 -/
-def Simple (part : X → X → Prop) (x : X) := ¬ ∃ y, part x y
+/-- GW 11, 117–118. The dependencies record Hegel’s reading of the parenthesis and the closing
+sentence. Calling a relation contingent and calling it an external state are taken to carry the
+same commitment here. -/
+theorem theClaimUsedAgainInTheConclusion :
+    ∀ (P : Type) (presupposes : P → P → Prop) (conclusion simplicity removal contingency : P),
+      (presupposes conclusion simplicity) → (presupposes simplicity removal) → (presupposes
+      removal contingency) → (∀ (a b c : P), (presupposes a b) → (presupposes b c) → (presupposes
+      a c)) → (presupposes simplicity contingency) ∧ (presupposes conclusion contingency) := by
+  intro P presupposes conclusion simplicity removal contingency a b c trans
+  have used := trans simplicity removal contingency b c
+  exact ⟨used,trans conclusion simplicity contingency a used⟩
 
-/-- GW 11，115–116，墨水例。尝试让复合者一再分出别的复合者。
-将进一步分出的两支分别记为在有限记录前加一标志。每一支都严格加长，
-所以连循环也不必诉诸。若所问是对复合本身的最终解释，这仍未作答。 -/
-def branches (x y : List Bool) := ∃ b : Bool, y = b :: x
+/-- GW 11, 118–119. X ranges over the real constituents posited in the spatial argument. The
+passage from occupying space to having a manifold within oneself is an explicit premise from the
+quoted antithesis. -/
+theorem anAllegedlySimplePartOccupyingSpace :
+    ∀ (X : Type) (substantialPart occupiesSpace manifold composite simple : X → Prop), (∀ (x : X),
+      (substantialPart x) → (occupiesSpace x)) → (∀ (x : X), (occupiesSpace x) → (manifold x)) →
+      (∀ (x : X), (manifold x) → (composite x)) → (∀ (x : X), (simple x) → ¬composite x) → (∀ (x :
+      X), (substantialPart x) → ¬simple x) := by
+  intro X substantialPart occupiesSpace manifold composite simple spatial many comp excludes x p s
+  exact excludes x s (comp x (many x (spatial x p)))
 
-theorem differentYetComposite :
-    (∀ x y, branches x y → x.length < y.length) ∧
-    (∀ x, ∃ y z, y ≠ z ∧ branches x y ∧ branches x z) ∧
-    ¬ ∃ x, Simple branches x := by
-  refine ⟨?_,fun x => ⟨false :: x,true :: x,by simp,⟨false,rfl⟩,⟨true,rfl⟩⟩,?_⟩
-  · rintro x _ ⟨_,rfl⟩
-    exact Nat.lt_succ_self _
-  · rintro ⟨x,stop⟩
-    exact stop ⟨true :: x,true,rfl⟩
+/-- GW 11, 118–119. The third premise belongs to Hegel’s criticism. Kant’s own note at AA III 305
+concerns appearances and the conditions that make them possible. -/
+theorem whatIsExternalToTheSubstances :
+    ∀ (R : Type) (externalToSubstance determinesNature : R → Prop) (conditionOf : R → R → Prop)
+      (composition spatiality : R), (externalToSubstance composition) → (conditionOf spatiality
+      composition) → (∀ (r : R), (conditionOf r composition) → (externalToSubstance composition) →
+      (externalToSubstance r)) → (∀ (r : R), (externalToSubstance r) → ¬determinesNature r) →
+      (externalToSubstance spatiality) ∧ ¬determinesNature spatiality := by
+  intro R externalToSubstance determinesNature conditionOf composition spatiality ext cond carries outside
+  have s := carries spatiality cond ext
+  exact ⟨s,outside spatiality s⟩
 
-/-- GW 11，116 行18 至 118 行7。先设想撤去所有联结，再要求
-原来取作实体的承载者仍在，复合者若在则需有联结。最后一项仅约束
-仍在者。直接推出每个这种承载者简单，未证明它们已穷尽原整体。 -/
-theorem afterRemoval (part : X → X → Prop) (substance : X → Prop)
-    (present : S → X → Prop) (bound : S → I → Prop)
-    (strip : ∃ s, ∀ x, ¬ bound s x)
-    (stays : ∀ s x, substance x → present s x)
-    (needs : ∀ s x y, present s x → part x y → ∃ i, bound s i) :
-    ∀ x, substance x → Simple part x := by
-  obtain ⟨s,free⟩ := strip
-  rintro x given ⟨y,sub⟩
-  obtain ⟨i,bond⟩ := needs s x y (stays s x given) sub
-  exact free i bond
+/-- GW 11, 116–120. The two inferences share their predicates for simple and composite. The
+conclusion specifies where their domains must come apart if both are used, a point illuminated by
+Kant’s notes at AA III 304–305. -/
+theorem whatItTakesToApplyBothArgumentsToTheSameThing :
+    ∀ (X S : Type) (stripped : S → Prop) (substantial simple composite : X → Prop) (remains : S →
+      X → Prop) (spatialPart occupiesSpace manifold : X → Prop), (∃ (s : S), (stripped s)) → (∀ (s
+      : S), (stripped s) → (∃ (x : X), (substantial x) ∧ (remains s x))) → (∀ (s : S) (x : X),
+      (stripped s) → (remains s x) → ¬composite x) → (∀ (x : X), (substantial x) → ¬composite x →
+      (simple x)) → (∀ (x : X), (spatialPart x) → (occupiesSpace x)) → (∀ (x : X), (occupiesSpace
+      x) → (manifold x)) → (∀ (x : X), (manifold x) → (composite x)) → (∀ (x : X), (simple x) →
+      ¬composite x) → (∃ (x : X), (substantial x) ∧ (simple x) ∧ ¬spatialPart x) := by
+  intro X S stripped substantial simple composite remains spatialPart occupiesSpace manifold possible stays gone basic spatial many comp excludes
+  obtain ⟨x,q,s⟩ := whatRemainsWhenCompositionIsRemoved X S stripped substantial simple composite remains possible stays gone basic
+  exact ⟨x,q,s,fun p => anAllegedlySimplePartOccupyingSpace X spatialPart occupiesSpace manifold composite simple spatial many comp excludes x p s⟩
 
-/-- GW 11，117 行7–28。两条联结中每条都可单独撤去，撤去时另一条
-仍在。承载者始终在且有真部分。若“偶然”只要求每条都可撤去，前一
-证明所需的同时撤去就没有得到。这里用两条可相互替代的联结作反例。 -/
-theorem jointRemovalMatters :
-    ∃ (part : Bool → Bool → Prop) (present bound : Bool → Bool → Prop),
-      (∀ s x, present s x) ∧
-      (∀ s x y, present s x → part x y → ∃ i, bound s i) ∧
-      (∀ i, ∃ s, ¬ bound s i) ∧ ¬ (∃ s, ∀ i, ¬ bound s i) ∧
-      ¬ ∀ x, Simple part x := by
-  refine ⟨fun x y => x = true ∧ y = false,fun _ _ => True,
-    fun s i => s ≠ i,fun _ _ => trivial,
-    fun s _ _ _ _ => ⟨!s,by cases s <;> decide⟩,fun i => ⟨i,fun h => h rfl⟩,?_,?_⟩
-  · rintro ⟨s,none⟩
-    exact none (!s) (by cases s <;> decide)
-  · exact fun h => h true ⟨false,rfl,rfl⟩
+/-- GW 11, 117–119. This distinction comes from Kant’s note at AA III 304, lines 3–11, read
+alongside Hegel’s objection on page 117. Separate givenness here means independently of this
+whole, at least in thought. -/
+theorem compositionAndThePartsOfSpace :
+    ∀ (X : Type) (constituentOfComposite spatialPart separatelyGiven possibleOnlyWithinWhole : X →
+      Prop), (∀ (x : X), (constituentOfComposite x) → (separatelyGiven x)) → (∀ (x : X),
+      (spatialPart x) → (possibleOnlyWithinWhole x)) → (∀ (x : X), (possibleOnlyWithinWhole x) →
+      ¬separatelyGiven x) → (∀ (x : X), (spatialPart x) → ¬constituentOfComposite x) := by
+  intro X constituentOfComposite spatialPart separatelyGiven possibleOnlyWithinWhole independent whole excludes x part elem
+  exact excludes x (whole x part) (independent x elem)
 
-/-- GW 11，118–119，反题第一句。占据一块空间与身体的部分能逐一
-对应于该空间的真部分，是两项不同要求。模型假定每个真子区域有对应。
-证明对每一占据者只用到一次对应，便可排除其简单性。 -/
-theorem transferredDivision (part : X → X → Prop) (subregion : D → D → Prop)
-    (place : X → D) (divides : ∀ d, ∃ e, subregion d e)
-    (realized : ∀ x d, subregion (place x) d → ∃ y, part x y ∧ place y = d) :
-    ∀ x, ¬ Simple part x := by
-  intro x stop
-  obtain ⟨d,smaller⟩ := divides (place x)
-  obtain ⟨y,inside,_⟩ := realized x d smaller
-  exact stop ⟨y,inside⟩
+/-- GW 11, 118–119. The dependency is Kant’s, AA III 304, lines 12–16. The premise about the
+disappearance of space is also taken from the note to the thesis. -/
+theorem thePointRequiresASpace :
+    ∀ (P S : Type) (pointRemains : P → Prop) (spaceRemains : S → Prop) (boundaryOf : P → S →
+      Prop), (∀ (p : P), (pointRemains p) → (∃ (s : S), (spaceRemains s) ∧ (boundaryOf p s))) →
+      ¬(∃ (s : S), (spaceRemains s)) → ¬(∃ (p : P), (pointRemains p)) := by
+  intro P S pointRemains spaceRemains boundaryOf needs noSpace h
+  obtain ⟨p,r⟩ := h
+  obtain ⟨s,rem,_⟩ := needs p r
+  exact noSpace ⟨s,rem⟩
 
-/-- GW 11，118 行32 至 119 行19。保留同一空间、占位和每个区域的
-可分性，甚至保留给定复合者直接分出的两支。只改变下一层是否还把
-子区域的占据者算作部分，一种判定处处可分，另一种已能分到简单项。 -/
-theorem occupationAlone :
-    ∃ (place : List Bool → List Bool) (p q : List Bool → List Bool → Prop),
-      (∀ d, ∃ x, place x = d) ∧ (∀ d, ∃ e, branches d e) ∧
-      (∀ y, p [] y ↔ q [] y) ∧ (∃ y, q [] y) ∧
-      (∀ x, ¬ Simple p x) ∧ (∀ y, q [] y → Simple q y) := by
-  have each : ∀ d, ∃ e, branches d e := fun d => ⟨false :: d,false,rfl⟩
-  refine ⟨id,branches,fun x y => x = [] ∧ branches x y,fun d => ⟨d,rfl⟩,each,
-    fun _ => ⟨fun h => ⟨rfl,h⟩,fun h => h.2⟩,⟨[false],rfl,false,rfl⟩,
-    transferredDivision branches branches id each (fun _ d h => ⟨d,h,rfl⟩),?_⟩
-  rintro _ ⟨_,b,rfl⟩ ⟨z,eq,_⟩
-  cases eq
+/-- GW 11, 119. Compare Hegel’s remark on microscopes and knives with the second part of Kant’s
+antithesis at AA III 303, lines 3–22. The inference concerns what a perception can establish. -/
+theorem whatWouldCertifyAbsoluteSimplicity :
+    ∀ (P : Type) (noManifoldNoticed showsImpossibilityOfManifold certifiesSimplicity : P → Prop),
+      (∀ (p : P), (certifiesSimplicity p) → (showsImpossibilityOfManifold p)) → (∀ (p : P),
+      (noManifoldNoticed p) → ¬showsImpossibilityOfManifold p) → (∀ (p : P), (noManifoldNoticed p)
+      → ¬certifiesSimplicity p) := by
+  intro P noManifoldNoticed showsImpossibilityOfManifold certifiesSimplicity needed insufficient p n h
+  exact insufficient p n (needed p h)
 
-/-- GW 11，116–120。若同时把正题的承载者与反题的占位者放在一个域，
-且至少有一个这样的实体，两条证明只要都保留其前提就相冲突。分别取
-纯粹思想中的实体与空间中显现的物体时，尚缺这项同域要求。 -/
-theorem conflictOnOneSubject (part : X → X → Prop) (substance : X → Prop)
-    (present : S → X → Prop) (bound : S → I → Prop) (subregion : D → D → Prop) (place : X → D)
-    (given : ∃ x, substance x) (stays : ∀ s x, substance x → present s x)
-    (needs : ∀ s x y, present s x → part x y → ∃ i, bound s i)
-    (divides : ∀ d, ∃ e, subregion d e)
-    (realized : ∀ x d, subregion (place x) d → ∃ y, part x y ∧ place y = d) :
-    ¬ ∃ s, ∀ x, ¬ bound s x := by
-  obtain ⟨x,hx⟩ := given
-  intro strip
-  exact transferredDivision part subregion place divides realized x
-    (afterRemoval part substance present bound strip stays needs x hx)
+/-- GW 11, 119–120. The relation is possible proper parthood. Reapplying the divisibility premise
+to a possible part never requires an actual completed division into parts. -/
+theorem divisionWithoutAnUltimateAtom :
+    ∀ (X : Type) (withinContinuum indivisible : X → Prop) (possiblePart : X → X → Prop), (∀ (x :
+      X), (withinContinuum x) → (∃ (y : X), (possiblePart y x) ∧ (withinContinuum y))) → (∀ (x :
+      X), (indivisible x) → (∀ (y : X), ¬possiblePart y x)) → (∀ (x : X), (withinContinuum x) → (∃
+      (y : X), (possiblePart y x) ∧ ¬indivisible y)) := by
+  intro X withinContinuum indivisible possiblePart divides atomic x c
+  obtain ⟨y,p,d⟩ := divides x c
+  obtain ⟨z,q,_⟩ := divides y d
+  exact ⟨y,p,fun a => atomic y a z q⟩
 
-/- GW 11，119 行20 至 123。把分割操作接回上面的有限记录。
-Trace 是对任意下一次查问怎样作答的规则。某一步已经作出的区分
-只见于 record 的有限记录。并不把作答规则当作物体预成的组成部分。
-此处补设每步可二分且各支都能再分，不用同单位推出这种分割法。 -/
-abbrev Trace := Nat → Bool
+/-- GW 11, 112, 122. Places are used to express the scope of Hegel’s allenthalben. The inference
+does not assume an actual decomposition of the continuum into ones. -/
+theorem onePossibleThroughoutTheContinuum :
+    ∀ (X P : Type) (continuous retainsPrincipleOfOne : X → Prop) (placeIn canSetOneAt : P → X →
+      Prop), (∀ (x : X), (continuous x) → (retainsPrincipleOfOne x)) → (∀ (x : X),
+      (retainsPrincipleOfOne x) → (∀ (p : P), (placeIn p x) → (canSetOneAt p x))) → (∀ (x : X),
+      (continuous x) → ¬(∃ (p : P), (placeIn p x) ∧ ¬canSetOneAt p x)) := by
+  intro X P continuous retainsPrincipleOfOne placeIn canSetOneAt keeps allPlaces x c h
+  obtain ⟨p,i,n⟩ := h
+  exact n (allPlaces x (keeps x c) p i)
 
-def record : Nat → Trace → List Bool
-  | 0, _ => []
-  | n+1, x => x n :: record n x
+/-- GW 11, 121–122. The two routes depend on what Hegel says respectively about the possibility of
+the one and the equality of the many ones. -/
+theorem bothMagnitudesContainBothMoments :
+    ∀ (X : Type) (continuousMagnitude discreteMagnitude hasContinuity hasDiscretion hasCommonUnit
+      makesOnePossible : X → Prop), (∀ (x : X), (continuousMagnitude x) → (hasContinuity x) ∧
+      (makesOnePossible x)) → (∀ (x : X), (discreteMagnitude x) → (hasDiscretion x) ∧
+      (hasCommonUnit x)) → (∀ (x : X), (makesOnePossible x) → (hasDiscretion x)) → (∀ (x : X),
+      (hasCommonUnit x) → (hasContinuity x)) → (∀ (x : X), (continuousMagnitude x) ∨
+      (discreteMagnitude x) → (hasContinuity x) ∧ (hasDiscretion x)) := by
+  intro X continuousMagnitude discreteMagnitude hasContinuity hasDiscretion hasCommonUnit makesOnePossible c d one unit x h
+  rcases h with a|b
+  · obtain ⟨u,v⟩ := c x a
+    exact ⟨u,one x v⟩
+  · obtain ⟨u,v⟩ := d x b
+    exact ⟨unit x v,u⟩
 
-def changeAt (x : Trace) (n : Nat) : Trace :=
-  fun i => if i = n then !(x i) else x i
+/-- GW 11, 119. Kant distinguishes the concept required in pure thought from what can be given in
+an empirical intuition, AA III 305. The concept is granted here without deciding questions about
+things in themselves. -/
+theorem whatTheSpatialConditionAppliesTo :
+    ∀ (X : Type) (empiricalWhole conceptOfSimple intuitionOfSimple simplePartGiven : X → Prop), (∀
+      (x : X), (empiricalWhole x) → (simplePartGiven x) → (intuitionOfSimple x)) → (∀ (x : X),
+      (empiricalWhole x) → ¬intuitionOfSimple x) → (∀ (x : X), (empiricalWhole x) →
+      (conceptOfSimple x) → (conceptOfSimple x) ∧ ¬simplePartGiven x) := by
+  intro X empiricalWhole conceptOfSimple intuitionOfSimple simplePartGiven needs noIntuition x empirical concept
+  exact ⟨concept,fun part => noIntuition x empirical (needs x empirical part)⟩
 
-theorem beforeChange (x : Trace) {k n : Nat} (early : k ≤ n) :
-    record k (changeAt x n) = record k x := by
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-    have lt : k < n := early
-    rw [record,record,ih (Nat.le_of_lt lt)]
-    simp [changeAt,Nat.ne_of_lt lt]
+/-- GW 11, 122–123. The inference is restricted to the point at which the continuous unity itself
+is determined through the one. The last premise states what counts as its limit. -/
+theorem aLimitOnTheContinuityOfTheMany :
+    ∀ (X L : Type) (discrete : X → Prop) (itsOne negatesAtUnity isLimitOn : L → X → Prop), (∀ (x :
+      X), (discrete x) → (∃ (l : L), (itsOne l x))) → (∀ (l : L) (x : X), (itsOne l x) →
+      (negatesAtUnity l x)) → (∀ (l : L) (x : X), (itsOne l x) → (negatesAtUnity l x) → (isLimitOn
+      l x)) → (∀ (x : X), (discrete x) → (∃ (l : L), (itsOne l x) ∧ (isLimitOn l x))) := by
+  intro X L discrete itsOne negatesAtUnity isLimitOn principle neg limit x h
+  obtain ⟨l,p⟩ := principle x h
+  exact ⟨l,p,limit l x p (neg l x p)⟩
 
-theorem differentNext (x : Trace) (n : Nat) :
-    record (n+1) (changeAt x n) ≠ record (n+1) x := by
-  intro eq
-  have diff : !(x n) = x n := by
-    simpa [changeAt] using (List.cons.inj eq).1
-  cases e : x n <;> simp [e] at diff
-
-/-- GW 11，119 行20–30。康德 A437 的第二句论证涉及从未觉察到
-杂多推不出杂多绝无可能。把前 n 项全无标记当作一次检查，两条规则
-给出完全同样的检查结果，其中一条此后仍可能出现标记。这里只检验
-有限检查的效力，不从该例直接推出一切可能经验的界限。 -/
-theorem silentInspection (n : Nat) :
-    ∃ x y : Trace, record n x = record n y ∧ (∀ i, x i = false) ∧ (∃ j, y j = true) := by
-  let x : Trace := fun _ => false
-  exact ⟨x,changeAt x n,(beforeChange x (Nat.le_refl n)).symm,fun _ => rfl,
-    n,by simp [changeAt,x]⟩
-
-/-- GW 11，120 行1–11。任意有限步后仍不能只留下一个可能的延续。
-但若对每一步已作区分的结果都相同，两种作答规则就相同。
-交换“对每一步”与“存在另一者”的次序会改变真假。 -/
-theorem noLastDivision (x : Trace) :
-    (∀ n, ∃ y, y ≠ x ∧ record n y = record n x) ∧
-    (∀ y, (∀ n, record n y = record n x) ↔ y = x) := by
-  refine ⟨fun n => ⟨changeAt x n,fun eq => differentNext x n (congrArg (record (n+1)) eq),
-    beforeChange x (Nat.le_refl n)⟩,?_⟩
-  intro y
-  constructor
-  · intro all
-    exact funext fun n => (List.cons.inj (all (n+1))).1
-  · rintro rfl n
-    rfl
-
-/-- GW 11，120–122。第 n 步这一支的每种下一步区分都能从本支实现，
-而每次实现都保留这一支完整的既有记录。这个充要条件只用原来
-的分支操作。在石头原址换上一棵树的例子没有提供这条内在分割规则。 -/
-theorem divisionWithin (x : Trace) (n : Nat) (ys : List Bool) :
-    branches (record n x) ys ↔
-      ∃ z, record n z = record n x ∧ record (n+1) z = ys := by
-  constructor
-  · rintro ⟨b,rfl⟩
-    by_cases eq : x n = b
-    · exact ⟨x,rfl,congrArg (fun u => u :: record n x) eq⟩
-    have other : (!(x n)) = b := by
-      cases h : x n <;> cases b <;> simp_all
-    have same := beforeChange x (Nat.le_refl n)
-    exact ⟨changeAt x n,same,by rw [record,same]; simp [changeAt,other]⟩
-  · rintro ⟨z,same,rfl⟩
-    exact ⟨z n,congrArg (List.cons (z n)) same⟩
-
-/-- GW 11，121–122。以同一记录看，左右两支同属一个单位。
-以一次新分看，任一旧支恰分为互不重合的两支，仍各可继续分。
-这只说明两种考察可以同取一物，未从一种考察的优先性推出另一种。 -/
-theorem twoAspects (x : Trace) (n : Nat) :
-    ∃ y, record (n+1) x ≠ record (n+1) y ∧
-      (∀ z, record n z = record n x ↔
-        record (n+1) z = record (n+1) x ∨ record (n+1) z = record (n+1) y) ∧
-      ∀ z, ∃ w, w ≠ z ∧ record (n+1) w = record (n+1) z := by
-  refine ⟨changeAt x n,Ne.symm (differentNext x n),?_,fun z => (noLastDivision z).1 _⟩
-  intro z
-  have same := beforeChange x (Nat.le_refl n)
-  simp only [record,same,List.cons.injEq]
-  have other : changeAt x n n = !(x n) := by simp [changeAt]
-  rw [other]
-  cases x n <;> cases z n <;> simp
-
-theorem earlierRecord {x y : Trace} {n m : Nat} (h : n ≤ m)
-    (eq : record m x = record m y) : record n x = record n y := by
-  induction h with
-  | refl => exact eq
-  | step _ ih => exact ih (List.cons.inj eq).2
-
-/-- GW 11，122 行28 至 123 行21。固定一个界限，问在哪些阶段，仅凭
-已经作出的区分就足以判定归属。取第 n 步的一整支，答案恰为 m ≥ n。
-必要性由第 m 步仍可作一次不动此前记录的新分得到。 -/
-theorem boundaryExactly (x : Trace) (n m : Nat) :
-    (∃ q : {d : List Bool // ∃ z, record m z = d} → Prop,
-      ∀ z, q (ReturnAndLimit.achieved (record m) z) = (record n z = record n x)) ↔
-      n ≤ m := by
-  rw [cutSurvives (record m) (fun z => record n z = record n x)]
-  constructor
-  · intro no
-    apply Nat.le_of_not_lt
-    intro lt
-    exact no ⟨x,changeAt x m,(beforeChange x (Nat.le_refl m)).symm,rfl,
-      fun eq => differentNext x m (earlierRecord lt eq)⟩
-  · rintro h ⟨a,b,same,within,outside⟩
-    exact outside ((earlierRecord h same).symm.trans within)
-
-/-- GW 11，123 行10–35。界限作为一个规定，所包者仍容许别的延续，
-并且有同出于原来这一支、却在界外的延续。构造没有给任何一步
-以优先地位，也不把越界解释为离开一切量。 -/
-theorem enclosingOne (x : Trace) (n : Nat) :
-    ∃ u v, u ≠ x ∧ record (n+1) u = record (n+1) x ∧
-      Limit (fun z => record (n+1) z = record (n+1) x) x v ∧
-      record n u = record n v := by
-  obtain ⟨u,ne,same⟩ := (noLastDivision x).1 (n+1)
-  exact ⟨u,changeAt x n,ne,same,⟨rfl,differentNext x n⟩,
-    (earlierRecord (Nat.le_succ n) same).trans (beforeChange x (Nat.le_refl n)).symm⟩
+/-- GW 11, 123–125. The first two premises express the two sides of the account using terms inside
+and beyond a given enclosing limit. The presentation is restricted to a nonempty amount. -/
+theorem continuityExtendsBeyondAnEnclosingLimit :
+    ∀ (X L U : Type) (limitOn : L → X → Prop) (encloses beyond : L → U → Prop)
+      (belongsToContinuity : U → X → Prop), (∀ (l : L) (x : X), (limitOn l x) → (∃ (i : U),
+      (encloses l i) ∧ (belongsToContinuity i x))) → (∀ (l : L) (x : X), (limitOn l x) → (∃ (j :
+      U), (beyond l j) ∧ (belongsToContinuity j x))) → (∀ (l : L) (i : U), (beyond l i) →
+      ¬encloses l i) → (∀ (l : L) (x : X), (limitOn l x) → (∃ (i j : U), (encloses l i) ∧
+      ¬encloses l j ∧ (belongsToContinuity i x) ∧ (belongsToContinuity j x) ∧ i ≠ j)) := by
+  intro X L U limitOn encloses beyond belongsToContinuity inside outside apart l x h
+  obtain ⟨i,e,a⟩ := inside l x h
+  obtain ⟨j,b,c⟩ := outside l x h
+  have n := apart l j b
+  exact ⟨i,j,e,n,a,c,fun eq => n (eq ▸ e)⟩
 
 end PhilosophyLean.HegelLogic.PureQuantity
 
@@ -3488,280 +3355,172 @@ end PhilosophyLean.HegelEncyclopedia.LogicEntry
 
 namespace PhilosophyLean.HegelLogic.Quantum
 
-open PhilosophyLean.HegelLogic
-open PhilosophyLean.HegelLogic.PureQuantity
-open PhilosophyLean.HegelLogic.ReturnAndLimit
-open PhilosophyLean.HegelLogic.OneAndMany
+/-! ## 定量、数和量的无限性 -/
 
-/-! GW 11，1812 年《存在论》第二篇第二章。A 数，124–131 页。
-承接第123页的包举与越界。沿用前章逐次二分的例子，检查同一条
-界限怎样既包举一个整体又由界内的诸一给出。二分、每一层等分、
-按有限次出现计数都是解释中的选择。计数的唯一性须容许重排、
-换代表以及更换分割过程，因而要比较任意两张合格的清单。 -/
+/-- GW 11, 123–124. The two ways of bounding are the ones specified for continuous and discrete
+magnitude on page 124. The number is introduced later as the fully determinate quantum. -/
+theorem howEachMagnitudeBecomesAQuantum :
+    ∀ (X L : Type) (limitsContinuity limitsMany limitOn : L → X → Prop) (quantum : X → Prop), (∀
+      (l : L) (x : X), (limitsContinuity l x) ∨ (limitsMany l x) → (limitOn l x)) → (∀ (x : X),
+      (quantum x) ↔ (∃ (l : L), (limitOn l x))) → (∀ (x : X), (∃ (l : L), (limitsContinuity l x))
+      ∨ (∃ (l : L), (limitsMany l x)) → (quantum x)) := by
+  intro X L limitsContinuity limitsMany limitOn quantum bound account x h
+  apply (account x).mpr
+  rcases h with ⟨l,c⟩|⟨l,m⟩
+  · exact ⟨l,bound l x (.inl c)⟩
+  · exact ⟨l,bound l x (.inr m)⟩
 
-variable {X D : Type}
+/-- GW 11, 125–126. List length models Anzahl. The theorem concerns finite repetitions of a common
+unit and gives no order to the units beyond that needed for enumeration. -/
+theorem theManyAreTheBoundaryOfTheNumber :
+    ∀ (U : Type) (unit : U) (m n : Nat), (List.length ((List.replicate m unit))) = (List.length
+      ((List.replicate n unit))) ↔ m = n := by
+  intro U unit m n
+  rw [List.length_replicate,List.length_replicate]
 
-def cell (x : Trace) (n : Nat) (y : Trace) := record n y = record n x
+/-- GW 11, 126, 131. This counting lemma represents the two roles of a number, once as a plurality
+of units and again as one unit for counting. Grouping is an arithmetical illustration. -/
+theorem countingSeveralEqualGroups :
+    ∀ (U : Type) (unit : U) (m n : Nat), (List.length ((List.join ((List.replicate n
+      ((List.replicate m unit))))))) = m * n := by
+  intro U unit m n
+  induction n with
+  | zero => exact (Nat.mul_zero m).symm
+  | succ n ih =>
+    change (List.replicate m unit ++ (List.replicate n (List.replicate m unit)).join).length = m * (n+1)
+    rw [List.length_append,List.length_replicate,ih,Nat.mul_succ,Nat.add_comm]
 
-/-- GW 11，123–124。任意一步之后都能立一条分界。它可包举多个
-延续；给出这条分界的全部有向关系能复原其界内。撤去这一步则连
-何者在界内也不能判定。检验的是已立的界，不从中推出必须立界。 -/
-theorem determinedCut (x : Trace) (n : Nat) :
-    (∃ u v, u ≠ x ∧ cell x (n+1) u ∧ Limit (cell x (n+1)) x v ∧
-      record n u = record n v) ∧
-    (∀ p, (∀ a b, Limit (cell x (n+1)) a b ↔ Limit p a b) ↔
-      SameContent (cell x (n+1)) p) ∧
-    ¬ ∃ q : {d : List Bool // ∃ z, record n z = d} → Prop,
-      ∀ z, q (achieved (record n) z) = cell x (n+1) z := by
-  have h := enclosingOne x n
-  obtain ⟨_,v,_,_,cut,_⟩ := enclosingOne x n
-  exact ⟨h,fun _ => boundaryRecovers (b := v) cut,
-    fun q => Nat.not_succ_le_self n ((boundaryExactly x (n+1) n).mp q)⟩
+/-- GW 11, 126. The two counts take different units, a ten in the first and the original one in
+the second. -/
+theorem oneTenAndTenOnes :
+    ∀ (U : Type) (u : U), (List.length ((List.replicate 1 ((List.replicate 10 u))))) = 1 ∧
+      (List.length ((List.join ((List.replicate 1 ((List.replicate 10 u))))))) = 10 := by
+  intro U u
+  exact ⟨List.length_replicate _ _,(countingSeveralEqualGroups U u 10 1).trans (Nat.mul_one _)⟩
 
-/-- GW 11，124 行14–30。任一分支都能在内部再分，且同一层的各支都
-符合这个要求。连同“允许在内部续分”也不能从中选出特定的一支。 -/
-theorem noPrivilegedCut (x : Trace) (n : Nat) :
-    (∀ a, ∃ b, b ≠ a ∧ cell a (n+1) b) ∧
-    (∃ y, cell x n y ∧ (∀ z, ¬ (cell x (n+1) z ∧ cell y (n+1) z)) ∧
-      ∀ z, cell x n z ↔ cell x (n+1) z ∨ cell y (n+1) z) := by
-  obtain ⟨y,ne,split,more⟩ := twoAspects x n
-  exact ⟨more,y,(split y).mpr (.inr rfl),
-    fun _ h => ne (h.1.symm.trans h.2),split⟩
+/-- GW 11, 126. Ten and a hundred are Hegel’s examples. Their regrouping illustrates how a
+determinate number can serve as a unit. -/
+theorem aHundredAsTenTens :
+    ∀ (U : Type) (u : U), (List.length ((List.join ((List.replicate 10 ((List.replicate 10
+      u))))))) = (List.length ((List.replicate 100 u))) ∧ (List.length ((List.replicate 10
+      ((List.replicate 10 u))))) = 10 := by
+  intro U u
+  exact ⟨(countingSeveralEqualGroups U u 10 10).trans (List.length_replicate 100 u).symm,List.length_replicate _ _⟩
 
-/- 第125页的 Einheit 按各支同作一份来读，尚待决定以何层为单位。
-同一层的不同记录各取一个代表。hits 检查一条延续所归的单位在清单中
-出现几次，数的是同记录的代表，不是这条延续自身出现几次。 -/
-def mark (x : Trace) (n : Nat) (z : Trace) : Nat :=
-  if record n z = record n x then 1 else 0
+/-- GW 11, 126, 131–132. Concatenation records the arithmetic of counting a common unit. It
+expresses no condition on whether given physical magnitudes can be added. -/
+theorem joiningNumbersOfOneUnit :
+    ∀ (U : Type) (u : U) (m n : Nat), (List.replicate m u) ++ (List.replicate n u) =
+      (List.replicate (m + n) u) := by
+  intro U u m n
+  induction m with
+  | zero => rw [Nat.zero_add]; rfl
+  | succ m ih =>
+    rw [Nat.succ_add]
+    exact congrArg (List.cons u) ih
 
-def hits (m : Nat) (z : Trace) : List Trace → Nat
-  | [] => 0
-  | a :: as => mark a m z + hits m z as
+/-- GW 11, 126, 131–132. The positive size of the common unit licenses cancellation. The grouping
+is a finite arithmetic reading of number as both unit and count. -/
+theorem whichCountIsFixedByTheUnit :
+    ∀ (U : Type) (u : U) (m a b : Nat), 0 < m → ((List.length ((List.join ((List.replicate a
+      ((List.replicate m u))))))) = (List.length ((List.join ((List.replicate b ((List.replicate m
+      u))))))) ↔ a = b) := by
+  intro U u m a b positive
+  rw [countingSeveralEqualGroups,countingSeveralEqualGroups]
+  exact ⟨fun h => Nat.mul_left_cancel positive h,congrArg (Nat.mul m)⟩
 
-def covers (x : Trace) (n m : Nat) (xs : List Trace) :=
-  ∀ z, hits m z xs = mark x n z
-
-theorem joinHits (m : Nat) (z : Trace) (xs ys : List Trace) :
-    hits m z (xs ++ ys) = hits m z xs + hits m z ys := by
-  induction xs with
-  | nil => simp [hits]
-  | cons x xs ih => simp [hits,ih,Nat.add_assoc]
-
-/-- GW 11，125 行1–26。包举的一支分成另外两支，界内每条延续恰属
-其中之一，界外者两支均不取。由此只在各支互不重叠时相加。 -/
-theorem splitMark (x : Trace) (n : Nat) :
-    ∃ y, ∀ z, mark x (n+1) z + mark y (n+1) z = mark x n z := by
-  obtain ⟨y,_,disjoint,split⟩ := (noPrivilegedCut x n).2
-  refine ⟨y,fun z => ?_⟩
-  unfold cell at disjoint split
-  unfold mark
-  by_cases hx : record (n+1) z = record (n+1) x
-  · have hy := fun h => disjoint z ⟨hx,h⟩
-    rw [if_pos hx,if_neg hy,if_pos ((split z).mpr (.inl hx))]
-  by_cases hy : record (n+1) z = record (n+1) y
-  · rw [if_neg hx,if_pos hy,if_pos ((split z).mpr (.inr hy))]
-  have no := fun h => ((split z).mp h).elim hx hy
-  rw [if_neg hx,if_neg hy,if_neg no]
-
-/-- GW 11，125 行27 至 126 行20。固定原界与等分深度。给出一张
-无重复亦无遗漏的清单，证明二分了 k 层以后，它有 2^k 项。 -/
-theorem divisionCount (x : Trace) (n k : Nat) :
-    ∃ xs, covers x n (n+k) xs ∧ xs.length = 2^k := by
-  induction k generalizing x n with
-  | zero => exact ⟨[x],fun _ => rfl,rfl⟩
-  | succ k ih =>
-    obtain ⟨y,law⟩ := splitMark x n
-    obtain ⟨a,ha,la⟩ := ih x (n+1)
-    obtain ⟨b,hb,lb⟩ := ih y (n+1)
-    rw [show n + k.succ = (n+1)+k from Nat.add_right_comm n k 1]
-    refine ⟨a ++ b,fun z => ?_,?_⟩
-    · rw [joinHits,ha z,hb z,law z]
-    · rw [List.length_append,la,lb,Nat.pow_succ,Nat.mul_two]
-
-/-- 交换两次计数的先后次序。先按第一张清单查第二张，再倒过来查。
-两张表即使都不合格，重合的有序对总数也相同。 -/
-def matchCount (m : Nat) (ys : List Trace) : List Trace → Nat
-  | [] => 0
-  | a :: as => hits m a ys + matchCount m ys as
-
-theorem exchangeCount (m : Nat) (xs ys : List Trace) :
-    matchCount m ys xs = matchCount m xs ys := by
-  have empty : ∀ as', matchCount m [] as' = 0 := by
-    intro as'
-    induction as' with
-    | nil => rfl
-    | cons _ _ ih => simp [matchCount,hits,ih]
-  have step : ∀ a as' bs, matchCount m (a :: as') bs =
-      hits m a bs + matchCount m as' bs := by
-    intro a as' bs
-    induction bs with
-    | nil => rfl
-    | cons b bs ih =>
-      have symm : mark a m b = mark b m a := by
-        unfold mark
-        by_cases e : record m b = record m a
-        · rw [if_pos e,if_pos e.symm]
-        · rw [if_neg e,if_neg (Ne.symm e)]
-      rw [matchCount,hits,ih,matchCount,hits,symm]
-      omega
-  induction xs with
-  | nil => exact (empty ys).symm
-  | cons a as' ih => rw [matchCount,step,ih]
-
-/-- GW 11，126 行8–26。原有分界与每份所取的层次一起，已能决定
-数目。没有给各份编定次序，也没有指定哪条延续才配代表它。 -/
-theorem countUnique {x : Trace} {n m : Nat} {xs ys : List Trace}
-    (a : covers x n m xs) (b : covers x n m ys) : xs.length = ys.length := by
-  have once : ∀ vs ws, covers x n m vs → covers x n m ws →
-      matchCount m ws vs = vs.length := by
-    intro vs ws hv hw
-    have mem : ∀ us z, z ∈ us → 0 < hits m z us := by
-      intro us z hz
-      induction hz with
-      | head => simp [hits,mark]; omega
-      | tail _ _ ih => rw [hits]; omega
-    have every : ∀ z, z ∈ vs → hits m z ws = 1 := by
-      intro z hz
-      have pos := mem vs z hz
-      rw [hv z] at pos
-      rw [hw z]
-      unfold mark at pos ⊢
-      split at pos <;> simp_all
-    clear hv
-    induction vs with
-    | nil => rfl
-    | cons a vs ih =>
-      rw [matchCount,every a (.head _),ih (fun _ h => every _ (.tail _ h))]
-      simp [Nat.add_comm]
-  exact (once xs ys a b).symm.trans ((exchangeCount m xs ys).trans (once ys xs b a))
-
-/-- GW 11，125–126。若一个单位还横跨原界，任何由这类单位构成的
-清单都无法恰好给出原界。反向由逐级二分构造。 -/
-theorem countCriterion (x : Trace) (n m : Nat) :
-    (∃ xs, covers x n m xs) ↔ n ≤ m := by
+/-- GW 11, 126–127. The contrast is drawn from the examples Ein Zehen and Ein Hundert. The common
+one here is the form of taking a whole as one. -/
+theorem theDeterminateCountWithinTheNumber :
+    ∀ (U : Type) (u : U), (List.length ((List.replicate 1 ((List.replicate 10 u))))) =
+      (List.length ((List.replicate 1 ((List.replicate 100 u))))) ∧ (List.length ((List.replicate
+      10 u))) ≠ (List.length ((List.replicate 100 u))) := by
+  intro U u
   constructor
-  · rintro ⟨xs,ok⟩
-    apply (boundaryExactly x n m).mp
-    refine ⟨fun d => (xs.foldr (fun a t => (if d.val = record m a then 1 else 0) + t)
-      (0 : Nat)) = 1,fun z => ?_⟩
-    have val : xs.foldr (fun a t => (if record m z = record m a then 1 else 0) + t)
-        (0 : Nat) = hits m z xs := by
-      clear ok
-      induction xs with
-      | nil => rfl
-      | cons _ _ ih => simp only [List.foldr,ih,hits,mark]
-    change (_ = 1) = (record n z = record n x)
-    simp only [achieved,val,ok z,mark]
-    split <;> simp_all
-  · intro le
-    obtain ⟨k,rfl⟩ := Nat.le.dest le
-    obtain ⟨xs,h,_⟩ := divisionCount x n k
-    exact ⟨xs,h⟩
+  · exact (List.length_replicate _ _).trans (List.length_replicate _ _).symm
+  · intro e
+    have h := (theManyAreTheBoundaryOfTheNumber U u 10 100).mp e
+    exact (by decide : (10 : Nat) ≠ 100) h
 
-/-- GW 11，126–127。同一界限给出不同层的数目。沿用正比一节的
-测量做法，旧单位换成新单位的两份时总量相同。选定某一层另需根据。 -/
-theorem differentUnits (x : Trace) (n k u : Nat) :
-    ∃ xs ys, covers x n (n+k) xs ∧ covers x n (n+(k+1)) ys ∧
-      xs.length < ys.length ∧ measured (u+u) xs.length = measured u ys.length := by
-  obtain ⟨xs,h,a⟩ := divisionCount x n k
-  obtain ⟨ys,g,b⟩ := divisionCount x n (k+1)
-  refine ⟨xs,ys,h,g,?_,?_⟩
-  · rw [a,b,Nat.pow_succ,Nat.mul_two]
-    exact Nat.lt_add_of_pos_right (Nat.two_pow_pos k)
-  · rw [a,b,Nat.pow_succ,Nat.mul_two,sameUnit]
-    exact Nat.add_mul _ _ _
+/-- GW 11, 126, 180–181. This is an arithmetic illustration of unit and amount. The two
+inequalities are needed for strict comparison of the counts, not for equality of the measured
+totals. -/
+theorem increasingTheUnitChangesTheCount :
+    ∀ (u k n : Nat), 1 < k → 0 < n → (measured (u * k) n) = (measured u (k * n)) ∧ n < k * n := by
+  intro u k n h p
+  have more := Nat.mul_lt_mul_of_pos_right h p
+  rw [Nat.one_mul] at more
+  exact ⟨Nat.mul_assoc _ _ _,more⟩
 
-/- GW 11，127 行24 至 128 行20，附注一。只保留一组距离间的等同
-关系，把测得的数值另记。这里不假设空间由点合成，也不作圆的定义。 -/
-def comparisons (d : X → Nat) (x y : X) := d x = d y
-
-theorem sameComparisons (d : X → Nat) :
-    ∀ e : X → Nat, (∀ x y, comparisons d x y ↔ comparisons e x y) ↔
-      (∃ f : {u : Nat // ∃ x, d x = u} → Nat, ∀ x, f (achieved d x) = e x) ∧
-      (∃ g : {u : Nat // ∃ x, e x = u} → Nat, ∀ x, g (achieved e x) = d x) := by
-  intro e
-  rw [reflectedRule,reflectedRule]
+/-- GW 11, 127–128. The proof uses only equality and a point on the circle. It isolates the
+comparison Hegel mentions without attempting to define the entire locus. -/
+theorem theCircleWithoutANumericalRadius :
+    ∀ (P D : Type) (onCircle : P → Prop) (distanceFromCentre : P → D), (∃ (p : P), (onCircle p)) →
+      ((∀ (p q : P), (onCircle p) → (onCircle q) → (distanceFromCentre p) = (distanceFromCentre
+      q)) ↔ (∃ (r : D), (∀ (p : P), (onCircle p) → (distanceFromCentre p) = r))) := by
+  intro P D onCircle distanceFromCentre nonempty
   constructor
-  · intro agree
-    exact ⟨fun ⟨a,b,h,ne⟩ => ne ((agree a b).mp h),
-      fun ⟨a,b,h,ne⟩ => ne ((agree a b).mpr h)⟩
-  · rintro ⟨left,right⟩ a b
-    exact ⟨fun h => Classical.byContradiction (fun k => left ⟨a,b,h,k⟩),
-      fun h => Classical.byContradiction (fun k => right ⟨a,b,h,k⟩)⟩
+  · intro eq
+    obtain ⟨p,h⟩ := nonempty
+    exact ⟨distanceFromCentre p,fun q u => eq q p u h⟩
+  · rintro ⟨r,one⟩ p q a b
+    exact (one p a).trans (one q b).symm
 
-/-- 保留距离的全部相等和大小比较，甚至同时保留可加性，也可改变
-每个非零读数。原文所举圆周等距只要求第一种比较。 -/
-theorem comparisonsWithoutMeasure (d : X → Nat) :
-    ∃ e : X → Nat,
-      (∀ x y, comparisons d x y ↔ comparisons e x y) ∧
-      (∀ x y, d x < d y ↔ e x < e y) ∧
-      (∀ x y z, d z = d x + d y ↔ e z = e x + e y) ∧
-      ∀ x, 0 < d x → d x ≠ e x := by
-  refine ⟨fun x => measured 2 (d x),?_,?_,?_,?_⟩
-  · exact fun _ _ => ⟨congrArg (measured 2),Nat.mul_left_cancel (by decide : 0 < 2)⟩
-  · exact fun _ _ => ⟨fun lt => Nat.mul_lt_mul_of_pos_left lt (by decide),
-      Nat.lt_of_mul_lt_mul_left⟩
-  · intro x y z
-    rw [← sameUnit]
-    exact ⟨congrArg (measured 2),Nat.mul_left_cancel (by decide : 0 < 2)⟩
-  · intro x pos
-    change d x ≠ 2 * d x
-    rw [Nat.two_mul]
-    exact Nat.ne_of_lt (Nat.lt_add_of_pos_right pos)
+/-- GW 11, 128. Each side is listed once. This is the numerical ingredient in the two
+descriptions, not a construction of the figures. -/
+theorem triangleAndQuadrilateralRequireANumber :
+    ∀ (S E : Type) (sides : S → (List E)) (triangle quadrilateral : S → Prop), (∀ (x : S),
+      (triangle x) → (List.length ((sides x))) = 3) → (∀ (x : S), (quadrilateral x) → (List.length
+      ((sides x))) = 4) → (∀ (x y : S), (triangle x) → (quadrilateral y) → (List.length ((sides
+      x))) < (List.length ((sides y))) ∧ x ≠ y) := by
+  intro S E sides triangle quadrilateral three four x y a b
+  have lt : (sides x).length < (sides y).length := by
+    rw [three x a,four y b]
+    decide
+  exact ⟨lt,fun eq => Nat.ne_of_lt lt (congrArg (fun z => (sides z).length) eq)⟩
 
-/-- GW 11，128 行21 至 129 行17。任意选定的一对大于二的数，
-可以相加也可相乘，两种规则都对称，都严格保序，却处处给出不同的值。
-这检验选什么运算，不能推出一旦选定运算，结果也任意。 -/
-theorem operationNotFixed :
-    ∃ f g : Nat → Nat → Nat,
-      (∀ x y, f x y = f y x ∧ g x y = g y x) ∧
-      (∀ x y z, y < z → f x y < f x z ∧ g x y < g x z) ∧
-      ∀ x y, f x y ≠ g x y := by
-  refine ⟨fun x y => (x+3)+(y+3),fun x y => (x+3)*(y+3),
-    fun _ _ => ⟨Nat.add_comm _ _,Nat.mul_comm _ _⟩,?_,?_⟩
-  · intro x y z lt
-    refine ⟨Nat.add_lt_add_left (Nat.add_lt_add_right lt 3) _,
-      Nat.mul_lt_mul_of_pos_left (Nat.add_lt_add_right lt 3) (by omega)⟩
-  · intro x y
-    change x + 3 + (y + 3) ≠ (x + 3) * (y + 3)
-    rw [Nat.add_mul,Nat.mul_add x]
-    have nonneg := Nat.zero_le (x * y)
-    omega
+/-- GW 11, 128–129. The third premise interprets the indifference of numerical units in this
+passage. The conclusion concerns the choice of a connection, not the validity of a result under an
+operation already chosen. -/
+theorem theRelationsUsedInCalculation :
+    ∀ (R C : Type) (uses : C → R → Prop) (calculation : C → Prop) (numericalRelation
+      introducedByReflection requiredByUnits : R → Prop), (∀ (c : C) (r : R), (calculation c) →
+      (uses c r) → (numericalRelation r)) → (∀ (r : R), (numericalRelation r) →
+      (introducedByReflection r)) → (∀ (r : R), (introducedByReflection r) → ¬requiredByUnits r) →
+      (∀ (c : C), (calculation c) → ¬(∃ (r : R), (uses c r) ∧ (requiredByUnits r))) := by
+  intro R C uses calculation numericalRelation introducedByReflection requiredByUnits numerical placed indifferent c h given
+  obtain ⟨r,u,n⟩ := given
+  exact indifferent r (placed r (numerical c r h u)) n
 
-/-- GW 11，129 行18 至 130 行24。用一个数记一次思想规定。只要
-两个规定同号，连这两者对某项的关系都可能丢失。反向给定足以区分
-各规定的记号，任一已知关系都可照搬；记号仍未指定该用哪种关系。 -/
-theorem preserveRelations (code : X → Nat) :
-    (∀ rel : X → X → Prop, ∃ r : Nat → Nat → Prop, ∀ a b,
-      r (code a) (code b) ↔ rel a b) ↔
-    ∀ a b, code a = code b → a = b := by
-  constructor
-  · intro all a b same
-    obtain ⟨r,h⟩ := all Eq
-    exact (h a b).mp (same ▸ ((h a a).mpr rfl) : r (code a) (code b))
-  · intro inj rel
-    refine ⟨fun i j => ∃ a b, code a = i ∧ code b = j ∧ rel a b,fun a b => ⟨?_,?_⟩⟩
-    · rintro ⟨c,d,h,k,r⟩
-      exact (inj c a h) ▸ (inj d b k) ▸ r
-    · exact fun h => ⟨a,b,rfl,rfl,h⟩
+/-- GW 11, 130. The first premise is granted for the purpose of considering this particular
+description of calculation. The other applications are Hegel’s. -/
+theorem calculationReadingAndWriting :
+    ∀ (A : Type) (determinesMultiplicityByIdentity thinking : A → Prop) (calculation reading
+      writing : A), (∀ (a : A), (determinesMultiplicityByIdentity a) → (thinking a)) →
+      (determinesMultiplicityByIdentity calculation) → (determinesMultiplicityByIdentity reading)
+      → (determinesMultiplicityByIdentity writing) → (thinking calculation) ∧ (thinking reading) ∧
+      (thinking writing) := by
+  intro A determinesMultiplicityByIdentity thinking calculation reading writing ground c r w
+  exact ⟨ground calculation c,ground reading r,ground writing w⟩
 
-/-- GW 11，130 行14–18。以固定数值相等解释“一是三”会失败。
-若改作合并与展开，三个位置同属一个整体，但合并后只给这个整体，
-不能复原原先选的是哪一项。这样的合并规则仍不是一自身的运动。 -/
-theorem threeAsOne (unit : D) :
-    (1 : Nat) ≠ 3 ∧ (∀ i j, Copies unit 3 i = Copies unit 3 j) ∧
-    ¬ ∃ read : D → Fin 3, ∀ i, read (Copies unit 3 i) = i := by
-  refine ⟨by decide,fun _ _ => rfl,?_⟩
-  rintro ⟨read,ok⟩
-  exact (by decide : (0 : Fin 3) ≠ 1) ((ok 0).symm.trans (ok 1))
+/-- GW 11, 129–130. The premise about the numerical one is the reason Hegel gives here. The
+difficulty concerns the presentation of a movement of thought in numbers. -/
+theorem whyOneAndThreeResistTheTransition :
+    ∀ (N : Type) (numericalOne : N → Prop) (internalRelation showsTransitionTo : N → N → Prop)
+      (one three : N), (numericalOne one) → one ≠ three → (∀ (x y : N), (numericalOne x) → x ≠ y →
+      ¬internalRelation x y) → (∀ (x y : N), (showsTransitionTo x y) → (internalRelation x y)) →
+      ¬showsTransitionTo one three := by
+  intro N numericalOne internalRelation showsTransitionTo one three n d no needs t
+  exact no one three n d (needs one three t)
 
-/-- GW 11，130 行25 至 131 行14。对任意符号材料，若合并记录的
-读数可相加，且每个单项同读为 u，则读数必为 u 乘项数。逐次加 u
-的程序可实现它。只说明这套规定能机械地执行。 -/
+variable {X : Type}
+
 def repeatUnit (u : Nat) : List X → Nat
   | [] => 0
   | _ :: xs => u + repeatUnit u xs
 
+/-- GW 11, 126, 131–132. If the values of enumerations add under concatenation and each unit has
+the same value, any enumeration contributes that value multiplied by its length. -/
 theorem repeatedCounting (u : Nat) (v : List X → Nat)
     (append : ∀ a b, v (a ++ b) = v a + v b)
     (each : ∀ x, v [x] = u) (xs : List X) :
@@ -3775,239 +3534,217 @@ theorem repeatedCounting (u : Nat) (v : List X → Nat)
     rw [e,each,ih.1,repeatUnit,ih.2,List.length_cons,Nat.succ_eq_add_one,sameUnit]
     exact ⟨rfl,by unfold measured; rw [Nat.mul_one,Nat.add_comm]⟩
 
-/- B 广延定量与强度定量，131–139 页。对有限清单取数即略去各项的
-相互外在。若还保留层次与原界，这个读数与清单的选法无关。 -/
-theorem extensiveReading {x : Trace} {n k : Nat} {xs : List Trace}
-    (ok : covers x n (n+k) xs) (u : Nat) (v : List Trace → Nat)
-    (append : ∀ a b, v (a ++ b) = v a + v b)
-    (each : ∀ z, v [z] = u) : v xs = measured u (2^k) := by
-  obtain ⟨ys,hy,ly⟩ := divisionCount x n k
-  obtain ⟨a,b⟩ := repeatedCounting u v append each xs
-  rw [a,b,countUnique ok hy,ly]
+/-- GW 11, 131–132. Positivity enables cancellation after the enumeration has been reduced to the
+product of the common unit and the count. -/
+theorem theAmountInAnExtensiveQuantum :
+    ∀ (X : Type) (u : Nat) (v : (List X) → Nat), (∀ (a b : (List X)), (v (a ++ b)) = (v a) + (v
+      b)) → (∀ (x : X), (v (x :: [])) = u) → 0 < u → (∀ (a b : (List X)), (v a) = (v b) ↔
+      (List.length a) = (List.length b)) := by
+  intro X u v joins single positive a b
+  obtain ⟨av,am⟩ := repeatedCounting u v joins single a
+  obtain ⟨bv,bm⟩ := repeatedCounting u v joins single b
+  rw [av,am,bv,bm]
+  exact ⟨fun h => Nat.mul_left_cancel positive h,congrArg (Nat.mul u)⟩
 
-/-- GW 11，132 行14–39。只让清单中每项归到同一单位，任何非空清单
-便给出同样的“有此单位”。取单一数值仍要保留多的规定。 -/
-theorem presenceLosesCount (u : Nat) (pos : 0 < u) (x : X) :
-    ∃ xs ys : List X, (∀ z, z ∈ xs ↔ z ∈ ys) ∧
-      repeatUnit u xs ≠ repeatUnit u ys := by
-  refine ⟨[x],[x,x],fun z => by simp,?_⟩
-  simp only [repeatUnit,Nat.add_zero]
-  exact Nat.ne_of_lt (Nat.lt_add_of_pos_right pos)
+/-- GW 11, 132–133. The function to degrees represents the passage as already made. Its numerical
+premise follows Hegel’s claim that the degree contains the same determinacy that belonged to the
+amount. -/
+theorem gatheringTheManyIntoOneDegree :
+    ∀ (X D : Type) (asDegree : (List X) → D) (numberOf : D → Nat), (∀ (a : (List X)), (numberOf
+      ((asDegree a))) = (List.length a)) → (∀ (a b : (List X)), (asDegree a) = (asDegree b) →
+      (List.length a) = (List.length b)) ∧ (∀ (x : X) (a : (List X)), (asDegree (x :: a)) ≠
+      (asDegree a)) := by
+  intro X D asDegree numberOf retained
+  have eq : ∀ a b, asDegree a = asDegree b → a.length = b.length := by
+    intro a b h
+    exact (retained a).symm.trans ((congrArg numberOf h).trans (retained b))
+  exact ⟨eq,fun x a h => Nat.succ_ne_self _ (eq (x :: a) a h)⟩
 
-/- GW 11，133–136。先按有首项、无跳号的离散标尺读“第十、第二十”。
-index d 是 d 之前的项数，刻度从一开始。这里只读取顺序；不把低于
-本度的诸度解释为它的组成部分。 -/
-def scale (lt : X → X → Prop) (index : X → Nat) :=
-  (∀ d e, lt d e ↔ index d < index e) ∧ ∀ i, ∃ d, index d = i
+/-- GW 11, 133–134. The singleton counts how many degrees are named each time. The number attached
+to the degree expresses its own position on the scale. -/
+theorem theTenthAndTheTwentieth :
+    ∀ (D : Type) (expressedNumber : D → Nat) (tenth twentieth : D), (expressedNumber tenth) = 10 →
+      (expressedNumber twentieth) = 20 → ((List.length (tenth :: [])) = (List.length (twentieth ::
+      []))) ∧ (expressedNumber tenth) < (expressedNumber twentieth) ∧ tenth ≠ twentieth := by
+  intro D expressedNumber tenth twentieth a b
+  have lt : expressedNumber tenth < expressedNumber twentieth := by
+    rw [a,b]
+    decide
+  exact ⟨rfl,lt,fun eq => Nat.ne_of_lt lt (congrArg expressedNumber eq)⟩
 
-/-- 标尺允许同级有多个对象。在同一严格比较关系下，只要两种编排都
-逐级无缺，单凭顺序便可逐项证明刻度相同。 -/
-theorem rankUnique {lt : X → X → Prop} {i j : X → Nat}
-    (a : scale lt i) (b : scale lt j) : ∀ d, i d = j d := by
-  have lower : ∀ r s : X → Nat, scale lt r → scale lt s → ∀ d, r d ≤ s d := by
-    intro r s hr hs
-    suffices aux : ∀ k d, r d = k → k ≤ s d from fun d => aux (r d) d rfl
-    intro k
-    induction k with
-    | zero => exact fun _ _ => Nat.zero_le _
-    | succ k ih =>
-      intro d e
-      obtain ⟨c,h⟩ := hr.2 k
-      have lt' : r c < r d := by rw [h,e]; exact Nat.lt_succ_self _
-      exact Nat.lt_of_le_of_lt (ih c h) ((hs.1 c d).mp ((hr.1 c d).mpr lt'))
-  exact fun d => Nat.le_antisymm (lower i j a b d) (lower j i b a d)
-
-/-- GW 11，133 行1–7、134 行35 至 135 行10。名次给出同一数；
-若把所有较低级及本级的读数逐项相加，越过第一度就会多算。 -/
-def totalRanks : Nat → Nat
-  | 0 => 0
-  | n+1 => totalRanks n + (n+1)
-
-theorem degreeNotSum {lt : X → X → Prop} {i j : X → Nat}
-    (a : scale lt i) (b : scale lt j) (d : X) (above : 0 < i d) :
-    i d + 1 = j d + 1 ∧ j d + 1 < totalRanks (i d + 1) := by
-  rw [← rankUnique a b d,totalRanks]
-  refine ⟨rfl,Nat.lt_add_of_pos_left ?_⟩
-  cases e : i d with
-  | zero => exact (Nat.ne_of_lt above e.symm).elim
-  | succ n => rw [totalRanks]; omega
-
-/-- GW 11，134 行1–15。相同的比较关系可以容许整体平移。要从比较
-中读出绝对数值，上一条的逐级无缺（包括第一项）不可无条件删除。 -/
-theorem displacedScale (i : X → Nat) (k : Nat) (pos : 0 < k) :
-    ∃ j : X → Nat, (∀ d e, i d < i e ↔ j d < j e) ∧
-      (∀ d, i d ≠ j d) ∧ ¬ ∃ d, j d = 0 := by
-  refine ⟨fun d => i d + k,fun _ _ => ?_,fun _ => ?_,?_⟩
-  · dsimp only; omega
-  · dsimp only; omega
-  · rintro ⟨d,h⟩
-    dsimp only at h
-    omega
-
-/-- GW 11，134 行1–15。若有两个严格相异的度，且任两度之间还能
-插入一度，则任何把严格次序保留为自然数大小的刻度都不可能。
-这是对“流动”的一种弱检验，稠密性自身还不是连续性。 -/
-theorem noDiscreteScale (lt : X → X → Prop) (somePair : ∃ d e, lt d e)
-    (between : ∀ d e, lt d e → ∃ c, lt d c ∧ lt c e) :
-    ¬ ∃ i : X → Nat, ∀ d e, lt d e → i d < i e := by
-  rintro ⟨i,strict⟩
-  obtain ⟨d,e,rel⟩ := somePair
-  have rise : ∀ n, ∃ c, lt c e ∧ n ≤ i c := by
+/-- GW 11, 135–136. Starting at one and counting without gaps are explicit arithmetic conventions
+for Hegel’s examples in the number system. This argument does not assume a discrete scale of
+physical intensities. -/
+theorem theTenthNumberIsTen :
+    ∀ (valueAt : Nat → Nat), (valueAt 1) = 1 → (∀ (n : Nat), 0 < n → (valueAt (n + 1)) = (valueAt
+      n) + 1) → (∀ (n : Nat), 0 < n → (valueAt n) = n) ∧ (valueAt 10) = 10 ∧ (valueAt 100) = 100 := by
+  intro valueAt first next
+  have atAll : ∀ n, 0 < n → valueAt n = n := by
     intro n
     induction n with
-    | zero => exact ⟨d,rel,Nat.zero_le _⟩
+    | zero => intro h; exact False.elim (Nat.lt_irrefl _ h)
     | succ n ih =>
-      obtain ⟨c,h,le⟩ := ih
-      obtain ⟨u,k,l⟩ := between c e h
-      exact ⟨u,l,Nat.lt_of_le_of_lt le (strict c u k)⟩
-  obtain ⟨c,r,le⟩ := rise (i e)
-  exact Nat.not_lt_of_ge le (strict c e r)
+      intro _
+      cases n with
+      | zero => exact first
+      | succ k =>
+        have p := Nat.succ_pos k
+        exact (next _ p).trans (congrArg Nat.succ (ih p))
+  exact ⟨atAll,atAll 10 (by decide),atAll 100 (by decide)⟩
 
-/-- GW 11，134 行16 至 136 行30。若一个广延读数对每个正整数都有
-实例，比较依此读数而定，那么该读数就是任一无缺标尺的名次。
-把两种表示联系起来的比较条件明列为前提。 -/
-theorem twoForms (many : X → Nat) (lt : X → X → Prop) (i : X → Nat)
-    (positive : ∀ d, 0 < many d) (full : ∀ n, ∃ d, many d = n+1)
-    (ordered : ∀ d e, lt d e ↔ many d < many e) (s : scale lt i) :
-    ∀ d, many d = i d + 1 := by
-  have t : scale lt (fun d => many d - 1) := by
-    constructor
-    · intro d e
-      dsimp only
-      rw [ordered]
-      have hd := positive d
-      have he := positive e
-      omega
-    · intro n
-      obtain ⟨d,h⟩ := full n
-      exact ⟨d,by dsimp only; rw [h]; rfl⟩
-  intro d
-  rw [← rankUnique t s d]
-  exact (Nat.sub_add_cancel (positive d)).symm
+/-- GW 11, 133–135. The second premise follows the relocation of plurality in this passage, from a
+multitude inside an extensive magnitude to a relation to other intensities on the scale. -/
+theorem theDegreeDeterminedAmongOtherDegrees :
+    ∀ (D : Type) (determinate simple : D → Prop) (dependsForNumberOn insideAsPart inRelationTo : D
+      → D → Prop), (∀ (d : D), (determinate d) → (∃ (e : D), (dependsForNumberOn d e))) → (∀ (d e
+      : D), (dependsForNumberOn d e) → (insideAsPart e d) ∨ (inRelationTo d e)) → (∀ (d : D),
+      (simple d) → (∀ (e : D), ¬insideAsPart e d)) → (∀ (d : D), (simple d) → (determinate d) → (∃
+      (e : D), (dependsForNumberOn d e) ∧ (inRelationTo d e) ∧ ¬insideAsPart e d)) := by
+  intro D determinate simple dependsForNumberOn insideAsPart inRelationTo needs kinds single d s q
+  obtain ⟨e,n⟩ := needs d q
+  have no := single d s e
+  exact ⟨e,n,(kinds d e n).resolve_left no,no⟩
 
-/-- GW 11，135 行29 至 136 行19。即便两种量相互确定，数值本身
-也未决定把材料解释作独立部分还是力的表现。用两种标志保留这项分歧。
-相同的量有两种说明，不代表两种说明都真。 -/
-theorem missingExplanation (d : X → Nat) (x : X) :
-    ∃ e : X × Bool → Nat,
-      (∀ a b, comparisons (fun z => d z.1) a b ↔ comparisons e a b) ∧
-      ¬ ∃ recover : Nat → Nat → Bool, ∀ z : X × Bool, recover (d z.1) (e z) = z.2 := by
-  obtain ⟨w,h,_⟩ := comparisonsWithoutMeasure d
-  refine ⟨fun z => w z.1,fun a b => h _ _,?_⟩
-  rintro ⟨read,ok⟩
-  exact Bool.false_ne_true ((ok (x,false)).symm.trans (ok (x,true)))
+/-- GW 11, 134–135. The premise relating the degree to its own amount is Hegel’s positive claim in
+this passage. The neighbouring degrees supply the comparisons. -/
+theorem theTwentiethHasTwentyOfItsOwn :
+    ∀ (D U : Type) (number : D → Nat) (asAmount : D → (List U)) (nineteenth twentieth twentyFirst
+      : D), (number nineteenth) = 19 → (number twentieth) = 20 → (number twentyFirst) = 21 → (∀ (d
+      : D), (List.length ((asAmount d))) = (number d)) → (number nineteenth) < (number twentieth)
+      ∧ (number twentieth) < (number twentyFirst) ∧ (List.length ((asAmount twentieth))) = 20 := by
+  intro D U number asAmount nineteenth twentieth twentyFirst a b c own
+  rw [a,b,c,own,b]
+  decide
 
-/-- GW 11，136 行31 至 137 行24。弧的度数可按同单位相加。若
-强度标尺改换零点，所有比较均不动，普通加法却不再保持。这里
-只检验一种额外推论，不把黑格尔举的物理例子一概当作可加量。 -/
-theorem offsetAndAddition (unit offset : Nat) (pos : 0 < offset) :
-    ∃ v : Nat → Nat, (∀ a b, measured unit a < measured unit b ↔ v a < v b) ∧
-      ∀ a b, measured unit (a+b) = measured unit a + measured unit b ∧
-        v (a+b) ≠ v a + v b := by
-  refine ⟨fun a => measured unit a + offset,?_,?_⟩
-  · intro a b
-    dsimp only
-    omega
-  · intro a b
-    dsimp only
-    rw [sameUnit]
-    omega
+/-- GW 11, 136. A denotes arc lengths counted in whole degrees. The arithmetic uses additive
+concatenation, with no reduction modulo a full turn. -/
+theorem theDegreeOfACircleAsUnit :
+    ∀ (A : Type) (numberOfDegrees : A → Nat) (joinArcs : A → A → A) (oneDegree : A),
+      (numberOfDegrees oneDegree) = 1 → (∀ (a b : A), (numberOfDegrees ((joinArcs a b))) =
+      (numberOfDegrees a) + (numberOfDegrees b)) → (∀ (a : A), (numberOfDegrees ((joinArcs a
+      oneDegree))) = (numberOfDegrees a) + 1 ∧ (joinArcs a oneDegree) ≠ a) := by
+  intro A numberOfDegrees joinArcs oneDegree unit add a
+  have h := add a oneDegree
+  rw [unit] at h
+  exact ⟨h,fun eq => Nat.succ_ne_self _ (h.symm.trans (congrArg numberOfDegrees eq))⟩
 
-/-- GW 11，137 行4–28。若强度一变，外在指示量必变，则在有实例的
-读数上可反求强度。这容许指示量减小；也没有保证同强度处必同读数。
-反向再加一项条件才是双向对应。 -/
-theorem readIndicator (degree extent : X → Nat) :
-    (∃ read : {e : Nat // ∃ x, extent x = e} → Nat,
-      ∀ x, read (achieved extent x) = degree x) ↔
-    ∀ x y, degree x < degree y → extent x ≠ extent y := by
-  rw [reflectedRule]
+/-- GW 11, 135–136. Q concerns magnitude as such. The equivalence in the third premise concerns
+the availability of the two forms. It leaves the relations of whole to parts and force to
+manifestation for the later discussion. -/
+theorem quantityInAccountsOfTheFillingOfSpace :
+    ∀ (Q : Type) (countOfParts degreeOfForce extensive intensive : Q → Prop), (∀ (q : Q),
+      (countOfParts q) → (extensive q)) → (∀ (q : Q), (degreeOfForce q) → (intensive q)) → (∀ (q :
+      Q), (extensive q) ↔ (intensive q)) → (∀ (q : Q), (countOfParts q) ∨ (degreeOfForce q) →
+      (extensive q) ∧ (intensive q)) := by
+  intro Q countOfParts degreeOfForce extensive intensive ex deg both q h
+  rcases h with c|d
+  · have a := ex q c
+    exact ⟨a,(both q).mp a⟩
+  · have a := deg q d
+    exact ⟨(both q).mpr a,a⟩
+
+/-- GW 11, 137. The comparison is Hegel’s historical example. Only strictness of longer and
+narrower is required in addition to the stated response of each indicator. -/
+theorem mercuryAndClayAtHigherTemperature :
+    ∀ (T L W : Type) (hotter : T → T → Prop) (longer : L → L → Prop) (narrower : W → W → Prop)
+      (length : T → L) (width : T → W), (∀ (u : L), ¬longer u u) → (∀ (v : W), ¬narrower v v) → (∀
+      (a b : T), (hotter a b) → (longer ((length a)) ((length b))) ∧ (narrower ((width a)) ((width
+      b)))) → (∀ (a b : T), (hotter a b) → (length a) ≠ (length b) ∧ (width a) ≠ (width b)) := by
+  intro T L W hotter longer narrower length width noLength noWidth response a b h
+  obtain ⟨l,w⟩ := response a b h
   constructor
-  · exact fun no x y h eq => no ⟨x,y,eq,Nat.ne_of_lt h⟩
-  · rintro diff ⟨x,y,same,ne⟩
-    rcases Nat.lt_trichotomy (degree x) (degree y) with lt|eq|gt
-    · exact diff x y lt same
-    · exact ne eq
-    · exact diff y x gt same.symm
+  · intro eq
+    rw [eq] at l
+    exact noLength _ l
+  · intro eq
+    rw [eq] at w
+    exact noWidth _ w
 
-/-- GW 11，137 行29 至 138 行26。把“必须改变”试读成所有相容的
-展开都得改变。同一标尺每处都有更高一级，各级也能由全部较低者区别开来。
-即便每处都容许升高，仍有始终不变的展开。 -/
-theorem dependenceAndChange :
-    ∃ R : Nat → Nat → Prop,
-      (∀ n m : Nat, (∀ k, k < n ↔ k < m) ↔ n = m) ∧
-      (∀ n, ∃ m, n < m ∧ R n m) ∧
-      (∀ n, ∃ path : Nat → Nat, path 0 = n ∧
-        (∀ k, R (path k) (path (k+1))) ∧ ∀ k, path k = n) := by
-  refine ⟨fun n m => m = n ∨ m = n+1,?_,fun n => ⟨n+1,Nat.lt_succ_self _,Or.inr rfl⟩,
-    fun n => ⟨fun _ => n,rfl,fun _ => Or.inl rfl,fun _ => rfl⟩⟩
-  intro n m
-  constructor
-  · intro all
-    exact Nat.le_antisymm (Nat.le_of_not_lt (fun lt => Nat.lt_irrefl m ((all m).mp lt)))
-      (Nat.le_of_not_lt (fun lt => Nat.lt_irrefl n ((all n).mpr lt)))
-  · rintro rfl _
-    exact Iff.rfl
+/-- GW 11, 137. The two amounts are separate witnesses. Hegel gives a further extensive
+manifestation of the pressure without specifying a numerical law between the two weights. -/
+theorem weightPressureAndDisplacement :
+    ∀ (M D : Type) (weighs canMove : M → Nat → Prop) (exerts : M → D → Prop), (∀ (m : M), (∃ (p :
+      Nat), (weighs m p)) → (∃ (d : D), (exerts m d))) → (∀ (m : M) (d : D), (exerts m d) → (∃ (q
+      : Nat), (canMove m q))) → (∀ (m : M) (p : Nat), (weighs m p) → (∃ (d : D) (q : Nat), (exerts
+      m d) ∧ (canMove m q))) := by
+  intro M D weighs canMove exerts pressure moves m p w
+  obtain ⟨d,e⟩ := pressure m ⟨p,w⟩
+  obtain ⟨q,c⟩ := moves m d e
+  exact ⟨d,q,e,c⟩
 
-/-- GW 11，94、138 行27 至 139 行6。把每次实际转移都变为另一定量
-写作不等，仍可在两个数之间来回。若另要求越出先前达到的一切界限，
-这种变化便不足。 -/
-theorem alternatingLimits :
-    ∃ f : Nat → Nat, (∀ n, f n ≠ f (n+1)) ∧
-      (∀ n, f (n+2) = f n) ∧ (∀ n, f n ≤ 2) := by
-  refine ⟨fun n => n % 2 + 1,?_,?_,?_⟩ <;> intro n <;> dsimp only <;> omega
+/-- GW 11, 137–138. The last premise is essential. It gives the force of must change in the text.
+The conclusion concerns the transition of a determination, with no duration or empirical law of
+change. -/
+theorem theDegreeAsABecomingLimit :
+    ∀ (Q : Type) (degree externalToItself : Q → Prop) (isDeterminedIn passesInto : Q → Q → Prop),
+      (∀ (q : Q), (degree q) → (∃ (r : Q), q ≠ r ∧ (isDeterminedIn q r))) → (∀ (q r : Q), q ≠ r →
+      (isDeterminedIn q r) → (externalToItself q)) → (∀ (q : Q), (externalToItself q) → (∃ (r :
+      Q), q ≠ r ∧ (passesInto q r))) → (∀ (q : Q), (degree q) → (externalToItself q) ∧ (∃ (r : Q),
+      q ≠ r ∧ (passesInto q r))) := by
+  intro Q degree externalToItself isDeterminedIn passesInto determination external change q d
+  obtain ⟨r,ne,b⟩ := determination q d
+  have e := external q r ne b
+  exact ⟨e,change q e⟩
 
-/- C 量的无限，139–153 页。沿用第79–85页交替的两步记录。布尔值
-仅指界与彼岸两种地位，不是两类数。每次返回得到不同数是本例的附加
-规定。将它同“超出所有已给定的界”以及“有一个超出所有界的量”区分。 -/
-theorem furtherAndFinal (n : Nat) :
-    (∀ bound, ∃ k, bound < (walk (2*k) (n,false)).1 ∧
-      (walk (2*k) (n,false)).2 = false) ∧
-    ¬ ∃ k, ∀ bound, bound < (walk (2*k) (n,false)).1 := by
-  constructor
-  · intro b
-    refine ⟨b+1,?_⟩
-    rw [(endlessNewBounds n (b+1) false).1]
-    exact ⟨Nat.lt_of_lt_of_le (Nat.lt_succ_self b) (Nat.le_add_left _ _),rfl⟩
-  · rintro ⟨k,all⟩
-    exact Nat.lt_irrefl _ (all _)
+/-- GW 11, 138–139. This consequence needs closure under alteration as well as the account of a
+quantum as a limit that drives itself beyond itself. Both increase and decrease fall within the
+account. -/
+theorem theChangedLimitIsAQuantumAgain :
+    ∀ (Q : Type) (quantum : Q → Prop) (becomes : Q → Q → Prop), (∀ (q : Q), (quantum q) → (∃ (r :
+      Q), (becomes q r) ∧ q ≠ r)) → (∀ (q r : Q), (quantum q) → (becomes q r) → (quantum r)) → (∀
+      (q r : Q), (quantum q) → (becomes q r) → (quantum r) ∧ (∃ (s : Q), (becomes r s) ∧ r ≠ s ∧
+      (quantum s))) := by
+  intro Q quantum becomes other again q r h b
+  have a := again q r h b
+  obtain ⟨s,c,n⟩ := other r a
+  exact ⟨a,s,c,n,again r s a c⟩
 
-/-- GW 11，139 行30 至 141 行15。只要两步回来仍认作同样的定量形式，
-哪怕用任意别的标志，彼岸也只能是另一种反复出现的地位。若要求单步
-也不改变，连这一对分别都不能保持。 -/
-theorem twoRoles (v : Nat × Bool → D)
-    (same : ∀ p, v (advance (advance p)) = v p) :
-    (∀ n k, v (walk (2*k+1) (n,false)) = v (0,true) ∧
-      v (walk (2*k+2) (n,false)) = v (0,false)) ∧
-    ((∀ p, v (advance p) = v p) ↔ v (0,true) = v (0,false)) := by
-  have all := (whatReturns v).1.mp same
-  constructor
-  · intro n k
-    rw [(endlessNewBounds n k false).2,← Nat.mul_succ,(endlessNewBounds n (k+1) false).1]
-    exact ⟨all _ _,all _ _⟩
-  · rw [(whatReturns v).2]
-    constructor
-    · exact fun h => h (0,true)
-    · rintro eq ⟨n,b⟩
-      cases b
-      · exact all _ _
-      · exact (all _ _).trans eq
+/-- GW 11, 139–141. The premise that the quantitative beyond is itself a quantum expresses the
+continuity Hegel stresses here. -/
+theorem theQuantitativeBeyondContinuesTheLimit :
+    ∀ (Q : Type) (quantum limited : Q → Prop) (beyond : Q → Q → Prop), (∀ (q : Q), (quantum q) →
+      (limited q) ∧ (∃ (r : Q), (beyond r q))) → (∀ (q r : Q), (quantum q) → (beyond r q) →
+      (quantum r)) → (∀ (q : Q), (quantum q) → (∃ (r : Q), (beyond r q) ∧ (limited r) ∧ (∃ (s :
+      Q), (beyond s r)))) := by
+  intro Q quantum limited beyond bound continuation q h
+  obtain ⟨r,b⟩ := (bound q h).2
+  exact ⟨r,b,bound r (continuation q r h b)⟩
 
-/-- GW 11，141 行16 至 142 行10。用正分数 p/q 表示普通的有限比值。
-任一给定值同时有更小与更大者。放大、缩小的每一项都仍是有定分母的比值，
-此处未讨论后来数学中另定义的无穷小。 -/
+/-- GW 11, 140–142. The chosen progression records repeated going beyond. Its indices count steps
+only. Recurrence concerns the same determination of being a quantum, independently of any
+recurrence of values. -/
+theorem whyProgressRepeatsTheDetermination :
+    ∀ (Q : Type) (quantum : Q → Prop) (beyond : Q → Q → Prop) (stage : Nat → Q), (quantum ((stage
+      0))) → (∀ (n : Nat), (beyond ((stage (n + 1))) ((stage n)))) → (∀ (q r : Q), (quantum q) →
+      (beyond r q) → (quantum r)) → (∀ (n : Nat), (quantum ((stage n))) ∧ (∃ (r : Q), (quantum r)
+      ∧ (beyond r ((stage n))))) := by
+  intro Q quantum beyond stage start step again
+  have each : ∀ n, quantum (stage n) := by
+    intro n
+    induction n with
+    | zero => exact start
+    | succ n ih => exact again _ _ ih (step n)
+  exact fun n => ⟨each n,stage (n+1),each (n+1),step n⟩
+
+/- 用自然数对表示分数。proper 要求分子分母均正，
+below 与 sameRatio 按交叉乘积比较大小和相等。 -/
+
 def below (x y : Nat × Nat) := x.1 * y.2 < y.1 * x.2
 
 def proper (x : Nat × Nat) := 0 < x.1 ∧ 0 < x.2
 
+def sameRatio (x y : Nat × Nat) := x.1 * y.2 = y.1 * x.2
+
+/-- GW 11, 141–142. For any ratio of two positive integers one can exhibit both a strictly smaller
+and a strictly larger positive ratio. -/
 theorem neitherExtreme (x : Nat × Nat) (ok : proper x) :
     ∃ a b, proper a ∧ proper b ∧ below a x ∧ below x b := by
   exact ⟨(x.1,x.2+1),(x.1+1,x.2),⟨ok.1,Nat.succ_pos _⟩,⟨Nat.succ_pos _,ok.2⟩,
     Nat.mul_lt_mul_of_pos_left (Nat.lt_succ_self _) ok.1,
     Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self _) ok.2⟩
 
-/-- “大些就离无限近些”的争点。若“尚有彼岸”是与有限值有别的
-判定，两数无论相差多远都同属有限。与此同时，对于任何已给出的正比值，
-1/(n+1) 终将比它小。这个检验明确区分有彼岸与作极限比较。 -/
+/-- GW 11, 141–142. Every unit fraction with denominator n plus one admits a smaller positive
+ratio. The sequence of these fractions eventually falls below each given positive ratio. -/
 theorem everSmaller :
     (∀ n, ∃ a, proper a ∧ below a (1,n+1)) ∧
     ∀ b, proper b → ∃ N, ∀ n, N ≤ n → below (1,n+1) b := by
@@ -4020,183 +3757,130 @@ theorem everSmaller :
     exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_right _ pb.1)
       (Nat.mul_lt_mul_of_pos_left (Nat.lt_succ_of_le le) pb.1)
 
-/- GW 11，142 行11 至 147 行6，附注一。第142–144页引康德时，
-对读《实践理性批判》1788 年第288–290页及《纯粹理性批判》A613。
-对读范围只及项目中的相应文字。哈勒诗及费希特部分按本卷转述。 -/
+/-- GW 11, 143–144. The predicates concern what astronomy has understood in its objects. Counting
+additional stars does not occur in the premises that support this judgement. -/
+theorem lawsAndMeasuresInAstronomy :
+    ∀ (S L : Type) (discovers : S → L → Prop) (measureOrLaw rationalRelation : L → Prop)
+      (exhibitsRationalInfinite : S → Prop), (∀ (l : L), (measureOrLaw l) → (rationalRelation l))
+      → (∀ (s : S), (∃ (l : L), (discovers s l) ∧ (rationalRelation l)) →
+      (exhibitsRationalInfinite s)) → (∀ (s : S), (∃ (l : L), (discovers s l) ∧ (measureOrLaw l))
+      → (exhibitsRationalInfinite s)) := by
+  intro S L discovers measureOrLaw rationalRelation exhibitsRationalInfinite relation ground s h
+  obtain ⟨l,d,m⟩ := h
+  exact ground s ⟨l,d,relation l m⟩
 
-/-- 第143–144页区分逐次放大与比例规律。两列数各自都不断增大，
-本次与上次相比，既可维持一个比例，也可使之每次都变。 -/
-def sameRatio (x y : Nat × Nat) := x.1 * y.2 = y.1 * x.2
+/-- GW 11, 144–146. This is Hegel’s analysis of the opposition underlying the moral progress
+described here. The two limitations concern the same act of determination. -/
+theorem willingAgainstSensibility :
+    ∀ (W N : Type) (determines limitsNature : W → N → Prop) (independent persists : N → Prop)
+      (limitsWill : N → W → Prop), (∀ (w : W) (n : N), (determines w n) → (limitsNature w n)) → (∀
+      (w : W) (n : N), (limitsNature w n) → (independent n) → (persists n)) → (∀ (w : W) (n : N),
+      (determines w n) → (persists n) → (limitsWill n w)) → (∀ (w : W) (n : N), (determines w n) →
+      (independent n) → (limitsNature w n) ∧ (persists n) ∧ (limitsWill n w)) := by
+  intro W N determines limitsNature independent persists limitsWill limit stays affects w n a i
+  have l := limit w n a
+  have p := stays w n l i
+  exact ⟨l,p,affects w n a p⟩
 
-theorem growthWithoutLaw :
-    ∃ a b c : Nat → Nat,
-      (∀ n, a n < a (n+1) ∧ b n < b (n+1) ∧ c n < c (n+1)) ∧
-      (∀ n m, sameRatio (b n,a n) (b m,a m)) ∧
-      (∀ n, ¬ sameRatio (c n,a n) (c (n+1),a (n+1))) := by
-  refine ⟨fun n => n+1,fun n => 2*(n+1),fun n => (n+1)+1,?_,?_,?_⟩
-  · intro n; dsimp only; omega
-  · intro n m
-    exact Nat.mul_right_comm 2 (n+1) (m+1)
-  · intro n
-    change (n+1+1)*(n+1+1) ≠ (n+1+1+1)*(n+1)
-    rw [Nat.add_mul (n+1) 1,Nat.add_mul (n+1+1) 1,Nat.mul_comm (n+1) (n+1+1)]
-    omega
+/-- GW 11, 146. The model takes the version of predominance stated in terms of greater amounts. It
+isolates the prior distinction of the factors. Their essential unity is a further issue in Hegel’s
+discussion. -/
+theorem predominancePresupposesTheTwoFactors :
+    ∀ (S F : Type) (amount : S → F → Nat) (left right : S) (a b : F), (amount left b) < (amount
+      left a) → (amount right a) < (amount right b) → a ≠ b ∧ left ≠ right := by
+  intro S F amount left right a b l r
+  constructor
+  · intro eq
+    subst b
+    exact Nat.lt_irrefl _ l
+  · intro eq
+    subst right
+    exact Nat.lt_irrefl _ (Nat.lt_trans l r)
 
-/-- 第144–145页。设逐项满足的要求由有限步记下。可以每项终有
-满足之日、此后始终保持，却从无一步同时满足所有要求。反向若按整个
-序列作判断，不应偷加必须由某一步见证的要求。这个例子不把道德法则
-化为可分的若干条，也没有证明康德的理智直观。 -/
-theorem wholeAndMoment :
-    ∃ done : Nat → Nat → Prop,
-      (∀ k, ∃ n, ∀ m, n ≤ m → done m k) ∧
-      (∀ n, ∃ k, ¬ done n k ∧ done (n+1) k) ∧
-      ¬ ∃ n, ∀ k, done n k := by
-  exact ⟨fun n k => k ≤ n,fun k => ⟨k,fun _ h => h⟩,
-    fun n => ⟨n+1,Nat.not_succ_le_self _,Nat.le_refl _⟩,
-    fun ⟨n,h⟩ => Nat.not_succ_le_self _ (h (n+1))⟩
+/-- GW 11, 147. The inference from elapsed time to completed synthesis is made explicit as a
+premise of the quoted thesis. The proof of a beginning uses classical reasoning. -/
+theorem aBeginningAndAnElapsedWorldSeries :
+    ∀ (T : Type) (given pastElapsed infinitePast synthesisCompleted : T → Prop) (hasBeginning :
+      Prop), (∃ (t : T), (given t)) → (∀ (t : T), (given t) → (pastElapsed t)) → (∀ (t : T),
+      ¬hasBeginning → (given t) → (infinitePast t)) → (∀ (t : T), (pastElapsed t) →
+      (synthesisCompleted t)) → (∀ (t : T), (infinitePast t) → ¬synthesisCompleted t) →
+      hasBeginning := by
+  intro T given pastElapsed infinitePast synthesisCompleted hasBeginning now elapsed endless done cannot
+  obtain ⟨t,g⟩ := now
+  exact Classical.byContradiction (fun n => cannot t (endless t n g) (done t (elapsed t g)))
 
-/-- 第145–147页。两种成分的总量相同，而且每种都正，单凭总量
-仍不能判定哪一成分占优。增加双方总量也无济于事。 -/
-theorem oppositeDominance (k : Nat) :
-    ∃ a b : Nat × Nat, proper a ∧ proper b ∧ k < a.1 + a.2 ∧
-      a.1 + a.2 = b.1 + b.2 ∧ Limit (fun p => p.2 < p.1) a b ∧
-      ¬ ∃ decideBySum : Nat → Prop, ∀ p : Nat × Nat, proper p →
-        (decideBySum (p.1+p.2) ↔ p.2 < p.1) := by
-  have h : 1 < k+2 := by omega
-  have no : ¬ k+2 < 1 := Nat.not_lt_of_ge (Nat.le_of_lt h)
-  refine ⟨(k+2,1),(1,k+2),⟨Nat.succ_pos _,Nat.zero_lt_one⟩,
-    ⟨Nat.zero_lt_one,Nat.succ_pos _⟩,Nat.lt_trans (Nat.lt_succ_self _)
-      (Nat.lt_succ_of_lt (Nat.lt_succ_self _)),Nat.add_comm _ _,⟨h,no⟩,?_⟩
-  rintro ⟨f,reads⟩
-  have left : f (k+2+1) := (reads (k+2,1) ⟨Nat.succ_pos _,Nat.zero_lt_one⟩).mpr h
-  rw [Nat.add_comm] at left
-  exact no ((reads (1,k+2) ⟨Nat.zero_lt_one,Nat.succ_pos _⟩).mp left)
+/-- GW 11, 148–149. The second and third premises state Hegel’s reading of completion as a break
+in time. This is his objection to the temporal argument, not a further premise affirmed by Kant. -/
+theorem aNowThatRelatesPastAndFuture :
+    ∀ (T : Type) (relatesPastToFuture continues completedAt qualitativeEnd : T → Prop), (∀ (t :
+      T), (relatesPastToFuture t) → (continues t)) → (∀ (t : T), (completedAt t) → (qualitativeEnd
+      t)) → (∀ (t : T), (qualitativeEnd t) → ¬continues t) → (∀ (t : T), (relatesPastToFuture t) →
+      ¬qualitativeEnd t ∧ ¬completedAt t) := by
+  intro T relatesPastToFuture continues completedAt qualitativeEnd links requires breaks t rel
+  have no : ¬qualitativeEnd t := fun e => breaks t e (links t rel)
+  exact ⟨no,fun d => no (requires t d)⟩
 
-/- GW 11，147 行7 至 150 行24，附注二。区分第一二律背反中正题的
-两段证明、反题的两段证明和康德后来自己的解答。用整数检验现在的
-双重位置，有限清单检验相继综合的完成，两者不能靠换名等同。 -/
+/-- GW 11, 148. The final premise uses Hegel’s interpretation of a time unrelated to the past. The
+same point is used as both end and beginning. -/
+theorem aQualitativeEndAlreadyPositsABeginning :
+    ∀ (T : Type) (given completesPast breaksContinuity futureIndependentOfPast absoluteBeginning :
+      T → Prop), (∃ (t : T), (given t) ∧ (completesPast t)) → (∀ (t : T), (completesPast t) →
+      (breaksContinuity t)) → (∀ (t : T), (breaksContinuity t) → (futureIndependentOfPast t)) → (∀
+      (t : T), (futureIndependentOfPast t) → (absoluteBeginning t)) → (∃ (t : T), (given t) ∧
+      (completesPast t) ∧ (absoluteBeginning t)) := by
+  intro T given completesPast breaksContinuity futureIndependentOfPast absoluteBeginning now stop cut start
+  obtain ⟨t,g,e⟩ := now
+  exact ⟨t,g,e,start t (cut t (stop t e))⟩
 
-/-- GW 11，147–149，康德 A426、432。每一给定的现在既是此前一段
-的端点，又是以后这一段的起点；连同这一点仍可没有绝对第一项。 -/
-theorem relativeNow (now : Int) :
-    (∀ t, (t ≤ now ∧ now ≤ t) ↔ t = now) ∧
-    (∀ t, t ≤ now ∨ now ≤ t) ∧ (∀ t, ∃ u : Int, u < t ∧ u ≤ now) ∧
-    ¬ ∃ t : Int, ∀ u, t ≤ u := by
-  refine ⟨fun _ => by omega,fun _ => by omega,?_,?_⟩
-  · intro t
-    by_cases e : t ≤ now
-    · exact ⟨t-1,by omega,by omega⟩
-    · exact ⟨now,by omega,by omega⟩
-  · rintro ⟨t,h⟩
-    have e := h (t-1)
-    omega
+/-- GW 11, 147–148. The second premise is the step Hegel describes as reducing the spatial proof
+to the temporal one. Its assumptions about how a whole is given are visible in the formula. -/
+theorem howTheSpatialThesisUsesTime :
+    ∀ (W : Type) (spatiallyInfinite givenAsComplete requiresInfiniteSynthesis infiniteTimeElapsed
+      : W → Prop), (∀ (w : W), (spatiallyInfinite w) → (requiresInfiniteSynthesis w)) → (∀ (w :
+      W), (givenAsComplete w) → (requiresInfiniteSynthesis w) → (infiniteTimeElapsed w)) → (∀ (w :
+      W), ¬infiniteTimeElapsed w) → (∀ (w : W), (givenAsComplete w) → ¬spatiallyInfinite w) := by
+  intro W spatiallyInfinite givenAsComplete requiresInfiniteSynthesis infiniteTimeElapsed synth elapsed no w g inf
+  exact no w (elapsed w g (synth w inf))
 
-/-- 把相继综合的完成读成一张已形成的有限清单。若每项都仍有在先项，
-严格次序下，任意一张非空清单之外还有一项在它的所有项之前。
-这里明设任意两项可比，不从时间相继推到一切条件都按此排列。 -/
-theorem earlierOutside (lt : X → X → Prop)
-    (trans : ∀ a b c, lt a b → lt b c → lt a c) (off : ∀ x, ¬ lt x x)
-    (earlier : ∀ x, ∃ y, lt y x)
-    (compare : ∀ x y, lt x y ∨ x = y ∨ lt y x) (x : X) (xs : List X) :
-    ∃ y, (∀ z, z ∈ x :: xs → lt y z) ∧ ¬ y ∈ x :: xs := by
-  have step : ∀ a : X, ∀ ys : List X, ∃ y, ∀ z, z ∈ a :: ys → lt y z := by
-    intro a ys
-    induction ys generalizing a with
-    | nil =>
-      obtain ⟨y,h⟩ := earlier a
-      exact ⟨y,fun z hz => by simp at hz; exact hz ▸ h⟩
-    | cons b ys ih =>
-      rcases compare a b with ab|eq|ba
-      · obtain ⟨y,h⟩ := ih a
-        refine ⟨y,fun z hz => ?_⟩
-        rcases List.mem_cons.mp hz with rfl|rest
-        · exact h _ (.head _)
-        rcases List.mem_cons.mp rest with rfl|tail
-        · exact trans y a _ (h a (.head _)) ab
-        · exact h z (.tail _ tail)
-      · subst b
-        obtain ⟨y,h⟩ := ih a
-        exact ⟨y,fun z hz => h z (by simpa using hz)⟩
-      · obtain ⟨y,h⟩ := ih b
-        refine ⟨y,fun z hz => ?_⟩
-        rcases List.mem_cons.mp hz with rfl|rest
-        · exact trans y b _ (h b (.head _)) ba
-        · exact h z rest
-  obtain ⟨y,h⟩ := step x xs
-  exact ⟨y,h,fun mem => off y (h y mem)⟩
+/-- GW 11, 149. The second premise states the requirement of a preceding condition which Hegel
+singles out in the argument of the antithesis. The time indexed here is the one that would precede
+the beginning. -/
+theorem aBeginningInEmptyTime :
+    ∀ (T : Type) (emptyTime distinguishesExistence beginningThere : T → Prop) (worldBegins :
+      Prop), (worldBegins → (∃ (t : T), (emptyTime t) ∧ (beginningThere t))) → (∀ (t : T),
+      (beginningThere t) → (distinguishesExistence t)) → (∀ (t : T), (emptyTime t) →
+      ¬distinguishesExistence t) → ¬worldBegins := by
+  intro T emptyTime distinguishesExistence beginningThere worldBegins prior needs none h
+  obtain ⟨t,e,b⟩ := prior h
+  exact none t e (needs t b)
 
-/-- GW 11，147 行28 至 148 行7。若过去作为已过，必须能用这类
-清单穷尽，则必有一项无先行项。关键就在怎样理解“已过”。 -/
-theorem synthesisNeedsFirst (lt : X → X → Prop)
-    (trans : ∀ a b c, lt a b → lt b c → lt a c) (off : ∀ x, ¬ lt x x)
-    (compare : ∀ x y, lt x y ∨ x = y ∨ lt y x) (x : X)
-    (complete : ∃ xs : List X, ∀ y, lt y x → y ∈ xs) :
-    ∃ first, ¬ ∃ y, lt y first := by
-  obtain ⟨xs,all⟩ := complete
-  apply Classical.byContradiction
-  intro no
-  have earlier : ∀ z, ∃ y, lt y z := fun z => Classical.byContradiction (fun h => no ⟨z,h⟩)
-  obtain ⟨y,h,out⟩ := earlierOutside lt trans off earlier compare x xs
-  exact out (.tail x (all y (h x (.head _))))
+/-- GW 11, 149–150. Reading a relation as continued occupation is Hegel’s interpretive step. The
+conclusion excludes the proposed conjunction of determinations. -/
+theorem theWorldInRelationToEmptySpace :
+    ∀ (S : Type) (beyondWorld empty relatedToWorld occupied : S → Prop), (∀ (s : S), (beyondWorld
+      s) → (empty s) ∧ (relatedToWorld s)) → (∀ (s : S), (relatedToWorld s) → (occupied s)) → (∀
+      (s : S), (empty s) → ¬occupied s) → ¬(∃ (s : S), (beyondWorld s)) := by
+  intro S beyondWorld empty relatedToWorld occupied beyond fills free h
+  obtain ⟨s,b⟩ := h
+  obtain ⟨e,r⟩ := beyond s b
+  exact free s e (fills s r)
 
-/-- GW 11，148 行1–7，康德 A426、428、432。所有部分同时在场
-本身没有给出一张穷尽全体的清单。沿用上条的严格次序检验。这里
-的次序只表示综合的可能顺序，不能拿来解释空间方向。 -/
-theorem coexistWithoutList :
-    ∃ present : Nat → Prop, (∀ z, present z) ∧
-      ¬ ∃ xs : List Nat, ∀ z, present z → z ∈ xs := by
-  refine ⟨fun _ => True,fun _ => trivial,?_⟩
-  rintro ⟨xs,h⟩
-  obtain ⟨y,_,outside⟩ := earlierOutside (fun a b : Nat => b < a)
-    (fun _ _ _ ab bc => Nat.lt_trans bc ab) Nat.lt_irrefl
-    (fun z => ⟨z+1,Nat.lt_succ_self _⟩)
-    (fun a b => by dsimp only; omega) 0 xs
-  exact outside (.tail _ (h y trivial))
+/-- GW 11, 150. This is Kant’s argument at AA III 352, lines 22–30, read beside Hegel’s account on
+page 150. The last premise states what would have to be covered before one could claim completion. -/
+theorem aPerceptionThatWouldBoundTheRegress :
+    ∀ (S P : Type) (bounds covered mustReach : P → S → Prop) (mayCountComplete : S → Prop), (∀ (s
+      : S), (mayCountComplete s) → (∃ (p : P), (bounds p s))) → (∀ (p : P) (s : S), (bounds p s) →
+      ¬covered p s ∧ (mustReach p s)) → (∀ (s : S), (mayCountComplete s) → (∀ (p : P), (mustReach
+      p s) → (covered p s))) → (∀ (s : S), ¬mayCountComplete s) := by
+  intro S P bounds covered mustReach mayCountComplete needs further complete s h
+  obtain ⟨p,b⟩ := needs s h
+  obtain ⟨n,m⟩ := further p s b
+  exact n (complete s h p m)
 
-/-- GW 11，149 行8–33，康德 A427。若只能按空时刻内在的条件决定，
-且两个时刻条件无别，就不能在其中择一作发生的时机。结论既未否定
-同时全取，也没有给出一件更早实存的东西充当原因。 -/
-theorem noSelection (facts : X → D → Prop) (arise : X → Prop)
-    (same : ∀ a b, SameContent (facts a) (facts b)) (byFacts : ByContent facts arise)
-    (two : ∃ a b : X, a ≠ b) :
-    ¬ ∃ a, arise a ∧ ∀ b, arise b → b = a := by
-  rintro ⟨a,h,only⟩
-  obtain ⟨b,c,ne⟩ := two
-  have all : ∀ d, arise d := fun d => (byFacts a d (same a d)).mp h
-  exact ne ((only b (all b)).trans (only c (all c)).symm)
-
-/-- GW 11，149 行34 至 150 行13，康德 A427、429。区域之间有邻接，
-并不足以使外部区域中也有对象。即使要求邻接对称、异位，也可保留
-一个空的邻区。若再要求每一关系项都为实存对象，即与空相冲突。 -/
-theorem emptyNeighbour :
-    ∃ (full : Bool → Prop) (r : Bool → Bool → Prop),
-      Limit full true false ∧ r true false ∧
-      (∀ a b, r a b ↔ r b a) ∧ (∀ a, ¬ r a a) ∧
-      ¬ ∀ a b, full a → r a b → full b := by
-  refine ⟨fun a => a = true,Ne,⟨rfl,Bool.false_ne_true⟩,Ne.symm Bool.false_ne_true,
-    fun _ _ => ⟨Ne.symm,Ne.symm⟩,fun _ h => h rfl,?_⟩
-  exact fun h => Bool.false_ne_true (h true false rfl (Ne.symm Bool.false_ne_true))
-
-/-- GW 11，150 行19–24，对读 A506–507、518–523。对每个有限阶段
-规定下一步，跟预先给定一张最终清单是两回事。甚至给定前 n 条结果，
-也有一条此后封闭的候选序列和一条从不封闭的候选序列。 -/
-theorem regressRule (n : Nat) :
-    ∃ a b : Nat → Bool,
-      (∀ k, k < n → a k = b k) ∧ (∀ k, a k = true) ∧
-      (∀ k, n ≤ k → b k = false) ∧ ¬ ∃ last, ∀ k, a k = true → k ≤ last := by
-  refine ⟨fun _ => true,fun k => decide (k < n),fun k h => by simp [h],
-    fun _ => rfl,fun k le => by simp [Nat.not_lt_of_ge le],?_⟩
-  rintro ⟨last,h⟩
-  exact Nat.not_succ_le_self last (h (last+1) rfl)
-
-/- GW 11，150 行25 至 153 行31。现在改问哪些规定在两个量一起变化
-时仍能从外在关系中认出。为使过渡可检验，试加同比例伸缩。到第153页
-原文才概括地说 das quantitative Verhältniß，未从本例引出的数值规则
-推出正比相对于其他比的优先性。 -/
 def enlarge (k : Nat) (x : Nat × Nat) := (k*x.1,k*x.2)
 
-/-- GW 11，150–151。仅仅交替出现与越出，不能决定两次返回的数量
-怎样相关。以下改为同比放大，可恢复同一比。 -/
+/-- GW 11, 153, 179–181. Multiplying both positive terms by the same integer greater than one
+strictly increases both and preserves their ratio. -/
 theorem proportionalReturn (x : Nat × Nat) (ok : proper x) :
     ∀ k, 1 < k → proper (enlarge k x) ∧ x.1 < (enlarge k x).1 ∧
       x.2 < (enlarge k x).2 ∧ sameRatio x (enlarge k x) := by
@@ -4209,9 +3893,8 @@ theorem proportionalReturn (x : Nat × Nat) (ok : proper x) :
     dsimp only
     rw [Nat.mul_left_comm,Nat.mul_assoc]
 
-/-- GW 11，151 行22 至 152 行34。若把相同的比读作两组数经分别
-同比放大能得到同一对数，便恰好得到交叉相乘相等的条件。两个乘数
-由原来的两组数自己给出。 -/
+/-- GW 11, 153, 179–181. Two ratios of positive integers agree exactly when suitable positive
+multiples of the pairs coincide term by term. -/
 theorem commonExpansion {a b : Nat × Nat} (pa : proper a) (pb : proper b) :
     sameRatio a b ↔ ∃ k l : Nat, 0 < k ∧ 0 < l ∧ enlarge k a = enlarge l b := by
   constructor
@@ -4229,42 +3912,35 @@ theorem commonExpansion {a b : Nat × Nat} (pa : proper a) (pb : proper b) :
       _ = b.1*(k*a.2) := by rw [q]
       _ = k*(b.1*a.2) := Nat.mul_left_comm _ _ _
 
-/-- GW 11，152–153。对正整数对的任一判读，保留每一次同比变化，
-当且仅当它只分辨比的差别。因此同一比容许两个项都变化。下条再检验不同的比
-能否被某一保持规则分开。 -/
-theorem invariantReading (v : Nat × Nat → D) :
-    (∀ x, proper x → ∀ k, 0 < k → v (enlarge k x) = v x) ↔
-    (∀ a b, proper a → proper b → sameRatio a b → v a = v b) := by
-  constructor
-  · intro stay a b pa pb h
-    obtain ⟨k,l,hk,hl,same⟩ := (commonExpansion pa pb).mp h
-    exact (stay a pa k hk).symm.trans ((congrArg v same).trans (stay b pb l hl))
-  · intro stable x px k pk
-    have q : proper (enlarge k x) := ⟨Nat.mul_pos pk px.1,Nat.mul_pos pk px.2⟩
-    exact stable _ _ q px ((commonExpansion q px).mpr
-      ⟨1,k,Nat.zero_lt_one,pk,by simp [enlarge]⟩)
+/-- GW 11, 150–152. The two negations are related by their common middle term. The conclusion
+restores the determination quantum, without equating the two particular quanta. -/
+theorem howTheBeyondItselfIsNegated :
+    ∀ (X : Type) (quantum : X → Prop) (beyond negates newLimitOf : X → X → Prop), (∀ (x : X),
+      (quantum x) → (∃ (y : X), (beyond y x))) → (∀ (x y : X), (beyond y x) → (negates y x) ∧ (∃
+      (z : X), (newLimitOf z y) ∧ (quantum z))) → (∀ (y z : X), (newLimitOf z y) → (negates z y))
+      → (∀ (x : X), (quantum x) → (∃ (y z : X), (negates y x) ∧ (negates z y) ∧ (quantum z))) := by
+  intro X quantum beyond negates newLimitOf has first next x q
+  obtain ⟨y,b⟩ := has x q
+  obtain ⟨n,z,l,r⟩ := first x y b
+  exact ⟨y,z,n,next y z l,r⟩
 
-/-- 反向用“与第一对数同一比”作判据。两对数同一比，当且仅当
-在一切同比放大中不变的判断都不能分开它们。 -/
-theorem ratioDiscerned (a b : Nat × Nat) (pa : proper a) (pb : proper b) :
-    sameRatio a b ↔ ∀ p : Nat × Nat → Prop,
-      (∀ x, proper x → ∀ k, 0 < k → (p (enlarge k x) ↔ p x)) → (p a ↔ p b) := by
-  constructor
-  · intro h p stay
-    exact Iff.of_eq ((invariantReading p).mp
-      (fun x ok k pos => propext (stay x ok k pos)) a b pa pb h)
-  · intro all
-    have test : ∀ x, proper x → ∀ k, 0 < k →
-        (sameRatio a (enlarge k x) ↔ sameRatio a x) := by
-      intro x _ k pos
-      unfold sameRatio enlarge
-      dsimp only
-      rw [Nat.mul_left_comm a.1 k,Nat.mul_assoc]
-      exact ⟨Nat.mul_left_cancel pos,congrArg (k*·)⟩
-    exact (all (sameRatio a) test).mp rfl
+/-- GW 11, 152–153. The predicates apply to quanta at the end of the account of quantitative
+infinity. The last premise introduces ratio in the general sense here, prior to its division into
+forms. -/
+theorem theQualitativeDeterminationOfRatio :
+    ∀ (X : Type) (determinateThroughOther indifferentToOther : X → X → Prop)
+      (qualitativelyDetermined inRatio : X → Prop), (∀ (x y : X), (determinateThroughOther x y) →
+      ¬indifferentToOther x y) → (∀ (x y : X), (determinateThroughOther x y) → ¬indifferentToOther
+      x y → (qualitativelyDetermined x)) → (∀ (x : X), (qualitativelyDetermined x) → (inRatio x))
+      → (∀ (x : X), (∃ (y : X), (determinateThroughOther x y)) → (qualitativelyDetermined x) ∧
+      (inRatio x)) := by
+  intro X determinateThroughOther indifferentToOther qualitativelyDetermined inRatio essential quality relation x h
+  obtain ⟨y,d⟩ := h
+  have q := quality x y d (essential x y d)
+  exact ⟨q,relation x q⟩
 
-/-- GW 11，153 行9–31。单独改变一边，保持原比的充要条件是该边
-根本没有改变。只有两项合在一起考察，才有上条的变化余地。 -/
+/-- GW 11, 153, 179–181. With a positive pair, keeping the ratio and one term fixed requires the
+other term to remain fixed as well. -/
 theorem otherTermMatters (a b c : Nat) (pa : 0 < a) (pb : 0 < b) :
     (sameRatio (a,b) (a,c) ↔ b = c) ∧
     (sameRatio (a,b) (c,b) ↔ a = c) := by
@@ -4275,17 +3951,20 @@ theorem otherTermMatters (a b c : Nat) (pa : 0 < a) (pb : 0 < b) :
   · rintro rfl
     rfl
 
-/-- 对第153页过渡的限制。即使同时要求每边从另一边唯一恢复，且两边
-都能任意增大，仍可取恒差关系。额外明设可加性，才对每个正数得到
-同一单位的正比关系。 -/
-theorem relationNotYetProportion :
-    ∃ f : Nat → Nat, (∀ n, n < f n) ∧ (∀ n m, f n = f m ↔ n = m) ∧
-      (∀ k, ∃ n, k < n ∧ k < f n) ∧
-      ¬ sameRatio (f 1,1) (f 2,2) := by
-  exact ⟨fun n => n+1,Nat.lt_succ_self,fun _ _ => Nat.succ.injEq _ _ |>.to_iff,
-    fun n => ⟨n+1,Nat.lt_succ_self _,Nat.lt_succ_of_lt (Nat.lt_succ_self _)⟩,
-    by unfold sameRatio; decide⟩
+/-- GW 11, 180–181. The direct ratio is restricted here to one with an integral exponent.
+Positivity of the unit supplies cancellation in the uniqueness statement. -/
+theorem theExponentWhenTheUnitIsOne :
+    ∀ (unit amount exponent : Nat), 0 < unit → ((sameRatio ((amount , unit)) ((exponent , 1))) ↔
+      amount = (measured exponent unit)) ∧ ((sameRatio ((amount , unit)) ((exponent , 1))) → (∀ (b
+      : Nat), (sameRatio ((amount , unit)) ((b , 1))) → exponent = b)) := by
+  intro unit amount exponent p
+  have reduction (k : Nat) : sameRatio (amount,unit) (k,1) ↔ amount = measured k unit := by
+    change amount * 1 = k * unit ↔ amount = k * unit
+    rw [Nat.mul_one]
+  exact ⟨reduction exponent,fun h b hb => Nat.mul_right_cancel p (((reduction exponent).mp h).symm.trans ((reduction b).mp hb))⟩
 
+/-- GW 11, 180–181. A function on natural numbers is additive exactly when it sends each n to n
+times its value at one. -/
 theorem additiveRatio (f : Nat → Nat) :
     (∀ a b, f (a+b) = f a + f b) ↔ ∀ n, f n = measured (f 1) n := by
   constructor
@@ -4447,38 +4126,35 @@ namespace PhilosophyLean.HegelLogic.InfiniteMath
 open PhilosophyLean.HegelLogic
 open PhilosophyLean.HegelLogic.Quantum
 
-/-! GW 11，1812 年《存在论》，第153页行32至第178页，数学无限附注。
-下列各项区分有限步的算式、对所有步的判准和判准本身的选择。分数用
-分子、分母表示，依前章的 sameRatio 和 below 交叉相乘。没有以自然数
-除法定义分数。涉及牛顿等人的文字按本卷转述，不以算例代作史实验证。 -/
+/-! ## 无限量的数学例子、量比和尺度 -/
 
-/-- 第154–155页。能用旧办法复核的题若漏掉一个输入，便有另一套
-算法在每个已复核处都给出同样结果，在遗漏处却失效。即使穷尽结果，
-也不能保证每个中间等式成立，见下条。 -/
-theorem testsAndReach (tested : Nat → Prop) [DecidablePred tested] (f : Nat → Nat) :
-    (∀ g : Nat → Nat, (∀ x, tested x → g x = f x) → ∀ x, g x = f x) ↔
-    ∀ x, tested x := by
+/-- GW 11, 153–155. The witness is drawn from the purpose Hegel gives for introducing the
+infinite. A separate issue is whether an agreement of answers justifies the manner of calculation. -/
+theorem resultsThatTheOrdinaryMethodCannotSupply :
+    ∀ (R : Type) (sought obtainableByOrdinaryMethod checkedByAgreement : R → Prop), (∃ (r : R),
+      (sought r) ∧ ¬obtainableByOrdinaryMethod r) → (∀ (r : R), (checkedByAgreement r) →
+      (obtainableByOrdinaryMethod r)) → (∃ (r : R), (sought r) ∧ ¬checkedByAgreement r) ∧ ¬(∀ (r :
+      R), (sought r) → (checkedByAgreement r)) := by
+  intro R sought obtainableByOrdinaryMethod checkedByAgreement aims needs
+  obtain ⟨r,s,n⟩ := aims
+  have none : ¬checkedByAgreement r := fun c => n (needs r c)
+  exact ⟨⟨r,s,none⟩,fun all => none (all r s)⟩
+
+/-- GW 11, 154–155. The assumptions retain the increment as a quantity. Hegel goes on to examine
+whether the operation actually concerns a ratio of vanishing quantities instead. -/
+theorem theApparentInexactnessOfDroppingATerm :
+    ∀ (Q : Type) (add : Q → Q → Q) (zero : Q), (∀ (x : Q), (add x zero) = x) → (∀ (x y z : Q),
+      (add x y) = (add x z) → y = z) → (∀ (x h : Q), (add x h) = x ↔ h = zero) := by
+  intro Q add zero neutral cancel x h
   constructor
-  · intro all x
-    have hit := all (fun y => if tested y then f y else f y + 1)
-      (fun y ok => if_pos ok) x
-    by_cases ok : tested x
-    · exact ok
-    · rw [if_neg ok] at hit
-      exact (Nat.succ_ne_self _ hit).elim
-  · exact fun full _ agree x => agree x (full x)
+  · intro e
+    exact cancel x h zero (e.trans (neutral x).symm)
+  · intro e
+    exact e.symm ▸ neutral x
 
-/-- 第155、169、174页。如果两次误差相反，最后的值对所有输入
-都正确，中间的值依然错。此例检验「准确结果」到「步骤准确」的逆推，
-不声称卡诺的误差补偿就是这种加减。 -/
-theorem compensated (f : Nat → Nat) (k : Nat) (pos : 0 < k) :
-    ∃ g : Nat → Nat, (∀ x, g x ≠ f x) ∧ ∀ x, g x - k = f x := by
-  exact ⟨fun x => f x + k,fun x => Nat.ne_of_gt (Nat.lt_add_of_pos_right pos),
-    fun x => Nat.add_sub_cancel _ _⟩
-
-/-- 第155–156页。与前章同一有序域内的任意正有理量均非极值。
-对照康德 A430、432 的换单位。以 u 或 v 为单位计出的有限倍数互相
-越过，无须有超过所有数的某一项。 -/
+/-- GW 11, 155–157. Each positive ratio can be exceeded and diminished. For positive integral
+units, a multiple of either exceeds any given multiple of the other. Their multiples have no
+common finite upper bound. -/
 theorem exchangeUnits (u v : Nat) (pu : 0 < u) (pv : 0 < v) :
     (∀ x, proper x → ¬ ((∀ y, proper y → ¬ below x y) ∨
       (∀ y, proper y → ¬ below y x))) ∧
@@ -4495,9 +4171,8 @@ theorem exchangeUnits (u v : Nat) (pu : 0 < u) (pv : 0 < v) :
     obtain ⟨n,big⟩ := more u pu k
     exact Nat.not_le_of_lt big (bound n)
 
-/-- 第156–157页。只要求任一步之后尚可按单位续计，不能断言已经
-给出一个完成的、由某数计尽的对象。也不能断言有一个特定对象永远
-计不到。后一结论多换了一次量词。 -/
+/-- GW 11, 156–157. For a positive integral unit every finite multiple is surpassed by a number,
+but there is no number surpassing all the multiples. -/
 theorem scopeOfCounting (u : Nat) (pu : 0 < u) :
     (∀ n, ∃ i, measured u n < i) ∧
     ¬ ∃ i, ∀ n, measured u n < i := by
@@ -4505,8 +4180,8 @@ theorem scopeOfCounting (u : Nat) (pu : 0 < u) :
   rintro ⟨i,never⟩
   exact (exchangeUnits u u pu pu).2.2.2 ⟨i,fun n => Nat.le_of_lt (never n)⟩
 
-/-- 第157–158、163页。任选与 2/7 同值的正整数对。奇偶性先决定分子
-必须为二的倍数，约去二便确定分母。这里从相等推得所有代表的形状。 -/
+/-- GW 11, 158, 163. With a positive denominator a fraction equals two sevenths exactly when its
+terms are two and seven times the same positive integer. -/
 theorem seventhRepresentatives (a b : Nat) (pb : 0 < b) :
     sameRatio (a,b) (2,7) ↔ ∃ k, 0 < k ∧ a = 2*k ∧ b = 7*k := by
   change a*7 = 2*b ↔ _
@@ -4516,31 +4191,22 @@ theorem seventhRepresentatives (a b : Nat) (pb : 0 < b) :
   · rintro ⟨k,_,rfl,rfl⟩
     omega
 
-/-- 第158–159页。保留同一比的判读既不能从单一分子恢复，也不能从
-单一分母恢复。把字母换作任意正数，与把 2/7 换作任意一对同值代表不同。 -/
-theorem lettersAndValue :
-    let v := fun x => sameRatio x (2,7)
-    (∀ n, ∃ x, proper x ∧ n < x.1 ∧ n < x.2 ∧ v x) ∧
-    (¬ ∃ p : Nat → Prop, ∀ x, proper x → (p x.1 ↔ v x)) ∧
-    (¬ ∃ q : Nat → Prop, ∀ x, proper x → (q x.2 ↔ v x)) := by
-  dsimp only
-  refine ⟨fun n => ⟨(2*(n+1),7*(n+1)),⟨by dsimp; omega,by dsimp; omega⟩,
-    by dsimp; omega,by dsimp; omega,
-    (seventhRepresentatives _ _ (by omega)).mpr ⟨n+1,Nat.succ_pos _,rfl,rfl⟩⟩,?_,?_⟩
-  · rintro ⟨p,h⟩
-    have atTwo := (h (2,7) ⟨by decide,by decide⟩).mpr rfl
-    exact (by unfold sameRatio; decide : ¬ sameRatio (2,8) (2,7))
-      ((h (2,8) ⟨by decide,by decide⟩).mp atTwo)
-  · rintro ⟨p,h⟩
-    have atSeven := (h (2,7) ⟨by decide,by decide⟩).mpr rfl
-    exact (by unfold sameRatio; decide : ¬ sameRatio (3,7) (2,7))
-      ((h (3,7) ⟨by decide,by decide⟩).mp atSeven)
+/-- GW 11, 158, 163. The witnesses are twice and seven times the successor of the given bound.
+Their numerical differences disappear only with respect to the fraction represented. -/
+theorem theExamplesFourFourteenthsAndSixTwentyFirsts :
+    ∀ (n : Nat), (sameRatio ((4 , 14)) ((2 , 7))) ∧ (sameRatio ((6 , 21)) ((2 , 7))) ∧ (∃ (a b :
+      Nat), n < a ∧ n < b ∧ (sameRatio ((a , b)) ((2 , 7)))) := by
+  intro n
+  refine ⟨by unfold sameRatio; decide,by unfold sameRatio; decide,2*(n+1),7*(n+1),by omega,by omega,?_⟩
+  exact (seventhRepresentatives _ _ (by omega)).mpr ⟨n+1,Nat.succ_pos _,rfl,rfl⟩
 
-/- 第159页小数的省略号。digits n 是前 n 位连写得到的整数。
-rest n 是整数除法的余数，实际所差为 rest n / (7·10^n)。 -/
+/- 七分之二的小数，余数和每一次截断所定的区间。 -/
+
 def digits (n : Nat) := (2*10^n)/7
 def rest (n : Nat) := (2*10^n)%7
 
+/-- GW 11, 159–160. Long division gives the first six digits 285714. Six further steps restore the
+current remainder and append the corresponding six-digit block. -/
 theorem decimalCycle (n : Nat) :
     digits 6 = 285714 ∧ rest (n+6) = rest n ∧
     digits (n+6) = 1000000*digits n + (1000000*rest n)/7 := by
@@ -4555,7 +4221,9 @@ theorem decimalCycle (n : Nat) :
   · change (2*10^(n+6))/7 = _
     rw [eq,Nat.mul_add_div (by decide : 0 < 7)]
 
-/-- 任意截断都严格不足。用余数的递推证明非零，不只核六位。 -/
+/-- GW 11, 159–161. After n decimal digits the accumulated integer D and the remainder r satisfy
+7D + r = 2 times ten to the n, with r strictly between zero and seven. Every truncation falls
+short. -/
 theorem decimalShortfall (n : Nat) :
     7*digits n + rest n = 2*10^n ∧ 0 < rest n ∧ rest n < 7 ∧
     below (digits n,10^n) (2,7) := by
@@ -4575,8 +4243,8 @@ theorem decimalShortfall (n : Nat) :
   change digits n * 7 < 2 * 10^n
   omega
 
-/-- 第159–161页。给定任意正分数作容差，某位以后余项始终更小。
-非零余项与这个全称判断可同时成立。 -/
+/-- GW 11, 159–160. For each positive rational tolerance all sufficiently long truncations have
+smaller errors. No truncation is exact. -/
 theorem decimalPrecision (e : Nat × Nat) (pe : proper e) :
     ∃ N, ∀ n, N ≤ n → below (rest n,7*10^n) e ∧ ¬ sameRatio (digits n,10^n) (2,7) := by
   refine ⟨e.2,fun n hn => ?_⟩
@@ -4591,12 +4259,11 @@ theorem decimalPrecision (e : Nat × Nat) (pe : proper e) :
     (Nat.le_trans (Nat.mul_le_mul_right _ (Nat.le_of_lt small))
       (Nat.le_mul_of_pos_left _ pe.1)),Nat.ne_of_lt less⟩
 
-
-/-- 第160–161页。片段永不等于 2/7，全部截断所给的相容条件却能
-唯一规定这个正有理数。以每一位小数决定的左闭右开区间为条件。 -/
 def fitsDigits (a b : Nat) :=
   ∀ n, b*digits n ≤ a*10^n ∧ a*10^n < b*(digits n + 1)
 
+/-- GW 11, 159–161. A nonnegative rational number belongs to every interval determined by the
+decimal prefixes exactly when it equals two sevenths. -/
 theorem allDigits (a b : Nat) (pb : 0 < b) :
     fitsDigits a b ↔ sameRatio (a,b) (2,7) := by
   have cell (n : Nat) : 7*(b*digits n) ≤ 2*(b*10^n) ∧
@@ -4640,12 +4307,12 @@ theorem allDigits (a b : Nat) (pb : 0 < b) :
     rw [Nat.mul_add,Nat.mul_one]
     omega
 
-/-- 第159、161页。1+a+⋯+a^(n−1) 的有限恒等式对 a 没有收敛要求。
-取 a=2 时，部分和无界，不能把等式径直读成实数级数求和公式。 -/
 def partialPowers (a : Nat) : Nat → Nat
   | 0 => 0
   | n+1 => partialPowers a n + a^n
 
+/-- GW 11, 159–161. With S the sum of the first n powers starting at a to the zero, S plus a to
+the n equals one plus a times S. -/
 theorem finitePowers (a n : Nat) :
     partialPowers a n + a^n = 1 + a * partialPowers a n := by
   induction n with
@@ -4653,31 +4320,32 @@ theorem finitePowers (a n : Nat) :
   | succ n ih =>
     rw [partialPowers,Nat.pow_succ,Nat.mul_add,← Nat.add_assoc,← ih,Nat.mul_comm (a^n)]
 
-theorem summationLimit :
-    (∀ n, partialPowers 2 n + 1 = 2^n) ∧
-    (∀ b, ∃ n, b < partialPowers 2 n) ∧
-    (∃ n, sameRatio ((1 * 10^n)/2,10^n) (1,2)) := by
-  have form (n : Nat) : partialPowers 2 n + 1 = 2^n := by
-    have h := finitePowers 2 n
+/-- GW 11, 159–161. This substitutes one half into Hegel’s example. Reversing the order of the
+numerators after clearing the common denominator gives the finite power sum with base two. -/
+theorem theRemainingPartOfTheHalvingSeries :
+    ∀ (n : Nat), (partialPowers 2 (n + 1)) + 1 = 2 * 2 ^ n ∧ (partialPowers 2 (n + 1)) < 2 * 2 ^ n
+      ∧ (∀ (b : Nat), 0 < b → b ≤ n → (below ((1 , 2 ^ n)) ((1 , b)))) := by
+  intro n
+  have eq : partialPowers 2 (n+1) + 1 = 2 * 2^n := by
+    have h := finitePowers 2 (n+1)
+    rw [Nat.pow_succ] at h
     omega
-  refine ⟨form,fun b => ⟨b+1,?_⟩,⟨1,by unfold sameRatio; decide⟩⟩
-  have grow (n : Nat) : n < 2^n := by
-    induction n with
+  have grow (i : Nat) : i < 2^i := by
+    induction i with
     | zero => decide
-    | succ n ih => rw [Nat.pow_succ]; omega
-  have := grow (b+1)
-  rw [← form] at this
-  omega
+    | succ i ih => rw [Nat.pow_succ]; omega
+  refine ⟨eq,by omega,?_⟩
+  intro b _ le
+  exact Nat.mul_lt_mul_of_pos_left (Nat.lt_of_le_of_lt le (grow n)) Nat.zero_lt_one
 
-/- 第162页。另取同一平面内两圆，圆心 (0,0)、(2,0)，半径 4、1。
-以内圆上一点到外圆圆心的距离平方测其不齐。给出的有理点为
-((n²+3)/(n²+1), 2n/(n²+1))。内圆方程移项，免用截断的自然数减法。
-只构造无穷多个有界的径向读数，不给斯宾诺莎的“不等”立唯一定义。 -/
 def innerPoint (x y d : Nat) :=
   x*x + y*y + 4*(d*d) = 4*x*d + d*d
 
 def radial (n : Nat) := (n*n+9,n*n+1)
 
+/-- GW 11, 161–163. In an illustrative pair of circles of radii four and one with centres at the
+origin and at (2,0), the specified rational points on the inner circle have squared distances from
+the outer centre equal to (n²+9)/(n²+1), between one and sixteen. -/
 theorem twoCircles (n : Nat) :
     let x := n*n+3
     let y := 2*n
@@ -4699,6 +4367,8 @@ theorem twoCircles (n : Nat) :
   · unfold below radial; dsimp; have := Nat.zero_le (n*n); omega
   · unfold below radial; dsimp; have := Nat.zero_le (n*n); omega
 
+/-- GW 11, 162–163. For m less than n the squared distance at n is strictly less than that at m.
+The bounded family therefore displays infinitely many distinct values. -/
 theorem unequalRadii {m n : Nat} (less : m < n) : below (radial n) (radial m) := by
   have sq := Nat.lt_of_le_of_lt (Nat.mul_le_mul_right m (Nat.le_of_lt less))
     (Nat.mul_lt_mul_of_pos_left less (Nat.lt_of_le_of_lt (Nat.zero_le _) less))
@@ -4708,10 +4378,10 @@ theorem unequalRadii {m n : Nat} (less : m < n) : below (radial n) (radial m) :=
     Nat.mul_comm (n*n) (m*m)]
   omega
 
-/-- 第163–164页。x 与 y² 的商固定而 x 与 y 的商不能不变。
-用同一对中给出的正整数 p，函数关系 y²=p·x 已足够。 -/
 def parabola (p : Nat) (v : Nat × Nat) := v.2*v.2 = p*v.1
 
+/-- GW 11, 163–164. For two positive integral solutions of y squared equals p times x with the
+same p, equality of the direct ratios holds exactly when the solutions coincide. -/
 theorem changingRatio {p : Nat} {a b : Nat × Nat} (pa : proper a) (pb : proper b)
     (ha : parabola p a) (hb : parabola p b) :
     sameRatio a b ↔ a = b := by
@@ -4729,8 +4399,9 @@ theorem changingRatio {p : Nat} {a b : Nat × Nat} (pa : proper a) (pb : proper 
   · rintro rfl
     rfl
 
-/-- 每个正整数 p 都给出无穷多组解。固定 p 后任给一个 x 至多有
-一个非负整数 y，但并非每个 x 都有解，改用有号数后还须选择支。 -/
+/-- GW 11, 163–164. The family (pn²,pn) supplies positive integral points for positive p and n.
+Over the naturals y is unique when it exists, but for p equal to one and x equal to two it does
+not exist. Over the integers two values square to four. -/
 theorem branchCondition (p : Nat) (pos : 0 < p) :
     (∀ n, 0 < n → proper (p*(n*n),p*n) ∧ parabola p (p*(n*n),p*n)) ∧
     (∀ x y z, parabola p (x,y) → parabola p (x,z) → y = z) ∧
@@ -4756,33 +4427,28 @@ theorem branchCondition (p : Nat) (pos : 0 < p) :
     · have big : 2 ≤ y := by omega
       have := Nat.mul_le_mul big big; omega
 
-/-- 第164页。直线 y=ax 的任意两点保持同一比。以比是否变化来区分，
-不能反推变化一定来自幂。回用第153页留下的恒差反例。 -/
-theorem lineAndOffset (a : Nat) :
-    (∀ x y, sameRatio (x,a*x) (y,a*y)) ∧
-    (∃ f : Nat → Nat, (∀ n m, f n = f m ↔ n = m) ∧
-      ¬ sameRatio (f 1,1) (f 2,2) ∧ ¬ ∃ p, ∀ n, 0<n → parabola p (n,f n)) := by
-  refine ⟨fun x y => ?_,⟨fun n => n+1,fun _ _ => (Nat.succ.injEq _ _).to_iff,
-    by unfold sameRatio; decide,?_⟩⟩
-  · change x*(a*y)=y*(a*x)
-    rw [Nat.mul_left_comm,Nat.mul_left_comm y,Nat.mul_comm x]
-  · rintro ⟨p,h⟩
-    have one : 4 = p*1 := h 1 (by decide)
-    have two : 9 = p*2 := h 2 (by decide)
-    omega
+/-- GW 11, 163–164. The abscissae are chosen from actual positive solutions so that neither
+calculation needs an assumption that all natural numbers occur as abscissae. -/
+theorem lineAndParabolaAtTwoAbscissae :
+    ∀ (a p : Nat) (u v : Nat × Nat), (proper u) → (proper v) → (parabola p u) → (parabola p v) →
+      (Prod.fst u) ≠ (Prod.fst v) → (sameRatio ((a * (Prod.fst u) , (Prod.fst u))) ((a * (Prod.fst
+      v) , (Prod.fst v)))) ∧ ¬sameRatio u v := by
+  intro a p u v pu pv hu hv diff
+  constructor
+  · change a * u.1 * v.1 = a * v.1 * u.1
+    rw [Nat.mul_assoc,Nat.mul_assoc,Nat.mul_comm u.1]
+  · intro same
+    exact diff (congrArg Prod.fst ((changingRatio pu pv hu hv).mp same))
 
-
-/- 第164–170页。保留原卷第165页行5、第171页行34写的 dx/dy。
-用 x=y² 举例。第 n 步分母 D=n+1，令 Δy=1/D，Δx=(2yD+1)/D²。
-下式写出一个从上方逼近的有理判准。e 是交叉乘积之差，正分母确保
-e·k<分母之积表示误差小于 1/k（k>0）。它不要求有「最后」一个 n。 -/
 def upperApproach (r : Nat → Nat × Nat) (p : Nat × Nat) :=
   0 < p.2 ∧ ∀ k : Nat, ∃ N, ∀ n, N ≤ n →
     ∃ e : Nat, (r n).1*p.2 = p.1*(r n).2+e ∧ e*k < (r n).2*p.2
 
 def secant (y n : Nat) := (2*y*(n+1)+1,n+1)
 
-/-- 从算式求差商。有限步上，割线给出的比始终不等于 2y。 -/
+/-- GW 11, 165–167. For d equal to n plus one, increasing y by one over d in x equals y squared
+gives the difference quotient (2yd+1)/d. It is strictly greater than 2y and decreases at each
+step. -/
 theorem squareSecant (y n : Nat) :
     let d := n+1
     (y*d+1)*(y*d+1) = (y*d)*(y*d)+(secant y n).1 ∧
@@ -4798,8 +4464,8 @@ theorem squareSecant (y n : Nat) :
   · rw [Nat.add_mul,Nat.add_mul (2*y*(n+1)),Nat.mul_right_comm (2*y)]
     omega
 
-/-- 两个增量都终将小于任意给定的正分数。差商则有上一判准所说的
-终比。此处不把两个增量直接代成零。 -/
+/-- GW 11, 166–167. The square difference quotients approach 2y from above. Both increments
+eventually fall below any given positive rational bound. -/
 theorem disappearingPair (y : Nat) :
     upperApproach (secant y) (2*y,1) ∧
     ∀ b, proper b → ∃ N, ∀ n, N ≤ n →
@@ -4817,9 +4483,8 @@ theorem disappearingPair (y : Nat) :
     exact Nat.lt_of_lt_of_le (Nat.lt_of_le_of_lt (Nat.mul_le_mul_right b.2 top) large)
       (Nat.le_mul_of_pos_left _ ok.1)
 
-/-- 第166–167页。没有终项也能有唯一的终比。若 p、q 两个候选
-不同，取两分母之积作精度门槛，一个足够晚的公共项就会使两个
-交叉乘积之差小于一个整数单位。 -/
+/-- GW 11, 166–167. A sequence of ratios approaching two targets from above in the specified sense
+forces equality of the targets by cross multiplication. -/
 theorem uniqueApproach {r : Nat → Nat × Nat} {p q : Nat × Nat}
     (hp : upperApproach r p) (hq : upperApproach r q) : sameRatio p q := by
   obtain ⟨m,hm⟩ := hp.2 (p.2*q.2)
@@ -4846,45 +4511,33 @@ theorem uniqueApproach {r : Nat → Nat × Nat} {p q : Nat × Nat}
     have nonneg := Nat.zero_le (a*q.2)
     omega
 
-/-- 第165、169–170、177页。抹去两个量后得 (0,0)。交叉相乘会把它
-同一切比相等同，却不能分开 2 和 4。用同一有限差法在两处所得的
-终比恰可分开它们。 -/
-theorem zeroAndMoment :
-    (∀ p, sameRatio (0,0) p) ∧
-    (¬ ∃ p, upperApproach (secant 1) p ∧ upperApproach (secant 2) p) ∧
-    ¬ ∃ value : Nat × Nat → Nat, ∀ a b : Nat, 0<b → value (a*0,b*0)*b = a := by
-  refine ⟨fun p => by simp [sameRatio],?_,?_⟩
-  · rintro ⟨p,h,k⟩
-    have h₁ : p.1*1=2*p.2 := uniqueApproach h (disappearingPair 1).1
-    have h₂ : p.1*1=4*p.2 := uniqueApproach k (disappearingPair 2).1
-    have := h.1
-    omega
-  · rintro ⟨v,h⟩
-    have a := h 2 1 Nat.zero_lt_one
-    have b := h 4 1 Nat.zero_lt_one
-    simp only [Nat.mul_zero,Nat.mul_one] at a b
-    omega
-
-/-- 第168–169页。山与沙粒的比喻只能说明量测读数不变。分档时可
-有任意高的山，减少一个单位会改变精确高度，有时还改变所报的档。 -/
-theorem grainAtBoundary (k n : Nat) (more : 1 < k) :
-    let base := k*(n+1)
-    n < base ∧ base ≠ base+1 ∧ base/k = (base+1)/k ∧ (base-1)/k ≠ base/k := by
-  have pk : 0 < k := by omega
-  have bound : n+1 ≤ k*(n+1) := Nat.le_mul_of_pos_left _ pk
-  dsimp only
-  rw [Nat.mul_div_cancel_left _ pk,Nat.mul_add_div pk,Nat.div_eq_of_lt more,Nat.add_zero]
-  refine ⟨by omega,by omega,rfl,Nat.ne_of_lt ((Nat.div_lt_iff_lt_mul pk).mpr ?_)⟩
-  rw [Nat.mul_comm k] at bound ⊢
+/-- GW 11, 165, 169–170. The first clause concerns a polynomial equation, which degenerates at
+zero. The second uses positive target denominators in the definition of approach. -/
+theorem whatIsLostWhenBothTermsAreWrittenAsZero :
+    (∀ (p : Nat × Nat), (sameRatio ((0 , 0)) p)) ∧ ¬(∃ (q : Nat × Nat), (upperApproach ((secant
+      1)) q) ∧ (upperApproach ((secant 2)) q)) := by
+  refine ⟨fun p => by simp [sameRatio],?_⟩
+  rintro ⟨q,h,k⟩
+  have firstRatio : q.1*1 = 2*q.2 := uniqueApproach h (disappearingPair 1).1
+  have secondRatio : q.1*1 = 4*q.2 := uniqueApproach k (disappearingPair 2).1
+  have := h.1
   omega
 
-/- 第168–175页的另一种检验。不以“小到可以不计”定义一阶。对本节
-的无负系数多项式，若每一个自然数步长 h 的增量都能分解成 h·d 加
-h² 的整倍数，则称 d 为一阶系数。这是代数重建，与实函数可微性有别。
-先证系数唯一，往后才检验乘积、复合、任意次幂的算法。 -/
+/-- GW 11, 168–169. Represent the heights and the allowance by integral multiples of a common
+unit. The allowance illustrates the empirical sense of accuracy in Wolff’s example. -/
+theorem wolffsGrainOfSand :
+    ∀ (height grain tolerance : Nat), 0 < grain → grain ≤ height → grain ≤ tolerance → (height -
+      grain) + tolerance ≥ height ∧ height - grain < height := by
+  intro height grain tolerance positive within allowance
+  omega
+
+/- 自然数多项式增量中一次项的系数。式中把余项写成步长平方的倍数。 -/
+
 def first (f : Nat → Nat) (x d : Nat) :=
   ∀ h, ∃ r : Nat, f (x+h) = f x + h*(d+h*r)
 
+/-- GW 11, 171, 174. If for every natural increment h the change can be written as h times d plus
+h squared times a natural remainder, d is unique. -/
 theorem firstUnique {f : Nat → Nat} {x d e : Nat} (fd : first f x d)
     (fe : first f x e) : d = e := by
   let h := d+e+1
@@ -4898,8 +4551,8 @@ theorem firstUnique {f : Nat → Nat} {x d e : Nat} (fd : first f x d)
     Nat.mod_eq_of_lt (by omega : d<h),Nat.mod_eq_of_lt (by omega : e<h)] at rem
   exact rem
 
-/-- 第170–171页。先分别取出两式的一阶项再相加，与先合成再取
-相同。判准没有预设提取运算须保持加法。 -/
+/-- GW 11, 171–174. For functions satisfying the algebraic first-order condition at the same
+point, the coefficient of their sum is the sum of their coefficients. -/
 theorem firstSum {f g : Nat → Nat} {x d e : Nat} (fd : first f x d)
     (ge : first g x e) : first (fun u => f u + g u) x (d+e) := by
   intro h
@@ -4910,8 +4563,8 @@ theorem firstSum {f g : Nat → Nat} {x d e : Nat} (fd : first f x d)
   rw [ha,hb]
   simp only [Nat.mul_add,Nat.add_comm,Nat.add_assoc,Nat.add_left_comm]
 
-/-- 第171–172页。把两个量的变化分开计算后，混合项随 h² 留在
-完整等式里。乘积求导的式子由展开而来。 -/
+/-- GW 11, 172–174. For two expansions at the same point the product coefficient is the original
+value of each factor times the coefficient of the other, added together. -/
 theorem firstProduct {f g : Nat → Nat} {x d e : Nat} (fd : first f x d)
     (ge : first g x e) : first (fun u => f u * g u) x (g x*d + f x*e) := by
   intro h
@@ -4923,35 +4576,33 @@ theorem firstProduct {f g : Nat → Nat} {x d e : Nat} (fd : first f x d)
   simp only [Nat.mul_add,Nat.add_mul,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm,
     Nat.add_comm,Nat.add_assoc,Nat.add_left_comm]
 
-/-- 可分开处理的限度。第二次变化必须接在第一次的值上。仅知两
-个分离的系数而未检验中间值，不能直接把它们相乘。 -/
-theorem firstComposition {f g : Nat → Nat} {x d e : Nat} (fd : first f x d)
-    (ge : first g (f x) e) : first (fun u => g (f u)) x (d*e) := by
-  intro h
-  obtain ⟨a,ha⟩ := fd h
-  obtain ⟨b,hb⟩ := ge (h*(d+h*a))
-  refine ⟨a*e+(d+h*a)*(d+h*a)*b,?_⟩
-  dsimp only
-  rw [ha,hb]
-  simp only [Nat.mul_add,Nat.add_mul,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm,
-    Nat.add_comm,Nat.add_assoc,Nat.add_left_comm]
+/-- GW 11, 172, 174. The identity function has coefficient one with zero remainder, so the two
+terms of the product rule coincide. -/
+theorem theSquareFromTheProductRule :
+    ∀ (x : Nat), (first (fun (u : Nat) => u * u) x (2 * x)) := by
+  intro x
+  have i : first (fun u => u) x 1 := by
+    intro h
+    exact ⟨0,by simp⟩
+  have square := firstProduct i i
+  simpa only [Nat.mul_one,Nat.two_mul] using square
 
+/-- GW 11, 171, 175. The last substitution is in the expression after cancellation. The example
+illustrates the order of Landen’s operations as reported through Lagrange. -/
+theorem equatingTheArgumentsAfterDivision :
+    ∀ (x h : Nat), (x + h) * (x + h) = x * x + h * ((x + h) + x) ∧ (0 < h → (∀ (d : Nat), (x + h)
+      * (x + h) = x * x + h * d → d = (x + h) + x)) ∧ (x + 0) + x = 2 * x := by
+  intro x h
+  have identity : (x+h)*(x+h) = x*x + h*((x+h)+x) := by
+    simp only [Nat.mul_add,Nat.add_mul,Nat.mul_comm x h]
+    omega
+  refine ⟨identity,?_,by rw [Nat.add_zero,Nat.two_mul]⟩
+  intro p d eq
+  exact Nat.mul_left_cancel p (Nat.add_left_cancel (eq.symm.trans identity))
 
-/-- 第171页，朗登的「先异后同」。多项式 u+v 在两处不同的自变量
-上给出平方的差商，合点时取 2u。另造一个函数，异点处完全相同，
-合点处却恒为零。只给异点的等式没有选出延拓。 -/
-theorem coincidingValues :
-    (∀ u v : Nat, (u+v)*u + v*v = u*u + (u+v)*v) ∧
-    (∃ q : Nat → Nat → Nat, (∀ u v, u ≠ v → q u v = u+v) ∧
-      ∀ u, 0 < u → q u u ≠ u+u) := by
-  refine ⟨fun u v => ?_,⟨fun u v => if u=v then 0 else u+v,
-    fun _ _ ne => if_neg ne,fun u pos => ?_⟩⟩
-  · rw [Nat.add_mul,Nat.add_mul,Nat.mul_comm v u]; omega
-  · dsimp only; rw [if_pos rfl]; omega
-
-/-- 第172页行26至第173页行6。令 a、b 分别为文中的 dx、dy。
-用整数恒等式把两个带半增量的乘积同乘四后相减。向前差多出的
-恰为 ab。相等的边界情形是至少一个增量为零。 -/
+/-- GW 11, 172–173. For a product with central factors x and y the symmetric difference,
+multiplied by four, is four times ya plus xb taken together. The forward difference from those
+same letters, multiplied by four, adds another 4ab. They coincide exactly when a or b vanishes. -/
 theorem centeredProduct (x y a b : Int) :
     let mid := (2*x+a)*(2*y+b) - (2*x-a)*(2*y-b)
     let forward := (x+a)*(y+b) - x*y
@@ -4963,9 +4614,8 @@ theorem centeredProduct (x y a b : Int) :
     Int.mul_left_comm a 2 y,Int.mul_comm a y]
   omega
 
-/-- 以上反驳只针对把两个有限差当成相等。若两增量都随 h 线性变化，
-在 h=0 取一阶系数，保留混合项与不保留混合项会给出同一结果。
-第一式从完整乘积求，第二式从中心差的线性部分求。 -/
+/-- GW 11, 172–174. With increments ha and hb, the forward product includes the term h²ab. Its
+first-order coefficient is exactly the coefficient in h times the sum ya plus xb. -/
 theorem sameLinearPart (x y a b : Nat) :
     let k := y*a + x*b
     first (fun h => (x+h*a)*(y+h*b)) 0 k ∧
@@ -4978,18 +4628,24 @@ theorem sameLinearPart (x y a b : Nat) :
   · simp only [Nat.mul_add,Nat.add_mul,Nat.mul_assoc,Nat.mul_left_comm,
       Nat.mul_comm,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
-/-- 第173页。给定任意位置、速度读数，可以有两个二次式同时
-保留它们。若指定还要取二阶项，则二者不能互代。 -/
-theorem anotherOrder (x v : Nat) :
-    ∃ f g : Nat → Nat, f 0 = x ∧ g 0 = x ∧ first f 0 v ∧ first g 0 v ∧
-      (∀ h, g h = f h+h*h) ∧ (∀ h, 0 < h → f h < g h) := by
-  refine ⟨fun h => x+h*v,fun h => x+h*v+h*h,by simp,by simp,
-    fun h => ⟨0,by simp⟩,fun h => ⟨1,?_⟩,fun _ => rfl,
-    fun h pos => Nat.lt_add_of_pos_right (Nat.mul_pos pos pos)⟩
-  simp [Nat.mul_add,Nat.add_assoc]
+/-- GW 11, 173. The quadratic expression is an illustration. The coefficient of t squared is kept
+separate from acceleration itself, which in the usual convention is twice this coefficient. -/
+theorem whichTermMattersForTheMotion :
+    ∀ (x v a : Nat), (first (fun (t : Nat) => x + t * v + t * t * a) 0 v) ∧ (∀ (t : Nat), 0 < t →
+      (∀ (b : Nat), x + t * v + t * t * a = x + t * v + t * t * b → a = b)) ∧ (0 < a → (∀ (t :
+      Nat), 0 < t → x + t * v < x + t * v + t * t * a)) := by
+  intro x v a
+  refine ⟨?_,?_,?_⟩
+  · intro h
+    refine ⟨a,?_⟩
+    simp only [Nat.zero_add,Nat.zero_mul,Nat.add_zero,Nat.mul_add,Nat.add_assoc,Nat.mul_assoc]
+  · intro t p b e
+    exact Nat.mul_left_cancel (Nat.mul_pos p p) (Nat.add_left_cancel e)
+  · intro pos t p
+    exact Nat.lt_add_of_pos_right (Nat.mul_pos (Nat.mul_pos p p) pos)
 
-/-- 第174页行1–15。由乘积规则归纳，任意正整数次幂的一阶系数
-恰为 (n+1)·x^n。反向不预设幂的微分公式。 -/
+/-- GW 11, 172–174. For a positive integral power, the algebraic first-order condition holds
+exactly for the exponent times the preceding power of the argument. -/
 theorem powerCoefficient (n x d : Nat) :
     first (fun u => u^(n+1)) x d ↔ d = (n+1)*x^n := by
   have idFirst : first (fun u => u) x 1 := fun h => ⟨0,by simp⟩
@@ -5005,9 +4661,8 @@ theorem powerCoefficient (n x d : Nat) :
       exact step
   exact ⟨fun fd => firstUnique fd (formula n),fun eq => eq.symm ▸ formula n⟩
 
-/-- 第174–175页。取 h=1/k，k>1。平移 x² 到 x=1，首阶项
-大于余下的二阶项，二阶项仍严格为正。移到 x=0 时首阶项为零，
-无论 h 多小都不能严格压过二阶项。只反驳无条件的逐项读法。 -/
+/-- GW 11, 173–175. For k greater than one the square of one over k lies strictly between zero and
+two over k. The first-order coefficient of the square is two at one and zero at zero. -/
 theorem dominantTerm (k : Nat) (large : 1 < k) :
     let h2 := (1,k*k)
     below h2 (2,k) ∧ below (0,k) h2 ∧
@@ -5021,9 +4676,10 @@ theorem dominantTerm (k : Nat) (large : 1 < k) :
   · change 0*(k*k) < 1*k
     omega
 
-/-- 第175–177页。取参数曲线 x=3t、y=4t+t²。同原点的连线与
-切向量 (3,4) 在每个正步长上都不同。就一阶分量组成的直角三角形
-而言，切线给出同样的两条边和斜边平方，互换两边却改变方向比。 -/
+/-- GW 11, 175–177. The curve (3t,4t+t²) and its tangent model (3t,4t) have the same two
+first-order coefficients at zero. No positive integral parameter gives a chord in that exact
+direction. The coefficients form the legs of a 3–4–5 triangle, and exchanging them changes their
+ratio. -/
 theorem tangentAndChord :
     let x := fun t : Nat => 3*t
     let y := fun t : Nat => 4*t+t*t
@@ -5045,53 +4701,51 @@ theorem tangentAndChord :
     rw [firstUnique ax lx,firstUnique by' cy]
     unfold sameRatio; decide
 
-/-- 第177–178页。若容许从每一有序对换到 (0,0) 再换出，等同
-的传递性使所有比均不可辨。一阶读数则没有这一后果。 -/
-theorem indiscriminate (R : Nat × Nat → Nat × Nat → Prop)
-    (closed : ∀ a b c, R a b → R b c → R a c)
-    (permit : ∀ a b, sameRatio a b → R a b) : ∀ a b, R a b := by
-  intro a b
-  exact closed _ (0,0) _ (permit _ _ (by simp [sameRatio]))
-    (permit _ _ (zeroAndMoment.1 _))
+/-- GW 11, 175–177. This computes the special case of equal components. A vanishing increment by
+itself gives no equality of the two directional components. -/
+theorem exchangingAbscissaAndOrdinate :
+    ∀ (x y : Nat), 0 < x → 0 < y → ((sameRatio ((x , y)) ((y , x))) ↔ x = y) := by
+  intro x y px py
+  constructor
+  · intro h
+    change x*x = y*y at h
+    rcases Nat.lt_trichotomy x y with lt|eq|gt
+    · have s := Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left lt px) (Nat.mul_le_mul_right y (Nat.le_of_lt lt))
+      exact False.elim (Nat.ne_of_lt s h)
+    · exact eq
+    · have s := Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left gt py) (Nat.mul_le_mul_right x (Nat.le_of_lt gt))
+      exact False.elim (Nat.ne_of_lt s h.symm)
+  · rintro rfl
+    rfl
 
-/-- 第178页。任给有限次数的行程观测，二次方律与一条随后失效
-的规律可以完全吻合。即使候选二次方律的系数由一次测量唯一确定，
-也没有由算术推出实际运动必从二次方律。 -/
-theorem lawAndData (N c : Nat) :
-    (∀ d : Nat, c*1^2=d*1^2 → c=d) ∧
-    (∃ f : Nat → Nat, (∀ t, t ≤ N+1 → f t = c*t^2) ∧
-      ¬ ∃ d, ∀ t, f t = d*t^2) := by
-  refine ⟨by simp,⟨fun t => if t ≤ N+1 then c*t^2 else c*t^2+1,
-    fun _ ok => if_pos ok,?_⟩⟩
-  rintro ⟨d,h⟩
-  dsimp only at h
-  have one := h 1
-  rw [if_pos (by omega)] at one
-  simp only [Nat.one_pow,Nat.mul_one] at one
-  have later := h (N+2)
-  rw [if_neg (by omega),one] at later
-  exact Nat.succ_ne_self _ later
+/-- GW 11, 177–178. Q is restricted to the qualitative grounds of the physical relations discussed
+here. The alternatives concern Hegel’s account of applied mathematics. His historical judgement of
+Newton is a separate question. -/
+theorem thePhysicalDeterminationsInAMathematicalProof :
+    ∀ (L Q : Type) (physicalLaw : L → Prop) (requires assumesEmpirically : L → Q → Prop)
+      (derivedFromMathematics : Q → Prop), (∀ (l : L), (physicalLaw l) → (∃ (q : Q), (requires l
+      q))) → (∀ (l : L) (q : Q), (requires l q) → (assumesEmpirically l q) ∨
+      (derivedFromMathematics q)) → (∀ (q : Q), ¬derivedFromMathematics q) → (∀ (l : L),
+      (physicalLaw l) → (∃ (q : Q), (requires l q) ∧ (assumesEmpirically l q))) := by
+  intro L Q physicalLaw requires assumesEmpirically derivedFromMathematics depends sources external l law
+  obtain ⟨q,r⟩ := depends l law
+  exact ⟨q,r,(sources l q r).resolve_right (external q)⟩
 
+/-- GW 11, 179–180. The arithmetic realizes the common exponent of a direct ratio by a natural
+multiplier. The two positive units allow cancellation. -/
+theorem oneExponentForBothTerms :
+    ∀ (u v m : Nat), 0 < u → 0 < v → (sameRatio (((measured m u) , u)) (((measured m v) , v))) ∧
+      (∀ (n : Nat), (sameRatio (((measured m u) , u)) (((measured n v) , v))) → m = n) := by
+  intro u v m pu pv
+  have common : m*u*v = m*v*u := by
+    rw [Nat.mul_assoc,Nat.mul_assoc,Nat.mul_comm u v]
+  refine ⟨common,?_⟩
+  intro n h
+  change m*u*v = n*v*u at h
+  exact Nat.mul_right_cancel pv (Nat.mul_right_cancel pu (common.symm.trans h))
 
-/-! GW 11 第179–188页，第三章，量的关系。对照第153页的预读。
-这里的 Exponent 指关系的规定。第184页行8–11、第185页行30都说
-Summe。上文 ratios 的第一式是定积的对照例，不能说明本版的反比。 -/
-
-/-- 第179–180页。共同的规定未必唯一取作一个商。和与积都对换位
-不变，两项都逐一严格增大时也都增大。分别固定和与积，
-两种规定各自都可以从一项唯一恢复另一项，给出的配对却不同。 -/
-theorem twoCommonRules :
-    (∀ a b c : Nat, a+b=a+c ↔ b=c) ∧
-    (∀ a b c : Nat, 0<a → (a*b=a*c ↔ b=c)) ∧
-    (∃ a b c d : Nat, proper (a,b) ∧ proper (c,d) ∧ a+b=c+d ∧ a*b ≠ c*d) ∧
-    (∃ a b c d : Nat, proper (a,b) ∧ proper (c,d) ∧ a*b=c*d ∧ a+b ≠ c+d) := by
-  refine ⟨fun a _ _ => ⟨Nat.add_left_cancel,congrArg (a+·)⟩,
-    fun a _ _ pa => ⟨Nat.mul_left_cancel pa,congrArg (a*·)⟩,
-    ⟨1,4,2,3,?_⟩,⟨1,6,2,3,?_⟩⟩ <;> unfold proper <;> decide
-
-/-- 第180–181页。把所有正输入的输出与输入相除，要求商统一。
-若空数目的测量值为零，这一要求等价于可加性。回接第125、153页
-的数目模型，并指出没有空项规定时缺在哪一步。 -/
+/-- GW 11, 180–181. A map on natural numbers is additive exactly when it sends zero to zero and
+the ratio of value to argument is constant on positive arguments. -/
 theorem directLaw (f : Nat → Nat) :
     (∀ a b, f (a+b) = f a + f b) ↔
       f 0=0 ∧ ∀ a b, 0 < a → 0 < b → sameRatio (f a,a) (f b,b) := by
@@ -5108,8 +4762,8 @@ theorem directLaw (f : Nat → Nat) :
       have law : f (n+1)*1 = f 1*(n+1) := rule _ _ (Nat.succ_pos n) Nat.zero_lt_one
       rwa [Nat.mul_one] at law
 
-/-- 第181页行1–11。把一端作数值一时，另一端等于指数。在整单位
-的限制下，取 2/7 已不能给分母任取一。 -/
+/-- GW 11, 158, 181. A ratio m to one fixes its numerator at m. A fraction with natural numerator
+can have the value two sevenths exactly for positive denominators divisible by seven. -/
 theorem numericalOne (m : Nat) :
     (∀ a, sameRatio (a,1) (m,1) ↔ a=m) ∧
     (∀ b, 0<b → ((∃ a, sameRatio (a,b) (2,7)) ↔ ∃ k, 0<k ∧ b=7*k)) ∧
@@ -5126,8 +4780,9 @@ theorem numericalOne (m : Nat) :
     obtain ⟨k,_,_,r⟩ := (seventhRepresentatives a 1 Nat.zero_lt_one).mp h
     omega
 
-/-- 第181页行12–29。数目 m 不变，单位 u 增 k。总量的增量是 m·k，
-恰在 m=1 时才同为 k（k 正）。两边同时乘 t 则始终保留商。 -/
+/-- GW 11, 181. With multiplier m fixed, adding k to the unit increases the product by km. For
+positive k this increase equals k exactly at m equal to one. Common positive scaling preserves the
+ratio. -/
 theorem proportionalChange (u m k t : Nat) (pk : 0 < k) :
     measured (u+k) m = measured u m + k*m ∧
     (measured (u+k) m = measured u m + k ↔ m=1) ∧
@@ -5144,9 +4799,11 @@ theorem proportionalChange (u m k t : Nat) (pk : 0 < k) :
     dsimp only
     simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
 
-/-- 第181页行30至第182页行14。从一方取得更多到另一方失去一些，
-尚未推出增量与减量相同。即使对称、从任一项可唯一恢复另一项，
-并且一增一减，定积六就已是反例。 -/
+/- GW 11 第 182、184 页把反比的指数写成两项的和。次版（GW 21 第
+313、315 页）写成两项的积。下面先用定积的一个例子，再算初版的定和。 -/
+
+/-- GW 11, 182–184. With product six, either term determines the other where it exists. Increasing
+one decreases the other. The pairs can nevertheless have different sums. -/
 theorem reverseOrder :
     let r := fun a b : Nat => a*b=6
     (∀ a b, r a b → r b a) ∧
@@ -5164,11 +4821,12 @@ theorem reverseOrder :
     rw [hcd,← hab]
     exact Nat.mul_lt_mul_of_pos_right lt pb
 
-/-- 第182页行8–20。两次配对若能靠同额转移接通，和必相同。
-反方向用第一边的差构造转移量，方向由大小决定。 -/
 def transfer (a b c d : Nat) :=
   ∃ k : Nat, c=a+k ∧ b=d+k
 
+/-- GW 11, 182–184. Equal sums of natural pairs are equivalent to obtaining one pair from the
+other by moving the same amount from its second term to its first, in one orientation or the
+other. -/
 theorem conservedSum (a b c d : Nat) :
     a+b=c+d ↔ transfer a b c d ∨ transfer c d a b := by
   constructor
@@ -5178,25 +4836,17 @@ theorem conservedSum (a b c d : Nat) :
     · exact .inr ⟨a-c,by omega,by omega⟩
   · rintro (⟨k,first,second⟩|⟨k,first,second⟩) <;> omega
 
-/-- 第182–184页。所有只在正的配对间作同额转移时不变的读数，
-恰好是能从总和读回的读数。用 (1,s−1) 作总和 s 的代表。
-回看正比所需的同比伸缩，改变许可的变换也改变了所能保留的量。 -/
-theorem readsWhole {V : Type} (v : Nat → Nat → V) :
-    (∀ a b c d, proper (a,b) → proper (c,d) → transfer a b c d → v a b=v c d) ↔
-    ∃ f : Nat → V, ∀ a b, proper (a,b) → v a b=f (a+b) := by
-  constructor
-  · intro stay
-    refine ⟨fun n => v 1 (n-1),fun a b ok => ?_⟩
-    have pa : 0<a := ok.1
-    have pb : 0<b := ok.2
-    exact (stay 1 (a+b-1) a b ⟨Nat.zero_lt_one,show 0<a+b-1 by omega⟩
-      ok ⟨a-1,by omega,by omega⟩).symm
-  · rintro ⟨f,read⟩ a b c d pab pcd move
-    rw [read _ _ pab,read _ _ pcd,(conservedSum a b c d).mpr (.inl move)]
+/-- GW 11, 182–184. This reads the 1812 phrase about how much is gained and lost by way of the
+explicit sum on page 184. -/
+theorem theExtentOfReciprocalIncreaseAndDecrease :
+    ∀ (a b c d k : Nat), a + b = c + d → (c = a + k ↔ b = d + k) ∧ (a < c ↔ d < b) ∧ (a = c ↔ b =
+      d) := by
+  intro a b c d k whole
+  omega
 
-/-- 第183页行9–29。正整数单位固定时余量至少一，不能任意接近。
-总和 q 改分成 q(n+1)/(n+2) 与 q/(n+2)，两边始终为正且和已是 q。
-任一给定的正分数最终大于后一份。 -/
+/-- GW 11, 183–184. With fixed positive integral sum, a positive integral complement keeps the
+first term at least one below the whole. Positive rational complements permit arbitrary approach,
+and a zero complement permits attainment. -/
 theorem wholeAndApproach (q : Nat) (pq : 0<q) :
     (∀ a b : Nat, 0<b → a+b=q → a+1≤q) ∧
     (∀ n, q*(n+1)+q=q*(n+2) ∧ below (q*(n+1),n+2) (q,1) ∧
@@ -5218,133 +4868,79 @@ theorem wholeAndApproach (q : Nat) (pq : 0<q) :
     refine ⟨q*e.2,fun n hn => ?_⟩
     exact Nat.lt_of_lt_of_le (show q*e.2<n+2 by omega) (Nat.le_mul_of_pos_left _ pe.1)
 
-/-- 第183页行30至第184页行22。所谓「缺」须相对于同一整体说。
-由 q 与其中一项可得另一项，连续作两次取补复原原项。不指定 q，
-相同的这一项可有任意大的另一项。 -/
-theorem twoDeficits (q a : Nat) (inside : a < q) :
-    0 < q-a ∧ q-(q-a)=a ∧ a+(q-a)=q ∧
-    (∀ b, a+b=q ↔ b=q-a) ∧
-    ∀ n, ∃ r, a<r ∧ n<r-a := by
-  exact ⟨by omega,by omega,by omega,fun b => by omega,
-    fun n => ⟨a+n+1,by omega,by omega⟩⟩
+/-- GW 11, 183–184. The total remains fixed throughout. The strict bound is used to keep the other
+side positive. -/
+theorem eachSideAsWhatTheOtherLacks :
+    ∀ (q a : Nat), a < q → 0 < q - a ∧ a + (q - a) = q ∧ (∀ (b : Nat), a + b = q → b = q - a) ∧ q
+      - (q - a) = a := by
+  intro q a lt
+  exact ⟨by omega,by omega,fun b sum => by omega,by omega⟩
 
-/-- 第184页行23至第185页行15。每个正数 a 都可同自己，也可同
-a+1 配成一个整体。两种配法都满足上一节的取补复原，只有前者
-把数目与单位取成同一数。若整体事先已给定，这样的对角点还受奇偶限制。 -/
-theorem diagonalChoice (a : Nat) (pa : 0<a) :
-    (a+a-a=a ∧ a+a-(a+a-a)=a) ∧
-    (a+(a+1)-a=a+1 ∧ a+(a+1)-(a+(a+1)-a)=a) ∧
-    measured a (a+1) ≠ measured a a ∧
-    ¬ ∃ b, b+b=a+(a+1) := by
-  refine ⟨⟨by omega,by omega⟩,⟨by omega,by omega⟩,
-    fun eq => Nat.succ_ne_self _ (Nat.mul_left_cancel pa eq),?_⟩
-  rintro ⟨b,h⟩; omega
-
-
-/-- 第185–186页。若数目由单位给出为 g(u)，合量为 u·g(u)。
-要求把单位放大 k 倍时合量放大 k² 倍，恰得 g(u)=u·g(1)
-（u 正）。还需 g(1)=1 才得到数目即单位。 -/
-theorem squareScaling (g : Nat → Nat) :
-    (∀ u k, measured (u*k) (g (u*k)) = measured u (g u) * (k*k)) ↔
-    ∀ u, 0<u → g u = u*g 1 := by
-  constructor
-  · intro law u pos
-    have h := law 1 u
-    unfold measured at h
-    rw [Nat.one_mul,Nat.one_mul,Nat.mul_left_comm,Nat.mul_comm (g 1)] at h
-    exact Nat.mul_left_cancel pos h
-  · intro rule u k
-    by_cases zero : u=0
-    · simp [zero,measured]
-    by_cases never : k=0
-    · simp [never,measured]
-    have pu := Nat.pos_of_ne_zero zero
-    rw [rule u pu,rule (u*k) (Nat.mul_pos pu (Nat.pos_of_ne_zero never))]
-    unfold measured
-    simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
-
-/-- 第185页行23至第186页行22。固定这个额外归一条件后，
-一个单位所规定的合量为它的平方。取消归一条件，双倍平方也满足
-相同的放大法且同样由输入唯一决定。 -/
-theorem squareOrDouble (g : Nat → Nat) (one : g 1=1)
-    (scale : ∀ u k, measured (u*k) (g (u*k)) = measured u (g u)*(k*k)) :
-    (∀ u, measured u (g u)=u^2) ∧
-    ∃ f : Nat → Nat, (∀ u k, measured (u*k) (f (u*k)) = measured u (f u)*(k*k)) ∧
-      ∀ u, 0<u → measured u (f u) ≠ u^2 := by
-  refine ⟨?_,⟨fun u => u*2,(squareScaling (fun u => u*2)).mpr (fun _ _ => rfl),?_⟩⟩
-  · intro u
-    by_cases z : u=0
-    · simp [z,measured]
-    rw [(squareScaling g).mp scale u (Nat.pos_of_ne_zero z),one,Nat.mul_one,
-      Nat.pow_two]; rfl
-  · intro u pu
-    unfold measured
-    rw [Nat.pow_two]
-    intro eq
-    have bad : u*2=u := Nat.mul_left_cancel pu eq
-    omega
-
-/-- 第187–188页附注，回用第129页的编码检验。以固定底数的幂
-顺次作记号，底数大于一时能转写任意二元关系，底数为一时连数码的
-同一都不能如实转写。因此即使转写无损，仍待说明某一种关系为何成立。 -/
-theorem symbolicPowers (u : Nat) (pos : 0<u) :
-    (∀ rel : Nat → Nat → Prop, ∃ r : Nat → Nat → Prop, ∀ a b,
-      r (u^a) (u^b) ↔ rel a b) ↔ 1<u := by
-  rw [preserveRelations (fun k => u^k)]
-  constructor
-  · intro inj
-    by_cases hi : 1<u
-    · exact hi
-    have eq : u=1 := by omega
-    have bad : 0=1 := inj 0 1 (by simp [eq])
-    contradiction
-  · intro hi i j eq
-    rcases Nat.lt_trichotomy i j with h | h | h
-    · exact (Nat.ne_of_lt (Nat.pow_lt_pow_of_lt hi h) eq).elim
-    · exact h
-    · exact (Nat.ne_of_lt (Nat.pow_lt_pow_of_lt hi h) eq.symm).elim
-
-
-/-! 第三篇，尺度，GW 11 第189–204页。先区分分别给定两方面与
-一方足以规定另一方。再以单位和数目分开记录的模型，检查第203–204页
-直接关系与特殊规定的关系可以怎样共存。 -/
-
-/-- 第189–191页。只把质和量放在同一对象上，两面仍可各自变化。
-反之若量的全体判据都可从质读出，则同质者的量就不能不同。后一个
-条件比本章所说对同一个质容许有不同数量表现更强。 -/
-theorem twoDescriptions {A Q : Type} (q : A → Q) (n : A → Nat) :
-    ((∀ p : Nat → Prop, ∃ r : Q → Prop, ∀ a, r (q a) ↔ p (n a)) ↔
-      ∀ a b, q a = q b → n a=n b) ∧
-    (∃ a b c : Bool × Nat, a.1=b.1 ∧ a.2≠b.2 ∧ a.2=c.2 ∧ a.1≠c.1) := by
-  refine ⟨⟨?_,?_⟩,⟨(false,0),(false,1),(true,0),by decide⟩⟩
-  · intro all a b eq
-    obtain ⟨r,h⟩ := all (fun k => n a=k)
-    exact (h b).mp (eq ▸ (h a).mpr rfl : r (q b))
-  · intro same p
-    refine ⟨fun x => ∃ a, q a=x ∧ p (n a),fun b => ⟨?_,fun h => ⟨b,rfl,h⟩⟩⟩
-    rintro ⟨a,eq,h⟩
-    exact same a b eq ▸ h
-
-/-- 第192–193页。把有一定尺度理解成在一段数值内仍保留原质，
-超出即失去。任意一套起初保留、后来失去且不再恢复的离散记录
-都给出唯一的上界。这里「不再恢复」另设，不从有变化推出来。 -/
-theorem initialRange (q : Nat → Prop) [DecidablePred q] (start : q 0)
-    (lost : ∃ n, ¬ q n) (closed : ∀ i j, i≤j → q j → q i) :
-    ∃ k, (∀ n, q n ↔ n≤k) ∧ ∀ j, Knot q j ↔ j=k := by
-  obtain ⟨n,last⟩ := lost
-  obtain ⟨k,_,yes,no⟩ := aKnot q start n last
-  have cut (m : Nat) : q m ↔ m≤k := by
-    constructor
-    · intro ok
-      exact Nat.le_of_not_lt (fun gt => no (closed _ _ gt ok))
-    · exact fun le => closed m k le yes
-  refine ⟨k,cut,fun j => ?_⟩
-  unfold Knot Limit
-  rw [cut,cut]
+/-- GW 11, 184–185. The proof gives the complementary roles after the transfer. Identity of unit
+and amount belongs to the next determination in Hegel’s account of powers. -/
+theorem restoringTheWholeThroughTheOtherSide :
+    ∀ (whole a b k : Nat), a + b = whole → k ≤ b → (a + k) + (b - k) = whole ∧ whole - (a + k) = b
+      - k ∧ whole - (b - k) = a + k := by
+  intro whole a b k sum bound
   omega
 
-/-- 第193页行1–20。比较两个量用同一正单位，换单位不改大小、
-相等的判断。若原量为正，单位不同却不能给出同一读数。 -/
+/-- GW 11, 185. This is the square case of Hegel’s description. The unit is specified before
+inferring the count, and positivity allows cancellation. -/
+theorem whenTheCountIsTheUnitItself :
+    ∀ (u n : Nat), 0 < u → ((measured u n) = u ^ 2 ↔ n = u) := by
+  intro u n p
+  change u*n = u^2 ↔ n = u
+  rw [Nat.pow_two]
+  exact ⟨Nat.mul_left_cancel p,congrArg (Nat.mul u)⟩
+
+/-- GW 11, 185–186. The comparison holds for a square formed from the original unit as its own
+count. The proof uses the scaling identity and cancels the new unit. -/
+theorem scalingTheSameUnitAndCount :
+    ∀ (u k n : Nat), 0 < u → 0 < k → ((measured (u * k) n) = (measured u u) * (k * k) ↔ n = u * k) := by
+  intro u k n p q
+  rw [← (ratios u n k).2]
+  exact ⟨Nat.mul_left_cancel (Nat.mul_pos p q),congrArg (Nat.mul (u*k))⟩
+
+/-- GW 11, 187–188. The second premise states Hegel’s reason for limiting what the symbol can
+express. It concerns the kind of difference expressed by a power. -/
+theorem whatPowersExpressAboutQuantity :
+    ∀ (D : Type) (expressesUnitAndCount determinationOfQuantity expressesConceptAsSuch
+      containsProperNegativity : D → Prop), (∀ (d : D), (expressesUnitAndCount d) →
+      (determinationOfQuantity d)) → (∀ (d : D), (determinationOfQuantity d) →
+      ¬containsProperNegativity d) → (∀ (d : D), (expressesConceptAsSuch d) →
+      (containsProperNegativity d)) → (∀ (d : D), (expressesUnitAndCount d) →
+      (determinationOfQuantity d) ∧ ¬expressesConceptAsSuch d) := by
+  intro D expressesUnitAndCount determinationOfQuantity expressesConceptAsSuch containsProperNegativity quantity lacks needs d e
+  have q := quantity d e
+  exact ⟨q,fun c => lacks d q (needs d c)⟩
+
+/-- GW 11, 190, 192–193. Excess and deficiency refer to going beyond the measure, not to every
+increase or decrease. The predicates presuppose the same thing and the same quality throughout. -/
+theorem qualityBoundToItsMeasure :
+    ∀ (X : Type) (hasQuality excess deficiency : X → Prop), (∀ (x : X), (excess x) → ¬hasQuality
+      x) → (∀ (x : X), (deficiency x) → ¬hasQuality x) → (∀ (x : X), (hasQuality x) → ¬excess x ∧
+      ¬deficiency x) ∧ (∀ (x y : X), (hasQuality x) → ((excess y) ∨ (deficiency y)) → x ≠ y ∧
+      ¬hasQuality y) := by
+  intro X q high low above below
+  have lost (x : X) (h : high x ∨ low x) : ¬q x := h.elim (above x) (below x)
+  exact ⟨fun x hx => ⟨fun h => above x h hx,fun h => below x h hx⟩,fun x y hx hy =>
+    ⟨fun e => lost y hy (e ▸ hx),lost y hy⟩⟩
+
+/-- GW 11, 193. The length and the place where it is taken stay fixed. Pairs with positive
+denominators express fractional units. -/
+theorem choosingAPartOfThePendulum :
+    ∀ (length m n : Nat), 0 < length → 0 < m → 0 < n → (sameRatio ((length * m , m)) ((length * n
+      , n))) ∧ ((sameRatio ((length , m)) ((length , n))) ↔ m = n) ∧ ((below ((length , m))
+      ((length , n))) ↔ n < m) := by
+  intro length m n pos pm _
+  refine ⟨?_,(otherTermMatters _ _ _ pos pm).1,?_⟩
+  · change length*m*n=length*n*m
+    exact Nat.mul_right_comm _ _ _
+  · exact ⟨fun h => Nat.lt_of_mul_lt_mul_left h,fun h => Nat.mul_lt_mul_of_pos_left h pos⟩
+
+/-- GW 11, 193. When a common positive unit is replaced by another, the ordering and equality of
+the two readings are preserved. A positive quantity has the same reading in both units just when
+they are equal. -/
 theorem measuringStick (a b u v : Nat) (pa : 0<a) (pu : 0<u) (pv : 0<v) :
     (below (a,u) (b,u) ↔ below (a,v) (b,v)) ∧
     (sameRatio (a,u) (b,u) ↔ sameRatio (a,v) (b,v)) ∧
@@ -5355,9 +4951,8 @@ theorem measuringStick (a b u v : Nat) (pa : 0<a) (pu : 0<u) (pv : 0<v) :
      fun h => congrArg (· * u) (Nat.mul_right_cancel pv h)⟩,
     (otherTermMatters _ _ _ pa pu).1⟩
 
-/-- 第193页行21至第194页行33。试把规则看成对外来量逐个作出
-相同大小的反应。等差输入总得到同一增量，当且仅当输出是初值加
-输入的固定倍数。仅有规则并不保证它是这种规则。 -/
+/-- GW 11, 194–195. A constant increment at each step is equivalent to the formula giving the
+initial value plus the step count measured in that increment. -/
 theorem equalSteps (f : Nat → Nat) (v : Nat) :
     (∀ n, f (n+1)=f n+v) ↔ ∀ n, f n = f 0 + measured v n := by
   constructor
@@ -5368,9 +4963,9 @@ theorem equalSteps (f : Nat → Nat) (v : Nat) :
   · intro form n
     rw [form (n+1),form n,sameUnit,Nat.add_assoc]; simp [measured]
 
-/-- 第195页。等差增加一个单位时，平方这一例的相邻差是连续奇数。
-因此同一规则仍可在相邻两次给出不同增量。它没有保持广延量和强度量
-的同一读数，也没有按固定正比改变数目。 -/
+/-- GW 11, 194–195, 199. Successive squares differ by twice the index plus one, and consecutive
+differences differ by two. There is no constant first difference and no constant multiplier of the
+index yielding all the squares. -/
 theorem specifiedSteps (n : Nat) :
     (n+1)^2=n^2+(2*n+1) ∧
     (n+2)^2+(n^2)=(n+1)^2+(n+1)^2+2 ∧
@@ -5391,91 +4986,74 @@ theorem specifiedSteps (n : Nat) :
     have two : 4=k*2 := h 2
     omega
 
-/-- 第195–197页。把一个质在不同外量上的反应看作记录。每个
-关于质的判读都能从整张记录获得，当且仅当不同的质都能在记录上分开。
-这是把质的全部意义放到它怎样规定量这一解释所需要的条件。 -/
-theorem knownByRule {Q : Type} (respond : Q → Nat → Nat) :
-    (∀ p : Q → Prop, ∃ read : (Nat → Nat) → Prop,
-      ∀ q, read (respond q) ↔ p q) ↔
-    ∀ a b, (∀ n, respond a n=respond b n) → a=b := by
-  constructor
-  · intro recover a b eq
-    obtain ⟨read,h⟩ := recover (fun q => a=q)
-    have same : respond a = respond b := funext eq
-    exact (h b).mp (same ▸ (h a).mpr rfl : read (respond b))
-  · intro sep p
-    refine ⟨fun r => ∃ q, respond q=r ∧ p q,fun q => ⟨?_,fun h => ⟨q,rfl,h⟩⟩⟩
-    rintro ⟨a,h,ha⟩
-    exact sep a q (congrFun h) ▸ ha
+/-- GW 11, 197. A pair of unequal ratios is assumed. The calculation reconstructs the consequence
+Hegel draws from variation of specific heats, without supplying a thermal law. -/
+theorem capacitiesAtDifferentTemperatures :
+    ∀ (heatA heatB : Nat → Nat) (s t : Nat), 0 < (heatB s) → 0 < (heatB t) → ¬(sameRatio (((heatA
+      s) , (heatB s))) (((heatA t) , (heatB t)))) → ¬(∃ (p q : Nat), 0 < q ∧ (∀ (u : Nat), 0 <
+      (heatB u) → (sameRatio (((heatA u) , (heatB u))) ((p , q))))) := by
+  intro a b s t ps pt diff
+  rintro ⟨p,q,pq,law⟩
+  have hs : a s*q=p*b s := law s ps
+  have ht : a t*q=p*b t := law t pt
+  apply diff
+  change a s*b t=a t*b s
+  apply Nat.mul_right_cancel pq
+  rw [Nat.mul_right_comm (a s),Nat.mul_right_comm (a t),hs,ht,Nat.mul_right_comm p]
 
-/-- 第197页温度例。一处的相同读数可以来自不同规则。把两体都
-取为幂反应，一体 u²，一体 u³，比较数随共同输入而变。这里的幂函数
-只用来考察两张记录如何比较，经验比热定律不在证明范围之内。 -/
-theorem unequalResponses (n : Nat) (pn : 0<n) :
-    (1:Nat)^2=1^3 ∧ sameRatio (n^3,n^2) (n,1) ∧
-      ¬ sameRatio (n^3,n^2) ((n+1)^3,(n+1)^2) := by
-  have cube (k : Nat) : k^3=k*k^2 := by rw [Nat.pow_succ,Nat.mul_comm]
-  refine ⟨rfl,?_,?_⟩
-  · change n^3*1=n* n^2
-    rw [Nat.mul_one,cube]
-  · intro eq
-    change n^3*(n+1)^2=(n+1)^3*n^2 at eq
-    rw [cube,cube (n+1),Nat.mul_assoc,Nat.mul_assoc (n+1),Nat.mul_comm ((n+1)^2)] at eq
-    exact Nat.ne_of_lt (Nat.lt_succ_self _) (Nat.mul_right_cancel
-      (Nat.mul_pos (Nat.pow_pos pn) (Nat.pow_pos (Nat.succ_pos _))) eq)
+/-- GW 11, 197. Equally spaced inputs are indexed by natural numbers. Unequal increments are
+expressed by cross addition to avoid truncated subtraction. The claim about a curve is limited
+here to failure of an arithmetic progression. -/
+theorem curvatureUnderEqualIncrements :
+    ∀ (body : Nat → Nat) (s t : Nat), (body (s + 1)) + (body t) ≠ (body (t + 1)) + (body s) → ¬(∃
+      (v : Nat), ∀ (i : Nat), (body i) = (body 0) + (measured v i)) := by
+  intro body s t unequal
+  rintro ⟨v,law⟩
+  have step := (equalSteps body v).mpr law
+  exact unequal (by rw [step s,step t]; omega)
 
-/-- 第197页行34至第198页行35。若把所谓外来量也改成经过规定的
-读数，究竟何时另一方仍由它决定？恰在前者读不出的差别也不引起后者
-的差别时。只在实际出现的读数上定义关系，并单独检验其单值性。 -/
-def jointlyRead {A : Type} (f g : A → Nat) (i j : Nat) :=
-  ∃ x, f x=i ∧ g x=j
+/-- GW 11, 197–198. Both sides now vary. The identity compares positive-denominator ratios on a
+chosen numerical scale and makes no assumption that a physical temperature scale has a natural
+zero. -/
+theorem airItselfHasASpecificTemperature :
+    ∀ (air body : Nat → Nat) (s t : Nat), 0 < (air s) → 0 < (air t) → 0 < (body s) → ((sameRatio
+      (((body s) , (air s))) (((body t) , (air t)))) ↔ (sameRatio (((body t) , (body s))) (((air
+      t) , (air s))))) := by
+  intro air body s t _ _ _
+  change body s*air t=body t*air s ↔ body t*air s=air t*body s
+  rw [Nat.mul_comm (air t),eq_comm]
 
-theorem twoResponses {A : Type} (f g : A → Nat) :
-    (∀ i j k, jointlyRead f g i j → jointlyRead f g i k → j=k) ↔
-    ∀ x y, f x=f y → g x=g y := by
-  constructor
-  · intro read x y eq
-    exact read _ _ _ ⟨x,rfl,rfl⟩ ⟨y,eq.symm,rfl⟩
-  · rintro compatible i j k ⟨x,hx,ex⟩ ⟨y,hy,ey⟩
-    exact ex.symm.trans ((compatible x y (hx.trans hy.symm)).trans ey)
+/-- GW 11, 199. Three integer values suffice to exhibit the difference of the two progressions.
+The formula also rules out equally increasing roots for an arithmetic progression of their
+squares. -/
+theorem choosingTheRootOrTheSquare :
+    ∀ (a b c d : Nat), 0 < d → b = a + d → c = b + d → a ^ 2 + c ^ 2 = b ^ 2 + b ^ 2 + 2 * (d ^ 2)
+      ∧ a ^ 2 + c ^ 2 ≠ b ^ 2 + b ^ 2 := by
+  intro a b c d pos hb hc
+  have step (x : Nat) : (x+d)^2=x^2+(x*d+x*d)+d^2 := by
+    rw [Nat.pow_two,Nat.pow_two,Nat.pow_two,Nat.add_mul,Nat.mul_add,Nat.mul_add d,Nat.mul_comm d x]
+    omega
+  have diff : a^2+c^2=b^2+b^2+2*d^2 := by
+    rw [hc,step b,hb,step a,Nat.add_mul,Nat.pow_two d]
+    omega
+  exact ⟨diff,by have h : 0<d^2 := Nat.pow_pos pos; omega⟩
 
-/-- 第199页。平方表在它实际出现的两轴读数上双向单值。
-调换自变量的方向不会凭空补出没有出现的输入，如整数表右边的二。 -/
-theorem rootOrSquare :
-    let f := fun n : Nat => n
-    let g := fun n : Nat => n^2
-    (∀ i j k, jointlyRead f g i j → jointlyRead f g i k → j=k) ∧
-    (∀ i j k, jointlyRead g f i j → jointlyRead g f i k → j=k) ∧
-    ¬ ∃ j, jointlyRead g f 2 j := by
-  dsimp only
-  obtain ⟨_,unique,missing,_⟩ := branchCondition 1 Nat.zero_lt_one
-  refine ⟨(twoResponses _ _).mpr (fun x y h => congrArg (· ^ 2) h),
-    (twoResponses _ _).mpr ?_,?_⟩
-  · intro x y eq
-    exact unique (x^2) x y (by simp [parabola,Nat.pow_two])
-      (by simpa [parabola,Nat.pow_two] using eq.symm)
-  · rintro ⟨_,y,hy,_⟩
-    exact missing ⟨y,by simpa [parabola,Nat.pow_two] using hy⟩
+/-- GW 11, 199–200. Time is the denominator. The calculation compares two ways of relating the
+quantities. It does not derive Hegel's account of their qualitative significance. -/
+theorem velocityAsDistancePerTime :
+    ∀ (s t k d : Nat), 0 < t → 0 < k → ((sameRatio ((s , t)) ((d , t * k))) ↔ d = s * k) ∧ (0 < s
+      → 1 < k → s * k < s * (k * k)) := by
+  intro s t k d pt pk
+  refine ⟨?_,fun ps big => Nat.mul_lt_mul_of_pos_left ?_ ps⟩
+  · change s*(t*k)=d*t ↔ d=s*k
+    rw [Nat.mul_comm t k,← Nat.mul_assoc]
+    exact ⟨fun h => (Nat.mul_right_cancel pt h).symm,fun h => h ▸ rfl⟩
+  · simpa using Nat.mul_lt_mul_of_pos_right big pk
 
-
-/-- 第199–201页。把同一正整数参数分别取二次与三次幂，所得
-读数都随参数严格增加，也都在参数一处取一，却不是同一法则。
-仅有先后、增减方向与单位值不足以决定采用哪种幂。 -/
-theorem orderAndPower :
-    ∃ f g : Nat → Nat, f 1=g 1 ∧ (∀ a b, a<b → f a<f b ∧ g a<g b) ∧
-      (∀ k, f k=k*k ∧ g k=k*k*k) ∧ f 2 ≠ g 2 := by
-  refine ⟨fun n => n*n,fun n => n*n*n,rfl,?_,fun _ => ⟨rfl,rfl⟩,by decide⟩
-  intro a b h
-  have pos : 0<b := Nat.lt_of_le_of_lt (Nat.zero_le _) h
-  have sq := Nat.lt_of_le_of_lt (Nat.mul_le_mul_right a (Nat.le_of_lt h))
-    (Nat.mul_lt_mul_of_pos_left h pos)
-  exact ⟨sq,Nat.lt_of_le_of_lt (Nat.mul_le_mul_right a (Nat.le_of_lt sq))
-    (Nat.mul_lt_mul_of_pos_left h (Nat.mul_pos pos pos))⟩
-
-/-- 第200页行16–35。与《哲学全书》§§267–271 中已核的换算对读。
-若路程同比于时间平方，时间伸缩 k 倍使路程伸缩 k² 倍。另将距离
-和周期分别放大 k²、k³ 倍，保持距离三次方和周期平方的比。两处都
-先给关系，非从空间、时间的质推出指数。 -/
+/-- GW 11, 200–201. Under the fall law, scaling time by k scales distance by its square. A
+relation equating distance cubed to b times period squared is preserved when the period is
+multiplied by k cubed and the distance by k squared. For positive distance and period the
+coefficient is positive and equals its reciprocal exactly when it is one. -/
 theorem twoLaws (s : Nat → Nat) (a b d t k : Nat)
     (fall : ∀ n, s n=a*(n*n)) (orbit : d*d*d=b*(t*t)) :
     s (t*k)=s t*(k*k) ∧
@@ -5501,11 +5079,12 @@ theorem twoLaws (s : Nat → Nat) (a b d t k : Nat)
     omega
   · rintro rfl; simp
 
-/-- 第202–203页。用单位 u、v 分别计量路程与时间。计数 n 取
-平方时，合量之比随 n 改变，改以时间平方为分母得到的比由原来
-两个单位决定。单位之间不随 n 改变的关系不等于每一时段走同样远。 -/
 def pairOfMeasures (u v n : Nat) := (measured u (n*n),measured v n)
 
+/-- GW 11, 202–203. For quantities u times n squared and v times n with positive units and
+positive count, the ratio of the first to the square of the second is u to v squared. The simple
+ratio agrees for two positive counts only when the counts agree, and the first quantity does not
+simply double from one to two. -/
 theorem countAndUnits (u v : Nat) (pu : 0<u) (pv : 0<v) :
     (∀ n, 0<n → sameRatio ((pairOfMeasures u v n).1,(pairOfMeasures u v n).2^2) (u,v*v)) ∧
     (∀ m n, 0<m → 0<n →
@@ -5528,8 +5107,9 @@ theorem countAndUnits (u v : Nat) (pu : 0<u) (pv : 0<v) :
   · change u*4 ≠ u*1*2
     omega
 
-/-- 第203页。一个单位时刻的读数不足以说明后面的数目规则。
-线性和平方两种数目在单位处一致，以后各个整数时刻却不同。 -/
+/-- GW 11, 202–203. At a count of one each quantity amounts to one of its own units. For a count
+greater than one a positive distance unit multiplied by the squared count gives more than
+multiplying the same unit by the count alone. -/
 theorem oneTimeUnit (u v : Nat) (pu : 0<u) :
     pairOfMeasures u v 1=(measured u 1,measured v 1) ∧
     ∀ n, 1<n → measured u n < (pairOfMeasures u v n).1 := by
@@ -5538,24 +5118,18 @@ theorem oneTimeUnit (u v : Nat) (pu : 0<u) :
   rw [Nat.one_mul] at gt
   exact Nat.mul_lt_mul_of_pos_left gt pu
 
-/-- 第204页。若两套说明都以第一个时刻的数目为一，同一批全部
-合量就能唯一反求单位与每一时刻的数目。无此约定，将倍数从一边
-转移到另一边会保留全部读数。既证分解的条件，也检验取消条件的后果。 -/
-theorem separateMeasures (u v : Nat) (pu : 0<u) (a b : Nat → Nat)
-    (ha : a 1=1) (hb : b 1=1) :
-    ((∀ n, measured u (a n)=measured v (b n)) ↔ (u=v ∧ ∀ n, a n=b n)) ∧
-    (∃ w, w≠u ∧ ∀ n, measured w (a n)=measured u (2*a n)) := by
-  refine ⟨⟨?_,?_⟩,⟨u*2,by omega,fun n => (ratios u (a n) 2).1⟩⟩
-  · intro agree
-    have eq := agree 1
-    rw [ha,hb] at eq
-    simp only [measured,Nat.mul_one] at eq
-    refine ⟨eq,fun n => ?_⟩
-    have all := agree n
-    rw [← eq] at all
-    exact Nat.mul_left_cancel pu all
-  · rintro ⟨rfl,h⟩ n
-    rw [h]
+/-- GW 11, 203–204. This calculation combines the square progression with the fixed pair of units.
+It does not assign the same distance to successive time intervals. -/
+theorem unitPersistsThroughTheSeries :
+    ∀ (u v n : Nat), (Prod.fst ((pairOfMeasures u v (n + 1)))) = (Prod.fst ((pairOfMeasures u v
+      n))) + (measured u (2 * n + 1)) ∧ (Prod.snd ((pairOfMeasures u v (n + 1)))) = (Prod.snd
+      ((pairOfMeasures u v n))) + v := by
+  intro u v n
+  have h := (specifiedSteps n).1
+  rw [Nat.pow_two,Nat.pow_two] at h
+  change u*((n+1)*(n+1))=u*(n*n)+u*(2*n+1) ∧ v*(n+1)=v*n+v
+  rw [h,Nat.mul_add,Nat.mul_add v,Nat.mul_one]
+  exact ⟨rfl,rfl⟩
 
 end PhilosophyLean.HegelLogic.InfiniteMath
 
@@ -5989,18 +5563,14 @@ open PhilosophyLean.HegelLogic
 open PhilosophyLean.HegelLogic.Quantum
 open PhilosophyLean.HegelLogic.InfiniteMath
 
-/-! GW 11，1812 年《存在论》末两章及 1813 年《本质论》开篇。
+/-! ## 实在尺度、节点线和从尺度到本质的过渡 -/
 
-第205–215页。先比较同一物的读数如何保持，再比较它和不同对象
-发生的实际关系。第213页的交换条件提供了反查第208页「共同单位」
-的一条途径。下文只重构本卷所述前提，不作化学和力学的经验验证。
-本节以正整数单位处理计量，比较分数沿用交叉相乘。 -/
+variable {A B : Type}
 
-variable {A B X : Type}
-
-/-- 第206–207、214–215页。先暂取重量可加、体积可加。各物用
-相同单位计一份体积的重量，分别取 u、v 份。若 a<b，合成的比在
-两者之间。保持原来两份重量，改动合成体积，读数一定改变。 -/
+/-- GW 11, 206–207, 214–215. If two positive volumes have unequal weights per unit volume, adding
+both the weights and the volumes gives a ratio strictly between the original ratios. With the
+total weight fixed, another positive total volume gives the same result exactly when it is the sum
+of the original volumes. -/
 theorem combinedWeight (a b u v : Nat) (lt : a < b) (pu : 0 < u) (pv : 0 < v) :
     let w := a*u+b*v
     sameRatio (a*u,u) (a,1) ∧ sameRatio (b*v,v) (b,1) ∧
@@ -6016,40 +5586,31 @@ theorem combinedWeight (a b u v : Nat) (lt : a < b) (pu : 0 < u) (pv : 0 < v) :
     Nat.add_lt_add_right (Nat.mul_lt_mul_of_pos_right lt pu) _,fun d _ => ?_⟩
   exact ⟨fun e => (Nat.mul_left_cancel pos e).symm,fun e => by rw [e]⟩
 
-/-- 第207页。合成的读数连同两种用量和对方单位值足以找回本方。
-只保留合量和体积，连两种先后有别的单位值也未必都能恢复。 -/
-theorem contribution (u v : Nat) (pu : 0<u) (pv : 0<v) :
-    (∀ a b c, sameRatio (a*u+b*v,u+v) (c*u+b*v,u+v) ↔ a=c) ∧
-    ∃ a b c d : Nat, a<b ∧ c<d ∧ a≠c ∧ b≠d ∧
-      sameRatio (a*u+b*v,u+v) (c*u+d*v,u+v) := by
-  constructor
-  · intro a b c
-    constructor
-    · intro eq
-      exact Nat.mul_right_cancel pu (Nat.add_right_cancel
-        (Nat.mul_right_cancel (Nat.add_pos_right u pv) eq))
-    · rintro rfl; rfl
-  · refine ⟨1,(v+2)+u,1+v,v+2,by omega,by omega,by omega,by omega,?_⟩
-    unfold sameRatio
-    dsimp only
-    rw [Nat.add_mul (v+2),Nat.add_mul 1,Nat.mul_comm u v,Nat.add_comm ((v+2)*v),Nat.add_assoc]
+/-- GW 11, 214–215. The combined weight is held fixed. The text reports a difference in volume.
+Its two possible directions are worked out here. -/
+theorem densityOfTheMixture :
+    ∀ (w u v d : Nat), 0 < w → 0 < u → 0 < v → 0 < d → (d < u + v ↔ (below ((w , u + v)) ((w ,
+      d)))) ∧ (u + v < d ↔ (below ((w , d)) ((w , u + v)))) ∧ (d ≠ u + v → ¬(sameRatio ((w , d))
+      ((w , u + v)))) := by
+  intro w u v d pw _ _ _
+  exact ⟨⟨fun h => Nat.mul_lt_mul_of_pos_left h pw,fun h => Nat.lt_of_mul_lt_mul_left h⟩,
+    ⟨fun h => Nat.mul_lt_mul_of_pos_left h pw,fun h => Nat.lt_of_mul_lt_mul_left h⟩,
+    fun h e => h (Nat.mul_left_cancel pw e).symm⟩
 
-/-- 第207页行26–33。保留参加者、允许两边共同决定合成量，并不
-决定可结合的对象有几个。两套关系在人人实际有的配对上读数相同。 -/
-theorem partners :
-    let one := fun i j k : Nat => i=j ∧ k=(i+1)*(j+1)
-    let many := fun i j k : Nat => k=(i+1)*(j+1)
-    (∀ i, ∃ j k, one i j k) ∧
-    (∀ i j k, one i j k → many i j k) ∧
-    (∀ i j l k h, one i j k → one i l h → j=l) ∧
-    (∀ i, ∃ j l k h, j≠l ∧ k≠h ∧ many i j k ∧ many i l h) := by
-  exact ⟨fun i => ⟨i,_,rfl,rfl⟩,fun _ _ _ e => e.2,
-    fun _ _ _ _ _ e f => e.1.symm.trans f.1,
-    fun i => ⟨0,1,(i+1)*1,(i+1)*2,by decide,by omega,rfl,rfl⟩⟩
+/-- GW 11, 207–208, 212–213. The possibility of several neutralizations and the different entries
+are taken from Hegel's account. Uniqueness refers only to the amount for a given partner with the
+same acid unit. -/
+theorem oneSubstanceAndItsSeries :
+    ∀ (B : Type) (neutral : B → Nat → Prop) (amount : B → Nat), (∀ (b : B), (neutral b ((amount
+      b)))) → (∀ (b : B) (m n : Nat), (neutral b m) → (neutral b n) → m = n) → (∃ (b c : B),
+      (amount b) ≠ (amount c)) → (∃ (b c : B), b ≠ c ∧ (neutral b ((amount b))) ∧ (neutral c
+      ((amount c)))) ∧ ¬(∃ (n : Nat), ∀ (b : B), (neutral b n)) := by
+  intro B neutral amount ready unique diff
+  obtain ⟨b,c,ne⟩ := diff
+  refine ⟨⟨b,c,fun h => ne (congrArg amount h),ready b,ready c⟩,?_⟩
+  rintro ⟨n,all⟩
+  exact ne ((unique b _ n (ready b) (all b)).trans (unique c n _ (all c) (ready c)))
 
-/-- 第208–209、213页。表 t i j 记中和一单位碱 j 所需的酸 i 的量。
-固定两碱，换酸不改变所需酸量之比。若改取每份酸所需的碱量，两个
-比同时取倒数。表中的数为正，以下等式没有分母为零的代表。 -/
 def commonSeries (t : A → B → Nat) :=
   ∀ i k j l, sameRatio (t i j,t i l) (t k j,t k l)
 
@@ -6060,6 +5621,9 @@ def commonSeries (t : A → B → Nat) :=
 def exchangeAt (t : A → B → Nat) (i k : A) (j l : B) :=
   ∀ u v : Nat, 0<u → 0<v → t i j*u=t i l*v → t k l*v=t k j*u
 
+/-- GW 11, 213. For a positive table of required amounts, universal conditional balance after
+complete exchange of the two partners is equivalent to a common ratio between any two columns
+across rows. -/
 theorem exchangeTest (t : A → B → Nat) (pos : ∀ i j, 0<t i j) :
     (∀ i k j l, exchangeAt t i k j l) ↔ commonSeries t := by
   constructor
@@ -6075,28 +5639,26 @@ theorem exchangeTest (t : A → B → Nat) (pos : ∀ i j, 0<t i j) :
       _ = t k j*t i l*u := by rw [← Nat.mul_assoc,Nat.mul_comm (t k l),e]
       _ = t i l*(t k j*u) := by rw [Nat.mul_comm (t k j),Nat.mul_assoc]
 
-/-- 第213页。一个非空的交换范围仍可能漏掉某一对。两行在所有
-正编号的列上成比例，换到第零列才失效。故只在实际分离处要求
-另一产物中和，尚不足以得到全表。 -/
-theorem missingExchange :
-    ∃ t : Bool → Nat → Nat, (∀ i j, 0<t i j) ∧
-      (∀ i k j l, 0<j → 0<l → exchangeAt t i k j l) ∧
-      ¬commonSeries t := by
-  let t : Bool → Nat → Nat := fun i j => if i then if j=0 then 3 else 2 else 1
-  refine ⟨t,?_,?_,?_⟩
-  · intro i j; cases i <;> simp [t] <;> split <;> decide
-  · intro i k j l pj pl u v _ _ h
-    have hj : t i j=t i l := by simp [t,Nat.ne_of_gt pj,Nat.ne_of_gt pl]
-    have hk : t k j=t k l := by simp [t,Nat.ne_of_gt pj,Nat.ne_of_gt pl]
-    have pi : 0 < t i l := by cases i <;> simp [t,Nat.ne_of_gt pl]
-    rw [hj] at h
-    rw [hk,Nat.mul_left_cancel pi h]
-  · intro all
-    exact (by unfold sameRatio; decide : ¬sameRatio (1,1) (3,2)) (all false true 0 1)
+/-- GW 11, 213. The premise concerns only instances of separation. The two balance equations add a
+definite allocation of both products. Extension to all pairs requires suitable instances or
+further comparisons. -/
+theorem separationAndBothProducts :
+    ∀ (A B : Type) (t : A → B → Nat) (separates : A → A → B → B → Nat → Nat → Prop), (∀ (i k : A)
+      (j l : B) (u v : Nat), (separates i k j l u v) → (t i j) * u = (t i l) * v ∧ (t k l) * v =
+      (t k j) * u) → (∀ (i k : A) (j l : B), (∃ (u v : Nat), 0 < u ∧ 0 < v ∧ (separates i k j l u
+      v)) → (sameRatio (((t i j) , (t i l))) (((t k j) , (t k l))))) := by
+  intro A B t separates law i k j l found
+  obtain ⟨u,v,pu,_,h⟩ := found
+  obtain ⟨first,second⟩ := law i k j l u v h
+  change t i j*t k l=t k j*t i l
+  apply Nat.mul_right_cancel pu
+  rw [Nat.mul_right_comm (t i j),Nat.mul_right_comm (t k j),first,← second]
+  simp only [Nat.mul_comm,Nat.mul_assoc,Nat.mul_left_comm]
 
-/-- 第208页行23–39、第209页行1–22。任取一行、一列为参照。
-只要涉及这两条参照的交叉式全成立，整表都随之确定。互换行列也
-有共同的比。反过来，用第213页的检验只需测过这些参照的交换。 -/
+/-- GW 11, 208–209, 213. For a positive table with a chosen row and column, balance on all
+exchanges involving these references is equivalent to a common ratio between any two columns
+across rows, and to the corresponding reference cross products. The common-ratio property passes
+to the transposed table. -/
 theorem referenceSeries (t : A → B → Nat) (pos : ∀ i j, 0<t i j) (a : A) (b : B) :
     ((∀ i j, exchangeAt t i a j b) ↔ commonSeries t) ∧
     (commonSeries t → commonSeries (fun j i => t i j)) ∧
@@ -6119,8 +5681,9 @@ theorem referenceSeries (t : A → B → Nat) (pos : ∀ i j, 0<t i j) (a : A) (
   · intro c j l i k
     exact Eq.trans (c i k j l) (Nat.mul_comm _ _)
 
-/-- 第208–209页。行内的比共同，行本身仍可不同。两行的等、大小
-只须用同一列校对一次。否则每行各自随意取单位便看不到这个差别。 -/
+/-- GW 11, 208–209. With common column ratios in a positive table, equality or strict inequality
+between two rows at one column is equivalent to that comparison at every column. The ratio of the
+two rows is constant across columns. -/
 theorem compareRows {t : A → B → Nat} (pos : ∀ i j, 0<t i j)
     (law : commonSeries t) (i k : A) (b : B) :
     (t i b=t k b ↔ ∀ j, t i j=t k j) ∧
@@ -6137,73 +5700,76 @@ theorem compareRows {t : A → B → Nat} (pos : ∀ i j, 0<t i j)
     rw [h]
     exact Nat.mul_lt_mul_of_pos_left lt (pos k j)
 
-/-- 第210–211页。指数不同不能决定排斥。a、b 暂表每份材料
-所能中和的量，给定同一总量，单独使用任一材料或使两者共同奏效
-均有整数解。若再要求用量最少，才从 a>b 推出排除第二种的唯一解。 -/
-theorem priority (a b : Nat) (pa : b<a) (pb : 0<b) :
-    let target := a*(2*b)
-    target=b*(2*a) ∧ a*b+b*a=target ∧
-    ∀ x y, a*x+b*y=target →
-      2*b≤x+y ∧ (x+y=2*b ↔ y=0) ∧ (y=0 → x=2*b) := by
-  have mult : a*(2*b)=a*b+b*a := by
-    rw [Nat.two_mul,Nat.mul_add,Nat.mul_comm b]
-  have pos := Nat.lt_trans pb pa
-  refine ⟨by simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm],
-    mult.symm,fun x y h => ?_⟩
-  by_cases z : y=0
-  · rw [z,Nat.mul_zero,Nat.add_zero] at h
-    have e := Nat.mul_left_cancel pos h
-    exact ⟨by omega,by omega,fun _ => e⟩
-  · have big : 2*b < x+y := by
-      apply Nat.lt_of_mul_lt_mul_left (a:=a)
-      rw [← h,Nat.mul_add]
-      exact Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_right pa (Nat.pos_of_ne_zero z)) _
-    omega
+/-- GW 11, 210–211, 213. This is a consequence of the view Hegel reports before presenting
+Berthollet's qualification. Sufficiency is relative to the given base. No minimum-total rule is
+used. -/
+theorem strongerAcidAndSufficientAmount :
+    ∀ (A : Type) (closer : A → A → Prop) (available needed : A → Nat) (acts excluded : A → Prop),
+      (∀ (a b : A), (closer a b) → (needed a) ≤ (available a) → (acts a) ∧ (excluded b)) → (∀ (b :
+      A), (excluded b) → ¬acts b) → (∀ (a b : A), (closer a b) → ((needed a) ≤ (available a) →
+      (acts a) ∧ ¬acts b) ∧ ((acts b) → (available a) < (needed a))) := by
+  intro A closer available needed acts excluded choice out a b more
+  have enough (h : needed a ≤ available a) : acts a ∧ ¬acts b :=
+    ⟨(choice a b more h).1,out b (choice a b more h).2⟩
+  exact ⟨enough,fun active => Nat.lt_of_not_ge (fun h => (enough h).2 active)⟩
 
-/-- 第213–214页。为「量和饱和能力合成」补取乘积。即便一份
-甲胜过一份乙，足量乙也能在合成比中占多数。另设障碍封住乙的作用，
-同一张效力表与同一批原料就从共同作用转成排他。 -/
-theorem availableMass (a b x : Nat) (more : b<a) (pb : 0<b) (px : 0<x) :
-    let effective := fun y : Nat => fun blocked : Bool =>
-      (a*x, a*x+(if blocked then 0 else b*y))
-    ∃ y, 0<y ∧ below (0,1) (effective y false) ∧
-      below (effective y false) (1,2) ∧ sameRatio (effective y true) (1,1) := by
-  have pos := Nat.mul_pos (Nat.lt_trans pb more) px
-  have gt := Nat.le_mul_of_pos_left (a*x+1) pb
-  refine ⟨a*x+1,Nat.succ_pos _,?_,?_,?_⟩ <;> simp [below,sameRatio] <;> omega
+/-- GW 11, 213–214. Taking a product is a reading of the compound ratio in Hegel's report of
+Berthollet, subject to the absence of the obstacles discussed next. -/
+theorem massAndSaturatingPower :
+    ∀ (a b x y : Nat), 0 < a → 0 < b → 0 < x → 0 < y → (proper ((a * x , b * y))) ∧ (a * x = b * y
+      ↔ (sameRatio ((a , b)) ((y , x)))) ∧ (b * y < a * x ↔ (below ((y , x)) ((a , b)))) ∧ (b < a
+      → a * x = b * y → x < y) := by
+  intro a b x y pa pb px py
+  refine ⟨⟨Nat.mul_pos pa px,Nat.mul_pos pb py⟩,?_,?_,?_⟩
+  · change a*x=b*y ↔ a*x=y*b
+    rw [Nat.mul_comm b y]
+  · change b*y<a*x ↔ y*b<a*x
+    rw [Nat.mul_comm b y]
+  · intro stronger eq
+    have h := Nat.mul_lt_mul_of_pos_right stronger px
+    rw [eq] at h
+    exact Nat.lt_of_mul_lt_mul_left h
 
-/-- 第214页。即便要求随编号严格增加，任何给定的有限初段也可能
-同时服从两条不同规则。若有无限多项的「谐和节点」法则，还要给出
-选它的理由。这里没有把这个研究任务当成本卷已给出的定律。 -/
-theorem orderedSamples (n : Nat) :
-    ∃ f g : Nat → Nat, (∀ i, i≤n → f i=g i) ∧
-      (∀ i, n<i → f i<g i) ∧ (∀ i j, i<j → f i<f j ∧ g i<g j) := by
-  refine ⟨fun i => i+1,fun i => (i+1)+(i-n),?_,?_,?_⟩ <;> intros <;> dsimp only <;> omega
+/-- GW 11, 214. The domain keeps the agents and their available quantities fixed. Absence of
+obstruction presupposes removal of all relevant obstacles. The example supplies no universal law
+about the effect of heating. -/
+theorem removalOfTheObstacle :
+    ∀ (C : Type) (obstructs weakerActs : C → Prop) (before after : C), (∀ (c : C), (obstructs c) →
+      ¬weakerActs c) → (∀ (c : C), ¬obstructs c → (weakerActs c)) → (obstructs before) →
+      ¬obstructs after → ¬weakerActs before ∧ (weakerActs after) ∧ before ≠ after ∧ ¬(∀ (c : C),
+      ¬weakerActs c) := by
+  intro C obstruction acts before after blocks restores was now
+  have off := blocks before was
+  have onNow := restores after now
+  exact ⟨off,onNow,fun h => off (h.symm ▸ onNow),fun h => h after onNow⟩
 
-/-! 第215–220页。既有的 aKnot 保证出现某一步。这里另查范围、
-第一个失效点和它以后的状况，再把整数步和稠密标度分开。 -/
+/-- GW 11, 216–217. A first departure only concerns the initial range. Later samples may exhibit
+other transitions. No monotonicity of the quality is imposed. -/
+theorem firstDepartureFromARange :
+    ∀ (q : Nat → Prop) (_inst : (DecidablePred q)) (n : Nat), (q 0) → ¬q n → (∃ (k : Nat), k < n ∧
+      (∀ (i : Nat), i ≤ k → (q i)) ∧ (Knot q k) ∧ (∀ (j : Nat), (Knot q j) → k ≤ j)) := by
+  intro q inst n first last
+  have cut (m : Nat) : (∀ i, i ≤ m → q i) ∨
+      ∃ k, k < m ∧ (∀ i, i ≤ k → q i) ∧ Knot q k := by
+    induction m with
+    | zero => left; intro i le; exact (show 0=i by omega) ▸ first
+    | succ m ih =>
+      rcases ih with all | ⟨k,lt,rest⟩
+      · cases inst (m+1) with
+        | isTrue h =>
+          left
+          intro i le
+          rcases Nat.eq_or_lt_of_le le with eq | less
+          · exact eq.symm ▸ h
+          · exact all i (by omega)
+        | isFalse h => exact Or.inr ⟨m,Nat.lt_succ_self _,all,all _ (Nat.le_refl _),h⟩
+      · exact Or.inr ⟨k,by omega,rest⟩
+  obtain ⟨k,lt,all,node⟩ := (cut n).resolve_left (fun h => last (h n (Nat.le_refl _)))
+  exact ⟨k,lt,all,node,fun _ other => Nat.le_of_not_lt (fun e => other.2 (all _ e))⟩
 
-/-- 第216–217页。只要还允许旧质重现，便不能把全域一刀划开。
-若不再重现，原有的相邻跨越就唯一地决定整个旧质的区间。 -/
-theorem exactRange (q : Nat → Prop) [DecidablePred q] (first : q 0)
-    (n : Nat) (late : ¬q n) :
-    (∀ i j, i≤j → q j → q i) ↔
-      ∃ k, k<n ∧ (∀ i, q i ↔ i≤k) ∧ (∀ j, Knot q j ↔ j=k) := by
-  constructor
-  · intro down
-    obtain ⟨k,lt,before,after⟩ := aKnot q first n late
-    have shape (i : Nat) : q i ↔ i≤k :=
-      ⟨fun ok => Nat.le_of_not_lt (fun e => after (down _ _ e ok)),fun e => down i k e before⟩
-    refine ⟨k,lt,shape,?_⟩
-    intro j
-    unfold Knot Limit
-    rw [shape,shape]; omega
-  · rintro ⟨k,_,h,_⟩ i j le ok
-    exact (h i).mpr (Nat.le_trans le ((h j).mp ok))
-
-/-- 第217页行13–33。正有理数上给定界一，任给容差，都能在
-小于容差的距离内找到分处两侧的两点。每个界下点之后仍有界下点。
-故质的分界不以最后一对相邻数为条件。这里的判据取严格小于一。 -/
+/-- GW 11, 217. Two positive fractions can lie on opposite sides of one and closer than any
+prescribed positive fraction. Every positive fraction below one admits another strictly between it
+and one. -/
 theorem closeToBoundary :
     (∀ e, proper e → ∃ n : Nat, 0<n ∧
       below (n,n+1) (1,1) ∧ below (1,1) (n+2,n+1) ∧ below (2,n+1) e) ∧
@@ -6222,9 +5788,8 @@ theorem closeToBoundary :
       rw [Nat.mul_succ,Nat.succ_mul]; omega
     · simpa [below] using Nat.succ_lt_succ h'
 
-/-- 第217–218页。用平方数检验自然数附注。相邻两平方之间
-恰有 2n 个位置，不存在另一平方。另择一条规律，如只看偶数，
-同一个加一进程所得节点又会改变。 -/
+/-- GW 11, 217–218. Consecutive squares differ by twice the earlier root plus one, and no
+intervening integer is a square. There also exists a multiple of two that is not a square. -/
 theorem squareGaps (n : Nat) :
     (n+1)^2=n^2+2*n+1 ∧
     (∀ i, n^2<i → i<(n+1)^2 → ¬∃ r : Nat, i=r^2) ∧
@@ -6237,166 +5802,116 @@ theorem squareGaps (n : Nat) :
   exact ⟨by rw [(specifiedSteps n).1,Nat.add_assoc],gap n,
     ⟨2,⟨1,rfl⟩,gap 1 2 (by decide) (by decide)⟩⟩
 
-/-- 第218–220页。专属产物只在两种规定比例取得，并不要求中间
-状态已是弱的同种产物。若允许中间空位，失去一种便未必已取得另一种。 -/
-theorem betweenProducts (a b : Nat) (apart : a+1<b) :
-    let p := fun i : Nat => i=a
-    let q := fun i : Nat => i=b
-    Knot p a ∧ ¬ q (a+1) ∧
-    (∀ i, a<i → i<b → ¬ p i ∧ ¬ q i) ∧ q b ∧ ¬ p b := by
-  unfold Knot Limit
-  dsimp only
-  refine ⟨⟨rfl,by omega⟩,by omega,fun i _ _ => by omega,rfl,by omega⟩
-
-/-- 第219页冰点例。静置、扰动两种场合若按原文给出不同判读，
-相同温度便不可能决定判读。加强为已记录两种条件，才能在此例读出。 -/
-theorem sameTemperature (point : Nat) :
-    let hard := fun x : Nat × Bool => x.1<point ∨ (x.1=point ∧ x.2=true)
-    (¬ ∃ f : Nat → Prop, ∀ x, f x.1 ↔ hard x) ∧
-    (∀ x y, x.1=y.1 → x.2=y.2 → (hard x ↔ hard y)) := by
-  dsimp only
-  constructor
-  · rintro ⟨f,h⟩
-    have atRest := (h (point,false)).mp ((h (point,true)).mpr (.inr ⟨rfl,rfl⟩))
-    simp at atRest
-  · rintro ⟨a,b⟩ ⟨c,d⟩ rfl rfl; rfl
-
-/-- 第219页行22–36。两种过程都在第 k+1 步可见。一个从开始就有，
-另一个到那一步才有。相同的可见记录不决定原先是「已有而不显」还是
-「尚无」。另把存在、可见、自在保留为不同问题。 -/
-theorem hiddenOrNew (k : Nat) (pk : 0<k) :
-    ∃ f g : Nat → Nat, (∀ n, (k<f n ↔ k<g n) ∧ (k<g n ↔ k<n)) ∧
-      f 0>0 ∧ (∀ n, n≤k → g n=0) ∧ f (k+1)=g (k+1) := by
-  refine ⟨fun n => if n≤k then 1 else n,fun n => if n≤k then 0 else n,
-    ?_,by simp,fun _ h => if_pos h,by simp [Nat.not_succ_le_self]⟩
-  intro n
-  by_cases h : n≤k <;> simp [h] <;> omega
-
-/-! 第220–225页。「无度」有相对于先前尺度越界、只剩量的进程、
-这一进程又被尺度打断等不同作用。不把每次越界直接定义成新质到来。 -/
-
-/-- 第220–221页。在平方数例上任给一个起点，都能在更远处找到
-节点、一个不在节点的位置和再下一个节点。对照一种只在开头出现的
-规定。即便两者曾同样中断，第二种规定也不会再出现。 -/
-theorem interruption (n : Nat) :
-    let hit := fun i : Nat => ∃ j : Nat, i=j^2
-    ∃ l m r, n<l ∧ l<m ∧ m<r ∧ hit l ∧ ¬hit m ∧ hit r ∧
-      ∃ h : Nat → Prop, (∀ i, i≤m → (h i ↔ hit i)) ∧ (∀ i, m≤i → ¬h i) := by
-  let k := n+1
-  let m := k^2+1
-  have low : n<k^2 := by
-    rw [Nat.pow_two]; exact Nat.lt_of_lt_of_le (Nat.lt_succ_self n)
-      (Nat.le_mul_of_pos_left k (Nat.succ_pos n))
-  have high : m<(k+1)^2 := by
-    rw [(squareGaps k).1]; dsimp only [m,k]; omega
-  have gap := (squareGaps k).2.1 m (Nat.lt_succ_self _) high
-  refine ⟨k^2,m,(k+1)^2,low,Nat.lt_succ_self _,high,⟨k,rfl⟩,gap,⟨k+1,rfl⟩,
-    fun i => i≤m ∧ ∃ j : Nat, i=j^2,fun i le => ⟨And.right,fun ok => ⟨le,ok⟩⟩,?_⟩
-  rintro i le ⟨back,ok⟩
-  exact gap (Nat.le_antisymm le back ▸ ok)
-
-/-- 第221–223页。只取由某一步到下一步仍能保持的判断。两项
-在所有这些判断上都一样，当且仅当分别有限次前行以后可以相遇。
-这给「只是状态改变」的读法一个可检验的条件，不设有先存基体。 -/
-def advance (s : X → X) : Nat → X → X
-  | 0, x => x
-  | n+1, x => advance s n (s x)
-
-def meet (s : X → X) (x y : X) :=
-  ∃ m n, advance s m x = advance s n y
-
-def preserved (s : X → X) (p : X → Prop) := ∀ x, p x ↔ p (s x)
-
-theorem commonSubject (s : X → X) (x y : X) :
-    (∀ p, preserved s p → (p x ↔ p y)) ↔ meet s x y := by
-  constructor
-  · intro all
-    have stable : preserved s (fun z => meet s z y) := by
-      intro z
-      constructor
-      · rintro ⟨m,n,e⟩
-        cases m with
-        | succ k => exact ⟨k,n,e⟩
-        | zero =>
-          refine ⟨0,n+1,?_⟩
-          have shift (k : Nat) (w : X) :
-              s (advance s k w)=advance s (k+1) w := by
-            induction k generalizing w with
-            | zero => rfl
-            | succ _ ih => exact ih (s w)
-          exact (congrArg s e).trans (shift n y)
-      · rintro ⟨m,n,e⟩
-        exact ⟨m+1,n,e⟩
-    exact (all _ stable).mpr ⟨0,0,rfl⟩
-  · rintro ⟨m,n,eq⟩ p keep
-    have across (k : Nat) (z : X) : p z ↔ p (advance s k z) := by
-      induction k generalizing z with
-      | zero => exact Iff.rfl
-      | succ k ih => exact (keep z).trans (ih (s z))
-    exact (across m x).trans (eq ▸ (across n y).symm)
-
-/-- 第222–224页。每项都变、次次都能返回，仍可有互不相通的两列。
-「以前后为同一者的不同状态」不能只凭两种规定不断交替而推及所有项。 -/
-theorem twoCourses :
-    ∃ s : Bool × Bool → Bool × Bool,
-      (∀ x, s x≠x ∧ s (s x)=x) ∧
-      ¬meet s (false,false) (true,false) := by
-  let s := fun x : Bool × Bool => (x.1,!x.2)
-  refine ⟨s,?_,?_⟩
-  · rintro ⟨i,j⟩; cases j <;> simp [s]
-  · intro ok
-    have h := (commonSubject s _ _).mpr ok (fun x => x.1=false) (fun _ => Iff.rfl)
-    exact Bool.false_ne_true (h.mp rfl).symm
-
-/-- 第224–225、229、241页。即使所有保持下来的判断都相同，
-仍不能由它们恢复每一步朝哪一项去。用三项的两种循环次序检验。
-这是从外在比较所得的一致到运动自身的缺口。 -/
-theorem directionLost :
-    ∃ s t : Fin 3 → Fin 3, (∀ x, s x≠t x) ∧
-      (∀ p, preserved s p ↔ preserved t p) ∧
-      (∀ x y, meet s x y ∧ meet t x y) := by
-  let s := fun i : Fin 3 => (⟨(i.val+1)%3, Nat.mod_lt _ (by decide)⟩ : Fin 3)
-  let t := fun i : Fin 3 => s (s i)
-  have reverse : ∀ i, t (t i)=s i := by decide
-  have same (p : Fin 3 → Prop) : preserved s p ↔ preserved t p := by
-    refine ⟨fun h x => (h x).trans (h (s x)),?_⟩
-    intro h x
-    rw [← reverse]
-    exact (h x).trans (h (t x))
-  have reaches : ∀ x y, x=y ∨ s x=y ∨ t x=y := by decide
-  refine ⟨s,t,by decide,same,?_⟩
-  intro x y
-  have eq (p : Fin 3 → Prop) (h : preserved s p) : p x ↔ p y := by
-    rcases reaches x y with e|e|e
-    · rw [e]
-    · rw [← e]; exact h x
-    · rw [← e]; exact (same p).mp h x
-  exact ⟨(commonSubject _ _ _).mp eq,
-    (commonSubject _ _ _).mp (fun p h => eq p ((same p).mpr h))⟩
-
-/-! 第225–229页。第226页行28再用 Summe，回查第182–184页的
-同额转移。要从彼此为条件推到相等，须区分「一方只有在对方存在时
-才存在」与「一方的每部分都仅能延伸至另一方延伸之处」。 -/
-
-/-- 第226–227页。从正量共存不能推出等量。若对每一层都要求
-共同延伸，恰好得到等量。总和固定时，每次都等量便无法此消彼长。 -/
-theorem sharedExtent (a b : Nat) :
-    ((∀ k, k<a ↔ k<b) ↔ a=b) ∧
-    (∀ c d, a+b=c+d → (∀ k, k<a ↔ k<b) → (∀ k, k<c ↔ k<d) →
-      a=c ∧ b=d) ∧
-    (∃ i j : Nat, (0<i ↔ 0<j) ∧ i≠j ∧ transfer i j j i) := by
-  have levels (x y : Nat) : (∀ k, k<x ↔ k<y) ↔ x=y := by
-    constructor
-    · intro all; have hx := all x; have hy := all y; omega
-    · rintro rfl _; exact Iff.rfl
-  refine ⟨levels _ _,?_,⟨1,2,by decide,by decide,⟨1,rfl,rfl⟩⟩⟩
-  intro c d eq h k
-  have h₁ := (levels _ _).mp h
-  have h₂ := (levels _ _).mp k
+/-- GW 11, 218. A product is tied to its own assigned proportion as in the historical example.
+Integers index the ordered proportions. The exclusion covers the chosen family only. -/
+theorem productsAtDefiniteProportions :
+    ∀ (P : Type) (forms : P → Nat → Prop) (ratio : P → Nat) (a b : P), (∀ (p : P) (n : Nat),
+      (forms p n) → n = (ratio p)) → (forms a ((ratio a))) → (forms b ((ratio b))) → (ratio a) <
+      (ratio b) → (∀ (p : P), (ratio p) ≤ (ratio a) ∨ (ratio b) ≤ (ratio p)) → a ≠ b ∧ (forms a
+      ((ratio a))) ∧ ¬(forms b ((ratio a))) ∧ (forms b ((ratio b))) ∧ ¬(forms a ((ratio b))) ∧ (∀
+      (n : Nat), (ratio a) < n → n < (ratio b) → ¬(∃ (p : P), (forms p n))) := by
+  intro P forms ratio a b atOnly formedA formedB lt consecutive
+  refine ⟨fun h => (Nat.ne_of_lt lt) (congrArg ratio h),
+    formedA,fun h => Nat.ne_of_lt lt (atOnly _ _ h),
+    formedB,fun h => Nat.ne_of_lt lt (atOnly _ _ h).symm,?_⟩
+  rintro n lo hi ⟨p,h⟩
+  have eq := atOnly _ _ h
+  have bound := consecutive p
   omega
 
-/-- 第227页行1–9。同额增减与两项之比不变又是两种要求。
-正量时定和、定比并用，第二次读数只能等于第一次。 -/
+/-- GW 11, 219. The shock maps one state to the next. The premises describe the reported case. No
+rule is assumed for other temperatures or for all specimens of water. -/
+theorem waterAtTheIcePoint :
+    ∀ (S : Type) (atIcePoint still liquid hard : S → Prop) (jar : S → S), (∀ (s : S), (atIcePoint
+      s) → (still s) → (liquid s)) → (∀ (s : S), (atIcePoint s) → (still s) → (liquid s) → (hard
+      ((jar s)))) → (∀ (s : S), (hard s) → ¬liquid s) → (∀ (s : S), (atIcePoint s) → (still s) →
+      (liquid s) ∧ ¬hard s ∧ (hard ((jar s))) ∧ ¬(liquid ((jar s))) ∧ s ≠ (jar s)) := by
+  intro S ice still liquid hard jar rests turns incompatible s atIce atRest
+  have fluid := rests s atIce atRest
+  have frozen := turns s atIce atRest fluid
+  have lost := incompatible _ frozen
+  exact ⟨fluid,fun h => incompatible s h fluid,frozen,lost,fun h => lost (h ▸ fluid)⟩
+
+/-- GW 11, 219. The premise gives the small thing actual determinate existence. Hegel
+distinguishes this from being contained in something else in itself. -/
+theorem smallAlreadyExistingAndComingToBe :
+    ∀ (S : Type) (existsThere perceptible tooSmall : S → Prop) (before after : S), (∀ (s : S),
+      (tooSmall s) → (existsThere s) ∧ ¬perceptible s) → (∀ (s : S), (perceptible s) →
+      (existsThere s)) → (tooSmall before) → (perceptible after) → (¬perceptible before ∧
+      (perceptible after)) ∧ ((existsThere before) ∧ (existsThere after)) ∧ ¬(¬existsThere before
+      ∧ (existsThere after)) := by
+  intro S existsThere perceptible small before after unseen visible was now
+  obtain ⟨there,notYet⟩ := unseen before was
+  exact ⟨⟨notYet,now⟩,⟨there,visible after now⟩,fun h => h.1 there⟩
+
+/-- GW 11, 217, 220. Indices order the stages of the progression. The proof addresses the bad
+infinity discussed first, before Hegel treats the negation of the progression itself. -/
+theorem renewedMeasureAfterTheMeasureless :
+    ∀ (specific : Nat → Prop), (specific 0) → (∀ (i : Nat), (specific i) → (∃ (j : Nat), i < j ∧
+      ¬specific j)) → (∀ (j : Nat), ¬specific j → (∃ (k : Nat), j < k ∧ (specific k))) → (∀ (n :
+      Nat), ∃ (i j k : Nat), n ≤ i ∧ (specific i) ∧ i < j ∧ ¬specific j ∧ j < k ∧ (specific k)) := by
+  intro specific start lose returnTo n
+  have later (m : Nat) : ∃ i, m ≤ i ∧ specific i := by
+    induction m with
+    | zero => exact ⟨0,Nat.le_refl _,start⟩
+    | succ m ih =>
+      obtain ⟨i,le,hi⟩ := ih
+      obtain ⟨j,lt,hj⟩ := lose i hi
+      obtain ⟨k,gt,hk⟩ := returnTo j hj
+      exact ⟨k,by omega,hk⟩
+  obtain ⟨i,le,hi⟩ := later n
+  obtain ⟨j,lt,hj⟩ := lose i hi
+  obtain ⟨k,gt,hk⟩ := returnTo j hj
+  exact ⟨i,j,k,le,hi,lt,hj,gt,hk⟩
+
+/-- GW 11, 220–222. The incompatibility concerns the specific and the merely quantitative in these
+transitions. The absolute unity Hegel goes on to discuss is not assigned to either term. -/
+theorem neitherSideSubsistsByItself :
+    ∀ (D : Type) (specific merelyQuantitative absolute : D → Prop) (passes : D → D → Prop), (∀ (x
+      : D), (specific x) → ¬merelyQuantitative x) → (∀ (x : D), (specific x) → (∃ (y : D), (passes
+      x y) ∧ (merelyQuantitative y))) → (∀ (x : D), (merelyQuantitative x) → (∃ (y : D), (passes x
+      y) ∧ (specific y))) → (∀ (x y : D), (absolute x) → (passes x y) → x = y) → (∀ (x : D),
+      ((specific x) ∨ (merelyQuantitative x)) → ¬absolute x) := by
+  intro D specific mere absolute passes distinct out back final x hx abs
+  rcases hx with hs | hm
+  · obtain ⟨y,step,other⟩ := out x hs
+    exact distinct y (final x y abs step ▸ hs) other
+  · obtain ⟨y,step,other⟩ := back x hm
+    exact distinct y other (final x y abs step ▸ hm)
+
+/-- GW 11, 222–223. The identity through transition that Hegel argues for is used as a premise.
+The two sorts distinguish states from what remains the same in them. -/
+theorem whatChangesIsAState :
+    ∀ (S X : Type) (bearer : S → X) (transition : S → S → Prop) (quality : S → Prop), (∀ (a b :
+      S), (transition a b) → (bearer a) = (bearer b)) → (∀ (a b : S), (transition a b) → (quality
+      a) → ¬quality b → a ≠ b ∧ (∃ (x : X), (bearer a) = x ∧ (bearer b) = x) ∧ ¬(∀ (s : S),
+      (bearer s) = (bearer a) → (quality s))) := by
+  intro S X bearer passes quality same a b step yes no
+  have h := same a b step
+  exact ⟨fun e => no (e ▸ yes),⟨bearer b,h,rfl⟩,fun all => no (all b h.symm)⟩
+
+/-- GW 11, 224–225. The argument concerns indifference as first stated on page 224. Taking the
+difference back into the unity changes that determination. -/
+theorem indifferenceStillHasTheDifferenceOverAgainstIt :
+    ∀ (U : Type) (indifferent differenceOutside containsNegativity absolute : U → Prop), (∀ (x :
+      U), (indifferent x) → (differenceOutside x)) → (∀ (x : U), (differenceOutside x) →
+      ¬containsNegativity x) → (∀ (x : U), (absolute x) → (containsNegativity x)) → (∀ (x : U),
+      (indifferent x) → (differenceOutside x) ∧ ¬absolute x) := by
+  intro U indifferent outside negative absolute faces lacks needs x hx
+  exact ⟨faces x hx,fun h => lacks x (faces x hx) (needs x h)⟩
+
+/-- GW 11, 226–228. The crucial premise applies reciprocal dependence to every part of either
+magnitude, including any excess. Dependence of the two factors taken as wholes would be weaker. -/
+theorem noExcessOutsideTheRelation :
+    ∀ (a b : Nat) (outsideA outsideB : Prop), (b < a → outsideA) → (a < b → outsideB) → ¬outsideA
+      → ¬outsideB → a = b ∧ (∀ (c d : Nat), c = d → a + b = c + d → a = c ∧ b = d) := by
+  intro a b outA outB surplusA surplusB noneA noneB
+  have eq : a=b := Nat.le_antisymm (Nat.le_of_not_lt (fun h => noneA (surplusA h)))
+    (Nat.le_of_not_lt (fun h => noneB (surplusB h)))
+  exact ⟨eq,fun c d h total => by omega⟩
+
+/-- GW 11, 226–227. For two pairs with the same sum and with the second term of the first pair
+positive, equality of the cross products is equivalent to equality term by term. -/
 theorem sumAndProportion (a b c d : Nat) (pb : 0<b) (whole : a+b=c+d) :
     sameRatio (a,b) (c,d) ↔ a=c ∧ b=d := by
   constructor
@@ -6411,215 +5926,186 @@ theorem sumAndProportion (a b c d : Nat) (pb : 0<b) (whole : a+b=c+d) :
     omega
   · rintro ⟨rfl,rfl⟩; rfl
 
-/-- 第227–229页。若先规定弱方每一步在仍有余量时都严格减少，
-离散模型至多经过初值那么多步便会耗尽。维持总量时，另一方遂占全部。
-量的有限步递减是另加的运动条件，等差每步减一就能满足，无须加速。 -/
-theorem exhaustion (a b : Nat → Nat) (sum : ∀ i, a i+b i=a 0+b 0)
-    (decrease : ∀ i, 0<b i → b (i+1)<b i) :
-    (∃ k, k≤b 0 ∧ b k=0 ∧ a k=a 0+b 0) ∧
-    (∃ g : Nat → Nat, g 0=b 0 ∧ ∀ i, 0<g i → g (i+1)+1=g i) := by
-  have bound (n : Nat) : (∃ k, k≤n ∧ b k=0) ∨ n+b n≤b 0 := by
+/-- GW 11, 227. The decrease under predominance is a separate premise. Termination uses whole
+units. The text speaks of accelerated decrease, whose rate is not modeled here. -/
+theorem predominanceAndAbsorption :
+    ∀ (a b : Nat → Nat), (b 0) < (a 0) → (∀ (i : Nat), (a i) + (b i) = (a 0) + (b 0)) → (∀ (i :
+      Nat), (b i) < (a i) → 0 < (b i) → (b (i + 1)) < (b i)) → (∃ (k : Nat), k ≤ (b 0) ∧ (b k) = 0
+      ∧ (a k) = (a 0) + (b 0) ∧ (∀ (j : Nat), j < k → (b j) < (a j) ∧ (b (j + 1)) < (b j) ∧ (a j)
+      < (a (j + 1)))) := by
+  intro a b initial sum decline
+  let history := fun k : Nat => ∀ j, j < k → b j < a j ∧ b (j+1) < b j ∧ a j < a (j+1)
+  have bound (n : Nat) : (∃ k, k ≤ n ∧ b k = 0 ∧ history k) ∨
+      (history n ∧ b n < a n ∧ n+b n ≤ b 0) := by
     induction n with
-    | zero => exact .inr (by omega)
+    | zero => exact Or.inr ⟨fun j h => False.elim (Nat.not_lt_zero j h),initial,by omega⟩
     | succ n ih =>
-      rcases ih with ⟨k,le,z⟩ | h
-      · exact .inl ⟨k,by omega,z⟩
-      · by_cases z : b n=0
-        · exact .inl ⟨n,by omega,z⟩
-        · have := decrease n (Nat.pos_of_ne_zero z)
-          exact .inr (by omega)
-  refine ⟨?_,⟨fun i => b 0-i,by simp,fun i => by dsimp only; omega⟩⟩
-  rcases bound (b 0) with ⟨k,le,z⟩ | h
-  · exact ⟨k,le,z,by have := sum k; omega⟩
-  · exact ⟨b 0,Nat.le_refl _,by omega,by have := sum (b 0); omega⟩
+      rcases ih with ⟨k,le,zero,H⟩ | ⟨H,gt,le⟩
+      · exact Or.inl ⟨k,by omega,zero,H⟩
+      · by_cases z : b n = 0
+        · exact Or.inl ⟨n,by omega,z,H⟩
+        · have dec := decline n gt (Nat.pos_of_ne_zero z)
+          have sn := sum n
+          have sn' := sum (n+1)
+          refine Or.inr ⟨?_,by omega,by omega⟩
+          intro j hj
+          by_cases hjn : j=n
+          · subst j; exact ⟨gt,dec,by omega⟩
+          · exact H j (by omega)
+  rcases bound (b 0) with ⟨k,le,z,H⟩ | ⟨H,_,le⟩
+  · exact ⟨k,le,z,by have := sum k; omega,H⟩
+  · exact ⟨b 0,Nat.le_refl _,by omega,by have := sum (b 0); omega,H⟩
 
-/-- 第228–229页附注。两段历程前 k 步一样，且全程两项正、和定。
-接下来一段反向，一段仍按原方向。原有优势加定和没有选择下一步。
-这里只比较假设中的因子，并不把这两段数列说成天体的运动方程。 -/
-theorem possibleTurn (k : Nat) (pk : 0<k) :
-    ∃ f g : Nat → Nat × Nat,
-      (∀ i, i≤k → f i=g i) ∧
-      (∀ i, i<k → (f i).1<(f (i+1)).1 ∧ (f (i+1)).2<(f i).2) ∧
-      (∀ i, proper (f i) ∧ proper (g i) ∧
-        (f i).1+(f i).2=k+6 ∧ (g i).1+(g i).2=k+6) ∧
-      (f k).2<(f k).1 ∧ (f (k+1)).1<(f k).1 ∧ (g k).1<(g (k+1)).1 := by
-  let start := fun i : Nat => (i+3,k+3-i)
-  let f := fun i => if i≤k then start i else (k+2,4)
-  let g := fun i => if i≤k then start i else (k+4,2)
-  refine ⟨f,g,fun i h => by simp [f,g,h],?_,?_,?_,?_,?_⟩
-  · intro i h
-    simp only [f,if_pos (Nat.le_of_lt h),if_pos (show i+1≤k from h),start]; omega
-  · intro i
-    by_cases h : i≤k <;> simp only [f,g,h,if_true,if_false,proper,start,true_and,and_true] <;> omega
-  all_goals simp [f,g,start,Nat.not_succ_le_self] <;> omega
+/-- GW 11, 228–229. This states the persistence assumption required for Hegel's objection to the
+two-force explanation. The implication concerns the assumed account and does not derive the
+trajectory of a planet. -/
+theorem reversalNearPerihelion :
+    ∀ (inward outward : Nat → Nat) (external : Nat → Prop) (n : Nat), (outward 0) < (inward 0) →
+      (∀ (i : Nat), ¬external i → (outward i) < (inward i) → (inward i) ≤ (inward (i + 1)) ∧
+      (outward (i + 1)) ≤ (outward i)) → (inward n) ≤ (outward n) → (∃ (j : Nat), j < n ∧
+      (external j)) := by
+  intro inward outward external n start persist reverse
+  apply Classical.byContradiction
+  intro absent
+  have stays (m : Nat) (le : m ≤ n) : outward m < inward m := by
+    induction m with
+    | zero => exact start
+    | succ m ih =>
+      have prev := ih (by omega)
+      obtain ⟨inc,dec⟩ := persist m (fun h => absent ⟨m,le,h⟩) prev
+      omega
+  exact Nat.not_le_of_lt (stays n (Nat.le_refl _)) reverse
 
-/-! 第229–232页，第241–249页。考察「一个规定如何通过其否定
-而获得自身」的一种读法。取关系 R a b 表示 a 与 b 不能相容。先列出
-同原来各项都不相容的项，再返回原侧，取同第一列各项都不相容的项。
-这要求规定可以由排斥关系表出，是解释上的补设。两次变换作用于两种
-关系项，绝对否定性没有被当前提。 -/
-def against (R : A → B → Prop) (p : A → Prop) (b : B) :=
-  ∀ a, p a → R a b
+/-- GW 11, 226–227, 230. The factor need not perish in every sense. What it loses is its
+independent status as this factor over against another, as in the discussion of the whole on page
+227. -/
+theorem negationOfTheOtherFactor :
+    ∀ (F : Type) (opposed depends : F → F → Prop) (remains specific : F → Prop), (∀ (x y : F),
+      (opposed x y) → (depends x y) ∧ (depends y x)) → (∀ (x y : F), (depends x y) → (specific x)
+      → (remains y)) → (∀ (x y : F), (opposed x y) → (¬remains y → ¬specific x) ∧ (¬remains x →
+      ¬specific y)) := by
+  intro F opposed depends remains specific both needs x y pair
+  obtain ⟨xy,yx⟩ := both x y pair
+  exact ⟨fun gone kept => gone (needs x y xy kept),fun gone kept => gone (needs y x yx kept)⟩
 
-def back (R : A → B → Prop) (p : A → Prop) (a : A) :=
-  ∀ b, against R p b → R a b
+/-- GW 11, 230–231. Negation and sublation are relations among determinations. The witness
+identifies the intermediate determination in the expression negation of negation. No logical
+double-negation rule is used. -/
+theorem firstImmediacyAsANegation :
+    ∀ (D : Type) (immediate determinate : D → Prop) (negationOf sublates : D → D → Prop) (first
+      indifference result : D), (∀ (x : D), (immediate x) → (determinate x)) → (∀ (x : D),
+      (immediate x) → (determinate x) → (negationOf x indifference)) → (immediate first) →
+      (sublates result first) → (∃ (x : D), (immediate x) ∧ (determinate x) ∧ (negationOf x
+      indifference) ∧ (sublates result x)) := by
+  intro D immediate determinate neg sub first indiff result bounded negative start undone
+  have d := bounded first start
+  exact ⟨first,start,d,negative first start d,undone⟩
 
-/-- 第230–231页。每个起初有的规定在返回中仍有位置。
-此外可以有新项，但不能因此改变第一步所得的排斥范围。再次返回
-不再改变结果。这三项都由同一个关系推出。 -/
-theorem mediatedResult (R : A → B → Prop) (p : A → Prop) :
-    (∀ x, p x → back R p x) ∧
-    SameContent (against R (back R p)) (against R p) ∧
-    SameContent (back R (back R p)) (back R p) := by
-  have incl (q : A → Prop) (x : A) (h : q x) : back R q x :=
-    fun _ b => b x h
-  have triple : SameContent (against R (back R p)) (against R p) :=
-    fun b => ⟨fun h a ha => h a (incl p a ha), fun h a ha => ha b h⟩
-  exact ⟨incl p,triple,fun a =>
-    ⟨fun h b hb => h b ((triple b).mpr hb),incl (back R p) a⟩⟩
+/-- GW 11, 242. The relations here mean dependence on an external operation and being merely for
+another. The inference is restricted to the product of abstraction, not the essence reached by the
+movement of being. -/
+theorem anEssenceMadeByAbstraction :
+    ∀ (X : Type) (throughAnotherAlone merelyForAnother facesExternally : X → X → Prop) (inItself
+      forItself : X → Prop) (remainder abstraction other : X), (∀ (x y : X), (throughAnotherAlone
+      x y) → x ≠ y → ¬inItself x) → (∀ (x y : X), (facesExternally x y) → (merelyForAnother x y))
+      → (∀ (x y : X), (merelyForAnother x y) → x ≠ y → ¬forItself x) → (throughAnotherAlone
+      remainder abstraction) → remainder ≠ abstraction → (facesExternally remainder other) →
+      remainder ≠ other → ¬inItself remainder ∧ (merelyForAnother remainder other) ∧ ¬forItself
+      remainder := by
+  intro X through forAnother confronts inside itself rem abstraction other alien forIt relation made diff stands ne
+  have outward := forIt rem other stands
+  exact ⟨alien rem abstraction made diff,outward,relation rem other outward ne⟩
 
-/-- 第231–232、242页。返回所得是含原内容而能经再度中介
-保持不变的最小者。若只要求得到稳定的东西，还容许无关项任意加入。
-这里的「最小」按逐项包含定义。 -/
-theorem leastResult (R : A → B → Prop) (p : A → Prop) (a : A) :
-    back R p a ↔
-    ∀ q : A → Prop, (∀ x, p x → q x) → SameContent (back R q) q → q a := by
-  constructor
-  · intro h q sub stable
-    exact (stable a).mp (fun b hb => h b (fun x hx => hb x (sub x hx)))
-  · intro all
-    have facts := mediatedResult R p
-    exact all _ facts.1 facts.2.2
+/-- GW 11, 231–232, 241. Hegel's identification of the movement is a premise drawn from the end of
+the first book and the opening of the second. The order is not a temporal succession. -/
+theorem theMovementOfBeingItself :
+    ∀ (M D : Type) (starts endsAt belongsTo : M → D → Prop) (returnIntoSelf wayOfKnowing : M →
+      Prop) (being essence : D), (∀ (m : M), (returnIntoSelf m) → (starts m being) ∧ (endsAt m
+      essence)) → (∀ (m : M), (returnIntoSelf m) → (belongsTo m being)) → (∃ (m : M),
+      (wayOfKnowing m) ∧ (returnIntoSelf m)) → (∃ (m : M), (wayOfKnowing m) ∧ (starts m being) ∧
+      (endsAt m essence) ∧ (belongsTo m being)) := by
+  intro M D starts endsAt belongs returns way being essence route own witness
+  obtain ⟨m,knowledge,movement⟩ := witness
+  obtain ⟨fromBeing,toEssence⟩ := route m movement
+  have internal := own m movement
+  exact ⟨m,knowledge,fromBeing,toEssence,internal⟩
 
-/-- 第231、241–242页。把第一项作成两条记录的共同规定，第二项
-只在记录间有别。与什么不相容只看第一项时，返回正好去掉对第二项
-的限制。原先那条记录仍在，但由返回的内容无法唯一指定它。 -/
-def contrast (x : Bool × Bool) (b : Bool) := x.1≠b
+/-- GW 11, 241–242. The second premise specifies merely relative removal as described here. A
+nonempty stock of determinations is needed for the existential conclusion. -/
+theorem abstractionRemovesOnlyRelatively :
+    ∀ (D : Type) (given removed retainedInUnity stillIs : D → Prop), (∀ (d : D), (given d) →
+      (removed d)) → (∀ (d : D), (removed d) → ¬retainedInUnity d ∧ (stillIs d)) → (∃ (d : D),
+      (given d)) → ¬(∃ (d : D), (given d) ∧ (retainedInUnity d)) ∧ (∃ (d : D), (given d) ∧
+      (stillIs d) ∧ ¬retainedInUnity d) := by
+  intro D given removed inside still all relative found
+  obtain ⟨d,hd⟩ := found
+  have outside := relative d (all d hd)
+  exact ⟨fun ⟨e,he,kept⟩ => (relative e (all e he)).1 kept,⟨d,hd,outside.2,outside.1⟩⟩
 
-theorem retainedMoment (x : Bool × Bool) :
-    (∀ y, back contrast (fun z => z=x) y ↔ y.1=x.1) ∧
-    (∃ y, y≠x ∧ back contrast (fun z => z=x) y) ∧
-    ¬∃ recover : ((Bool × Bool) → Prop) → Bool × Bool,
-      ∀ a, recover (back contrast (fun z => z=a))=a := by
-  have shape (a y : Bool × Bool) : back contrast (fun z => z=a) y ↔ y.1=a.1 := by
-    constructor
-    · intro yes
-      by_cases eq : y.1=a.1
-      · exact eq
-      · exact (yes y.1 (by rintro z rfl; exact Ne.symm eq) rfl).elim
-    · intro eq b h
-      exact fun e => h a rfl (eq.symm.trans e)
-  refine ⟨shape x,⟨(x.1,!x.2),?_,(shape _ _).mpr rfl⟩,?_⟩
-  · rcases x with ⟨a,b⟩; cases b <;> simp
-  · rintro ⟨recover,all⟩
-    have eq : back contrast (fun z => z=(true,true)) =
-        back contrast (fun z => z=(true,false)) :=
-      funext (fun y => propext ((shape (true,true) y).trans (shape (true,false) y).symm))
-    have bad := congrArg recover eq
-    rw [all,all] at bad
-    contradiction
+/-- GW 11, 242–243. The implications follow the development described in the passage. They do not
+identify what essence contains in itself at the outset with what is already explicitly posited
+then. -/
+theorem determinationsPositedByEssence :
+    ∀ (D : Type) (implicit distinguished posited relatedToUnity independent : D → Prop), (∀ (d :
+      D), (implicit d) → (distinguished d)) → (∀ (d : D), (distinguished d) → (posited d)) → (∀ (d
+      : D), (posited d) → (relatedToUnity d) ∧ ¬independent d) → (∀ (d : D), (implicit d) →
+      (posited d) ∧ (relatedToUnity d) ∧ ¬independent d) := by
+  intro D implicit distinguished posited related independent separates sets tied d hd
+  have p := sets d (separates d hd)
+  exact ⟨p,tied d p⟩
 
-/-- 第232页行11–13。若把「不是其所是」扁平地写成命题与自身的
-否定等值，不会产生任何实例。即使改成命题的两次否定，在可判定的
-情形也不能给出上一条中新增的项。 -/
-theorem negationScope (p : Prop) [Decidable p] :
-    ¬ (p ↔ ¬p) ∧ (¬¬p ↔ p) ∧
-      (∃ x y, back contrast (fun z => z=x) y ∧ ¬ (¬¬(y=x))) := by
-  obtain ⟨y,diff,inside⟩ := (retainedMoment (true,true)).2.1
-  refine ⟨?_,?_,⟨_,y,inside,fun h => h diff⟩⟩
-  · intro h
-    have no : ¬p := fun yes => h.mp yes yes
-    exact no (h.mpr no)
-  · by_cases h : p <;> simp [h]
+/-- GW 11, 244–245. The example of varying respects is a premise in Hegel's account of the
+external division of a determinate being. The conclusion is confined to this initial way of
+distinguishing the essential. -/
+theorem essentialInAGivenRespect :
+    ∀ (C R : Type) (essential inessential : C → R → Prop), (∀ (c : C) (r : R), (inessential c r) →
+      ¬essential c r) → (∃ (c : C) (r s : R), (essential c r) ∧ (inessential c s)) → (∃ (c : C) (r
+      s : R), r ≠ s ∧ (essential c r) ∧ ¬essential c s) ∧ ¬(∃ (p : C → Prop), ∀ (c : C) (r : R),
+      (essential c r) ↔ (p c)) := by
+  intro C R essential inessential exclusive different
+  obtain ⟨c,r,s,yes,no⟩ := different
+  have neg := exclusive c s no
+  refine ⟨⟨c,r,s,fun e => neg (e ▸ yes),yes,neg⟩,?_⟩
+  rintro ⟨p,h⟩
+  exact neg ((h c s).mpr ((h c r).mp yes))
 
-/-- 第241–242页。把规定从结果中移走若只是在另一处原封保存，
-结果本身相同的两种操作仍能在别处留下不同的规定。连同移出项全可
-读回，只凭空的所得则不能读回。 -/
-theorem externalRemoval :
-    let move := fun p : Bool → Prop => ((fun _ : Bool => False),p)
-    (∀ p, EmptyContent (move p).1 ∧ SameContent (move p).2 p) ∧
-    (∃ read : ((Bool → Prop) × (Bool → Prop)) → Bool → Prop,
-      ∀ p, SameContent (read (move p)) p) ∧
-    ¬∃ read : (Bool → Prop) → Bool → Prop, ∀ p, SameContent (read (move p).1) p := by
-  refine ⟨fun p => ⟨fun _ h => h,fun _ => Iff.rfl⟩,⟨Prod.snd,fun _ _ => Iff.rfl⟩,?_⟩
-  rintro ⟨read,all⟩
-  exact ((all (fun _ => False) true).mp ((all (fun _ => True) true).mpr trivial))
+/-- GW 11, 246–247. This formalizes Hegel's account of sceptical seeming. The determinations and
+their difference are retained under the transfer. Withholding an assertion of being is not an
+assertion of non-being. -/
+theorem scepticalSeemingRetainsItsContent :
+    ∀ (D : Type) (given inSeeming immediatelyThere : D → Prop) (other : D → D → Prop), (∀ (x : D),
+      (given x) → (inSeeming x)) → (∀ (x : D), (inSeeming x) → (immediatelyThere x)) → (∃ (x y :
+      D), (given x) ∧ (given y) ∧ (other x y)) → (∃ (x y : D), (inSeeming x) ∧ (inSeeming y) ∧
+      (immediatelyThere x) ∧ (immediatelyThere y) ∧ (other x y)) := by
+  intro D given seeming immediate other accepts direct rich
+  obtain ⟨x,y,xGiven,yGiven,diff⟩ := rich
+  have sx := accepts x xGiven
+  have sy := accepts y yGiven
+  exact ⟨x,y,sx,sy,direct x sx,direct y sy,diff⟩
 
-/-- 第242–244页。原内容不另借他处给定时，返回是否一定产生区别？
-同样的非空起点，若没有一项能排斥它，就得全域。要从全域中划出
-某一项，恰须有与起点全不相容而与该项相容者。 -/
-theorem internalDistinction (R : A → B → Prop) (p : A → Prop)
-    (a : A) :
-    (¬back R p a ↔ ∃ b, against R p b ∧ ¬R a b) ∧
-    ((∀ b, ¬against R p b) → ∀ x, back R p x) := by
-  refine ⟨⟨?_,?_⟩,fun no x b h => (no b h).elim⟩
-  · intro out
-    exact Classical.byContradiction (fun no => out (fun b h =>
-      Classical.byContradiction (fun bad => no ⟨b,h,bad⟩)))
-  · rintro ⟨b,h,n⟩ yes
-    exact n (yes b h)
+/-- GW 11, 247–248. Each identification is taken from the account on pages 247–248. The domain is
+that of determinations. The formula does not equate seeming as a whole with either single moment. -/
+theorem theTwoMomentsOfSeeming :
+    ∀ (D : Type) (momentOfSeeming ofEssence : D → Prop) (nullity immediacy negativity
+      equalityWithSelf : D), (∀ (d : D), (momentOfSeeming d) → d = nullity ∨ d = immediacy) →
+      nullity = negativity → immediacy = equalityWithSelf → (ofEssence negativity) → (ofEssence
+      equalityWithSelf) → (∀ (d : D), (momentOfSeeming d) → (ofEssence d)) := by
+  intro D seeming essence nullity immediate negative equality both first second neg eq d hd
+  rcases both d hd with h | h
+  · exact (h.trans first).symm ▸ neg
+  · exact (h.trans second).symm ▸ eq
 
-/-- 第245页行3–30。对调两端保持给定的全部关系时，任何只凭
-这些关系、且尊重对调的判准都无法独选一端为本质的。若另给一个
-比较的立足点，两个不同立足点可以选出相反结果。 -/
-theorem thirdStandpoint :
-    let apart := fun a b : Bool => a≠b
-    (∀ i j, apart i j ↔ apart (!i) (!j)) ∧
-    (∀ p : Bool → Prop, (∀ i, p i ↔ p (!i)) → ¬(p true ∧ ¬p false)) ∧
-    (∃ p : Bool → Bool → Prop, (∀ i j, p i j ↔ p (!i) (!j)) ∧
-      p true true ∧ ¬p false true ∧ p false false ∧ ¬p true false) := by
-  refine ⟨?_,fun _ keep h => h.2 ((keep true).mp h.1),
-    ⟨fun i j => i=j,?_,rfl,by decide,rfl,by decide⟩⟩ <;>
-    intro i j <;> cases i <;> cases j <;> decide
-
-/-- 第246–247页。撤掉一项独立存在的标记既不消除给定内容的
-丰富性，也不产生这些内容。分别考察由所显内容能否恢复标记、由标记
-能否恢复所显内容。两个方向都用第251页返回检验右端的必要条件。 -/
-theorem residualContent (u v : X) (diff : u≠v) :
-    let showWhat := fun x : X × Bool => x.1
-    let asThing := fun x : X × Bool => x.2
-    (∀ a, ∃ x y, showWhat x=a ∧ showWhat y=a ∧ asThing x≠asThing y) ∧
-    ¬(∀ x y, asThing x=asThing y → showWhat x=showWhat y) ∧
-    ¬(∀ x y, showWhat x=showWhat y → asThing x=asThing y) := by
-  exact ⟨fun a => ⟨(a,true),(a,false),rfl,rfl,(by decide : true≠false)⟩,
-    fun h => diff (h (u,true) (v,true) rfl),
-    fun h => Bool.false_ne_true (h (u,false) (u,true) rfl)⟩
-
-/-- 第247页行24–30至第248页。把第一列当成依赖于返回整体的
-显现。返回整体恰可充当这列的全部根据，反向也能由这列得到整体。
-给定同一排斥规则，两个方向都不需再添独立的内容。 -/
-theorem appearanceAndBasis (R : A → B → Prop) (p q : A → Prop) :
-    SameContent (against R p) (against R q) ↔
-      SameContent (back R p) (back R q) := by
-  constructor
-  · intro agree x
-    exact ⟨fun h b hb => h b ((agree b).mpr hb),fun h b hb => h b ((agree b).mp hb)⟩
-  · intro agree b
-    rw [← (mediatedResult R p).2.1 b,← (mediatedResult R q).2.1 b]
-    exact ⟨fun h x hx => h x ((agree x).mpr hx),fun h x hx => h x ((agree x).mp hx)⟩
-
-/-- 第248–249、251页。完整的返回操作能否指定其第一步？
-两种不同的关系产生同一返回操作，中间所得却彼此相反。前一条的
-「给定关系」不能撤去。仍须解释为何否定、直接性是本质自身的运动。 -/
-theorem twoMediations :
-    let r := fun x y : Bool => x≠y
-    let t := fun x y : Bool => x=y
-    (∀ p, SameContent (back r p) (back t p)) ∧
-    (∀ x y, against r (fun z => z=x) y ↔ ¬against t (fun z => z=x) y) := by
-  have alt (x b : Bool) : x≠b ↔ x=(!b) := by cases x <;> cases b <;> decide
-  refine ⟨?_,?_⟩
-  · intro p x
-    constructor
-    · intro h b hb
-      have key := h (!b) (fun a ha => by rw [hb a ha]; cases b <;> decide)
-      have ret := (alt _ _).mp key
-      simpa using ret
-    · intro h b hb
-      exact (alt x b).mpr (h (!b) (fun a ha => (alt a b).mp (hb a ha)))
-  · intro x y
-    exact ⟨fun h g => h _ rfl (g _ rfl),fun no a eq e => no (by
-      rintro z rfl
-      exact eq.symm.trans e)⟩
+/-- GW 11, 249–252. Cancellation here applies to the positing as such. It is represented as a
+relation distinct from logical denial of the fact that reflection posits the immediate. -/
+theorem positingThatPresupposes :
+    ∀ (M D : Type) (returnsFrom posits suspendsItsPositing presupposes : M → D → Prop), (∀ (m : M)
+      (d : D), (returnsFrom m d) → (posits m d)) → (∀ (m : M) (d : D), (returnsFrom m d) →
+      (suspendsItsPositing m d)) → (∀ (m : M) (d : D), (posits m d) → (suspendsItsPositing m d) →
+      (presupposes m d)) → (∀ (m : M) (d : D), (returnsFrom m d) → (presupposes m d) ∧ (posits m
+      d)) := by
+  intro M D returnsFrom posits suspends presupposes sets cancels becomes m d start
+  have p := sets m d start
+  exact ⟨becomes m d p (cancels m d start),p⟩
 
 end PhilosophyLean.HegelLogic.RealMeasure
 
@@ -7438,257 +6924,414 @@ theorem keplersRatioAndTheInverseSquare :
 end PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
 
 namespace PhilosophyLean.HegelLogic.Mediation
-open PhilosophyLean.HegelLogic
-variable {X I A B : Type}
 
-/- GW 11。以下区分成对出现、同时断定和互相生成。先给出命题读法的边界，
-再检验关系的保留。后续关于法则、概念和理念的检验复用这几项结构。 -/
+/-! ## 本质的反思、根据和现实性（GW 11，1813） -/
 
--- 11 258–265 自同与相异 在两个位置上，逐项自同与不同位置取得不同规定可以并立。若说两律直接相斥，须将同一扩充为排斥一切差异的单独规定。
-theorem twoLaws :
-    ∃ f : Bool → Bool, (∀ x, f x = f x) ∧ (∀ x y, x ≠ y → f x ≠ f y) :=
-  ⟨id, fun _ => rfl, fun _ _ h => h⟩
+variable {X : Type}
 
--- 11 266–272 两片叶子 规定须按同一方面比较。给两个不同的位置完全相同的属性表，数上为二尚不足以推出一个区别方面。宫廷故事仅据此处转述。
-theorem twoLeaves (p : I → Prop) :
-    ∃ (v : Bool → I → Prop) (x y : Bool),
-      x ≠ y ∧ v x = p ∧ SameContent (v x) (v y) :=
-  ⟨fun _ => p, true, false, by decide, rfl, fun _ => Iff.rfl⟩
+/-- GW 11, 258–260, 270. The first premise is the isolated reading criticized in this passage. It
+is stronger than reflexivity of equality. -/
+theorem theReadingThatSeparatesTheLaws :
+    ∀ (A : Type) (selfIdentical : A → Prop) (differs : A → A → Prop), (∀ (x y : A), (selfIdentical
+      x) → ¬differs x y) → (∀ (x : A), (selfIdentical x)) → ¬(∃ (x y : A), (differs x y)) := by
+  rintro A same differs excludes all ⟨x,y,d⟩
+  exact excludes x y (all x) d
 
--- 11 273–277 往返路程 两次走过同一路段，位移为零、路段长为一份、所走路程为两份。三式各有其对象，正距离时没有一个数同时等于三值。
+/-- GW 11, 263–264. The premises concern the proposed abstraction to identity alone. They are
+drawn from the concrete application discussed by Hegel. -/
+theorem experienceAndAbstractIdentity :
+    ∀ (D : Type) (inExperience retained difference : D → Prop), (∀ (d : D), (retained d) →
+      (inExperience d)) → (∀ (d : D), (difference d) → ¬retained d) → (∃ (d : D), (inExperience d)
+      ∧ (difference d)) → (∃ (d : D), (inExperience d) ∧ ¬retained d) ∧ ¬(∀ (d : D), (inExperience
+      d) ↔ (retained d)) ∧ (∀ (d : D), (retained d) → (inExperience d) ∧ ¬difference d) := by
+  intro D experience retained diff taken removed found
+  obtain ⟨d,old,h⟩ := found
+  have gone := removed d h
+  exact ⟨⟨d,old,gone⟩,fun same => gone ((same d).mp old),
+    fun x hx => ⟨taken x hx,fun xd => removed x xd hx⟩⟩
+
+/-- GW 11, 276–277. For a positive length the return over the same distance leaves zero net
+displacement. Counting both traversals gives twice the length. The single length lies strictly
+between these totals. -/
 theorem oneRoad (d : Nat) (h : 0 < d) :
     d-d=0 ∧ d+d=2*d ∧ d-d < d ∧ d < d+d := by omega
 
--- 11 278 翻转的非对称性 把正号作用解释成保持、负号作用解释成翻转，组合可交换且负负得正。两者若都作翻转，正乘正也变号，违背正号的单位作用。
-theorem signAction :
-    let f := fun x y : Bool => if x then y else !y
-    (∀ x y, f x y = f y x) ∧ f false false = true ∧ (!true) ≠ true := by
-  dsimp only
-  exact ⟨fun x y => by cases x <;> cases y <;> rfl, rfl, by decide⟩
+/-- GW 11, 277–278. The proof uses integer multiplication. Hegel discusses what a justification of
+the signs must take into account and identifies the mistaken positive square explicitly. -/
+theorem signsInMultiplication :
+    ∀ (a : Int), 0 < a → (- a) * a = - (a * a) ∧ a * (- a) = - (a * a) ∧ a * (- a) ≠ a * a ∧ (- a)
+      * (- a) = a * a := by
+  intro a pos
+  have sq := Int.mul_pos pos pos
+  exact ⟨Int.neg_mul _ _,Int.mul_neg _ _,by rw [Int.mul_neg]; omega,by rw [Int.neg_mul,Int.mul_neg,Int.neg_neg]⟩
 
-/-- 两端只保留能由另一端支承的角色。 -/
-def pairCore (r : X → X → Prop) (p q : X → Prop) (x y : X) :=
-  p x ∧ r x y ∧ q y
-
--- 11 279–283 撤去孤立独立性 规定的独立性若只意味着能单独成立，互相依赖便撤去了这项独立性。若改取有支承的关系为根据，把关系投影到两端再重建时，只要保留原联结，就恰好保留全部原来的成对实例。正面结果依赖原有联结及能配成对的实例。
-theorem restorePairs (r : X → X → Prop) (p q : X → Prop) (x y : X) :
-    pairCore r (fun a => ∃ b, pairCore r p q a b)
-      (fun b => ∃ a, pairCore r p q a b) x y ↔ pairCore r p q x y := by
+/-- GW 11, 288. Nonidentity is required within the particular comparison. A place may be above one
+place and below another. -/
+theorem aboveAndBelowInOneRelation :
+    ∀ (P : Type) (above : P → P → Prop) (upper lower : P → Prop), (∀ (x : P), (upper x) ↔ (∃ (y :
+      P), (above x y))) → (∀ (y : P), (lower y) ↔ (∃ (x : P), (above x y))) → (∀ (x : P), ¬above x
+      x) → (∀ (x : P), (upper x) → (∃ (y : P), (lower y) ∧ x ≠ y ∧ (above x y))) ∧ (∀ (y : P),
+      (lower y) → (∃ (x : P), (upper x) ∧ x ≠ y ∧ (above x y))) := by
+  intro P above upper lower up down apart
   constructor
-  · rintro ⟨⟨_, h, _, _⟩, e, ⟨_, _, _, k⟩⟩
-    exact ⟨h,e,k⟩
-  · exact fun h => ⟨⟨y,h⟩,h.2.1,⟨x,h⟩⟩
+  · intro x hx
+    obtain ⟨y,h⟩ := (up x).mp hx
+    exact ⟨y,(down y).mpr ⟨x,h⟩,fun e => apart y (e ▸ h),h⟩
+  · intro y hy
+    obtain ⟨x,h⟩ := (down y).mp hy
+    exact ⟨x,(up x).mpr ⟨y,h⟩,fun e => apart y (e ▸ h),h⟩
 
--- 11 284–288 无辜与缺乏 倘若无辜既无德行又无恶行，德行与恶行便不是逻辑补集。承认某人无德行，不足以推出他有恶行。
+/-- GW 11, 284. If one case lacks both virtue and vice, the absence of virtue does not entail
+vice. -/
 theorem lackIsNotVice {virtue vice : X → Prop} {x : X}
     (innocent : ¬ virtue x ∧ ¬ vice x) : ¬ Requires (fun y => ¬ virtue y) vice :=
   fun h => innocent.2 (h x innocent.1)
 
--- 11 288–293 只保留角色会损失什么 两个关系可以有完全相同的两端，又有完全不同的配对。父子角色均有实例未给出谁是谁的父亲。与上项合读，必须保留联结，才能把消解读成有正面内容的根据。
-theorem differentFamilies :
-    let r := fun a b : Bool => a=b
-    let s := fun a b : Bool => a≠b
-    (∀ a, (∃ b, r a b) ∧ (∃ b, s a b)) ∧
-    (∀ b, (∃ a, r a b) ∧ (∃ a, s a b)) ∧ ¬ (∃ a b, r a b ∧ s a b) := by
-  dsimp only
-  exact ⟨fun a => ⟨⟨a,rfl⟩,⟨!a,by cases a <;> decide⟩⟩,
-         fun b => ⟨⟨b,rfl⟩,⟨!b,by cases b <;> decide⟩⟩,
-         fun ⟨_,_,e,d⟩ => d e⟩
-
--- 11 294–308 形式和内容 若去掉形式只保留质料，同一质料能有不同形式便不容从中唯一恢复形式。反之能从内容同时还原两者的编码，必须区分形式。此为解释模型，不把抽象质料当作可感物。
-theorem matterNeedsForm (encode : A → B → X) (read : X → B)
-    (ok : ∀ a b, read (encode a b) = b) (a : A) {u v : B} (h : u ≠ v) :
-    encode a u ≠ encode a v :=
-  manifestDifference (inside := id) (outside := encode a) (read := read) (ok a) h
-
--- 11 309–313 从甲推乙 两物都有重量，第一物另有乙，单凭这些还可在第二物上缺乙。第313页说自在相联，不能弱读作同现。若将转移限定于同一类，则跨实例转移等价于该类中有甲概有乙，条件是该类至少有一个兼具二者的见证。
-theorem realLink (p q : X → Prop) (exampleBoth : ∃ x, p x ∧ q x) :
-    (∀ x y, p x → q x → p y → q y) ↔ Requires p q := by
-  obtain ⟨x,h,k⟩ := exampleBoth
-  exact ⟨fun f y => f x y h k,fun f _ y _ _ => f y⟩
-
--- 11 313–321 转移的反例 两个对象都具甲，只有第一个具乙。把支持范围扩为全部对象必须另给一个法则。
-theorem coPresence :
-    ∃ p q : Bool → Prop, p true ∧ q true ∧ p false ∧ ¬ q false :=
-  ⟨fun _ => True,fun x => x=true,trivial,rfl,trivial,by decide⟩
-
--- 11 321–330 固有性与表现 固定物及其可接受的试验条件。两物在每种允许试验中的表现相同，只要存在一种适当条件，就可以恢复它们是否有该属性。若从来没有适当条件，任意不同属性也可同样不显现。
-theorem testsRecover (tests : I → Prop) (p q : Prop) :
-    (∀ i, (p ∧ tests i) ↔ (q ∧ tests i)) ↔ ((∃ i, tests i) → (p ↔ q)) := by
+/-- GW 11, 288. The premise reads father in the father–son relation of this example. A person may
+be a son in another relation. No disjoint classes of fathers and sons are assumed. -/
+theorem fatherInRelationToSon :
+    ∀ (P : Type) (man father son : P → Prop) (fatherOf : P → P → Prop), (∀ (x : P), (father x) ↔
+      (man x) ∧ (∃ (y : P), (fatherOf x y) ∧ (son y))) → (∀ (x : P), ¬fatherOf x x) → (∀ (x : P),
+      (father x) → (man x) ∧ (∃ (y : P), y ≠ x ∧ (fatherOf x y) ∧ (son y))) ∧ (∀ (x : P), (man x)
+      → ¬(∃ (y : P), (fatherOf x y) ∧ (son y)) → ¬father x) := by
+  intro P man father son relation role irreflexive
   constructor
-  · rintro h ⟨i,hi⟩
-    exact ⟨fun hp => ((h i).mp ⟨hp,hi⟩).1,fun hq => ((h i).mpr ⟨hq,hi⟩).1⟩
-  · exact fun h i => ⟨fun ⟨hp,t⟩ => ⟨(h ⟨i,t⟩).mp hp,t⟩,
-                         fun ⟨hq,t⟩ => ⟨(h ⟨i,t⟩).mpr hq,t⟩⟩
+  · intro x hx
+    obtain ⟨m,y,edge,s⟩ := (role x).mp hx
+    exact ⟨m,y,fun e => irreflexive x (e ▸ edge),edge,s⟩
+  · intro x _ absent h
+    exact absent ((role x).mp h).2
 
--- 11 331–340 同点互入 在同一物中分别有两种质料不矛盾。若每一质料所在的每一点必有另一质料，同时又要求点上相排斥，两者均无实例。把点改小不改变推导。
-theorem noOccupiedPoint {p q : X → Prop} (together : SameContent p q)
-    (exclusive : Excludes p q) : EmptyContent p ∧ EmptyContent q :=
-  neitherIsolated (fun x => (together x).mp) (fun x => (together x).mpr) exclusive
+/-- GW 11, 297–299. This reconstructs the parenthesis on page 297. The subsequent account of the
+activity of form and matter goes beyond this observation. -/
+theorem seeingDeterminateMatter :
+    ∀ (M F : Type) (seen felt determinate abstractMatter : M → Prop) (hasForm : M → F → Prop), (∀
+      (m : M), (seen m) ∨ (felt m) → (determinate m)) → (∀ (m : M), (determinate m) → (∃ (f : F),
+      (hasForm m f))) → (∀ (m : M), (abstractMatter m) → ¬(∃ (f : F), (hasForm m f))) → (∀ (m :
+      M), (seen m) ∨ (felt m) → (∃ (f : F), (hasForm m f)) ∧ ¬abstractMatter m) ∧ (∀ (m : M),
+      (abstractMatter m) → ¬seen m ∧ ¬felt m) := by
+  intro M F seen felt determinate abstractMatter hasForm senses form empty
+  have has (m : M) (h : seen m ∨ felt m) := form m (senses m h)
+  exact ⟨fun m h => ⟨has m h,fun bare => empty m bare (has m h)⟩,fun m bare =>
+    ⟨fun s => empty m bare (has m (Or.inl s)),fun f => empty m bare (has m (Or.inr f))⟩⟩
 
--- 11 341–348 落体例 同一单位下用零和一两个时刻拟合，线性与平方关系完全相合，到二时刻出现分歧。这个算例检验观测与必然性的区别，未替代运动学证明。
-theorem fallData :
-    (∀ t : Nat, t ≤ 1 → t=t*t) ∧ (2:Nat) ≠ 2*2 := by
-  refine ⟨fun t h => ?_, by decide⟩
-  have : t = 0 ∨ t = 1 := by omega
-  rcases this with rfl | rfl <;> rfl
+/-- GW 11, 309. The assignment of one arrangement to the house and not to the stone is a reading
+of Hegel's example. The inference uses a requirement for sufficiency of weight by itself. -/
+theorem theWeightOfHouseAndStone :
+    ∀ (X D : Type) (heavy : X → Prop) (has : X → D → Prop) (groundedInWeight : D → Prop) (house
+      stone : X) (arrangement : D), (heavy house) → (heavy stone) → (has house arrangement) → ¬has
+      stone arrangement → (∀ (d : D), (groundedInWeight d) → (∀ (x : X), (heavy x) → (has x d))) →
+      house ≠ stone ∧ ¬groundedInWeight arrangement ∧ (∃ (x : X), (heavy x) ∧ (has x arrangement)
+      ∧ ¬groundedInWeight arrangement) := by
+  intro X D heavy has grounded house stone arrangement hh hs plan lacks suff
+  have no := fun h => lacks (suff arrangement h stone hs)
+  exact ⟨fun e => lacks (e ▸ plan),no,house,hh,plan,no⟩
 
--- 11 349–353 颠倒的世界 对换南北两极能无损地返回，且同一颠倒法在两端均成立，但逐点的规定全不同。由对称关系只能得到结构对应。
-theorem invertedPoles (p : Bool) : (!(!p)) = p ∧ (!p) ≠ p := by cases p <;> decide
+/-- GW 11, 310–311. The choice of retribution illustrates the alternatives named by Hegel. The
+independence of the other aspects as regards grounding is a textual premise, not a consequence of
+their mere difference. -/
+theorem severalGroundsOfPunishment :
+    ∀ (D : Type) (inPunishment takenAsGround : D → Prop) (grounds : D → D → Prop) (retribution
+      deterrence : D), (inPunishment retribution) → (inPunishment deterrence) → retribution ≠
+      deterrence → (takenAsGround retribution) → (∀ (d : D), (inPunishment d) → d ≠ retribution →
+      ¬grounds retribution d) → (∃ (g d : D), (takenAsGround g) ∧ (inPunishment g) ∧ (inPunishment
+      d) ∧ ¬grounds g d) ∧ ¬(∀ (d : D), (inPunishment d) → (grounds retribution d)) := by
+  intro D inPunishment selected grounds retribution deterrence punishment warning diff chosen additional
+  have no := additional deterrence warning diff.symm
+  exact ⟨⟨retribution,deterrence,chosen,punishment,warning,no⟩,fun h => no (h deterrence warning)⟩
 
--- 11 354–359 整体和部分 同一物可既是上一个整体的部分，又是下一层的整体。用自然数标层次，若每层再分，任何截断都有下一层，单凭两种角色不推出最后的简单者。
-theorem divisionDepth :
-    ∃ part : Nat → Nat → Prop, (∀ n, ¬ part n n) ∧
-      (∀ n, ∃ m, part m n ∧ ∃ k, part k m) :=
-  ⟨fun m n => n<m, fun n => Nat.lt_irrefl n,
-    fun n => ⟨n+1,Nat.lt_succ_self _,n+2,Nat.lt_succ_self _⟩⟩
+/-- GW 11, 330–331. The corresponding constitution of the other is necessary here. Nothing in the
+proof makes it a sufficient condition of manifestation. -/
+theorem propertyInRelationToAnotherThing :
+    ∀ (X P : Type) (shows : X → P → X → Prop) (possesses suited : X → P → Prop), (∀ (x y : X) (p :
+      P), (shows x p y) → (possesses x p) ∧ (suited y p)) → (∀ (x y : X) (p : P), ¬suited y p →
+      ¬shows x p y) ∧ (∀ (x : X) (p : P), (∃ (y : X), (shows x p y)) → (possesses x p) ∧ (∃ (y :
+      X), (suited y p))) := by
+  intro X P shows possesses suited requires
+  exact ⟨fun x y p unfit manifests => unfit (requires x y p manifests).2,
+    fun x p ⟨y,h⟩ => ⟨(requires x y p h).1,y,(requires x y p h).2⟩⟩
 
-/-- 表现与自显分开。给定一套内部变动，表现层能否按同一规则自行继续。 -/
-def continueBy (showing : X → A) (move : X → X) (f : A → A) :=
-  ∀ x, f (showing x) = showing (move x)
+/-- GW 11, 338–339. Occupying the same point is a premise of Hegel's account of the thing. It is
+stronger than sharing a volume, as in the example of water vapour in air. -/
+theorem matterAtTheSamePoint :
+    ∀ (M P : Type) (occupies : M → P → Prop) (penetrates : M → M → P → Prop) (a b : M), a ≠ b → (∀
+      (x y : M) (p : P), x ≠ y → (occupies x p) → (occupies y p) → (penetrates x y p)) → (∃ (p :
+      P), (occupies a p) ∧ (occupies b p)) → (∃ (p : P), (penetrates a b p) ∧ (penetrates b a p))
+      ∧ ¬(∀ (p : P), (occupies a p) → ¬occupies b p) := by
+  intro M P occupies penetrates a b diff entry found
+  obtain ⟨p,here,there⟩ := found
+  exact ⟨⟨p,entry a b p diff here there,entry b a p diff.symm there here⟩,
+    fun apart => apart p here there⟩
 
--- 11 360–375 显现是否能自行延续 在一切实际表现上，表现层有确定的后继规则，恰当且仅当同一表现的各种内部来源经变动后仍显现相同。可恢复内在者满足此条件，但还没有说明变动自身的来源。
-theorem manifestation (s : X → A) (m : X → X) :
-    (∃ f, continueBy s m f) ↔ (∀ x y, s x = s y → s (m x) = s (m y)) := by
+/-- GW 11, 346–347. Setting one time equal to one fixes the coefficient. This calculation
+reformulates the empirical law. Hegel says the law as such still lacks the proof of its necessity. -/
+theorem theProportionInTheLawOfFall :
+    ∀ (s : Nat → Nat), (∀ (t u : Nat), 0 < t → 0 < u → (s t) * u ^ 2 = (s u) * t ^ 2) ↔ (∀ (t :
+      Nat), 0 < t → (s t) = (s 1) * t ^ 2) := by
+  intro s
   constructor
-  · rintro ⟨f,h⟩ x y eq
-    exact (h x).symm.trans ((congrArg f eq).trans (h y))
-  · intro h
-    let _ := Classical.propDecidable
-    let f := fun a : A => if e : ∃ x, s x = a then s (m (Classical.choose e)) else a
-    refine ⟨f,fun x => ?_⟩
-    have e : ∃ z, s z = s x := ⟨x,rfl⟩
-    dsimp only [f]
-    rw [dif_pos e]
-    exact h _ _ (Classical.choose_spec e)
+  · intro ratios t pt
+    simpa using ratios t 1 pt Nat.zero_lt_one
+  · intro law t u pt pu
+    rw [law t pt,law u pu,Nat.mul_right_comm]
 
--- 11 375–380 外在起点与自我显现 采用同一可逆表现，把内在过程分别取保持和翻转，产生两个不同的后继。判读无损只保证给定过程能在外面重现，不能生成那个过程。此处限定黑格尔对斯宾诺莎与莱布尼茨的批评所要求的起点。
-theorem twoMovements :
-    continueBy (id : Bool → Bool) id id ∧ continueBy (id : Bool → Bool) Bool.not Bool.not ∧
-      (id : Bool → Bool) ≠ Bool.not :=
-  ⟨fun _ => rfl, fun _ => rfl, fun h => by have := congrFun h true; contradiction⟩
+/-- GW 11, 350–352. The claim that mediation through a dependent other is return into self is
+taken from page 351. The illustrations of magnetic poles and electricities supply the inversion,
+not a calculation of the result. -/
+theorem theInversionOfTheTwoWorlds :
+    ∀ (W : Type) (standsThrough : W → W → Prop) (appearing essential : W → Prop) (manifest
+      inverted : W), (∀ (w v : W), (standsThrough w v) → (appearing w)) → (∀ (w v : W),
+      (standsThrough w v) → (standsThrough v w) → (essential w)) → (standsThrough manifest
+      inverted) → (standsThrough inverted manifest) → ((appearing manifest) ∧ (essential
+      manifest)) ∧ ((essential inverted) ∧ (appearing inverted)) := by
+  intro W through appearance essential manifest inverted form reflected there back
+  exact ⟨⟨form _ _ there,reflected _ _ there back⟩,reflected _ _ back there,form _ _ back⟩
 
--- 11 381–393 从相对必然到无条件 在每个场合都要结果成立，给定条件律后就等价于每项所需条件在每一场合出现。第390页把预设读作自身设定，不能以固定条件下别无结果代替这一过渡。
-theorem allConditions {n : I → Prop} {p : X → I → Prop} {a : X → Prop}
-    (law : ConditionLaw n p a) :
-    (∀ x, a x) ↔ (∀ i, n i → ∀ x, p x i) :=
-  ⟨fun h i hi x => law.necessary x (h x) i hi,
-   fun h x => law.sufficient x (fun i hi => h i hi x)⟩
+/-- GW 11, 358–359. Being a constituent of a prior whole and being considered as a part in the new
+regard are distinguished. The restriction to two roles is explicit in Hegel's reconstruction of
+this regress. -/
+theorem aPartTakenOnItsOwnBecomesWhole :
+    ∀ (X : Type) (whole part onItsOwn relatedToWhole : X → Prop) (hasPart : X → X → Prop), (∀ (x :
+      X), (part x) → (relatedToWhole x)) → (∀ (x : X), (onItsOwn x) → ¬relatedToWhole x ∧ ((whole
+      x) ∨ (part x))) → (∀ (x : X), (whole x) → (∃ (y : X), (hasPart x y))) → (∀ (x y : X),
+      (hasPart x y) → (onItsOwn y) → ¬part y ∧ (whole y) ∧ (∃ (z : X), (hasPart y z))) := by
+  intro X whole part separate related contains needs alone split x y _ viewed
+  obtain ⟨outside,alternatives⟩ := alone y viewed
+  have no := fun h => outside (needs y h)
+  have yes := alternatives.resolve_right no
+  exact ⟨no,yes,split y yes⟩
 
--- 11 394–404 有限因果的近因与远因 两段传递若各自保持某一内容，该内容也由起点传到终点。若中间另添一项，终点所需内容便不能只向最早一项索取。
-theorem transmitted {r t : X → X → Prop} {p : X → I → Prop}
-    (a : Preserves p r) (b : Preserves p t) : Preserves p (Through r t) := by
-  rintro x y ⟨z,h,k⟩ i hi
-  exact b z y k i (a x z h i hi)
+/-- GW 11, 362–364. The return of solicitation to the same pair is the decisive premise on page
+363. Solicited activity concerns the force's own manifestation. -/
+theorem eachForceSolicitsItsSolicitation :
+    ∀ (F : Type) (solicits solicitedBy actsThrough : F → F → Prop), (∀ (x y : F), (solicits x y) →
+      (solicitedBy x y)) → (∀ (x y : F), (solicitedBy x y) → (solicits y x)) → (∀ (x y : F),
+      (solicits x y) → (solicitedBy x y) → (actsThrough x y)) → (∀ (x y : F), (solicits x y) →
+      (solicitedBy x y) ∧ (solicits y x) ∧ (solicitedBy y x) ∧ (actsThrough x y) ∧ (actsThrough y
+      x)) := by
+  intro F solicits receives acts conditioned source own x y xy
+  have rx := conditioned x y xy
+  have yx := source x y rx
+  have ry := conditioned y x yx
+  exact ⟨rx,yx,ry,own x y xy rx,own y x yx ry⟩
 
--- 11 405–409 从回路到自我规定 取两端的互相作用分别为函数。若每项在另一端同样返回自身，对方的作用便被本方唯一决定。单有任一回路没有这个保证。这里只给出一种强于原文的解释条件，尚未由作用的存在推得自由。
-theorem uniqueReturn (f : X → A) (g h : A → X)
-    (fg : ∀ a, f (g a) = a) (hf : ∀ x, h (f x) = x) :
-    ∀ a, g a = h a := fun a => ((hf (g a)).symm.trans (congrArg h (fg a)))
+/-- GW 11, 374–375. The proof treats the third consideration on page 375, concerning the source of
+the initial determination. The account of mode as self-manifestation uses this result and the
+preceding analysis of mode. -/
+theorem theModeAsTheAbsolutesOwnMovement :
+    ∀ (D : Type) (stationaryIdentity isAttribute determinedWithin startingPoint : D → Prop), (∀ (d
+      : D), (stationaryIdentity d) → (isAttribute d)) → (∀ (d : D), (isAttribute d) →
+      (determinedWithin d)) → (∃ (d : D), (startingPoint d) ∧ (stationaryIdentity d)) → (∃ (d :
+      D), (startingPoint d) ∧ (isAttribute d) ∧ (determinedWithin d)) ∧ ¬(∀ (d : D),
+      (startingPoint d) → ¬determinedWithin d) := by
+  intro D identity isAttribute internal start attr belongs beginning
+  obtain ⟨d,first,same⟩ := beginning
+  have a := attr d same
+  have own := belongs d a
+  exact ⟨⟨d,first,a,own⟩,fun all => all d first own⟩
+
+/-- GW 11, 388–389. The argument concerns how the presupposition enters necessity. Contingency of
+this actuality and its import for the form are the two interpretive premises, distinct from the
+limitation of any particular content. -/
+theorem contingencyWithinRealNecessity :
+    ∀ (N C : Type) (realNecessity contingencyInForm : N → Prop) (presupposes : N → C → Prop)
+      (actual possibilityOfAnother contingent : C → Prop), (∀ (n : N), (realNecessity n) → (∃ (c :
+      C), (presupposes n c) ∧ (actual c) ∧ (possibilityOfAnother c))) → (∀ (c : C), (actual c) →
+      (possibilityOfAnother c) → (contingent c)) → (∀ (n : N) (c : C), (presupposes n c) →
+      (contingent c) → (contingencyInForm n)) → (∀ (n : N), (realNecessity n) → (∃ (c : C),
+      (presupposes n c) ∧ (contingent c)) ∧ (contingencyInForm n)) := by
+  intro N C necessary inForm presupposes actual possible contingent starts limited form n h
+  obtain ⟨c,pre,now,other⟩ := starts n h
+  have chance := limited c now other
+  exact ⟨⟨c,pre,chance⟩,form n c pre chance⟩
+
+/-- GW 11, 402–403. The steps from finitude to positedness and to effect are premises of this
+specific regress. This proof does not assume that successive causes are numerically distinct. -/
+theorem finiteCauseInTurnAnEffect :
+    ∀ (X : Type) (causes : X → X → Prop) (finite posited effect : X → Prop), (∀ (x y : X), (causes
+      x y) → (finite x)) → (∀ (x : X), (finite x) → (posited x)) → (∀ (x : X), (posited x) →
+      (effect x)) → (∀ (x : X), (effect x) → (∃ (z : X), (causes z x))) → (∀ (x y : X), (causes x
+      y) → (effect x) ∧ (∃ (z : X), (causes z x) ∧ (effect z))) := by
+  intro X causes finite posited effect bounded dependent made origin x y h
+  have asEffect (a b : X) (act : causes a b) := made a (dependent a (bounded a b act))
+  have ex := asEffect x y h
+  obtain ⟨z,hz⟩ := origin x ex
+  exact ⟨ex,z,hz,asEffect z x hz⟩
+
+/-- GW 11, 407–409. The identification of revealed necessity with freedom is a premise from the
+transition to the concept. Neither a repeated effect nor a two-step return alone expresses it. -/
+theorem necessityRevealedInReciprocity :
+    ∀ (R : Type) (reciprocal causeRelatesToSelf merelyExternal innerIdentityManifest free : R →
+      Prop), (∀ (r : R), (reciprocal r) → (causeRelatesToSelf r) ∧ ¬merelyExternal r) → (∀ (r :
+      R), (causeRelatesToSelf r) → ¬merelyExternal r → (innerIdentityManifest r)) → (∀ (r : R),
+      (innerIdentityManifest r) → (free r)) → (∀ (r : R), (reciprocal r) → (causeRelatesToSelf r)
+      ∧ (innerIdentityManifest r) ∧ (free r)) := by
+  intro R reciprocal self external revealed free relation manifests freedom r h
+  obtain ⟨own,notExternal⟩ := relation r h
+  have openIdentity := manifests r own notExternal
+  exact ⟨own,openIdentity,freedom r openIdentity⟩
 
 end PhilosophyLean.HegelLogic.Mediation
 
 namespace PhilosophyLean.HegelLogic.Mediation
-open PhilosophyLean.HegelLogic
-variable {X I A B : Type}
 
--- 12 11–16 从实体到概念 对读第十一卷末。若“更高”要求保留旧说明的每一种可能进程，且有一项新进程确为旧说明所无，则不能反向还原。保留本身容许原地不动。此检验只说明何处要给出新规定，还没有从实体导出新进程。
-theorem preserveAndExceed (old new : X → Prop) (keep : ∀ x, old x → new x) :
-    (¬ ∀ x, new x → old x) ↔ ∃ x, new x ∧ ¬ old x ∧ (∀ y, old y → new y) := by
-  constructor
-  · intro h
-    apply Classical.byContradiction
-    exact fun no => h (fun x hx => Classical.byContradiction fun neg => no ⟨x,hx,neg,keep⟩)
-  · rintro ⟨x,h,n,_⟩ r
-    exact n (r x h)
+/-! ## 概念的普遍性和判断（GW 12，1816） -/
 
--- 12 17–28 统觉与真理标准 把真理的最低条件取为判断值与对象值符合。保持判断值不变而改变对象，任何只读取前者的标准都会失效。这个检验针对抽掉内容的标准，不把康德的统觉直接当成这种标准。
-theorem contentFreeCriterion :
-    ¬ ∃ test : Bool → Prop, ∀ a b : Bool, test a ↔ a = b := by
-  rintro ⟨t,h⟩
-  have no := (h true false).mp ((h true true).mpr rfl)
-  contradiction
+variable {X I : Type}
 
--- 12 29–39 普遍自身作为一项 假若从普遍和特殊的区别直接得到两个互斥的种，把一方仍读作包含所有种的属，另一方只能是空的。须区分普遍作为两者的共同规定与它在这一区别中所占的地位。
-theorem genusAsMember (g s : X → Prop) (sub : ∀ x, s x → g x)
-    (apart : ∀ x, g x → ¬ s x) : ¬ ∃ x, s x := by
-  rintro ⟨x,h⟩
-  exact apart x (sub x h) h
+/-- GW 12, 12–15. The immanent development is a premise taken from the transition at the end of
+the Doctrine of Essence. The description of refutation concerns Hegel's treatment of Spinoza here. -/
+theorem substanceInTheGenesisOfTheConcept :
+    ∀ (S : Type) (essential necessary higher refutedFromWithin : S → Prop) (developsInto : S → S →
+      Prop) (substance concept : S), (essential substance) → (necessary substance) → (developsInto
+      substance concept) → (higher concept) → (∀ (s : S), (essential s) → (necessary s) → (∃ (t :
+      S), (developsInto s t) ∧ (higher t)) → (refutedFromWithin s)) → (essential substance) ∧
+      (necessary substance) ∧ (refutedFromWithin substance) := by
+  intro S essential necessary higher refuted develops substance concept first second passage high criterion
+  exact ⟨first,second,criterion substance first second ⟨concept,passage,high⟩⟩
 
--- 12 40–52 固定符号的限度 对读第47–48页的欧拉、兰伯特和第109页的莱布尼茨。任给状态编码，即使无损，若只输入当前符号，仍不能对所有可能过程预测下一状态。第十一卷的表现定理给出在指定过程内可用符号推演的条件。不能因此断言形式化本身不可能。
-theorem noStaticCalculus (encode : Bool → A) :
-    ¬ ∃ decode : A → Bool, ∀ (m : Bool → Bool) x, decode (encode x) = m x := by
-  rintro ⟨d,h⟩
-  exact twoMovements.2.2 (funext fun x => (h id x).symm.trans (h Bool.not x))
+/-- GW 12, 26–27. This is Hegel's inference about a purely empty form. Kant distinguishes a
+general material criterion from necessary formal conditions in the Critique of Pure Reason, AA
+III, 79–80. -/
+theorem emptyFormAndAgreement :
+    ∀ (K O : Type) (trueKnowledge emptyForm : K → Prop) (hasObject agrees : K → O → Prop), (∀ (k :
+      K), (trueKnowledge k) → (∃ (o : O), (agrees k o))) → (∀ (k : K) (o : O), (agrees k o) →
+      (hasObject k o)) → (∀ (k : K), (emptyForm k) → ¬(∃ (o : O), (hasObject k o))) → (∀ (k : K),
+      (emptyForm k) → ¬(∃ (o : O), (agrees k o)) ∧ ¬trueKnowledge k) := by
+  intro K O truth emptyForm object agrees needs requires none k h
+  have no : ¬∃ o, agrees k o := fun ⟨o,a⟩ => none k h ⟨o,requires k o a⟩
+  exact ⟨no,fun t => no (needs k t)⟩
 
--- 12 53–64 从述说到判断 把“这朵玫瑰是红的”解释为对象落在谓词范围内，不能将其解释为该谓词恰好圈定此物。两个不同对象共有谓词便足以区分二者。这里尚未纳入第55页所说的言说情境。
-theorem predicationNotIdentity {p : X → Prop} {x y : X} (a : p x) (b : p y) (d : x ≠ y) :
-    p x ∧ ¬ ∀ z, p z ↔ z = x :=
-  ⟨a,fun h => d ((h y).mp b).symm⟩
+/-- GW 12, 37–38. This is the extensional consequence of a division already made. It does not
+derive the differences from the universal itself, which is the further task on page 38. -/
+theorem theSameGenusInItsSpecies :
+    ∀ (X S : Type) (genus : X → Prop) (species : S → X → Prop), (∀ (s : S) (x : X), (species s x)
+      → (genus x)) → (∀ (s t : S) (x : X), (species s x) → (species t x) → s = t) → (∀ (s t : S)
+      (x y : X), s ≠ t → (species s x) → (species t y) → (genus x) ∧ (genus y) ∧ ¬species t x ∧
+      ¬species s y) := by
+  intro X S genus species inside apart s t x y diff a b
+  exact ⟨inside s x a,inside t y b,fun h => diff (apart _ _ _ a h),fun h => diff (apart _ _ _ h b)⟩
 
--- 12 65–70 否定与谓词范围 对仍在颜色领域内的对象，排除红色恰能推出另有一种颜色。仅仅排除红色容许完全没有颜色的对象，这也说明为何无限判断不能靠增加一个否定号辨认。
-theorem otherColour (p : I → Prop) (red : I) (n : ¬ p red) :
-    (∃ i, p i) ↔ (∃ i, p i ∧ i ≠ red) := by
-  constructor
-  · rintro ⟨i,h⟩
-    exact ⟨i,h,fun e => n (e ▸ h)⟩
-  · rintro ⟨i,h,_⟩
-    exact ⟨i,h⟩
+/-- GW 12, 47–48. The premise that the drawn elements leave this relation external expresses
+Hegel's assessment of the notation under discussion. The conclusion concerns drawings with this
+limitation. -/
+theorem whatTheDiagramLeavesExternal :
+    ∀ (C F D : Type) (internal : C → D → Prop) (intrinsicToFigure : F → D → Prop) (draw : C → F)
+      (x y : C) (d : D), (internal x d) → ((internal x d) → (internal y d)) → ¬(intrinsicToFigure
+      ((draw y)) d) → (internal y d) ∧ ¬(∀ (z : C) (p : D), (internal z p) → (intrinsicToFigure
+      ((draw z)) p)) := by
+  intro C F D internal drawn draw x y d h shared external
+  have other := shared h
+  exact ⟨other,fun all => external (all y d other)⟩
 
--- 12 71–74 有些人的幸福 单凭有一位幸福者不能推出另有不幸福者。“有些”作为“仅有些”才负担这一步。后文第二格给出的特称结论也须分辨这两种读法。
-theorem someAndOnlySome :
-    ¬ ∀ p : Unit → Prop, (∃ x, p x) → ∃ x, ¬ p x := by
-  intro h
-  obtain ⟨_,n⟩ := h (fun _ => True) ⟨(),True.intro⟩
-  exact n True.intro
+/-- GW 12, 61–62. The domain consists of the determinations of the concrete thing. The predicate
+selects one, as in Hegel's example of fragrance. -/
+theorem fragranceOfTheRose :
+    ∀ (D : Type) (ofRose expressed : D → Prop) (fragrance : D), (ofRose fragrance) → (∀ (d : D),
+      (expressed d) ↔ d = fragrance) → (∃ (d : D), (ofRose d) ∧ d ≠ fragrance) → (∀ (d : D),
+      (expressed d) → (ofRose d)) ∧ (∃ (d : D), (ofRose d) ∧ ¬expressed d) ∧ (expressed fragrance) := by
+  intro D rose expressed fragrance fragrant singles other
+  obtain ⟨d,hd,ne⟩ := other
+  exact ⟨fun x hx => ((singles x).mp hx).symm ▸ fragrant,
+    ⟨d,hd,fun h => ne ((singles d).mp h)⟩,(singles fragrance).mpr rfl⟩
 
--- 12 75–78 从所有到属 凡当前所遇者都有某性质，只要仍有一种允许而未遇的情形，就存在与全部记录相容却不能普遍化的取值。由“所有人”到“人”要求说明这种可能性为何已被排除。
-theorem unseen {seen kind : X → Prop} {x : X} (hk : kind x) (hs : ¬ seen x) :
-    ∃ p : X → Prop, (∀ y, seen y → p y) ∧ ¬ ∀ y, kind y → p y :=
-  ⟨seen,fun _ h => h,fun h => hs (h x hk)⟩
+/-- GW 12, 68–70. The existence of a colour is explicitly presupposed in the text. The inference
+does not require a list of colours or assignment of exactly one colour. -/
+theorem anotherColourOfTheRose :
+    ∀ (C : Type) (hasColour : C → Prop) (red : C), (∃ (c : C), (hasColour c)) → ¬hasColour red →
+      (∃ (c : C), c ≠ red ∧ (hasColour c)) := by
+  intro C has red given no
+  obtain ⟨c,colour⟩ := given
+  exact ⟨c,fun h => no (h ▸ colour),colour⟩
 
--- 12 79–83 从假言到选言 前后件间的充分关系容许两者都不成立，不能给出封闭的选项。后文选言推论需要的穷尽性，必须来自属的划分原则，不能从这种弱读法获得。
-theorem conditionalWithoutAlternatives :
-    ∃ p q : Prop, (p → q) ∧ ¬ (p ∨ q) := ⟨False,False,id,fun h => h.elim id id⟩
+/-- GW 12, 73. The restriction to less than all is written as an additional premise in reading
+Hegel's particular judgement. The move from not all to a negative instance uses classical
+reasoning. -/
+theorem particularJudgementIncludesItsRestriction :
+    ∀ (X : Type) (person happy : X → Prop), (∃ (x : X), (person x) ∧ (happy x)) → ¬(∀ (x : X),
+      (person x) → (happy x)) → (∃ (x y : X), (person x) ∧ (person y) ∧ (happy x) ∧ ¬happy y ∧ x ≠
+      y) := by
+  intro X person happy someHappy notEvery
+  obtain ⟨x,hx,yes⟩ := someHappy
+  have other : ∃ y, person y ∧ ¬happy y := Classical.byContradiction (fun none =>
+    notEvery (fun y hy => Classical.byContradiction (fun no => none ⟨y,hy,no⟩)))
+  obtain ⟨y,hy,no⟩ := other
+  exact ⟨x,y,hx,hy,yes,no,fun h => no (h ▸ yes)⟩
 
--- 12 84–89 从房子好到以构造为根据 若构造和应然合起来能作中项，同样构造、同样标准的两例必有同样评价。反向也能从评价在这些条件下不变，构成一个只取两者的判准。它不决定哪一项标准应当采用。
-theorem groundOfAssessment (shape : X → A) (norm : X → B) (good : X → Prop) :
-    (∃ fits : A → B → Prop, ∀ x, good x ↔ fits (shape x) (norm x)) ↔
-    (∀ x y, shape x = shape y → norm x = norm y → good x → good y) := by
-  constructor
-  · rintro ⟨f,h⟩ x y e t a
-    apply (h y).mpr
-    rw [← e,← t]
-    exact (h x).mp a
-  · intro h
-    exact ⟨fun a b => ∃ z, shape z = a ∧ norm z = b ∧ good z,
-      fun x => ⟨fun p => ⟨x,rfl,rfl,p⟩,fun ⟨z,e,t,p⟩ => h z x e t p⟩⟩
+/-- GW 12, 74–75. This models the case Hegel specifies, in which each new term depends on its
+predecessor through the same operation. The proof uses the general rule at every step. No
+polynomial identity is assumed. -/
+theorem theSameRuleForFurtherTerms :
+    ∀ (A B : Type) (step : A → A) (next : B → B) (f : A → B) (a : Nat → A) (b : Nat → B), (∀ (x :
+      A), (f ((step x))) = (next ((f x)))) → (f ((a 0))) = (b 0) → (∀ (n : Nat), (a (n + 1)) =
+      (step ((a n)))) → (∀ (n : Nat), (b (n + 1)) = (next ((b n)))) → (∀ (n : Nat), (f ((a n))) =
+      (b n)) := by
+  intro A B step next f a b rule start left right n
+  induction n with
+  | zero => exact start
+  | succ n ih => rw [left,right,rule,ih]
 
--- 12 90–97 墙上两层颜色 若两个中项都在同一对象上成立，又各自无条件地推出相反结果，前提便不能同真。蓝墙例要区分单独涂一种颜色时成立的规则和再覆一层后仍成立的规则。限制条件改变了大前提的效力。
-theorem rivalMiddles (b y result : X → Prop) (x : X) (blue : b x) (yellow : y x) :
-    ¬ ((∀ z, b z → result z) ∧ (∀ z, y z → ¬ result z)) :=
-  fun ⟨h,k⟩ => k x yellow (h x blue)
+/-- GW 12, 79, 121–122. The rule is rendered as implication. Affirmation of the antecedent is
+supplied separately, as in the hypothetical syllogism. The necessary character of the connection
+is not derived by this rendering. -/
+theorem whatTheHypotheticalJudgementPosits :
+    ∀ (P Q : Prop), (P → Q) → ((P ∧ (P → Q)) ↔ (P ∧ Q)) ∧ (¬Q → ¬P) := by
+  intro P Q link
+  exact ⟨⟨fun h => ⟨h.1,h.2 h.1⟩,fun h => ⟨h.1,link⟩⟩,fun no yes => no (link yes)⟩
 
--- 12 98–103 从第一格到第二格 同一个个别者具有两个谓词，给出二者相交的见证，不能转成全称包含。选共同个别作为中项时，第一格的全称前提并未由此得到证明。
-theorem sharedSubject :
-    ∃ p q : Bool → Prop, (∃ x, p x ∧ q x) ∧ ¬ ∀ x, p x → q x :=
-  ⟨fun _ => True,fun x => x = true,⟨true,True.intro,rfl⟩,
-    fun h => by have := h false True.intro; contradiction⟩
+/-- GW 12, 86–89. The comparison unpacks the earlier house example. Including all the requirements
+of the second subject in the first is an explicit condition of the comparison. -/
+theorem theGroundInTheSubjectsConstitution :
+    ∀ (X D : Type) (ought constitution : X → D → Prop) (good : X → Prop) (x : X), (∀ (a : X),
+      (good a) ↔ (∀ (d : D), (ought a d) → (constitution a d))) → ((∀ (d : D), (ought x d) →
+      (constitution x d)) → (good x)) ∧ (∀ (y : X), (good x) → ¬good y → (∀ (d : D), (ought y d) →
+      (ought x d)) → (∃ (d : D), (ought y d) ∧ (constitution x d) ∧ ¬constitution y d)) := by
+  intro X D ought actual good x fits
+  refine ⟨(fits x).mpr,?_⟩
+  intro y yes no common
+  obtain ⟨d,req,missing⟩ := (theHouseAsItOughtToBe X D ought actual good fits y).mp no
+  exact ⟨d,req,(fits x).mp yes d (common d req),missing⟩
 
--- 12 104–109 定量相等与三项互换 通过第三物得出大小相等永远可行。要从同量还原对象本身，量值必须可以区分任意两个对象。第105页三角形与正方形说明何以不能默认这点。
-theorem quantitativeMiddle (size : X → A) :
-    (∀ x y z, size x = size z → size y = size z → x = y) ↔
-    (∀ x y, size x = size y → x = y) :=
-  ⟨fun h x y e => h x y y e rfl,fun h x y _ a b => h x y (a.trans b.symm)⟩
+/-! ### 推论各格、类比和选言推论 -/
 
--- 12 110 普卢凯的谓词范围 在两位同属人的对象上，使一位在给定群体内，一位在外。后者不属于该群体中的人，却仍是人。引例的荒诞结论来自默默删去了谓词的范围限制。
-theorem restrictedPredicate :
-    ∃ group person : Bool → Prop, (∀ x, group x → person x) ∧
-      (∃ x, group x) ∧ ∃ y, ¬ (person y ∧ group y) ∧ person y :=
-  ⟨fun x => x = true,fun _ => True,fun _ _ => True.intro,⟨true,rfl⟩,
-    false,fun h => by have := h.2; contradiction,True.intro⟩
+/-- GW 12, 95–96. Hegel offers green as a possibility. The conditional uses that case and
+distinguishes the two applications from present colour without supplying a theory of paint. -/
+theorem theRepaintedWall :
+    ∀ (X C : Type) (painted : X → C → Prop) (appears : X → C) (w : X) (blue yellow green : C),
+      (painted w blue) → (painted w yellow) → (appears w) = green → green ≠ blue → green ≠ yellow
+      → ¬(∀ (x : X), (painted x blue) → (appears x) = blue) ∧ ¬(∀ (x : X), (painted x yellow) →
+      (appears x) = yellow) := by
+  intro X C painted appears wall blue yellow green b y g gb gy
+  exact ⟨fun rule => gb (g.symm.trans (rule wall b)),fun rule => gy (g.symm.trans (rule wall y))⟩
 
--- 12 111–114 盖尤斯在大前提中 对指定的一人分解全称断言，恰得他的情况加上其余所有人的情况。这解释按逐例枚举证明大前提时的循环，对另有一般根据的证明没有同样后果。
+/-- GW 12, 102–104. Terms are read extensionally. The second conclusion exhibits the
+convertibility of the negative relation in this figure. -/
+theorem negativeConclusionOfTheThirdFigure :
+    ∀ (X : Type) (e a b : X → Prop), (∀ (x : X), (e x) → (a x)) → (∀ (x : X), (b x) → ¬a x) → (∀
+      (x : X), (e x) → ¬b x) ∧ (∀ (x : X), (b x) → ¬e x) := by
+  intro X e a b under outside
+  exact ⟨fun x hx hb => outside x hb (under x hx),fun x hb hx => outside x hb (under x hx)⟩
+
+/-- GW 12, 104–105. The distinction of shape comes from the example. As in the mathematical
+syllogism above, the values used for comparison are natural numbers. -/
+theorem triangleAndSquareEqualInMagnitude :
+    ∀ (X S : Type) (size : X → Nat) (shape : X → S) (triangle square middle : X), (size triangle)
+      = (size middle) → (size square) = (size middle) → (shape triangle) ≠ (shape square) → (size
+      triangle) = (size square) ∧ triangle ≠ square := by
+  intro X S size shape triangle square middle t s diff
+  exact ⟨quantityOnly size t s,fun h => diff (congrArg shape h)⟩
+
+/-- GW 12, 110. The second premise is quoted within Hegel's historical discussion of Ploucquet's
+calculus. The conclusion retains Hegel's parenthetical restriction in full. -/
+theorem humanityRestrictedByTheSubject :
+    ∀ (X : Type) (christian human jewish : X → Prop), (∀ (x : X), (christian x) → (human x)) → (∀
+      (x : X), (jewish x) → ¬christian x) → (∀ (x : X), (christian x) ↔ (human x) ∧ (christian x))
+      ∧ (∀ (x : X), (jewish x) → ¬((human x) ∧ (christian x))) := by
+  intro X christian human jewish people apart
+  exact ⟨fun x => ⟨fun h => ⟨people x h,h⟩,fun h => h.2⟩,fun x h both => apart x h both.2⟩
+
+/-- GW 12, 111–113. For a human Cajus the universal judgment divides into Cajus's mortality and
+that of every other human being. -/
 theorem caseInMajor (human mortal : X → Prop) (c : X) (hc : human c) :
     (∀ x, human x → mortal x) ↔ (mortal c ∧ ∀ x, x ≠ c → human x → mortal x) := by
   constructor
@@ -7696,22 +7339,31 @@ theorem caseInMajor (human mortal : X → Prop) (c : X) (hc : human c) :
   · rintro ⟨a,b⟩ x hx
     exact Classical.byCases (fun e : x = c => e.symm ▸ a) (fun n => b x n hx)
 
--- 12 115–120 地球与月球 类比若在同类中总能传递某一性质，该性质就可完全按类来判定，反向亦然。地球有人这一个前提并没有给出这个判准，因而转入直言推论时还须交代属与种差的关联。
-theorem analogy (kind : X → A) (p : X → Prop) :
-    (∀ x y, kind x = kind y → p x → p y) ↔ (∃ f : A → Prop, ∀ x, p x ↔ f (kind x)) := by
+/-- GW 12, 117–118. For the converse reconstruction of a condition, use the presence of a positive
+member. This recovers an extension. It does not establish that the predicate belongs to the nature
+of the genus. -/
+theorem predicateMediatedThroughTheGenus :
+    ∀ (X G : Type) (kind : X → G) (p : X → Prop), (∀ (x y : X), (kind x) = (kind y) → (p x) → (p
+      y)) ↔ (∃ (inKind : G → Prop), (∀ (x : X), (p x) → (inKind ((kind x)))) ∧ (∀ (x : X), (inKind
+      ((kind x))) → (p x))) := by
+  intro X G kind p
   constructor
-  · intro h
-    obtain ⟨f,hf⟩ := (groundOfAssessment kind (fun _ => ()) p).mpr (fun x y e _ => h x y e)
-    exact ⟨fun a => f a (),hf⟩
-  · rintro ⟨f,h⟩ x y e hp
-    exact (h y).mpr (e ▸ (h x).mp hp : f (kind y))
+  · intro passes
+    exact ⟨fun g => ∃ x, kind x = g ∧ p x,fun x h => ⟨x,rfl,h⟩,fun y ⟨x,e,h⟩ => passes x y e h⟩
+  · rintro ⟨k,up,down⟩ x y same h
+    exact down y (same ▸ up x h)
 
--- 12 121–123 甲既是直接的又作中介 对读本质论的条件律。若甲就是乙的全体必要且充分条件，甲与乙可以互推。只给“若甲则乙”，反推没有保证，条件转为现实的活动也未由此给出。
-theorem hypotheticalMiddle {n : I → Prop} {p : X → I → Prop} {a : X → Prop}
-    (law : ConditionLaw n p a) (x : X) : (∀ i, n i → p x i) ↔ a x :=
-  ⟨law.sufficient x,law.necessary x⟩
+/-- GW 12, 121–123. The reading of A as all conditions together is stated separately from the
+hypothetical judgment. The actuality of those conditions is an additional premise. -/
+theorem actualConditionsOfTheHypotheticalSyllogism :
+    ∀ (I : Type) (required holds : I → Prop) (a b : Prop), (a → b) → (a ↔ (∀ (i : I), (required i)
+      → (holds i))) → (∀ (i : I), (required i) → (holds i)) → a ∧ b := by
+  intro I required holds a b major reading given
+  have minor := reading.mpr given
+  exact ⟨minor,major minor⟩
 
--- 12 124–125 选言推论的两个方向 从认定一种到排除其余，用互斥。从排除其余到认定该种，用穷尽。把两条规则作用到每个选项，便可在该位置互相还原肯定和排除式的规定。
+/-- GW 12, 123–125. If one alternative holds and no two distinct alternatives do, each alternative
+holds exactly when all the others are excluded. -/
 theorem disjunctiveMiddle (p : I → Prop) (cover : ∃ i, p i)
     (apart : ∀ i j, p i → p j → i = j) (i : I) :
     p i ↔ (∀ j, j ≠ i → ¬ p j) := by
@@ -7722,156 +7374,230 @@ theorem disjunctiveMiddle (p : I → Prop) (cover : ∃ i, p i)
     have eq : j = i := Classical.byContradiction (fun n => h j n b)
     exact eq ▸ b
 
--- 12 125–126 扬弃中介后的直接性 若每个对象的各种规定已各自穷尽且互斥，全部选言推论便可由一个直接取值函数替代，原来的关系仍逐点可恢复。这里说明什么意义上中项可以隐去，范围限于已给的对象。
-theorem immediateResult (p : X → I → Prop) (cover : ∀ x, ∃ i, p x i)
-    (apart : ∀ x i j, p x i → p x j → i = j) :
-    ∃ direct : X → I, ∀ x i, p x i ↔ direct x = i := by
-  refine ⟨fun x => Classical.choose (cover x),fun x i => ?_⟩
-  have a := Classical.choose_spec (cover x)
-  exact ⟨fun b => apart x _ i a b,fun e => e ▸ a⟩
+/-- GW 12, 124–126. This recovers the role of the genus within the specific determination. The
+transition to objectivity on page 126 also concerns what mediation has become. -/
+theorem theGenusPresentInTheMediatedDetermination :
+    ∀ (X I : Type) (genus : X → Prop) (species : I → X → Prop), (∀ (x : X), (genus x) → (∃ (i :
+      I), (species i x))) → (∀ (i : I) (x : X), (species i x) → (genus x)) → (∀ (i j : I) (x : X),
+      (species i x) → (species j x) → i = j) → (∀ (i : I) (x : X), (species i x) ↔ (genus x) ∧ (∀
+      (j : I), j ≠ i → ¬species j x)) := by
+  intro X I genus species cover within apart i x
+  have atGenus (gx : genus x) := disjunctiveMiddle (fun j => species j x)
+    (cover x gx) (fun j k => apart j k x) i
+  exact ⟨fun h => ⟨within i x h,(atGenus (within i x h)).mp h⟩,fun h => (atGenus h.1).mpr h.2⟩
 
--- 12 126–133 客观性与本体论证明 在非空的候选域中给一个确定取值，选言关系能完全恢复，仍可能没有任何值进入另设的经验记录。第129页明拒把客观性限定为感官实存，故此反例只挡住较强的经验解释，也没有证明神的存在。
-theorem noSensoryInstance :
-    ∃ (p : Unit → Bool → Prop) (f : Unit → Bool) (recorded : Unit → Prop),
-      (∀ x i, p x i ↔ f x = i) ∧ (∀ x, ∃ i, p x i) ∧ ¬ ∃ x, recorded x :=
-  ⟨fun _ i => true = i,fun _ => true,fun _ => False,fun _ _ => Iff.rfl,
-    fun _ => ⟨true,rfl⟩,fun ⟨_,n⟩ => n⟩
+/-- GW 12, 127–129. This is conditional on the passage's account of knowing through works. It does
+not infer an instance of sensible existence from the mere name or from the logical form of
+predication. -/
+theorem knowingTheLivingGodInHisWorks :
+    ∀ (W D : Type) (work : W → Prop) (revealedIn : D → W → Prop) (divineAttribute : D → Prop)
+      (beingIn : W → Prop), (∀ (d : D), (divineAttribute d) → (∃ (w : W), (work w) ∧ (revealedIn d
+      w))) → (∀ (w : W), (work w) → (beingIn w)) → (∀ (d : D), (divineAttribute d) → (∃ (w : W),
+      (work w) ∧ (revealedIn d w) ∧ (beingIn w))) := by
+  intro W D work revealed attr beingIn source contains d hd
+  obtain ⟨w,hw,h⟩ := source d hd
+  exact ⟨w,hw,h,contains w hw⟩
 
 end PhilosophyLean.HegelLogic.Mediation
 
 namespace PhilosophyLean.HegelLogic.Mediation
-open PhilosophyLean.HegelLogic
-variable {X I A B : Type}
 
--- 12 133–139 机械过程中的传达和反作用 规定从作用者转到受者，又循反方向传回。沿每一条交互边，两端因此对所传规定等值。两端仍能在此规定以外不同，也不能由等值反推有传达活动。
-theorem exchange {r : X → X → Prop} {p : X → Prop}
-    (transmit : Carries r p p) {x y : X} (a : r x y) (b : r y x) :
-    p x ↔ p y := ⟨fun h => transmit _ _ h a,fun h => transmit _ _ h b⟩
+/-! ## 机械、化学和目的关系，生命与认识 -/
 
--- 12 140–142 同一领域是可抵抗的前提 若有抵抗就须有传达，若有传达就须同处一个领域。即便两者都成立，无抵抗仍能来自不能传达。因而不能从无抵抗判定一方已压倒另一方。
+variable {X A : Type}
+
+/-- GW 12, 138–139. The response with the recipient's share belongs to the reading of the second
+moment on page 139. No numerical law of impact is assumed. -/
+theorem reactionAndTheSpecificShare :
+    ∀ (X D U : Type) (share : X → D) (form : D → U) (action : X → X → D → Prop), (∀ (x y : X) (d :
+      D), (action x y d) → (form ((share y))) = (form d)) → (∀ (x y : X) (d : D), (action x y d) →
+      (action y x ((share y)))) → (∀ (x y : X) (d : D), (action x y d) → (action y x ((share y)))
+      ∧ (form ((share x))) = (form ((share y))) ∧ (form ((share x))) = (form d)) := by
+  intro X D U share form action receive react x y d h
+  have response := react x y d h
+  have back := receive y x (share y) response
+  exact ⟨response,back,back.trans (receive x y d h)⟩
+
+/-- GW 12, 140–141. If communication requires a common sphere and resistance requires
+communication, different spheres preclude both resistance and communication. -/
 theorem resistance (domain : X → A) (send resist : X → X → Prop)
     (same : ∀ x y, send x y → domain x = domain y)
     (needs : ∀ x y, resist x y → send x y) (x y : X)
     (apart : domain x ≠ domain y) : ¬ resist x y ∧ ¬ send x y :=
   ⟨fun h => apart (same x y (needs x y h)),fun h => apart (same x y h)⟩
 
--- 12 143–147 中心与法则 让各对象在每次运动中保持所属中心，只能推出任意有限步后仍属该中心。同一中心内即使反复运动，也未必趋至中心。后者须另述运动如何决定位置，不能用共同归属代替。
-theorem centerInvariant (center : X → A) (r : X → X → Prop)
-    (h : ∀ x y, r x y → center x = center y)
-    {n : Nat} {x y : X} (path : Rounds r n x y) : center x = center y := by
-  have keep : Preserves (fun z a => a = center z) r :=
-    fun u v e _ a => a.trans (h u v e)
-  exact preservedAlong keep path _ rfl
+/-- GW 12, 143–145. This is the second of the three syllogisms on page 144. The two relations
+remain explicit so that the mediating individual can be identified. -/
+theorem relativeCentresMediateDependentObjects :
+    ∀ (X : Type) (relative dependent : X → Prop) (under : X → X → Prop) (centre : X), (∀ (r : X),
+      (relative r) → (under r centre)) → (∀ (x : X), (dependent x) → (∃ (r : X), (relative r) ∧
+      (under x r))) → (∀ (x : X), (dependent x) → (∃ (r : X), (relative r) ∧ (under x r) ∧ (under
+      r centre))) := by
+  intro X relative dependent under centre higher lower x hx
+  obtain ⟨r,hr,xr⟩ := lower x hx
+  exact ⟨r,hr,xr,higher r hr⟩
 
--- 12 147 从中心到特定对方 两对象同属一个中心，互不排斥且都只趋向中心，仍无从得出相互定向的张力。形式化中用归属相同和关系不连通明确这一差别。
-theorem noPartner :
-    ∃ (center : Bool → Bool) (go : Bool → Bool → Prop),
-      (∀ x, go x (center x)) ∧ (∀ x y, center x = center y) ∧
-      ¬ ∃ x y, x ≠ y ∧ go x y ∧ go y x := by
-  refine ⟨fun _ => false,fun _ y => y = false,fun _ => rfl,fun _ _ => rfl,?_⟩
-  rintro ⟨x,y,n,h,k⟩
-  exact n (k.trans h.symm)
+/-- GW 12, 146–148. The objectification of the difference and its role in directing striving are
+distinct premises from the transition to chemism. -/
+theorem theOpposedObjectOfStriving :
+    ∀ (X D : Type) (bears : X → D → Prop) (opposed : D → D → Prop) (seeks : X → X → Prop), (∀ (x :
+      X) (d : D), (bears x d) → (∃ (e : D), (opposed d e) ∧ (∃ (y : X), (bears y e)))) → (∀ (x y :
+      X) (d e : D), (bears x d) → (opposed d e) → (bears y e) → (seeks x y)) → (∀ (x : X) (d : D),
+      (bears x d) → (∃ (y : X) (e : D), (seeks x y) ∧ (bears y e) ∧ (opposed d e))) := by
+  intro X D bears opposed seeks objective directed x d hx
+  obtain ⟨e,op,y,hy⟩ := objective x d hx
+  exact ⟨y,e,directed x y d e hx op hy,hy,op⟩
 
--- 12 148–151 中和之后的再启动 产物有恢复张力的可能与过程自动重来可以分开。以外加条件控制对中性态的逆转。控制未给时中性态维持，先前差别并未因此丧失可恢复性。
-theorem restart :
-    ∃ move : Bool → Bool → Bool,
-      move false true = false ∧ move false false = false ∧ move true false = true :=
-  ⟨fun trigger state => trigger && !state,rfl,rfl,rfl⟩
+/-- GW 12, 150–153. Hegel limits this dependence to the process which presupposes the difference
+and is extinguished in its product. The third syllogism concerns the production of a
+presupposition. -/
+theorem redifferentiationOfTheNeutralProduct :
+    ∀ (P A : Type) (product divides : P → Prop) (worksOn : A → P → Prop) (external : A → Prop), (∀
+      (p : P), (product p) → (divides p) → (∃ (a : A), (worksOn a p) ∧ (external a))) → (∀ (p :
+      P), (product p) → (∀ (a : A), (worksOn a p) → ¬external a) → ¬divides p) := by
+  intro P A product divides worksOn external needs p hp no h
+  obtain ⟨a,ha,outside⟩ := needs p hp h
+  exact no a ha outside
 
--- 12 152–153 自设条件 要从第一次调节走到在同一过程中再造条件，给出操作后又满足起点规定已足以重复任意有限次。借用生命章节的路径定理举出这一读法，黑格尔说化学的三项推论尚分开，因而此条件不能倒加给一切化学过程。
-theorem renewedCondition {p m : X → Prop} {r s : X → X → Prop} (h : Means r s p m p)
-    (x : X) (start : p x) (n : Nat) :
-    ∃ y z, Rounds (Through r s) n x y ∧ p y ∧ r y z ∧ m z := by
-  obtain ⟨y,a,b⟩ := reproduction h start n
-  obtain ⟨z,c⟩ := h.available y b
-  exact ⟨y,z,a,b,c,h.suitable y z b c⟩
+/-- GW 12, 151–153. The change in the second part and its new receptivity are premises of this
+historical example. The statement is restricted to this body and this partner. -/
+theorem differentiatedDegreesOfOxidation :
+    ∀ (B P D : Type) (part : P → B → Prop) (higher lower : P → Prop) (readyAtFirst readyAfter : P
+      → D → Prop) (body : B) (other : D), (∃ (p : P), (part p body) ∧ (higher p)) → (∀ (p : P),
+      (part p body) → (higher p) → (∃ (q : P), (part q body) ∧ q ≠ p ∧ (lower q))) → (∀ (q : P),
+      (part q body) → (lower q) → ¬readyAtFirst q other ∧ (readyAfter q other)) → (∃ (p q : P),
+      (part p body) ∧ (part q body) ∧ p ≠ q ∧ (higher p) ∧ (lower q) ∧ ¬readyAtFirst q other ∧
+      (readyAfter q other)) := by
+  intro B P D part higher lower first after body other
+  rintro ⟨p,hp,up⟩ paired enables
+  obtain ⟨q,hq,diff,down⟩ := paired p hp up
+  exact ⟨p,q,hp,hq,Ne.symm diff,up,down,enables q hq down⟩
 
--- 12 154–159 判断准则的相容性 检验黑格尔对康德的反问。处处寻求机械解释和有时寻求目的解释可以并行。若要重得互斥，须添上“处处只准机械解释”等排他要求。此例尚未裁决两种原则的真理地位。
-theorem maxims :
-    ∃ seekM seekT : Bool → Prop, (∀ x, seekM x) ∧ (∃ x, seekT x) ∧
-      ¬ (∀ x, seekM x → ¬ seekT x) :=
-  ⟨fun _ => True,fun x => x = true,fun _ => True.intro,⟨true,rfl⟩,
-    fun h => h true True.intro rfl⟩
-
--- 12 160–166 手段如何充当中项 把手段规定为“所有可能后果都合目的、且确能发生作用”的对象。能对每个起点预备这种手段，等价于已有某个手段类使两条前提同时成立。目的可以不拘泥于哪件特定工具。
-theorem adequateMeans (r s : X → X → Prop) (start goal : X → Prop) :
-    (∃ m, Means r s start m goal) ↔
-      (Enabled r start ∧ (∀ x y, start x → r x y →
-          (∃ z, s y z) ∧ (∀ z, s y z → goal z))) := by
+/-- GW 12, 157–159. The second conjunct follows Kant's clarification at AA V, 387–388. It states
+the joint demand, leaving open Hegel's further criticism about the truth of the principles. -/
+theorem objectivePrinciplesAndReflectiveMaxims :
+    ∀ (X : Type) (material mechanicallyPossible seekMechanism seekEnds : X → Prop), ¬((∀ (x : X),
+      (material x) → (mechanicallyPossible x)) ∧ (∃ (x : X), (material x) ∧ ¬mechanicallyPossible
+      x)) ∧ (((∀ (x : X), (material x) → (seekMechanism x)) ∧ (∃ (x : X), (material x) ∧ (seekEnds
+      x))) → (∃ (x : X), (material x) ∧ (seekMechanism x) ∧ (seekEnds x))) := by
+  intro X material possible mechanical final
   constructor
-  · rintro ⟨m,h⟩
-    exact ⟨h.available,fun x y hx a =>
-      ⟨h.effective y (h.suitable x y hx a),fun z => h.produces y z (h.suitable x y hx a)⟩⟩
-  · rintro ⟨a,h⟩
-    exact ⟨fun y => (∃ z, s y z) ∧ (∀ z, s y z → goal z),
-      a,h,fun _ t => t.1,fun _ z t => t.2 z⟩
+  · rintro ⟨all,x,m,no⟩
+    exact no (all x m)
+  · rintro ⟨all,x,m,ends⟩
+    exact ⟨x,m,all x m,ends⟩
 
--- 12 167–172 目的实现与手段保留 若每一项合目的的产品都再能作起点，那么产出和再开始属于同一过程。第169页房屋和钟表的使用耗损说明仅满足外在目的不能保证这一附加条件。
-theorem endAsBeginning {r s : X → X → Prop} {p m g : X → Prop}
-    (h : Means r s p m g) (renew : ∀ z, g z → p z) : Means r s p m p :=
-  ⟨h.available,h.suitable,h.effective,fun x y a b => renew y (h.produces x y a b)⟩
+/-- GW 12, 166. The comparison is made at the indicated time after enjoyment. The greater worth
+Hegel ascribes to the means also depends on his account of rationality preserving itself through
+externality. -/
+theorem thePloughAndTheEnjoymentItPrepares :
+    ∀ (X : Type) (prepares : X → X → Prop) (implement enjoyment remains : X → Prop) (plough : X),
+      (implement plough) → (∃ (x : X), (enjoyment x) ∧ (prepares plough x)) → (∀ (m x : X),
+      (implement m) → (enjoyment x) → (prepares m x) → (remains m) ∧ ¬remains x) → (∃ (x : X),
+      (enjoyment x) ∧ (prepares plough x) ∧ (remains plough) ∧ ¬remains x ∧ plough ≠ x) := by
+  intro X prepares implement enjoyment remains plough tool
+  rintro ⟨x,hx,forX⟩ lasts
+  obtain ⟨yes,no⟩ := lasts plough x tool hx forX
+  exact ⟨x,hx,forX,yes,no,fun h => no (h ▸ yes)⟩
 
--- 12 173–178 最坏的国家 让两个标准都具约束力，其中一个维系整体、另一个尚未满足。尚能以整体存在与每个方面都符合概念可以分离。选哪一项作维系条件不能由这个例子裁定。
-theorem leastAdequacy :
-    ∃ havePart : Bool → Prop, havePart true ∧ ¬ (∀ i, havePart i) :=
-  ⟨fun i => i = true,rfl,fun h => by have := h false; contradiction⟩
+/-- GW 12, 168–169. The second premise is restricted to the working parts in the house and clock
+examples. It concerns the use of an already produced object. -/
+theorem theUseAndWearOfTheFinishedObject :
+    ∀ (O C : Type) (part : C → O → Prop) (serves worn : C → Prop) (inUse : O → Prop), (∀ (x : O),
+      (inUse x) → (∃ (c : C), (part c x) ∧ (serves c))) → (∀ (c : C), (serves c) → (worn c)) → (∀
+      (x : O), (inUse x) → (∃ (c : C), (part c x) ∧ (serves c) ∧ (worn c)) ∧ ¬(∀ (c : C), (part c
+      x) → ¬worn c)) := by
+  intro O C part serves worn inUse function wear x use
+  obtain ⟨c,hc,works⟩ := function x use
+  have h := wear c works
+  exact ⟨⟨c,hc,works,h⟩,fun none => none c hc h⟩
 
--- 12 179–186 肢体与可分部分 取仍可分离的材料与依赖整体的职能为两项规定。若某情形下整体不再存在而材料留存，则在该情形下材料和肢体职能不能等价。逻辑生命的分析不替代自然生命研究。
-theorem organ (whole material role : X → Prop) (requires : ∀ x, role x → whole x)
-    (x : X) (part : material x) (broken : ¬ whole x) :
-    material x ∧ ¬ role x := ⟨part,fun h => broken (requires x h)⟩
+/-- GW 12, 175–176. The passage offers a limiting case without a scale. Recovering the positive
+conclusion from the two negative conditions uses classical reasoning. -/
+theorem theWorstStateWhileItStillExists :
+    ∀ (S : Type) (subsists someCorrespondence disintegrates : S → Prop), (∀ (s : S),
+      ¬someCorrespondence s → (disintegrates s)) → (∀ (s : S), (disintegrates s) → ¬subsists s) →
+      (∀ (s : S), (subsists s) → ¬disintegrates s ∧ (someCorrespondence s)) := by
+  intro S subsists someCorrespondence disintegrates split lost s h
+  have intact := fun breaks => lost s breaks h
+  exact ⟨intact,Classical.byContradiction (fun none => intact (split s none))⟩
 
--- 12 187–189 痛与自我维持 让同一个体在一项所需条件缺失时仍存续，经同化后重获所缺。模型能表达欠缺与自持同时存在，不能由欠缺本身推出这种分裂被感受到，更不能直接把痛还原为命题冲突。
-theorem lackAndReturn {p : X → Prop} {x y : X} (self : X → A)
-    (persist : self x = self y) (missing : ¬ p x) (restored : p y) :
-    x ≠ y ∧ ¬ ∃ judge : A → Prop, ∀ z, p z ↔ judge (self z) := by
-  constructor
-  · exact fun e => missing (e.symm ▸ restored)
-  · rintro ⟨judge,h⟩
-    apply missing
-    apply (h x).mpr
-    rw [persist]
-    exact (h y).mp restored
+/-- GW 12, 183–184. The separation premise concerns the relation of this part to this organism.
+The proof requires no claim about the loss of the organism as a whole. -/
+theorem aLimbSeparatedFromTheLivingIndividual :
+    ∀ (L O : Type) (limbOf within separatedFrom : L → O → Prop) (mechanical chemical : L → Prop),
+      (∀ (l : L) (o : O), (limbOf l o) → (within l o)) → (∀ (l : L) (o : O), (separatedFrom l o) →
+      ¬within l o ∧ (mechanical l) ∧ (chemical l)) → (∀ (l : L) (o : O), (separatedFrom l o) →
+      ¬limbOf l o ∧ (mechanical l) ∧ (chemical l)) := by
+  intro L O limb within separated mechanical chemical need leaves l o h
+  obtain ⟨gone,relations⟩ := leaves l o h
+  exact ⟨fun functioning => gone (need l o functioning),relations⟩
 
--- 12 189–192 繁衍的双重结果 将另一个个体作为对象，并保证代际同属，每一轮都能如此，仍可能完全没有以类自身为对象的活动。反例保留两个类和每类两个可交替的个体，区分成员之间的关系与对类的关系。
-theorem repetitionWithoutSelfKnowledge :
-    ∃ (kind : Bool × Bool → Bool) (other : Bool × Bool → Bool × Bool)
-      (object : Bool → Bool → Prop),
-      (∀ x, other x ≠ x ∧ kind (other x) = kind x) ∧
-      (∀ a, ∃ x, kind x = a) ∧ (∀ a, ¬ object a a) := by
-  refine ⟨Prod.fst,fun x => (x.1,!x.2),fun _ _ => False,?_,fun a => ⟨(a,true),rfl⟩,fun _ h => h⟩
-  rintro ⟨a,b⟩
-  cases a <;> cases b <;> exact ⟨by decide,rfl⟩
+/-- GW 12, 187–188. Division, continued identity and feeling concern one living subject. Hegel's
+description of contradiction is represented through these relations. -/
+theorem painAsFeltDivision :
+    ∀ (L D : Type) (division endures feels pain : L → D → Prop) (impulse : L → Prop), (∀ (l : L)
+      (d : D), (division l d) → (endures l d) → (feels l d) → (pain l d)) → (∀ (l : L) (d : D),
+      (pain l d) → (impulse l)) → (∀ (l : L), (∃ (d : D), (division l d) ∧ (endures l d) ∧ (feels
+      l d)) → (∃ (d : D), (division l d) ∧ (endures l d) ∧ (pain l d)) ∧ (impulse l)) := by
+  intro L D division endures feels pain impulse character starts l
+  rintro ⟨d,split,kept,felt⟩
+  have hurts := character l d split kept felt
+  exact ⟨⟨d,split,kept,hurts⟩,starts l d hurts⟩
 
--- 12 191–199 作为对象的普遍者 一种可检验的补充读法。若对象化经同属替换保持不变，即它能在类上良定义，又确实把任一成员引向同属者，则类上的活动恰为自相关。旧证明只给出成员延续。此处还未由延续推出替换无关，更未把数学上的自相关当成精神。
-theorem genusReflexivity (kind : X → A) (view : X → X) (act : A → A)
-    (represented : ∀ a, ∃ x, kind x = a)
-    (descend : ∀ x, act (kind x) = kind (view x)) :
-    (∀ a, act a = a) ↔ (∀ x, kind (view x) = kind x) := by
-  constructor
-  · exact fun h x => (descend x).symm.trans (h _)
-  · intro h a
-    obtain ⟨x,rfl⟩ := represented a
-    exact (descend x).trans (h x)
+/-- GW 12, 190–191. Here germOf concerns individuality in the undeveloped form of the germ. The
+formulation takes the first aspect of Hegel's account on page 191. -/
+theorem generationAndTheReturnToImmediacy :
+    ∀ (G S L : Type) (generates : G → S → Prop) (germOf : S → L → Prop) (member : L → G → Prop)
+      (immediate : L → Prop), (∀ (g : G) (s : S), (generates g s) → (∃ (l : L), (germOf s l) ∧
+      (member l g))) → (∀ (s : S) (l : L), (germOf s l) → (immediate l)) → (∀ (g : G), (∃ (s : S),
+      (generates g s)) → (∃ (l : L), (member l g) ∧ (immediate l) ∧ (∃ (s : S), (generates g s) ∧
+      (germOf s l)))) := by
+  intro G S L generates germOf member immediate production form g
+  rintro ⟨s,h⟩
+  obtain ⟨l,ofL,belongs⟩ := production g s h
+  exact ⟨l,belongs,form s l ofL,s,h,ofL⟩
+
+/-- GW 12, 191–192. The second premise states the identification in the opening of the chapter on
+cognition. Internal distinction is recorded as a relation, compatible here with the identity of
+the concept. -/
+theorem theConceptAsItsOwnObject :
+    ∀ (C : Type) (distinguished objectOf : C → C → Prop) (knowing universal : C → Prop), (∀ (c :
+      C), (knowing c) → (∃ (d : C), (distinguished c d) ∧ (universal d))) → (∀ (c d : C), (knowing
+      c) → (distinguished c d) → (universal d) → (objectOf c d) ∧ d = c) → (∀ (c : C), (knowing c)
+      → (objectOf c c) ∧ (universal c) ∧ (∃ (d : C), (distinguished c d) ∧ (objectOf c d) ∧
+      (universal d))) := by
+  intro C distinguished objectOf knowing universal distinction reflection c h
+  obtain ⟨d,dist,u⟩ := distinction c h
+  obtain ⟨obj,same⟩ := reflection c d h dist u
+  exact ⟨same ▸ obj,same ▸ u,d,dist,obj,u⟩
 
 end PhilosophyLean.HegelLogic.Mediation
 
 namespace PhilosophyLean.HegelLogic.Mediation
-open PhilosophyLean.HegelLogic
-variable {X I A B : Type}
 
--- 12 199–204 分析与关系 从整体转到部分，如果“整体”已经按有组成者来识别，关系就在前提中。只知道同一批东西各有组成者，还不能指定哪一个是它的部分。
-theorem analysisLosesLink :
-    ∃ a b : Bool → Bool → Prop,
-      (∀ x, (∃ y, a x y) ↔ (∃ y, b x y)) ∧ a true true ∧ ¬ b true true :=
-  ⟨fun x y => x = y,fun x y => (!x) = y,
-    fun x => ⟨fun _ => ⟨!x,rfl⟩,fun _ => ⟨x,rfl⟩⟩,rfl,by decide⟩
+/-! ## 分析和综合，善的理念与绝对理念 -/
+
+/-- GW 12, 202–204. Analysis is read here as the development of a determination in the object,
+with its abstract form supplied in knowing. The two attributions therefore concern different
+aspects of one result. -/
+theorem theTwoMomentsOfAnalysis :
+    ∀ (O D F : Type) (analysis : O → D → F → Prop) (belongs : D → O → Prop) (abstracted : D → F →
+      Prop) (inKnowing : F → Prop), (∀ (o : O) (d : D) (f : F), (analysis o d f) → (belongs d o) ∧
+      (abstracted d f)) → (∀ (d : D) (f : F), (abstracted d f) → (inKnowing f)) → (∀ (o : O) (d :
+      D), (∃ (f : F), (analysis o d f)) → (belongs d o) ∧ (∃ (f : F), (analysis o d f) ∧
+      (inKnowing f))) := by
+  intro O D F analysis belongs abstracted inKnowing extracts form o d
+  rintro ⟨f,h⟩
+  obtain ⟨obj,abs⟩ := extracts o d f h
+  exact ⟨obj,f,h,form d f abs⟩
 
 def countOn (x : Nat) : Nat → Nat
   | 0 => x
   | n+1 => Nat.succ (countOn x n)
 
--- 12 205–208 五加七的续数 用同一后继操作从任意数续数，归纳证明与通常加法一致，再化简五加七。这支持黑格尔所说的操作连续性。用递归定义加法本身不能裁决康德问题中数的表象如何给出。
+/-- GW 12, 205–207. Counting on by n successive units from x yields x plus n. In particular,
+counting seven more units from five yields twelve. -/
 theorem countContinuously :
     (∀ x n, countOn x n = x + n) ∧ countOn 5 7 = 12 := by
   refine ⟨?_,rfl⟩
@@ -7880,157 +7606,182 @@ theorem countContinuously :
   | zero => rfl
   | succ n h => exact congrArg Nat.succ h
 
--- 12 209–214 耳垂、坏的样本和定义 一项标志可精确划分全部已观察者，同时在未观察的同类上缺失。类的判定若独立于该标志，坏样本就反驳以此作定义。这里取原文耳垂例的逻辑角色，不承认其为经验定律。
-theorem badExemplar (kind tested : X → Prop) (x : X) (h : kind x) (n : ¬ tested x) :
-    ∃ mark : X → Prop, (∀ y, tested y → (kind y ↔ mark y)) ∧
-      (∀ y, mark y → kind y) ∧ kind x ∧ ¬ mark x :=
-  ⟨fun y => kind y ∧ tested y,
-    fun _ t => ⟨fun a => ⟨a,t⟩,And.left⟩,fun _ a => a.1,h,fun z => n z.2⟩
+/-- GW 12, 212–213. The mark is the earlobe in Hegel's report of Blumenbach. The result concerns
+distinction by a mark. The required explanation from the whole constitution is a further demand. -/
+theorem aDistinctiveMarkInTheDefinitionOfMan :
+    ∀ (X : Type) (animal human mark : X → Prop), (∀ (x : X), (human x) → (animal x) ∧ (mark x)) →
+      (∀ (x : X), (animal x) → ¬human x → ¬mark x) → (∀ (x : X), (human x) ↔ (animal x) ∧ (mark
+      x)) := by
+  intro X animal human mark common absent x
+  exact ⟨common x,fun h => Classical.byContradiction (fun other => absent x h.1 other h.2)⟩
 
--- 12 215–219 同一属允许两套划分 依对象的两种规定分别划分，每套都能通过穷尽、归属与排他检验，却把同一对对象分别看成同种与异种。由形式规则还选不出与生命活动相关的那一项。
-theorem rivalDivisions :
-    ∃ p q : Bool → Bool × Bool → Prop,
-      Division (fun _ => True) p ∧ Division (fun _ => True) q ∧
-      ∃ x y, (∃ i, p i x ∧ p i y) ∧ ¬ ∃ i, q i x ∧ q i y := by
-  have d (f : Bool × Bool → Bool) : Division (fun _ => True) (fun i x => f x = i) :=
-    ⟨fun x _ => ⟨_,rfl⟩,fun _ _ _ => True.intro,fun _ _ _ a b => a.symm.trans b⟩
-  refine ⟨_,_,d Prod.fst,d Prod.snd,(true,true),(true,false),⟨true,rfl,rfl⟩,?_⟩
-  rintro ⟨i,a,b⟩
-  have no : true = false := a.trans b.symm
-  contradiction
+/-- GW 12, 218–219. Species are the objects of classification. The argument concerns the
+predicament of a classification based on one empirical mark. -/
+theorem aNewSpeciesAndTheEarlierGenericMark :
+    ∀ (X : Type) (oldGenus revisedGenus mark : X → Prop) (s : X), (∀ (x : X), (oldGenus x) → (mark
+      x)) → ¬mark s → ¬oldGenus s ∧ ((revisedGenus s) → ¬(∀ (x : X), (revisedGenus x) → (mark x))
+      ∧ ¬(∀ (x : X), (revisedGenus x) ↔ (oldGenus x))) := by
+  intro X old revised mark s required lacks
+  have out := fun h => lacks (required s h)
+  exact ⟨out,fun included => ⟨fun all => lacks (all s included),fun same => out ((same s).mp included)⟩⟩
 
--- 12 220–225 从全等到实在定义 已知一些要素足以确定其余要素，等价于存在从前者恢复后者的规则。这一等价不选定具体的边角方程，也不证明某种辅助作图是唯一的。这里只分析两种定理要求的区别。
-theorem recovery (given : X → A) (remaining : X → B) (fallback : B) :
-    (∀ x y, given x = given y → remaining x = remaining y) ↔
-    (∃ recover : A → B, ∀ x, recover (given x) = remaining x) := by
-  constructor
-  · intro h
-    let _ := Classical.propDecidable
-    refine ⟨fun a => if e : ∃ x, given x = a then remaining (Classical.choose e) else fallback,?_⟩
-    intro x
-    have e : ∃ z, given z = given x := ⟨x,rfl⟩
-    dsimp only
-    rw [dif_pos e]
-    exact h _ _ (Classical.choose_spec e)
-  · rintro ⟨f,h⟩ x y e
-    exact (h x).symm.trans ((congrArg f e).trans (h y))
+/-- GW 12, 222–224. The geometrical theorem and the correspondence of parts are explicit premises.
+The result isolates the dependence that Hegel reads through the construction. -/
+theorem theDeterminingPartsOfTheTriangle :
+    ∀ (T L A : Type) (sideOne sideTwo base : T → L) (included left right : T → A) (congruent : T →
+      T → Prop), (∀ (x y : T), (sideOne x) = (sideOne y) → (sideTwo x) = (sideTwo y) → (included
+      x) = (included y) → (congruent x y)) → (∀ (x y : T), (congruent x y) → (base x) = (base y) ∧
+      (left x) = (left y) ∧ (right x) = (right y)) → (∀ (x y : T), (sideOne x) = (sideOne y) →
+      (sideTwo x) = (sideTwo y) → (included x) = (included y) → (base x) = (base y) ∧ (left x) =
+      (left y) ∧ (right x) = (right y)) := by
+  intro T L A one two base included left right congruent criterion parts x y s t angle
+  exact parts x y (criterion x y s t angle)
 
--- 12 226–230 理论预选的经验 令被采纳的记录恰好是合乎理论的那些。此时全部入选者都支持理论，在逻辑上总能得到，同时仍可有实际反例。这样重新排列根据和后果不会证成理论。
-theorem selectedEvidence (recorded fits : X → Prop) (x : X) (a : recorded x) (b : ¬ fits x) :
-    (∀ y, recorded y ∧ fits y → fits y) ∧ ¬ (∀ y, recorded y → fits y) :=
-  ⟨fun _ h => h.2,fun h => b (h x a)⟩
+/-- GW 12, 227–228. The restriction is on the presentation of aspects of a single concrete
+experience. The premise of a recalcitrant aspect is conditional. -/
+theorem theSideOfExperienceAdmittedByTheTheory :
+    ∀ (E D : Type) (belongs shown : E → D → Prop) (fits : D → Prop), (∀ (e : E) (d : D), (shown e
+      d) → (fits d)) → (∀ (e : E), (∃ (d : D), (belongs e d) ∧ ¬fits d) → (∃ (d : D), (belongs e
+      d) ∧ ¬shown e d ∧ ¬fits d) ∧ ¬(∀ (d : D), (belongs e d) → (shown e d))) := by
+  intro E D belongs shown fits restriction e
+  rintro ⟨d,h,no⟩
+  have omitted := fun yes => no (restriction e d yes)
+  exact ⟨⟨d,h,omitted,no⟩,fun all => omitted (all d h)⟩
 
--- 12 231–233 善的冲突 两个特殊目的都各有一种能达成的结果，并非有一个结果可以兼得。此处不从形式上的冲突裁决应牺牲哪种善。
-theorem conflictOfEnds :
-    ∃ g : Bool → Bool → Prop, (∀ aim, ∃ x, g aim x) ∧ ¬ ∃ x, ∀ aim, g aim x := by
-  refine ⟨Eq,fun a => ⟨a,rfl⟩,?_⟩
-  rintro ⟨x,h⟩
-  have no := (h false).trans (h true).symm
-  contradiction
+/-- GW 12, 232–233. The exclusion premise specifies the strong case of collision. The possibility
+mentioned by Hegel is taken conditionally and no ranking of goods is supplied. -/
+theorem collisionAmongParticularGoods :
+    ∀ (P W : Type) (good : P → Prop) (realized : P → W → Prop) (conflicts : P → P → Prop), (∀ (p q
+      : P) (w : W), (conflicts p q) → (realized q w) → ¬realized p w) → (∀ (p q : P), (good p) →
+      (good q) → (conflicts p q) → (∃ (w : W), (realized q w)) → (∃ (w : W), (realized q w) ∧
+      ¬realized p w) ∧ ¬(∃ (w : W), ∀ (r : P), (good r) → (realized r w))) := by
+  intro P W good realized conflicts excludes p q hp hq conflict
+  rintro ⟨w,h⟩
+  exact ⟨⟨w,h,excludes p q w conflict h⟩,fun ⟨v,all⟩ => excludes p q v conflict (all q hq) (all p hp)⟩
 
--- 12 233–236 执行后仍重复应当 若行动已经满足要求，事后仍判断有一项未实现，则对该项的认识必不准确。这是认识纠正意志立场的局部条件，未由应当预断行动已经成功。
-theorem unacknowledged (need : I → Prop) (present known : X → I → Prop)
-    (x : X) (done : Complete need present x) (doubt : ¬ Complete need known x) :
-    ∃ i, need i ∧ present x i ∧ ¬ known x i := by
-  apply Classical.byContradiction
-  intro no
-  exact doubt (fun i h => Classical.byContradiction fun n => no ⟨i,h,done i h,n⟩)
+/-- GW 12, 234–235. The starting view treats the purpose as still unrealized. Appearance to the
+acting subject is kept distinct from the actuality of execution. -/
+theorem repeatingThePresuppositionAfterAction :
+    ∀ (P : Type) (executed initialView forgottenChange appearsIsolated : P → Prop), (∀ (p : P),
+      (executed p) → (initialView p) → (forgottenChange p)) → (∀ (p : P), (executed p) →
+      (initialView p) → (appearsIsolated p)) → (∀ (p : P), (executed p) → ((initialView p) →
+      (forgottenChange p) ∧ (appearsIsolated p)) ∧ (¬forgottenChange p → ¬initialView p)) := by
+  intro P done starting forgot isolated source effect p h
+  exact ⟨fun view => ⟨source p h view,effect p h view⟩,fun retained view => retained (source p h view)⟩
 
-/-- 给出起点和内部承接规则。可导内容仅由起点和有限次承接生成。 -/
-inductive Arises (rule : X → X → Prop) (start : X) : X → Prop
-  | first : Arises rule start start
-  | follows {x y : X} : Arises rule start x → rule x y → Arises rule start y
+/-- GW 12, 241–242. The production of a further determination and its efficacy are premises. Using
+one determination in both roles records the passage's account of the analytic and synthetic
+moments. -/
+theorem theFurtherDeterminationOfTheInitialUniversal :
+    ∀ (U D : Type) (initial : U → Prop) (further immanent : U → D → Prop) (appearsOtherThrough : U
+      → D → Prop), (∀ (u : U), (initial u) → (∃ (d : D), (further u d))) → (∀ (u : U) (d : D),
+      (further u d) → (immanent u d)) → (∀ (u : U) (d : D), (further u d) → (immanent u d) →
+      (appearsOtherThrough u d)) → (∀ (u : U), (initial u) → (∃ (d : D), (further u d) ∧ (immanent
+      u d) ∧ (appearsOtherThrough u d))) := by
+  intro U D initial further immanent other progress find shows u h
+  obtain ⟨d,hd⟩ := progress u h
+  have inner := find u d hd
+  exact ⟨d,hd,inner,shows u d hd inner⟩
 
--- 12 236–242 从方法到内容 对给定承接规则，逐步产生的内容恰好是每个含起点且经承接仍封闭的范围都得包含的内容。如此可排除从某个预选结果表偷加内容。规则本身仍是参数，绝对方法所要求的自行规定尚多一步。
-theorem internalContent (rule : X → X → Prop) (start y : X) :
-    Arises rule start y ↔
-      ∀ p : X → Prop, p start → (∀ a b, p a → rule a b → p b) → p y := by
-  constructor
-  · intro d p init step
-    induction d with
-    | first => exact init
-    | follows _ t ih => exact step _ _ ih t
-  · exact fun h => h (Arises rule start) .first (fun _ _ a b => .follows a b)
+/-- GW 12, 244–245. The premise about retention is Hegel's substantive claim. Being retained in
+the result is distinguished from the first determination as it stood originally. -/
+theorem theOtherOfThisFirstDetermination :
+    ∀ (X D : Type) (otherOf : X → X → Prop) (determination retained : X → D → Prop) (mediated : X
+      → Prop), (∀ (x y : X), (otherOf y x) → (mediated y)) → (∀ (x y : X) (d : D), (otherOf y x) →
+      (determination x d) → (retained y d)) → (∀ (x y : X), (otherOf y x) → (∃ (d : D),
+      (determination x d)) → (mediated y) ∧ (∃ (d : D), (determination x d) ∧ (retained y d)) ∧
+      ¬(∀ (d : D), ¬retained y d)) := by
+  intro X D other determination retained mediated relation keep x y op
+  rintro ⟨d,h⟩
+  have saved := keep x y d op h
+  exact ⟨relation x y op,⟨d,h,saved⟩,fun empty => empty d saved⟩
 
--- 12 242–245 第一个否定的内容 若能由“他者”确定它是谁的他者，那么两种不同的起点不能都落入同一空结果。反向也成立，只要起点可区分，便能在结果上恢复起点。恢复只关涉来源，不能代替原文关于否定的规定。
-theorem determinateOther (neg : X → A) (base : X) :
-    (∀ x y, neg x = neg y → x = y) ↔ (∃ fromWhat : A → X, ∀ x, fromWhat (neg x) = x) :=
-  recovery neg id base
+/-- GW 12, 245–248. The return to immediacy and the gathering of both moments are stated as
+premises of this reconstruction. Unity is expressed as a relation of the result to each moment. -/
+theorem theSecondNegationAndTheTwoMoments :
+    ∀ (X : Type) (negativeOf unifies : X → X → Prop) (mediating immediate : X → Prop), (∀ (m a :
+      X), (negativeOf m a) → (mediating m)) → (∀ (r m : X), (negativeOf r m) → (mediating m) →
+      (immediate r)) → (∀ (a m r : X), (negativeOf m a) → (negativeOf r m) → (unifies r a) ∧
+      (unifies r m)) → (∀ (a m r : X), (negativeOf m a) → (negativeOf r m) → (immediate r) ∧
+      (unifies r a) ∧ (unifies r m)) := by
+  intro X negative unifies mediating immediate middle restores together a m r first second
+  exact ⟨restores r m second (middle m a first),together a m r first second⟩
 
--- 12 245–248 两次否定与保留 如果把第二个否定严格读成第一个变换的逆向复原，且每次都保留所有规定，则第一步无从获得新规定。这使两次翻转的图式和有内容的返回分开，三或四的计数不改变问题。
-theorem involutionStalls (neg : X → X) (p : X → I → Prop)
-    (back : ∀ x, neg (neg x) = x) (keep : ∀ x i, p x i → p (neg x) i) :
-    ∀ x, SameContent (p x) (p (neg x)) := by
-  intro x i
-  refine ⟨keep x i,fun h => ?_⟩
-  have r := keep _ _ h
-  rw [back] at r
-  exact r
+/-- GW 12, 248–250. The second premise concerns the simple self-relation of the result in the
+absolute method. Can begin marks a capacity, as on page 248. -/
+theorem aDerivedContentAsANewBeginning :
+    ∀ (X : Type) (resultOf : X → X → Prop) (simple canBegin derived : X → Prop), (∀ (r a : X),
+      (resultOf r a) → (simple r) ∧ (derived r)) → (∀ (r : X), (simple r) → (canBegin r)) → (∀ (a
+      : X), (∃ (r : X), (resultOf r a)) → (∃ (r : X), (resultOf r a) ∧ (canBegin r) ∧ (simple r) ∧
+      (derived r))) := by
+  intro X resultOf simple canBegin derived form opens a
+  rintro ⟨r,h⟩
+  obtain ⟨s,d⟩ := form r a h
+  exact ⟨r,h,opens r s,s,d⟩
 
--- 12 248–250 结果可作新起点 由某一步已得结果另起一段，其每个可导项都属于原起点所展开的内容。若第二段还能推回起点，两处可导的范围便完全相同。这不要求各时点已经明说的内容相同。
-theorem newBeginning {r : X → X → Prop} {x y : X} (forward : Arises r x y) :
-    (∀ z, Arises r y z → Arises r x z) ∧
-    ((∀ z, Arises r x z ↔ Arises r y z) ↔ Arises r y x) := by
-  have expand {a b : X} (start : Arises r a b) (z : X) (d : Arises r b z) : Arises r a z :=
-    (internalContent _ _ _).mp d _ start (fun _ _ u v => .follows u v)
-  exact ⟨expand forward,fun h => (h x).mp .first,
-    fun back z => ⟨expand back z,expand forward z⟩⟩
+/-- GW 12, 251–253. The premises articulate Hegel's account of a member of the system. The
+conclusion and beginning relations share a content without imposing an external succession rule. -/
+theorem eachScienceShowsItsSuccessorInItsConclusion :
+    ∀ (S C : Type) (conclusion beginning : S → C → Prop) (returnsToStart : C → S → Prop), (∀ (s :
+      S) (c : C), (conclusion s c) → (returnsToStart c s)) → (∀ (s : S) (c : C), (conclusion s c)
+      → (returnsToStart c s) → (∃ (t : S), (beginning t c))) → (∀ (s : S), (∃ (c : C), (conclusion
+      s c)) → (∃ (c : C) (t : S), (conclusion s c) ∧ (returnsToStart c s) ∧ (beginning t c))) := by
+  intro S C conclusion beginning returns back opens s
+  rintro ⟨c,h⟩
+  have r := back s c h
+  obtain ⟨t,b⟩ := opens s c h r
+  exact ⟨c,t,h,r,b⟩
 
--- 12 250–252 奠基和充实可以同时成立 两个环节互可导出，都能导出同一范围，而第二处明说了第一处未说的规定。对读旧定理 returnCannotErase，这里把向后奠基与沿前进方向保留内容分成两种关系。
-theorem foundedAndEnriched :
-    ∃ (r : Bool → Bool → Prop) (p : Bool → Bool → Prop),
-      Arises r false true ∧ Arises r true false ∧
-      (∀ z, Arises r false z ↔ Arises r true z) ∧
-      (∀ i, p false i → p true i) ∧ Difference (p true) (p false) := by
-  let r := fun x y : Bool => x ≠ y
-  have f : Arises r false true := .follows .first (by decide)
-  have b : Arises r true false := .follows .first (by decide)
-  exact ⟨r,fun x i => i = false ∨ x = true,f,b,(newBeginning f).2.mpr b,
-    fun _ _ => Or.inr rfl, true,Or.inr rfl,by decide⟩
-
--- 12 252–253 自由放出与普通过渡 即使起点和终点互为根据，外在领域里仍可分别配以相同或不同的关系，两种配法都允许从外在者回到同一逻辑内容。因此从逻辑闭合及可回读性不能唯一得出时空如何规定。原文自己也把这里与通常的过渡分开。
-theorem releaseUnderdetermined (r : X → X → Prop) (x y : X)
-    (f : Arises r x y) (b : Arises r y x) :
-    (∀ z, Arises r x z ↔ Arises r y z) ∧
-      ∃ (emit : X → X × Bool) (readBack : X × Bool → X)
-        (s t : X × Bool → X × Bool → Prop),
-        (∀ a, readBack (emit a) = a) ∧
-        (∀ a c, (∃ u v, readBack u = a ∧ readBack v = c ∧ s u v) ↔ Arises r a c) ∧
-        (∀ a c, (∃ u v, readBack u = a ∧ readBack v = c ∧ t u v) ↔ Arises r a c) ∧ s ≠ t := by
-  refine ⟨(newBeginning f).2.mpr b,fun a => (a,false),Prod.fst,
-    fun u v => Arises r u.1 v.1,fun u v => Arises r u.1 v.1 ∧ u.2 = v.2,fun _ => rfl,?_,?_,?_⟩
-  · intro a c
-    exact ⟨fun ⟨_,_,e,d,h⟩ => e ▸ d ▸ h,fun h => ⟨(a,false),(c,false),rfl,rfl,h⟩⟩
-  · intro a c
-    exact ⟨fun ⟨_,_,e,d,h⟩ => e ▸ d ▸ h.1,fun h => ⟨(a,false),(c,false),rfl,rfl,h,rfl⟩⟩
-  · intro e
-    have d := congrFun (congrFun e (x,true)) (x,false)
-    have h : Arises r x x ∧ true = false := d.mp Arises.first
-    exact Bool.noConfusion h.2
+/-- GW 12, 252–253. The connection between freedom and this form of externality is an explicit
+premise from page 253. The passage treats the determination as a free release, distinct from the
+earlier transition of the subjective concept to objectivity. -/
+theorem natureAsTheFreelyReleasedIdea :
+    ∀ (I : Type) (absoluteIdea free inImmediateBeing totality nature externalInSpaceAndTime : I →
+      Prop), (∀ (i : I), (absoluteIdea i) → (free i) ∧ (totality i)) → (∀ (i : I), (totality i) →
+      (inImmediateBeing i) → (nature i)) → (∀ (i : I), (free i) → (nature i) →
+      (externalInSpaceAndTime i)) → (∀ (i : I), (absoluteIdea i) → (inImmediateBeing i) → (nature
+      i) ∧ (totality i) ∧ (externalInSpaceAndTime i)) := by
+  intro I idea free immediate totality nature external constitution form release i h being
+  obtain ⟨liberty,all⟩ := constitution i h
+  have n := form i all being
+  exact ⟨n,all,release i liberty n⟩
 
 end PhilosophyLean.HegelLogic.Mediation
 
 namespace PhilosophyLean.HegelLogic.Mediation
-open PhilosophyLean.HegelLogic
-variable {X A : Type}
 
--- GW 12，271–280 页附稿。若每一可达状态皆有后继，就能走完任给的有限步数。这是充分条件。附稿 274 页以静止为重新开始，本文 150 页的中性产物可供对读。
-theorem restAndRenewal {x : X} {r : X → X → Prop} (renew : ∀ y, Arises r x y → ∃ z, r y z) :
-    ∀ n, ∃ y, Rounds r n x y ∧ Arises r x y := by
-  intro n
-  induction n with
-  | zero => exact ⟨x,rfl,.first⟩
-  | succ n h =>
-    obtain ⟨y,path,a⟩ := h
-    obtain ⟨z,b⟩ := renew y a
-    exact ⟨z,⟨y,path,b⟩,.follows a b⟩
+/-! ## GW 12 所收附稿
 
--- 12 299–309 附稿的玫瑰和彗星 限在给定主词范围内的普遍谓词确能和主词换位，删去这个范围便失效。玫瑰例中“有色”的范围和彗星例中“这个”担负的普遍性须分开。一个返回的彗星仍只给特称见证。
-theorem limitedConversion (subject predicate : X → Prop) (h : ∀ x, subject x → predicate x)
-    (wider : ∃ x, predicate x ∧ ¬ subject x) :
-    (∀ x, subject x ↔ (predicate x ∧ subject x)) ∧ ¬ ∀ x, predicate x → subject x := by
-  obtain ⟨x,a,b⟩ := wider
-  exact ⟨fun y => ⟨fun p => ⟨h y p,p⟩,And.right⟩,fun k => b (k x a)⟩
+第 259–298 页论机械性、化学性、有机体和认识。第 299 页起另收论推论的附稿。
+两处都按附稿的上下文读。1816 年书末放出自然的段落止于第 253 页。 -/
+
+/-- GW 12, 273–274. This is the specific rest in which the process sustains itself in the
+manuscript printed as a supplement on pages 259–298. The claim concerns the character of the
+activity. -/
+theorem theRestInWhichTheProcessMaintainsItself :
+    ∀ (X : Type) (organic outward selfMaintenance essentialRest recommencement : X → Prop), (∀ (x
+      : X), (organic x) → (outward x) → (selfMaintenance x) ∧ (essentialRest x)) → (∀ (x : X),
+      (essentialRest x) → (recommencement x)) → (∀ (x : X), (organic x) → (outward x) →
+      (selfMaintenance x) ∧ (essentialRest x) ∧ (recommencement x)) := by
+  intro X organic outward maintenance rest begins relation renews x live moves
+  obtain ⟨kept,still⟩ := relation x live moves
+  exact ⟨kept,still,renews x still⟩
+
+/-- GW 12, 299–300, 309. Rose ranges over the subject of this example. Particular conversion adds
+an explicit existence condition. The comet on page 309 belongs to the later discussion of
+induction. -/
+theorem theRoseAndTheDeterminationOfColour :
+    ∀ (X : Type) (rose red coloured : X → Prop), (∀ (x : X), (rose x) → (red x)) → (∀ (x : X),
+      (red x) → (coloured x)) → (∀ (x : X), (rose x) → (coloured x)) ∧ (∀ (x : X), (rose x) ↔
+      (rose x) ∧ (red x) ∧ (coloured x)) ∧ ((∃ (x : X), (rose x)) → (∃ (x : X), (coloured x) ∧
+      (rose x))) := by
+  intro X rose red coloured minor major
+  constructor
+  · exact fun x h => major x (minor x h)
+  · constructor
+    · exact fun x => ⟨fun h => ⟨h,minor x h,major x (minor x h)⟩,fun h => h.1⟩
+    · rintro ⟨x,h⟩
+      exact ⟨x,major x (minor x h),h⟩
 
 end PhilosophyLean.HegelLogic.Mediation
 
@@ -8154,120 +7905,113 @@ theorem theFormThatConstitutesContent :
 end PhilosophyLean.HegelEncyclopedia.Essence
 
 namespace PhilosophyLean.HegelLogic.Comparison
-open PhilosophyLean.HegelLogic.RealMeasure
-universe u v w
-variable {A B I : Type}
 
-/- GW 11，258–260、270–271。若不许有两个完全相同的东西，所需的是
-   比较的根据合起来足以分开任意两项。这与同一物等于自身可以同真。 -/
-def Agrees (f : I → A → B) (x y : A) := ∀ i, f i x = f i y
+/-! ## 同一、差异、比较和对立 -/
 
-theorem determined (f : I → A → B) :
-    (∀ x, Agrees f x x) ∧
-    ((∀ x y, Agrees f x y → x=y) ↔ (∀ x y, x≠y → ∃ i, f i x ≠ f i y)) := by
-  refine ⟨fun _ _ => rfl,⟨?_,?_⟩⟩
-  · intro h x y diff
-    exact Classical.byContradiction fun no => diff (h x y fun i =>
-      Classical.byContradiction fun ne => no ⟨i,ne⟩)
-  · intro h x y same
-    exact Classical.byContradiction fun ne => (h x y ne).elim (fun i k => k (same i))
+/-- GW 11, 241–242, 260–261. The proof uses the earlier account of abstraction. An independently
+existing remainder differs from the retention of a determination as a moment. -/
+theorem identityProducedWithinReflection :
+    ∀ (D : Type) (given removed retainedInUnity standsOutside sublatesItself : D → Prop), (∀ (d :
+      D), (given d) → (removed d)) → (∀ (d : D), (removed d) → ¬retainedInUnity d ∧ (standsOutside
+      d)) → (∃ (d : D), (given d)) → (∀ (d : D), (sublatesItself d) → ¬standsOutside d) → (∃ (d :
+      D), (given d) ∧ (standsOutside d) ∧ ¬sublatesItself d) ∧ ¬(∀ (d : D), (given d) →
+      (sublatesItself d)) := by
+  intro D given removed inside outside sublates all moved found noOutside
+  obtain ⟨d,hd,out,_⟩ := (PhilosophyLean.HegelLogic.RealMeasure.abstractionRemovesOnlyRelatively
+    D given removed inside outside all moved found).2
+  have notSelf := fun h => noOutside d h out
+  exact ⟨⟨d,hd,out,notSelf⟩,fun every => notSelf (every d hd)⟩
 
-/- 第260–262页。重用前章的关系性返回。以排斥列相同试释同一。
-   这种同一对单项的返回恰有双向包含的内容，单向不足。 -/
-def inside (R : A → B → Prop) (x y : A) := back R (fun z => z=x) y
+/-- GW 11, 266. The same respect appears on both sides of the comparison. This is one form of
+determinate difference, not a reduction of absolute difference to comparison. -/
+theorem differenceInACommonRespect :
+    ∀ (X R : Type) (has : X → R → Prop) (x y : X), (∃ (r : R), (has x r) ∧ ¬has y r) → x ≠ y ∧ (∃
+      (r : R), ¬((has x r) ↔ (has y r))) := by
+  intro X R has x y h
+  obtain ⟨r,hx,hy⟩ := h
+  exact ⟨fun e => hy (e ▸ hx),⟨r,fun h => hy (h.mp hx)⟩⟩
 
-theorem oneDirection (R : A → B → Prop) (x y : A) :
-    inside R x y ↔ ∀ b, R x b → R y b := by
+/-- GW 11, 262, 266. The premises carry the two applications on pages 262 and 266. The relation of
+being a moment records a role in reflection. It is not strict inclusion of parts. -/
+theorem identityAsWholeAndMoment :
+    ∀ (D : Type) (reflects whole : D → Prop) (momentOf otherMoment : D → D → Prop) (identity
+      difference : D), (∀ (x : D), (reflects x) → (whole x) ∧ (momentOf x x)) → (∀ (x y : D),
+      (whole x) → (otherMoment x y) → (momentOf y x)) → (reflects identity) → (reflects
+      difference) → (otherMoment identity difference) → (otherMoment difference identity) →
+      ((whole identity) ∧ (momentOf identity identity) ∧ (momentOf difference identity)) ∧ ((whole
+      difference) ∧ (momentOf difference difference) ∧ (momentOf identity difference)) := by
+  intro D reflection whole inWhole other identity difference self contains i d id di
+  have a := self identity i
+  have b := self difference d
+  exact ⟨⟨a.1,a.2,contains _ _ a.1 id⟩,⟨b.1,b.2,contains _ _ b.1 di⟩⟩
+
+/-- GW 11, 261–262. This is the act of distinguishing within identity described in the passage.
+The last premise makes explicit the dependence that supports Hegel's inference from cancellation
+of the other to cancellation of the distinction. -/
+theorem distinguishingCancelsItself :
+    ∀ (D : Type) (distinguishes positsNonbeingOf sublatesOther : D → D → Prop)
+      (remainsAsDifference : D → Prop), (∀ (m x : D), (distinguishes m x) → (positsNonbeingOf m
+      x)) → (∀ (m x : D), (positsNonbeingOf m x) → (sublatesOther m x)) → (∀ (m x : D),
+      (distinguishes m x) → (remainsAsDifference m) → ¬sublatesOther m x) → (∀ (m x : D),
+      (distinguishes m x) → (sublatesOther m x) ∧ ¬remainsAsDifference m) := by
+  intro D separates sets cancels stands neg gone needs m x h
+  have sub := gone m x (neg m x h)
+  exact ⟨sub,fun kept => needs m x h kept sub⟩
+
+/-- GW 11, 264. A repeated predicate is represented by conjunction with itself. This captures the
+lack of added determination. The sentence's opening and the disappointed expectation belong to
+Hegel's discussion of its form. -/
+theorem thePlantIsAPlant :
+    ∀ (X : Type) (plant further : X → Prop), (∀ (x : X), (plant x) → (plant x)) ∧ ((∀ (x : X),
+      (plant x) ∧ (plant x) → (further x)) ↔ (∀ (x : X), (plant x) → (further x))) := by
+  intro X plant further
+  exact ⟨fun _ h => h,⟨fun twice x h => twice x ⟨h,h⟩,fun once x h => once x h.1⟩⟩
+
+/-- GW 11, 265–266. The logical occurrence of negation is isolated here. Hegel's further claim
+that the expression exhibits the movement of reflection is not a theorem of predicate logic. -/
+theorem theNegationRefersToTheSameA :
+    ∀ (X : Type) (a : X → Prop), (∀ (x : X), ¬((a x) ∧ ¬a x)) ∧ (∀ (x : X), (a x) → ¬¬a x) ∧ (∀ (x
+      y : X), (a x) → ¬a y → x ≠ y) := by
+  intro X a
+  exact ⟨fun _ h => h.2 h.1,fun _ h n => n h,fun _ _ h n e => n (e ▸ h)⟩
+
+/-- GW 11, 268–269. The same pair of subjects is retained across the comparison. The proof
+concerns the distinction made by external reflection. Hegel next examines the relation between
+equality and inequality themselves. -/
+theorem aspectsInOneComparison :
+    ∀ (A I B : Type) (f : I → A → B) (x y : A), (∃ (i : I), (f i x) = (f i y)) → (∃ (j : I), (f j
+      x) ≠ (f j y)) → x ≠ y ∧ (∃ (i j : I), i ≠ j ∧ (f i x) = (f i y) ∧ (f j x) ≠ (f j y)) := by
+  intro A I B f x y same unlike
+  obtain ⟨i,s⟩ := same
+  obtain ⟨j,u⟩ := unlike
+  exact ⟨fun e => u (congrArg (f j) e),⟨i,j,fun e => u (e ▸ s),s,u⟩⟩
+
+/-- GW 11, 270–271. Extracting a differing respect from failure of universal agreement uses
+classical reasoning. The formula unpacks the principle whose proof Hegel calls for. It does not
+assert that all things satisfy it. -/
+theorem noTwoThingsCompletelyAlike :
+    ∀ (A I B : Type) (f : I → A → B), (∀ (x y : A), x ≠ y → ¬(∀ (i : I), (f i x) = (f i y))) ↔ (∀
+      (x y : A), x ≠ y → (∃ (i : I), (f i x) ≠ (f i y))) := by
+  intro A I B f
   constructor
-  · intro h b p
-    exact h b (by rintro _ rfl; exact p)
-  · intro h b p
-    exact h b (p x rfl)
+  · intro h x y ne
+    exact Classical.byContradiction (fun none =>
+      h x y ne (fun i => Classical.byContradiction (fun diff => none ⟨i,diff⟩)))
+  · intro h x y ne all
+    obtain ⟨i,diff⟩ := h x y ne
+    exact diff (all i)
 
-theorem twoDirections (R : A → B → Prop) (x y : A) :
-    (inside R x y ∧ inside R y x ↔ SameContent (R x) (R y)) ∧
-    (SameContent (R x) (R y) ↔ SameContent (inside R x) (inside R y)) := by
-  rw [oneDirection,oneDirection]
-  constructor
-  · exact ⟨fun h b => ⟨h.1 b,h.2 b⟩,fun h => ⟨fun b => (h b).mp,fun b => (h b).mpr⟩⟩
-  · have e (u : A) : SameContent (R u) (against R (fun z => z=u)) :=
-      fun b => ⟨fun p => by rintro _ rfl; exact p,fun q => q u rfl⟩
-    have r := appearanceAndBasis R (fun z => z=x) (fun z => z=y)
-    exact ⟨fun h => r.mp (fun b => (e x b).symm.trans ((h b).trans (e y b))),
-      fun h b => (e x b).trans (((r.mpr h) b).trans (e y b).symm)⟩
-
-theorem asymmetricReturn :
-    ∃ R : Bool → Bool → Prop, (∀ x, ∃ b, R x b) ∧
-      inside R false true ∧ ¬inside R true false := by
-  refine ⟨fun x b => b=true ∨ x=true,fun _ => ⟨true,Or.inl rfl⟩,
-    (oneDirection _ _ _).mpr (fun _ _ => Or.inr rfl),?_⟩
-  intro h
-  have k := (oneDirection _ _ _).mp h false (Or.inr rfl)
-  exact k.elim Bool.false_ne_true Bool.false_ne_true
-
-/- 第263–264页。将回答的信息作用限于能排除哪些原先可能的解释。
-   指定对象是植物，另一个规定可以为真也可以为假。 -/
-def settles (D : A → Prop) (p : A → Prop) :=
-  ∀ x y, D x → D y → (p x ↔ p y)
-
-theorem plantAnswer (D p : A → Prop) (a b : A) (ha : D a) (hb : D b)
-    (yes : p a) (no : ¬p b) :
-    SameContent (fun x => D x ∧ (D x → D x)) D ∧
-    ¬settles (fun x => D x ∧ (D x → D x)) p ∧
-    settles (fun x => D x ∧ p x) p := by
-  exact ⟨fun _ => ⟨And.left,fun d => ⟨d,id⟩⟩,
-    fun h => no ((h a b ⟨ha,id⟩ ⟨hb,id⟩).mp yes),
-    fun _ _ h k => ⟨fun _ => k.2,fun _ => h.2⟩⟩
-
-/- 第265–266页。若把同一规定根据删去，原本的相斥就失效。
-   这里不把两个判断都成立当作否定之否定。 -/
-theorem sameGround (p q : A → Prop) :
-    (∀ a, ¬(p a ∧ ¬q a)) ↔ Requires p q := by
-  exact ⟨fun h a u => Classical.byContradiction (fun v => h a ⟨u,v⟩),
-    fun h a pair => pair.2 (h a pair.1)⟩
-
-/- 第267–272页。对同一对对象，保留所有“就此而言”的比较结果。
-   若两个比较方式给出相同的相等范围，也给出同样的不等范围，反之亦然。
-   这并不要求在同一方面上既等又不等。 -/
-def sameAt (f : I → A → B) (x y : A) (i : I) := f i x=f i y
-def unlikeAt (f : I → A → B) (x y : A) (i : I) := f i x≠f i y
-
-theorem completeComparison (f g : I → A → B) (x y : A) :
-    (SameContent (sameAt f x y) (sameAt g x y) ↔
-     SameContent (unlikeAt f x y) (unlikeAt g x y)) ∧
-    Excludes (sameAt f x y) (unlikeAt f x y) := by
-  refine ⟨⟨fun h i => not_congr (h i),?_⟩,fun _ e n => n e⟩
-  intro h i
-  exact ⟨fun e => Classical.byContradiction (fun n => (h i).mpr n e),
-    fun e => Classical.byContradiction (fun n => (h i).mp n e)⟩
-
-def leaf (i : Bool) (x : Bool × Bool) := if i then x.2 else x.1
-
-theorem twoLeaves :
-    let a := (false,false)
-    let b := (false,true)
-    a≠b ∧ Agrees (fun _ : Bool => Prod.fst) a b ∧
-      (∀ x y, Agrees leaf x y → x=y) ∧
-      sameAt leaf a b false ∧ unlikeAt leaf a b true ∧
-      ¬Requires (sameAt leaf a b) (unlikeAt leaf a b) := by
-  refine ⟨by decide,fun _ => rfl,fun _ _ e => Prod.ext (e false) (e true),
-    rfl,Bool.false_ne_true,?_⟩
-  intro req
-  exact req false rfl rfl
-
-/-- 若各有相等与不等的方面，共属一次比较能给出相异的关系项。
-   指标间的联系只取“属于同一对对象的这次比较且方面不同”。 -/
-theorem comparedTogether (f : I → A → B) (x y : A)
-    (eq : ∃ i, sameAt f x y i) (ne : ∃ j, unlikeAt f x y j) :
-    Relational (fun i j => sameAt f x y i ∧ unlikeAt f x y j ∧ i≠j)
-      (sameAt f x y) (unlikeAt f x y) ∧
-    ¬(Requires (sameAt f x y) (unlikeAt f x y) ∧
-      Requires (unlikeAt f x y) (sameAt f x y)) := by
-  obtain ⟨i,hi⟩ := eq
-  obtain ⟨j,hj⟩ := ne
-  refine ⟨⟨fun k => ⟨fun h => ⟨j,⟨h,hj,fun e => hj (e ▸ h)⟩,hj⟩,fun ⟨_,p,_⟩ => p.1⟩,
-    fun l => ⟨fun h => ⟨i,⟨hi,h,fun e => h (e ▸ hi)⟩,hi⟩,fun ⟨_,p,_⟩ => p.2.1⟩⟩,?_⟩
-  intro req
-  exact (neitherIsolated req.1 req.2 (completeComparison f f x y).2).1 i hi
+/-- GW 11, 271–272. Their agreement is supplied by their shared determination as one thing each.
+The difference uses the extra proposition discussed in the anecdote. It is not inferred merely
+from there being two. -/
+theorem bothThingsAreOneEach :
+    ∀ (A I B : Type) (f : I → A → B) (thing : A → Prop) (asOne : I) (one : B) (x y : A), (∀ (z :
+      A), (thing z) → (f asOne z) = one) → (thing x) → (thing y) → x ≠ y → (∀ (a b : A), a ≠ b →
+      ¬(∀ (i : I), (f i a) = (f i b))) → (∃ (i : I), i ≠ asOne ∧ (f asOne x) = (f asOne y) ∧ (f i
+      x) ≠ (f i y)) := by
+  intro A I B f thing asOne one x y common tx ty distinct unlike
+  have agree := (common x tx).trans (common y ty).symm
+  obtain ⟨i,ne⟩ := (noTwoThingsCompletelyAlike A I B f).mp unlike x y distinct
+  exact ⟨i,fun h => ne (h.symm ▸ agree),agree,ne⟩
 
 end PhilosophyLean.HegelLogic.Comparison

@@ -125,22 +125,22 @@
 {"name": "Recheck.ExtensionSigns.Whole.none", "back": "假定三种分解所得的类两两有成员差别，同一对象表示的类有相同成员，且任何一类的表示等于这只狗都蕴涵另外各类也如此。则无论取哪一种分解，所得类的表示都不等于这只狗。", "limit": "这里把各分解在逻辑上同等用于一次同一性判断的条件写成 alike。这是对末句所用推理的解释。"}
 {"name": "Recheck.ExtensionSigns.Whole.notAll", "back": "若三种分解所得的类两两都有成员上的差别，且同一对象表示的类必有相同成员，那么对任意给定的狗，三类的表示不可能全都等于它。", "limit": "第 50 页例子。仅取肢体、细胞两种分解就足以证明。"}
 {"name": "Recheck.ExtensionSigns.Whole.oneCandidate", "back": "用三个分解标记各自的单元素类作三种分解的结果，按原类本身表示，比较对象取肢体标记的单元素类。三类两两有成员差别，表示保留成员区别，第一类恰和比较对象相同，同一性判断不能随分解任意转移。", "limit": "这个有限例仅检验 §37 末句中同等条件的作用，三个标记代替了实际的部分。"}
-{"name": "Recheck.Frege.Hankel.law", "back": "对任意整数 x、y，用改变后的加法算得结果再对调 5 和 6，等于先对两个输入分别对调 5 和 6，再作普通加法。", "limit": "通过对调整张表给旧运算换一种记号，结果仍可由旧表算出。"}
-{"name": "Recheck.Frege.Hankel.twice", "back": "任取整数 n，把 5 和 6 对调而其余数不动，连续做两次仍得 n。", "limit": "这一对调的逆就是它自身。"}
+{"name": "Recheck.Frege.Hankel.successiveDifferences", "back": "运算 Θ、λ 遵守第 1、2 式的互逆条件，Θ 可结合，则 λ(λ(a,b),c)＝λ(a,Θ(c,b))。", "limit": "第 29 页写成 (a−b)−c＝a−(c＋b)。逆着两次减去的次序，先加回 c，再加回 b，此时还没有引入交换律。"}
+{"name": "Recheck.Frege.Hankel.addDifference", "back": "运算 Θ、λ 遵守第 1、2 式的互逆条件，Θ 可结合，则 Θ(a,λ(b,c))＝λ(Θ(a,b),c)。", "limit": "第 29 页用加减记号写成 a＋(b−c)＝(a＋b)−c。把两边各与 c 合起来，依互逆条件复原。"}
 {"name": "Recheck.FregeStudy.Vocabulary.identityForced", "back": "用所有对象作名称、所有一元谓词作概念。若把同一号读作关系 R 时，每一份从真前提出发的片段证明仍保真，则任意 a、b 满足 R 当且仅当 a=b。", "limit": "自同一给出一向。另一向把只收 a 的谓词从 a 换到 b，用到了概念词表的范围。"}
 {"name": "Recheck.FregeStudy.Vocabulary.independent", "back": "若按给定两张词表和一份解释，H 中每一前提的译句都真而 s 的译句假，则原句 s 在这一片段中没有从 H 出发的证明。", "limit": "把可能的证明逐步译过去后，上一项的保真条件可直接用于译句。"}
 {"name": "Recheck.FregeStudy.Vocabulary.sound", "back": "给定名称与概念的解释，若 K 中各前提都真，且 t 有该片段中以 K 为前提的证明，则 t 在该解释下也真。", "limit": "逐步检查取前提、自同一、以同一对象替换和分离规则。"}
 {"name": "Recheck.FregeStudy.Vocabulary.transfer", "back": "用 f 换名称、g 换概念。若 H 中每条前提的译句都在 K 中，那么凡有 H 下证明的 s，其译句都有 K 下的证明。", "limit": "按证明逐步改写，保持同一词的替换一致。这里无需反向词表。"}
 {"name": "Recheck.FregeStudy.anyAxes", "back": "若每条轴上有点、每一点都有关于每条轴的像、每对点共处某条直线，则每两条轴都通过这里的 F.6 检验。", "limit": "先在第一条轴上取不动点，重复它作相邻两点，再按第二条轴取像。共线条件随即满足。"}
-{"name": "Recheck.FregeStudy.beforeEquality", "back": "a、b 不同时，令 P 只收 b，Q 为空。在两者以外逐点核对的印式通过，分别除去 a 和 b 作两个方向的文字检验却不通过。", "limit": "在 b 处仍须检查由 P 到 Q 的方向，这一项恰好失败。"}
+{"name": "Recheck.FregeStudy.exceptionClauses", "back": "按文字的两个从句逐向检查，恰好等于印式右边的条件，再加上 a 与 b 相异时由 P(b) 得 Q(b)、由 Q(a) 得 P(a)。", "limit": "若 a＝b，余下两项的前件都不成立。若用这些条件判定外延相同，比较条件时须保留两种可能。"}
 {"name": "Recheck.FregeStudy.commonNormal", "back": "设反射把一点移到不同的像时，反射轴垂直于每条通过这两点的线。若沿 l 将 u 映到 v，沿 m 将 v 映到 w，u、v 和 v、w 各不相同且三点共线，则 l、m 有一条共同的垂线。", "limit": "两次都必须实际移动，才能把已给的垂直条件在同一条线上用两次。u 与 w 可以重合。"}
-{"name": "Recheck.FregeStudy.comparison", "back": "若除 a 外 P 都推出 Q，除 b 外 Q 都推出 P，则在既非 a 又非 b 的对象上 P、Q 同值。若再有 a=b，后一个检验也能推出前一个检验。", "limit": "逐向适用文字中的例外，便能分辨两个例外在印式里怎样合在一起。"}
+{"name": "Recheck.FregeStudy.twoNegationStrokes", "back": "只看概念 P、Q，各自的外延记作 a、b。印式右边说，对每个 x，若「x 不等于 b 就有 x 等于 a」为假，则 P(x) 与 Q(x) 同值。它等价于在 a、b 以外处处同值。", "limit": "第 262 页 V′。取值相同在这里读为落入条件等价。把否定条件句化简用经典逻辑。"}
 {"name": "Recheck.FregeStudy.fixedFirst", "back": "v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l、m 通过 F.6 的平行检验。", "limit": "在轴上即经该轴反射仍为自身。允许辅助点重复时，可用 v、v、w 三个位置。"}
-{"name": "Recheck.FregeStudy.nonparallel", "back": "在给定的整点反射例中，2x+y=2 和 3x+y=3 分别在 (−3,8)、(−1,6) 与 x+y=5 相交，两条线却各自与这条目标线通过 F.6 的平行检验。", "limit": "交点与反射见证都按给定坐标验算。F.6 在这次代入中容许辅助点重复。"}
+{"name": "Recheck.FregeStudy.parallelIntercepts", "back": "按所列有向线段的坐标及反射规律，令两相交线的交点为 O，l 交两线于 A、B，m 交两线于 C、D。F.6 的两次反射若都使点移动，则 OA·OD＝OB·OC。", "limit": "每一段都以复坐标表示。两次以不同的相邻点为证，才可各消去一个非零量，得 l、m 的反射系数相同。再由 A 是第一线与 l 的交点，得两者系数之差不为零。"}
 {"name": "Recheck.FregeStudy.retainedDirections", "back": "对以 a 和 b 为唯一成员的两个概念，若每处同值就有 a=b。反过来 a=b 足以保证在 a 以外处处同值，也足以保证在 b 以外处处同值。", "limit": "只查这类单件概念上的三个方向。没有为其他概念指定外延。"}
 {"name": "Recheck.FregeStudy.singletonClash", "back": "a、b 不同，P 只收 a，Q 只收 b。文字检验与印式检验都通过。声称前一种通过就有 a=b、或后一种通过就有 a=b，这两个条件句都不成立。", "limit": "用外延各为所收唯一对象的两项约定检验卷二后记。相异这一条件在此已给出。"}
-{"name": "Recheck.FregeStudy.twice", "back": "按以两次轴对称定义的全等，三点 O、C、D 与自己按原次序全等。", "limit": "取 O=(0,0)、C=(5,0)、D=(0,5)。先关于横轴反射，再按原轴反射回来。"}
-{"name": "Recheck.FregeStudy.twoRepresentatives", "back": "O 与 A 不同。对给定的 O、A 和三点 O、C、D，(0,2) 与 (0,3) 都满足 F.9 中比的表示条件，且两点不同。", "limit": "每个三角形的三个顶点都不共线。辅助构造中仍准许 F.6 的相邻两点重合。"}
+{"name": "Recheck.FregeStudy.sameFactorForTwoSides", "back": "按所列坐标规律，若由连续两次轴反射使三角形 OCD 成为 PQR，则有同一非零因子 t，使 PQ＝t·OC、PR＝t·OD。", "limit": "以复坐标记线段。两次取共轭回到原值，t 是第二轴的反射系数与第一轴系数的共轭的积。"}
+{"name": "Recheck.FregeStudy.uniquenessWithMovedPoints", "back": "给定 O、A 和三角形 PQR。若 F.6 的两次反射都移动辅助点，按 F.8、F.9 得到的每个表示点 B 都满足 PQ≠0 及 OA·PR＝OB·PQ。由同样的条件得到的点都相同。", "limit": "这次用已有的复坐标检验构图，并把坐标运算和反射规律列作前提。消去的是 PQ，非零由 F.8 的 O≠C 与两次反射得到。没有据此给复数奠基。"}
 {"name": "Recheck.HegelStudy.pictureTable", "back": "两篇文字都按图上位置 i 编排，各另有提示 a(i)、b(i)。能用同一张按位置和提示读词的表把两篇都读回，当且仅当同一位置上凡提示相同，两篇的词也相同。", "limit": "只核对位置与提示相同处会不会冲突。没有出现过的组合可以另定读法。"}
 {"name": "Recheck.HegelStudy.recitation", "back": "设从第 n 号起恰好都是停止记号。仅凭刚念出的词就能决定下一词或停止，当且仅当 n 以前的同一词从未出现在两个不同位置。", "limit": "一旦同词有相同的接续，两次出现之后到停止的步数也应相同。这里用到了有限词列的终点。"}
 {"name": "Recheck.HegelStudy.repeatedPair", "back": "依次念甲、乙、甲、乙即停。第 0 号与第 2 号相同，第 1 号与第 3 号相同。不存在仅凭当前词决定下一词或停止的规则。", "limit": "第一次念乙后须念甲，第二次念乙后须停止。"}
@@ -427,7 +427,7 @@
 {"name": "Recheck.Tractatus.reversedCondition", "back": "在三个原子的八行赋值中，取 r 为第一项，s 为后两项的析取。s 与 r 合取真三行，s 真六行。r 与 s 合取真三行，r 真四行。", "limit": "交换给定项和所求项时，分子相同，分母有别。"}
 {"name": "Recheck.Tractatus.shortlist", "back": "若一份有限备选表中每个对象或等于 a，或至少有一项特征与 a 不同，就能选出一份有限指标清单，使表内对象只要在这些项上都与 a 相同便等于 a。", "limit": "结论只管给定备选表，指标可逐项挑出。"}
 {"name": "Recheck.Tractatus.substitute", "back": "两个输入均取同一个真值 p 时，1921 年首式为假，1922 年首式与末图均为真。", "limit": "同一项在两个位置重复，不再任意组合输入。"}
-{"name": "Recheck.Tractatus.sufficientOnly", "back": "以标为真的那一原子作 q，把有意义规定成对一切赋值成立。于是 q 真足以使语句有意义，q 有时不真，有时为真，语句却始终有意义。", "limit": "将原来所需的必要条件换成充分条件，检查推论是否保留。"}
+{"name": "Recheck.Tractatus.falseWithSense", "back": "若在赋值 w 下，描述 q 不真，那么 q 与 p 的合取在 w 下为假。这一合取可真可假，恰在另有一种赋值使 q、p 都真的时候。", "limit": "2.0201、3.24，1922 年德文第 34、48 页。取关于复合物的一句肯定陈述，分析为描述 q 与关于成分的陈述 p 的合取。这里 q 已是句子的一个成分。"}
 {"name": "Recheck.Tractatus.threeReadings", "back": "在二值恒等映射上，以真为输入、以结果为真作检验，左项为真。允许所有函数时，存在式若改用假输入或改检验结果为假，各自都不成立。若输入和检验都保持原样，只准用在真处给假的函数，存在式也不成立。", "limit": "三次各变一处，原先对恒等函数在真处的检验始终不变。"}
 {"name": "Recheck.Tractatus.together", "back": "任取公式 p、q 和赋值 v，两式合取在 v 下为真，当且仅当 p、q 在 v 下都真。", "limit": "这里的合取由现有构式定义。"}
 {"name": "Recheck.Tractatus.unequalDirections", "back": "取 x、y 为标作假和真的两个原子，p 为二者合取，q 为 x。p 的真域包含于 q 的真域，从 q 却推不出 p。从 p 能推出 q，q 的真域却不包含于 p 的真域。", "limit": "两个原子的标签固定，赋值仍可变。"}
