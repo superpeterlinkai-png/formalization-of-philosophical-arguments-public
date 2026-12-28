@@ -675,6 +675,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B64　原样　一致**　两处形式相同，准备是受感动的必要条件。第一处受感动，第二处无准备，排除仅凭形式处处判准的规则。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(displayedInadequacy, ideasStirred, adequateSensibleForm : Prop) . (displayedInadequacy ⟶ ideasStirred) ⟶ (ideasStirred ⟶ ¬adequateSensibleForm) ⟶ displayedInadequacy ⟶ ideasStirred ∧ ¬adequateSensibleForm
+~~~
+
+**现行回译**　若显出的不相称唤起理性理念，这种理念又没有相称的感性形式，那么在这种不相称显出时，理念被唤起，感性形式仍不相称。
+
 ### Read.Kant.noumenon
 
 [对读与证明](systems/parallel/Kant.md#noumenon)

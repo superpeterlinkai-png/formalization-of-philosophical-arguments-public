@@ -175,10 +175,10 @@ theorem samePerson {Person End : Type} (natural : Person → Prop)
   rw [eq] at depends
   exact final depends
 
-/- AA V 434.7–8、435.15–35。若目的无条件，谁能作为它的主体？
-这里保留康德关于无条件立法的识别主张，并明确限定为我们能辨认的候选者。
-先前的 endBeyondNature 还要求对每个对象作自然或道德的分类。这里从
-给定的目的追到立法条件。作肯定判断还须接受从双重否定到立法的步骤。 -/
+/- AA V 434.7–8、435.15–35。康德把终极目的同无条件立法联系起来。
+这里限定在我们能辨认的目的及其主体。finalEndUnconditioned 排除有条件的规定，
+本式接着从给定的目的追到立法条件。要肯定主体有无条件立法的能力，
+还须接受从双重否定到肯定立法的步骤。 -/
 theorem legislatorOfAnEnd {Person End : Type}
     (requires : End → End → Prop) (subject : End → Person)
     (known : End → Prop) (legislates moral : Person → Prop)

@@ -6,11 +6,11 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 454 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 456 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 454 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 456 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 30 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 18 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -23,9 +23,9 @@
 | [亚里士多德　虹的弧、锯的材料与呼吸的条件](notes/Aristotle.md) · [Aristotle](notes/companion/Aristotle.md) | 3 | 3（100.0%） | 0 | 0 | 0 | 3/3（100.0%） | 0 |
 | [胡塞尔　大小关系与判断的主词](notes/Husserl.md) · [Husserl](notes/companion/Husserl.md) | 3 | 3（100.0%） | 0 | 0 | 0 | 3/3（100.0%） | 0 |
 | [康德　刑罚的归算、幸福的份额与钟声](notes/KantStudy.md) · [KantStudy](notes/companion/KantStudy.md) | 8 | 8（100.0%） | 0 | 0 | 0 | 8/8（100.0%） | 2 |
-| [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KrV](notes/companion/KrV.md) | 16 | 13（81.2%） | 3 | 0 | 0 | 16/16（100.0%） | 3 |
+| [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KrV](notes/companion/KrV.md) | 16 | 13（81.2%） | 3 | 0 | 0 | 16/16（100.0%） | 4 |
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KpV](notes/companion/KpV.md) | 8 | 4（50.0%） | 2 | 0 | 2 | 6/8（75.0%） | 7 |
-| [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KU](notes/companion/KU.md) | 13 | 7（53.8%） | 4 | 0 | 2 | 11/13（84.6%） | 6 |
+| [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KU](notes/companion/KU.md) | 13 | 7（53.8%） | 4 | 0 | 2 | 11/13（84.6%） | 7 |
 | [黑格尔　次切线的作图与按序背诵](notes/HegelStudy.md) · [HegelStudy](notes/companion/HegelStudy.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 15 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [Enz](notes/companion/Enz.md) | 23 | 16（69.6%） | 5 | 0 | 2 | 21/23（91.3%） | 18 |
@@ -2187,47 +2187,11 @@ C19-051　有差异　公式指定四个元素上的 Chain 满足基本序律、
 
 ### KU
 
-**[Recheck.KU.differentHearers](notes/companion/KU.md#s4)**
+原题 `Recheck.KU.differentHearers` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (rank : Bool → Nat), ∃ (felt : Bool → Bool → Prop), (∀ (p : Bool), PhilosophyLean.KantCritiques.KU.Proportion.Best (fun (x : Bool) => True) rank p ↔ p = true) ∧ (∀ (a p q : Bool), PhilosophyLean.KantCritiques.KU.Proportion.Best (fun (x : Bool) => True) rank p → PhilosophyLean.KantCritiques.KU.Proportion.Best (fun (x : Bool) => True) rank q → (felt a p ↔ felt a q)) ∧ felt true true ∧ ¬felt false true
-~~~
+原题 `Recheck.KU.fixedCapacity` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　即使两人面对两个可行比例，排序相同，最优者唯一且都选了它，允许感受依人而异之后，个人内部最高项感受一致仍不能保证二人感受相同。
-
-C02-092　有差异　共同排序下只有 true 是最高项，公式比较了二人对此项的感受，未写出二人都选择了它。
-
-C16-013　有差异　公式规定共享排序、唯一最优项和对该项的不同感受。Best 只比较可行项的等级，未说两人都实际选了它。
-
-现行回译　可给两个可行比例同一套排序，使 true 是唯一的最优项。又可安排两人的感受，使每人对任意两项最优比例的感受相符，而对 true 这一比例，标为 true 的人有该感受，标为 false 的人没有。
-
-**[Recheck.KU.fixedCapacity](notes/companion/KU.md#s6)**
-
-~~~text
-∀ (s : Nat), ∃ (cap : Bool → Nat), ∃ (pain : Bool → Prop), ∃ (law : Bool → Prop), ∃ (joy : Bool → Prop), (∀ (w : Bool), cap w = s ∧ (pain w ↔ PhilosophyLean.KantCritiques.KU.Discord.Inadequate (PhilosophyLean.KantCritiques.KU.Estimate.Together (cap w))) ∧ (joy w ↔ pain w ∧ law w) ∧ pain w) ∧ law true ∧ ¬law false ∧ joy true ∧ ¬joy false
-~~~
-
-所读回译　对于指定容量，可令两处容量都严格等于它，两处都确有不快，但仅承认法则的一处有愉快。
-
-C01-043　有差异　中文虽列出两处的情感差异，却漏了逐处将不快等同于容量不足、将愉快等同于不快且承认法则的条件。
-
-C12-005　一致　两处容量同为 s，取 s＋1 项即有统摄不足。两处都不快时，愉快恰与承认法则同真，只有一处满足。
-
-现行回译　任给自然数容量，都可令两种情形的容量同为此数。每处都以不能一次统摄所有大小为不快的充要条件，以不快并承认法则为愉快的充要条件。两处均有不快，真值为真的一处承认法则且有愉快，另一处两者皆无。
-
-**[Recheck.KU.honestAndUncertain](notes/companion/KU.md#s10)**
-
-~~~text
-∃ (d : PhilosophyLean.KantCritiques.KpV.Deed), ∃ (openTo : Bool → Prop), ∃ (author : Bool → Prop), ∃ (laterLife : Bool → Prop), ∃ (help : Bool → Prop), ∃ (fulfillment : Bool → Bool → Prop), d.conforms ∧ PhilosophyLean.KantCritiques.KpV.Worth d ∧ ¬PhilosophyLean.KantCritiques.KpV.HappinessMotive d ∧ Recheck.KU.excludes openTo author laterLife ∧ (∃ (w : Bool), openTo w ∧ help w) ∧ (∃ (w : Bool), openTo w ∧ ¬help w) ∧ (∀ (reading w : Bool), fulfillment reading w → help w) ∧ (∃ (w : Bool), openTo w ∧ fulfillment true w) ∧ ¬∃ (w : Bool), openTo w ∧ fulfillment false w
-~~~
-
-所读回译　设一人合规且出于义务，在他仍考虑的每一情形中都排除神，也排除来世，局部帮助有时可期，有时不可期。单给这些条件，可有两种终极目的解释，一种尚有实现机会，一种没有。
-
-C01-053　有差异　中文写出了两种解释的实现机会，却漏掉对每种解释和每一情形都要求终极目的实现必有局部帮助。
-
-C16-098　有差异　公式另要求任一解释下、任一情形中只要终极目的实现便有局部帮助。中文未写实现与帮助之间的条件。
-
-现行回译　可取一项合规、有道德价值且不以幸福为动机的行动，并在两个情形上作如下安排。所考虑的情形都排除神和来世，有的有局部帮助，有的没有。按两种读法，在任何情形下，终极目的实现都须有局部帮助。第一种（true）在所考虑的情形中有实现的例子，第二种（false）没有。
+原题 `Recheck.KU.honestAndUncertain` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.KU.hopeAndOrder](notes/companion/KU.md#s11)**
 
@@ -2243,33 +2207,11 @@ C11-023　有差异　公式把至少还有一种情形在考虑之内也列入�
 
 现行回译　若在考虑范围内，终极目的实现须有规律的配合，而这种配合又须有道德世界原因，则有以下两项结论。只要所考虑的情形非空且其中处处排除神与来世，就没有一种这样的情形能实现终极目的。若范围内有实现情形，便至少有一种实现情形也容许这个原因。
 
-**[Recheck.KU.mixedInterest](notes/companion/KU.md#s2)**
+原题 `Recheck.KU.matchedPleasures` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∀ (p : Recheck.KU.Pleasure), p.occurs false → (p.form false → p.form true) → Recheck.KU.unchanged p ∧ (Recheck.KU.formAlone p ↔ ¬p.gain true)
-~~~
+原题 `Recheck.KU.mixedInterest` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　即使始终是同一形式在起作用，只要无利害时满意，两次都只靠形式便等价于有利害时也没有获益参与。
-
-C03-020　有差异　公式还断言两种情形下满意与否等价，中文只给出关于形式与获益的等价，把形式延续写作背景。
-
-C16-026　有差异　右侧还单独断言有、无利害时满意的发生情况相同。中文只给出了形式单独起作用的等价条件。
-
-现行回译　若无利害时有愉快，且无利害时形式起作用就意味着有利害时形式仍起作用，则两种情形下愉快的有无相同。此时，两次均只靠形式，当且仅当有利害时也没有获益参与。
-
-**[Recheck.KU.possibleClarification](notes/companion/KU.md#s7)**
-
-~~~text
-∃ (t : PhilosophyLean.KantCritiques.KU.Taste Unit Unit Unit), ∃ (g : Unit → Prop), ∃ (spec : Unit → Prop), ∃ (clear : Unit → Bool → Prop), PhilosophyLean.KantCritiques.KU.Common t ∧ PhilosophyLean.KantCritiques.KU.Pure t () () ∧ PhilosophyLean.KantCritiques.KU.Accounted t () () ∧ PhilosophyLean.KantCritiques.KU.Exemplary t () ∧ (PhilosophyLean.KantCritiques.KU.Exemplary t () → ∃ (x : Unit), g x) ∧ (∀ (x : Unit), spec x → ∃ (w : Bool), clear x w) ∧ (∀ (x : Unit), g x → clear x false → t.concept () ()) ∧ clear () true ∧ ¬∃ (x : Unit), g x ∧ ¬spec x
-~~~
-
-所读回译　保留共同条件、纯鉴赏、四项解说与普遍要求，可以有唯一候选根据，在当前无法澄清，别处却能澄清，且凡可规定者都有澄清的机会。
-
-C08-099　有差异　公式末项排除一切不可规定的候选根据。中文只说可规定者有澄清机会，未断言这个唯一候选本身可规定。
-
-C17-056　有差异　公式排除有根据却不可规定的情形。中文仅说可规定者有机会澄清，允许候选根据本身不可规定。
-
-现行回译　可以在三个相关域各有一项的鉴赏模型中同时满足共同条件、纯鉴赏、四项解说和示范性的要求。示范性要求蕴涵有根据，凡可规定者都能在某一情形下澄清，且根据若在当前情形 false 中澄清，便会有概念参与。唯一的候选项在情形 true 中能澄清，且没有哪个根据不可规定。
+原题 `Recheck.KU.possibleClarification` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### KantStudy
 
@@ -2335,19 +2277,9 @@ C19-003　有差异　公式另要求至少有一项是直观，且从 1 出发�
 
 现行回译　在自然数上可设置中介关系和直观条件，使每一点都有下一步，且确有点满足直观条件，但从 1 出发走任意有限步都到不了满足直观条件的点。
 
-**[Recheck.KrV.replayCounter](notes/companion/KrV.md#s9)**
+原题 `Recheck.KrV.replayCounter` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∀ (n : Nat) (saved : Nat → Option (Nat × Nat)), (∀ (i : Nat) (v : Nat × Nat), saved i = some v → v = PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (0, 0) i) → ∀ (i : Nat), i ≤ n → PhilosophyLean.KantCritiques.KrV.APath1781.countFrom ((saved i).getD (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (0, 0) i)) (n - i) = PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (0, 0) n
-~~~
-
-所读回译　即使没有保留任何中间的计数记录，给出规则、已走步数和总步数，仍可重建任一前段并继续到相同的末态。
-
-C06-053　有差异　中文只交代无记录时重算，公式还覆盖任意正确的部分记录，要求已有记录时直接取用再续算。
-
-C20-117　有差异　公式涵盖任意部分保存且记录正确的情形，有记录即沿用，缺失才重算。中文只说全不保存时可重建，少了混用的保证。
-
-现行回译　给定总步数 n，若每一份保存的计数都和从 (0,0) 起按规则走到相应步数所得的计数相同，则任取不超过 n 的 i，用第 i 步的存档，缺档时从头重算这 i 步，再走 n−i 步，结果都等于从头计数 n 步所得。
+原题 `Recheck.KrV.sunlight` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### Leibniz
 

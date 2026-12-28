@@ -104,20 +104,20 @@
 
 ## S6
 
-`Recheck.KrV.sunlight`　[Lean 声明与证明](../checks/KrV.lean#L90) · [原条 0297](../entries/01-KrV.md#0297)
+`Recheck.KrV.effectsOfSunlight`　[Lean 声明与证明](../checks/KrV.lean#L90) · [原条 0297](../entries/01-KrV.md#0297)
 
-给出日照和材料名称，尚可有两套各自单值的反应规则。一套使蜡熔、泥硬，另一套给蜡不同的结果，故仅凭蜡受照判不定蜡会熔。
+若既有经验法则给出日光使蜡熔化、使泥变硬，且熔化须有先行条件，则蜡有此条件，同受日照的蜡与泥又有不同变化。
 
-**范围**　方向从已知受照与材料到将来的变化。反应规律尚未作为已知项，第二套仅是逻辑替代，未主张符合实测。
+**范围**　AA III 500。先行条件的必要性不指定它究竟是什么。日光和材料间的具体法则由经验给出。
 
 ~~~text
-∃ (law : Bool → Recheck.KrV.Material → Recheck.KrV.Change), law true Recheck.KrV.Material.wax = Recheck.KrV.Change.melts ∧ law true Recheck.KrV.Material.clay = Recheck.KrV.Change.hardens ∧ law false Recheck.KrV.Material.wax ≠ Recheck.KrV.Change.melts ∧ ¬PhilosophyLean.KantCritiques.KrV.APath1781.FormCriterion (fun (x : Bool) => (true, Recheck.KrV.Material.wax)) fun (w : Bool) => law w Recheck.KrV.Material.wax = Recheck.KrV.Change.melts
+∀ (response : Recheck.KrV.Material → Recheck.KrV.Change) (prior : Recheck.KrV.Material → Prop), response Recheck.KrV.Material.wax = Recheck.KrV.Change.melts → response Recheck.KrV.Material.clay = Recheck.KrV.Change.hardens → (∀ (m : Recheck.KrV.Material), response m = Recheck.KrV.Change.melts → prior m) → prior Recheck.KrV.Material.wax ∧ response Recheck.KrV.Material.wax ≠ response Recheck.KrV.Material.clay
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Recheck.KrV.Material → Recheck.KrV.Change) fun (law : Bool → Recheck.KrV.Material → Recheck.KrV.Change) => And (@Eq Recheck.KrV.Change (law true Recheck.KrV.Material.wax) Recheck.KrV.Change.melts) (And (@Eq Recheck.KrV.Change (law true Recheck.KrV.Material.clay) Recheck.KrV.Change.hardens) (And (@Ne Recheck.KrV.Change (law false Recheck.KrV.Material.wax) Recheck.KrV.Change.melts) (Not (@PhilosophyLean.KantCritiques.KrV.APath1781.FormCriterion Bool (Prod Bool Recheck.KrV.Material) (fun (x : Bool) => @Prod.mk Bool Recheck.KrV.Material true Recheck.KrV.Material.wax) fun (w : Bool) => @Eq Recheck.KrV.Change (law w Recheck.KrV.Material.wax) Recheck.KrV.Change.melts))))
+∀ (response : Recheck.KrV.Material → Recheck.KrV.Change) (prior : Recheck.KrV.Material → Prop), @Eq Recheck.KrV.Change (response Recheck.KrV.Material.wax) Recheck.KrV.Change.melts → @Eq Recheck.KrV.Change (response Recheck.KrV.Material.clay) Recheck.KrV.Change.hardens → (∀ (m : Recheck.KrV.Material), @Eq Recheck.KrV.Change (response m) Recheck.KrV.Change.melts → prior m) → And (prior Recheck.KrV.Material.wax) (@Ne Recheck.KrV.Change (response Recheck.KrV.Material.wax) (response Recheck.KrV.Material.clay))
 ~~~
 
 </details>
@@ -164,27 +164,27 @@
 
 ## S9
 
-`Recheck.KrV.replayCounter`　[Lean 声明与证明](../checks/KrV.lean#L115) · [原条 0123](../entries/01-KrV.md#0123)
+`Recheck.KrV.countDots`　[Lean 声明与证明](../checks/KrV.lean#L115) · [原条 0123](../entries/01-KrV.md#0123)
 
-给定总步数 n，若每一份保存的计数都和从 (0,0) 起按规则走到相应步数所得的计数相同，则任取不超过 n 的 i，用第 i 步的存档，缺档时从头重算这 i 步，再走 n−i 步，结果都等于从头计数 n 步所得。
+在 n 个点中任取不超过 n 的 i，数完 i 个再数余下的，所得计数的总量正好是点列的长度。
 
-**范围**　把读取旧值和从零重算写成同一操作的两支，证明两支一致所需的条件是每个实际保存的值都正确。未解释人怎样记住已走的步数。
+**范围**　把五个点的例子同逐次加一的运算联在一起。选择从零开始的十进计数器只为核对点数。
 
 ~~~text
-∀ (n : Nat) (saved : Nat → Option (Nat × Nat)), (∀ (i : Nat) (v : Nat × Nat), saved i = some v → v = PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (0, 0) i) → ∀ (i : Nat), i ≤ n → PhilosophyLean.KantCritiques.KrV.APath1781.countFrom ((saved i).getD (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (0, 0) i)) (n - i) = PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (0, 0) n
+∀ (n i : Nat), i ≤ n → PhilosophyLean.KantCritiques.KrV.APath1781.amount (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (0, 0) i) (n - i)) = (PhilosophyLean.KantCritiques.KrV.Principles1781.dots n).length
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (n : Nat) (saved : Nat → Option (Prod Nat Nat)), (∀ (i : Nat) (v : Prod Nat Nat), @Eq (Option (Prod Nat Nat)) (saved i) (@some (Prod Nat Nat) v) → @Eq (Prod Nat Nat) v (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (@Prod.mk Nat Nat 0 0) i)) → ∀ (i : Nat), @LE.le Nat instLENat i n → @Eq (Prod Nat Nat) (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (@Option.getD (Prod Nat Nat) (saved i) (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (@Prod.mk Nat Nat 0 0) i)) (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n i)) (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (@Prod.mk Nat Nat 0 0) n)
+∀ (n i : Nat), @LE.le Nat instLENat i n → @Eq Nat (PhilosophyLean.KantCritiques.KrV.APath1781.amount (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (@Prod.mk Nat Nat 0 0) i) (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n i))) (@List.length Unit (PhilosophyLean.KantCritiques.KrV.Principles1781.dots n))
 ~~~
 
 </details>
 
 ## S10
 
-`Recheck.KrV.allMediations`　[Lean 声明与证明](../checks/KrV.lean#L129) · [原条 0033](../entries/01-KrV.md#0033)
+`Recheck.KrV.allMediations`　[Lean 声明与证明](../checks/KrV.lean#L121) · [原条 0033](../entries/01-KrV.md#0033)
 
 若每走一步中介自然数等级都严格下降，且没有后继的项都是直观，则对任意从 x 到 y 的 n 步中介链，n 加终点 y 的等级不超过起点 x 的等级，且若 y 已无后继，y 就是直观。
 
@@ -204,7 +204,7 @@
 
 ## S11
 
-`Recheck.KrV.regroup`　[Lean 声明与证明](../checks/KrV.lean#L142) · [原条 0145](../entries/01-KrV.md#0145)
+`Recheck.KrV.regroup`　[Lean 声明与证明](../checks/KrV.lean#L134) · [原条 0145](../entries/01-KrV.md#0145)
 
 逐一加单位的计数法若起初和末尾的零头都不满十，它给出某个末态，恰当总量等于初量加步数。
 
@@ -224,7 +224,7 @@
 
 ## S12
 
-`Recheck.KrV.twoSizes`　[Lean 声明与证明](../checks/KrV.lean#L153) · [原条 0145](../entries/01-KrV.md#0145)
+`Recheck.KrV.twoSizes`　[Lean 声明与证明](../checks/KrV.lean#L145) · [原条 0145](../entries/01-KrV.md#0145)
 
 同一计数法既给出七加五得十二，也给出弗雷格所举十三万五千六百六十四加三万七千八百六十三得十七万三千五百二十七。
 
@@ -244,7 +244,7 @@ And (@Eq (Prod Nat Nat) (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (@
 
 ## S13
 
-`Recheck.KrV.repeatedMark`　[Lean 声明与证明](../checks/KrV.lean#L163)
+`Recheck.KrV.repeatedMark`　[Lean 声明与证明](../checks/KrV.lean#L155)
 
 可在两个记号上取关系 r，使假在真之下。凡在假之上的 d，都有 c 使假在 c 之下且 c 在 d 之下。从真出发任意有限步的下降都能做出，假和真之间却找不出异于真的中间记号。
 
@@ -264,7 +264,7 @@ And (@Eq (Prod Nat Nat) (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (@
 
 ## S14
 
-`Recheck.KrV.distinctDegrees`　[Lean 声明与证明](../checks/KrV.lean#L176)
+`Recheck.KrV.distinctDegrees`　[Lean 声明与证明](../checks/KrV.lean#L168)
 
 设强弱关系传递且非对称，每个在零以上的度之下还有零以上的度。任给正度 d 和自然数 n，就有以 d 为第 0 项的序列，到第 n 项为止全为正。其中任一较晚项都严格弱于较早项，且两者不同。
 
@@ -284,7 +284,7 @@ And (@Eq (Prod Nat Nat) (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (@
 
 ## S15
 
-`Recheck.KrV.oneEarlierMatch`　[Lean 声明与证明](../checks/KrV.lean#L216)
+`Recheck.KrV.oneEarlierMatch`　[Lean 声明与证明](../checks/KrV.lean#L208)
 
 若在每个假定的世界开端都能找到一个条件相同的更早时刻，而每个开端又都有依据该条件足以保证世界在场的根据，则世界没有开端。
 
@@ -304,7 +304,7 @@ And (@Eq (Prod Nat Nat) (PhilosophyLean.KantCritiques.KrV.APath1781.countFrom (@
 
 ## S16
 
-`Recheck.KrV.emptyPrefix`　[Lean 声明与证明](../checks/KrV.lean#L227)
+`Recheck.KrV.emptyPrefix`　[Lean 声明与证明](../checks/KrV.lean#L219)
 
 设任两时刻相等或有先后，且先后关系传递。给定世界的开端 b，b 的条件同任一更早时刻相同，恰在每个此前没有世界的时刻 t 都同任一早于 t 的时刻条件相同时成立。
 

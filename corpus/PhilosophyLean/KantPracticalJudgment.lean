@@ -14,11 +14,8 @@ https://www.korpora.org/kant/aa05/019.html
 1790 年初版第 22–26 页（影像 0086–0090），学院版 AA 5:214–216。
 https://www.korpora.org/kant/aa05/215.html 和 https://www.korpora.org/kant/aa05/216.html
 
-眼前这朵玫瑰的例子见 AA V 215.21–30。对许多朵作比较才另有一般的逻辑判断。
-AA V 216.9–22 区分普遍声音的理念与别人实际赞同。称一物为美，向每个人
-期待赞同。例中把此项期待写进 claimsAssent 的取值。听者反对、另一朵未评，
-是为检查范围另设的情形。此构造只显示提出要求与遇到异议可以并行。
-这次要求是否正当，还要看判断者能否把对象恰当地归摄于共有的主观条件。
+康德称眼前这朵玫瑰美，向每个人要求赞同。全称量词作用于判断者，所评判的仍是这朵玫瑰。
+由比较许多单称判断形成的类判断，见 AA V 215。同意要求和实际赞同的区分，见 AA V 216。
 -/
 
 namespace PhilosophyLean.KantPracticalJudgment
@@ -44,47 +41,19 @@ end Practical
 
 namespace Taste
 
-inductive Rose where
-  | inView
-  | another
-  deriving DecidableEq
-
 inductive Verdict where
   | beautiful
   | rejectsBeauty
   | unjudged
   deriving DecidableEq
 
-structure Judgments (Agent Object : Type) where
-  verdict : Agent → Object → Verdict
-  claimsAssent : Agent → Object → Agent → Prop
-
-/-- §8, scope of the claim made in calling a particular object beautiful. -/
-def AddressesEveryone {Agent Object : Type} (j : Judgments Agent Object) : Prop :=
-  ∀ judge object, j.verdict judge object = .beautiful →
-    ∀ listener, j.claimsAssent judge object listener
-
-private def roseVerdict : Person → Rose → Verdict
-  | .speaker, .inView => .beautiful
-  | .listener, .inView => .rejectsBeauty
-  | _, .another => .unjudged
-
-/-- Everyone is addressed about this rose. One hearer dissents, and the second rose is open. -/
-theorem particular_rose_and_dissent :
-    ∃ j : Judgments Person Rose, AddressesEveryone j ∧
-      j.verdict .speaker .inView = .beautiful ∧
-      (∀ hearer, j.claimsAssent .speaker .inView hearer) ∧
-      j.verdict .listener .inView = .rejectsBeauty ∧
-      (∀ judge, j.verdict judge .another = .unjudged) ∧
-      ¬ j.claimsAssent .speaker .another .listener := by
-  let j : Judgments Person Rose := {
-    verdict := roseVerdict
-    claimsAssent := fun judge rose _ => roseVerdict judge rose = .beautiful }
-  refine ⟨j, fun _ _ verdict _ => verdict, rfl, fun _ => rfl, rfl, ?_, ?_⟩
-  · intro judge
-    cases judge <;> rfl
-  · intro claim
-    exact Verdict.noConfusion claim
+/-- AA V 215–216. If calling an object beautiful lays claim to every judge’s assent and this
+rose is called beautiful, the claim addresses every judge concerning this rose. -/
+theorem assentForThisRose :
+    ∀ (A X : Type) (beautiful : X → Prop) (claims : X → A → Prop) (rose : X), (∀ (x : X),
+      (beautiful x) → (∀ (a : A), (claims x a))) → (beautiful rose) → (∀ (a : A), (claims rose a)) := by
+  intro A X beautiful claims rose h b
+  exact h rose b
 
 end Taste
 end PhilosophyLean.KantPracticalJudgment

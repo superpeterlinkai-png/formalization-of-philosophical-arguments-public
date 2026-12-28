@@ -95,7 +95,10 @@ def guide(notes, examples):
             links[name] = f"[{short}]({file}#L{n})"
     text = ["# Reading the 56 cases in context", "",
             "Each entry starts with the problem in the text. The Chinese rendering states the premises and conclusion of the formula. The following note marks what the reconstruction assumes or leaves open. The source links lead to the edition or its catalogue entry.", "",
+            "The archived assessment of C02 concerned a numerical model. The [current reading](#c02) follows Kant’s statement of the principle of the Analogies in the two editions at AA IV 121–122 and III 159.", "",
+            "The archived assessment of C08 concerned the restriction of a class of interpretations. The [current reading](#c08) examines Kant’s concession at AA V 4 n. that freedom involves no contradiction.", "",
             "The archived assessment of C09 concerned a model holding natural antecedents fixed. The [current reading](#c09) follows Kant’s account of freedom and natural mechanism in the same subject at AA V 6 n.", "",
+            "The archived assessments of C10–C12 concerned models of assent, possible clarification and alternative assignments of grounds. The [current readings](#c10) follow the reformulation of the thesis and antithesis and the role of intuition in §§56–57, AA V 338–341.", "",
             "C16–C18 were first assessed as statements about functions. The [new reconstructions](HEGEL.md#哲学全书) follow the opening standpoint, the mediation of the premises in the three figures and the appearances in §§575–577.", "",
             "For C20–C21 the archived assessments concerned a transfer ceiling and assumed the same units for earnings and output. The [current readings](HEGEL.md#法哲学原理) follow §§245–246 on the consequences of each expedient and the search for consumers.", "",
             "For C25–C29 the archived assessments concerned a two-number example and calculations with neighbourhoods. The [current readings](REVISIONS.md) examine the boundaries of regions in §88, existence, immediate succession and comparison in the series of finite numbers.", "",

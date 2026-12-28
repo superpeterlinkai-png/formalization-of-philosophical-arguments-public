@@ -168,156 +168,416 @@
 
 | 位置 | 原书 | 现行命题和回译 | Lean |
 | --- | --- | --- | --- |
-| 0002 | 《纯粹理性批判》AA IV 7 | [任何有限次追溯后仍有后续](notes/entries/01-KrV.md#0002) | [`furtherCondition`](PhilosophyLean/KantCritiques.lean#L1369) |
-| 0003 | 《纯粹理性批判》AA IV 7 | [诉诸的原理失去经验检验](notes/entries/01-KrV.md#0003) | [`recourseBeyondExperience`](PhilosophyLean/KantCritiques.lean#L1863) |
-| 0004 | 《纯粹理性批判》AA IV 7 | [从矛盾判定根据中有误](notes/entries/01-KrV.md#0004) | [`errorFromContradiction`](PhilosophyLean/KantCritiques.lean#L1876) |
-| 0005 | 《纯粹理性批判》AA IV 8 | [仍在思考这一条件](notes/entries/01-KrV.md#0005) | [`popularDiction`](PhilosophyLean/KantCritiques.lean#L2261) |
-| 0006 | 《纯粹理性批判》AA IV 10, III 15 | [一项不足对原理可靠性的影响](notes/entries/01-KrV.md#0006) | [`reliabilityAcrossTasks`](PhilosophyLean/KantCritiques.lean#L2271) |
-| 0008 | 《纯粹理性批判》AA IV 11–12 | [客观演绎所据理由的保留](notes/entries/01-KrV.md#0008) | [`objectiveGrounds`](PhilosophyLean/KantCritiques.lean#L2293) |
-| 0009 | 《纯粹理性批判》AA IV 13–14 | [体系所需的派生概念](notes/entries/01-KrV.md#0009) | [`derivedConcepts`](PhilosophyLean/KantCritiques.lean#L2282) |
-| 0010 | 《纯粹理性批判》AA III 7, III 11 | [再版序第七页的判断用于第十一页的形而上学](notes/entries/01-KrV.md#0010) | [`metaphysicalStandstill`](PhilosophyLean/KantCritiques.lean#L1969) |
-| 0011 | 《纯粹理性批判》AA III 13–14 | [同一对象的两种考察](notes/entries/01-KrV.md#0011) | [`distinctionOfStandpoints`](PhilosophyLean/KantCritiques.lean#L2304) |
-| 0012 | 《纯粹理性批判》AA III 23–25 | [内经验定时与外部持存者](notes/entries/01-KrV.md#0012) | [`permanenceForDating`](PhilosophyLean/KantCritiques.lean#L2316) |
+| 0002 | 《纯粹理性批判》AA IV 7 | [任何有限次追溯后仍有后续](notes/entries/01-KrV.md#0002) | [`furtherCondition`](PhilosophyLean/KantCritiques.lean#L1345) |
+| 0003 | 《纯粹理性批判》AA IV 7 | [诉诸的原理失去经验检验](notes/entries/01-KrV.md#0003) | [`recourseBeyondExperience`](PhilosophyLean/KantCritiques.lean#L1759) |
+| 0004 | 《纯粹理性批判》AA IV 7 | [从矛盾判定根据中有误](notes/entries/01-KrV.md#0004) | [`errorFromContradiction`](PhilosophyLean/KantCritiques.lean#L1772) |
+| 0005 | 《纯粹理性批判》AA IV 8 | [仍在思考这一条件](notes/entries/01-KrV.md#0005) | [`popularDiction`](PhilosophyLean/KantCritiques.lean#L2102) |
+| 0006 | 《纯粹理性批判》AA IV 10, III 15 | [一项不足对原理可靠性的影响](notes/entries/01-KrV.md#0006) | [`reliabilityAcrossTasks`](PhilosophyLean/KantCritiques.lean#L2112) |
+| 0008 | 《纯粹理性批判》AA IV 11–12 | [客观演绎所据理由的保留](notes/entries/01-KrV.md#0008) | [`objectiveGrounds`](PhilosophyLean/KantCritiques.lean#L2134) |
+| 0009 | 《纯粹理性批判》AA IV 13–14 | [体系所需的派生概念](notes/entries/01-KrV.md#0009) | [`derivedConcepts`](PhilosophyLean/KantCritiques.lean#L2123) |
+| 0010 | 《纯粹理性批判》AA III 7, III 11 | [再版序第七页的判断用于第十一页的形而上学](notes/entries/01-KrV.md#0010) | [`metaphysicalStandstill`](PhilosophyLean/KantCritiques.lean#L1865) |
+| 0011 | 《纯粹理性批判》AA III 13–14 | [同一对象的两种考察](notes/entries/01-KrV.md#0011) | [`distinctionOfStandpoints`](PhilosophyLean/KantCritiques.lean#L2145) |
+| 0012 | 《纯粹理性批判》AA III 23–25 | [内经验定时与外部持存者](notes/entries/01-KrV.md#0012) | [`permanenceForDating`](PhilosophyLean/KantCritiques.lean#L2157) |
 | 0013 | 《纯粹理性批判》AA III 27 | [经验认识中可能含有的成分](notes/entries/01-KrV.md#0013) | [`contributionOfTheFaculty`](PhilosophyLean/KantCritiques.lean#L54) |
 | 0014 | 《纯粹理性批判》AA III 28 | [预见倒塌所用的经验前提](notes/entries/01-KrV.md#0014) | [`collapseWithoutWaiting`](PhilosophyLean/KantCritiques.lean#L80) |
 | 0016 | 《纯粹理性批判》AA III 28–29 | [必然性逐层追溯到前提](notes/entries/01-KrV.md#0016) | [`necessaryGroundsOfInference`](PhilosophyLean/KantCritiques.lean#L128) |
 | 0018 | 《纯粹理性批判》AA III 29 | [已观察者与可能例外的范围](notes/entries/01-KrV.md#0018) | [`comparativeGenerality`](PhilosophyLean/KantCritiques.lean#L202) |
 | 0022 | 《纯粹理性批判》AA III 28–29 | [变化概念的来源与判断的纯粹性](notes/entries/01-KrV.md#0022) | [`alterationIsEmpirical`](PhilosophyLean/KantCritiques.lean#L171) |
-| 0024 | 《纯粹理性批判》AA III 30 | [物体消失后空间仍留下](notes/entries/01-KrV.md#0024) | [`spaceAfterAbstraction`](PhilosophyLean/KantCritiques.lean#L1394) |
-| 0028 | 《纯粹理性批判》AA III 30 | [依附项的承载者](notes/entries/01-KrV.md#0028) | [`bearerOfDependent`](PhilosophyLean/KantCritiques.lean#L1910) |
-| 0030 | 《纯粹理性批判》AA III 30 | [从不可略去的规定追溯概念的来源](notes/entries/01-KrV.md#0030) | [`unavoidableRole`](PhilosophyLean/KantCritiques.lean#L1933) |
-| 0031 | 《纯粹理性批判》AA III 34–35 | [分析所能显出的标志](notes/entries/01-KrV.md#0031) | [`analysisOfBody`](PhilosophyLean/KantCritiques.lean#L2349) |
+| 0024 | 《纯粹理性批判》AA III 30 | [物体消失后空间仍留下](notes/entries/01-KrV.md#0024) | [`spaceAfterAbstraction`](PhilosophyLean/KantCritiques.lean#L1370) |
+| 0028 | 《纯粹理性批判》AA III 30 | [依附项的承载者](notes/entries/01-KrV.md#0028) | [`bearerOfDependent`](PhilosophyLean/KantCritiques.lean#L1806) |
+| 0030 | 《纯粹理性批判》AA III 30 | [从不可略去的规定追溯概念的来源](notes/entries/01-KrV.md#0030) | [`unavoidableRole`](PhilosophyLean/KantCritiques.lean#L1829) |
+| 0031 | 《纯粹理性批判》AA III 34–35 | [分析所能显出的标志](notes/entries/01-KrV.md#0031) | [`analysisOfBody`](PhilosophyLean/KantCritiques.lean#L2190) |
 | 0032 | 《纯粹理性批判》AA III 34–35 | [重量与物体的其他标志在经验中相联](notes/entries/01-KrV.md#0032) | [`weightInExperience`](PhilosophyLean/KantCritiques.lean#L248) |
-| 0033 | 《纯粹理性批判》AA IV 29 | [经由中介保留直观所给的对象](notes/entries/01-KrV.md#0033) | [`referenceThroughIntuition`](PhilosophyLean/KantCritiques.lean#L2715) |
-| 0035 | 《纯粹理性批判》AA IV 30 | [鉴赏判断检验品评规则](notes/entries/01-KrV.md#0035) | [`tasteTestsRule`](PhilosophyLean/KantCritiques.lean#L2757) |
-| 0037 | 《纯粹理性批判》AA IV 32–33 | [在同一个空间中思各个部分](notes/entries/01-KrV.md#0037) | [`thinkingRestrictedSpaces`](PhilosophyLean/KantCritiques.lean#L2778) |
-| 0038 | 《纯粹理性批判》AA IV 33 | [直观进展没有最后的界限](notes/entries/01-KrV.md#0038) | [`noFinalSpatialBound`](PhilosophyLean/KantCritiques.lean#L2788) |
-| 0039 | 《纯粹理性批判》AA IV 33–34 | [把条件收入主词概念](notes/entries/01-KrV.md#0039) | [`qualifyingOuterSubject`](PhilosophyLean/KantCritiques.lean#L2803) |
-| 0040 | 《纯粹理性批判》AA IV 34–35 | [同一朵玫瑰在不同眼中显出的颜色](notes/entries/01-KrV.md#0040) | [`roseColourByEye`](PhilosophyLean/KantCritiques.lean#L2822) |
-| 0042 | 《纯粹理性批判》AA IV 37–38 | [表示相继时保留次序](notes/entries/01-KrV.md#0042) | [`successionInLine`](PhilosophyLean/KantCritiques.lean#L2843) |
-| 0043 | 《纯粹理性批判》AA IV 38–39 | [经验中所给的对象都服从时间条件](notes/entries/01-KrV.md#0043) | [`timeInEveryExperience`](PhilosophyLean/KantCritiques.lean#L2855) |
-| 0044 | 《纯粹理性批判》AA IV 39–40 | [离开时间条件考察同样的规定](notes/entries/01-KrV.md#0044) | [`sameDeterminationWithoutTime`](PhilosophyLean/KantCritiques.lean#L2878) |
-| 0045 | 《纯粹理性批判》AA IV 40–41 | [感性条件限定客观使用](notes/entries/01-KrV.md#0045) | [`useWithinSensibility`](PhilosophyLean/KantCritiques.lean#L2887) |
-| 0046 | 《纯粹理性批判》AA IV 42 | [运动和变化各自预设的知觉](notes/entries/01-KrV.md#0046) | [`motionAndChangeRequirePerception`](PhilosophyLean/KantCritiques.lean#L2895) |
-| 0049 | 《纯粹理性批判》AA IV 44–45 | [各位置对雨的规定和经验对象的归属](notes/entries/01-KrV.md#0049) | [`rainAcrossPositions`](PhilosophyLean/KantCritiques.lean#L3165) |
-| 0054 | 《纯粹理性批判》AA IV 46 | [构造三角形和直观其对象共有的形式条件](notes/entries/01-KrV.md#0054) | [`formOfConstructedTriangle`](PhilosophyLean/KantCritiques.lean#L3242) |
-| 0058 | 《纯粹理性批判》AA III 59 | [同一物在一处又不在该处的时间条件](notes/entries/01-KrV.md#0058) | [`changeOfPlace`](PhilosophyLean/KantCritiques.lean#L1429) |
-| 0060 | 《纯粹理性批判》AA IV 47–48 | [给概念配上对象，把直观置于概念下](notes/entries/01-KrV.md#0060) | [`correspondingIntuition`](PhilosophyLean/KantCritiques.lean#L3268) |
-| 0061 | 《纯粹理性批判》AA IV 49–50 | [一般规则在主体条件下的应用](notes/entries/01-KrV.md#0061) | [`applicationAndAttention`](PhilosophyLean/KantCritiques.lean#L3280) |
-| 0062 | 《纯粹理性批判》AA IV 50–51 | [几何规定的先天性](notes/entries/01-KrV.md#0062) | [`geometricDetermination`](PhilosophyLean/KantCritiques.lean#L3288) |
-| 0064 | 《纯粹理性批判》AA IV 52–53 | [符合思维规则是真理的必要条件](notes/entries/01-KrV.md#0064) | [`necessaryFormalTest`](PhilosophyLean/KantCritiques.lean#L3316) |
-| 0067 | 《纯粹理性批判》AA IV 56–58 | [依划分原则为各概念定位置](notes/entries/01-KrV.md#0067) | [`placeByPrinciple`](PhilosophyLean/KantCritiques.lean#L3359) |
-| 0069 | 《纯粹理性批判》AA IV 58–59, III 85–86 | [初印本的可变与学院版的可分](notes/entries/01-KrV.md#0069) | [`predicatesInTwoReadings`](PhilosophyLean/KantCritiques.lean#L3377) |
-| 0071 | 《纯粹理性批判》AA IV 60–61 | [以单称为范围的限制](notes/entries/01-KrV.md#0071) | [`singularRange`](PhilosophyLean/KantCritiques.lean#L3393) |
-| 0072 | 《纯粹理性批判》AA IV 61–62 | [去掉可死者后灵魂所属的范围](notes/entries/01-KrV.md#0072) | [`soulInRemainder`](PhilosophyLean/KantCritiques.lean#L3404) |
-| 0075 | 《纯粹理性批判》AA IV 63 | [假言推论的小前提](notes/entries/01-KrV.md#0075) | [`assertoricMinor`](PhilosophyLean/KantCritiques.lean#L3437) |
-| 0081 | 《纯粹理性批判》AA IV 65–66 | [关系一栏中的判断和范畴](notes/entries/01-KrV.md#0081) | [`relationRows`](PhilosophyLean/KantCritiques.lean#L3509) |
-| 0083 | 《纯粹理性批判》AA IV 68–69 | [经验来历的说明](notes/entries/01-KrV.md#0083) | [`empiricalAcquisition`](PhilosophyLean/KantCritiques.lean#L3551) |
-| 0084 | 《纯粹理性批判》AA IV 69–71 | [先天使用的证明所须说明的关系](notes/entries/01-KrV.md#0084) | [`pureConceptDeduction`](PhilosophyLean/KantCritiques.lean#L3560) |
-| 0085 | 《纯粹理性批判》AA IV 71–73 | [原因所要求的普遍规则](notes/entries/01-KrV.md#0085) | [`followingUnderRule`](PhilosophyLean/KantCritiques.lean#L3570) |
-| 0086 | 《纯粹理性批判》AA IV 71–73 | [经验所给的相随](notes/entries/01-KrV.md#0086) | [`observedRegularity`](PhilosophyLean/KantCritiques.lean#L3579) |
-| 0088 | 《纯粹理性批判》AA IV 73–74 | [在每一次可能的使用中取得所需条件](notes/entries/01-KrV.md#0088) | [`conditionInUse`](PhilosophyLean/KantCritiques.lean#L3606) |
-| 0090 | 《纯粹理性批判》AA IV 74 | [同一杂多的综观、综合与统一](notes/entries/01-KrV.md#0090) | [`sourcesOfOneSynthesis`](PhilosophyLean/KantCritiques.lean#L3632) |
-| 0092 | 《纯粹理性批判》AA IV 74–75 | [组合概念时略去经验所需的条件](notes/entries/01-KrV.md#0092) | [`omittedCondition`](PhilosophyLean/KantCritiques.lean#L3655) |
-| 0193 | 《纯粹理性批判》AA IV 132 | [原因概念获得明晰所预设的使用](notes/entries/01-KrV.md#0193) | [`useBeforeClarification`](PhilosophyLean/KantCritiques.lean#L7255) |
-| 0199 | 《纯粹理性批判》A202–204, B247–249, AA IV 136 and III 176 | [铅球放上枕面和枕面原已有痕的后续](notes/entries/01-KrV.md#0199) | [`cushionSequence`](PhilosophyLean/KantCritiques.lean#L7302) |
-| 0200 | 《纯粹理性批判》A203, B248–249, AA III 176 | [舀水时杯中水面的改变](notes/entries/01-KrV.md#0200) | [`waterInGlass`](PhilosophyLean/KantCritiques.lean#L7318) |
-| 0325 | 《纯粹理性批判》AA IV 33–34 | [外部经验中空间判断的适用](notes/entries/01-KrV.md#0325) | [`validityForOuterExperience`](PhilosophyLean/KantCritiques.lean#L2812) |
-| 0330 | AA V 6 | [同一人兼有两种因果性的规定](notes/entries/02-KpV.md#0330) | [`oneSubjectOfBothCausalities`](PhilosophyLean/KantCritiques.lean#L1656) |
-| 0334 | AA V 4–5 | [纯粹理性接受对象条件的需要](notes/entries/02-KpV.md#0334) | [`practicalNeedOfTheObject`](PhilosophyLean/KantCritiques.lean#L2012) |
-| 0335 | AA V 6, 95–96 | [思维主体在内直观中的显现](notes/entries/02-KpV.md#0335) | [`theThinkingSubjectInInnerIntuition`](PhilosophyLean/KantCritiques.lean#L2046) |
-| 0338 | AA V 30–31 | [意识到基本法则是理性的事实](notes/entries/02-KpV.md#0338) | [`theFactOfReason`](PhilosophyLean/KantCritiques.lean#L2413) |
-| 0341 | AA V 12–13 | [必然的普遍赞同的根据](notes/entries/02-KpV.md#0341) | [`agreementGroundedInObjectiveValidity`](PhilosophyLean/KantCritiques.lean#L2110) |
-| 0342 | AA V 12–13 | [因果概念的必然性和习惯](notes/entries/02-KpV.md#0342) | [`habitualSequenceAndNecessity`](PhilosophyLean/KantCritiques.lean#L2421) |
-| 0344 | AA V 13 | [康德转述休谟对数学命题的看法](notes/entries/02-KpV.md#0344) | [`theAnalyticReadingOfMathematics`](PhilosophyLean/KantCritiques.lean#L9566) |
-| 0345 | AA V 13–14 | [数学仍给经验留下检验的准绳](notes/entries/02-KpV.md#0345) | [`mathematicsAsATouchstone`](PhilosophyLean/KantCritiques.lean#L10107) |
-| 0346 | AA V 13–14 | [把经验论推广到数学产生的冲突](notes/entries/02-KpV.md#0346) | [`divisibilityAndGeneralEmpiricism`](PhilosophyLean/KantCritiques.lean#L10116) |
-| 0347 | AA V 20–21 | [不可作虚假承诺这一规则](notes/entries/02-KpV.md#0347) | [`prohibitionOfFalsePromises`](PhilosophyLean/KantCritiques.lean#L10126) |
-| 0350 | AA V 22–23 | [为赶上打猎而退还未读的书](notes/entries/02-KpV.md#0350) | [`pleasureAsTheMeasureOfChoice`](PhilosophyLean/KantCritiques.lean#L2458) |
-| 0351 | AA V 26 | [对象和手段都取得一致](notes/entries/02-KpV.md#0351) | [`contingentAgreementOnObjectsAndMeans`](PhilosophyLean/KantCritiques.lean#L786) |
-| 0353 | AA V 27 | [物主去世而未留凭据的寄存](notes/entries/02-KpV.md#0353) | [`aDepositNoOneCanProve`](PhilosophyLean/KantCritiques.lean#L816) |
-| 0354 | AA V 27 | [增加财产的准则应用到寄存](notes/entries/02-KpV.md#0354) | [`theMaximOfEnlargingProperty`](PhilosophyLean/KantCritiques.lean#L2513) |
-| 0358 | AA V 29–30 | [在认识中先遇到道德律](notes/entries/02-KpV.md#0358) | [`consciousnessOfTheLawComesFirst`](PhilosophyLean/KantCritiques.lean#L1668) |
-| 0359 | AA V 32 | [神圣意志也在实践法则之下](notes/entries/02-KpV.md#0359) | [`aHolyWillUnderTheLaw`](PhilosophyLean/KantCritiques.lean#L2503) |
-| 0362 | AA V 30 | [受死亡威胁时承认自己能够拒绝](notes/entries/02-KpV.md#0362) | [`acknowledgementOfAbilityUnderThreat`](PhilosophyLean/KantCritiques.lean#L2036) |
-| 0364 | AA V 34 | [他人幸福作为意欲的对象](notes/entries/02-KpV.md#0364) | [`theHappinessOfOthersAsObject`](PhilosophyLean/KantCritiques.lean#L2911) |
-| 0366 | AA V 35–36 | [友人为所作伪证辩解](notes/entries/02-KpV.md#0366) | [`theFriendsDefenceOfFalseTestimony`](PhilosophyLean/KantCritiques.lean#L2929) |
-| 0368 | AA V 37 | [刑罚本身须先有根据](notes/entries/02-KpV.md#0368) | [`justificationOfPunishment`](PhilosophyLean/KantCritiques.lean#L2960) |
-| 0369 | AA V 38 | [自我满意所预设的义务意识](notes/entries/02-KpV.md#0369) | [`satisfactionPresupposesAppreciationOfDuty`](PhilosophyLean/KantCritiques.lean#L2971) |
-| 0374 | AA V 46–48 | [道德律作为演绎自由的原理](notes/entries/02-KpV.md#0374) | [`moralLawAsPrincipleOfDeduction`](PhilosophyLean/KantCritiques.lean#L3890) |
-| 0375 | AA V 43 | [原型和感性世界中的摹本](notes/entries/02-KpV.md#0375) | [`archetypeAndSensibleCopy`](PhilosophyLean/KantCritiques.lean#L3902) |
-| 0377 | AA V 44 | [作为证据的陈述所受的约束](notes/entries/02-KpV.md#0377) | [`truthfulnessInGivingEvidence`](PhilosophyLean/KantCritiques.lean#L3920) |
-| 0378 | AA V 44 | [任意结束生命的准则和持久的自然秩序](notes/entries/02-KpV.md#0378) | [`anEnduringOrderOfNature`](PhilosophyLean/KantCritiques.lean#L3930) |
-| 0379 | AA V 45–46 | [实践课题中的意志规定](notes/entries/02-KpV.md#0379) | [`lawfulnessOfWilling`](PhilosophyLean/KantCritiques.lean#L3939) |
-| 0380 | AA V 48–49 | [在自然机制中回溯条件](notes/entries/02-KpV.md#0380) | [`indefiniteRegressAndPracticalDetermination`](PhilosophyLean/KantCritiques.lean#L3949) |
-| 0382 | AA V 50, 55–56 | [纯粹意志的因果性在实践中的运用](notes/entries/02-KpV.md#0382) | [`noTheoreticalInsightFromPracticalUse`](PhilosophyLean/KantCritiques.lean#L3977) |
-| 0383 | AA V 56 | [其他范畴与纯粹意志的规定根据](notes/entries/02-KpV.md#0383) | [`necessaryConnectionWithTheLaw`](PhilosophyLean/KantCritiques.lean#L3988) |
-| 0384 | AA V 56 | [经验上无条件的因果性概念](notes/entries/02-KpV.md#0384) | [`anEmptyYetPossibleConcept`](PhilosophyLean/KantCritiques.lean#L3998) |
-| 0386 | AA V 57–58 | [假如在能力范围内，能否意欲这项行动](notes/entries/02-KpV.md#0386) | [`willingAnActionWithinOurPower`](PhilosophyLean/KantCritiques.lean#L4013) |
-| 0387 | AA V 58–59 | [达到愉快的手段](notes/entries/02-KpV.md#0387) | [`aMeansToThePleasant`](PhilosophyLean/KantCritiques.lean#L4023) |
-| 0388 | AA V 59 | [注中由欲求到善和由善到欲求的两种读法](notes/entries/02-KpV.md#0388) | [`desireAndTheConceptOfTheGood`](PhilosophyLean/KantCritiques.lean#L4031) |
-| 0389 | AA V 60 | [斯多亚派哲人的痛风](notes/entries/02-KpV.md#0389) | [`theStoicsPain`](PhilosophyLean/KantCritiques.lean#L4044) |
-| 0392 | AA V 65–67 | [自由的因果性及其行动作为现象](notes/entries/02-KpV.md#0392) | [`actionsUnderCategoriesOfFreedom`](PhilosophyLean/KantCritiques.lean#L4079) |
-| 0393 | AA V 66 | [自由范畴表中量的第三项](notes/entries/02-KpV.md#0393) | [`lawsAsObjectiveAndSubjectivePrinciples`](PhilosophyLean/KantCritiques.lean#L2121) |
-| 0395 | AA V 67 | [模态范畴引入向道德原则的过渡](notes/entries/02-KpV.md#0395) | [`transitionThroughModality`](PhilosophyLean/KantCritiques.lean#L4090) |
-| 0397 | 《实践理性批判》pp. 122–123, AA V 69 with AA IV 423 | [把拒援准则作为普遍法则时失去的希望](notes/entries/02-KpV.md#0397) | [`universalRefusal`](PhilosophyLean/KantCritiques.lean#L4114) |
-| 0398 | 《实践理性批判》p. 123, AA V 69–70 with AA IV 423 | [意愿普遍拒援和在急难时保留希望](notes/entries/02-KpV.md#0398) | [`willAndHope`](PhilosophyLean/KantCritiques.lean#L4126) |
-| 0399 | AA V 71 | [借先行的感受才遵守法则](notes/entries/02-KpV.md#0399) | [`actingThroughAnAntecedentFeeling`](PhilosophyLean/KantCritiques.lean#L4145) |
-| 0404 | AA V 73–76 | [自负的幻象与法则的相对分量](notes/entries/02-KpV.md#0404) | [`restraintOfConceit`](PhilosophyLean/KantCritiques.lean#L4216) |
-| 0406 | AA V 77–78 | [把技艺推测为勤勉的成果](notes/entries/02-KpV.md#0406) | [`skillRegardedAsMerit`](PhilosophyLean/KantCritiques.lean#L4240) |
-| 0409 | AA V 85 | [作为效法榜样的行动](notes/entries/02-KpV.md#0409) | [`examplesForImitation`](PhilosophyLean/KantCritiques.lean#L4250) |
-| 0411 | AA V 87 | [人格中的人性和道德律](notes/entries/02-KpV.md#0411) | [`humanityAsSubjectOfTheLaw`](PhilosophyLean/KantCritiques.lean#L4297) |
-| 0414 | AA V 92–93 | [说谎的好处在判断中退让](notes/entries/02-KpV.md#0414) | [`truthfulnessWhenAdvantageConflicts`](PhilosophyLean/KantCritiques.lean#L4325) |
-| 0416 | AA V 94–97 | [心理说明所依据的时间规定](notes/entries/02-KpV.md#0416) | [`freedomAsAPsychologicalProperty`](PhilosophyLean/KantCritiques.lean#L4345) |
-| 0418 | AA V 96–97 | [由表象推动的自动机](notes/entries/02-KpV.md#0418) | [`theSpiritualAutomaton`](PhilosophyLean/KantCritiques.lean#L2063) |
-| 0420 | AA V 99 | [像推算日月食一样预知行为](notes/entries/02-KpV.md#0420) | [`predictionOfConduct`](PhilosophyLean/KantCritiques.lean#L2085) |
-| 0422 | AA V 101–103 | [创造所及的存在和行动的显现](notes/entries/02-KpV.md#0422) | [`creationAndAppearance`](PhilosophyLean/KantCritiques.lean#L2494) |
-| 0423 | AA V 107 | [现象的条件系列中找不到无条件者](notes/entries/02-KpV.md#0423) | [`theUnconditionedAndTheSeries`](PhilosophyLean/KantCritiques.lean#L7751) |
-| 0426 | AA V 107–108 | [对条件总体的要求](notes/entries/02-KpV.md#0426) | [`theDemandForTheTotality`](PhilosophyLean/KantCritiques.lean#L5488) |
-| 0428 | AA V 109 | [最高善概念中所含的道德律](notes/entries/02-KpV.md#0428) | [`theLawIncludedInTheHighestGood`](PhilosophyLean/KantCritiques.lean#L5517) |
-| 0432 | AA V 110 | [有限理性者的完整的善](notes/entries/02-KpV.md#0432) | [`theGoodOfAFiniteRationalBeing`](PhilosophyLean/KantCritiques.lean#L5580) |
-| 0433 | AA V 110 | [幸福与各人的道德价值相称](notes/entries/02-KpV.md#0433) | [`happinessInProportionToMorality`](PhilosophyLean/KantCritiques.lean#L5596) |
-| 0434 | AA V 111–112 | [康德所述的两种概念包含关系](notes/entries/02-KpV.md#0434) | [`theEpicureanAndStoicAccounts`](PhilosophyLean/KantCritiques.lean#L5611) |
-| 0439 | AA V 113 | [按自然规律取得所求的效果](notes/entries/02-KpV.md#0439) | [`knowledgeOfNatureAndItsUse`](PhilosophyLean/KantCritiques.lean#L5671) |
-| 0440 | AA V 114, 119 | [促进最高善的任务和对象的可能性](notes/entries/02-KpV.md#0440) | [`promotionOfTheHighestGood`](PhilosophyLean/KantCritiques.lean#L5680) |
-| 0444 | AA V 114–115 | [经由自然的理智创始者的联系](notes/entries/02-KpV.md#0444) | [`mediationByAnIntelligibleAuthor`](PhilosophyLean/KantCritiques.lean#L5721) |
-| 0445 | AA V 116 | [先有正直的意向才感到愉快](notes/entries/02-KpV.md#0445) | [`pleasureAlreadyPresupposingVirtue`](PhilosophyLean/KantCritiques.lean#L5744) |
-| 0447 | AA V 116–117 | [内感官中的错觉](notes/entries/02-KpV.md#0447) | [`anIllusionOfInnerSense`](PhilosophyLean/KantCritiques.lean#L5763) |
-| 0448 | AA V 117–118 | [智性的自我满足](notes/entries/02-KpV.md#0448) | [`intellectualContentment`](PhilosophyLean/KantCritiques.lean#L5772) |
-| 0451 | AA V 120–121 | [思辨理性接纳与实践兴趣不可分的命题](notes/entries/02-KpV.md#0451) | [`receptionBySpeculativeReason`](PhilosophyLean/KantCritiques.lean#L5808) |
-| 0452 | AA V 121 | [纯粹理性自身的实践运用](notes/entries/02-KpV.md#0452) | [`reasonPracticalOfItself`](PhilosophyLean/KantCritiques.lean#L5817) |
-| 0454 | AA V 122 | [进展中持续存在的同一人格](notes/entries/02-KpV.md#0454) | [`oneAndTheSameRationalBeing`](PhilosophyLean/KantCritiques.lean#L961) |
-| 0455 | AA V 122 | [感性世界中的神圣与进展](notes/entries/02-KpV.md#0455) | [`holinessAtNoMoment`](PhilosophyLean/KantCritiques.lean#L5839) |
-| 0457 | AA V 123 | [经受考验的意向与继续进步的希望](notes/entries/02-KpV.md#0457) | [`hopeFromATriedDisposition`](PhilosophyLean/KantCritiques.lean#L5872) |
-| 0463 | AA V 134–135 | [承认对象与理论综合判断](notes/entries/02-KpV.md#0463) | [`practicalExtension`](PhilosophyLean/KantCritiques.lean#L7774) |
-| 0466 | AA V 138 | [所识世界和一切可能世界的比较](notes/entries/02-KpV.md#0466) | [`comparisonWithAllPossibleWorlds`](PhilosophyLean/KantCritiques.lean#L6057) |
-| 0468 | AA V 140 | [直至内心意向的认识](notes/entries/02-KpV.md#0468) | [`theInmostDisposition`](PhilosophyLean/KantCritiques.lean#L5976) |
-| 0469 | AA V 140 | [使后果相称的能力](notes/entries/02-KpV.md#0469) | [`thePowerToGiveCorrespondingConsequences`](PhilosophyLean/KantCritiques.lean#L5984) |
-| 0473 | AA V 145–146 | [出于理性需要的赞同](notes/entries/02-KpV.md#0473) | [`assentFromTheNeedOfReason`](PhilosophyLean/KantCritiques.lean#L6087) |
-| 0475 | AA V 147 | [牵线戏中的动作](notes/entries/02-KpV.md#0475) | [`gesturesWithoutLife`](PhilosophyLean/KantCritiques.lean#L6109) |
-| 0478 | AA V 152–153 | [观察所得的动因感受力](notes/entries/02-KpV.md#0478) | [`evidenceOfReceptivity`](PhilosophyLean/KantCritiques.lean#L7854) |
-| 0480 | AA V 152 | [用利害作最初的引导](notes/entries/02-KpV.md#0480) | [`preliminaryGuidance`](PhilosophyLean/KantCritiques.lean#L7813) |
-| 0481 | AA V 152–153 | [持久而准确地遵循准则](notes/entries/02-KpV.md#0481) | [`durationInFollowingMaxims`](PhilosophyLean/KantCritiques.lean#L7821) |
-| 0482 | AA V 154 | [从反复判断到持久印象的希望](notes/entries/02-KpV.md#0482) | [`repeatedExerciseOfJudgment`](PhilosophyLean/KantCritiques.lean#L7863) |
-| 0484 | AA V 155–156 | [谢绝重礼和高位](notes/entries/02-KpV.md#0484) | [`theOfferOfGiftsOrRank`](PhilosophyLean/KantCritiques.lean#L7921) |
-| 0485 | AA V 156 | [家人哀求时仍坚持正直的决心](notes/entries/02-KpV.md#0485) | [`remainingTrueToTheResolution`](PhilosophyLean/KantCritiques.lean#L7932) |
-| 0487 | AA V 155–156 | [少年听者的敬重和愿望](notes/entries/02-KpV.md#0487) | [`theChildsResponse`](PhilosophyLean/KantCritiques.lean#L7940) |
-| 0488 | AA V 156 | [除去求福动因后影响增强](notes/entries/02-KpV.md#0488) | [`removingAdmixturesOfHappiness`](PhilosophyLean/KantCritiques.lean#L7947) |
-| 0493 | AA V 159 | [一次行动中他人的需要和权利](notes/entries/02-KpV.md#0493) | [`needAndRightInOneAction`](PhilosophyLean/KantCritiques.lean#L8016) |
-| 0495 | AA V 160 | [欣赏德性的美与实际致力于它](notes/entries/02-KpV.md#0495) | [`admirationAndSeekingVirtue`](PhilosophyLean/KantCritiques.lean#L9638) |
-| 0497 | AA V 161 | [自认有错并提出补偿](notes/entries/02-KpV.md#0497) | [`acknowledgementAndReparation`](PhilosophyLean/KantCritiques.lean#L8074) |
-| 0499 | AA V 161–162 | [星空和道德律同自身存在意识的联系](notes/entries/02-KpV.md#0499) | [`theStarryHeavensAndPersonality`](PhilosophyLean/KantCritiques.lean#L8101) |
-| 0500 | AA V 162 | [道德律所显示的使命](notes/entries/02-KpV.md#0500) | [`theVocationDisclosedByTheLaw`](PhilosophyLean/KantCritiques.lean#L8110) |
-| 0501 | AA V 163 | [落石和投石索的运动](notes/entries/02-KpV.md#0501) | [`analysisOfMotion`](PhilosophyLean/KantCritiques.lean#L8118) |
-| 0502 | AA V 163 | [从现成的道德判断分解出基本概念](notes/entries/02-KpV.md#0502) | [`moralJudgmentsAvailableForAnalysis`](PhilosophyLean/KantCritiques.lean#L8128) |
-| 0503 | AA V 163 | [仿效化学的分离方法](notes/entries/02-KpV.md#0503) | [`separatingEmpiricalAndRationalElements`](PhilosophyLean/KantCritiques.lean#L8140) |
-| 0504 | AA V 163 | [避免生疏判断的错误和未经研究的许诺](notes/entries/02-KpV.md#0504) | [`methodAndThePreventionOfError`](PhilosophyLean/KantCritiques.lean#L8152) |
-| 0505 | AA V 163 | [科学通向智慧学说](notes/entries/02-KpV.md#0505) | [`philosophyAndTheDoctrineOfWisdom`](PhilosophyLean/KantCritiques.lean#L8160) |
-| 0508 | AA V 104–105 | [在感性世界中的我与无条件的因果性](notes/entries/02-KpV.md#0508) | [`theAgentAndUnconditionedCausality`](PhilosophyLean/KantCritiques.lean#L9588) |
-| 0509 | AA V 120–121 | [思辨理性接纳命题的条件](notes/entries/02-KpV.md#0509) | [`speculativeReasonAndPracticalInterest`](PhilosophyLean/KantCritiques.lean#L9596) |
-| 0511 | AA V 145–146 | [实践理性信仰中的自愿赞同](notes/entries/02-KpV.md#0511) | [`voluntaryAssent`](PhilosophyLean/KantCritiques.lean#L9618) |
-| 0514 | AA V 36 | [幸福这个共同名目下的实践规则](notes/entries/02-KpV.md#0514) | [`rulesUnderTheHeadingOfHappiness`](PhilosophyLean/KantCritiques.lean#L2937) |
-| 0516 | AA V 19 | [受辱必报作为自己的准则](notes/entries/02-KpV.md#0516) | [`revengeAsAPersonalMaxim`](PhilosophyLean/KantPracticalJudgment.lean#L35) |
+| 0033 | 《纯粹理性批判》AA IV 29 | [经由中介保留直观所给的对象](notes/entries/01-KrV.md#0033) | [`referenceThroughIntuition`](PhilosophyLean/KantCritiques.lean#L2509) |
+| 0035 | 《纯粹理性批判》AA IV 30 | [鉴赏判断检验品评规则](notes/entries/01-KrV.md#0035) | [`tasteTestsRule`](PhilosophyLean/KantCritiques.lean#L2551) |
+| 0037 | 《纯粹理性批判》AA IV 32–33 | [在同一个空间中思各个部分](notes/entries/01-KrV.md#0037) | [`thinkingRestrictedSpaces`](PhilosophyLean/KantCritiques.lean#L2572) |
+| 0038 | 《纯粹理性批判》AA IV 33 | [直观进展没有最后的界限](notes/entries/01-KrV.md#0038) | [`noFinalSpatialBound`](PhilosophyLean/KantCritiques.lean#L2582) |
+| 0039 | 《纯粹理性批判》AA IV 33–34 | [把条件收入主词概念](notes/entries/01-KrV.md#0039) | [`qualifyingOuterSubject`](PhilosophyLean/KantCritiques.lean#L2597) |
+| 0040 | 《纯粹理性批判》AA IV 34–35 | [同一朵玫瑰在不同眼中显出的颜色](notes/entries/01-KrV.md#0040) | [`roseColourByEye`](PhilosophyLean/KantCritiques.lean#L2616) |
+| 0042 | 《纯粹理性批判》AA IV 37–38 | [表示相继时保留次序](notes/entries/01-KrV.md#0042) | [`successionInLine`](PhilosophyLean/KantCritiques.lean#L2637) |
+| 0043 | 《纯粹理性批判》AA IV 38–39 | [经验中所给的对象都服从时间条件](notes/entries/01-KrV.md#0043) | [`timeInEveryExperience`](PhilosophyLean/KantCritiques.lean#L2649) |
+| 0044 | 《纯粹理性批判》AA IV 39–40 | [离开时间条件考察同样的规定](notes/entries/01-KrV.md#0044) | [`sameDeterminationWithoutTime`](PhilosophyLean/KantCritiques.lean#L2672) |
+| 0045 | 《纯粹理性批判》AA IV 40–41 | [感性条件限定客观使用](notes/entries/01-KrV.md#0045) | [`useWithinSensibility`](PhilosophyLean/KantCritiques.lean#L2681) |
+| 0046 | 《纯粹理性批判》AA IV 42 | [运动和变化各自预设的知觉](notes/entries/01-KrV.md#0046) | [`motionAndChangeRequirePerception`](PhilosophyLean/KantCritiques.lean#L2689) |
+| 0049 | 《纯粹理性批判》AA IV 44–45 | [各位置对雨的规定和经验对象的归属](notes/entries/01-KrV.md#0049) | [`rainAcrossPositions`](PhilosophyLean/KantCritiques.lean#L2947) |
+| 0054 | 《纯粹理性批判》AA IV 46 | [构造三角形和直观其对象共有的形式条件](notes/entries/01-KrV.md#0054) | [`formOfConstructedTriangle`](PhilosophyLean/KantCritiques.lean#L3024) |
+| 0058 | 《纯粹理性批判》AA III 59 | [同一物在一处又不在该处的时间条件](notes/entries/01-KrV.md#0058) | [`changeOfPlace`](PhilosophyLean/KantCritiques.lean#L1403) |
+| 0060 | 《纯粹理性批判》AA IV 47–48 | [给概念配上对象，把直观置于概念下](notes/entries/01-KrV.md#0060) | [`correspondingIntuition`](PhilosophyLean/KantCritiques.lean#L3050) |
+| 0061 | 《纯粹理性批判》AA IV 49–50 | [一般规则在主体条件下的应用](notes/entries/01-KrV.md#0061) | [`applicationAndAttention`](PhilosophyLean/KantCritiques.lean#L3062) |
+| 0062 | 《纯粹理性批判》AA IV 50–51 | [几何规定的先天性](notes/entries/01-KrV.md#0062) | [`geometricDetermination`](PhilosophyLean/KantCritiques.lean#L3070) |
+| 0064 | 《纯粹理性批判》AA IV 52–53 | [符合思维规则是真理的必要条件](notes/entries/01-KrV.md#0064) | [`necessaryFormalTest`](PhilosophyLean/KantCritiques.lean#L3098) |
+| 0067 | 《纯粹理性批判》AA IV 56–58 | [依划分原则为各概念定位置](notes/entries/01-KrV.md#0067) | [`placeByPrinciple`](PhilosophyLean/KantCritiques.lean#L3141) |
+| 0069 | 《纯粹理性批判》AA IV 58–59, III 85–86 | [初印本的可变与学院版的可分](notes/entries/01-KrV.md#0069) | [`predicatesInTwoReadings`](PhilosophyLean/KantCritiques.lean#L3159) |
+| 0071 | 《纯粹理性批判》AA IV 60–61 | [以单称为范围的限制](notes/entries/01-KrV.md#0071) | [`singularRange`](PhilosophyLean/KantCritiques.lean#L3175) |
+| 0072 | 《纯粹理性批判》AA IV 61–62 | [去掉可死者后灵魂所属的范围](notes/entries/01-KrV.md#0072) | [`soulInRemainder`](PhilosophyLean/KantCritiques.lean#L3186) |
+| 0075 | 《纯粹理性批判》AA IV 63 | [假言推论的小前提](notes/entries/01-KrV.md#0075) | [`assertoricMinor`](PhilosophyLean/KantCritiques.lean#L3219) |
+| 0081 | 《纯粹理性批判》AA IV 65–66 | [关系一栏中的判断和范畴](notes/entries/01-KrV.md#0081) | [`relationRows`](PhilosophyLean/KantCritiques.lean#L3291) |
+| 0083 | 《纯粹理性批判》AA IV 68–69 | [经验来历的说明](notes/entries/01-KrV.md#0083) | [`empiricalAcquisition`](PhilosophyLean/KantCritiques.lean#L3333) |
+| 0084 | 《纯粹理性批判》AA IV 69–71 | [先天使用的证明所须说明的关系](notes/entries/01-KrV.md#0084) | [`pureConceptDeduction`](PhilosophyLean/KantCritiques.lean#L3342) |
+| 0085 | 《纯粹理性批判》AA IV 71–73 | [原因所要求的普遍规则](notes/entries/01-KrV.md#0085) | [`followingUnderRule`](PhilosophyLean/KantCritiques.lean#L3352) |
+| 0086 | 《纯粹理性批判》AA IV 71–73 | [经验所给的相随](notes/entries/01-KrV.md#0086) | [`observedRegularity`](PhilosophyLean/KantCritiques.lean#L3361) |
+| 0088 | 《纯粹理性批判》AA IV 73–74 | [在每一次可能的使用中取得所需条件](notes/entries/01-KrV.md#0088) | [`conditionInUse`](PhilosophyLean/KantCritiques.lean#L3388) |
+| 0090 | 《纯粹理性批判》AA IV 74 | [同一杂多的综观、综合与统一](notes/entries/01-KrV.md#0090) | [`sourcesOfOneSynthesis`](PhilosophyLean/KantCritiques.lean#L3414) |
+| 0092 | 《纯粹理性批判》AA IV 74–75 | [组合概念时略去经验所需的条件](notes/entries/01-KrV.md#0092) | [`omittedCondition`](PhilosophyLean/KantCritiques.lean#L3437) |
+| 0095 | 《纯粹理性批判》AA IV 78 | [经验的再生须有规律可循](notes/entries/01-KrV.md#0095) | [`opportunityForReproduction`](PhilosophyLean/KantCritiques.lean#L3461) |
+| 0097 | 《纯粹理性批判》AA IV 79–80 | [计数中再生的单位归于同一次综合](notes/entries/01-KrV.md#0097) | [`recognitionInCounting`](PhilosophyLean/KantCritiques.lean#L3481) |
+| 0098 | 《纯粹理性批判》AA IV 80–81 | [依同一构造规则展示直观](notes/entries/01-KrV.md#0098) | [`triangleByRule`](PhilosophyLean/KantCritiques.lean#L3491) |
+| 0099 | 《纯粹理性批判》AA IV 81–82 | [能意识到联结机能的同一](notes/entries/01-KrV.md#0099) | [`identityOfCombining`](PhilosophyLean/KantCritiques.lean#L3506) |
+| 0101 | 《纯粹理性批判》AA IV 84–86 | [同一意识中依规则联结的条件](notes/entries/01-KrV.md#0101) | [`affinityOfAppearances`](PhilosophyLean/KantCritiques.lean#L3531) |
+| 0104 | 《纯粹理性批判》AA IV 87 | [认识的逻辑形式所需的统觉能力](notes/entries/01-KrV.md#0104) | [`capacityForConnection`](PhilosophyLean/KantCritiques.lean#L3559) |
+| 0105 | 《纯粹理性批判》AA IV 88–91 | [依规则同特定表象相联](notes/entries/01-KrV.md#0105) | [`selectiveReproduction`](PhilosophyLean/KantCritiques.lean#L3568) |
+| 0107 | 《纯粹理性批判》AA IV 92–93 | [经验法则所依的纯知性法则](notes/entries/01-KrV.md#0107) | [`particularEmpiricalLaw`](PhilosophyLean/KantCritiques.lean#L3589) |
+| 0109 | 《纯粹理性批判》AA III 108–110 | [意识到同一所要求的综合](notes/entries/01-KrV.md#0109) | [`consciousOfSynthesis`](PhilosophyLean/KantCritiques.lean#L348) |
+| 0112 | 《纯粹理性批判》AA III 130, IV 95 | [推理的形式与认识内容](notes/entries/01-KrV.md#0112) | [`formOfInference`](PhilosophyLean/KantCritiques.lean#L4536) |
+| 0114 | 《纯粹理性批判》AA IV 96–97 | [每一项新指示仍需判断](notes/entries/01-KrV.md#0114) | [`furtherInstruction`](PhilosophyLean/KantCritiques.lean#L4562) |
+| 0115 | 《纯粹理性批判》AA IV 97 | [能讲授规则而在应用中出错](notes/entries/01-KrV.md#0115) | [`faultInApplication`](PhilosophyLean/KantCritiques.lean#L4571) |
+| 0116 | 《纯粹理性批判》AA IV 98 | [标志足以指明对象得以给予的条件](notes/entries/01-KrV.md#0116) | [`sufficientMarks`](PhilosophyLean/KantCritiques.lean#L4579) |
+| 0117 | 《纯粹理性批判》AA IV 99 | [盘子与圆共有的规定](notes/entries/01-KrV.md#0117) | [`roundnessOfPlate`](PhilosophyLean/KantCritiques.lean#L4591) |
+| 0118 | 《纯粹理性批判》AA IV 99–100 | [时间规定在范畴与现象之间的作用](notes/entries/01-KrV.md#0118) | [`timeDetermination`](PhilosophyLean/KantCritiques.lean#L4604) |
+| 0120 | 《纯粹理性批判》AA IV 99 | [每个给定表象都具时间条件](notes/entries/01-KrV.md#0120) | [`empiricalTime`](PhilosophyLean/KantCritiques.lean#L4623) |
+| 0123 | 《纯粹理性批判》AA IV 102 | [逐次加一所成的数](notes/entries/01-KrV.md#0123) | [`successiveUnits`](PhilosophyLean/KantCritiques.lean#L4655) |
+| 0126 | 《纯粹理性批判》AA IV 102–103 | [按规则相继](notes/entries/01-KrV.md#0126) | [`regularSuccession`](PhilosophyLean/KantCritiques.lean#L4687) |
+| 0127 | 《纯粹理性批判》AA IV 103 | [两实体的规定同在一时](notes/entries/01-KrV.md#0127) | [`communityAtATime`](PhilosophyLean/KantCritiques.lean#L4696) |
+| 0129 | 《纯粹理性批判》AA IV 103 | [同一事物的相反规定](notes/entries/01-KrV.md#0129) | [`opposedDeterminations`](PhilosophyLean/KantCritiques.lean#L4714) |
+| 0130 | 《纯粹理性批判》AA IV 103 | [量和质的时间规定](notes/entries/01-KrV.md#0130) | [`seriesAndContent`](PhilosophyLean/KantCritiques.lean#L4736) |
+| 0131 | 《纯粹理性批判》AA IV 103 | [关系和模态的时间规定](notes/entries/01-KrV.md#0131) | [`orderAndScope`](PhilosophyLean/KantCritiques.lean#L4745) |
+| 0133 | 《纯粹理性批判》AA IV 104 | [略去持存后留下的主词规定](notes/entries/01-KrV.md#0133) | [`logicalSubject`](PhilosophyLean/KantCritiques.lean#L4767) |
+| 0134 | 《纯粹理性批判》AA IV 105–106 | [从认识的主观条件证明原理](notes/entries/01-KrV.md#0134) | [`groundsForCognition`](PhilosophyLean/KantCritiques.lean#L4776) |
+| 0136 | 《纯粹理性批判》AA IV 106–108 | [断定和否定所排除的情形](notes/entries/01-KrV.md#0136) | [`excludedByTheConcept`](PhilosophyLean/KantCritiques.lean#L4798) |
+| 0137 | 《纯粹理性批判》AA IV 107–108 | [同一人的时间规定与主词中的标志](notes/entries/01-KrV.md#0137) | [`predicateAndTime`](PhilosophyLean/KantCritiques.lean#L4822) |
+| 0139 | 《纯粹理性批判》AA IV 108–111 | [对象所由呈现的同一经验](notes/entries/01-KrV.md#0139) | [`synthesisOfAnObject`](PhilosophyLean/KantCritiques.lean#L4846) |
+| 0141 | 《纯粹理性批判》AA IV 111–113 | [动力学原理的适用条件](notes/entries/01-KrV.md#0141) | [`conditionsOfApplication`](PhilosophyLean/KantCritiques.lean#L4864) |
+| 0143 | 《纯粹理性批判》AA IV 113–114, III 148–149 | [逐次合成对已经历部分的依赖](notes/entries/01-KrV.md#0143) | [`successiveParts`](PhilosophyLean/KantCritiques.lean#L4886) |
+| 0147 | 《纯粹理性批判》AA IV 115–117, III 151–154 | [可逐次减弱的程度](notes/entries/01-KrV.md#0147) | [`successiveDiminution`](PhilosophyLean/KantCritiques.lean#L4920) |
+| 0150 | 《纯粹理性批判》AA IV 118, 139–140 | [通过中间各度的变化](notes/entries/01-KrV.md#0150) | [`intermediateDegrees`](PhilosophyLean/KantCritiques.lean#L4957) |
+| 0152 | 《纯粹理性批判》AA IV 119–120 | [处处充实仍可有不同程度](notes/entries/01-KrV.md#0152) | [`degreesOfFilling`](PhilosophyLean/KantCritiques.lean#L4989) |
+| 0153 | 《纯粹理性批判》AA IV 120–121, III 158 | [感觉具有程度的普遍规定](notes/entries/01-KrV.md#0153) | [`anticipationOfDegree`](PhilosophyLean/KantCritiques.lean#L4999) |
+| 0154 | 《纯粹理性批判》AA IV 121–122 | [同一时间中的实存关系](notes/entries/01-KrV.md#0154) | [`existenceInOneTime`](PhilosophyLean/KantCritiques.lean#L6319) |
+| 0155 | 《纯粹理性批判》AA III 158–159 | [客观时间规定中的先天联结](notes/entries/01-KrV.md#0155) | [`objectiveDetermination`](PhilosophyLean/KantCritiques.lean#L6967) |
+| 0156 | 《纯粹理性批判》AA IV 122–123, III 159–160 | [已给的知觉与依规则找到的知觉](notes/entries/01-KrV.md#0156) | [`relationInExperience`](PhilosophyLean/KantCritiques.lean#L6330) |
+| 0157 | 《纯粹理性批判》AA IV 121, 125, 143, III 159 | [持存者与两个给定的时间位置](notes/entries/01-KrV.md#0157) | [`persistenceAtBothTimes`](PhilosophyLean/KantCritiques.lean#L6979) |
+| 0158 | 《纯粹理性批判》AA IV 121–122, III 159 | [经验性的时间规定在一般规则之下](notes/entries/01-KrV.md#0158) | [`rulesOfTimeDetermination`](PhilosophyLean/KantCritiques.lean#L6341) |
+| 0160 | 《纯粹理性批判》AA IV 123, III 160–161 | [正整数比例中第四项的构造](notes/entries/01-KrV.md#0160) | [`constructedProportional`](PhilosophyLean/KantCritiques.lean#L6362) |
+| 0161 | 《纯粹理性批判》AA IV 123, III 160–161 | [在经验中认出符合关系的项](notes/entries/01-KrV.md#0161) | [`markOfTheFourth`](PhilosophyLean/KantCritiques.lean#L6373) |
+| 0163 | 《纯粹理性批判》AA IV 124–125, III 162 | [现象中可用来规定时间的基体](notes/entries/01-KrV.md#0163) | [`substratumInAppearance`](PhilosophyLean/KantCritiques.lean#L6395) |
+| 0165 | 《纯粹理性批判》AA IV 124–125, III 162 | [贯穿相接两段时间的实存](notes/entries/01-KrV.md#0165) | [`durationAcrossParts`](PhilosophyLean/KantCritiques.lean#L6423) |
+| 0166 | 《纯粹理性批判》AA IV 124–126 | [每个现象中持存者的存在与称名](notes/entries/01-KrV.md#0166) | [`substanceInEachAppearance`](PhilosophyLean/KantCritiques.lean#L6435) |
+| 0167 | 《纯粹理性批判》AA III 162 | [同一实体的量](notes/entries/01-KrV.md#0167) | [`quantumOfTheSameSubstance`](PhilosophyLean/KantCritiques.lean#L6516) |
+| 0170 | 《纯粹理性批判》AA IV 126–127, 138 | [持存在过去和将来的范围](notes/entries/01-KrV.md#0170) | [`pastAndFuture`](PhilosophyLean/KantCritiques.lean#L6503) |
+| 0171 | 《纯粹理性批判》AA IV 126–127, 138 | [经验中实体本身的开端](notes/entries/01-KrV.md#0171) | [`beginningOfSubstance`](PhilosophyLean/KantCritiques.lean#L6756) |
+| 0172 | 《纯粹理性批判》AA IV 127, III 167 | [规定所依的实体](notes/entries/01-KrV.md#0172) | [`inherenceInSubstance`](PhilosophyLean/KantCritiques.lean#L6551) |
+| 0173 | 《纯粹理性批判》AA IV 127, III 167 | [同一对象前后相异的状态](notes/entries/01-KrV.md#0173) | [`successiveStates`](PhilosophyLean/KantCritiques.lean#L6561) |
+| 0174 | 《纯粹理性批判》AA IV 127–128 | [在持存者上规定一个开端](notes/entries/01-KrV.md#0174) | [`datedBeginning`](PhilosophyLean/KantCritiques.lean#L6571) |
+| 0176 | 《纯粹理性批判》AA IV 127–128, III 166 | [同一基体贯穿各时的量词范围](notes/entries/01-KrV.md#0176) | [`oneSubstratumThroughout`](PhilosophyLean/KantCritiques.lean#L1425) |
+| 0180 | 《纯粹理性批判》AA IV 128, III 166 | [持续缺席的共同起点](notes/entries/01-KrV.md#0180) | [`lastAbsence`](PhilosophyLean/KantCritiques.lean#L2218) |
+| 0185 | 《纯粹理性批判》AA IV 128–131 | [房屋和船例中可取的顺序](notes/entries/01-KrV.md#0185) | [`houseAndDownstreamShip`](PhilosophyLean/KantCritiques.lean#L2227) |
+| 0193 | 《纯粹理性批判》AA IV 132 | [原因概念获得明晰所预设的使用](notes/entries/01-KrV.md#0193) | [`useBeforeClarification`](PhilosophyLean/KantCritiques.lean#L6648) |
+| 0195 | 《纯粹理性批判》AA IV 133–136 | [次序不可倒置与条件给定时的后继](notes/entries/01-KrV.md#0195) | [`fixedSequenceAndCondition`](PhilosophyLean/KantCritiques.lean#L6616) |
+| 0197 | 《纯粹理性批判》AA IV 133–136 | [由发生的事指出一项先行条件](notes/entries/01-KrV.md#0197) | [`conditionIndicatedByEvent`](PhilosophyLean/KantCritiques.lean#L6636) |
+| 0199 | 《纯粹理性批判》AA IV 136–137 | [放球后出现的凹痕与原有的凹痕](notes/entries/01-KrV.md#0199) | [`cushionSequence`](PhilosophyLean/KantCritiques.lean#L6693) |
+| 0200 | 《纯粹理性批判》AA IV 136–137 | [杯的作用与水面的改变](notes/entries/01-KrV.md#0200) | [`waterInGlass`](PhilosophyLean/KantCritiques.lean#L6709) |
+| 0202 | 《纯粹理性批判》AA IV 137–138 | [作用作为实体的经验判准](notes/entries/01-KrV.md#0202) | [`actionAsAnEmpiricalCriterion`](PhilosophyLean/KantCritiques.lean#L6745) |
+| 0203 | 《纯粹理性批判》AA IV 139 | [匀速运动中保持的运动状态](notes/entries/01-KrV.md#0203) | [`uniformityOfTheStateOfMotion`](PhilosophyLean/KantCritiques.lean#L6766) |
+| 0205 | 《纯粹理性批判》AA IV 139 | [从一个状态过渡到另一个状态的时间](notes/entries/01-KrV.md#0205) | [`durationOfAChange`](PhilosophyLean/KantCritiques.lean#L6787) |
+| 0206 | 《纯粹理性批判》AA IV 139 | [变化全程中原因的作用](notes/entries/01-KrV.md#0206) | [`actionThroughoutTheChange`](PhilosophyLean/KantCritiques.lean#L6798) |
+| 0209 | 《纯粹理性批判》AA IV 140 | [对把握的形式条件的先行认识](notes/entries/01-KrV.md#0209) | [`anticipationOfApprehension`](PhilosophyLean/KantCritiques.lean#L6858) |
+| 0211 | 《纯粹理性批判》AA III 180–181 | [地球和月球的知觉次序](notes/entries/01-KrV.md#0211) | [`earthAndMoon`](PhilosophyLean/KantCritiques.lean#L6941) |
+| 0214 | 《纯粹理性批判》AA IV 142 | [眼睛与天体之间的光](notes/entries/01-KrV.md#0214) | [`lightBetweenEyeAndHeavenlyBodies`](PhilosophyLean/KantCritiques.lean#L6921) |
+| 0216 | 《纯粹理性批判》AA III 182, IV 142 | [空间隔绝与经验的综合](notes/entries/01-KrV.md#0216) | [`separationByEmptySpace`](PhilosophyLean/KantCritiques.lean#L6932) |
+| 0218 | 《纯粹理性批判》AA IV 143–144 | [经验中的自然及其法则](notes/entries/01-KrV.md#0218) | [`empiricalLawsAndThePossibilityOfNature`](PhilosophyLean/KantCritiques.lean#L6987) |
+| 0222 | 《纯粹理性批判》AA IV 145–146 | [可能性与经验的形式条件](notes/entries/01-KrV.md#0222) | [`possibilityAndTheFormOfExperience`](PhilosophyLean/KantCritiques.lean#L7026) |
+| 0225 | 《纯粹理性批判》AA IV 146 | [两条直线所围的图形](notes/entries/01-KrV.md#0225) | [`figureEnclosedByTwoStraightLines`](PhilosophyLean/KantCritiques.lean#L9022) |
+| 0228 | 《纯粹理性批判》AA IV 149 | [被吸动的铁屑和磁性物质](notes/entries/01-KrV.md#0228) | [`perceptionOfDrawnFilings`](PhilosophyLean/KantCritiques.lean#L9062) |
+| 0229 | 《纯粹理性批判》AA IV 149–150 | [感官的粗疏与可能经验的形式](notes/entries/01-KrV.md#0229) | [`coarsenessOfTheSenses`](PhilosophyLean/KantCritiques.lean#L9071) |
+| 0230 | 《纯粹理性批判》AA III 23 | [表象变化时所表象的持存者](notes/entries/01-KrV.md#0230) | [`representationOfSomethingPermanent`](PhilosophyLean/KantCritiques.lean#L9080) |
+| 0231 | 《纯粹理性批判》AA III 23, III 191–192 | [从内经验的时间规定到外在事物](notes/entries/01-KrV.md#0231) | [`innerExperienceAndOuterPerception`](PhilosophyLean/KantCritiques.lean#L9090) |
+| 0232 | 《纯粹理性批判》AA III 193 | [梦中表象的材料](notes/entries/01-KrV.md#0232) | [`materialsOfADream`](PhilosophyLean/KantCritiques.lean#L9100) |
+| 0236 | 《纯粹理性批判》AA III 199 | [运动当时静止的可能性](notes/entries/01-KrV.md#0236) | [`contingencyOfTheEarlierMotion`](PhilosophyLean/KantCritiques.lean#L9137) |
+| 0240 | 《纯粹理性批判》AA III 291–292 | [引起争执来考察争执的对象](notes/entries/01-KrV.md#0240) | [`theScepticalMethod`](PhilosophyLean/KantCritiques.lean#L9368) |
+| 0241 | 《纯粹理性批判》AA III 294 | [正题从逐次综合论时间开端](notes/entries/01-KrV.md#0241) | [`successionAndTheFirstThesis`](PhilosophyLean/KantCritiques.lean#L9259) |
+| 0242 | 《纯粹理性批判》AA III 294, 298 | [正题注中的无限概念](notes/entries/01-KrV.md#0242) | [`infinityOfASeries`](PhilosophyLean/KantCritiques.lean#L9268) |
+| 0243 | 《纯粹理性批判》AA III 294 | [界限与整体的直观](notes/entries/01-KrV.md#0243) | [`aWholeGivenThroughLimits`](PhilosophyLean/KantCritiques.lean#L9277) |
+| 0244 | 《纯粹理性批判》AA III 294, 296, 298 | [正题对空间中无限集合的论证](notes/entries/01-KrV.md#0244) | [`theSpatialPartOfTheThesis`](PhilosophyLean/KantCritiques.lean#L9287) |
+| 0246 | 《纯粹理性批判》AA III 295 | [空时间中没有区别条件](notes/entries/01-KrV.md#0246) | [`noDistinguishingConditionInEmptyTime`](PhilosophyLean/KantCritiques.lean#L9313) |
+| 0247 | 《纯粹理性批判》AA III 295 | [世界的开端所要求的在先时间](notes/entries/01-KrV.md#0247) | [`aBeginningOfTheWorld`](PhilosophyLean/KantCritiques.lean#L9322) |
+| 0249 | 《纯粹理性批判》AA III 299 | [现象所限定的世界内部空处](notes/entries/01-KrV.md#0249) | [`emptySpaceWithinTheWorld`](PhilosophyLean/KantCritiques.lean#L9339) |
+| 0250 | 《纯粹理性批判》AA III 297 | [世界相对于无穷空空间的运动或静止](notes/entries/01-KrV.md#0250) | [`motionRelativeToEmptySpace`](PhilosophyLean/KantCritiques.lean#L9349) |
+| 0251 | 《纯粹理性批判》AA III 357 | [从现象到现象的推进](notes/entries/01-KrV.md#0251) | [`theRegressFromAppearanceToAppearance`](PhilosophyLean/KantCritiques.lean#L9359) |
+| 0254 | 《纯粹理性批判》AA III 376–377 | [同一行动的自然必然性和自由](notes/entries/01-KrV.md#0254) | [`natureAndFreedomInOneAction`](PhilosophyLean/KantCritiques.lean#L611) |
+| 0255 | 《纯粹理性批判》AA III 378–379 | [第四组冲突中存在的条件](notes/entries/01-KrV.md#0255) | [`empiricalConditionsAndTheSeriesAsAWhole`](PhilosophyLean/KantCritiques.lean#L600) |
+| 0257 | 《纯粹理性批判》AA III 401 | [一百塔勒的概念和财产状况](notes/entries/01-KrV.md#0257) | [`aHundredThalers`](PhilosophyLean/KantCritiques.lean#L680) |
+| 0262 | 《纯粹理性批判》AA III 538–539 | [理念规定系统的范围和各部分的位置](notes/entries/01-KrV.md#0262) | [`extentAndPositionInASystem`](PhilosophyLean/KantCritiques.lean#L743) |
+| 0266 | 《纯粹理性批判》AA III 192–193 | [外经验与内经验的时间规定](notes/entries/01-KrV.md#0266) | [`outerExperienceAndInnerDetermination`](PhilosophyLean/KantCritiques.lean#L8115) |
+| 0267 | 《纯粹理性批判》AA III 193 | [「我」作为智性的表象](notes/entries/01-KrV.md#0267) | [`theIntellectualRepresentationI`](PhilosophyLean/KantCritiques.lean#L8124) |
+| 0268 | 《纯粹理性批判》AA III 193 | [对个别经验的检验](notes/entries/01-KrV.md#0268) | [`criteriaOfActualExperience`](PhilosophyLean/KantCritiques.lean#L8134) |
+| 0269 | 《纯粹理性批判》AA IV 149 | [在知觉该物之前已能认识它的存在](notes/entries/01-KrV.md#0269) | [`comparativeApriority`](PhilosophyLean/KantCritiques.lean#L8105) |
+| 0271 | 《纯粹理性批判》AA III 199 | [运动和静止的相继相容](notes/entries/01-KrV.md#0271) | [`successionOfMotionAndRest`](PhilosophyLean/KantCritiques.lean#L8177) |
+| 0272 | 《纯粹理性批判》AA IV 152 | [「一切现实者都可能」的特称换位](notes/entries/01-KrV.md#0272) | [`theParticularConverse`](PhilosophyLean/KantCritiques.lean#L8159) |
+| 0273 | 《纯粹理性批判》AA IV 152–153 | [随经验法则与知觉相连的事物](notes/entries/01-KrV.md#0273) | [`whatIsConnectedByEmpiricalLaws`](PhilosophyLean/KantCritiques.lean#L8168) |
+| 0275 | 《纯粹理性批判》AA IV 211–212 | [现象的条件系列及其统一](notes/entries/01-KrV.md#0275) | [`unityOfTheSeriesOfConditions`](PhilosophyLean/KantCritiques.lean#L8214) |
+| 0276 | 《纯粹理性批判》AA IV 212 | [神学理念所指的最高条件](notes/entries/01-KrV.md#0276) | [`theHighestConditionOfWhatCanBeThought`](PhilosophyLean/KantCritiques.lean#L8224) |
+| 0277 | 《纯粹理性批判》AA IV 222 | [分给不同主体的诗句中的词](notes/entries/01-KrV.md#0277) | [`wordsOfAVerse`](PhilosophyLean/KantCritiques.lean#L8234) |
+| 0278 | 《纯粹理性批判》AA IV 223–224 | [「我」的表象在逻辑上的统一](notes/entries/01-KrV.md#0278) | [`logicalUnityOfTheRepresentationI`](PhilosophyLean/KantCritiques.lean#L8245) |
+| 0280 | 《纯粹理性批判》AA IV 229 | [弹性球类比中的意识传递](notes/entries/01-KrV.md#0280) | [`transmissionOfConsciousness`](PhilosophyLean/KantCritiques.lean#L8272) |
+| 0283 | 《纯粹理性批判》AA III 356–357 | [世界大小与经验的回溯规则](notes/entries/01-KrV.md#0283) | [`empiricalRegressAsARule`](PhilosophyLean/KantCritiques.lean#L8469) |
+| 0287 | 《纯粹理性批判》AA III 429 | [以已知个例试验一条一般规则](notes/entries/01-KrV.md#0287) | [`trialOfARuleOnParticularCases`](PhilosophyLean/KantCritiques.lean#L8286) |
+| 0288 | 《纯粹理性批判》AA III 429 | [假设的使用使特殊知识趋向统一](notes/entries/01-KrV.md#0288) | [`regulativeUseOfHypotheses`](PhilosophyLean/KantCritiques.lean#L8294) |
+| 0289 | 《纯粹理性批判》AA III 436–437 | [同质性、区分亚种及亲缘关系](notes/entries/01-KrV.md#0289) | [`homogeneityAndSpecification`](PhilosophyLean/KantCritiques.lean#L8338) |
+| 0291 | 《纯粹理性批判》AA III 429 | [系统统一作为研究的任务](notes/entries/01-KrV.md#0291) | [`projectedSystematicUnity`](PhilosophyLean/KantCritiques.lean#L8303) |
+| 0292 | 《纯粹理性批判》AA III 445 | [理念所指的经验实在之统一根据](notes/entries/01-KrV.md#0292) | [`ideaOfAGroundOfUnity`](PhilosophyLean/KantCritiques.lean#L8364) |
+| 0293 | 《纯粹理性批判》AA III 453 | [解剖者对一个器官用途的误判](notes/entries/01-KrV.md#0293) | [`theAnatomistsError`](PhilosophyLean/KantCritiques.lean#L8384) |
+| 0295 | 《纯粹理性批判》AA III 456 | [用来证明的东西已经在开头预设](notes/entries/01-KrV.md#0295) | [`presuppositionOfAnOrderingBeing`](PhilosophyLean/KantCritiques.lean#L8392) |
+| 0297 | 《纯粹理性批判》AA III 500 | [日光使蜡熔化、使泥变硬](notes/entries/01-KrV.md#0297) | [`sunlightWaxAndClay`](PhilosophyLean/KantCritiques.lean#L8414) |
+| 0298 | 《纯粹理性批判》AA III 512 | [先验命题的证明根据](notes/entries/01-KrV.md#0298) | [`groundOfATranscendentalProof`](PhilosophyLean/KantCritiques.lean#L8423) |
+| 0301 | 《纯粹理性批判》AA III 524–525 | [道德世界作为实践理念](notes/entries/01-KrV.md#0301) | [`moralWorldAsAPracticalIdea`](PhilosophyLean/KantCritiques.lean#L8508) |
+| 0302 | 《纯粹理性批判》AA III 525–526 | [其他人未守法时个别行动的约束力](notes/entries/01-KrV.md#0302) | [`obligationIfOthersFail`](PhilosophyLean/KantCritiques.lean#L8520) |
+| 0303 | 《纯粹理性批判》AA III 528–529 | [道德统一与一个最高意志](notes/entries/01-KrV.md#0303) | [`oneSupremeWill`](PhilosophyLean/KantCritiques.lean#L8530) |
+| 0304 | 《纯粹理性批判》AA III 529 | [对最高意志的知识和能力的要求](notes/entries/01-KrV.md#0304) | [`knowledgeOfTheInmostDisposition`](PhilosophyLean/KantCritiques.lean#L8539) |
+| 0305 | 《纯粹理性批判》AA III 532 | [确信的外在试金石](notes/entries/01-KrV.md#0305) | [`outwardTestOfConviction`](PhilosophyLean/KantCritiques.lean#L8550) |
+| 0306 | 《纯粹理性批判》AA III 533 | [信与把根据看作客观上不充分](notes/entries/01-KrV.md#0306) | [`believingAndAcknowledgingInsufficiency`](PhilosophyLean/KantCritiques.lean#L8563) |
+| 0307 | 《纯粹理性批判》AA III 534 | [医师的实用信念](notes/entries/01-KrV.md#0307) | [`pragmaticBeliefOfThePhysician`](PhilosophyLean/KantCritiques.lean#L8571) |
+| 0309 | 《纯粹理性批判》AA III 540–541 | [学习沃尔夫体系所得的知识](notes/entries/01-KrV.md#0309) | [`learningTheWolffianSystem`](PhilosophyLean/KantCritiques.lean#L8597) |
+| 0310 | 《纯粹理性批判》AA III 552 | [科学方法所要求的系统性](notes/entries/01-KrV.md#0310) | [`systematicProcedure`](PhilosophyLean/KantCritiques.lean#L8328) |
+| 0317 | 《纯粹理性批判》AA III 34–35 | [分析物体概念所见的标志](notes/entries/01-KrV.md#0317) | [`marksOfBody`](PhilosophyLean/Kant.lean#L48) |
+| 0318 | 《纯粹理性批判》AA III 34–35 | [从经验把重量添作谓词](notes/entries/01-KrV.md#0318) | [`weightAddedFromExperience`](PhilosophyLean/Kant.lean#L56) |
+| 0325 | 《纯粹理性批判》AA IV 33–34 | [外部经验中空间判断的适用](notes/entries/01-KrV.md#0325) | [`validityForOuterExperience`](PhilosophyLean/KantCritiques.lean#L2606) |
+| 0329 | 《实践理性批判》序言 AA V 4 注，§6 附注 AA V 29.23–35、30.1–7、21–35 | [道德律是自由的认识根据](notes/entries/02-KpV.md#0329) | [`groundsForAssumingFreedom`](PhilosophyLean/KantCritiques.lean#L1555) |
+| 0330 | AA V 6 | [同一人兼有两种因果性的规定](notes/entries/02-KpV.md#0330) | [`oneSubjectOfBothCausalities`](PhilosophyLean/KantCritiques.lean#L1581) |
+| 0334 | AA V 4–5 | [纯粹理性接受对象条件的需要](notes/entries/02-KpV.md#0334) | [`practicalNeedOfTheObject`](PhilosophyLean/KantCritiques.lean#L1908) |
+| 0335 | AA V 6, 95–96 | [思维主体在内直观中的显现](notes/entries/02-KpV.md#0335) | [`theThinkingSubjectInInnerIntuition`](PhilosophyLean/KantCritiques.lean#L1942) |
+| 0338 | AA V 30–31 | [意识到基本法则是理性的事实](notes/entries/02-KpV.md#0338) | [`theFactOfReason`](PhilosophyLean/KantCritiques.lean#L2246) |
+| 0341 | AA V 12–13 | [必然的普遍赞同的根据](notes/entries/02-KpV.md#0341) | [`agreementGroundedInObjectiveValidity`](PhilosophyLean/KantCritiques.lean#L2006) |
+| 0342 | AA V 12–13 | [因果概念的必然性和习惯](notes/entries/02-KpV.md#0342) | [`habitualSequenceAndNecessity`](PhilosophyLean/KantCritiques.lean#L2254) |
+| 0344 | AA V 13 | [康德转述休谟对数学命题的看法](notes/entries/02-KpV.md#0344) | [`theAnalyticReadingOfMathematics`](PhilosophyLean/KantCritiques.lean#L8614) |
+| 0345 | AA V 13–14 | [数学仍给经验留下检验的准绳](notes/entries/02-KpV.md#0345) | [`mathematicsAsATouchstone`](PhilosophyLean/KantCritiques.lean#L9149) |
+| 0346 | AA V 13–14 | [把经验论推广到数学产生的冲突](notes/entries/02-KpV.md#0346) | [`divisibilityAndGeneralEmpiricism`](PhilosophyLean/KantCritiques.lean#L9158) |
+| 0347 | AA V 20–21 | [不可作虚假承诺这一规则](notes/entries/02-KpV.md#0347) | [`prohibitionOfFalsePromises`](PhilosophyLean/KantCritiques.lean#L9168) |
+| 0350 | AA V 22–23 | [为赶上打猎而退还未读的书](notes/entries/02-KpV.md#0350) | [`pleasureAsTheMeasureOfChoice`](PhilosophyLean/KantCritiques.lean#L2291) |
+| 0351 | AA V 26 | [对象和手段都取得一致](notes/entries/02-KpV.md#0351) | [`contingentAgreementOnObjectsAndMeans`](PhilosophyLean/KantCritiques.lean#L775) |
+| 0353 | AA V 27 | [物主去世而未留凭据的寄存](notes/entries/02-KpV.md#0353) | [`aDepositNoOneCanProve`](PhilosophyLean/KantCritiques.lean#L805) |
+| 0354 | AA V 27 | [增加财产的准则应用到寄存](notes/entries/02-KpV.md#0354) | [`theMaximOfEnlargingProperty`](PhilosophyLean/KantCritiques.lean#L2346) |
+| 0358 | AA V 29–30 | [在认识中先遇到道德律](notes/entries/02-KpV.md#0358) | [`consciousnessOfTheLawComesFirst`](PhilosophyLean/KantCritiques.lean#L1593) |
+| 0359 | AA V 32 | [神圣意志也在实践法则之下](notes/entries/02-KpV.md#0359) | [`aHolyWillUnderTheLaw`](PhilosophyLean/KantCritiques.lean#L2336) |
+| 0362 | AA V 30 | [受死亡威胁时承认自己能够拒绝](notes/entries/02-KpV.md#0362) | [`acknowledgementOfAbilityUnderThreat`](PhilosophyLean/KantCritiques.lean#L1932) |
+| 0364 | AA V 34 | [他人幸福作为意欲的对象](notes/entries/02-KpV.md#0364) | [`theHappinessOfOthersAsObject`](PhilosophyLean/KantCritiques.lean#L2705) |
+| 0366 | AA V 35–36 | [友人为所作伪证辩解](notes/entries/02-KpV.md#0366) | [`theFriendsDefenceOfFalseTestimony`](PhilosophyLean/KantCritiques.lean#L2723) |
+| 0368 | AA V 37 | [刑罚本身须先有根据](notes/entries/02-KpV.md#0368) | [`justificationOfPunishment`](PhilosophyLean/KantCritiques.lean#L2754) |
+| 0369 | AA V 38 | [自我满意所预设的义务意识](notes/entries/02-KpV.md#0369) | [`satisfactionPresupposesAppreciationOfDuty`](PhilosophyLean/KantCritiques.lean#L2765) |
+| 0374 | AA V 46–48 | [道德律作为演绎自由的原理](notes/entries/02-KpV.md#0374) | [`moralLawAsPrincipleOfDeduction`](PhilosophyLean/KantCritiques.lean#L3647) |
+| 0375 | AA V 43 | [原型和感性世界中的摹本](notes/entries/02-KpV.md#0375) | [`archetypeAndSensibleCopy`](PhilosophyLean/KantCritiques.lean#L3659) |
+| 0377 | AA V 44 | [作为证据的陈述所受的约束](notes/entries/02-KpV.md#0377) | [`truthfulnessInGivingEvidence`](PhilosophyLean/KantCritiques.lean#L3677) |
+| 0378 | AA V 44 | [任意结束生命的准则和持久的自然秩序](notes/entries/02-KpV.md#0378) | [`anEnduringOrderOfNature`](PhilosophyLean/KantCritiques.lean#L3687) |
+| 0379 | AA V 45–46 | [实践课题中的意志规定](notes/entries/02-KpV.md#0379) | [`lawfulnessOfWilling`](PhilosophyLean/KantCritiques.lean#L3696) |
+| 0380 | AA V 48–49 | [在自然机制中回溯条件](notes/entries/02-KpV.md#0380) | [`indefiniteRegressAndPracticalDetermination`](PhilosophyLean/KantCritiques.lean#L3706) |
+| 0382 | AA V 50, 55–56 | [纯粹意志的因果性在实践中的运用](notes/entries/02-KpV.md#0382) | [`noTheoreticalInsightFromPracticalUse`](PhilosophyLean/KantCritiques.lean#L3734) |
+| 0383 | AA V 56 | [其他范畴与纯粹意志的规定根据](notes/entries/02-KpV.md#0383) | [`necessaryConnectionWithTheLaw`](PhilosophyLean/KantCritiques.lean#L3745) |
+| 0384 | AA V 56 | [经验上无条件的因果性概念](notes/entries/02-KpV.md#0384) | [`anEmptyYetPossibleConcept`](PhilosophyLean/KantCritiques.lean#L3755) |
+| 0386 | AA V 57–58 | [假如在能力范围内，能否意欲这项行动](notes/entries/02-KpV.md#0386) | [`willingAnActionWithinOurPower`](PhilosophyLean/KantCritiques.lean#L3770) |
+| 0387 | AA V 58–59 | [达到愉快的手段](notes/entries/02-KpV.md#0387) | [`aMeansToThePleasant`](PhilosophyLean/KantCritiques.lean#L3780) |
+| 0388 | AA V 59 | [注中由欲求到善和由善到欲求的两种读法](notes/entries/02-KpV.md#0388) | [`desireAndTheConceptOfTheGood`](PhilosophyLean/KantCritiques.lean#L3788) |
+| 0389 | AA V 60 | [斯多亚派哲人的痛风](notes/entries/02-KpV.md#0389) | [`theStoicsPain`](PhilosophyLean/KantCritiques.lean#L3801) |
+| 0392 | AA V 65–67 | [自由的因果性及其行动作为现象](notes/entries/02-KpV.md#0392) | [`actionsUnderCategoriesOfFreedom`](PhilosophyLean/KantCritiques.lean#L3836) |
+| 0393 | AA V 66 | [自由范畴表中量的第三项](notes/entries/02-KpV.md#0393) | [`lawsAsObjectiveAndSubjectivePrinciples`](PhilosophyLean/KantCritiques.lean#L2017) |
+| 0395 | AA V 67 | [模态范畴引入向道德原则的过渡](notes/entries/02-KpV.md#0395) | [`transitionThroughModality`](PhilosophyLean/KantCritiques.lean#L3847) |
+| 0397 | 《实践理性批判》pp. 122–123, AA V 69 with AA IV 423 | [把拒援准则作为普遍法则时失去的希望](notes/entries/02-KpV.md#0397) | [`universalRefusal`](PhilosophyLean/KantCritiques.lean#L3871) |
+| 0398 | 《实践理性批判》p. 123, AA V 69–70 with AA IV 423 | [意愿普遍拒援和在急难时保留希望](notes/entries/02-KpV.md#0398) | [`willAndHope`](PhilosophyLean/KantCritiques.lean#L3883) |
+| 0399 | AA V 71 | [借先行的感受才遵守法则](notes/entries/02-KpV.md#0399) | [`actingThroughAnAntecedentFeeling`](PhilosophyLean/KantCritiques.lean#L3902) |
+| 0404 | AA V 73–76 | [自负的幻象与法则的相对分量](notes/entries/02-KpV.md#0404) | [`restraintOfConceit`](PhilosophyLean/KantCritiques.lean#L3973) |
+| 0406 | AA V 77–78 | [把技艺推测为勤勉的成果](notes/entries/02-KpV.md#0406) | [`skillRegardedAsMerit`](PhilosophyLean/KantCritiques.lean#L3997) |
+| 0409 | AA V 85 | [作为效法榜样的行动](notes/entries/02-KpV.md#0409) | [`examplesForImitation`](PhilosophyLean/KantCritiques.lean#L4007) |
+| 0411 | AA V 87 | [人格中的人性和道德律](notes/entries/02-KpV.md#0411) | [`humanityAsSubjectOfTheLaw`](PhilosophyLean/KantCritiques.lean#L4054) |
+| 0414 | AA V 92–93 | [说谎的好处在判断中退让](notes/entries/02-KpV.md#0414) | [`truthfulnessWhenAdvantageConflicts`](PhilosophyLean/KantCritiques.lean#L4082) |
+| 0416 | AA V 94–97 | [心理说明所依据的时间规定](notes/entries/02-KpV.md#0416) | [`freedomAsAPsychologicalProperty`](PhilosophyLean/KantCritiques.lean#L4102) |
+| 0418 | AA V 96–97 | [由表象推动的自动机](notes/entries/02-KpV.md#0418) | [`theSpiritualAutomaton`](PhilosophyLean/KantCritiques.lean#L1959) |
+| 0420 | AA V 99 | [像推算日月食一样预知行为](notes/entries/02-KpV.md#0420) | [`predictionOfConduct`](PhilosophyLean/KantCritiques.lean#L1981) |
+| 0422 | AA V 101–103 | [创造所及的存在和行动的显现](notes/entries/02-KpV.md#0422) | [`creationAndAppearance`](PhilosophyLean/KantCritiques.lean#L2327) |
+| 0423 | AA V 107 | [现象的条件系列中找不到无条件者](notes/entries/02-KpV.md#0423) | [`theUnconditionedAndTheSeries`](PhilosophyLean/KantCritiques.lean#L7059) |
+| 0426 | AA V 107–108 | [对条件总体的要求](notes/entries/02-KpV.md#0426) | [`theDemandForTheTotality`](PhilosophyLean/KantCritiques.lean#L5037) |
+| 0428 | AA V 109 | [最高善概念中所含的道德律](notes/entries/02-KpV.md#0428) | [`theLawIncludedInTheHighestGood`](PhilosophyLean/KantCritiques.lean#L5066) |
+| 0432 | AA V 110 | [有限理性者的完整的善](notes/entries/02-KpV.md#0432) | [`theGoodOfAFiniteRationalBeing`](PhilosophyLean/KantCritiques.lean#L5129) |
+| 0433 | AA V 110 | [幸福与各人的道德价值相称](notes/entries/02-KpV.md#0433) | [`happinessInProportionToMorality`](PhilosophyLean/KantCritiques.lean#L5145) |
+| 0434 | AA V 111–112 | [康德所述的两种概念包含关系](notes/entries/02-KpV.md#0434) | [`theEpicureanAndStoicAccounts`](PhilosophyLean/KantCritiques.lean#L5160) |
+| 0439 | AA V 113 | [按自然规律取得所求的效果](notes/entries/02-KpV.md#0439) | [`knowledgeOfNatureAndItsUse`](PhilosophyLean/KantCritiques.lean#L5220) |
+| 0440 | AA V 114, 119 | [促进最高善的任务和对象的可能性](notes/entries/02-KpV.md#0440) | [`promotionOfTheHighestGood`](PhilosophyLean/KantCritiques.lean#L5229) |
+| 0444 | AA V 114–115 | [经由自然的理智创始者的联系](notes/entries/02-KpV.md#0444) | [`mediationByAnIntelligibleAuthor`](PhilosophyLean/KantCritiques.lean#L5270) |
+| 0445 | AA V 116 | [先有正直的意向才感到愉快](notes/entries/02-KpV.md#0445) | [`pleasureAlreadyPresupposingVirtue`](PhilosophyLean/KantCritiques.lean#L5293) |
+| 0447 | AA V 116–117 | [内感官中的错觉](notes/entries/02-KpV.md#0447) | [`anIllusionOfInnerSense`](PhilosophyLean/KantCritiques.lean#L5312) |
+| 0448 | AA V 117–118 | [智性的自我满足](notes/entries/02-KpV.md#0448) | [`intellectualContentment`](PhilosophyLean/KantCritiques.lean#L5321) |
+| 0451 | AA V 120–121 | [思辨理性接纳与实践兴趣不可分的命题](notes/entries/02-KpV.md#0451) | [`receptionBySpeculativeReason`](PhilosophyLean/KantCritiques.lean#L5357) |
+| 0452 | AA V 121 | [纯粹理性自身的实践运用](notes/entries/02-KpV.md#0452) | [`reasonPracticalOfItself`](PhilosophyLean/KantCritiques.lean#L5366) |
+| 0454 | AA V 122 | [进展中持续存在的同一人格](notes/entries/02-KpV.md#0454) | [`oneAndTheSameRationalBeing`](PhilosophyLean/KantCritiques.lean#L950) |
+| 0455 | AA V 122 | [感性世界中的神圣与进展](notes/entries/02-KpV.md#0455) | [`holinessAtNoMoment`](PhilosophyLean/KantCritiques.lean#L5388) |
+| 0457 | AA V 123 | [经受考验的意向与继续进步的希望](notes/entries/02-KpV.md#0457) | [`hopeFromATriedDisposition`](PhilosophyLean/KantCritiques.lean#L5421) |
+| 0463 | AA V 134–135 | [承认对象与理论综合判断](notes/entries/02-KpV.md#0463) | [`practicalExtension`](PhilosophyLean/KantCritiques.lean#L7082) |
+| 0466 | AA V 138 | [所识世界和一切可能世界的比较](notes/entries/02-KpV.md#0466) | [`comparisonWithAllPossibleWorlds`](PhilosophyLean/KantCritiques.lean#L5606) |
+| 0468 | AA V 140 | [直至内心意向的认识](notes/entries/02-KpV.md#0468) | [`theInmostDisposition`](PhilosophyLean/KantCritiques.lean#L5525) |
+| 0469 | AA V 140 | [使后果相称的能力](notes/entries/02-KpV.md#0469) | [`thePowerToGiveCorrespondingConsequences`](PhilosophyLean/KantCritiques.lean#L5533) |
+| 0473 | AA V 145–146 | [出于理性需要的赞同](notes/entries/02-KpV.md#0473) | [`assentFromTheNeedOfReason`](PhilosophyLean/KantCritiques.lean#L5636) |
+| 0475 | AA V 147 | [牵线戏中的动作](notes/entries/02-KpV.md#0475) | [`gesturesWithoutLife`](PhilosophyLean/KantCritiques.lean#L5658) |
+| 0478 | AA V 152–153 | [观察所得的动因感受力](notes/entries/02-KpV.md#0478) | [`evidenceOfReceptivity`](PhilosophyLean/KantCritiques.lean#L7162) |
+| 0480 | AA V 152 | [用利害作最初的引导](notes/entries/02-KpV.md#0480) | [`preliminaryGuidance`](PhilosophyLean/KantCritiques.lean#L7121) |
+| 0481 | AA V 152–153 | [持久而准确地遵循准则](notes/entries/02-KpV.md#0481) | [`durationInFollowingMaxims`](PhilosophyLean/KantCritiques.lean#L7129) |
+| 0482 | AA V 154 | [从反复判断到持久印象的希望](notes/entries/02-KpV.md#0482) | [`repeatedExerciseOfJudgment`](PhilosophyLean/KantCritiques.lean#L7171) |
+| 0484 | AA V 155–156 | [谢绝重礼和高位](notes/entries/02-KpV.md#0484) | [`theOfferOfGiftsOrRank`](PhilosophyLean/KantCritiques.lean#L7229) |
+| 0485 | AA V 156 | [家人哀求时仍坚持正直的决心](notes/entries/02-KpV.md#0485) | [`remainingTrueToTheResolution`](PhilosophyLean/KantCritiques.lean#L7240) |
+| 0487 | AA V 155–156 | [少年听者的敬重和愿望](notes/entries/02-KpV.md#0487) | [`theChildsResponse`](PhilosophyLean/KantCritiques.lean#L7248) |
+| 0488 | AA V 156 | [除去求福动因后影响增强](notes/entries/02-KpV.md#0488) | [`removingAdmixturesOfHappiness`](PhilosophyLean/KantCritiques.lean#L7255) |
+| 0493 | AA V 159 | [一次行动中他人的需要和权利](notes/entries/02-KpV.md#0493) | [`needAndRightInOneAction`](PhilosophyLean/KantCritiques.lean#L7324) |
+| 0495 | AA V 160 | [欣赏德性的美与实际致力于它](notes/entries/02-KpV.md#0495) | [`admirationAndSeekingVirtue`](PhilosophyLean/KantCritiques.lean#L8686) |
+| 0497 | AA V 161 | [自认有错并提出补偿](notes/entries/02-KpV.md#0497) | [`acknowledgementAndReparation`](PhilosophyLean/KantCritiques.lean#L7382) |
+| 0499 | AA V 161–162 | [星空和道德律同自身存在意识的联系](notes/entries/02-KpV.md#0499) | [`theStarryHeavensAndPersonality`](PhilosophyLean/KantCritiques.lean#L7409) |
+| 0500 | AA V 162 | [道德律所显示的使命](notes/entries/02-KpV.md#0500) | [`theVocationDisclosedByTheLaw`](PhilosophyLean/KantCritiques.lean#L7418) |
+| 0501 | AA V 163 | [落石和投石索的运动](notes/entries/02-KpV.md#0501) | [`analysisOfMotion`](PhilosophyLean/KantCritiques.lean#L7426) |
+| 0502 | AA V 163 | [从现成的道德判断分解出基本概念](notes/entries/02-KpV.md#0502) | [`moralJudgmentsAvailableForAnalysis`](PhilosophyLean/KantCritiques.lean#L7436) |
+| 0503 | AA V 163 | [仿效化学的分离方法](notes/entries/02-KpV.md#0503) | [`separatingEmpiricalAndRationalElements`](PhilosophyLean/KantCritiques.lean#L7448) |
+| 0504 | AA V 163 | [避免生疏判断的错误和未经研究的许诺](notes/entries/02-KpV.md#0504) | [`methodAndThePreventionOfError`](PhilosophyLean/KantCritiques.lean#L7460) |
+| 0505 | AA V 163 | [科学通向智慧学说](notes/entries/02-KpV.md#0505) | [`philosophyAndTheDoctrineOfWisdom`](PhilosophyLean/KantCritiques.lean#L7468) |
+| 0508 | AA V 104–105 | [在感性世界中的我与无条件的因果性](notes/entries/02-KpV.md#0508) | [`theAgentAndUnconditionedCausality`](PhilosophyLean/KantCritiques.lean#L8636) |
+| 0509 | AA V 120–121 | [思辨理性接纳命题的条件](notes/entries/02-KpV.md#0509) | [`speculativeReasonAndPracticalInterest`](PhilosophyLean/KantCritiques.lean#L8644) |
+| 0511 | AA V 145–146 | [实践理性信仰中的自愿赞同](notes/entries/02-KpV.md#0511) | [`voluntaryAssent`](PhilosophyLean/KantCritiques.lean#L8666) |
+| 0514 | AA V 36 | [幸福这个共同名目下的实践规则](notes/entries/02-KpV.md#0514) | [`rulesUnderTheHeadingOfHappiness`](PhilosophyLean/KantCritiques.lean#L2731) |
+| 0516 | AA V 19 | [受辱必报作为自己的准则](notes/entries/02-KpV.md#0516) | [`revengeAsAPersonalMaxim`](PhilosophyLean/KantPracticalJudgment.lean#L32) |
+| 0518 | AA V 175–176 | [按自由概念规定的目的须在感性世界实现](notes/entries/03-KU.md#0518) | [`realizationInNature`](PhilosophyLean/KantCritiques.lean#L8922) |
+| 0519 | AA V 179–180 | [反思判断力从特殊出发寻求一般](notes/entries/03-KU.md#0519) | [`seekingTheUniversal`](PhilosophyLean/KantCritiques.lean#L1040) |
+| 0520 | AA V 181–182 | [变化有因](notes/entries/03-KU.md#0520) | [`alterationOfSubstance`](PhilosophyLean/KantCritiques.lean#L1466) |
+| 0521 | AA V 181–182 | [运动的外因](notes/entries/03-KU.md#0521) | [`bodilyMotion`](PhilosophyLean/KantCritiques.lean#L1475) |
+| 0522 | AA V 181–182 | [给定经验概念后的先天规定](notes/entries/03-KU.md#0522) | [`priorConcept`](PhilosophyLean/KantCritiques.lean#L1485) |
+| 0523 | AA V 180–186 | [反思原则的来源](notes/entries/03-KU.md#0523) | [`principleForReflection`](PhilosophyLean/KantCritiques.lean#L1715) |
+| 0526 | AA V 180–186 | [种属从属与更高的统一](notes/entries/03-KU.md#0526) | [`generaAndSpecies`](PhilosophyLean/KantCritiques.lean#L1733) |
+| 0527 | AA V 180–186 | [判断力为自己的反思立法](notes/entries/03-KU.md#0527) | [`lawOfSpecification`](PhilosophyLean/KantCritiques.lean#L1723) |
+| 0528 | AA V 186–188 | [异类经验法则的会合](notes/entries/03-KU.md#0528) | [`discoveryOfAgreement`](PhilosophyLean/KantCritiques.lean#L2044) |
+| 0529 | AA V 186–188 | [范畴下知觉的会合](notes/entries/03-KU.md#0529) | [`ordinaryAgreement`](PhilosophyLean/KantCritiques.lean#L2034) |
+| 0530 | AA V 186–188 | [研究所能达到的限度](notes/entries/03-KU.md#0530) | [`reachOfReflection`](PhilosophyLean/KantCritiques.lean#L2054) |
+| 0531 | AA V 189–191 | [领会形式时的协调](notes/entries/03-KU.md#0531) | [`accordInApprehension`](PhilosophyLean/KantCritiques.lean#L2064) |
+| 0532 | AA V 189–191 | [表象的主观条件](notes/entries/03-KU.md#0532) | [`scopeOfReflection`](PhilosophyLean/KantCritiques.lean#L2074) |
+| 0533 | AA V 195–196 | [自由的效果在自然因果联结中的位置](notes/entries/03-KU.md#0533) | [`possibilityOfFinalEnd`](PhilosophyLean/KantCritiques.lean#L2085) |
+| 0534 | AA V 306–307 | [艺术的形式看起来像自然](notes/entries/03-KU.md#0534) | [`fineArtAppearsNatural`](PhilosophyLean/KantCritiques.lean#L2444) |
+| 0535 | AA V 203–204 | [鉴赏判断把表象关涉于主体的愉快和不快](notes/entries/03-KU.md#0535) | [`referenceOfTaste`](PhilosophyLean/KantCritiques.lean#L2385) |
+| 0536 | AA V 204–205 | [看见宫殿时的满意](notes/entries/03-KU.md#0536) | [`palaceContemplation`](PhilosophyLean/KantCritiques.lean#L2395) |
+| 0537 | AA V 207–210 | [善与利害的关系](notes/entries/03-KU.md#0537) | [`interestInGood`](PhilosophyLean/KantCritiques.lean#L2404) |
+| 0538 | AA V 211–213 | [从自觉自由到推定共同根据](notes/entries/03-KU.md#0538) | [`presumptiveGround`](PhilosophyLean/KantCritiques.lean#L1075) |
+| 0539 | AA V 211–213 | [主观普遍性](notes/entries/03-KU.md#0539) | [`subjectiveUniversality`](PhilosophyLean/KantCritiques.lean#L2415) |
+| 0540 | AA V 211–213 | [快适的私人效力](notes/entries/03-KU.md#0540) | [`privateAgreeableness`](PhilosophyLean/KantCritiques.lean#L2424) |
+| 0541 | AA V 214–216 | [眼前的玫瑰与玫瑰这一类](notes/entries/03-KU.md#0541) | [`comparisonOfRoses`](PhilosophyLean/KantCritiques.lean#L2435) |
+| 0542 | AA V 216–218 | [假定愉快先行的后果](notes/entries/03-KU.md#0542) | [`gratificationFirst`](PhilosophyLean/KantCritiques.lean#L2868) |
+| 0543 | AA V 216–218 | [认识能力的自由活动](notes/entries/03-KU.md#0543) | [`freePlayOfPowers`](PhilosophyLean/KantCritiques.lean#L2888) |
+| 0544 | AA V 216–218 | [心境的可传达性](notes/entries/03-KU.md#0544) | [`communicableState`](PhilosophyLean/KantCritiques.lean#L2878) |
+| 0545 | AA V 218–219 | [在相互激发中感到协调](notes/entries/03-KU.md#0545) | [`feltEnlivening`](PhilosophyLean/KantCritiques.lean#L2906) |
+| 0546 | AA V 218–219 | [评判为愉快的根据](notes/entries/03-KU.md#0546) | [`pleasureInHarmony`](PhilosophyLean/KantCritiques.lean#L2897) |
+| 0548 | AA V 220–221 | [不设实际目的的反思](notes/entries/03-KU.md#0548) | [`purposivenessWithoutEnd`](PhilosophyLean/KantCritiques.lean#L4132) |
+| 0549 | AA V 221 | [主观目的带来的利害](notes/entries/03-KU.md#0549) | [`subjectiveEnd`](PhilosophyLean/KantCritiques.lean#L4141) |
+| 0550 | AA V 221 | [客观目的预设对象概念](notes/entries/03-KU.md#0550) | [`objectiveEnd`](PhilosophyLean/KantCritiques.lean#L4150) |
+| 0551 | AA V 218, 221–222 | [敬重例中意志的规定与感受](notes/entries/03-KU.md#0551) | [`willAndFeeling`](PhilosophyLean/KantCritiques.lean#L4160) |
+| 0555 | AA V 289–290 | [愉快的发生与普遍有效性的声称](notes/entries/03-KU.md#0555) | [`claimOfValidity`](PhilosophyLean/KantCritiques.lean#L4168) |
+| 0556 | AA V 223–224 | [魅力参与规定判断](notes/entries/03-KU.md#0556) | [`charmInJudging`](PhilosophyLean/KantCritiques.lean#L4213) |
+| 0557 | AA V 223–224 | [感动参与规定判断](notes/entries/03-KU.md#0557) | [`emotionInJudging`](PhilosophyLean/KantCritiques.lean#L4222) |
+| 0558 | AA V 224–226 | [单纯感觉的纯一](notes/entries/03-KU.md#0558) | [`pureSensation`](PhilosophyLean/KantCritiques.lean#L4231) |
+| 0559 | AA V 224–226 | [色彩使轮廓易于辨认](notes/entries/03-KU.md#0559) | [`colourAndOutline`](PhilosophyLean/KantCritiques.lean#L4241) |
+| 0560 | AA V 227–228 | [完善预设目的](notes/entries/03-KU.md#0560) | [`perfectionRequiresEnd`](PhilosophyLean/KantCritiques.lean#L4250) |
+| 0561 | AA V 227–228 | [林间草地的完善](notes/entries/03-KU.md#0561) | [`dancingGreen`](PhilosophyLean/KantCritiques.lean#L4259) |
+| 0562 | AA V 227–228 | [混淆概念仍是概念](notes/entries/03-KU.md#0562) | [`obscureConcept`](PhilosophyLean/KantCritiques.lean#L4269) |
+| 0565 | AA V 231–232 | [以概念作判准](notes/entries/03-KU.md#0565) | [`ruleForBeauty`](PhilosophyLean/KantCritiques.lean#L4308) |
+| 0566 | AA V 231–232 | [模仿者对范本的评判](notes/entries/03-KU.md#0566) | [`judgingTheModel`](PhilosophyLean/KantCritiques.lean#L4317) |
+| 0567 | AA V 231–232 | [摹写所显示的熟练](notes/entries/03-KU.md#0567) | [`skillInImitation`](PhilosophyLean/KantCritiques.lean#L4326) |
+| 0569 | AA V 233–234 | [一千次测量的总和与均数](notes/entries/03-KU.md#0569) | [`thousandMeasurements`](PhilosophyLean/KantCritiques.lean#L4361) |
+| 0570 | AA V 233–234 | [想象力形成常态形象](notes/entries/03-KU.md#0570) | [`imageOfTheMean`](PhilosophyLean/KantCritiques.lean#L5689) |
+| 0571 | AA V 234–236 | [人的美的理想中道德理念的表现](notes/entries/03-KU.md#0571) | [`moralExpression`](PhilosophyLean/KantCritiques.lean#L4368) |
+| 0573 | AA V 236 | [郁金香的形式合目的性](notes/entries/03-KU.md#0573) | [`tulipInBloom`](PhilosophyLean/KantCritiques.lean#L4378) |
+| 0575 | AA V 236–238 | [范例性的必然](notes/entries/03-KU.md#0575) | [`exemplaryNecessity`](PhilosophyLean/KantCritiques.lean#L4393) |
+| 0577 | AA V 238–239 | [认识与所需调谐](notes/entries/03-KU.md#0577) | [`communicationOfCognition`](PhilosophyLean/KantCritiques.lean#L4420) |
+| 0578 | AA V 238–239 | [想象力与知性的相互激发](notes/entries/03-KU.md#0578) | [`relationForCognition`](PhilosophyLean/KantCritiques.lean#L4429) |
+| 0582 | AA V 238–239 | [调谐比例随对象改变](notes/entries/03-KU.md#0582) | [`differentObjects`](PhilosophyLean/KantCritiques.lean#L5697) |
+| 0583 | AA V 238–239 | [最有利的调谐由感受确定](notes/entries/03-KU.md#0583) | [`feltAttunement`](PhilosophyLean/KantCritiques.lean#L5706) |
+| 0584 | AA V 238–239 | [共通感的预设](notes/entries/03-KU.md#0584) | [`presupposingCommonSense`](PhilosophyLean/KantCritiques.lean#L5716) |
+| 0585 | AA V 239–240 | [共通感作为理想规范](notes/entries/03-KU.md#0585) | [`idealNorm`](PhilosophyLean/KantCritiques.lean#L4484) |
+| 0586 | AA V 239–240 | [作为调节原则的读法](notes/entries/03-KU.md#0586) | [`regulativeReading`](PhilosophyLean/KantCritiques.lean#L4493) |
+| 0587 | AA V 239–240 | [作为经验条件的读法](notes/entries/03-KU.md#0587) | [`constitutiveReading`](PhilosophyLean/KantCritiques.lean#L5726) |
+| 0589 | AA V 240–242 | [想象力的自由与无确定法则的合规律性](notes/entries/03-KU.md#0589) | [`freelyDesignedForm`](PhilosophyLean/KantCritiques.lean#L4506) |
+| 0590 | AA V 243 | [胡椒架排列引起的最初兴趣](notes/entries/03-KU.md#0590) | [`pepperRows`](PhilosophyLean/KantCritiques.lean#L4514) |
+| 0591 | AA V 243 | [模仿夜莺的歌声](notes/entries/03-KU.md#0591) | [`imitatedSong`](PhilosophyLean/KantCritiques.lean#L4523) |
+| 0593 | AA V 244–247 | [美和崇高都预设反思判断](notes/entries/03-KU.md#0593) | [`reflectiveAppraisal`](PhilosophyLean/KantCritiques.lean#L5752) |
+| 0594 | AA V 244–247 | [无界的表象与总体之思](notes/entries/03-KU.md#0594) | [`thoughtOfTotality`](PhilosophyLean/KantCritiques.lean#L5770) |
+| 0595 | AA V 245–246 | [感性形式与心灵中可有的崇高](notes/entries/03-KU.md#0595) | [`ideasAwakened`](PhilosophyLean/KantCritiques.lean#L5761) |
+| 0614 | 1790 年初版第 97 页，影印第 163 页，对读 AA V 258 第 6–9 行 | [初版第九十七页的理念异文](notes/entries/03-KU.md#0614) | [`lawAndVocation`](PhilosophyLean/KantCritiques.lean#L6016) |
+| 0618 | AA V 260–264 | [自然威力下的人性](notes/entries/03-KU.md#0618) | [`humanityUnabased`](PhilosophyLean/KantCritiques.lean#L6073) |
+| 0619 | AA V 260–264 | [敬仰神的伟大所需的心境](notes/entries/03-KU.md#0619) | [`divineGreatness`](PhilosophyLean/KantCritiques.lean#L6082) |
+| 0620 | AA V 260–264 | [安全中的观看](notes/entries/03-KU.md#0620) | [`safetyInViewing`](PhilosophyLean/KantCritiques.lean#L1128) |
+| 0621 | AA V 264–266 | [感受理念所需的教养](notes/entries/03-KU.md#0621) | [`cultivationOfReceptivity`](PhilosophyLean/KantCritiques.lean#L6100) |
+| 0623 | AA V 244–245, 267 | [对崇高的直接满意与经由不快而来的愉快](notes/entries/03-KU.md#0623) | [`directLikingInResistance`](PhilosophyLean/KantCritiques.lean#L6115) |
+| 0624 | AA V 270 | [人体各部分的用途和审美满意](notes/entries/03-KU.md#0624) | [`purposesOfLimbs`](PhilosophyLean/KantCritiques.lean#L6124) |
+| 0626 | AA V 274 | [消极的展示](notes/entries/03-KU.md#0626) | [`negativePresentationOfInfinity`](PhilosophyLean/KantCritiques.lean#L6145) |
+| 0627 | AA V 277–278 | [伯克对感受的生理说明与判断要求赞同的根据](notes/entries/03-KU.md#0627) | [`empiricalAccount`](PhilosophyLean/KantCritiques.lean#L6154) |
+| 0628 | AA V 279–280 | [崇高的阐明包含演绎](notes/entries/03-KU.md#0628) | [`expositionAsDeduction`](PhilosophyLean/KantCritiques.lean#L6163) |
+| 0629 | AA V 279–280 | [尚待演绎的自然美](notes/entries/03-KU.md#0629) | [`remainingDeduction`](PhilosophyLean/KantCritiques.lean#L6172) |
+| 0631 | AA V 282–284 | [百人称赞与亲自判断](notes/entries/03-KU.md#0631) | [`hundredPraises`](PhilosophyLean/KantCritiques.lean#L6203) |
+| 0633 | AA V 289–291 | [具体归摄可能出错](notes/entries/03-KU.md#0633) | [`fallibilityOfApplication`](PhilosophyLean/KantCritiques.lean#L6212) |
+| 0634 | AA V 291–293 | [气味的传达与个人的喜好](notes/entries/03-KU.md#0634) | [`senseOfSmell`](PhilosophyLean/KantCritiques.lean#L6221) |
+| 0635 | AA V 293–295 | [可能判断与换位](notes/entries/03-KU.md#0635) | [`enlargedThinking`](PhilosophyLean/KantCritiques.lean#L6230) |
+| 0636 | AA V 293–295 | [比较别人的可能判断](notes/entries/03-KU.md#0636) | [`possibleJudgments`](PhilosophyLean/KantCritiques.lean#L6240) |
+| 0637 | AA V 296–302 | [独处时希望自然物继续存在](notes/entries/03-KU.md#0637) | [`interestInExistence`](PhilosophyLean/KantCritiques.lean#L6255) |
+| 0638 | AA V 296–302 | [发现花是人造的](notes/entries/03-KU.md#0638) | [`discoveryOfArtifice`](PhilosophyLean/KantCritiques.lean#L6265) |
+| 0639 | AA V 296–302 | [经常的兴趣所显示的心境](notes/entries/03-KU.md#0639) | [`favourableDisposition`](PhilosophyLean/KantCritiques.lean#L6274) |
+| 0640 | AA V 296–302 | [从直接兴趣到推测的理由](notes/entries/03-KU.md#0640) | [`groundsForPresumption`](PhilosophyLean/KantCritiques.lean#L6284) |
+| 0641 | AA V 303–304, 310–311 | [坎珀能描述鞋却不会做](notes/entries/03-KU.md#0641) | [`campersShoe`](PhilosophyLean/KantCritiques.lean#L6293) |
+| 0642 | AA V 303–304, 310–311 | [美的艺术须有可教的技艺](notes/entries/03-KU.md#0642) | [`teachableElements`](PhilosophyLean/KantCritiques.lean#L6301) |
+| 0643 | AA V 303–304, 310–311 | [归于艺术的作品有其目的](notes/entries/03-KU.md#0643) | [`artAndItsEnd`](PhilosophyLean/KantCritiques.lean#L2458) |
+| 0646 | AA V 314, 342–343 | [理念所缺的相称项](notes/entries/03-KU.md#0646) | [`twoKindsOfIdeas`](PhilosophyLean/KantCritiques.lean#L7510) |
+| 0647 | AA V 314, 342–343 | [想象力取自经验的材料](notes/entries/03-KU.md#0647) | [`materialForImagination`](PhilosophyLean/KantCritiques.lean#L7484) |
+| 0648 | AA V 314, 342–343 | [想象力形成另一自然](notes/entries/03-KU.md#0648) | [`anotherNatureInArt`](PhilosophyLean/KantCritiques.lean#L7494) |
+| 0649 | AA V 314–317 | [鹰爪中的雷霆](notes/entries/03-KU.md#0649) | [`eagleOfJupiter`](PhilosophyLean/KantCritiques.lean#L7530) |
+| 0650 | AA V 314–317 | [夏日晚景与临终的心意](notes/entries/03-KU.md#0650) | [`summerEvening`](PhilosophyLean/KantCritiques.lean#L7539) |
+| 0651 | AA V 314–317 | [找到可传达心境的表达](notes/entries/03-KU.md#0651) | [`expressiveTalent`](PhilosophyLean/KantCritiques.lean#L7548) |
+| 0652 | AA V 314–317 | [语言中的精神](notes/entries/03-KU.md#0652) | [`spiritInExpression`](PhilosophyLean/KantCritiques.lean#L7557) |
+| 0653 | AA V 317–319 | [范例唤起继承者的天赋](notes/entries/03-KU.md#0653) | [`followingAnExample`](PhilosophyLean/KantCritiques.lean#L7566) |
+| 0655 | AA V 319–320 | [鉴赏给天才的约束](notes/entries/03-KU.md#0655) | [`disciplineOfGenius`](PhilosophyLean/KantCritiques.lean#L7590) |
+| 0658 | AA V 324–325 | [听觉对音调差别的辨认与比例](notes/entries/03-KU.md#0658) | [`discriminatingTones`](PhilosophyLean/KantCritiques.lean#L7676) |
+| 0659 | AA V 326–329 | [说服术先占判断](notes/entries/03-KU.md#0659) | [`persuasionBeforeJudgment`](PhilosophyLean/KantCritiques.lean#L7693) |
+| 0660 | AA V 326–329 | [诗使想象力自由活动](notes/entries/03-KU.md#0660) | [`poeticFreedom`](PhilosophyLean/KantCritiques.lean#L7684) |
+| 0663 | AA V 330 | [乐声越过聚会范围对邻人的打扰](notes/entries/03-KU.md#0663) | [`soundBeyondTheGathering`](PhilosophyLean/KantCritiques.lean#L7713) |
+| 0665 | AA V 332–335 | [正好相反的结果](notes/entries/03-KU.md#0665) | [`contraryOutcome`](PhilosophyLean/KantCritiques.lean#L7758) |
+| 0666 | AA V 332–335 | [期待的突然松弛](notes/entries/03-KU.md#0666) | [`suddenRelease`](PhilosophyLean/KantCritiques.lean#L7768) |
+| 0667 | AA V 332–335 | [身体运动与舒畅](notes/entries/03-KU.md#0667) | [`motionAndCheerfulness`](PhilosophyLean/KantCritiques.lean#L7777) |
+| 0669 | AA V 337–339 | [争取鉴赏上的同意与用概念裁决分歧](notes/entries/03-KU.md#0669) | [`hopeOfAgreement`](PhilosophyLean/KantCritiques.lean#L7801) |
+| 0670 | AA V 338–341 | [正题与反题所说的概念](notes/entries/03-KU.md#0670) | [`conceptsInThesisAndAntithesis`](PhilosophyLean/KantCritiques.lean#L1169) |
+| 0671 | AA V 338–341 | [混淆的完善概念仍容许证明](notes/entries/03-KU.md#0671) | [`confusedConceptOfPerfection`](PhilosophyLean/KantCritiques.lean#L7823) |
+| 0672 | AA V 338–341 | [可由直观规定的概念与证明的可能](notes/entries/03-KU.md#0672) | [`determinationByIntuition`](PhilosophyLean/KantCritiques.lean#L7812) |
+| 0673 | AA V 338–341 | [同一概念上检验正题与反题的相容性](notes/entries/03-KU.md#0673) | [`compatibilityOfTheTwoClaims`](PhilosophyLean/KantCritiques.lean#L7831) |
+| 0676 | AA V 344–346 | [审美理念与主体的自然](notes/entries/03-KU.md#0676) | [`geniusAndNature`](PhilosophyLean/KantCritiques.lean#L7874) |
+| 0677 | AA V 344–346 | [同一个超感性者的三种规定](notes/entries/03-KU.md#0677) | [`oneSupersensible`](PhilosophyLean/KantCritiques.lean#L7889) |
+| 0679 | AA V 347–351 | [结晶的自由形成](notes/entries/03-KU.md#0679) | [`crystals`](PhilosophyLean/KantCritiques.lean#L7912) |
+| 0680 | AA V 347–351 | [花的组织和形色](notes/entries/03-KU.md#0680) | [`beautyOfFlowers`](PhilosophyLean/KantCritiques.lean#L7921) |
+| 0681 | AA V 347–351 | [鉴赏的准绳在自己](notes/entries/03-KU.md#0681) | [`aestheticStandard`](PhilosophyLean/KantCritiques.lean#L7930) |
+| 0682 | AA V 347–351 | [美的艺术中的审美理念](notes/entries/03-KU.md#0682) | [`satisfactionInFineArt`](PhilosophyLean/KantCritiques.lean#L7939) |
+| 0685 | AA V 351–353 | [象征展示的两个步骤](notes/entries/03-KU.md#0685) | [`reflectionInTwoSteps`](PhilosophyLean/KantCritiques.lean#L7984) |
+| 0686 | AA V 351–353 | [手磨和专制国家之间的类比](notes/entries/03-KU.md#0686) | [`millAndState`](PhilosophyLean/KantCritiques.lean#L7994) |
+| 0687 | AA V 353–354 | [道德判断唤起兴趣](notes/entries/03-KU.md#0687) | [`interestAfterJudgment`](PhilosophyLean/KantCritiques.lean#L8003) |
+| 0688 | AA V 353–354 | [两种自由与合规律性的关系](notes/entries/03-KU.md#0688) | [`freedomAndLawfulness`](PhilosophyLean/KantCritiques.lean#L8014) |
+| 0690 | AA V 353–354 | [鉴赏使过渡成为可能](notes/entries/03-KU.md#0690) | [`transitionToMoralInterest`](PhilosophyLean/KantCritiques.lean#L8024) |
+| 0691 | AA V 355–356 | [大师的示范](notes/entries/03-KU.md#0691) | [`masterAndPupil`](PhilosophyLean/KantCritiques.lean#L8049) |
+| 0692 | AA V 355–356 | [学生对范例的评判](notes/entries/03-KU.md#0692) | [`examplesSubjectToCriticism`](PhilosophyLean/KantCritiques.lean#L8057) |
+| 0693 | AA V 355–356 | [为鉴赏作准备](notes/entries/03-KU.md#0693) | [`preparationForTaste`](PhilosophyLean/KantCritiques.lean#L8033) |
+| 0694 | AA V 362–363 | [一条作图原则能解许多问题](notes/entries/03-KU.md#0694) | [`oneCircleManyProblems`](PhilosophyLean/KantCritiques.lean#L9185) |
+| 0696 | AA V 367–368 | [受益者的实存条件](notes/entries/03-KU.md#0696) | [`necessityOfBeneficiary`](PhilosophyLean/KantCritiques.lean#L9203) |
+| 0705 | AA V 431, 434–436 | [自然的最后目的与终极目的](notes/entries/03-KU.md#0705) | [`finalEndUnconditioned`](PhilosophyLean/KantCritiques.lean#L1286) |
+| 0708 | AA V 464–465 | [按知性制作的关系作类比](notes/entries/03-KU.md#0708) | [`analogyOfUnderstanding`](PhilosophyLean/KantCritiques.lean#L8933) |
+| 0711 | AA V 367–368 | [古海留下的沙地宜于云杉生长](notes/entries/03-KU.md#0711) | [`sandAndFir`](PhilosophyLean/KantCritiques.lean#L8716) |
+| 0716 | AA V 390–394 | [说明目的性时同一根源的作用](notes/entries/03-KU.md#0716) | [`unityAndIntention`](PhilosophyLean/KantCritiques.lean#L8783) |
+| 0718 | AA V 405–408 | [从整体的直观到部分](notes/entries/03-KU.md#0718) | [`intuitionOfTheWhole`](PhilosophyLean/KantCritiques.lean#L8792) |
+| 0719 | AA V 410–414 | [两套反思准则与一个共同根据](notes/entries/03-KU.md#0719) | [`concurrentInquiry`](PhilosophyLean/KantCritiques.lean#L8808) |
+| 0723 | AA V 430–436 | [纪律使意志摆脱欲望支配](notes/entries/03-KU.md#0723) | [`disciplineOfDesire`](PhilosophyLean/KantCritiques.lean#L8843) |
+| 0724 | AA V 430–436 | [自然的最后目的与创造的终极目的](notes/entries/03-KU.md#0724) | [`cultureAndFinalEnd`](PhilosophyLean/KantCritiques.lean#L8853) |
+| 0725 | AA V 438–439 | [物理目的论所能推知的属性](notes/entries/03-KU.md#0725) | [`limitsOfObservedEffects`](PhilosophyLean/KantCritiques.lean#L8862) |
+| 0726 | AA V 443–445 | [全知与最内在的意向](notes/entries/03-KU.md#0726) | [`innermostDispositions`](PhilosophyLean/KantCritiques.lean#L8871) |
+| 0727 | AA V 443–445 | [全能与自然配合终极目的](notes/entries/03-KU.md#0727) | [`powerOverNature`](PhilosophyLean/KantCritiques.lean#L8880) |
+| 0728 | AA V 452–453 | [康德所举正直者的意向](notes/entries/03-KU.md#0728) | [`uprightWithoutBelief`](PhilosophyLean/KantCritiques.lean#L8890) |
+| 0729 | AA V 452–453 | [偶然助益与终极目的的希望](notes/entries/03-KU.md#0729) | [`occasionalAid`](PhilosophyLean/KantCritiques.lean#L8902) |
+| 0731 | AA V 461–462 | [证明的客观效力](notes/entries/03-KU.md#0731) | [`convictionAndProof`](PhilosophyLean/KantCritiques.lean#L8943) |
+| 0732 | AA V 461–462 | [任意补足概念](notes/entries/03-KU.md#0732) | [`arbitraryCompletion`](PhilosophyLean/KantCritiques.lean#L8953) |
+| 0734 | AA V 478–479 | [设想自然全无可见的组织痕迹](notes/entries/03-KU.md#0734) | [`moralArgumentWithoutTraces`](PhilosophyLean/KantCritiques.lean#L8975) |
+| 0737 | AA V 238–239 | [调谐感受与共通感](notes/entries/03-KU.md#0737) | [`conditionForKnowledge`](PhilosophyLean/KantCritiques.lean#L4474) |
+| 0738 | AA V 316 | [审美理念超出确定概念的表达](notes/entries/03-KU.md#0738) | [`noExhaustiveExpression`](PhilosophyLean/KantCritiques.lean#L7520) |
+| 0739 | AA V 324–325, 329 | [音乐印象的比例与数学条件](notes/entries/03-KU.md#0739) | [`proportionOfImpressions`](PhilosophyLean/KantCritiques.lean#L7666) |
+| 0740 | AA V 215–216 | [眼前这朵玫瑰与赞同要求的范围](notes/entries/03-KU.md#0740) | [`assentForThisRose`](PhilosophyLean/KantPracticalJudgment.lean#L52) |
 | 0741 | 《精神现象学》Preface, ¶¶1–3, GW 9, 9–11 | [结果连同它的生成才是现实的整体](notes/entries/04-PhG.md#0741) | [`theResultTogetherWithItsBecoming`](PhilosophyLean/HegelSpiritRight.lean#L40) |
 | 0742 | 《精神现象学》Preface, ¶2, GW 9, 10 | [花蕾、花、果实在有机统一中的同等必要性](notes/entries/04-PhG.md#0742) | [`budBlossomAndFruit`](PhilosophyLean/HegelSpiritRight.lean#L1352) |
 | 0743 | 《精神现象学》Preface, ¶¶12–14, GW 9, 15–16 | [新科学初次出现时已经得到整体的概念](notes/entries/04-PhG.md#0743) | [`aNewScienceAtItsFirstAppearance`](PhilosophyLean/HegelSpiritRight.lean#L1236) |
@@ -2629,3 +2889,11 @@
 | 校记 | 《实践理性批判》AA V 19 页 | [受辱必报的准则不能作普遍法则](notes/companion/KpV.md#s7) | [`theMaximOfRevenge`](notes/checks/KpV.lean#L59) |
 | 校记 | 《实践理性批判》AA V 66–67 页 | [自由范畴表中模态一栏的地位](notes/companion/KpV.md#s8) | [`categoriesOfModality`](notes/checks/KpV.lean#L64) |
 | 校记 | 《数学哲学导论》第十一章第 112–115 页 | [给定发话前的左极限后连续的条件](notes/companion/Limits.md#s18) | [`positionWithLeftLimit`](notes/checks/Limits.lean#L237) |
+| 校记 | 《纯粹理性批判》AA III 500 | [日光下蜡和泥的变化](notes/companion/KrV.md#s6) | [`effectsOfSunlight`](notes/checks/KrV.lean#L90) |
+| 校记 | 《判断力批判》AA V 204–205 页 | [观看宫殿与欲求拥有](notes/companion/KU.md#s1) | [`palaceAndPossession`](notes/checks/KU.lean#L9) |
+| 校记 | 《判断力批判》AA V 205 页 | [利害对判断公正性的影响](notes/companion/KU.md#s2) | [`impartialAppraisal`](notes/checks/KU.lean#L14) |
+| 校记 | 《判断力批判》AA V 238–239 页 | [最有利的调谐由感受确定](notes/companion/KU.md#s4) | [`attunementByFeeling`](notes/checks/KU.lean#L37) |
+| 校记 | 《判断力批判》AA V 258 页 | [感性尺度的不相称与使命之感](notes/companion/KU.md#s6) | [`vocationAndPleasure`](notes/checks/KU.lean#L56) |
+| 校记 | 《判断力批判》AA V 339–340 页 | [相应的直观和证明的可能](notes/companion/KU.md#s7) | [`correspondenceToIntuition`](notes/checks/KU.lean#L63) |
+| 校记 | 《判断力批判》AA V 452 页 | [正直者的信念和意向](notes/companion/KU.md#s10) | [`moralResolve`](notes/checks/KU.lean#L113) |
+| 校记 | 《纯粹理性批判》AA IV 100、102 | [逐次加一与点列的长度](notes/companion/KrV.md#s9) | [`countDots`](notes/checks/KrV.lean#L115) |

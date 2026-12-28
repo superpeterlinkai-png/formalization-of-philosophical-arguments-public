@@ -14,7 +14,7 @@
 
 ### 0327
 
-推论　[`againstMonopoly`](../../PhilosophyLean/KantCritiques.lean#L1568)
+推论　[`againstMonopoly`](../../PhilosophyLean/KantCritiques.lean#L1502)
 
 在给定的立法结构里，若法则对每个主体和好恶条件都有效，便可找到形式这一规定根据，且不能说凡规定根据皆为质料。
 
@@ -34,7 +34,7 @@
 
 ### 0328
 
-推论　[`ratioEssendi`](../../PhilosophyLean/KantCritiques.lean#L1614) · [C07](../../READINGS.md#c07)
+推论　[`ratioEssendi`](../../PhilosophyLean/KantCritiques.lean#L1548) · [C07](../../READINGS.md#c07)
 
 若形式作为立法根据时不属现象，则缺少上述自由就不能有跨主体、跨好恶的普遍效力。
 
@@ -44,17 +44,25 @@
 
 **范围**　从普遍效力排除质料，依形式条件得到自由，再取逆否。没有从自由单向推出道德律，也没有把根据关系解释成先后发生。
 
+## 道德律是自由的认识根据
+
+[序言 AA V 4 注，§6 附注 AA V 29.23–35、30.1–7、21–35](<https://www.korpora.org/Kant/aa05/004.html>)
+
+> das moralische Gesetz in unserer Vernunft eher deutlich gedacht
+
+康德称道德律为自由的认识根据，随即说明我们在什么条件下才会认为自己有理由假定自由。§6 附注另述认识的次序，见第 0358 条。
+
 ### 0329
 
-推论　[`ratioCognoscendi`](../../PhilosophyLean/KantCritiques.lean#L1627) · [C08](../../READINGS.md#c08)
+推论　[`groundsForAssumingFreedom`](../../PhilosophyLean/KantCritiques.lean#L1555) · [C08](../../READINGS.md#c08)
 
-若许可解释均满足形式条件，至少一例具普遍效力、至少一例不自由，则许可域里有自由的例子，却不能在全域认定自由。再以法则普遍有效筛选后，保留的域非空且例例自由。
+依序言注，若理性没有先清楚地想到道德律，我们就永远不会认为自己有理由假定自由。自由概念本身固然不含矛盾，但在上述条件下，单凭这一点还不足以使我们认为自己有理由假定自由。
 
 ~~~text
-∀(A, I, X, W : 𝒰) (c : W → Account(A, I, X)) (allowed : W → Prop) . (∀(w : W) . allowed(w) ⟶ RationalForm(c(w))) ⟶ (∃(w : W) . allowed(w) ∧ Universal(valid(rule(c(w))))) ⟶ (∃(w : W) . allowed(w) ∧ ¬Free(c(w))) ⟶ (∃(w : W) . allowed(w) ∧ Free(c(w))) ∧ ¬Warrant(c, allowed) ∧ Warrant(c, WithLaw(c, allowed))
+∀(lawClearlyThoughtFirst, takesSelfJustified, conceptOfFreedomConsistent : Prop) . (¬lawClearlyThoughtFirst ⟶ ¬takesSelfJustified) ⟶ conceptOfFreedomConsistent ⟶ ¬lawClearlyThoughtFirst ⟶ ¬(conceptOfFreedomConsistent ⟶ takesSelfJustified)
 ~~~
 
-**范围**　把认识根据表达成增添一条证据后缩小解释域。道德律的意识何以有这种效力并未由筛选证明。
+**范围**　这里把康德的反事实判断写成条件前提。康德在括号里承认自由并不自相矛盾。证明只说明在给定条件下，这一点为何还不够。
 
 ## 同一人兼有两种因果性的规定
 
@@ -66,7 +74,7 @@
 
 ### 0330
 
-推论　[`oneSubjectOfBothCausalities`](../../PhilosophyLean/KantCritiques.lean#L1656) · [C09](../../READINGS.md#c09)
+推论　[`oneSubjectOfBothCausalities`](../../PhilosophyLean/KantCritiques.lean#L1581) · [C09](../../READINGS.md#c09)
 
 若自由的因果性要求在纯粹意识中将主体表象为自在之物，自然机制要求在经验意识中将主体表象为现象，而且确有同一主体兼具这两种因果性，那么这个主体须在上述两层关系中得到表象。
 
@@ -86,7 +94,7 @@
 
 ### 0331
 
-推论　[`objectConditions`](../../PhilosophyLean/KantCritiques.lean#L1677)
+推论　[`objectConditions`](../../PhilosophyLean/KantCritiques.lean#L1602)
 
 在所给最高善结构中，若法则普遍有效，思辨上又容许一例不兼有持续存在和经由创始者的安排，这两项合取就属简式的实践信念，并有思辨上容许的相合例。
 
@@ -98,7 +106,7 @@
 
 ### 0332
 
-推论　[`practicalCause`](../../PhilosophyLean/KantCritiques.lean#L1988)
+推论　[`practicalCause`](../../PhilosophyLean/KantCritiques.lean#L1884)
 
 在给定立法结构中，设形式作为立法根据时不属现象，法则又对每个主体和每种好恶条件都有效。若凡立法根据都算原因，理论认识均要有直观，直观所及都属现象，则有一项既是原因又是立法根据，既不列作自然前因，也不为这一理论认识所知。
 
@@ -110,7 +118,7 @@
 
 ### 0333
 
-推论　[`throughObject`](../../PhilosophyLean/KantCritiques.lean#L2002)
+推论　[`throughObject`](../../PhilosophyLean/KantCritiques.lean#L1898)
 
 按给定最高善结构，法则有普遍效力时，凡德性及相称幸福共同保证的条件，都是实践所需，且有思辨容许的情形满足该条件。
 
@@ -130,7 +138,7 @@
 
 ### 0334
 
-推论　[`practicalNeedOfTheObject`](../../PhilosophyLean/KantCritiques.lean#L2012)
+推论　[`practicalNeedOfTheObject`](../../PhilosophyLean/KantCritiques.lean#L1908)
 
 在这里说的上帝与不死中，若有意志必需的对象的条件，而且这样的条件在实践上需要接受、又不构成道德律本身的条件，则有一项在实践上需要接受的条件不构成道德律的条件。
 
@@ -150,7 +158,7 @@
 
 ### 0335
 
-推论　[`theThinkingSubjectInInnerIntuition`](../../PhilosophyLean/KantCritiques.lean#L2046)
+推论　[`theThinkingSubjectInInnerIntuition`](../../PhilosophyLean/KantCritiques.lean#L1942)
 
 若在内直观中给出的主体是现象，且在时间中受规定，而在时间中受规定的现象服从自然必然性，则就这样给出的主体而言，它是现象，服从自然必然性。
 
@@ -170,7 +178,7 @@
 
 ### 0336
 
-推论　[`twoStandpoints`](../../PhilosophyLean/KantCritiques.lean#L1642)
+推论　[`twoStandpoints`](../../PhilosophyLean/KantCritiques.lean#L1567)
 
 若形式条件和普遍效力成立且确有自然前因，则有立法根据不是自然前因，也有自然前因不作立法根据。因此并非所有自然前因都为意志立法。
 
@@ -182,7 +190,7 @@
 
 ### 0337
 
-推论　[`innerSequence`](../../PhilosophyLean/KantCritiques.lean#L1692)
+推论　[`innerSequence`](../../PhilosophyLean/KantCritiques.lean#L1617)
 
 若同态必有同一后继，所取阶段的状态又决定行动，则给定一次肯定行动后，不能有另一个同初态而在此处取否定行动的历程。
 
@@ -202,7 +210,7 @@
 
 ### 0338
 
-推论　[`theFactOfReason`](../../PhilosophyLean/KantCritiques.lean#L2413)
+推论　[`theFactOfReason`](../../PhilosophyLean/KantCritiques.lean#L2246)
 
 若由自由意识推得基本法则的意识须先有自由意识，而自由意识没有先行给出，则康德所说的这个理性的事实不能由先在的自由意识推得。
 
@@ -222,7 +230,7 @@
 
 ### 0339
 
-推论　[`dutiesNeedContext`](../../PhilosophyLean/KantCritiques.lean#L2093)
+推论　[`dutiesNeedContext`](../../PhilosophyLean/KantCritiques.lean#L1989)
 
 若两个场合原则相同而义务分类不同，就没有只读该原则能在一切场合复原分类的函数。
 
@@ -234,7 +242,7 @@
 
 ### 0340
 
-推论　[`rolePermission`](../../PhilosophyLean/KantCritiques.lean#L2102)
+推论　[`rolePermission`](../../PhilosophyLean/KantCritiques.lean#L1998)
 
 若演说者不获许可，诗人获许可，而两者的义务判断相同，则角色许可与义务判断不能处处等价。
 
@@ -254,7 +262,7 @@
 
 ### 0341
 
-推论　[`agreementGroundedInObjectiveValidity`](../../PhilosophyLean/KantCritiques.lean#L2110)
+推论　[`agreementGroundedInObjectiveValidity`](../../PhilosophyLean/KantCritiques.lean#L2006)
 
 若判断的客观有效性为必然的普遍赞同提供根据，单凭习惯的判断又没有这种客观有效性，那么只要有客观有效的判断，就有一项能为必然赞同提供根据而不单凭习惯的判断。
 
@@ -274,7 +282,7 @@
 
 ### 0342
 
-推论　[`habitualSequenceAndNecessity`](../../PhilosophyLean/KantCritiques.lean#L2421)
+推论　[`habitualSequenceAndNecessity`](../../PhilosophyLean/KantCritiques.lean#L2254)
 
 若习惯本身不给出客观必然性，而因果判断的客观根据须能提供这项必然性，则单凭习惯不能给这种判断提供客观根据。
 
@@ -294,7 +302,7 @@
 
 ### 0343
 
-推论　[`saving`](../../PhilosophyLean/KantCritiques.lean#L2432)
+推论　[`saving`](../../PhilosophyLean/KantCritiques.lean#L2265)
 
 若有该目的且须自备就须储蓄，又有追求该目的却无需自备且未储蓄的一例，则条件句普遍适用，持此目的而未储蓄者无需自备。仅给目的就必储蓄、人人皆有该目的并须自备，两者都不成立。
 
@@ -316,7 +324,7 @@
 
 ### 0344
 
-推论　[`theAnalyticReadingOfMathematics`](../../PhilosophyLean/KantCritiques.lean#L9566)
+推论　[`theAnalyticReadingOfMathematics`](../../PhilosophyLean/KantCritiques.lean#L8614)
 
 按康德在此转述的见解，若数学命题都是分析的，分析的数学命题有必然的确定性，分析性又排除综合性，那么数学命题虽有这种确定性，却不给出综合命题的实例。
 
@@ -336,7 +344,7 @@
 
 ### 0345
 
-推论　[`mathematicsAsATouchstone`](../../PhilosophyLean/KantCritiques.lean#L10107)
+推论　[`mathematicsAsATouchstone`](../../PhilosophyLean/KantCritiques.lean#L9149)
 
 若推广到一切原理的经验论排除先天原理，而经验的检验根据须在先天原理中找到，则这种经验论排除了上述检验根据。
 
@@ -356,7 +364,7 @@
 
 ### 0346
 
-推论　[`divisibilityAndGeneralEmpiricism`](../../PhilosophyLean/KantCritiques.lean#L10116)
+推论　[`divisibilityAndGeneralEmpiricism`](../../PhilosophyLean/KantCritiques.lean#L9158)
 
 若接受数学证明就须承认空间无限可分，而将经验论推广到一切原理又排除这个结论，则接受该证明就承认无限可分，并排除这样推广的经验论。
 
@@ -376,7 +384,7 @@
 
 ### 0347
 
-推论　[`prohibitionOfFalsePromises`](../../PhilosophyLean/KantCritiques.lean#L10126)
+推论　[`prohibitionOfFalsePromises`](../../PhilosophyLean/KantCritiques.lean#L9168)
 
 若一个定言命令在实践上正确便是法则，实践法则又只涉及意志，则不可虚假承诺的命令在满足实践正确性这一条件时，既是法则，也只涉及意志。
 
@@ -396,7 +404,7 @@
 
 ### 0348
 
-推论　[`materialCannotLegislate`](../../PhilosophyLean/KantCritiques.lean#L780)
+推论　[`materialCannotLegislate`](../../PhilosophyLean/KantCritiques.lean#L769)
 
 若有效必须先有某欲求，且该欲求在至少一人一种情形下缺席，就不能对所有人所有情形有效。
 
@@ -408,7 +416,7 @@
 
 ### 0349
 
-推论　[`variableGround`](../../PhilosophyLean/KantCritiques.lean#L2446)
+推论　[`variableGround`](../../PhilosophyLean/KantCritiques.lean#L2279)
 
 若有效要求欲求、欲求要求愉悦，同一人在一处有效而在另一处缺少愉悦，则一处有愉悦、另一处无相应欲求，且普遍效力不成立。
 
@@ -428,7 +436,7 @@
 
 ### 0350
 
-推论　[`pleasureAsTheMeasureOfChoice`](../../PhilosophyLean/KantCritiques.lean#L2458)
+推论　[`pleasureAsTheMeasureOfChoice`](../../PhilosophyLean/KantCritiques.lean#L2291)
 
 若有预期的愉快实际规定了欲求，且凡如此规定欲求的愉快都须经验地认识、都属于自爱原则，就有一个规定欲求的根据兼具这两项规定。
 
@@ -448,7 +456,7 @@
 
 ### 0351
 
-推论　[`contingentAgreementOnObjectsAndMeans`](../../PhilosophyLean/KantCritiques.lean#L786)
+推论　[`contingentAgreementOnObjectsAndMeans`](../../PhilosophyLean/KantCritiques.lean#L775)
 
 若对象和手段上的一致仍是偶然的，而偶然的一致不能给出必然根据，则在康德设定的两项都一致时，这种一致仍然偶然，不能使自爱成为普遍的实践法则。
 
@@ -468,7 +476,7 @@
 
 ### 0352
 
-推论　[`selfDefeat`](../../PhilosophyLean/KantCritiques.lean#L809)
+推论　[`selfDefeat`](../../PhilosophyLean/KantCritiques.lean#L798)
 
 若每人都可抵赖，而这种许可使任何人都不再指望从有权抵赖者那里取回寄物，又规定交付以返还预期为条件，就不再有寄存。
 
@@ -488,7 +496,7 @@
 
 ### 0353
 
-推论　[`aDepositNoOneCanProve`](../../PhilosophyLean/KantCritiques.lean#L816)
+推论　[`aDepositNoOneCanProve`](../../PhilosophyLean/KantCritiques.lean#L805)
 
 若拟议的规则容许否认一切无人能证明的寄存，而手中这笔寄存确实无人能证明，则有一笔适用该许可的寄存。
 
@@ -510,7 +518,7 @@
 
 ### 0354
 
-推论　[`theMaximOfEnlargingProperty`](../../PhilosophyLean/KantCritiques.lean#L2513)
+推论　[`theMaximOfEnlargingProperty`](../../PhilosophyLean/KantCritiques.lean#L2346)
 
 若把这条准则立为普遍法则就容许抵赖，普遍许可抵赖又会使寄存不再可能，而眼下可用的这项手段须以寄存为条件，则在要求保留这项手段的情况下不能把这条准则立为法则。
 
@@ -532,7 +540,7 @@
 
 ### 0355
 
-例证　[`milan`](../../PhilosophyLean/KantCritiques.lean#L2470)
+例证　[`milan`](../../PhilosophyLean/KantCritiques.lean#L2303)
 
 有两名不同人时，人人分别都可作唯一获授者，不能有同一个获授者等于每个人，也不能从无差别的共同输入选出一个等于所有人的结果。
 
@@ -552,7 +560,7 @@
 
 ### 0356
 
-推论　[`fromForm`](../../PhilosophyLean/KantCritiques.lean#L1600)
+推论　[`fromForm`](../../PhilosophyLean/KantCritiques.lean#L1534)
 
 若立法根据恰为形式，而作为立法根据的形式不属现象，则凡立法根据都不属现象。
 
@@ -564,7 +572,7 @@
 
 ### 0357
 
-推论　[`fromFreedom`](../../PhilosophyLean/KantCritiques.lean#L1605)
+推论　[`fromFreedom`](../../PhilosophyLean/KantCritiques.lean#L1539)
 
 若质料作为规定根据总属现象，而立法根据不属现象，则惟有形式规定。
 
@@ -584,7 +592,7 @@
 
 ### 0358
 
-推论　[`consciousnessOfTheLawComesFirst`](../../PhilosophyLean/KantCritiques.lean#L1668)
+推论　[`consciousnessOfTheLawComesFirst`](../../PhilosophyLean/KantCritiques.lean#L1593)
 
 若认识的开端限于自由或法则，而从自由开始就须直接意识到它或从经验推出它，这两条途径又都被排除，那么认识须从法则开始。
 
@@ -604,7 +612,7 @@
 
 ### 0359
 
-推论　[`aHolyWillUnderTheLaw`](../../PhilosophyLean/KantCritiques.lean#L2503)
+推论　[`aHolyWillUnderTheLaw`](../../PhilosophyLean/KantCritiques.lean#L2336)
 
 若神圣意志受实践法则规定且不可能采纳违反法则的准则，而义务的约束以这种可能性为条件，则神圣意志仍受法则规定，却无此种义务约束。
 
@@ -624,7 +632,7 @@
 
 ### 0360
 
-概念与条件　[`reciprocal`](../../PhilosophyLean/KantCritiques.lean#L833)
+概念与条件　[`reciprocal`](../../PhilosophyLean/KantCritiques.lean#L822)
 
 只要有某种规定根据，且种类限为形式和质料，则恰由形式规定当且仅当排除质料规定。
 
@@ -644,7 +652,7 @@
 
 ### 0361
 
-推论　[`refusal`](../../PhilosophyLean/KantCritiques.lean#L2027)
+推论　[`refusal`](../../PhilosophyLean/KantCritiques.lean#L1923)
 
 若至少有一个可行答复合乎要求，而合乎要求排除伪证，就有一个可行答复不作伪证。
 
@@ -664,7 +672,7 @@
 
 ### 0362
 
-推论　[`acknowledgementOfAbilityUnderThreat`](../../PhilosophyLean/KantCritiques.lean#L2036)
+推论　[`acknowledgementOfAbilityUnderThreat`](../../PhilosophyLean/KantCritiques.lean#L1932)
 
 若意识到义务便承认自己能够拒绝，并由此认识自己的自由，那么在被问者意识到义务却未保证自己会拒绝的情形中，他承认这种能力和自由，同时仍未作出保证。
 
@@ -684,7 +692,7 @@
 
 ### 0363
 
-推论　[`autonomy`](../../PhilosophyLean/KantCritiques.lean#L857)
+推论　[`autonomy`](../../PhilosophyLean/KantCritiques.lean#L846)
 
 在给定立法结构里，若效力遍及所有主体和好恶条件，则只有形式作规定根据且排除了质料。
 
@@ -704,7 +712,7 @@
 
 ### 0364
 
-推论　[`theHappinessOfOthersAsObject`](../../PhilosophyLean/KantCritiques.lean#L2911)
+推论　[`theHappinessOfOthersAsObject`](../../PhilosophyLean/KantCritiques.lean#L2705)
 
 若法则普遍有效而又以先在的同情欲求为条件便须能对所有主体预设该欲求，但不能如此预设，则普遍有效的法则不能以这种欲求为先决条件。
 
@@ -724,7 +732,7 @@
 
 ### 0365
 
-推论　[`antecedentEndCannotLegislate`](../../PhilosophyLean/KantCritiques.lean#L2921)
+推论　[`antecedentEndCannotLegislate`](../../PhilosophyLean/KantCritiques.lean#L2715)
 
 若准则有效要求预先给定某个目的，且有一人一情形没有该目的，则准则不普遍有效。
 
@@ -744,7 +752,7 @@
 
 ### 0366
 
-推论　[`theFriendsDefenceOfFalseTestimony`](../../PhilosophyLean/KantCritiques.lean#L2929)
+推论　[`theFriendsDefenceOfFalseTestimony`](../../PhilosophyLean/KantCritiques.lean#L2723)
 
 若伪证违反义务，而凭获利使它得到辩护就须同义务相容，则在友人已作伪证并从中得利的场合，虽有这些好处，凭它们作的辩护仍不能成立。
 
@@ -764,7 +772,7 @@
 
 ### 0367
 
-推论　[`powerConditionSeparatesPrescriptions`](../../PhilosophyLean/KantCritiques.lean#L2949)
+推论　[`powerConditionSeparatesPrescriptions`](../../PhilosophyLean/KantCritiques.lean#L2743)
 
 若道德上要求的都能做到，而至少有一样幸福所要求的做不到，则两套要求并不处处等价。
 
@@ -784,7 +792,7 @@
 
 ### 0368
 
-推论　[`justificationOfPunishment`](../../PhilosophyLean/KantCritiques.lean#L2960)
+推论　[`justificationOfPunishment`](../../PhilosophyLean/KantCritiques.lean#L2754)
 
 若一种刑罚要获准须先就所施加的恶本身取得正当根据，那么只要有一项虽为受罚者日后着想却缺此根据的刑罚，便有一项怀着善意而不能获准的刑罚。
 
@@ -804,7 +812,7 @@
 
 ### 0369
 
-推论　[`satisfactionPresupposesAppreciationOfDuty`](../../PhilosophyLean/KantCritiques.lean#L2971)
+推论　[`satisfactionPresupposesAppreciationOfDuty`](../../PhilosophyLean/KantCritiques.lean#L2765)
 
 若履行义务的满意以先已重视义务为条件，凡以此为条件的感受都不能最初奠定义务，则这份满意既预设上述重视，也不能成为最初根据。
 
@@ -824,7 +832,7 @@
 
 ### 0370
 
-概念与条件　[`eachCellRepresented`](../../PhilosophyLean/KantCritiques.lean#L3011)
+概念与条件　[`eachCellRepresented`](../../PhilosophyLean/KantCritiques.lean#L2805)
 
 给定任一立场和位置，六个名称中至少有一个落在这一格。
 
@@ -836,7 +844,7 @@
 
 ### 0371
 
-推论　[`formalConclusion`](../../PhilosophyLean/KantCritiques.lean#L3035)
+推论　[`formalConclusion`](../../PhilosophyLean/KantCritiques.lean#L2829)
 
 在所用立法结构中，只要效力普遍，就只有形式为规定根据且无质料规定。
 
@@ -856,7 +864,7 @@
 
 ### 0372
 
-推论　[`twoDescriptions`](../../PhilosophyLean/KantCritiques.lean#L3864)
+推论　[`twoDescriptions`](../../PhilosophyLean/KantCritiques.lean#L3621)
 
 若形式作为根据不属现象而质料作为根据属现象，则仅由形式规定与立法不依现象等价，后者又与排除质料等价。
 
@@ -868,7 +876,7 @@
 
 ### 0373
 
-推论　[`positiveDetermination`](../../PhilosophyLean/KantCritiques.lean#L3878)
+推论　[`positiveDetermination`](../../PhilosophyLean/KantCritiques.lean#L3635)
 
 若形式条件和普遍效力成立，立法根据都不属现象，确有立法根据具形式且不属现象，并且每一立法根据都如此。
 
@@ -888,7 +896,7 @@
 
 ### 0374
 
-推论　[`moralLawAsPrincipleOfDeduction`](../../PhilosophyLean/KantCritiques.lean#L3890)
+推论　[`moralLawAsPrincipleOfDeduction`](../../PhilosophyLean/KantCritiques.lean#L3647)
 
 若已给出的道德律规定了自由的因果性，这一规定又使自由取得实践实在性，则依实践实在性超出单纯设想的前提，自由在此用法中已有规定和实在性。
 
@@ -908,7 +916,7 @@
 
 ### 0375
 
-推论　[`archetypeAndSensibleCopy`](../../PhilosophyLean/KantCritiques.lean#L3902)
+推论　[`archetypeAndSensibleCopy`](../../PhilosophyLean/KantCritiques.lean#L3659)
 
 若有感性世界中的摹本，而摹本既是原型理念规定意志的效果又保全自然法则，就有这种保全自然法则的效果。
 
@@ -928,7 +936,7 @@
 
 ### 0376
 
-推论　[`testimony`](../../PhilosophyLean/KantCritiques.lean#L3913)
+推论　[`testimony`](../../PhilosophyLean/KantCritiques.lean#L3670)
 
 若能作证据就排除被看作虚假，而所有陈述都被看作虚假，则没有陈述还能作证据。
 
@@ -948,7 +956,7 @@
 
 ### 0377
 
-推论　[`truthfulnessInGivingEvidence`](../../PhilosophyLean/KantCritiques.lean#L3920)
+推论　[`truthfulnessInGivingEvidence`](../../PhilosophyLean/KantCritiques.lean#L3677)
 
 若在所考察的秩序中，有证明力的陈述不能同时被看作有意作假，便不存在既算作证据又被看作有意作假的陈述。
 
@@ -968,7 +976,7 @@
 
 ### 0378
 
-推论　[`anEnduringOrderOfNature`](../../PhilosophyLean/KantCritiques.lean#L3930)
+推论　[`anEnduringOrderOfNature`](../../PhilosophyLean/KantCritiques.lean#L3687)
 
 若通过检验的体制须能维持一种自然，而容许任意结束生命的体制不能维持这种秩序，则这样的体制不能通过检验。
 
@@ -988,7 +996,7 @@
 
 ### 0379
 
-推论　[`lawfulnessOfWilling`](../../PhilosophyLean/KantCritiques.lean#L3939)
+推论　[`lawfulnessOfWilling`](../../PhilosophyLean/KantCritiques.lean#L3696)
 
 若意欲合乎纯粹理性的法则已满足此处的实践条件，而且有这种意欲未能实行的场合，则有满足这一条件而未能实行的场合。
 
@@ -1008,7 +1016,7 @@
 
 ### 0380
 
-推论　[`indefiniteRegressAndPracticalDetermination`](../../PhilosophyLean/KantCritiques.lean#L3949)
+推论　[`indefiniteRegressAndPracticalDetermination`](../../PhilosophyLean/KantCritiques.lean#L3706)
 
 若经验事件有自然条件，可归责的行动又在实践法则之下，则给定一项兼有这两种规定的行动，可以对它同时指出自然条件和实践法则的适用。
 
@@ -1028,7 +1036,7 @@
 
 ### 0381
 
-推论　[`oneAction`](../../PhilosophyLean/KantCritiques.lean#L3961)
+推论　[`oneAction`](../../PhilosophyLean/KantCritiques.lean#L3718)
 
 若该行动是事件经验，图型要求的前项均属其自然前因，并有形式条件和普遍效力，再给立法根据作原因及理论认识须经现象直观两项要求，就有不同的两项。一个在先且不立法，一个依理性立法、算原因却不被理论认识。
 
@@ -1048,7 +1056,7 @@
 
 ### 0382
 
-推论　[`noTheoreticalInsightFromPracticalUse`](../../PhilosophyLean/KantCritiques.lean#L3977)
+推论　[`noTheoreticalInsightFromPracticalUse`](../../PhilosophyLean/KantCritiques.lean#L3734)
 
 若这种实践运用容许以因果性来指明有纯粹意志者，又不给出对其本性的理论洞见，则有这种运用时便有一项因果规定而无相应的理论洞见。
 
@@ -1068,7 +1076,7 @@
 
 ### 0383
 
-推论　[`necessaryConnectionWithTheLaw`](../../PhilosophyLean/KantCritiques.lean#L3988)
+推论　[`necessaryConnectionWithTheLaw`](../../PhilosophyLean/KantCritiques.lean#L3745)
 
 若在这里扩展实践运用的范畴必须同道德律有必然联系，又不因此扩展理论知识，那么每一项这种运用都同时受这两项限制。
 
@@ -1088,7 +1096,7 @@
 
 ### 0384
 
-推论　[`anEmptyYetPossibleConcept`](../../PhilosophyLean/KantCritiques.lean#L3998)
+推论　[`anEmptyYetPossibleConcept`](../../PhilosophyLean/KantCritiques.lean#L3755)
 
 若无相应直观使概念在理论上为空，而此概念作为可能的概念仍与未规定的对象相关，则在既无相应直观又有概念可能性的条件下，这两项说明可以同时成立。
 
@@ -1108,7 +1116,7 @@
 
 ### 0385
 
-推论　[`objectFirst`](../../PhilosophyLean/KantCritiques.lean#L865)
+推论　[`objectFirst`](../../PhilosophyLean/KantCritiques.lean#L854)
 
 若法则有效先要求对象被算作好，而这个好的标准依赖可缺少的欲求，则法则不能普遍有效。
 
@@ -1128,7 +1136,7 @@
 
 ### 0386
 
-推论　[`willingAnActionWithinOurPower`](../../PhilosophyLean/KantCritiques.lean#L4013)
+推论　[`willingAnActionWithinOurPower`](../../PhilosophyLean/KantCritiques.lean#L3770)
 
 若一项纯粹实践理性的对象容许意欲相应行动，而有此许可且具备所需能力就可以执行，则有意欲许可，并在具备能力时可以执行。
 
@@ -1148,7 +1156,7 @@
 
 ### 0387
 
-推论　[`aMeansToThePleasant`](../../PhilosophyLean/KantCritiques.lean#L4023)
+推论　[`aMeansToThePleasant`](../../PhilosophyLean/KantCritiques.lean#L3780)
 
 若在先取愉快为标准时，所谓善指达到愉快的手段，这类手段的善又相对于目的而言，则按这个标准所称的善也是相对于目的的善。
 
@@ -1168,7 +1176,7 @@
 
 ### 0388
 
-推论　[`desireAndTheConceptOfTheGood`](../../PhilosophyLean/KantCritiques.lean#L4031)
+推论　[`desireAndTheConceptOfTheGood`](../../PhilosophyLean/KantCritiques.lean#L3788)
 
 若第一种读法让欲求规定善的概念，第二种读法让善的概念规定欲求，则在原注给出的两种读法中，分别能指出以欲求为根据的一项和以善的概念为根据的一项。
 
@@ -1188,7 +1196,7 @@
 
 ### 0389
 
-推论　[`theStoicsPain`](../../PhilosophyLean/KantCritiques.lean#L4044)
+推论　[`theStoicsPain`](../../PhilosophyLean/KantCritiques.lean#L3801)
 
 就所举的痛风发作，若疼痛使处境变坏而不降低人的价值，那么这次疼痛既损及境况又不减损他的人格价值。
 
@@ -1208,7 +1216,7 @@
 
 ### 0390
 
-推论　[`priority`](../../PhilosophyLean/KantCritiques.lean#L4054)
+推论　[`priority`](../../PhilosophyLean/KantCritiques.lean#L3811)
 
 若立法普遍有效，而一个预定的善必伴随某种愉悦，后者又可缺席，则只有形式立法，且有有效而不符合这项善标准的实例。
 
@@ -1220,7 +1228,7 @@
 
 ### 0391
 
-例证　[`highestAfterLaw`](../../PhilosophyLean/KantCritiques.lean#L4067)
+例证　[`highestAfterLaw`](../../PhilosophyLean/KantCritiques.lean#L3824)
 
 在指定结构中，纯法则只有形式规定，德性与相称幸福同时具备为实践所需且有许可实例，自然秩序本身却不保证有德便有相称幸福。
 
@@ -1240,7 +1248,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0392
 
-推论　[`actionsUnderCategoriesOfFreedom`](../../PhilosophyLean/KantCritiques.lean#L4079)
+推论　[`actionsUnderCategoriesOfFreedom`](../../PhilosophyLean/KantCritiques.lean#L3836)
 
 若意志的行动在感性世界中呈现为现象，而现象须服从自然可能性的范畴，则这样的行动是现象，并在这一关系中服从这些范畴。
 
@@ -1260,7 +1268,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0393
 
-推论　[`lawsAsObjectiveAndSubjectivePrinciples`](../../PhilosophyLean/KantCritiques.lean#L2121)
+推论　[`lawsAsObjectiveAndSubjectivePrinciples`](../../PhilosophyLean/KantCritiques.lean#L2017)
 
 若法则是既客观又主观的自由原则，并且是先天的，则三项规定同时属于这条法则。
 
@@ -1280,7 +1288,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0394
 
-推论　[`typic`](../../PhilosophyLean/KantCritiques.lean#L877)
+推论　[`typic`](../../PhilosophyLean/KantCritiques.lean#L866)
 
 任取一位保管者，没有一套寄存安排能同时允许所有人抵赖、让许可消除返还预期，又有人实际向这位保管者寄存。
 
@@ -1300,7 +1308,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0395
 
-推论　[`transitionThroughModality`](../../PhilosophyLean/KantCritiques.lean#L4090)
+推论　[`transitionThroughModality`](../../PhilosophyLean/KantCritiques.lean#L3847)
 
 若表中引入的过渡尚只作为可能提出，因而表格本身没有把它确定下来，那么连同随后由道德律确定的前提，可分出表格的作用和道德律的作用。
 
@@ -1320,7 +1328,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0396
 
-推论　[`depositVerdict`](../../PhilosophyLean/KantCritiques.lean#L4139)
+推论　[`depositVerdict`](../../PhilosophyLean/KantCritiques.lean#L3896)
 
 若一项准则在道德上可能就须通过第 394 项的寄存检验，则它在道德上不可能。
 
@@ -1340,7 +1348,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0397
 
-推论　[`universalRefusal`](../../PhilosophyLean/KantCritiques.lean#L4114)
+推论　[`universalRefusal`](../../PhilosophyLean/KantCritiques.lean#L3871)
 
 对给定秩序，若所有成员都采取漠然对待他人急难的准则，而持此准则的成员在我有需要的每一场合都不会相助，就没有一个我有需要的场合还能指望某位成员相助。
 
@@ -1352,7 +1360,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0398
 
-推论　[`willAndHope`](../../PhilosophyLean/KantCritiques.lean#L4126)
+推论　[`willAndHope`](../../PhilosophyLean/KantCritiques.lean#L3883)
 
 若在我所属的各个秩序中，我都可能陷于急难，而意愿这样的秩序须在有需时仍保留获援的可能，持漠然准则的成员又一概不会相助，就没有我身处其中、所有成员都如此行事而我又能意愿的秩序。
 
@@ -1372,7 +1380,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0399
 
-推论　[`actingThroughAnAntecedentFeeling`](../../PhilosophyLean/KantCritiques.lean#L4145)
+推论　[`actingThroughAnAntecedentFeeling`](../../PhilosophyLean/KantCritiques.lean#L3902)
 
 若道德价值要求法则直接规定意志，而须借先行感受才行动就缺少这种直接规定，则有这种合规的行动时，便有合规却缺少道德价值的行动。
 
@@ -1392,7 +1400,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0400
 
-推论　[`respect`](../../PhilosophyLean/KantCritiques.lean#L895)
+推论　[`respect`](../../PhilosophyLean/KantCritiques.lean#L884)
 
 若法则普遍有效，行动动机恰是法则的规定根据，行为合规，且仅凭形式规定就会有相应感受，则该行动有道德价值、确有这种感受且不以幸福为动机。
 
@@ -1404,7 +1412,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0401
 
-概念与条件　[`letterAndSpirit`](../../PhilosophyLean/KantCritiques.lean#L4163)
+概念与条件　[`letterAndSpirit`](../../PhilosophyLean/KantCritiques.lean#L3920)
 
 一行为已合规时，有道德价值当且仅当没有质料作为其动机。
 
@@ -1424,7 +1432,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0402
 
-推论　[`limitsOfSelfLove`](../../PhilosophyLean/KantCritiques.lean#L4186)
+推论　[`limitsOfSelfLove`](../../PhilosophyLean/KantCritiques.lean#L3943)
 
 若有许可的欲求，也有不许可的欲求，且法则普遍有效，那么限制后的欲求有实例，原欲求又有未保留者，质料不为立法根据。
 
@@ -1436,7 +1444,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0403
 
-推论　[`removal`](../../PhilosophyLean/KantCritiques.lean#L4203)
+推论　[`removal`](../../PhilosophyLean/KantCritiques.lean#L3960)
 
 若新阻碍都是旧阻碍，旧阻碍逐例可判，则先前有理由且无阻碍的项仍畅通。新增畅通项存在，恰好当有一项本有理由且原受阻、现已不受阻。
 
@@ -1456,7 +1464,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0404
 
-推论　[`restraintOfConceit`](../../PhilosophyLean/KantCritiques.lean#L4216)
+推论　[`restraintOfConceit`](../../PhilosophyLean/KantCritiques.lean#L3973)
 
 若抑制自负便减少阻碍，而减少阻碍使法则相对于感性冲动的分量增加，则自负受抑时既有前一种减弱，也有后一种增加。
 
@@ -1476,7 +1484,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0405
 
-推论　[`respectInFiniteSubject`](../../PhilosophyLean/KantCritiques.lean#L4227)
+推论　[`respectInFiniteSubject`](../../PhilosophyLean/KantCritiques.lean#L3984)
 
 在动机同普遍有效的立法根据一致且行为合规时，若受感性影响加形式规定便有此感受，有感受又要求受影响，并规定先在诱因即属质料，则有道德价值，感受与受影响等价，且没有这种先在诱因。
 
@@ -1496,7 +1504,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0406
 
-推论　[`skillRegardedAsMerit`](../../PhilosophyLean/KantCritiques.lean#L4240)
+推论　[`skillRegardedAsMerit`](../../PhilosophyLean/KantCritiques.lean#L3997)
 
 若归于勤勉培养的技艺被看成功绩，这项功绩的表象又抑制自己的自负，那么在作这种归因时，两项结果随之成立。
 
@@ -1516,7 +1524,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0407
 
-推论　[`practicalLove`](../../PhilosophyLean/KantCritiques.lean#L4260)
+推论　[`practicalLove`](../../PhilosophyLean/KantCritiques.lean#L4017)
 
 若凡可直接命令的事都在听命即可做到的范围内，倾向之爱不在这一范围内，而为养成乐意尽责的心意而努力是受命之事，则倾向之爱不可直接命令，这种努力听命可以做到，且它有别于倾向之爱。
 
@@ -1528,7 +1536,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0408
 
-推论　[`striving`](../../PhilosophyLean/KantCritiques.lean#L4270)
+推论　[`striving`](../../PhilosophyLean/KantCritiques.lean#L4027)
 
 若每个存续阶段都有诱惑，神圣排除诱惑，而起初存续且凡存续未达神圣就进入下一阶段，则每个有限阶段都存续而未达神圣。
 
@@ -1548,7 +1556,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0409
 
-推论　[`examplesForImitation`](../../PhilosophyLean/KantCritiques.lean#L4250)
+推论　[`examplesForImitation`](../../PhilosophyLean/KantCritiques.lean#L4007)
 
 若作为效法榜样的讲述须以敬重义务为动因，而只激发热情的讲述缺少这一项，则后一种讲述不合上述要求。
 
@@ -1568,7 +1576,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0410
 
-推论　[`endsInThemselves`](../../PhilosophyLean/KantCritiques.lean#L4287)
+推论　[`endsInThemselves`](../../PhilosophyLean/KantCritiques.lean#L4044)
 
 若谁获准作一事都要与所有受其影响者可能共同立法相容，有一受影响者不能给这行动立法，则这人自己和任一行动者都不获准这样做。
 
@@ -1588,7 +1596,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0411
 
-推论　[`humanityAsSubjectOfTheLaw`](../../PhilosophyLean/KantCritiques.lean#L4297)
+推论　[`humanityAsSubjectOfTheLaw`](../../PhilosophyLean/KantCritiques.lean#L4054)
 
 若理性受造物是道德律的主体，因而是目的自身，而目的自身不能只当作手段，则每一理性受造物都是目的自身，不能只当作手段。
 
@@ -1608,7 +1616,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0412
 
-例证　[`accompanyingPleasure`](../../PhilosophyLean/KantCritiques.lean#L4171)
+例证　[`accompanyingPleasure`](../../PhilosophyLean/KantCritiques.lean#L3928)
 
 在另设的模型里，两种行动都合规也都伴随愉快，一种有道德价值且没有质料动机，另一种以质料为动机而无此价值。
 
@@ -1628,7 +1636,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0413
 
-推论　[`practicalSyllogism`](../../PhilosophyLean/KantCritiques.lean#L4315)
+推论　[`practicalSyllogism`](../../PhilosophyLean/KantCritiques.lean#L4072)
 
 若法则普遍有效，合规且以法则的规定根据为动机的行为就有道德价值。也能举出合规而动机不同、无这种价值的行为。
 
@@ -1648,7 +1656,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0414
 
-推论　[`truthfulnessWhenAdvantageConflicts`](../../PhilosophyLean/KantCritiques.lean#L4325)
+推论　[`truthfulnessWhenAdvantageConflicts`](../../PhilosophyLean/KantCritiques.lean#L4082)
 
 若考虑法则使实践判断转向诚实，诚实又保全自尊并排除优先求取眼前冲突的利益，则在此判断中保留的是自尊，被排除的是对该利益的优先选择。
 
@@ -1668,7 +1676,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0415
 
-推论　[`indirectRequirement`](../../PhilosophyLean/KantCritiques.lean#L4333)
+推论　[`indirectRequirement`](../../PhilosophyLean/KantCritiques.lean#L4090)
 
 若实践许可情形都要求某义务，而该义务总离不开一种手段，就也要求这手段且容许两者同有。若思辨上另容许有手段而无该义务的一例，二者就不在思辨域内等价。
 
@@ -1688,7 +1696,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0416
 
-推论　[`freedomAsAPsychologicalProperty`](../../PhilosophyLean/KantCritiques.lean#L4345)
+推论　[`freedomAsAPsychologicalProperty`](../../PhilosophyLean/KantCritiques.lean#L4102)
 
 若先行表象的规定是时间中的规定，而这里所说的时间规定都服从自然机制，则由先行表象决定的行动也在这种机制之内。
 
@@ -1708,7 +1716,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0417
 
-推论　[`theft`](../../PhilosophyLean/KantCritiques.lean#L2529)
+推论　[`theft`](../../PhilosophyLean/KantCritiques.lean#L2362)
 
 给定一次盗窃，若有一条可选的始终合义务的历程且该时的义务排除盗窃，就有不盗的选项。若初态决定逐步后继、当时状态决定行动，限制到同一初态后便没有这样的选项。
 
@@ -1728,7 +1736,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0418
 
-推论　[`theSpiritualAutomaton`](../../PhilosophyLean/KantCritiques.lean#L2063)
+推论　[`theSpiritualAutomaton`](../../PhilosophyLean/KantCritiques.lean#L1959)
 
 若由过去的内部状态必然决定也属于自然必然性，后者又在同一关系上排除先验自由，则这种内部决定既属自然必然性，在这一关系上也不具有先验自由。
 
@@ -1748,7 +1756,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0419
 
-推论　[`laterCensure`](../../PhilosophyLean/KantCritiques.lean#L2078)
+推论　[`laterCensure`](../../PhilosophyLean/KantCritiques.lean#L1974)
 
 若行为在第一次回顾前或当时已发生，且第二次回顾不更早，模型对同一人在这两次能否受责的判断相同。
 
@@ -1768,7 +1776,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0420
 
-推论　[`predictionOfConduct`](../../PhilosophyLean/KantCritiques.lean#L2085)
+推论　[`predictionOfConduct`](../../PhilosophyLean/KantCritiques.lean#L1981)
 
 若所设想的充分知识使行为可以预知，那么在具备这些知识且仍承认主体自由的假设下，便可同时预言行为和承认自由。
 
@@ -1788,7 +1796,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0421
 
-推论　[`makerFixes`](../../PhilosophyLean/KantCritiques.lean#L2479)
+推论　[`makerFixes`](../../PhilosophyLean/KantCritiques.lean#L2312)
 
 若同来源必同初态，同态必同后继，所取阶段同态必同一行动，且该行动确实发生，则相同来源的其他情形都不能免去这次行动。
 
@@ -1808,7 +1816,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0422
 
-推论　[`creationAndAppearance`](../../PhilosophyLean/KantCritiques.lean#L2494)
+推论　[`creationAndAppearance`](../../PhilosophyLean/KantCritiques.lean#L2327)
 
 若感性世界中的行动就其发生而言是现象，创造关系又不以现象本身为对象，则行动就其显现而言不能作为创造关系的对象。
 
@@ -1828,7 +1836,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0423
 
-推论　[`theUnconditionedAndTheSeries`](../../PhilosophyLean/KantCritiques.lean#L7751)
+推论　[`theUnconditionedAndTheSeries`](../../PhilosophyLean/KantCritiques.lean#L7059)
 
 若系列的每一项都是现象，现象各有条件，而有条件者并非无条件者，则系列中没有一项是无条件者。
 
@@ -1848,7 +1856,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0424
 
-推论　[`continuedDependence`](../../PhilosophyLean/KantCritiques.lean#L7762)
+推论　[`continuedDependence`](../../PhilosophyLean/KantCritiques.lean#L7070)
 
 若起点在域内，回溯保留域，且每个域内项都还有条件，则能回溯两步，直接前项不全是无条件者，任意有限步都到不了无条件者。
 
@@ -1860,7 +1868,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0425
 
-推论　[`seriesOfAppearances`](../../PhilosophyLean/KantCritiques.lean#L5469)
+推论　[`seriesOfAppearances`](../../PhilosophyLean/KantCritiques.lean#L5018)
 
 若从现象起步，所追溯的条件都属现象且现象皆有条件，那么对任一有限长度都能到达仍有条件的现象，没有有限链到达无条件者。
 
@@ -1880,7 +1888,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0426
 
-推论　[`theDemandForTheTotality`](../../PhilosophyLean/KantCritiques.lean#L5488)
+推论　[`theDemandForTheTotality`](../../PhilosophyLean/KantCritiques.lean#L5037)
 
 若给出有条件者就要求条件的总体，而要求总体又要求无条件者，则在已给出有条件者、系列中又找不到无条件者时，后者仍为理性所要求。
 
@@ -1900,7 +1908,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0427
 
-推论　[`lawWithin`](../../PhilosophyLean/KantCritiques.lean#L5505)
+推论　[`lawWithin`](../../PhilosophyLean/KantCritiques.lean#L5054)
 
 若形式条件和普遍效力成立，则内容含有立法根据恰好当其中有理性规定的实例。只取其中质料部分就不含该根据。若把所有这类理性规定都收入内容，必含立法根据。
 
@@ -1920,7 +1928,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0428
 
-推论　[`theLawIncludedInTheHighestGood`](../../PhilosophyLean/KantCritiques.lean#L5517)
+推论　[`theLawIncludedInTheHighestGood`](../../PhilosophyLean/KantCritiques.lean#L5066)
 
 若最高善规定意志时包含道德律，且正通过所含的法则起规定作用，则按道德律排除先在质料根据的前提，此时法则规定意志，先在的质料不起这种作用。
 
@@ -1940,7 +1948,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0429
 
-推论　[`noPriorGood`](../../PhilosophyLean/KantCritiques.lean#L5526)
+推论　[`noPriorGood`](../../PhilosophyLean/KantCritiques.lean#L5075)
 
 若法则普遍有效，某种善又离不开一项会缺少的愉悦，则不论再加什么条件，都不能要求每个有效场合兼具这项善和新增条件。
 
@@ -1960,7 +1968,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0430
 
-概念与条件　[`supremeAndWhole`](../../PhilosophyLean/KantCritiques.lean#L5548)
+概念与条件　[`supremeAndWhole`](../../PhilosophyLean/KantCritiques.lean#L5097)
 
 在德性与幸福两项中，只有德性无更高条件。单有德性符合依赖要求，却还没有成为该域中不可扩充的整体。
 
@@ -1972,7 +1980,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0431
 
-推论　[`wholeCriterion`](../../PhilosophyLean/KantCritiques.lean#L5562)
+推论　[`wholeCriterion`](../../PhilosophyLean/KantCritiques.lean#L5111)
 
 若候选域中确有一个同时含德性和幸福的组合，则一个组合是此域的完满整体，恰好当它属于候选域并兼具两项。
 
@@ -1992,7 +2000,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0432
 
-推论　[`theGoodOfAFiniteRationalBeing`](../../PhilosophyLean/KantCritiques.lean#L5580)
+推论　[`theGoodOfAFiniteRationalBeing`](../../PhilosophyLean/KantCritiques.lean#L5129)
 
 若完整的善包括幸福，而有一位配得幸福却尚无幸福的有限理性者，就有配得幸福而未具备完整的善者。
 
@@ -2012,7 +2020,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0433
 
-推论　[`happinessInProportionToMorality`](../../PhilosophyLean/KantCritiques.lean#L5596)
+推论　[`happinessInProportionToMorality`](../../PhilosophyLean/KantCritiques.lean#L5145)
 
 若世界中的最高善要求每位成员所得的幸福都与自身道德价值相称，而其中有一位不相称，则最高善在这个世界里还没有实现。
 
@@ -2032,7 +2040,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0434
 
-推论　[`theEpicureanAndStoicAccounts`](../../PhilosophyLean/KantCritiques.lean#L5611)
+推论　[`theEpicureanAndStoicAccounts`](../../PhilosophyLean/KantCritiques.lean#L5160)
 
 若按康德的转述，两派分别采取上述两个方向的包含关系，而这两种包含都属分析的联结，则两派都把德性和幸福的联结作分析的理解。
 
@@ -2052,7 +2060,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0435
 
-推论　[`differentPrinciples`](../../PhilosophyLean/KantCritiques.lean#L5624)
+推论　[`differentPrinciples`](../../PhilosophyLean/KantCritiques.lean#L5173)
 
 若道德法则普遍有效，审慎原则依赖可缺席的欲求，两者便不处处一致，而且有一情形法则有效而该审慎条件不成立。
 
@@ -2064,7 +2072,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0436
 
-推论　[`remainingBranch`](../../PhilosophyLean/KantCritiques.lean#L5640)
+推论　[`remainingBranch`](../../PhilosophyLean/KantCritiques.lean#L5189)
 
 设立法原则对每一主体在所有条件下都有效。审慎原则的适用以某种欲求为条件，而有主体在某些条件下并无这种欲求。再设自然秩序不保证有德者必得相称的幸福。则所列四路的析取成立，恰好当经中介的联结成立。
 
@@ -2084,7 +2092,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0437
 
-概念与条件　[`exactFromData`](../../PhilosophyLean/KantCritiques.lean#L5657)
+概念与条件　[`exactFromData`](../../PhilosophyLean/KantCritiques.lean#L5206)
 
 存在一个只随资料而定且人人领得恰当的结果，等价于资料相同者本就应得相同。
 
@@ -2096,7 +2104,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0438
 
-推论　[`noNaturalGuarantee`](../../PhilosophyLean/KantCritiques.lean#L5665)
+推论　[`noNaturalGuarantee`](../../PhilosophyLean/KantCritiques.lean#L5214)
 
 若结果只随现有资料而定，给出两例资料相同而应得不同，就能排除处处精确配称。
 
@@ -2116,7 +2124,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0439
 
-推论　[`knowledgeOfNatureAndItsUse`](../../PhilosophyLean/KantCritiques.lean#L5671)
+推论　[`knowledgeOfNatureAndItsUse`](../../PhilosophyLean/KantCritiques.lean#L5220)
 
 若凭自己的行动实现所求的自然效果须具备相应知识和运用能力，那么有缺少这种能力的实例，就有不能这样实现效果的实例。
 
@@ -2136,7 +2144,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0440
 
-推论　[`promotionOfTheHighestGood`](../../PhilosophyLean/KantCritiques.lean#L5680)
+推论　[`promotionOfTheHighestGood`](../../PhilosophyLean/KantCritiques.lean#L5229)
 
 既有促进最高善的命令，若对象不可能就会使这项法则落空，而法则确有根据，则除了促进它的要求，还须承认它的可能性。
 
@@ -2156,7 +2164,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0441
 
-推论　[`impossibleEnd`](../../PhilosophyLean/KantCritiques.lean#L5692)
+推论　[`impossibleEnd`](../../PhilosophyLean/KantCritiques.lean#L5241)
 
 若仅由形式立法就有此任务，任务又要求至少有一个思辨相容的完满实例，同时全部思辨情形都排除这种实例，则法则不能普遍有效。
 
@@ -2168,7 +2176,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0442
 
-推论　[`antinomy`](../../PhilosophyLean/KantCritiques.lean#L915)
+推论　[`antinomy`](../../PhilosophyLean/KantCritiques.lean#L904)
 
 若自然中有德而幸福不称的一例，且经创始者安排必使有德者得相称幸福，则以幸福作动机者无所定道德价值，单靠自然不保证配称，确有有德而不完满的例子，经该安排则有德者完满。
 
@@ -2180,7 +2188,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0443
 
-例证　[`twoRanges`](../../PhilosophyLean/KantCritiques.lean#L5703)
+例证　[`twoRanges`](../../PhilosophyLean/KantCritiques.lean#L5252)
 
 给定分配中，自然本身不保证配称。经创始者安排则有德者完满，并有一例同时在自然中、经这种安排且完满，思辨许可的情形却未必都完满。
 
@@ -2200,7 +2208,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0444
 
-推论　[`mediationByAnIntelligibleAuthor`](../../PhilosophyLean/KantCritiques.lean#L5721)
+推论　[`mediationByAnIntelligibleAuthor`](../../PhilosophyLean/KantCritiques.lean#L5270)
 
 若经由自然的理智创始者的间接联系是可能的，这又是德性与幸福的一种可能联系，则这种联系并非绝对不可能。
 
@@ -2220,7 +2228,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0445
 
-推论　[`pleasureAlreadyPresupposingVirtue`](../../PhilosophyLean/KantCritiques.lean#L5744)
+推论　[`pleasureAlreadyPresupposingVirtue`](../../PhilosophyLean/KantCritiques.lean#L5293)
 
 若对自身德性感到愉快已预设德性意向，凡预设这一意向的感受都不能充当它最初的动因，则这份愉快也不能充当最初的动因。
 
@@ -2240,7 +2248,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0446
 
-推论　[`consequentPleasure`](../../PhilosophyLean/KantCritiques.lean#L5754)
+推论　[`consequentPleasure`](../../PhilosophyLean/KantCritiques.lean#L5303)
 
 若法则普遍有效，行为合规且由该法则规定动机，从仅凭形式规定能有相应意识，由意识又有愉快，而预先拿愉快作诱因会落在幸福动机下，则有道德价值并有愉快，且没有这种先在诱因。
 
@@ -2260,7 +2268,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0447
 
-推论　[`anIllusionOfInnerSense`](../../PhilosophyLean/KantCritiques.lean#L5763)
+推论　[`anIllusionOfInnerSense`](../../PhilosophyLean/KantCritiques.lean#L5312)
 
 若把法则规定意志的效果当成先行的感性推动会颠倒规定的次序，则有这种误认的地方就有对动因次序的误判。
 
@@ -2280,7 +2288,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0448
 
-推论　[`intellectualContentment`](../../PhilosophyLean/KantCritiques.lean#L5772)
+推论　[`intellectualContentment`](../../PhilosophyLean/KantCritiques.lean#L5321)
 
 若自由意识含有意志的规定不依赖倾向的意识，二者又使人对自己感到满足，那么这里有对这种独立性的意识，也有相应的自我满足。
 
@@ -2300,7 +2308,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0449
 
-推论　[`primacy`](../../PhilosophyLean/KantCritiques.lean#L936)
+推论　[`primacy`](../../PhilosophyLean/KantCritiques.lean#L925)
 
 若一项要求在所有实践许可情形中成立，就有一个思辨相容的情形满足它。
 
@@ -2312,7 +2320,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0450
 
-推论　[`properExtension`](../../PhilosophyLean/KantCritiques.lean#L5794)
+推论　[`properExtension`](../../PhilosophyLean/KantCritiques.lean#L5343)
 
 若实践需要某项而思辨允许它不成立，则思辨已定者都为实践所保留，反向不全成立，思辨也不能确立其否定，且有一个思辨相容的情形同时满足全部实践要求。
 
@@ -2332,7 +2340,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0451
 
-推论　[`receptionBySpeculativeReason`](../../PhilosophyLean/KantCritiques.lean#L5808)
+推论　[`receptionBySpeculativeReason`](../../PhilosophyLean/KantCritiques.lean#L5357)
 
 若与纯粹实践兴趣不可分且同思辨认识相容的命题须由思辨理性接纳，那么有这样而又无思辨证明的命题，便有须接纳却未由思辨证明的命题。
 
@@ -2352,7 +2360,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0452
 
-推论　[`reasonPracticalOfItself`](../../PhilosophyLean/KantCritiques.lean#L5817)
+推论　[`reasonPracticalOfItself`](../../PhilosophyLean/KantCritiques.lean#L5366)
 
 若依据优先地位提出的要求须出自纯粹实践兴趣，单凭倾向的要求缺此根据，则不能靠这项优先地位让理性接纳它。
 
@@ -2372,7 +2380,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0453
 
-推论　[`endless`](../../PhilosophyLean/KantCritiques.lean#L954)
+推论　[`endless`](../../PhilosophyLean/KantCritiques.lean#L943)
 
 若起初在场，任何在场而未神圣的阶段都延续至下一阶段，且任何有限的在场阶段都未神圣，则每个有限阶段都仍在场。
 
@@ -2394,7 +2402,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0454
 
-推论　[`oneAndTheSameRationalBeing`](../../PhilosophyLean/KantCritiques.lean#L961)
+推论　[`oneAndTheSameRationalBeing`](../../PhilosophyLean/KantCritiques.lean#L950)
 
 若无限进展要求作此进展的理性者持续存在，也要求其人格持续，则有这样的进展就有同一个理性者兼具两种持续性。
 
@@ -2414,7 +2422,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0455
 
-推论　[`holinessAtNoMoment`](../../PhilosophyLean/KantCritiques.lean#L5839)
+推论　[`holinessAtNoMoment`](../../PhilosophyLean/KantCritiques.lean#L5388)
 
 若意向完全相合即为神圣，而有限理性者在感性世界生存的每一时刻都未达神圣，则找不到其中一个已经完全相合的时刻。
 
@@ -2434,7 +2442,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0456
 
-推论　[`cumulative`](../../PhilosophyLean/KantCritiques.lean#L5850)
+推论　[`cumulative`](../../PhilosophyLean/KantCritiques.lean#L5399)
 
 若持续进展条件成立，初项已达、已达者在以后存续时保留，且每次在场未神圣而达到某级都能再往后达到下一级，则一直存续，每项终会稳定达到，每个有限阶段却都未达神圣。
 
@@ -2454,7 +2462,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0457
 
-推论　[`hopeFromATriedDisposition`](../../PhilosophyLean/KantCritiques.lean#L5872)
+推论　[`hopeFromATriedDisposition`](../../PhilosophyLean/KantCritiques.lean#L5421)
 
 若经考验的进步使主体认识到坚持的决心，而这些又给他继续进步的希望，则他既认识到这种决心，也有理由怀抱希望。
 
@@ -2474,7 +2482,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0458
 
-推论　[`sourceInRange`](../../PhilosophyLean/KantCritiques.lean#L5902)
+推论　[`sourceInRange`](../../PhilosophyLean/KantCritiques.lean#L5451)
 
 在实践许可情形中，若配称保证实际份额恰合应得，有两例资料相同而应得不同，又规定分配或全由资料决定或经创始者安排，则配称时必走后一条路。
 
@@ -2486,7 +2494,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0459
 
-推论　[`joinedRequirements`](../../PhilosophyLean/KantCritiques.lean#L5914)
+推论　[`joinedRequirements`](../../PhilosophyLean/KantCritiques.lean#L5463)
 
 法则普遍有效，若形式立法要求任务、任务要求最高善、许可域中德性带来进展，并用上一项的配给结构，则立法独立于质料，实践同时需要存续和创始者安排，思辨上有一例二者相容。
 
@@ -2498,7 +2506,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0460
 
-推论　[`postulates`](../../PhilosophyLean/KantCritiques.lean#L977)
+推论　[`postulates`](../../PhilosophyLean/KantCritiques.lean#L966)
 
 若法则普遍有效，且给定最高善结构，则在实践上需要持续存在与经创始者的安排，并有一个思辨相容的情形同时满足两者。
 
@@ -2518,7 +2526,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 ### 0461
 
-例证　[`hopeNotLegislation`](../../PhilosophyLean/KantCritiques.lean#L5995)
+例证　[`hopeNotLegislation`](../../PhilosophyLean/KantCritiques.lean#L5544)
 
 纯法则可以普遍有效且不依赖质料。实践域要求经创始者安排，思辨域内却不能只由法则效力推出这种安排。由求福决定的行为即使合规也不具模型所说的道德价值。
 
@@ -2538,7 +2546,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0462
 
-推论　[`distinctRoutes`](../../PhilosophyLean/KantCritiques.lean#L6017)
+推论　[`distinctRoutes`](../../PhilosophyLean/KantCritiques.lean#L5566)
 
 若形式条件、普遍效力和最高善结构都具备，则有理性规定的实例且立法不依现象。经最高善的要求，实践还需持续存在与创始者安排，并有同时满足它们的思辨相容例。
 
@@ -2558,7 +2566,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0463
 
-推论　[`practicalExtension`](../../PhilosophyLean/KantCritiques.lean#L7774)
+推论　[`practicalExtension`](../../PhilosophyLean/KantCritiques.lean#L7082)
 
 若实践公设使我们可以承认对象而不容许据此作理论综合判断，则有这样的公设，就有可承认其对象却无权据此作这种判断的情形。
 
@@ -2578,7 +2586,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0464
 
-推论　[`useUnchanged`](../../PhilosophyLean/KantCritiques.lean#L6039)
+推论　[`useUnchanged`](../../PhilosophyLean/KantCritiques.lean#L5588)
 
 给每一情形添上一个可任取的细节坐标，原命题仍只看首坐标，则实践上所需和思辨上已定两种地位各自保持原样。
 
@@ -2590,7 +2598,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0465
 
-推论　[`noAddedDescription`](../../PhilosophyLean/KantCritiques.lean#L6045)
+推论　[`noAddedDescription`](../../PhilosophyLean/KantCritiques.lean#L5594)
 
 若某项原为实践所需，添入的细节有一真例和一假例，则原项仍必需，而该细节的肯定和否定都非必需，固定许可的首坐标也判不定它。
 
@@ -2610,7 +2618,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0466
 
-推论　[`comparisonWithAllPossibleWorlds`](../../PhilosophyLean/KantCritiques.lean#L6057)
+推论　[`comparisonWithAllPossibleWorlds`](../../PhilosophyLean/KantCritiques.lean#L5606)
 
 若由所识世界断定它最完善须认识所有可能世界，而这须全知，则不具备全知便不能这样断定。
 
@@ -2630,7 +2638,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0467
 
-反例　[`contentAndExistence`](../../PhilosophyLean/KantCritiques.lean#L6065)
+反例　[`contentAndExistence`](../../PhilosophyLean/KantCritiques.lean#L5614)
 
 若概念域可举出一项，则可安排两种实存状况，实存者都符合该概念，概念内容相同却不能决定有无实存者。
 
@@ -2650,7 +2658,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0468
 
-推论　[`theInmostDisposition`](../../PhilosophyLean/KantCritiques.lean#L5976)
+推论　[`theInmostDisposition`](../../PhilosophyLean/KantCritiques.lean#L5525)
 
 若使幸福得以精确配称的原因须知道一切情形中的行为，而这项知识深入到意向，则这种原因须知悉内在意向。
 
@@ -2670,7 +2678,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0469
 
-推论　[`thePowerToGiveCorrespondingConsequences`](../../PhilosophyLean/KantCritiques.lean#L5984)
+推论　[`thePowerToGiveCorrespondingConsequences`](../../PhilosophyLean/KantCritiques.lean#L5533)
 
 若充分的创始者须知悉意向，又须能给予相称的后果，则两项要求都落在所设的同一创始者身上。
 
@@ -2690,7 +2698,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0470
 
-概念与条件　[`practicalFaith`](../../PhilosophyLean/KantCritiques.lean#L1025)
+概念与条件　[`practicalFaith`](../../PhilosophyLean/KantCritiques.lean#L1014)
 
 若实践域要求某项而思辨域容许反例，则以前者作主观充分、思辨全称作客观充分时，满足简式的信。
 
@@ -2702,7 +2710,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0471
 
-反例　[`admirer`](../../PhilosophyLean/KantCritiques.lean#L6078)
+反例　[`admirer`](../../PhilosophyLean/KantCritiques.lean#L5627)
 
 给定至少有一个候选对象符合的愿望描述，可让两种情形里都有热望，所有实际存在的对象都符合这项描述，仍不能保证只要有热望就有实存对象。
 
@@ -2714,7 +2722,7 @@ Universal(valid(pureLaw)) ∧ Independent(determines(pureLaw)) ∧ Need(byPracti
 
 ### 0472
 
-例证　[`subjectivelyNecessary`](../../PhilosophyLean/KantCritiques.lean#L5958)
+例证　[`subjectivelyNecessary`](../../PhilosophyLean/KantCritiques.lean#L5507)
 
 模型里实践需要创始者，思辨上却容许德福配称而未诉诸创始者、也不满足所设可理解条件的一例。自然不作配称保证，思辨也既未确立配称必经创始者，又未排除创始者。
 
@@ -2734,7 +2742,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0473
 
-推论　[`assentFromTheNeedOfReason`](../../PhilosophyLean/KantCritiques.lean#L6087)
+推论　[`assentFromTheNeedOfReason`](../../PhilosophyLean/KantCritiques.lean#L5636)
 
 若这里的实践需要使人接受世界创始者的设定，而理论上没有证明，则据这种需要接受该设定，仍保留理论上未获证明的限制。
 
@@ -2754,7 +2762,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0474
 
-推论　[`marionettes`](../../PhilosophyLean/KantCritiques.lean#L6097)
+推论　[`marionettes`](../../PhilosophyLean/KantCritiques.lean#L5646)
 
 若一切行为都合规，每项都出于恐惧或求赏，且这两种都属于以幸福作动机，则合规仍在，却没有一项具有道德价值。
 
@@ -2776,7 +2784,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0475
 
-推论　[`gesturesWithoutLife`](../../PhilosophyLean/KantCritiques.lean#L6109)
+推论　[`gesturesWithoutLife`](../../PhilosophyLean/KantCritiques.lean#L5658)
 
 若在所设情形中一切行动都由威胁或奖赏推动，这样的行为都合规却缺少道德动因，就有合规表现和道德动因的缺失并存。
 
@@ -2796,7 +2804,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0476
 
-例证　[`exercises`](../../PhilosophyLean/KantCritiques.lean#L1031)
+例证　[`exercises`](../../PhilosophyLean/KantCritiques.lean#L1020)
 
 任给一项确实符合要求的判定，可造两个外在合规判断都等于它的行为，一个有道德价值，一个没有。
 
@@ -2808,7 +2816,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0477
 
-概念与条件　[`worthAndEfficacy`](../../PhilosophyLean/KantCritiques.lean#L7836)
+概念与条件　[`worthAndEfficacy`](../../PhilosophyLean/KantCritiques.lean#L7144)
 
 按法则为动机的练习反应有价值恰好当它合规，以利益为动机的都无此价值。凡利益法使之合规者法则法也能使之合规，等价于两反应函数的肯定值逐项包含。
 
@@ -2828,7 +2836,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0478
 
-推论　[`evidenceOfReceptivity`](../../PhilosophyLean/KantCritiques.lean#L7854)
+推论　[`evidenceOfReceptivity`](../../PhilosophyLean/KantCritiques.lean#L7162)
 
 若这里的观察显示人能感受这种动因，尚未证实道德改善的效果，则有这样的观察时就有感受力的证据，而不能凭它证实改善。
 
@@ -2848,7 +2856,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0479
 
-推论　[`recurringInducement`](../../PhilosophyLean/KantCritiques.lean#L7799)
+推论　[`recurringInducement`](../../PhilosophyLean/KantCritiques.lean#L7107)
 
 若每个被标记的阶段都由求福决定，且无论从何时起以后总还有被标记阶段，就不存在从此步步有道德价值的起点。
 
@@ -2868,7 +2876,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0480
 
-推论　[`preliminaryGuidance`](../../PhilosophyLean/KantCritiques.lean#L7813)
+推论　[`preliminaryGuidance`](../../PhilosophyLean/KantCritiques.lean#L7121)
 
 若开始时的引导借助利益，而利益不能充当最终的道德动因，则这项初步引导不能充当那种动因。
 
@@ -2888,7 +2896,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0481
 
-推论　[`durationInFollowingMaxims`](../../PhilosophyLean/KantCritiques.lean#L7821)
+推论　[`durationInFollowingMaxims`](../../PhilosophyLean/KantCritiques.lean#L7129)
 
 若持久而准确的遵循要求纯粹道德兴趣，单凭利益的行为又没有这项兴趣，则单凭利益达不到这里所要求的遵循。
 
@@ -2908,7 +2916,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0482
 
-推论　[`repeatedExerciseOfJudgment`](../../PhilosophyLean/KantCritiques.lean#L7863)
+推论　[`repeatedExerciseOfJudgment`](../../PhilosophyLean/KantCritiques.lean#L7171)
 
 若反复练习使人分辨行为动因的纯粹性，而这样练习和分辨使人有理由期待持久印象，那么这种练习给出上述期待的根据。
 
@@ -2928,7 +2936,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0483
 
-概念与条件　[`newLoss`](../../PhilosophyLean/KantCritiques.lean#L7897)
+概念与条件　[`newLoss`](../../PhilosophyLean/KantCritiques.lean#L7205)
 
 一种解释经受得住两批损失合并起来的考验，恰好当它分别经受得住两批考验。
 
@@ -2948,7 +2956,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0484
 
-推论　[`theOfferOfGiftsOrRank`](../../PhilosophyLean/KantCritiques.lean#L7921)
+推论　[`theOfferOfGiftsOrRank`](../../PhilosophyLean/KantCritiques.lean#L7229)
 
 若所提的重礼或高位都被拒绝，拒绝了的东西又没有为谋利而收下，则给定这种劝诱，就有一件他拒绝而未为谋利收下的东西。
 
@@ -2968,7 +2976,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0485
 
-推论　[`remainingTrueToTheResolution`](../../PhilosophyLean/KantCritiques.lean#L7932)
+推论　[`remainingTrueToTheResolution`](../../PhilosophyLean/KantCritiques.lean#L7240)
 
 在家人哀求、本人深感痛苦而仍忠于正直决心的情节下，若坚持这个决心便不退让，则家人的哀求和本人的痛苦都同他的不退让并存。
 
@@ -2990,7 +2998,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0486
 
-推论　[`testOfPurity`](../../PhilosophyLean/KantCritiques.lean#L7907)
+推论　[`testOfPurity`](../../PhilosophyLean/KantCritiques.lean#L7215)
 
 若每项行动合规，凡依靠某利益都属求福动机，且每一求福动机都能在已排除的利益中找出一项依赖，那么解释能经受排除当且仅当行动有道德价值。
 
@@ -3010,7 +3018,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0487
 
-推论　[`theChildsResponse`](../../PhilosophyLean/KantCritiques.lean#L7940)
+推论　[`theChildsResponse`](../../PhilosophyLean/KantCritiques.lean#L7248)
 
 依康德所设想的反应，听者敬重正直者，愿意成为这样的人，却不愿自己也落在这样的境况里。
 
@@ -3030,7 +3038,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0488
 
-推论　[`removingAdmixturesOfHappiness`](../../PhilosophyLean/KantCritiques.lean#L7947)
+推论　[`removingAdmixturesOfHappiness`](../../PhilosophyLean/KantCritiques.lean#L7255)
 
 若去掉求自身幸福的动因使道德律对人心的影响增强，而凡去掉后能增强这一影响的原来都是阻碍，则这种动因的掺入是阻碍。
 
@@ -3050,7 +3058,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0489
 
-推论　[`passingFervour`](../../PhilosophyLean/KantCritiques.lean#L7874)
+推论　[`passingFervour`](../../PhilosophyLean/KantCritiques.lean#L7182)
 
 若挑战一再出现，激动终会消退，而面对挑战时只有激动才能促使行动，那么从任一时刻往后都找得到遭遇挑战却未行动的一次。
 
@@ -3062,7 +3070,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0490
 
-推论　[`doubtAboutSacrifice`](../../PhilosophyLean/KantCritiques.lean#L7967)
+推论　[`doubtAboutSacrifice`](../../PhilosophyLean/KantCritiques.lean#L7275)
 
 若自愿牺牲与不自愿牺牲各有合规的可选答复，则自愿牺牲和拒绝自愿牺牲都非每种尽责答复必取的做法。
 
@@ -3074,7 +3082,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0491
 
-推论　[`refusalAndEffect`](../../PhilosophyLean/KantCritiques.lean#L7979)
+推论　[`refusalAndEffect`](../../PhilosophyLean/KantCritiques.lean#L7287)
 
 若有合规答复，合规排除伪证，且也有作伪证的可选答复，则合规答复都必须拒绝伪证，拒绝确实可行，全部答复却既非都合规也非都作伪证。
 
@@ -3094,7 +3102,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0492
 
-概念与条件　[`scopeOfFirstQuestion`](../../PhilosophyLean/KantCritiques.lean#L8005)
+概念与条件　[`scopeOfFirstQuestion`](../../PhilosophyLean/KantCritiques.lean#L7313)
 
 满足所有相关根据一定满足有约束力的要求。若一项合格行动还能遗漏某个根据，这种事发生恰好当有非约束性根据可被某项合格行动遗漏。
 
@@ -3114,7 +3122,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0493
 
-推论　[`needAndRightInOneAction`](../../PhilosophyLean/KantCritiques.lean#L8016)
+推论　[`needAndRightInOneAction`](../../PhilosophyLean/KantCritiques.lean#L7324)
 
 若需要提供有义务的根据，权利在此事上提出有约束力的要求，而同一行动涉及他人的需要和权利，就有一项行动须同时考察该根据和该要求。
 
@@ -3134,7 +3142,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0494
 
-推论　[`twoQuestions`](../../PhilosophyLean/KantCritiques.lean#L8030)
+推论　[`twoQuestions`](../../PhilosophyLean/KantCritiques.lean#L7338)
 
 把个案的合格性和所配动机合成行为，其道德价值等价于合格且非求福动机。有某种配法取得价值恰好当合格。即使合格，单看这一点也不够决定价值。
 
@@ -3154,7 +3162,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0495
 
-推论　[`admirationAndSeekingVirtue`](../../PhilosophyLean/KantCritiques.lean#L9638)
+推论　[`admirationAndSeekingVirtue`](../../PhilosophyLean/KantCritiques.lean#L8686)
 
 若确有受到赞赏却未被追求的德性形象，则不能从赞赏一概推到实际追求。
 
@@ -3174,7 +3182,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0496
 
-推论　[`negativePerfection`](../../PhilosophyLean/KantCritiques.lean#L8061)
+推论　[`negativePerfection`](../../PhilosophyLean/KantCritiques.lean#L7369)
 
 若动机清单充分，则感受到的各项诱因都没有作决定，恰好当动机独立于质料。行为有道德价值又恰好当它合规并经受住这些诱因。
 
@@ -3194,7 +3202,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0497
 
-推论　[`acknowledgementAndReparation`](../../PhilosophyLean/KantCritiques.lean#L8074)
+推论　[`acknowledgementAndReparation`](../../PhilosophyLean/KantCritiques.lean#L7382)
 
 若克服这些顾虑就能够承认过错并提出补偿，则在确有阻力又能够越过它们的情形下，既有阻力，又有承认和提出补偿的能力。
 
@@ -3214,7 +3222,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0498
 
-推论　[`selfScrutiny`](../../PhilosophyLean/KantCritiques.lean#L8087)
+推论　[`selfScrutiny`](../../PhilosophyLean/KantCritiques.lean#L7395)
 
 若清单充分，任何决定性私利都会受到自审谴责，而被谴责的都不让它作决定，则行动经受住所感诱因，且其价值与合规性相当。
 
@@ -3234,7 +3242,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0499
 
-推论　[`theStarryHeavensAndPersonality`](../../PhilosophyLean/KantCritiques.lean#L8101)
+推论　[`theStarryHeavensAndPersonality`](../../PhilosophyLean/KantCritiques.lean#L7409)
 
 若仰望星空从我在感性世界中的位置出发，意识到道德律又使我意识到理智的联系，那么在这两种意识里同时有我在感性世界中的位置和理智的联系。
 
@@ -3254,7 +3262,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0500
 
-推论　[`theVocationDisclosedByTheLaw`](../../PhilosophyLean/KantCritiques.lean#L8110)
+推论　[`theVocationDisclosedByTheLaw`](../../PhilosophyLean/KantCritiques.lean#L7418)
 
 若由法则显示的使命超出这一生的限制，则法则所显示的使命不能只在此生的条件内理解。
 
@@ -3274,7 +3282,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0501
 
-推论　[`analysisOfMotion`](../../PhilosophyLean/KantCritiques.lean#L8118)
+推论　[`analysisOfMotion`](../../PhilosophyLean/KantCritiques.lean#L7426)
 
 若提到的运动都曾按其要素和作用力分解并经数学处理，则从其中一个运动可同时指出这两种做法。
 
@@ -3294,7 +3302,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0502
 
-推论　[`moralJudgmentsAvailableForAnalysis`](../../PhilosophyLean/KantCritiques.lean#L8128)
+推论　[`moralJudgmentsAvailableForAnalysis`](../../PhilosophyLean/KantCritiques.lean#L7436)
 
 若手边这些实例是理性作的道德判断，可据以分析所用的基本概念，则既有这些实例就有可供分析的道德判断。
 
@@ -3314,7 +3322,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0503
 
-推论　[`separatingEmpiricalAndRationalElements`](../../PhilosophyLean/KantCritiques.lean#L8140)
+推论　[`separatingEmpiricalAndRationalElements`](../../PhilosophyLean/KantCritiques.lean#L7448)
 
 若分离成功便能分别认识两者各自所能做的事，则在一次这样的成功分离中，可以同时指出经验成分和理性成分各自的作用。
 
@@ -3334,7 +3342,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0504
 
-推论　[`methodAndThePreventionOfError`](../../PhilosophyLean/KantCritiques.lean#L8152)
+推论　[`methodAndThePreventionOfError`](../../PhilosophyLean/KantCritiques.lean#L7460)
 
 若辨明各成分可以预防生疏判断犯错，也可防止未经研究的许诺，那么同一辨析可以发挥这两种防范作用。
 
@@ -3354,7 +3362,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0505
 
-推论　[`philosophyAndTheDoctrineOfWisdom`](../../PhilosophyLean/KantCritiques.lean#L8160)
+推论　[`philosophyAndTheDoctrineOfWisdom`](../../PhilosophyLean/KantCritiques.lean#L7468)
 
 若这里所说的科学给教师以引导，又由哲学保存，那么两项作用都涉及这门批判地寻求并依方法引入的科学。
 
@@ -3374,7 +3382,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0506
 
-例证　[`lowerSurvives`](../../PhilosophyLean/KantCritiques.lean#L9576)
+例证　[`lowerSurvives`](../../PhilosophyLean/KantCritiques.lean#L8624)
 
 有行为可以合规，以求福为动机且不具模型中的道德价值。
 
@@ -3386,7 +3394,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0507
 
-推论　[`lawAsPleasure`](../../PhilosophyLean/KantCritiques.lean#L9582)
+推论　[`lawAsPleasure`](../../PhilosophyLean/KantCritiques.lean#L8630)
 
 法则普遍有效时，若会使人愉快这项标准依赖可缺的欲求，就不能要求法则每一有效场合都伴随这种愉快。
 
@@ -3406,7 +3414,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0508
 
-推论　[`theAgentAndUnconditionedCausality`](../../PhilosophyLean/KantCritiques.lean#L9588)
+推论　[`theAgentAndUnconditionedCausality`](../../PhilosophyLean/KantCritiques.lean#L8636)
 
 若有这种无条件的因果性，其能力就是自由，而有此能力的我又属于感性世界，那么同一个我既有这种能力，又属于感性世界。
 
@@ -3426,7 +3434,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0509
 
-推论　[`speculativeReasonAndPracticalInterest`](../../PhilosophyLean/KantCritiques.lean#L9596)
+推论　[`speculativeReasonAndPracticalInterest`](../../PhilosophyLean/KantCritiques.lean#L8644)
 
 若与纯粹理性的实践兴趣必然相联且与理论认识相容的命题须接受，接受后又须同思辨理性自己的认识联系起来，则这种命题应当纳入上述联系。
 
@@ -3446,7 +3454,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0510
 
-推论　[`selection`](../../PhilosophyLean/KantCritiques.lean#L9609)
+推论　[`selection`](../../PhilosophyLean/KantCritiques.lean#L8657)
 
 若实践既要求完整最高善又要求创始者安排，就有一个思辨相容而完满的情形符合后一要求。任何虽完满却不经此安排的思辨情形都不能进实践许可域。
 
@@ -3466,7 +3474,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0511
 
-推论　[`voluntaryAssent`](../../PhilosophyLean/KantCritiques.lean#L9618)
+推论　[`voluntaryAssent`](../../PhilosophyLean/KantCritiques.lean#L8666)
 
 若实践信仰有助于道德目的，又是自愿而不受命令的，则三项规定同属这里所说的信仰。
 
@@ -3486,7 +3494,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0512
 
-推论　[`admiration`](../../PhilosophyLean/KantCritiques.lean#L9628)
+推论　[`admiration`](../../PhilosophyLean/KantCritiques.lean#L8676)
 
 若每个榜样行为都有道德价值，本人的行为都合规且所用动机逐项与榜样相同，则本人各次也都有道德价值。
 
@@ -3506,7 +3514,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0513
 
-推论　[`noVirtueFromHappiness`](../../PhilosophyLean/KantCritiques.lean#L892)
+推论　[`noVirtueFromHappiness`](../../PhilosophyLean/KantCritiques.lean#L881)
 
 凡由求福动机规定的行动都不具此处定义的道德价值。
 
@@ -3526,7 +3534,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0514
 
-推论　[`rulesUnderTheHeadingOfHappiness`](../../PhilosophyLean/KantCritiques.lean#L2937)
+推论　[`rulesUnderTheHeadingOfHappiness`](../../PhilosophyLean/KantCritiques.lean#L2731)
 
 若同样求幸福的人中有两位采取的实践规则不同，就没有一条规则恰是所有求幸福者各自采用的那一条。
 
@@ -3546,7 +3554,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0515
 
-推论　[`namedMaterialGroundsCannotLegislate`](../../PhilosophyLean/KantCritiques.lean#L3026)
+推论　[`namedMaterialGroundsCannotLegislate`](../../PhilosophyLean/KantCritiques.lean#L2820)
 
 若表中每项的效力都满足对可缺欲求的依赖条件，则六项无一普遍有效。
 
@@ -3566,7 +3574,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 ### 0516
 
-推论　[`revengeAsAPersonalMaxim`](../../PhilosophyLean/KantPracticalJudgment.lean#L35)
+推论　[`revengeAsAPersonalMaxim`](../../PhilosophyLean/KantPracticalJudgment.lean#L32)
 
 若认识到这条准则普遍化时的冲突就不把它看成实践法则，则给定一位采纳受辱必报又能认识到这种冲突的主体，同一人就采纳这条准则而不承认它是法则。
 

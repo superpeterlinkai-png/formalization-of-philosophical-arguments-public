@@ -9,12 +9,12 @@
     "edition_url": "https://kant.bbaw.de/de/abt-i/die-drei-kritiken"
   },
   "C02": {
-    "theorem": "PhilosophyLean.KantCritiques.KrV.Analogies1781.unitedYetUndetermined",
-    "reading": "At A177–178/B219–220 Kant connects the unity of apperception with the requirement that empirical determinations of time stand under general rules. The Analogies concern persistence, succession and simultaneity. In our example the indices are numbers, but the labels placed on them may be of any type.",
+    "theorem": "PhilosophyLean.KantCritiques.KrV.Analogies1781.rulesOfTimeDetermination",
+    "reading": "Kant relates original apperception to the form of inner sense. The manifold of empirical consciousness, insofar as it is to belong to my one cognition, must be united in its temporal relations. Kant formulates the synthetic unity of perceptions in time as a law requiring all empirical determinations of time to stand under general rules. The Analogies are to supply rules of this kind.",
     "additional": [],
-    "back_translation": "在给定的过去记录里，一个主体伴随所有项。任何把第 0 项和第 1 项标成一样的次序标记，都无法让人只凭标记认出哪一项是第 0 项。",
-    "scope_note": "同一主体可以伴随记录中的各项。只要给零号与一号的标记相同，任何只读标记的判据都会把两者同等对待。经验类比中规定时间关系的各条规则还须分别论证。",
-    "locator": "A177–178/B219–220, the principle of the Analogies",
+    "back_translation": "凡属于同一认识的杂多都须在其时间关系上统一。若这种统一要求其中每一经验性的时间规定都服从一条一般规则，则对属于同一认识的杂多中的每一经验性时间规定，都有一条一般规则适用于它。",
+    "scope_note": "把康德用来表述综合统一的法则列作前提。结论保留每一时间规定各有所属规则的范围。三条类比各自的内容由后文分别说明。",
+    "locator": "AA IV 121–122, III 159, the principle of the Analogies of Experience",
     "edition_url": "https://kant.bbaw.de/de/abt-i/die-drei-kritiken"
   },
   "C03": {
@@ -63,14 +63,14 @@
     "edition_url": "https://www.deutschestextarchiv.de/kant_pvernunft_1788"
   },
   "C08": {
-    "theorem": "PhilosophyLean.KantCritiques.KpV.Preface.ratioCognoscendi",
-    "reading": "At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. The witness’s own judgment is examined in threatenedWitness.",
+    "theorem": "PhilosophyLean.KantCritiques.KpV.Preface.groundsForAssumingFreedom",
+    "reading": "Kant calls the moral law the ground of our cognition of freedom. Even though freedom involves no contradiction, we would never take ourselves to be justified in assuming it unless we had first thought the moral law clearly. The proof takes this conditional as a premise and draws out the force of Kant’s parenthetical concession. The order of cognition in the remark to §6 is treated separately in entry 0358. At AA V 30 the threat of hanging gives the speaker a reason to curb his appetite if he wishes to live. When his prince demands false testimony against an honest man on pain of immediate death, refusal endangers his life. The speaker judges that he can refuse because he is conscious that he ought to refuse. He may hesitate to predict his conduct. The accompanying proof takes hesitation as a hypothesis and the step from consciousness of duty to a judgment of ability as a premise.",
     "additional": [
       "Passages.Kant.threatenedWitness"
     ],
-    "back_translation": "在允许的每种解释里，立法的形式根据都不属于显象。若其中一种满足普遍效力，又有一种缺少自由，则至少有一种具有自由。原范围不能保证自由，加入普遍效力限制后，剩余解释非空且全都具有自由。",
-    "scope_note": "一种许可解释满足普遍效力，因而符合消极自由的条件。另一种许可解释不自由。按普遍效力筛选以后留下的解释至少有一种，而且每一种都符合自由条件。这是重构中对认识根据的理解。附证所说的证人即使不敢预言自己会拒作伪证，也得承认能够拒绝。",
-    "locator": "Preface, pp. 4–5 and note. See §6 n., pp. 52–54, and §7 n., p. 56.",
+    "back_translation": "依序言注，若理性没有先清楚地想到道德律，我们就永远不会认为自己有理由假定自由。自由概念本身固然不含矛盾，但在上述条件下，单凭这一点还不足以使我们认为自己有理由假定自由。",
+    "scope_note": "这里把康德的反事实判断写成条件前提。康德在括号里承认自由并不自相矛盾。证明只说明在给定条件下，这一点为何还不够。第 30 页的例子里，房前架起了绞刑架，纵欲后便会立即被绞死。此时克制欲望有利于保命。君主又以立即处死相威胁，要同一个人作伪证陷害一个正直的人。拒绝作伪证会危及性命。他意识到自己应当拒绝，因而判断自己能拒绝，尽管他也许不敢断言自己会怎样做。附证把这种迟疑列为假定，把从义务意识到能力判断的步骤列为前提。",
+    "locator": "Preface, AA V 4 n. See the remark to §6, AA V 29–30.",
     "edition_url": "https://www.deutschestextarchiv.de/kant_pvernunft_1788"
   },
   "C09": {
@@ -83,37 +83,37 @@
     "edition_url": "https://www.deutschestextarchiv.de/kant_pvernunft_1788"
   },
   "C10": {
-    "theorem": "PhilosophyLean.KantCritiques.KU.antinomyOfTaste",
-    "reading": "The antinomy arises because a judgment of taste solicits agreement even though a proof cannot compel assent. The difference between contesting a judgment and settling it by proof motivates the two uses of concept in §57.",
+    "theorem": "PhilosophyLean.KantCritiques.KU.conceptsInThesisAndAntithesis",
+    "reading": "Kant distinguishes seeking agreement through contention from settling a verdict by proofs. In his reformulation, the thesis excludes determinate concepts as grounds. The antithesis calls for a concept even though it may be indeterminate.",
     "additional": [
       "Passages.Kant.dispute"
     ],
-    "back_translation": "给定共同的评判条件、一次纯粹鉴赏及无利害快感的说明。若要求普遍赞同需要某个根据，而任何确定的根据都会使本案由概念决定，则存在不确定的根据，且没有确定的根据。",
-    "scope_note": "快感的说明先列出魅力、目的、概念和协调四种解释。纯粹性排除前三种，由协调连同共同条件得到应当赞同。再由普遍要求引进某一根据。式中尚未要求这项根据就是概念，也未由未确定推出不可规定。",
-    "locator": "§§55–57, pp. 228–234, especially pp. 231–234",
-    "edition_url": "https://www.deutschestextarchiv.de/kant_urtheilskraft_1790"
+    "back_translation": "若没有确定的概念充当鉴赏判断的根据，而确有概念充当根据，则有未确定的概念充当根据。",
+    "scope_note": "论域限定为概念。正题、反题按 AA V 340 末至 341 首的改述分别给出。",
+    "locator": "§§56–57, AA V 338–341",
+    "edition_url": "https://www.korpora.org/Kant/aa05/340.html"
   },
   "C11": {
-    "theorem": "PhilosophyLean.KantCritiques.KU.Dispute.indeterminable",
-    "reading": "Kant considers a merely confused concept of the understanding, for example a concept of perfection to which the sensible intuition of the beautiful could correspond. It would leave proof possible in principle. Our reconstruction specifies what a successful clarification of such a ground would imply for the judgment under examination.",
+    "theorem": "PhilosophyLean.KantCritiques.KU.Dispute.determinationByIntuition",
+    "reading": "Kant considers a confused concept of perfection to which a sensible intuition could correspond. This would still permit proof in principle. The inference uses the possibility of proof throughout.",
     "additional": [
       "Passages.Kant.dispute"
     ],
-    "back_translation": "沿用共同条件、纯粹性和快感说明。若普遍赞同要有根据、凡可规定者都可在某情形中得到澄清、澄清任何根据就会使本案由概念决定，则至少一个根据无法规定，且没有任何根据得到澄清。",
-    "scope_note": "这里给澄清加了两个条件。可规定的候选项在某种情形下能得到澄清。再假定一个根据只要在任一情形下得到澄清，就会使当前判断由概念决定。凭这条跨情形的联系，才从此刻未确定推进到原则上不可规定。",
-    "locator": "§57, pp. 232–234, a confused concept of perfection and the possibility of proof",
-    "edition_url": "https://www.deutschestextarchiv.de/kant_urtheilskraft_1790"
+    "back_translation": "若确有概念根据，任何可由直观规定的概念根据都会使证明原则上成为可能，而鉴赏判断不容这样证明，则有不能由直观规定的概念作根据，且没有可由直观规定的概念作根据。",
+    "scope_note": "把假设完善概念时所用的推论推广到一切可由直观规定的概念根据，单列为前提。",
+    "locator": "§57, AA V 339–340",
+    "edition_url": "https://www.korpora.org/Kant/aa05/340.html"
   },
   "C12": {
-    "theorem": "PhilosophyLean.KantCritiques.KU.Dispute.resolutionWithoutIdentification",
-    "reading": "At AA 5:340 Kant says that dissolving the apparent contradiction requires showing how the two claims could be compatible. He considers a concept indeterminable by intuition and speaks of what might be regarded as the supersensible substrate of humanity. Our example tests what the bare existence of such a ground in each interpretation would establish.",
+    "theorem": "PhilosophyLean.KantCritiques.KU.Dispute.compatibilityOfTheTwoClaims",
+    "reading": "Kant says that resolving the antinomy requires showing how both claims can stand together. He invokes the supersensible substrate of appearances. The construction uses a given indeterminate concept to exhibit the compatibility he describes.",
     "additional": [
       "Passages.Kant.dispute"
     ],
-    "back_translation": "有一种安排使两个场合各有根据、各自的根据都不可规定。同时有可规定的候选项，却没有一项在两个场合都充当根据。",
-    "scope_note": "两个场合分别用不同的候选项作根据。另有一项可规定，却不在任一场合充当根据。因此各有不可规定的根据尚不足以认出同一个根据。康德在第 57 节对超感性基底的说明须另读。",
-    "locator": "§57, pp. 233–236, resolving the conflict and identifying its ground",
-    "edition_url": "https://www.deutschestextarchiv.de/kant_urtheilskraft_1790"
+    "back_translation": "给定一个未确定的概念，可以使它充当判断根据，同时没有确定的概念充当根据，并有未确定的概念充当根据。",
+    "scope_note": "证明只须把所给概念列为根据。康德在 AA V 340–341 提出的超感性基底是他的具体解释。",
+    "locator": "§57, AA V 340–341",
+    "edition_url": "https://www.korpora.org/Kant/aa05/340.html"
   },
   "C13": {
     "theorem": "PhilosophyLean.Spirit.actingAndSeeing",

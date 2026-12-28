@@ -705,16 +705,16 @@ checks/Instants.lean,Recheck.Instants.distinct,"Classical.choice, propext, Quot.
 checks/Instants.lean,Recheck.Instants.longFacts,
 checks/Instants.lean,Recheck.Instants.limitFixed,
 checks/Instants.lean,Recheck.Instants.selfTest,
-checks/KU.lean,Recheck.KU.matchedPleasures,
-checks/KU.lean,Recheck.KU.mixedInterest,
+checks/KU.lean,Recheck.KU.palaceAndPossession,
+checks/KU.lean,Recheck.KU.impartialAppraisal,
 checks/KU.lean,Recheck.KU.sampleSize,
-checks/KU.lean,Recheck.KU.differentHearers,
+checks/KU.lean,Recheck.KU.attunementByFeeling,
 checks/KU.lean,Recheck.KU.comparisonAtOnePoint,
-checks/KU.lean,Recheck.KU.fixedCapacity,
-checks/KU.lean,Recheck.KU.possibleClarification,
+checks/KU.lean,Recheck.KU.vocationAndPleasure,
+checks/KU.lean,Recheck.KU.correspondenceToIntuition,
 checks/KU.lean,Recheck.KU.connectedParts,"Classical.choice, propext, Quot.sound"
 checks/KU.lean,Recheck.KU.examplesOfUnity,
-checks/KU.lean,Recheck.KU.honestAndUncertain,
+checks/KU.lean,Recheck.KU.moralResolve,
 checks/KU.lean,Recheck.KU.hopeAndOrder,
 checks/KU.lean,Recheck.KU.rootlessReport,
 checks/KU.lean,Recheck.KU.testimony,
@@ -739,10 +739,10 @@ checks/KrV.lean,Recheck.KrV.rootOnly,
 checks/KrV.lean,Recheck.KrV.reachesIntuition,
 checks/KrV.lean,Recheck.KrV.endlesslyMediated,
 checks/KrV.lean,Recheck.KrV.fourthTerm,propext
-checks/KrV.lean,Recheck.KrV.sunlight,
+checks/KrV.lean,Recheck.KrV.effectsOfSunlight,
 checks/KrV.lean,Recheck.KrV.awareBelief,
 checks/KrV.lean,Recheck.KrV.mistakenAssessment,
-checks/KrV.lean,Recheck.KrV.replayCounter,propext
+checks/KrV.lean,Recheck.KrV.countDots,propext
 checks/KrV.lean,Recheck.KrV.allMediations,
 checks/KrV.lean,Recheck.KrV.regroup,"propext, Classical.choice, Quot.sound"
 checks/KrV.lean,Recheck.KrV.twoSizes,"propext, Classical.choice, Quot.sound"

@@ -21,28 +21,28 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C01 | [How one apperception can accompany every representation](texts/Corpus.md#c01) | A115–117, section III and the note at A117 | [`commonApperception`](../corpus/PhilosophyLean/KantCritiques.lean#L3781) |
-| C02 | [A common consciousness and the temporal order of objects](texts/Corpus.md#c02) | A177–178/B219–220, the principle of the Analogies | [`unitedYetUndetermined`](../corpus/PhilosophyLean/KantCritiques.lean#L6908) |
-| C03 | [Existence judgments grounded in actual perception](texts/Corpus.md#c03) | A219–226/B266–273, the postulates of empirical thought | [`leastExtension`](../corpus/PhilosophyLean/KantCritiques.lean#L8944) |
-| C04 | [Judging existence before perceiving the object](texts/Corpus.md#c04) | A225–226/B272–273, prior to perception and prior to experience | [`meetActual`](../corpus/PhilosophyLean/KantCritiques.lean#L8959) |
-| C05 | [How an odorless object defeats both judgments](texts/Corpus.md#c05) | A503/B531, the example of smell | [`neither`](../corpus/PhilosophyLean/KantCritiques.lean#L9916) |
-| C06 | [What finitude and infinity both presuppose](texts/Corpus.md#c06) | A504–506/B532–534, the magnitude of the world | [`magnitude`](../corpus/PhilosophyLean/KantCritiques.lean#L9937) |
+| C01 | [How one apperception can accompany every representation](texts/Corpus.md#c01) | A115–117, section III and the note at A117 | [`commonApperception`](../corpus/PhilosophyLean/KantCritiques.lean#L3546) |
+| C02 | [Temporal unity and general rules for determining time](texts/Corpus.md#c02) | AA IV 121–122, III 159, the principle of the Analogies of Experience | [`rulesOfTimeDetermination`](../corpus/PhilosophyLean/KantCritiques.lean#L6341) |
+| C03 | [Existence judgments grounded in actual perception](texts/Corpus.md#c03) | A219–226/B266–273, the postulates of empirical thought | [`leastExtension`](../corpus/PhilosophyLean/KantCritiques.lean#L8076) |
+| C04 | [Judging existence before perceiving the object](texts/Corpus.md#c04) | A225–226/B272–273, prior to perception and prior to experience | [`meetActual`](../corpus/PhilosophyLean/KantCritiques.lean#L8091) |
+| C05 | [How an odorless object defeats both judgments](texts/Corpus.md#c05) | A503/B531, the example of smell | [`neither`](../corpus/PhilosophyLean/KantCritiques.lean#L8987) |
+| C06 | [What finitude and infinity both presuppose](texts/Corpus.md#c06) | A504–506/B532–534, the magnitude of the world | [`magnitude`](../corpus/PhilosophyLean/KantCritiques.lean#L9008) |
 
 ## Kant · Critique of Practical Reason
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C07 | [Freedom as the ground of being of the moral law](texts/Corpus.md#c07) | Preface, pp. 4–5 n. See also §5, pp. 51–52. | [`ratioEssendi`](../corpus/PhilosophyLean/KantCritiques.lean#L1614) |
-| C08 | [The moral law as the ground of our knowledge of freedom](texts/Corpus.md#c08) | Preface, pp. 4–5 and note. See §6 n., pp. 52–54, and §7 n., p. 56. | [`ratioCognoscendi`](../corpus/PhilosophyLean/KantCritiques.lean#L1627) |
-| C09 | [Freedom and natural mechanism in one subject](texts/Corpus.md#c09) | Preface, AA V 6 n. | [`oneSubjectOfBothCausalities`](../corpus/PhilosophyLean/KantCritiques.lean#L1656) |
+| C07 | [Freedom as the ground of being of the moral law](texts/Corpus.md#c07) | Preface, pp. 4–5 n. See also §5, pp. 51–52. | [`ratioEssendi`](../corpus/PhilosophyLean/KantCritiques.lean#L1548) |
+| C08 | [The moral law as the ground of our knowledge of freedom](texts/Corpus.md#c08) | Preface, AA V 4 n. See the remark to §6, AA V 29–30. | [`groundsForAssumingFreedom`](../corpus/PhilosophyLean/KantCritiques.lean#L1555) |
+| C09 | [Freedom and natural mechanism in one subject](texts/Corpus.md#c09) | Preface, AA V 6 n. | [`oneSubjectOfBothCausalities`](../corpus/PhilosophyLean/KantCritiques.lean#L1581) |
 
 ## Kant · Critique of the Power of Judgment
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C10 | [The demand for assent and the demonstrability of beauty](texts/Corpus.md#c10) | §§55–57, pp. 228–234, especially pp. 231–234 | [`antinomyOfTaste`](../corpus/PhilosophyLean/KantCritiques.lean#L1184) |
-| C11 | [From an undetermined ground to an indeterminable one](texts/Corpus.md#c11) | §57, pp. 232–234, a confused concept of perfection and the possibility of proof | [`indeterminable`](../corpus/PhilosophyLean/KantCritiques.lean#L8609) |
-| C12 | [Resolving the antinomy and identifying its ground](texts/Corpus.md#c12) | §57, pp. 233–236, resolving the conflict and identifying its ground | [`resolutionWithoutIdentification`](../corpus/PhilosophyLean/KantCritiques.lean#L8635) |
+| C10 | [Concepts in the thesis and antithesis of taste](texts/Corpus.md#c10) | §§56–57, AA V 338–341 | [`conceptsInThesisAndAntithesis`](../corpus/PhilosophyLean/KantCritiques.lean#L1169) |
+| C11 | [Determination by intuition and the possibility of proof](texts/Corpus.md#c11) | §57, AA V 339–340 | [`determinationByIntuition`](../corpus/PhilosophyLean/KantCritiques.lean#L7812) |
+| C12 | [Compatibility of the reformulated claims](texts/Corpus.md#c12) | §57, AA V 340–341 | [`compatibilityOfTheTwoClaims`](../corpus/PhilosophyLean/KantCritiques.lean#L7831) |
 
 ## Hegel · Phenomenology of Spirit
 

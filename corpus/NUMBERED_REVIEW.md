@@ -18,9 +18,9 @@
 
 | 核读页 | 条目 | 一致 | 有差异 | 存疑 | 回译有改动 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [康德《纯粹理性批判》](notes/entries/01-KrV.md) | 326 | 316 | 9 | 1 | 95 |
-| [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 101 |
-| [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 8 |
+| [康德《纯粹理性批判》](notes/entries/01-KrV.md) | 326 | 316 | 9 | 1 | 238 |
+| [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 102 |
+| [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 146 |
 | [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 191 |
 | [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 216 |
 | [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 281 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 2,729 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 3,011 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 
@@ -77,7 +77,7 @@
 
 **G01-150　有差异**　公式只要求存在 c 满足零低于 c 且 c 低于 d，未要求 c 异于 d。若唯一正度 d 与自身有此关系，公式仍能反复下降，回译的“另一度”却不存在。
 
-**现行回译**　取一个关系，称为「低于」。若每逢零低于 d，都有 c 使零低于 c 且 c 低于 d，就能从任一这样的 d 起依此关系往下走任意指定的有限步，末项仍高于零。
+**现行回译**　若每个高于零的度和零之间都有一个中间度，就可以从任一正度起往下取任意指定的有限步，末项仍高于零。
 
 ### 0165
 
@@ -91,7 +91,13 @@
 
 **G02-057　有差异**　公式比较自然数截断差。回译未说明截断，若两张刻度从零号到一号都下降且降幅不同，通常的读数差不同而截断差都为零。
 
-**现行回译**　有两套以自然数标示的刻度，在所有先后比较上一致。从零号读到一号，各取一号读数减去零号读数，不足减时记零。两套刻度所得的数不同。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(S : 𝒰) (present : ℕ → S → Prop) (s : S) (i, j, k : ℕ) . i ≤ j ⟶ j ≤ k ⟶ (∀(t : ℕ) . i ≤ t ⟶ t ≤ j ⟶ present(t, s)) ⟶ (∀(t : ℕ) . j ≤ t ⟶ t ≤ k ⟶ present(t, s)) ⟶ (∀(t : ℕ) . i ≤ t ⟶ t ≤ k ⟶ present(t, s)) ∧ k ∸ i = (j ∸ i) + (k ∸ j)
+~~~
+
+**现行回译**　在自然数刻度上，若同一物在相接的两段时间内都始终实存，它在整个区间也始终实存，且全段时长等于两段时长之和。
 
 ### 0188
 
@@ -105,7 +111,7 @@
 
 **G02-025　存疑**　“沿用这些条件”没有可核的所指，无法确认是否逐情形要求三重综合或统觉。独立而不纯粹与给定经验来源相合。
 
-**现行回译**　给定一族情形和相应的图型，每一情形都具备三重综合或统觉的条件。任取其中一项为实际情形。若变易概念取自经验，就有一份论证，结论为凡事件都有客观次序。它的推理根据独立于经验，概念材料却不纯粹。
+**现行回译**　沿用上一项的知性、图型和综合条件，取族内任一情形为实际情形。若变易概念取自经验，就能构造一份给出事件客观次序的论证，其推理根据独立于经验，概念材料却不纯粹。
 
 ### 0223
 
@@ -147,7 +153,13 @@
 
 **G02-153　有差异**　公式只要求某立场的现象守规律，未写其现象等于给定的 e。两项不可判定也各自陈述，未指定都在 e 上改变判断。
 
-**现行回译**　给定一个守规律的现象，就存在一种立场，其现象守规律，自由与必然根据也都成立。保持现象相同，不能据此单独确定自由，也不能单独确定必然根据。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(searchForEmpiricalConditions, positsIndependentMember, excludesIntelligibleGroundOfWhole : Prop) . (searchForEmpiricalConditions ⟶ ¬positsIndependentMember) ⟶ searchForEmpiricalConditions ⟶ (¬excludesIntelligibleGroundOfWhole) ⟶ searchForEmpiricalConditions ∧ ¬positsIndependentMember ∧ ¬excludesIntelligibleGroundOfWhole
+~~~
+
+**现行回译**　若经验规则要求继续寻找条件，这一要求排除把系列中的一项立作绝对独立者，而规则又未排除整个系列以理知者为根据，三项限定就同时成立。
 
 ### 0283
 
@@ -161,7 +173,13 @@
 
 **G02-159　有差异**　公式指定两类链都从零出发，且已给链走 n 步须到达编号 n。回译只交代最大步数，未交代起点与终点编号。
 
-**现行回译**　任给自然数 n，可把已给联系都列入可追问的联系。由零号出发，可追问的链能走任意有限步。只沿已给联系从零号走，走 n 步可以到 n 号，走 n 加一步则到不了任何一项。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(magnitudeDeterminedInRegress, givenBeforeRegress, presupposesGivenInfinity, indefiniteAdvance : Prop) . (magnitudeDeterminedInRegress ⟶ ¬givenBeforeRegress) ⟶ (presupposesGivenInfinity ⟶ givenBeforeRegress) ⟶ magnitudeDeterminedInRegress ⟶ indefiniteAdvance ⟶ indefiniteAdvance ∧ ¬presupposesGivenInfinity
+~~~
+
+**现行回译**　若大小在回溯中才得到规定，预设已给的无限大小又须在此以前已经给出大小，那么在依规则向不定远处推进时，不得预设这样的已给无限。
 
 ### 0296
 
@@ -355,7 +373,13 @@
 
 **G04-191　有差异**　公式只要求同一位指定判断者对每个对象都未依目的判断，回译“判断者都未用目的”扩大到全体判断者。人人应赞同才是全称条件。
 
-**现行回译**　可使每个对象都至少有一个可理解的解释，且凡可理解的解释都诉诸意志，另有非意志的候选解释。指定的一位判断者对各个对象都未用目的规定判断，人人应赞同，却不能由可理解解释的全表定出对象是否制成。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(intelligibleOnlyByAnalogy, purposiveInReflection, positsActualEnd : Prop) . (intelligibleOnlyByAnalogy ⟶ purposiveInReflection) ⟶ intelligibleOnlyByAnalogy ⟶ (¬positsActualEnd) ⟶ purposiveInReflection ∧ ¬positsActualEnd
+~~~
+
+**现行回译**　若只能借意志因果性的类比理解这一形式便可在反思中称它合目的，且这里具备此条件而没有设定实际目的，就有未设实际目的的合目的性。
 
 ### 0650
 
@@ -369,7 +393,13 @@
 
 **G04-166　有差异**　公式只要求每个 n 都有一条长 n 的路径抵达 2n，未要求各路径相接成逐次加二的链。例如零可到二和三，二仅自环，三到四后逐次加二，也满足这些条件。
 
-**现行回译**　可以给出一种联系，从零出发能到达的各项都有下一项。任给 n，走 n 步都有一条路到 n 的两倍。同一个描述涵盖全部可达项，却没有涵盖一。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(imageOfEvening, recallsFineDay, animatesCosmopolitanIdea : Prop) . (imageOfEvening ⟶ recallsFineDay) ⟶ (recallsFineDay ⟶ animatesCosmopolitanIdea) ⟶ imageOfEvening ⟶ recallsFineDay ∧ animatesCosmopolitanIdea
+~~~
+
+**现行回译**　若晚景唤起对美好一日的记忆，这一记忆又使临终仍关怀世人的理念生动起来，则诗中的晚景有这两重作用。
 
 ### 0705
 
@@ -383,7 +413,13 @@
 
 **G04-090　有差异**　公式允许一项仅以自己为条件，此时也不算终极目的。“需要别项”和“不需要别项”都加了相异限制，宜改作“有条件”和“无任何条件”。
 
-**现行回译**　若每个自然项都有它所要求的条件，且每个候选项都属于自然或道德的范围，则任何不要求任何条件的终极目的都属于道德而不属于自然。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X : 𝒰) (requires : X → X → Prop) (natural : X → Prop) . (∀(x : X) . natural(x) ⟶ (∃(y : X) . requires(x, y))) ⟶ (∀(x : X) . FinalEnd(requires, x) ⟶ ¬natural(x))
+~~~
+
+**现行回译**　若作为自然中有条件的目的都以另一目的为条件，则终极目的不属于这类自然目的。
 
 ### 0733
 
@@ -411,7 +447,13 @@
 
 **G04-180　有差异**　公式只区分是否有某一感受，可一项有而另一项没有。回译说成引起哪种感受不同，增加了感受种类的区分。
 
-**现行回译**　两个候选项都可选，都只得一分。两位选择者都能选到最优项，其中一个选到的引起某一感受，另一个选到的没有引起这一感受。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(communicableCognition, communicableFeeling, presupposesCommonSense : Prop) . (communicableCognition ⟶ communicableFeeling) ⟶ (communicableFeeling ⟶ presupposesCommonSense) ⟶ ¬presupposesCommonSense ⟶ ¬communicableCognition
+~~~
+
+**现行回译**　若认识可普遍传达须以调谐的感受可以传达为条件，感受的传达又预设共通感，则不预设共通感就不能按此说明接受认识的普遍可传达性。
 
 ## 黑格尔《精神现象学》
 

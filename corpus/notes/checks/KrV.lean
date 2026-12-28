@@ -86,18 +86,18 @@ theorem fourthTerm (a b c : Nat) (pos : 0 < a) (whole : a ∣ b*c) :
 inductive Material where | wax | clay
 inductive Change where | melts | hardens
 
--- @297 给出日照和材料名称，尚可有两套各自单值的反应规则。一套使蜡熔、泥硬，另一套给蜡不同的结果，故仅凭蜡受照判不定蜡会熔。|方向从已知受照与材料到将来的变化。反应规律尚未作为已知项，第二套仅是逻辑替代，未主张符合实测。
-theorem sunlight :
-    ∃ law : Bool → Material → Change,
-      law true .wax = .melts ∧ law true .clay = .hardens ∧
-      law false .wax ≠ .melts ∧
-      ¬ FormCriterion (fun _ : Bool => (true, Material.wax)) (fun w => law w .wax = .melts) := by
-  let law : Bool → Material → Change
-    | true, .wax => .melts
-    | _, _ => .hardens
-  refine ⟨law, rfl, rfl, Change.noConfusion, ?_⟩
-  intro test
-  exact Change.noConfusion ((formCriterionIff _ _).mp test true false rfl rfl)
+-- @297 若既有经验法则给出日光使蜡熔化、使泥变硬，且熔化须有先行条件，则蜡有此条件，同受日照的蜡与泥又有不同变化。|AA III 500。先行条件的必要性不指定它究竟是什么。日光和材料间的具体法则由经验给出。
+theorem effectsOfSunlight (response : Material → Change) (prior : Material → Prop)
+    (wax : response .wax = .melts)
+    (clay : response .clay = .hardens)
+    (law : ∀ m, response m = .melts → prior m) :
+    prior .wax ∧ response .wax ≠ response .clay := by
+  have earlier := law .wax wax
+  refine ⟨earlier, ?_⟩
+  intro same
+  have impossible : Change.melts = Change.hardens :=
+    wax.symm.trans (same.trans clay)
+  exact Change.noConfusion impossible
 
 -- @306 若意识到客观不足就确有不足，那么加强后的信恰好要求主观充分并自知客观不足。反过来，凡简式信都达到加强式，当且仅当主观充分时客观不足就能被意识到。|自知的可靠性与能否觉察分开假定，避免把信者的自我判断悄悄当成客观状况。
 theorem awareBelief (s o a : Prop) (sound : a → ¬o) :
@@ -111,19 +111,11 @@ theorem mistakenAssessment :
     ∃ s o a : Prop, (s ∧ a) ∧ Knowledge s o ∧ ¬ acknowledged s o a :=
   ⟨True,True,True,⟨True.intro,True.intro⟩,⟨True.intro,True.intro⟩,fun h => h.1.2 True.intro⟩
 
--- @123 给定总步数 n，若每一份保存的计数都和从 (0,0) 起按规则走到相应步数所得的计数相同，则任取不超过 n 的 i，用第 i 步的存档，缺档时从头重算这 i 步，再走 n−i 步，结果都等于从头计数 n 步所得。|把读取旧值和从零重算写成同一操作的两支，证明两支一致所需的条件是每个实际保存的值都正确。未解释人怎样记住已走的步数。
-theorem replayCounter (n : Nat) (saved : Nat → Option (Nat × Nat))
-    (faithful : ∀ i v, saved i = some v → v = countFrom (0,0) i) :
-    ∀ i, i ≤ n →
-      countFrom ((saved i).getD (countFrom (0,0) i)) (n-i) = countFrom (0,0) n := by
-  intro i le
-  have replay := (Principles1781.rebuildPrefix n).1 i le
-  cases e : saved i with
-  | none => exact replay
-  | some v =>
-    change countFrom v _ = _
-    rw [faithful i v e]
-    exact replay
+-- @123 在 n 个点中任取不超过 n 的 i，数完 i 个再数余下的，所得计数的总量正好是点列的长度。|把五个点的例子同逐次加一的运算联在一起。选择从零开始的十进计数器只为核对点数。
+theorem countDots (n i : Nat) (le : i ≤ n) :
+    amount (countFrom (countFrom (0,0) i) (n-i)) = (Principles1781.dots n).length := by
+  rw [Principles1781.successiveUnits n i le]
+  exact ((Principles1781.imageAndMethod []).1 n).symm
 
 -- @33 若每走一步中介自然数等级都严格下降，且没有后继的项都是直观，则对任意从 x 到 y 的 n 步中介链，n 加终点 y 的等级不超过起点 x 的等级，且若 y 已无后继，y 就是直观。|检验任一给定路径。与前一个存在结论相比，等级下降在这里适用于所有边。
 theorem allMediations {X : Type} (immediate : X → Prop) (link : X → X → Prop)

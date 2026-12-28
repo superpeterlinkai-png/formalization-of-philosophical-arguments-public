@@ -6,9 +6,9 @@ https://www.korpora.org/kant/aa03/033.html
 https://www.korpora.org/kant/aa03/034.html 和 https://www.korpora.org/kant/aa03/035.html
 
 康德以广延与重量举例。AA III 35 还列出不可入性、形状等概念标志。
-bodyConcept 先放入广延，省去其余标志。广延随概念而有在这里已由定义给出。
-重量来自回看经验时发现的联系。weight_left_open 中缺少重量的描述仅限于
-概念分析。RevisitKant.empiricalAddition 另用一批经验记录表出增加谓词的一步。
+bodyConcept 收入原文在此明举的广延、不可入性和形状。重量来自康德
+回看自己从中抽取物体概念的那一经验。RevisitKant.empiricalAddition
+还把同一条件应用在一组非空的经验记录上。
 -/
 
 namespace PhilosophyLean.Kant
@@ -26,35 +26,38 @@ theorem forced_iff_contained {Mark : Type} (concept : Mark → Prop) (feature : 
   · intro contained description realizes
     exact realizes feature contained
 
-/-- Two marks selected for comparison. Kant also names impenetrability and shape. -/
+/-- Kant lists three marks and then turns to weight as an empirical addition. -/
 inductive Mark where
   | extension
+  | impenetrability
+  | shape
   | weight
   deriving DecidableEq
 
-def bodyConcept (feature : Mark) : Prop := feature = .extension
+def bodyConcept (feature : Mark) : Prop :=
+  feature = .extension ∨ feature = .impenetrability ∨ feature = .shape
 
 theorem extension_follows_from_body (description : Mark → Prop)
     (body : Realizes description bodyConcept) : description .extension :=
-  body .extension rfl
+  body .extension (Or.inl rfl)
 
-/-- Descriptions can differ on weight under this projection. Neither is a physical observation. -/
-theorem weight_left_open :
-    (∃ description, Realizes description bodyConcept ∧ description .weight) ∧
-    (∃ description, Realizes description bodyConcept ∧ ¬ description .weight) := by
-  constructor
-  · exact ⟨fun _ => True, fun _ _ => True.intro, True.intro⟩
-  · refine ⟨bodyConcept, fun _ h => h, ?_⟩
-    change Mark.weight ≠ Mark.extension
-    decide
+open Mark
 
-/-- The single record in this example has weight by construction. -/
-theorem universal_agreement_without_containment :
-    ∃ population : Unit → Mark → Prop,
-      (∀ x, Realizes (population x) bodyConcept) ∧
-      (∀ x, population x .weight) ∧ ¬ bodyConcept .weight := by
-  refine ⟨fun _ _ => True, fun _ _ _ => True.intro, fun _ => True.intro, ?_⟩
-  change Mark.weight ≠ Mark.extension
-  decide
+/-- AA III 34–35. These three marks are explicitly named in the introduction. The list is open
+in Kant’s text. -/
+theorem marksOfBody :
+    ∀ (description : Mark → Prop), (Realizes description bodyConcept) → (description extension) ∧
+      (description impenetrability) ∧ (description shape) := by
+  intro description body
+  exact ⟨body .extension (Or.inl rfl),body .impenetrability (Or.inr (Or.inl rfl)),body .shape (Or.inr (Or.inr rfl))⟩
+
+/-- AA III 34–35. The attribution of weight is an empirical premise. The definition of the
+selected marks is the same as in the preceding theorem. -/
+theorem weightAddedFromExperience :
+    ∀ (description : Mark → Prop), (Realizes description bodyConcept) → (description weight) →
+      ((description extension) ∧ (description impenetrability) ∧ (description shape)) ∧
+      (description weight) ∧ ¬bodyConcept weight := by
+  intro description body observed
+  exact ⟨marksOfBody description body,observed,by unfold bodyConcept; decide⟩
 
 end PhilosophyLean.Kant

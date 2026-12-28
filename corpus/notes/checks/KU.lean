@@ -5,42 +5,16 @@ open PhilosophyLean.KantCritiques
 open PhilosophyLean.KantCritiques.KU
 open Proportion Finality
 
-structure Pleasure where
-  form : Bool → Prop
-  gain : Bool → Prop
-  occurs : Bool → Prop
-  alternatives : ∀ i, occurs i ↔ form i ∨ gain i
-  atStake : ∀ i, gain i → i = true
+-- @536 若观看者对宫殿的表象满意而无意得到它，便不能从他的满意推出他想得到宫殿。|AA V 204–205。此处的观看者既满意又无意获得宫殿，两项均列作条件。
+theorem palaceAndPossession (delighted seeksPossession : Prop)
+    (looks : delighted) (indifferent : ¬seeksPossession) :
+    ¬ (delighted → seeksPossession) := fun h => indifferent (h looks)
 
-def unchanged (p : Pleasure) := p.occurs true ↔ p.occurs false
-def formAlone (p : Pleasure) := ∀ i, p.form i ∧ ¬ p.gain i
-
--- @536 两种解释可以对有无利害时的愉快作出完全相同的肯定报告，一种两次都只靠形式，另一种却在有利害时仅靠获益。|固定整套反应记录，改变其根据。第一项在两次都要求形式成立且获益无效，比只检查是否满意更强。
-theorem matchedPleasures :
-    ∃ p q : Pleasure, (∀ i, p.occurs i ↔ q.occurs i) ∧ unchanged p ∧ unchanged q ∧
-    formAlone p ∧ q.gain true ∧ ¬ q.form true ∧ ¬formAlone q := by
-  let p : Pleasure := ⟨fun _ => True,fun _ => False,fun _ => True,
-    fun _ => ⟨Or.inl,fun _ => True.intro⟩, fun _ h => False.elim h⟩
-  let q : Pleasure := ⟨fun i => i = false,fun i => i = true,fun _ => True,by
-    intro i
-    cases i with
-    | false => exact ⟨fun _ => Or.inl rfl, fun _ => True.intro⟩
-    | true => exact ⟨fun _ => Or.inr rfl, fun _ => True.intro⟩, fun _ h => h⟩
-  exact ⟨p,q,fun _ => Iff.rfl,Iff.rfl,Iff.rfl,fun _ => ⟨True.intro,id⟩,
-    rfl,Bool.noConfusion,fun h => (h true).2 rfl⟩
-
--- @536 若无利害时有愉快，且无利害时形式起作用就意味着有利害时形式仍起作用，则两种情形下愉快的有无相同。此时，两次均只靠形式，当且仅当有利害时也没有获益参与。|即使形式的作用不变也须排除混合动机。模型只有两种可能根据，且任何获益参与只发生在有利害时。
-theorem mixedInterest (p : Pleasure) (known : p.occurs false)
-    (stable : p.form false → p.form true) :
-    unchanged p ∧ (formAlone p ↔ ¬p.gain true) := by
-  have free : ¬ p.gain false := fun h => Bool.noConfusion (p.atStake false h)
-  have f := ((p.alternatives false).mp known).resolve_right free
-  refine ⟨⟨fun _ => known,fun _ => (p.alternatives true).mpr (Or.inl (stable f))⟩,
-    fun h => (h true).2, ?_⟩
-  intro no i
-  cases i with
-  | false => exact ⟨f,free⟩
-  | true => exact ⟨stable f,no⟩
+-- @536 若任何掺入利害的美的判断都偏私，偏私就排除纯粹性，那么纯粹的美的判断不掺入利害。|AA V 205。指利害参与规定这次判断。
+theorem impartialAppraisal {J : Type} (interested partiality pure : J → Prop)
+    (biased : ∀ j, interested j → partiality j)
+    (condition : ∀ j, partiality j → ¬pure j) :
+    ∀ j, pure j → ¬interested j := fun j p i => condition j (biased j i) p
 
 -- @568 给定两种高度，凡频数和为正，均值等式至多有一个自然数解。频数都为零则任意数都满足。|唯一性不保证存在整数解。交叉相乘的空样本必须排除，才可以由方程读出测量的均数。
 theorem sampleSize (lo hi m n : Nat) :
@@ -59,28 +33,14 @@ theorem sampleSize (lo hi m n : Nat) :
     | succ n => rw [Nat.zero_add]; exact Nat.succ_pos _
     | zero => exact False.elim (Nat.noConfusion (unique 0 1 (empty 0) (empty 1)))
 
--- @581 可给两个可行比例同一套排序，使 true 是唯一的最优项。又可安排两人的感受，使每人对任意两项最优比例的感受相符，而对 true 这一比例，标为 true 的人有该感受，标为 false 的人没有。|在同一最优比例上改变两人的感受，排除了用并列最佳来说明分歧。两个比例的等级也都固定。
-theorem differentHearers :
-    ∃ (rank : Bool → Nat) (felt : Bool → Bool → Prop),
-      (∀ p, Best (fun _ => True) rank p ↔ p = true) ∧
-      (∀ a p q, Best (fun _ => True) rank p → Best (fun _ => True) rank q →
-         (felt a p ↔ felt a q)) ∧
-      felt true true ∧ ¬felt false true := by
-  let rank := fun i : Bool => if i then 1 else 0
-  have top : ∀ p, Best (fun _ => True) rank p ↔ p = true := by
-    intro p
-    cases p with
-    | false => exact ⟨fun h => False.elim (Nat.not_succ_le_zero _ (h.2 true True.intro)),
-        fun h => Bool.noConfusion h⟩
-    | true =>
-      refine ⟨fun _ => rfl,fun _ => ⟨True.intro,?_⟩⟩
-      intro q _
-      cases q
-      · exact Nat.zero_le _
-      · exact Nat.le_refl _
-  exact ⟨rank,fun a _ => a = true,top,fun _ _ _ _ _ => Iff.rfl,rfl,Bool.noConfusion⟩
+-- @581 若有一种最有利于一般认识的调谐，每种这样的调谐又只能由感受确定，就有一种能由感受确定的最有利的调谐。|AA V 238–239。存在由康德给出。下项另以等级重建最适条件。
+theorem attunementByFeeling {S : Type} (optimal byFeeling : S → Prop)
+    (attuned : ∃ s, optimal s) (mode : ∀ s, optimal s → byFeeling s) :
+    ∃ s, optimal s ∧ byFeeling s := by
+  obtain ⟨s,b⟩ := attuned
+  exact ⟨s,b,mode s b⟩
 
--- @581 若有一个人人最优的配合，且对每个人来说各自所有最优项都给他相同感受，那么所选最优项上的人际一致，恰好取决于那一个共同最优项上的人际一致。|只在一个共同位置比较人与人，允许别处各人感受不同。共同最优可用第 583 项的次序条件取得。
+-- @581 若有一个人人最优的配合，且对每个人来说各自所有最优项都给他相同感受，那么所选最优项上的人际一致，恰好取决于那一个共同最优项上的人际一致。|只在一个共同位置比较人与人，允许别处各人感受不同。共同最优可用第 579 项的次序条件取得。
 theorem comparisonAtOnePoint {S A : Type} (fit : A → S → Prop) (rank : A → S → Nat)
     (felt : A → S → Prop) (chosen : A → S) (common : S)
     (picked : ∀ a, Best (fit a) (rank a) (chosen a))
@@ -92,33 +52,22 @@ theorem comparisonAtOnePoint {S A : Type} (fit : A → S → Prop) (rank : A →
   exact ⟨fun h a b => (k a).symm.trans ((h a b).trans (k b)),
     fun h a b => (k a).trans ((h a b).trans (k b).symm)⟩
 
-open Estimate Discord
+-- @614 若觉察感性尺度不足引起不快，这种不快唤起超感性使命之感，而据此觉察不足又合目的而令人愉快，则这里既有不快也有愉快。|AA V 258 第 4–9 行。不快与愉快所据关系各有前提。
+theorem vocationAndPleasure (seen discomfort vocation pleasure : Prop)
+    (pain : seen → discomfort) (awakens : discomfort → vocation)
+    (purpose : seen → vocation → pleasure) (perceived : seen) :
+    discomfort ∧ pleasure :=
+  ⟨pain perceived,purpose perceived (awakens (pain perceived))⟩
 
--- @614 任给自然数容量，都可令两种情形的容量同为此数。每处都以不能一次统摄所有大小为不快的充要条件，以不快并承认法则为愉快的充要条件。两处均有不快，真值为真的一处承认法则且有愉快，另一处两者皆无。|补上原结论缺少的参数等式。把愉快与不快及承认法则相联系是一种读法，仍无从靠容量选择版本异文。
-theorem fixedCapacity (s : Nat) :
-    ∃ (cap : Bool → Nat) (pain law joy : Bool → Prop),
-      (∀ w, cap w = s ∧ (pain w ↔ Inadequate (Together (cap w))) ∧
-        (joy w ↔ pain w ∧ law w) ∧ pain w) ∧
-      law true ∧ ¬law false ∧ joy true ∧ ¬joy false :=
-  ⟨fun _ => s,fun _ => Inadequate (Together s),fun w => w = true,
-    fun w => Inadequate (Together s) ∧ w = true,
-    fun _ => ⟨rfl,Iff.rfl,Iff.rfl,(cannotMeetDemand s).2.1⟩,rfl,Bool.noConfusion,
-    ⟨(cannotMeetDemand s).2.1,rfl⟩,fun h => Bool.noConfusion h.2⟩
-
--- @672 可以在三个相关域各有一项的鉴赏模型中同时满足共同条件、纯鉴赏、四项解说和示范性的要求。示范性要求蕴涵有根据，凡可规定者都能在某一情形下澄清，且根据若在当前情形 false 中澄清，便会有概念参与。唯一的候选项在情形 true 中能澄清，且没有哪个根据不可规定。|只排除当前的概念规定，放开“别处澄清就已规定当前判断”。这时连有根据也不保证有不可规定的根据。
-theorem possibleClarification :
-    ∃ (t : Taste Unit Unit Unit) (g spec : Unit → Prop) (clear : Unit → Bool → Prop),
-      Common t ∧ Pure t () () ∧ Accounted t () () ∧ Exemplary t () ∧
-      (Exemplary t () → ∃ x, g x) ∧ (∀ x, spec x → ∃ w, clear x w) ∧
-      (∀ x, g x → clear x false → t.concept () ()) ∧
-      clear () true ∧ ¬ ∃ x, g x ∧ ¬spec x := by
-  let t : Taste Unit Unit Unit :=
-    ⟨fun _ _ _ => True,fun _ => (),fun _ _ => True,
-      fun _ _ => False,fun _ _ => False,fun _ _ => False⟩
-  exact ⟨t,fun _ => True,fun _ => True,fun _ w => w = true,fun _ _ => rfl,
-    ⟨True.intro,Iff.rfl,id,id,id⟩,Or.inr (Or.inr (Or.inr True.intro)),fun _ => True.intro,
-    fun _ => ⟨(),True.intro⟩,fun _ _ => ⟨true,rfl⟩,fun _ _ h => Bool.noConfusion h,
-    rfl,fun ⟨_,_,no⟩ => no True.intro⟩
+-- @672 若概念根据能有相应的直观就可以由直观规定，可这样规定的概念根据又会使证明成为可能，则排除证明的可能也排除了有相应直观的概念根据。|AA V 339–340。把感性直观是否相应列为条件，不涉及对当前判断的心理澄清。
+theorem correspondenceToIntuition {C I : Type} (grounds determinable : C → Prop)
+    (corresponds : I → C → Prop) (possibleProof : Prop)
+    (specify : ∀ i c, corresponds i c → determinable c)
+    (permits : ∀ c, grounds c → determinable c → possibleProof)
+    (excluded : ¬possibleProof) :
+    ¬∃ c i, grounds c ∧ corresponds i c := by
+  rintro ⟨c,i,g,a⟩
+  exact excluded (permits c g (specify i c a))
 
 -- @712 所有不同部分彼此有正长形成路径，恰好当没有一个非空又不含全部部分的集合能对形成关系封闭。|逆向从一部分出发收集所有能到达的部分。与服务整体、彼此产生具体如何发生等条件分开检验。
 theorem connectedParts {X : Type} (p : Product X) :
@@ -155,27 +104,17 @@ theorem examplesOfUnity :
   exact watchIsNotOrganized.2.2.2
     (Teleology.strengthened watchIsNotOrganized.1 more h).1
 
-open KpV
 
 /-- 这里只说行动者还把哪些情况看作可能，免得将所信直接写成所是。 -/
 def excludes {W : Type} (openTo author laterLife : W → Prop) : Prop :=
   (∃ w, openTo w) ∧ ∀ w, openTo w → ¬ author w ∧ ¬ laterLife w
 
--- @729 可取一项合规、有道德价值且不以幸福为动机的行动，并在两个情形上作如下安排。所考虑的情形都排除神和来世，有的有局部帮助，有的没有。按两种读法，在任何情形下，终极目的实现都须有局部帮助。第一种（true）在所考虑的情形中有实现的例子，第二种（false）没有。|《判断力批判》§87。若要从局部助益的不可靠推到终极目的的不可能，须检查两种读法的具体条件。这里记录所考虑的可能性。
-theorem honestAndUncertain :
-    ∃ (d : Deed) (openTo author laterLife help : Bool → Prop)
-      (fulfillment : Bool → Bool → Prop),
-      d.conforms ∧ Worth d ∧ ¬ HappinessMotive d ∧ excludes openTo author laterLife ∧
-      (∃ w, openTo w ∧ help w) ∧ (∃ w, openTo w ∧ ¬help w) ∧
-      (∀ reading w, fulfillment reading w → help w) ∧
-      (∃ w, openTo w ∧ fulfillment true w) ∧ ¬ (∃ w, openTo w ∧ fulfillment false w) := by
-  refine ⟨Education.forDuty,fun _ => True,fun _ => False,fun _ => False,fun w => w = true,
-    fun reading w => reading = true ∧ w = true,
-    True.intro,⟨True.intro,fun _ => Iff.rfl⟩,Ground.noConfusion,
-    ⟨⟨true,True.intro⟩,fun _ _ => ⟨id,id⟩⟩,⟨true,True.intro,rfl⟩,
-    ⟨false,True.intro,Bool.noConfusion⟩,fun _ _ h => h.2,⟨true,True.intro,rfl,rfl⟩,?_⟩
-  rintro ⟨_,_,h,_⟩
-  exact Bool.noConfusion h
+-- @729 若这位正直者排除神与来世，仍愿促成善且不求个人好处，那么无此信念而愿意无私地为善者确实在康德的设想中出现。|AA V 452。同一个行动者同时承担当下的信念和意向。
+theorem moralResolve {A : Type} (deniesGod deniesFuture intendsGood seeksGain : A → Prop)
+    (a : A) (beliefs : deniesGod a ∧ deniesFuture a)
+    (intention : intendsGood a ∧ ¬seeksGain a) :
+    ∃ x, deniesGod x ∧ deniesFuture x ∧ intendsGood x ∧ ¬seeksGain x :=
+  ⟨a,beliefs.1,beliefs.2,intention⟩
 
 -- @729 若在考虑范围内，终极目的实现须有规律的配合，而这种配合又须有道德世界原因，则有以下两项结论。只要所考虑的情形非空且其中处处排除神与来世，就没有一种这样的情形能实现终极目的。若范围内有实现情形，便至少有一种实现情形也容许这个原因。|第二步的因果要求比偶尔受惠强。证明没有使用排除来世这一半，所需条件可从证明体看出。后一句是另起的条件句，不要求同时维持矛盾信念。
 theorem hopeAndOrder {W : Type} (openTo author laterLife fulfills regular : W → Prop)

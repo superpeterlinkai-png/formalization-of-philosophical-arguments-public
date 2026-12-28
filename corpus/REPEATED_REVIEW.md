@@ -48,7 +48,115 @@
 
 ### 同一批命题的修订稿
 
-列出 199 项。在本组全部题目中，回译有 199 项调整，符号释义有 0 项调整。
+列出 209 项。在本组全部题目中，回译有 209 项调整，符号释义有 0 项调整。
+
+**[0125](notes/entries/01-KrV.md#0125)**
+
+~~~text
+∀(D : 𝒰) (below : D → D → Prop) (zero : D) . (∀(d : D) . below(zero, d) ⟶ (∃(c : D) . below(zero, c) ∧ below(c, d))) ⟶ (∀(n : ℕ) (d : D) . below(zero, d) ⟶ Descent(below, zero, d, n))
+~~~
+
+所读回译　取一个关系，称为「低于」。若每逢零低于 d，都有 c 使零低于 c 且 c 低于 d，就能从任一这样的 d 起依此关系往下走任意指定的有限步，末项仍高于零。
+
+R01-077　一致　每次均可插入仍高于零的下一项，Descent 递归走满指定步数，在剩余零步时要求末项高于零。
+
+R11-101　一致　每个高于零的起点都有更低而仍高于零的项，足以进行任意给定的有限步下降，零步的起点也合条件。
+
+现行回译　若每个高于零的度和零之间都有一个中间度，就可以从任一正度起往下取任意指定的有限步，末项仍高于零。
+
+**[0165](notes/entries/01-KrV.md#0165)**
+
+~~~text
+∃(p, q : ℕ → ℕ) . (∀(x, y : ℕ) . p(x) < p(y) ↔ q(x) < q(y)) ∧ q(1) ∸ q(0) ≠ p(1) ∸ p(0)
+~~~
+
+所读回译　有两套以自然数标示的刻度，在所有先后比较上一致。从零号读到一号，各取一号读数减去零号读数，不足减时记零。两套刻度所得的数不同。
+
+R02-019　一致　两刻度对任意两点的严格次序等价，比较的都是一号减零号的自然数截断差。
+
+R07-105　一致　任意两编号读数的严格次序一致，另比较两套一号减零号的自然数截断差，要求结果不同。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(S : 𝒰) (present : ℕ → S → Prop) (s : S) (i, j, k : ℕ) . i ≤ j ⟶ j ≤ k ⟶ (∀(t : ℕ) . i ≤ t ⟶ t ≤ j ⟶ present(t, s)) ⟶ (∀(t : ℕ) . j ≤ t ⟶ t ≤ k ⟶ present(t, s)) ⟶ (∀(t : ℕ) . i ≤ t ⟶ t ≤ k ⟶ present(t, s)) ∧ k ∸ i = (j ∸ i) + (k ∸ j)
+~~~
+
+现行回译　在自然数刻度上，若同一物在相接的两段时间内都始终实存，它在整个区间也始终实存，且全段时长等于两段时长之和。
+
+**[0188](notes/entries/01-KrV.md#0188)**
+
+~~~text
+∀(R, S, W : 𝒰) (t : W → Stream(R, S)) (u : Π(w : W) . Understanding(t(w))) (k : Π(w : W) . Schema(u(w))) . (∀(w : W) . Nonempty(Threefold(t(w))) ∨ Nonempty(Apperception(t(w)))) ⟶ (∀(actual : W) (borrowedChange : Prop) . borrowedChange ⟶ (∃(proof : Ground(actual, Necessary, λ(w : W) . ∀(n : ℕ) . event(u(w), n) ⟶ ObjectiveOrder(k(w), n))) . Independent(proof) ∧ ¬Pure(proof, borrowedChange)))
+~~~
+
+所读回译　给定一族情形和相应的图型，每一情形都具备三重综合或统觉的条件。任取其中一项为实际情形。若变易概念取自经验，就有一份论证，结论为凡事件都有客观次序。它的推理根据独立于经验，概念材料却不纯粹。
+
+R04-009　一致　每一情形分别满足三重综合或统觉。任取实际情形且概念借自经验，同一论证独立而不纯。
+
+R11-077　一致　每一情形各自满足三重综合或统觉之一。任取实际情形，在变易概念来自经验时，同一论证独立却不纯粹。
+
+现行回译　沿用上一项的知性、图型和综合条件，取族内任一情形为实际情形。若变易概念取自经验，就能构造一份给出事件客观次序的论证，其推理根据独立于经验，概念材料却不纯粹。
+
+**[0240](notes/entries/01-KrV.md#0240)**
+
+~~~text
+∀(T, K : 𝒰) (before : T → T → Prop) (world : T → Prop) (now : T) . world(now) ⟶ (∀(t : T) . ∃(u : T) . before(u, t)) ⟶ (∀(x, y : T) . x = y ∨ before(x, y) ∨ before(y, x)) ⟶ (∀(slot : T → ℕ) . (∀(x, y : T) . world(x) ⟶ world(y) ⟶ before(x, y) ⟶ slot(x) < slot(y)) ⟶ (∀(conditions : T → K) . (∀(u, t : T) . before(u, t) ⟶ (∀(v : T) . before(v, t) ⟶ ¬world(v)) ⟶ conditions(t) = conditions(u)) ⟶ (∃(t : T) . Begins(before, world, t) ∧ ¬HasGround(conditions, world, t))))
+~~~
+
+所读回译　设现在世界存在，时刻可比较且各有更早时刻，世界存在的时刻能按先后严格递增地编入自然数。任给一套条件，只要每逢 t 以前全无世界，t 的条件就和每个早于它的时刻相同，便有一个世界的开端，按这套条件找不到它的充分根据。
+
+R04-002　一致　编号只须在有世界的时刻严格递增。无更早世界时条件相同，开端与无充分根据落在同一时刻。
+
+R08-066　一致　时刻可比且都有前时，世界存在时的编号严格递增。对每套符合条件的赋值，都有一个开端在该赋值下无充分根据。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(X : 𝒰) (scepticalMethod, occasionsConflict, examinesTheObject, aimsToFavourOneParty : X ⟶ Prop) . (∀(x : X) . scepticalMethod(x) ⟶ occasionsConflict(x)) ⟶ (∀(x : X) . scepticalMethod(x) ⟶ examinesTheObject(x)) ⟶ (∀(x : X) . scepticalMethod(x) ⟶ ¬aimsToFavourOneParty(x)) ⟶ ∀(x : X) . scepticalMethod(x) ⟶ occasionsConflict(x) ∧ examinesTheObject(x) ∧ ¬aimsToFavourOneParty(x)
+~~~
+
+现行回译　若怀疑的方法引起争执、考察争执的对象，而且目的并非替某一方作有利裁决，则这三项规定落实在同一个程序上。
+
+**[0255](notes/entries/01-KrV.md#0255)**
+
+~~~text
+∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence[E:=E], freedom) ∧ ¬Settled(SameEvidence[E:=E], necessaryGround)
+~~~
+
+所读回译　给定一个守规律的现象，就存在一种立场，其现象守规律，自由与必然根据也都成立。保持现象相同，不能据此单独确定自由，也不能单独确定必然根据。
+
+R02-014　一致　存在立场同时具备三项性质，后两项各自否定同一现象能决定相应性质。
+
+R07-058　一致　一种立场兼有守规律的现象、自由和必然根据，另两项分别否定由现象相同确定自由或必然根据。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(searchForEmpiricalConditions, positsIndependentMember, excludesIntelligibleGroundOfWhole : Prop) . (searchForEmpiricalConditions ⟶ ¬positsIndependentMember) ⟶ searchForEmpiricalConditions ⟶ (¬excludesIntelligibleGroundOfWhole) ⟶ searchForEmpiricalConditions ∧ ¬positsIndependentMember ∧ ¬excludesIntelligibleGroundOfWhole
+~~~
+
+现行回译　若经验规则要求继续寻找条件，这一要求排除把系列中的一项立作绝对独立者，而规则又未排除整个系列以理知者为根据，三项限定就同时成立。
+
+**[0283](notes/entries/01-KrV.md#0283)**
+
+~~~text
+∀(n : ℕ) . ∃(ask, given : ℕ → ℕ → Prop) . (∀(i, j : ℕ) . given(i, j) ⟶ ask(i, j)) ∧ (∀(k : ℕ) . ∃(x : ℕ) . Steps(ask, 0, k, x)) ∧ Steps(given, 0, n, n) ∧ ¬(∃(x : ℕ) . Steps(given, 0, n + 1, x))
+~~~
+
+所读回译　任给自然数 n，可把已给联系都列入可追问的联系。由零号出发，可追问的链能走任意有限步。只沿已给联系从零号走，走 n 步可以到 n 号，走 n 加一步则到不了任何一项。
+
+R05-099　一致　每个 n 可另选两种联系，已给包含于可问，可问能走任意有限步，已给恰能到第 n 步而无下一步。
+
+R12-076　一致　对每个 n 可另选两关系，已给者含于可问者，后者不限步数，前者从零走 n 步到 n 而再无下一步。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(magnitudeDeterminedInRegress, givenBeforeRegress, presupposesGivenInfinity, indefiniteAdvance : Prop) . (magnitudeDeterminedInRegress ⟶ ¬givenBeforeRegress) ⟶ (presupposesGivenInfinity ⟶ givenBeforeRegress) ⟶ magnitudeDeterminedInRegress ⟶ indefiniteAdvance ⟶ indefiniteAdvance ∧ ¬presupposesGivenInfinity
+~~~
+
+现行回译　若大小在回溯中才得到规定，预设已给的无限大小又须在此以前已经给出大小，那么在依规则向不定远处推进时，不得预设这样的已给无限。
 
 **[0393](notes/entries/02-KpV.md#0393)**
 
@@ -169,6 +277,86 @@ R12-013　一致　两人喜好与判断、期内行动和终生合规相同，�
 ~~~
 
 现行回译　若反复练习使人分辨行为动因的纯粹性，而这样练习和分辨使人有理由期待持久印象，那么这种练习给出上述期待的根据。
+
+**[0548](notes/entries/03-KU.md#0548)**
+
+~~~text
+∃(t : Taste(𝔹, 𝔹, 𝟙)) (made : 𝔹 → Prop) (intelligible : 𝔹 → 𝔹 → Prop) (byWill : 𝔹 → Prop) . (∀(x : 𝔹) . AsIf(intelligible, byWill, x) ∧ ¬aim(t, true, x) ∧ Exemplary(t, x)) ∧ (∃(e : 𝔹) . ¬byWill(e)) ∧ ¬Settled(λ(x, y : 𝔹) . ∀(e : 𝔹) . intelligible(x, e) ↔ intelligible(y, e), made)
+~~~
+
+所读回译　可使每个对象都至少有一个可理解的解释，且凡可理解的解释都诉诸意志，另有非意志的候选解释。指定的一位判断者对各个对象都未用目的规定判断，人人应赞同，却不能由可理解解释的全表定出对象是否制成。
+
+R01-082　一致　各对象均有可理解解释且皆诉诸意志，另有非意志候选。未用目的限指定者，应赞同遍及人人，解释表不能决定制成与否。
+
+R07-053　一致　每个对象有可理解的解释，凡此类解释都诉诸意志，另有非意志候选。指定者未用目的、人人应赞同及制成与否未定均保留。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(intelligibleOnlyByAnalogy, purposiveInReflection, positsActualEnd : Prop) . (intelligibleOnlyByAnalogy ⟶ purposiveInReflection) ⟶ intelligibleOnlyByAnalogy ⟶ (¬positsActualEnd) ⟶ purposiveInReflection ∧ ¬positsActualEnd
+~~~
+
+现行回译　若只能借意志因果性的类比理解这一形式便可在反思中称它合目的，且这里具备此条件而没有设定实际目的，就有未设实际目的的合目的性。
+
+**[0650](notes/entries/03-KU.md#0650)**
+
+~~~text
+∃(link : ℕ → ℕ → Prop) (says : 𝟙 → ℕ → Prop) . (∀(n, x : ℕ) . Steps(link, 0, n, x) ⟶ (∃(y : ℕ) . link(x, y))) ∧ (∀(n : ℕ) . Steps(link, 0, n, n + n)) ∧ (∀(n, x : ℕ) . Steps(link, 0, n, x) ⟶ says(⋆, x)) ∧ ¬says(⋆, 1)
+~~~
+
+所读回译　可以给出一种联系，从零出发能到达的各项都有下一项。任给 n，走 n 步都有一条路到 n 的两倍。同一个描述涵盖全部可达项，却没有涵盖一。
+
+R05-105　一致　凡可达项都有后继，每个 n 都能经 n 步到 2n，同一个描述覆盖所有可达项而排除一。
+
+R07-064　一致　任意可达项可续行，每个 n 有一条恰走 n 步到 2n 的路。同一描述涵盖所有可达项而排除一。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(imageOfEvening, recallsFineDay, animatesCosmopolitanIdea : Prop) . (imageOfEvening ⟶ recallsFineDay) ⟶ (recallsFineDay ⟶ animatesCosmopolitanIdea) ⟶ imageOfEvening ⟶ recallsFineDay ∧ animatesCosmopolitanIdea
+~~~
+
+现行回译　若晚景唤起对美好一日的记忆，这一记忆又使临终仍关怀世人的理念生动起来，则诗中的晚景有这两重作用。
+
+**[0705](notes/entries/03-KU.md#0705)**
+
+~~~text
+∀(X : 𝒰) (natural, moral : X → Prop) (requires : X → X → Prop) . (∀(x : X) . natural(x) ⟶ (∃(y : X) . requires(x, y))) ⟶ (∀(x : X) . natural(x) ∨ moral(x)) ⟶ (∀(endPoint : X) . FinalEnd(requires, endPoint) ⟶ moral(endPoint) ∧ ¬natural(endPoint))
+~~~
+
+所读回译　若每个自然项都有它所要求的条件，且每个候选项都属于自然或道德的范围，则任何不要求任何条件的终极目的都属于道德而不属于自然。
+
+R03-035　一致　终极目的按定义无所要求，排除所有必有所求的自然项后，由范围穷尽可知其属道德。
+
+R09-064　一致　终极目的没有任何所需条件，故排除必有所需的自然项，再由候选范围的穷尽性得到其道德归属。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(X : 𝒰) (requires : X → X → Prop) (natural : X → Prop) . (∀(x : X) . natural(x) ⟶ (∃(y : X) . requires(x, y))) ⟶ (∀(x : X) . FinalEnd(requires, x) ⟶ ¬natural(x))
+~~~
+
+现行回译　若作为自然中有条件的目的都以另一目的为条件，则终极目的不属于这类自然目的。
+
+**[0737](notes/entries/03-KU.md#0737)**
+
+~~~text
+∃(chosen : 𝔹 → 𝔹) (felt : 𝔹 → Prop) . (∀(a : 𝔹) . Best(λ(x : 𝔹) . ⊤, λ(x : 𝔹) . 1, chosen(a))) ∧ ¬(∀(a, b : 𝔹) . felt(chosen(a)) ↔ felt(chosen(b)))
+~~~
+
+所读回译　两个候选项都可选，都只得一分。两位选择者都能选到最优项，其中一个选到的引起某一感受，另一个选到的没有引起这一感受。
+
+R01-012　一致　两个选项均合格且同分，选择都最优。感受并非处处等价，即一位所选引起该感受而另一位所选没有。
+
+R08-108　一致　两项一律可行且同得一分，两人所选均最优。感受并非处处等值，因而两人所得恰有一方引起该感受。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(communicableCognition, communicableFeeling, presupposesCommonSense : Prop) . (communicableCognition ⟶ communicableFeeling) ⟶ (communicableFeeling ⟶ presupposesCommonSense) ⟶ ¬presupposesCommonSense ⟶ ¬communicableCognition
+~~~
+
+现行回译　若认识可普遍传达须以调谐的感受可以传达为条件，感受的传达又预设共通感，则不预设共通感就不能按此说明接受认识的普遍可传达性。
 
 **[0921](notes/entries/04-PhG.md#0921)**
 

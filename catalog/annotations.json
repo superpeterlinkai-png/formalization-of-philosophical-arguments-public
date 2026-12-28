@@ -1,12 +1,4 @@
 {
-  "PhilosophyLean.KantCritiques.KrV.regressAndFreedom": {
-    "original": "∀(R, S : 𝒰) (t : Stream(R, S)) (u : Understanding(t)) (k : Schema(u)) . Nonempty(Threefold(t)) ∨ Nonempty(Apperception(t)) ⟶ (∀(m : ℕ) (a : R) . event(u, m) ⟶ requiresBefore(k, a, item(t, m)) ⟶ (∃(n : ℕ) . item(t, n) = a ∧ event(u, n))) ⟶ (∀(m : ℕ) . event(u, m) ⟶ (∃(w : Standpoint(ℕ)) . appearance(w) = m ∧ (∀(d : ℕ) . ∃(n : ℕ) . Steps(Prior(k), appearance(w), d, n)) ∧ freedom(w)) ∧ ¬Settled(SameEvidence, freedom))",
-    "formula": "∀(R, S : 𝒰) (t : Stream(R, S)) (u : Understanding(t)) (k : Schema(u)) . Nonempty(Threefold(t)) ∨ Nonempty(Apperception(t)) ⟶ (∀(m : ℕ) (a : R) . event(u, m) ⟶ requiresBefore(k, a, item(t, m)) ⟶ (∃(n : ℕ) . item(t, n) = a ∧ event(u, n))) ⟶ (∀(m : ℕ) . event(u, m) ⟶ (∃(w : Standpoint(ℕ)) . appearance(w) = m ∧ (∀(d : ℕ) . ∃(n : ℕ) . Steps(Prior(k), appearance(w), d, n)) ∧ freedom(w)) ∧ ¬Settled(SameEvidence[E:=ℕ], freedom))"
-  },
-  "PhilosophyLean.KantCritiques.KrV.dynamicAntinomies": {
-    "original": "∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence, freedom) ∧ ¬Settled(SameEvidence, necessaryGround)",
-    "formula": "∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence[E:=E], freedom) ∧ ¬Settled(SameEvidence[E:=E], necessaryGround)"
-  },
   "PhilosophyLean.Frege.Book.Correspondence.emptyWitness": {
     "original": "∀(A : 𝒰[u]) (F : A → Prop) . (∀(x : A) . ¬F(x)) ⟶ (∀(G : A → Prop) . (∀(R : A → A → Prop) . covers(F, G, R) ↔ (∀(y : A) . ¬G(y))) ∧ uniqueBoth(Eq) ∧ (Equinumerous(F, G) ↔ (∀(y : A) . ¬G(y))))",
     "formula": "∀(A : 𝒰[u]) (F : A → Prop) . (∀(x : A) . ¬F(x)) ⟶ (∀(G : A → Prop) . (∀(R : A → A → Prop) . covers(F, G, R) ↔ (∀(y : A) . ¬G(y))) ∧ uniqueBoth(Eq[α:=A]) ∧ (Equinumerous(F, G) ↔ (∀(y : A) . ¬G(y))))"

@@ -2,7 +2,13 @@
 
 Each entry starts with the problem in the text. The Chinese rendering states the premises and conclusion of the formula. The following note marks what the reconstruction assumes or leaves open. The source links lead to the edition or its catalogue entry.
 
+The archived assessment of C02 concerned a numerical model. The [current reading](#c02) follows Kant’s statement of the principle of the Analogies in the two editions at AA IV 121–122 and III 159.
+
+The archived assessment of C08 concerned the restriction of a class of interpretations. The [current reading](#c08) examines Kant’s concession at AA V 4 n. that freedom involves no contradiction.
+
 The archived assessment of C09 concerned a model holding natural antecedents fixed. The [current reading](#c09) follows Kant’s account of freedom and natural mechanism in the same subject at AA V 6 n.
+
+The archived assessments of C10–C12 concerned models of assent, possible clarification and alternative assignments of grounds. The [current readings](#c10) follow the reformulation of the thesis and antithesis and the role of intuition in §§56–57, AA V 338–341.
 
 C16–C18 were first assessed as statements about functions. The [new reconstructions](HEGEL.md#哲学全书) follow the opening standpoint, the mediation of the premises in the three figures and the appearances in §§575–577.
 
@@ -34,23 +40,23 @@ At A115–117 Kant relates the functions of sense, imagination and apperception 
 
 **范围**　共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论，原公式则对任意主体要求它。结论说每个表象都能归于同一主体，并未要求同时意识到所有表象。
 
-[Lean · commonApperception](PhilosophyLean/KantCritiques.lean#L3781) · [Scope test](TranslationTests.lean#L16)
+[Lean · commonApperception](PhilosophyLean/KantCritiques.lean#L3546) · [Scope test](TranslationTests.lean#L16)
 
 ### C02
 
-[A177–178/B219–220, the principle of the Analogies](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
+[AA IV 121–122, III 159, the principle of the Analogies of Experience](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
 
-At A177–178/B219–220 Kant connects the unity of apperception with the requirement that empirical determinations of time stand under general rules. The Analogies concern persistence, succession and simultaneity. In our example the indices are numbers, but the labels placed on them may be of any type.
+Kant relates original apperception to the form of inner sense. The manifold of empirical consciousness, insofar as it is to belong to my one cognition, must be united in its temporal relations. Kant formulates the synthetic unity of perceptions in time as a law requiring all empirical determinations of time to stand under general rules. The Analogies are to supply rules of this kind.
 
 ~~~text
-Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order(1) ⟶ ¬FormCriterion(order, λ(i : ℕ) . i = 0))
+∀(M, D, R : 𝒰) (oneCognition, unifiedInTime : M → Prop) (determination : M → D → Prop) (general : R → Prop) (governs : R → D → Prop) . (∀(m : M) . oneCognition(m) ⟶ unifiedInTime(m)) ⟶ (∀(m : M) . unifiedInTime(m) ⟶ (∀(d : D) . determination(m, d) ⟶ (∃(r : R) . general(r) ∧ governs(r, d)))) ⟶ (∀(d : D) . (∃(m : M) . oneCognition(m) ∧ determination(m, d)) ⟶ (∃(r : R) . general(r) ∧ governs(r, d)))
 ~~~
 
-**回译**　在给定的过去记录里，一个主体伴随所有项。任何把第 0 项和第 1 项标成一样的次序标记，都无法让人只凭标记认出哪一项是第 0 项。
+**回译**　凡属于同一认识的杂多都须在其时间关系上统一。若这种统一要求其中每一经验性的时间规定都服从一条一般规则，则对属于同一认识的杂多中的每一经验性时间规定，都有一条一般规则适用于它。
 
-**范围**　同一主体可以伴随记录中的各项。只要给零号与一号的标记相同，任何只读标记的判据都会把两者同等对待。经验类比中规定时间关系的各条规则还须分别论证。
+**范围**　把康德用来表述综合统一的法则列作前提。结论保留每一时间规定各有所属规则的范围。三条类比各自的内容由后文分别说明。
 
-[Lean · unitedYetUndetermined](PhilosophyLean/KantCritiques.lean#L6908)
+[Lean · rulesOfTimeDetermination](PhilosophyLean/KantCritiques.lean#L6341)
 
 ### C03
 
@@ -66,7 +72,7 @@ The second postulate connects actuality with the material conditions of experien
 
 **范围**　从起点到自身的零步也算。最小性只相对于所给起点与关系成立，不能据此决定哪些经验法则有资格把两项连起来。
 
-[Lean · leastExtension](PhilosophyLean/KantCritiques.lean#L8944)
+[Lean · leastExtension](PhilosophyLean/KantCritiques.lean#L8076)
 
 ### C04
 
@@ -82,7 +88,7 @@ Kant calls the warrant “comparatively a priori.” From the observed attractio
 
 **范围**　左边把直接知觉和从所知觉者经许可路径到达的情形合起来。右边用零步保留直接知觉。路径与有限链双向对应是前提，铁屑受吸引与磁性物质的联系须另由经验法则给出。
 
-[Lean · meetActual](PhilosophyLean/KantCritiques.lean#L8959)
+[Lean · meetActual](PhilosophyLean/KantCritiques.lean#L8091)
 
 ### C05
 
@@ -98,7 +104,7 @@ Kant first keeps the condition of having a smell in both descriptions. A body wi
 
 **范围**　式中固定一个物体，D 表示有气味，P 表示好闻。第二种描述把非 P 限在 D 成立时。否定整个第一种描述则连全无气味也包括在内。原段从每个物体说到有些物体，量词变化在此略去。
 
-[Lean · neither](PhilosophyLean/KantCritiques.lean#L9916)
+[Lean · neither](PhilosophyLean/KantCritiques.lean#L8987)
 
 ### C06
 
@@ -114,7 +120,7 @@ In applying the example to the world Kant asks what entitled us to treat the ser
 
 **范围**　两条释义都把世界当作大小已经确定的全体。否定无限本身尚未肯定有限，后者还肯定了这个全体。世界能否当作如此现成的全体，要回到二律背反的论证。
 
-[Lean · magnitude](PhilosophyLean/KantCritiques.lean#L9937)
+[Lean · magnitude](PhilosophyLean/KantCritiques.lean#L9008)
 
 ## Kant · Critique of Practical Reason
 
@@ -132,23 +138,23 @@ At AA 5:4 n. Kant calls freedom the ratio essendi of the moral law. Section 5 as
 
 **范围**　模型要求质料立法依赖一项可能缺席的欲求。因此普遍效力排除质料立法，再由形式不属显象推出消极意义的自由。定理取其逆否方向。它没有从自由推出道德律，也未把存在根据当成时间上在先的原因。
 
-[Lean · ratioEssendi](PhilosophyLean/KantCritiques.lean#L1614)
+[Lean · ratioEssendi](PhilosophyLean/KantCritiques.lean#L1548)
 
 ### C08
 
-[Preface, pp. 4–5 and note. See §6 n., pp. 52–54, and §7 n., p. 56.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
+[Preface, AA V 4 n. See the remark to §6, AA V 29–30.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
 
-At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. The witness’s own judgment is examined in threatenedWitness.
+Kant calls the moral law the ground of our cognition of freedom. Even though freedom involves no contradiction, we would never take ourselves to be justified in assuming it unless we had first thought the moral law clearly. The proof takes this conditional as a premise and draws out the force of Kant’s parenthetical concession. The order of cognition in the remark to §6 is treated separately in entry 0358. At AA V 30 the threat of hanging gives the speaker a reason to curb his appetite if he wishes to live. When his prince demands false testimony against an honest man on pain of immediate death, refusal endangers his life. The speaker judges that he can refuse because he is conscious that he ought to refuse. He may hesitate to predict his conduct. The accompanying proof takes hesitation as a hypothesis and the step from consciousness of duty to a judgment of ability as a premise.
 
 ~~~text
-∀(A, I, X, W : 𝒰) (c : W → Account(A, I, X)) (allowed : W → Prop) . (∀(w : W) . allowed(w) ⟶ RationalForm(c(w))) ⟶ (∃(w : W) . allowed(w) ∧ Universal(valid(rule(c(w))))) ⟶ (∃(w : W) . allowed(w) ∧ ¬Free(c(w))) ⟶ (∃(w : W) . allowed(w) ∧ Free(c(w))) ∧ ¬Warrant(c, allowed) ∧ Warrant(c, WithLaw(c, allowed))
+∀(lawClearlyThoughtFirst, takesSelfJustified, conceptOfFreedomConsistent : Prop) . (¬lawClearlyThoughtFirst ⟶ ¬takesSelfJustified) ⟶ conceptOfFreedomConsistent ⟶ ¬lawClearlyThoughtFirst ⟶ ¬(conceptOfFreedomConsistent ⟶ takesSelfJustified)
 ~~~
 
-**回译**　在允许的每种解释里，立法的形式根据都不属于显象。若其中一种满足普遍效力，又有一种缺少自由，则至少有一种具有自由。原范围不能保证自由，加入普遍效力限制后，剩余解释非空且全都具有自由。
+**回译**　依序言注，若理性没有先清楚地想到道德律，我们就永远不会认为自己有理由假定自由。自由概念本身固然不含矛盾，但在上述条件下，单凭这一点还不足以使我们认为自己有理由假定自由。
 
-**范围**　一种许可解释满足普遍效力，因而符合消极自由的条件。另一种许可解释不自由。按普遍效力筛选以后留下的解释至少有一种，而且每一种都符合自由条件。这是重构中对认识根据的理解。附证所说的证人即使不敢预言自己会拒作伪证，也得承认能够拒绝。
+**范围**　这里把康德的反事实判断写成条件前提。康德在括号里承认自由并不自相矛盾。证明只说明在给定条件下，这一点为何还不够。第 30 页的例子里，房前架起了绞刑架，纵欲后便会立即被绞死。此时克制欲望有利于保命。君主又以立即处死相威胁，要同一个人作伪证陷害一个正直的人。拒绝作伪证会危及性命。他意识到自己应当拒绝，因而判断自己能拒绝，尽管他也许不敢断言自己会怎样做。附证把这种迟疑列为假定，把从义务意识到能力判断的步骤列为前提。
 
-[Lean · ratioCognoscendi](PhilosophyLean/KantCritiques.lean#L1627) · [threatenedWitness](Passages.lean#L24)
+[Lean · groundsForAssumingFreedom](PhilosophyLean/KantCritiques.lean#L1555) · [threatenedWitness](Passages.lean#L24)
 
 ### C09
 
@@ -164,57 +170,57 @@ In the note on AA V 6 Kant ascribes both freedom and natural mechanism to one hu
 
 **范围**　存在量词从前提到结论沿用同一主体。两种表象的规定都取自脚注。
 
-[Lean · oneSubjectOfBothCausalities](PhilosophyLean/KantCritiques.lean#L1656)
+[Lean · oneSubjectOfBothCausalities](PhilosophyLean/KantCritiques.lean#L1581)
 
 ## Kant · Critique of the Power of Judgment
 
 ### C10
 
-[§§55–57, pp. 228–234, especially pp. 231–234](<https://www.deutschestextarchiv.de/kant_urtheilskraft_1790>)
+[§§56–57, AA V 338–341](<https://www.korpora.org/Kant/aa05/340.html>)
 
-The antinomy arises because a judgment of taste solicits agreement even though a proof cannot compel assent. The difference between contesting a judgment and settling it by proof motivates the two uses of concept in §57.
+Kant distinguishes seeking agreement through contention from settling a verdict by proofs. In his reformulation, the thesis excludes determinate concepts as grounds. The antithesis calls for a concept even though it may be indeterminate.
 
 ~~~text
-∀(X, A, C : 𝒰) (t : Taste(A, X, C)) (a : A) (x : X) . Common(t) ⟶ Pure(t, a, x) ⟶ (actual(t, a, x, false) ⟶ Accounted(t, a, x)) ⟶ (∀(G : 𝒰) (grounds, determinate : G → Prop) . (Exemplary(t, x) ⟶ (∃(g : G) . grounds(g))) ⟶ (∀(g : G) . grounds(g) ⟶ determinate(g) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g) ∧ ¬determinate(g)) ∧ ¬(∃(g : G) . grounds(g) ∧ determinate(g)))
+∀(C : 𝒰) (ground, determinate : C → Prop) . ¬(∃(c : C) . ground(c) ∧ determinate(c)) ⟶ (∃(c : C) . ground(c)) ⟶ (∃(c : C) . ground(c) ∧ ¬determinate(c))
 ~~~
 
-**回译**　给定共同的评判条件、一次纯粹鉴赏及无利害快感的说明。若要求普遍赞同需要某个根据，而任何确定的根据都会使本案由概念决定，则存在不确定的根据，且没有确定的根据。
+**回译**　若没有确定的概念充当鉴赏判断的根据，而确有概念充当根据，则有未确定的概念充当根据。
 
-**范围**　快感的说明先列出魅力、目的、概念和协调四种解释。纯粹性排除前三种，由协调连同共同条件得到应当赞同。再由普遍要求引进某一根据。式中尚未要求这项根据就是概念，也未由未确定推出不可规定。
+**范围**　论域限定为概念。正题、反题按 AA V 340 末至 341 首的改述分别给出。
 
-[Lean · antinomyOfTaste](PhilosophyLean/KantCritiques.lean#L1184) · [dispute](Passages.lean#L42)
+[Lean · conceptsInThesisAndAntithesis](PhilosophyLean/KantCritiques.lean#L1169) · [dispute](Passages.lean#L42)
 
 ### C11
 
-[§57, pp. 232–234, a confused concept of perfection and the possibility of proof](<https://www.deutschestextarchiv.de/kant_urtheilskraft_1790>)
+[§57, AA V 339–340](<https://www.korpora.org/Kant/aa05/340.html>)
 
-Kant considers a merely confused concept of the understanding, for example a concept of perfection to which the sensible intuition of the beautiful could correspond. It would leave proof possible in principle. Our reconstruction specifies what a successful clarification of such a ground would imply for the judgment under examination.
+Kant considers a confused concept of perfection to which a sensible intuition could correspond. This would still permit proof in principle. The inference uses the possibility of proof throughout.
 
 ~~~text
-∀(G, X, A, C, W : 𝒰) (t : Taste(A, X, C)) (a : A) (x : X) . Common(t) ⟶ Pure(t, a, x) ⟶ (actual(t, a, x, false) ⟶ Accounted(t, a, x)) ⟶ (∀(grounds, canSpecify : G → Prop) (clarifies : G → W → Prop) . (Exemplary(t, x) ⟶ (∃(g : G) . grounds(g))) ⟶ (∀(g : G) . canSpecify(g) ⟶ (∃(w : W) . clarifies(g, w))) ⟶ (∀(g : G) (w : W) . grounds(g) ⟶ clarifies(g, w) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g) ∧ ¬canSpecify(g)) ∧ ¬(∃(g : G) (w : W) . grounds(g) ∧ clarifies(g, w)))
+∀(C : 𝒰) (ground, determinable : C → Prop) (possibleProof : Prop) . (∃(c : C) . ground(c)) ⟶ (∀(c : C) . ground(c) ⟶ determinable(c) ⟶ possibleProof) ⟶ ¬possibleProof ⟶ (∃(c : C) . ground(c) ∧ ¬determinable(c)) ∧ ¬(∃(c : C) . ground(c) ∧ determinable(c))
 ~~~
 
-**回译**　沿用共同条件、纯粹性和快感说明。若普遍赞同要有根据、凡可规定者都可在某情形中得到澄清、澄清任何根据就会使本案由概念决定，则至少一个根据无法规定，且没有任何根据得到澄清。
+**回译**　若确有概念根据，任何可由直观规定的概念根据都会使证明原则上成为可能，而鉴赏判断不容这样证明，则有不能由直观规定的概念作根据，且没有可由直观规定的概念作根据。
 
-**范围**　这里给澄清加了两个条件。可规定的候选项在某种情形下能得到澄清。再假定一个根据只要在任一情形下得到澄清，就会使当前判断由概念决定。凭这条跨情形的联系，才从此刻未确定推进到原则上不可规定。
+**范围**　把假设完善概念时所用的推论推广到一切可由直观规定的概念根据，单列为前提。
 
-[Lean · indeterminable](PhilosophyLean/KantCritiques.lean#L8609) · [dispute](Passages.lean#L42)
+[Lean · determinationByIntuition](PhilosophyLean/KantCritiques.lean#L7812) · [dispute](Passages.lean#L42)
 
 ### C12
 
-[§57, pp. 233–236, resolving the conflict and identifying its ground](<https://www.deutschestextarchiv.de/kant_urtheilskraft_1790>)
+[§57, AA V 340–341](<https://www.korpora.org/Kant/aa05/340.html>)
 
-At AA 5:340 Kant says that dissolving the apparent contradiction requires showing how the two claims could be compatible. He considers a concept indeterminable by intuition and speaks of what might be regarded as the supersensible substrate of humanity. Our example tests what the bare existence of such a ground in each interpretation would establish.
+Kant says that resolving the antinomy requires showing how both claims can stand together. He invokes the supersensible substrate of appearances. The construction uses a given indeterminate concept to exhibit the compatibility he describes.
 
 ~~~text
-∃(grounds : 𝔹 → Option(𝔹) → Prop) (canSpecify : Option(𝔹) → Prop) . (∀(w : 𝔹) . (∃(g : Option(𝔹)) . grounds(w, g)) ∧ ¬(∃(g : Option(𝔹)) . grounds(w, g) ∧ canSpecify(g))) ∧ (∃(g : Option(𝔹)) . canSpecify(g)) ∧ ¬(∃(g : Option(𝔹)) . ∀(w : 𝔹) . grounds(w, g))
+∀(C : 𝒰) (determinate : C → Prop) (s : C) . ¬determinate(s) ⟶ (∃(ground : C → Prop) . ground(s) ∧ ¬(∃(c : C) . ground(c) ∧ determinate(c)) ∧ (∃(c : C) . ground(c) ∧ ¬determinate(c)))
 ~~~
 
-**回译**　有一种安排使两个场合各有根据、各自的根据都不可规定。同时有可规定的候选项，却没有一项在两个场合都充当根据。
+**回译**　给定一个未确定的概念，可以使它充当判断根据，同时没有确定的概念充当根据，并有未确定的概念充当根据。
 
-**范围**　两个场合分别用不同的候选项作根据。另有一项可规定，却不在任一场合充当根据。因此各有不可规定的根据尚不足以认出同一个根据。康德在第 57 节对超感性基底的说明须另读。
+**范围**　证明只须把所给概念列为根据。康德在 AA V 340–341 提出的超感性基底是他的具体解释。
 
-[Lean · resolutionWithoutIdentification](PhilosophyLean/KantCritiques.lean#L8635) · [dispute](Passages.lean#L42)
+[Lean · compatibilityOfTheTwoClaims](PhilosophyLean/KantCritiques.lean#L7831) · [dispute](Passages.lean#L42)
 
 ## Hegel · Phenomenology of Spirit
 
