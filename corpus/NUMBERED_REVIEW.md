@@ -18,17 +18,17 @@
 
 | 核读页 | 条目 | 一致 | 有差异 | 存疑 | 回译有改动 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [康德《纯粹理性批判》](notes/entries/01-KrV.md) | 326 | 316 | 9 | 1 | 42 |
-| [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 12 |
+| [康德《纯粹理性批判》](notes/entries/01-KrV.md) | 326 | 316 | 9 | 1 | 95 |
+| [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 101 |
 | [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 8 |
 | [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 191 |
 | [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 216 |
 | [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 281 |
 | [黑格尔《逻辑学》](notes/entries/07-WdL.md) | 344 | 334 | 10 | 0 | 336 |
 | [弗雷格](notes/entries/08-Frege.md) | 571 | 557 | 11 | 3 | 288 |
-| [罗素](notes/entries/09-Russell.md) | 528 | 507 | 19 | 2 | 50 |
+| [罗素](notes/entries/09-Russell.md) | 528 | 507 | 19 | 2 | 67 |
 | [维特根斯坦《逻辑哲学论》](notes/entries/10-Wittgenstein.md) | 309 | 305 | 2 | 2 | 309 |
-| [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 15 |
+| [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 56 |
 | [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 214 |
 | [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 191 |
 | [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 150 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 2,529 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 2,729 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 
@@ -205,7 +205,13 @@
 
 **G03-010　有差异**　不满足 Shared 只要求另有一对主体和条件喜欢而规定无效，可能仍是原主体换了条件，不能保证有另一位同好者。
 
-**现行回译**　两个主体、两种条件的模型里可以有这样的两条规定。指定主体在指定条件下有某种喜好，第一条规定在此有效，却没有覆盖所有具此喜好的主体与条件组合。第二条覆盖全部具此喜好的组合，仍未覆盖一切组合。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X : 𝒰) (law, objective, subjective, aPriori : X ⟶ Prop) . (∀(x : X) . law(x) ⟶ objective(x) ∧ subjective(x)) ⟶ (∀(x : X) . law(x) ⟶ aPriori(x)) ⟶ ∀(x : X) . law(x) ⟶ aPriori(x) ∧ objective(x) ∧ subjective(x)
+~~~
+
+**现行回译**　若法则是既客观又主观的自由原则，并且是先天的，则三项规定同时属于这条法则。
 
 ### 0397
 
@@ -253,7 +259,13 @@
 
 **G03-137　有差异**　“逐步符合预期”没有说明截止点也包含在内，且此前第 n 步恰好满足编号不大于 n 的项。单说逐步进展漏掉了这一精确条件。
 
-**现行回译**　任取有限截止点，可让历程一直存续。在第 n 步，只要 n 不超过截止点，达到的要求就恰是编号不大于 n 的各项。在整个历程中，已达到的要求从此总能保留，仍有要求始终达不到。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X : 𝒰) (experiencedImprovement, steadfastResolve, reasonToHope : X ⟶ Prop) . (∀(x : X) . experiencedImprovement(x) ⟶ steadfastResolve(x)) ⟶ (∀(x : X) . experiencedImprovement(x) ⟶ steadfastResolve(x) ⟶ reasonToHope(x)) ⟶ ∀(x : X) . experiencedImprovement(x) ⟶ steadfastResolve(x) ∧ reasonToHope(x)
+~~~
+
+**现行回译**　若经考验的进步使主体认识到坚持的决心，而这些又给他继续进步的希望，则他既认识到这种决心，也有理由怀抱希望。
 
 ### 0471
 
@@ -281,7 +293,13 @@
 
 **G03-070　有差异**　按 response 定义，法则方案一旦不合规，实际动机会改为质料。末句应说法则方案仍有不合规例，不能称其出于法则动机。
 
-**现行回译**　可以有两套方案。诉诸法则的方案有一次回应具道德价值，也有一次没能合规。诉诸利益的方案每次都合规，却无一次具这种价值。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X : 𝒰) (observation, showsReceptivity, provesImprovement : X ⟶ Prop) . (∀(x : X) . observation(x) ⟶ showsReceptivity(x)) ⟶ (∀(x : X) . observation(x) ⟶ ¬provesImprovement(x)) ⟶ (∃(x : X) . observation(x)) ⟶ ∃(x : X) . showsReceptivity(x) ∧ ¬provesImprovement(x)
+~~~
+
+**现行回译**　若这里的观察显示人能感受这种动因，尚未证实道德改善的效果，则有这样的观察时就有感受力的证据，而不能凭它证实改善。
 
 ### 0481
 
@@ -295,7 +313,13 @@
 
 **G03-150　有差异**　公式要求初期两历程逐步为同一行为。合规且同有求福动机仍容许一方兼有形式动机，未保证完整动机相同，宜补明初期行为逐项相同。
 
-**现行回译**　任给一段正的初期长度，都可有两条始终合规的历程，初期每一步的行为逐项相同，动机都包含求福。一条从紧接着的那一步起始终具道德价值，另一条始终达不到这样的阶段。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X : 𝒰) (lastingAndExact, pureMoralInterest, merelyByGain : X ⟶ Prop) . (∀(x : X) . lastingAndExact(x) ⟶ pureMoralInterest(x)) ⟶ (∀(x : X) . merelyByGain(x) ⟶ ¬pureMoralInterest(x)) ⟶ ∀(x : X) . merelyByGain(x) ⟶ ¬lastingAndExact(x)
+~~~
+
+**现行回译**　若持久而准确的遵循要求纯粹道德兴趣，单凭利益的行为又没有这项兴趣，则单凭利益达不到这里所要求的遵循。
 
 ### 0482
 
@@ -309,7 +333,13 @@
 
 **G03-119　有差异**　公式要求第一人自第零步起每步都有道德价值。回译只给出早期有价值及后来稳定，容许中途间断，应改为一人自始至终出于义务。
 
-**现行回译**　任给练习集和有限考察期，两名学生都可爱好作判断且逐例评对，考察期内的行为完全相同且都有道德价值，毕生合规表现也相同。其中一人从第零步起每次行动都有道德价值，另一人却从未达到此后每次都有道德价值的状态。这些观察条件决定不了以后能否稳定做到这一点。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X : 𝒰) (exercise, distinguishesPurity, groundsHopeOfLastingImpression : X ⟶ Prop) . (∀(x : X) . exercise(x) ⟶ distinguishesPurity(x)) ⟶ (∀(x : X) . exercise(x) ⟶ distinguishesPurity(x) ⟶ groundsHopeOfLastingImpression(x)) ⟶ ∀(x : X) . exercise(x) ⟶ groundsHopeOfLastingImpression(x)
+~~~
+
+**现行回译**　若反复练习使人分辨行为动因的纯粹性，而这样练习和分辨使人有理由期待持久印象，那么这种练习给出上述期待的根据。
 
 ## 康德《判断力批判》
 
@@ -1563,7 +1593,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G19-164　有差异**　公式先假定两列双向平行，且要求只在所选左值的重现处按指定真假标记，其他各处均为假。回译仅说固定一对、同值同标，漏掉平行前提和其他值的限制。
 
-**现行回译**　设两列成分双向平行。任选一次 i 和两项判断 u、v，可给左右两列各设一种用途标记，同列同值同标。在左值等于第 i 次左值的各次，两标记分别按 u、v 取真值，其余各次两标记都为假。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(E, A, B : 𝒰) (l : E → A) (r : E → B) . ParallelComponents(l, r) ⟶ (∀(i : E) . (λ(j : E) . l(j) = l(i)) = (λ(j : E) . r(j) = r(i)))
+~~~
+
+**现行回译**　若两列成分相随重现，则固定一次体验后，其左列成分再现的全部场合同右列成分再现的全部场合构成同一个类。
 
 ## 麦克法兰
 

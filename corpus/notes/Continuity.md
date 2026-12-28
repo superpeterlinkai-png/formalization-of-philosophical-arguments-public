@@ -39,7 +39,7 @@
 
 [第 511–512 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0046/LOG_0044.pdf#page=32>)把 X 中表外一点写成一条基本列的极限，换成与它相属的表内基本列，送到 S，取 M 中相应的极限。还要检查换一条趋近它的列会不会改变结果，反过来能不能得到每个点，两个表外点的先后有没有保住。他用 §10 的相属关系和几条命题来办。
 
-形式证明在这一步采用[第 99 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=111>)的边界，借已证的 [cantorTest](../PhilosophyLean/FregeRussellBooks.lean#L9583)换一种取法。给左列一点 x，抄下表里严格先于 x 的全部号，把右表同号各项收入一类，取其上边界 y。这样得到的 y 所在位置可由原来的号码认出。
+形式证明在这一步采用[第 99 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=111>)的边界，借已证的 [cantorTest](../PhilosophyLean/FregeRussellBooks.lean#L9705)换一种取法。给左列一点 x，抄下表里严格先于 x 的全部号，把右表同号各项收入一类，取其上边界 y。这样得到的 y 所在位置可由原来的号码认出。
 
 * 若左表某项先于 x，中间还夹着一项表中点。右表对应的前一项就在这类的某项以前，因此严格早于 y。
 * 若右表某项早于 y，它按边界的定义必早于该类某项。两张表的对应把这一步带回左边，得它早于 x。
@@ -81,4 +81,4 @@ F 外的另一个点  s                也早于 z
                s 与所有自然数都不可比
 `
 
-严格偏序中 z 是唯一的共同后项，当然也是极小的一个。可 s 早于 z，没有一个 F 项在 s 后面。于是[`branched` 和 `fork`](checks/Cantor.lean#L680) 将两种读法分开。第 99 页转到系列时，[`sequentLimit`](../PhilosophyLean/FregeRussellBooks.lean#L9191) 已能接上两套定义。第 70 页若把「项」解作比关系场更广的背景项，另有一个空类与孤立点的差别，见 `isolated`。只谈在场项时宜略去后一个例子。
+严格偏序中 z 是唯一的共同后项，当然也是极小的一个。可 s 早于 z，没有一个 F 项在 s 后面。于是[`branched` 和 `fork`](checks/Cantor.lean#L680) 将两种读法分开。第 99 页转到系列时，[`sequentLimit`](../PhilosophyLean/FregeRussellBooks.lean#L9313) 已能接上两套定义。第 70 页若把「项」解作比关系场更广的背景项，另有一个空类与孤立点的差别，见 `isolated`。只谈在场项时宜略去后一个例子。

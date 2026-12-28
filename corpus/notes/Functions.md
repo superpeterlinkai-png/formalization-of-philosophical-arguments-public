@@ -1,20 +1,20 @@
 # 罗素的归纳证明与命题函数的范围
 
-[罗素章](../systems/Russell.md) · [九个个体与无穷公理](Infinity.md) · [基本命题](../PhilosophyLean/FregeRussellBooks.lean#L1214) · [补证与反例](checks/Functions.lean)
+[罗素章](../systems/Russell.md) · [九个个体与无穷公理](Infinity.md) · [基本命题](../PhilosophyLean/FregeRussellBooks.lean#L1225) · [补证与反例](checks/Functions.lean)
 
 [《数学哲学导论》第 185 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=197>)重新用到零的后裔。一个数要在其中，就得属于每一个含零且对后继封闭的类。规定这些类的命题函数容许取到哪一层，直接影响归纳能用到的性质。
 
-先看[第 183–184 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=195>)为什么连类也要重讲。一个人和只有一个人的类，在算术中的用处很不一样。若把一类东西当作一堆，单件堆和那件东西有什么区别？一件东西也没有的那一类又怎样堆？罗素想使数学里关于类的句子都有着落，同时给「世界里还有类这种东西吗」留下判断余地。
+在[第 183–184 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=195>)，罗素说明把类当作一堆东西所遇到的困难。空类没有东西可堆。对只含一个成员的类，也很难据此说明类同这个成员的区别。罗素希望给出数学中关于类的命题的解释，同时保留对类本身是否存在的判断。
 
 [第 184–185 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=196>)陆续开出五项要求。由命题函数定出类，成员相同就定出同一个类，成员不同就分出两类。还能谈类的类，否则连从 n 项里每次选 m 项所得的各种组合都不便说。要让「这类是自己的一员」和「这类并非自己的一员」都没有意义。最后，须能谈某一类型的对象所组成的所有类。第四项约束哪些表达式有意义。把第一句编成假、把第二句编成真，会直接失去这一项。本项目在固定底域 A 上用 A → Prop 表示成员条件。一般的 P : A → Prop 要的是一个 A，P 自己没有拿到那个位置。这样局部限制应用，并未重建书中关于有意义的全部规则。
 
 ## 同外延的代表与函数的层次
 
-[第 187 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=199>)把「K 适用于表达式 P」改成「有一个与 P 处处等值的表达式 d，K 适用于 d」。同外延的 P 和 Q 有完全一样的代表。原来我信一个表述，未必相信另一表述，改问后就同得一个回答。[`least`](../PhilosophyLean/FregeRussellBooks.lean#L12278) 证明若输入和代表在同一范围内，这是把 K 扩到可自由作同外延替换所须的最小一步。
+[第 187 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=199>)把「K 适用于表达式 P」改成「有一个与 P 处处等值的表达式 d，K 适用于 d」。同外延的 P 和 Q 有完全一样的代表。原来我信一个表述，未必相信另一表述，改问后就同得一个回答。[`least`](../PhilosophyLean/FregeRussellBooks.lean#L12425) 证明若输入和代表在同一范围内，这是把 K 扩到可自由作同外延替换所须的最小一步。
 
 现在要给 d 一个范围。同一个人 a，可以问他是军人吗，可以问他是否具备某一整批品性。用遍及一批函数的断言来造关于 a 的新函数，会再升一层。[第 190–191 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=202>)说把范围开到第 n 层也只能应付有限多层。罗素要求选定某一层 τ，往后无论给来哪一个关于 a 的函数，都有 τ 层里的一个与它形式等值。这里「有一个层次」放在「任意函数」外面。若可每次另选一层，把函数自己交回去固然容易，却没有给先前那个 d 找到统一范围。
 
-在 [`Reducible`](../PhilosophyLean/FregeRussellBooks.lean#L1215) 中已给代表集 D 和满足关系 sat。要检验的是
+在 [`Reducible`](../PhilosophyLean/FregeRussellBooks.lean#L1226) 中已给代表集 D 和满足关系 sat。要检验的是
 
 > 对每个 P，都有某个 d 属于 D，使得对每个 x，sat(d,x) 当且仅当 P(x)。
 
@@ -85,7 +85,7 @@ a₀ → a₁ → a₂ → ⋯
 
 ## 实变项 y 与个体存在的推导
 
-[《数学哲学导论》第 204 页注 43](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=216>) 有一个更早就得作的决定。可否从逻辑推出至少有一个个体？罗素指向自己同怀特海合著的《数学原理》。把[卷一初版，第 231 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_231>)翻开，先读 `*24·03`。在类名前所写的「∃!α」，展开是有 x 满足 x ∈ α。感叹号没有要求成员唯一。第 239 页的 V 是所论类型的全类。「∃!V」只求一员。
+[《数学哲学导论》第 203 页脚注，电子本注 43](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=215>) 中，罗素指出他和怀特海在《数学原理》中采用的原始命题容许推出至少有一个个体。把[卷一初版，第 231 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_231>)翻开，先读 `*24·03`。在类名前所写的「∃!α」，展开是有 x 满足 x ∈ α。感叹号没有要求成员唯一。第 239 页的 V 是所论类型的全类。「∃!V」只求一员。
 
 [初版影印，第 239 页，扫描第 261 幅](<https://commons.wikimedia.org/wiki/File:Russell,_Whitehead_-_Principia_Mathematica,_vol._I,_1910.djvu?page=261>) 的说明和[二版第 226 页](<https://archive.org/download/dli.ernet.247278/247278-Principia%20Mathematica%20Vol%201_text.pdf#page=273>) 都把读者带回 `*22·351`。这里还可对照第 231 页 `*24·1` 右侧所标的依据。[古登堡转录本第 239 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_239>) 说明段作 `*23·351`，点进去转到[关系的补，第 226 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_226>)。此处从纸本回到[类的补，第 220 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_220>)。这处数字差异属于此次核对的电子转录，不能用来说明两版间有理论变化。
 

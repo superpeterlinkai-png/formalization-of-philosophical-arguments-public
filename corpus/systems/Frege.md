@@ -57,13 +57,13 @@
 
 ## 《概念文字》第三部分的系列与跟随
 
-[§23](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=66>)先把研究从直观熟悉的数列引到一般的系列。[§§24–26](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=68>)说，一项性质沿关系遗传，意思是有这种性质的项经这个关系引到的每一项也有这种性质。第 58 页令 Λ(M,N) 表示 N 是 M 的孩子。「是人」沿 Λ 遗传，就说人的孩子也是人。要说 y 在这系列中跟随 x，还须看 x 的所有孩子都具有的每一项遗传性质，y 是否也都具有。故每个孩子都跟随亲本。若[同一亲本有两个不同的孩子](../PhilosophyLean/FregeRussellBooks.lean#L2321)，跟随在这里便有了分枝。第 62 页注以家谱说明这一点，还说到几条路汇合以及绕回原项的情形。
+[§23](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=66>)先把研究从直观熟悉的数列引到一般的系列。[§§24–26](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=68>)说，一项性质沿关系遗传，意思是有这种性质的项经这个关系引到的每一项也有这种性质。第 58 页令 Λ(M,N) 表示 N 是 M 的孩子。「是人」沿 Λ 遗传，就说人的孩子也是人。要说 y 在这系列中跟随 x，还须看 x 的所有孩子都具有的每一项遗传性质，y 是否也都具有。故每个孩子都跟随亲本。若[同一亲本有两个不同的孩子](../PhilosophyLean/FregeRussellBooks.lean#L2364)，跟随在这里便有了分枝。第 62 页注以家谱说明这一点，还说到几条路汇合以及绕回原项的情形。
 
-弗雷格在跟随的定义里从 x 的全部直接后项起算。若改从 x 本身起算，就连没有后项的 x 自己也算跟随 x。在今天的写法里，[跟随](../PhilosophyLean/FregeRussellBooks.lean#L4272)等价于存在一条从 x 到 y 且至少走一步的有限路径。已有路径时，沿路径逐步传递性质。由所有性质反过来证明有路径时，把「从 x 走至少一步能到这里」本身取作一项性质。这项说明已借用自然数来数步数。
+弗雷格在跟随的定义里从 x 的全部直接后项起算。若改从 x 本身起算，就连没有后项的 x 自己也算跟随 x。在今天的写法里，[跟随](../PhilosophyLean/FregeRussellBooks.lean#L4315)等价于存在一条从 x 到 y 且至少走一步的有限路径。已有路径时，沿路径逐步传递性质。由所有性质反过来证明有路径时，把「从 x 走至少一步能到这里」本身取作一项性质。这项说明已借用自然数来数步数。
 
-[第 64 页的式 81](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=75>)允许从 x 有性质 F、F 遗传和 y 跟随 x 推到 y 有 F。遗传性先保证 x 的每个直接后项都有 F。把前面的亲子关系代入，便从人的孩子都是人推到[人的每个后代都是人](../PhilosophyLean/FregeRussellBooks.lean#L5773)。弗雷格在这里另用了一堆豆子。每次所剩的恰好少一颗豆，此外一无所有。把这一堆豆子逐颗列出，[拿走表首的一颗](../PhilosophyLean/FregeRussellBooks.lean#L5756)，再对余表照做。这样可以一直取到[只剩一颗](../PhilosophyLean/FregeRussellBooks.lean#L5783)。若起初是一堆，每次取走一颗还算一堆，就会把「是堆」[传到只剩一颗，甚至一颗不剩的情形](../PhilosophyLean/FregeRussellBooks.lean#L5807)。弗雷格指出「堆」这个概念含混，有时连 F(z) 都无从判定，把它当作已经给出且会遗传的性质，正是这次推理的难处。
+[第 64 页的式 81](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=75>)允许从 x 有性质 F、F 遗传和 y 跟随 x 推到 y 有 F。遗传性先保证 x 的每个直接后项都有 F。把前面的亲子关系代入，便从人的孩子都是人推到[人的每个后代都是人](../PhilosophyLean/FregeRussellBooks.lean#L5841)。弗雷格在这里另用了一堆豆子。每次所剩的恰好少一颗豆，此外一无所有。把这一堆豆子逐颗列出，[拿走表首的一颗](../PhilosophyLean/FregeRussellBooks.lean#L5824)，再对余表照做。这样可以一直取到[只剩一颗](../PhilosophyLean/FregeRussellBooks.lean#L5851)。若起初是一堆，每次取走一颗还算一堆，就会把「是堆」[传到只剩一颗，甚至一颗不剩的情形](../PhilosophyLean/FregeRussellBooks.lean#L5875)。弗雷格指出「堆」这个概念含混，有时连 F(z) 都无从判定，把它当作已经给出且会遗传的性质，正是这次推理的难处。
 
-[第 86–87 页的式 133](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=97>)另有一项条件。每项至多引向一个直接后项。设 m、y 都跟随 x，[末项](../PhilosophyLean/FregeRussellBooks.lean#L7039)说，若 m 不跟随 y，则 y 属于从 m 开始的系列。把书中定义的两条条件[换序](../PhilosophyLean/FregeRussellBooks.lean#L7047)，再展开这个包括 m 自身的系列，就得到[1884 年的读法](../PhilosophyLean/FregeRussellBooks.lean#L7057)。y 或在 m 之前，或等于 m，或在 m 之后。若有环，几种情形可同时成立。另有一条[直接证明](../PhilosophyLean/FregeRussellBooks.lean#L1738)，固定 y，把三种情形合成的整个条件沿系列传到 m。
+[第 86–87 页的式 133](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=97>)另有一项条件。每项至多引向一个直接后项。设 m、y 都跟随 x，[末项](../PhilosophyLean/FregeRussellBooks.lean#L7135)说，若 m 不跟随 y，则 y 属于从 m 开始的系列。把书中定义的两条条件[换序](../PhilosophyLean/FregeRussellBooks.lean#L7143)，再展开这个包括 m 自身的系列，就得到[1884 年的读法](../PhilosophyLean/FregeRussellBooks.lean#L7153)。y 或在 m 之前，或等于 m，或在 m 之后。若有环，几种情形可同时成立。另有一条[直接证明](../PhilosophyLean/FregeRussellBooks.lean#L1749)，固定 y，把三种情形合成的整个条件沿系列传到 m。
 
 这里还须分清推演中写的是哪一式。式 27 是「给 a 就有 a」，式 42 在这整句外面加两重否定。两式都可证，若一概译成 Lean 的命题，借命题外延性可以由两式等价得到命题相等。原书各自据哪几行推出，须再查纸上的式子。[逐式读本](../notes/Replay-lines.md)把 133 行的原页、转写、前提与中文说明放到一起。[另一套推演](../notes/Replay.lean#L41)保留条件、否定和两种全称的构造，再读回通常的命题。读到式 75，两个凹口里先写哪一个字母关系到各自管到哪里。把这一行同上方重印的定义、后面三次应用对看，才能分出初印的字形和推理所需的读法，见[原页校记](../notes/Replay.md)。
 
@@ -81,9 +81,9 @@
 
 [埃尔德曼本第 363 页](<https://archive.org/download/operaphilosophic00leibuoft/operaphilosophic00leibuoft.pdf#page=405>) 正是弗雷格所注的页码。莱布尼茨的列式用一道上括线标出右边的一和一，下一道在下面，把左边的二和一合起来。两次替换各用到哪两个数，图上看得很清楚。要是把加法给为一个二元运算，两种分组何以同值，图里还没有给出证明。弗雷格的连续等式略去了旁图，他补的圆括号让这一步成了可以单提出来查的一个等式。
 
-[§6，第 8 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=31>)接着引格拉斯曼的规定。给定基本列中的 a 和 b，所谓和 a＋b 就是满足 a＋(b＋e)＝a＋b＋e 的那一项，e 是正单位。弗雷格说，若不懂 a＋b，也无法懂左边的 a＋(b＋e)。改读成规定整个加法，还要证明所求的和存在且唯一。[格拉斯曼 1861 年本](../notes/Frege-editions.md)第 3 页已规定加正单位往哪边走，随后才到第 4 页的递推式。只看从正单位往前的一段，以 0 为正单位的下标，[每一行都从 f(a,0) 开始逐次向前](../PhilosophyLean/FregeRussellBooks.lean#L1709)。按第 3 页的规定，f(a,0) 是 a 的后继，由此给出[存在和唯一的证明](../PhilosophyLean/FregeRussellBooks.lean#L1721)。沿着基本列再往回看，第 5 页还证明了给第二项加负单位等于给和加负单位。
+[§6，第 8 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=31>)接着引格拉斯曼的规定。给定基本列中的 a 和 b，所谓和 a＋b 就是满足 a＋(b＋e)＝a＋b＋e 的那一项，e 是正单位。弗雷格说，若不懂 a＋b，也无法懂左边的 a＋(b＋e)。改读成规定整个加法，还要证明所求的和存在且唯一。[格拉斯曼 1861 年本](../notes/Frege-editions.md)第 3 页已规定加正单位往哪边走，随后才到第 4 页的递推式。只看从正单位往前的一段，以 0 为正单位的下标，[每一行都从 f(a,0) 开始逐次向前](../PhilosophyLean/FregeRussellBooks.lean#L1720)。按第 3 页的规定，f(a,0) 是 a 的后继，由此给出[存在和唯一的证明](../PhilosophyLean/FregeRussellBooks.lean#L1732)。沿着基本列再往回看，第 5 页还证明了给第二项加负单位等于给和加负单位。
 
-这一例也说明弗雷格为何在 §3 特别写到定义所需的根据。按我们的写法，[引进定义所据的证明](../PhilosophyLean/FregeRussellBooks.lean#L1672)同按定义展开后所得判断的证明一起列出。逐步回查，会在两边都[追到初始真理](../PhilosophyLean/FregeRussellBooks.lean#L1627)。若这一份证明只据逻辑律，就已有[一份全凭一般律的证明](../PhilosophyLean/FregeRussellBooks.lean#L61)。[后天真理所需的条件](../PhilosophyLean/FregeRussellBooks.lean#L77)还要看其他证明。它的[每份证明](../notes/checks/Frege.lean#L36)都须有一路追到个别事实，各份证明所用的事实还可以不同。
+这一例也说明弗雷格为何在 §3 特别写到定义所需的根据。按我们的写法，[引进定义所据的证明](../PhilosophyLean/FregeRussellBooks.lean#L1683)同按定义展开后所得判断的证明一起列出。逐步回查，会在两边都[追到初始真理](../PhilosophyLean/FregeRussellBooks.lean#L1638)。若这一份证明只据逻辑律，就已有[一份全凭一般律的证明](../PhilosophyLean/FregeRussellBooks.lean#L61)。[后天真理所需的条件](../PhilosophyLean/FregeRussellBooks.lean#L77)还要看其他证明。它的[每份证明](../notes/checks/Frege.lean#L36)都须有一路追到个别事实，各份证明所用的事实还可以不同。
 
 [§§7–10](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=32>)讨论穆勒把观察所得放在证明的什么地方。弗雷格问，若三的定义还断言某些物件可拆作两个和一个，莱布尼茨刚才那份证明究竟在哪一步需要这项事实？钟响三下，方程有三种解法，都可以说三。再看五个体积单位的液体和两个体积单位的液体混合，所得是否还占七个单位，还得查混合时体积有无变化。这里观察所要保证的是这次应用。若反过来从许多次应用归纳出加法律，弗雷格还担心，衡量这些例证使结论多么可信时，概率论已经用到了算术。
 
@@ -93,23 +93,23 @@
 
 [§26](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)举北海为例，说明我们在划分时有选择的余地，所作判断却仍可客观地成立。我们可以约定把地球上哪一片水面叫作北海。划定之后，关于北海面积的判断就有了可以核查的内容。若重划界线，改变的是判断所说的事，原先那个判断的真假照旧。弗雷格所说的客观性，指独立于各人的感觉、直观和表象。他还特意把理性留在这个说明之内。
 
-[§29，第 40 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=63>)拿「梭伦有智慧」「泰勒斯有智慧」试着合说「梭伦和泰勒斯有智慧」。把「有智慧」换成「一」，便没法这样合说。若「一」也只须逐件看有没有某项性质，单取这两人中的任一人都数得一，两人也就[都有那项性质](../PhilosophyLean/FregeRussellBooks.lean#L2337)，合起来数却得二。§31 转到一只狗。咬它的是[一只较大的狗](../PhilosophyLean/FregeRussellBooks.lean#L7691)，它追的是一只猫。它分得出各个对象，有没有意识到这两件事里「一」所说的共同之处，弗雷格觉得不大可能。
+[§29，第 40 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=63>)拿「梭伦有智慧」「泰勒斯有智慧」试着合说「梭伦和泰勒斯有智慧」。把「有智慧」换成「一」，便没法这样合说。若「一」也只须逐件看有没有某项性质，单取这两人中的任一人都数得一，两人也就[都有那项性质](../PhilosophyLean/FregeRussellBooks.lean#L2380)，合起来数却得二。§31 转到一只狗。咬它的是[一只较大的狗](../PhilosophyLean/FregeRussellBooks.lean#L7787)，它追的是一只猫。它分得出各个对象，有没有意识到这两件事里「一」所说的共同之处，弗雷格觉得不大可能。
 
-[§§34–39](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)再从「单位」本身来看。撇开白猫和黑猫的毛色，可以得到一个共同的概念「猫」。[两只猫](../PhilosophyLean/FregeRussellBooks.lean#L2367)仍各有其色。若把所数的对象也认作完全同一，就失去了复数。又如德文 und，先叫 u、n、d 各为一个单位，再从「一个单位和一个单位和一个单位」转写为 1＋1＋1，「单位」这个概念词已换成数一的专名。
+[§§34–39](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)再从「单位」本身来看。撇开白猫和黑猫的毛色，可以得到一个共同的概念「猫」。[两只猫](../PhilosophyLean/FregeRussellBooks.lean#L2410)仍各有其色。若把所数的对象也认作完全同一，就失去了复数。又如德文 und，先叫 u、n、d 各为一个单位，再从「一个单位和一个单位和一个单位」转写为 1＋1＋1，「单位」这个概念词已换成数一的专名。
 
-[第 49 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=72>)按杰文斯的做法给一添上不同数目的撇号。由 1′、1″、1‴ 组成的三项中，[取去 1″ 和 1‴](../PhilosophyLean/FregeRussellBooks.lean#L2981)只留一项。换成同样是二的 1⁗ 和带五撇的一，原来的三项却一项也取不走。若一条方程有[二、五、四这三个根](../PhilosophyLean/FregeRussellBooks.lean#L3002)，分别拿这三个根来填三个加项，和就是十一。第 55 页引施罗德，逐项画一个 1，画到下一项时在中间写个加号，免得 111 被读作一百一十一。[逐项记录](../PhilosophyLean/FregeRussellBooks.lean#L2946)还须保证一件不漏，一件不重。§44 以地球的两极说明列尽的要求。北极、南极不同，都是极，还得有[凡是极都在两者之中](../PhilosophyLean/FregeRussellBooks.lean#L3058)这件事，才好说恰有两个。
+[第 49 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=72>)按杰文斯的做法给一添上不同数目的撇号。由 1′、1″、1‴ 组成的三项中，[取去 1″ 和 1‴](../PhilosophyLean/FregeRussellBooks.lean#L3024)只留一项。换成同样是二的 1⁗ 和带五撇的一，原来的三项却一项也取不走。若一条方程有[二、五、四这三个根](../PhilosophyLean/FregeRussellBooks.lean#L3045)，分别拿这三个根来填三个加项，和就是十一。第 55 页引施罗德，逐项画一个 1，画到下一项时在中间写个加号，免得 111 被读作一百一十一。[逐项记录](../PhilosophyLean/FregeRussellBooks.lean#L2989)还须保证一件不漏，一件不重。§44 以地球的两极说明列尽的要求。北极、南极不同，都是极，还得有[凡是极都在两者之中](../PhilosophyLean/FregeRussellBooks.lean#L3101)这件事，才好说恰有两个。
 
 ## 「数目陈述包含对一个概念的断定」
 
 [§46，第 59–60 页](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)回到判断。面对同一片树木可以说「这是一丛树」，也可以说「这是五棵树」。从丛改数棵，换了概念。再看「金星有零颗卫星」。既没有一颗卫星，也没有一群卫星可以充当这里谈论的东西。「金星的卫星」这个概念却是确定的，说的正是它下面一个对象也没有。又如说皇帝的车由四匹马拉，计数时得用「拉皇帝的车的马」这个概念。弗雷格把这里的所得写成「数目陈述包含对一个概念的断定」。
 
-说到德意志帝国的国民，数目年年有变，「国民」的标志却还可以照旧。弗雷格把「a 是德意志帝国的国民」换成「a 属于德意志帝国」。后一句通常指眼下这一刻，时间已在所用概念之内。[membershipChange](../PhilosophyLean/FregeRussellBooks.lean#L3120) 比较两个时点，人数若有出入，总有人在两时点的归属不同。若说的是「柏林时间 1883 年年初属于德意志帝国的人」，无论何时再说，所指总是那个时点。[membershipAtTheTurnOf1883](../PhilosophyLean/FregeRussellBooks.lean#L3132) 固定这个时刻，逐人所作的判断相合，数也就不变。
+说到德意志帝国的国民，数目年年有变，「国民」的标志却还可以照旧。弗雷格把「a 是德意志帝国的国民」换成「a 属于德意志帝国」。后一句通常指眼下这一刻，时间已在所用概念之内。[membershipChange](../PhilosophyLean/FregeRussellBooks.lean#L3163) 比较两个时点，人数若有出入，总有人在两时点的归属不同。若说的是「柏林时间 1883 年年初属于德意志帝国的人」，无论何时再说，所指总是那个时点。[membershipAtTheTurnOf1883](../PhilosophyLean/FregeRussellBooks.lean#L3175) 固定这个时刻，逐人所作的判断相合，数也就不变。
 
-[§53 第 64 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=87>)先说「直角」是「直角三角形」的标志，落在这个概念下的三角形都各有直角。继而把「直角」「直线边」「等边」放在一起，断定这样的三角形一个也没有。这里所得为零的是[合起来的概念](../notes/checks/Frege.lean#L161)。至于这个断定的根据，[zeroRightEquilateralTriangles](../PhilosophyLean/FregeRussellBooks.lean#L3183) 明列了直线边三角形的内角和以及等边三角形的三个角相等这两件事。§54 用概念说明单位。按字母数 Zahl 得四个，按音节数只有一个。Z 同 a 区分开来，每个仍是这个词的字母。把这个音节再截为两段，所得却都不再是这个词的音节。说「木星有四颗卫星」也是这样，单位相同，指每次都照「木星的卫星」这个概念数。彼此可区别的则是所数的天体。
+[§53 第 64 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=87>)先说「直角」是「直角三角形」的标志，落在这个概念下的三角形都各有直角。继而把「直角」「直线边」「等边」放在一起，断定这样的三角形一个也没有。这里所得为零的是[合起来的概念](../notes/checks/Frege.lean#L161)。至于这个断定的根据，[zeroRightEquilateralTriangles](../PhilosophyLean/FregeRussellBooks.lean#L3226) 明列了直线边三角形的内角和以及等边三角形的三个角相等这两件事。§54 用概念说明单位。按字母数 Zahl 得四个，按音节数只有一个。Z 同 a 区分开来，每个仍是这个词的字母。把这个音节再截为两段，所得却都不再是这个词的音节。说「木星有四颗卫星」也是这样，单位相同，指每次都照「木星的卫星」这个概念数。彼此可区别的则是所数的天体。
 
 在 §§55–56，弗雷格试把一种说法接到莱布尼茨的定义之前。说 F 所得的数是零，就是对任一 a，a 都不落在 F 下。说 F 所得的数是一，就是前一句不成立，而且凡落在 F 下的 a、b 都是同一对象。再说 F 所得的数是 n＋1，就是能在 F 下取出一个对象，除去这个对象以后所得的数是 n。这样能逐句解说一加一、一加一加一，任意的「n 是 F 所得的数」却还待说明。凭这几条规定，连恺撒是不是数都无从决定。若 a、b 都是 F 所得的数，也还得证明 a＝b，才好用定冠词说「属于 F 的那个数」。
 
-[clausesForSuccessiveNumerals](../PhilosophyLean/FregeRussellBooks.lean#L3861) 把这次尝试能走到的地方写出来。先取「F 所得的数是零」这整个句子，逐次把「是下一个数」展开成「取出一个对象，余下所得是前一个数」。每个写出了的数词都能这样展开。要把其中的数词单独拿出来用，还须明白哪些判断能让我们再认这个数。到 §73 有了等数的判准，[numericalAttributionIsSingleValued](../PhilosophyLean/FregeRussellBooks.lean#L154) 就可令判准两边的概念同取 F。F 与自身等数，若 a、b 都是 F 的数，就有 a＝b。至于每个 F 都有数，这一步还用作前提。
+[clausesForSuccessiveNumerals](../PhilosophyLean/FregeRussellBooks.lean#L3904) 把这次尝试能走到的地方写出来。先取「F 所得的数是零」这整个句子，逐次把「是下一个数」展开成「取出一个对象，余下所得是前一个数」。每个写出了的数词都能这样展开。要把其中的数词单独拿出来用，还须明白哪些判断能让我们再认这个数。到 §73 有了等数的判准，[numericalAttributionIsSingleValued](../PhilosophyLean/FregeRussellBooks.lean#L154) 就可令判准两边的概念同取 F。F 与自身等数，若 a、b 都是 F 的数，就有 a＝b。至于每个 F 都有数，这一步还用作前提。
 
 §57 回头解释 §46 为什么说「包含」。以 F 为主词时，零只是「所得的数是零」这个谓词的一部分。把木星的例句改写成「木星的卫星数是四」，这里的「是」读作「等于」。左边的名称同「四」指同一个对象。到 [§58 第 70 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=93>)，看着印出的 Gold，字样可以完全不变，用上「Gold 的字母」这个概念就数得四。骰子上的四点太相像，概念在计数中的作用反而容易漏看。[四个字母和骰面上的四点](../notes/checks/Frege.lean#L192)还能逐一相配。
 
@@ -117,19 +117,19 @@
 
 [§62](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)问，没有数的表象或直观，数又怎样给我们？既然数词要指一个独立对象，就须能在另一种给法中重认它。弗雷格要求用别的话交代「属于 F 的数等于属于 G 的数」，改说时不用「属于 F 的数」这一表达。§63 引休谟所说的一一对应。原有的同一关系已经可用，待说明的是能够出现在等号两边的数。
 
-[§§64–65](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)先用几何作示范。把「直线 a 平行于直线 b」改读成「a 的方向同 b 的方向相同」，原来由「平行」一词表达的特殊内容分到了等号两边。这里平行包括重合。若想凭方向相等证明平行于同一条直线的两条直线彼此平行，论证就走了圈。在[第 75 页的假设](../PhilosophyLean/FregeRussellBooks.lean#L3991)里，a、b 都平行于 c 却不彼此平行。这时若能把平行改写成方向相等，a、b 的方向各等于 c 的方向，彼此便须相等，由此又得 a 平行于 b，同假设抵触。§65 据莱布尼茨的保真替换要求再规定，以后引进关于方向的其他判断，也要使平行线的方向彼此可替换。
+[§§64–65](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)先用几何作示范。把「直线 a 平行于直线 b」改读成「a 的方向同 b 的方向相同」，原来由「平行」一词表达的特殊内容分到了等号两边。这里平行包括重合。若想凭方向相等证明平行于同一条直线的两条直线彼此平行，论证就走了圈。在[第 75 页的假设](../PhilosophyLean/FregeRussellBooks.lean#L4034)里，a、b 都平行于 c 却不彼此平行。这时若能把平行改写成方向相等，a、b 的方向各等于 c 的方向，彼此便须相等，由此又得 a 平行于 b，同假设抵触。§65 据莱布尼茨的保真替换要求再规定，以后引进关于方向的其他判断，也要使平行线的方向彼此可替换。
 
-[§§66–67](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)指出，这个判准无从决定英格兰是否就是地轴的方向。两边都给成某条线的方向，才能用平行来判定。若试着先看英格兰是不是方向，就得先知道它是否等于某条线的方向。把这一步[写进判准](../PhilosophyLean/FregeRussellBooks.lean#L4033)，便又在右边碰到同样的判断，一边写一个方向，另一边写的是用别种方式给出的对象。若改按引进一个名字的方式判定，又把给出对象的方式当成了对象的一项性质。等式的用处恰恰在于同一对象可以有不同给法。
+[§§66–67](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)指出，这个判准无从决定英格兰是否就是地轴的方向。两边都给成某条线的方向，才能用平行来判定。若试着先看英格兰是不是方向，就得先知道它是否等于某条线的方向。把这一步[写进判准](../PhilosophyLean/FregeRussellBooks.lean#L4076)，便又在右边碰到同样的判断，一边写一个方向，另一边写的是用别种方式给出的对象。若改按引进一个名字的方式判定，又把给出对象的方式当成了对象的一项性质。等式的用处恰恰在于同一对象可以有不同给法。
 
 到 [§68](<https://www.gutenberg.org/cache/epub/48312/pg48312.txt>)，弗雷格才换用概念外延。把 a 的方向定义为「平行于 a 的直线」这一概念的外延。若 a、b 平行，平行于其中一条的线也平行于另一条，两个外延就相同。若两个外延相同，a 与自己平行，故也同 b 平行。把直线换成概念，把平行换成等数，就得到书中给数下的定义。
 
 ## 等数、属于概念的数与数列中的跟随
 
-§56 说，依照逐句给数词作解释的办法，判定不了恺撒是不是某个概念的数。§107 回顾，同一判断若要有意义，等号一侧按「属于 F 的数」给出而另一侧以别的方式给出的情形也须顾到。[caesarSentences](../PhilosophyLean/FregeRussellBooks.lean#L4045) 在数与所计对象同属一个域的条件下，分别给出两种计数法。专名的所指始终固定。只用数与数的等式、专名与专名的等式及由它们组成的条件句，两种计数所得真值一致，因为数与数的等式都按等数来判定。把「属于 F 的数」同一个指定的专名放在等号两边，按前一种计数二者可指同一对象，按后一种计数该名字却不指任何概念的数。
+§56 说，依照逐句给数词作解释的办法，判定不了恺撒是不是某个概念的数。§107 回顾，同一判断若要有意义，等号一侧按「属于 F 的数」给出而另一侧以别的方式给出的情形也须顾到。[caesarSentences](../PhilosophyLean/FregeRussellBooks.lean#L4088) 在数与所计对象同属一个域的条件下，分别给出两种计数法。专名的所指始终固定。只用数与数的等式、专名与专名的等式及由它们组成的条件句，两种计数所得真值一致，因为数与数的等式都按等数来判定。把「属于 F 的数」同一个指定的专名放在等号两边，按前一种计数二者可指同一对象，按后一种计数该名字却不指任何概念的数。
 
-[§68 第 79–80 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=102>)把属于 F 的数定义为「与 F 等数」这个概念的外延。§§70–72 接着解释等数。侍者在每只盘子右边放一把刀，桌上每把刀也都在一只盘子右边。两边配齐且各有唯一的对应者，就知道刀与盘子一样多，事先无须数出有几把刀。[knivesBesidePlates](../PhilosophyLean/FregeRussellBooks.lean#L4177) 照原句「α 在 A 的右边」，以刀占第一个位置，盘子占第二个位置。换掉两处的对象，保留相同的部分，便得这一关系。再把关系也留作可变的，只要求有一个关系把双方都配全，从任一方看过去又至多配到一个，就无须在等数的定义中提及左右。
+[§68 第 79–80 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=102>)把属于 F 的数定义为「与 F 等数」这个概念的外延。§§70–72 接着解释等数。侍者在每只盘子右边放一把刀，桌上每把刀也都在一只盘子右边。两边配齐且各有唯一的对应者，就知道刀与盘子一样多，事先无须数出有几把刀。[knivesBesidePlates](../PhilosophyLean/FregeRussellBooks.lean#L4220) 照原句「α 在 A 的右边」，以刀占第一个位置，盘子占第二个位置。换掉两处的对象，保留相同的部分，便得这一关系。再把关系也留作可变的，只要求有一个关系把双方都配全，从任一方看过去又至多配到一个，就无须在等数的定义中提及左右。
 
-[§73 第 85–86 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=108>)要证明，若 F 与 G 等数，属于 F 的数就等于属于 G 的数。凡与 F 等数的 H，都可先配到 F，再由 F 配到 G。[middle](../PhilosophyLean/FregeRussellBooks.lean#L4188) 合成两种关系，逐次使用两边的唯一性。这里按书上合成式的写法，不另要求式中的中间项落在 F 下。已知由 H 下的一项配到 F 下的一项，双向唯一就足以确定中间项。把 F、G 间的关系反过来，同样可从 G 配回 F。因此「与 F 等数」和「与 G 等数」有相同的外延。反过来，F 凭同一关系与自身等数，若两个外延相同，F 也必与 G 等数。[fregeCriterion](../PhilosophyLean/FregeRussellBooks.lean#L4209) 用高阶谓词给出这两个方向的证明。
+[§73 第 85–86 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=108>)要证明，若 F 与 G 等数，属于 F 的数就等于属于 G 的数。凡与 F 等数的 H，都可先配到 F，再由 F 配到 G。[middle](../PhilosophyLean/FregeRussellBooks.lean#L4231) 合成两种关系，逐次使用两边的唯一性。这里按书上合成式的写法，不另要求式中的中间项落在 F 下。已知由 H 下的一项配到 F 下的一项，双向唯一就足以确定中间项。把 F、G 间的关系反过来，同样可从 G 配回 F。因此「与 F 等数」和「与 G 等数」有相同的外延。反过来，F 凭同一关系与自身等数，若两个外延相同，F 也必与 G 等数。[fregeCriterion](../PhilosophyLean/FregeRussellBooks.lean#L4252) 用高阶谓词给出这两个方向的证明。
 
 §§74–75 把零定义为属于「不同于自身」的数。一个概念即使没有实例，仍能判定任一对象是否落在它下面。两个概念若都没有实例，以同一关系配它们，两面的覆盖条件就都得到满足。若有一个实例，空的一边便没有东西配给它。[zeroIff](../PhilosophyLean/FregeRussellBooks.lean#L291) 由此证明，一个概念所得的数是零，恰在它没有实例时。[existsIff](../PhilosophyLean/FregeRussellBooks.lean#L323) 把存在判断接到数不为零上，从否定为空到给出实例的方向用了经典推理。
 
@@ -143,9 +143,9 @@
 
 [§107，第 117 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=140>)回顾这一步，明说预设读者已知「概念的外延」指什么，自己也不把引用外延看作有决定意义。§68 的注还试想过直接用「概念」替换「概念的外延」。弗雷格列出两个难处。数本来要作为对象，两个不同的概念也可以同外延。他认为能答复这两点，书中暂且搁置。
 
-按这里的类型分法，给定一个 F，先收集一切与它等数的概念。这一族里至少有 F 自己，各项两两等数，凡是和一项等数的也都收全。反过来，有了[这三项条件](../PhilosophyLean/FregeRussellBooks.lean#L5422)，从中取哪一个概念作 F，也能照 §68 的定义收回这一整族。这样的概念族才是这里说的数外延。要使数能像 §77 中的零那样亲自出现在所数的对象里，可以[给各个数外延配一个对象](../PhilosophyLean/FregeRussellBooks.lean#L1517)，不同的外延配不同的对象。反过来，若已有同域计数，任取对象 a，[汇起以它为数的概念](../PhilosophyLean/FregeRussellBooks.lean#L5386)。以 F 的数作 a，汇得的恰好就是与 F 等数的一族。若别的对象也给出这一族，F 就须以它为数，两对象相同。所以已有的计数恰好也[给每个数外延配了唯一的代表](../PhilosophyLean/FregeRussellBooks.lean#L5411)。
+按这里的类型分法，给定一个 F，先收集一切与它等数的概念。这一族里至少有 F 自己，各项两两等数，凡是和一项等数的也都收全。反过来，有了[这三项条件](../PhilosophyLean/FregeRussellBooks.lean#L5490)，从中取哪一个概念作 F，也能照 §68 的定义收回这一整族。这样的概念族才是这里说的数外延。要使数能像 §77 中的零那样亲自出现在所数的对象里，可以[给各个数外延配一个对象](../PhilosophyLean/FregeRussellBooks.lean#L1528)，不同的外延配不同的对象。反过来，若已有同域计数，任取对象 a，[汇起以它为数的概念](../PhilosophyLean/FregeRussellBooks.lean#L5454)。以 F 的数作 a，汇得的恰好就是与 F 等数的一族。若别的对象也给出这一族，F 就须以它为数，两对象相同。所以已有的计数恰好也[给每个数外延配了唯一的代表](../PhilosophyLean/FregeRussellBooks.lean#L5479)。
 
-在我们的构造中，先有一条具备起点、单射后继和归纳性质的列，起点没有直接前项。[一种取法](../PhilosophyLean/FregeRussellBooks.lean#L7317)用起点代表全列的数，下一项代表空段的数，再下一项代表只有一项的段的数，依次下去。另将这些代表[各沿后继移一步](../PhilosophyLean/FregeRussellBooks.lean#L9880)，原起点便不再是任何概念的数，却还可以数「等于原起点」的项，[得一](../PhilosophyLean/FregeRussellBooks.lean#L9891)。换代表时不合并原来的不同对象，[零和紧接关系](../PhilosophyLean/FregeRussellBooks.lean#L1579)也就一同移到新位置上了。列的结构在这里是前提。在 §§76–84 的证明里，弗雷格恰要借数的定义说明这样的系列怎样得到。
+在我们的构造中，先有一条具备起点、单射后继和归纳性质的列，起点没有直接前项。[一种取法](../PhilosophyLean/FregeRussellBooks.lean#L7413)用起点代表全列的数，下一项代表空段的数，再下一项代表只有一项的段的数，依次下去。另将这些代表[各沿后继移一步](../PhilosophyLean/FregeRussellBooks.lean#L10002)，原起点便不再是任何概念的数，却还可以数「等于原起点」的项，[得一](../PhilosophyLean/FregeRussellBooks.lean#L10013)。换代表时不合并原来的不同对象，[零和紧接关系](../PhilosophyLean/FregeRussellBooks.lean#L1590)也就一同移到新位置上了。列的结构在这里是前提。在 §§76–84 的证明里，弗雷格恰要借数的定义说明这样的系列怎样得到。
 
 ## 弗雷格同康托尔对 Anzahl 和跟随的用法
 
@@ -155,7 +155,7 @@
 
 ## 分析判断怎样扩充知识
 
-[§87，第 99 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=122>)说，弗雷格希望已使读者觉得算术规律是分析判断的说法颇可信。若真能从逻辑推出这些规律，计算也就是推论。试看前面的[两份液体](../PhilosophyLean/FregeRussellBooks.lean#L4386)。已知分别占五个、两个体积单位，若混合时保持总体积，混合后便占七个单位。算术在这里把关于实物的一个判断连到另一个判断。自然规律也在这类判断之中，因而数的规律又可以是「自然规律的规律」。
+[§87，第 99 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=122>)说，弗雷格希望已使读者觉得算术规律是分析判断的说法颇可信。若真能从逻辑推出这些规律，计算也就是推论。试看前面的[两份液体](../PhilosophyLean/FregeRussellBooks.lean#L4429)。已知分别占五个、两个体积单位，若混合时保持总体积，混合后便占七个单位。算术在这里把关于实物的一个判断连到另一个判断。自然规律也在这类判断之中，因而数的规律又可以是「自然规律的规律」。
 
 [§88，第 99–101 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=122>)说，问谓词概念是否已经包含在主词概念中，康德想到的是全称肯定判断。主词若是个别对象，或所说的是存在判断，情形又如何？弗雷格说，这里已无从在同一意义上讲主词概念。回用 §§53、75 的办法，[「每一个 F 都是 P」和「有一个 F 是 P」](../READINGS.md#c26)可以分别改写成两个数目判断。是 F 而非 P 的数为零，同时是 F 和 P 的数非零。前一判断在一个 F 也没有时照旧成立。
 
@@ -167,11 +167,11 @@
 
 §§90–91 说，刚才的证明提纲还不足以排除某个步骤里混入直观根据的疑问。把每一过渡写成少数几种公认的逻辑推论，才有办法逐项审查。[《概念文字》第 133 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=97>)就是已经逐步写出的实例。弗雷格用它说明一项扩大知识的判断也能是分析的。把这条比较两项的定理用到从零起的列上，便知[两个有限数各自截下的初段](../READINGS.md#c29)总有一段包含在另一段里。
 
-第 104 页脚注还预期实际运用时可以多准几种推理方式。以等式传递为例，若准一步写下结果，可以随时按《概念文字》第 52 式用一次同一替换，把短证[展开](../PhilosophyLean/FregeRussellBooks.lean#L9755)。再看 §6 的[二加二等于四](../PhilosophyLean/FregeRussellBooks.lean#L9767)，将三条数的等式和中间移括号的等式逐一接入，展开以后仍能查到那一步用了什么。
+第 104 页脚注还预期实际运用时可以多准几种推理方式。以等式传递为例，若准一步写下结果，可以随时按《概念文字》第 52 式用一次同一替换，把短证[展开](../PhilosophyLean/FregeRussellBooks.lean#L9877)。再看 §6 的[二加二等于四](../PhilosophyLean/FregeRussellBooks.lean#L9889)，将三条数的等式和中间移括号的等式逐一接入，展开以后仍能查到那一步用了什么。
 
 ## 存在与唯一是对概念所作的断定
 
-[§53，第 65 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=88>)把肯定存在说成否定数零。弗雷格据此说，上帝存在的本体论证明未达目的。存在、唯一是关于概念的规定，不能把它们当作「上帝」的标志放进定义，就像不能把房屋的坚固同砖石灰浆摆在一起作建材。接着他又承认，有时由材料可以推知房屋是否牢靠。对概念也一样，若能从标志推出它的存在或唯一，中间还有推论要做。假如每个 F 都有某项标志，[要取出一个有这标志的 F](../PhilosophyLean/FregeRussellBooks.lean#L3199)，就得证明 F 的数非零。要取出唯一的 F，还得证明它的数是一。再升一阶，「恰有一个实例」就能成为某个概念的标志。「地球的卫星」这个概念落在它之下，月亮本身则落在「地球的卫星」之下。
+[§53，第 65 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=88>)把肯定存在说成否定数零。弗雷格据此说，上帝存在的本体论证明未达目的。存在、唯一是关于概念的规定，不能把它们当作「上帝」的标志放进定义，就像不能把房屋的坚固同砖石灰浆摆在一起作建材。接着他又承认，有时由材料可以推知房屋是否牢靠。对概念也一样，若能从标志推出它的存在或唯一，中间还有推论要做。假如每个 F 都有某项标志，[要取出一个有这标志的 F](../PhilosophyLean/FregeRussellBooks.lean#L3242)，就得证明 F 的数非零。要取出唯一的 F，还得证明它的数是一。再升一阶，「恰有一个实例」就能成为某个概念的标志。「地球的卫星」这个概念落在它之下，月亮本身则落在「地球的卫星」之下。
 
 [与 Pünjer 谈存在的记录及续论，遗稿英译本第 53–67 页](<https://spaceofreasons.netlify.app/courses/frege2025/Frege_Posthumous%20Writings%20searchable.pdf#page=34>)也以判断的形式为线索。谈话开头，Pünjer 把「有东西不会飞，却落在鸟这个概念下」改说成「在存在着的东西里，有东西不会飞，却落在鸟这个概念下」。他用我们能够经验来说明这里的「存在」。弗雷格追问，称 A 可以经验时，所谈的是 A，还是关于 A 的表象？借经验的材料能拼成一个表象，却未必有对象与之相应。
 
@@ -183,17 +183,17 @@
 
 ## 《算术基础》末章对负数和复数存在的讨论
 
-[《算术基础》§94](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>)把适于判断的概念同它有无实例分开。要证明没有满足者，也得先有那个概念。反过来，尚未发现矛盾离证明没有矛盾还有一步，即使能排除矛盾，要用到某一对象时也还得证明它存在。弗雷格拿欧几里得第一卷第十八题说明。在三角形里要证大边对大角，先在大边 AC 上截 AD 与小边 AB 等长，再连 B、D。[第 106 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>)前句写 AB，随后复述线段长度时只印了 B。[顺着构图续证](../PhilosophyLean/FregeRussellBooks.lean#L4469)，由 AD＝AB 得 ∠ABD＝∠ADB。前一个角小于整角 ∠ABC，后一个角是三角形 DBC 的外角，大于 ∠ACB。于是 ∠ABC 大于 ∠ACB。结论里 D 和 BD 都退出了句子，证明中却要有这个点和这条线。
+[《算术基础》§94](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>)把适于判断的概念同它有无实例分开。要证明没有满足者，也得先有那个概念。反过来，尚未发现矛盾离证明没有矛盾还有一步，即使能排除矛盾，要用到某一对象时也还得证明它存在。弗雷格拿欧几里得第一卷第十八题说明。在三角形里要证大边对大角，先在大边 AC 上截 AD 与小边 AB 等长，再连 B、D。[第 106 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>)前句写 AB，随后复述线段长度时只印了 B。[顺着构图续证](../PhilosophyLean/FregeRussellBooks.lean#L4512)，由 AD＝AB 得 ∠ABD＝∠ADB。前一个角小于整角 ∠ABC，后一个角是三角形 DBC 的外角，大于 ∠ACB。于是 ∠ABC 大于 ∠ACB。结论里 D 和 BD 都退出了句子，证明中却要有这个点和这条线。
 
-[§95，第 106–107 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>)引汉克尔论 x＋b＝c。若 b＞c，可先把 c−b 看作解题的符号。弗雷格取 b＝3、c＝2。纸上的墨迹没有加三得二的性质，有了解，解也该是符号所表示的东西。到 §96，他把要求增为 x＋1＝2 和 x＋2＝1 同时成立。若保留一加一得二、二加一异于一和结合律，由第一式出发，左边再加一就得到 x＋2，右边却变成二加一，[同第二式抵触](../PhilosophyLean/FregeRussellBooks.lean#L4486)。§97 转到 i²＝−1。拿它作前提证明倍角的正弦公式，若还没有给出一个平方为负一的对象，结论就仍带着这项条件。
+[§95，第 106–107 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>)引汉克尔论 x＋b＝c。若 b＞c，可先把 c−b 看作解题的符号。弗雷格取 b＝3、c＝2。纸上的墨迹没有加三得二的性质，有了解，解也该是符号所表示的东西。到 §96，他把要求增为 x＋1＝2 和 x＋2＝1 同时成立。若保留一加一得二、二加一异于一和结合律，由第一式出发，左边再加一就得到 x＋2，右边却变成二加一，[同第二式抵触](../PhilosophyLean/FregeRussellBooks.lean#L4529)。§97 转到 i²＝−1。拿它作前提证明倍角的正弦公式，若还没有给出一个平方为负一的对象，结论就仍带着这项条件。
 
 [§§98–99](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=131>)肯定先对一类运算作一般推演的用处。只要再证明熟悉的加、乘具备所列性质，就能把所得一并用上。弗雷格又说，若把指定一类运算当成规定加法，连乘法也可以改叫加法，二加三便不知该得五还是六。这里还要看[汉克尔原文](../notes/Frege-editions.md#汉克尔从方程的解到单位元的规定)要求逆求哪一个量。固定右项为零时，乘法便不能凭积唯一求回左项。下文另给一个保留这项条件的例子。
 
-[§§100–103](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=133>)先试着规定月亮的平方是负一。还需要实数同这个根的乘积，弗雷格便改把 i 解释为一秒钟。如此 3i 可以读作三秒，2＋3i 的加号又是什么意思？即使已给出相加与相乘的规则，要证明 cos(nα) 的公式，还得从复数相等推出实部相等。[取出其中一步](../PhilosophyLean/FregeRussellBooks.lean#L7552)，若 nα 与 α 所给的两个复数相乘得到 (n＋1)α 所给的复数，按第 111 页的乘法展开再取实部，就得 cos((n＋1)α)＝cos(nα)cos(α)−sin(nα)sin(α)。最后的公式里可以没有 i，正如大边对大角的结论里没有 BD。几种解释也许都能支持同一推论，至少有一种解释可行却仍须证明。科萨克曾给出逐类比较和乘法的规定。高斯也明说 i、−i 都可以作根。[对读两人的原文](../notes/Frege-editions.md#左右)可以看清一个几何表示怎样把 1 同 i 联系起来。依弗雷格此时的判准，若证明必须借几何直观来担保这种数的存在，该证明就用到了综合的根据。
+[§§100–103](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=133>)先试着规定月亮的平方是负一。还需要实数同这个根的乘积，弗雷格便改把 i 解释为一秒钟。如此 3i 可以读作三秒，2＋3i 的加号又是什么意思？即使已给出相加与相乘的规则，要证明 cos(nα) 的公式，还得从复数相等推出实部相等。[取出其中一步](../PhilosophyLean/FregeRussellBooks.lean#L7648)，若 nα 与 α 所给的两个复数相乘得到 (n＋1)α 所给的复数，按第 111 页的乘法展开再取实部，就得 cos((n＋1)α)＝cos(nα)cos(α)−sin(nα)sin(α)。最后的公式里可以没有 i，正如大边对大角的结论里没有 BD。几种解释也许都能支持同一推论，至少有一种解释可行却仍须证明。科萨克曾给出逐类比较和乘法的规定。高斯也明说 i、−i 都可以作根。[对读两人的原文](../notes/Frege-editions.md#左右)可以看清一个几何表示怎样把 1 同 i 联系起来。依弗雷格此时的判准，若证明必须借几何直观来担保这种数的存在，该证明就用到了综合的根据。
 
 ## 方程的解和运算的规定
 
-[subtractionExample](../PhilosophyLean/FregeRussellBooks.lean#L498) 依 §95 第 106–107 页的例子，在自然数中证 x＋3＝2 无解，到整数中给出 −1 作解。[fiveOrSix](../PhilosophyLean/FregeRussellBooks.lean#L4528) 另用整数说明 §99 说的「得五还是得六」。在整个整数域中，通常的和与通常的和再加一都满足结合律、交换律，给出右项和结果也都能唯一求回左项。二与三在前一种运算中得五，在后一种中得六。后者的单位元是 −1。这里换用整数上的这两种运算，是为保留对每个右项都能唯一逆求的条件。[twoRoots](../PhilosophyLean/FregeRussellBooks.lean#L516) 依 §100 的乘法取整数坐标，(0,1) 和 (0,−1) 的平方都是 (−1,0)。算这两个平方，已经用到了相乘与判定两结果相等的规定。
+[subtractionExample](../PhilosophyLean/FregeRussellBooks.lean#L498) 依 §95 第 106–107 页的例子，在自然数中证 x＋3＝2 无解，到整数中给出 −1 作解。[fiveOrSix](../PhilosophyLean/FregeRussellBooks.lean#L4571) 另用整数说明 §99 说的「得五还是得六」。在整个整数域中，通常的和与通常的和再加一都满足结合律、交换律，给出右项和结果也都能唯一求回左项。二与三在前一种运算中得五，在后一种中得六。后者的单位元是 −1。这里换用整数上的这两种运算，是为保留对每个右项都能唯一逆求的条件。[twoRoots](../PhilosophyLean/FregeRussellBooks.lean#L516) 依 §100 的乘法取整数坐标，(0,1) 和 (0,−1) 的平方都是 (−1,0)。算这两个平方，已经用到了相乘与判定两结果相等的规定。
 
 [§104](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=137>)举出大到一生摆不完的幂。若已证明每一正整数底、正整数指数都恰好给出一个正整数，摆不出来就无碍。到分数、无理数和复数，弗雷格希望也能找一个已经可以判断的内容，转写成两边带新数词的等式，再处理重认同一个数所需的条件。他在此预告了办法。项目中用有理数分割和整数格点所作的构造，是检验这一思路的另行推演。
 
@@ -289,7 +289,7 @@
 
 转到实数的用途，[卷二 §157 第 155–156 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=473>)明说，回答某类对象有几个的 Anzahl 同表示量比的实数各有其域。这使卷一的记号有了特别的意义。读到 b 紧接 a，也许会期待看见 a＋1＝b。但沿加一的关系往回走，从正整数经零能到负数。沿着计数的紧接关系往回走，到了零就不能再走。连计数的零和一也各有记号，同量数的 0 和 1 区别开来。第 156 页注一还说，在卷一那个位置引入加号，只能零星地规定它的用法。[按量比给数找出相应的位置](../notes/Magnitudes.lean#L847)，可以另证计数中的等式转到量比时仍然成立。
 
-[§§158–159，第 156–157 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=474>)提醒读者，先说线段 a，往下算时 a 可能已指这条线段相对单位线段的量数。同一个比可以见于长度、时距、质量和光强。弗雷格希望在数的解释中已经看得出它怎样适用于量，又要求证明能独立于各门应用的特殊公理。他自己提出了难处。若正的 √2 是两个量的比，又不能靠几何和物理来担保这两个量存在，从哪里取得它们？[用有理数分割构造平方根](../PhilosophyLean/FregeRussellBooks.lean#L7516)、再用[平移的比](../notes/Magnitudes.lean#L831)表出它，是本项目另做的证明。
+[§§158–159，第 156–157 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=474>)提醒读者，先说线段 a，往下算时 a 可能已指这条线段相对单位线段的量数。同一个比可以见于长度、时距、质量和光强。弗雷格希望在数的解释中已经看得出它怎样适用于量，又要求证明能独立于各门应用的特殊公理。他自己提出了难处。若正的 √2 是两个量的比，又不能靠几何和物理来担保这两个量存在，从哪里取得它们？[用有理数分割构造平方根](../PhilosophyLean/FregeRussellBooks.lean#L7612)、再用[平移的比](../notes/Magnitudes.lean#L831)表出它，是本项目另做的证明。
 
 [卷二 §§161–164](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=476>)明确改换问法。若只问一件东西须有什么性质才是量，即使找到一种性质，也还不知道哪些量同属一个量域。弗雷格因而问，一个概念须怎样，它的外延才是一个量域？这里先限于有正负之分的量。他引高斯论正负数的应用，取直线上的有向距离为例。从 A 到 B 与从 C 到 D，若走得一样远，走的又是同一方向，A 同 B 之间和 C 同 D 之间便有同一关系。关系求逆对应变号，把两个关系接起来对应有向线段相加。
 
@@ -349,7 +349,7 @@
 
 ### 仅沿用等数判准的计数
 
-回到从零走到无穷的证明，那里用到的判准说「两个概念的数相等，恰在它们能一一相配时」。前面把全列的数放在列首，现在取已有的自然数来说明每个位置的用途。把号码 0 留给无穷的数，1 给空概念的数，此后每多计一项，号码就增一。[从 1 起逐次前进](../PhilosophyLean/FregeRussellBooks.lean#L1471)，能走到每个正号码。数出所得整列，[得号码 0](../PhilosophyLean/FregeRussellBooks.lean#L1477)。删去列首的一项仍有一样多的项，故这个 0 在所造的紧接关系下紧接自身，由此也就有 §84 所说的 ∞₁ 跟随自身。书中的零在这里由号码 1 表示。
+回到从零走到无穷的证明，那里用到的判准说「两个概念的数相等，恰在它们能一一相配时」。前面把全列的数放在列首，现在取已有的自然数来说明每个位置的用途。把号码 0 留给无穷的数，1 给空概念的数，此后每多计一项，号码就增一。[从 1 起逐次前进](../PhilosophyLean/FregeRussellBooks.lean#L1482)，能走到每个正号码。数出所得整列，[得号码 0](../PhilosophyLean/FregeRussellBooks.lean#L1488)。删去列首的一项仍有一样多的项，故这个 0 在所造的紧接关系下紧接自身，由此也就有 §84 所说的 ∞₁ 跟随自身。书中的零在这里由号码 1 表示。
 
 ## 〈论几何学基础〉中的定义、公理与独立性
 

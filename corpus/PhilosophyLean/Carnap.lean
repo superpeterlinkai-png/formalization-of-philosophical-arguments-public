@@ -1,16 +1,15 @@
 /-!
 # 卡尔纳普《世界的逻辑构造》§§11–12
 
-德文初版由 Weltkreis-Verlag 于 1928 年出版。CMU 项目重排本第一份 PDF 的第 24–25 页
-对应书页 13–14。§11 用箭头图说明关系的同构。§12 说明何以更换编号后仍能从
-有序对清单重画同一个图，又以图中每一条箭头都有反向箭头说明关系的对称性。
+CMU 德文重排本第一份 PDF 第 24–26 页对应书页 13–15。§11 的自环和双箭头
+分别记录一项与自身的关系和两项之间的双向关系。§12 用编号后的有序对清单
+重画箭头图，说明更换编号时保留的结构。
 原文：https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=24
 
 在卡尔纳普的箭头图中，点取自实际参加关系的元素。本模块将重新编号写作点集间的双射，
 每对点之间是否有箭头在双射下保持一致。
-`symmetry_iff` 从此条件推出对称性在两边同时成立。卡尔纳普还问，哪些形式性质
-合起来足以确定一个结构。第二条定理给出一个两点反例：在同样两个点上，
-只画自环和只画两个点间的双向箭头都得到对称关系，但两者的图形不同。
+`symmetry_iff` 从此推出对称性在重新编号时保持。
+`renumberingField` 说明从两份清单可以复原相互对应的关系项范围。
 -/
 
 namespace PhilosophyLean.Carnap
@@ -44,14 +43,17 @@ theorem symmetry_iff {R : α → α → Prop} {S : β → β → Prop}
     apply (iso.edge_iff y x).mpr
     exact symmetricS _ _ ((iso.edge_iff x y).mp edgeR)
 
-/-- 同为对称关系不足以确定结构。相等关系在每一点有自环，不等关系没有自环。 -/
-theorem symmetry_alone_does_not_fix_structure :
-    IsSymmetric (fun x y : Bool => x = y) ∧
-    IsSymmetric (fun x y : Bool => x ≠ y) ∧
-    ¬ Nonempty (RelationIso (fun x y : Bool => x = y) (fun x y : Bool => x ≠ y)) := by
-  refine ⟨fun _ _ edge => edge.symm, fun _ _ edge rev => edge rev.symm, ?_⟩
-  intro ⟨iso⟩
-  have different := (iso.edge_iff false false).mp rfl
-  exact different rfl
+/-- §§11–12，书页 13–15。由有序对清单认出实际参加关系的各项。 -/
+theorem renumberingField {R : α → α → Prop} {S : β → β → Prop}
+    (iso : RelationIso R S) (x : α) :
+    (∃ y, R x y ∨ R y x) ↔
+    (∃ z, S (iso.forward x) z ∨ S z (iso.forward x)) := by
+  constructor
+  · rintro ⟨y,h⟩
+    exact ⟨iso.forward y, (or_congr (iso.edge_iff x y) (iso.edge_iff y x)).mp h⟩
+  · rintro ⟨z,h⟩
+    refine ⟨iso.backward z, ?_⟩
+    rw [iso.edge_iff, iso.edge_iff, iso.rightInverse]
+    exact h
 
 end PhilosophyLean.Carnap

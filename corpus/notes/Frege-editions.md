@@ -22,7 +22,7 @@
 
 [弗雷格《算术基础》1884 年本，第 7 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=30) 将两种写法合成连续等式，在各段下标出所用定义。等式里看不到括线了。把中间一行照上面的括线读作 2＋(1＋1)，再照下面的括线读作 (2＋1)＋1，正好是弗雷格在引文之后拆成两行写下的两端。他把每一处加法看成有两个位置的运算。要接续两行，须说明改变哪两项先相加不影响结果。
 
-[leibnizStep](../PhilosophyLean/FregeRussellBooks.lean#L90) 用三条定义逐步代换，余下的条件恰是这一次移括号保值。按[第 8 页以一收尾的等式](../PhilosophyLean/FregeRussellBooks.lean#L97)，只要把 a 和 b 取作二和一，就可补入所缺的一步。[展开的推演](../PhilosophyLean/FregeRussellBooks.lean#L9767)用《概念文字》第 52 式代换相等的项。弗雷格在第 7–8 页指出，从一逐次得到每个数，有了一般结合律，便可由少数通则证明无穷多的加法式。沿这条生成次序，还能反过来[对第三项归纳](../systems/Construction.lean#L10)，由以一收尾的等式推出正整数上的一般结合律。
+[leibnizStep](../PhilosophyLean/FregeRussellBooks.lean#L90) 用三条定义逐步代换，余下的条件恰是这一次移括号保值。按[第 8 页以一收尾的等式](../PhilosophyLean/FregeRussellBooks.lean#L97)，只要把 a 和 b 取作二和一，就可补入所缺的一步。[展开的推演](../PhilosophyLean/FregeRussellBooks.lean#L9889)用《概念文字》第 52 式代换相等的项。弗雷格在第 7–8 页指出，从一逐次得到每个数，有了一般结合律，便可由少数通则证明无穷多的加法式。沿这条生成次序，还能反过来[对第三项归纳](../systems/Construction.lean#L10)，由以一收尾的等式推出正整数上的一般结合律。
 
 ## 格拉斯曼从单位向两个方向生成的基本列
 
@@ -36,7 +36,7 @@
 
 弗雷格对第 15 条提出两点异议。照字面，若还不懂 a＋b，就也不懂用来解释它的 a＋(b＋e)。他让步说，可以把这句话读作规定整项加法运算。循此读法，尚须证明有且只有一个合式的规定，否则写下 a＋b 仍可能没有所指。要考察格拉斯曼的递推式能定下多少，得连同第 8 条关于加单位的规定一起读。
 
-从正单位起向前走，把单位记在下标 0 处。固定左项的下标 a，设和的下标为 f(a,b)。只按第 15 条，每向前一步便令和也向前一步，所以 [f(a,b)＝f(a,0)＋b](../PhilosophyLean/FregeRussellBooks.lean#L1709)。第 8 条又说，加上单位即取紧邻的后项，故 f(a,0)＝a＋1。这样的 f 确有一个，给出公式就能检验。再对 b 归纳可知[只有这一个](../PhilosophyLean/FregeRussellBooks.lean#L1721)。
+从正单位起向前走，把单位记在下标 0 处。固定左项的下标 a，设和的下标为 f(a,b)。只按第 15 条，每向前一步便令和也向前一步，所以 [f(a,b)＝f(a,0)＋b](../PhilosophyLean/FregeRussellBooks.lean#L1720)。第 8 条又说，加上单位即取紧邻的后项，故 f(a,0)＝a＋1。这样的 f 确有一个，给出公式就能检验。再对 b 归纳可知[只有这一个](../PhilosophyLean/FregeRussellBooks.lean#L1732)。
 
 教材的基本列向两边延伸。[第 17 条，第 5 页](https://archive.org/download/lehrbuchderarit00grasgoog/lehrbuchderarit00grasgoog.pdf#page=16) 讲怎样给第二项加负单位。先把 a＋(b−e) 写成同一个和前进一步、又后退一步所得的项。按第 15 条把前进一步移到 b−e 上，便只剩把 a＋b 后退一步。见 [addingNegativeUnit](checks/Frege.lean#L115)。由此也看出，只要后继单射，各项都能从同一单位向前或向后得到，两种加法在单位处一致，便处处一致。见 [lineUnique](checks/Frege.lean#L101)。
 
@@ -70,7 +70,7 @@
 | 每个给定的二项比较最终稳定，没有任何一个有限阶段让所有比较同时稳定 | `agreementAfter`、`noFinalStage` |
 | 在这种排列下任取一批项，只要还有更后项，就有最先的更后项 | `afterAny` |
 
-[回查跟随关系的最后一步](../PhilosophyLean/FregeRussellBooks.lean#L407) · [比对两种起点](../PhilosophyLean/FregeRussellBooks.lean#L4376) · [查罗素移动各项的表](../PhilosophyLean/FregeRussellBooks.lean#L8666)
+[回查跟随关系的最后一步](../PhilosophyLean/FregeRussellBooks.lean#L407) · [比对两种起点](../PhilosophyLean/FregeRussellBooks.lean#L4419) · [查罗素移动各项的表](../PhilosophyLean/FregeRussellBooks.lean#L8788)
 
 ## 《算术基础》第 103 页指向《概念文字》第 133 式
 
@@ -97,7 +97,7 @@
 
 [弗雷格第 109 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=132>)责备汉克尔没有证明单位元有且只有一个。上文从第 10 式读出了唯一性。存在也能从前面的诸条件补出。以下用圈代表 Θ。给定域中一个 a，令 e＝λ(a,a)，于是 e○a＝a。任取 x，(x○e)○a 和 x○a 相等，消去右边的 a，得 x○e＝x。再在 a○(e○x)＝a○x 中消去左边的 a，得 e○x＝x。见 [modulus](checks/Frege.lean#L401)。这里一开始给定 a，已用到域非空。
 
-弗雷格在 §98 还追问，在许多具备指定性质的运算中，哪一个是「那项加法」。他在 §99 举出把乘法叫作加法的情形，2＋3 便可能是五，也可能是六。汉克尔第 20 页恰好谈到乘法的例外。乘数为零，若结果非零就无解，若结果为零，各项都是解，见 [zeroMultiplier](checks/Frege.lean#L429)。为保留任取右项都能唯一逆求的条件，这里在整数上另举[两个运算](../PhilosophyLean/FregeRussellBooks.lean#L4528)。一个取普通的和，一个取普通的和再加一。二与三仍分别给出五和六，各自的单位元分别是零和负一。
+弗雷格在 §98 还追问，在许多具备指定性质的运算中，哪一个是「那项加法」。他在 §99 举出把乘法叫作加法的情形，2＋3 便可能是五，也可能是六。汉克尔第 20 页恰好谈到乘法的例外。乘数为零，若结果非零就无解，若结果为零，各项都是解，见 [zeroMultiplier](checks/Frege.lean#L429)。为保留任取右项都能唯一逆求的条件，这里在整数上另举[两个运算](../PhilosophyLean/FregeRussellBooks.lean#L4571)。一个取普通的和，一个取普通的和再加一。二与三仍分别给出五和六，各自的单位元分别是零和负一。
 
 ## 科萨克以各类元素的数目判定复数相等
 
@@ -137,8 +137,8 @@
 
 | 书 | 第一项 | 第二项 | Lean |
 |---|---|---|---|
-| 弗雷格 | ac − bd | ad + bc | [fregeProduct](../PhilosophyLean/FregeRussellBooks.lean#L7530) |
-| 罗素 | ac − bd | ad + cb | [pairProduct](../PhilosophyLean/FregeRussellBooks.lean#L6693) |
+| 弗雷格 | ac − bd | ad + bc | [fregeProduct](../PhilosophyLean/FregeRussellBooks.lean#L7626) |
+| 罗素 | ac − bd | ad + cb | [pairProduct](../PhilosophyLean/FregeRussellBooks.lean#L6789) |
 
 对实数，bc＝cb，两种写法得到同一个乘积。把两行分别写成有序对上的运算，可以逐步看清用到交换律的地方。例如[两个纯虚数相乘](checks/Frege.lean#L577)，都得 (0−bd,0)。第二项中每一项都带一个零因子，只用零的运算规律就够了。
 
@@ -146,4 +146,4 @@
 
 ## 线段的两个字母
 
-[《算术基础》第 106 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>) 同一段先说 AD 要等于小边 AB，后面给「点」的概念却印作到 A 的距离等于 B。此处保留异文，在正文依前句读作 AB。参看[《几何原本》I.18](<https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI18.html>)及所调用的 [I.3](<https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI3.html>)。先截取，再连线。∠ADB 是三角形 BCD 的外角，因而大于 ∠DCB。三角形 ABD 的两腰等长，∠ABD 等于 ∠ADB。整角 ABC 又大于其中的 ABD。由此得 ∠ABC 大于 ∠BCA。[euclidCutAndJoin](../PhilosophyLean/FregeRussellBooks.lean#L4469) 把截取、连线及各项几何关系逐一列在前提里，据此推出所要的角的比较。
+[《算术基础》第 106 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>) 同一段先说 AD 要等于小边 AB，后面给「点」的概念却印作到 A 的距离等于 B。此处保留异文，在正文依前句读作 AB。参看[《几何原本》I.18](<https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI18.html>)及所调用的 [I.3](<https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI3.html>)。先截取，再连线。∠ADB 是三角形 BCD 的外角，因而大于 ∠DCB。三角形 ABD 的两腰等长，∠ABD 等于 ∠ADB。整角 ABC 又大于其中的 ABD。由此得 ∠ABC 大于 ∠BCA。[euclidCutAndJoin](../PhilosophyLean/FregeRussellBooks.lean#L4512) 把截取、连线及各项几何关系逐一列在前提里，据此推出所要的角的比较。

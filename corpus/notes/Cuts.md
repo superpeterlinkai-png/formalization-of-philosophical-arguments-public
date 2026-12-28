@@ -1,12 +1,12 @@
 # 直线上缺一点，数里缺一个根
 
-[罗素章](../systems/Russell.md) · [比与零的两种写法](Russell-editions.md) · [逐步证明](checks/Dedekind.lean) · [第七章的原有证明](../PhilosophyLean/FregeRussellBooks.lean#L6135)
+[罗素章](../systems/Russell.md) · [比与零的两种写法](Russell-editions.md) · [逐步证明](checks/Dedekind.lean) · [第七章的原有证明](../PhilosophyLean/FregeRussellBooks.lean#L6203)
 
-[《数学哲学导论》第 69 页注 17](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=81>) 指 Richard Dedekind, *Stetigkeit und irrationale Zahlen*, Braunschweig, 1892。以下据这本[题页注明第二版未改本的印本](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=8>)，页码用它的印页。同一馆藏中[另一份书目也题 1892 的扫描](<https://archive.org/download/stetigkeitundir00dedegoog/stetigkeitundir00dedegoog.pdf#page=8>)扉页印 1872，页码不同。例如下引第 14 页的分式在那里见[第 21 页](<https://archive.org/download/stetigkeitundir00dedegoog/stetigkeitundir00dedegoog.pdf#page=26>)。
+[《数学哲学导论》第 69 页脚注，电子本注 17](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=81>) 指 Richard Dedekind, *Stetigkeit und irrationale Zahlen*, Braunschweig, 1892。以下据这本[题页注明第二版未改本的印本](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=8>)，页码用它的印页。同一馆藏中[另一份书目也题 1892 的扫描](<https://archive.org/download/stetigkeitundir00dedegoog/stetigkeitundir00dedegoog.pdf#page=8>)扉页印 1872，页码不同。例如下引第 14 页的分式在那里见[第 21 页](<https://archive.org/download/stetigkeitundir00dedegoog/stetigkeitundir00dedegoog.pdf#page=26>)。
 
 ## 罗素说的那条公理
 
-在[第 71 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=83>)，罗素说，人受空间想象的影响，总觉得该有极限的地方就得有极限，甚至用盗取与辛劳作比。他还把缺处总得填上的公理归在戴德金名下。拿注 17 所指的书来读，先得问在哪个域里说。
+在[第 71 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=83>)，罗素说，人受空间想象的影响，总觉得该有极限的地方就得有极限，甚至用盗取与辛劳作比。他还把缺处总得填上的公理归在戴德金名下。回到第 69 页脚注所指的书，须按所谈的数域分别理解。
 
 - [戴德金 §3，第 11–12 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=24>) 说的是直线。若把线上所有点分成前后两类，第一类每一点都在第二类每一点左边，有且只有一点产生这样的分割。他把这看作一条不能证明的公理。只有承认它，才把连续性赋给直线。他甚至设想实际空间可以不连续。
 - [§4，第 12–14 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=25>) 就有理数给相反情形。把平方大于 D 的**正**有理数放在上类，其他一律在下类。取 D 为正的非平方整数。以下计算表明，没有一个有理数能产生这个切分。他说这时我们造出一个新的无理数，认它完全由这个切分规定。
@@ -76,6 +76,6 @@
 
 [Missing](checks/Dedekind.lean) 做了一个试验。由正比的非空真开下段得到正实数，抽掉 √2 这一项。所得序列两头都无端点，任意两项之间还有有理项。刚才抽去的地方，下边没有最后一项，上边没有第一项。把每一项配给它正下方的段，这个单射漏掉了所有位于 √2 以下的项组成的段。`missing` 和 `naturalMap` 分别验证这两件事。
 
-换个配法。每个开下段，只要知道它含有哪些有理项，就能完全读回。因为段里的任意一项，上面还压着本段的一个有理项。按正比的可列名单，逐个记下收进没收进，便把所有段单射到二值序列里。反过来，随便在 2 以上取一个开区间，按二值逐次挑出小区间，在下端所定的段上取并，可以把二值序列全分辨开。这里用[第八章补证 §strictInterval](../PhilosophyLean/FregeRussellBooks.lean#L8371)，只要这一区间就足够，删去的 √2 根本不在其中。有两向的单射，就有别的一一配尽的方法。`equallyMany` 对全体开下段成立，`sameProper` 对只收非空真开下段也成立。这两个双射只问项数，不要求保持先后。
+换个配法。每个开下段，只要知道它含有哪些有理项，就能完全读回。因为段里的任意一项，上面还压着本段的一个有理项。按正比的可列名单，逐个记下收进没收进，便把所有段单射到二值序列里。反过来，随便在 2 以上取一个开区间，按二值逐次挑出小区间，在下端所定的段上取并，可以把二值序列全分辨开。这里用[第八章补证 §strictInterval](../PhilosophyLean/FregeRussellBooks.lean#L8480)，只要这一区间就足够，删去的 √2 根本不在其中。有两向的单射，就有别的一一配尽的方法。`equallyMany` 对全体开下段成立，`sameProper` 对只收非空真开下段也成立。这两个双射只问项数，不要求保持先后。
 
-罗素举的正比自身确实比它们的全体段基数小。[`differentCardinals`](../PhilosophyLean/FregeRussellBooks.lean#L8392) 用到能把正比逐个列出、能把二值序列写入段中以及康托尔对角论证。这些事实合起来才给较强的结论。
+罗素举的正比自身确实比它们的全体段基数小。[`differentCardinals`](../PhilosophyLean/FregeRussellBooks.lean#L8501) 用到能把正比逐个列出、能把二值序列写入段中以及康托尔对角论证。这些事实合起来才给较强的结论。

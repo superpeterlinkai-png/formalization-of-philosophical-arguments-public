@@ -168,28 +168,156 @@
 
 | 位置 | 原书 | 现行命题和回译 | Lean |
 | --- | --- | --- | --- |
-| 0002 | 《纯粹理性批判》AA IV 7 | [任何有限次追溯后仍有后续](notes/entries/01-KrV.md#0002) | [`furtherCondition`](PhilosophyLean/KantCritiques.lean#L1360) |
-| 0003 | 《纯粹理性批判》AA IV 7 | [诉诸的原理失去经验检验](notes/entries/01-KrV.md#0003) | [`recourseBeyondExperience`](PhilosophyLean/KantCritiques.lean#L1878) |
-| 0004 | 《纯粹理性批判》AA IV 7 | [从矛盾判定根据中有误](notes/entries/01-KrV.md#0004) | [`errorFromContradiction`](PhilosophyLean/KantCritiques.lean#L1891) |
-| 0005 | 《纯粹理性批判》AA IV 8 | [仍在思考这一条件](notes/entries/01-KrV.md#0005) | [`popularDiction`](PhilosophyLean/KantCritiques.lean#L2295) |
-| 0006 | 《纯粹理性批判》AA IV 10, III 15 | [一项不足对原理可靠性的影响](notes/entries/01-KrV.md#0006) | [`reliabilityAcrossTasks`](PhilosophyLean/KantCritiques.lean#L2305) |
-| 0008 | 《纯粹理性批判》AA IV 11–12 | [客观演绎所据理由的保留](notes/entries/01-KrV.md#0008) | [`objectiveGrounds`](PhilosophyLean/KantCritiques.lean#L2327) |
-| 0009 | 《纯粹理性批判》AA IV 13–14 | [体系所需的派生概念](notes/entries/01-KrV.md#0009) | [`derivedConcepts`](PhilosophyLean/KantCritiques.lean#L2316) |
-| 0010 | 《纯粹理性批判》AA III 7, III 11 | [再版序第七页的判断用于第十一页的形而上学](notes/entries/01-KrV.md#0010) | [`metaphysicalStandstill`](PhilosophyLean/KantCritiques.lean#L1984) |
-| 0011 | 《纯粹理性批判》AA III 13–14 | [同一对象的两种考察](notes/entries/01-KrV.md#0011) | [`distinctionOfStandpoints`](PhilosophyLean/KantCritiques.lean#L2338) |
-| 0012 | 《纯粹理性批判》AA III 23–25 | [内经验定时与外部持存者](notes/entries/01-KrV.md#0012) | [`permanenceForDating`](PhilosophyLean/KantCritiques.lean#L2350) |
+| 0002 | 《纯粹理性批判》AA IV 7 | [任何有限次追溯后仍有后续](notes/entries/01-KrV.md#0002) | [`furtherCondition`](PhilosophyLean/KantCritiques.lean#L1369) |
+| 0003 | 《纯粹理性批判》AA IV 7 | [诉诸的原理失去经验检验](notes/entries/01-KrV.md#0003) | [`recourseBeyondExperience`](PhilosophyLean/KantCritiques.lean#L1863) |
+| 0004 | 《纯粹理性批判》AA IV 7 | [从矛盾判定根据中有误](notes/entries/01-KrV.md#0004) | [`errorFromContradiction`](PhilosophyLean/KantCritiques.lean#L1876) |
+| 0005 | 《纯粹理性批判》AA IV 8 | [仍在思考这一条件](notes/entries/01-KrV.md#0005) | [`popularDiction`](PhilosophyLean/KantCritiques.lean#L2261) |
+| 0006 | 《纯粹理性批判》AA IV 10, III 15 | [一项不足对原理可靠性的影响](notes/entries/01-KrV.md#0006) | [`reliabilityAcrossTasks`](PhilosophyLean/KantCritiques.lean#L2271) |
+| 0008 | 《纯粹理性批判》AA IV 11–12 | [客观演绎所据理由的保留](notes/entries/01-KrV.md#0008) | [`objectiveGrounds`](PhilosophyLean/KantCritiques.lean#L2293) |
+| 0009 | 《纯粹理性批判》AA IV 13–14 | [体系所需的派生概念](notes/entries/01-KrV.md#0009) | [`derivedConcepts`](PhilosophyLean/KantCritiques.lean#L2282) |
+| 0010 | 《纯粹理性批判》AA III 7, III 11 | [再版序第七页的判断用于第十一页的形而上学](notes/entries/01-KrV.md#0010) | [`metaphysicalStandstill`](PhilosophyLean/KantCritiques.lean#L1969) |
+| 0011 | 《纯粹理性批判》AA III 13–14 | [同一对象的两种考察](notes/entries/01-KrV.md#0011) | [`distinctionOfStandpoints`](PhilosophyLean/KantCritiques.lean#L2304) |
+| 0012 | 《纯粹理性批判》AA III 23–25 | [内经验定时与外部持存者](notes/entries/01-KrV.md#0012) | [`permanenceForDating`](PhilosophyLean/KantCritiques.lean#L2316) |
 | 0013 | 《纯粹理性批判》AA III 27 | [经验认识中可能含有的成分](notes/entries/01-KrV.md#0013) | [`contributionOfTheFaculty`](PhilosophyLean/KantCritiques.lean#L54) |
 | 0014 | 《纯粹理性批判》AA III 28 | [预见倒塌所用的经验前提](notes/entries/01-KrV.md#0014) | [`collapseWithoutWaiting`](PhilosophyLean/KantCritiques.lean#L80) |
 | 0016 | 《纯粹理性批判》AA III 28–29 | [必然性逐层追溯到前提](notes/entries/01-KrV.md#0016) | [`necessaryGroundsOfInference`](PhilosophyLean/KantCritiques.lean#L128) |
 | 0018 | 《纯粹理性批判》AA III 29 | [已观察者与可能例外的范围](notes/entries/01-KrV.md#0018) | [`comparativeGenerality`](PhilosophyLean/KantCritiques.lean#L202) |
 | 0022 | 《纯粹理性批判》AA III 28–29 | [变化概念的来源与判断的纯粹性](notes/entries/01-KrV.md#0022) | [`alterationIsEmpirical`](PhilosophyLean/KantCritiques.lean#L171) |
-| 0024 | 《纯粹理性批判》AA III 30 | [物体消失后空间仍留下](notes/entries/01-KrV.md#0024) | [`spaceAfterAbstraction`](PhilosophyLean/KantCritiques.lean#L1385) |
-| 0028 | 《纯粹理性批判》AA III 30 | [依附项的承载者](notes/entries/01-KrV.md#0028) | [`bearerOfDependent`](PhilosophyLean/KantCritiques.lean#L1925) |
-| 0030 | 《纯粹理性批判》AA III 30 | [从不可略去的规定追溯概念的来源](notes/entries/01-KrV.md#0030) | [`unavoidableRole`](PhilosophyLean/KantCritiques.lean#L1948) |
-| 0199 | 《纯粹理性批判》A202–204, B247–249, AA IV 136 and III 176 | [铅球放上枕面和枕面原已有痕的后续](notes/entries/01-KrV.md#0199) | [`cushionSequence`](PhilosophyLean/KantCritiques.lean#L7636) |
-| 0200 | 《纯粹理性批判》A203, B248–249, AA III 176 | [舀水时杯中水面的改变](notes/entries/01-KrV.md#0200) | [`waterInGlass`](PhilosophyLean/KantCritiques.lean#L7652) |
-| 0397 | 《实践理性批判》pp. 122–123, AA V 69 with AA IV 423 | [把拒援准则作为普遍法则时失去的希望](notes/entries/02-KpV.md#0397) | [`universalRefusal`](PhilosophyLean/KantCritiques.lean#L4313) |
-| 0398 | 《实践理性批判》p. 123, AA V 69–70 with AA IV 423 | [意愿普遍拒援和在急难时保留希望](notes/entries/02-KpV.md#0398) | [`willAndHope`](PhilosophyLean/KantCritiques.lean#L4325) |
+| 0024 | 《纯粹理性批判》AA III 30 | [物体消失后空间仍留下](notes/entries/01-KrV.md#0024) | [`spaceAfterAbstraction`](PhilosophyLean/KantCritiques.lean#L1394) |
+| 0028 | 《纯粹理性批判》AA III 30 | [依附项的承载者](notes/entries/01-KrV.md#0028) | [`bearerOfDependent`](PhilosophyLean/KantCritiques.lean#L1910) |
+| 0030 | 《纯粹理性批判》AA III 30 | [从不可略去的规定追溯概念的来源](notes/entries/01-KrV.md#0030) | [`unavoidableRole`](PhilosophyLean/KantCritiques.lean#L1933) |
+| 0031 | 《纯粹理性批判》AA III 34–35 | [分析所能显出的标志](notes/entries/01-KrV.md#0031) | [`analysisOfBody`](PhilosophyLean/KantCritiques.lean#L2349) |
+| 0032 | 《纯粹理性批判》AA III 34–35 | [重量与物体的其他标志在经验中相联](notes/entries/01-KrV.md#0032) | [`weightInExperience`](PhilosophyLean/KantCritiques.lean#L248) |
+| 0033 | 《纯粹理性批判》AA IV 29 | [经由中介保留直观所给的对象](notes/entries/01-KrV.md#0033) | [`referenceThroughIntuition`](PhilosophyLean/KantCritiques.lean#L2715) |
+| 0035 | 《纯粹理性批判》AA IV 30 | [鉴赏判断检验品评规则](notes/entries/01-KrV.md#0035) | [`tasteTestsRule`](PhilosophyLean/KantCritiques.lean#L2757) |
+| 0037 | 《纯粹理性批判》AA IV 32–33 | [在同一个空间中思各个部分](notes/entries/01-KrV.md#0037) | [`thinkingRestrictedSpaces`](PhilosophyLean/KantCritiques.lean#L2778) |
+| 0038 | 《纯粹理性批判》AA IV 33 | [直观进展没有最后的界限](notes/entries/01-KrV.md#0038) | [`noFinalSpatialBound`](PhilosophyLean/KantCritiques.lean#L2788) |
+| 0039 | 《纯粹理性批判》AA IV 33–34 | [把条件收入主词概念](notes/entries/01-KrV.md#0039) | [`qualifyingOuterSubject`](PhilosophyLean/KantCritiques.lean#L2803) |
+| 0040 | 《纯粹理性批判》AA IV 34–35 | [同一朵玫瑰在不同眼中显出的颜色](notes/entries/01-KrV.md#0040) | [`roseColourByEye`](PhilosophyLean/KantCritiques.lean#L2822) |
+| 0042 | 《纯粹理性批判》AA IV 37–38 | [表示相继时保留次序](notes/entries/01-KrV.md#0042) | [`successionInLine`](PhilosophyLean/KantCritiques.lean#L2843) |
+| 0043 | 《纯粹理性批判》AA IV 38–39 | [经验中所给的对象都服从时间条件](notes/entries/01-KrV.md#0043) | [`timeInEveryExperience`](PhilosophyLean/KantCritiques.lean#L2855) |
+| 0044 | 《纯粹理性批判》AA IV 39–40 | [离开时间条件考察同样的规定](notes/entries/01-KrV.md#0044) | [`sameDeterminationWithoutTime`](PhilosophyLean/KantCritiques.lean#L2878) |
+| 0045 | 《纯粹理性批判》AA IV 40–41 | [感性条件限定客观使用](notes/entries/01-KrV.md#0045) | [`useWithinSensibility`](PhilosophyLean/KantCritiques.lean#L2887) |
+| 0046 | 《纯粹理性批判》AA IV 42 | [运动和变化各自预设的知觉](notes/entries/01-KrV.md#0046) | [`motionAndChangeRequirePerception`](PhilosophyLean/KantCritiques.lean#L2895) |
+| 0049 | 《纯粹理性批判》AA IV 44–45 | [各位置对雨的规定和经验对象的归属](notes/entries/01-KrV.md#0049) | [`rainAcrossPositions`](PhilosophyLean/KantCritiques.lean#L3165) |
+| 0054 | 《纯粹理性批判》AA IV 46 | [构造三角形和直观其对象共有的形式条件](notes/entries/01-KrV.md#0054) | [`formOfConstructedTriangle`](PhilosophyLean/KantCritiques.lean#L3242) |
+| 0058 | 《纯粹理性批判》AA III 59 | [同一物在一处又不在该处的时间条件](notes/entries/01-KrV.md#0058) | [`changeOfPlace`](PhilosophyLean/KantCritiques.lean#L1429) |
+| 0060 | 《纯粹理性批判》AA IV 47–48 | [给概念配上对象，把直观置于概念下](notes/entries/01-KrV.md#0060) | [`correspondingIntuition`](PhilosophyLean/KantCritiques.lean#L3268) |
+| 0061 | 《纯粹理性批判》AA IV 49–50 | [一般规则在主体条件下的应用](notes/entries/01-KrV.md#0061) | [`applicationAndAttention`](PhilosophyLean/KantCritiques.lean#L3280) |
+| 0062 | 《纯粹理性批判》AA IV 50–51 | [几何规定的先天性](notes/entries/01-KrV.md#0062) | [`geometricDetermination`](PhilosophyLean/KantCritiques.lean#L3288) |
+| 0064 | 《纯粹理性批判》AA IV 52–53 | [符合思维规则是真理的必要条件](notes/entries/01-KrV.md#0064) | [`necessaryFormalTest`](PhilosophyLean/KantCritiques.lean#L3316) |
+| 0067 | 《纯粹理性批判》AA IV 56–58 | [依划分原则为各概念定位置](notes/entries/01-KrV.md#0067) | [`placeByPrinciple`](PhilosophyLean/KantCritiques.lean#L3359) |
+| 0069 | 《纯粹理性批判》AA IV 58–59, III 85–86 | [初印本的可变与学院版的可分](notes/entries/01-KrV.md#0069) | [`predicatesInTwoReadings`](PhilosophyLean/KantCritiques.lean#L3377) |
+| 0071 | 《纯粹理性批判》AA IV 60–61 | [以单称为范围的限制](notes/entries/01-KrV.md#0071) | [`singularRange`](PhilosophyLean/KantCritiques.lean#L3393) |
+| 0072 | 《纯粹理性批判》AA IV 61–62 | [去掉可死者后灵魂所属的范围](notes/entries/01-KrV.md#0072) | [`soulInRemainder`](PhilosophyLean/KantCritiques.lean#L3404) |
+| 0075 | 《纯粹理性批判》AA IV 63 | [假言推论的小前提](notes/entries/01-KrV.md#0075) | [`assertoricMinor`](PhilosophyLean/KantCritiques.lean#L3437) |
+| 0081 | 《纯粹理性批判》AA IV 65–66 | [关系一栏中的判断和范畴](notes/entries/01-KrV.md#0081) | [`relationRows`](PhilosophyLean/KantCritiques.lean#L3509) |
+| 0083 | 《纯粹理性批判》AA IV 68–69 | [经验来历的说明](notes/entries/01-KrV.md#0083) | [`empiricalAcquisition`](PhilosophyLean/KantCritiques.lean#L3551) |
+| 0084 | 《纯粹理性批判》AA IV 69–71 | [先天使用的证明所须说明的关系](notes/entries/01-KrV.md#0084) | [`pureConceptDeduction`](PhilosophyLean/KantCritiques.lean#L3560) |
+| 0085 | 《纯粹理性批判》AA IV 71–73 | [原因所要求的普遍规则](notes/entries/01-KrV.md#0085) | [`followingUnderRule`](PhilosophyLean/KantCritiques.lean#L3570) |
+| 0086 | 《纯粹理性批判》AA IV 71–73 | [经验所给的相随](notes/entries/01-KrV.md#0086) | [`observedRegularity`](PhilosophyLean/KantCritiques.lean#L3579) |
+| 0088 | 《纯粹理性批判》AA IV 73–74 | [在每一次可能的使用中取得所需条件](notes/entries/01-KrV.md#0088) | [`conditionInUse`](PhilosophyLean/KantCritiques.lean#L3606) |
+| 0090 | 《纯粹理性批判》AA IV 74 | [同一杂多的综观、综合与统一](notes/entries/01-KrV.md#0090) | [`sourcesOfOneSynthesis`](PhilosophyLean/KantCritiques.lean#L3632) |
+| 0092 | 《纯粹理性批判》AA IV 74–75 | [组合概念时略去经验所需的条件](notes/entries/01-KrV.md#0092) | [`omittedCondition`](PhilosophyLean/KantCritiques.lean#L3655) |
+| 0193 | 《纯粹理性批判》AA IV 132 | [原因概念获得明晰所预设的使用](notes/entries/01-KrV.md#0193) | [`useBeforeClarification`](PhilosophyLean/KantCritiques.lean#L7255) |
+| 0199 | 《纯粹理性批判》A202–204, B247–249, AA IV 136 and III 176 | [铅球放上枕面和枕面原已有痕的后续](notes/entries/01-KrV.md#0199) | [`cushionSequence`](PhilosophyLean/KantCritiques.lean#L7302) |
+| 0200 | 《纯粹理性批判》A203, B248–249, AA III 176 | [舀水时杯中水面的改变](notes/entries/01-KrV.md#0200) | [`waterInGlass`](PhilosophyLean/KantCritiques.lean#L7318) |
+| 0325 | 《纯粹理性批判》AA IV 33–34 | [外部经验中空间判断的适用](notes/entries/01-KrV.md#0325) | [`validityForOuterExperience`](PhilosophyLean/KantCritiques.lean#L2812) |
+| 0330 | AA V 6 | [同一人兼有两种因果性的规定](notes/entries/02-KpV.md#0330) | [`oneSubjectOfBothCausalities`](PhilosophyLean/KantCritiques.lean#L1656) |
+| 0334 | AA V 4–5 | [纯粹理性接受对象条件的需要](notes/entries/02-KpV.md#0334) | [`practicalNeedOfTheObject`](PhilosophyLean/KantCritiques.lean#L2012) |
+| 0335 | AA V 6, 95–96 | [思维主体在内直观中的显现](notes/entries/02-KpV.md#0335) | [`theThinkingSubjectInInnerIntuition`](PhilosophyLean/KantCritiques.lean#L2046) |
+| 0338 | AA V 30–31 | [意识到基本法则是理性的事实](notes/entries/02-KpV.md#0338) | [`theFactOfReason`](PhilosophyLean/KantCritiques.lean#L2413) |
+| 0341 | AA V 12–13 | [必然的普遍赞同的根据](notes/entries/02-KpV.md#0341) | [`agreementGroundedInObjectiveValidity`](PhilosophyLean/KantCritiques.lean#L2110) |
+| 0342 | AA V 12–13 | [因果概念的必然性和习惯](notes/entries/02-KpV.md#0342) | [`habitualSequenceAndNecessity`](PhilosophyLean/KantCritiques.lean#L2421) |
+| 0344 | AA V 13 | [康德转述休谟对数学命题的看法](notes/entries/02-KpV.md#0344) | [`theAnalyticReadingOfMathematics`](PhilosophyLean/KantCritiques.lean#L9566) |
+| 0345 | AA V 13–14 | [数学仍给经验留下检验的准绳](notes/entries/02-KpV.md#0345) | [`mathematicsAsATouchstone`](PhilosophyLean/KantCritiques.lean#L10107) |
+| 0346 | AA V 13–14 | [把经验论推广到数学产生的冲突](notes/entries/02-KpV.md#0346) | [`divisibilityAndGeneralEmpiricism`](PhilosophyLean/KantCritiques.lean#L10116) |
+| 0347 | AA V 20–21 | [不可作虚假承诺这一规则](notes/entries/02-KpV.md#0347) | [`prohibitionOfFalsePromises`](PhilosophyLean/KantCritiques.lean#L10126) |
+| 0350 | AA V 22–23 | [为赶上打猎而退还未读的书](notes/entries/02-KpV.md#0350) | [`pleasureAsTheMeasureOfChoice`](PhilosophyLean/KantCritiques.lean#L2458) |
+| 0351 | AA V 26 | [对象和手段都取得一致](notes/entries/02-KpV.md#0351) | [`contingentAgreementOnObjectsAndMeans`](PhilosophyLean/KantCritiques.lean#L786) |
+| 0353 | AA V 27 | [物主去世而未留凭据的寄存](notes/entries/02-KpV.md#0353) | [`aDepositNoOneCanProve`](PhilosophyLean/KantCritiques.lean#L816) |
+| 0354 | AA V 27 | [增加财产的准则应用到寄存](notes/entries/02-KpV.md#0354) | [`theMaximOfEnlargingProperty`](PhilosophyLean/KantCritiques.lean#L2513) |
+| 0358 | AA V 29–30 | [在认识中先遇到道德律](notes/entries/02-KpV.md#0358) | [`consciousnessOfTheLawComesFirst`](PhilosophyLean/KantCritiques.lean#L1668) |
+| 0359 | AA V 32 | [神圣意志也在实践法则之下](notes/entries/02-KpV.md#0359) | [`aHolyWillUnderTheLaw`](PhilosophyLean/KantCritiques.lean#L2503) |
+| 0362 | AA V 30 | [受死亡威胁时承认自己能够拒绝](notes/entries/02-KpV.md#0362) | [`acknowledgementOfAbilityUnderThreat`](PhilosophyLean/KantCritiques.lean#L2036) |
+| 0364 | AA V 34 | [他人幸福作为意欲的对象](notes/entries/02-KpV.md#0364) | [`theHappinessOfOthersAsObject`](PhilosophyLean/KantCritiques.lean#L2911) |
+| 0366 | AA V 35–36 | [友人为所作伪证辩解](notes/entries/02-KpV.md#0366) | [`theFriendsDefenceOfFalseTestimony`](PhilosophyLean/KantCritiques.lean#L2929) |
+| 0368 | AA V 37 | [刑罚本身须先有根据](notes/entries/02-KpV.md#0368) | [`justificationOfPunishment`](PhilosophyLean/KantCritiques.lean#L2960) |
+| 0369 | AA V 38 | [自我满意所预设的义务意识](notes/entries/02-KpV.md#0369) | [`satisfactionPresupposesAppreciationOfDuty`](PhilosophyLean/KantCritiques.lean#L2971) |
+| 0374 | AA V 46–48 | [道德律作为演绎自由的原理](notes/entries/02-KpV.md#0374) | [`moralLawAsPrincipleOfDeduction`](PhilosophyLean/KantCritiques.lean#L3890) |
+| 0375 | AA V 43 | [原型和感性世界中的摹本](notes/entries/02-KpV.md#0375) | [`archetypeAndSensibleCopy`](PhilosophyLean/KantCritiques.lean#L3902) |
+| 0377 | AA V 44 | [作为证据的陈述所受的约束](notes/entries/02-KpV.md#0377) | [`truthfulnessInGivingEvidence`](PhilosophyLean/KantCritiques.lean#L3920) |
+| 0378 | AA V 44 | [任意结束生命的准则和持久的自然秩序](notes/entries/02-KpV.md#0378) | [`anEnduringOrderOfNature`](PhilosophyLean/KantCritiques.lean#L3930) |
+| 0379 | AA V 45–46 | [实践课题中的意志规定](notes/entries/02-KpV.md#0379) | [`lawfulnessOfWilling`](PhilosophyLean/KantCritiques.lean#L3939) |
+| 0380 | AA V 48–49 | [在自然机制中回溯条件](notes/entries/02-KpV.md#0380) | [`indefiniteRegressAndPracticalDetermination`](PhilosophyLean/KantCritiques.lean#L3949) |
+| 0382 | AA V 50, 55–56 | [纯粹意志的因果性在实践中的运用](notes/entries/02-KpV.md#0382) | [`noTheoreticalInsightFromPracticalUse`](PhilosophyLean/KantCritiques.lean#L3977) |
+| 0383 | AA V 56 | [其他范畴与纯粹意志的规定根据](notes/entries/02-KpV.md#0383) | [`necessaryConnectionWithTheLaw`](PhilosophyLean/KantCritiques.lean#L3988) |
+| 0384 | AA V 56 | [经验上无条件的因果性概念](notes/entries/02-KpV.md#0384) | [`anEmptyYetPossibleConcept`](PhilosophyLean/KantCritiques.lean#L3998) |
+| 0386 | AA V 57–58 | [假如在能力范围内，能否意欲这项行动](notes/entries/02-KpV.md#0386) | [`willingAnActionWithinOurPower`](PhilosophyLean/KantCritiques.lean#L4013) |
+| 0387 | AA V 58–59 | [达到愉快的手段](notes/entries/02-KpV.md#0387) | [`aMeansToThePleasant`](PhilosophyLean/KantCritiques.lean#L4023) |
+| 0388 | AA V 59 | [注中由欲求到善和由善到欲求的两种读法](notes/entries/02-KpV.md#0388) | [`desireAndTheConceptOfTheGood`](PhilosophyLean/KantCritiques.lean#L4031) |
+| 0389 | AA V 60 | [斯多亚派哲人的痛风](notes/entries/02-KpV.md#0389) | [`theStoicsPain`](PhilosophyLean/KantCritiques.lean#L4044) |
+| 0392 | AA V 65–67 | [自由的因果性及其行动作为现象](notes/entries/02-KpV.md#0392) | [`actionsUnderCategoriesOfFreedom`](PhilosophyLean/KantCritiques.lean#L4079) |
+| 0393 | AA V 66 | [自由范畴表中量的第三项](notes/entries/02-KpV.md#0393) | [`lawsAsObjectiveAndSubjectivePrinciples`](PhilosophyLean/KantCritiques.lean#L2121) |
+| 0395 | AA V 67 | [模态范畴引入向道德原则的过渡](notes/entries/02-KpV.md#0395) | [`transitionThroughModality`](PhilosophyLean/KantCritiques.lean#L4090) |
+| 0397 | 《实践理性批判》pp. 122–123, AA V 69 with AA IV 423 | [把拒援准则作为普遍法则时失去的希望](notes/entries/02-KpV.md#0397) | [`universalRefusal`](PhilosophyLean/KantCritiques.lean#L4114) |
+| 0398 | 《实践理性批判》p. 123, AA V 69–70 with AA IV 423 | [意愿普遍拒援和在急难时保留希望](notes/entries/02-KpV.md#0398) | [`willAndHope`](PhilosophyLean/KantCritiques.lean#L4126) |
+| 0399 | AA V 71 | [借先行的感受才遵守法则](notes/entries/02-KpV.md#0399) | [`actingThroughAnAntecedentFeeling`](PhilosophyLean/KantCritiques.lean#L4145) |
+| 0404 | AA V 73–76 | [自负的幻象与法则的相对分量](notes/entries/02-KpV.md#0404) | [`restraintOfConceit`](PhilosophyLean/KantCritiques.lean#L4216) |
+| 0406 | AA V 77–78 | [把技艺推测为勤勉的成果](notes/entries/02-KpV.md#0406) | [`skillRegardedAsMerit`](PhilosophyLean/KantCritiques.lean#L4240) |
+| 0409 | AA V 85 | [作为效法榜样的行动](notes/entries/02-KpV.md#0409) | [`examplesForImitation`](PhilosophyLean/KantCritiques.lean#L4250) |
+| 0411 | AA V 87 | [人格中的人性和道德律](notes/entries/02-KpV.md#0411) | [`humanityAsSubjectOfTheLaw`](PhilosophyLean/KantCritiques.lean#L4297) |
+| 0414 | AA V 92–93 | [说谎的好处在判断中退让](notes/entries/02-KpV.md#0414) | [`truthfulnessWhenAdvantageConflicts`](PhilosophyLean/KantCritiques.lean#L4325) |
+| 0416 | AA V 94–97 | [心理说明所依据的时间规定](notes/entries/02-KpV.md#0416) | [`freedomAsAPsychologicalProperty`](PhilosophyLean/KantCritiques.lean#L4345) |
+| 0418 | AA V 96–97 | [由表象推动的自动机](notes/entries/02-KpV.md#0418) | [`theSpiritualAutomaton`](PhilosophyLean/KantCritiques.lean#L2063) |
+| 0420 | AA V 99 | [像推算日月食一样预知行为](notes/entries/02-KpV.md#0420) | [`predictionOfConduct`](PhilosophyLean/KantCritiques.lean#L2085) |
+| 0422 | AA V 101–103 | [创造所及的存在和行动的显现](notes/entries/02-KpV.md#0422) | [`creationAndAppearance`](PhilosophyLean/KantCritiques.lean#L2494) |
+| 0423 | AA V 107 | [现象的条件系列中找不到无条件者](notes/entries/02-KpV.md#0423) | [`theUnconditionedAndTheSeries`](PhilosophyLean/KantCritiques.lean#L7751) |
+| 0426 | AA V 107–108 | [对条件总体的要求](notes/entries/02-KpV.md#0426) | [`theDemandForTheTotality`](PhilosophyLean/KantCritiques.lean#L5488) |
+| 0428 | AA V 109 | [最高善概念中所含的道德律](notes/entries/02-KpV.md#0428) | [`theLawIncludedInTheHighestGood`](PhilosophyLean/KantCritiques.lean#L5517) |
+| 0432 | AA V 110 | [有限理性者的完整的善](notes/entries/02-KpV.md#0432) | [`theGoodOfAFiniteRationalBeing`](PhilosophyLean/KantCritiques.lean#L5580) |
+| 0433 | AA V 110 | [幸福与各人的道德价值相称](notes/entries/02-KpV.md#0433) | [`happinessInProportionToMorality`](PhilosophyLean/KantCritiques.lean#L5596) |
+| 0434 | AA V 111–112 | [康德所述的两种概念包含关系](notes/entries/02-KpV.md#0434) | [`theEpicureanAndStoicAccounts`](PhilosophyLean/KantCritiques.lean#L5611) |
+| 0439 | AA V 113 | [按自然规律取得所求的效果](notes/entries/02-KpV.md#0439) | [`knowledgeOfNatureAndItsUse`](PhilosophyLean/KantCritiques.lean#L5671) |
+| 0440 | AA V 114, 119 | [促进最高善的任务和对象的可能性](notes/entries/02-KpV.md#0440) | [`promotionOfTheHighestGood`](PhilosophyLean/KantCritiques.lean#L5680) |
+| 0444 | AA V 114–115 | [经由自然的理智创始者的联系](notes/entries/02-KpV.md#0444) | [`mediationByAnIntelligibleAuthor`](PhilosophyLean/KantCritiques.lean#L5721) |
+| 0445 | AA V 116 | [先有正直的意向才感到愉快](notes/entries/02-KpV.md#0445) | [`pleasureAlreadyPresupposingVirtue`](PhilosophyLean/KantCritiques.lean#L5744) |
+| 0447 | AA V 116–117 | [内感官中的错觉](notes/entries/02-KpV.md#0447) | [`anIllusionOfInnerSense`](PhilosophyLean/KantCritiques.lean#L5763) |
+| 0448 | AA V 117–118 | [智性的自我满足](notes/entries/02-KpV.md#0448) | [`intellectualContentment`](PhilosophyLean/KantCritiques.lean#L5772) |
+| 0451 | AA V 120–121 | [思辨理性接纳与实践兴趣不可分的命题](notes/entries/02-KpV.md#0451) | [`receptionBySpeculativeReason`](PhilosophyLean/KantCritiques.lean#L5808) |
+| 0452 | AA V 121 | [纯粹理性自身的实践运用](notes/entries/02-KpV.md#0452) | [`reasonPracticalOfItself`](PhilosophyLean/KantCritiques.lean#L5817) |
+| 0454 | AA V 122 | [进展中持续存在的同一人格](notes/entries/02-KpV.md#0454) | [`oneAndTheSameRationalBeing`](PhilosophyLean/KantCritiques.lean#L961) |
+| 0455 | AA V 122 | [感性世界中的神圣与进展](notes/entries/02-KpV.md#0455) | [`holinessAtNoMoment`](PhilosophyLean/KantCritiques.lean#L5839) |
+| 0457 | AA V 123 | [经受考验的意向与继续进步的希望](notes/entries/02-KpV.md#0457) | [`hopeFromATriedDisposition`](PhilosophyLean/KantCritiques.lean#L5872) |
+| 0463 | AA V 134–135 | [承认对象与理论综合判断](notes/entries/02-KpV.md#0463) | [`practicalExtension`](PhilosophyLean/KantCritiques.lean#L7774) |
+| 0466 | AA V 138 | [所识世界和一切可能世界的比较](notes/entries/02-KpV.md#0466) | [`comparisonWithAllPossibleWorlds`](PhilosophyLean/KantCritiques.lean#L6057) |
+| 0468 | AA V 140 | [直至内心意向的认识](notes/entries/02-KpV.md#0468) | [`theInmostDisposition`](PhilosophyLean/KantCritiques.lean#L5976) |
+| 0469 | AA V 140 | [使后果相称的能力](notes/entries/02-KpV.md#0469) | [`thePowerToGiveCorrespondingConsequences`](PhilosophyLean/KantCritiques.lean#L5984) |
+| 0473 | AA V 145–146 | [出于理性需要的赞同](notes/entries/02-KpV.md#0473) | [`assentFromTheNeedOfReason`](PhilosophyLean/KantCritiques.lean#L6087) |
+| 0475 | AA V 147 | [牵线戏中的动作](notes/entries/02-KpV.md#0475) | [`gesturesWithoutLife`](PhilosophyLean/KantCritiques.lean#L6109) |
+| 0478 | AA V 152–153 | [观察所得的动因感受力](notes/entries/02-KpV.md#0478) | [`evidenceOfReceptivity`](PhilosophyLean/KantCritiques.lean#L7854) |
+| 0480 | AA V 152 | [用利害作最初的引导](notes/entries/02-KpV.md#0480) | [`preliminaryGuidance`](PhilosophyLean/KantCritiques.lean#L7813) |
+| 0481 | AA V 152–153 | [持久而准确地遵循准则](notes/entries/02-KpV.md#0481) | [`durationInFollowingMaxims`](PhilosophyLean/KantCritiques.lean#L7821) |
+| 0482 | AA V 154 | [从反复判断到持久印象的希望](notes/entries/02-KpV.md#0482) | [`repeatedExerciseOfJudgment`](PhilosophyLean/KantCritiques.lean#L7863) |
+| 0484 | AA V 155–156 | [谢绝重礼和高位](notes/entries/02-KpV.md#0484) | [`theOfferOfGiftsOrRank`](PhilosophyLean/KantCritiques.lean#L7921) |
+| 0485 | AA V 156 | [家人哀求时仍坚持正直的决心](notes/entries/02-KpV.md#0485) | [`remainingTrueToTheResolution`](PhilosophyLean/KantCritiques.lean#L7932) |
+| 0487 | AA V 155–156 | [少年听者的敬重和愿望](notes/entries/02-KpV.md#0487) | [`theChildsResponse`](PhilosophyLean/KantCritiques.lean#L7940) |
+| 0488 | AA V 156 | [除去求福动因后影响增强](notes/entries/02-KpV.md#0488) | [`removingAdmixturesOfHappiness`](PhilosophyLean/KantCritiques.lean#L7947) |
+| 0493 | AA V 159 | [一次行动中他人的需要和权利](notes/entries/02-KpV.md#0493) | [`needAndRightInOneAction`](PhilosophyLean/KantCritiques.lean#L8016) |
+| 0495 | AA V 160 | [欣赏德性的美与实际致力于它](notes/entries/02-KpV.md#0495) | [`admirationAndSeekingVirtue`](PhilosophyLean/KantCritiques.lean#L9638) |
+| 0497 | AA V 161 | [自认有错并提出补偿](notes/entries/02-KpV.md#0497) | [`acknowledgementAndReparation`](PhilosophyLean/KantCritiques.lean#L8074) |
+| 0499 | AA V 161–162 | [星空和道德律同自身存在意识的联系](notes/entries/02-KpV.md#0499) | [`theStarryHeavensAndPersonality`](PhilosophyLean/KantCritiques.lean#L8101) |
+| 0500 | AA V 162 | [道德律所显示的使命](notes/entries/02-KpV.md#0500) | [`theVocationDisclosedByTheLaw`](PhilosophyLean/KantCritiques.lean#L8110) |
+| 0501 | AA V 163 | [落石和投石索的运动](notes/entries/02-KpV.md#0501) | [`analysisOfMotion`](PhilosophyLean/KantCritiques.lean#L8118) |
+| 0502 | AA V 163 | [从现成的道德判断分解出基本概念](notes/entries/02-KpV.md#0502) | [`moralJudgmentsAvailableForAnalysis`](PhilosophyLean/KantCritiques.lean#L8128) |
+| 0503 | AA V 163 | [仿效化学的分离方法](notes/entries/02-KpV.md#0503) | [`separatingEmpiricalAndRationalElements`](PhilosophyLean/KantCritiques.lean#L8140) |
+| 0504 | AA V 163 | [避免生疏判断的错误和未经研究的许诺](notes/entries/02-KpV.md#0504) | [`methodAndThePreventionOfError`](PhilosophyLean/KantCritiques.lean#L8152) |
+| 0505 | AA V 163 | [科学通向智慧学说](notes/entries/02-KpV.md#0505) | [`philosophyAndTheDoctrineOfWisdom`](PhilosophyLean/KantCritiques.lean#L8160) |
+| 0508 | AA V 104–105 | [在感性世界中的我与无条件的因果性](notes/entries/02-KpV.md#0508) | [`theAgentAndUnconditionedCausality`](PhilosophyLean/KantCritiques.lean#L9588) |
+| 0509 | AA V 120–121 | [思辨理性接纳命题的条件](notes/entries/02-KpV.md#0509) | [`speculativeReasonAndPracticalInterest`](PhilosophyLean/KantCritiques.lean#L9596) |
+| 0511 | AA V 145–146 | [实践理性信仰中的自愿赞同](notes/entries/02-KpV.md#0511) | [`voluntaryAssent`](PhilosophyLean/KantCritiques.lean#L9618) |
+| 0514 | AA V 36 | [幸福这个共同名目下的实践规则](notes/entries/02-KpV.md#0514) | [`rulesUnderTheHeadingOfHappiness`](PhilosophyLean/KantCritiques.lean#L2937) |
+| 0516 | AA V 19 | [受辱必报作为自己的准则](notes/entries/02-KpV.md#0516) | [`revengeAsAPersonalMaxim`](PhilosophyLean/KantPracticalJudgment.lean#L35) |
 | 0741 | 《精神现象学》Preface, ¶¶1–3, GW 9, 9–11 | [结果连同它的生成才是现实的整体](notes/entries/04-PhG.md#0741) | [`theResultTogetherWithItsBecoming`](PhilosophyLean/HegelSpiritRight.lean#L40) |
 | 0742 | 《精神现象学》Preface, ¶2, GW 9, 10 | [花蕾、花、果实在有机统一中的同等必要性](notes/entries/04-PhG.md#0742) | [`budBlossomAndFruit`](PhilosophyLean/HegelSpiritRight.lean#L1352) |
 | 0743 | 《精神现象学》Preface, ¶¶12–14, GW 9, 15–16 | [新科学初次出现时已经得到整体的概念](notes/entries/04-PhG.md#0743) | [`aNewScienceAtItsFirstAppearance`](PhilosophyLean/HegelSpiritRight.lean#L1236) |
@@ -1140,202 +1268,252 @@
 | 1787 | 《逻辑学》GW 11, 266 | [区别所据的同一方面](notes/entries/07-WdL.md#1787) | [`differenceInACommonRespect`](PhilosophyLean/HegelLogicSystem.lean#L7927) |
 | 1788 | 《算术基础》§§2–4, pp. 2–5, §12, p. 17 | [分析的真理有只凭一般律的证明](notes/entries/08-Frege.md#1788) | [`logicalGroundsAreGeneral`](PhilosophyLean/FregeRussellBooks.lean#L61) |
 | 1789 | 《算术基础》§3, pp. 3–4, §12, p. 17 | [后天真理的每一份证明都须援用事实](notes/entries/08-Frege.md#1789) | [`factsIndispensable`](PhilosophyLean/FregeRussellBooks.lean#L77) |
-| 1790 | 《算术基础》§§3–4, pp. 3–5, §90, p. 102 | [末步以前所引的根据](notes/entries/08-Frege.md#1790) | [`traceInitialTruths`](PhilosophyLean/FregeRussellBooks.lean#L1627) |
-| 1791 | 《算术基础》§§2–4, pp. 2–5, §90, p. 102 | [接回中间判断的证明](notes/entries/08-Frege.md#1791) | [`groundThroughIntermediateClaims`](PhilosophyLean/FregeRussellBooks.lean#L1661) |
-| 1792 | 《算术基础》§3, p. 4, §6, p. 8 | [定义可用的根据也在证明之内](notes/entries/08-Frege.md#1792) | [`groundsOfDefinition`](PhilosophyLean/FregeRussellBooks.lean#L1672) |
+| 1790 | 《算术基础》§§3–4, pp. 3–5, §90, p. 102 | [末步以前所引的根据](notes/entries/08-Frege.md#1790) | [`traceInitialTruths`](PhilosophyLean/FregeRussellBooks.lean#L1638) |
+| 1791 | 《算术基础》§§2–4, pp. 2–5, §90, p. 102 | [接回中间判断的证明](notes/entries/08-Frege.md#1791) | [`groundThroughIntermediateClaims`](PhilosophyLean/FregeRussellBooks.lean#L1672) |
+| 1792 | 《算术基础》§3, p. 4, §6, p. 8 | [定义可用的根据也在证明之内](notes/entries/08-Frege.md#1792) | [`groundsOfDefinition`](PhilosophyLean/FregeRussellBooks.lean#L1683) |
 | 1794 | 《算术基础》§6, pp. 7–8 | [加一处的递推和二加二](notes/entries/08-Frege.md#1794) | [`fourByUnitStep`](PhilosophyLean/FregeRussellBooks.lean#L97) |
-| 1795 | 《算术基础》§6, p. 8 and footnote, Grassmann (1861), nos. 7–9, 15 | [从右项为单位的一步递推](notes/entries/08-Frege.md#1795) | [`valuesFromUnit`](PhilosophyLean/FregeRussellBooks.lean#L1709) |
+| 1795 | 《算术基础》§6, p. 8 and footnote, Grassmann (1861), nos. 7–9, 15 | [从右项为单位的一步递推](notes/entries/08-Frege.md#1795) | [`valuesFromUnit`](PhilosophyLean/FregeRussellBooks.lean#L1720) |
 | 1797 | 《算术基础》§10, pp. 14–16 | [钻孔中已观测深度以下的温度](notes/entries/08-Frege.md#1797) | [`temperatureBelowObservedDepth`](PhilosophyLean/FregeRussellBooks.lean#L107) |
-| 1798 | 《算术基础》§3, pp. 3–4, §12, p. 17 | [有证明的判断按根据归类](notes/entries/08-Frege.md#1798) | [`classesOfEstablishedTruth`](PhilosophyLean/FregeRussellBooks.lean#L1687) |
-| 1799 | 《算术基础》§§11, 17, 77, pp. 17, 23, 90–91 | [证明中可以不引触发思考的观察报告](notes/entries/08-Frege.md#1799) | [`occasionsOutsideTheProof`](PhilosophyLean/FregeRussellBooks.lean#L7617) |
-| 1800 | 《算术基础》§§12–13, pp. 18–20, cf. §88, p. 100 | [一点与该类各点共同的标志](notes/entries/08-Frege.md#1800) | [`propertiesOfAnArbitraryPoint`](PhilosophyLean/FregeRussellBooks.lean#L7630) |
-| 1801 | 《算术基础》§10, pp. 14–15, §13, p. 20 | [三和六同属三角数而奇偶相异](notes/entries/08-Frege.md#1801) | [`triangularThreeAndSix`](PhilosophyLean/FregeRussellBooks.lean#L7639) |
-| 1802 | 《算术基础》§14, pp. 20–21 | [从另一些几何公理推不出所否定的一条](notes/entries/08-Frege.md#1802) | [`independenceOfAGeometricAxiom`](PhilosophyLean/FregeRussellBooks.lean#L7647) |
-| 1804 | 《算术基础》§17, pp. 23–24 | [所引用的事实作为条件](notes/entries/08-Frege.md#1804) | [`factsAsConditions`](PhilosophyLean/FregeRussellBooks.lean#L1756) |
-| 1805 | 《算术基础》§17, pp. 23–24, with Begriffsschrift (1), (2), (5) | [将整段推理证成带前件的命题](notes/entries/08-Frege.md#1805) | [`proofUnderACondition`](PhilosophyLean/FregeRussellBooks.lean#L9691) |
-| 1806 | 《算术基础》§17, pp. 23–24, with Begriffsschrift (2), (5) | [推理的两支共用一个前件](notes/entries/08-Frege.md#1806) | [`commonAntecedent`](PhilosophyLean/FregeRussellBooks.lean#L9683) |
+| 1798 | 《算术基础》§3, pp. 3–4, §12, p. 17 | [有证明的判断按根据归类](notes/entries/08-Frege.md#1798) | [`classesOfEstablishedTruth`](PhilosophyLean/FregeRussellBooks.lean#L1698) |
+| 1799 | 《算术基础》§§11, 17, 77, pp. 17, 23, 90–91 | [证明中可以不引触发思考的观察报告](notes/entries/08-Frege.md#1799) | [`occasionsOutsideTheProof`](PhilosophyLean/FregeRussellBooks.lean#L7713) |
+| 1800 | 《算术基础》§§12–13, pp. 18–20, cf. §88, p. 100 | [一点与该类各点共同的标志](notes/entries/08-Frege.md#1800) | [`propertiesOfAnArbitraryPoint`](PhilosophyLean/FregeRussellBooks.lean#L7726) |
+| 1801 | 《算术基础》§10, pp. 14–15, §13, p. 20 | [三和六同属三角数而奇偶相异](notes/entries/08-Frege.md#1801) | [`triangularThreeAndSix`](PhilosophyLean/FregeRussellBooks.lean#L7735) |
+| 1802 | 《算术基础》§14, pp. 20–21 | [从另一些几何公理推不出所否定的一条](notes/entries/08-Frege.md#1802) | [`independenceOfAGeometricAxiom`](PhilosophyLean/FregeRussellBooks.lean#L7743) |
+| 1804 | 《算术基础》§17, pp. 23–24 | [所引用的事实作为条件](notes/entries/08-Frege.md#1804) | [`factsAsConditions`](PhilosophyLean/FregeRussellBooks.lean#L1767) |
+| 1805 | 《算术基础》§17, pp. 23–24, with Begriffsschrift (1), (2), (5) | [将整段推理证成带前件的命题](notes/entries/08-Frege.md#1805) | [`proofUnderACondition`](PhilosophyLean/FregeRussellBooks.lean#L9813) |
+| 1806 | 《算术基础》§17, pp. 23–24, with Begriffsschrift (2), (5) | [推理的两支共用一个前件](notes/entries/08-Frege.md#1806) | [`commonAntecedent`](PhilosophyLean/FregeRussellBooks.lean#L9805) |
 | 1807 | 《算术基础》§22, pp. 28–29, cf. §46, pp. 59–60 | [一包和两副所及的牌](notes/entries/08-Frege.md#1807) | [`packAndCompleteGames`](PhilosophyLean/FregeRussellBooks.lean#L354) |
-| 1809 | 《算术基础》§20, pp. 26–27, using §76, pp. 89–90 | [同一对象的三次设定](notes/entries/08-Frege.md#1809) | [`repetitionsOfOneObject`](PhilosophyLean/FregeRussellBooks.lean#L2184) |
-| 1810 | 《算术基础》§25, pp. 32–33 | [同一双靴按只和按双计数](notes/entries/08-Frege.md#1810) | [`bootsAndPair`](PhilosophyLean/FregeRussellBooks.lean#L2208) |
-| 1811 | 《算术基础》§24, p. 32, using §§71–73, pp. 83–87 | [用记号计推理格的条件](notes/entries/08-Frege.md#1811) | [`fourFiguresAndTheirSigns`](PhilosophyLean/FregeRussellBooks.lean#L2222) |
-| 1813 | 《算术基础》§26, pp. 35–36 | [四点共面与四面共点](notes/entries/08-Frege.md#1813) | [`coplanarityAndConcurrentPlanes`](PhilosophyLean/FregeRussellBooks.lean#L2239) |
-| 1814 | 《算术基础》§27, pp. 36–38, using §§68–73, pp. 79–87 | [各人的表象与所想到的同一个数](notes/entries/08-Frege.md#1814) | [`imagesOfTheSameNumber`](PhilosophyLean/FregeRussellBooks.lean#L2257) |
-| 1817 | 《算术基础》§31, pp. 41–42, using §§55–56, pp. 67–68 | [咬它的狗和它追的猫各一只](notes/entries/08-Frege.md#1817) | [`oneDogAndOneCat`](PhilosophyLean/FregeRussellBooks.lean#L7691) |
-| 1820 | 《算术基础》§§34–35, pp. 44–46 | [白猫和黑猫同属猫而仍相异](notes/entries/08-Frege.md#1820) | [`whiteAndBlackCat`](PhilosophyLean/FregeRussellBooks.lean#L2367) |
-| 1821 | 《算术基础》§§36–38, pp. 47–50 | [一和一和一只列到一项](notes/entries/08-Frege.md#1821) | [`oneNamedThreeTimes`](PhilosophyLean/FregeRussellBooks.lean#L2386) |
-| 1824 | 《算术基础》§38, pp. 49–50 | [三个根与二加五加四](notes/entries/08-Frege.md#1824) | [`threeRootsAndEleven`](PhilosophyLean/FregeRussellBooks.lean#L3002) |
-| 1837 | 《算术基础》§46, pp. 59–60 | [柏林时间一八八三年年初的国民](notes/entries/08-Frege.md#1837) | [`membershipAtTheTurnOf1883`](PhilosophyLean/FregeRussellBooks.lean#L3132) |
-| 1838 | 《算术基础》§47, pp. 60–61 | [把从属判断用于一头鲸](notes/entries/08-Frege.md#1838) | [`aWhaleBeforeUs`](PhilosophyLean/FregeRussellBooks.lean#L3144) |
-| 1839 | 《算术基础》§49, p. 62, using §76, pp. 89–90 | [手中两物同属钱币](notes/entries/08-Frege.md#1839) | [`twoCoinsInHand`](PhilosophyLean/FregeRussellBooks.lean#L3153) |
-| 1841 | 《算术基础》§53, p. 64, using §§74–75, pp. 87–89 | [等边和直角的条件合起来数为零](notes/entries/08-Frege.md#1841) | [`zeroRightEquilateralTriangles`](PhilosophyLean/FregeRussellBooks.lean#L3183) |
-| 1842 | 《算术基础》§53, p. 65, using §§75–78, pp. 88–91 | [逐项具有标志与证明有这样的项](notes/entries/08-Frege.md#1842) | [`existenceAndTheMarks`](PhilosophyLean/FregeRussellBooks.lean#L3199) |
-| 1845 | 《算术基础》§54, p. 66 | [非空而有限时有一项不能再这样分](notes/entries/08-Frege.md#1845) | [`anUndividedInstance`](PhilosophyLean/FregeRussellBooks.lean#L3309) |
-| 1849 | 《算术基础》§§55–56, pp. 67–68 | [逐次加一的数词句](notes/entries/08-Frege.md#1849) | [`clausesForSuccessiveNumerals`](PhilosophyLean/FregeRussellBooks.lean#L3861) |
+| 1809 | 《算术基础》§20, pp. 26–27, using §76, pp. 89–90 | [同一对象的三次设定](notes/entries/08-Frege.md#1809) | [`repetitionsOfOneObject`](PhilosophyLean/FregeRussellBooks.lean#L2227) |
+| 1810 | 《算术基础》§25, pp. 32–33 | [同一双靴按只和按双计数](notes/entries/08-Frege.md#1810) | [`bootsAndPair`](PhilosophyLean/FregeRussellBooks.lean#L2251) |
+| 1811 | 《算术基础》§24, p. 32, using §§71–73, pp. 83–87 | [用记号计推理格的条件](notes/entries/08-Frege.md#1811) | [`fourFiguresAndTheirSigns`](PhilosophyLean/FregeRussellBooks.lean#L2265) |
+| 1813 | 《算术基础》§26, pp. 35–36 | [四点共面与四面共点](notes/entries/08-Frege.md#1813) | [`coplanarityAndConcurrentPlanes`](PhilosophyLean/FregeRussellBooks.lean#L2282) |
+| 1814 | 《算术基础》§27, pp. 36–38, using §§68–73, pp. 79–87 | [各人的表象与所想到的同一个数](notes/entries/08-Frege.md#1814) | [`imagesOfTheSameNumber`](PhilosophyLean/FregeRussellBooks.lean#L2300) |
+| 1817 | 《算术基础》§31, pp. 41–42, using §§55–56, pp. 67–68 | [咬它的狗和它追的猫各一只](notes/entries/08-Frege.md#1817) | [`oneDogAndOneCat`](PhilosophyLean/FregeRussellBooks.lean#L7787) |
+| 1820 | 《算术基础》§§34–35, pp. 44–46 | [白猫和黑猫同属猫而仍相异](notes/entries/08-Frege.md#1820) | [`whiteAndBlackCat`](PhilosophyLean/FregeRussellBooks.lean#L2410) |
+| 1821 | 《算术基础》§§36–38, pp. 47–50 | [一和一和一只列到一项](notes/entries/08-Frege.md#1821) | [`oneNamedThreeTimes`](PhilosophyLean/FregeRussellBooks.lean#L2429) |
+| 1824 | 《算术基础》§38, pp. 49–50 | [三个根与二加五加四](notes/entries/08-Frege.md#1824) | [`threeRootsAndEleven`](PhilosophyLean/FregeRussellBooks.lean#L3045) |
+| 1837 | 《算术基础》§46, pp. 59–60 | [柏林时间一八八三年年初的国民](notes/entries/08-Frege.md#1837) | [`membershipAtTheTurnOf1883`](PhilosophyLean/FregeRussellBooks.lean#L3175) |
+| 1838 | 《算术基础》§47, pp. 60–61 | [把从属判断用于一头鲸](notes/entries/08-Frege.md#1838) | [`aWhaleBeforeUs`](PhilosophyLean/FregeRussellBooks.lean#L3187) |
+| 1839 | 《算术基础》§49, p. 62, using §76, pp. 89–90 | [手中两物同属钱币](notes/entries/08-Frege.md#1839) | [`twoCoinsInHand`](PhilosophyLean/FregeRussellBooks.lean#L3196) |
+| 1841 | 《算术基础》§53, p. 64, using §§74–75, pp. 87–89 | [等边和直角的条件合起来数为零](notes/entries/08-Frege.md#1841) | [`zeroRightEquilateralTriangles`](PhilosophyLean/FregeRussellBooks.lean#L3226) |
+| 1842 | 《算术基础》§53, p. 65, using §§75–78, pp. 88–91 | [逐项具有标志与证明有这样的项](notes/entries/08-Frege.md#1842) | [`existenceAndTheMarks`](PhilosophyLean/FregeRussellBooks.lean#L3242) |
+| 1845 | 《算术基础》§54, p. 66 | [非空而有限时有一项不能再这样分](notes/entries/08-Frege.md#1845) | [`anUndividedInstance`](PhilosophyLean/FregeRussellBooks.lean#L3352) |
+| 1849 | 《算术基础》§§55–56, pp. 67–68 | [逐次加一的数词句](notes/entries/08-Frege.md#1849) | [`clausesForSuccessiveNumerals`](PhilosophyLean/FregeRussellBooks.lean#L3904) |
 | 1850 | 《算术基础》§56, p. 68, using §§68–73, pp. 79–87 | [从等数判准到数的唯一性](notes/entries/08-Frege.md#1850) | [`numericalAttributionIsSingleValued`](PhilosophyLean/FregeRussellBooks.lean#L154) |
-| 1856 | 《算术基础》§58, pp. 69–70, using §55, p. 67 | [Gold 中的 G、o、l、d](notes/entries/08-Frege.md#1856) | [`fourLettersInGold`](PhilosophyLean/FregeRussellBooks.lean#L3905) |
-| 1857 | 《算术基础》§§58–60, pp. 70–72, using §§74–75, pp. 87–89 | [可见的星的数是零](notes/entries/08-Frege.md#1857) | [`noVisibleStars`](PhilosophyLean/FregeRussellBooks.lean#L7681) |
-| 1860 | 《算术基础》§64, p. 75 | [同与第三条线平行的条件](notes/entries/08-Frege.md#1860) | [`parallelToAThirdLine`](PhilosophyLean/FregeRussellBooks.lean#L3991) |
-| 1863 | 《算术基础》§66, pp. 77–78 | [用某线的方向给出等号另一项](notes/entries/08-Frege.md#1863) | [`recognitionOfADirection`](PhilosophyLean/FregeRussellBooks.lean#L4033) |
-| 1867 | 《算术基础》§§67–68, pp. 78–80, §77, p. 90 | [给出一的方式与一的性质](notes/entries/08-Frege.md#1867) | [`differentWaysOfGivingOne`](PhilosophyLean/FregeRussellBooks.lean#L9734) |
-| 1872 | 《算术基础》§68, p. 80 n., §73, p. 86 | [同外延的概念有同一个数外延](notes/entries/08-Frege.md#1872) | [`countingCoextensiveConcepts`](PhilosophyLean/FregeRussellBooks.lean#L4075) |
-| 1873 | 《算术基础》§68, pp. 79–80 and n., §73, p. 86 | [比较等数只须取到原来的概念](notes/entries/08-Frege.md#1873) | [`comparisonWithEveryConcept`](PhilosophyLean/FregeRussellBooks.lean#L4087) |
-| 1877 | 《算术基础》§68, p. 80, §107, p. 117 | [从计数所得的对象读回数外延](notes/entries/08-Frege.md#1877) | [`extensionsFromTheCount`](PhilosophyLean/FregeRussellBooks.lean#L5386) |
-| 1878 | 《算术基础》§§68–69, pp. 79–81, §107, p. 117 | [每个数外延恰有一个原域代表](notes/entries/08-Frege.md#1878) | [`numberExtensionsHaveRepresentatives`](PhilosophyLean/FregeRussellBooks.lean#L5411) |
-| 1879 | 《算术基础》§§68–69, pp. 79–81 | [一个概念族是数外延的充要条件](notes/entries/08-Frege.md#1879) | [`whichFamiliesAreNumbers`](PhilosophyLean/FregeRussellBooks.lean#L5422) |
-| 1880 | 《算术基础》§69, pp. 80–81 | [与数外延有真包含关系的外延不是数](notes/entries/08-Frege.md#1880) | [`properExtentIsNotANumber`](PhilosophyLean/FregeRussellBooks.lean#L5460) |
-| 1882 | 《算术基础》§69, p. 81, using §§74–77, pp. 87–90 | [将零与一的两个数外延合在一起](notes/entries/08-Frege.md#1882) | [`extensionContainingZeroAndOne`](PhilosophyLean/FregeRussellBooks.lean#L5442) |
-| 1883 | 《算术基础》§§70–72, pp. 81–85 | [用右邻关系把刀与盘子配齐](notes/entries/08-Frege.md#1883) | [`knivesBesidePlates`](PhilosophyLean/FregeRussellBooks.lean#L4177) |
-| 1898 | 《算术基础》§78(5–6), pp. 91–92, using §§75–76, pp. 88–90 | [零以外的数恰有一个直接前项](notes/entries/08-Frege.md#1898) | [`immediatePredecessorExactlyOffZero`](PhilosophyLean/FregeRussellBooks.lean#L4247) |
-| 1916 | 《算术基础》§9, p. 13, §§17, 87, pp. 23–24, 99 | [体积相加的应用条件](notes/entries/08-Frege.md#1916) | [`sevenMeasuresOfLiquid`](PhilosophyLean/FregeRussellBooks.lean#L4386) |
-| 1917 | 《算术基础》§88, pp. 99–101, p. 100 n. ** | [交并区域的边界来自所用的标志](notes/entries/08-Frege.md#1917) | [`boundaryFromConstituentMarks`](PhilosophyLean/FregeRussellBooks.lean#L4422) |
-| 1918 | 《算术基础》§§73, 76, 78, pp. 85–86, 89–92, read with §88, p. 101 | [从指定的 G 中取出一项](notes/entries/08-Frege.md#1918) | [`successionByDeletingFromTheGivenConcept`](PhilosophyLean/FregeRussellBooks.lean#L12092) |
-| 1919 | 《算术基础》§§74–78, pp. 87–91, §88, p. 101 | [从等于零的概念中去掉零](notes/entries/08-Frege.md#1919) | [`oneFromRemovalOfZero`](PhilosophyLean/FregeRussellBooks.lean#L9656) |
-| 1920 | 《算术基础》§§75–78, pp. 88–91, §88, p. 101 | [数为一的概念中去掉唯一的对象](notes/entries/08-Frege.md#1920) | [`removingTheOnlyObject`](PhilosophyLean/FregeRussellBooks.lean#L9670) |
-| 1921 | 《算术基础》§§76–78, pp. 89–91, §88, p. 101 | [一的直接前项与零没有前项](notes/entries/08-Frege.md#1921) | [`predecessorOfOne`](PhilosophyLean/FregeRussellBooks.lean#L9713) |
-| 1924 | 《概念文字》§§24, 26, pp. 58, 62 n. *, cf. Grundlagen §91, p. 103 | [家谱的分枝与单值条件](notes/entries/08-Frege.md#1924) | [`branchesOfAFamily`](PhilosophyLean/FregeRussellBooks.lean#L2321) |
-| 1944 | 《算术基础》§§83–84, pp. 96–97, cf. §91, p. 103 | [用一一配对读出无穷数 ∞₁](notes/entries/08-Frege.md#1944) | [`numberOfFiniteNumbers`](PhilosophyLean/FregeRussellBooks.lean#L5727) |
-| 1945 | 《概念文字》§§24, 26–27, pp. 58, 62, 64 | [由人的孩子到所有后代](notes/entries/08-Frege.md#1945) | [`descentFromHumanParents`](PhilosophyLean/FregeRussellBooks.lean#L5773) |
-| 1946 | 《概念文字》§27, p. 64, after (81) | [若堆的性质遗传，剩一颗乃至空无时仍是堆](notes/entries/08-Frege.md#1946) | [`heapAfterRemovals`](PhilosophyLean/FregeRussellBooks.lean#L5807) |
-| 1949 | 《算术基础》§§6, 91, pp. 7–8, 104 n. *, cf. Begriffsschrift (52), (54) | [在二加二的算式中展开同一传递](notes/entries/08-Frege.md#1949) | [`expandTheAdditionOfTwoAndTwo`](PhilosophyLean/FregeRussellBooks.lean#L9767) |
-| 1950 | 《算术基础》§§94, 97, 102, pp. 105–106, 108, 112, Euclid I.18 | [截下 AD 并连接 BD](notes/entries/08-Frege.md#1950) | [`euclidCutAndJoin`](PhilosophyLean/FregeRussellBooks.lean#L4469) |
-| 1957 | 《算术基础》§96, pp. 107–108, cf. §§100–101, pp. 110–111 | [通常复数中两个方程的实部](notes/entries/08-Frege.md#1957) | [`simultaneousComplexSums`](PhilosophyLean/FregeRussellBooks.lean#L4500) |
-| 1962 | 《算术基础》§§100–101, p. 111, conditional calculation | [从倍角的乘积等式取出余弦](notes/entries/08-Frege.md#1962) | [`cosineMultipleStep`](PhilosophyLean/FregeRussellBooks.lean#L7552) |
-| 1993 | 《算术基础》§107, p. 117, using §§68–69, pp. 79–81 | [数外延与另一外延不相等的见证](notes/entries/08-Frege.md#1993) | [`unequalByMembership`](PhilosophyLean/FregeRussellBooks.lean#L5474) |
-| 1994 | 《算术基础》§§65, 107, pp. 76–77, 116–117 | [等数与数项在等式内可替换](notes/entries/08-Frege.md#1994) | [`substitutionInNumberIdentities`](PhilosophyLean/FregeRussellBooks.lean#L7105) |
-| 2002 | 《算术基础》§§76, 83–84, pp. 89, 95–97, model | [有限数的数与列首](notes/entries/08-Frege.md#2002) | [`finiteNumbersAtRoot`](PhilosophyLean/FregeRussellBooks.lean#L7374) |
-| 2005 | 《算术基础》§§56, 68–69, 107, pp. 68, 80–81, 117, model | [数值以外的对象](notes/entries/08-Frege.md#2005) | [`shiftedNumberRange`](PhilosophyLean/FregeRussellBooks.lean#L9880) |
-| 2006 | 《算术基础》§§56, 68–69, 77, 107, pp. 68, 80–81, 90, 117, model | [数出只含列首的概念](notes/entries/08-Frege.md#2006) | [`nonNumberSingleton`](PhilosophyLean/FregeRussellBooks.lean#L9891) |
-| 2012 | 《算术基础》§§53, 88, pp. 64–65, 99–100, using §§74–75, pp. 87–89 | [全称肯定与存在判断各自所数的概念](notes/entries/08-Frege.md#2012) | [`universalAndExistentialJudgments`](PhilosophyLean/FregeRussellBooks.lean#L12109) |
-| 2013 | 《算术基础》§§76, 83–84, 88, pp. 89–90, 95–97, 101 | [同自身少一项的概念等数](notes/entries/08-Frege.md#2013) | [`selfSuccessionAndInfinity`](PhilosophyLean/FregeRussellBooks.lean#L12123) |
-| 2014 | 《算术基础》§§81–83, 91, pp. 94–96, 103–104, with Begriffsschrift (133), pp. 86–87 | [以两个有限数结尾的系列总有一个包含另一个](notes/entries/08-Frege.md#2014) | [`nestedSegmentsOfFiniteNumbers`](PhilosophyLean/FregeRussellBooks.lean#L12135) |
-| 2047 | 《算术基础》§§56, 68, 74–77, 107, pp. 68, 79–80, 87–90, 117, same-domain construction | [重编计数的代表时保留零与紧接](notes/entries/08-Frege.md#2047) | [`zeroAndSuccessorUnderANewAssignment`](PhilosophyLean/FregeRussellBooks.lean#L1579) |
-| 2049 | 《算术基础》§§2–4, pp. 2–5, §90, p. 102 | [替入实际用到的每一份证明](notes/entries/08-Frege.md#2049) | [`replaceTerminalGrounds`](PhilosophyLean/FregeRussellBooks.lean#L1642) |
-| 2060 | 《算术基础》§§68, 107, pp. 79–80, 117 | [同以一个对象为数的概念](notes/entries/08-Frege.md#2060) | [`membersOfACountedFamily`](PhilosophyLean/FregeRussellBooks.lean#L5378) |
-| 2061 | 《算术基础》§§68, 107, pp. 79–80, 117 | [同一概念不属于两个不同的数](notes/entries/08-Frege.md#2061) | [`aCommonConceptDeterminesTheNumber`](PhilosophyLean/FregeRussellBooks.lean#L5398) |
-| 2068 | 《概念文字》§27, p. 64, (82), shortened derivation | [给出起点有性质的根据](notes/entries/08-Frege.md#2068) | [`supplyTheInitialProperty82`](PhilosophyLean/FregeRussellBooks.lean#L5552) |
-| 2073 | 《概念文字》§29, pp. 72–73, (102), shortened derivation | [在原系列内走一步得到严格跟随](notes/entries/08-Frege.md#2073) | [`stepInside102`](PhilosophyLean/FregeRussellBooks.lean#L5582) |
-| 2074 | 《概念文字》§30, p. 73, (105), shortened derivation | [用第 99 式的展开式推出系列所属](notes/entries/08-Frege.md#2074) | [`foldWeak105`](PhilosophyLean/FregeRussellBooks.lean#L5592) |
-| 2075 | 《概念文字》§30, pp. 73–74, (106)–(107), shortened derivation | [在两条件下从跟随改到所属](notes/entries/08-Frege.md#2075) | [`changeConclusion107`](PhilosophyLean/FregeRussellBooks.lean#L5600) |
-| 2077 | 《概念文字》§30, p. 75, (110), shortened derivation | [从第一层的所属推出 m 的所属](notes/entries/08-Frege.md#2077) | [`transferMembership110`](PhilosophyLean/FregeRussellBooks.lean#L5617) |
-| 2078 | 《概念文字》§30, p. 75, (111), shortened derivation | [由已有的系列所属走到比较](notes/entries/08-Frege.md#2078) | [`compareFromMembership111`](PhilosophyLean/FregeRussellBooks.lean#L5626) |
-| 2080 | 《概念文字》§30, p. 76, (113), shortened derivation | [将同一接入倒过来看的所属](notes/entries/08-Frege.md#2080) | [`reversedMembership113`](PhilosophyLean/FregeRussellBooks.lean#L5636) |
-| 2087 | 《概念文字》Begriffsschrift, p. 50, (51), cf. §31, p. 83, (128) | [保留共同条件和两路的根据](notes/entries/08-Frege.md#2087) | [`combineUnderA51`](PhilosophyLean/FregeRussellBooks.lean#L5671) |
-| 2088 | 《概念文字》§31, p. 83, (128), shortened derivation | [用 127 接 51，留下从 Wmx 起的一路](notes/entries/08-Frege.md#2088) | [`combineComparisons128`](PhilosophyLean/FregeRussellBooks.lean#L5681) |
-| 2089 | 《概念文字》§31, p. 84, (130), shortened derivation | [把全称的一步比较收成遗传](notes/entries/08-Frege.md#2089) | [`collectComparison130`](PhilosophyLean/FregeRussellBooks.lean#L5695) |
-| 2091 | 《概念文字》§31, p. 86, (132), shortened derivation | [从比较性质的遗传换到单值条件](notes/entries/08-Frege.md#2091) | [`insertHeredity132`](PhilosophyLean/FregeRussellBooks.lean#L5708) |
-| 2092 | 《概念文字》§24, pp. 55–58, (69) | [人这个性质对亲子关系的遗传](notes/entries/08-Frege.md#2092) | [`humanityIsHereditary`](PhilosophyLean/FregeRussellBooks.lean#L5743) |
-| 2093 | 《概念文字》§27, p. 64, after (81) | [余下原堆中除一颗以外的所有豆子](notes/entries/08-Frege.md#2093) | [`discardNamedBean`](PhilosophyLean/FregeRussellBooks.lean#L5756) |
-| 2094 | 《概念文字》§27, p. 64, after (81) | [从有限非空的列举到只剩一颗](notes/entries/08-Frege.md#2094) | [`reachOneBean`](PhilosophyLean/FregeRussellBooks.lean#L5783) |
-| 2225 | 《算术基础》§73, pp. 85–86, §107, p. 117 | [等数判断中的替换](notes/entries/08-Frege.md#2225) | [`sameComparisonsOfNumber`](PhilosophyLean/FregeRussellBooks.lean#L7095) |
-| 2236 | 《算术基础》§§76, 82–83, pp. 89, 94–96, model | [相邻样本的数](notes/entries/08-Frege.md#2236) | [`sectionSuccessor`](PhilosophyLean/FregeRussellBooks.lean#L7352) |
-| 2244 | 《算术基础》§§79–81, 107, pp. 92–94, 117, model | [步进所到的位置](notes/entries/08-Frege.md#2244) | [`stepRange`](PhilosophyLean/FregeRussellBooks.lean#L9866) |
-| 2889 | 《逻辑哲学论》2.0141, 2.0123–2.0124, 2.01, 3.1432 | [可能的结合随对象的形式一同给出](notes/entries/10-Wittgenstein.md#2889) | [`possibilitiesFromForm`](PhilosophyLean/LanguageConstruction.lean#L1264) |
-| 2891 | 《逻辑哲学论》2.0131, 2.0251 | [不红时仍有颜色](notes/entries/10-Wittgenstein.md#2891) | [`patchAndColour`](PhilosophyLean/LanguageConstruction.lean#L1303) |
+| 1856 | 《算术基础》§58, pp. 69–70, using §55, p. 67 | [Gold 中的 G、o、l、d](notes/entries/08-Frege.md#1856) | [`fourLettersInGold`](PhilosophyLean/FregeRussellBooks.lean#L3948) |
+| 1857 | 《算术基础》§§58–60, pp. 70–72, using §§74–75, pp. 87–89 | [可见的星的数是零](notes/entries/08-Frege.md#1857) | [`noVisibleStars`](PhilosophyLean/FregeRussellBooks.lean#L7777) |
+| 1860 | 《算术基础》§64, p. 75 | [同与第三条线平行的条件](notes/entries/08-Frege.md#1860) | [`parallelToAThirdLine`](PhilosophyLean/FregeRussellBooks.lean#L4034) |
+| 1863 | 《算术基础》§66, pp. 77–78 | [用某线的方向给出等号另一项](notes/entries/08-Frege.md#1863) | [`recognitionOfADirection`](PhilosophyLean/FregeRussellBooks.lean#L4076) |
+| 1867 | 《算术基础》§§67–68, pp. 78–80, §77, p. 90 | [给出一的方式与一的性质](notes/entries/08-Frege.md#1867) | [`differentWaysOfGivingOne`](PhilosophyLean/FregeRussellBooks.lean#L9856) |
+| 1872 | 《算术基础》§68, p. 80 n., §73, p. 86 | [同外延的概念有同一个数外延](notes/entries/08-Frege.md#1872) | [`countingCoextensiveConcepts`](PhilosophyLean/FregeRussellBooks.lean#L4118) |
+| 1873 | 《算术基础》§68, pp. 79–80 and n., §73, p. 86 | [比较等数只须取到原来的概念](notes/entries/08-Frege.md#1873) | [`comparisonWithEveryConcept`](PhilosophyLean/FregeRussellBooks.lean#L4130) |
+| 1877 | 《算术基础》§68, p. 80, §107, p. 117 | [从计数所得的对象读回数外延](notes/entries/08-Frege.md#1877) | [`extensionsFromTheCount`](PhilosophyLean/FregeRussellBooks.lean#L5454) |
+| 1878 | 《算术基础》§§68–69, pp. 79–81, §107, p. 117 | [每个数外延恰有一个原域代表](notes/entries/08-Frege.md#1878) | [`numberExtensionsHaveRepresentatives`](PhilosophyLean/FregeRussellBooks.lean#L5479) |
+| 1879 | 《算术基础》§§68–69, pp. 79–81 | [一个概念族是数外延的充要条件](notes/entries/08-Frege.md#1879) | [`whichFamiliesAreNumbers`](PhilosophyLean/FregeRussellBooks.lean#L5490) |
+| 1880 | 《算术基础》§69, pp. 80–81 | [与数外延有真包含关系的外延不是数](notes/entries/08-Frege.md#1880) | [`properExtentIsNotANumber`](PhilosophyLean/FregeRussellBooks.lean#L5528) |
+| 1882 | 《算术基础》§69, p. 81, using §§74–77, pp. 87–90 | [将零与一的两个数外延合在一起](notes/entries/08-Frege.md#1882) | [`extensionContainingZeroAndOne`](PhilosophyLean/FregeRussellBooks.lean#L5510) |
+| 1883 | 《算术基础》§§70–72, pp. 81–85 | [用右邻关系把刀与盘子配齐](notes/entries/08-Frege.md#1883) | [`knivesBesidePlates`](PhilosophyLean/FregeRussellBooks.lean#L4220) |
+| 1898 | 《算术基础》§78(5–6), pp. 91–92, using §§75–76, pp. 88–90 | [零以外的数恰有一个直接前项](notes/entries/08-Frege.md#1898) | [`immediatePredecessorExactlyOffZero`](PhilosophyLean/FregeRussellBooks.lean#L4290) |
+| 1916 | 《算术基础》§9, p. 13, §§17, 87, pp. 23–24, 99 | [体积相加的应用条件](notes/entries/08-Frege.md#1916) | [`sevenMeasuresOfLiquid`](PhilosophyLean/FregeRussellBooks.lean#L4429) |
+| 1917 | 《算术基础》§88, pp. 99–101, p. 100 n. ** | [交并区域的边界来自所用的标志](notes/entries/08-Frege.md#1917) | [`boundaryFromConstituentMarks`](PhilosophyLean/FregeRussellBooks.lean#L4465) |
+| 1918 | 《算术基础》§§73, 76, 78, pp. 85–86, 89–92, read with §88, p. 101 | [从指定的 G 中取出一项](notes/entries/08-Frege.md#1918) | [`successionByDeletingFromTheGivenConcept`](PhilosophyLean/FregeRussellBooks.lean#L12236) |
+| 1919 | 《算术基础》§§74–78, pp. 87–91, §88, p. 101 | [从等于零的概念中去掉零](notes/entries/08-Frege.md#1919) | [`oneFromRemovalOfZero`](PhilosophyLean/FregeRussellBooks.lean#L9778) |
+| 1920 | 《算术基础》§§75–78, pp. 88–91, §88, p. 101 | [数为一的概念中去掉唯一的对象](notes/entries/08-Frege.md#1920) | [`removingTheOnlyObject`](PhilosophyLean/FregeRussellBooks.lean#L9792) |
+| 1921 | 《算术基础》§§76–78, pp. 89–91, §88, p. 101 | [一的直接前项与零没有前项](notes/entries/08-Frege.md#1921) | [`predecessorOfOne`](PhilosophyLean/FregeRussellBooks.lean#L9835) |
+| 1924 | 《概念文字》§§24, 26, pp. 58, 62 n. *, cf. Grundlagen §91, p. 103 | [家谱的分枝与单值条件](notes/entries/08-Frege.md#1924) | [`branchesOfAFamily`](PhilosophyLean/FregeRussellBooks.lean#L2364) |
+| 1944 | 《算术基础》§§83–84, pp. 96–97, cf. §91, p. 103 | [用一一配对读出无穷数 ∞₁](notes/entries/08-Frege.md#1944) | [`numberOfFiniteNumbers`](PhilosophyLean/FregeRussellBooks.lean#L5795) |
+| 1945 | 《概念文字》§§24, 26–27, pp. 58, 62, 64 | [由人的孩子到所有后代](notes/entries/08-Frege.md#1945) | [`descentFromHumanParents`](PhilosophyLean/FregeRussellBooks.lean#L5841) |
+| 1946 | 《概念文字》§27, p. 64, after (81) | [若堆的性质遗传，剩一颗乃至空无时仍是堆](notes/entries/08-Frege.md#1946) | [`heapAfterRemovals`](PhilosophyLean/FregeRussellBooks.lean#L5875) |
+| 1949 | 《算术基础》§§6, 91, pp. 7–8, 104 n. *, cf. Begriffsschrift (52), (54) | [在二加二的算式中展开同一传递](notes/entries/08-Frege.md#1949) | [`expandTheAdditionOfTwoAndTwo`](PhilosophyLean/FregeRussellBooks.lean#L9889) |
+| 1950 | 《算术基础》§§94, 97, 102, pp. 105–106, 108, 112, Euclid I.18 | [截下 AD 并连接 BD](notes/entries/08-Frege.md#1950) | [`euclidCutAndJoin`](PhilosophyLean/FregeRussellBooks.lean#L4512) |
+| 1957 | 《算术基础》§96, pp. 107–108, cf. §§100–101, pp. 110–111 | [通常复数中两个方程的实部](notes/entries/08-Frege.md#1957) | [`simultaneousComplexSums`](PhilosophyLean/FregeRussellBooks.lean#L4543) |
+| 1962 | 《算术基础》§§100–101, p. 111, conditional calculation | [从倍角的乘积等式取出余弦](notes/entries/08-Frege.md#1962) | [`cosineMultipleStep`](PhilosophyLean/FregeRussellBooks.lean#L7648) |
+| 1993 | 《算术基础》§107, p. 117, using §§68–69, pp. 79–81 | [数外延与另一外延不相等的见证](notes/entries/08-Frege.md#1993) | [`unequalByMembership`](PhilosophyLean/FregeRussellBooks.lean#L5542) |
+| 1994 | 《算术基础》§§65, 107, pp. 76–77, 116–117 | [等数与数项在等式内可替换](notes/entries/08-Frege.md#1994) | [`substitutionInNumberIdentities`](PhilosophyLean/FregeRussellBooks.lean#L7201) |
+| 2002 | 《算术基础》§§76, 83–84, pp. 89, 95–97, model | [有限数的数与列首](notes/entries/08-Frege.md#2002) | [`finiteNumbersAtRoot`](PhilosophyLean/FregeRussellBooks.lean#L7470) |
+| 2005 | 《算术基础》§§56, 68–69, 107, pp. 68, 80–81, 117, model | [数值以外的对象](notes/entries/08-Frege.md#2005) | [`shiftedNumberRange`](PhilosophyLean/FregeRussellBooks.lean#L10002) |
+| 2006 | 《算术基础》§§56, 68–69, 77, 107, pp. 68, 80–81, 90, 117, model | [数出只含列首的概念](notes/entries/08-Frege.md#2006) | [`nonNumberSingleton`](PhilosophyLean/FregeRussellBooks.lean#L10013) |
+| 2012 | 《算术基础》§§53, 88, pp. 64–65, 99–100, using §§74–75, pp. 87–89 | [全称肯定与存在判断各自所数的概念](notes/entries/08-Frege.md#2012) | [`universalAndExistentialJudgments`](PhilosophyLean/FregeRussellBooks.lean#L12253) |
+| 2013 | 《算术基础》§§76, 83–84, 88, pp. 89–90, 95–97, 101 | [同自身少一项的概念等数](notes/entries/08-Frege.md#2013) | [`selfSuccessionAndInfinity`](PhilosophyLean/FregeRussellBooks.lean#L12267) |
+| 2014 | 《算术基础》§§81–83, 91, pp. 94–96, 103–104, with Begriffsschrift (133), pp. 86–87 | [以两个有限数结尾的系列总有一个包含另一个](notes/entries/08-Frege.md#2014) | [`nestedSegmentsOfFiniteNumbers`](PhilosophyLean/FregeRussellBooks.lean#L12279) |
+| 2047 | 《算术基础》§§56, 68, 74–77, 107, pp. 68, 79–80, 87–90, 117, same-domain construction | [重编计数的代表时保留零与紧接](notes/entries/08-Frege.md#2047) | [`zeroAndSuccessorUnderANewAssignment`](PhilosophyLean/FregeRussellBooks.lean#L1590) |
+| 2049 | 《算术基础》§§2–4, pp. 2–5, §90, p. 102 | [替入实际用到的每一份证明](notes/entries/08-Frege.md#2049) | [`replaceTerminalGrounds`](PhilosophyLean/FregeRussellBooks.lean#L1653) |
+| 2060 | 《算术基础》§§68, 107, pp. 79–80, 117 | [同以一个对象为数的概念](notes/entries/08-Frege.md#2060) | [`membersOfACountedFamily`](PhilosophyLean/FregeRussellBooks.lean#L5446) |
+| 2061 | 《算术基础》§§68, 107, pp. 79–80, 117 | [同一概念不属于两个不同的数](notes/entries/08-Frege.md#2061) | [`aCommonConceptDeterminesTheNumber`](PhilosophyLean/FregeRussellBooks.lean#L5466) |
+| 2068 | 《概念文字》§27, p. 64, (82), shortened derivation | [给出起点有性质的根据](notes/entries/08-Frege.md#2068) | [`supplyTheInitialProperty82`](PhilosophyLean/FregeRussellBooks.lean#L5620) |
+| 2073 | 《概念文字》§29, pp. 72–73, (102), shortened derivation | [在原系列内走一步得到严格跟随](notes/entries/08-Frege.md#2073) | [`stepInside102`](PhilosophyLean/FregeRussellBooks.lean#L5650) |
+| 2074 | 《概念文字》§30, p. 73, (105), shortened derivation | [用第 99 式的展开式推出系列所属](notes/entries/08-Frege.md#2074) | [`foldWeak105`](PhilosophyLean/FregeRussellBooks.lean#L5660) |
+| 2075 | 《概念文字》§30, pp. 73–74, (106)–(107), shortened derivation | [在两条件下从跟随改到所属](notes/entries/08-Frege.md#2075) | [`changeConclusion107`](PhilosophyLean/FregeRussellBooks.lean#L5668) |
+| 2077 | 《概念文字》§30, p. 75, (110), shortened derivation | [从第一层的所属推出 m 的所属](notes/entries/08-Frege.md#2077) | [`transferMembership110`](PhilosophyLean/FregeRussellBooks.lean#L5685) |
+| 2078 | 《概念文字》§30, p. 75, (111), shortened derivation | [由已有的系列所属走到比较](notes/entries/08-Frege.md#2078) | [`compareFromMembership111`](PhilosophyLean/FregeRussellBooks.lean#L5694) |
+| 2080 | 《概念文字》§30, p. 76, (113), shortened derivation | [将同一接入倒过来看的所属](notes/entries/08-Frege.md#2080) | [`reversedMembership113`](PhilosophyLean/FregeRussellBooks.lean#L5704) |
+| 2087 | 《概念文字》Begriffsschrift, p. 50, (51), cf. §31, p. 83, (128) | [保留共同条件和两路的根据](notes/entries/08-Frege.md#2087) | [`combineUnderA51`](PhilosophyLean/FregeRussellBooks.lean#L5739) |
+| 2088 | 《概念文字》§31, p. 83, (128), shortened derivation | [用 127 接 51，留下从 Wmx 起的一路](notes/entries/08-Frege.md#2088) | [`combineComparisons128`](PhilosophyLean/FregeRussellBooks.lean#L5749) |
+| 2089 | 《概念文字》§31, p. 84, (130), shortened derivation | [把全称的一步比较收成遗传](notes/entries/08-Frege.md#2089) | [`collectComparison130`](PhilosophyLean/FregeRussellBooks.lean#L5763) |
+| 2091 | 《概念文字》§31, p. 86, (132), shortened derivation | [从比较性质的遗传换到单值条件](notes/entries/08-Frege.md#2091) | [`insertHeredity132`](PhilosophyLean/FregeRussellBooks.lean#L5776) |
+| 2092 | 《概念文字》§24, pp. 55–58, (69) | [人这个性质对亲子关系的遗传](notes/entries/08-Frege.md#2092) | [`humanityIsHereditary`](PhilosophyLean/FregeRussellBooks.lean#L5811) |
+| 2093 | 《概念文字》§27, p. 64, after (81) | [余下原堆中除一颗以外的所有豆子](notes/entries/08-Frege.md#2093) | [`discardNamedBean`](PhilosophyLean/FregeRussellBooks.lean#L5824) |
+| 2094 | 《概念文字》§27, p. 64, after (81) | [从有限非空的列举到只剩一颗](notes/entries/08-Frege.md#2094) | [`reachOneBean`](PhilosophyLean/FregeRussellBooks.lean#L5851) |
+| 2225 | 《算术基础》§73, pp. 85–86, §107, p. 117 | [等数判断中的替换](notes/entries/08-Frege.md#2225) | [`sameComparisonsOfNumber`](PhilosophyLean/FregeRussellBooks.lean#L7191) |
+| 2236 | 《算术基础》§§76, 82–83, pp. 89, 94–96, model | [相邻样本的数](notes/entries/08-Frege.md#2236) | [`sectionSuccessor`](PhilosophyLean/FregeRussellBooks.lean#L7448) |
+| 2244 | 《算术基础》§§79–81, 107, pp. 92–94, 117, model | [步进所到的位置](notes/entries/08-Frege.md#2244) | [`stepRange`](PhilosophyLean/FregeRussellBooks.lean#L9988) |
+| 2369 | 《数学哲学导论》第二章第 16–17 页 | [计数的末项与被数的类](notes/entries/09-Russell.md#2369) | [`countedCollection`](PhilosophyLean/FregeRussellBooks.lean#L2127) |
+| 2378 | 《数学哲学导论》第三章第 27–28 页 | [冲力沿各节车厢传递](notes/entries/09-Russell.md#2378) | [`trucksInMotion`](PhilosophyLean/FregeRussellBooks.lean#L2056) |
+| 2454 | 《数学哲学导论》第六章第 53–55、61–62 页 | [相似关系的实际关系域与判断的传译](notes/entries/09-Russell.md#2454) | [`translationOnFields`](PhilosophyLean/FregeRussellBooks.lean#L5375) |
+| 2471 | 《数学哲学导论》第七章第 64–66 页 | [比的通分式在无穷端点的取值](notes/entries/09-Russell.md#2471) | [`sumAtInfinity`](PhilosophyLean/FregeRussellBooks.lean#L6618) |
+| 2488 | 《数学哲学导论》第七章第 72–74 页 | [逐对求和与空段](notes/entries/09-Russell.md#2488) | [`emptySegmentSums`](PhilosophyLean/FregeRussellBooks.lean#L6707) |
+| 2519 | 《数学哲学导论》第八章第 84 页 | [隔项抽取后的紧邻](notes/entries/09-Russell.md#2519) | [`neighboursAmongEvens`](PhilosophyLean/FregeRussellBooks.lean#L8250) |
+| 2531 | 《数学哲学导论》第八章第 86 页 | [可列无穷基数的有限次幂](notes/entries/09-Russell.md#2531) | [`countableFinitePower`](PhilosophyLean/FregeRussellBooks.lean#L8553) |
+| 2624 | 《数学哲学导论》第十一章第 113–115 页 | [从左趋近的位置与发话时的位置](notes/entries/09-Russell.md#2624) | [`positionAtTheInstant`](PhilosophyLean/FregeRussellBooks.lean#L11594) |
+| 2638 | 《数学哲学导论》第十二章第 117–118 页 | [相加的两份与有序类对的一一对应](notes/entries/09-Russell.md#2638) | [`orderedClassPairs`](PhilosophyLean/FregeRussellBooks.lean#L12582) |
+| 2672 | 《数学哲学导论》第十二章第 129–130 页 | [每批新成员的代表](notes/entries/09-Russell.md#2672) | [`newRepresentatives`](PhilosophyLean/FregeRussellBooks.lean#L12345) |
+| 2688 | 《数学哲学导论》第一章第 7–8 页 | [九十九与从一百起算的进列](notes/entries/09-Russell.md#2688) | [`numbersFromOneHundred`](PhilosophyLean/FregeRussellBooks.lean#L583) |
+| 2724 | 《数学哲学导论》第二章第 16–17 页 | [一至 n 所用数码组成的类](notes/entries/09-Russell.md#2724) | [`initialLabels`](PhilosophyLean/FregeRussellBooks.lean#L2089) |
+| 2748 | 《数学哲学导论》第六章第 60–61 页 | [图二增添 ae 前后的一句无名判断](notes/entries/09-Russell.md#2748) | [`sourceInTheTwoMaps`](PhilosophyLean/FregeRussellBooks.lean#L5342) |
+| 2889 | 《逻辑哲学论》2.0141, 2.0123–2.0124, 2.01, 3.1432 | [可能的结合随对象的形式一同给出](notes/entries/10-Wittgenstein.md#2889) | [`possibilitiesFromForm`](PhilosophyLean/LanguageConstruction.lean#L1259) |
+| 2891 | 《逻辑哲学论》2.0131, 2.0251 | [不红时仍有颜色](notes/entries/10-Wittgenstein.md#2891) | [`patchAndColour`](PhilosophyLean/LanguageConstruction.lean#L1298) |
 | 2892 | 《逻辑哲学论》2.0211–2.0212, 2.21–2.222, 2.024 | [图像的意义先于真假比较](notes/entries/10-Wittgenstein.md#2892) | [`senseBeforeComparison`](PhilosophyLean/LanguageConstruction.lean#L46) |
-| 2896 | 《逻辑哲学论》2.0201, 3.24 | [完整描述和关于成分的陈述](notes/entries/10-Wittgenstein.md#2896) | [`componentsAndDescription`](PhilosophyLean/LanguageConstruction.lean#L1373) |
-| 2898 | 《逻辑哲学论》4.2, 4.43, 4.442 | [有标记与无标记的行](notes/entries/10-Wittgenstein.md#2898) | [`unmarkedMeansDisagreement`](PhilosophyLean/LanguageConstruction.lean#L1914) |
-| 2904 | 《逻辑哲学论》2.022–2.0231, 2.0271–2.0272 | [对象相同而配置可以变](notes/entries/10-Wittgenstein.md#2904) | [`theFixedAndTheChanging`](PhilosophyLean/LanguageConstruction.lean#L6404) |
-| 2905 | 《逻辑哲学论》2.022–2.023, 2.026–2.027 | [固定形式须有对象](notes/entries/10-Wittgenstein.md#2905) | [`objectsAndFixedForm`](PhilosophyLean/LanguageConstruction.lean#L8632) |
-| 2908 | 《逻辑哲学论》2.013, 2.011, 2.01 | [可空着的是可能结合所占的空间](notes/entries/10-Wittgenstein.md#2908) | [`emptySpaceOfPossibilities`](PhilosophyLean/LanguageConstruction.lean#L8732) |
-| 2912 | 《逻辑哲学论》2.0123–2.01231, 2.011, 2.0141 | [认识一物便知它能怎样进入事态](notes/entries/10-Wittgenstein.md#2912) | [`knowingPossibleOccurrences`](PhilosophyLean/LanguageConstruction.lean#L8720) |
-| 2913 | 《逻辑哲学论》2.0231, 2.0271–2.0272, 1.21 | [形式未定下随配置而变的性质](notes/entries/10-Wittgenstein.md#2913) | [`formAndMaterialProperty`](PhilosophyLean/LanguageConstruction.lean#L8781) |
-| 2920 | 《逻辑哲学论》2.021, 2.0201, 2.024, 2.0271, Russell, Introduction, PDF p. 13 | [对象构成实体因而不能复合](notes/entries/10-Wittgenstein.md#2920) | [`whyObjectsAreSimple`](PhilosophyLean/LanguageConstruction.lean#L8769) |
-| 2923 | 《逻辑哲学论》2.062, 2.061, 1.21 | [由一事态不能推断另一事态](notes/entries/10-Wittgenstein.md#2923) | [`noInferenceFromAnother`](PhilosophyLean/LanguageConstruction.lean#L8839) |
-| 2924 | 《逻辑哲学论》1.21, 2.061–2.062, 4.27–4.28 | [有限多个事态的所有组合](notes/entries/10-Wittgenstein.md#2924) | [`combinationsOfStates`](PhilosophyLean/LanguageConstruction.lean#L8849) |
-| 2926 | 《逻辑哲学论》2.1513–2.1515, 2.21–2.222, 3.11 | [配属怎样进入图像与实情的比较](notes/entries/10-Wittgenstein.md#2926) | [`correlationsInAPicture`](PhilosophyLean/LanguageConstruction.lean#L8972) |
-| 2928 | 《逻辑哲学论》2.151, 2.201–2.203, 2.21, 1.21 | [图像包含所表现的情形的可能性](notes/entries/10-Wittgenstein.md#2928) | [`possibilityOfEachArrangement`](PhilosophyLean/LanguageConstruction.lean#L8911) |
+| 2896 | 《逻辑哲学论》2.0201, 3.24 | [完整描述和关于成分的陈述](notes/entries/10-Wittgenstein.md#2896) | [`componentsAndDescription`](PhilosophyLean/LanguageConstruction.lean#L1368) |
+| 2898 | 《逻辑哲学论》4.2, 4.43, 4.442 | [有标记与无标记的行](notes/entries/10-Wittgenstein.md#2898) | [`unmarkedMeansDisagreement`](PhilosophyLean/LanguageConstruction.lean#L1909) |
+| 2904 | 《逻辑哲学论》2.022–2.0231, 2.0271–2.0272 | [对象相同而配置可以变](notes/entries/10-Wittgenstein.md#2904) | [`theFixedAndTheChanging`](PhilosophyLean/LanguageConstruction.lean#L6387) |
+| 2905 | 《逻辑哲学论》2.022–2.023, 2.026–2.027 | [固定形式须有对象](notes/entries/10-Wittgenstein.md#2905) | [`objectsAndFixedForm`](PhilosophyLean/LanguageConstruction.lean#L8577) |
+| 2908 | 《逻辑哲学论》2.013, 2.011, 2.01 | [可空着的是可能结合所占的空间](notes/entries/10-Wittgenstein.md#2908) | [`emptySpaceOfPossibilities`](PhilosophyLean/LanguageConstruction.lean#L8677) |
+| 2912 | 《逻辑哲学论》2.0123–2.01231, 2.011, 2.0141 | [认识一物便知它能怎样进入事态](notes/entries/10-Wittgenstein.md#2912) | [`knowingPossibleOccurrences`](PhilosophyLean/LanguageConstruction.lean#L8665) |
+| 2913 | 《逻辑哲学论》2.0231, 2.0271–2.0272, 1.21 | [形式未定下随配置而变的性质](notes/entries/10-Wittgenstein.md#2913) | [`formAndMaterialProperty`](PhilosophyLean/LanguageConstruction.lean#L8726) |
+| 2920 | 《逻辑哲学论》2.021, 2.0201, 2.024, 2.0271, Russell, Introduction, PDF p. 13 | [对象构成实体因而不能复合](notes/entries/10-Wittgenstein.md#2920) | [`whyObjectsAreSimple`](PhilosophyLean/LanguageConstruction.lean#L8714) |
+| 2923 | 《逻辑哲学论》2.062, 2.061, 1.21 | [由一事态不能推断另一事态](notes/entries/10-Wittgenstein.md#2923) | [`noInferenceFromAnother`](PhilosophyLean/LanguageConstruction.lean#L8784) |
+| 2924 | 《逻辑哲学论》1.21, 2.061–2.062, 4.27–4.28 | [有限多个事态的所有组合](notes/entries/10-Wittgenstein.md#2924) | [`combinationsOfStates`](PhilosophyLean/LanguageConstruction.lean#L8794) |
+| 2926 | 《逻辑哲学论》2.1513–2.1515, 2.21–2.222, 3.11 | [配属怎样进入图像与实情的比较](notes/entries/10-Wittgenstein.md#2926) | [`correlationsInAPicture`](PhilosophyLean/LanguageConstruction.lean#L8917) |
+| 2928 | 《逻辑哲学论》2.151, 2.201–2.203, 2.21, 1.21 | [图像包含所表现的情形的可能性](notes/entries/10-Wittgenstein.md#2928) | [`possibilityOfEachArrangement`](PhilosophyLean/LanguageConstruction.lean#L8856) |
 | 2933 | 《逻辑哲学论》3.1431–3.1432, 3.14, 3.21 | [两个名字在句子中的相对位置](notes/entries/10-Wittgenstein.md#2933) | [`signsInRelation`](PhilosophyLean/LanguageConstruction.lean#L84) |
-| 2934 | 《逻辑哲学论》3.141–3.142, 4.04 | [主题里的音和音的排列](notes/entries/10-Wittgenstein.md#2934) | [`notesInATheme`](PhilosophyLean/LanguageConstruction.lean#L9585) |
-| 2939 | 《逻辑哲学论》4.2211, 4.221, 2, 2.01 | [即使有无穷多成分仍须有事态和对象](notes/entries/10-Wittgenstein.md#2939) | [`infiniteComplexity`](PhilosophyLean/LanguageConstruction.lean#L1799) |
-| 2943 | 《逻辑哲学论》3.26–3.263, 3.201–3.203 | [展开到原始记号以后](notes/entries/10-Wittgenstein.md#2943) | [`primitiveAtTheEnd`](PhilosophyLean/LanguageConstruction.lean#L6441) |
-| 2948 | 《逻辑哲学论》3.25–3.261, 3.3442 | [展开途中保留同一个终式](notes/entries/10-Wittgenstein.md#2948) | [`terminalAfterExpansion`](PhilosophyLean/LanguageConstruction.lean#L9087) |
-| 2955 | 《逻辑哲学论》3.261, 3.25, 3.3442 | [定义所用的记号也可继续分析](notes/entries/10-Wittgenstein.md#2955) | [`definedThroughPrimitiveSigns`](PhilosophyLean/LanguageConstruction.lean#L9218) |
-| 2958 | 《逻辑哲学论》3.312–3.315, 3.316–3.317 | [一个表达式保持不动时所得的句子](notes/entries/10-Wittgenstein.md#2958) | [`varyingTheExpressions`](PhilosophyLean/LanguageConstruction.lean#L9331) |
-| 2961 | 《逻辑哲学论》3.323, 3.32–3.321, 3.326–3.327 | [同一个语音记号属于不同符号](notes/entries/10-Wittgenstein.md#2961) | [`greenNameAndAdjective`](PhilosophyLean/LanguageConstruction.lean#L6459) |
-| 2967 | 《逻辑哲学论》3.333, 3.315–3.317 | [按原型规定 φ 的范围](notes/entries/10-Wittgenstein.md#2967) | [`quantifyingByPrototype`](PhilosophyLean/LanguageConstruction.lean#L9383) |
-| 2969 | 《逻辑哲学论》3.333 | [由 φu 的值表出外层条件](notes/entries/10-Wittgenstein.md#2969) | [`throughArgumentValue`](PhilosophyLean/LanguageConstruction.lean#L9404) |
-| 2975 | 《逻辑哲学论》3.3442, 3.261, 3.25 | [组合中各成分的完全分析](notes/entries/10-Wittgenstein.md#2975) | [`analyseInCombination`](PhilosophyLean/LanguageConstruction.lean#L9230) |
-| 2976 | 《逻辑哲学论》3.3442, 3.25–3.261 | [出现在两种句式里的记号怎样展开](notes/entries/10-Wittgenstein.md#2976) | [`sameAnalysisInEachPlace`](PhilosophyLean/LanguageConstruction.lean#L9241) |
-| 2977 | 《逻辑哲学论》3.42, 3.4–3.41, 4.4 | [否定、逻辑和与逻辑积都在原空间上取值](notes/entries/10-Wittgenstein.md#2977) | [`sameLogicalSpace`](PhilosophyLean/LanguageConstruction.lean#L9487) |
-| 2980 | 《逻辑哲学论》4.0141, 4.014, German p. 64 in 1922, compare the reference on p. 213 in 1921 | [从刻纹得到交响曲再依规则写成总谱](notes/entries/10-Wittgenstein.md#2980) | [`scoreFromTheSymphony`](PhilosophyLean/LanguageConstruction.lean#L10141) |
-| 2983 | 《逻辑哲学论》4.025, 3.343 | [按成分接续两次翻译](notes/entries/10-Wittgenstein.md#2983) | [`dictionaryComposition`](PhilosophyLean/LanguageConstruction.lean#L10168) |
-| 2984 | 《逻辑哲学论》4.031–4.0312, 4.025, 4.012 | [名称代表事物时整个组合所描画的情形](notes/entries/10-Wittgenstein.md#2984) | [`namesInThePicture`](PhilosophyLean/LanguageConstruction.lean#L10177) |
-| 2985 | 《逻辑哲学论》4.025, 4.024, 4.026, 1922 German p. 68 and English p. 69 | [词典也译连词](notes/entries/10-Wittgenstein.md#2985) | [`translateConnectives`](PhilosophyLean/LanguageConstruction.lean#L10207) |
-| 2986 | 《逻辑哲学论》4.027–4.031, 4.024, 5.1241 | [由已有表达式组成新意](notes/entries/10-Wittgenstein.md#2986) | [`newSenseWithOldExpressions`](PhilosophyLean/LanguageConstruction.lean#L10221) |
-| 2987 | 《逻辑哲学论》4.032, 4.04 | [词干和词尾各自起作用](notes/entries/10-Wittgenstein.md#2987) | [`stemAndEndingContribute`](PhilosophyLean/LanguageConstruction.lean#L10251) |
-| 2988 | 《逻辑哲学论》4.0411, 4.04, 1922 German p. 70 and English p. 71 | [概括的对象、范围和变项的同一](notes/entries/10-Wittgenstein.md#2988) | [`whatTheQuantifierMarks`](PhilosophyLean/LanguageConstruction.lean#L10266) |
-| 2991 | 《逻辑哲学论》4.0641, 4.0621, 4.4 | [由原句的逻辑位置取得否定的位置](notes/entries/10-Wittgenstein.md#2991) | [`placeOutside`](PhilosophyLean/LanguageConstruction.lean#L10322) |
-| 2993 | 《逻辑哲学论》4.125, 4.123–4.124, 4.122 | [表示两种蓝的记号所处的关系](notes/entries/10-Wittgenstein.md#2993) | [`relationInThePicture`](PhilosophyLean/LanguageConstruction.lean#L2369) |
-| 2996 | 《逻辑哲学论》4.1211, 5.11, 6.1202 | [在句子结构中看出推出和不相容](notes/entries/10-Wittgenstein.md#2996) | [`inferenceShownInStructure`](PhilosophyLean/LanguageConstruction.lean#L9503) |
-| 3005 | 《逻辑哲学论》4.1273, 4.1252, 5.532 | [第三式中 x 和 y 同值的情形](notes/entries/10-Wittgenstein.md#3005) | [`repeatedMiddleInThirdTerm`](PhilosophyLean/LanguageConstruction.lean#L2000) |
-| 3035 | 《逻辑哲学论》5.31, 4.442, 5.101 | [把复合句代入 WWFW](notes/entries/10-Wittgenstein.md#3035) | [`wwfwWithCompoundInputs`](PhilosophyLean/LanguageConstruction.lean#L2517) |
-| 3040 | 《逻辑哲学论》5.46–5.4611, 5.451 | [非（p 或非 q）的真值条件](notes/entries/10-Wittgenstein.md#3040) | [`negationOfTheCombination`](PhilosophyLean/LanguageConstruction.lean#L2570) |
-| 3041 | 《逻辑哲学论》5.4733, 5.473, 3.323, 3.326–3.327 | [用作等号时的规定与缺少解释的形容词](notes/entries/10-Wittgenstein.md#3041) | [`missingAdjective`](PhilosophyLean/LanguageConstruction.lean#L6472) |
-| 3049 | 《逻辑哲学论》5.513, 5.124–5.1241 | [合取和析取各自表出什么共有的东西](notes/entries/10-Wittgenstein.md#3049) | [`affirmingBothOrEither`](PhilosophyLean/LanguageConstruction.lean#L2641) |
-| 3052 | 《逻辑哲学论》5.525, 5.52, 4.46–4.464 | [每个实例都可能真与实际有实例](notes/entries/10-Wittgenstein.md#3052) | [`possibleInstancesAndExistence`](PhilosophyLean/LanguageConstruction.lean#L2684) |
-| 3053 | 《逻辑哲学论》5.526, 5.5321, 5.441 | [给唯一满足描述的对象以名称](notes/entries/10-Wittgenstein.md#3053) | [`thisObjectIsA`](PhilosophyLean/LanguageConstruction.lean#L2696) |
-| 3058 | 《逻辑哲学论》5.5351, 5.515, Russell, The Principles of Mathematics §§14, 16 and 41, especially p. 37 | [同时断言一类中的每个命题](notes/entries/10-Wittgenstein.md#3058) | [`classOfPropositions`](PhilosophyLean/LanguageConstruction.lean#L2777) |
-| 3059 | 《逻辑哲学论》5.542, 5.541, 5.5422, 3.1432 | [通过各成分的配属规定整个配置](notes/entries/10-Wittgenstein.md#3059) | [`coordinatingTheConstituents`](PhilosophyLean/LanguageConstruction.lean#L2809) |
-| 3062 | 《逻辑哲学论》5.55, 5.553–5.555, 5.557 | [不同所指的名称能占多少位置](notes/entries/10-Wittgenstein.md#3062) | [`namesOfDifferentMeaning`](PhilosophyLean/LanguageConstruction.lean#L2850) |
-| 3073 | 《逻辑哲学论》6.02–6.021, 5.2522, 1922 German p. 154 | [零次和再做一次规定所有的幂](notes/entries/10-Wittgenstein.md#3073) | [`powerByTheSignRules`](PhilosophyLean/LanguageConstruction.lean#L3195) |
-| 3079 | 《逻辑哲学论》6.03–6.031, 6.02, 1922 p. 154 | [以零为首项每次添一](notes/entries/10-Wittgenstein.md#3079) | [`zeroAndSuccessor`](PhilosophyLean/LanguageConstruction.lean#L6837) |
-| 3080 | 《逻辑哲学论》6.021–6.031, 5.1311 | [在写出的系列中表示运算次数](notes/entries/10-Wittgenstein.md#3080) | [`exponentsInWrittenSeries`](PhilosophyLean/LanguageConstruction.lean#L6850) |
-| 3083 | 《逻辑哲学论》5.512, 5.254, 5.41 | [5.512 的四种否定写法](notes/entries/10-Wittgenstein.md#3083) | [`commonNegationRule`](PhilosophyLean/LanguageConstruction.lean#L3279) |
-| 3089 | 《逻辑哲学论》6.1203, 4.31, 1921 pp. 250–251, 1922 German pp. 158–160 | [把末图左侧的 q 换成 p](notes/entries/10-Wittgenstein.md#3089) | [`bracketsAndStrokes`](PhilosophyLean/LanguageConstruction.lean#L3368) |
-| 3090 | 《逻辑哲学论》6.1222, 5.15–5.152, 6.1 | [加入经验条件前后的真值根据](notes/entries/10-Wittgenstein.md#3090) | [`certaintyBeforeAndAfter`](PhilosophyLean/LanguageConstruction.lean#L3322) |
-| 3095 | 《逻辑哲学论》6.124, 6.53, 4.4611 | [把重言式的每个字母解释成基本命题](notes/entries/10-Wittgenstein.md#3095) | [`interpretedTautology`](PhilosophyLean/LanguageConstruction.lean#L6602) |
-| 3101 | 《逻辑哲学论》6.1265, 6.1263–6.1264, 6.1221 | [逻辑命题自身的形式给出证明](notes/entries/10-Wittgenstein.md#3101) | [`proofInLogic`](PhilosophyLean/LanguageConstruction.lean#L6985) |
-| 3112 | 《逻辑哲学论》6.24, 6.23, 6.02, 6.241 | [每步替换都保留指数](notes/entries/10-Wittgenstein.md#3112) | [`calculationPreservesExponent`](PhilosophyLean/LanguageConstruction.lean#L7015) |
-| 3113 | 《逻辑哲学论》6.24, 6.231, 6.02 | [展开式的接写](notes/entries/10-Wittgenstein.md#3113) | [`adjoiningStrokes`](PhilosophyLean/LanguageConstruction.lean#L7029) |
-| 3114 | 《逻辑哲学论》6.24–6.241, 6.02 | [展开式的幂](notes/entries/10-Wittgenstein.md#3114) | [`powersOfStrokes`](PhilosophyLean/LanguageConstruction.lean#L7039) |
-| 3115 | 《逻辑哲学论》6.24, 6.233–6.2331, 6.02 | [把任一式子化成连续接写](notes/entries/10-Wittgenstein.md#3115) | [`expandBySubstitution`](PhilosophyLean/LanguageConstruction.lean#L7050) |
-| 3116 | 《逻辑哲学论》6.2321–6.2323, 6.24, 4.06 | [等式的正确与事实的真假](notes/entries/10-Wittgenstein.md#3116) | [`equationsAndFacts`](PhilosophyLean/LanguageConstruction.lean#L7065) |
-| 3118 | 《逻辑哲学论》6.231, 6.24, 1922 German p. 168 | [把四个一看成两对](notes/entries/10-Wittgenstein.md#3118) | [`groupingFour`](PhilosophyLean/LanguageConstruction.lean#L7086) |
-| 3122 | 《逻辑哲学论》6.321–6.3211, 6.32, 6.34 | [给出最小作用量的形式](notes/entries/10-Wittgenstein.md#3122) | [`minimumLaw`](PhilosophyLean/LanguageConstruction.lean#L4334) |
-| 3123 | 《逻辑哲学论》6.33–6.34 | [守恒律对实际过程的要求](notes/entries/10-Wittgenstein.md#3123) | [`formOfConservation`](PhilosophyLean/LanguageConstruction.lean#L4354) |
-| 3125 | 《逻辑哲学论》6.341–6.342, 6.35 | [细格所落的粗格](notes/entries/10-Wittgenstein.md#3125) | [`coarserSquare`](PhilosophyLean/LanguageConstruction.lean#L4428) |
-| 3126 | 《逻辑哲学论》6.342, 6.341 | [在固定的一层画准](notes/entries/10-Wittgenstein.md#3126) | [`exactAtScale`](PhilosophyLean/LanguageConstruction.lean#L4441) |
-| 3127 | 《逻辑哲学论》6.341–6.342, 6.35 | [每一格内保留原图出现的颜色](notes/entries/10-Wittgenstein.md#3127) | [`approximationBySquares`](PhilosophyLean/LanguageConstruction.lean#L4467) |
-| 3128 | 《逻辑哲学论》6.341–6.342, 6.35 | [近似图中颜色不同的地方](notes/entries/10-Wittgenstein.md#3128) | [`preciseAwayFromEdges`](PhilosophyLean/LanguageConstruction.lean#L4546) |
-| 3129 | 《逻辑哲学论》6.341–6.342 | [方格逼近三角形](notes/entries/10-Wittgenstein.md#3129) | [`triangleAtEveryScale`](PhilosophyLean/LanguageConstruction.lean#L4500) |
-| 3131 | 《逻辑哲学论》6.341–6.342 | [对角线与方格](notes/entries/10-Wittgenstein.md#3131) | [`triangularAndSquare`](PhilosophyLean/LanguageConstruction.lean#L4408) |
-| 3134 | 《逻辑哲学论》6.35–6.36, 6.341–6.342, 6.113 | [可任意逼近是网的属性](notes/entries/10-Wittgenstein.md#3134) | [`formOfMesh`](PhilosophyLean/LanguageConstruction.lean#L4558) |
-| 3135 | 《逻辑哲学论》6.342, 6.35–6.36 | [画准一幅特定的图](notes/entries/10-Wittgenstein.md#3135) | [`describesThisPicture`](PhilosophyLean/LanguageConstruction.lean#L4567) |
-| 3136 | 《逻辑哲学论》6.3611 | [用计时器的走动描述先后](notes/entries/10-Wittgenstein.md#3136) | [`comparisonByClock`](PhilosophyLean/LanguageConstruction.lean#L4576) |
-| 3139 | 《逻辑哲学论》6.362, 6.375, 5.525, 5.634 | [必然成立的一句能排除的情形](notes/entries/10-Wittgenstein.md#3139) | [`exclusionByNecessity`](PhilosophyLean/LanguageConstruction.lean#L4632) |
-| 3141 | 《逻辑哲学论》6.363, 6.31 | [取能与经验相合的最简单的律](notes/entries/10-Wittgenstein.md#3141) | [`simplestCompatible`](PhilosophyLean/LanguageConstruction.lean#L4655) |
-| 3142 | 《逻辑哲学论》6.363–6.3631, 5.136 | [采纳的律在新增观察下仍能相合](notes/entries/10-Wittgenstein.md#3142) | [`lawAndExperience`](PhilosophyLean/LanguageConstruction.lean#L4670) |
-| 3143 | 《逻辑哲学论》6.3631, 6.363, 5.1361 | [一条律所预告的事可能发生](notes/entries/10-Wittgenstein.md#3143) | [`forecastAndPossibility`](PhilosophyLean/LanguageConstruction.lean#L4685) |
-| 3144 | 《逻辑哲学论》6.36311, 6.363–6.3631, 5.1361 | [明天日出是一个假设](notes/entries/10-Wittgenstein.md#3144) | [`sunriseHypothesis`](PhilosophyLean/LanguageConstruction.lean#L4700) |
-| 3148 | 《逻辑哲学论》6.3751, 2.0131, 2.0251 | [在一点必有一色且只有一色](notes/entries/10-Wittgenstein.md#3148) | [`oneColourAtThePoint`](PhilosophyLean/LanguageConstruction.lean#L4739) |
-| 3149 | 《逻辑哲学论》6.3751, 5.152, 5.101, 6.1203 | [真值能随之改变的自变量](notes/entries/10-Wittgenstein.md#3149) | [`dependsOnArguments`](PhilosophyLean/LanguageConstruction.lean#L4766) |
-| 3150 | 《逻辑哲学论》6.3751, 5.152, 4.211 | [两个互斥的颜色陈述必有共同起作用的成分](notes/entries/10-Wittgenstein.md#3150) | [`commonTruthArgument`](PhilosophyLean/LanguageConstruction.lean#L4802) |
-| 3152 | 《逻辑哲学论》6.3751 | [从位置历程取得速度](notes/entries/10-Wittgenstein.md#3152) | [`velocityFromThePath`](PhilosophyLean/LanguageConstruction.lean#L4830) |
-| 3154 | 《逻辑哲学论》6.42, 6.41, 6.432, 5.634 | [命题不能说出较高者](notes/entries/10-Wittgenstein.md#3154) | [`noFactualExpression`](PhilosophyLean/LanguageConstruction.lean#L4843) |
-| 3156 | 《逻辑哲学论》6.43, 4.26, 5.632 | [事实的全体与世界的界限](notes/entries/10-Wittgenstein.md#3156) | [`factsAndLimits`](PhilosophyLean/LanguageConstruction.lean#L4868) |
-| 3157 | 《逻辑哲学论》6.4311, 6.431–6.4312 | [死亡不是生命中的事件](notes/entries/10-Wittgenstein.md#3157) | [`deathNotLivedThrough`](PhilosophyLean/LanguageConstruction.lean#L4881) |
-| 3159 | 《逻辑哲学论》6.5, 6.51, 5.2341, 4.0641 | [肯定或否定的回答本身也有意义](notes/entries/10-Wittgenstein.md#3159) | [`expressibleAnswer`](PhilosophyLean/LanguageConstruction.lean#L4889) |
-| 3160 | 《逻辑哲学论》6.51, 6.5, 4.1274 | [怀疑要有问题，问题要有能说出的回答](notes/entries/10-Wittgenstein.md#3160) | [`conditionsOfDoubt`](PhilosophyLean/LanguageConstruction.lean#L4903) |
-| 3161 | 《逻辑哲学论》6.52, 4.26, 4.11, 6.5 | [全部基本命题的答复](notes/entries/10-Wittgenstein.md#3161) | [`allFactualAnswers`](PhilosophyLean/LanguageConstruction.lean#L4920) |
-| 3162 | 《逻辑哲学论》6.52, 6.5–6.51, 6.53, 6.521 | [没有问题剩下](notes/entries/10-Wittgenstein.md#3162) | [`noQuestionLeft`](PhilosophyLean/LanguageConstruction.lean#L4934) |
+| 2934 | 《逻辑哲学论》3.141–3.142, 4.04 | [主题里的音和音的排列](notes/entries/10-Wittgenstein.md#2934) | [`notesInATheme`](PhilosophyLean/LanguageConstruction.lean#L9530) |
+| 2939 | 《逻辑哲学论》4.2211, 4.221, 2, 2.01 | [即使有无穷多成分仍须有事态和对象](notes/entries/10-Wittgenstein.md#2939) | [`infiniteComplexity`](PhilosophyLean/LanguageConstruction.lean#L1794) |
+| 2943 | 《逻辑哲学论》3.26–3.263, 3.201–3.203 | [展开到原始记号以后](notes/entries/10-Wittgenstein.md#2943) | [`primitiveAtTheEnd`](PhilosophyLean/LanguageConstruction.lean#L6424) |
+| 2948 | 《逻辑哲学论》3.25–3.261, 3.3442 | [展开途中保留同一个终式](notes/entries/10-Wittgenstein.md#2948) | [`terminalAfterExpansion`](PhilosophyLean/LanguageConstruction.lean#L9032) |
+| 2955 | 《逻辑哲学论》3.261, 3.25, 3.3442 | [定义所用的记号也可继续分析](notes/entries/10-Wittgenstein.md#2955) | [`definedThroughPrimitiveSigns`](PhilosophyLean/LanguageConstruction.lean#L9163) |
+| 2958 | 《逻辑哲学论》3.312–3.315, 3.316–3.317 | [一个表达式保持不动时所得的句子](notes/entries/10-Wittgenstein.md#2958) | [`varyingTheExpressions`](PhilosophyLean/LanguageConstruction.lean#L9276) |
+| 2961 | 《逻辑哲学论》3.323, 3.32–3.321, 3.326–3.327 | [同一个语音记号属于不同符号](notes/entries/10-Wittgenstein.md#2961) | [`greenNameAndAdjective`](PhilosophyLean/LanguageConstruction.lean#L6442) |
+| 2967 | 《逻辑哲学论》3.333, 3.315–3.317 | [按原型规定 φ 的范围](notes/entries/10-Wittgenstein.md#2967) | [`quantifyingByPrototype`](PhilosophyLean/LanguageConstruction.lean#L9328) |
+| 2969 | 《逻辑哲学论》3.333 | [由 φu 的值表出外层条件](notes/entries/10-Wittgenstein.md#2969) | [`throughArgumentValue`](PhilosophyLean/LanguageConstruction.lean#L9349) |
+| 2975 | 《逻辑哲学论》3.3442, 3.261, 3.25 | [组合中各成分的完全分析](notes/entries/10-Wittgenstein.md#2975) | [`analyseInCombination`](PhilosophyLean/LanguageConstruction.lean#L9175) |
+| 2976 | 《逻辑哲学论》3.3442, 3.25–3.261 | [出现在两种句式里的记号怎样展开](notes/entries/10-Wittgenstein.md#2976) | [`sameAnalysisInEachPlace`](PhilosophyLean/LanguageConstruction.lean#L9186) |
+| 2977 | 《逻辑哲学论》3.42, 3.4–3.41, 4.4 | [否定、逻辑和与逻辑积都在原空间上取值](notes/entries/10-Wittgenstein.md#2977) | [`sameLogicalSpace`](PhilosophyLean/LanguageConstruction.lean#L9432) |
+| 2980 | 《逻辑哲学论》4.0141, 4.014, German p. 64 in 1922, compare the reference on p. 213 in 1921 | [从刻纹得到交响曲再依规则写成总谱](notes/entries/10-Wittgenstein.md#2980) | [`scoreFromTheSymphony`](PhilosophyLean/LanguageConstruction.lean#L10077) |
+| 2983 | 《逻辑哲学论》4.025, 3.343 | [按成分接续两次翻译](notes/entries/10-Wittgenstein.md#2983) | [`dictionaryComposition`](PhilosophyLean/LanguageConstruction.lean#L10104) |
+| 2984 | 《逻辑哲学论》4.031–4.0312, 4.025, 4.012 | [名称代表事物时整个组合所描画的情形](notes/entries/10-Wittgenstein.md#2984) | [`namesInThePicture`](PhilosophyLean/LanguageConstruction.lean#L10113) |
+| 2985 | 《逻辑哲学论》4.025, 4.024, 4.026, 1922 German p. 68 and English p. 69 | [词典也译连词](notes/entries/10-Wittgenstein.md#2985) | [`translateConnectives`](PhilosophyLean/LanguageConstruction.lean#L10143) |
+| 2986 | 《逻辑哲学论》4.027–4.031, 4.024, 5.1241 | [由已有表达式组成新意](notes/entries/10-Wittgenstein.md#2986) | [`newSenseWithOldExpressions`](PhilosophyLean/LanguageConstruction.lean#L10157) |
+| 2987 | 《逻辑哲学论》4.032, 4.04 | [词干和词尾各自起作用](notes/entries/10-Wittgenstein.md#2987) | [`stemAndEndingContribute`](PhilosophyLean/LanguageConstruction.lean#L10187) |
+| 2988 | 《逻辑哲学论》4.0411, 4.04, 1922 German p. 70 and English p. 71 | [概括的对象、范围和变项的同一](notes/entries/10-Wittgenstein.md#2988) | [`whatTheQuantifierMarks`](PhilosophyLean/LanguageConstruction.lean#L10202) |
+| 2991 | 《逻辑哲学论》4.0641, 4.0621, 4.4 | [由原句的逻辑位置取得否定的位置](notes/entries/10-Wittgenstein.md#2991) | [`placeOutside`](PhilosophyLean/LanguageConstruction.lean#L10258) |
+| 2993 | 《逻辑哲学论》4.125, 4.123–4.124, 4.122 | [表示两种蓝的记号所处的关系](notes/entries/10-Wittgenstein.md#2993) | [`relationInThePicture`](PhilosophyLean/LanguageConstruction.lean#L2362) |
+| 2996 | 《逻辑哲学论》4.1211, 5.11, 6.1202 | [在句子结构中看出推出和不相容](notes/entries/10-Wittgenstein.md#2996) | [`inferenceShownInStructure`](PhilosophyLean/LanguageConstruction.lean#L9448) |
+| 3005 | 《逻辑哲学论》4.1273, 4.1252, 5.532 | [第三式中 x 和 y 同值的情形](notes/entries/10-Wittgenstein.md#3005) | [`repeatedMiddleInThirdTerm`](PhilosophyLean/LanguageConstruction.lean#L1995) |
+| 3035 | 《逻辑哲学论》5.31, 4.442, 5.101 | [把复合句代入 WWFW](notes/entries/10-Wittgenstein.md#3035) | [`wwfwWithCompoundInputs`](PhilosophyLean/LanguageConstruction.lean#L2510) |
+| 3040 | 《逻辑哲学论》5.46–5.4611, 5.451 | [非（p 或非 q）的真值条件](notes/entries/10-Wittgenstein.md#3040) | [`negationOfTheCombination`](PhilosophyLean/LanguageConstruction.lean#L2563) |
+| 3041 | 《逻辑哲学论》5.4733, 5.473, 3.323, 3.326–3.327 | [用作等号时的规定与缺少解释的形容词](notes/entries/10-Wittgenstein.md#3041) | [`missingAdjective`](PhilosophyLean/LanguageConstruction.lean#L6455) |
+| 3049 | 《逻辑哲学论》5.513, 5.124–5.1241 | [合取和析取各自表出什么共有的东西](notes/entries/10-Wittgenstein.md#3049) | [`affirmingBothOrEither`](PhilosophyLean/LanguageConstruction.lean#L2634) |
+| 3052 | 《逻辑哲学论》5.525, 5.52, 4.46–4.464 | [每个实例都可能真与实际有实例](notes/entries/10-Wittgenstein.md#3052) | [`possibleInstancesAndExistence`](PhilosophyLean/LanguageConstruction.lean#L2677) |
+| 3053 | 《逻辑哲学论》5.526, 5.5321, 5.441 | [给唯一满足描述的对象以名称](notes/entries/10-Wittgenstein.md#3053) | [`thisObjectIsA`](PhilosophyLean/LanguageConstruction.lean#L2689) |
+| 3058 | 《逻辑哲学论》5.5351, 5.515, Russell, The Principles of Mathematics §§14, 16 and 41, especially p. 37 | [同时断言一类中的每个命题](notes/entries/10-Wittgenstein.md#3058) | [`classOfPropositions`](PhilosophyLean/LanguageConstruction.lean#L2770) |
+| 3059 | 《逻辑哲学论》5.542, 5.541, 5.5422, 3.1432 | [通过各成分的配属规定整个配置](notes/entries/10-Wittgenstein.md#3059) | [`coordinatingTheConstituents`](PhilosophyLean/LanguageConstruction.lean#L2802) |
+| 3062 | 《逻辑哲学论》5.55, 5.553–5.555, 5.557 | [不同所指的名称能占多少位置](notes/entries/10-Wittgenstein.md#3062) | [`namesOfDifferentMeaning`](PhilosophyLean/LanguageConstruction.lean#L2843) |
+| 3073 | 《逻辑哲学论》6.02–6.021, 5.2522, 1922 German p. 154 | [零次和再做一次规定所有的幂](notes/entries/10-Wittgenstein.md#3073) | [`powerByTheSignRules`](PhilosophyLean/LanguageConstruction.lean#L3177) |
+| 3079 | 《逻辑哲学论》6.03–6.031, 6.02, 1922 p. 154 | [以零为首项每次添一](notes/entries/10-Wittgenstein.md#3079) | [`zeroAndSuccessor`](PhilosophyLean/LanguageConstruction.lean#L6820) |
+| 3080 | 《逻辑哲学论》6.021–6.031, 5.1311 | [在写出的系列中表示运算次数](notes/entries/10-Wittgenstein.md#3080) | [`exponentsInWrittenSeries`](PhilosophyLean/LanguageConstruction.lean#L6833) |
+| 3083 | 《逻辑哲学论》5.512, 5.254, 5.41 | [5.512 的四种否定写法](notes/entries/10-Wittgenstein.md#3083) | [`commonNegationRule`](PhilosophyLean/LanguageConstruction.lean#L3261) |
+| 3089 | 《逻辑哲学论》6.1203, 4.31, 1921 pp. 250–251, 1922 German pp. 158–160 | [把末图左侧的 q 换成 p](notes/entries/10-Wittgenstein.md#3089) | [`bracketsAndStrokes`](PhilosophyLean/LanguageConstruction.lean#L3350) |
+| 3090 | 《逻辑哲学论》6.1222, 5.15–5.152, 6.1 | [加入经验条件前后的真值根据](notes/entries/10-Wittgenstein.md#3090) | [`certaintyBeforeAndAfter`](PhilosophyLean/LanguageConstruction.lean#L3304) |
+| 3095 | 《逻辑哲学论》6.124, 6.53, 4.4611 | [把重言式的每个字母解释成基本命题](notes/entries/10-Wittgenstein.md#3095) | [`interpretedTautology`](PhilosophyLean/LanguageConstruction.lean#L6585) |
+| 3101 | 《逻辑哲学论》6.1265, 6.1263–6.1264, 6.1221 | [逻辑命题自身的形式给出证明](notes/entries/10-Wittgenstein.md#3101) | [`proofInLogic`](PhilosophyLean/LanguageConstruction.lean#L6968) |
+| 3112 | 《逻辑哲学论》6.24, 6.23, 6.02, 6.241 | [每步替换都保留指数](notes/entries/10-Wittgenstein.md#3112) | [`calculationPreservesExponent`](PhilosophyLean/LanguageConstruction.lean#L6998) |
+| 3113 | 《逻辑哲学论》6.24, 6.231, 6.02 | [展开式的接写](notes/entries/10-Wittgenstein.md#3113) | [`adjoiningStrokes`](PhilosophyLean/LanguageConstruction.lean#L7012) |
+| 3114 | 《逻辑哲学论》6.24–6.241, 6.02 | [展开式的幂](notes/entries/10-Wittgenstein.md#3114) | [`powersOfStrokes`](PhilosophyLean/LanguageConstruction.lean#L7022) |
+| 3115 | 《逻辑哲学论》6.24, 6.233–6.2331, 6.02 | [把任一式子化成连续接写](notes/entries/10-Wittgenstein.md#3115) | [`expandBySubstitution`](PhilosophyLean/LanguageConstruction.lean#L7033) |
+| 3116 | 《逻辑哲学论》6.2321–6.2323, 6.24, 4.06 | [等式的正确与事实的真假](notes/entries/10-Wittgenstein.md#3116) | [`equationsAndFacts`](PhilosophyLean/LanguageConstruction.lean#L7048) |
+| 3118 | 《逻辑哲学论》6.231, 6.24, 1922 German p. 168 | [把四个一看成两对](notes/entries/10-Wittgenstein.md#3118) | [`groupingFour`](PhilosophyLean/LanguageConstruction.lean#L7069) |
+| 3122 | 《逻辑哲学论》6.321–6.3211, 6.32, 6.34 | [给出最小作用量的形式](notes/entries/10-Wittgenstein.md#3122) | [`minimumLaw`](PhilosophyLean/LanguageConstruction.lean#L4317) |
+| 3123 | 《逻辑哲学论》6.33–6.34 | [守恒律对实际过程的要求](notes/entries/10-Wittgenstein.md#3123) | [`formOfConservation`](PhilosophyLean/LanguageConstruction.lean#L4337) |
+| 3125 | 《逻辑哲学论》6.341–6.342, 6.35 | [细格所落的粗格](notes/entries/10-Wittgenstein.md#3125) | [`coarserSquare`](PhilosophyLean/LanguageConstruction.lean#L4411) |
+| 3126 | 《逻辑哲学论》6.342, 6.341 | [在固定的一层画准](notes/entries/10-Wittgenstein.md#3126) | [`exactAtScale`](PhilosophyLean/LanguageConstruction.lean#L4424) |
+| 3127 | 《逻辑哲学论》6.341–6.342, 6.35 | [每一格内保留原图出现的颜色](notes/entries/10-Wittgenstein.md#3127) | [`approximationBySquares`](PhilosophyLean/LanguageConstruction.lean#L4450) |
+| 3128 | 《逻辑哲学论》6.341–6.342, 6.35 | [近似图中颜色不同的地方](notes/entries/10-Wittgenstein.md#3128) | [`preciseAwayFromEdges`](PhilosophyLean/LanguageConstruction.lean#L4529) |
+| 3129 | 《逻辑哲学论》6.341–6.342 | [方格逼近三角形](notes/entries/10-Wittgenstein.md#3129) | [`triangleAtEveryScale`](PhilosophyLean/LanguageConstruction.lean#L4483) |
+| 3131 | 《逻辑哲学论》6.341–6.342 | [对角线与方格](notes/entries/10-Wittgenstein.md#3131) | [`triangularAndSquare`](PhilosophyLean/LanguageConstruction.lean#L4391) |
+| 3134 | 《逻辑哲学论》6.35–6.36, 6.341–6.342, 6.113 | [可任意逼近是网的属性](notes/entries/10-Wittgenstein.md#3134) | [`formOfMesh`](PhilosophyLean/LanguageConstruction.lean#L4541) |
+| 3135 | 《逻辑哲学论》6.342, 6.35–6.36 | [画准一幅特定的图](notes/entries/10-Wittgenstein.md#3135) | [`describesThisPicture`](PhilosophyLean/LanguageConstruction.lean#L4550) |
+| 3136 | 《逻辑哲学论》6.3611 | [用计时器的走动描述先后](notes/entries/10-Wittgenstein.md#3136) | [`comparisonByClock`](PhilosophyLean/LanguageConstruction.lean#L4559) |
+| 3139 | 《逻辑哲学论》6.362, 6.375, 5.525, 5.634 | [必然成立的一句能排除的情形](notes/entries/10-Wittgenstein.md#3139) | [`exclusionByNecessity`](PhilosophyLean/LanguageConstruction.lean#L4615) |
+| 3141 | 《逻辑哲学论》6.363, 6.31 | [取能与经验相合的最简单的律](notes/entries/10-Wittgenstein.md#3141) | [`simplestCompatible`](PhilosophyLean/LanguageConstruction.lean#L4638) |
+| 3142 | 《逻辑哲学论》6.363–6.3631, 5.136 | [采纳的律在新增观察下仍能相合](notes/entries/10-Wittgenstein.md#3142) | [`lawAndExperience`](PhilosophyLean/LanguageConstruction.lean#L4653) |
+| 3143 | 《逻辑哲学论》6.3631, 6.363, 5.1361 | [一条律所预告的事可能发生](notes/entries/10-Wittgenstein.md#3143) | [`forecastAndPossibility`](PhilosophyLean/LanguageConstruction.lean#L4668) |
+| 3144 | 《逻辑哲学论》6.36311, 6.363–6.3631, 5.1361 | [明天日出是一个假设](notes/entries/10-Wittgenstein.md#3144) | [`sunriseHypothesis`](PhilosophyLean/LanguageConstruction.lean#L4683) |
+| 3148 | 《逻辑哲学论》6.3751, 2.0131, 2.0251 | [在一点必有一色且只有一色](notes/entries/10-Wittgenstein.md#3148) | [`oneColourAtThePoint`](PhilosophyLean/LanguageConstruction.lean#L4722) |
+| 3149 | 《逻辑哲学论》6.3751, 5.152, 5.101, 6.1203 | [真值能随之改变的自变量](notes/entries/10-Wittgenstein.md#3149) | [`dependsOnArguments`](PhilosophyLean/LanguageConstruction.lean#L4749) |
+| 3150 | 《逻辑哲学论》6.3751, 5.152, 4.211 | [两个互斥的颜色陈述必有共同起作用的成分](notes/entries/10-Wittgenstein.md#3150) | [`commonTruthArgument`](PhilosophyLean/LanguageConstruction.lean#L4785) |
+| 3152 | 《逻辑哲学论》6.3751 | [从位置历程取得速度](notes/entries/10-Wittgenstein.md#3152) | [`velocityFromThePath`](PhilosophyLean/LanguageConstruction.lean#L4813) |
+| 3154 | 《逻辑哲学论》6.42, 6.41, 6.432, 5.634 | [命题不能说出较高者](notes/entries/10-Wittgenstein.md#3154) | [`noFactualExpression`](PhilosophyLean/LanguageConstruction.lean#L4826) |
+| 3156 | 《逻辑哲学论》6.43, 4.26, 5.632 | [事实的全体与世界的界限](notes/entries/10-Wittgenstein.md#3156) | [`factsAndLimits`](PhilosophyLean/LanguageConstruction.lean#L4851) |
+| 3157 | 《逻辑哲学论》6.4311, 6.431–6.4312 | [死亡不是生命中的事件](notes/entries/10-Wittgenstein.md#3157) | [`deathNotLivedThrough`](PhilosophyLean/LanguageConstruction.lean#L4864) |
+| 3159 | 《逻辑哲学论》6.5, 6.51, 5.2341, 4.0641 | [肯定或否定的回答本身也有意义](notes/entries/10-Wittgenstein.md#3159) | [`expressibleAnswer`](PhilosophyLean/LanguageConstruction.lean#L4872) |
+| 3160 | 《逻辑哲学论》6.51, 6.5, 4.1274 | [怀疑要有问题，问题要有能说出的回答](notes/entries/10-Wittgenstein.md#3160) | [`conditionsOfDoubt`](PhilosophyLean/LanguageConstruction.lean#L4886) |
+| 3161 | 《逻辑哲学论》6.52, 4.26, 4.11, 6.5 | [全部基本命题的答复](notes/entries/10-Wittgenstein.md#3161) | [`allFactualAnswers`](PhilosophyLean/LanguageConstruction.lean#L4903) |
+| 3162 | 《逻辑哲学论》6.52, 6.5–6.51, 6.53, 6.521 | [没有问题剩下](notes/entries/10-Wittgenstein.md#3162) | [`noQuestionLeft`](PhilosophyLean/LanguageConstruction.lean#L4917) |
 | 3163 | 《逻辑哲学论》7, 6.53 | [只说能说的](notes/entries/10-Wittgenstein.md#3163) | [`onlyWhatCanBeSaid`](PhilosophyLean/LanguageConstruction.lean#L437) |
-| 3166 | 《逻辑哲学论》6.53, 5.4733, 4.003 | [指明句中缺少用法的一处](notes/entries/10-Wittgenstein.md#3166) | [`pointOutTheSign`](PhilosophyLean/LanguageConstruction.lean#L7225) |
-| 3168 | 《逻辑哲学论》3.263, 4.112, 6.54 | [阐明句用到的原始记号](notes/entries/10-Wittgenstein.md#3168) | [`signsInElucidations`](PhilosophyLean/LanguageConstruction.lean#L5030) |
-| 3170 | 《逻辑哲学论》5.5351, 4.126, 4.4611 | [p ⊃ p 本身需要解释 p](notes/entries/10-Wittgenstein.md#3170) | [`hypothesisHasAnArgument`](PhilosophyLean/LanguageConstruction.lean#L7096) |
-| 3171 | 《逻辑哲学论》5.5351, 5.4733, 6.53 | [原句本来已用到这个自变量](notes/entries/10-Wittgenstein.md#3171) | [`argumentAlreadyNeeded`](PhilosophyLean/LanguageConstruction.lean#L7111) |
-| 3172 | 《逻辑哲学论》5.5351, 6.1221, 4.4611 | [已有命题时，附加前提不改变结论的真值条件](notes/entries/10-Wittgenstein.md#3172) | [`hypothesisAndConclusion`](PhilosophyLean/LanguageConstruction.lean#L7121) |
-| 3173 | 《逻辑哲学论》4.1272, 4.126, 5.52 | [有书](notes/entries/10-Wittgenstein.md#3173) | [`booksAsAPredicate`](PhilosophyLean/LanguageConstruction.lean#L7138) |
-| 3174 | 《逻辑哲学论》4.1272, 5.532, 4.1271 | [有两个对象，它们……](notes/entries/10-Wittgenstein.md#3174) | [`twoObjectsWhich`](PhilosophyLean/LanguageConstruction.lean#L7146) |
-| 3175 | 《逻辑哲学论》4.1272, 4.126, 4.1274, 5.535 | [「有一百个对象」](notes/entries/10-Wittgenstein.md#3175) | [`numberOfAllObjects`](PhilosophyLean/LanguageConstruction.lean#L7162) |
-| 3176 | 《逻辑哲学论》7, 5.61, 4.114–4.116, 6.53 | [不可思与不可说](notes/entries/10-Wittgenstein.md#3176) | [`thinkableAndSayable`](PhilosophyLean/LanguageConstruction.lean#L5053) |
-| 3177 | 《逻辑哲学论》4.1211–4.1212, 7, 5.13, 6.1221 | [两句的结构显出后承关系](notes/entries/10-Wittgenstein.md#3177) | [`showingConsequence`](PhilosophyLean/LanguageConstruction.lean#L7184) |
-| 3178 | 《逻辑哲学论》6.54, 4.461–4.4611, 7, 4.112 | [认出阐明句为 unsinnig](notes/entries/10-Wittgenstein.md#3178) | [`elucidationAtTheEnd`](PhilosophyLean/LanguageConstruction.lean#L7195) |
-| 3179 | 《逻辑哲学论》4.11, 6.53, 4.26 | [真命题的总体](notes/entries/10-Wittgenstein.md#3179) | [`totalityOfTruePropositions`](PhilosophyLean/LanguageConstruction.lean#L7208) |
-| 3180 | 《逻辑哲学论》4.1211, 6.45, 6.54, Russell, Introduction pp. 18–19 | [单凭所说的事实辨不出两处是否共用名称](notes/entries/10-Wittgenstein.md#3180) | [`namesInTwoPropositions`](PhilosophyLean/LanguageConstruction.lean#L7243) |
-| 3181 | 《逻辑哲学论》4.1211, 6.45, 6.54, Russell, Introduction pp. 18–19 | [在另一种语言中谈前一种的结构](notes/entries/10-Wittgenstein.md#3181) | [`languageForTheStructure`](PhilosophyLean/LanguageConstruction.lean#L7266) |
-| 3183 | 《逻辑哲学论》4.0141, 4.014 | [乐谱语言译成唱片语言](notes/entries/10-Wittgenstein.md#3183) | [`translateNotationIntoRecord`](PhilosophyLean/LanguageConstruction.lean#L9554) |
-| 3184 | 《逻辑哲学论》4.024, 4.022–4.023, 4.431 | [知道成真条件时已能确定哪些后果](notes/entries/10-Wittgenstein.md#3184) | [`knowingTheCondition`](PhilosophyLean/LanguageConstruction.lean#L9568) |
+| 3166 | 《逻辑哲学论》6.53, 5.4733, 4.003 | [指明句中缺少用法的一处](notes/entries/10-Wittgenstein.md#3166) | [`pointOutTheSign`](PhilosophyLean/LanguageConstruction.lean#L7208) |
+| 3168 | 《逻辑哲学论》3.263, 4.112, 6.54 | [阐明句用到的原始记号](notes/entries/10-Wittgenstein.md#3168) | [`signsInElucidations`](PhilosophyLean/LanguageConstruction.lean#L5013) |
+| 3170 | 《逻辑哲学论》5.5351, 4.126, 4.4611 | [p ⊃ p 本身需要解释 p](notes/entries/10-Wittgenstein.md#3170) | [`hypothesisHasAnArgument`](PhilosophyLean/LanguageConstruction.lean#L7079) |
+| 3171 | 《逻辑哲学论》5.5351, 5.4733, 6.53 | [原句本来已用到这个自变量](notes/entries/10-Wittgenstein.md#3171) | [`argumentAlreadyNeeded`](PhilosophyLean/LanguageConstruction.lean#L7094) |
+| 3172 | 《逻辑哲学论》5.5351, 6.1221, 4.4611 | [已有命题时，附加前提不改变结论的真值条件](notes/entries/10-Wittgenstein.md#3172) | [`hypothesisAndConclusion`](PhilosophyLean/LanguageConstruction.lean#L7104) |
+| 3173 | 《逻辑哲学论》4.1272, 4.126, 5.52 | [有书](notes/entries/10-Wittgenstein.md#3173) | [`booksAsAPredicate`](PhilosophyLean/LanguageConstruction.lean#L7121) |
+| 3174 | 《逻辑哲学论》4.1272, 5.532, 4.1271 | [有两个对象，它们……](notes/entries/10-Wittgenstein.md#3174) | [`twoObjectsWhich`](PhilosophyLean/LanguageConstruction.lean#L7129) |
+| 3175 | 《逻辑哲学论》4.1272, 4.126, 4.1274, 5.535 | [「有一百个对象」](notes/entries/10-Wittgenstein.md#3175) | [`numberOfAllObjects`](PhilosophyLean/LanguageConstruction.lean#L7145) |
+| 3176 | 《逻辑哲学论》7, 5.61, 4.114–4.116, 6.53 | [不可思与不可说](notes/entries/10-Wittgenstein.md#3176) | [`thinkableAndSayable`](PhilosophyLean/LanguageConstruction.lean#L5036) |
+| 3177 | 《逻辑哲学论》4.1211–4.1212, 7, 5.13, 6.1221 | [两句的结构显出后承关系](notes/entries/10-Wittgenstein.md#3177) | [`showingConsequence`](PhilosophyLean/LanguageConstruction.lean#L7167) |
+| 3178 | 《逻辑哲学论》6.54, 4.461–4.4611, 7, 4.112 | [认出阐明句为 unsinnig](notes/entries/10-Wittgenstein.md#3178) | [`elucidationAtTheEnd`](PhilosophyLean/LanguageConstruction.lean#L7178) |
+| 3179 | 《逻辑哲学论》4.11, 6.53, 4.26 | [真命题的总体](notes/entries/10-Wittgenstein.md#3179) | [`totalityOfTruePropositions`](PhilosophyLean/LanguageConstruction.lean#L7191) |
+| 3180 | 《逻辑哲学论》4.1211, 6.45, 6.54, Russell, Introduction pp. 18–19 | [单凭所说的事实辨不出两处是否共用名称](notes/entries/10-Wittgenstein.md#3180) | [`namesInTwoPropositions`](PhilosophyLean/LanguageConstruction.lean#L7226) |
+| 3181 | 《逻辑哲学论》4.1211, 6.45, 6.54, Russell, Introduction pp. 18–19 | [在另一种语言中谈前一种的结构](notes/entries/10-Wittgenstein.md#3181) | [`languageForTheStructure`](PhilosophyLean/LanguageConstruction.lean#L7249) |
+| 3183 | 《逻辑哲学论》4.0141, 4.014 | [乐谱语言译成唱片语言](notes/entries/10-Wittgenstein.md#3183) | [`translateNotationIntoRecord`](PhilosophyLean/LanguageConstruction.lean#L9499) |
+| 3184 | 《逻辑哲学论》4.024, 4.022–4.023, 4.431 | [知道成真条件时已能确定哪些后果](notes/entries/10-Wittgenstein.md#3184) | [`knowingTheCondition`](PhilosophyLean/LanguageConstruction.lean#L9513) |
 | 3195 | 《逻辑哲学论》5.1311, 5.11, 5.101 | [从竖线式直接读出两前提共有的根据](notes/entries/10-Wittgenstein.md#3195) | [`grounds_in_stroke_notation`](PhilosophyLean/Wittgenstein.lean#L96) |
+| 3231 | 《世界的逻辑构造》§45, pp. 61–62 | [三种表达中的信念报告](notes/entries/11-Carnap.md#3231) | [`beliefBySense`](PhilosophyLean/LanguageConstruction.lean#L2323) |
+| 3233 | 《世界的逻辑构造》§45, pp. 61–62 | [命题函数字样中的字母数](notes/entries/11-Carnap.md#3233) | [`lettersOfPredicate`](PhilosophyLean/LanguageConstruction.lean#L2894) |
+| 3241 | 《世界的逻辑构造》§52, pp. 71–72 | [由身体反应回译关于他人愤怒的陈述](notes/entries/11-Carnap.md#3241) | [`angerTranslations`](PhilosophyLean/LanguageConstruction.lean#L3017) |
+| 3243 | 《世界的逻辑构造》§55, pp. 75–76 | [制作文献时精神对象的显现](notes/entries/11-Carnap.md#3243) | [`documentedManifestation`](PhilosophyLean/LanguageConstruction.lean#L3024) |
+| 3253 | 《世界的逻辑构造》§65, pp. 87–88 | [完成构造后标出自身体验的范围](notes/entries/11-Carnap.md#3253) | [`retrospectiveDomain`](PhilosophyLean/LanguageConstruction.lean#L3641) |
+| 3254 | 《世界的逻辑构造》§66, pp. 90–91 | [各条体验流共有的结构判断](notes/entries/11-Carnap.md#3254) | [`structuralAgreement`](PhilosophyLean/LanguageConstruction.lean#L3694) |
+| 3354 | 《世界的逻辑构造》§131, p. 173 | [同一皮肤位置的暖觉与冷觉](notes/entries/11-Carnap.md#3354) | [`exclusionsAtSkin`](PhilosophyLean/LanguageConstruction.lean#L7804) |
+| 3370 | 《世界的逻辑构造》§136, p. 182 | [由知觉质取得数值结构的类](notes/entries/11-Carnap.md#3370) | [`structuresAtQuality`](PhilosophyLean/LanguageConstruction.lean#L8095) |
+| 3372 | 《世界的逻辑构造》§138, pp. 183–184 | [由同现的频度取得表达关系](notes/entries/11-Carnap.md#3372) | [`expressionCriterion`](PhilosophyLean/LanguageConstruction.lean#L8141) |
+| 3373 | 《世界的逻辑构造》§138, pp. 183–184 | [表达关系下可查到的同现](notes/entries/11-Carnap.md#3373) | [`frequentCoincidence`](PhilosophyLean/LanguageConstruction.lean#L8156) |
+| 3375 | 《世界的逻辑构造》§§138, 140, pp. 184–186 | [他人心理归属所用的自身记录](notes/entries/11-Carnap.md#3375) | [`expressionWitness`](PhilosophyLean/LanguageConstruction.lean#L8203) |
+| 3377 | 《世界的逻辑构造》§142, pp. 190–191 | [报告中各词的权重](notes/entries/11-Carnap.md#3377) | [`weightedWords`](PhilosophyLean/LanguageConstruction.lean#L970) |
+| 3379 | 《世界的逻辑构造》§142, pp. 190–191 | [事态成立与否在总权重中的作用](notes/entries/11-Carnap.md#3379) | [`totalWeight`](PhilosophyLean/LanguageConstruction.lean#L8224) |
+| 3380 | 《世界的逻辑构造》§142, p. 191 | [由报告的把握程度调整词的配属](notes/entries/11-Carnap.md#3380) | [`wordFromReport`](PhilosophyLean/LanguageConstruction.lean#L8230) |
+| 3382 | 《世界的逻辑构造》§143, pp. 191–192 | [由表达的描述确定理解内容](notes/entries/11-Carnap.md#3382) | [`contentFromDescriptions`](PhilosophyLean/LanguageConstruction.lean#L8253) |
+| 3387 | 《世界的逻辑构造》§147, pp. 197–198 | [系统继续构造时的逐项配属](notes/entries/11-Carnap.md#3387) | [`counterpartsAtStage`](PhilosophyLean/LanguageConstruction.lean#L8344) |
+| 3393 | 《世界的逻辑构造》§150, p. 201 | [脱帽习俗的适用范围](notes/entries/11-Carnap.md#3393) | [`greetingScope`](PhilosophyLean/LanguageConstruction.lean#L1002) |
+| 3394 | 《世界的逻辑构造》§150, p. 201 | [成员在相应场合的意愿](notes/entries/11-Carnap.md#3394) | [`greetingOccasions`](PhilosophyLean/LanguageConstruction.lean#L8433) |
+| 3396 | 《世界的逻辑构造》§152, pp. 203–204 | [价值陈述的构造与价值体验](notes/entries/11-Carnap.md#3396) | [`valueDetermination`](PhilosophyLean/LanguageConstruction.lean#L8464) |
+| 3404 | 《世界的逻辑构造》§156, pp. 209–210 | [只用一种基本关系的两条猜想](notes/entries/11-Carnap.md#3404) | [`singleBasisConjectures`](PhilosophyLean/LanguageConstruction.lean#L8559) |
+| 3422 | 《世界的逻辑构造》§165, pp. 229–230 | [物理状态与变化率](notes/entries/11-Carnap.md#3422) | [`stateDeterminesRate`](PhilosophyLean/LanguageConstruction.lean#L9874) |
+| 3425 | 《世界的逻辑构造》§168, pp. 233–234 | [旋律阶段与脑过程的重现](notes/entries/11-Carnap.md#3425) | [`melodyRecurrence`](PhilosophyLean/LanguageConstruction.lean#L9898) |
+| 3428 | 《世界的逻辑构造》§168, pp. 233–234 | [相随重现的成分类](notes/entries/11-Carnap.md#3428) | [`componentClasses`](PhilosophyLean/LanguageConstruction.lean#L9929) |
+| 3432 | 《世界的逻辑构造》§§168–169, pp. 233–234, 236 | [时差与两列成分的重现](notes/entries/11-Carnap.md#3432) | [`delayAndRecurrence`](PhilosophyLean/LanguageConstruction.lean#L9942) |
+| 3439 | 《世界的逻辑构造》§171, p. 239 | [初级文化对象及其显现](notes/entries/11-Carnap.md#3439) | [`actualManifestations`](PhilosophyLean/LanguageConstruction.lean#L10356) |
+| 3440 | 《世界的逻辑构造》§172, pp. 240–241 | [现实性判别的适用域](notes/entries/11-Carnap.md#3440) | [`realityDomain`](PhilosophyLean/LanguageConstruction.lean#L10364) |
+| 3443 | 《世界的逻辑构造》§176, pp. 246–247 | [以意愿未能改变对象规定独立性](notes/entries/11-Carnap.md#3443) | [`proposedIndependence`](PhilosophyLean/LanguageConstruction.lean#L1120) |
+| 3444 | 《世界的逻辑构造》§176, pp. 246–247 | [手中之物和月坑](notes/entries/11-Carnap.md#3444) | [`willAndReach`](PhilosophyLean/LanguageConstruction.lean#L10390) |
+| 3454 | 《世界的逻辑构造》§183, pp. 259–261 | [关于死亡的生物学问题](notes/entries/11-Carnap.md#3454) | [`biologicalAnswers`](PhilosophyLean/LanguageConstruction.lean#L10536) |
+| 3460 | 《世界的逻辑构造》§171, pp. 239, 272 | [现实对象的三项标志](notes/entries/11-Carnap.md#3460) | [`traitsOfReality`](PhilosophyLean/LanguageConstruction.lean#L9557) |
+| 3466 | 《世界的逻辑构造》§181, pp. 257–258 | [证实与抵触的扩展规则](notes/entries/11-Carnap.md#3466) | [`fieldByEitherLink`](PhilosophyLean/LanguageConstruction.lean#L9622) |
+| 3468 | 《世界的逻辑构造》§§11–12, pp. 13–15 | [箭头图中的关系项](notes/entries/11-Carnap.md#3468) | [`renumberingField`](PhilosophyLean/Carnap.lean#L47) |
+| 3531 | 《世界的逻辑构造》§136, p. 182 | [同一知觉质的多种数值结构](notes/entries/11-Carnap.md#3531) | [`severalStructures`](PhilosophyLean/LanguageConstruction.lean#L8102) |
+| 3537 | 《世界的逻辑构造》§§160–161, pp. 220–223 | [关于同一对象的陈述及其真值判据](notes/entries/11-Carnap.md#3537) | [`criteriaByTranslation`](PhilosophyLean/LanguageConstruction.lean#L9757) |
+| 3539 | 《世界的逻辑构造》§163, p. 226 | [个别体验与基本体验类](notes/entries/11-Carnap.md#3539) | [`experienceOfClass`](PhilosophyLean/LanguageConstruction.lean#L9813) |
+| 3542 | 《世界的逻辑构造》§§167–168, pp. 232–234 | [依他人的身体表现归属心理过程](notes/entries/11-Carnap.md#3542) | [`ascriptionFromSign`](PhilosophyLean/LanguageConstruction.lean#L9924) |
+| 3543 | 《世界的逻辑构造》§169, p. 236 | [稳定过程中脑镜传递的时差](notes/entries/11-Carnap.md#3543) | [`stationaryDelay`](PhilosophyLean/LanguageConstruction.lean#L9935) |
 | 3546 | 《评估敏感性》§1.2.1, p. 13, (14)–(15c) | [萨姆和萨尔同意葡萄干可口](notes/entries/12-MacFarlane.md#3546) | [`agreement_on_raisins`](PhilosophyLean/Assessment.lean#L363) |
 | 3547 | 《评估敏感性》§§1.1, 1.2.2, pp. 6–7, 14 | [品苹果课第一天的回答](notes/entries/12-MacFarlane.md#3547) | [`sam_at_the_apple_course`](PhilosophyLean/Assessment.lean#L377) |
 | 3550 | 《评估敏感性》§1.3.2, p. 20, (27)–(30) | [嵌入的述谓和独立的断言](notes/entries/12-MacFarlane.md#3550) | [`predication_in_embedded_occurrences`](PhilosophyLean/Assessment.lean#L448) |
@@ -2444,3 +2622,10 @@
 | 校记 | 〈为算术奠基的新尝试〉遗稿英译第 281 页 F.6–8 及配图，坐标推演 | [由两次实际移动的反射得到截距的比例](notes/companion/FregeStudy.md#s8) | [`parallelIntercepts`](notes/checks/FregeStudy.lean#L172) |
 | 校记 | 〈为算术奠基的新尝试〉遗稿英译第 280–281 页 F.2–4，坐标推演 | [连续两次反射后的有向线段](notes/companion/FregeStudy.md#s9) | [`sameFactorForTwoSides`](notes/checks/FregeStudy.lean#L209) |
 | 校记 | 〈为算术奠基的新尝试〉遗稿英译第 280–281 页 E、F.1–10，另加坐标条件 | [在辅助点相异的读法下证明表示点唯一](notes/companion/FregeStudy.md#s10) | [`uniquenessWithMovedPoints`](notes/checks/FregeStudy.lean#L219) |
+| 校记 | 《实践理性批判》AA V 20–21、25 页 | [储蓄劝告所附的条件](notes/companion/KpV.md#s1) | [`adviceAndMeans`](notes/checks/KpV.lean#L8) |
+| 校记 | 《实践理性批判》AA V 27 页 | [无凭据寄存和返还预期](notes/companion/KpV.md#s2) | [`expectationOfReturn`](notes/checks/KpV.lean#L15) |
+| 校记 | 《实践理性批判》AA V 27 页 | [以寄存为条件的手段](notes/companion/KpV.md#s3) | [`meansPresupposeDeposit`](notes/checks/KpV.lean#L24) |
+| 校记 | 《实践理性批判》AA V 156 页 | [少年听者愿意效法的品格](notes/companion/KpV.md#s6) | [`characterAndPlight`](notes/checks/KpV.lean#L54) |
+| 校记 | 《实践理性批判》AA V 19 页 | [受辱必报的准则不能作普遍法则](notes/companion/KpV.md#s7) | [`theMaximOfRevenge`](notes/checks/KpV.lean#L59) |
+| 校记 | 《实践理性批判》AA V 66–67 页 | [自由范畴表中模态一栏的地位](notes/companion/KpV.md#s8) | [`categoriesOfModality`](notes/checks/KpV.lean#L64) |
+| 校记 | 《数学哲学导论》第十一章第 112–115 页 | [给定发话前的左极限后连续的条件](notes/companion/Limits.md#s18) | [`positionWithLeftLimit`](notes/checks/Limits.lean#L237) |

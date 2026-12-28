@@ -45,7 +45,7 @@ s)) ⟶ (∀(r : R) (e : E) (s : S) . canEnter(r, e) ⟶ belongs(e, s) ⟶ canOw
 
 共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论，原公式则对任意主体要求它。结论说每个表象都能归于同一主体，并未要求同时意识到所有表象。
 
-[Lean 4 · commonApperception](../../corpus/PhilosophyLean/KantCritiques.lean#L3882)
+[Lean 4 · commonApperception](../../corpus/PhilosophyLean/KantCritiques.lean#L3781)
 
 ```lean
 ∀ {R E S : Type} (canEnter : R → E → Prop) (belongs : E → S → Prop) (canOwn : S → R → Prop),
@@ -81,7 +81,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 同一主体可以伴随记录中的各项。只要给零号与一号的标记相同，任何只读标记的判据都会把两者同等对待。经验类比中规定时间关系的各条规则还须分别论证。
 
-[Lean 4 · unitedYetUndetermined](../../corpus/PhilosophyLean/KantCritiques.lean#L7243)
+[Lean 4 · unitedYetUndetermined](../../corpus/PhilosophyLean/KantCritiques.lean#L6908)
 
 ```lean
 PhilosophyLean.KantCritiques.KrV.APath1781.Together PhilosophyLean.KantCritiques.KrV.recordOfPast ∧
@@ -118,7 +118,7 @@ reached(start, edge, y)) ∧ (∀(q : X → Prop) . (∀(x : X) . start(x) ⟶ q
 
 从起点到自身的零步也算。最小性只相对于所给起点与关系成立，不能据此决定哪些经验法则有资格把两项连起来。
 
-[Lean 4 · leastExtension](../../corpus/PhilosophyLean/KantCritiques.lean#L9509)
+[Lean 4 · leastExtension](../../corpus/PhilosophyLean/KantCritiques.lean#L8944)
 
 ```lean
 ∀ {X : Type} (start : X → Prop) (edge : X → X → Prop),
@@ -159,7 +159,7 @@ reached(perceived(p), edge, x))
 
 左边把直接知觉和从所知觉者经许可路径到达的情形合起来。右边用零步保留直接知觉。路径与有限链双向对应是前提，铁屑受吸引与磁性物质的联系须另由经验法则给出。
 
-[Lean 4 · meetActual](../../corpus/PhilosophyLean/KantCritiques.lean#L9524)
+[Lean 4 · meetActual](../../corpus/PhilosophyLean/KantCritiques.lean#L8959)
 
 ```lean
 ∀ {X : Type} {s : PhilosophyLean.KantCritiques.KrV.Sensibility X} (p : PhilosophyLean.KantCritiques.KrV.Perception s)
@@ -195,7 +195,7 @@ Kant first keeps the condition of having a smell in both descriptions. A body wi
 
 式中固定一个物体，D 表示有气味，P 表示好闻。第二种描述把非 P 限在 D 成立时。否定整个第一种描述则连全无气味也包括在内。原段从每个物体说到有些物体，量词变化在此略去。
 
-[Lean 4 · neither](../../corpus/PhilosophyLean/KantCritiques.lean#L10477)
+[Lean 4 · neither](../../corpus/PhilosophyLean/KantCritiques.lean#L9916)
 
 ```lean
 ∀ (D P : Prop), ¬(D ∧ P) ∧ ¬(D ∧ ¬P) ↔ ¬D
@@ -228,7 +228,7 @@ whole ∧ ¬split) ⟶ (¬infinite ∧ ¬finite ↔ ¬whole)
 
 两条释义都把世界当作大小已经确定的全体。否定无限本身尚未肯定有限，后者还肯定了这个全体。世界能否当作如此现成的全体，要回到二律背反的论证。
 
-[Lean 4 · magnitude](../../corpus/PhilosophyLean/KantCritiques.lean#L10498)
+[Lean 4 · magnitude](../../corpus/PhilosophyLean/KantCritiques.lean#L9937)
 
 ```lean
 ∀ (whole infinite finite split : Prop), (infinite ↔ whole ∧ split) → (finite ↔ whole ∧ ¬split) → (¬infinite ∧ ¬finite ↔ ¬whole)
@@ -261,7 +261,7 @@ At AA 5:4 n. Kant calls freedom the ratio essendi of the moral law. Section 5 as
 
 模型要求质料立法依赖一项可能缺席的欲求。因此普遍效力排除质料立法，再由形式不属显象推出消极意义的自由。定理取其逆否方向。它没有从自由推出道德律，也未把存在根据当成时间上在先的原因。
 
-[Lean 4 · ratioEssendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1605)
+[Lean 4 · ratioEssendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1614)
 
 ```lean
 ∀ {A I X : Type} (c : PhilosophyLean.KantCritiques.KpV.Preface.Account A I X),
@@ -277,7 +277,7 @@ Kant · Critique of Practical Reason · [Preface, pp. 4–5 and note. See §6 n.
 
 [逐条核读](../../corpus/notes/entries/02-KpV.md#0329) · [本章](../../corpus/systems/Kant.md)
 
-At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. C09 constructs a particular pair. The witness’s own judgment is examined in threatenedWitness.
+At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. The witness’s own judgment is examined in threatenedWitness.
 
 [Further reading and proofs](../../corpus/READINGS.md#c08)
 
@@ -298,7 +298,7 @@ allowed(w) ∧ Free(c(w))) ∧ ¬Warrant(c, allowed) ∧ Warrant(c, WithLaw(c, a
 
 一种许可解释满足普遍效力，因而符合消极自由的条件。另一种许可解释不自由。按普遍效力筛选以后留下的解释至少有一种，而且每一种都符合自由条件。这是重构中对认识根据的理解。附证所说的证人即使不敢预言自己会拒作伪证，也得承认能够拒绝。
 
-[Lean 4 · ratioCognoscendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1618)
+[Lean 4 · ratioCognoscendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1627)
 
 ```lean
 ∀ {A I X W : Type} (c : W → PhilosophyLean.KantCritiques.KpV.Preface.Account A I X) (allowed : W → Prop),
@@ -312,40 +312,43 @@ allowed(w) ∧ Free(c(w))) ∧ ¬Warrant(c, allowed) ∧ Warrant(c, WithLaw(c, a
 
 ## C09
 
-**The same natural antecedents, different grounds of legislation**
+**Freedom and natural mechanism in one subject**
 
-Kant · Critique of Practical Reason · [Comparison for the note on p. 5. See also pp. 9–10.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
+Kant · Critique of Practical Reason · [Preface, AA V 6 n.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
 
 [逐条核读](../../corpus/notes/entries/02-KpV.md#0330) · [本章](../../corpus/systems/Kant.md)
 
-Kant restricts what theoretical cognition can establish about freedom. We hold a record of antecedents fixed as a test of that restriction. The formal construction leaves the assignment of legislative authority free, so it cannot establish the practical reality of freedom.
+In the note on AA V 6 Kant ascribes both freedom and natural mechanism to one human subject. For freedom, as disclosed by the moral law, we represent ourselves as things in themselves in pure consciousness. For mechanism under natural law we represent ourselves as appearances in empirical consciousness. The premise ascribing both causalities to one subject supplies the shared witness.
 
 [Further reading and proofs](../../corpus/READINGS.md#c09)
 
 **Formal logic**
 
 ```text
-[c : 𝔹 → Account(𝟙, 𝔹, Ground) ≔ λ(b : 𝔹) . casesOfWill(b, ⊥)] (∀(x : Ground) .
-antecedent(c(true), x) ↔ antecedent(c(false), x)) ∧ (∃(w : 𝔹) . Free(c(w))) ∧
-¬Warrant(c, λ(x : 𝔹) . ⊤) ∧ Warrant(c, WithLaw(c, λ(x : 𝔹) . ⊤))
+∀(X : 𝒰) (freeCausality, naturalMechanism, inPureConsciousness,
+inEmpiricalConsciousness : X ⟶ Prop) . (∀(x : X) . freeCausality(x) ⟶
+inPureConsciousness(x)) ⟶ (∀(x : X) . naturalMechanism(x) ⟶
+inEmpiricalConsciousness(x)) ⟶ (∃(x : X) . freeCausality(x) ∧ naturalMechanism(x)) ⟶
+∃(x : X) . freeCausality(x) ∧ naturalMechanism(x) ∧ inPureConsciousness(x) ∧
+inEmpiricalConsciousness(x)
 ```
 
 **Back-translation**
 
-所构造的两种解释具有相同的自然先因。至少一种容许自由，两种合看不能保证自由。只保留满足普遍法则的解释以后，可以保证自由。
+若自由的因果性要求在纯粹意识中将主体表象为自在之物，自然机制要求在经验意识中将主体表象为现象，而且确有同一主体兼具这两种因果性，那么这个主体须在上述两层关系中得到表象。
 
 **Scope of the reconstruction**
 
-两例的自然前因谓词逐项相同，立法根据分别取形式和质料。前一种解释满足消极自由，后一种不满足。保留普遍有效者以后，前一种仍在。这项构造未穷尽关于同一行动的解释。
+存在量词从前提到结论沿用同一主体。两种表象的规定都取自脚注。
 
-[Lean 4 · sameHistory](../../corpus/PhilosophyLean/KantCritiques.lean#L1662)
+[Lean 4 · oneSubjectOfBothCausalities](../../corpus/PhilosophyLean/KantCritiques.lean#L1656)
 
 ```lean
-let c := fun b => PhilosophyLean.KantCritiques.KpV.Preface.casesOfWill b False;
-(∀ (x : PhilosophyLean.KantCritiques.KpV.Ground), (c true).antecedent x ↔ (c false).antecedent x) ∧
-  (∃ w, PhilosophyLean.KantCritiques.KpV.Preface.Free (c w)) ∧
-    (¬PhilosophyLean.KantCritiques.KpV.Preface.Warrant c fun x => True) ∧
-      PhilosophyLean.KantCritiques.KpV.Preface.Warrant c (PhilosophyLean.KantCritiques.KpV.Preface.WithLaw c fun x => True)
+∀ (X : Type) (freeCausality naturalMechanism inPureConsciousness inEmpiricalConsciousness : X → Prop),
+  (∀ (x : X), freeCausality x → inPureConsciousness x) →
+    (∀ (x : X), naturalMechanism x → inEmpiricalConsciousness x) →
+      (∃ x, freeCausality x ∧ naturalMechanism x) →
+        ∃ x, freeCausality x ∧ naturalMechanism x ∧ inPureConsciousness x ∧ inEmpiricalConsciousness x
 ```
 
 ## C10
@@ -378,7 +381,7 @@ determinate(g) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g) ∧ ¬determin
 
 快感的说明先列出魅力、目的、概念和协调四种解释。纯粹性排除前三种，由协调连同共同条件得到应当赞同。再由普遍要求引进某一根据。式中尚未要求这项根据就是概念，也未由未确定推出不可规定。
 
-[Lean 4 · antinomyOfTaste](../../corpus/PhilosophyLean/KantCritiques.lean#L1175)
+[Lean 4 · antinomyOfTaste](../../corpus/PhilosophyLean/KantCritiques.lean#L1184)
 
 ```lean
 ∀ {X A C : Type} {t : PhilosophyLean.KantCritiques.KU.Taste A X C} {a : A} {x : X},
@@ -422,7 +425,7 @@ grounds(g) ⟶ clarifies(g, w) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g
 
 这里给澄清加了两个条件。可规定的候选项在某种情形下能得到澄清。再假定一个根据只要在任一情形下得到澄清，就会使当前判断由概念决定。凭这条跨情形的联系，才从此刻未确定推进到原则上不可规定。
 
-[Lean 4 · indeterminable](../../corpus/PhilosophyLean/KantCritiques.lean#L9174)
+[Lean 4 · indeterminable](../../corpus/PhilosophyLean/KantCritiques.lean#L8609)
 
 ```lean
 ∀ {G X A C W : Type} {t : PhilosophyLean.KantCritiques.KU.Taste A X C} {a : A} {x : X},
@@ -465,7 +468,7 @@ g))
 
 两个场合分别用不同的候选项作根据。另有一项可规定，却不在任一场合充当根据。因此各有不可规定的根据尚不足以认出同一个根据。康德在第 57 节对超感性基底的说明须另读。
 
-[Lean 4 · resolutionWithoutIdentification](../../corpus/PhilosophyLean/KantCritiques.lean#L9200)
+[Lean 4 · resolutionWithoutIdentification](../../corpus/PhilosophyLean/KantCritiques.lean#L8635)
 
 ```lean
 ∃ grounds canSpecify,
@@ -978,7 +981,7 @@ boundaryAt(N,x,test(i)))
 
 将界点写为每个邻域内都有一点同本点的归属不同。若两项各在一个邻域中归属不变，它们在两个邻域的交内都不变，因而合取、析取也不变。逐层回推到原有标志。
 
-[Lean 4 · boundaryFromConstituentMarks](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L4422)
+[Lean 4 · boundaryFromConstituentMarks](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L4465)
 
 ```lean
 ∀ (A I : Type u) (test : I → A → Prop) (N : (A → Prop) → Prop) (x : A) (m : PhilosophyLean.Frege.Book.Series.Marks I),
@@ -1015,7 +1018,7 @@ P(x)) ↔ Counting.count(C,λ(x : A) . F(x) ∧ P(x)) ≠ Counting.zero(C))
 
 把 §53 的存在说法用于 §88 提到的两种句式。第一句排除反例，第二句要有共同实例。由前一概念为空恢复全称肯定时使用经典推理。
 
-[Lean 4 · universalAndExistentialJudgments](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12109)
+[Lean 4 · universalAndExistentialJudgments](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12253)
 
 ```lean
 ∀ (A B : Type) (C : PhilosophyLean.Frege.Book.Counting A B) (F P : A → Prop),
@@ -1051,7 +1054,7 @@ G 的数紧接在 F 的数之后，恰当能在 G 之下取出一项，使余下
 
 §76 给出的见证可以是另一个与 G 等数的概念。借配对把原来取出的对象移到 G 下，两端各去一项，余下的仍可配齐，才得到关于指定的 G 的说法。
 
-[Lean 4 · successionByDeletingFromTheGivenConcept](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12092)
+[Lean 4 · successionByDeletingFromTheGivenConcept](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12236)
 
 ```lean
 ∀ (A B : Type) (C : PhilosophyLean.Frege.Book.Counting A B) (F G : A → Prop),
@@ -1088,7 +1091,7 @@ Counting.Next(C,Counting.count(C,F),Counting.count(C,F)) ∧
 
 用同一个 F 占据紧接两端的概念位置，再由 §83 的无环性排除有限。反向只用自接。§84 说 ∞₁ 跟随自身。这里取「有限数」为 F，删去零，即可补出紧接自身这一步。
 
-[Lean 4 · selfSuccessionAndInfinity](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12123)
+[Lean 4 · selfSuccessionAndInfinity](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12267)
 
 ```lean
 ∀ (A B : Type) (C : PhilosophyLean.Frege.Book.Counting A B) (F : A → Prop),
@@ -1125,7 +1128,7 @@ Reach(Counting.Next(C),z,m))
 
 §91 引式 133 说的是共同起点以后的两项可比较。这里用在从零起的列。若一项正是零，须另取 §81 允许相同的条款。其余情形由该式和跟随的传递得到包含。
 
-[Lean 4 · nestedSegmentsOfFiniteNumbers](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12135)
+[Lean 4 · nestedSegmentsOfFiniteNumbers](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12279)
 
 ```lean
 ∀ (A : Type) (C : PhilosophyLean.Frege.Book.Counting A A) (m y : A),
@@ -1139,7 +1142,7 @@ Reach(Counting.Next(C),z,m))
 
 **Four connectives expressed through incompatibility**
 
-Russell · Introduction to Mathematical Philosophy · [Chapter XIV, incompatibility. Gutenberg 41654, p. 147. Second edition, p. 148](<https://www.gutenberg.org/ebooks/41654>)
+Russell · Introduction to Mathematical Philosophy · [Chapter XIV, pp. 147–148, 151–152, incompatibility](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 [逐条核读](../../corpus/notes/entries/09-Russell.md#2659) · [本章](../../corpus/systems/Russell.md)
 
@@ -1163,7 +1166,7 @@ incompatible(q, q)) ↔ p ∨ q) ∧ (incompatible(p, incompatible(q, q)) ↔ p 
 
 四个等价式在经典逻辑中按真假分情况证明。例如从两个否定不同时为真得到析取，需要把双重否定消去。这里的蕴涵写作 Lean 条件，C31 起按书中约定展开为否定前件与后件的析取。
 
-[Lean 4 · incompatibilityBasis](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1143)
+[Lean 4 · incompatibilityBasis](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1154)
 
 ```lean
 ∀ (p q : Prop),
@@ -1181,7 +1184,7 @@ incompatible(q, q)) ↔ p ∨ q) ∧ (incompatible(p, incompatible(q, q)) ↔ p 
 
 **How the fourth principle exchanges disjuncts**
 
-Russell · Introduction to Mathematical Philosophy · [Chapter XIV, principle (4). Gutenberg 41654, p. 148. Second edition, p. 149](<https://www.gutenberg.org/ebooks/41654>)
+Russell · Introduction to Mathematical Philosophy · [Chapter XIV, pp. 149–150, principle (4)](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 [逐条核读](../../corpus/notes/entries/09-Russell.md#2673) · [本章](../../corpus/systems/Russell.md)
 
@@ -1203,7 +1206,7 @@ Russell distinguishes the simple interchange of two disjuncts in principle (3) f
 
 前两项交换，末项不动。以非 p 和非 q 占前两处，就从 p 蕴涵（q 蕴涵 r）转到 q 蕴涵（p 蕴涵 r）。
 
-[Lean 4 · fourth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12227)
+[Lean 4 · fourth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12374)
 
 ```lean
 ∀ (p q r : Prop), PhilosophyLean.Russell.Book.implies (p ∨ q ∨ r) (q ∨ p ∨ r)
@@ -1213,7 +1216,7 @@ Russell distinguishes the simple interchange of two disjuncts in principle (3) f
 
 **How the fifth principle preserves a common disjunct**
 
-Russell · Introduction to Mathematical Philosophy · [Chapter XIV, principle (5). Gutenberg 41654, p. 149. Second edition, p. 150](<https://www.gutenberg.org/ebooks/41654>)
+Russell · Introduction to Mathematical Philosophy · [Chapter XIV, p. 150, principle (5)](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 [逐条核读](../../corpus/notes/entries/09-Russell.md#2674) · [本章](../../corpus/systems/Russell.md)
 
@@ -1235,7 +1238,7 @@ The fifth principle holds one disjunct fixed as an implication changes the other
 
 令 p₁、p₂、p₃ 依次表示 p 蕴涵 q、q 蕴涵 r、p 蕴涵 r。两处同添非 p，得到的 A 是 p₂ 蕴涵（p₁ 蕴涵 p₃）。
 
-[Lean 4 · fifth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12233)
+[Lean 4 · fifth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12380)
 
 ```lean
 ∀ (p q r : Prop),
@@ -1247,7 +1250,7 @@ The fifth principle holds one disjunct fixed as an implication changes the other
 
 **Transitivity from the fifth and fourth principles**
 
-Russell · Introduction to Mathematical Philosophy · [Chapter XIV, the double use of a principle. Gutenberg 41654, pp. 149–150. Second edition, pp. 150–151](<https://www.gutenberg.org/ebooks/41654>)
+Russell · Introduction to Mathematical Philosophy · [Chapter XIV, pp. 150–151, the two uses of a principle](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 [逐条核读](../../corpus/notes/entries/09-Russell.md#2675) · [本章](../../corpus/systems/Russell.md)
 
@@ -1269,7 +1272,7 @@ Russell gives this proof to explain two uses of a principle of deduction. The in
 
 第四条的实例 B 以前一步 A 为前件，以 p₁ 蕴涵（p₂ 蕴涵 p₃）为后件。分离时真正交给规则的两项是 A 和 B。
 
-[Lean 4 · ordered_chain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12238)
+[Lean 4 · ordered_chain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12385)
 
 ```lean
 ∀ (p q r : Prop),
@@ -1281,7 +1284,7 @@ Russell gives this proof to explain two uses of a principle of deduction. The in
 
 **A shorter proof when both implications are given**
 
-Russell · Introduction to Mathematical Philosophy · [Compare chapter XIV. Gutenberg 41654, pp. 148–150. Second edition, pp. 149–151](<https://www.gutenberg.org/ebooks/41654>)
+Russell · Introduction to Mathematical Philosophy · [Compare Chapter XIV, pp. 149–151](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 [逐条核读](../../corpus/notes/entries/09-Russell.md#2660) · [本章](../../corpus/systems/Russell.md)
 
@@ -1301,9 +1304,9 @@ Our shorter proof starts with the two implications available separately. Russell
 
 **Scope of the reconstruction**
 
-给定的两个前提由 Lean 函数箭头传入。在 q 蕴涵 r 的两端同添非 p，就能用手头已有的 p 蕴涵 q 作分离。C33 要直接取得整个嵌套的蕴涵式。
+两个前提由 Lean 的函数箭头传入。在 q 蕴涵 r 的两端同添非 p，得到一条新蕴涵。它的前件正是给定的 p 蕴涵 q，分离得到 p 蕴涵 r。C33 证明的是一个完整的嵌套蕴涵式。
 
-[Lean 4 · implicationChain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1162)
+[Lean 4 · implicationChain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1173)
 
 ```lean
 ∀ {p q r : Prop},
@@ -1337,7 +1340,7 @@ e(t) ⟶ m(s) = m(t))
 
 读法只须在实际生成的记录上成功，其他输入可以不给结果。证明从产生同一记录的场合中任选一次作代表，取得这样的函数。音乐家读谱本有通则可循。附证从刻纹写成总谱，再从谱读回交响曲。
 
-[Lean 4 · usableRule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10113)
+[Lean 4 · usableRule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10049)
 
 ```lean
 ∀ {S A B : Type} (e : S → A) (m : S → B), PhilosophyLean.TractatusProjection.recoverable e m ↔ ∀ (s t : S), e s = e t → m s = m t
@@ -1372,7 +1375,7 @@ score(y))))
 
 给定这两种记法，交响曲不同，谱必不同，刻纹也必不同。所以只需考察同一交响曲的各个场合。附证把总谱译成唱片的记法，再循刻纹经交响曲写回谱，说明来回之后仍能从谱读出原曲。
 
-[Lean 4 · discAndScore](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10129)
+[Lean 4 · discAndScore](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10065)
 
 ```lean
 ∀ {S A B C : Type} (disc : S → A) (score : S → B) (music : S → C),
@@ -1412,7 +1415,7 @@ music(q))
 
 按指定的投射规则写成的谱可以直接由刻纹取得。因为读谱能读回乐曲，相同的谱也就给出相同的交响曲。附证再说明从谱出发走完一趟，重得原谱的充要条件是这份谱本来就能依该规则写出。
 
-[Lean 4 · scoreFromTheSymphony](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10141)
+[Lean 4 · scoreFromTheSymphony](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10077)
 
 ```lean
 ∀ (P D M S : Type) (disc : P → D) (music : P → M) (play : D → M) (write : M → S) (read : S → M),
@@ -1484,7 +1487,7 @@ Ground(q, w)))
 
 参照 4.46–4.463，把有意义（sinnvoll）落实为能真也能假。若有一个这样的句子同时肯定两者，从它取一个真例就得到共同根据。反过来用合取，拿共同根据作它的真例，再取 p 的一个假例作它的假例。
 
-[Lean 4 · commonAssertion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L2081)
+[Lean 4 · commonAssertion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L2076)
 
 ```lean
 ∀ {A : Type} {p q : PhilosophyLean.Wittgenstein.Formula A},
@@ -1521,7 +1524,7 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 Reports 只把三个数分别定为 3、2、4。抵触来自另加的合计规则。附证把抵触当作前提，才得到算术句进入知识领域的结论。归入这一领域与断定句子为真分属两步。
 
-[Lean 4 · apple_rule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9668)
+[Lean 4 · apple_rule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9613)
 
 ```lean
 PhilosophyLean.Aufbau.Boundary.Reports 3 2 4 ∧ ¬∃ x y z, PhilosophyLean.Aufbau.Boundary.Reports x y z ∧ z = x + y
@@ -1554,7 +1557,7 @@ We vary the convention used to count the apples. Counting one apple in both stoc
 
 准许两人共同占有是这里增设的变例。分别计数时同一只苹果可能算了两遍，合计时只算一次。改变的是报告中合计的算法，三加二仍等于五。
 
-[Lean 4 · apples](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10604)
+[Lean 4 · apples](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10530)
 
 ```lean
 ∀ (shared : Nat), shared ≤ 2 → (3 + 2 = 4 + shared ↔ shared = 1) ∧ (3 + 2 - shared = 5 ↔ shared = 0)
@@ -1588,7 +1591,7 @@ C(p)) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ C(p))
 
 R 可把一组材料与一项判断联系起来，材料不必只有一项，式中也未要求它有限。归纳用到每项根据均已在域内。判断是真是假、具体联系是否构成证实或抵触，仍须另查。
 
-[Lean 4 · minimal](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9643)
+[Lean 4 · minimal](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9588)
 
 ```lean
 ∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} (C : A → Prop),
@@ -1624,10 +1627,11 @@ InField(seed, R, p)
 
 这里直接假定 R 对整个起始范围和该判断成立。单说判断来自启示还没有给出证实或抵触关系。即使找到了这样的关系，判断进入知识领域，真假仍待考察。
 
-[Lean 4 · contact](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9661)
+[Lean 4 · contact](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9606)
 
 ```lean
-∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} {p : A}, R seed p → PhilosophyLean.Aufbau.Boundary.InField seed R p
+∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} {p : A},
+  R seed p → PhilosophyLean.Aufbau.Boundary.InField seed R p
 ```
 
 ## C44
@@ -1658,12 +1662,13 @@ I(q))) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ ¬I(p))
 
 岛内各项起初都不在域中。此后每次要引入岛内一项都须先有岛内材料，这就截断了所有间接路线。仅仅同起点没有直接联系还不够。若用来解释不可言说的内容，仍须论证隔绝条件，区分体验状态和所称的内容。
 
-[Lean 4 · island](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9652)
+[Lean 4 · island](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9597)
 
 ```lean
 ∀ {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop} (I : A → Prop),
   (∀ (p : A), seed p → ¬I p) →
-    (∀ (P : A → Prop) (p : A), R P p → I p → ∃ q, P q ∧ I q) → ∀ (p : A), PhilosophyLean.Aufbau.Boundary.InField seed R p → ¬I p
+    (∀ (P : A → Prop) (p : A), R P p → I p → ∃ q, P q ∧ I q) →
+      ∀ (p : A), PhilosophyLean.Aufbau.Boundary.InField seed R p → ¬I p
 ```
 
 ## C45

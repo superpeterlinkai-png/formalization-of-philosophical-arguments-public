@@ -726,14 +726,14 @@ checks/KantStudy.lean,Recheck.KantStudy.readerResponse,
 checks/KantStudy.lean,Recheck.KantStudy.threeObjects,
 checks/KantStudy.lean,Recheck.KantStudy.stillOpen,
 checks/KantStudy.lean,Recheck.KantStudy.noExtraOrder,
-checks/KpV.lean,Recheck.KpV.counsel,
-checks/KpV.lean,Recheck.KpV.knownToEach,
-checks/KpV.lean,Recheck.KpV.proofOfDeposit,
+checks/KpV.lean,Recheck.KpV.adviceAndMeans,
+checks/KpV.lean,Recheck.KpV.expectationOfReturn,
+checks/KpV.lean,Recheck.KpV.meansPresupposeDeposit,
 checks/KpV.lean,Recheck.KpV.remainingIsNotAdvancing,
 checks/KpV.lean,Recheck.KpV.incentiveCoverage,"Classical.choice, propext, Quot.sound"
-checks/KpV.lean,Recheck.KpV.completeTable,"Classical.choice, propext, Quot.sound"
-checks/KpV.lean,Recheck.KpV.conflicted,
-checks/KpV.lean,Recheck.KpV.oneSubject,
+checks/KpV.lean,Recheck.KpV.characterAndPlight,
+checks/KpV.lean,Recheck.KpV.theMaximOfRevenge,
+checks/KpV.lean,Recheck.KpV.categoriesOfModality,
 checks/KrV.lean,Recheck.KrV.predictionWithoutSeeing,
 checks/KrV.lean,Recheck.KrV.rootOnly,
 checks/KrV.lean,Recheck.KrV.reachesIntuition,
@@ -772,7 +772,7 @@ checks/Limits.lean,Recheck.Limits.allClasses,"Classical.choice, propext, Quot.so
 checks/Limits.lean,Recheck.Limits.limited,"Classical.choice, propext, Quot.sound"
 checks/Limits.lean,Recheck.Limits.only,"Classical.choice, propext, Quot.sound"
 checks/Limits.lean,Recheck.Limits.repair,"Classical.choice, propext, Quot.sound"
-checks/Limits.lean,Recheck.Limits.onlyRepair,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.positionWithLeftLimit,"Classical.choice, propext, Quot.sound"
 checks/Limits.lean,Recheck.Limits.scale,"Quot.sound, propext, Classical.choice"
 checks/Limits.lean,Recheck.Limits.up,"propext, Classical.choice, Quot.sound"
 checks/Limits.lean,Recheck.Limits.arrive,"propext, Classical.choice, Quot.sound"

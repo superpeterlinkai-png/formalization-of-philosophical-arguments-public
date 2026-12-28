@@ -56,6 +56,8 @@ def references():
     with (ROOT / "data" / "revisions.jsonl").open(encoding="utf8") as handle:
         captions = {r["name"]: r["caption"] for r in map(json.loads, handle) if "caption" in r}
     retained_labels = {
+        "PhilosophyLean.KantCritiques.KrV.APath1781.mediatedPredication": "经由物体概念把谓词用于金属",
+        "PhilosophyLean.KantCritiques.KpV.Deduction.positiveDetermination": "积极规定",
         "PhilosophyLean.Spirit.virtue_and_world": "德性与世道",
         "PhilosophyLean.Spirit.law_test_underdetermines": "形式审查的证明",
         "PhilosophyLean.HegelLogic.noCriterion": "同样没有一项可据以区别",
@@ -87,6 +89,7 @@ def references():
         "PhilosophyLean.Frege.Book.NewNumbers.irrationalWitness": "用有理数分割构造平方根",
         "PhilosophyLean.Frege.Book.ObjectModel.finiteCodes": "从 1 起逐次前进",
         "PhilosophyLean.Frege.Book.ObjectModel.infinityCode": "得号码 0",
+        "PhilosophyLean.Russell.threeClausesIffDescription": "三项条件的合写",
         "PhilosophyLean.Tractatus.factsDetermine": "列尽成立者",
         "PhilosophyLean.TractatusAnalysis.negativeFromPositive": "否定事实",
         "PhilosophyLean.Tractatus.varyOne": "只改其中一项",

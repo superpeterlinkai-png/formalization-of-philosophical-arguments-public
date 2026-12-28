@@ -967,12 +967,12 @@ def Best (score : A → Nat) (a : A) := ∀ b, score b ≤ score a
 theorem bestReportsTie {score : A → Nat} {a b : A} (ha : Best score a) (hb : Best score b) :
     score a = score b := Nat.le_antisymm (hb a) (ha b)
 
-theorem reportAmbiguity :
-    ∃ s v o : Bool → Nat, Best (reportScore s v o) false ∧ Best (reportScore s v o) true := by
-  refine ⟨fun b => if b then 2 else 1, fun _ => 3, fun b => if b then 1 else 2, ?_, ?_⟩
-  all_goals intro b; cases b <;> decide
+theorem weightedWords (s v o : A → Nat) (x y : A)
+    (hs : s x ≤ s y) (hv : v x ≤ v y) (ho : o x ≤ o y) :
+    reportScore s v o x ≤ reportScore s v o y :=
+  Nat.mul_le_mul (Nat.mul_le_mul hs hv) ho
 
-/-- §§145–149。各系统以其与共同参照系统的双射相联系。只要求被考察的关系保持。 -/
+/-- §§145–149。在已有双射的范围内，以共同参照系统联系各系统。只要求被考察的关系保持。 -/
 def across {r : Rel A} {s : Rel B} {t : Rel C} (i : RelationIso r s) (j : RelationIso r t) :
     RelationIso s t where
   forward := fun x => j.forward (i.backward x)
@@ -995,18 +995,14 @@ theorem intersubjectiveTransfer {r : Rel A} {s : Rel B} {t : Rel C}
   exact e
 
 
-/-- §150 脱帽礼例。固定的群体和时段内，资格与场合限制条件的适用范围。
-此为全称化的倾向模型。这里没有把见到的一次脱帽直接算作整个群体的习俗。 -/
+/-- §150 脱帽礼例。给定群体和时期，把成员在指定场合的倾向写作全称条件。 -/
 def GreetingCustom (member occasion disposition : A → Prop) :=
   ∀ a, member a → occasion a → disposition a
 
-theorem singleGestureInsufficient :
-    ∃ member occasion disposition : Bool → Prop,
-    member false ∧ occasion false ∧ disposition false ∧
-    ¬ GreetingCustom member occasion disposition := by
-  refine ⟨fun _ => True, fun _ => True, fun a => a = false, trivial, trivial, rfl, ?_⟩
-  intro h
-  exact Bool.false_ne_true (h true trivial trivial).symm
+theorem greetingScope (member occasion disposition : A → Prop) :
+    GreetingCustom member occasion disposition ↔
+      Included (fun a => member a ∧ occasion a) disposition :=
+  ⟨fun h a ha => h a ha.1 ha.2,fun h a u v => h a ⟨u,v⟩⟩
 
 /-- §§150–151。对已给出心理表征规则的习俗，检验以它为中介的下一层回译。 -/
 theorem culturalTranslation {higher : Vocabulary W A} {custom : Vocabulary W B}
@@ -1109,7 +1105,7 @@ theorem parallelSeries (f : E → A) (g : E → B)
   · rintro _ _ _ ⟨x,hx,rfl⟩ ⟨y,hy,rfl⟩
     exact (recurs x y).mpr (hx.trans hy.symm)
 
-/-! ## V C–D §§170–178。经验现实性与形而上学附加断定 -/
+/-! ## V C–D §§170–178。现实性的适用域和以意愿检验独立性的尝试 -/
 
 theorem eligibility (kind world : ClassOf A) (o : A) (test : Decidable (world o)) :
     kind o ↔ EmpiricalReal kind world o ∨ EmpiricalUnreal kind world o := by
@@ -1120,13 +1116,12 @@ theorem eligibility (kind world : ClassOf A) (o : A) (test : Decidable (world o)
     | isFalse no => exact .inr ⟨h,no⟩
   · rintro (h | h) <;> exact h.1
 
-/-- §§175–178。模型把形而上立场当作额外的一位，并允许它在同一资料上改变。
-该独立性假设下，不存在只用资料回译此位的公式。 -/
-theorem extraThesisIndependent (data : Vocabulary W A) (w : W) :
-    ¬ ReducibleTo (fun x : W × Bool => fun _ : Unit => x.2)
-      (fun x : W × Bool => data x.1) := by
-  apply obstruction (high := fun x : W × Bool => fun _ : Unit => x.2) (low := fun x : W × Bool => data x.1) (u := (w,false)) (v := (w,true)) (fun _ => rfl) ()
-  exact Bool.false_ne_true
+/-- §176，书页 246–247。试把「独立于我的意识」规定为意欲的改变未随之发生。 -/
+theorem proposedIndependence (changes independent : A → Prop) (held crater : A)
+    (moved : changes held) (far : ¬ changes crater)
+    (proposal : ∀ x, independent x ↔ ¬ changes x) :
+    ¬ independent held ∧ independent crater :=
+  ⟨fun h => (proposal held).mp h moved,(proposal crater).mpr far⟩
 
 /-! ## V E §§179–183。有限资料上的可判定问题
 
@@ -2324,18 +2319,16 @@ theorem substituteRepresentatives (w : Env) (r t : Terms)
     exact propext ((graphEquality _ _ _ _).mpr (same i) x y)
   rw [← compileExpr, ← compileExpr, eq]
 
-/-- §45（书页 62）。在三个表达中，前两个是同一思想的两种语言，
-第三个与前两者等外延，信念可只及前两者。这里不指定任何人的实际信念。 -/
-theorem beliefGap :
-    let content := fun i : Nat => decide (i < 2)
-    let ext := fun _ : Nat => true
-    let believed := fun i => content i = true
-    (∃ Q : Bool → Prop, ∀ i, believed i ↔ Q (content i)) ∧
-      ¬ ∃ Q : Bool → Prop, ∀ i, believed i ↔ Q (ext i) := by
-  refine ⟨⟨fun b => b = true, fun _ => Iff.rfl⟩,?_⟩
-  rintro ⟨Q,h⟩
-  have bad := (h 2).mpr ((h 0).mp rfl)
-  cases bad
+/-- §45，书页 62。将「我相信有东西满足……」按意义赋值。 -/
+theorem beliefBySense {A B E : Type} (sense : A → B) (extension : A → E)
+    (german latin rational : A) (syn : sense german = sense latin)
+    (other : sense german ≠ sense rational) (ext : extension german = extension rational) :
+    (∀ believes : B → Prop, believes (sense german) ↔ believes (sense latin)) ∧
+    ∃ believes : B → Prop, believes (sense german) ∧ ¬ believes (sense rational) ∧
+      ¬ ∃ q : E → Prop, ∀ i, believes (sense i) ↔ q (extension i) := by
+  refine ⟨fun _ => by rw [syn],fun s => sense german = s,rfl,other,?_⟩
+  intro h
+  exact other (((throughMeaning _ _).mp h german rational ext).mp rfl)
 
 end PhilosophyLean.AufbauUse
 
@@ -2892,19 +2885,15 @@ theorem humanMatrices (human : A → E → Prop) (mortal : E → Prop) (i j : A)
   ⟨⟨fun h x p => h x ((eq x).mpr p),fun h x p => h x ((eq x).mp p)⟩,
    ⟨fun ⟨x,h⟩ => ⟨x,(eq x).mp h⟩,fun ⟨x,h⟩ => ⟨x,(eq x).mpr h⟩⟩⟩
 
-/-- §§43、45。前两种表述同义。设存在信念只看意义，而全称信念报告受
-用语影响。这个人为反模型说明两个报告各需同义替换检验。 -/
-theorem separateBeliefs :
-    let sense := fun i : Nat => decide (i < 2)
-    let universal := fun i : Nat => i = 0
-    let existential := fun i => sense i = true
-    (∃ R : Bool → Prop, ∀ i, existential i ↔ R (sense i)) ∧
-    ¬ ∃ R : Bool → Prop, ∀ i, universal i ↔ R (sense i) := by
-  refine ⟨⟨fun x => x = true,fun _ => Iff.rfl⟩,?_⟩
-  intro h
-  have bad : (1 : Nat) = 0 :=
-    ((throughMeaning _ _).mp h 0 1 (by rfl)).mp rfl
-  contradiction
+/-- §45，书页 62。把 x 计入字母，省去空格和引号。 -/
+def germanHuman := "xisteinMensch"
+def latinHuman := "xhomoest"
+def rationalAnimal := "xisteinvernünftigesTier"
+def letters (s : String) := s.length
+
+theorem lettersOfPredicate :
+    letters germanHuman = 13 ∧ letters latinHuman = 8 ∧ letters rationalAnimal = 23 := by
+  decide
 
 /-! 第三部 B，§§46–48，书页 64–67。W 汇集情形和自由变元的赋值。
 把高层原子当作基本事态。下式右侧要求同一个低层公式适用于所有赋值。
@@ -3023,29 +3012,22 @@ theorem cobraTranslation :
   · intro u
     cases h : u false <;> simp [replaceAtoms,eval,h]
 
-/-- §§52–53，书页 71–73。区分科学谓词和语言外的任意谓词。
-若两个情形有相同的低层表达资料，能在这套资料上构造的谓词不能区分它们。
-若允许任意谓词就可用单点性质区分。 -/
-theorem angerContexts (v : Vocabulary W A) (u : Vocabulary W B)
-    (red : ReducibleTo v u) {x y : W} (eq : ∀ i, u x i = u y i) (diff : x ≠ y) :
-    (∀ a, v x a = v y a) ∧ ∃ P : W → Prop, P x ∧ ¬ P y := by
-  refine ⟨?_,⟨fun w => x = w,rfl,diff⟩⟩
-  intro a
-  obtain ⟨q,h⟩ := red (.atom a)
+/-- §52，书页 71–72。给定关于他人愤怒的陈述可回译到反应及反应倾向，
+比较两种情形下同一译式的值。 -/
+theorem angerTranslations (v : Vocabulary W A) (u : Vocabulary W B)
+    (red : ReducibleTo v u) {x y : W} (eq : ∀ i, u x i = u y i)
+    (p : Formula A) : eval (v x) p = eval (v y) p := by
+  obtain ⟨q,h⟩ := red p
   exact (h x).trans ((congrArg (fun k => eval k q) (funext eq)).trans (h y).symm)
 
-/-! §§54–56，书页 74–77。首位表示曾有心理创作活动，次位表示保存条件。
-文献存在需要创作，仍可能在同样发生创作时有不同的保存结果。
-这里只考察“发生过创作”这条心理资料，并未穷尽所有可能的心理资料。 -/
-def creation : Vocabulary (Bool × Bool) Unit := fun w _ => w.1
-def survivingRecord : Vocabulary (Bool × Bool) Unit := fun w _ => w.1 && w.2
-
-theorem recordNeedsMore :
-    (∀ w, survivingRecord w () = true → creation w () = true) ∧
-    ¬ ReducibleTo survivingRecord creation := by
-  refine ⟨fun w h => ?_,?_⟩
-  · exact (Bool.and_eq_true _ _ |>.mp h).1
-  · exact obstruction (u := (true,false)) (v := (true,true)) (fun _ => rfl) () (by decide)
+/-- §55，书页 75–76。制作或改作文献的活动中有精神对象的显现。 -/
+theorem documentedManifestation (documents : A → B → Prop) (produces : E → B → Prop)
+    (manifest : A → E → Prop)
+    (made : ∀ a d, documents a d → ∃ e, produces e d ∧ manifest a e)
+    (a : A) : (∃ d, documents a d) → ∃ e, manifest a e := by
+  rintro ⟨d,hd⟩
+  obtain ⟨e,_,hm⟩ := made a d hd
+  exact ⟨e,hm⟩
 
 /-- §§55–56。若每个所需的文献特征也有心理层定义，先联结两类规则，
 再合成，即能消去文献词项。此证明没有把精神对象解释为心理部分的总和。 -/
@@ -3655,12 +3637,11 @@ theorem narrowerBasis (owner : E → A) (self : A)
   exact ⟨fun _ _ => trivial, fun sub => he (sub e trivial),
     fun ⟨_,a,b⟩ => (psychicLevels own body other spirit h k l).2.1 (a.symm.trans b)⟩
 
-/-- §§64–65。在同一底层资料上任意加上一个二值标签。
-若两种贴法均准许，底层规则不能选出这项附加断定。没有预设经验主体或现实性标签。 -/
-theorem suspendLabel (r : Vocabulary W A) (w : W) :
-    ¬ ReducibleTo (fun u : W × Bool => fun _ : Unit => u.2)
-        (fun u => r u.1) :=
-  obstruction (u := (w,false)) (v := (w,true)) (fun _ => rfl) () (by exact Bool.false_ne_true)
+/-- §65，书页 87–88。以构造完成后取得的归属说明原来取定的范围。 -/
+theorem retrospectiveDomain (owner : E → A) (self : A) (basis : ClassOf E)
+    (domain : ∀ e, basis e ↔ owner e = self) (P : ClassOf E) :
+    (∀ e, basis e → P e) ↔ (∀ e, owner e = self → P e) :=
+  ⟨fun h e he => h e ((domain e).mpr he), fun h e he => h e ((domain e).mp he)⟩
 
 /-- §66。只比较所取关系的结构，不比较不同主体的感觉材料。
 给出一种充分条件，局部结构也可作这里的比较域。 -/
@@ -3709,12 +3690,14 @@ theorem structuralValidity {r : Rel E} {s : Rel F} (i : RelationIso r s)
       rw [step]
       exact h _
 
-/-- 即使每边都依固定关系作出判断，缺少共同结构，判断仍可能相反。 -/
-theorem determinationAlone :
-    let p := Statement.every (.edge 0 0)
-    interpret (@Eq Bool) (fun _ => false) p ∧
-    ¬ interpret (fun a b : Bool => a ≠ b) (fun _ => true) p :=
-  ⟨fun _ => rfl,fun h => h false rfl⟩
+/-- §66，书页 90–91。把所选的结构语句在各域上的全部赋值纳入比较。 -/
+theorem structuralAgreement {r : Rel E} {s : Rel F} (i : RelationIso r s) (p : Statement) :
+    (∀ w, interpret r w p) ↔ (∀ v, interpret s v p) := by
+  constructor
+  · intro h v
+    have eq : i.forward ∘ (i.backward ∘ v) = v := funext fun j => i.rightInverse (v j)
+    exact eq ▸ (structuralValidity i p (i.backward ∘ v)).mp (h _)
+  · exact fun h w => (structuralValidity i p w).mpr (h _)
 
 end PhilosophyLean.AufbauBasis
 
@@ -7816,17 +7799,14 @@ theorem commonBlock :
   rintro ⟨i,_,u⟩
   exact Bool.false_ne_true ((u _ (both false)).trans (u _ (both true)).symm)
 
-/-- 单从互斥辨不出热与冷的方向。同一皮肤位置上的两类可交换。
-另加一个指向刺激变化的标识才分得出。 -/
-theorem opposedSenses (label : ClassOf Bool)
-    (byExclusion : ∀ f : Bool → Bool, (∀ x y, x ≠ y ↔ f x ≠ f y) →
-      ∀ x, label x → label (f x)) :
-    (¬ ∃ i, Describes label i) ∧
-    (label false → Describes (fun i => label i ∧ i = false) false) := by
-  refine ⟨?_,fun h => ⟨⟨h,rfl⟩,fun _ h => h.2⟩⟩
-  rintro ⟨i,ok,one⟩
-  have eq := one _ (byExclusion Bool.not (by decide) i ok)
-  cases i <;> contradiction
+/-- §131，书页 173。暖觉质和冷觉质的互斥限于相同的器官位置。
+原文以大多数为限，关系 excludes 只收进所考察的质对。 -/
+theorem exclusionsAtSkin (warm cold : Q → Prop) (felt : P → T → Q → Prop)
+    (excludes : Q → Q → Prop)
+    (rule : ∀ x y, warm x → cold y → excludes x y →
+      ∀ p t, felt p t x → ¬ felt p t y) :
+    ∀ p t x y, warm x → cold y → felt p t x → felt p t y → ¬ excludes x y :=
+  fun p t x y hw hc hx hy h => rule x y hw hc h p t hx hy
 
 /-! §132。以先前已有的性质类为材料。conscious 与 added 可同属一个时刻，
 也可只有一方出现。相应状态的类不额外安置一个持续的实体。 -/
@@ -8111,28 +8091,18 @@ theorem lawOnQualities (step : A → A) (read : A → Q) :
     simp only [dif_pos u]
     exact h _ a (Classical.choose_spec u)
 
-def parity (a : Nat) := a % 2
+/-- §136，书页 182。由赋给一点的质回查相应的数值结构类。 -/
+theorem structuresAtQuality (read : A → Q) (a b : A) :
+    read a = read b ↔ (∀ x, read x = read a ↔ read x = read b) := by
+  constructor
+  · intro eq x
+    rw [eq]
+  · exact fun h => (h a).mp rfl
 
-theorem twoDynamics :
-    parity 0 = parity 2 ∧
-    (¬ ∃ law : Nat → Nat, ∀ a, law (parity a) = parity (a / 2)) ∧
-    (∃ law : Nat → Nat, ∀ a, law (parity a) = parity (a + 1)) := by
-  refine ⟨rfl,?_,?_⟩
-  · intro h
-    have e := (lawOnQualities (fun a => a / 2) parity).mp h 0 2 rfl
-    exact (by decide : (0 : Nat) ≠ 1) e
-  · apply (lawOnQualities (fun a => a + 1) parity).mpr
-    intro a b h
-    unfold parity at *
-    omega
-
-/-- 在第一种演化中，任意相邻的一双二值读数都可实现。
-这是对一步规律的检验，未排除更复杂的关系。 -/
-theorem anyPair (a b : Fin 2) :
-    ∃ n : Nat, parity n = a.val ∧ parity (n / 2) = b.val := by
-  refine ⟨2*b.val + a.val,?_⟩
-  unfold parity
-  omega
+theorem severalStructures (read : A → Q) (a b : A) (ne : a ≠ b) (eq : read a = read b) :
+    ¬ ∃ restore : Q → A, ∀ x, restore (read x) = x := by
+  rintro ⟨restore,h⟩
+  exact ne ((h a).symm.trans ((congrArg restore eq).trans (h b)))
 
 /-! §§137–138，书页 182–184。只模拟分类尺度与关联次数。
 是否为有机体先给经验分类。自身作为身体在有机体类内也须另给见证。 -/
@@ -8150,11 +8120,11 @@ theorem rangeOfOtherBodies (organic : ClassOf P) (me : P) (deviation : P → Nat
   · rintro ⟨p,u,v,h,e⟩
     exact ⟨p,⟨u,v,e⟩,fun k => Nat.not_lt.mpr k.2.2 h⟩
 
-/-- 把“常常同时”操作化为在可见动作出现的次数中严格过半。
-这是解释者选定的方向和门槛。下文将以此检验 §140 归属的单值性。 -/
+/-- §138，书页 184。按固定记录中同现的次数判定「经常同时」。
+频度判据 often 留作参数。 -/
 def expression (times : List T) (gest : A → T → Bool) (mental : B → T → Bool)
-    (a : A) (b : B) :=
-  countWhen (gest a) times < 2 * countWhen (fun t => gest a t && mental b t) times
+    (often : Nat → Prop) (a : A) (b : B) :=
+  often (countWhen (fun t => gest a t && mental b t) times)
 
 theorem disjointCounts (g p q : T → Bool) (disjoint : ∀ t, p t = true → q t = true → False)
     (ts : List T) :
@@ -8168,28 +8138,35 @@ theorem disjointCounts (g p q : T → Bool) (disjoint : ∀ t, p t = true → q 
       try exact False.elim (disjoint t i j)
     all_goals simp [List.filter,h,i,j] <;> omega
 
-theorem exclusiveExpression (times : List T) (gest : A → T → Bool) (mental : B → T → Bool)
-    (separate : ∀ b c t, mental b t = true → mental c t = true → b = c) :
-    SingleValued (expression times gest mental) := by
-  intro a b c h k
-  apply Classical.byContradiction
-  intro n
-  have bound := disjointCounts (gest a) (mental b) (mental c)
-    (fun t u v => n (separate b c t u v)) times
-  unfold expression at h k
-  omega
+theorem expressionCriterion (times : List T) (gest : A → T → Bool) (mental : B → T → Bool)
+    (often : Nat → Prop) (mono : ∀ n m, often n → n ≤ m → often m)
+    (a : A) (b c : B) (h : ∀ t, mental b t = true → mental c t = true) :
+    expression times gest mental often a b → expression times gest mental often a c := by
+  unfold expression
+  refine fun ok => mono _ _ ok ?_
+  clear ok
+  unfold countWhen
+  induction times with
+  | nil => exact Nat.le_refl _
+  | cons t ts ih =>
+    have imp := h t
+    cases g : gest a t <;> cases u : mental b t <;> cases v : mental c t
+    all_goals simp [List.filter,g,u,v] at imp ⊢ <;> omega
 
-def overlapReading (b : Bool) (t : Fin 3) : Bool :=
-  if b then decide (t.val > 0) else decide (t.val < 2)
-
-theorem coExpression :
-    let ex := expression [0,1,2] (fun (_ : Unit) (_ : Fin 3) => true) overlapReading
-    ex () false ∧ ex () true ∧
-    overlapReading false 0 ≠ overlapReading true 0 ∧ ¬ SingleValued ex := by
-  intro ex
-  have a : ex () false := by dsimp [ex]; unfold expression countWhen; decide
-  have b : ex () true := by dsimp [ex]; unfold expression countWhen; decide
-  exact ⟨a,b,by decide,fun h => Bool.false_ne_true (h _ _ _ a b)⟩
+theorem frequentCoincidence (times : List T) (gest : A → T → Bool) (mental : B → T → Bool)
+    (often : Nat → Prop) (positive : ¬ often 0) (a : A) (b : B)
+    (h : expression times gest mental often a b) :
+    ∃ t, t ∈ times ∧ gest a t = true ∧ mental b t = true := by
+  unfold expression countWhen at h
+  generalize eq : times.filter (fun t => gest a t && mental b t) = xs at h
+  cases xs with
+  | nil => exact False.elim (positive h)
+  | cons t rest =>
+    have mem : t ∈ times.filter (fun t => gest a t && mental b t) := by
+      rw [eq]
+      exact List.Mem.head _
+    obtain ⟨hm,hb⟩ := List.mem_filter.mp mem
+    exact ⟨t,hm,(Bool.and_eq_true _ _).mp hb⟩
 
 end PhilosophyLean.AufbauSpace
 
@@ -8223,11 +8200,14 @@ theorem embodied {sign : P → A → Prop} {decipher : A → T × Q → Prop}
       exact ⟨body,learned _ _ k,a,_,u,v,Or.inr (.one k)⟩
     · exact ⟨body,learned _ _ k,a,w,u,v,Or.inr (.join path (.one k))⟩
 
-theorem fromExpressions (gesture : P → A → Prop) (one : SingleValued gesture)
-    (ts : List T) (visible : A → T → Bool) (psyche : B → T → Bool)
-    (apart : ∀ b c t, psyche b t = true → psyche c t = true → b = c) :
-    SingleValued (Attributed gesture (expression ts visible psyche)) :=
-  uniqueAttribution one (exclusiveExpression ts visible psyche apart)
+theorem expressionWitness (gesture : P → A → Prop) (ts : List T)
+    (visible : A → T → Bool) (psyche : B → T → Bool)
+    (often : Nat → Prop) (positive : ¬ often 0) (p : P) (b : B)
+    (h : Attributed gesture (expression ts visible psyche often) p b) :
+    ∃ a t, gesture p a ∧ t ∈ ts ∧ visible a t = true ∧ psyche b t = true := by
+  obtain ⟨a,act,ex⟩ := h
+  obtain ⟨t,k,u,v⟩ := frequentCoincidence ts visible psyche often positive a b ex
+  exact ⟨a,t,act,k,u,v⟩
 
 /-! §§141–142。词的候选可包括事物、过程、性质及更高层的对象。
 固定候选后才在它们之间比较分数。例示权重和反馈幅度均为补设。 -/
@@ -8239,46 +8219,19 @@ theorem repeatedCue (w : A → B → Nat) (a : A) (xs : List A) (x y : B)
   change w a y + evidence w y xs < w a x + evidence w x xs
   exact Nat.add_lt_add_of_lt_of_le k h
 
-/-- 成立、未知、不成立但前后项都在所需关系域、仅一项在、
-仅类别适当、其余。次序来自原文，具体倍率没有指定。 -/
-inductive Context where
-  | holds | unknown | both | one | kind | rest
+/-- §142，书页 190。第四因素的顺序取自事态是否成立及其前后项的适用域。
+乘法模型只用次序，具体倍数留作参数。 -/
+theorem totalWeight (s v o factor : A → Nat) (x y : A)
+    (pos : 0 < reportScore s v o x)
+    (ge : reportScore s v o x ≤ reportScore s v o y) (lt : factor x < factor y) :
+    reportScore s v o x * factor x < reportScore s v o y * factor y :=
+  Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left lt pos) (Nat.mul_le_mul_right _ ge)
 
-def weight : Context → Nat
-  | .holds => 64
-  | .unknown => 32
-  | .both => 16
-  | .one => 8
-  | .kind => 4
-  | .rest => 1
-
-def total (subject verb object : A → Nat) (setting : A → Context) (x : A) :=
-  reportScore subject verb object x * weight (setting x)
-
-def wordA (x : Bool) : Nat := if x then 2 else 1
-def wordB (x : Bool) : Nat := if x then 1 else 2
-def supported (x : Bool) : Context := if x then .holds else .unknown
-
-theorem fourthFactor :
-    let three := reportScore wordA (fun _ => 3) wordB
-    let four := total wordA (fun _ => 3) wordB supported
-    Best three false ∧ Best three true ∧
-    Describes (Best four) true ∧ four true - four false = 192 ∧
-    (∀ x, Best (total wordA (fun _ => 3) wordB (fun _ => .unknown)) x) := by
-  intro three four
-  dsimp [three,four,Describes,Best]
-  decide
-
-def feedback (initial score : Bool → Nat) (x : Bool) :=
-  initial x + (score x - score (!x))
-
-theorem newWordOrder :
-    let sentence := total wordA (fun _ => 3) wordB supported
-    let revised := feedback wordB sentence
-    wordB true < wordB false ∧ revised false < revised true ∧
-    (∀ x, feedback wordB (reportScore wordA (fun _ => 3) wordB) x = wordB x) := by
-  dsimp [feedback]
-  decide
+theorem wordFromReport (initial security revised : A → Nat) (x y : A)
+    (start : initial x ≤ initial y) (gain : security x < security y)
+    (update : ∀ a, revised a = initial a + security a) : revised x < revised y := by
+  rw [update,update]
+  omega
 
 /-! §143。给定表达的可用物理描述，只要求在实际出现的描述上有函数。
 以子类型处理缺席描述，无须给出识别过程的时间步骤。 -/
@@ -8296,20 +8249,13 @@ theorem functionalDependence (sign : E → A) (content : E → B) :
     exact ⟨fun x => content (Classical.choose x.property),fun e =>
       h _ _ (Classical.choose_spec (occurrence sign e).property)⟩
 
-/-- 同一个词的三个局部权重固定。改变其余背景即可改变最优解释，
-因此 §143 的函数论断需要明确输入包含哪些情境。 -/
-theorem needsContext :
-    let score := fun i : Bool =>
-      total wordA (fun _ => 3) wordB (fun x => if i = x then .holds else .unknown)
-    (∀ i, Describes (Best (score i)) i) ∧
-    (¬ ∃ f : recorded (fun _ : Bool => ()) → Bool,
-      ∀ e, f (occurrence (fun _ => ()) e) = e) := by
-  intro score
-  constructor
-  · dsimp [score,Describes,Best]
-    decide
-  · intro h
-    exact Bool.false_ne_true ((functionalDependence (fun _ : Bool => ()) id).mp h false true rfl)
+/-- §143，书页 191–192。按所给函数以表达的描述重述关于理解内容的判断。 -/
+theorem contentFromDescriptions (sign : E → A) (content : E → B)
+    (h : ∃ f : recorded sign → B, ∀ e, f (occurrence sign e) = content e)
+    (p : B → Prop) :
+    ∃ q : recorded sign → Prop, ∀ e, p (content e) ↔ q (occurrence sign e) := by
+  obtain ⟨f,hf⟩ := h
+  exact ⟨fun x => p (f x),fun e => by rw [← hf e]⟩
 
 /-- §144。采用一项报告可以增添所报事实的记录，也可增添关于谁知道什么的记录。
 去掉报告者指标会丢失第二项。选择哪些报告可信在进入此处前已给定。 -/
@@ -8393,15 +8339,22 @@ theorem sharedRecord (a b : P → Option Q) :
     rw [eq]
     exact (completionPreserves b a).1
 
-/-- §147 末。把一个可继续构造的系统嵌在原系统中。每个已给对象
-都可在某一稍后阶段取得对应者，却没有任何有限阶段已经全部配齐。 -/
-theorem openSubsystem :
-    (¬ ∃ x : Nat, x+1 = 0) ∧
-    (∀ n : Nat, ∃ stage, n < stage ∧ n+1 < stage) ∧
-    (∀ stage : Nat, 0 < stage → ∃ n, n < stage ∧ ¬ n+1 < stage) ∧
-    (∀ x y : Nat, x+1 = y+1 → x = y) := by
-  exact ⟨by omega,fun n => ⟨n+2,by omega,by omega⟩,
-    fun t h => ⟨t-1,by omega,by omega⟩,fun _ _ h => Nat.succ.inj h⟩
+/-- §147 末，书页 197–198。把逐项可得的配属合到同一阶段。
+此步另用配属随系统扩展而保持的条件。 -/
+theorem counterpartsAtStage (hasMatch : Nat → A → Prop)
+    (kept : ∀ i j, i ≤ j → ∀ x, hasMatch i x → hasMatch j x)
+    (eventual : ∀ x, ∃ i, hasMatch i x) (xs : List A) :
+    ∃ j, ∀ x, x ∈ xs → hasMatch j x := by
+  induction xs with
+  | nil => exact ⟨0,fun _ h => nomatch h⟩
+  | cons y ys ih =>
+    obtain ⟨i,hi⟩ := eventual y
+    obtain ⟨j,hj⟩ := ih
+    refine ⟨i+j,?_⟩
+    intro x hx
+    cases hx with
+    | head => exact kept i (i+j) (by omega) y hi
+    | tail _ mem => exact kept j (i+j) (by omega) x (hj _ mem)
 
 /-! §§148–149。假定补足和冲突处理已完成。在共同参照系上协调各个双射。
 I 标明系统，A 是其中的局部编号。保关系和反映关系沿用前面的 across。 -/
@@ -8477,14 +8430,10 @@ variable {A B E I P Q W : Type}
 def inclination (people : ClassOf P) (situation : ClassOf I) (will : P → I → Prop) :=
   ∀ p i, people p → situation i → will p i
 
-theorem occasions (people : ClassOf P) (situation : ClassOf I) :
-    (∀ will : P → I → Prop, inclination people situation will ↔
-      GreetingCustom people (fun _ => True) (fun p => ∀ i, situation i → will p i)) ∧
-    (∀ (a b : I) (p : P), people p → situation b → a ≠ b →
-      ∃ will : P → I → Prop, (∀ x, will x a) ∧ ¬ inclination people situation will) := by
-  refine ⟨fun _ => ⟨fun h p hp _ i hi => h p i hp hi,fun h p i hp hi => h p hp trivial i hi⟩,?_⟩
-  intro a b p hp hb ne
-  exact ⟨fun _ i => a = i,fun _ => rfl,fun h => ne (h p b hp hb)⟩
+theorem greetingOccasions (people : ClassOf P) (situation : ClassOf I) (will : P → I → Prop) :
+    inclination people situation will ↔
+      GreetingCustom people (fun _ => True) (fun p => ∀ i, situation i → will p i) :=
+  ⟨fun h p hp _ i hi => h p i hp hi,fun h p i hp hi => h p hp trivial i hi⟩
 
 def inLine (i j : Fin 3) := i.val + 1 = j.val
 def directed (i j : Fin 3) := i = 0 ∧ j ≠ 0
@@ -8510,14 +8459,16 @@ theorem organisation :
     have b := (f.edge_iff 1 2).mp rfl
     exact a.2 b.1
 
-/-- §152。价值体验的构造决定可回译的陈述。附加一个独立变化的实在论
-断言后，沿同一途径已不能一并决定。 -/
-theorem valueAndExistence {v : Vocabulary W A} {experience : Vocabulary W B}
+/-- §152，书页 203–204。由价值体验的构造规则得到价值陈述的还原，
+并由价值体验方面的逐项一致推出价值陈述同真同假。 -/
+theorem valueDetermination {v : Vocabulary W A} {experience : Vocabulary W B}
     {base : Vocabulary W I} (branch : Constitution v experience)
-    (prior : Constitution experience base) (w : W) :
-    ReducibleTo v base ∧ ¬ ReducibleTo (fun z : W × Bool => fun _ : Unit => z.2)
-      (fun z => experience z.1) :=
-  ⟨yieldsReduction (valueBranch branch prior),suspendLabel experience w⟩
+    (prior : Constitution experience base) :
+    ReducibleTo v base ∧
+    ∀ x y, (∀ b, experience x b = experience y b) →
+      ∀ p, PhilosophyLean.Wittgenstein.eval (v x) p = PhilosophyLean.Wittgenstein.eval (v y) p :=
+  ⟨yieldsReduction (valueBranch branch prior),
+   fun _ _ => AufbauSystem.angerTranslations v experience (yieldsReduction branch)⟩
 
 /-! §§153–155。给关系作任意换名。用单个非对称对的端点互换产生一个
 与原关系不同而同构的关系。这里的“保同构”是待检验的附加条件。 -/
@@ -8604,17 +8555,11 @@ theorem oneQuestion (r : Rel E) (eligible answer : ClassOf (Rel E)) (ok : eligib
     exact ⟨⟨fun a => ⟨r,ok,a⟩,fun ⟨u,k,a⟩ => (h u k).mp a⟩,
       ⟨fun a => ⟨r,ok,a⟩,fun ⟨u,k,n⟩ a => n ((h u k).mpr a)⟩⟩
 
-/-- §156 第 6、9 条分开。一个二元关系的边表足以表达目标，
-并不表示任意指定的那一张表都够。此处是量词区别的例子。 -/
-theorem whichRelation :
-    let aim : Vocabulary Bool Unit := fun w _ => w
-    let one : Vocabulary Bool (Bool × Bool) := fun w p => w && (!p.1 && p.2)
-    let fixed : Vocabulary Bool (Bool × Bool) := fun _ p => !p.1 && p.2
-    ReducibleTo aim one ∧ ¬ ReducibleTo aim fixed := by
-  intro aim one fixed
-  constructor
-  · exact yieldsReduction ⟨fun _ => .atom (false,true),by intro w _; cases w <;> rfl⟩
-  · exact obstruction (u := false) (v := true) (fun _ => rfl) () Bool.false_ne_true
+/-- §156 第 6、9 条，书页 209–210。以指定 Er 的猜想为前提。 -/
+theorem singleBasisConjectures (er : Rel E) (sufficient : Rel E → Prop)
+    (h : sufficient er) :
+    (∃ r, sufficient r) ∧ (∀ p : Rel E → Prop, (∀ r, sufficient r → p r) → p er) :=
+  ⟨⟨er,h⟩,fun _ k => k er h⟩
 
 end PhilosophyLean.AufbauOthers
 
@@ -9608,12 +9553,12 @@ theorem appearance {A : Type} (k w : A → Prop) (x y : A)
   rw [eq] at p
   exact no ((h y).mpr p).2
 
-/-- §171 and the compressed list in the summary, p.272. -/
-theorem shorter_list :
-    ∃ (lawful timed shared : Bool → Prop),
-     (∀ x, lawful x ∧ timed x) ∧ (∃ x, shared x) ∧ (∃ x, ¬ shared x) :=
-  ⟨fun _ => True,fun _ => True,fun x => x = true,fun _ => ⟨trivial,trivial⟩,
-   ⟨true,rfl⟩,⟨false,by decide⟩⟩
+/-- §171 第 239 页三个标志及第 272 页提要。 -/
+theorem traitsOfReality {A : Type} (real lawful timed shared mapped : A → Prop)
+    (marks : ∀ x, real x → lawful x ∧ (shared x ∨ mapped x) ∧ timed x)
+    (x : A) (h : real x) : lawful x ∧ timed x ∧ (¬ shared x → mapped x) := by
+  obtain ⟨l,b,t⟩ := marks x h
+  exact ⟨l,t,fun no => b.resolve_left no⟩
 
 /-- §§177–178. A partial language can agree with two incompatible extensions. -/
 def Compatible {Q : Type} (f g : Q → Option Bool) :=
@@ -9673,11 +9618,13 @@ theorem apple_rule : Reports 3 2 4 ∧ ¬ ∃ x y z, Reports x y z ∧ z = x + y
 theorem shared_apple : Reports 3 2 4 ∧ 4 + (1 : Nat) = 3 + 2 := by
   exact ⟨⟨rfl,rfl,rfl⟩,rfl⟩
 
-/-- §181. Admission leaves a separately assigned predicate unconstrained. The two assignments below are arbitrary. -/
-theorem field_not_truth {A : Type} {s : A → Prop} {R : (A → Prop) → A → Prop}
-    (p : A) (admitted : InField s R p) :
-    ∃ f g : A → Prop, InField s R p ∧ f p ∧ ¬ g p :=
-  ⟨fun _ => True,fun _ => False,admitted,trivial,id⟩
+/-- §181，书页 257。证实与抵触均可作为把内容纳入扩展范围的关系。 -/
+theorem fieldByEitherLink {A : Type} (s : A → Prop)
+    (confirms conflicts : (A → Prop) → A → Prop) (P : A → Prop) (p : A)
+    (old : ∀ q, P q → InField s (fun S x => confirms S x ∨ conflicts S x) q)
+    (link : confirms P p ∨ conflicts P p) :
+    InField s (fun S x => confirms S x ∨ conflicts S x) p :=
+  .join link old
 
 end PhilosophyLean.Aufbau.Boundary
 
@@ -9789,7 +9736,7 @@ theorem tramObservers {I B A : Type} {base : Rel B} {loc : I → Rel A}
   ⟨fun h => different (congrArg Prod.fst h),
     (reportCriterion _ _).mpr ((AufbauOthers.intersubjectiveClass charts p q).2.mp paired)⟩
 
-/-! §§160–161，书页220–223。回译与自在本质的区别。 -/
+/-! §§160–161，书页 220–223。通过回译取得陈述的真值判据。 -/
 
 def Reduces {Q A : Type} (upper : Q → Prop) (lower : A → Prop)
     (translate : Q → A) := ∀ q, upper q ↔ lower (translate q)
@@ -9806,11 +9753,12 @@ theorem sentenceCriteriaDetermineUse {Q A : Type} (upper : Q → Prop)
     (q r : Q) (same : translate q = translate r) : upper q ↔ upper r := by
   rw [h q,h r,same]
 
-theorem translationDoesNotFixInItself :
-    ∃ (scientific : Unit → Prop) (inItself : Bool → Prop),
-      (∀ x y : Unit, scientific x ↔ scientific y) ∧ inItself false ∧ ¬ inItself true := by
-  exact ⟨fun _ => True,fun b => b = false,fun _ _ => Iff.rfl,rfl,
-    Bool.false_ne_true ∘ Eq.symm⟩
+/-- §161，书页 221–223。对同一陈述，比较两次还原所得的真值判据。 -/
+theorem criteriaByTranslation {Q A B : Type} (upper : Q → Prop) (first : A → Prop)
+    (second : B → Prop) (f : Q → A) (g : Q → B)
+    (h : Reduces upper first f) (k : Reduces upper second g) :
+    ∀ q, first (f q) ↔ second (g q) :=
+  fun q => (h q).symm.trans (k q)
 
 /-! §162, PDF 114–116. Several order forms on one carrier do not yield several
 kinds of element. -/
@@ -9850,7 +9798,7 @@ theorem formsDoNotAddElements {A : Type} (r s : Rel A) :
       · exact ⟨y,Or.inl (Or.inl e)⟩
       · exact ⟨y,Or.inr (Or.inl e)⟩
 
-/-! §163, PDF 117. Occurrence does not by logic produce an extra subject. -/
+/-! §163，书页 226。自我按基本体验的类构造。 -/
 def Ego {E : Type} (experience : ClassOf E) := {e : E // experience e}
 
 theorem egoCollectsExactly {E : Type} (experience : ClassOf E) (e : E) :
@@ -9861,11 +9809,14 @@ theorem egoCollectsExactly {E : Type} (experience : ClassOf E) (e : E) :
   · intro h
     exact ⟨⟨e,h⟩,rfl⟩
 
-theorem occurrenceDoesNotEntailSubject :
-    ¬ (∀ (E S : Type), Nonempty E → Nonempty S) := by
-  intro h
-  rcases h Unit Empty ⟨()⟩ with ⟨e⟩
-  nomatch e
+/-- §163，书页 226。把关于基本体验类中某一项的断定改写为一次体验的出现。 -/
+theorem experienceOfClass {E : Type} (experience : ClassOf E) (p : E → Prop) :
+    (∃ x : Ego experience, p x.val) ↔ ∃ e, experience e ∧ p e := by
+  constructor
+  · rintro ⟨x,h⟩
+    exact ⟨x.val,x.property,h⟩
+  · rintro ⟨e,h,k⟩
+    exact ⟨⟨e,h⟩,k⟩
 
 /-! §164, PDF 117–119. The intended object is an order to which the episode belongs
 and whose form is reality-like; actuality is a further predicate. -/
@@ -9904,7 +9855,7 @@ theorem membershipIsNotIdentity {E : Type} (kind : ClassOf (ClassOf E))
     exact ne hx
 
 /-! §165，书页228–230。知觉世界的两处赋质允许不同，时间邻接须另给。
-下文是条件句的合成，合成后未必仍有邻接。物理微分方程不在此模型内。 -/
+先按时间邻接合成两条条件句，再单列由状态取得变化率的函数。 -/
 def FunctionalLaw {S : Type} (eligible : Rel S) (before after : ClassOf S) :=
   ∀ x y, eligible x y → before x → after y
 
@@ -9918,19 +9869,13 @@ theorem causalIsFunctional {S : Type} (earlier adjacent : Rel S) (a b c : ClassO
   rintro x z ⟨y,hxy,hyz⟩ hx
   exact k y z hyz (h x y hxy hx)
 
-/-- 0、1 两点都有实际赋值。即便要求“产生”只连结先后相邻的事件，
-允许和不允许 0 产生 1 的扩充都满足该约束。 -/
-theorem functionalLawLeavesProductionOpen :
-    let next := fun x y : Nat => y = x+1
-    let a := fun n : Nat => n = 0
-    let b := fun n : Nat => n = 1
-    CausalLaw (· < ·) next a b ∧ next 0 1 ∧ a 0 ∧ b 1 ∧
-    ∃ p q : Rel Nat, (∀ x y, p x y → next x y) ∧ (∀ x y, q x y → next x y) ∧
-      p 0 1 ∧ ¬ q 0 1 ∧ q 1 2 := by
-  refine ⟨?_,rfl,rfl,rfl,fun x y => y = x+1,fun x y => y = x+1 ∧ x ≠ 0,
-    fun _ _ h => h,fun _ _ h => h.1,rfl,fun h => h.2 rfl,⟨rfl,by decide⟩⟩
-  intro x y h e
-  exact h.2.trans (congrArg Nat.succ e)
+/-- §165，书页 229–230。定量物理中所说的是状态量的时间微商依赖于状态。
+变化率及定律给定。 -/
+theorem stateDeterminesRate {T S V : Type} (state : T → S) (rate : T → V)
+    (law : S → V) (h : ∀ t, rate t = law (state t)) :
+    ∀ t u, state t = state u → rate t = rate u := by
+  intro t u e
+  rw [h t,h u,e]
 
 /-! §§166–168，书页231–234。每个体验各取一个准成分。把“以后”对称地
 写作任意两次，适用于可线性排序的时序。记录之外不指定映射。 -/
@@ -9941,7 +9886,7 @@ theorem parallelIsSymmetric {E A B : Type} (left : E → A) (right : E → B) :
     ParallelComponents left right ↔ ParallelComponents right left :=
   ⟨fun h i j => (h i j).symm,fun h i j => (h i j).symm⟩
 
-/-- 补全原先 parallelSeries 的逆向。 -/
+/-- §168。以两个方向的单值性刻画相随重现。 -/
 theorem pairCriterion {E A B : Type} (l : E → A) (r : E → B) :
     ParallelComponents l r ↔ Aufbau.SingleValued (Aufbau.Cooccurs l r) ∧
       Aufbau.SingleValued (Aufbau.Cooccurs r l) := by
@@ -9950,10 +9895,11 @@ theorem pairCriterion {E A B : Type} (l : E → A) (r : E → B) :
   exact ⟨fun h => f _ _ _ ⟨i,rfl,rfl⟩ ⟨j,h.symm,rfl⟩,
     fun h => g _ _ _ ⟨i,rfl,rfl⟩ ⟨j,h.symm,rfl⟩⟩
 
-theorem simultaneousFails :
-    (∀ i : Bool, ∃ a b, (fun _ : Bool => ()) i = a ∧ id i = b) ∧
-    ¬ ParallelComponents (fun _ : Bool => ()) id :=
-  ⟨fun i => ⟨(),i,rfl,rfl⟩,fun h => Bool.false_ne_true ((h false true).mp rfl)⟩
+theorem melodyRecurrence {E A B : Type} (melody : E → A) (brain : E → B)
+    (h : ParallelComponents melody brain) (i : E) :
+    (∀ j, melody j = melody i → brain j = brain i) ∧
+    (∀ j, brain j = brain i → melody j = melody i) :=
+  ⟨fun j => (h j i).mp,fun j => (h j i).mpr⟩
 
 open PhilosophyLean.AufbauOthers in
 theorem pairedReadouts {E A B : Type} (l : E → A) (r : E → B) :
@@ -9975,44 +9921,34 @@ theorem otherMindParallelByConstruction {E B P : Type} (body : E → B) (report 
     exact ⟨fun e => congrArg report e,fun e =>
       congrArg Subtype.val (h (AufbauOthers.occurrence body i) (AufbauOthers.occurrence body j) e)⟩
 
-theorem sameReportSameAscription :
-    (∀ x y : Bool, x = y → (fun _ : Bool => ()) x = (fun _ : Bool => ()) y) ∧
-      ¬ ParallelComponents (id : Bool → Bool) (fun _ => ()) :=
-  ⟨fun _ _ _ => rfl,fun h => simultaneousFails.2 ((parallelIsSymmetric _ _).mp h)⟩
+theorem ascriptionFromSign {E B P : Type} (body : E → B) (report : B → P)
+    (i j : E) (h : body i = body j) : report (body i) = report (body j) :=
+  congrArg report h
 
-/-- 可用于构造实际物的与否是另一个分类。固定同一配对表，三种用法
-（均可、均不可、仅一列可）均可赋值。没有声称同一现实经验能任意改类。 -/
-theorem useIsAdditional {E A B : Type} (l : E → A) (r : E → B)
-    (h : ParallelComponents l r) (i : E) (u v : Prop) :
-    ∃ (p : ClassOf A) (q : ClassOf B),
-      (∀ x y, l x = l y → (p (l x) ↔ p (l y))) ∧
-      (∀ x y, r x = r y → (q (r x) ↔ q (r y))) ∧
-      ∀ j, (p (l j) ↔ (l j = l i ∧ u)) ∧ (q (r j) ↔ (l j = l i ∧ v)) := by
-  refine ⟨fun a => a = l i ∧ u,fun b => b = r i ∧ v,?_,?_,?_⟩
-  · intro x y e
-    rw [e]
-  · intro x y e
-    rw [e]
-  · intro j
-    exact ⟨Iff.rfl,and_congr (h j i).symm Iff.rfl⟩
+/-- §168，书页 233–234。把相随重现写成两类场合的相等。 -/
+theorem componentClasses {E A B : Type} (l : E → A) (r : E → B)
+    (h : ParallelComponents l r) (i : E) :
+    (fun j => l j = l i) = (fun j => r j = r i) :=
+  funext fun j => propext (h j i)
 
-/-! §169, PDF 125–127. A shared functional record leaves a two-valued metaphysical
-interpretation open. -/
-def SameObservations {W M : Type} (observe : M → W) (x y : M) := observe x = observe y
+/-- §169 末，书页 236。稳定过程的读数在每个离散时刻都不变。 -/
+theorem stationaryDelay {A : Type} (s : Nat → A) (fixed : ∀ t, s (t+1) = s t)
+    (d t : Nat) : s (t+d) = s t := by
+  induction d with
+  | zero => rfl
+  | succ d ih => exact (fixed (t+d)).trans ih
 
-theorem oneRecordTwoInterpretations :
-    ∃ (observe : Bool → Unit),
-      SameObservations observe false true ∧ false ≠ true := by
-  exact ⟨fun _ => (),rfl,Bool.false_ne_true⟩
-
-theorem functionalAnswerDoesNotChooseGround :
-    ¬ (∀ (W M : Type) (observe : M → W) (x y : M),
-      SameObservations observe x y → x = y) := by
-  intro h
-  exact Bool.false_ne_true (h Unit Bool (fun _ => ()) false true rfl)
+/-- §§168–169。按重现判断两列的配合，检验其中一列经过传递时差后的情形。 -/
+theorem delayAndRecurrence {A B : Type} (s : Nat → A) (r : Nat → B) (d : Nat)
+    (h : ParallelComponents s r) (repeatAt : ∀ t, r (t+d) = r t) :
+    ParallelComponents s (fun t => r (t+d)) := by
+  intro i j
+  change s i = s j ↔ r (i+d) = r (j+d)
+  rw [repeatAt,repeatAt]
+  exact h i j
 
 
-/-- §169 末 Dingler。周期延迟是充分条件。二相交替列延迟一拍仍
+/-- §169 末对丁勒的答复。延迟周期的整数倍足以保持读数。二相交替列延迟一拍仍
 双向重现，但在每个时刻均异相。故不可把“周期”直接读成同步。 -/
 theorem periodDelay {A : Type} (s : Nat → A) (p : Nat)
     (period : ∀ t, s (t+p) = s t) (k : Nat) :
@@ -10417,25 +10353,17 @@ theorem otherRoute (own : M → Prop) (body : B → Prop)
 def primary (r : G → M → Prop) (actual : M → Prop) (g : G) :=
   (∃ m, r g m) ∧ ∀ m, r g m → actual m
 
-theorem manifestationGap :
-    let actual := fun m : Bool => m = true
-    let r := fun _ : Unit => fun _ : Bool => True
-    (∃ m, r () m ∧ actual m) ∧ ¬ primary r actual () ∧
-    (∀ m, False → actual m) ∧ ¬ primary (fun _ : Unit => fun _ : Bool => False) actual () := by
-  intro actual r
-  exact ⟨⟨true,trivial,rfl⟩,fun h => Bool.false_ne_true (h.2 false trivial),
-    fun _ h => h.elim,fun h => h.1.elim fun _ e => e⟩
+theorem actualManifestations (r : G → M → Prop) (actual : M → Prop) (g : G)
+    (existsOne : ∃ m, r g m) :
+    primary r actual g ↔ ¬ ∃ m, r g m ∧ ¬ actual m := by
+  constructor
+  · exact fun h ⟨m,hm,hn⟩ => hn (h.2 m hm)
+  · exact fun h => ⟨existsOne,fun m hm => Classical.byContradiction fun hn => h ⟨m,hm,hn⟩⟩
 
-/-! §§172–174。逐世界可二分与依据已有证据断定其中一支不等价。 -/
-theorem eligibilityBeforeDecision :
-    let kind := fun _ : Unit => True
-    let system := fun w : Bool => fun _ : Unit => w = true
-    (∀ w, EmpiricalReal kind (system w) () ∨ EmpiricalUnreal kind (system w) ()) ∧
-    ¬ ((∀ w, EmpiricalReal kind (system w) ()) ∨
-       (∀ w, EmpiricalUnreal kind (system w) ())) := by
-  intro kind system
-  exact ⟨fun w => (eligibility kind (system w) () (inferInstanceAs (Decidable (w = true)))).mp trivial,
-    fun h => h.elim (fun g => Bool.false_ne_true (g false).2) (fun g => (g true).2 rfl)⟩
+/-- §172，书页 240–241。现实性判断只在适用域内进行。 -/
+theorem realityDomain (kind world : ClassOf A) (x : A) :
+    EmpiricalReal kind world x → ¬ EmpiricalUnreal kind world x :=
+  fun yes no => no.2 yes.2
 
 -- 两条划界在系统内的现实者上相同。能否向系统外类推，取决于内外
 -- 是否有足够相应的实例。form 依照选定的类别判准，不是单纯的逻辑级数。
@@ -10458,18 +10386,16 @@ theorem boundaryNotForced :
   exact ⟨fun _ => ⟨fun h => ⟨h.2,h.2⟩,fun h => ⟨trivial,h.2⟩⟩,
     ⟨trivial,Bool.false_ne_true⟩,fun h => h.2 h.1⟩
 
-/-! §§175–178。false 指手中物，true 指月坑。区别改变的结果和
-在没有身体因果链时仅凭愿望发生的改变。 -/
-theorem wishAndReach :
-    let change := fun x : Bool => x = false
-    let chain := fun x : Bool => x = false
-    (¬ (∀ x, ¬ change x)) ∧ (¬ (∀ x, change x)) ∧
-    (∀ x, ¬ chain x → ¬ change x) ∧ (∃ x, change x ∧ chain x) := by
-  intro change chain
-  exact ⟨fun h => h false rfl,fun h => Bool.false_ne_true (h true).symm,
-    fun _ h => h,⟨false,rfl,rfl⟩⟩
+/-- §176，书页 246–247。按原文给出的两项判断分别核对这一试拟的规定。 -/
+theorem willAndReach (changes independent realist idealist : A → Prop) (held crater : A)
+    (moved : changes held) (far : ¬ changes crater)
+    (proposal : ∀ x, independent x ↔ ¬ changes x)
+    (accepted : realist held) (denied : ¬ idealist crater) :
+    ¬ (∀ x, independent x ↔ realist x) ∧ ¬ (∀ x, independent x ↔ idealist x) := by
+  obtain ⟨hm,hc⟩ := proposedIndependence changes independent held crater moved far proposal
+  exact ⟨fun h => hm ((h held).mpr accepted),fun h => denied ((h crater).mp hc)⟩
 
--- 取三个否定或肯定地表态的立场，另允许只谈共同材料。承诺是部分赋值，
+-- §§177–178。以部分赋值表示各说论及的范围，
 -- 相容是在双方都表态处不抵触。未表态不读成否定。
 def compatible (a b : A → Option Bool) :=
   ∀ i x y, a i = some x → b i = some y → x = y
@@ -10605,15 +10531,14 @@ theorem apples (shared : Nat) (bound : shared ≤ 2) :
     (3 + 2 = 4 + shared ↔ shared = 1) ∧
     ((3 + 2 : Nat) - shared = 5 ↔ shared = 0) := by omega
 
--- §183 问对死亡的生物学回答怎样关系到承受丧亲之痛。此处只用行动与条件各一位，
--- 检验知道某种做法有效能否保证已经实行。原文把能否总是克服生活困难的问题留待讨论。
-theorem answerAndAct (c : Census E) :
-    let effective := fun a b : Bool => a && b
-    let v := fun a b : Bool => fun i : Bool => if i then b else a
-    (∀ a b q, answers c.rows (v a b) q = true ↔ holds (v a b) q) ∧
-    (∃ a b, v a b true = true ∧ effective a b = false ∧ effective (!a) b = true) ∧
-    (∃ b, ∀ a, effective a b = false) := by
-  intro effective v
-  exact ⟨fun a b q => finiteAnswer c (v a b) q,⟨false,true,rfl,rfl,rfl⟩,⟨false,by simp [effective]⟩⟩
+/-- §183，书页 260–261。对已在 §180 的有限片段中表达的生物学问题给出答复。
+原文将经历死亡带来的震动列作生活处境。 -/
+theorem biologicalAnswers (c : Census E) (v : A → Bool) (biological : Query A E → Prop)
+    (q : Query A E) (_kind : biological q) :
+    (answers c.rows v q = true ∧ holds v q) ∨ (answers c.rows v q = false ∧ ¬ holds v q) := by
+  have ok := finiteAnswer c v q
+  cases h : answers c.rows v q with
+  | false => exact Or.inr ⟨rfl,fun x => Bool.false_ne_true (h.symm.trans (ok.mpr x))⟩
+  | true => exact Or.inl ⟨rfl,ok.mp h⟩
 
 end PhilosophyLean.AufbauReality

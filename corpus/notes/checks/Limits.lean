@@ -233,11 +233,11 @@ theorem repair (q : Serial Q) (l : Approached Q a) (r : Approached (rev Q) a)
     fun t => ⟨sameOnSide (fun x h => (u x h).symm) t.1,
       sameOnSide (fun x h => (v x h).symm) t.2⟩⟩
 
--- @2620 若输入、值域各成严格全序，a 的任一前项或后项与 a 之间都还有项，b、c 都是值域内点，且把同一函数在 a 的值单独改为 b 或改为 c 都能使它在 a 连续，则 b=c。|左侧极限唯一已够。若两侧所给的答案不同，前条连一次修补都不允许。
-theorem onlyRepair (q : Serial Q) (p : Serial P) (l : Approached Q a) (r : Approached (rev Q) a)
-    {c : B} (i : Interior P b) (j : Interior P c)
-    (h : ContinuousAt Q P (setAt f a b) a) (t : ContinuousAt Q P (setAt f a c) a) : b=c :=
-  only q p ((repair q l r i).mp h).1 ((repair q l r j).mp t).1
+-- @2624 时间、位置各成严格全序，时刻 a 两侧都可逼近，f 从左趋于 b，位置 c 是内点。只把 a 时的位置改定为 c，所得函数在 a 连续，当且仅当 c 等于 b 且 f 从右也趋于 b。|给定左极限就能限定当时可取的位置。另有相同的右极限，才足以使给定的位置恢复连续。
+theorem positionWithLeftLimit (q : Serial Q) (p : Serial P) (l : Approached Q a)
+    (r : Approached (rev Q) a) {c : B} (j : Interior P c) (h : Side Q P f a b) :
+    ContinuousAt Q P (setAt f a c) a ↔ c = b ∧ Side (rev Q) P f a b :=
+  (repair q l r j).trans ⟨fun t => ⟨only q p t.1 h,(only q p t.1 h) ▸ t.2⟩,fun ⟨e,k⟩ => e.symm ▸ And.intro h k⟩
 
 /- 《导论》111 页从负侧看 sin(1/t)。用 u=−πt/2 给 t≤0 编址。
    u 是正比下段，去掉无穷大的全段，空段表示 0。-/

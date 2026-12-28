@@ -539,7 +539,7 @@ open PhilosophyLean.Frege PhilosophyLean.Frege.Book PhilosophyLean.Russell
 universe u v w
 variable {A : Type u} {B : Type v} {D : Type w}
 
-/- I，页 6–8。哪些进列符合五条命题？拿数去数手指、眼睛和鼻子时还要解释它们的用法。 -/
+/- I，第 5–8 页。罗素先列三项原始概念和五条原始命题，再用不同的进列解释数、零与后继。 -/
 structure Arithmetic (A : Type u) where
   numbers : A → Prop
   first : A
@@ -573,11 +573,22 @@ def progression (k d : Nat) (hd : 0 < d) : Arithmetic Nat where
     | succ i ih =>
       rw [Nat.mul_succ,← Nat.add_assoc]
       exact step _ ⟨i,rfl⟩ ih
--- 首项可直接比较。0 在第一进列的数域之外。比较共同数 100 的后继见 RevisitLanguage.commonNumber。
-theorem alternativeInterpretations :
-    (progression 100 1 (by decide)).first ≠ (progression 0 2 (by decide)).first ∧
-    (progression 100 1 (by decide)).succ 0 ≠ (progression 0 2 (by decide)).succ 0 :=
-  ⟨by decide,by decide⟩
+-- I，第 7 页。以一百起算和取全体偶数。
+def shiftedSeries := progression 100 1 (by decide)
+def evenSeries := progression 0 2 (by decide)
+
+/-- I, pp. 7–8. On p. 7 Russell explains why the fourth axiom holds when the series begins at
+100. Here we also compute the successor of 100 in his second example, where each step adds
+two. -/
+theorem numbersFromOneHundred :
+    (Arithmetic.first shiftedSeries) = 100 ∧ ¬(Arithmetic.numbers shiftedSeries 99) ∧
+      (Arithmetic.numbers shiftedSeries 100) ∧ (∀ (x : Nat), (Arithmetic.numbers shiftedSeries x)
+      → (Arithmetic.succ shiftedSeries x) ≠ 100) ∧ (Arithmetic.first evenSeries) = 0 ∧
+      (Arithmetic.numbers evenSeries 100) ∧ (Arithmetic.succ shiftedSeries 100) = 101 ∧
+      (Arithmetic.succ evenSeries 100) = 102 := by
+  refine ⟨rfl,?_,⟨0,rfl⟩,shiftedSeries.firstMissed,rfl,⟨50,rfl⟩,rfl,rfl⟩
+  rintro ⟨i,h⟩
+  omega
 
 /- II. 以相似类的全体划分诸类。III 中的后继必须连空外延都能接受，
    所以此处以谓词类型表示候选数，并另用 IsNumber 限定已实现的基数。 -/
@@ -1780,7 +1791,7 @@ universe u
 variable {A : Type u} (H : Arithmetic A)
 noncomputable section
 
-/- I，第 19–20 段，EPUB 页标 [Pg 5] 与 [Pg 6] 之间。
+/- I，第 19–20 段，第 5–6 页。
 在“是数”的子类型内运算。standard 的逆映射只选取 termOnto 给出的索引，
 其唯一性由 termInj 保障。归纳原理说明每项可达；构造函数还用到元语言的 Nat。 -/
 def place (x : Subtype H.numbers) : Nat := H.standard.reverse.map x
@@ -1808,14 +1819,14 @@ def plus (m n : Subtype H.numbers) : Subtype H.numbers :=
 def times (m n : Subtype H.numbers) : Subtype H.numbers :=
   H.standard.map (H.place m * H.place n)
 
-/-- I，页标 5 至 6。右项为零时取左项，右项走一步，和也走一步。 -/
+/-- I，第 6 页。右项为零时取左项，右项走一步，和也走一步。 -/
 theorem plusRec (m n : Subtype H.numbers) :
     H.plus m H.origin = m ∧ H.plus m (H.advance n) = H.advance (H.plus m n) := by
   unfold plus
   rw [H.placeOrigin,H.placeAdvance]
   exact ⟨H.atPlace m,rfl⟩
 
-/-- I，页标 5 至 6。原文只说可同法定义积。这里补写右乘数递归，
+/-- I，第 6 页。原文只说可同法定义积。这里补写右乘数递归，
 先固定上述加法，再从零出发，每次加上左乘数。 -/
 theorem timesRec (m n : Subtype H.numbers) :
     H.times m H.origin = H.origin ∧
@@ -1824,7 +1835,7 @@ theorem timesRec (m n : Subtype H.numbers) :
   rw [H.placeOrigin,H.placeAdvance,H.placeAt,Nat.mul_succ,Nat.mul_zero]
   exact ⟨rfl,rfl⟩
 
-/-- I，页标 5 至 6。补证递归的唯一性。右项在进列中任取，沿其索引归纳。 -/
+/-- I，第 6 页。补证递归的唯一性。右项在进列中任取，沿其索引归纳。 -/
 theorem operationUnique (f g : Subtype H.numbers → Subtype H.numbers → Subtype H.numbers)
     (step : Subtype H.numbers → Subtype H.numbers → Subtype H.numbers)
     (init : ∀ m, f m H.origin = g m H.origin)
@@ -1851,7 +1862,7 @@ theorem uniqueOperations
   exact ⟨rfl,H.operationUnique b H.times (fun m z => H.plus z m)
     (fun m => (b₀ m).trans (H.timesRec m m).1.symm) b₁ (fun m n => (H.timesRec m n).2)⟩
 
-/- I，页标 6 至 8。任给无重复的无限序列，取值域为数类。对域外对象
+/- I，第 7–8 页。任给无重复的无限序列，取值域为数类。对域外对象
 所设的索引 0 只使后继成为总函数，五条只在像内检验。 -/
 def lookup (x : Nat → A) (a : A) : Nat := by
   letI := Classical.propDecidable
@@ -1892,7 +1903,7 @@ theorem sequenceTerms (x : Nat → A) (inj : ∀ i j, x i = x j → i = j) (n : 
     change x (lookup x (x i) + 1) = x (i + 1)
     rw [lookupAt x inj]
 
-/-- I，页标 9 至 10。把“若满足五条”与在给定对象域上构造实例分开。
+/-- I，第 9–10 页。把“若满足五条”与在给定对象域上构造实例分开。
 可容纳一个进列的精确条件是有自然数到该域的单射。 -/
 theorem existsIffSequence (D : Type u) :
     Nonempty (Arithmetic D) ↔ ∃ x : Nat → D, ∀ i j, x i = x j → i = j := by
@@ -1910,7 +1921,7 @@ open PhilosophyLean.Frege PhilosophyLean.Frege.Book
 universe u
 variable {A : Type u}
 
-/-- II，页标 12 至 13。“列举”按已经写完的有限名单理解。用一个严格上界
+/-- II，第 12–14 页。“列举”按已经写完的有限名单理解。用一个严格上界
 从任意名单中找出漏项。自然数可按顺序编号与这种漏项相容。 -/
 theorem finiteListMisses (l : List Nat) : ∃ n, ∀ m, m ∈ l → m < n := by
   induction l with
@@ -1924,7 +1935,7 @@ theorem finiteListMisses (l : List Nat) : ∃ n, ∀ m, m ∈ l → m < n := by
     · have lt := h m t
       omega
 
-/-- II，页标 14 至 16。双向唯一只限制已有的配对。两个域的等式另外保证
+/-- II，第 15–16 页。双向唯一只限制已有的配对。两个域的等式另外保证
 两边无遗漏。把全域上的关系收紧到两类，或将子类型间的配对扩回全域。 -/
 theorem similarByDomains (F G : A → Prop) :
     Equinumerous F G ↔ ∃ R : A → A → Prop, OneMany R ∧
@@ -1961,7 +1972,7 @@ theorem similarByDomains (F G : A → Prop) :
       obtain ⟨x,h⟩ := (c y.val).mp y.property
       exact ⟨⟨x,(d x).mpr ⟨_,h⟩⟩,h⟩
 
-/-- II，页标 17 至 19。要从“内部互似、外部无相似者”返回某一类的数，
+/-- II，第 18–19 页。要从“内部互似、外部无相似者”返回某一类的数，
 须能在簇中取到代表。空簇真空地满足两条全称条件。 -/
 theorem numberByBundle (b : Bundle A) :
     IsNumber b ↔ (∃ F, b F) ∧
@@ -1983,7 +1994,7 @@ theorem emptyBundleFails (D : Type u) : ¬ IsNumber (fun _ : D → Prop => False
   obtain ⟨_,bad⟩ := ((numberByBundle _).mp h).1
   exact bad
 
-/-- III，页标 20 至 21。按 EPUB 的 less than 1000 逐字取界。
+/-- III，第 21 页。按 1920 年本的 less than 1000 逐字取界。
 999 到 1000 反驳遗传性。空性质满足遗传条件，又不包含任何尾段。 -/
 theorem hereditaryChecks :
     (¬ ∀ n : Nat, n < 1000 → n+1 < 1000) ∧
@@ -1992,7 +2003,7 @@ theorem hereditaryChecks :
   rintro ⟨k,h⟩
   exact h k (Nat.le_refl _)
 
-/-- III，页标 21 至 22。元语言中独立指定“逐次可达”的解释；
+/-- III，第 21–23 页。元语言中独立指定“逐次可达”的解释；
 取所有迭代值作遗传类，再对迭代次数作归纳。 -/
 def walk (z : A) (s : A → A) : Nat → A
   | 0 => z
@@ -2010,7 +2021,7 @@ theorem posteritySteps (z : A) (s : A → A) (x : A) :
     | zero => exact p
     | succ i ih => exact next _ ih
 
-/-- III，页标 23 至 24。本章举十个体，区别于 XIII 的九个体。
+/-- III，第 24 页。本章举十个体，区别于 XIII 的九个体。
 候选 11 和 12 均为空簇，并非 II 章定义的数。 -/
 theorem tenIndividuals :
     numeral (Fin 10) 10 ≠ numeral (Fin 10) 11 ∧
@@ -2019,7 +2030,7 @@ theorem tenIndividuals :
   refine ⟨(failureAtCapacity 10).1,(failureAtCapacity 10).2,?_⟩
   exact (exhausted 10).symm ▸ emptyBundleFails (Fin 10)
 
-/-- III，页标 24 至 26。任意关系的祖先另要求起点出现在关系的某一端。 -/
+/-- III，第 25–26 页。任意关系的祖先另要求起点出现在关系的某一端。 -/
 def inField (R : A → A → Prop) (x : A) := (∃ y, R x y) ∨ ∃ y, R y x
 
 def ancestorOf (R : A → A → Prop) (x y : A) :=
@@ -2033,19 +2044,33 @@ theorem ancestorReach (R : A → A → Prop) (x y : A) :
   · rintro ⟨f,h⟩
     exact ⟨f,fun P step p => reachInduction h P p step⟩
 
-/-- III，页标 25 至 26。用能沿一步关系保持的性质隔开两段；
+/-- III，第 25–26 页。用能沿一步关系保持的性质隔开两段；
 不必先将分数列的省略号解释为一条穿过缺口的边。 -/
 theorem separatedBranches (R : A → A → Prop) (left : A → Prop)
     (closed : Hereditary R left) {x y : A} (hx : left x) (hy : ¬ left y) :
     ¬ ancestorOf R x y := fun h => hy (h.2 left closed hx)
 
-/-- III，页标 27 至 28。以每步传至下一节作离散化，区分每节各有启动时刻
-与所有车厢共有一个启动上界。 -/
-theorem infiniteTrain :
-    (∀ i : Nat, ∃ t, i ≤ t) ∧ ¬ ∃ t : Nat, ∀ i, i ≤ t := by
-  refine ⟨fun i => ⟨i,Nat.le_refl i⟩,?_⟩
-  rintro ⟨t,h⟩
-  exact Nat.not_succ_le_self t (h (t+1))
+/-- III, pp. 27–28. Russell describes the impulse passing from each truck to the next as the
+engine keeps pulling. Measuring time in whole ticks here allows unequal delays, each at least
+one tick. Each truck has a starting time by hypothesis. -/
+theorem trucksInMotion :
+    ∀ (start : Nat → Nat), (∀ (i : Nat), (start i) < (start (i + 1))) → (∀ (i : Nat), ∃ (t : Nat),
+      ∀ (j : Nat), j ≤ i → (start j) ≤ t) ∧ (∀ (t : Nat), ∃ (j : Nat), t < (start j)) := by
+  intro start advance
+  constructor
+  · intro i
+    refine ⟨start i,?_⟩
+    intro j le
+    induction le with
+    | refl => exact Nat.le_refl _
+    | @step k _ ih => exact Nat.le_trans ih (Nat.le_of_lt (advance k))
+  · have lb : ∀ k, k ≤ start k := by
+      intro k
+      induction k with
+      | zero => exact Nat.zero_le _
+      | succ k ih => exact Nat.lt_of_le_of_lt ih (advance k)
+    intro t
+    exact ⟨t+1,lb (t+1)⟩
 
 end PhilosophyLean.Russell.Book
 
@@ -2054,42 +2079,60 @@ open PhilosophyLean.Frege PhilosophyLean.Frege.Book
 universe u
 variable {A : Type u}
 
-/-- II，第 20 段，页标 15 至 17。用同一类型里互异的标签指代 1 至 n。
+/-- II，第 16–17 页。用 n 个位置的标签指代一至 n。
 计数用掉的标签恰成该段，各步只增加一个新标签。 -/
-def usedLabels (tag : Nat → A) (n : Nat) := fun x => ∃ i, 0 < i ∧ i ≤ n ∧ tag i = x
+def usedLabels {n : Nat} (tag : Fin n → A) := fun x => ∃ i, tag i = x
 
-theorem labelsNumeral (tag : Nat → A) (inj : ∀ i j, tag i = tag j → i = j) (n : Nat) :
-    numberExtension (usedLabels tag n) = numeral A n := by
+/-- II, pp. 16–17. Russell counts the numerals used up to and including the last numeral.
+Position i represents i + 1. A label is supplied only for each of the n positions. At zero the
+type of positions is empty. -/
+theorem initialLabels :
+    ∀ (A : Type u) (n : Nat) (tag : (Fin n) → A), (∀ (i j : (Fin n)), (tag i) = (tag j) → i = j) →
+      (numberExtension ((usedLabels tag))) = (numeral A n) := by
+  intro A n
   induction n with
   | zero =>
+    intro tag _
     apply ((extensionCounting A).zeroIff _).mpr
-    rintro a ⟨i,pos,le,_⟩
-    omega
+    rintro a ⟨i,_⟩
+    exact Fin.elim0 i
   | succ n ih =>
-    have fresh : ¬ usedLabels tag n (tag (n+1)) := by
-      rintro ⟨i,_,le,h⟩
-      have eq := inj _ _ h
-      omega
-    have ext : usedLabels tag (n+1) = plusPoint (usedLabels tag n) (tag (n+1)) := by
+    intro tag inj
+    let lift : Fin n → Fin (n+1) := fun i => ⟨i.val,Nat.lt_succ_of_lt i.isLt⟩
+    let last : Fin (n+1) := ⟨n,Nat.lt_succ_self n⟩
+    let prior := fun i => tag (lift i)
+    have hi : ∀ i j, prior i = prior j → i = j := by
+      intro i j e
+      exact Fin.ext (congrArg (fun v : Fin (n+1) => v.val) (inj _ _ e))
+    have fresh : ¬ usedLabels prior (tag last) := by
+      rintro ⟨i,e⟩
+      have h : i.val = n := congrArg (fun v : Fin (n+1) => v.val) (inj _ _ e)
+      exact Nat.ne_of_lt i.isLt h
+    have ext : usedLabels tag = plusPoint (usedLabels prior) (tag last) := by
       funext x
       apply propext
       constructor
-      · rintro ⟨i,p,l,rfl⟩
-        by_cases e : i = n+1
-        · exact Or.inr (congrArg tag e)
-        · exact Or.inl ⟨i,p,by omega,rfl⟩
-      · rintro (⟨i,p,l,h⟩|rfl)
-        · exact ⟨i,p,by omega,h⟩
-        · exact ⟨n+1,Nat.succ_pos n,Nat.le_refl _,rfl⟩
-    rw [numeral,← ih,incrementRealized _ _ fresh,ext]
+      · rintro ⟨i,rfl⟩
+        by_cases e : i.val < n
+        · exact Or.inl ⟨⟨i.val,e⟩,rfl⟩
+        · exact Or.inr (congrArg tag (Fin.ext (show i.val = n by omega)))
+      · rintro (⟨i,rfl⟩|rfl)
+        · exact ⟨lift i,rfl⟩
+        · exact ⟨last,rfl⟩
+    rw [numeral,← ih prior hi,incrementRealized _ _ fresh,ext]
 
-theorem countingEndsAt (tag : Nat → A) (inj : ∀ i j, tag i = tag j → i = j)
-    (n : Nat) (F : A → Prop) :
-    Equinumerous F (usedLabels tag n) ↔ numberExtension F = numeral A n := by
-  rw [← labelsNumeral tag inj n]
+/-- II, pp. 16–17. The one-to-one correlation with the labels one through ten is Russell’s
+example on p. 17. The argument uses similarity of classes. A finite count needs distinct
+labels only in the part used. -/
+theorem countedCollection :
+    ∀ (A : Type u) (n : Nat) (tag : (Fin n) → A) (F : A → Prop), (∀ (i j : (Fin n)), (tag i) =
+      (tag j) → i = j) → ((Equinumerous F ((usedLabels tag))) ↔ (numberExtension F) = (numeral A
+      n)) := by
+  intro A n tag F inj
+  rw [← initialLabels A n tag inj]
   exact ⟨equalNumberExtensions,equinumerousOfEqualNumberExtensions⟩
 
-/-- III，页标 25 至 26。负、正两侧以二进幂分母的指数编码。两个位置
+/-- III，第 26 页。负、正两侧以二进幂分母的指数编码。两个位置
 分别指 −1/8 与 1/8。负侧每次增大指数，正侧每次减小指数。 -/
 def dyadicStep (x y : Bool × Nat) :=
   (x.1 = false ∧ y.1 = false ∧ y.2 = x.2+1) ∨
@@ -2112,7 +2155,7 @@ open PhilosophyLean.Frege.Book.Admission
 universe u
 variable {A : Type u} (H : Arithmetic A)
 
-/-- 对读弗雷格 §6（第 8 页）与罗素 I（页标 5–6）。将正整数列的
+/-- 对读弗雷格 §6（第 8 页）与罗素 I（第 6 页）。将正整数列的
 第 a+1 项送到任意皮亚诺进列从零走 a+1 步处。保持加法恰好需要
 弗雷格讨论的递推以及首项条件。这里比较两种编码，不向作者归属比较结论。 -/
 theorem positiveTransport (f : Nat → Nat → Nat) :
@@ -2460,7 +2503,7 @@ open PhilosophyLean.Frege.Book PhilosophyLean.Russell.Book
 universe u
 variable {A : Type u} (H : Arithmetic A)
 
-/-- IV，第1–5、33–35段，页标28–30、34。依 III 的遗传性质定义严格小于。
+/-- IV，第1–5、33–35段，第 29–30、34–35 页。依 III 的遗传性质定义严格小于。
 H 可直接取补入无穷供应的 cardinalArithmetic。 -/
 def magnitude (x y : Subtype H.numbers) := Posterity (H.advance x) H.advance y
 
@@ -2536,7 +2579,7 @@ theorem sameFieldReverse :
     rw [H.placeAdvance,H.placeAdvance]
     omega
 
-/-- IV，页标29、34。更强区分。先奇后偶序中，零有前项而无紧邻前项。 -/
+/-- IV，第 29–30、34 页。更强区分。先奇后偶序中，零有前项而无紧邻前项。 -/
 theorem gapAtZero :
     (∃ x, oddsFirst H x H.origin) ∧
     ∀ x, oddsFirst H x H.origin → ∃ y, oddsFirst H x y ∧ oddsFirst H y H.origin := by
@@ -2552,7 +2595,7 @@ theorem gapAtZero :
     simp only [H.placeOrigin,H.placeAdvance]
     omega
 
-/-- IV，第11–25段，页标31–33。补出“包含其平方”与非自反的组合等价。 -/
+/-- IV，第11–25段，第 32–34 页。补出“包含其平方”与非自反的组合等价。 -/
 theorem squareTest (R : A → A → Prop) :
     ((∀ x, ¬ R x x) ∧ (∀ x y z, R x y → R y z → R x z)) ↔
       (∀ x z, square R x z → R x z ∧ x ≠ z) := by
@@ -2562,7 +2605,7 @@ theorem squareTest (R : A → A → Prop) :
   · intro h
     exact ⟨fun x e => (h x x ⟨x,e,e⟩).2 rfl, fun x y z p q => (h x z ⟨y,p,q⟩).1⟩
 
-/-- IV，页标32–33。两条互不相交的亲缘支系、≤、大于或小于。
+/-- IV，第 32–34 页。两条互不相交的亲缘支系、≤、大于或小于。
 第三例取两个方向的边，合成会落回起点。第一例的两点都在实际关系域中。 -/
 def branches (x y : Bool × Nat) := x.1 = y.1 ∧ x.2 < y.2
 
@@ -2586,7 +2629,7 @@ theorem independent :
   · intro s
     exact s.diverse 0 (s.trans (show (0 : Nat) ≠ 1 by decide) (by decide))
 
-/-- IV，第36–43段，页标34–36。复用弗雷格 §91 讨论的公式133。限制到从根可达者，
+/-- IV，第36–43段，第 35–37 页。复用弗雷格 §91 讨论的公式133。限制到从根可达者，
 连通性由单值取得。正祖先关系成序恰好还要求可达部分无环。 -/
 def onPosterity (R : A → A → Prop) (a : A) (x y : Subtype (Reach R a)) :=
   Follows R x.val y.val
@@ -2612,7 +2655,7 @@ theorem ancestralOrder (R : A → A → Prop) (a : A)
     · exact False.elim (ne e.symm)
     · exact Or.inl q
 
-/-- IV，第44段，页标36–37。稠密性蕴涵没有紧邻对，故由紧邻生成的严格后裔为空。 -/
+/-- IV，第44段，第 37–38 页。稠密性蕴涵没有紧邻对，故由紧邻生成的严格后裔为空。 -/
 def consecutive (R : A → A → Prop) (x y : A) :=
   R x y ∧ ¬ ∃ z, R x z ∧ R z y
 
@@ -2621,7 +2664,7 @@ theorem denseFailure (R : A → A → Prop)
     ¬ Follows (consecutive R) x y :=
   fun h => h (fun _ => False) (fun z e => e.2 (dense x z e.1)) (fun _ _ p _ => p)
 
-/-- IV，第53–59段，页标38。B a x b 的中项 x 介于两端。
+/-- IV，第53–59段，第 39–40 页。B a x b 的中项 x 介于两端。
 第5条的结论是 b 在 a 和 y 之间。这里完整列出七条，随后区分实际依赖。 -/
 structure SixLaws (B : A → A → A → Prop) : Prop where
   ends : ∀ {a x b}, B a x b → a ≠ b
@@ -3332,7 +3375,7 @@ def product (R : A → B → Prop) (S : B → C → Prop) (x : A) (z : C) :=
 def dom (R : A → B → Prop) (a : A) := ∃ b, R a b
 def Pairing (R : A → B → Prop) := OneMany R ∧ OneMany (rev R)
 
-/- 第 IV 章第43段，页标36。反转严格后裔关系由遗传定义直接证明，
+/- 第 IV 章第43段，第 36–37 页。反转严格后裔关系由遗传定义直接证明，
    不把任意关系改成全域函数。包括出发点的宽关系照旧用 Reach。 -/
 theorem backwards {R : A → A → Prop} {x y : A} (h : Follows R x y) :
     Follows (rev R) y x :=
@@ -3373,7 +3416,7 @@ theorem bothSides (R : A → A → Prop) (a : A) (p : Pairing R) :
     · exact Or.inr (backwards (show Follows (rev R) x.val y.val from h))
     · exact Or.inl (backwards (show Follows (rev R) y.val x.val from k))
 
-/- 第 V 章第3段，页标41–42。只采用原例的二组互斥和跨组条件。
+/- 第 V 章第3段，第 42–43 页。只采用原例的二组互斥和跨组条件。
    不把原书所据婚姻制度当成逻辑事实。 -/
 def side (R : A → A → Prop) (L : A → Prop) (x y : A) := L x ∧ R x y
 
@@ -3408,7 +3451,7 @@ theorem threeTerms {R : A → A → Prop} (s : Serial R) (x y z : A)
   exact (s.connected x y xy).elim
     (fun h => insert x y z h xz yz) (fun h => insert y x z h yz xz)
 
-/- 第4段，页标42–43。任一对称而非自反的关系给定额外序就可定向，
+/- 第4段，第 43–44 页。任一对称而非自反的关系给定额外序就可定向，
    不要求原来具有自然大小次序。该结论不保证定向结果本身成序。 -/
 def forget (R : A → A → Prop) (x y : A) := R x y ∨ R y x
 
@@ -3436,7 +3479,7 @@ theorem lostDirection (H : Arithmetic A) :
   funext x y
   exact propext ((all (naturalSerial H) x y).trans (all (oddSerial H) x y).symm)
 
-/- 第5段，页标43–44。“同一谓词”或“谓词有别”都对称；
+/- 第5段，第 44 页。“同一谓词”或“谓词有别”都对称；
    补设关系有实例，避免将空关系误排除。 -/
 theorem labelLimit {R : A → A → Prop} (asym : ∀ a b, R a b → ¬ R b a)
     (actual : ∃ a b, R a b) (label : A → B) :
@@ -3446,7 +3489,7 @@ theorem labelLimit {R : A → A → Prop} (asym : ∀ a b, R a b → ¬ R b a)
   exact ⟨fun eq => asym a b h ((eq b a).mpr ((eq a b).mp h).symm),
     fun ne => asym a b h ((ne b a).mpr (Ne.symm ((ne a b).mp h)))⟩
 
-/- 第6段，页标44。把每个 y 关联到恰好一个类。原关系可逐项
+/- 第6段，第 45 页。把每个 y 关联到恰好一个类。原关系可逐项
    恢复，但第二步使用成员关系，第一项的类型也已改变。 -/
 def groupOf (R : A → B → Prop) (F : A → Prop) (y : B) :=
   ∀ x, F x ↔ R x y
@@ -3483,7 +3526,7 @@ theorem lowerCuts (H : Arithmetic A) :
     exact h),
     (classReplacement _).1,both⟩
 
-/- 第7–9段，页标44–46。沿第一项是值、第二项是自变量的约定。
+/- 第7–9段，第 45–47 页。沿第一项是值、第二项是自变量的约定。
    直接在原域表达描述句，无对象时不指定默认值。 -/
 theorem argumentsAndValues (R : A → B → Prop) (h : OneMany R) :
     (∀ y, descriptionHolds (fun a => R a y) (fun _ => True) ↔ dom (rev R) y) ∧
@@ -3502,7 +3545,7 @@ theorem argumentsAndValues (R : A → B → Prop) (h : OneMany R) :
     · rintro ⟨y,a,f,rfl⟩
       exact ⟨y,(f a).mpr rfl⟩
 
-/- 第10段，页标46–47。不同出发者的后项类不交。去掉“不同”
+/- 第10段，第 47–48 页。不同出发者的后项类不交。去掉“不同”
    则任何非空关系都不合格。 -/
 theorem disjointFibres (R : A → B → Prop) :
     OneMany R ↔ ∀ x z, x ≠ z → ¬ ∃ y, R x y ∧ R z y := by
@@ -3553,7 +3596,7 @@ theorem kinship :
   have no : ¬ product b p 0 3 := fun ⟨_,bro,par⟩ => bro.1 par.1.symm
   exact ⟨p,b,yes,no,⟨0,by decide,by decide⟩,by decide,fun eq => no (eq ▸ yes)⟩
 
-/- 第11–14段，页标47–49。R 的方向在此由旧项指向它的新项。
+/- 第11–14段，第 48–50 页。R 的方向在此由旧项指向它的新项。
    将双向唯一与正、逆域合用，回接第二章的类相似判据。 -/
 def row (D : A → Prop) (f : A → A) (x y : A) := D x ∧ f x = y
 def entries (D : A → Prop) (f : A → A) (y : A) := ∃ x, D x ∧ f x = y
@@ -3642,7 +3685,7 @@ theorem firstEntry :
   ⟨fun ⟨_,h⟩ => Nat.not_succ_le_zero _ h.1,⟨1,True.intro,rfl⟩,
    fun ⟨n,_,e⟩ => Nat.succ_ne_zero n e,⟨0,True.intro,rfl⟩,⟨0,True.intro,rfl⟩⟩
 
-/- 第15段，页标49–50。置换是正、逆域恰为 D 的一一关系。
+/- 第15段，第 50–51 页。置换是正、逆域恰为 D 的一一关系。
    将“组成群”补至结合、单位与逆。限定的恒等关系有意保留
    是 D 的成员这一条件，以容许 D 只是全域的一个真部分。 -/
 def PermOn (D : A → Prop) (R : A → A → Prop) :=
@@ -3784,7 +3827,7 @@ theorem rearrange {p q : Letter × Letter × Letter} (hp : p ∈ six) (hq : q �
     have e : atPosition q i = y := r.1.2 (atI i) xy
     exact e ▸ pairs i
 
-/- 第4段，页标43。检验仅凭不等关系给出定向，要求结果在保持
+/- 第4段，第 43–44 页。检验仅凭不等关系给出定向，要求结果在保持
    不等的重新命名下不变。两元素交换已能否定这种定向的存在。 -/
 theorem noPreferredSense :
     ¬ ∃ T : Bool → Bool → Prop,
@@ -3797,7 +3840,7 @@ theorem noPreferredSense :
   · exact asym false true h (swap _ _ h)
   · exact asym true false h (swap _ _ h)
 
-/- 第5段，页标43–44。更强的单标签读法并非只要求对称。
+/- 第5段，第 44 页。更强的单标签读法并非只要求对称。
    在实际域上，对称传递关系可用后项类作同一标签。 -/
 theorem commonPredicate (R : A → A → Prop) (sym : ∀ x y, R x y → R y x)
     (tr : ∀ x y z, R x y → R y z → R x z)
@@ -4598,7 +4641,7 @@ variable {A : Type u} {B : Type v} {C : Type w}
 variable {P : A → A → Prop} {Q : B → B → Prop} {S : A → B → Prop}
 variable {F : A → Prop} {G : B → Prop}
 
-/- VI 第1–4段，页标51–53。正域这个关系本身的左项是类，右项是关系。
+/- VI 第1–4段，第 52–53 页。正域这个关系本身的左项是类，右项是关系。
    每个类都是该类上恒等关系的正域。Lean 的分型只记录此区别，
    不把罗素关于何种对象能合为一个类的主张当作 Lean 内的禁令。 -/
 def isDomain (F : A → Prop) (R : A → A → Prop) := dom R = F
@@ -4625,7 +4668,7 @@ theorem pairTest :
   ⟨fun h _ _ _ _ i j => ⟨h.1 i j,h.2 i j⟩,
     fun h => ⟨fun _ _ _ _ i j => (h i j).mp,fun _ _ _ _ i j => (h i j).mpr⟩⟩
 
-/- VI 第5段图1，页标53。按第五章的先后次序先走 S，末步逆走 S。 -/
+/- VI 第5段图1，第 53–54 页。按第五章的先后次序先走 S，末步逆走 S。 -/
 def OrdinalLink (P : A → A → Prop) (Q : B → B → Prop) (S : A → B → Prop) :=
   Pairing S ∧ (∀ z, dom (rev S) z ↔ inField Q z) ∧
     P = product S (product Q (rev S))
@@ -4840,7 +4883,7 @@ theorem isolatedMatter :
     obtain ⟨⟨⟩,g⟩ := m.onto false
     exact Bool.noConfusion (e.symm.trans g)
 
-/- 第18段，页标55–56。有限性用第三章的归纳基数表达。
+/- 第18段，第 56–57 页。有限性用第三章的归纳基数表达。
    对被比较的两个域除去各自的首项，再把它们配回。归纳到只剩一项时，
    继续保留指定的类 F，不能用空关系的实际关系域取代它。 -/
 def LeastIn (P : A → A → Prop) (F : A → Prop) (a : A) :=
@@ -5029,7 +5072,7 @@ theorem infinitelyMany (n k : Nat) :
   · rintro rfl
     exact ⟨⟨id,fun h => h,fun x => ⟨x,rfl⟩,fun _ _ => Iff.rfl⟩⟩
 
-/- 第19段，页标56–57。以不同标签实现互不相交。A、B 分别取原序的实际
+/- 第19段，第 57–58 页。以不同标签实现互不相交。A、B 分别取原序的实际
    关系域（必要时先用 onField）。以 t 指示要不要补入所有左项到右项的边。 -/
 def join (t : Prop) (P : A → A → Prop) (Q : B → B → Prop) :
     Sum A B → Sum A B → Prop
@@ -5105,7 +5148,7 @@ theorem orderMatters :
   obtain ⟨x,rfl⟩ := m.onto w
   exact least x ((m.respects _ _).mpr h)
 
-/- 第20–22段及注13，页标57–58。按第四章的参数次序，把 xB(y,z)
+/- 第20–22段及第 58 页脚注，第 58–59 页。按第四章的参数次序，把 xB(y,z)
    写成 U y x z。原段没有重写 one-one，这里沿用本章二元情形的一一要求，
    将两类型取为已选定的点域，不扩大到椭圆几何。 -/
 structure BetweenMap (U : A → A → A → Prop) (V : B → B → B → Prop) where
@@ -5180,7 +5223,7 @@ theorem sameExtension (P R : A → A → Prop) :
     funext t
     exact propext (h _ _)
 
-/- 第25–27段，页标59–60。a 到 e 编作 0 到 4。图2印出的七条箭头
+/- 第25–27段，第 60–61 页。a 到 e 编作 0 到 4。图2印出的七条箭头
    与正文次序一致。新增 0→4 之后，0 指向每个异点，旧图没有这样的点。 -/
 def seven (x y : Fin 5) :=
   (x = 0 ∧ (y = 1 ∨ y = 2 ∨ y = 3)) ∨ (x = 1 ∧ y = 2) ∨
@@ -5293,26 +5336,51 @@ theorem commonMap (P : A → A → Prop) (Q : B → B → Prop) :
 def universalSource : SentencePart :=
   .neg (.every (.neg (.every (.neg (.both (.neg (.same 1 0)) (.neg (.edge 1 0)))))))
 
-theorem sourceMeaning (P : A → A → Prop) (e : Nat → A) :
-    readAs P e universalSource ↔ ∃ x, ∀ y, x ≠ y → P x y := by
-  change (¬ ∀ x, ¬ ∀ y, ¬ (x ≠ y ∧ ¬ P x y)) ↔ _
-  constructor
-  · intro h
-    apply Classical.byContradiction
-    intro no
-    exact h (fun x hx => no ⟨x,fun y ne =>
-      Classical.byContradiction (fun n => hx y ⟨ne,n⟩)⟩)
-  · rintro ⟨x,h⟩ no
-    exact no x (fun y t => t.2 (h y t.1))
-
-theorem counterpartLimit (e : Nat → Fin 5) :
-    Matches (inField seven) (inField eight) Eq ∧ Preserves seven eight Eq ∧
-    ¬ readAs seven e universalSource ∧ readAs eight e universalSource := by
+/-- VI, pp. 60–61. The diagram and the addition of ae are Russell’s. We express the change
+without naming any point. The formula uses equality, one binary relation, negation,
+conjunction and universal quantification. -/
+theorem sourceInTheTwoMaps :
+    (∀ (A : Type u) (P : A → A → Prop) (e : Nat → A), (readAs P e universalSource) ↔ (∃ (x : A), ∀
+      (y : A), x ≠ y → (P x y))) ∧ (∀ (e : Nat → (Fin 5)), (Matches ((inField seven)) ((inField
+      eight)) Eq) ∧ (Preserves seven eight Eq) ∧ ¬readAs seven e universalSource ∧ (readAs eight e
+      universalSource)) := by
+  have meaning : ∀ (A : Type u) (P : A → A → Prop) (e : Nat → A),
+      readAs P e universalSource ↔ ∃ x, ∀ y, x ≠ y → P x y := by
+    intro A P _e
+    change (¬ ∀ x, ¬ ∀ y, ¬ (x ≠ y ∧ ¬ P x y)) ↔ _
+    constructor
+    · intro h
+      apply Classical.byContradiction
+      intro no
+      exact h (fun x hx => no ⟨x,fun y ne =>
+        Classical.byContradiction (fun n => hx y ⟨ne,n⟩)⟩)
+    · rintro ⟨x,h⟩ no
+      exact no x (fun y t => t.2 (h y t.1))
+  refine ⟨meaning,?_⟩
+  intro e
   refine ⟨arrowsOneWay.1,arrowsOneWay.2.1,?_,?_⟩
-  · rw [sourceMeaning]
+  · change ¬ (¬ ∀ x, ¬ ∀ y, ¬ (x ≠ y ∧ ¬ seven x y))
     have t : ∀ x, ¬ ∀ y, x ≠ y → seven x y := by unfold seven; decide
-    exact fun ⟨x,h⟩ => t x h
-  · exact (sourceMeaning _ _).mpr ⟨0,by unfold eight seven; decide⟩
+    intro bad
+    apply bad
+    intro x h
+    exact t x (fun y ne => Classical.byContradiction (fun k => h y ⟨ne,k⟩))
+  · change ¬ ∀ x, ¬ ∀ y, ¬ (x ≠ y ∧ ¬ eight x y)
+    have h : ∀ y, (0 : Fin 5) ≠ y → eight 0 y := by unfold eight seven; decide
+    exact fun no => no 0 (fun y t => t.2 (h y t.1))
+
+/-- VI, pp. 53–55, 61–62. Russell argues on pp. 61–62 that the structural propositions known
+of phenomena transfer to their objective counterparts. We take likeness as a premise, restrict
+quantification to the two fields, and use the language of identity and one binary relation. -/
+theorem translationOnFields :
+    ∀ (A : Type u) (B : Type v) (P : A → A → Prop) (Q : B → B → Prop), (Like P Q) → (∃ (f :
+      (Subtype ((inField P))) → (Subtype ((inField Q)))), (∀ (x y : (Subtype ((inField P)))), (f
+      x) = (f y) → x = y) ∧ (∀ (y : (Subtype ((inField Q)))), ∃ (x : (Subtype ((inField P)))), (f
+      x) = y) ∧ (∀ (p : SentencePart) (e : Nat → (Subtype ((inField P)))), (readAs ((onField P)) e
+      p) ↔ (readAs ((onField Q)) (f ∘ e) p))) := by
+  intro A B P Q h
+  obtain ⟨m⟩ := fieldBridge.mp h
+  exact ⟨m.map,fun _ _ e => m.inj e,m.onto,translation m⟩
 
 end PhilosophyLean.Russell.Book.Likeness
 
@@ -5824,7 +5892,7 @@ open PhilosophyLean.Frege PhilosophyLean.Frege.Book PhilosophyLean.Russell.Book.
 universe u
 variable {A : Type u}
 
-/- VII 1–3，页标62–63。正数的值在前，变元在后。
+/- VII 1–3，第 63–64 页。正数的值在前，变元在后。
    m 计添项的次数。每一步仅用第二、三章的类与抽项关系，不要求
    原类有限。若底域用尽，关系并不许诺还可添项。 -/
 def forward : Nat → Bundle A → Bundle A → Prop
@@ -5888,7 +5956,7 @@ theorem finiteReading (m n x : Nat) (inf : Supply (fun _ : A => False)) :
   · rintro rfl
     exact computed m
 
-/- VII 4–8，页标63–64。原式 xn = ym，旧定义将因子交换为 nx = my。 -/
+/- VII 4–8，第 64–65 页。原式 xn = ym，旧定义将因子交换为 nx = my。 -/
 theorem converseRatio (m n : Nat) : rev (ratio m n) = ratio n m := by
   funext x y
   exact propext ⟨Eq.symm,Eq.symm⟩
@@ -5948,7 +6016,7 @@ theorem zeroExcluded {m n : Nat} : Pairing (ratio m n) ↔ 0 < m ∧ 0 < n := by
       | succ n => exact Nat.succ_pos n
   · exact fun h => ratioOneOne h.1 h.2
 
-/- VII 9，页标64–65。先排除 (0,0)。类中取出的代表并不唯一。
+/- VII 9，第 65–66 页。先排除 (0,0)。类中取出的代表并不唯一。
    比作为关系，因而须验证换代表不改变严格比较。 -/
 def Valid (m n : Nat) := 0 < m ∨ 0 < n
 variable {a b c d e f : Nat}
@@ -6279,7 +6347,7 @@ theorem squareCut : Segment lt lower ∧
     obtain ⟨p,rfl⟩ := writePoint x
     exact ⟨_,closerAbove h⟩
 
-/- VII 20–26，页标69–70。先依原文只量及关系域中的项。
+/- VII 20–26，第 69–71 页。先依原文只量及关系域中的项。
    限到每项都在域中的序后，才与第十章已有的 Boundary 比较。 -/
 variable {R : A → A → Prop} {F : A → Prop}
 def lastOf (R : A → A → Prop) (F : A → Prop) (z : A) :=
@@ -6544,10 +6612,31 @@ theorem positiveShift (r : Pos) : Pairing (increase r) ∧
     obtain ⟨p,rfl⟩ := writePoint x
     exact ⟨_,p,rfl,rfl⟩
 
-theorem infiniteSumException :
-    ¬ Valid (1*0+1*0) (0*0) := by
-  unfold Valid
-  decide
+/-- VII, pp. 64–66. Russell introduces the infinite endpoint on p. 65 and gives the addition
+rule on p. 66. We apply that rule at both endpoints, taking a pair as valid when at least one
+component is positive. -/
+theorem sumAtInfinity :
+    ∀ (a b c d : Nat), (Valid a b) → (Valid c d) → ((¬(Valid (a * d + c * b) (b * d)) ↔ b = 0 ∧ d
+      = 0) ∧ (b = 0 → d = 0 → (∀ (x y : Nat), (ratio (a * d + c * b) (b * d) x y)))) := by
+  intro a b c d v w
+  constructor
+  · constructor
+    · intro bad
+      constructor
+      · apply Classical.byContradiction
+        intro h
+        have pos := Nat.pos_of_ne_zero h
+        exact bad (w.elim (fun k => Or.inl (Nat.add_pos_right _ (Nat.mul_pos k pos)))
+          (fun k => Or.inr (Nat.mul_pos pos k)))
+      · apply Classical.byContradiction
+        intro h
+        have pos := Nat.pos_of_ne_zero h
+        exact bad (v.elim (fun k => Or.inl (Nat.add_pos_left (Nat.mul_pos k pos) _))
+          (fun k => Or.inr (Nat.mul_pos k pos)))
+    · rintro ⟨rfl,rfl⟩
+      simp [Valid]
+  · rintro rfl rfl
+    simp [ratio]
 
 theorem cancelOver (x y : Pos) : atRatio (times (over x y) y) = atRatio x := by
   rw [pointEq]
@@ -6612,9 +6701,16 @@ theorem cutOperations (X Y : Cut lt) :
 def emptyCut : Cut lt :=
   ⟨fun _ => False,fun _ _ _ h => h,fun _ h => False.elim h⟩
 
-theorem emptyAbsorbs (op : Pos → Pos → Pos) (X : Cut lt) :
-    values op emptyCut X = emptyCut.val :=
-  funext fun _ => propext ⟨fun ⟨_,_,h,_⟩ => h,fun h => False.elim h⟩
+/-- VII, pp. 72–74. On p. 74 Russell excludes zero and infinity from the series of ratios. We
+work with open lower segments of the positive finite ratios and allow the empty segment. Here
+we check what the sum on p. 73 gives for that segment. -/
+theorem emptySegmentSums :
+    ∀ (X : (Cut lt)), (∀ (op : Pos → Pos → Pos), (values op emptyCut X) = (Subtype.val emptyCut))
+      ∧ ((values plus emptyCut X) = (Subtype.val X) ↔ (Subtype.val X) = (Subtype.val emptyCut)) := by
+  intro X
+  have h : ∀ op, values op emptyCut X = emptyCut.val :=
+    fun _ => funext fun _ => propext ⟨fun ⟨_,_,e,_⟩ => e,fun e => False.elim e⟩
+  exact ⟨h,by rw [h plus,eq_comm]⟩
 
 /- VII 14–15 的量词次序。选一族下近似 p，平方误差为 1/n²。
    对应的上近似 T(p) 误差为 1/(m+n)²，两比相差 1/(n(m+n))。
@@ -8148,10 +8244,23 @@ theorem noLastThin {D : Nat → Prop} (start : ∃ x, D x)
     obtain ⟨y,hy,lt⟩ := next _ hx
     exact ⟨y,hy,by omega⟩
 
-theorem thinnedEdgesFail :
-    ¬ ∃ y : Nat, (∃ n : Nat, 2*n = y) ∧ 0+1 = y := by
-  rintro ⟨_,⟨n,rfl⟩,e⟩
-  omega
+/-- VIII, p. 84. Russell says a progression remains a progression when every other term is
+omitted. We retain the even terms, compare them in their inherited order, and determine all
+adjacent pairs in that order. -/
+theorem neighboursAmongEvens :
+    ∀ (i j : Nat), 2 * i + 1 ≠ 2 * j ∧ ((2 * i < 2 * j ∧ ¬(∃ (k : Nat), 2 * i < 2 * k ∧ 2 * k < 2
+      * j)) ↔ j = i + 1) := by
+  intro i j
+  refine ⟨by omega,?_⟩
+  constructor
+  · rintro ⟨h,no⟩
+    by_cases e : j = i + 1
+    · exact e
+    · exact False.elim (no ⟨i+1,by omega,by omega⟩)
+  · rintro rfl
+    refine ⟨by omega,?_⟩
+    rintro ⟨k,h,t⟩
+    omega
 
 /- VIII 26。序码按分子分母之和，再按分子。选第一次出现，防止同一比重复。 -/
 def pairCode (m n : Nat) := (m+n)*(m+n)+m
@@ -8438,12 +8547,25 @@ theorem positivePower (n : Nat) : Same (Fin (n+1) → Nat) Nat := by
   obtain ⟨_,j⟩ := upper (n+1)
   exact twoInjections j (g:=fun k _ => k) (fun _ _ e => congrFun e 0)
 
-theorem powerZeroFails : ¬ Same (Fin 0 → Nat) Nat := by
-  rintro ⟨f,_,o⟩
-  obtain ⟨a,ha⟩ := o 0
-  obtain ⟨b,hb⟩ := o 1
-  have e : a = b := funext fun i => Fin.elim0 i
-  exact Nat.zero_ne_one (ha.symm.trans ((congrArg f e).trans hb))
+/-- VIII, p. 86. Russell’s formula on p. 86 is stated for any inductive number. With zero
+included as in Chapter III, the empty function supplies the exceptional case. The induction
+starts at one. -/
+theorem countableFinitePower :
+    (∀ (n : Nat), (Same ((Fin n) → Nat) Nat) ↔ 0 < n) ∧ (Same ((Fin 0) → Nat) Unit) := by
+  have eq : ∀ a b : Fin 0 → Nat, a = b := fun _ _ => funext fun i => Fin.elim0 i
+  constructor
+  · intro n
+    cases n with
+    | zero =>
+      constructor
+      · rintro ⟨f,_,o⟩
+        obtain ⟨a,ha⟩ := o 0
+        obtain ⟨b,hb⟩ := o 1
+        exact False.elim (Nat.zero_ne_one (ha.symm.trans ((congrArg f (eq a b)).trans hb)))
+      · intro h
+        exact False.elim (Nat.lt_irrefl 0 h)
+    | succ k => exact ⟨fun _ => Nat.succ_pos k,fun _ => positivePower k⟩
+  · exact ⟨fun _ => (),fun a b _ => eq a b,fun _ => ⟨Fin.elim0,rfl⟩⟩
 
 theorem cutOff (n : Nat) :
     AlephZero (fun i : Nat => n ≤ i) ∧
@@ -11466,12 +11588,34 @@ theorem graphTest {R : B → A → Prop} (uniq : OneMany R) (total : ∀ x, R (f
     obtain ⟨u,v,s,k⟩ := h _ _ e
     exact ⟨u,v,s,fun t ht => ⟨_,total t,k _ ht⟩⟩
 
-theorem missingAtInstant (q : Serial Q) (h : ∃ y, Q y a) (b : B) :
-    let R := fun z t => Q t a ∧ z = b
-    OneMany R ∧ Side Q P (fun _ => b) a b ∧ (∀ t, Q t a → R b t) ∧
-    ¬ ∃ c, GraphAt Q P R a c :=
-  ⟨fun _ _ _ e k => e.2.trans k.2.symm,fixedValue h b,fun _ e => ⟨e,rfl⟩,
-    fun ⟨_,g⟩ => q.diverse _ g.1.1⟩
+/-- XI, pp. 113–115. Russell compares the position approached from below with the position at
+the instant of the command. Here the path has a value at that instant. Its left limit is a
+premise. The proof requires neither a constant earlier position nor a right limit. -/
+theorem positionAtTheInstant :
+    ∀ (A : Type u) (B : Type v) (Q : A → A → Prop) (P : B → B → Prop) (f : A → B) (a : A) (b : B),
+      (Serial Q) → (Serial P) → (Approached Q a) → (Interior P ((f a))) → (Side Q P f a b) → b ≠
+      (f a) → ¬ContinuousAt Q P f a := by
+  intro A B Q P f a b q p near inside h ne cont
+  obtain ⟨⟨l,lb⟩,r,br⟩ := inside
+  have stays (s t) (ls : P s (f a)) (rt : P (f a) t) :
+      Finally Q a (fun x => Interval P s t (f x)) := by
+    obtain ⟨u,v,⟨ua,av⟩,i⟩ := cont s t ⟨ls,rt⟩
+    exact (openTail q near _).mpr ⟨u,ua,fun x hx => i x ⟨hx.1,q.trans hx.2 av⟩⟩
+  have atValue : Side Q P f a (f a) := by
+    constructor
+    · intro s ls
+      obtain ⟨u,ua,i⟩ := stays s r ls br
+      exact ⟨u,ua,fun x hx => (i x hx).1⟩
+    · intro t rt
+      obtain ⟨u,ua,i⟩ := stays l t lb rt
+      exact ⟨u,ua,fun x hx => (i x hx).2⟩
+  have apart (s t) (x : Side Q P f a s) (y : Side Q P f a t) (st : P s t) : False := by
+    obtain ⟨u,ua,i⟩ := combine q (x.2 t st) (y.1 s st)
+    obtain ⟨ut,su⟩ := i u (tailStart ua)
+    obtain ⟨v,va,j⟩ := combine q (x.2 _ su) (y.1 _ ut)
+    obtain ⟨vu,uv⟩ := j v (tailStart va)
+    exact p.diverse _ (p.trans vu uv)
+  exact (p.connected _ _ ne).elim (apart _ _ h atValue) (apart _ _ atValue h)
 
 /- 第32段括注若照录为 xPx，严格序上每个区间都空。
    修作 xPz 后，开区间和第35段半开尾段在离散点仍有区别。 -/
@@ -12195,13 +12339,16 @@ theorem budget_exact (n : Nat) : 2 * budget n = n * (n+1) := by
     rw [budget, Nat.mul_add, h, Nat.succ_mul n (n+1+1), Nat.mul_succ n (n+1)]
     omega
 
-/-- Countably many nonempty, pairwise disjoint sets of newcomers suffice for an injection. -/
-theorem fresh {G : Nat → A → Prop} (ch : Multiplicative Nat A)
-    (existsNew : ∀ n, ∃ x, G n x)
-    (new : ∀ i j x, G i x → G j x → i = j) :
-    ∃ f : Nat → A, ∀ i j, f i = f j → i = j := by
+/-- XII, pp. 129–130. After discarding stages with no new members, Russell removes earlier
+members from each surviving class and chooses a representative from each remainder.
+Disjointness makes the chosen representatives distinct. -/
+theorem newRepresentatives :
+    ∀ (A : Type) (G : Nat → A → Prop), (Multiplicative Nat A) → (∀ (n : Nat), ∃ (x : A), (G n x))
+      → (∀ (i j : Nat) (x : A), (G i x) → (G j x) → i = j) → (∃ (f : Nat → A), (∀ (n : Nat), (G n
+      ((f n)))) ∧ (∀ (i j : Nat), (f i) = (f j) → i = j)) := by
+  intro A G ch existsNew new
   obtain ⟨f,s⟩ := ch G existsNew
-  exact ⟨f,fun i j e => new i j _ (s i) (e.symm ▸ s j)⟩
+  exact ⟨f,s,fun i j e => new i j _ (s i) (e.symm ▸ s j)⟩
 
 /-- XIII.6–10. Each finite demand has a suitable level, with no uniform finite level. -/
 def capacity (base : Nat) : Nat → Nat
@@ -12429,13 +12576,30 @@ def copy : Sum A A → (A → Prop) × (A → Prop)
   | .inl a => (fun x => x=a, fun _ => False)
   | .inr a => (fun _ => False, fun x => x=a)
 
-theorem separateCopies : Inj (copy (A:=A)) := by
-  intro x y e
-  cases x <;> cases y <;> simp [copy] at e ⊢
-  · exact (congrFun e _ ▸ rfl : _)
-  · exact (Eq.mp (congrFun e.1 _ ) rfl : False)
-  · exact (Eq.mp (congrFun e.2 _ ) rfl : False)
-  · exact (congrFun e _ ▸ rfl : _)
+/-- XII, pp. 117–118. Russell forms the two classes of ordered pairs and takes their union.
+The side occupied by the singleton identifies the summand. Its sole member identifies the
+element of A. -/
+theorem orderedClassPairs :
+    ∀ (A : Type u), (Inj ((copy (A := A)))) ∧ (∀ (p : (A → Prop) × (A → Prop)), (∃ (s : A ⊕ A),
+      (copy s) = p) ↔ (∃ (a : A), p = (fun (x : A) => x = a , fun (x : A) => False) ∨ p = (fun (x
+      : A) => False , fun (x : A) => x = a))) := by
+  intro A
+  constructor
+  · intro x y e
+    cases x <;> cases y <;> simp [copy] at e ⊢
+    · exact (congrFun e _ ▸ rfl : _)
+    · exact (Eq.mp (congrFun e.1 _ ) rfl : False)
+    · exact (Eq.mp (congrFun e.2 _ ) rfl : False)
+    · exact (congrFun e _ ▸ rfl : _)
+  · intro p
+    constructor
+    · rintro ⟨s,rfl⟩
+      cases s with
+      | inl a => exact ⟨a,Or.inl rfl⟩
+      | inr a => exact ⟨a,Or.inr rfl⟩
+    · rintro ⟨a,e|e⟩
+      · exact ⟨.inl a,e.symm⟩
+      · exact ⟨.inr a,e.symm⟩
 
 /- XII 8–15。先按原文的方向把成员放在关系左边，以每个选区为右项。
    前件要求每个选区有代表，后件排除多选及越界。 -/
@@ -12646,7 +12810,7 @@ open PhilosophyLean.Frege PhilosophyLean.Frege.Book
 universe u
 variable {A : Type u}
 
-/- XII 37–39，页标126–128。每个有限数各自可实现，尚未取得同时选出的子类序列。
+/- XII 37–39，第 127–129 页。每个有限数各自可实现，尚未取得同时选出的子类序列。
 沿用 VIII 的删点构造和 III 的归纳数。 -/
 theorem arbitrarySize (n : Nat) (T : Noninductive A) :
     ∃ D, numeral A n D ∧ Included D T.val := by

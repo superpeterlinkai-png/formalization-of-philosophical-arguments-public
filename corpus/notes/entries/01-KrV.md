@@ -14,7 +14,7 @@
 
 ### 0001
 
-推论　[`farther`](../../PhilosophyLean/KantCritiques.lean#L1344)
+推论　[`farther`](../../PhilosophyLean/KantCritiques.lean#L1353)
 
 若从起点沿条件关系走到的每一处都能再走一步，每一步又都使深度严格增加，那么给定任一自然数上界 b，走 b 加一步能到达深度超过 b 的地方。
 
@@ -26,7 +26,7 @@
 
 ### 0002
 
-推论　[`furtherCondition`](../../PhilosophyLean/KantCritiques.lean#L1360)
+推论　[`furtherCondition`](../../PhilosophyLean/KantCritiques.lean#L1369)
 
 若有限步内每个已达的条件都可以再追溯，任给 n，就能找到走 n 步到达的一项以及它的一个条件。接上这一步，便有 n 加一步的追溯。
 
@@ -46,7 +46,7 @@
 
 ### 0003
 
-概念与条件　[`recourseBeyondExperience`](../../PhilosophyLean/KantCritiques.lean#L1878)
+概念与条件　[`recourseBeyondExperience`](../../PhilosophyLean/KantCritiques.lean#L1863)
 
 在理性后来诉诸的原理中，若确有原理在用，凡在用的都越出可能经验，越出者都不能由经验检验，那么确实用到了越出经验的原理，且其中没有一条可由经验检验。
 
@@ -58,7 +58,7 @@
 
 ### 0004
 
-推论　[`errorFromContradiction`](../../PhilosophyLean/KantCritiques.lean#L1891)
+推论　[`errorFromContradiction`](../../PhilosophyLean/KantCritiques.lean#L1876)
 
 若从同一批前提可以分别推出一项断言及其否定，那么对每种赋值，这批前提里至少有一项在该赋值下为假。
 
@@ -78,7 +78,7 @@
 
 ### 0005
 
-概念与条件　[`popularDiction`](../../PhilosophyLean/KantCritiques.lean#L2295)
+概念与条件　[`popularDiction`](../../PhilosophyLean/KantCritiques.lean#L2261)
 
 若自称漠视形而上学的人只要思考就会作出某项形而上学断言，那么其中改换了术语又完全没有作出这类断言的人，就不满足仍在思考这一条件。
 
@@ -98,7 +98,7 @@
 
 ### 0006
 
-推论　[`reliabilityAcrossTasks`](../../PhilosophyLean/KantCritiques.lean#L2305)
+推论　[`reliabilityAcrossTasks`](../../PhilosophyLean/KantCritiques.lean#L2271)
 
 考察同一原理。若它在任何一项理性任务上的充分可靠性都要求它足以应付全部任务，那么只要有一项不能应付，它就不能在任何一项上得到充分信赖。
 
@@ -118,7 +118,7 @@
 
 ### 0007
 
-概念与条件　[`licenseTest`](../../PhilosophyLean/KantCritiques.lean#L1960)
+概念与条件　[`licenseTest`](../../PhilosophyLean/KantCritiques.lean#L1945)
 
 在这里规定的证明树中，每条获准的原理都必然，恰好等于每棵不依赖经验的证明树中各步都必然。逆向推理把一条原理单独作一棵树。
 
@@ -138,7 +138,7 @@
 
 ### 0008
 
-推论　[`objectiveGrounds`](../../PhilosophyLean/KantCritiques.lean#L2327)
+推论　[`objectiveGrounds`](../../PhilosophyLean/KantCritiques.lean#L2293)
 
 若仅凭一组根据就有对客观有效性的论证，而这组根据在读者仍接受的前提中全部保留，那么从保留的前提仍能推出客观有效性。
 
@@ -158,7 +158,7 @@
 
 ### 0009
 
-推论　[`derivedConcepts`](../../PhilosophyLean/KantCritiques.lean#L2316)
+推论　[`derivedConcepts`](../../PhilosophyLean/KantCritiques.lean#L2282)
 
 若原理已经列全，体系的完备又要求列全派生概念，那么只要还有派生概念遗漏，体系就不完备，而且有一项缺漏的派生概念不属于原理。
 
@@ -178,7 +178,7 @@
 
 ### 0010
 
-推论　[`metaphysicalStandstill`](../../PhilosophyLean/KantCritiques.lean#L1984)
+推论　[`metaphysicalStandstill`](../../PhilosophyLean/KantCritiques.lean#L1969)
 
 若停滞、屡次折返和无法议定共同做法中任一项足以排除已走上可靠道路，形而上学研究又出现了停滞或屡次折返，就可断定它还没有走上这条路。
 
@@ -198,7 +198,7 @@
 
 ### 0011
 
-概念与条件　[`distinctionOfStandpoints`](../../PhilosophyLean/KantCritiques.lean#L2338)
+概念与条件　[`distinctionOfStandpoints`](../../PhilosophyLean/KantCritiques.lean#L2304)
 
 若就事物自身而言有无条件者，而就我们认识事物的方式而言没有，那么有同一对象，在前一考察下可以如此规定，在后一考察下不可以。因此不能把这项规定从前者一概移到后者。
 
@@ -218,7 +218,7 @@
 
 ### 0012
 
-推论　[`permanenceForDating`](../../PhilosophyLean/KantCritiques.lean#L2350)
+推论　[`permanenceForDating`](../../PhilosophyLean/KantCritiques.lean#L2316)
 
 若自身存在已在时间中得到规定，这又要求知觉到某个作为定时根据的持存者，且充当这一根据者或在内或在外，在内的规定根据全是表象，而定时所需的持存者有别于一切表象，就有一个现实的、有空间和时间规定的对象。
 
@@ -400,7 +400,7 @@
 
 ### 0023
 
-推论　[`residue`](../../PhilosophyLean/KantCritiques.lean#L1373)
+推论　[`residue`](../../PhilosophyLean/KantCritiques.lean#L1382)
 
 若清单中每个抽去特征的操作都保持指定性质，那么从有此性质的起点顺次做完整份有限清单，末了还保有它。
 
@@ -412,7 +412,7 @@
 
 ### 0024
 
-推论　[`spaceAfterAbstraction`](../../PhilosophyLean/KantCritiques.lean#L1385)
+推论　[`spaceAfterAbstraction`](../../PhilosophyLean/KantCritiques.lean#L1394)
 
 起初表象物体和它占有的空间。若每个抽去性状的操作都保留空间，末了物体已经消失，那么所得表象中有空间而无物体。因此，凡表象空间就一并表象物体这一全称式不成立。
 
@@ -432,7 +432,7 @@
 
 ### 0025
 
-反例　[`habitualLink`](../../PhilosophyLean/KantCritiques.lean#L1969)
+反例　[`habitualLink`](../../PhilosophyLean/KantCritiques.lean#L1954)
 
 任给一个有限的观察范围，都有两种历程，在这段里次次相随，往后也同样一直有所期待，却有一条历程里始终相随，另一条里有例外。
 
@@ -452,7 +452,7 @@
 
 ### 0026
 
-推论　[`necessaryLeaf`](../../PhilosophyLean/KantCritiques.lean#L2370)
+推论　[`necessaryLeaf`](../../PhilosophyLean/KantCritiques.lean#L2336)
 
 若这棵证明树的结论在所有许可情形中都成立，沿每次推理的条件句一侧回溯，终能找到一项获准且必然的叶端原则。
 
@@ -472,7 +472,7 @@
 
 ### 0027
 
-概念与条件　[`roleCriterion`](../../PhilosophyLean/KantCritiques.lean#L1912)
+概念与条件　[`roleCriterion`](../../PhilosophyLean/KantCritiques.lean#L1897)
 
 先为每一项指定承载者。每项或承载自身，或依附于另一自载者，当且仅当再取一次承载者总得到同一项。
 
@@ -484,7 +484,7 @@
 
 ### 0028
 
-概念与条件　[`bearerOfDependent`](../../PhilosophyLean/KantCritiques.lean#L1925)
+概念与条件　[`bearerOfDependent`](../../PhilosophyLean/KantCritiques.lean#L1910)
 
 按这套承载关系，若某项符合上述规定而不承载自身，它就有一项与自己相异、且承载自身的承载者。
 
@@ -496,7 +496,7 @@
 
 ### 0029
 
-推论　[`retainRole`](../../PhilosophyLean/KantCritiques.lean#L1934)
+推论　[`retainRole`](../../PhilosophyLean/KantCritiques.lean#L1919)
 
 若某项的承载者自载，且清单上每种操作都能同取承载者交换次序，那么抽去经验属性后，该项仍在自载或依附的两种角色之中。
 
@@ -508,7 +508,7 @@
 
 ### 0030
 
-推论　[`unavoidableRole`](../../PhilosophyLean/KantCritiques.lean#L1948)
+推论　[`unavoidableRole`](../../PhilosophyLean/KantCritiques.lean#L1933)
 
 若在每一种许可的对象表象中都须作出上述规定，又承认不存在能省去这项规定的对象表象足以说明该概念有先天来源，便能得出这个来源判断。
 
@@ -518,315 +518,447 @@
 
 **范围**　对象的范围在这里及于思考对象的各种可能方式。康德从概念强加于我们的必然性推出先天来源，第二项前提把这一步明写出来。仅看做过的有限次抽离还用不到这项前提。
 
-## 广延、重量与物体概念的分析
+## 对物体概念的分析
 
-[再版导论 III–IV，AA III 32–35。参 A4–10](<https://www.korpora.org/Kant/aa03/032.html>)
+[AA III 34–35](<https://www.korpora.org/Kant/aa03/034.html>)
 
-> Zergliederungen der Begriffe
+> alle Körper sind ausgedehnt
 
-康德担心，分析概念带来的明晰会让人以为自己已越出了原有认识。物体概念里已含广延，关于重量的判断另须把经验中与它相联的规定添进来。先把分析所准许的动作写清。
+在「一切物体都有广延」中，要找出谓词，只须使自己意识到已经在物体概念里想到的杂多。康德说，在诉诸经验以前，判断所需的条件已经在概念里了。接着他把不可入性和形状也列在这些标志之中。重量没有包含在内。
 
 ### 0031
 
-推论　[`analyticLimit`](../../PhilosophyLean/KantCritiques.lean#L2382)
+推论　[`analysisOfBody`](../../PhilosophyLean/KantCritiques.lean#L2349)
 
-若每次分析只能留下本来已有的标志，那么任何有限次分析都得不到起初缺的那一个。若一切许可的扩充都须有该标志，原标志集自身就不在许可之列。
+物体概念中已含广延而未含重量。若每步分析只取输入中已有的标志，则无论做多少个有限步骤，广延原可从概念中取得，分析所得的每个标志也都在原概念中，故结果中没有重量。
 
 ~~~text
-∀(M : 𝒰) (c : M → Prop) (m : M) . ¬c(m) ⟶ (∀(steps : List((M → Prop) → M → Prop)) . (∀(f : (M → Prop) → M → Prop) . f ∈ steps ⟶ (∀(d : M → Prop) . Fits(f(d), d))) ⟶ (∀(allowed : (M → Prop) → Prop) . (∀(d : M → Prop) . Fits(c, d) ⟶ allowed(d) ⟶ d(m)) ⟶ ¬strip(steps, c, m) ∧ ¬allowed(c)))
+∀(M : 𝒰) (body : M → Prop) (extension, weight : M) . body(extension) ⟶ ¬body(weight) ⟶ (∀(steps : List((M → Prop) → M → Prop)) . (∀(f : (M → Prop) → M → Prop) . f ∈ steps ⟶ (∀(d : M → Prop) . Fits(f(d), d))) ⟶ body(extension) ∧ Fits(strip(steps, body), body) ∧ ¬strip(steps, body, weight))
 ~~~
 
-**范围**　这里甚至允许分析时遗失标志。它只规定不能凭空增加，未说明哪些综合判断有经验或先天的根据。
+**范围**　把分析写成对标志的选取。广延原已包含是前提，公式没有要求每次选取都选中广延。
+
+## 在同一经验中把重量加给物体概念
+
+[AA III 34–35](<https://www.korpora.org/Kant/aa03/035.html>)
+
+> die Schwere jederzeit verknüpft
+
+物体概念是从经验抽取的。回看这同一经验时，康德发现重量总同上列标志相联。他据此把重量作为谓词综合地加给物体。这里说的「总是」仍限于经验，紧接着康德称这种归属为偶然的。随后他转入先天综合判断，指出那里缺少这一凭借。
 
 ### 0032
 
-概念与条件　[`synthetic_needs_restriction`](../../PhilosophyLean/KantCritiques.lean#L247)
+推论　[`weightInExperience`](../../PhilosophyLean/KantCritiques.lean#L248)
 
-若原概念缺标志 m，且每个许可的相符描述都有 m，就存在相符却缺 m 的描述，原概念本身也必须被排除出许可范围。
+设物体概念未含重量，经验中有具备该概念全部标志的呈现，而且凡具备这些标志的呈现都伴有重量。则有一项呈现把这些标志和重量合在一起，每一项这样的呈现都有原概念之外的标志。
 
 ~~~text
-∀(M : 𝒰) (c : M → Prop) (m : M) . ¬c(m) ⟶ (∀(admissible : (M → Prop) → Prop) . (∀(x : M → Prop) . Fits(c, x) ⟶ admissible(x) ⟶ x(m)) ⟶ (∃(x : M → Prop) . Fits(c, x) ∧ ¬x(m)) ∧ ¬admissible(c))
+∀(M, E : 𝒰) (body : M → Prop) (weight : M) (given : E → M → Prop) . ¬body(weight) ⟶ (∃(e : E) . Fits(body, given(e))) ⟶ (∀(e : E) . Fits(body, given(e)) ⟶ given(e, weight)) ⟶ (∃(e : E) . Fits(body, given(e)) ∧ given(e, weight)) ∧ (∀(e : E) . Fits(body, given(e)) ⟶ ¬Fits(given(e), body))
 ~~~
 
-**范围**　见证就是原标志集。相符只要求包含原来的标志，把相符误作许可便会使两项前提相冲突。
+**范围**　在同一经验中总伴有重量出自康德的叙述，在式中作前提。量词限于所考察的经验，未断定二者必然相属。
 
-## 从思维回到直观，再把感性单独取出
+## 思维经由直观关联对象
 
-[初版先验感性论 A19–22，AA IV 29–31](<https://www.korpora.org/Kant/aa04/029.html>)
+[AA IV 29](<https://www.korpora.org/Kant/aa04/029.html>)
 
-> worauf alles Denken als Mittel abzweckt
+> zuletzt auf Anschauungen
 
-A17 的部题和次页空白无须承担论证。到 A19，康德才说明认识直接与对象关联处是直观，一切思维作为手段最终指向那里。随后他先撇开知性用概念所思的，再撇开属于感觉的，问还剩下什么。
+直观直接关联对象。对象须被给予，人的感性在受触动时取得表象，知性则以概念思对象。康德由人没有别的方式得到对象，说明思维无论直接还是迂回，最终都须关联直观。
 
 ### 0033
 
-校读　[`referenceTerminates`](../../PhilosophyLean/KantCritiques.lean#L2756)
+概念与条件　[`referenceThroughIntuition`](../../PhilosophyLean/KantCritiques.lean#L2715)
 
-每条用 Route 构造的路径，都有一个直观项等于它的终点。证明直接取定义好的终点。
+沿一条路径逐层追溯其与对象的关系，最终归到末端直观。按此规定，路径关联某对象，当且仅当末端直观给出该对象。
 
 ~~~text
-∀(I, M : 𝒰) (q : Route(I, M)) . ∃(i : I) . terminus(q) = i
+∀(I, M, O : 𝒰) (gives : I → O → Prop) (q : Route(I, M)) (o : O) . refersThrough(gives, q, o) ↔ gives(terminus(q), o)
 ~~~
 
-**范围**　路径从有限次中介和一个直观项构成，终止已写进类型。任意思维都能表示成这种路径仍是待证的桥梁。
+**范围**　路径的构造须从直观起步，每层中介沿用下一层同对象的关系。归纳消去各层中介。人只能由感性得到对象是康德采用这一路径的理由，未从路径的构造推出。
 
 **相关校读证明**　[KrV.reachesIntuition](../companion/KrV.md#s3) · [KrV.endlesslyMediated](../companion/KrV.md#s4) · [KrV.allMediations](../companion/KrV.md#s10)
 
+## 把感性单独取出，再从经验直观中分离感觉
+
+[AA IV 30–31](<https://www.korpora.org/Kant/aa04/031.html>)
+
+> zuerst die Sinnlichkeit
+
+康德先列出物体表象中的实体、力、可分性等知性所思的内容，又列出不可入性、硬度、颜色等属于感觉的内容。撇开这些，留下广延和形状。他随后依次写出两步操作，第一步留下经验直观，第二步留下纯直观和现象的单纯形式。
+
 ### 0034
 
-概念与条件　[`twoStageIsolation`](../../PhilosophyLean/KantCritiques.lean#L2778)
+概念与条件　[`twoStageIsolation`](../../PhilosophyLean/KantCritiques.lean#L2741)
 
-依次清空概念和感觉材料，结果两栏都空，形式仍如初，再施同一套操作也不改变结果。
+先去掉知性所思的概念内容，再去掉感觉材料，两栏都空，形式仍如原来。对所得结果重做两步，结果不变。
 
 ~~~text
 ∀(C, M, F : 𝒰) (p : Presentation(C, M, F)) . conceptual(isolatePure(p)) = none ∧ sensibleMatter(isolatePure(p)) = none ∧ form(isolatePure(p)) = form(p) ∧ isolatePure(isolatePure(p)) = isolatePure(p)
 ~~~
 
-**范围**　这里只核对固定次序和重做一次。倒换两步的结果见第 324 条。把形式单列为字段已保证可以保留它。
+**范围**　把形式单列为一个字段，预先规定它在这两步中保留。重复操作的效果是模型的附带性质。第 324 条另查交换次序的结果。
+
+### 0324
+
+辅助引理　[`removalOrder`](../../PhilosophyLean/KantCritiques.lean#L2749)
+
+先清除概念再清除感觉，与先清除感觉再清除概念，所得记录相同。
+
+~~~text
+∀(C, M, F : 𝒰) (p : Presentation(C, M, F)) . removeSensation(removeConcept(p)) = removeConcept(removeSensation(p))
+~~~
+
+**范围**　这是两项操作各改一栏带来的性质。康德给出的次序见第 34 条。
+
+## 初版注中鉴赏判断对品评规则的检验
+
+[AA IV 30](<https://www.korpora.org/Kant/aa04/030.html>)
+
+> den eigentlichen Probirstein
+
+初版注说，鲍姆加登希望把对美的批判性品评置于理性原则之下，使其规则成为科学。康德把这些规则的来源归于经验，据此否认它们能充当鉴赏判断须遵循的先天法则。他接着以鉴赏判断为检验这些规则是否正确的试金石。
 
 ### 0035
 
-反例　[`tasteSampleLimit`](../../PhilosophyLean/KantCritiques.lean#L2795)
+概念与条件　[`tasteTestsRule`](../../PhilosophyLean/KantCritiques.lean#L2757)
 
-对任何有限开头都可另取一条品评标准，使已列各例全部合格而普遍命题不成立。
+设这条规则出自经验，来自经验的规则不能充当先天法则，正确的规则须经得起所涉鉴赏判断的检验。于是该规则不能充当先天法则。若有一项鉴赏判断使它未通过检验，就不能说它正确。
 
 ~~~text
-∀(n : ℕ) . ∃(criterion : ℕ → Prop) . (∀(i : ℕ) . i ≤ n ⟶ criterion(i)) ∧ ¬(∀(i : ℕ) . criterion(i))
+∀(R, J : 𝒰) (empirical, priorLaw, correct : R → Prop) (test : J → R → Prop) (r : R) . empirical(r) ⟶ (∀(u : R) . empirical(u) ⟶ ¬priorLaw(u)) ⟶ (∀(u : R) . correct(u) ⟶ (∀(j : J) . test(j, u))) ⟶ ¬priorLaw(r) ∧ ((∃(j : J) . ¬test(j, r)) ⟶ ¬correct(r))
 ~~~
 
-**范围**　A21 注谈把美的品评置于理性原则下的希望。样本反例只涉及从有限实例推出全称，不能代替康德后来对鉴赏判断的分析。
+**范围**　用必要条件解释「试金石」。后一项推论带有条件，原注没有列举一条受检失败的规则。
 
-## 许多空间是对同一空间的限制
+## 表象外部对象所预设的空间
 
-[初版 A23–25，AA IV 32–33](<https://www.korpora.org/Kant/aa04/032.html>)
+[AA IV 32](<https://www.korpora.org/Kant/aa04/032.html>)
 
-> desselben alleinigen Raumes
+> in verschiedenen Orten
 
-要把感觉放在我之外或彼此外在处，已经用到空间。康德还说，可以把对象从空间中想去。进而，许多空间是对同一空间的限制，整个空间被表象为一个给定的无限量。这几步不能合写成一个集合包含式。
+把某些感觉关涉到我之外的东西，已经把东西表象在与我不同的位置。把感觉表象为彼此外在，也已把它们安置在不同位置。空间表象因而是外部经验的条件。康德继而说，尽可设想空间中没有对象，却无法表象没有空间。
 
 ### 0036
 
-概念与条件　[`spaceObjectAsymmetry`](../../PhilosophyLean/KantCritiques.lean#L2803)
+概念与条件　[`spaceObjectAsymmetry`](../../PhilosophyLean/KantCritiques.lean#L2767)
 
-若凡有外部对象表象处都有空间表象，且有一处只有后者，那么找不到有前者而无后者的情形，反向普遍蕴涵也不成立。
+若凡表象外部对象的场合都表象空间，又可以表象空间而不表象其中有对象，就不能表象外部对象而没有空间，也不能说一表象空间就表象了其中的对象。
 
 ~~~text
 ∀(W : 𝒰) (outer, spatial : W → Prop) . (∀(w : W) . outer(w) ⟶ spatial(w)) ⟶ (∃(w : W) . spatial(w) ∧ ¬outer(w)) ⟶ ¬(∃(w : W) . outer(w) ∧ ¬spatial(w)) ∧ ¬(∀(w : W) . spatial(w) ⟶ outer(w))
 ~~~
 
-**范围**　两个方向的材料都已作为前提给出。还须解释为什么把对象表象在彼此外部会用到空间。
+**范围**　量词遍及可表象的情形。两个前提来自这一页的第二点。第一点从位置的不同说明空间表象须已在场。
+
+## 许多空间作为同一空间的限制
+
+[AA IV 32–33](<https://www.korpora.org/Kant/aa04/033.html>)
+
+> lediglich auf Einschränkungen
+
+谈到许多空间时，所说的只是同一个包罗一切的空间的部分。康德随即说明，不能让这些部分先于那一个空间而由它们合成空间。部分只能在它里面被思，空间中的杂多和一般的空间概念都以限制为根据。
 
 ### 0037
 
-例证　[`partsAsRestrictions`](../../PhilosophyLean/KantCritiques.lean#L2818)
+概念与条件　[`thinkingRestrictedSpaces`](../../PhilosophyLean/KantCritiques.lean#L2778)
 
-在两点域上可给出整体和两个都严格小于整体的子区域。整体恰由至少落在其中一域的点组成。
+给定同一个空间。若每次思及它的任一部分都须表象这个空间，那么在思及某一部分的每一次活动中，这个空间都已被表象。没有哪次活动能思及部分却不表象这个空间。
 
 ~~~text
-∃(whole, left, right : Region(𝔹)) . IsPart(whole, left) ∧ IsPart(whole, right) ∧ ¬IsPart(left, whole) ∧ ¬IsPart(right, whole) ∧ (∀(x : 𝔹) . whole(x) ↔ left(x) ∨ right(x))
+∀(A, S : 𝒰) (thinks : A → S → Prop) (part : S → Prop) (space : S) . (∀(a : A) (p : S) . part(p) ⟶ thinks(a, p) ⟶ thinks(a, space)) ⟶ (∀(a : A) . (∃(p : S) . part(p) ∧ thinks(a, p)) ⟶ thinks(a, space)) ∧ ¬(∃(a : A) (p : S) . part(p) ∧ thinks(a, p) ∧ ¬thinks(a, space))
 ~~~
 
-**范围**　同一并集关系也能从两域出发描述。集合条件本身未给出整体在表象上的优先性。
+**范围**　全体在表象上的优先性取自原段。把同一个空间放在量化各部分之前，使每个部分所依赖的全体保持同一。式中没有给心理活动排时间顺序。
+
+## 空间作为给定的无限量
+
+[AA IV 33](<https://www.korpora.org/Kant/aa04/033.html>)
+
+> Grenzenlosigkeit im Fortgange der Anschauung
+
+初版第五点先说空间被表象为给定的无限量。一尺和一肘尺共用的一般空间概念，单凭它还规定不了量。康德随即说，倘若直观的进展没有无界性，关系概念本身也不会带有这种无限性的原理。
 
 ### 0038
 
-校读　[`everyFiniteRestrictionExtends`](../../PhilosophyLean/KantCritiques.lean#L2836)
+概念与条件　[`noFinalSpatialBound`](../../PhilosophyLean/KantCritiques.lean#L2788)
 
-每个自然数都有比它大的自然数。把数字当作有限界，就可以逐次向外延长。
+若直观进展中达到的每一界限都可由另一可达界限越过，就没有一个可达界限使得所有可达界限都无法越过它。
 
 ~~~text
-∀(n : ℕ) . ∃(m : ℕ) . n < m
+∀(B : 𝒰) (bound : B → Prop) (beyond : B → B → Prop) . (∀(b : B) . bound(b) ⟶ (∃(c : B) . bound(c) ∧ beyond(c, b))) ⟶ ¬(∃(b : B) . bound(b) ∧ (∀(c : B) . bound(c) ⟶ ¬beyond(c, b)))
 ~~~
 
-**范围**　初版说空间被表象为给定的无限量。还能继续这一项比给定为一个整体弱，也没有写入空间区域。
+**范围**　取初版第五点末句的进展条件。开头所说整个空间作为无限量被给予，包含这里没有表达的给定性。
 
-## 空间判断所及的对象
+## 把外部现象这一条件收入主词
 
-[初版 A26–30，AA IV 33–35](<https://www.korpora.org/Kant/aa04/034.html>)
+[AA IV 33–34](<https://www.korpora.org/Kant/aa04/034.html>)
 
-> Bedingungen der Sinnlichkeit
+> Alle Dinge als äußere Erscheinungen
 
-空间对人的一切外部直观有效。颜色和味道也与感性相关，换了主体或感官状态，感受便可相异。康德据此限定把显象的性质归于对象的不同意义。
+康德把判断的限制加进主词概念，说一切东西作为外部现象都在空间中彼此并列。按这个主词来读，判断具有普遍效力。外部直观的形式由此对一切可能的外部经验具有客观效力。康德称之为空间的经验实在性。
 
 ### 0039
 
-反例　[`appearanceScopeDoesNotExpand`](../../PhilosophyLean/KantCritiques.lean#L2847)
+概念与条件　[`qualifyingOuterSubject`](../../PhilosophyLean/KantCritiques.lean#L2803)
 
-有一种二元解释，凡被列为显象的项都满足空间谓词，却并非域内每项都满足它。
+空间规定对外部现象普遍有效，按定义等于对任一项说，只要它作为外部现象被考察，就有空间规定。
 
 ~~~text
-∃(appearance, spatial : 𝔹 → Prop) . ValidFor(appearance, spatial) ∧ ¬(∀(x : 𝔹) . spatial(x))
+∀(X : 𝒰) (outer, spatial : X → Prop) . ValidFor(outer, spatial) ↔ (∀(x : X) . outer(x) ⟶ spatial(x))
 ~~~
 
-**范围**　形式结论不要求显象类非空，实际证明取了一个显象。也没有断言一切自在之物都不在空间中。
+**范围**　这里只展开受限的全称判断。「彼此并列」合记为一项空间规定，判定其效力所据的外感官学说见前文。
+
+### 0325
+
+推论　[`validityForOuterExperience`](../../PhilosophyLean/KantCritiques.lean#L2812)
+
+若空间判断对所有外部现象有效，而任一可能的外部经验所给的对象都作为外部现象被考察，空间判断就适用于每一次这样的经验所给的每一个对象。
+
+~~~text
+∀(X, E : 𝒰) (outer, spatial : X → Prop) (present : E → X → Prop) . ValidFor(outer, spatial) ⟶ (∀(e : E) (x : X) . present(e, x) ⟶ outer(x)) ⟶ (∀(e : E) (x : X) . present(e, x) ⟶ spatial(x))
+~~~
+
+**范围**　经验变量只取可能的外部经验。这里表达经验实在性的适用范围。康德还论述了抽去人的感性条件时空间的先验观念性，这一步须另据前文。
+
+## 玫瑰的颜色与外部直观的形式
+
+[AA IV 34–35](<https://www.korpora.org/Kant/aa04/035.html>)
+
+> jedem Auge in Ansehung der Farbe anders erscheinen
+
+酒的美味取决于品尝者的感官。玫瑰可以在不同人的眼里显出不同颜色。在这个例子里，玫瑰已经作为经验中的对象给出。康德指出，颜色差异只能说明感觉随主体而变，用它解释空间的先验观念性会漏掉使对象能在外部直观中被给予的条件。
 
 ### 0040
 
-例证　[`sensationVariationIsNotFormCondition`](../../PhilosophyLean/KantCritiques.lean#L2866)
+例证　[`roseColourByEye`](../../PhilosophyLean/KantCritiques.lean#L2822)
 
-能让两个外部实例同受一种形式规定，却只有其中一个具有指定颜色，于是对形式有效的全称判断不能照搬到该颜色上。
+若两位观察者看到同一朵玫瑰，所见颜色不同，就找不到一种颜色，使每位看到这朵玫瑰的人都见到它呈这种颜色。
 
 ~~~text
-∃(outer, form, colour : 𝔹 → Prop) . ValidFor(outer, form) ∧ (∃(x, y : 𝔹) . outer(x) ∧ outer(y) ∧ colour(x) ∧ ¬colour(y)) ∧ ¬ValidFor(outer, colour)
+∀(E, X, C : 𝒰) (sees : E → X → Prop) (colour : E → X → C) (rose : X) (a, b : E) . sees(a, rose) ⟶ sees(b, rose) ⟶ colour(a, rose) ≠ colour(b, rose) ⟶ ¬(∃(c : C) . (∀(e : E) . sees(e, rose) ⟶ colour(e, rose) = c))
 ~~~
 
-**范围**　这里把差别落实在实例上，没有写进感官、光照或主体的变化。不能据此独自推得空间的先天性。
+**范围**　原文说颜色可能随眼睛而异，故把差异置于条件中。固定的是经验中给出的同一朵玫瑰。推论止于所见颜色。
 
-## 借一条线说时间
+## 以向前延伸的线表示时间的相继
 
-[初版 A30–37，AA IV 36–40](<https://www.korpora.org/Kant/aa04/037.html>)
+[AA IV 37–38](<https://www.korpora.org/Kant/aa04/037.html>)
 
 > ins unendliche fortgehende Linie
 
-线的各部分可以同时在，时间的各部分却相继。用线来表现时间时必须记住这点差异。康德随后从表象作为内心状态的地位说明，为什么时间也间接适用于外部显象，并回应从变化的实在性提出的反驳。
+内直观不给出形状。为把时间的相继表示出来，康德用一条无限延伸的线，线上的杂多排成一维序列。他明说线的各部分同时存在，时间的各部分则总是相继。时间关系能在外直观中表达，又用来说明时间表象本身是直观。
+
+### 0042
+
+概念与条件　[`successionInLine`](../../PhilosophyLean/KantCritiques.lean#L2843)
+
+设用沿线的先后位置表示时间的先后，按这一次序排列的线段可以共在。那么，对每一对相继的时间部分，所画的对应部分既沿线有序，也在图上共在。
+
+~~~text
+∀(L, T : 𝒰) (before : T → T → Prop) (along, together : L → L → Prop) (draw : T → L) . (∀(s, t : T) . before(s, t) ⟶ along(draw(s), draw(t))) ⟶ (∀(p, q : L) . along(p, q) ⟶ together(p, q)) ⟶ (∀(s, t : T) . before(s, t) ⟶ along(draw(s), draw(t)) ∧ together(draw(s), draw(t)))
+~~~
+
+**范围**　时间和线用不同的类型。相继只说时间部分，共在只说线的部分。此处只写出次序的表示。
+
+## 外部现象间接服从时间条件
+
+[AA IV 38](<https://www.korpora.org/Kant/aa04/038.html>)
+
+> Bestimmungen des Gemüths
+
+即使表象以外物为对象，作为心灵的规定，它也属于内在状态。内在状态服从内直观的形式。时间直接制约内在现象，经由表象的这一归属也间接制约外部现象。
 
 ### 0041
 
-推论　[`outerIsAlsoTemporal`](../../PhilosophyLean/KantCritiques.lean#L2882)
+推论　[`outerIsAlsoTemporal`](../../PhilosophyLean/KantCritiques.lean#L2835)
 
-一项表象若既被给予又属外部，便同时具备时间与空间规定。时间经由被给予者属于内在状态而来，空间由外部形式条件而来。
+给定一项属于外部直观的表象，由它属于内在状态及内在状态服从时间形式可得时间规定，再由外感官的形式可得空间规定。
 
 ~~~text
 ∀(R : 𝒰) (s : Sensibility(R)) (x : R) . given(s, x) ⟶ outer(s, x) ⟶ temporal(s, x) ∧ spatial(s, x)
 ~~~
 
-**范围**　结论并未倒推所有在时间中的表象都是外部的。两条形式规则和内在状态规则都已列为前提。
+**范围**　给出表象、归入内在状态和两种形式条件分别由结构的字段表示。只有空间这一步用到外部直观的条件。
 
-### 0042
+## 一切东西作为现象都在时间中
 
-例证　[`lineAnalogyHasALimit`](../../PhilosophyLean/KantCritiques.lean#L2893)
+[AA IV 38–39](<https://www.korpora.org/Kant/aa04/038.html>)
 
-零与一按不同位置计为并存，按先后又有零在一前。倒过来仍是两个位置，却没有一在零前，故不能从并存普遍推出这个方向的相继。
+> alle Dinge als Erscheinungen
 
-~~~text
-Coexists(0, 1) ∧ Succeeds(0, 1) ∧ ¬Succeeds(1, 0) ∧ ¬(∀(i, j : ℕ) . Coexists(i, j) ⟶ Succeeds(i, j))
-~~~
-
-**范围**　模型把并存简化为指标不同，把先后写成小于。它不描述一条线自身的连续性。
+把考察的东西说成现象，亦即感性直观的对象，就把判断赖以成立的条件写进了主词。人类直观总是感性的，所以经验里不会有一个给出的对象不服从时间条件。
 
 ### 0043
 
-反例　[`temporalScopeDoesNotExpand`](../../PhilosophyLean/KantCritiques.lean#L2903)
+推论　[`timeInEveryExperience`](../../PhilosophyLean/KantCritiques.lean#L2855)
 
-可使每个显象都有时间规定，而在更大取值域中留下不具时间规定的一项。
+若经验中所给的对象都是感性直观的对象，而时间条件对所有感性直观的对象有效，那么它对经验中所给的对象普遍有效，其中没有一项例外。
 
 ~~~text
-∃(appearance, temporal : 𝔹 → Prop) . ValidFor(appearance, temporal) ∧ ¬(∀(x : 𝔹) . temporal(x))
+∀(X : 𝒰) (given, sensible, temporal : X → Prop) . (∀(x : X) . given(x) ⟶ sensible(x)) ⟶ ValidFor(sensible, temporal) ⟶ ValidFor(given, temporal) ∧ ¬(∃(x : X) . given(x) ∧ ¬temporal(x))
 ~~~
 
-**范围**　未由此证明时间离开人的感性后一定不存在。这里限制的是从一个全称判断走到另一个的推理。
+**范围**　讨论的是人的直观。经验实在性在这里按适用范围表达。
+
+## 从表象的更替说时间的实在性
+
+[AA IV 39–40](<https://www.korpora.org/Kant/aa04/039.html>)
+
+> Ich gebe das ganze Argument zu
+
+异议从自身表象的更替出发。既然变化实有，变化又只可能在时间中，时间便是实在的。康德接受这段推理，把这里的实在性说明为内直观的现实形式。接着他设想，若能离开这一感性条件直观自身，同样的规定在那种认识中就不会显作时间中的变化。
+
+### 0326
+
+推论　[`changeRequiresEmpiricalTime`](../../PhilosophyLean/KantCritiques.lean#L2868)
+
+若确有变化，又凡变化者都在时间中，就有某物在时间中。
+
+~~~text
+∀(X : 𝒰) (changes, temporal : X → Prop) . (∃(x : X) . changes(x)) ⟶ (∀(x : X) . changes(x) ⟶ temporal(x)) ⟶ (∃(x : X) . temporal(x))
+~~~
+
+**范围**　证明取发生变化的那一项为见证。这只写出异议中有变化者处于时间中的一步。康德对时间实在性的说明还涉及内直观的形式。
 
 ### 0044
 
-反例　[`changeDoesNotProveAbsoluteTime`](../../PhilosophyLean/KantCritiques.lean#L2920)
+推论　[`sameDeterminationWithoutTime`](../../PhilosophyLean/KantCritiques.lean#L2878)
 
-可同时满足确有变化、变化必在时间中、确有时间规定的实例，又令“绝对时间存在”不成立。
+若某一规定在我们的直观中显作变化，显作变化须在时间中被表象，并假定在另一种直观中这同一规定离开了时间条件，则它在我们的直观中有时间规定，在所假定的直观中不显作变化。
 
 ~~~text
-∃(changes, temporal : 𝔹 → Prop) (absolute : Prop) . (∃(x : 𝔹) . changes(x)) ∧ (∀(x : 𝔹) . changes(x) ⟶ temporal(x)) ∧ (∃(x : 𝔹) . temporal(x)) ∧ ¬absolute
+∀(D, I : 𝒰) (asChange, inTime : I → D → Prop) (d : D) (ours, other : I) . asChange(ours, d) ⟶ (∀(i : I) . asChange(i, d) ⟶ inTime(i, d)) ⟶ ¬inTime(other, d) ⟶ inTime(ours, d) ∧ ¬asChange(other, d)
 ~~~
 
-**范围**　绝对性只用一条另设的命题表示。若反对者给出从时间规定到绝对性的理由，就须把那一步也纳入检验。
+**范围**　前后固定同一规定。把康德的假设写在条件中，未肯定这种直观实际存在。
 
-## 运动还须有对可动者的知觉
+## 空间和时间的客观使用范围
 
-[初版 A38–41，AA IV 40–42](<https://www.korpora.org/Kant/aa04/042.html>)
+[AA IV 40–41](<https://www.korpora.org/Kant/aa04/041.html>)
 
-> die Zeit selbst verändert sich nicht
+> das Feld ihrer Gültigkeit
 
-应用于经验的原理有一定范围。康德在先验感性论末尾还说明，运动牵涉空间和时间，却仍需对可动者的知觉。说变化也要有在时间中变换规定的某物。
+康德说，从这两种感性直观的纯形式可以取得先天综合知识，数学中对空间及其关系的认识就是例子。由于两者是感性的条件，客观使用的范围也就限于现象。这个限制不损及经验认识的确定性。
 
 ### 0045
 
-反例　[`fieldValidityHasABoundary`](../../PhilosophyLean/KantCritiques.lean#L2931)
+推论　[`useWithinSensibility`](../../PhilosophyLean/KantCritiques.lean#L2887)
 
-可以使一条规律在每个显象上有效，仍在显象范围以外找到一个它不适用的项。
+若这两种形式的客观使用以感性的条件为前提，在这些条件下给出的是现象，则在现象范围之外没有这样的客观使用。
 
 ~~~text
-∃(appearance, law : 𝔹 → Prop) . ValidFor(appearance, law) ∧ (∃(x : 𝔹) . ¬appearance(x) ∧ ¬law(x))
+∀(X : 𝒰) (use, sensible, appearance : X → Prop) . (∀(x : X) . use(x) ⟶ sensible(x)) ⟶ (∀(x : X) . sensible(x) ⟶ appearance(x)) ⟶ (∀(x : X) . ¬appearance(x) ⟶ ¬use(x))
 ~~~
 
-**范围**　例子把范围外的失败写得比暂缓判断更强。它仅用来阻断从范围内普遍性到无限制普遍性的推论。
+**范围**　式中否定的是越出范围后的客观使用。没有给范围之外的对象指派某个空间谓词的真值。
+
+## 运动和变化所需的经验材料
+
+[AA IV 42](<https://www.korpora.org/Kant/aa04/042.html>)
+
+> die Zeit selbst verändert sich nicht
+
+运动虽把空间和时间合在一起，仍须知觉到某个可动者。变化也是时间中某物的变化，时间本身不发生变化。为此须知觉一个存在者及其各项规定的相继。康德据此把这两个概念排除在先验感性论的先天材料之外。
 
 ### 0046
 
-例证　[`pureFormsDoNotSupplyMotionOrChange`](../../PhilosophyLean/KantCritiques.lean#L2941)
+推论　[`motionAndChangeRequirePerception`](../../PhilosophyLean/KantCritiques.lean#L2895)
 
-可以让空间、时间谓词各有实例，运动和变化两项都无实例。
+若运动须知觉到可动者，变化须知觉到存在者及其相继的规定，这两种知觉又都提供经验材料，则无论表象运动还是表象变化都需要经验材料。
 
 ~~~text
-∃(spatial, temporal, moving, changing : 𝔹 → Prop) . (∃(x : 𝔹) . spatial(x)) ∧ (∃(x : 𝔹) . temporal(x)) ∧ ¬(∃(x : 𝔹) . moving(x)) ∧ ¬(∃(x : 𝔹) . changing(x))
+∀(X : 𝒰) (moves, changes, seenMovable, seenSuccession, empirical : X → Prop) . (∀(x : X) . moves(x) ⟶ seenMovable(x)) ⟶ (∀(x : X) . changes(x) ⟶ seenSuccession(x)) ⟶ (∀(x : X) . seenMovable(x) ∨ seenSuccession(x) ⟶ empirical(x)) ⟶ (∀(x : X) . moves(x) ∨ changes(x) ⟶ empirical(x))
 ~~~
 
-**范围**　定理甚至不要求前两项落在同一对象上。经验上须有可动者的理由来自对运动的分析，四个谓词本身彼此独立。
+**范围**　用两个谓词分别记所需知觉。结论只及这两种概念。
 
-## 直观的清晰程度与对象自身的性状
+## 直观的明晰和法权概念的分析
 
-[初版 A41 末至 A46，AA IV 43–45](<https://www.korpora.org/Kant/aa04/043.html>)
+[AA IV 43–44](<https://www.korpora.org/Kant/aa04/043.html>)
 
 > höchsten Grade der Deutlichkeit
 
-康德说，即使把直观澄清到最高程度，我们所能充分认识的仍是自己的直观方式。法权概念可以通过分析把已有的标志弄清楚，感觉所给的雨和虹却还须分清物理研究中的实在和先验考察中的显象。
+把直观澄清到最高程度，我们充分认识的仍是自己的直观方式。康德随后说明，在日常使用的法权概念中，纵然没有逐一意识到它的种种标志，思想中已包含精细分析能展开的一切内容。日常概念因此没有变成感性的表象。对物体的直观，即便完全明晰，所涉仍是物体怎样使我们受触动。
 
 ### 0047
 
-推论　[`clarificationLimit`](../../PhilosophyLean/KantCritiques.lean#L3225)
+推论　[`clarificationLimit`](../../PhilosophyLean/KantCritiques.lean#L3142)
 
-若同一份呈现不能定下一项断言，则把呈现送入任意固定的澄清函数，所得结果依旧不能定下它。
+若一项断言未由现有呈现决定，则把这些呈现交给任何固定的澄清函数，所得仍不能决定该断言。
 
 ~~~text
 ∀(W, E, D : 𝒰) (showing : W → E) (claim : W → Prop) . ¬OnEvidence(showing, claim) ⟶ (∀(clarify : E → D) . ¬OnEvidence(λ(w : W) . clarify(showing(w)), claim))
 ~~~
 
-**范围**　只许处理已有输入。添一次独立观察可能分开原先相同的情形，定理没有排除它。
+**范围**　把相同呈现下判断保持不变作为「决定」的条件。起初就不能决定是前提。证明只及不增加新材料的澄清。
 
 ### 0048
 
-例证　[`clarifyRight`](../../PhilosophyLean/KantCritiques.lean#L3235)
+例证　[`clarifyRight`](../../PhilosophyLean/KantCritiques.lean#L3152)
 
-若已经看清的标志都在原内容里，还有一个原有标志未看清，可把原有标志全列明。新清单包含从前所见，且严格多出一些。
+若已看清的标志都在概念内，还有原有标志未看清，就能列出一份与原内容相合的清单，保留已看清的标志并至少多列一项，列全原有标志。原清单没有列全。
 
 ~~~text
 ∀(M : 𝒰) (content, seen : M → Prop) . Explicit(content, seen) ⟶ (∃(m : M) . content(m) ∧ ¬seen(m)) ⟶ (∃(displayed : M → Prop) . Explicit(content, displayed) ∧ (∀(m : M) . seen(m) ⟶ displayed(m)) ∧ (∃(m : M) . displayed(m) ∧ ¬seen(m)) ∧ (∀(m : M) . content(m) ⟶ displayed(m))) ∧ ¬(∀(m : M) . content(m) ⟶ seen(m))
 ~~~
 
-**范围**　直接取整个内容作清单只给出一种存在性。法权概念能这样说明，还不能推出感性就是欠明晰的知性认识。
+**范围**　证明直接以原内容为完整清单。它只表示内容相同而明晰程度可异，未说明逐项分析的过程。
+
+## 太阳雨、虹和雨滴
+
+[AA IV 44–45](<https://www.korpora.org/Kant/aa04/044.html>)
+
+> den Regenbogen eine bloße Erscheinung
+
+在物理的意义上，把太阳雨中的虹说成显象，把雨说成事物本身，康德承认这种说法有根据。雨在一般经验中无论感官所处位置如何都这样被规定。转到表象同对象的先验关系上，连雨滴、雨滴的圆形和它们下落的空间都仍须在感性直观中说明。康德在这里明说先验对象依然不为我们所知。
 
 ### 0049
 
-例证　[`rainbow`](../../PhilosophyLean/KantCritiques.lean#L3250)
+概念与条件　[`rainAcrossPositions`](../../PhilosophyLean/KantCritiques.lean#L3165)
 
-在指定的有雨情形，换位置时第一项始终有雨，虹的显现却会变。把各位置所见全部交出，连同任意自然数精细度指标，仍定不下另一隐藏项。
+若各个感官位置对雨的规定都与某一位置相同，雨滴又是经验对象，经验对象都作为现象被考察，则任意两位置对雨的规定相同，雨滴也仍属现象。
 
 ~~~text
-∀(detail : (𝔹 → 𝔹 × 𝔹) → ℕ) . (∀(p : 𝔹) . π₁(shower(⟨true, false⟩, p)) = true) ∧ π₂(shower(⟨true, false⟩, true)) ≠ π₂(shower(⟨true, false⟩, false)) ∧ ¬OnEvidence(shower, λ(w : 𝔹 × 𝔹) . π₂(w) = true) ∧ ¬OnEvidence(λ(w : 𝔹 × 𝔹) . detail(shower(w)), λ(w : 𝔹 × 𝔹) . π₂(w) = true)
+∀(P, D, X : 𝒰) (rain : P → D) (atPoint : P) (drop : X) (empirical, appearance : X → Prop) . (∀(p : P) . rain(p) = rain(atPoint)) ⟶ empirical(drop) ⟶ (∀(x : X) . empirical(x) ⟶ appearance(x)) ⟶ (∀(p, q : P) . rain(p) = rain(q)) ∧ appearance(drop)
 ~~~
 
-**范围**　模型让隐藏项根本不进入呈现函数。康德允许物理学把雨称为事物本身，先验地考察时连雨滴的形状和空间也在显象之内。
+**范围**　前一结论用位置间的一致，后一结论用经验对象的归属。公式只取雨和雨滴，圆形与下落空间的说明留在原段中。
 
-## 两条直线与三条直线
+## 几何命题所凭的直观
 
-[初版 A46–49，AA IV 45–47](<https://www.korpora.org/Kant/aa04/046.html>)
+[AA IV 45–46](<https://www.korpora.org/Kant/aa04/045.html>)
 
-> aus drei geraden Linien
+> durch Begriffe oder durch Anschauungen
 
-康德请人试试只凭“直”和“二”推出两条直线围不成一个图形，再用三条直线试一次。几何的综合性、必然性和对外部对象的适用须各自交代。
+几何命题既综合又具有必然性。康德依次检查概念和直观各自的经验来源与先天来源。经验概念和经验直观都给不出这种必然性，单凭概念分析又不能扩充认识。他请读者只凭直线的概念与数二或数三，分别试着推出两直线不能围成图形、三直线能围成图形。构造图形须诉诸直观，所求的必然性又要求直观是先天的。
 
 ### 0050
 
-推论　[`geometricSource`](../../PhilosophyLean/KantCritiques.lean#L3262)
+推论　[`geometricSource`](../../PhilosophyLean/KantCritiques.lean#L3175)
 
-若四种来源穷尽，经验概念和经验直观都给不出严格效力，纯概念只能分析已有标志，而命题严格有效又添了原来没有的标志，就只剩纯直观可选。
+若来源限于经验概念、经验直观、纯概念和纯直观，经验的两项都不给出严格效力，单凭纯概念只能展开已有标志，而所求命题有严格效力并含有原来缺少的标志，那么它须凭借纯直观。
 
 ~~~text
 ∀(M : 𝒰) (marks : M → Prop) (newMark : M) (steps : List((M → Prop) → M → Prop)) . (∀(f : (M → Prop) → M → Prop) . f ∈ steps ⟶ (∀(d : M → Prop) . Fits(f(d), d))) ⟶ ¬marks(newMark) ⟶ (∀(empiricalConcept, empiricalIntuition, pureConcept, pureIntuition, strict : Prop) . empiricalConcept ∨ empiricalIntuition ∨ pureConcept ∨ pureIntuition ⟶ (empiricalConcept ∨ empiricalIntuition ⟶ ¬strict) ⟶ (pureConcept ⟶ strip(steps, marks, newMark)) ⟶ strict ⟶ pureIntuition)
 ~~~
 
-**范围**　排尽来源、限制纯概念的工作方式、承认几何有严格效力都是前提。排除其余三项并未独立论证这套分法。
+**范围**　对纯概念的限制写成有限次分析，每步只能取已有标志。来源列举的穷尽性和几何命题的严格效力均依原段作前提。
+
+## 两条和三条直线的作图条件
+
+[AA IV 45–46](<https://www.korpora.org/Kant/aa04/046.html>)
+
+> aus drei geraden Linien
+
+康德在这里谈能否围成图形。下面取图形的顶点和边，核查两边要共同连接同一对顶点、三边可以分别连接三对顶点的条件。用到的连线唯一性已经是几何条件。
 
 ### 0051
 
-推论　[`twoExcluded`](../../PhilosophyLean/KantCritiques.lean#L3296)
+推论　[`twoExcluded`](../../PhilosophyLean/KantCritiques.lean#L3209)
 
 若两个异点至多同在一条直线上，就不会有两条不同的直线都通过这两个点。
 
@@ -838,7 +970,7 @@ Coexists(0, 1) ∧ Succeeds(0, 1) ∧ ¬Succeeds(1, 0) ∧ ¬(∀(i, j : ℕ) . 
 
 ### 0052
 
-例证　[`triangularIncidence`](../../PhilosophyLean/KantCritiques.lean#L3307)
+例证　[`triangularIncidence`](../../PhilosophyLean/KantCritiques.lean#L3220)
 
 给定的三点连线表既满足至多一线的要求，又无两条边共用一对异端点，却能找到三条异边首尾连着三个异点。
 
@@ -848,53 +980,49 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 **范围**　这里证一组三边存在。没有说随意三线都能围成图形，也没有用关联表规定内外。
 
+## 三角形的构造与外部直观的对象
+
+[AA IV 46](<https://www.korpora.org/Kant/aa04/046.html>)
+
+> einen Triangel zu construiren
+
+康德进而谈在我们的直观中构造三角形所必需的规定何以也适用于对象。他要求直观形式的主观条件同时是外部直观的对象得以可能的普遍先天条件。这样，关于形式的先天综合判断才有其对象。
+
 ### 0053
 
-概念与条件　[`transferCriterion`](../../PhilosophyLean/KantCritiques.lean#L3322)
+辅助引理　[`transferCriterion`](../../PhilosophyLean/KantCritiques.lean#L3235)
 
-凡对所有可构造项成立的性质都能传到全部目标项，当且仅当每一个目标项本身都可构造。
+若对所有可构造项成立的每一个性质都适用于全部目标项，则每一目标项都可构造。反过来也成立。
 
 ~~~text
 ∀(X : 𝒰) (constructible, target : X → Prop) . Transfers(constructible, target) ↔ (∀(x : X) . target(x) ⟶ constructible(x))
 ~~~
 
-**范围**　回推时用“可构造”本身作待传递的性质。若只许选某些几何判断，未必还能这样代入。
+**范围**　这是对论证的加强检验。回推时用「可构造」本身作待传递的性质。康德谈的是几何构造所必需的规定。
 
 ### 0054
 
-反例　[`sharedLawLimit`](../../PhilosophyLean/KantCritiques.lean#L3327)
+推论　[`formOfConstructedTriangle`](../../PhilosophyLean/KantCritiques.lean#L3242)
 
-两类项可以有交集，同守一条并非处处成立的规律，仍不能把第一类的每条普遍性质都传给第二类。
-
-~~~text
-∃(c, t, p : 𝔹 × 𝔹 → Prop) . (∃(x : 𝔹 × 𝔹) . c(x) ∧ t(x)) ∧ (∃(x : 𝔹 × 𝔹) . ¬p(x)) ∧ (∀(x : 𝔹 × 𝔹) . c(x) ⟶ p(x)) ∧ (∀(x : 𝔹 × 𝔹) . t(x) ⟶ p(x)) ∧ ¬Transfers(c, t)
-~~~
-
-**范围**　共享选定规律与共享全部构造条件有别。空间形式凭什么是唯一解释、时间能否照推，还需原文其他理由。
-
-## 外在经验预设的空间表象
-
-[再版先验感性论 §2，AA III 52–53。参 A22–34、B §§4–6](<https://www.korpora.org/Kant/aa03/052.html>)
-
-> von äußeren Erfahrungen abgezogen
-
-把感觉关联到我之外并定位在别的东西旁边，已经要用到空间表象。康德说明时间时还要把外部表象也当作内在状态来考察。
-
-### 0055
-
-推论　[`forms`](../../PhilosophyLean/KantCritiques.lean#L270)
-
-任何被给予的表象都有时间规定。若它还是外部表象，就有空间规定。
+若每个作为外部直观对象的三角形都符合构造的形式条件，这一条件又蕴涵某项几何规定，则每个这样的三角形都具有这项规定。
 
 ~~~text
-∀(R : 𝒰) (s : Sensibility(R)) (x : R) . given(s, x) ⟶ Framed(s, x)
+∀(X : 𝒰) (outerTriangle, form, law : X → Prop) . (∀(x : X) . outerTriangle(x) ⟶ form(x)) ⟶ (∀(x : X) . form(x) ⟶ law(x)) ⟶ (∀(x : X) . outerTriangle(x) ⟶ law(x))
 ~~~
 
-**范围**　这里的两个结论分量不同，后一项带条件。感性结构并未规定非外部表象一概不能有空间性。
+**范围**　固定一项几何规定。共同形式条件取自原段，证明所用的是它对于对象和几何规定的两重关系。
+
+## 再版第二节中外部经验所预设的空间
+
+[AA III 52–53](<https://www.korpora.org/Kant/aa03/052.html>)
+
+> äußere Erfahrung ist selbst
+
+把感觉关联到我以外的东西，表象各项彼此处在不同位置，已经用到空间表象。康德由此否认空间表象是从外部经验借来的。他接着说明，可以设想其中没有对象，空间仍是外部现象得以可能的条件。
 
 ### 0056
 
-推论　[`noExtraction`](../../PhilosophyLean/KantCritiques.lean#L1398)
+推论　[`noExtraction`](../../PhilosophyLean/KantCritiques.lean#L1407)
 
 若根据的先后关系传递而不自返，且空间表象先于每一项外部经验，就找不到一项外部经验同时先于该表象。
 
@@ -906,127 +1034,171 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0057
 
-概念与条件　[`asymmetry`](../../PhilosophyLean/KantCritiques.lean#L276)
+概念与条件　[`asymmetry`](../../PhilosophyLean/KantCritiques.lean#L280)
 
-凡有对象就有相应形式，且能有形式而无对象，由此排除脱离形式的对象，并否定形式必带对象。
+若表象外部对象须有空间表象，又可表象空间而没有其中的对象，就不能表象外部对象而无空间，也不能由空间表象一概推出其中有对象。
 
 ~~~text
 ∀(W : 𝒰) (object, form : W → Prop) . (∀(w : W) . object(w) ⟶ form(w)) ⟶ (∃(w : W) . form(w) ∧ ¬object(w)) ⟶ ¬(∃(w : W) . object(w) ∧ ¬form(w)) ∧ ¬(∀(w : W) . form(w) ⟶ object(w))
 ~~~
 
-**范围**　这是对两项表象条件的展开。它不能直接说明何者发生在先，或形式怎样作用于材料。
+**范围**　这条通用引理写出两项表象条件的推论。第 36 条用于初版相应段落。
+
+## 同一物在同一地点的相继规定
+
+[AA III 59](<https://www.korpora.org/Kant/aa03/059.html>)
+
+> in einem und demselben Objecte
+
+再版第五节把运动说明为位置的变化。康德的例子是同一物在某地和不在该地。两项相反的规定能在同一物上相继出现。他以时间表象说明这种结合的可能性。
 
 ### 0058
 
-例证　[`clockInsufficient`](../../PhilosophyLean/KantCritiques.lean#L1418)
+概念与条件　[`changeOfPlace`](../../PhilosophyLean/KantCritiques.lean#L1429)
 
-保持第一个状态取假，第二状态可取真也可取假。两端都有状态这一点相同，是否发生改变却不同。
+若同一物在时刻 s 处于某地，在时刻 t 不在该地，则 s 和 t 有别，也没有任何一个时刻让它同时在该地又不在该地。
 
 ~~~text
-¬Settled(λ(x, x′ : 𝔹) . ⊤, λ(w : 𝔹) . changed(some(false), some(w)))
+∀(X, P, T : 𝒰) (atPlace : X → P → T → Prop) (x : X) (p : P) (s, t : T) . atPlace(x, p, s) ⟶ ¬atPlace(x, p, t) ⟶ s ≠ t ∧ ¬(∃(u : T) . atPlace(x, p, u) ∧ ¬atPlace(x, p, u))
 ~~~
 
-**范围**　代码用两个位置的异值表示变化，时间间隔和计时装置都未入式。若任一端缺值，也不按这一定义算变化。
+**范围**　固定对象和地点，取相继规定所需的异时性。两时刻的次序与时间直观的先天性未由此推出。
 
-## 感性给出对象，知性以概念思对象
+## 再版第六节中表象的时间条件
 
-[初版 A50–55，AA IV 47–50](<https://www.korpora.org/Kant/aa04/048.html>)
+[AA III 60](<https://www.korpora.org/Kant/aa03/060.html>)
+
+> zum innern Zustande gehören
+
+作为心灵的规定，所有表象都属于内在状态，因而服从时间形式。其中以外物为对象的表象还服从空间形式。
+
+### 0055
+
+推论　[`forms`](../../PhilosophyLean/KantCritiques.lean#L274)
+
+每个被给予的表象都服从时间形式。若是外部表象，还服从空间形式。
+
+~~~text
+∀(R : 𝒰) (s : Sensibility(R)) (x : R) . given(s, x) ⟶ Framed(s, x)
+~~~
+
+**范围**　对时间的推论用到表象属于内在状态，空间规定另取外部表象这一条件。
+
+## 直观与概念在认识中的联结
+
+[AA IV 47–48](<https://www.korpora.org/Kant/aa04/048.html>)
 
 > Anschauungen ohne Begriffe sind blind
 
-感性给出对象，知性以概念思它。二者须共同成就认识，各自的规则却须分开考察。再到逻辑一般，康德还区分了撇开对象差别与撇开人类运用知性的经验条件。
+接受印象，给出对象。借表象认识对象，就要思这个对象。康德因而要求给概念配上直观中的对象，也要把直观置于概念下。认识只能从这两种能力的联结产生。感性的规则和知性的规则还须分开考察。
 
 ### 0059
 
-推论　[`emptyOrBlind`](../../PhilosophyLean/KantCritiques.lean#L3344)
+推论　[`emptyOrBlind`](../../PhilosophyLean/KantCritiques.lean#L3254)
 
-若认识要求某一直观和某一概念相合，则没有直观、没有所思概念、或两者虽有却无一对相合，任一情形都排除认识。
+设认识须有给出的直观与所思概念相应。没有直观、没有所思概念、凡给出的直观都与所思概念不相应，这三种情形各自足以排除认识。
 
 ~~~text
 ∀(I, C : 𝒰) (given : I → Prop) (thought : C → Prop) (matchesObject : I → C → Prop) (cognition : Prop) . (cognition ⟶ Pairing(given, thought, matchesObject)) ⟶ (∀(i : I) . ¬given(i)) ∨ (∀(c : C) . ¬thought(c)) ∨ (∀(i : I) (c : C) . given(i) ⟶ thought(c) ⟶ ¬matchesObject(i, c)) ⟶ ¬cognition
 ~~~
 
-**范围**　三个否决条件可以重叠。找到了配对也未必有认识，且纯直观与纯概念各供什么形式未在这一句规定。
+**范围**　用配对表达原段要求的联结。配对在这里是必要条件。
 
 ### 0060
 
-例证　[`mismatch`](../../PhilosophyLean/KantCritiques.lean#L3356)
+概念与条件　[`correspondingIntuition`](../../PhilosophyLean/KantCritiques.lean#L3268)
 
-两点域里可以各有一项被给予、一项被思及，却没有能以同一项配对的直观和概念。
+有一项给出的直观与一个所思的概念相应，当且仅当有一个所思的概念可以找到相应的给定直观。
 
 ~~~text
-∃(g, t : 𝔹 → Prop) . (∃(i : 𝔹) . g(i)) ∧ (∃(c : 𝔹) . t(c)) ∧ ¬Pairing(g, t, Eq)
+∀(I, C : 𝒰) (given : I → Prop) (thought : C → Prop) (matchesObject : I → C → Prop) . Pairing(given, thought, matchesObject) ↔ (∃(c : C) . thought(c) ∧ (∃(i : I) . given(i) ∧ matchesObject(i, c)))
 ~~~
 
-**范围**　这里用相等代表吻合。一个概念能对多个直观对象适用的情形，须换成更宽的对应关系。
+**范围**　交换寻找两项的次序，保留同一配对关系。两种认识活动的具体过程未在式中展开。
+
+## 应用逻辑仍有一般性
+
+[AA IV 49–50](<https://www.korpora.org/Kant/aa04/049.html>)
+
+> angewandte Logik
+
+一般逻辑撇开对象种类。纯粹逻辑又不取经验原理。应用逻辑仍然是一般的，同时考察注意、疑惑和确信等主体条件怎样妨碍或促进知性的使用。这些条件只能由经验给出。
 
 ### 0061
 
-例证　[`appliedGeneral`](../../PhilosophyLean/KantCritiques.lean#L3367)
+概念与条件　[`applicationAndAttention`](../../PhilosophyLean/KantCritiques.lean#L3280)
 
-有的规则可任换对象却不能任换主体状态，另有规则可任换状态却不能任换对象。
+若规则不因对象种类改变而失去适用性，固定一种有利于使用知性的主体条件，在这一条件下换一个对象，规则仍适用，该条件仍在。
 
 ~~~text
-(∃(p : 𝔹 → 𝔹 → Prop) . IgnoresObjects(p) ∧ ¬IgnoresStates(p)) ∧ (∃(q : 𝔹 → 𝔹 → Prop) . IgnoresStates(q) ∧ ¬IgnoresObjects(q))
+∀(O, S : 𝒰) (rule : O → Prop) (facilitates : S → Prop) . (∀(x, y : O) . rule(x) ⟶ rule(y)) ⟶ (∀(x, y : O) (s : S) . rule(x) ∧ facilitates(s) ⟶ rule(y) ∧ facilitates(s))
 ~~~
 
-**范围**　一般逻辑仍可有应用的部分。把纯粹性的某一后果写成不随心理情形改变，尚未说明它的先天来源。
+**范围**　用合取记下规则适用和条件在场。只检验应用逻辑保留的对象一般性，未说明注意怎样促进判断。
 
-## 真理的名义解释与判准
+## 几何规定与先验认识
 
-[初版 A55–61，AA IV 51–54。第 63 条亦用于 A235–242](<https://www.korpora.org/Kant/aa04/052.html>)
+[AA IV 50–51](<https://www.korpora.org/Kant/aa04/051.html>)
 
-> Namenerklärung der Wahrheit
+> noch irgend eine geometrische Bestimmung
 
-康德先接受认识与对象符合这项名义解释。他追问，若把真理的内容撇开，能否仍然给出适用于所有认识的可靠标志？还应区分几何规定本身和研究这种先天认识怎样可能的先验工作。
+一般逻辑依知性运用表象的法则考察表象之间的关系，撇开表象的来源。康德随后限定「先验的」这个名称。空间以及关于空间的先天几何规定本身还不称为先验的。对这些表象的非经验来源及它们何以仍能先天地应用于经验对象的认识，才属于这里所说的先验考察。
 
 ### 0062
 
-反例　[`originInvisible`](../../PhilosophyLean/KantCritiques.lean#L3378)
+例证　[`geometricDetermination`](../../PhilosophyLean/KantCritiques.lean#L3288)
 
-让第一项标记所见的形式，第二项标记某一来源。同一形式可以对应两种来源，故只看第一项定不下第二项。
+取一项关于空间的几何规定。若它是先天的，本身却不属于先验认识，便不能把一切先天认识都称作先验认识。
 
 ~~~text
-¬OnEvidence(λ(w : 𝔹 × 𝔹) . π₁(w), λ(w : 𝔹 × 𝔹) . π₂(w) = true)
+∀(X : 𝒰) (aPriori, transcendental : X → Prop) (geometric : X) . aPriori(geometric) ⟶ ¬transcendental(geometric) ⟶ ¬(∀(x : X) . aPriori(x) ⟶ transcendental(x))
 ~~~
 
-**范围**　这是把两项任意配合的例子。它没有说明先验使用本身都越出了经验，也没有从几何形式推出其来源。
+**范围**　以康德所举的几何规定作见证。关于表象何以能先天地应用于经验对象的说明见上文。
+
+## 真理的名义解释与形式判准
+
+[AA IV 52–53](<https://www.korpora.org/Kant/aa04/052.html>)
+
+> Namenerklärung der Wahrheit
+
+康德接受认识与其对象相符合这项名义解释。一项认识仍可能对它所指的对象为假，纵然其中的内容适用于别的对象。要求一般判准撇开对象的差别，便撇开了这里要判定的关系。形式逻辑仍能排除与思维的一般规则冲突的判断。
 
 ### 0063
 
-概念与条件　[`formCriterionIff`](../../PhilosophyLean/KantCritiques.lean#L3388)
+辅助引理　[`formCriterionIff`](../../PhilosophyLean/KantCritiques.lean#L3300)
 
-存在只看形式便准确标明真假的谓词，恰好要求同形式判断真值相同。也可把同一条件用于问某个标志能否识别对象。
+存在一个只看形式就能准确判明真假的谓词，当且仅当同形式判断有相同的真值。
 
 ~~~text
 ∀(J, F : 𝒰) (form : J → F) (trueOf : J → Prop) . FormCriterion(form, trueOf) ↔ OnEvidence(form, trueOf)
 ~~~
 
-**范围**　从同形式保真推出判准存在时，准许直接问“有无这种形式的真判断”。未给可执行的判断法。A241 处若主词形式相同而持存有别，这种形式便不能识别持存者。
+**范围**　从同形式保真构造判准，所用谓词是存在具有这种形式的真判断。这个存在证明没有给出可执行的判定法。
 
 ### 0064
 
-例证　[`negativeTouchstone`](../../PhilosophyLean/KantCritiques.lean#L3405)
+推论　[`necessaryFormalTest`](../../PhilosophyLean/KantCritiques.lean#L3316)
 
-把符合规定为形式和内容两项都对，形式错足以排除符合，形式对仍能出错。任何只看形式且保证一旦通过就符合的检验，在此例中只能全部拒收。
+设与对象相符须合乎形式规则，又容许合乎这些规则却与对象不相符的判断。于是违背规则可以排除相符，合乎规则却不足以保证相符。
 
 ~~~text
-(∀(w : 𝔹 × 𝔹) . π₁(w) ≠ true ⟶ ¬agrees(w)) ∧ (∃(w : 𝔹 × 𝔹) . π₁(w) = true ∧ ¬agrees(w)) ∧ ¬FormCriterion(π₁, agrees) ∧ (∀(test : 𝔹 → Prop) . (∀(w : 𝔹 × 𝔹) . test(π₁(w)) ⟶ agrees(w)) ⟶ (∀(f : 𝔹) . ¬test(f)))
+∀(J : 𝒰) (agrees, lawful : J → Prop) . (∀(j : J) . agrees(j) ⟶ lawful(j)) ⟶ (∃(j : J) . lawful(j) ∧ ¬agrees(j)) ⟶ (∀(j : J) . ¬lawful(j) ⟶ ¬agrees(j)) ∧ ¬(∀(j : J) . lawful(j) ⟶ agrees(j))
 ~~~
 
-**范围**　每种形式都容许内容错误，这才逼出了空检验。康德用逻辑作消极检验，仍有排错的用处。
+**范围**　量词所及包括康德说的可能情形。这里只检验符合形式规则这一项标准。
 
-## 从分析已给的概念到考察概念的来源
+## 纯知性认识的应用须有对象
 
-[初版 A61–67，AA IV 54–58](<https://www.korpora.org/Kant/aa04/056.html>)
+[AA IV 54–55](<https://www.korpora.org/Kant/aa04/055.html>)
 
-> ihre Tafel vollständig
+> Gegenstände in der Anschauung gegeben
 
-把一般逻辑当成获取对象知识的工具会产生幻相。转入先验分析论，康德先要求分清来源、纯粹性和根本性，还要说明表为何齐全。分析一个已给的概念和考察知性本身怎样给出概念，任务也不同。
+先验逻辑把知性从自身提供的认识分出来。使用这种认识还须在直观中给出可供应用的对象。把先验分析论用作超出经验的普遍工具，便失去了提供这种材料的条件。
 
 ### 0065
 
-推论　[`noUnrestrictedUse`](../../PhilosophyLean/KantCritiques.lean#L3420)
+推论　[`noUnrestrictedUse`](../../PhilosophyLean/KantCritiques.lean#L3326)
 
 若概念有效就须指向对象，指向对象又要求有与该概念相合的直观已被给予，那么，只要有一个所思的概念同任何已给予的直观都不相合，就不能说凡所思的概念都有效。
 
@@ -1036,41 +1208,49 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 **范围**　存在这样一个概念是前提。此处不禁止在给定对象范围内使用逻辑规则。
 
+## 按知性本身的统一寻找纯知性概念
+
+[AA IV 56–58](<https://www.korpora.org/Kant/aa04/056.html>)
+
+> ihre Tafel vollständig
+
+康德要求概念纯粹、属于知性、是基本概念，整个表还须齐全。逐次搜集所得的总数不能保证完整。为此要从知性认识作为整体的理念得出划分，依系统联系规定各概念的位置。这就须分析知性能力本身，追溯概念在知性中的发生根据。
+
 ### 0066
 
-推论　[`completeBySlots`](../../PhilosophyLean/KantCritiques.lean#L3437)
+辅助引理　[`completeBySlots`](../../PhilosophyLean/KantCritiques.lean#L3343)
 
-若表中各项合格且各在本位，每一合格项有位可居，每个位置至多容一项合格者，则合格者恰好就是列入表中的项。
+若表中各项合格且各在其位，每一合格概念都能归入某个位置，而且每一位置至多容纳一个合格概念，则合格者恰好是表中各项。
 
 ~~~text
 ∀(X, Slot : 𝒰) (qualifies : X → Prop) (table : Slot → X) (placed : X → Slot → Prop) . (∀(k : Slot) . qualifies(table(k))) ⟶ (∀(k : Slot) . placed(table(k), k)) ⟶ (∀(x : X) . qualifies(x) ⟶ (∃(k : Slot) . placed(x, k))) ⟶ (∀(k : Slot) (x, y : X) . qualifies(x) ⟶ qualifies(y) ⟶ placed(x, k) ⟶ placed(y, k) ⟶ x = y) ⟶ (∀(x : X) . qualifies(x) ↔ (∃(k : Slot) . table(k) = x))
 ~~~
 
-**范围**　未要求同一项只能占一位。每个合格者必有位可居，本身已承担了很大一部分完整性要求。
+**范围**　每个合格概念都有位置可居是证明所需的涵盖条件。位置的唯一占用由模型另加。
 
 ### 0067
 
-反例　[`fullSlotsMayMiss`](../../PhilosophyLean/KantCritiques.lean#L3451)
+辅助引理　[`placeByPrinciple`](../../PhilosophyLean/KantCritiques.lean#L3359)
 
-两位置各有且只有一个在位项，仍可有第三个候选没上表。
+若把每个基本概念按原则分配到一处，从该处取回的正是这个概念，那么每个基本概念都列在表中，两个基本概念分得同一位置时便是同一个概念。
 
 ~~~text
-∃(table : 𝔹 → Option(𝔹)) (placed : Option(𝔹) → 𝔹 → Prop) . (∀(k : 𝔹) . placed(table(k), k)) ∧ (∀(k : 𝔹) (x, y : Option(𝔹)) . placed(x, k) ⟶ placed(y, k) ⟶ x = y) ∧ (∃(x : Option(𝔹)) . ¬(∃(k : 𝔹) . table(k) = x))
+∀(X, S : 𝒰) (basic : X → Prop) (place : X → S) (table : S → X) . (∀(x : X) . basic(x) ⟶ table(place(x)) = x) ⟶ (∀(x : X) . basic(x) ⟶ (∃(s : S) . table(s) = x)) ∧ (∀(x, y : X) . basic(x) ⟶ basic(y) ⟶ place(x) = place(y) ⟶ x = y)
 ~~~
 
-**范围**　候选域用两种已有取值再添一个空值构成。抽象的漏项展示表格填满仍须论证位置足够，未指出范畴表实际漏了哪一类。
+**范围**　用回取条件说明涵盖和位置的唯一占用。康德在此提出依原则寻求完整性的要求，还没有在本段列出全部位置。
 
-## 在关于金属的判断中使用物体概念
+## 金属通过物体概念被认识
 
-[初版 A67–69，AA IV 58–59](<https://www.korpora.org/Kant/aa04/059.html>)
+[AA IV 58–59](<https://www.korpora.org/Kant/aa04/059.html>)
 
 > z. B. Metall
 
-一个概念能在判断中作谓词，联系许多可能表象。康德举物体概念为例，金属可以通过这个概念得到认识。下例只取物体的某一规定也适用于金属这一步。
+概念借另一表象而关联对象。学院版写一切物体都可分，可分者这个概念在这个判断中用于物体概念，物体概念又关联遇到的现象。康德接着说，金属可以借物体概念被认识。把相邻两处连起来，就可以列出谓词经由物体概念用于金属的步骤。
 
 ### 0068
 
-推论　[`mediatedPredication`](../../PhilosophyLean/KantCritiques.lean#L3462)
+推论　[`mediatedPredication`](../../PhilosophyLean/KantCritiques.lean#L3369)
 
 若凡金属都是物体，凡物体都有某规定，则凡金属都有该规定。
 
@@ -1078,39 +1258,39 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 ∀(X : 𝒰) (metal, body, predicate : X → Prop) . (∀(x : X) . metal(x) ⟶ body(x)) ⟶ (∀(x : X) . body(x) ⟶ predicate(x)) ⟶ (∀(x : X) . metal(x) ⟶ predicate(x))
 ~~~
 
-**范围**　范畴关系在这里缩成外延包含。不能据此证明知性的每一种活动都可归到判断。
+**范围**　把相邻两处例子连成一次推演，只保留谓词适用范围的包含关系。
 
-## 从“可变”到“可分”的版本差异
+## 两版印本与学院版所印的谓词
 
-[里加 1781 年初印 A68，影印第 100 页。对读 AA IV 58–59、III 85–86](<https://archive.org/download/00073694bsb/00073694bsb_text.pdf#page=100>)
+[AA IV 58–59, III 85–86](<https://www.korpora.org/Kant/aa04/058.html>)
 
-> alle Cörper sind veränderlich
+> alle Körper sind theilbar
 
-初印这句先举“所有物体都可变”，接着说到“可分者”的概念。1787 年再版 B93（巴伐利亚州立图书馆藏，数字本 10702868bsb 第 141 页）也如此，和项目所用再版电子转录相符。学院版两卷却都先写 theilbar，后接 Theilbaren。上一条让同一谓词贯穿，本条按两版印本的两种谓词分开检验。
+1781 年印本 A68 和 1787 年印本 B93 先作 veränderlich，后接 Theilbaren。学院版两卷的前一处都作 theilbar。对照两种文字时，依各自的前提把谓词传给金属，便能辨清每一步用到的是哪一个词。
 
 ### 0069
 
-反例　[`changeabilityGap`](../../PhilosophyLean/KantCritiques.lean#L3467)
+校读　[`predicatesInTwoReadings`](../../PhilosophyLean/KantCritiques.lean#L3377)
 
-可以有金属，金属都是物体，物体都可变，金属也都可变，却并非每种金属都可分。
+若凡金属都是物体，则用物体皆可变这一前提可得金属皆可变，用物体皆可分这一前提可得金属皆可分。
 
 ~~~text
-∃(metal, body, changeable, divisible : 𝔹 → Prop) . (∃(x : 𝔹) . metal(x)) ∧ (∀(x : 𝔹) . metal(x) ⟶ body(x)) ∧ (∀(x : 𝔹) . body(x) ⟶ changeable(x)) ∧ (∀(x : 𝔹) . metal(x) ⟶ changeable(x)) ∧ ¬(∀(x : 𝔹) . metal(x) ⟶ divisible(x))
+∀(X : 𝒰) (metal, body, changeable, divisible : X → Prop) . (∀(x : X) . metal(x) ⟶ body(x)) ⟶ ((∀(x : X) . body(x) ⟶ changeable(x)) ⟶ (∀(x : X) . metal(x) ⟶ changeable(x))) ∧ ((∀(x : X) . body(x) ⟶ divisible(x)) ⟶ (∀(x : X) . metal(x) ⟶ divisible(x)))
 ~~~
 
-**范围**　这是缺少连接两个谓词的前提时的逻辑反例。没有提出真有不可分金属的物理主张，也无需据此推测换词是否出自康德本意。
+**范围**　分别列出两种读法的条件。没有从可变推出可分，也没有据此判定换词的原因。
 
-## 单称判断在推论和判断表中的位置
+## 单称判断在推论中和在判断表中的位置
 
-[初版 A70–71，AA IV 60–61](<https://www.korpora.org/Kant/aa04/060.html>)
+[AA IV 60–61](<https://www.korpora.org/Kant/aa04/060.html>)
 
-> ohne Ausnahme
+> iudicium singulare
 
-单称判断把谓词给予主词时，不能只对它所含的一些适用，另一些例外。推论中就此可同全称判断一样使用。比较认识的量时，一个与无定数的多个又有别。
+康德说，就判断在推论中的使用而言，单称判断可以同全称判断一样处理，因为谓词适用于主词而无例外。把判断作为认识来比较量时，单称判断与普遍判断有别，在完整的判断表中应占自己的位置。
 
 ### 0070
 
-概念与条件　[`singularUse`](../../PhilosophyLean/KantCritiques.lean#L3481)
+概念与条件　[`singularUse`](../../PhilosophyLean/KantCritiques.lean#L3386)
 
 对任何给定的 a，说凡等于 a 的对象都有性质 p，同直接说 a 有 p 等价。
 
@@ -1122,47 +1302,47 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0071
 
-例证　[`singularSize`](../../PhilosophyLean/KantCritiques.lean#L3485)
+辅助引理　[`singularRange`](../../PhilosophyLean/KantCritiques.lean#L3393)
 
-只要等于零就等于零，对每个自然数都成立。去掉范围限制，说每一个数都等于零就不成立。
+若 a 在所论范围内且有某谓词，又有范围内一项不具这个谓词，则凡等于 a 者都在所论范围内且具该谓词，却不能说所论范围内各项都具该谓词。
 
 ~~~text
-(∀(x : ℕ) . x = 0 ⟶ x = 0) ∧ ¬(∀(x : ℕ) . x = 0)
+∀(X : 𝒰) (a : X) (domain, pred : X → Prop) . domain(a) ⟶ pred(a) ⟶ (∃(x : X) . domain(x) ∧ ¬pred(x)) ⟶ (∀(x : X) . x = a ⟶ domain(x) ∧ pred(x)) ∧ ¬(∀(x : X) . domain(x) ⟶ pred(x))
 ~~~
 
-**范围**　单称可按全称使用不消除范围的差别。这也不要求每个全称主词的外延都有无穷多个成员。
+**范围**　另给一项不满足谓词的条件，用来检验主词范围改变对推论的影响。没有给普遍判断规定数值大小。
 
-## “灵魂不死”的否定判断与无限判断
+## 灵魂与不死者的范围
 
-[初版 A71–73，影印第 104 页。参 AA IV 61](<https://archive.org/download/00073694bsb/00073694bsb_text.pdf#page=104>)
+[AA IV 61–62](<https://www.korpora.org/Kant/aa04/061.html>)
 
-> nicht sterblich
+> unbeschränkten Umfang der nichtsterbenden Wesen
 
-初印本两处的字词相同。说明文字先谈否定判断可以挡住一项错误，继而谈通过否定性谓词作肯定判断，将灵魂放进剩下的广大范围。下面用数列观察这样一次排除能给出多少进一步规定。
+康德依判断的作用来说明，一处否定灵魂可死，另一处把灵魂放入不死者的范围。后一判断的形式是肯定的。就认识的内容说，从一切可能存在者中去掉可死者，余下的范围仍可继续划分，对灵魂本身的概念并未增加积极规定。
 
 ### 0072
 
-例证　[`exclusionLimit`](../../PhilosophyLean/KantCritiques.lean#L3492)
+概念与条件　[`soulInRemainder`](../../PhilosophyLean/KantCritiques.lean#L3404)
 
-划去任一有限初段，余下部分总能越过任给的数界。还可找到一个性质，让余部有的项符合，有的项不符合。
+若余域恰由可能存在者中不死者构成，又取灵魂为可能存在者，那么否定灵魂可死与把灵魂列入余域在外延上等值。
 
 ~~~text
-∀(cut : ℕ) . (∀(n : ℕ) . ∃(k : ℕ) . n < k ∧ cut < k) ∧ (∃(p : ℕ → Prop) . (∃(i : ℕ) . cut < i ∧ p(i)) ∧ (∃(j : ℕ) . cut < j ∧ ¬p(j)))
+∀(X : 𝒰) (possible, mortal, remaining : X → Prop) (soul : X) . (∀(x : X) . remaining(x) ↔ possible(x) ∧ ¬mortal(x)) ⟶ possible(soul) ⟶ (¬mortal(soul) ↔ remaining(soul))
 ~~~
 
-**范围**　后一个存在断言没有说任取一种性质都会分化，也没有把全部可能存在者排成自然数序列。
+**范围**　式中只核对外延。否定一个谓词和肯定一个否定谓词在判断活动中的差别，以及余域仍可细分，见原段。
 
-## 假言判断与选言判断所断定的联系
+## 假言判断中被断定的联系
 
-[初版 A73–76，AA IV 62–63](<https://www.korpora.org/Kant/aa04/062.html>)
+[AA IV 62–63](<https://www.korpora.org/Kant/aa04/062.html>)
 
-> vollkommene Gerechtigkeit
+> Es ist nur die Consequenz
 
-「如果有完满正义，便会……」断言后件随前件而来。说世界或出自盲目偶然，或出自内在必然性，或出自外因，则将几项认识置于同一范围，各占一部，合起来穷尽这一范围。康德随后借例子谈一项判断在思维中被怎样采纳。
+康德写道，若有完善的正义，顽固作恶者就会受罚。这个判断思的是两命题之间的后承关系。是否确有完善的正义，顽固作恶者是否确已受罚，在这句话里都尚未决定。
 
 ### 0073
 
-概念与条件　[`conditionalForce`](../../PhilosophyLean/KantCritiques.lean#L3502)
+概念与条件　[`conditionalForce`](../../PhilosophyLean/KantCritiques.lean#L3412)
 
 给出“若 p 则 q”，再给 p 就能得 q。若只给这层联系，没有一个普遍有效的办法总能取出 p，也没有一个总能取出 q。
 
@@ -1172,53 +1352,69 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 **范围**　否定的是两种无条件的通用规则。具体某一前件或后件可能另有证明。蕴涵式也省去了根据的说明。
 
+## 选言各支的排斥和共同组成
+
+[AA IV 62](<https://www.korpora.org/Kant/aa04/062.html>)
+
+> Jeder dieser Sätze
+
+谈到世界的存在，康德列出盲目的偶然、内在必然性、外在原因三支。每支占可能认识的一部分，彼此排斥，共同充满所划分的范围。从其中一支除去，就要归入其余某一支。
+
 ### 0074
 
-推论　[`disjunctiveSphere`](../../PhilosophyLean/KantCritiques.lean#L3509)
+推论　[`disjunctiveSphere`](../../PhilosophyLean/KantCritiques.lean#L3419)
 
-设至少有一支成立，成立的支彼此相同，又能判定支是否相同。否定指定支等于有别支成立，肯定它等于其余各支都不成立。
+设至少有一支成立，成立的支必相同，又能判定支是否相同。则否定指定支等于有别支成立，肯定它等于其余各支都不成立。
 
 ~~~text
 ∀(J : 𝒰) (inst : DecidableEq(J)) (holds : J → Prop) . (∃(i : J) . holds(i)) ⟶ (∀(i, j : J) . holds(i) ⟶ holds(j) ⟶ i = j) ⟶ (∀(k : J) . (¬holds(k) ↔ (∃(j : J) . holds(j) ∧ j ≠ k)) ∧ (holds(k) ↔ (∀(j : J) . j ≠ k ⟶ ¬holds(j))))
 ~~~
 
-**范围**　不要求分支只有三项。世界来源的三个提案是否真的无遗漏、无重叠，还得逐个考察。
+**范围**　把选言各支的穷尽与互斥当作前提，保留康德在这里给出的划分形式。
+
+## 假言推论中同一前件的两次出现
+
+[AA IV 63](<https://www.korpora.org/Kant/aa04/063.html>)
+
+> im Untersatze assertorisch
+
+在假言推论的大前提里，前件只作或然的考虑，小前提才把它断定为真。康德以这个例子说明判断的模态。他所说的逻辑可能性是可以把一个命题暂时接纳到知性中。必然判断还要求命题由知性的法则本身规定。
 
 ### 0075
 
-例证　[`forceChanges`](../../PhilosophyLean/KantCritiques.lean#L3535)
+概念与条件　[`assertoricMinor`](../../PhilosophyLean/KantCritiques.lean#L3437)
 
-若一命题此处真而彼处假，在彼处仍可姑且考虑却不能依此断定。在此处可断定又达不到各处都要求的程度。
+设一项后承关系把前件和后件都交给知性考虑，并且允许在断定前件后断定后件。则在给定的后承关系中两项都被考虑，若再断定前件就可断定后件。
 
 ~~~text
-∀(W : 𝒰) (here, other : W) (p : W → Prop) . p(here) ⟶ ¬p(other) ⟶ commitment(other, p, entertain) ∧ ¬commitment(other, p, assert) ∧ commitment(here, p, assert) ∧ ¬commitment(here, p, require)
+∀(P : 𝒰) (considered, asserted : P → Prop) (consequence : P → P → Prop) (a, b : P) . (∀(x, y : P) . consequence(x, y) ⟶ considered(x) ∧ considered(y)) ⟶ (∀(x, y : P) . consequence(x, y) ⟶ asserted(x) ⟶ asserted(y)) ⟶ consequence(a, b) ⟶ considered(a) ∧ considered(b) ∧ (asserted(a) ⟶ asserted(b))
 ~~~
 
-**范围**　模型把姑且考虑一律放行，断定按当地真值算，必然按处处真算。康德谈的是判断对思维所具的效力，这三项替代有各自限度。
+**范围**　把大前提中前件的或然使用与小前提中前件的实然使用分列。由前件推到后件的规则另列作前提，未形式化必然判断。
 
-## 在十进位的计数中追踪综合
+## 按十进位这一共同根据计数
 
-[初版 A76–79，AA IV 64–65](<https://www.korpora.org/Kant/aa04/065.html>)
+[AA IV 64–65](<https://www.korpora.org/Kant/aa04/065.html>)
 
 > der Dekadik
 
-康德先谈把杂多逐一经历、收摄并联结起来，再用按共同统一根据计数作例。想象力承担综合，知性把综合带到概念之下。数位的记录可以精确说明例中同一规则怎样反复使用。
+逐一经过、收摄并联结杂多，康德把这个活动称为综合。综合出自想象力，知性使综合归于概念。他用较大的数来说明依概念进行的综合，计数时依照同一个统一根据，如十进位制。这里用整十的组数和余数记录每一步。
 
 ### 0076
 
-推论　[`carryStep`](../../PhilosophyLean/KantCritiques.lean#L3552)
+推论　[`carryStep`](../../PhilosophyLean/KantCritiques.lean#L3456)
 
-把记录读作十位组数和个位余数。若原余数小于十，计一次总量恰增一，新的余数仍小于十。
+若原来个位的余数小于十，计一次总量增一，新的余数仍小于十。
 
 ~~~text
 ∀(p : ℕ × ℕ) . π₂(p) < 10 ⟶ amount(countOne(p)) = amount(p) + 1 ∧ π₂(countOne(p)) < 10
 ~~~
 
-**范围**　十位组数可任意大，不是一个只能写一位的数字。进位规则由定义给出。
+**范围**　整十的组数可任意大。具体进位操作由模型给出。
 
 ### 0077
 
-推论　[`groupingPreserves`](../../PhilosophyLean/KantCritiques.lean#L3565)
+推论　[`groupingPreserves`](../../PhilosophyLean/KantCritiques.lean#L3469)
 
 从余数合规的记录出发，计任意 n 次，总量增加 n，余数仍合规。
 
@@ -1230,7 +1426,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0078
 
-推论　[`groupingIndependent`](../../PhilosophyLean/KantCritiques.lean#L3573)
+推论　[`groupingIndependent`](../../PhilosophyLean/KantCritiques.lean#L3477)
 
 先数 u 步再数 v 步，所得整份记录等于一次数 u 加 v 步。
 
@@ -1240,17 +1436,17 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 **范围**　此项连初态余数小于十也不需要，因为比较的是同一递推怎样分段。若要把记录解释为规范十进制，仍要检查初态。
 
-## 判断表与范畴表所据的统一机能
+## 同一机能给予判断和综合以统一
 
-[初版 A79–83，AA IV 65–67](<https://www.korpora.org/Kant/aa04/065.html>)
+[AA IV 65–66](<https://www.korpora.org/Kant/aa04/065.html>)
 
 > Dieselbe Function
 
-康德说，给判断中不同表象以统一的同一机能，也给直观中杂多表象的综合以统一。他据此排列范畴。下文检验两张表的位置能否往返，再查配法的唯一性。即使两项都成立，统一机能的同一性仍须另证。
+康德说，同一机能给判断中的不同表象以统一，也给一个直观中不同表象的综合以统一。将后一种统一普遍地表达出来，就叫纯知性概念。他据此逐项列出与判断的逻辑机能相应的范畴。
 
 ### 0079
 
-推论　[`coordinatedActs`](../../PhilosophyLean/KantCritiques.lean#L3617)
+推论　[`coordinatedActs`](../../PhilosophyLean/KantCritiques.lean#L3517)
 
 若每次判断与综合用同一机能，且综合时相应范畴已经适用，则认出某次判断的机能就能推出对应范畴在该次适用。
 
@@ -1262,115 +1458,131 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 ### 0080
 
-概念与条件　[`tableCheck`](../../PhilosophyLean/KantCritiques.lean#L3599)
+概念与条件　[`tableCheck`](../../PhilosophyLean/KantCritiques.lean#L3501)
 
-依给定顺序，十二个判断机能各映到一个范畴，再按逆表都回到原位。换从范畴起步也一样。
+从任一判断机能查到所配范畴，再由范畴反查，回到该判断机能。任取范畴沿相反次序查表也回到原处。
 
 ~~~text
 Mirrors(category, rowOf)
 ~~~
 
-**范围**　关系和模态栏用代表名缩写成对术语。形式往返不能说明量的三项为什么须按这个次序对应。
+**范围**　核对两表十二项的编排。第 79 条所用的机能同一来自原文论证。
 
 ### 0081
 
-反例　[`matchingGap`](../../PhilosophyLean/KantCritiques.lean#L3607)
+校读　[`relationRows`](../../PhilosophyLean/KantCritiques.lean#L3509)
 
-原表可以往返。将因果和共同体交换，再相应改逆表，也能往返，却给假言判断配上不同范畴。
+依两表关系一栏的次序，直言判断对应依存与自存，假言判断对应因果与依赖，选言判断对应共同体即交互作用。
 
 ~~~text
-Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category(f)), λ(c : Category) . rowOf(permuteRelation(c))) ∧ permuteRelation(category(hypothetical)) ≠ category(hypothetical)
+category(categorical) = substance ∧ category(hypothetical) = causality ∧ category(disjunctive) = community
 ~~~
 
-**范围**　交换发生在关系栏内部，连分组也没变。反例针对仅据表格结构决定配对的办法，仍容许另有内容上的理由。
+**范围**　程序中每项用简名记载。这里只核配列。
+
+## 从范畴派生的概念
+
+[AA IV 67](<https://www.korpora.org/Kant/aa04/067.html>)
+
+> Stammbegriffe
+
+康德称范畴为纯知性的根本概念。这些概念同纯感性的样式结合，或者彼此结合，便有许多派生概念。他认为在完整体系中应当列举这些派生概念，在这篇批判中只需说明这一点。
 
 ### 0082
 
-推论　[`rootTraced`](../../PhilosophyLean/KantCritiques.lean#L3638)
+推论　[`rootTraced`](../../PhilosophyLean/KantCritiques.lean#L3538)
 
-若一种派生构造只能从范畴开始，添感性方式或合并两项，则每个有限构造至少能追出一个根，这个根有相应的判断机能。
+若派生过程从范畴起步，每步添加一种感性样式或合并两项，那么从每个有限构造至少能追溯到一个根本范畴及其相应判断机能。
 
 ~~~text
 ∀(Mode : 𝒰) (p : Branch(Mode)) . ∃(f : Function) . HasRoot(category(f), p)
 ~~~
 
-**范围**　合并时只须取其中一个根，未说根唯一。对其他候选是否也可如此生成，康德关于亚里士多德的批评仍须另看。
+**范围**　合并时只取一支即可。结论没有要求根唯一，也没有穷举实际的派生概念。
 
-## 事实问题与权利问题
+## 法学用语「演绎」及其在此处的用途
 
-[初版 A84–88，AA IV 68–71](<https://www.korpora.org/Kant/aa04/068.html>)
+[AA IV 68–69](<https://www.korpora.org/Kant/aa04/068.html>)
 
 > quid iuris
 
-法学家分开所争事实和权利根据，称证明权限或权利主张的程序为演绎。康德借此说明，追溯纯概念出现的经验契机，尚未论证它对对象的效力。几何学径自在纯直观中构造对象，纯知性概念的使用则急需这种演绎。
+法学家把争讼中的权利问题和事实问题分开。两者都要求证明，前一种证明称为演绎。康德借这个用语说明纯概念的先天使用须有证明。经验演绎追溯概念通过经验和反思而获得的事实。先验演绎说明概念能够先天地关联对象。
 
 ### 0083
 
-反例　[`possessionLimit`](../../PhilosophyLean/KantCritiques.lean#L3652)
+概念与条件　[`empiricalAcquisition`](../../PhilosophyLean/KantCritiques.lean#L3551)
 
-对任给的有限使用记录，都可配两种许可范围，先前各次全部获准，往后则一种全部许可，另一种并非处处许可。
+设经验说明可以证成取得概念的事实，而主张纯粹使用须有演绎。若某概念兼有这种来历说明和纯粹使用的主张，则取得的事实已获说明，对纯粹使用的演绎要求也适用。
 
 ~~~text
-∀(n : ℕ) . ∃(a, b : ℕ → Prop) . Supports(n, a) ∧ Supports(n, b) ∧ (∀(i : ℕ) . i ≤ n ⟶ (a(i) ↔ b(i))) ∧ (∀(i : ℕ) . a(i)) ∧ ¬(∀(i : ℕ) . b(i))
+∀(C : 𝒰) (acquired, account, pureUse, needsDeduction : C → Prop) . (∀(c : C) . account(c) ⟶ acquired(c)) ⟶ (∀(c : C) . pureUse(c) ⟶ needsDeduction(c)) ⟶ (∀(c : C) . account(c) ∧ pureUse(c) ⟶ acquired(c) ∧ needsDeduction(c))
 ~~~
 
-**范围**　这给出经验记录的限度。概念是否有先天资格还需论证，不能把先前一直使用当作这种资格的定义。
+**范围**　以条件句分别记两项说明的对象。没有指定某一纯概念起源于经验。
+
+## 几何学在纯直观中给出对象
+
+[AA IV 69–71](<https://www.korpora.org/Kant/aa04/070.html>)
+
+> die Geometrie
+
+几何学使用空间概念时限于外感官的世界。它以先天直观为根据，能在直观里给出自己的对象。纯知性概念就其自身而言未包含感性的条件，不能这样展示一个先于经验给出的对象。康德由此说明考察其客观效力与使用界限的迫切性。
 
 ### 0084
 
-例证　[`soleRouteIsNotDemand`](../../PhilosophyLean/KantCritiques.lean#L3662)
+概念与条件　[`pureConceptDeduction`](../../PhilosophyLean/KantCritiques.lean#L3560)
 
-可把真假两项中的“真”设为唯一合格途径，并在“真”这一项要求演绎，在“假”这一项不要求。
+若证成一个概念的纯粹使用须说明它如何先天地关联对象，那么对这项使用，缺少此项说明就还没有完成证成。
 
 ~~~text
-∃(legal, required : 𝔹 → Prop) . (∃(k : 𝔹) . legal(k)) ∧ (∀(k : 𝔹) . legal(k) ⟶ k = true) ∧ required(true) ∧ ¬required(false)
+∀(C : 𝒰) (pureUse, justified, relatesAPriori : C → Prop) . (∀(c : C) . pureUse(c) ⟶ justified(c) ⟶ relatesAPriori(c)) ⟶ (∀(c : C) . pureUse(c) ⟶ ¬relatesAPriori(c) ⟶ ¬justified(c))
 ~~~
 
-**范围**　将途径和场合压在同一个二元域上。它只分开“若要证明，能用什么”和“什么时候必须证明”，未判定几何学的实际地位。
+**范围**　把先天关联解释为演绎须说明的内容。几何学如何给出对象用来说明纯知性概念遇到的特殊困难。
 
-## 规整的相随与原因概念
+## 原因概念中结果依规则必然随出
 
-[初版 A89–92，AA IV 71–73。第 86 条另参《判断力批判》§66](<https://www.korpora.org/Kant/aa04/072.html>)
+[AA IV 71–73](<https://www.korpora.org/Kant/aa04/072.html>)
 
-> Regelmäßigkeit der Erscheinungen
+> nach einer schlechthin allgemeinen Regel
 
-假设显象的杂多不容知性在其中找到统一，范畴就无从用来规定对象。经验中经常见到规整的相随，又给不出原因概念所含的必然性。从某种 A 出发，另一个 B 须依一条完全普遍的规则随之而来。
+康德说，原因概念要求 A 使另一项 B 必然地依一条完全普遍的规则随出。现象确实提供许多场合，使我们得以建立通常如此的规则。从归纳取得的只是比较的普遍性。结果由原因所设定，这一规定没有从经常相随的叙述中取得。
 
 ### 0085
 
-反例　[`narrowCause`](../../PhilosophyLean/KantCritiques.lean#L3674)
+概念与条件　[`followingUnderRule`](../../PhilosophyLean/KantCritiques.lean#L3570)
 
-在两个坐标可以独立取值的情形中，只用第一项的规则判不准第二项。让规则取用整份记录就存在准确的判准。
+若依规则有 A 必有随之而来的 B，则每个有 A 的情形都有 B，也就没有 A 出现而 B 不随出的情形。
 
 ~~~text
-¬FormCriterion(π₁, prediction) ∧ FormCriterion(id, prediction)
+∀(W : 𝒰) (a, b : W → Prop) . Necessary(λ(w : W) . a(w) ⟶ b(w)) ⟶ (∀(w : W) . a(w) ⟶ b(w)) ∧ ¬(∃(w : W) . a(w) ∧ ¬b(w))
 ~~~
 
-**范围**　整份记录直接含有待判结果，因而后半没有给出更好的事前预测。前半只排除现有的狭窄描述。
+**范围**　把必然性展开到一切容许的情形。条件式只记遵循规则，原文还说结果由原因设定。
 
 ### 0086
 
-反例　[`regularityGap`](../../PhilosophyLean/KantCritiques.lean#L3682)
+推论　[`observedRegularity`](../../PhilosophyLean/KantCritiques.lean#L3579)
 
-任给 n，两种延续都能让此前直到 n 的各例成功，一种一直成功，另一种使“必定始终成功”落空。
+即便已观察的场合中凡有 A 都有 B，若有 A 而无 B，那一场合也只可能在观察范围以外。若真有这样一项，便不能把这个相随判断当作必然规则。
 
 ~~~text
-∀(n : ℕ) . ∃(success : 𝔹 → ℕ → Prop) . (∀(w : 𝔹) (i : ℕ) . i ≤ n ⟶ success(w, i)) ∧ (∀(i : ℕ) . success(true, i)) ∧ ¬Necessary(λ(w : 𝔹) . ∀(i : ℕ) . success(w, i))
+∀(W : 𝒰) (observed, a, b : W → Prop) . (∀(w : W) . observed(w) ⟶ a(w) ⟶ b(w)) ⟶ (∀(w : W) . a(w) ∧ ¬b(w) ⟶ ¬observed(w)) ∧ ((∃(w : W) . a(w) ∧ ¬b(w)) ⟶ ¬Necessary(λ(w : W) . a(w) ⟶ b(w)))
 ~~~
 
-**范围**　这里没有写入因果根据。同一推论用于有机物时，有限个有用部位也不能单独保证处处合目的。作为反思的准则还须另问它凭什么指导研究。
+**范围**　把通常如此加强到观察范围内全无例外。关于范围外的情形只作条件推论。
 
-## 经验的可能条件中“只有通过它”的限制
+## 经验在思维形式上须借范畴才可能
 
-[初版 A92–94，AA IV 73–74](<https://www.korpora.org/Kant/aa04/073.html>)
+[AA IV 73–74](<https://www.korpora.org/Kant/aa04/074.html>)
 
-> den Gegenstand allein möglich macht
+> durch sie allein Erfahrung
 
-康德撇开表象凭意志造成对象的情形。说表象使对象成为可能，指只有借助这种表象才能把某物认识为对象。以下把这一限制落实到每种可行的认识途径。
+康德撇开表象凭意志造成对象的情形。这里说表象使对象成为可能，指只有借它才可能把某物认识为对象。范畴的客观效力就依靠它们作为可能经验的先天条件。只在已经形成的经验中找到范畴，康德称为举例说明。
 
 ### 0087
 
-概念与条件　[`necessityTest`](../../PhilosophyLean/KantCritiques.lean#L3702)
+概念与条件　[`necessityTest`](../../PhilosophyLean/KantCritiques.lean#L3597)
 
 若逐条途径都可从双重否定认定用到了某条件，则每条可用的经验途径都用到它，等价于找不到一条可用却绕过它的途径。
 
@@ -1382,19 +1594,19 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0088
 
-反例　[`uniformOptionGap`](../../PhilosophyLean/KantCritiques.lean#L3712)
+推论　[`conditionInUse`](../../PhilosophyLean/KantCritiques.lean#L3606)
 
-有些情形算事件，每一事件都可用假言判断，每种可用机能各有对应范畴。仍可让因果范畴并非每条途径所必需。
+若每条可用的途径都用到所说条件，每次经验又确有可用途径，则每次经验都能找到用到这个条件的一条途径。
 
 ~~~text
-∃(events : 𝔹 → Prop) (route : 𝔹 → Function → Prop) . (∃(x : 𝔹) . events(x)) ∧ (∀(x : 𝔹) . events(x) ⟶ route(x, hypothetical)) ∧ (∀(x : 𝔹) (f : Function) . route(x, f) ⟶ (∃(c : Category) . category(f) = c)) ∧ ¬Indispensable(events, route, λ(f : Function) . category(f) = causality)
+∀(X, R : 𝒰) (experience : X → Prop) (available : X → R → Prop) (uses : R → Prop) . Indispensable(experience, available, uses) ⟶ (∀(x : X) . experience(x) ⟶ (∃(r : R) . available(x, r))) ⟶ (∀(x : X) . experience(x) ⟶ (∃(r : R) . available(x, r) ∧ uses(r)))
 ~~~
 
-**范围**　证明另给了直言判断这条路。模型没有让这条路承担规定事件客观时间次序的工作。
+**范围**　另列存在前提，以便从不可或缺的条件取得实例。先验演绎所须证明的是不可或缺性。
 
 ### 0089
 
-推论　[`categoryRequirement`](../../PhilosophyLean/KantCritiques.lean#L3726)
+推论　[`categoryRequirement`](../../PhilosophyLean/KantCritiques.lean#L3617)
 
 若每次经验都有可用途径，这些途径必须用指定判断机能，判断与综合机能同一，综合又应用其对应范畴，那么每次经验都有应用指定范畴的途径。
 
@@ -1404,29 +1616,37 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 **范围**　这里分别要求存在和不可绕过。结论只挑出一条见证，未反过来从举例推出不可绕过。
 
-## 三种来源和可能经验的边界
+## 感官、想象力和原初统觉
 
-[初版 A94–97，AA IV 74–76](<https://www.korpora.org/Kant/aa04/074.html>)
+[AA IV 74](<https://www.korpora.org/Kant/aa04/074.html>)
 
 > drei ursprüngliche Quellen
 
-感官综观杂多，想象力综合杂多，原初统觉使这种综合统一。转到对象关系时，康德还问，若把经验里找到的要素拆开、略去限制或加以扩张，所得概念是否就有相应对象。他在这里区别了精神与上帝两个例子。
+在初版演绎第一节末，康德列出三种原初来源。感官先天地综观杂多，想象力综合这一杂多，原初统觉给予这一综合以统一。三种能力各有经验的使用，也各有专就形式而言的先验使用。
 
 ### 0090
 
-例证　[`threeConditions`](../../PhilosophyLean/KantCritiques.lean#L3743)
+概念与条件　[`sourcesOfOneSynthesis`](../../PhilosophyLean/KantCritiques.lean#L3632)
 
-任选三种来源之一，可作一份记号分配，使另外两项都有记号，同时并非三项齐备。
+若感官已综观某一杂多，每项被综观的杂多都由想象力加以综合，原初统觉又给每一这种综合以统一，则有一项综合，所综合的正是所综观的这一杂多，这项综合也具有统一性。
 
 ~~~text
-∀(s : Source) . ∃(realized : Source → Prop) . (∀(t : Source) . t ≠ s ⟶ realized(t)) ∧ ¬(∀(t : Source) . realized(t))
+∀(M, S : 𝒰) (survey : M → Prop) (combine : M → S → Prop) (unity : S → Prop) (m : M) . survey(m) ⟶ (∀(x : M) . survey(x) ⟶ (∃(s : S) . combine(x, s))) ⟶ (∀(x : M) (s : S) . combine(x, s) ⟶ unity(s)) ⟶ (∃(s : S) . survey(m) ∧ combine(m, s) ∧ unity(s))
 ~~~
 
-**范围**　这里允许自由给标签赋值。它不证明三种能力在心理上能分开运作，更没有证明不能由别种能力派生。
+**范围**　按康德的指代固定同一杂多与同一综合。两项联结在此作为形成认识的条件给出。
+
+## 概念所能关联的对象与可能经验
+
+[AA IV 74–75](<https://www.korpora.org/Kant/aa04/075.html>)
+
+> Bedingung einer möglichen Erfahrung
+
+能给出对象的直观构成可能经验的全部领域。康德说，把纯知性概念联结起来，可能略去经验所必需的一项条件，如精神概念，也可能把概念扩展到越出经验所能容纳的范围，如上帝概念。概念的组成要素同所得对象能在经验中给出，须分别考察。
 
 ### 0091
 
-推论　[`outsideExperience`](../../PhilosophyLean/KantCritiques.lean#L3750)
+推论　[`outsideExperience`](../../PhilosophyLean/KantCritiques.lean#L3643)
 
 若一切有客观关系的概念都须有相应的可能直观，全无这种直观的概念就不具备所说的客观关系。
 
@@ -1438,15 +1658,15 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0092
 
-反例　[`elementsNotEnough`](../../PhilosophyLean/KantCritiques.lean#L3759)
+推论　[`omittedCondition`](../../PhilosophyLean/KantCritiques.lean#L3655)
 
-两个要素可以各有一个实例，合起来却没有一个共同实例。
+若一切可能直观都须满足某条件，而凡与所拟概念相应者都不满足它，便没有与这个概念相应的可能直观。
 
 ~~~text
-∃(p, q : 𝔹 → Prop) . (∃(i : 𝔹) . p(i)) ∧ (∃(j : 𝔹) . q(j)) ∧ ¬(∃(k : 𝔹) . p(k) ∧ q(k))
+∀(C, I : 𝒰) (corresponds : I → C → Prop) (possible, required : I → Prop) (c : C) . (∀(i : I) . possible(i) ⟶ required(i)) ⟶ (∀(i : I) . corresponds(i, c) ⟶ ¬required(i)) ⟶ ¬(∃(i : I) . possible(i) ∧ corresponds(i, c))
 ~~~
 
-**范围**　只阻断从各有实例到合取有实例的推法。没有断定精神或上帝作为自在对象在自身上是否可能。
+**范围**　第二个前提按排除满足该条件来读，比单纯没有提到条件更强。结论只检验这一充分条件，未判定精神自身是否可能。
 
 ## 把一段经历合在一起
 
@@ -1458,7 +1678,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0093
 
-推论　[`unityA`](../../PhilosophyLean/KantCritiques.lean#L333)
+推论　[`unityA`](../../PhilosophyLean/KantCritiques.lean#L337)
 
 在给定的三重综合结构中，对每一个有限截止点，都有某一意识伴随从第零项到该处的全部项。
 
@@ -1470,7 +1690,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0094
 
-推论　[`apprehensionOrder`](../../PhilosophyLean/KantCritiques.lean#L3770)
+推论　[`apprehensionOrder`](../../PhilosophyLean/KantCritiques.lean#L3669)
 
 若从零到 n 加一的记录时刻严格递增，首尾就分属不同时刻，不可能全挤在同一刻。
 
@@ -1482,7 +1702,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0095
 
-反例　[`cinnabar`](../../PhilosophyLean/KantCritiques.lean#L3780)
+反例　[`cinnabar`](../../PhilosophyLean/KantCritiques.lean#L3679)
 
 若相同线索对应一重一不重两例，线索本身没有准确的轻重判准。把实例本身也放进输入，便有这种判准。
 
@@ -1494,7 +1714,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0096
 
-推论　[`lostPart`](../../PhilosophyLean/KantCritiques.lean#L3793)
+推论　[`lostPart`](../../PhilosophyLean/KantCritiques.lean#L3692)
 
 若在第 n 项不能回取早于它的某一项 i，就不能算在第 n 项回取了此前的每一项。
 
@@ -1514,7 +1734,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0097
 
-反例　[`repetitionNotRecognition`](../../PhilosophyLean/KantCritiques.lean#L3806)
+反例　[`repetitionNotRecognition`](../../PhilosophyLean/KantCritiques.lean#L3705)
 
 可让一份回取关系在每处覆盖先前各项，同时在另一份归属记录里每项有自己的意识。后者连头两项都无共同归属，因而不能装入给定的三重综合结构。
 
@@ -1526,7 +1746,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0098
 
-例证　[`recurringRule`](../../PhilosophyLean/KantCritiques.lean#L3820)
+例证　[`recurringRule`](../../PhilosophyLean/KantCritiques.lean#L3719)
 
 每个标签下都有同一组三边关联，还能找到两个不同的带标签顶点，同所有边的关联完全一致。
 
@@ -1546,7 +1766,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0099
 
-反例　[`finiteUnityGap`](../../PhilosophyLean/KantCritiques.lean#L3848)
+反例　[`finiteUnityGap`](../../PhilosophyLean/KantCritiques.lean#L3747)
 
 让编号 n 只伴随从零到 n 的各项。每个有限前段都有一个共同见证，整个无界序列却没有同一个见证。
 
@@ -1558,7 +1778,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0100
 
-推论　[`sameOwner`](../../PhilosophyLean/KantCritiques.lean#L3853)
+推论　[`sameOwner`](../../PhilosophyLean/KantCritiques.lean#L3752)
 
 若各次综合活动都归于与第零次相同的主体，又允许把活动所伴随的每项转归其主体，整条表象序列便有同一个归属者。
 
@@ -1578,7 +1798,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 ### 0101
 
-反例　[`ownerNotRule`](../../PhilosophyLean/KantCritiques.lean#L3868)
+反例　[`ownerNotRule`](../../PhilosophyLean/KantCritiques.lean#L3767)
 
 一份记录可以全归同一主体，却无法凭始终相同的线索判定是否到了零号位置。
 
@@ -1590,7 +1810,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0102
 
-推论　[`affinityByRule`](../../PhilosophyLean/KantCritiques.lean#L3874)
+推论　[`affinityByRule`](../../PhilosophyLean/KantCritiques.lean#L3773)
 
 若同一线索下结果总保持，就存在一条只用线索而能准确判断结果的规则。
 
@@ -1610,7 +1830,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0103
 
-推论　[`commonApperception`](../../PhilosophyLean/KantCritiques.lean#L3882) · [C01](../../READINGS.md#c01)
+推论　[`commonApperception`](../../PhilosophyLean/KantCritiques.lean#L3781) · [C01](../../READINGS.md#c01)
 
 每一表象都能进入某个经验意识，所有这种意识同归一个主体。若任一主体都能经由其所属的经验意识认领其中的表象，就有一个主体能认领所有表象。
 
@@ -1622,7 +1842,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0104
 
-例证　[`capacityAndExercise`](../../PhilosophyLean/KantCritiques.lean#L3896)
+例证　[`capacityAndExercise`](../../PhilosophyLean/KantCritiques.lean#L3795)
 
 可使一项先在条件处处成立，实际运用以它为前提，却只在一处出现。同一谓词却不能既处处成立又在一处不成立。
 
@@ -1642,7 +1862,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0105
 
-反例　[`indiscriminate`](../../PhilosophyLean/KantCritiques.lean#L3906)
+反例　[`indiscriminate`](../../PhilosophyLean/KantCritiques.lean#L3805)
 
 至少有两个不同表象时，若任一表象都唤起任一表象，后继无法唯一，也找不到一起点唤起这个却不唤起那个。
 
@@ -1654,7 +1874,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0106
 
-推论　[`affinityChain`](../../PhilosophyLean/KantCritiques.lean#L3915)
+推论　[`affinityChain`](../../PhilosophyLean/KantCritiques.lean#L3814)
 
 若经验要求再生，再生要求联想，联想要求亲和性，亲和性要求生产性综合，则经验要求这种综合。缺少综合就没有经验。
 
@@ -1674,7 +1894,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0107
 
-例证　[`lawsLeaveMatter`](../../PhilosophyLean/KantCritiques.lean#L3929)
+例证　[`lawsLeaveMatter`](../../PhilosophyLean/KantCritiques.lean#L3828)
 
 在两元素域上，有两种处处有值且各自单值的关系，在任何输入上给出的值都不同。
 
@@ -1686,7 +1906,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0108
 
-推论　[`soleGround`](../../PhilosophyLean/KantCritiques.lean#L3944)
+推论　[`soleGround`](../../PhilosophyLean/KantCritiques.lean#L3843)
 
 设对象按自在之物或按现象来考虑。若按自在之物考虑，概念须取自对象或取自主体。取自对象就不独立于经验。若按自在之物考虑而概念取自主体，则仅凭主体所出的概念不能规定对象的性状。在这些假定下，兼有经验独立性与对象效力时就须按现象考虑。
 
@@ -1706,7 +1926,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0109
 
-反例　[`pointwise_is_insufficient`](../../PhilosophyLean/KantCritiques.lean#L344)
+反例　[`pointwise_is_insufficient`](../../PhilosophyLean/KantCritiques.lean#L348)
 
 任给自然数都可找到等于它的数。只取零和一，已找不到同一个数同时等于两者。
 
@@ -1718,7 +1938,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0110
 
-推论　[`unityB`](../../PhilosophyLean/KantCritiques.lean#L355)
+推论　[`unityB`](../../PhilosophyLean/KantCritiques.lean#L359)
 
 给定表象流及一套统觉条件，每个有限前段都能由一个共同意识统合。
 
@@ -1738,7 +1958,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0111
 
-推论　[`categoryOfEvent`](../../PhilosophyLean/KantCritiques.lean#L371)
+推论　[`categoryOfEvent`](../../PhilosophyLean/KantCritiques.lean#L375)
 
 在所给知性结构中，若某段具备模型规定的事件经验条件，因果范畴便适用于这一段。
 
@@ -1758,7 +1978,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0112
 
-校读　[`formalCanon`](../../PhilosophyLean/KantCritiques.lean#L5151)
+校读　[`formalCanon`](../../PhilosophyLean/KantCritiques.lean#L4939)
 
 可以有一项处处保真的蕴涵，前后件曾同时真，后件却不处处真，且仅凭恒定的形式标记无法判定它。
 
@@ -1778,7 +1998,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0113
 
-推论　[`ruleRegress`](../../PhilosophyLean/KantCritiques.lean#L5170)
+推论　[`ruleRegress`](../../PhilosophyLean/KantCritiques.lean#L4958)
 
 若一个个案有按定义有限构成的教学过程，就至少有一个案能独立辨认。
 
@@ -1790,7 +2010,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0114
 
-例证　[`trainingAtOneCase`](../../PhilosophyLean/KantCritiques.lean#L5180)
+例证　[`trainingAtOneCase`](../../PhilosophyLean/KantCritiques.lean#L4968)
 
 两案互相依赖，每案都能再指向一案。完全不会独立辨认时，哪一案也教不成。会辨认其中指定的一案时，两案都能教。
 
@@ -1802,7 +2022,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0115
 
-反例　[`exampleAndMark`](../../PhilosophyLean/KantCritiques.lean#L5197)
+反例　[`exampleAndMark`](../../PhilosophyLean/KantCritiques.lean#L4985)
 
 可以同时有正例和反例，相关标志和偶然情形在所教各例上恰好一致，另有一例只具前者。第二坐标也不足以判定前者。
 
@@ -1822,7 +2042,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0116
 
-推论　[`markInUse`](../../PhilosophyLean/KantCritiques.lean#L5215)
+推论　[`markInUse`](../../PhilosophyLean/KantCritiques.lean#L5003)
 
 若一事可从标志完全判定，而线索相同总能保证标志相同，便也能从线索完全判定。
 
@@ -1842,7 +2062,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0117
 
-例证　[`middleHasTwoAspects`](../../PhilosophyLean/KantCritiques.lean#L5225)
+例证　[`middleHasTwoAspects`](../../PhilosophyLean/KantCritiques.lean#L5013)
 
 把同质试解为有共同标志，可以两端各与中项有共同标志，两端之间却没有。
 
@@ -1854,7 +2074,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0118
 
-反例　[`twoWitnesses`](../../PhilosophyLean/KantCritiques.lean#L5238)
+反例　[`twoWitnesses`](../../PhilosophyLean/KantCritiques.lean#L5026)
 
 可以每个范畴各有相合的中项，每个对象也各有相合的中项，因果范畴和指定对象之间仍找不到同一个中项。
 
@@ -1866,7 +2086,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0119
 
-推论　[`temporalReach`](../../PhilosophyLean/KantCritiques.lean#L5247)
+推论　[`temporalReach`](../../PhilosophyLean/KantCritiques.lean#L5035)
 
 对一切时间性表象成立的条件，可移到一切被给予的表象上。对一切空间性表象成立的条件，可移到一切被给予的外表象上。
 
@@ -1878,7 +2098,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0120
 
-反例　[`geometryAlone`](../../PhilosophyLean/KantCritiques.lean#L5253)
+反例　[`geometryAlone`](../../PhilosophyLean/KantCritiques.lean#L5041)
 
 可令外表象非空且都属于内表象，并让空间和时间条件都能转给外表象，仍有时间条件不能转给全部内表象。
 
@@ -1898,7 +2118,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0121
 
-推论　[`imageAndMethod`](../../PhilosophyLean/KantCritiques.lean#L5269)
+推论　[`imageAndMethod`](../../PhilosophyLean/KantCritiques.lean#L5057)
 
 按规定生成的点列，对每个数都有和从零起算的计数器相同的总量。固定任何一列点，总有一个数的点列与它不等长。
 
@@ -1910,7 +2130,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0122
 
-推论　[`exemplarLimit`](../../PhilosophyLean/KantCritiques.lean#L5282)
+推论　[`exemplarLimit`](../../PhilosophyLean/KantCritiques.lean#L5070)
 
 若同类中有的对象具某特征而有的没有，就没有一件同类样本能在这一特征上代表全部。
 
@@ -1922,7 +2142,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0123
 
-校读　[`rebuildPrefix`](../../PhilosophyLean/KantCritiques.lean#L5292)
+校读　[`rebuildPrefix`](../../PhilosophyLean/KantCritiques.lean#L5080)
 
 在总步数内任取一个截点，先数到这里再数余步，与一次数完所得状态相同。还可任设一关系，使一边逐段成立，另一边在零处不成立。
 
@@ -1944,7 +2164,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0124
 
-推论　[`equalParts`](../../PhilosophyLean/KantCritiques.lean#L5301)
+推论　[`equalParts`](../../PhilosophyLean/KantCritiques.lean#L5089)
 
 相同大小的单位合 n 次，和等于 n 乘每单位的大小。
 
@@ -1956,7 +2176,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0125
 
-推论　[`degreeSteps`](../../PhilosophyLean/KantCritiques.lean#L5313)
+推论　[`degreeSteps`](../../PhilosophyLean/KantCritiques.lean#L5101)
 
 取一个关系，称为「低于」。若每逢零低于 d，都有 c 使零低于 c 且 c 低于 d，就能从任一这样的 d 起依此关系往下走任意指定的有限步，末项仍高于零。
 
@@ -1976,7 +2196,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0126
 
-概念与条件　[`oneRuleIff`](../../PhilosophyLean/KantCritiques.lean#L5330)
+概念与条件　[`oneRuleIff`](../../PhilosophyLean/KantCritiques.lean#L5118)
 
 存在对所有情形都适用的同一条线索判准，当且仅当跨情形任取两例，线索相同就能把结果之真从一例转给另一例。
 
@@ -1988,7 +2208,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0127
 
-反例　[`ruleInEachExperience`](../../PhilosophyLean/KantCritiques.lean#L5345)
+反例　[`ruleInEachExperience`](../../PhilosophyLean/KantCritiques.lean#L5133)
 
 可使每种情形内部各有判准，每种都有结果成立与不成立的例子，却没有一条跨情形的共同判准。
 
@@ -2008,7 +2228,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0128
 
-推论　[`modalTimes`](../../PhilosophyLean/KantCritiques.lean#L5359)
+推论　[`modalTimes`](../../PhilosophyLean/KantCritiques.lean#L5147)
 
 若存在总符合时间条件，则一切时间存在可推出在指定时刻存在，后者又可推出至少有一个相合的时刻。
 
@@ -2020,7 +2240,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0129
 
-反例　[`timeAndModality`](../../PhilosophyLean/KantCritiques.lean#L5365)
+反例　[`timeAndModality`](../../PhilosophyLean/KantCritiques.lean#L5153)
 
 某一情形下可在所有时刻存在，另一情形下任何时刻都不存在，且有相合的时刻，每次存在都符合时间条件。于是跨情形的必然性不成立。
 
@@ -2040,7 +2260,7 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 ### 0130
 
-反例　[`groupIsNotSlot`](../../PhilosophyLean/KantCritiques.lean#L5391)
+反例　[`groupIsNotSlot`](../../PhilosophyLean/KantCritiques.lean#L5179)
 
 把量栏的单一和全体互换，配上相应逆表，仍一一对应且保留各组，却改变了全称判断的配位。只要求属时间系列也不能保证非用单一不可。
 
@@ -2052,7 +2272,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0131
 
-推论　[`distinguishWithinGroup`](../../PhilosophyLean/KantCritiques.lean#L5403)
+推论　[`distinguishWithinGroup`](../../PhilosophyLean/KantCritiques.lean#L5191)
 
 在范畴相等可判定时，一个特征能在每组内分清所有格，恰好等价于所有同时保持组和特征的候选配法都逐项等于原表。
 
@@ -2072,7 +2292,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0132
 
-推论　[`useThroughSchema`](../../PhilosophyLean/KantCritiques.lean#L5429)
+推论　[`useThroughSchema`](../../PhilosophyLean/KantCritiques.lean#L5217)
 
 若每次经验有可用的途径，每条可用途径均须有同一中项联结所考察的范畴和该途径，且这种联结足以使范畴有效，则该范畴对每次经验都有效。
 
@@ -2084,7 +2304,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0133
 
-反例　[`bareSubject`](../../PhilosophyLean/KantCritiques.lean#L5443)
+反例　[`bareSubject`](../../PhilosophyLean/KantCritiques.lean#L5231)
 
 可令两物都占主词位置，都在某时出现，而单靠这个位置无法判定哪一个在所有时刻都在。
 
@@ -2104,7 +2324,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0134
 
-推论　[`firstPrinciple`](../../PhilosophyLean/KantCritiques.lean#L5456)
+推论　[`firstPrinciple`](../../PhilosophyLean/KantCritiques.lean#L5244)
 
 若认识可能便有一条途径，否定原理会堵住全部途径，且该原理容许消去双重否定，则只要认识可能，原理即成立。
 
@@ -2124,7 +2344,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0135
 
-概念与条件　[`bothAnalyticUses`](../../PhilosophyLean/KantCritiques.lean#L5472)
+概念与条件　[`bothAnalyticUses`](../../PhilosophyLean/KantCritiques.lean#L5260)
 
 若描述符合概念给定的正负标志，就没有一标志兼属正负，且描述肯定全部正标志、排除全部负标志。
 
@@ -2136,7 +2356,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0136
 
-例证　[`syntheticFork`](../../PhilosophyLean/KantCritiques.lean#L5478)
+例证　[`syntheticFork`](../../PhilosophyLean/KantCritiques.lean#L5266)
 
 正负标志不相冲突时，任取尚未指定正负的标志，都能造出两个合规描述，分别取它和舍它。
 
@@ -2148,7 +2368,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0137
 
-概念与条件　[`unlearned`](../../PhilosophyLean/KantCritiques.lean#L5490)
+概念与条件　[`unlearned`](../../PhilosophyLean/KantCritiques.lean#L5278)
 
 任何命题都不能同其否定并立。可以有一项性质在一个索引上无、另一索引上有。若主体已规定为人且未受学，便可直接取出未受学这一项。
 
@@ -2168,7 +2388,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0138
 
-概念与条件　[`experienceToObject`](../../PhilosophyLean/KantCritiques.lean#L5503)
+概念与条件　[`experienceToObject`](../../PhilosophyLean/KantCritiques.lean#L5291)
 
 每次可能经验所呈现的每个对象都满足某条件，等价于凡能在某次可能经验中呈现的对象都满足该条件。
 
@@ -2180,7 +2400,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0139
 
-反例　[`transferNeedsRelevance`](../../PhilosophyLean/KantCritiques.lean#L5509)
+反例　[`transferNeedsRelevance`](../../PhilosophyLean/KantCritiques.lean#L5297)
 
 即使每次可能经验自身都有某性质，也都呈现对象，仍可有一个这样呈现的对象缺少该性质。
 
@@ -2192,7 +2412,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0140
 
-推论　[`framedObjects`](../../PhilosophyLean/KantCritiques.lean#L5519)
+推论　[`framedObjects`](../../PhilosophyLean/KantCritiques.lean#L5307)
 
 若可能经验所呈现的对象都符合感性给予条件，凡能这样呈现的对象必有时间形式，其中属外的还有空间形式。
 
@@ -2212,7 +2432,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0141
 
-例证　[`conditionalNecessity`](../../PhilosophyLean/KantCritiques.lean#L5524)
+例证　[`conditionalNecessity`](../../PhilosophyLean/KantCritiques.lean#L5312)
 
 可使一切情形下凡有某事件总有某关系，事件也确曾发生，而关系并非处处成立，且可有关系而无此事件。
 
@@ -2232,7 +2452,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0142
 
-推论　[`positiveExtension`](../../PhilosophyLean/KantCritiques.lean#L5535)
+推论　[`positiveExtension`](../../PhilosophyLean/KantCritiques.lean#L5323)
 
 在非负整数序列里，从某一前缀再加若干项，只要末次新增的项严格为正，总和就严格大于原前缀之和。
 
@@ -2244,7 +2464,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0143
 
-反例　[`noProgress`](../../PhilosophyLean/KantCritiques.lean#L5545)
+反例　[`noProgress`](../../PhilosophyLean/KantCritiques.lean#L5333)
 
 若每次都加零，从任意前缀继续任意正数步，前后总量相同。
 
@@ -2256,7 +2476,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0144
 
-推论　[`extensive`](../../PhilosophyLean/KantCritiques.lean#L382)
+推论　[`extensive`](../../PhilosophyLean/KantCritiques.lean#L386)
 
 任取起点和项数，全段之和等于起点之前的和加上从起点开始的该段之和。
 
@@ -2276,7 +2496,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0145
 
-校读　[`numberFormula`](../../PhilosophyLean/KantCritiques.lean#L5552)
+校读　[`numberFormula`](../../PhilosophyLean/KantCritiques.lean#L5340)
 
 十二分别不同于七和五。从七再走五步得一十两单，读为十二。两对量分别相等，则相加或在自然数内截断相减仍相等。
 
@@ -2290,7 +2510,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0146
 
-推论　[`sameConstruction`](../../PhilosophyLean/KantCritiques.lean#L5563)
+推论　[`sameConstruction`](../../PhilosophyLean/KantCritiques.lean#L5351)
 
 若经验中的构造均满足纯构造的条件，且纯构造都遵守某规律，经验构造中便没有违例。
 
@@ -2310,7 +2530,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0147
 
-反例　[`noMinimumYetGap`](../../PhilosophyLean/KantCritiques.lean#L5578)
+反例　[`noMinimumYetGap`](../../PhilosophyLean/KantCritiques.lean#L5366)
 
 在零之外逐级减弱的序列中没有最弱的正样本，但第一和第二个正样本强弱有别，中间再无样本。
 
@@ -2322,7 +2542,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0148
 
-推论　[`noLeastIntensity`](../../PhilosophyLean/KantCritiques.lean#L394)
+推论　[`noLeastIntensity`](../../PhilosophyLean/KantCritiques.lean#L398)
 
 若较弱关系不容双向并立，每个正度与零之间又有正度，就没有一个正度等于或弱于所有正度。
 
@@ -2342,7 +2562,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0149
 
-推论　[`coinsAndContent`](../../PhilosophyLean/KantCritiques.lean#L5601)
+推论　[`coinsAndContent`](../../PhilosophyLean/KantCritiques.lean#L5389)
 
 一到十三的整枚枚数有最小值。若每一份都含有某个更小的合格份，就不存在再无更小份的那一份。
 
@@ -2354,7 +2574,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0150
 
-校读　[`jump`](../../PhilosophyLean/KantCritiques.lean#L5613)
+校读　[`jump`](../../PhilosophyLean/KantCritiques.lean#L5401)
 
 把时间索引分成各非空的两类，就能取一个过程分别达到两指定值，同时跳过异于两者的第三值。
 
@@ -2374,7 +2594,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0151
 
-推论　[`threshold`](../../PhilosophyLean/KantCritiques.lean#L5630)
+推论　[`threshold`](../../PhilosophyLean/KantCritiques.lean#L5418)
 
 设强弱关系非对称，每个正度之下都有一个严格较弱的正度，阈值为正。若阈下所有度的记录都与零度相同，任意加工这些记录，都不能仅凭加工结果逐一判准是否为零。
 
@@ -2386,7 +2606,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0152
 
-反例　[`equalVolume`](../../PhilosophyLean/KantCritiques.lean#L5650)
+反例　[`equalVolume`](../../PhilosophyLean/KantCritiques.lean#L5438)
 
 两区读数的和不能判定两区是否都不空。若单位读数固定为正整数，同样的整数倍总量就能推出份数相同。
 
@@ -2406,7 +2626,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0153
 
-反例　[`degreeNotQuality`](../../PhilosophyLean/KantCritiques.lean#L5662)
+反例　[`degreeNotQuality`](../../PhilosophyLean/KantCritiques.lean#L5450)
 
 即使所有样本都有正整数程度，仍可只看程度就分不清样本的性质。
 
@@ -2426,7 +2646,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0154
 
-推论　[`analogiesTransfer`](../../PhilosophyLean/KantCritiques.lean#L7215)
+推论　[`analogiesTransfer`](../../PhilosophyLean/KantCritiques.lean#L6880)
 
 若每个经验判断恰合所指对象的实情，每个对象又都有判断指及，那么同一规则对一切对象判得准与对一切判断判得准等价。
 
@@ -2438,7 +2658,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0155
 
-推论　[`routeInB`](../../PhilosophyLean/KantCritiques.lean#L7977)
+推论　[`routeInB`](../../PhilosophyLean/KantCritiques.lean#L7643)
 
 若获准的原理都必然，时间不可直见，同样记录又容许相反关系判断，且直见、记录判准、独立于经验的论证三路至少有一路成立，就能取得一份逐步都必然的规则符合论证。
 
@@ -2450,7 +2670,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0156
 
-反例　[`outsidePossibleExperience`](../../PhilosophyLean/KantCritiques.lean#L7231)
+反例　[`outsidePossibleExperience`](../../PhilosophyLean/KantCritiques.lean#L6896)
 
 所有可呈现的例子都能为真，并都可从形式判准认出。把同一要求扩大到未被呈现的对象，形式判准却可以失效。
 
@@ -2470,7 +2690,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0157
 
-概念与条件　[`modesAndRelations`](../../PhilosophyLean/KantCritiques.lean#L7994)
+概念与条件　[`modesAndRelations`](../../PhilosophyLean/KantCritiques.lean#L7660)
 
 用自然数定位，任两位置相同或一先一后，同时可以有一承担者在一切时刻都在，因而也在这两个位置上。
 
@@ -2482,7 +2702,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 ### 0158
 
-校读　[`unitedYetUndetermined`](../../PhilosophyLean/KantCritiques.lean#L7243) · [C02](../../READINGS.md#c02)
+校读　[`unitedYetUndetermined`](../../PhilosophyLean/KantCritiques.lean#L6908) · [C02](../../READINGS.md#c02)
 
 在给定的过去记录中有同一主体伴随所有项。凡把零号、一号标得一样的次序标记，都判不出一项是否恰为零号。
 
@@ -2502,7 +2722,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0159
 
-推论　[`repeatedIllumination`](../../PhilosophyLean/KantCritiques.lean#L7254)
+推论　[`repeatedIllumination`](../../PhilosophyLean/KantCritiques.lean#L6919)
 
 有一个正整数单位时，两次重复加法所得的总量相等，当且仅当各自的重复次数相同。
 
@@ -2514,7 +2734,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0160
 
-校读　[`proportionalThird`](../../PhilosophyLean/KantCritiques.lean#L7262)
+校读　[`proportionalThird`](../../PhilosophyLean/KantCritiques.lean#L6927)
 
 取正整数 a，令 b 为 a 乘任一自然数 k，则有唯一自然数 c 使 a 乘 c 等于 b 的平方。
 
@@ -2528,7 +2748,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0161
 
-例证　[`searchForFourth`](../../PhilosophyLean/KantCritiques.lean#L7273)
+例证　[`searchForFourth`](../../PhilosophyLean/KantCritiques.lean#L6938)
 
 固定前三项，可逐情形给出第四项，使两对的同类关系相应，有些候选会被排除。所得第四项都同类，但前三项不足以判断它的量是否为一。
 
@@ -2548,7 +2768,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0162
 
-概念与条件　[`schemaAsRestriction`](../../PhilosophyLean/KantCritiques.lean#L7293)
+概念与条件　[`schemaAsRestriction`](../../PhilosophyLean/KantCritiques.lean#L6958)
 
 原功能与“原功能并满足时间条件”在所有项上等价，恰好当原功能已经保证时间条件。
 
@@ -2568,7 +2788,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0163
 
-反例　[`presenceNotDating`](../../PhilosophyLean/KantCritiques.lean#L7303)
+反例　[`presenceNotDating`](../../PhilosophyLean/KantCritiques.lean#L6968)
 
 同样的记录外加始终在场的同一参照，仍可容许一对对象在一例中同时，在另一例中先后，且前者始终不晚于后者。
 
@@ -2580,7 +2800,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0164
 
-推论　[`relativeSeries`](../../PhilosophyLean/KantCritiques.lean#L7317)
+推论　[`relativeSeries`](../../PhilosophyLean/KantCritiques.lean#L6982)
 
 若两张自然数刻度都准确表示同一严格先后关系，它们对任意两项的先后和同时判断都相同。
 
@@ -2592,7 +2812,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0165
 
-反例　[`durationNeedsScale`](../../PhilosophyLean/KantCritiques.lean#L7332)
+反例　[`durationNeedsScale`](../../PhilosophyLean/KantCritiques.lean#L6997)
 
 有两套以自然数标示的刻度，在所有先后比较上一致。从零号读到一号，各取一号读数减去零号读数，不足减时记零。两套刻度所得的数不同。
 
@@ -2612,7 +2832,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0166
 
-反例　[`namingNotExistence`](../../PhilosophyLean/KantCritiques.lean#L7344)
+反例　[`namingNotExistence`](../../PhilosophyLean/KantCritiques.lean#L7009)
 
 即使恰把始终在者称为实体，确有实体，而且每个规定都有某时在场的承担者，仍可有一规定不属于任何被称为实体的项。
 
@@ -2624,7 +2844,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0167
 
-反例　[`identityAndQuantum`](../../PhilosophyLean/KantCritiques.lean#L7427)
+反例　[`identityAndQuantum`](../../PhilosophyLean/KantCritiques.lean#L7092)
 
 同一承担者在各时刻都相同，赋给它的量总为正而仍可随时改变。
 
@@ -2636,7 +2856,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0168
 
-推论　[`quantifiedIdentity`](../../PhilosophyLean/KantCritiques.lean#L7438)
+推论　[`quantifiedIdentity`](../../PhilosophyLean/KantCritiques.lean#L7103)
 
 若两个时刻的清单逐位是同一项，各对象的量也各自相等，则任取前若干项，所得总量相等。
 
@@ -2656,7 +2876,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0169
 
-推论　[`smokeBalance`](../../PhilosophyLean/KantCritiques.lean#L7451)
+推论　[`smokeBalance`](../../PhilosophyLean/KantCritiques.lean#L7116)
 
 设灰不重于木，木和额外投入的总重等于灰与烟的总重。木重减灰重等于烟重，恰好在额外投入为零时成立。
 
@@ -2668,7 +2888,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0170
 
-反例　[`continuingAfterBirth`](../../PhilosophyLean/KantCritiques.lean#L7414)
+反例　[`continuingAfterBirth`](../../PhilosophyLean/KantCritiques.lean#L7079)
 
 可有一项恒在，任两时刻也都有共同参照，一切出现了的项此后都持续，却另有一项到第二时刻才出现。
 
@@ -2680,7 +2900,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0171
 
-反例　[`creationQuestion`](../../PhilosophyLean/KantCritiques.lean#L7711)
+反例　[`creationQuestion`](../../PhilosophyLean/KantCritiques.lean#L7377)
 
 两种情形中某物在所有时刻都出现，全部出现记录也就相同，却仍可对它是否依赖某一原因作不同判断。
 
@@ -2700,7 +2920,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0172
 
-例证　[`determinationsVary`](../../PhilosophyLean/KantCritiques.lean#L7466)
+例证　[`determinationsVary`](../../PhilosophyLean/KantCritiques.lean#L7131)
 
 每项可为自身的承担者或归于一个自持的承担者。任一项出现都伴有其承担者。在此可以有一项常在，另一项依附于它且只在后一时刻出现。
 
@@ -2712,7 +2932,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0173
 
-概念与条件　[`changeOfSubject`](../../PhilosophyLean/KantCritiques.lean#L7486)
+概念与条件　[`changeOfSubject`](../../PhilosophyLean/KantCritiques.lean#L7151)
 
 某谓词在前一状态不成立、后一状态成立，足证两状态不同。已给的否定值转为肯定值符合变易测试，先前全无记录再有肯定值则不符合。
 
@@ -2724,7 +2944,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0174
 
-反例　[`datedBesideAnother`](../../PhilosophyLean/KantCritiques.lean#L7496)
+反例　[`datedBesideAnother`](../../PhilosophyLean/KantCritiques.lean#L7161)
 
 可有常在者和后来才出现的一项，每项都归于自身，后来者却不归于常在者。
 
@@ -2744,7 +2964,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0175
 
-推论　[`firstAnalogy`](../../PhilosophyLean/KantCritiques.lean#L410)
+推论　[`firstAnalogy`](../../PhilosophyLean/KantCritiques.lean#L414)
 
 若能共同定时就必须有共享的在场者，而前一时刻在场的在后一时刻都不在，就不能共同定时。
 
@@ -2756,7 +2976,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0176
 
-反例　[`pairwiseNotPersistent`](../../PhilosophyLean/KantCritiques.lean#L1446)
+反例　[`pairwiseNotPersistent`](../../PhilosophyLean/KantCritiques.lean#L1455)
 
 三个时刻中每一对都有共同在场者，却没有一个贯穿全部时刻。
 
@@ -2768,7 +2988,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0177
 
-推论　[`referenceCriterion`](../../PhilosophyLean/KantCritiques.lean#L1462)
+推论　[`referenceCriterion`](../../PhilosophyLean/KantCritiques.lean#L1471)
 
 设每一时刻与参照时刻都有共同在场者。一贯持存者存在，当且仅当参照时在场者中有一个覆盖所有这些候选各自在场的全部时刻。
 
@@ -2780,7 +3000,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0178
 
-推论　[`oneAtReference`](../../PhilosophyLean/KantCritiques.lean#L1475)
+推论　[`oneAtReference`](../../PhilosophyLean/KantCritiques.lean#L1484)
 
 若各时刻都能与参照时刻找到共同在场者，且参照时在场的任两项都相同，便有一位贯穿全部时刻。
 
@@ -2792,7 +3012,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0179
 
-推论　[`oneTime`](../../PhilosophyLean/KantCritiques.lean#L2399)
+推论　[`oneTime`](../../PhilosophyLean/KantCritiques.lean#L2367)
 
 若每一时刻都与基准时刻共享某项，且任意两次这种比较中充当共同项的总是同一项，则它在一切时刻都在。
 
@@ -2804,7 +3024,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0180
 
-反例　[`shiftingAnchor`](../../PhilosophyLean/KantCritiques.lean#L2410)
+反例　[`shiftingAnchor`](../../PhilosophyLean/KantCritiques.lean#L2378)
 
 令第 k 位从零号时刻留到 k 号时刻为止。任意两时刻仍有共同在场者，没有哪一位永远在场。
 
@@ -2824,7 +3044,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0181
 
-推论　[`finiteAlternatives`](../../PhilosophyLean/KantCritiques.lean#L7363)
+推论　[`finiteAlternatives`](../../PhilosophyLean/KantCritiques.lean#L7028)
 
 若每个候选一旦缺席就不再出现，且对每位都有恒在或有一次缺席的分支，则任给有限表，或表中有恒在者，或从某时起全表为空。
 
@@ -2836,7 +3056,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0182
 
-推论　[`anchorWithFiniteCandidates`](../../PhilosophyLean/KantCritiques.lean#L7390)
+推论　[`anchorWithFiniteCandidates`](../../PhilosophyLean/KantCritiques.lean#L7055)
 
 若有限表收全最初在场者，以后每时都有其中一位在场，最初者晚时在场保证此前在场，且有逐项的恒在或缺席分支，则至少有一位恒在。
 
@@ -2856,7 +3076,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0183
 
-概念与条件　[`noCreation`](../../PhilosophyLean/KantCritiques.lean#L1411)
+概念与条件　[`noCreation`](../../PhilosophyLean/KantCritiques.lean#L1420)
 
 给定任意状态记录，只要任一端是空值，前后就不满足这里的变易定义。
 
@@ -2868,7 +3088,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0184
 
-推论　[`persistenceToOrder`](../../PhilosophyLean/KantCritiques.lean#L1429)
+推论　[`persistenceToOrder`](../../PhilosophyLean/KantCritiques.lean#L1438)
 
 若各情形具备三重综合或统觉结构，有相应知性与图型，并把相邻记录的变易认作事件，那么每处这种变易都有一个按规则必须在先且不能倒置的前项。
 
@@ -2888,7 +3108,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0185
 
-反例　[`shipOrder`](../../PhilosophyLean/KantCritiques.lean#L2419)
+反例　[`shipOrder`](../../PhilosophyLean/KantCritiques.lean#L2387)
 
 两个情形都许正向，只有一个许反向。只知正向不足以断定不可逆。另可固定整套船行次序与不可逆那例相同，仍判不定指定的原因。
 
@@ -2900,7 +3120,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0186
 
-推论　[`bothDeductions`](../../PhilosophyLean/KantCritiques.lean#L437)
+推论　[`bothDeductions`](../../PhilosophyLean/KantCritiques.lean#L441)
 
 给定知性和图型结构，有三重综合或有统觉结构，便可对每一被认作事件的项找出依规则不可颠倒的前项。
 
@@ -2912,7 +3132,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0187
 
-推论　[`strictOrder`](../../PhilosophyLean/KantCritiques.lean#L452)
+推论　[`strictOrder`](../../PhilosophyLean/KantCritiques.lean#L456)
 
 在所给的一族情形里，若每处都具备上述两条进路之一，则各处各事件的客观次序都无例外，且“凡事件皆有这种次序”在整族成立。
 
@@ -2924,7 +3144,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0188
 
-例证　[`changeAndPurity`](../../PhilosophyLean/KantCritiques.lean#L461)
+例证　[`changeAndPurity`](../../PhilosophyLean/KantCritiques.lean#L465)
 
 给定一族情形和相应的图型，每一情形都具备三重综合或统觉的条件。任取其中一项为实际情形。若变易概念取自经验，就有一份论证，结论为凡事件都有客观次序。它的推理根据独立于经验，概念材料却不纯粹。
 
@@ -2936,7 +3156,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0189
 
-校读　[`house`](../../PhilosophyLean/KantCritiques.lean#L473)
+校读　[`house`](../../PhilosophyLean/KantCritiques.lean#L477)
 
 若对某项的所有在先关系都允许颠倒，就不能满足模型为该项规定的事件经验条件。
 
@@ -2948,7 +3168,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0190
 
-反例　[`onePassCannotDecide`](../../PhilosophyLean/KantCritiques.lean#L7507)
+反例　[`onePassCannotDecide`](../../PhilosophyLean/KantCritiques.lean#L7172)
 
 可以安排两种情形都记录到同一正向经过。给这样的记录添上任意完全由这项信息决定的细节，仍不能判定反向是否不许可。
 
@@ -2968,7 +3188,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0191
 
-概念与条件　[`sufficientAt`](../../PhilosophyLean/KantCritiques.lean#L7525)
+概念与条件　[`sufficientAt`](../../PhilosophyLean/KantCritiques.lean#L7190)
 
 某例具有保证事件的前项标志，恰好当一切与该例前项描述相同的情形都发生这件事。
 
@@ -2980,7 +3200,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0192
 
-推论　[`allEventsRule`](../../PhilosophyLean/KantCritiques.lean#L7536)
+推论　[`allEventsRule`](../../PhilosophyLean/KantCritiques.lean#L7201)
 
 每个发生例都有这种充分标志，等价于仅凭前项描述便能完整判定事件发生与否。
 
@@ -2990,37 +3210,45 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 **范围**　一个全局判准可以汇集不同标志。它是谓词，未要求人能计算或已经发现它。
 
-## 规则在经验中的运用先于概念的澄清
+## 经验的形成与原因概念的明晰
 
-[A195–197，AA IV 132–133](<https://www.korpora.org/Kant/aa04/132.html>)
+[AA IV 132](<https://www.korpora.org/Kant/aa04/132.html>)
 
 > die logische Klarheit
 
-康德考虑一种解释，我们从反复出现的一致后继中发现规则，才形成原因概念。他要求分清规则已参加经验形成、后来把它想清楚、归纳所能担保的范围，还追问添入更多表象能否让判断出现客观约束。
+从屡次观察到一种现象随另一现象而来，可以在使用过一条规则后把它想清楚。康德承认原因概念的逻辑明晰要以此前的经验使用为条件，又说，对这条规则的顾及作为现象在时间中综合统一的条件，先天地奠定了这种经验的根据。
 
 ### 0193
 
-例证　[`usedBeforeExplicit`](../../PhilosophyLean/KantCritiques.lean#L7590)
+推论　[`useBeforeClarification`](../../PhilosophyLean/KantCritiques.lean#L7255)
 
-任给观察截止步数，两情形可在此以前连同截止步都运作成功，截止时还未明确，下一步明确。一种情形始终成功，跨情形的永久成功仍不成立。
+若规则的逻辑明晰以此前在经验中的使用为前提，这条规则在那一经验里的使用又制约现象的综合统一，则对已经想清楚的规则，都可指出一项经验，在其中这条规则已经被使用并制约综合统一。
 
 ~~~text
-∀(n : ℕ) . ∃(works : 𝔹 → ℕ → Prop) (clear : ℕ → Prop) . (∀(w : 𝔹) (i : ℕ) . i ≤ n ⟶ works(w, i)) ∧ ¬clear(n) ∧ clear(n + 1) ∧ (∀(i : ℕ) . works(true, i)) ∧ ¬Necessary(λ(w : 𝔹) . ∀(i : ℕ) . works(w, i))
+∀(R, E : 𝒰) (clear : R → Prop) (used, unifies : R → E → Prop) . (∀(r : R) . clear(r) ⟶ (∃(e : E) . used(r, e))) ⟶ (∀(r : R) (e : E) . used(r, e) ⟶ unifies(r, e)) ⟶ (∀(r : R) . clear(r) ⟶ (∃(e : E) . used(r, e) ∧ unifies(r, e)))
 ~~~
 
-**范围**　所举明确时点可任意安排。例子显示三种要求可分，未从先用后知推出先天性。
+**范围**　规则变量只及所讨论的因果规则。此前使用与作为统一的根据分列为前提。没有从时间上的先后推出先天性。
+
+## 另加表象与表象联结的必然性
+
+[AA IV 133](<https://www.korpora.org/Kant/aa04/133.html>)
+
+> objective Bedeutung
+
+把一项表象叫作对象，还须说明它怎样具有客观意义。康德在这里转到各项表象的联结。把表象关联到对象，使表象之间的联结取得一定的必然性，服从一条规则。
 
 ### 0194
 
-推论　[`furtherRepresentations`](../../PhilosophyLean/KantCritiques.lean#L7600)
+辅助引理　[`furtherRepresentations`](../../PhilosophyLean/KantCritiques.lean#L7266)
 
-若初始记录不能判定某事，任取迭代次数和每步作用在现有记录上的更新函数，都有一条照此更新的记录序列，到该步仍不足以判定。
+若初始记录不足以判定一项断言，任取迭代次数和逐步作用在当时记录上的更新函数，都有依它们生成的记录序列，到指定步仍不足以判定该断言。
 
 ~~~text
 ∀(W, E : 𝒰) (p : W → Prop) (initial : W → E) . ¬FormCriterion(initial, p) ⟶ (∀(n : ℕ) (next : ℕ → E → E) . ∃(record : ℕ → W → E) . (∀(w : W) . record(0, w) = initial(w)) ∧ (∀(i : ℕ) (w : W) . record(i + 1, w) = next(i, record(i, w))) ∧ ¬FormCriterion(record(n), p))
 ~~~
 
-**范围**　更新函数可以因步数而变，输入限于旧记录。接收额外观测不在这个证明之内。
+**范围**　这是对单靠已有记录反复加工所作的检验，更新函数没有新输入。原段论证客观意义所涉及的规则约束还需另行说明。
 
 ## 有向的经过和决定后继的条件
 
@@ -3032,7 +3260,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0195
 
-反例　[`irreversibleBranch`](../../PhilosophyLean/KantCritiques.lean#L7546)
+反例　[`irreversibleBranch`](../../PhilosophyLean/KantCritiques.lean#L7211)
 
 可令两情形所有次序完全相同，零在一前且不许可反向，所记前项也一样。指定事件确在一例发生，却无基于这份记录的充分标志，也无全局判准。
 
@@ -3044,7 +3272,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0196
 
-推论　[`refinePrior`](../../PhilosophyLean/KantCritiques.lean#L7563)
+推论　[`refinePrior`](../../PhilosophyLean/KantCritiques.lean#L7228)
 
 若粗记录由细记录遗忘部分信息而来，粗记录已能为某例提供充分标志，则细记录也能。
 
@@ -3056,7 +3284,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0197
 
-例证　[`conditionalYetSeveralCauses`](../../PhilosophyLean/KantCritiques.lean#L7570)
+例证　[`conditionalYetSeveralCauses`](../../PhilosophyLean/KantCritiques.lean#L7235)
 
 可以每个发生例都有充分标志，不同的完整前项都伴有这一事件，也有事件不发生的情形，且两坐标各自都不足以判定。
 
@@ -3068,7 +3296,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0198
 
-推论　[`determinedSeries`](../../PhilosophyLean/KantCritiques.lean#L7620)
+推论　[`determinedSeries`](../../PhilosophyLean/KantCritiques.lean#L7286)
 
 若一步关系从同一起点出发至多通到一个后继，两列各步都服从该关系的状态只要起点相同，便逐项相同。
 
@@ -3088,7 +3316,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0199
 
-推论　[`cushionSequence`](../../PhilosophyLean/KantCritiques.lean#L7636)
+推论　[`cushionSequence`](../../PhilosophyLean/KantCritiques.lean#L7302)
 
 若平坦时无痕，在先前平坦的枕面放球即有凹痕，且有这样一次放球，又有一处已有凹痕而未随之出现铅球，则放球的历程中有从无痕到放球时有痕的变化，而「有凹痕就会随之出现铅球」不普遍成立。
 
@@ -3100,7 +3328,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0200
 
-推论　[`waterInGlass`](../../PhilosophyLean/KantCritiques.lean#L7652)
+推论　[`waterInGlass`](../../PhilosophyLean/KantCritiques.lean#L7318)
 
 若先前水平的水面尚未内凹，后来用杯舀水，当时水面便内凹且杯的作用和直接效果同刻，又无一时刻早于它自身，就既有从未内凹到内凹的先后，又不能要求每一次作用都严格早于其直接效果。
 
@@ -3120,7 +3348,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0201
 
-推论　[`ultimateSubject`](../../PhilosophyLean/KantCritiques.lean#L7670)
+推论　[`ultimateSubject`](../../PhilosophyLean/KantCritiques.lean#L7336)
 
 设凡确有作用的项，一时在场而另一时不在场，就有某项施行某个使它改变的作用。若某项确有作用、曾经在场，没有任何项施行使它改变的作用，各时刻在场与否又可判，则它一直在场。
 
@@ -3132,7 +3360,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0202
 
-反例　[`everyAgentDerivative`](../../PhilosophyLean/KantCritiques.lean#L7690)
+反例　[`everyAgentDerivative`](../../PhilosophyLean/KantCritiques.lean#L7356)
 
 每个编号项都可起作用、都曾在场而无一恒在。每次追问使它改变的作用者都指向更大编号，且从每项可追任意有限步。
 
@@ -3152,7 +3380,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0203
 
-例证　[`uniformMotion`](../../PhilosophyLean/KantCritiques.lean#L7722)
+例证　[`uniformMotion`](../../PhilosophyLean/KantCritiques.lean#L7388)
 
 按相等间隔取样，位置依次用自然数表示，虽步步换位置，差量可恒为一。另有同样从零走到一的例子，第二步差量大于第一步。
 
@@ -3164,7 +3392,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0204
 
-推论　[`incrementOverBase`](../../PhilosophyLean/KantCritiques.lean#L7730)
+推论　[`incrementOverBase`](../../PhilosophyLean/KantCritiques.lean#L7396)
 
 若起量 a 为正，终量 b 更大，则起量相对自身的增量是零，后来增量为正，加回起量得终量，增量本身小于终量。
 
@@ -3184,7 +3412,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0205
 
-辅助引理　[`intermediateLayers`](../../PhilosophyLean/KantCritiques.lean#L7745)
+辅助引理　[`intermediateLayers`](../../PhilosophyLean/KantCritiques.lean#L7411)
 
 把同一有中间项且向上总可继续的关系复制到自然数编号的各层。先比层号，同层再比原关系，所得关系的任两可比项间仍有中间项。
 
@@ -3196,7 +3424,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0206
 
-反例　[`growthWithOmission`](../../PhilosophyLean/KantCritiques.lean#L7759)
+反例　[`growthWithOmission`](../../PhilosophyLean/KantCritiques.lean#L7425)
 
 若一条分界把两指定点分在先后两边，进入后一边后不再返回，则可造一随先后严格升高的赋值，两端值之间却漏掉一个指定的度。
 
@@ -3208,7 +3436,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0207
 
-推论　[`throughDegrees`](../../PhilosophyLean/KantCritiques.lean#L7800)
+推论　[`throughDegrees`](../../PhilosophyLean/KantCritiques.lean#L7466)
 
 若度具严格线序，时间每个非平凡初段都有左末或右首，历程严格递增，且凡高于目标度者还有更早的高于者，凡低于者还有更晚的低于者，便必达到夹在两端值间的目标度。
 
@@ -3228,7 +3456,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0208
 
-概念与条件　[`apprehensionToCourse`](../../PhilosophyLean/KantCritiques.lean#L7831)
+概念与条件　[`apprehensionToCourse`](../../PhilosophyLean/KantCritiques.lean#L7497)
 
 每次把握所取的值都在历程中某时达到，等价于凡有把握实例的度都有历程实例。
 
@@ -3240,7 +3468,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0209
 
-反例　[`insertedDegree`](../../PhilosophyLean/KantCritiques.lean#L7840)
+反例　[`insertedDegree`](../../PhilosophyLean/KantCritiques.lean#L7506)
 
 可让把握列取遍全部自然数，与历程在第零和第二处读数相同，历程却从未达到把握列第一处的值。
 
@@ -3260,7 +3488,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0210
 
-推论　[`reverseSurvey`](../../PhilosophyLean/KantCritiques.lean#L7853)
+推论　[`reverseSurvey`](../../PhilosophyLean/KantCritiques.lean#L7519)
 
 若严格在先就排除反向巡看，则对彼此都能接着巡看的两项，标出的时刻相同。
 
@@ -3272,7 +3500,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0211
 
-反例　[`spatialRestriction`](../../PhilosophyLean/KantCritiques.lean#L7939)
+反例　[`spatialRestriction`](../../PhilosophyLean/KantCritiques.lean#L7605)
 
 可以每一对能被一同知觉的项都同时且相互影响，确有不同的两项可如此知觉，仍有同时的一对之间没有所要求的影响。
 
@@ -3284,7 +3512,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0212
 
-推论　[`thirdAnalogy`](../../PhilosophyLean/KantCritiques.lean#L483)
+推论　[`thirdAnalogy`](../../PhilosophyLean/KantCritiques.lean#L487)
 
 若共存保证可以双向过渡，每一过渡又保证相应影响，则共存的两项相互影响。
 
@@ -3296,7 +3524,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0213
 
-推论　[`groundedCoexistence`](../../PhilosophyLean/KantCritiques.lean#L7882)
+推论　[`groundedCoexistence`](../../PhilosophyLean/KantCritiques.lean#L7548)
 
 若已知共存要求双方相互作为定时根据，且每一这样的根据都要求一条作用链，则双方之间各有一条通向对方的作用链。
 
@@ -3316,7 +3544,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0214
 
-反例　[`observerBetween`](../../PhilosophyLean/KantCritiques.lean#L7908)
+反例　[`observerBetween`](../../PhilosophyLean/KantCritiques.lean#L7574)
 
 两个不同的对象都能影响观察者，彼此之间却都没有作用链。仍可安排双向巡看，因此巡看不能独自保证这种链。
 
@@ -3328,7 +3556,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0215
 
-辅助引理　[`continuedInfluence`](../../PhilosophyLean/KantCritiques.lean#L7865)
+辅助引理　[`continuedInfluence`](../../PhilosophyLean/KantCritiques.lean#L7531)
 
 若从甲到乙、从乙到丙各有非空有限作用链，甲到丙也有。
 
@@ -3340,7 +3568,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0216
 
-例证　[`throughAMedium`](../../PhilosophyLean/KantCritiques.lean#L7925)
+例证　[`throughAMedium`](../../PhilosophyLean/KantCritiques.lean#L7591)
 
 可以使任意两个指定端点间都有作用链，端点之间却没有一条直接边。
 
@@ -3352,7 +3580,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0217
 
-推论　[`noPassage`](../../PhilosophyLean/KantCritiques.lean#L7891)
+推论　[`noPassage`](../../PhilosophyLean/KantCritiques.lean#L7557)
 
 若从区域内部出发的每条直接边都留在内部，就没有从内部出发抵达外部的有限作用链。
 
@@ -3372,7 +3600,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0218
 
-例证　[`lawsOfNature`](../../PhilosophyLean/KantCritiques.lean#L8009)
+例证　[`lawsOfNature`](../../PhilosophyLean/KantCritiques.lean#L7675)
 
 两列各有单值的后继规则，各步都遵守本列的规则，单凭起点却不能判定下一项是否为一。
 
@@ -3384,7 +3612,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0219
 
-推论　[`thirdTerm`](../../PhilosophyLean/KantCritiques.lean#L8028)
+推论　[`thirdTerm`](../../PhilosophyLean/KantCritiques.lean#L7694)
 
 若经验项都满足某法则，而仅具概念条件的项中有违例，就有这类项不是经验项，也找不到能从全部概念项推出再保证该法则的中项。
 
@@ -3396,7 +3624,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0220
 
-推论　[`wholeFromCommerce`](../../PhilosophyLean/KantCritiques.lean#L7959)
+推论　[`wholeFromCommerce`](../../PhilosophyLean/KantCritiques.lean#L7625)
 
 若任意不同项的共存都可知，且互定时间、作用链两项要求都成立，则任一非空而未穷尽全域的部分都无法把所有从内发出的直接作用留在内部。
 
@@ -3416,7 +3644,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0221
 
-推论　[`postulatesAtOpening`](../../PhilosophyLean/KantCritiques.lean#L8043)
+推论　[`postulatesAtOpening`](../../PhilosophyLean/KantCritiques.lean#L7709)
 
 若现实者满足形式许可，且每条规律在一切情形都让现实前件保证现实后件，那么有现实前件并循规律联系的后件，在本情形既现实也获许可。
 
@@ -3428,7 +3656,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0222
 
-反例　[`conditionedNotAbsolute`](../../PhilosophyLean/KantCritiques.lean#L8053)
+反例　[`conditionedNotAbsolute`](../../PhilosophyLean/KantCritiques.lean#L7719)
 
 规律可在各处都保全现实性，某项在一处也确实有现实前件依法保证，却不在所有情形都现实。
 
@@ -3440,7 +3668,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0223
 
-推论　[`actualConforms`](../../PhilosophyLean/KantCritiques.lean#L8063)
+推论　[`actualConforms`](../../PhilosophyLean/KantCritiques.lean#L7729)
 
 若从任一具备感性形式的表象出发，沿许可的路径所及的表象也具备这些形式，则直接知觉或从知觉沿路径所及的现实者都有时间形式，属外表象时另有空间形式。
 
@@ -3460,7 +3688,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0224
 
-推论　[`refutationB`](../../PhilosophyLean/KantCritiques.lean#L510)
+推论　[`refutationB`](../../PhilosophyLean/KantCritiques.lean#L514)
 
 给出自身定时的意识，若它要求知觉到某一固定者，而每一如此知觉的固定者都属外，就有某现实者同时满足空间和时间形式。
 
@@ -3480,7 +3708,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 ### 0225
 
-例证　[`enclosure`](../../PhilosophyLean/KantCritiques.lean#L10516)
+例证　[`enclosure`](../../PhilosophyLean/KantCritiques.lean#L9955)
 
 只给关联表，可有两个不同点同时落在两条不同线上。若两异点所在的直线至多一条，这种配置便不可能。
 
@@ -3492,7 +3720,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0226
 
-推论　[`sharedSynthesis`](../../PhilosophyLean/KantCritiques.lean#L10528)
+推论　[`sharedSynthesis`](../../PhilosophyLean/KantCritiques.lean#L9967)
 
 若每一步作图都能作为把握的一步，任意有限步作图达到的终点也能从同一起点按同样步数把握到。
 
@@ -3512,7 +3740,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0227
 
-推论　[`mediated`](../../PhilosophyLean/KantCritiques.lean#L10538)
+推论　[`mediated`](../../PhilosophyLean/KantCritiques.lean#L9977)
 
 若许可路径都能分成非空有限作用链，直接所见确实存在，且每步都把有感性形式的存在者带到同样合格的存在者，则按现实性判据取到者确实存在且有相应形式。
 
@@ -3524,7 +3752,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0228
 
-反例　[`direction`](../../PhilosophyLean/KantCritiques.lean#L10559)
+反例　[`direction`](../../PhilosophyLean/KantCritiques.lean#L9998)
 
 一个原因足以产生某效果，原因也有实例，效果亦可缺席，仍不足以由效果判定该原因。
 
@@ -3536,7 +3764,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0229
 
-推论　[`discriminatingTrace`](../../PhilosophyLean/KantCritiques.lean#L10572)
+推论　[`discriminatingTrace`](../../PhilosophyLean/KantCritiques.lean#L10011)
 
 若痕迹保证所求来源和替代来源至少一个成立，则痕迹保证所求来源，恰好当不存在有痕迹、有替代来源而无所求来源的情形。
 
@@ -3556,7 +3784,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0230
 
-反例　[`privatePair`](../../PhilosophyLean/KantCritiques.lean#L10585)
+反例　[`privatePair`](../../PhilosophyLean/KantCritiques.lean#L10024)
 
 两项可以各自有一项异于它的依赖对象，却没有一个对象供两者共同依赖。
 
@@ -3568,7 +3796,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0231
 
-推论　[`datedReference`](../../PhilosophyLean/KantCritiques.lean#L10597)
+推论　[`datedReference`](../../PhilosophyLean/KantCritiques.lean#L10036)
 
 若起点的有限候选收全、每时与起点有共同项、初始项离去不返且有恒在或缺席的分支，初始项均为所见，每项又或属外或曾缺席，则有一项恒在、被知觉、现实且具空间和时间形式。
 
@@ -3580,7 +3808,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0232
 
-例证　[`dream`](../../PhilosophyLean/KantCritiques.lean#L10614)
+例证　[`dream`](../../PhilosophyLean/KantCritiques.lean#L10053)
 
 每个表象都可或有对应物、或追到一个更早且有对应物的来源，第二个表象却可没有对应物。
 
@@ -3600,7 +3828,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0233
 
-推论　[`eventOnly`](../../PhilosophyLean/KantCritiques.lean#L10625)
+推论　[`eventOnly`](../../PhilosophyLean/KantCritiques.lean#L10064)
 
 若现实合乎形式许可、规律总保现实性，且每一规律后件都曾不在而后在，则有现实前件依法保证的后件在该情形现实、获许可，且不是一贯在场者。
 
@@ -3612,7 +3840,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0234
 
-概念与条件　[`conversion`](../../PhilosophyLean/KantCritiques.lean#L10638)
+概念与条件　[`conversion`](../../PhilosophyLean/KantCritiques.lean#L10077)
 
 若现实者皆可能，则存在某既可能又现实的对象，恰好当存在某现实对象。
 
@@ -3624,7 +3852,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0235
 
-反例　[`equalFields`](../../PhilosophyLean/KantCritiques.lean#L10643)
+反例　[`equalFields`](../../PhilosophyLean/KantCritiques.lean#L10082)
 
 可令现实者皆可能且确有现实的可能者，同时找不到可能却不现实者。
 
@@ -3644,7 +3872,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0236
 
-反例　[`atThatTime`](../../PhilosophyLean/KantCritiques.lean#L10652)
+反例　[`atThatTime`](../../PhilosophyLean/KantCritiques.lean#L10091)
 
 两套历程的实际运动记录逐时相同，都先运动后不动。第一时刻能否另取不动的情形，一套可以，另一套不行。
 
@@ -3664,7 +3892,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0237
 
-例证　[`amphiboly`](../../PhilosophyLean/KantCritiques.lean#L520)
+例证　[`amphiboly`](../../PhilosophyLean/KantCritiques.lean#L524)
 
 给定同一组标志和两个相异位置，便能组成标志完全相同却不同的两项。
 
@@ -3684,7 +3912,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0238
 
-推论　[`paralogism`](../../PhilosophyLean/KantCritiques.lean#L530)
+推论　[`paralogism`](../../PhilosophyLean/KantCritiques.lean#L534)
 
 若凡伴随表象的主体都未作为对象被直观，而某前段有统一主体，那就有同一主体陪伴此段每一项，却不满足认识它为实体的要求。
 
@@ -3704,7 +3932,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0239
 
-推论　[`externalA`](../../PhilosophyLean/KantCritiques.lean#L503)
+推论　[`externalA`](../../PhilosophyLean/KantCritiques.lean#L507)
 
 只要确实知觉到一个属外的对象，就有一现实者具空间和时间形式。
 
@@ -3724,7 +3952,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0240
 
-推论　[`sharedTime`](../../PhilosophyLean/KantCritiques.lean#L10992)
+推论　[`sharedTime`](../../PhilosophyLean/KantCritiques.lean#L10403)
 
 设现在世界存在，时刻可比较且各有更早时刻，世界存在的时刻能按先后严格递增地编入自然数。任给一套条件，只要每逢 t 以前全无世界，t 的条件就和每个早于它的时刻相同，便有一个世界的开端，按这套条件找不到它的充分根据。
 
@@ -3744,7 +3972,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0241
 
-推论　[`firstFromOrder`](../../PhilosophyLean/KantCritiques.lean#L10812)
+推论　[`firstFromOrder`](../../PhilosophyLean/KantCritiques.lean#L10223)
 
 若回溯一步使自然数编号严格降低，各项又可比较，则只要给出一项，就有一个再无前项且先于所有其余项的最早者。
 
@@ -3756,7 +3984,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0242
 
-反例　[`endingWithoutStart`](../../PhilosophyLean/KantCritiques.lean#L10834)
+反例　[`endingWithoutStart`](../../PhilosophyLean/KantCritiques.lean#L10245)
 
 由现在零号向过去倒编号，每一项都满足模型的经验和客观次序条件，各个过去点走相应有限步都能回到零，所有非零项都在零之前，却既无最早项，也无顺向递增的自然数编号。
 
@@ -3768,7 +3996,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0243
 
-推论　[`spatialThesis`](../../PhilosophyLean/KantCritiques.lean#L10869)
+推论　[`spatialThesis`](../../PhilosophyLean/KantCritiques.lean#L10280)
 
 若直接给界会使跨度有界，且或有这种界，或能逐次相加并在某一有限步覆盖全部、所覆盖的半径始终不超过累计量，则跨度有界。
 
@@ -3780,7 +4008,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0244
 
-反例　[`everySample`](../../PhilosophyLean/KantCritiques.lean#L10881)
+反例　[`everySample`](../../PhilosophyLean/KantCritiques.lean#L10292)
 
 任意有限的位置清单都有自然数上界，但用编号本身作半径时，所有位置没有同一个上界。
 
@@ -3800,7 +4028,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0245
 
-推论　[`temporalAntithesis`](../../PhilosophyLean/KantCritiques.lean#L10903)
+推论　[`temporalAntithesis`](../../PhilosophyLean/KantCritiques.lean#L10314)
 
 任取时刻 t，若此前世界始终不存在，t 的条件就和每个更早时刻相同。又设世界每次开始时都有依这些条件而定、足以保证它存在的标志。由此推出世界没有这样的开端。
 
@@ -3812,7 +4040,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0246
 
-例证　[`additionalCondition`](../../PhilosophyLean/KantCritiques.lean#L10916)
+例证　[`additionalCondition`](../../PhilosophyLean/KantCritiques.lean#L10327)
 
 两时刻中可以后者为开端，恒定条件无法给它充分根据，改用能区分两时刻的标记就能。
 
@@ -3824,7 +4052,7 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 ### 0247
 
-例证　[`firstWithoutBefore`](../../PhilosophyLean/KantCritiques.lean#L10927)
+例证　[`firstWithoutBefore`](../../PhilosophyLean/KantCritiques.lean#L10338)
 
 若时间从自然数零开始，世界贯穿全部时间，就有最早时刻，却没有一个以前尚无世界的开端。
 
@@ -3844,7 +4072,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0248
 
-推论　[`externalLimit`](../../PhilosophyLean/KantCritiques.lean#L10934)
+推论　[`externalLimit`](../../PhilosophyLean/KantCritiques.lean#L10345)
 
 若能直观的都属于世界，凡能充当界限的又都须能直观，就不存在既在世界之外又能充当界限的项。
 
@@ -3856,7 +4084,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0249
 
-例证　[`internalSpan`](../../PhilosophyLean/KantCritiques.lean#L10942)
+例证　[`internalSpan`](../../PhilosophyLean/KantCritiques.lean#L10353)
 
 让零和二属于世界，一不属于，所有成员都不越过二，任一界外都有非成员。有东西可当界限，却没有外部限物。
 
@@ -3868,7 +4096,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0250
 
-反例　[`worldMotion`](../../PhilosophyLean/KantCritiques.lean#L10965)
+反例　[`worldMotion`](../../PhilosophyLean/KantCritiques.lean#L10376)
 
 把所有位置按时刻一起平移，每时刻各对位置的自然数截断差保持不变。只给这套记录，无法判定各点从零时到一时是否全都未动。
 
@@ -3888,7 +4116,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0251
 
-例证　[`changeOfSeries`](../../PhilosophyLean/KantCritiques.lean#L10976)
+例证　[`changeOfSeries`](../../PhilosophyLean/KantCritiques.lean#L10387)
 
 任取一个截止步，可让起点出发的链达到每一有限步，每一项也总有后继。截止项及此前编号都是同类且已知，其一切直接后继却都换了种类且未知。
 
@@ -3900,7 +4128,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0252
 
-推论　[`indefinite`](../../PhilosophyLean/KantCritiques.lean#L544)
+推论　[`indefinite`](../../PhilosophyLean/KantCritiques.lean#L548)
 
 若从起点任意有限步可达的项都能再回溯一步，则任给有限步数，都有走这么多步能达到的项。
 
@@ -3920,7 +4148,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0253
 
-推论　[`division`](../../PhilosophyLean/KantCritiques.lean#L555)
+推论　[`division`](../../PhilosophyLean/KantCritiques.lean#L559)
 
 若整体在所考察范围内，细分不越出该范围，且每个内部项都还有分项，那么任取步数都能从整体分到一个仍在内部、还可再分的项。
 
@@ -3940,7 +4168,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0254
 
-例证　[`regressAndFreedom`](../../PhilosophyLean/KantCritiques.lean#L613)
+例证　[`regressAndFreedom`](../../PhilosophyLean/KantCritiques.lean#L617)
 
 有演绎结构，且每个事件所要求的前项都能在记录中找到为事件时，给定事件可逐次回溯任意有限步，又可配上肯定自由的立场，而同一现象证据判不定自由。
 
@@ -3952,7 +4180,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0255
 
-例证　[`dynamicAntinomies`](../../PhilosophyLean/KantCritiques.lean#L601)
+例证　[`dynamicAntinomies`](../../PhilosophyLean/KantCritiques.lean#L605)
 
 给定一个守规律的现象，就存在一种立场，其现象守规律，自由与必然根据也都成立。保持现象相同，不能据此单独确定自由，也不能单独确定必然根据。
 
@@ -3964,7 +4192,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0256
 
-例证　[`chronologyModel`](../../PhilosophyLean/KantCritiques.lean#L673)
+例证　[`chronologyModel`](../../PhilosophyLean/KantCritiques.lean#L677)
 
 在给定倒排的记录中，每一项都有事件经验和客观次序，从任一项都可按规定回溯任意有限步。
 
@@ -3984,7 +4212,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0257
 
-例证　[`existenceBeyondMarks`](../../PhilosophyLean/KantCritiques.lean#L689)
+例证　[`existenceBeyondMarks`](../../PhilosophyLean/KantCritiques.lean#L693)
 
 任取一组概念标志，若备选域恰收这个描述，就有符合它的实例。换成空域便没有，标志本身未变。
 
@@ -4004,7 +4232,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0258
 
-推论　[`cosmologicalConversion`](../../PhilosophyLean/KantCritiques.lean#L697)
+推论　[`cosmologicalConversion`](../../PhilosophyLean/KantCritiques.lean#L701)
 
 若存在必然者，必然者都是最实在者，且最实在者至多一个，那么任一最实在者都是必然者。
 
@@ -4024,7 +4252,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0259
 
-校读　[`architectLimit`](../../PhilosophyLean/KantCritiques.lean#L706)
+校读　[`architectLimit`](../../PhilosophyLean/KantCritiques.lean#L710)
 
 若已给一种未被制作的材料，且确有东西被赋形，就既有赋形的实例，又并非一切都被制作。
 
@@ -4044,7 +4272,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0260
 
-推论　[`polemic`](../../PhilosophyLean/KantCritiques.lean#L728)
+推论　[`polemic`](../../PhilosophyLean/KantCritiques.lean#L732)
 
 若所有基础命题在起点为真并沿给定关系保真，而从起点可及的两例对某主张一真一假，则从这些前提既推不出它也推不出它的否定。
 
@@ -4064,7 +4292,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0261
 
-校读　[`canon`](../../PhilosophyLean/KantCritiques.lean#L740)
+校读　[`canon`](../../PhilosophyLean/KantCritiques.lean#L744)
 
 若起点满足全部沿关系保真的基础前提，可及处有一个反例，另有给定的实践根据，则按模型属于信而不属于知。
 
@@ -4084,7 +4312,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0262
 
-推论　[`architectonic`](../../PhilosophyLean/KantCritiques.lean#L752)
+推论　[`architectonic`](../../PhilosophyLean/KantCritiques.lean#L756)
 
 若每个位置已有系统内的一部分占据，则任一外加的系统外部分，都有一个不同于它的系统内部分与它同位。
 
@@ -4104,7 +4332,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0263
 
-概念与条件　[`onlyCritical`](../../PhilosophyLean/KantCritiques.lean#L9805)
+概念与条件　[`onlyCritical`](../../PhilosophyLean/KantCritiques.lean#L9240)
 
 给定所试诸路皆已闭、至少一条批判之路可行，则凡可行者皆属批判，恰好当每一可行者都在已试或批判这两类之内。
 
@@ -4124,7 +4352,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0264
 
-概念与条件　[`leastExtension`](../../PhilosophyLean/KantCritiques.lean#L9509) · [C03](../../READINGS.md#c03)
+概念与条件　[`leastExtension`](../../PhilosophyLean/KantCritiques.lean#L8944) · [C03](../../READINGS.md#c03)
 
 从给定起点沿指定关系有限步到达的范围包括全部起点，随关系再走一步仍在里面，而且被任何同时满足这两项的范围包含。
 
@@ -4136,7 +4364,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0265
 
-推论　[`meetActual`](../../PhilosophyLean/KantCritiques.lean#L9524) · [C04](../../READINGS.md#c04)
+推论　[`meetActual`](../../PhilosophyLean/KantCritiques.lean#L8959) · [C04](../../READINGS.md#c04)
 
 若许可路径恰是指定关系上的有限步可达，那么按直接知觉或经路径规定的现实者，恰是从知觉项有限步可达的那些项。
 
@@ -4156,7 +4384,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0266
 
-推论　[`externalByDescent`](../../PhilosophyLean/KantCritiques.lean#L9550)
+推论　[`externalByDescent`](../../PhilosophyLean/KantCritiques.lean#L8985)
 
 若有被知觉的固定者，而每个这样的项或属外，或另有所见的固定者在自然数等级上更低，则有一现实、属外且固定的项，兼有空间和时间形式。
 
@@ -4168,7 +4396,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0267
 
-反例　[`distinctSupports`](../../PhilosophyLean/KantCritiques.lean#L9577)
+反例　[`distinctSupports`](../../PhilosophyLean/KantCritiques.lean#L9012)
 
 每个编号都可依赖下一个不同的编号，走 n 步恰前进 n 号，却找不到沿依赖严格下降的自然数等级，且可令任何项都不属外。
 
@@ -4180,7 +4408,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0268
 
-例证　[`dream`](../../PhilosophyLean/KantCritiques.lean#L9597)
+例证　[`dream`](../../PhilosophyLean/KantCritiques.lean#L9032)
 
 每个呈现都可以本身合乎实情或有较早的实际项，确有实际项，同时仍有一次呈现并不合实情。
 
@@ -4200,7 +4428,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0269
 
-反例　[`filings`](../../PhilosophyLean/KantCritiques.lean#L9538)
+反例　[`filings`](../../PhilosophyLean/KantCritiques.lean#L8973)
 
 可以令磁性流体总足以引起铁屑反应，两种情形都有铁屑反应，单凭该反应却判不出是否有这种流体。
 
@@ -4220,7 +4448,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0270
 
-推论　[`conditionalEffects`](../../PhilosophyLean/KantCritiques.lean#L9610)
+推论　[`conditionalEffects`](../../PhilosophyLean/KantCritiques.lean#L9045)
 
 若现实均合许可，规律在各处都保全现实，规律的后件都属于发生者，实体本身又不属发生者，那么有现实前件依法保证的项在该处现实、获许可且不是实体。
 
@@ -4240,7 +4468,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0271
 
-反例　[`laterRest`](../../PhilosophyLean/KantCritiques.lean#L9637)
+反例　[`laterRest`](../../PhilosophyLean/KantCritiques.lean#L9072)
 
 一切情形都可以零时运动、一时不动，零时没有静止的替代情形，而二时确有一动一静两种可能。
 
@@ -4260,7 +4488,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0272
 
-概念与条件　[`conversion`](../../PhilosophyLean/KantCritiques.lean#L9623)
+概念与条件　[`conversion`](../../PhilosophyLean/KantCritiques.lean#L9058)
 
 假定现实者皆可能，找到既可能又现实的一项同找到一项现实者等价。
 
@@ -4272,7 +4500,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0273
 
-例证　[`possibleExcess`](../../PhilosophyLean/KantCritiques.lean#L9628)
+例证　[`possibleExcess`](../../PhilosophyLean/KantCritiques.lean#L9063)
 
 同一个非空现实域可以同时含于两个候选可能域，一个没有现实以外的项，另一个确实多出一项。
 
@@ -4292,7 +4520,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0274
 
-概念与条件　[`pairing`](../../PhilosophyLean/KantCritiques.lean#L9672)
+概念与条件　[`pairing`](../../PhilosophyLean/KantCritiques.lean#L9107)
 
 按给定表，从三个出发点经判断关系、范畴再映到理念，逐项等于直接取其完成项。
 
@@ -4304,7 +4532,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0275
 
-推论　[`uniquePairing`](../../PhilosophyLean/KantCritiques.lean#L9677)
+推论　[`uniquePairing`](../../PhilosophyLean/KantCritiques.lean#L9112)
 
 若不同出发点必须分到不同理念，主体已配灵魂，现象已配世界，三项的全部配法便唯一。
 
@@ -4316,7 +4544,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0276
 
-反例　[`mereThree`](../../PhilosophyLean/KantCritiques.lean#L9690)
+反例　[`mereThree`](../../PhilosophyLean/KantCritiques.lean#L9125)
 
 只固定主体配灵魂并保留各项有别，仍可以让第三项不指向上帝理念。
 
@@ -4336,7 +4564,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0277
 
-例证　[`verse`](../../PhilosophyLean/KantCritiques.lean#L9705)
+例证　[`verse`](../../PhilosophyLean/KantCritiques.lean#L9140)
 
 两人各记一词时，每词都有人记，却无人兼记两词。若两人各记全部，确有人掌握整句，却不能说只有一人参与。
 
@@ -4348,7 +4576,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0278
 
-反例　[`sharedBearer`](../../PhilosophyLean/KantCritiques.lean#L9716)
+反例　[`sharedBearer`](../../PhilosophyLean/KantCritiques.lean#L9151)
 
 两个可识别的呈现可彼此有别，在一种解释下有共同的底层承担者。固定全部呈现记录仍不能判定两者是否共享承担者。
 
@@ -4368,7 +4596,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0279
 
-概念与条件　[`inheritsAll`](../../PhilosophyLean/KantCritiques.lean#L9729)
+概念与条件　[`inheritsAll`](../../PhilosophyLean/KantCritiques.lean#L9164)
 
 从零号记忆开始，每步继承先前全部并加入本次记忆，到 n 步所含恰是编号不大于 n 的记忆。
 
@@ -4380,7 +4608,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0280
 
-反例　[`relay`](../../PhilosophyLean/KantCritiques.lean#L9740)
+反例　[`relay`](../../PhilosophyLean/KantCritiques.lean#L9175)
 
 至少传递一次后，先前各条都在记录中，却不能凭记录判定各条的来源始终是同一主体。
 
@@ -4392,7 +4620,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0281
 
-推论　[`provenance`](../../PhilosophyLean/KantCritiques.lean#L9748)
+推论　[`provenance`](../../PhilosophyLean/KantCritiques.lean#L9183)
 
 若记录里每一条的来源都与当前来源相同，则截至当前所有时刻的来源一致。
 
@@ -4412,7 +4640,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0282
 
-推论　[`indirect`](../../PhilosophyLean/KantCritiques.lean#L9988)
+推论　[`indirect`](../../PhilosophyLean/KantCritiques.lean#L9423)
 
 若有已给整体就必有限或无限，而在同一前提下又能分别排除无限和有限，则须否定这个已给整体的前提。
 
@@ -4424,7 +4652,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0283
 
-例证　[`questions`](../../PhilosophyLean/KantCritiques.lean#L9998)
+例证　[`questions`](../../PhilosophyLean/KantCritiques.lean#L9433)
 
 任给自然数 n，可把已给联系都列入可追问的联系。由零号出发，可追问的链能走任意有限步。只沿已给联系从零号走，走 n 步可以到 n 号，走 n 加一步则到不了任何一项。
 
@@ -4444,7 +4672,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0284
 
-反例　[`collective`](../../PhilosophyLean/KantCritiques.lean#L10022)
+反例　[`collective`](../../PhilosophyLean/KantCritiques.lean#L9457)
 
 可使每一种规定都由某个对象具备，却没有一个对象具备所有规定。
 
@@ -4456,7 +4684,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0285
 
-概念与条件　[`bestCandidate`](../../PhilosophyLean/KantCritiques.lean#L10027)
+概念与条件　[`bestCandidate`](../../PhilosophyLean/KantCritiques.lean#L9462)
 
 若能逐一决定是否完备，则不完备者都不必然，恰好等价于必然者都完备。
 
@@ -4476,7 +4704,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0286
 
-推论　[`conversionByAgreement`](../../PhilosophyLean/KantCritiques.lean#L10039)
+推论　[`conversionByAgreement`](../../PhilosophyLean/KantCritiques.lean#L9474)
 
 若有必然者且必然者都属最实在者，则一切最实在者在必然性上一致，等价于它们全都必然。
 
@@ -4496,7 +4724,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0287
 
-概念与条件　[`improvedTest`](../../PhilosophyLean/KantCritiques.lean#L9756)
+概念与条件　[`improvedTest`](../../PhilosophyLean/KantCritiques.lean#L9191)
 
 有容许假说通过截至 n 的每次检验，却通不过延长一步的检验，恰好当有通过旧检验的容许假说在新一项给出不同读数。
 
@@ -4508,7 +4736,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0288
 
-反例　[`finiteTests`](../../PhilosophyLean/KantCritiques.lean#L9770)
+反例　[`finiteTests`](../../PhilosophyLean/KantCritiques.lean#L9205)
 
 对于任一二值资料列和任一有限截止点，都能编出截至该处完全符合、在下一项失败的假说。
 
@@ -4528,7 +4756,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0289
 
-反例　[`branching`](../../PhilosophyLean/KantCritiques.lean#L9830)
+反例　[`branching`](../../PhilosophyLean/KantCritiques.lean#L9265)
 
 可用空表作共同上位，每项都有两个不同的严格下位，却在空表和指定单项表之间插不进第三个不同层级。
 
@@ -4540,7 +4768,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0290
 
-推论　[`interpolate`](../../PhilosophyLean/KantCritiques.lean#L9852)
+推论　[`interpolate`](../../PhilosophyLean/KantCritiques.lean#L9287)
 
 若每一次关系都可插一中项继续成立，则对已关联的两端，任给有限步数，都可以从首端走这么多步，仍留一段关系通向末端。
 
@@ -4552,7 +4780,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0291
 
-推论　[`oneSystem`](../../PhilosophyLean/KantCritiques.lean#L9786)
+推论　[`oneSystem`](../../PhilosophyLean/KantCritiques.lean#L9221)
 
 若直接关系对称，则任两项有有限链接通，恰好等价于凡沿每条边保持真值的性质在整个域上处处等值。
 
@@ -4572,7 +4800,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0292
 
-校读　[`basisNotDescription`](../../PhilosophyLean/KantCritiques.lean#L9876)
+校读　[`basisNotDescription`](../../PhilosophyLean/KantCritiques.lean#L9311)
 
 在指定前提集中可证有某个根据，却既证不出有理智的根据，也证不出根本没有这种有理智者。
 
@@ -4592,7 +4820,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0293
 
-例证　[`oneEndFails`](../../PhilosophyLean/KantCritiques.lean#L9900)
+例证　[`oneEndFails`](../../PhilosophyLean/KantCritiques.lean#L9335)
 
 可有一种用途解释在一次检验上失败，同时另有解释通过全部检验。
 
@@ -4604,7 +4832,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0294
 
-推论　[`particularEnds`](../../PhilosophyLean/KantCritiques.lean#L9893)
+推论　[`particularEnds`](../../PhilosophyLean/KantCritiques.lean#L9328)
 
 若每一种候选用途各有一次失败的检验，就没有一种用途通过全部检验。
 
@@ -4624,7 +4852,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0295
 
-反例　[`circular`](../../PhilosophyLean/KantCritiques.lean#L9911)
+反例　[`circular`](../../PhilosophyLean/KantCritiques.lean#L9346)
 
 仅许两条相互推出的条件句作前提，并反复用肯定前件，两个单独结论都推不出。
 
@@ -4644,7 +4872,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0296
 
-推论　[`triangleAngles`](../../PhilosophyLean/KantCritiques.lean#L9929)
+推论　[`triangleAngles`](../../PhilosophyLean/KantCritiques.lean#L9364)
 
 若角的合并满足结合律，三角形一内角与它的补角合成两直角，且该补角可分成两角，分别等于另两个内角，则三内角合成两直角。
 
@@ -4664,7 +4892,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0297
 
-校读　[`wax`](../../PhilosophyLean/KantCritiques.lean#L9939)
+校读　[`wax`](../../PhilosophyLean/KantCritiques.lean#L9374)
 
 可以每种情形都有唯一原因，却没有一个原因贯穿全部情形，且只看恒定信息不能判定任一指定项是否为原因。
 
@@ -4686,7 +4914,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0298
 
-例证　[`twoRoutes`](../../PhilosophyLean/KantCritiques.lean#L9954)
+例证　[`twoRoutes`](../../PhilosophyLean/KantCritiques.lean#L9389)
 
 从零到三的两个两步路径，可各经一个不同的中间点。
 
@@ -4698,7 +4926,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0299
 
-概念与条件　[`sameGround`](../../PhilosophyLean/KantCritiques.lean#L9959)
+概念与条件　[`sameGround`](../../PhilosophyLean/KantCritiques.lean#L9394)
 
 若至少有一种合格证明，则任意两种合格证明依据相同，恰好当有一个根据为所有合格证明共用。
 
@@ -4718,7 +4946,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0300
 
-推论　[`sharedPresupposition`](../../PhilosophyLean/KantCritiques.lean#L9972)
+推论　[`sharedPresupposition`](../../PhilosophyLean/KantCritiques.lean#L9407)
 
 当 p 可判定时，“由排除 g 与非 p 同立便可肯定 g 与 p 同立”这一整个推断成立，恰好当 g 成立。
 
@@ -4738,7 +4966,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0301
 
-反例　[`jointCompliance`](../../PhilosophyLean/KantCritiques.lean#L10050)
+反例　[`jointCompliance`](../../PhilosophyLean/KantCritiques.lean#L9485)
 
 每个人各有可以遵行的情形，却可能没有全体一同遵行的情形。
 
@@ -4750,7 +4978,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0302
 
-反例　[`onePerson`](../../PhilosophyLean/KantCritiques.lean#L10055)
+反例　[`onePerson`](../../PhilosophyLean/KantCritiques.lean#L9490)
 
 即使确有全体遵行的情形，且凡全体遵行时人人各得所应得，仍可以有一人在另一情形遵行而未得所应得。
 
@@ -4770,7 +4998,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0303
 
-概念与条件　[`oneWill`](../../PhilosophyLean/KantCritiques.lean#L10065)
+概念与条件　[`oneWill`](../../PhilosophyLean/KantCritiques.lean#L9500)
 
 在所有选择逐项一致的前提下，任两意志都相同，等价于凡选择完全一致的两意志都相同。
 
@@ -4782,7 +5010,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0304
 
-反例　[`severalWills`](../../PhilosophyLean/KantCritiques.lean#L10071)
+反例　[`severalWills`](../../PhilosophyLean/KantCritiques.lean#L9506)
 
 可有两个不同的选择者，每人都要这一项而不要另一项，在所有选择上完全一致。
 
@@ -4802,7 +5030,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0305
 
-反例　[`commonError`](../../PhilosophyLean/KantCritiques.lean#L10080)
+反例　[`commonError`](../../PhilosophyLean/KantCritiques.lean#L9515)
 
 每个情形中所有人的报告可以彼此相同，其中一个情形人人肯定，而全部报告合看仍判不清哪个情形是真的。
 
@@ -4814,7 +5042,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0306
 
-反例　[`awareness`](../../PhilosophyLean/KantCritiques.lean#L10091)
+反例　[`awareness`](../../PhilosophyLean/KantCritiques.lean#L9526)
 
 主观充分、客观不充分可以同时成立，也可以要求若自知不足就确有不足，却仍不满足连同自知在内的信。
 
@@ -4836,7 +5064,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0307
 
-反例　[`doctor`](../../PhilosophyLean/KantCritiques.lean#L10097)
+反例　[`doctor`](../../PhilosophyLean/KantCritiques.lean#L9532)
 
 可以人人都知道同一办法，第一人只知道它，却并非所有人所知的都只这一个。
 
@@ -4848,7 +5076,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0308
 
-校读　[`moralBelief`](../../PhilosophyLean/KantCritiques.lean#L10109)
+校读　[`moralBelief`](../../PhilosophyLean/KantCritiques.lean#L9544)
 
 若各条基础前提都沿给定关系保真，且在起点全部成立，有一个从起点可达的情形不兼有两项信念内容，而主体已采纳道德准则，实践选项非空且全都要求两项内容，则在简式定义下为信而非知。
 
@@ -4868,7 +5096,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0309
 
-例证　[`wolff`](../../PhilosophyLean/KantCritiques.lean#L10121)
+例证　[`wolff`](../../PhilosophyLean/KantCritiques.lean#L9556)
 
 两种答法在一种设定下对全部题目相同，在另一设定下却每题都不同。
 
@@ -4888,7 +5116,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0310
 
-反例　[`furtherWay`](../../PhilosophyLean/KantCritiques.lean#L9816)
+反例　[`furtherWay`](../../PhilosophyLean/KantCritiques.lean#L9251)
 
 可以所有试过的方法都已不可行，确有可行的批判方法，却仍有另一个可行方法不属批判。
 
@@ -4908,7 +5136,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0311
 
-概念与条件　[`neither`](../../PhilosophyLean/KantCritiques.lean#L10477) · [C05](../../READINGS.md#c05)
+概念与条件　[`neither`](../../PhilosophyLean/KantCritiques.lean#L9916) · [C05](../../READINGS.md#c05)
 
 若一边是具 D 且 P，另一边是具 D 且非 P，则两边都不成立恰好当 D 不成立。
 
@@ -4920,7 +5148,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0312
 
-推论　[`shift`](../../PhilosophyLean/KantCritiques.lean#L10483)
+推论　[`shift`](../../PhilosophyLean/KantCritiques.lean#L9922)
 
 给出一件没有 D 的东西，就既能驳倒“件件兼有 D 与 P”，又有一件不兼有二者的东西，同时该件也不具“有 D 而非 P”。
 
@@ -4932,7 +5160,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0313
 
-反例　[`counterexample`](../../PhilosophyLean/KantCritiques.lean#L10489)
+反例　[`counterexample`](../../PhilosophyLean/KantCritiques.lean#L9928)
 
 可以有兼具 D 与 P 的项，也有不兼具的项，却找不到有 D 而非 P 的项。
 
@@ -4952,7 +5180,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0314
 
-推论　[`magnitude`](../../PhilosophyLean/KantCritiques.lean#L10498) · [C06](../../READINGS.md#c06)
+推论　[`magnitude`](../../PhilosophyLean/KantCritiques.lean#L9937) · [C06](../../READINGS.md#c06)
 
 若无限等价于有这样的全体且具某规定，有限等价于有全体且无该规定，则同时否定无限与有限，恰等于否定这种全体。
 
@@ -5040,7 +5268,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0320
 
-推论　[`secondAnalogy`](../../PhilosophyLean/KantCritiques.lean#L431)
+推论　[`secondAnalogy`](../../PhilosophyLean/KantCritiques.lean#L435)
 
 具备指定事件经验条件的该项，有一个依规则在先而不容倒置的前项。
 
@@ -5052,7 +5280,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0321
 
-推论　[`causalRegress`](../../PhilosophyLean/KantCritiques.lean#L577)
+推论　[`causalRegress`](../../PhilosophyLean/KantCritiques.lean#L581)
 
 给出两种演绎途径中的一种，并要求每一事件所需的前项都能在记录中作为事件找到，则从任一事件可按前项关系回溯任意指定的有限步。
 
@@ -5072,7 +5300,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0322
 
-辅助引理　[`discipline`](../../PhilosophyLean/KantCritiques.lean#L719)
+辅助引理　[`discipline`](../../PhilosophyLean/KantCritiques.lean#L723)
 
 若起点满足全部基础前提，各前提又沿指定关系保真，则从它们按规则推出的结论在起点可及的每个情形都真。
 
@@ -5084,7 +5312,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 ### 0323
 
-辅助引理　[`disputedGround`](../../PhilosophyLean/KantCritiques.lean#L1865)
+辅助引理　[`disputedGround`](../../PhilosophyLean/KantCritiques.lean#L1850)
 
 若所有基础前提在一例成立、结论有证明、另一例却否定结论，则至少有一条基础前提在前例真而在后例假。
 
@@ -5093,47 +5321,3 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 ~~~
 
 **范围**　证明沿一棵给定的树查找，在推理处分情况。结论只说有这样一条，未断言所有前提都可疑。
-
-## 感性论的抽取次序和适用范围
-
-[技术引理，回指 A20–22、26–28、35–37，AA IV 29–31、34、39](<https://www.korpora.org/Kant/aa04/030.html>)
-
-> absondere
-
-从经验直观先撇开知性所想，再撇开属于感觉的东西，康德意在单独考察感性的形式。另两项试验追问对现象有效以及经验中有变化各能担保什么。
-
-### 0324
-
-辅助引理　[`removalOrder`](../../PhilosophyLean/KantCritiques.lean#L2786)
-
-在分栏记录中，先去概念再去感性材料和先去材料再去概念，所得记录相同。
-
-~~~text
-∀(C, M, F : 𝒰) (p : Presentation(C, M, F)) . removeSensation(removeConcept(p)) = removeConcept(removeSensation(p))
-~~~
-
-**范围**　两次操作各清空独立的一栏。这是表示方式的性质，未主张康德叙述的考察次序毫无意义。
-
-### 0325
-
-例证　[`empiricalWithoutAbsolute`](../../PhilosophyLean/KantCritiques.lean#L2858)
-
-可以所有现象都具空间形式，而单列为“绝对”的断言为假。
-
-~~~text
-∃(appearance, spatial : 𝔹 → Prop) (absolute : Prop) . ValidFor(appearance, spatial) ∧ ¬absolute
-~~~
-
-**范围**　谓词之间没有跨域联系。此例对现象取全域，未区分内外，应用到原文时须限于外经验。
-
-### 0326
-
-推论　[`changeRequiresEmpiricalTime`](../../PhilosophyLean/KantCritiques.lean#L2913)
-
-若确有变化，且凡变化者都在时间中，则至少有一项在时间中。
-
-~~~text
-∀(X : 𝒰) (changes, temporal : X → Prop) . (∃(x : X) . changes(x)) ⟶ (∀(x : X) . changes(x) ⟶ temporal(x)) ⟶ (∃(x : X) . temporal(x))
-~~~
-
-**范围**　结论的见证来自给定变化者。由此没有推出时间独立于直观形式而存在。

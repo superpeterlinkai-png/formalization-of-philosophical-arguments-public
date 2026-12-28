@@ -1,6 +1,6 @@
 # 罗素的函数极限和连续性
 
-[罗素章](../systems/Russell.md) · [序列本身的连续](Continuity.md) · [补证和反例](checks/Limits.lean) · [第十一章的原有证明](../PhilosophyLean/FregeRussellBooks.lean#L10994)
+[罗素章](../systems/Russell.md) · [序列本身的连续](Continuity.md) · [补证和反例](checks/Limits.lean) · [第十一章的原有证明](../PhilosophyLean/FregeRussellBooks.lean#L11116)
 
 [《数学哲学导论》第 107 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=119>)从运动物体在相邻时刻所处的位置说起。时间和位置都可用数表示时，能够把允许的位置误差和时间间隔联系起来。推广到一般序列，能直接使用的是各项的先后。页脚指向[《数学原理》卷二 *230–234](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=718>)。那里又明确给出用来比较的定义出自哪里。
 
@@ -17,7 +17,7 @@
 | [《数学原理》卷二第 724 页](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=750>)所引这几行 | σ | ε | 所有这样的 δ |
 | [《导论》1920 年本第 109 页末](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=121>)至[第 110 页首](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=122>) | σ | ε | 所有这样的 δ |
 
-在内点处要使 |f(a＋δ) − f(a)| < σ。四处纸本的记号顺序相合。[电子转写](<https://www.gutenberg.org/cache/epub/41654/pg41654-images.html#Page_108>)在这里让 δ 担了两种差事，又使 σ 在末尾忽然出现。Lean 的 [prescribedTolerance](../PhilosophyLean/FregeRussellBooks.lean#L11104) 用“t 在 a 的 ε 邻域内”写输入条件。把 δ 换成 t−a，要求的就是逐个 t 检查。证明假定每个规定的邻域含一个中心点在内的开区间，反过来每个这样的区间也含一个规定的邻域。在这一步，两种邻域的编号甚至不必是同一类数。
+在内点处要使 |f(a＋δ) − f(a)| < σ。四处纸本的记号顺序相合。[电子转写](<https://www.gutenberg.org/cache/epub/41654/pg41654-images.html#Page_108>)在这里让 δ 担了两种差事，又使 σ 在末尾忽然出现。Lean 的 [prescribedTolerance](../PhilosophyLean/FregeRussellBooks.lean#L11226) 用“t 在 a 的 ε 邻域内”写输入条件。把 δ 换成 t−a，要求的就是逐个 t 检查。证明假定每个规定的邻域含一个中心点在内的开区间，反过来每个这样的区间也含一个规定的邻域。在这一步，两种邻域的编号甚至不必是同一类数。
 
 第 38 页 *non esiste per ogni valore positivo* 还有一处容易改强的否定。把“每个 σ 都能找到 ε”整句否定，有**一个** σ 没有相应的 ε 就够了。[德译第 51 页](<https://archive.org/download/grundlagenfrei00diniuoft/grundlagenfrei00diniuoft.pdf#page=75>) 的 *für jeden positiven Werth ... kein entsprechender* 若按“随便哪一档都失败”读，会出问题。试让函数只在 a 处取一，其余都取零。任一邻域里只要还有别的点，半个单位的容差就保不住。两个单位的容差却处处合格。甚至对狄尼刚规定的有界函数，只要容差大过总变幅，就能找到合格的一档。[failure、wide](checks/Limits.lean#L18) 和 [oneBad](checks/Limits.lean#L380) 把两种范围分开。这里检验可能的读法，不能据德文的词序就断定编译者这样理解。
 
@@ -40,11 +40,11 @@
 [第 112 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=124>)说空或只有一项时有确定极限。先看空的两种来由。
 
 1. 在可以从左不断逼近的内点，恒等函数从左趋于 a。任何 z < a 到后来都被越过，z ≥ a 又从来够不着。所以 U 和 V 没有公共项，交界处是 a。
-2. 若沿任一条没有末项的值列走，在变元列的尽头添一项 a，到达 a 之前沿用恒等映射。给任一 z，后来就一直高过 z。U 是全体，V 空，域内找不到极限。a 本身另填一个什么值都无济于事。见 [emptyAtIdentity 与 emptyWithoutLimit](../PhilosophyLean/FregeRussellBooks.lean#L11362)。甚至在开实数段内也能安排这样的函数，见 [emptyOnLine](../PhilosophyLean/FregeRussellBooks.lean#L11851)。
+2. 若沿任一条没有末项的值列走，在变元列的尽头添一项 a，到达 a 之前沿用恒等映射。给任一 z，后来就一直高过 z。U 是全体，V 空，域内找不到极限。a 本身另填一个什么值都无济于事。见 [emptyAtIdentity 与 emptyWithoutLimit](../PhilosophyLean/FregeRussellBooks.lean#L11484)。甚至在开实数段内也能安排这样的函数，见 [emptyOnLine](../PhilosophyLean/FregeRussellBooks.lean#L11995)。
 
 第二例取决于值域的边界约定。[第十章](Continuity.md)若按**每一子类**都有边界的约定，全类有上边界，值域有顶。此时无论 U 是什么都有上边界 b。设最终振荡至多一项，给出 l < b，能找 U 中一项 t > l。若 l 也在 V，l、t 都会在交里，产生两项。因此函数值从某处起全都严格超过 l。若给的是 r > b，r 不在 U，故从某处起都小于 r。这正给出单侧极限 b。卷二[第 716 页](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=742>)也在给每个类取界的条件下讲存在。见 [allClasses](checks/Limits.lean#L196)。
 
-若值列只对非空有上界的子类保证边界，狄尼的有界条件也足够。还可以放松，只要求从某个 y 起到 a 以前值有公共上下界。这就使 U 非空且有上界。见 [limited](checks/Limits.lean#L205) 和 [swingTest](../PhilosophyLean/FregeRussellBooks.lean#L11258)。在普通无端点实数列中，有限极限也会给出这样的局部界。
+若值列只对非空有上界的子类保证边界，狄尼的有界条件也足够。还可以放松，只要求从某个 y 起到 a 以前值有公共上下界。这就使 U 非空且有上界。见 [limited](checks/Limits.lean#L205) 和 [swingTest](../PhilosophyLean/FregeRussellBooks.lean#L11380)。在普通无端点实数列中，有限极限也会给出这样的局部界。
 
 ## 自变量的闭区间与函数值的严格上下界
 
@@ -66,10 +66,10 @@
 | 同页 *up to and including y* | 每次从开头取到 y。恒等函数若以 x 作阈值，选比 x 更早的 y 就不够高 | [第 110–111 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=122>)、第 113 页和卷二 *231 的方法取从 y 起到 a 以前 |
 | [第 116 页首](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=128>) *successors of b* | 连恒等于 b 的函数也得终于大于 b | 按第 113 页第一项，超过刚给定的、比 b 低的那个数 |
 
-见 [literalInterval、prefixConflict、literalSuccessors](../PhilosophyLean/FregeRussellBooks.lean#L11478)。这三处不能都归给电子转写。另有两处确是抄录的差别。第 115 页下部讲最终落进 α 时，纸上印的是 R 的逆域和 Q 的场，往后走用关系 Q，α 是盛放值的类。此处可直接据影印本定读。
+见 [literalInterval、prefixConflict、literalSuccessors](../PhilosophyLean/FregeRussellBooks.lean#L11622)。这三处不能都归给电子转写。另有两处确是抄录的差别。第 115 页下部讲最终落进 α 时，纸上印的是 R 的逆域和 Q 的场，往后走用关系 Q，α 是盛放值的类。此处可直接据影印本定读。
 
 ## 警察温奇在命令发出前的位置
 
 [第 114 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=126>)借威尔斯的故事区别趋近的位置和发话时的位置。回看[〈能行奇迹的人〉《大西洋版》卷十第 358–360 页](<https://en.wikisource.org/wiki/The_Works_of_H._G._Wells_(Atlantic_Edition)/The_Man_Who_Could_Work_Miracles#pageindex_380>)，先是开花的手杖猛然后退，碰到警察温奇的胫骨。警察走来交涉，指责主人公袭警。主人公一怒之下命他去冥府，继而又把他移到旧金山。罗素把相遇和碰触改写得更便于说极限。原故事没有交代一条能算出接触点的运动曲线。
 
-设位置只在发话以前给出，便有可能有左极限而当时没有值。若当时另有一个不同的值，又是另一种情形。若只改一个点就能恢复连续，按这里的内点读法，所改的值恰好要同左右极限都相同，且改法唯一。[repair 与 onlyRepair](checks/Limits.lean#L223)接回狄尼第 38 页谈的可去间断。在两边的极限本来就不同的情形，这个手续无效。至于运动一般是否连续，罗素自己说通行的假定缺乏充分证据。
+罗素以 f(t₀) 表示当时的位置，写到这个值时停在一道破折号上。主证 positionAtTheInstant 让时间和位置各成严格全序，t₀ 可从左逼近，f(t₀) 是内点。若它和警察从左趋近的位置不同，开区间连续条件就不成立。给定左极限 b，只把 f(t₀) 改成一个内点 c，在两侧都可逼近时，所得函数连续恰好要求 c 等于 b 且右极限也是 b。[repair](checks/Limits.lean#L223) 和 [positionWithLeftLimit](checks/Limits.lean#L237) 把这一点同狄尼第 38 页的可去间断联系起来。罗素还指出，现实运动通常被假定为连续，但这种假定缺少充分的证据。

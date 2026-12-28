@@ -8,7 +8,7 @@
 
 ## V1
 
-`SystemTransitions.Parts.linkedIffOutgoing`　[康德正文第 295 行](Kant.md#L295) · [Lean 声明与证明](../systems/Transitions.lean#L28)
+`SystemTransitions.Parts.linkedIffOutgoing`　[康德正文第 307 行](Kant.md#L307) · [Lean 声明与证明](../systems/Transitions.lean#L28)
 
 对给定产物 d，每一部分都能经至少一步参与形成任何另一部分，当且仅当没有一个非空真子类对 d 的直接形成关系向外封闭。
 
@@ -28,7 +28,7 @@
 
 ## V2
 
-`SystemTransitions.Parts.localPartnersOnly`　[康德正文第 295 行](Kant.md#L295) · [Lean 声明与证明](../systems/Transitions.lean#L46)
+`SystemTransitions.Parts.localPartnersOnly`　[康德正文第 307 行](Kant.md#L307) · [Lean 声明与证明](../systems/Transitions.lean#L46)
 
 给定的两对部分构成的 pairs 满足组织条件，却不满足每个非空真子类都有形成关系通到外面的条件。
 
@@ -48,7 +48,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V3
 
-`SystemTransitions.Parts.fromWhole`　[康德正文第 295 行](Kant.md#L295) · [Lean 声明与证明](../systems/Transitions.lean#L53)
+`SystemTransitions.Parts.fromWhole`　[康德正文第 307 行](Kant.md#L307) · [Lean 声明与证明](../systems/Transitions.lean#L53)
 
 若任意相异部分之间都有形成的通路，每一部分都有其用途，而且每一部分都有另一部分与它相异，则该产物满足组织条件。
 
@@ -188,7 +188,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V10
 
-`SystemTransitions.Witness.localJudgment`　[康德正文第 183 行](Kant.md#L183) · [Lean 声明与证明](../systems/Transitions.lean#L157)
+`SystemTransitions.Witness.localJudgment`　[康德正文第 195 行](Kant.md#L195) · [Lean 声明与证明](../systems/Transitions.lean#L157)
 
 若这名当事人和两个威胁下的行动满足 PairOfThreats，则他能在第二种威胁下拒绝，但并未预言自己会拒绝。并非对他来说凡能做的都有助益，而且第一种威胁下克制与第二种威胁下拒绝是不同的情形与行动组合。
 
@@ -208,7 +208,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V11
 
-`SystemTransitions.Witness.aSecondSpeaker`　[康德正文第 183 行](Kant.md#L183) · [Lean 声明与证明](../systems/Transitions.lean#L170)
+`SystemTransitions.Witness.aSecondSpeaker`　[康德正文第 195 行](Kant.md#L195) · [Lean 声明与证明](../systems/Transitions.lean#L170)
 
 可以让人、情形和行动各取两个值。甲（false）满足从第一情形中克制到第二情形中拒绝的两例条件，而乙（true）有在第二情形中拒绝的义务，却不具备拒绝的能力。
 

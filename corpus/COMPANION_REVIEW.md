@@ -6,11 +6,11 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 451 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 454 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 451 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 454 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 30 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 18 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -24,7 +24,7 @@
 | [胡塞尔　大小关系与判断的主词](notes/Husserl.md) · [Husserl](notes/companion/Husserl.md) | 3 | 3（100.0%） | 0 | 0 | 0 | 3/3（100.0%） | 0 |
 | [康德　刑罚的归算、幸福的份额与钟声](notes/KantStudy.md) · [KantStudy](notes/companion/KantStudy.md) | 8 | 8（100.0%） | 0 | 0 | 0 | 8/8（100.0%） | 2 |
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KrV](notes/companion/KrV.md) | 16 | 13（81.2%） | 3 | 0 | 0 | 16/16（100.0%） | 3 |
-| [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KpV](notes/companion/KpV.md) | 8 | 4（50.0%） | 2 | 0 | 2 | 6/8（75.0%） | 4 |
+| [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KpV](notes/companion/KpV.md) | 8 | 4（50.0%） | 2 | 0 | 2 | 6/8（75.0%） | 7 |
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KU](notes/companion/KU.md) | 13 | 7（53.8%） | 4 | 0 | 2 | 11/13（84.6%） | 6 |
 | [黑格尔　次切线的作图与按序背诵](notes/HegelStudy.md) · [HegelStudy](notes/companion/HegelStudy.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 15 |
@@ -2279,19 +2279,11 @@ C17-056　有差异　公式排除有根据却不可规定的情形。中文仅�
 
 ### KpV
 
-**[Recheck.KpV.conflicted](notes/companion/KpV.md#s7)**
+原题 `Recheck.KpV.completeTable` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (adopted : Bool → Prop), ∃ (lawful : Bool → Prop), ∃ (recognizes : Bool → PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop), ∃ (fulfills : Bool → Bool → Prop), adopted true ∧ ¬lawful true ∧ (∀ (k : Bool), PhilosophyLean.KantPracticalJudgment.Practical.RecognizesUniversalScope (recognizes k) PhilosophyLean.KantPracticalJudgment.Person.speaker ↔ lawful k) ∧ PhilosophyLean.KantPracticalJudgment.Practical.OwnWillOnly (recognizes true) PhilosophyLean.KantPracticalJudgment.Person.speaker ∧ lawful false ∧ (∀ (k : Bool), ∃ (act : Bool), fulfills k act) ∧ ¬∃ (act : Bool), fulfills true act ∧ fulfills false act
-~~~
+原题 `Recheck.KpV.conflicted` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　在同一主体那里可以同时出现采纳报复、不承认报复有普遍效力且此项判断正确、另承认一条与报复冲突的普遍要求。
-
-C08-119　有差异　公式还要求只把报复视作约束自己，并且两条要求各自有可行行动。中文仅说不承认普遍性及两者冲突。
-
-C20-017　有差异　公式要求主体承认报复只约束本人，并且两项要求各自可满足。中文的不承认普遍效力与冲突未表达这两项。
-
-现行回译　可安排两条要求和两种行动。说话者采纳报复（true），只承认它约束自己，报复并无普遍效力，另一条（false）有普遍效力。两条中，说话者承认它对所有人有效当且仅当它有普遍效力。两条各有行动可满足，却没有同一行动能兼顾两条。
+原题 `Recheck.KpV.counsel` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.KpV.incentiveCoverage](notes/companion/KpV.md#s5)**
 
@@ -2307,33 +2299,11 @@ C19-069　有差异　公式把每项都合规置于整个双条件之前，中�
 
 现行回译　在考察的行为全都合规的条件下，没有一件具有道德价值，当且仅当每件都由求福动机规定。
 
-**[Recheck.KpV.knownToEach](notes/companion/KpV.md#s2)**
+原题 `Recheck.KpV.knownToEach` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (d : PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person), ∃ (knows : PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop), (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), knows a b ↔ d.mayDeny b) ∧ (∀ (b : PhilosophyLean.KantPracticalJudgment.Person), d.mayDeny b) ∧ (∀ (a : PhilosophyLean.KantPracticalJudgment.Person), ¬d.entrusts a a) ∧ (∀ (a : PhilosophyLean.KantPracticalJudgment.Person), ∃ (b : PhilosophyLean.KantPracticalJudgment.Person), d.entrusts a b) ∧ ¬PhilosophyLean.KantCritiques.KpV.Public d
-~~~
+原题 `Recheck.KpV.oneSubject` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　每个人都获准抵赖并且每人都知道这项许可，仍可有不同的人彼此寄存，无人向自己寄存。
-
-C04-010　一致　人域只有两人，人人寄存又不向自己寄存，故恰好互存。人人知道许可，寄存所含的归还期待也使 Public 不成立。
-
-C18-075　有差异　二人互寄且许可尽人皆知已写出，但还漏了 ¬Public，即获准抵赖时并非一概无人期待返还。
-
-现行回译　可以给二人安排寄存与知情关系，使每人都获准抵赖，每人都恰好知道所有获准者有此许可，人人向他人寄存，无人向自己寄存，而且并非凡获准抵赖者都无人期待他返还寄存物。
-
-**[Recheck.KpV.proofOfDeposit](notes/companion/KpV.md#s3)**
-
-~~~text
-∀ (d : PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person) (recorded : PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop), (∀ (b : PhilosophyLean.KantPracticalJudgment.Person), d.mayDeny b) → (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), d.mayDeny b → ¬recorded a b → ¬d.expectsReturn a b) → ∀ [dRec : (a b : PhilosophyLean.KantPracticalJudgment.Person) → Decidable (recorded a b)], (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), d.entrusts a b → recorded a b) ∧ ∃ (e : PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person), ∃ (doc : PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop), PhilosophyLean.KantCritiques.KpV.Viable e ∧ (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), e.entrusts a b → doc a b) ∧ ∃ (a : PhilosophyLean.KantPracticalJudgment.Person), ∃ (b : PhilosophyLean.KantPracticalJudgment.Person), a ≠ b ∧ e.mayDeny b ∧ ¬doc a b ∧ e.expectsReturn a b
-~~~
-
-所读回译　若每人都可抵赖，因而无据时返还预期都消失，且有据与否可判，那么每次仍成立的寄存都得有据。反过来，若所有现存寄存有据，未必所有无据时的返还预期都已消失。
-
-C05-030　有差异　逆向反例还要求确有寄存，且保留无据预期的是不同两人、保管人可抵赖。回译只说可能保留无据预期。
-
-C16-078　有差异　反例还要求确有寄存，且无据仍预期返还的双方不同、保管人可抵赖。中文只说无据预期未必都消失。
-
-现行回译　若每个保管人都可抵赖，可抵赖而无凭据时返还预期消失，且有无凭据可判，就有每一笔寄存都有凭据。另有一种安排，确有寄存，每笔寄存都有凭据，仍有相异的甲、乙，乙可抵赖、甲对乙无凭据却预期乙返还。
+原题 `Recheck.KpV.proofOfDeposit` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### KrV
 
@@ -2559,19 +2529,7 @@ C12-103　有差异　严格阈值对应 Side 的比较方式，原式另要求�
 
 现行回译　若输入和值域各成严格全序，且 b 和 c 都是 f 在 a 处同一侧的严格单侧极限，则 b=c。
 
-**[Recheck.Limits.onlyRepair](notes/companion/Limits.md#s18)**
-
-~~~text
-∀ {A : Type u_1} {B : Type u_2} {Q : A → A → Prop} {P : B → B → Prop} {a : A} {b : B} {f : A → B}, PhilosophyLean.Russell.Book.Serial Q → PhilosophyLean.Russell.Book.Serial P → PhilosophyLean.Russell.Book.Oscillation.Approached Q a → PhilosophyLean.Russell.Book.Oscillation.Approached (PhilosophyLean.Russell.Book.Kinds.rev Q) a → ∀ {c : B}, PhilosophyLean.Russell.Book.Oscillation.Interior P b → PhilosophyLean.Russell.Book.Oscillation.Interior P c → PhilosophyLean.Russell.Book.ContinuousAt Q P (Recheck.Limits.setAt f a b) a → PhilosophyLean.Russell.Book.ContinuousAt Q P (Recheck.Limits.setAt f a c) a → b = c
-~~~
-
-所读回译　若只改 a 一处就能恢复连续，并且候选值为内点，则改法唯一。
-
-C09-018　有差异　两个候选内点都能使函数连续还不够，公式要求两列有序且 a 两侧均可逼近。若 a 是孤立点，改值未必唯一。
-
-C14-022　有差异　公式还要求两序为严格全序并从两侧逼近 a。若 a 孤立，不同内点值均可使改后的函数在 a 连续。
-
-现行回译　若输入、值域各成严格全序，a 的任一前项或后项与 a 之间都还有项，b、c 都是值域内点，且把同一函数在 a 的值单独改为 b 或改为 c 都能使它在 a 连续，则 b=c。
+原题 `Recheck.Limits.onlyRepair` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.Limits.openFour](notes/companion/Limits.md#s12)**
 

@@ -64,7 +64,7 @@
   },
   "C08": {
     "theorem": "PhilosophyLean.KantCritiques.KpV.Preface.ratioCognoscendi",
-    "reading": "At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. C09 constructs a particular pair. The witness’s own judgment is examined in threatenedWitness.",
+    "reading": "At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. The witness’s own judgment is examined in threatenedWitness.",
     "additional": [
       "Passages.Kant.threatenedWitness"
     ],
@@ -74,12 +74,12 @@
     "edition_url": "https://www.deutschestextarchiv.de/kant_pvernunft_1788"
   },
   "C09": {
-    "theorem": "PhilosophyLean.KantCritiques.KpV.Preface.sameHistory",
-    "reading": "Kant restricts what theoretical cognition can establish about freedom. We hold a record of antecedents fixed as a test of that restriction. The formal construction leaves the assignment of legislative authority free, so it cannot establish the practical reality of freedom.",
+    "theorem": "PhilosophyLean.KantCritiques.KpV.Preface.oneSubjectOfBothCausalities",
+    "reading": "In the note on AA V 6 Kant ascribes both freedom and natural mechanism to one human subject. For freedom, as disclosed by the moral law, we represent ourselves as things in themselves in pure consciousness. For mechanism under natural law we represent ourselves as appearances in empirical consciousness. The premise ascribing both causalities to one subject supplies the shared witness.",
     "additional": [],
-    "back_translation": "所构造的两种解释具有相同的自然先因。至少一种容许自由，两种合看不能保证自由。只保留满足普遍法则的解释以后，可以保证自由。",
-    "scope_note": "两例的自然前因谓词逐项相同，立法根据分别取形式和质料。前一种解释满足消极自由，后一种不满足。保留普遍有效者以后，前一种仍在。这项构造未穷尽关于同一行动的解释。",
-    "locator": "Comparison for the note on p. 5. See also pp. 9–10.",
+    "back_translation": "若自由的因果性要求在纯粹意识中将主体表象为自在之物，自然机制要求在经验意识中将主体表象为现象，而且确有同一主体兼具这两种因果性，那么这个主体须在上述两层关系中得到表象。",
+    "scope_note": "存在量词从前提到结论沿用同一主体。两种表象的规定都取自脚注。",
+    "locator": "Preface, AA V 6 n.",
     "edition_url": "https://www.deutschestextarchiv.de/kant_pvernunft_1788"
   },
   "C10": {
@@ -291,8 +291,8 @@
     "additional": [],
     "back_translation": "用“不同时为真”表示不相容。一个命题与自身不相容给出否定。两命题各自的否定互不相容给出析取。前件同后件的否定不相容给出蕴涵。两命题不相容这一判断的自否定给出合取。",
     "scope_note": "四个等价式在经典逻辑中按真假分情况证明。例如从两个否定不同时为真得到析取，需要把双重否定消去。这里的蕴涵写作 Lean 条件，C31 起按书中约定展开为否定前件与后件的析取。",
-    "locator": "Chapter XIV, incompatibility. Gutenberg 41654, p. 147. Second edition, p. 148",
-    "edition_url": "https://www.gutenberg.org/ebooks/41654"
+    "locator": "Chapter XIV, pp. 147–148, 151–152, incompatibility",
+    "edition_url": "https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf"
   },
   "C31": {
     "theorem": "PhilosophyLean.Russell.Book.Conclusion.fourth",
@@ -300,8 +300,8 @@
     "additional": [],
     "back_translation": "对任意三个命题，从第一项或括号内的第二、第三项，能按书中的蕴涵定义得到第二项或括号内的第一、第三项。",
     "scope_note": "前两项交换，末项不动。以非 p 和非 q 占前两处，就从 p 蕴涵（q 蕴涵 r）转到 q 蕴涵（p 蕴涵 r）。",
-    "locator": "Chapter XIV, principle (4). Gutenberg 41654, p. 148. Second edition, p. 149",
-    "edition_url": "https://www.gutenberg.org/ebooks/41654"
+    "locator": "Chapter XIV, pp. 149–150, principle (4)",
+    "edition_url": "https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf"
   },
   "C32": {
     "theorem": "PhilosophyLean.Russell.Book.Conclusion.fifth",
@@ -309,8 +309,8 @@
     "additional": [],
     "back_translation": "若第二项蕴涵第三项，那么在二者左边各添同一个析取项后，所得的前一析取式蕴涵后一析取式。整个条件也按书中的蕴涵定义表达。",
     "scope_note": "令 p₁、p₂、p₃ 依次表示 p 蕴涵 q、q 蕴涵 r、p 蕴涵 r。两处同添非 p，得到的 A 是 p₂ 蕴涵（p₁ 蕴涵 p₃）。",
-    "locator": "Chapter XIV, principle (5). Gutenberg 41654, p. 149. Second edition, p. 150",
-    "edition_url": "https://www.gutenberg.org/ebooks/41654"
+    "locator": "Chapter XIV, p. 150, principle (5)",
+    "edition_url": "https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf"
   },
   "C33": {
     "theorem": "PhilosophyLean.Russell.Book.Conclusion.ordered_chain",
@@ -318,17 +318,17 @@
     "additional": [],
     "back_translation": "对任意三个命题，第一项蕴涵第二项这件事，蕴涵了“若第二项蕴涵第三项，则第一项蕴涵第三项”。内外各层都用书中定义的蕴涵。",
     "scope_note": "第四条的实例 B 以前一步 A 为前件，以 p₁ 蕴涵（p₂ 蕴涵 p₃）为后件。分离时真正交给规则的两项是 A 和 B。",
-    "locator": "Chapter XIV, the double use of a principle. Gutenberg 41654, pp. 149–150. Second edition, pp. 150–151",
-    "edition_url": "https://www.gutenberg.org/ebooks/41654"
+    "locator": "Chapter XIV, pp. 150–151, the two uses of a principle",
+    "edition_url": "https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf"
   },
   "C34": {
     "theorem": "PhilosophyLean.Russell.Book.implicationChain",
     "reading": "Our shorter proof starts with the two implications available separately. Russell is deriving a single nested implication from his stock of principles. Changing the available premises changes what the example teaches about detachment.",
     "additional": [],
     "back_translation": "分别给出第一项蕴涵第二项、第二项蕴涵第三项的证明，可以推出第一项蕴涵第三项。",
-    "scope_note": "给定的两个前提由 Lean 函数箭头传入。在 q 蕴涵 r 的两端同添非 p，就能用手头已有的 p 蕴涵 q 作分离。C33 要直接取得整个嵌套的蕴涵式。",
-    "locator": "Compare chapter XIV. Gutenberg 41654, pp. 148–150. Second edition, pp. 149–151",
-    "edition_url": "https://www.gutenberg.org/ebooks/41654"
+    "scope_note": "两个前提由 Lean 的函数箭头传入。在 q 蕴涵 r 的两端同添非 p，得到一条新蕴涵。它的前件正是给定的 p 蕴涵 q，分离得到 p 蕴涵 r。C33 证明的是一个完整的嵌套蕴涵式。",
+    "locator": "Compare Chapter XIV, pp. 149–151",
+    "edition_url": "https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf"
   },
   "C35": {
     "theorem": "PhilosophyLean.TractatusProjection.usableRule",

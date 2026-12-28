@@ -344,20 +344,20 @@ And (@Recheck.Limits.Loose Nat Nat PhilosophyLean.Russell.Book.usual PhilosophyL
 
 ## S18
 
-`Recheck.Limits.onlyRepair`　[Lean 声明与证明](../checks/Limits.lean#L237) · [原条 2620](../entries/09-Russell.md#2620)
+`Recheck.Limits.positionWithLeftLimit`　[Lean 声明与证明](../checks/Limits.lean#L237) · [原条 2624](../entries/09-Russell.md#2624)
 
-若输入、值域各成严格全序，a 的任一前项或后项与 a 之间都还有项，b、c 都是值域内点，且把同一函数在 a 的值单独改为 b 或改为 c 都能使它在 a 连续，则 b=c。
+时间、位置各成严格全序，时刻 a 两侧都可逼近，f 从左趋于 b，位置 c 是内点。只把 a 时的位置改定为 c，所得函数在 a 连续，当且仅当 c 等于 b 且 f 从右也趋于 b。
 
-**范围**　左侧极限唯一已够。若两侧所给的答案不同，前条连一次修补都不允许。
+**范围**　给定左极限就能限定当时可取的位置。另有相同的右极限，才足以使给定的位置恢复连续。
 
 ~~~text
-∀ {A : Type u_1} {B : Type u_2} {Q : A → A → Prop} {P : B → B → Prop} {a : A} {b : B} {f : A → B}, PhilosophyLean.Russell.Book.Serial Q → PhilosophyLean.Russell.Book.Serial P → PhilosophyLean.Russell.Book.Oscillation.Approached Q a → PhilosophyLean.Russell.Book.Oscillation.Approached (PhilosophyLean.Russell.Book.Kinds.rev Q) a → ∀ {c : B}, PhilosophyLean.Russell.Book.Oscillation.Interior P b → PhilosophyLean.Russell.Book.Oscillation.Interior P c → PhilosophyLean.Russell.Book.ContinuousAt Q P (Recheck.Limits.setAt f a b) a → PhilosophyLean.Russell.Book.ContinuousAt Q P (Recheck.Limits.setAt f a c) a → b = c
+∀ {A : Type u_1} {B : Type u_2} {Q : A → A → Prop} {P : B → B → Prop} {a : A} {b : B} {f : A → B}, PhilosophyLean.Russell.Book.Serial Q → PhilosophyLean.Russell.Book.Serial P → PhilosophyLean.Russell.Book.Oscillation.Approached Q a → PhilosophyLean.Russell.Book.Oscillation.Approached (PhilosophyLean.Russell.Book.Kinds.rev Q) a → ∀ {c : B}, PhilosophyLean.Russell.Book.Oscillation.Interior P c → PhilosophyLean.Russell.Book.Oscillation.Side Q P f a b → (PhilosophyLean.Russell.Book.ContinuousAt Q P (Recheck.Limits.setAt f a c) a ↔ c = b ∧ PhilosophyLean.Russell.Book.Oscillation.Side (PhilosophyLean.Russell.Book.Kinds.rev Q) P f a b)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A : Type u_1} {B : Type u_2} {Q : A → A → Prop} {P : B → B → Prop} {a : A} {b : B} {f : A → B}, @PhilosophyLean.Russell.Book.Serial A Q → @PhilosophyLean.Russell.Book.Serial B P → @PhilosophyLean.Russell.Book.Oscillation.Approached A Q a → @PhilosophyLean.Russell.Book.Oscillation.Approached A (@PhilosophyLean.Russell.Book.Kinds.rev A A Q) a → ∀ {c : B}, @PhilosophyLean.Russell.Book.Oscillation.Interior B P b → @PhilosophyLean.Russell.Book.Oscillation.Interior B P c → @PhilosophyLean.Russell.Book.ContinuousAt A B Q P (@Recheck.Limits.setAt A B f a b) a → @PhilosophyLean.Russell.Book.ContinuousAt A B Q P (@Recheck.Limits.setAt A B f a c) a → @Eq B b c
+∀ {A : Type u_1} {B : Type u_2} {Q : A → A → Prop} {P : B → B → Prop} {a : A} {b : B} {f : A → B}, @PhilosophyLean.Russell.Book.Serial A Q → @PhilosophyLean.Russell.Book.Serial B P → @PhilosophyLean.Russell.Book.Oscillation.Approached A Q a → @PhilosophyLean.Russell.Book.Oscillation.Approached A (@PhilosophyLean.Russell.Book.Kinds.rev A A Q) a → ∀ {c : B}, @PhilosophyLean.Russell.Book.Oscillation.Interior B P c → @PhilosophyLean.Russell.Book.Oscillation.Side A B Q P f a b → Iff (@PhilosophyLean.Russell.Book.ContinuousAt A B Q P (@Recheck.Limits.setAt A B f a c) a) (And (@Eq B c b) (@PhilosophyLean.Russell.Book.Oscillation.Side A B (@PhilosophyLean.Russell.Book.Kinds.rev A A Q) P f a b))
 ~~~
 
 </details>

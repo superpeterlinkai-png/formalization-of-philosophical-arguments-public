@@ -31,10 +31,6 @@
     "original": "∀(x, y : Point) . lt(x, y) ⟶ (∀(a : Line(x, y)) . BoundedComplete(prior) ∧ (∃(g : Line(x, y) → Line(x, y)) . (∀(z : Line(x, y)) . ¬Swing(prior, prior, g, a, z)) ∧ ¬(∃(z : Line(x, y)) . Side(prior, prior, g, a, z))))",
     "formula": "∀(x, y : Point) . lt(x, y) ⟶ (∀(a : Line(x, y)) . BoundedComplete(prior[x:=x,y:=y]) ∧ (∃(g : Line(x, y) → Line(x, y)) . (∀(z : Line(x, y)) . ¬Swing(prior, prior, g, a, z)) ∧ ¬(∃(z : Line(x, y)) . Side(prior, prior, g, a, z))))"
   },
-  "PhilosophyLean.Russell.Book.Selections.separateCopies": {
-    "original": "∀(A : 𝒰[u]) . Inj(copy)",
-    "formula": "∀(A : 𝒰[u]) . Inj(copy[A:=A])"
-  },
   "PhilosophyLean.Russell.Book.Expansion.signReversal": {
     "original": "∀(A : 𝒰[u]) (m : ℕ) . Pairing(backward(m)) ∧ rev(backward(m)) = forward(m)",
     "formula": "∀(A : 𝒰[u]) (m : ℕ) . Pairing(backward[A:=A](m)) ∧ rev(backward[A:=A](m)) = forward(m)"

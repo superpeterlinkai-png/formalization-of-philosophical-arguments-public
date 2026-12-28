@@ -48,7 +48,27 @@
 
 ### 同一批命题的修订稿
 
-列出 193 项。在本组全部题目中，回译有 193 项调整，符号释义有 0 项调整。
+列出 199 项。在本组全部题目中，回译有 199 项调整，符号释义有 0 项调整。
+
+**[0393](notes/entries/02-KpV.md#0393)**
+
+~~~text
+∃(likes, v, w : 𝔹 → 𝔹 → Prop) . likes(true, true) ∧ v(true, true) ∧ ¬Shared(likes, v) ∧ Shared(likes, w) ∧ ¬Universal(w)
+~~~
+
+所读回译　两个主体、两种条件的模型里可以有这样的两条规定。指定主体在指定条件下有某种喜好，第一条规定在此有效，却没有覆盖所有具此喜好的主体与条件组合。第二条覆盖全部具此喜好的组合，仍未覆盖一切组合。
+
+R02-091　一致　第一条在指定处有效却未覆盖所有具此喜好的组合，第二条覆盖这些组合但未覆盖一切组合。
+
+R07-022　一致　第一规定在指定的喜好组合有效，另有喜好组合未获覆盖。第二规定覆盖全部喜好组合，仍非普遍有效。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(X : 𝒰) (law, objective, subjective, aPriori : X ⟶ Prop) . (∀(x : X) . law(x) ⟶ objective(x) ∧ subjective(x)) ⟶ (∀(x : X) . law(x) ⟶ aPriori(x)) ⟶ ∀(x : X) . law(x) ⟶ aPriori(x) ∧ objective(x) ∧ subjective(x)
+~~~
+
+现行回译　若法则是既客观又主观的自由原则，并且是先天的，则三项规定同时属于这条法则。
 
 **[0397](notes/entries/02-KpV.md#0397)**
 
@@ -69,6 +89,86 @@ R09-074　一致　成员身份与接受都落在自身，同一秩序中的援�
 ~~~
 
 现行回译　对给定秩序，若所有成员都采取漠然对待他人急难的准则，而持此准则的成员在我有需要的每一场合都不会相助，就没有一个我有需要的场合还能指望某位成员相助。
+
+**[0457](notes/entries/02-KpV.md#0457)**
+
+~~~text
+∀(limit : ℕ) . ∃(met : ℕ → ℕ → Prop) . Continuance(progressModel, true) ∧ (∀(k, n : ℕ) . n ≤ limit ⟶ (met(k, n) ↔ k ≤ n)) ∧ (∀(k, n, m : ℕ) . met(k, n) ⟶ n ≤ m ⟶ met(k, m)) ∧ ¬EventuallyAll(met)
+~~~
+
+所读回译　任取有限截止点，可让历程一直存续。在第 n 步，只要 n 不超过截止点，达到的要求就恰是编号不大于 n 的各项。在整个历程中，已达到的要求从此总能保留，仍有要求始终达不到。
+
+R03-077　一致　截止点只限于编号规则，保留性贯穿全程，故否定每项终将一直满足，确能推出某一项从未达到。
+
+R08-086　一致　截至指定步数，所达要求恰按编号累积。达到后一直保持，故否定每项终将持续达到就意味着有一项从未达到。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(X : 𝒰) (experiencedImprovement, steadfastResolve, reasonToHope : X ⟶ Prop) . (∀(x : X) . experiencedImprovement(x) ⟶ steadfastResolve(x)) ⟶ (∀(x : X) . experiencedImprovement(x) ⟶ steadfastResolve(x) ⟶ reasonToHope(x)) ⟶ ∀(x : X) . experiencedImprovement(x) ⟶ steadfastResolve(x) ∧ reasonToHope(x)
+~~~
+
+现行回译　若经考验的进步使主体认识到坚持的决心，而这些又给他继续进步的希望，则他既认识到这种决心，也有理由怀抱希望。
+
+**[0478](notes/entries/02-KpV.md#0478)**
+
+~~~text
+∃(law, gain : 𝔹 → 𝔹) . (∃(x : 𝔹) . Worth(response(law, form, x))) ∧ (∀(x : 𝔹) . ¬Worth(response(gain, matter, x))) ∧ (∀(x : 𝔹) . conforms(response(gain, matter, x))) ∧ ¬(∀(x : 𝔹) . conforms(response(gain, matter, x)) ⟶ conforms(response(law, form, x)))
+~~~
+
+所读回译　可以有两套方案。诉诸法则的方案有一次回应具道德价值，也有一次没能合规。诉诸利益的方案每次都合规，却无一次具这种价值。
+
+R05-090　一致　利益方案始终合规却无道德价值，末项遂要求法则方案有一次失规，与后者有道德价值的那次相异。
+
+R10-091　一致　利益方案处处合规而无道德价值，故最后一个蕴涵有反例时，法则方案必有一处不合规。它另有一次具有价值的回应。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(X : 𝒰) (observation, showsReceptivity, provesImprovement : X ⟶ Prop) . (∀(x : X) . observation(x) ⟶ showsReceptivity(x)) ⟶ (∀(x : X) . observation(x) ⟶ ¬provesImprovement(x)) ⟶ (∃(x : X) . observation(x)) ⟶ ∃(x : X) . showsReceptivity(x) ∧ ¬provesImprovement(x)
+~~~
+
+现行回译　若这里的观察显示人能感受这种动因，尚未证实道德改善的效果，则有这样的观察时就有感受力的证据，而不能凭它证实改善。
+
+**[0481](notes/entries/02-KpV.md#0481)**
+
+~~~text
+∀(i : ℕ) . ∃(a, b : ℕ → Deed) . (∀(n : ℕ) . n < i + 1 ⟶ a(n) = b(n) ∧ HappinessMotive(a(n))) ∧ (∀(n : ℕ) . conforms(a(n)) ∧ conforms(b(n))) ∧ SteadyFrom(a, i + 1) ∧ ¬(∃(k : ℕ) . SteadyFrom(b, k))
+~~~
+
+所读回译　任给一段正的初期长度，都可有两条始终合规的历程，初期每一步的行为逐项相同，动机都包含求福。一条从紧接着的那一步起始终具道德价值，另一条始终达不到这样的阶段。
+
+R01-075　一致　初期长 i＋1，两列行动相同且有求福动机。合规贯穿两列，只有首列从指定处起持续有道德价值。
+
+R08-011　一致　初段长 i＋1，行为相同使求福动机也相同。两程一直合规，第一程接着始终有道德价值，第二程永无这样的起点。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(X : 𝒰) (lastingAndExact, pureMoralInterest, merelyByGain : X ⟶ Prop) . (∀(x : X) . lastingAndExact(x) ⟶ pureMoralInterest(x)) ⟶ (∀(x : X) . merelyByGain(x) ⟶ ¬pureMoralInterest(x)) ⟶ ∀(x : X) . merelyByGain(x) ⟶ ¬lastingAndExact(x)
+~~~
+
+现行回译　若持久而准确的遵循要求纯粹道德兴趣，单凭利益的行为又没有这项兴趣，则单凭利益达不到这里所要求的遵循。
+
+**[0482](notes/entries/02-KpV.md#0482)**
+
+~~~text
+∀(X : 𝒰) (cases : X → Deed) (i : ℕ) . ∃(a, b : Pupil(X)) . Trained(cases, a) ∧ Trained(cases, b) ∧ Evidence(i, a, b) ∧ (∀(n : ℕ) . n < i ⟶ Worth(practice(b, n))) ∧ SteadyFrom(practice(a), 0) ∧ ¬(∃(k : ℕ) . SteadyFrom(practice(b), k)) ∧ ¬Settled(Evidence(i), λ(p : Pupil(X)) . ∃(k : ℕ) . SteadyFrom(practice(p), k))
+~~~
+
+所读回译　任给练习集和有限考察期，两名学生都可爱好作判断且逐例评对，考察期内的行为完全相同且都有道德价值，毕生合规表现也相同。其中一人从第零步起每次行动都有道德价值，另一人却从未达到此后每次都有道德价值的状态。这些观察条件决定不了以后能否稳定做到这一点。
+
+R02-023　一致　考察期内行动相同，终身合规性也相同，一人始终有道德价值，另一人此后始终有道德价值的起点却不存在。
+
+R12-013　一致　两人喜好与判断、期内行动和终生合规相同，期内均有道德价值，但一人从零起始终如此，另一人从不稳定，故观察不足以判定。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(X : 𝒰) (exercise, distinguishesPurity, groundsHopeOfLastingImpression : X ⟶ Prop) . (∀(x : X) . exercise(x) ⟶ distinguishesPurity(x)) ⟶ (∀(x : X) . exercise(x) ⟶ distinguishesPurity(x) ⟶ groundsHopeOfLastingImpression(x)) ⟶ ∀(x : X) . exercise(x) ⟶ groundsHopeOfLastingImpression(x)
+~~~
+
+现行回译　若反复练习使人分辨行为动因的纯粹性，而这样练习和分辨使人有理由期待持久印象，那么这种练习给出上述期待的根据。
 
 **[0921](notes/entries/04-PhG.md#0921)**
 
@@ -2697,6 +2797,26 @@ R01-110　一致　重复或非使首式相当于 p 或 q，次式相当于非 p
 R09-041　一致　重复或非把非（p 或 q）还原为 p 或 q，另一前提为非 p。任一使两前提同真的赋值都使 q 为真。
 
 现行回译　两个前提都只用联合否定来写，仍能推出 q。
+
+**[3428](notes/entries/11-Carnap.md#3428)**
+
+~~~text
+∀(E, A, B : 𝒰) (l : E → A) (r : E → B) . ParallelComponents(l, r) ⟶ (∀(i : E) (u, v : Prop) . ∃(p : ClassOf(A)) (q : ClassOf(B)) . (∀(x, y : E) . l(x) = l(y) ⟶ (p(l(x)) ↔ p(l(y)))) ∧ (∀(x, y : E) . r(x) = r(y) ⟶ (q(r(x)) ↔ q(r(y)))) ∧ (∀(j : E) . (p(l(j)) ↔ l(j) = l(i) ∧ u) ∧ (q(r(j)) ↔ l(j) = l(i) ∧ v)))
+~~~
+
+所读回译　设两列成分双向平行。任选一次 i 和两项判断 u、v，可给左右两列各设一种用途标记，同列同值同标。在左值等于第 i 次左值的各次，两标记分别按 u、v 取真值，其余各次两标记都为假。
+
+R01-071　一致　双向平行保证左右同值分组一致，两个标记都按是否与第 i 次左值相等分组，组内分别依 u、v，组外为假。
+
+R07-033　一致　左右同值条件等价，故两标记均可按与第 i 次左值相同来划定范围，范围内分别取 u、v。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(E, A, B : 𝒰) (l : E → A) (r : E → B) . ParallelComponents(l, r) ⟶ (∀(i : E) . (λ(j : E) . l(j) = l(i)) = (λ(j : E) . r(j) = r(i)))
+~~~
+
+现行回译　若两列成分相随重现，则固定一次体验后，其左列成分再现的全部场合同右列成分再现的全部场合构成同一个类。
 
 **[3613](notes/entries/12-MacFarlane.md#3613)**
 

@@ -24,11 +24,11 @@ EXPECTED = {
     "theorems": 4391,
     "no_axioms": 2921,
     "with_axioms": 1470,
-    "edges": 4676,
+    "edges": 4577,
     "axiom_occurrences": {
-        "Classical.choice": 997,
-        "Quot.sound": 1179,
-        "propext": 1441
+        "Classical.choice": 999,
+        "Quot.sound": 1184,
+        "propext": 1442
     }
 }
 NAME = r"PhilosophyLean\.[\w'.]+"

@@ -2,6 +2,8 @@
 
 Each entry starts with the problem in the text. The Chinese rendering states the premises and conclusion of the formula. The following note marks what the reconstruction assumes or leaves open. The source links lead to the edition or its catalogue entry.
 
+The archived assessment of C09 concerned a model holding natural antecedents fixed. The [current reading](#c09) follows Kant’s account of freedom and natural mechanism in the same subject at AA V 6 n.
+
 C16–C18 were first assessed as statements about functions. The [new reconstructions](HEGEL.md#哲学全书) follow the opening standpoint, the mediation of the premises in the three figures and the appearances in §§575–577.
 
 For C20–C21 the archived assessments concerned a transfer ceiling and assumed the same units for earnings and output. The [current readings](HEGEL.md#法哲学原理) follow §§245–246 on the consequences of each expedient and the search for consumers.
@@ -32,7 +34,7 @@ At A115–117 Kant relates the functions of sense, imagination and apperception 
 
 **范围**　共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论，原公式则对任意主体要求它。结论说每个表象都能归于同一主体，并未要求同时意识到所有表象。
 
-[Lean · commonApperception](PhilosophyLean/KantCritiques.lean#L3882) · [Scope test](TranslationTests.lean#L16)
+[Lean · commonApperception](PhilosophyLean/KantCritiques.lean#L3781) · [Scope test](TranslationTests.lean#L16)
 
 ### C02
 
@@ -48,7 +50,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 **范围**　同一主体可以伴随记录中的各项。只要给零号与一号的标记相同，任何只读标记的判据都会把两者同等对待。经验类比中规定时间关系的各条规则还须分别论证。
 
-[Lean · unitedYetUndetermined](PhilosophyLean/KantCritiques.lean#L7243)
+[Lean · unitedYetUndetermined](PhilosophyLean/KantCritiques.lean#L6908)
 
 ### C03
 
@@ -64,7 +66,7 @@ The second postulate connects actuality with the material conditions of experien
 
 **范围**　从起点到自身的零步也算。最小性只相对于所给起点与关系成立，不能据此决定哪些经验法则有资格把两项连起来。
 
-[Lean · leastExtension](PhilosophyLean/KantCritiques.lean#L9509)
+[Lean · leastExtension](PhilosophyLean/KantCritiques.lean#L8944)
 
 ### C04
 
@@ -80,7 +82,7 @@ Kant calls the warrant “comparatively a priori.” From the observed attractio
 
 **范围**　左边把直接知觉和从所知觉者经许可路径到达的情形合起来。右边用零步保留直接知觉。路径与有限链双向对应是前提，铁屑受吸引与磁性物质的联系须另由经验法则给出。
 
-[Lean · meetActual](PhilosophyLean/KantCritiques.lean#L9524)
+[Lean · meetActual](PhilosophyLean/KantCritiques.lean#L8959)
 
 ### C05
 
@@ -96,7 +98,7 @@ Kant first keeps the condition of having a smell in both descriptions. A body wi
 
 **范围**　式中固定一个物体，D 表示有气味，P 表示好闻。第二种描述把非 P 限在 D 成立时。否定整个第一种描述则连全无气味也包括在内。原段从每个物体说到有些物体，量词变化在此略去。
 
-[Lean · neither](PhilosophyLean/KantCritiques.lean#L10477)
+[Lean · neither](PhilosophyLean/KantCritiques.lean#L9916)
 
 ### C06
 
@@ -112,7 +114,7 @@ In applying the example to the world Kant asks what entitled us to treat the ser
 
 **范围**　两条释义都把世界当作大小已经确定的全体。否定无限本身尚未肯定有限，后者还肯定了这个全体。世界能否当作如此现成的全体，要回到二律背反的论证。
 
-[Lean · magnitude](PhilosophyLean/KantCritiques.lean#L10498)
+[Lean · magnitude](PhilosophyLean/KantCritiques.lean#L9937)
 
 ## Kant · Critique of Practical Reason
 
@@ -130,13 +132,13 @@ At AA 5:4 n. Kant calls freedom the ratio essendi of the moral law. Section 5 as
 
 **范围**　模型要求质料立法依赖一项可能缺席的欲求。因此普遍效力排除质料立法，再由形式不属显象推出消极意义的自由。定理取其逆否方向。它没有从自由推出道德律，也未把存在根据当成时间上在先的原因。
 
-[Lean · ratioEssendi](PhilosophyLean/KantCritiques.lean#L1605)
+[Lean · ratioEssendi](PhilosophyLean/KantCritiques.lean#L1614)
 
 ### C08
 
 [Preface, pp. 4–5 and note. See §6 n., pp. 52–54, and §7 n., p. 56.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
 
-At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. C09 constructs a particular pair. The witness’s own judgment is examined in threatenedWitness.
+At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. The witness’s own judgment is examined in threatenedWitness.
 
 ~~~text
 ∀(A, I, X, W : 𝒰) (c : W → Account(A, I, X)) (allowed : W → Prop) . (∀(w : W) . allowed(w) ⟶ RationalForm(c(w))) ⟶ (∃(w : W) . allowed(w) ∧ Universal(valid(rule(c(w))))) ⟶ (∃(w : W) . allowed(w) ∧ ¬Free(c(w))) ⟶ (∃(w : W) . allowed(w) ∧ Free(c(w))) ∧ ¬Warrant(c, allowed) ∧ Warrant(c, WithLaw(c, allowed))
@@ -146,23 +148,23 @@ At AA 5:4 Kant distinguishes what makes the law possible from how we first recog
 
 **范围**　一种许可解释满足普遍效力，因而符合消极自由的条件。另一种许可解释不自由。按普遍效力筛选以后留下的解释至少有一种，而且每一种都符合自由条件。这是重构中对认识根据的理解。附证所说的证人即使不敢预言自己会拒作伪证，也得承认能够拒绝。
 
-[Lean · ratioCognoscendi](PhilosophyLean/KantCritiques.lean#L1618) · [threatenedWitness](Passages.lean#L24)
+[Lean · ratioCognoscendi](PhilosophyLean/KantCritiques.lean#L1627) · [threatenedWitness](Passages.lean#L24)
 
 ### C09
 
-[Comparison for the note on p. 5. See also pp. 9–10.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
+[Preface, AA V 6 n.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
 
-Kant restricts what theoretical cognition can establish about freedom. We hold a record of antecedents fixed as a test of that restriction. The formal construction leaves the assignment of legislative authority free, so it cannot establish the practical reality of freedom.
+In the note on AA V 6 Kant ascribes both freedom and natural mechanism to one human subject. For freedom, as disclosed by the moral law, we represent ourselves as things in themselves in pure consciousness. For mechanism under natural law we represent ourselves as appearances in empirical consciousness. The premise ascribing both causalities to one subject supplies the shared witness.
 
 ~~~text
-[c : 𝔹 → Account(𝟙, 𝔹, Ground) ≔ λ(b : 𝔹) . casesOfWill(b, ⊥)] (∀(x : Ground) . antecedent(c(true), x) ↔ antecedent(c(false), x)) ∧ (∃(w : 𝔹) . Free(c(w))) ∧ ¬Warrant(c, λ(x : 𝔹) . ⊤) ∧ Warrant(c, WithLaw(c, λ(x : 𝔹) . ⊤))
+∀(X : 𝒰) (freeCausality, naturalMechanism, inPureConsciousness, inEmpiricalConsciousness : X ⟶ Prop) . (∀(x : X) . freeCausality(x) ⟶ inPureConsciousness(x)) ⟶ (∀(x : X) . naturalMechanism(x) ⟶ inEmpiricalConsciousness(x)) ⟶ (∃(x : X) . freeCausality(x) ∧ naturalMechanism(x)) ⟶ ∃(x : X) . freeCausality(x) ∧ naturalMechanism(x) ∧ inPureConsciousness(x) ∧ inEmpiricalConsciousness(x)
 ~~~
 
-**回译**　所构造的两种解释具有相同的自然先因。至少一种容许自由，两种合看不能保证自由。只保留满足普遍法则的解释以后，可以保证自由。
+**回译**　若自由的因果性要求在纯粹意识中将主体表象为自在之物，自然机制要求在经验意识中将主体表象为现象，而且确有同一主体兼具这两种因果性，那么这个主体须在上述两层关系中得到表象。
 
-**范围**　两例的自然前因谓词逐项相同，立法根据分别取形式和质料。前一种解释满足消极自由，后一种不满足。保留普遍有效者以后，前一种仍在。这项构造未穷尽关于同一行动的解释。
+**范围**　存在量词从前提到结论沿用同一主体。两种表象的规定都取自脚注。
 
-[Lean · sameHistory](PhilosophyLean/KantCritiques.lean#L1662)
+[Lean · oneSubjectOfBothCausalities](PhilosophyLean/KantCritiques.lean#L1656)
 
 ## Kant · Critique of the Power of Judgment
 
@@ -180,7 +182,7 @@ The antinomy arises because a judgment of taste solicits agreement even though a
 
 **范围**　快感的说明先列出魅力、目的、概念和协调四种解释。纯粹性排除前三种，由协调连同共同条件得到应当赞同。再由普遍要求引进某一根据。式中尚未要求这项根据就是概念，也未由未确定推出不可规定。
 
-[Lean · antinomyOfTaste](PhilosophyLean/KantCritiques.lean#L1175) · [dispute](Passages.lean#L42)
+[Lean · antinomyOfTaste](PhilosophyLean/KantCritiques.lean#L1184) · [dispute](Passages.lean#L42)
 
 ### C11
 
@@ -196,7 +198,7 @@ Kant considers a merely confused concept of the understanding, for example a con
 
 **范围**　这里给澄清加了两个条件。可规定的候选项在某种情形下能得到澄清。再假定一个根据只要在任一情形下得到澄清，就会使当前判断由概念决定。凭这条跨情形的联系，才从此刻未确定推进到原则上不可规定。
 
-[Lean · indeterminable](PhilosophyLean/KantCritiques.lean#L9174) · [dispute](Passages.lean#L42)
+[Lean · indeterminable](PhilosophyLean/KantCritiques.lean#L8609) · [dispute](Passages.lean#L42)
 
 ### C12
 
@@ -212,7 +214,7 @@ At AA 5:340 Kant says that dissolving the apparent contradiction requires showin
 
 **范围**　两个场合分别用不同的候选项作根据。另有一项可规定，却不在任一场合充当根据。因此各有不可规定的根据尚不足以认出同一个根据。康德在第 57 节对超感性基底的说明须另读。
 
-[Lean · resolutionWithoutIdentification](PhilosophyLean/KantCritiques.lean#L9200) · [dispute](Passages.lean#L42)
+[Lean · resolutionWithoutIdentification](PhilosophyLean/KantCritiques.lean#L8635) · [dispute](Passages.lean#L42)
 
 ## Hegel · Phenomenology of Spirit
 
@@ -430,7 +432,7 @@ In §88 Frege represents a concept defined by coordinate marks by the common par
 
 **范围**　将界点写为每个邻域内都有一点同本点的归属不同。若两项各在一个邻域中归属不变，它们在两个邻域的交内都不变，因而合取、析取也不变。逐层回推到原有标志。
 
-[Lean · boundaryFromConstituentMarks](PhilosophyLean/FregeRussellBooks.lean#L4422)
+[Lean · boundaryFromConstituentMarks](PhilosophyLean/FregeRussellBooks.lean#L4465)
 
 ### C26
 
@@ -446,7 +448,7 @@ Frege considers a universal affirmative in which the predicate concept might be 
 
 **范围**　把 §53 的存在说法用于 §88 提到的两种句式。第一句排除反例，第二句要有共同实例。由前一概念为空恢复全称肯定时使用经典推理。
 
-[Lean · universalAndExistentialJudgments](PhilosophyLean/FregeRussellBooks.lean#L12109)
+[Lean · universalAndExistentialJudgments](PhilosophyLean/FregeRussellBooks.lean#L12253)
 
 ### C27
 
@@ -462,7 +464,7 @@ The concept in the definition of immediate succession in §76 is quantified over
 
 **范围**　§76 给出的见证可以是另一个与 G 等数的概念。借配对把原来取出的对象移到 G 下，两端各去一项，余下的仍可配齐，才得到关于指定的 G 的说法。
 
-[Lean · successionByDeletingFromTheGivenConcept](PhilosophyLean/FregeRussellBooks.lean#L12092)
+[Lean · successionByDeletingFromTheGivenConcept](PhilosophyLean/FregeRussellBooks.lean#L12236)
 
 ### C28
 
@@ -478,7 +480,7 @@ Section 83 requires that no finite number follow itself. Frege says in §84 that
 
 **范围**　用同一个 F 占据紧接两端的概念位置，再由 §83 的无环性排除有限。反向只用自接。§84 说 ∞₁ 跟随自身。这里取「有限数」为 F，删去零，即可补出紧接自身这一步。
 
-[Lean · selfSuccessionAndInfinity](PhilosophyLean/FregeRussellBooks.lean#L12123)
+[Lean · selfSuccessionAndInfinity](PhilosophyLean/FregeRussellBooks.lean#L12267)
 
 ### C29
 
@@ -494,13 +496,13 @@ Frege cites the last numbered formula of the Begriffsschrift for the comparison 
 
 **范围**　§91 引式 133 说的是共同起点以后的两项可比较。这里用在从零起的列。若一项正是零，须另取 §81 允许相同的条款。其余情形由该式和跟随的传递得到包含。
 
-[Lean · nestedSegmentsOfFiniteNumbers](PhilosophyLean/FregeRussellBooks.lean#L12135)
+[Lean · nestedSegmentsOfFiniteNumbers](PhilosophyLean/FregeRussellBooks.lean#L12279)
 
 ## Russell · Introduction to Mathematical Philosophy
 
 ### C30
 
-[Chapter XIV, incompatibility. Gutenberg 41654, p. 147. Second edition, p. 148](<https://www.gutenberg.org/ebooks/41654>)
+[Chapter XIV, pp. 147–148, 151–152, incompatibility](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 Russell chooses incompatibility as one possible primitive after describing truth functions. Reusing one argument gives negation, which in turn makes the other definitions available. He also mentions joint falsehood as an alternative primitive.
 
@@ -512,11 +514,11 @@ Russell chooses incompatibility as one possible primitive after describing truth
 
 **范围**　四个等价式在经典逻辑中按真假分情况证明。例如从两个否定不同时为真得到析取，需要把双重否定消去。这里的蕴涵写作 Lean 条件，C31 起按书中约定展开为否定前件与后件的析取。
 
-[Lean · incompatibilityBasis](PhilosophyLean/FregeRussellBooks.lean#L1143)
+[Lean · incompatibilityBasis](PhilosophyLean/FregeRussellBooks.lean#L1154)
 
 ### C31
 
-[Chapter XIV, principle (4). Gutenberg 41654, p. 148. Second edition, p. 149](<https://www.gutenberg.org/ebooks/41654>)
+[Chapter XIV, pp. 149–150, principle (4)](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 Russell distinguishes the simple interchange of two disjuncts in principle (3) from the permutation inside a nested disjunction in (4). Substituting two negations in (4) permits an exchange of the first two antecedents of a nested implication.
 
@@ -528,11 +530,11 @@ Russell distinguishes the simple interchange of two disjuncts in principle (3) f
 
 **范围**　前两项交换，末项不动。以非 p 和非 q 占前两处，就从 p 蕴涵（q 蕴涵 r）转到 q 蕴涵（p 蕴涵 r）。
 
-[Lean · fourth](PhilosophyLean/FregeRussellBooks.lean#L12227)
+[Lean · fourth](PhilosophyLean/FregeRussellBooks.lean#L12374)
 
 ### C32
 
-[Chapter XIV, principle (5). Gutenberg 41654, p. 149. Second edition, p. 150](<https://www.gutenberg.org/ebooks/41654>)
+[Chapter XIV, p. 150, principle (5)](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 The fifth principle holds one disjunct fixed as an implication changes the other. Substituting the negation of p for the fixed disjunct gives Russell’s premise A in the derivation of transitivity.
 
@@ -544,11 +546,11 @@ The fifth principle holds one disjunct fixed as an implication changes the other
 
 **范围**　令 p₁、p₂、p₃ 依次表示 p 蕴涵 q、q 蕴涵 r、p 蕴涵 r。两处同添非 p，得到的 A 是 p₂ 蕴涵（p₁ 蕴涵 p₃）。
 
-[Lean · fifth](PhilosophyLean/FregeRussellBooks.lean#L12233)
+[Lean · fifth](PhilosophyLean/FregeRussellBooks.lean#L12380)
 
 ### C33
 
-[Chapter XIV, the double use of a principle. Gutenberg 41654, pp. 149–150. Second edition, pp. 150–151](<https://www.gutenberg.org/ebooks/41654>)
+[Chapter XIV, pp. 150–151, the two uses of a principle](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 Russell gives this proof to explain two uses of a principle of deduction. The instance of the fifth supplies a substantive premise. The instance of the fourth supplies the implication by which that premise is used.
 
@@ -560,11 +562,11 @@ Russell gives this proof to explain two uses of a principle of deduction. The in
 
 **范围**　第四条的实例 B 以前一步 A 为前件，以 p₁ 蕴涵（p₂ 蕴涵 p₃）为后件。分离时真正交给规则的两项是 A 和 B。
 
-[Lean · ordered_chain](PhilosophyLean/FregeRussellBooks.lean#L12238)
+[Lean · ordered_chain](PhilosophyLean/FregeRussellBooks.lean#L12385)
 
 ### C34
 
-[Compare chapter XIV. Gutenberg 41654, pp. 148–150. Second edition, pp. 149–151](<https://www.gutenberg.org/ebooks/41654>)
+[Compare Chapter XIV, pp. 149–151](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf>)
 
 Our shorter proof starts with the two implications available separately. Russell is deriving a single nested implication from his stock of principles. Changing the available premises changes what the example teaches about detachment.
 
@@ -574,9 +576,9 @@ Our shorter proof starts with the two implications available separately. Russell
 
 **回译**　分别给出第一项蕴涵第二项、第二项蕴涵第三项的证明，可以推出第一项蕴涵第三项。
 
-**范围**　给定的两个前提由 Lean 函数箭头传入。在 q 蕴涵 r 的两端同添非 p，就能用手头已有的 p 蕴涵 q 作分离。C33 要直接取得整个嵌套的蕴涵式。
+**范围**　两个前提由 Lean 的函数箭头传入。在 q 蕴涵 r 的两端同添非 p，得到一条新蕴涵。它的前件正是给定的 p 蕴涵 q，分离得到 p 蕴涵 r。C33 证明的是一个完整的嵌套蕴涵式。
 
-[Lean · implicationChain](PhilosophyLean/FregeRussellBooks.lean#L1162)
+[Lean · implicationChain](PhilosophyLean/FregeRussellBooks.lean#L1173)
 
 ## Wittgenstein · Tractatus Logico-Philosophicus
 
@@ -594,7 +596,7 @@ At 4.011 a printed proposition hardly looks like a picture. Musical notation is 
 
 **范围**　读法只须在实际生成的记录上成功，其他输入可以不给结果。证明从产生同一记录的场合中任选一次作代表，取得这样的函数。音乐家读谱本有通则可循。附证从刻纹写成总谱，再从谱读回交响曲。
 
-[Lean · usableRule](PhilosophyLean/LanguageConstruction.lean#L10113) · [fromGroove](Passages.lean#L66)
+[Lean · usableRule](PhilosophyLean/LanguageConstruction.lean#L10049) · [fromGroove](Passages.lean#L66)
 
 ### C36
 
@@ -610,7 +612,7 @@ At 4.0141 the symphony can be derived both from the score and from the line on t
 
 **范围**　给定这两种记法，交响曲不同，谱必不同，刻纹也必不同。所以只需考察同一交响曲的各个场合。附证把总谱译成唱片的记法，再循刻纹经交响曲写回谱，说明来回之后仍能从谱读出原曲。
 
-[Lean · discAndScore](PhilosophyLean/LanguageConstruction.lean#L10129) · [returnToNotation](Passages.lean#L69)
+[Lean · discAndScore](PhilosophyLean/LanguageConstruction.lean#L10065) · [returnToNotation](Passages.lean#L69)
 
 ### C37
 
@@ -626,7 +628,7 @@ At 4.0141 the 1921 printing, p. 213, has only a reference to supplement no. 72. 
 
 **范围**　按指定的投射规则写成的谱可以直接由刻纹取得。因为读谱能读回乐曲，相同的谱也就给出相同的交响曲。附证再说明从谱出发走完一趟，重得原谱的充要条件是这份谱本来就能依该规则写出。
 
-[Lean · scoreFromTheSymphony](PhilosophyLean/LanguageConstruction.lean#L10141) · [exactOnProjected](Passages.lean#L75)
+[Lean · scoreFromTheSymphony](PhilosophyLean/LanguageConstruction.lean#L10077) · [exactOnProjected](Passages.lean#L75)
 
 ### C38
 
@@ -658,7 +660,7 @@ By 5.124 a proposition affirms every proposition that follows from it. The conju
 
 **范围**　参照 4.46–4.463，把有意义（sinnvoll）落实为能真也能假。若有一个这样的句子同时肯定两者，从它取一个真例就得到共同根据。反过来用合取，拿共同根据作它的真例，再取 p 的一个假例作它的假例。
 
-[Lean · commonAssertion](PhilosophyLean/LanguageConstruction.lean#L2081)
+[Lean · commonAssertion](PhilosophyLean/LanguageConstruction.lean#L2076)
 
 ## Carnap · The Logical Structure of the World
 
@@ -676,7 +678,7 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **范围**　Reports 只把三个数分别定为 3、2、4。抵触来自另加的合计规则。附证把抵触当作前提，才得到算术句进入知识领域的结论。归入这一领域与断定句子为真分属两步。
 
-[Lean · apple_rule](PhilosophyLean/LanguageConstruction.lean#L9668) · [appleAdmission](Passages.lean#L92)
+[Lean · apple_rule](PhilosophyLean/LanguageConstruction.lean#L9613) · [appleAdmission](Passages.lean#L92)
 
 ### C41
 
@@ -692,7 +694,7 @@ We vary the convention used to count the apples. Counting one apple in both stoc
 
 **范围**　准许两人共同占有是这里增设的变例。分别计数时同一只苹果可能算了两遍，合计时只算一次。改变的是报告中合计的算法，三加二仍等于五。
 
-[Lean · apples](PhilosophyLean/LanguageConstruction.lean#L10604) · [appleAdmission](Passages.lean#L92)
+[Lean · apples](PhilosophyLean/LanguageConstruction.lean#L10530) · [appleAdmission](Passages.lean#L92)
 
 ### C42
 
@@ -708,7 +710,7 @@ Carnap proposes extending a shared field by confirmation or contradiction and th
 
 **范围**　R 可把一组材料与一项判断联系起来，材料不必只有一项，式中也未要求它有限。归纳用到每项根据均已在域内。判断是真是假、具体联系是否构成证实或抵触，仍须另查。
 
-[Lean · minimal](PhilosophyLean/LanguageConstruction.lean#L9643) · [extendByConflict](Passages.lean#L106)
+[Lean · minimal](PhilosophyLean/LanguageConstruction.lean#L9588) · [extendByConflict](Passages.lean#L106)
 
 ### C43
 
@@ -724,7 +726,7 @@ Carnap distinguishes holding a report or a revelation true from faith as an inne
 
 **范围**　这里直接假定 R 对整个起始范围和该判断成立。单说判断来自启示还没有给出证实或抵触关系。即使找到了这样的关系，判断进入知识领域，真假仍待考察。
 
-[Lean · contact](PhilosophyLean/LanguageConstruction.lean#L9661) · [extendByConflict](Passages.lean#L106)
+[Lean · contact](PhilosophyLean/LanguageConstruction.lean#L9606) · [extendByConflict](Passages.lean#L106)
 
 ### C44
 
@@ -740,7 +742,7 @@ Carnap compares the content of an ineffable vision to an island with no route fr
 
 **范围**　岛内各项起初都不在域中。此后每次要引入岛内一项都须先有岛内材料，这就截断了所有间接路线。仅仅同起点没有直接联系还不够。若用来解释不可言说的内容，仍须论证隔绝条件，区分体验状态和所称的内容。
 
-[Lean · island](PhilosophyLean/LanguageConstruction.lean#L9652) · [extendByConflict](Passages.lean#L106)
+[Lean · island](PhilosophyLean/LanguageConstruction.lean#L9597) · [extendByConflict](Passages.lean#L106)
 
 ## MacFarlane · Assessment Sensitivity: Relative Truth and Its Applications
 

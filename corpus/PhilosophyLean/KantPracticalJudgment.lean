@@ -7,10 +7,7 @@
 https://www.korpora.org/kant/aa05/019.html
 
 §1 的例子是受辱必报。一个人可以采纳这项准则，同时明白它不能成为实践法则。
-这里固定一条原则。takesAsBinding a b 记 a 看来这项条件对 b 的意志有效。
-OwnWillOnly 用等价式强化了「只」的范围。让两个人都这样看自己的准则，
-是为检验量词而添加的假设。承认规则对所有人有效涉及什么客观根据，
-以及同一人所采纳的准则如何与他所认识的法则冲突，都还须另作说明。
+采纳和认定准则能否普遍适用都以原例中的主体为主词。
 
 ## 《判断力批判》§8
 
@@ -33,25 +30,15 @@ inductive Person where
 
 namespace Practical
 
-/-- The subject treats the condition as binding for their own will alone. -/
-def OwnWillOnly {Agent : Type} (takesAsBinding : Agent → Agent → Prop) (a : Agent) : Prop :=
-  ∀ b, takesAsBinding a b ↔ b = a
-
-/-- The scope of validity that this subject recognizes extends to every rational agent. -/
-def RecognizesUniversalScope {Agent : Type} (takesAsBinding : Agent → Agent → Prop)
-    (a : Agent) : Prop :=
-  ∀ b, takesAsBinding a b
-
-/-- Everyone can regard the same rule as privately binding without recognizing universal scope. -/
-theorem shared_private_rule :
-    ∃ takesAsBinding : Person → Person → Prop,
-      (∀ a, OwnWillOnly takesAsBinding a) ∧ (∀ a, takesAsBinding a a) ∧
-      (∀ a, ¬ RecognizesUniversalScope takesAsBinding a) := by
-  refine ⟨fun a b => b = a, fun _ _ => Iff.rfl, fun _ => rfl, ?_⟩
-  intro a universal
-  cases a with
-  | speaker => exact Person.noConfusion (universal .listener)
-  | listener => exact Person.noConfusion (universal .speaker)
+/-- AA V 19. The adoption and the recognition belong to the very same subject in Kant’s
+example. -/
+theorem revengeAsAPersonalMaxim :
+    ∀ (X : Type) (adoptsRevenge recognizesConflict regardsAsLaw : X → Prop), (∀ (x : X),
+      (recognizesConflict x) → ¬regardsAsLaw x) → (∃ (x : X), (adoptsRevenge x) ∧
+      (recognizesConflict x)) → ∃ (x : X), (adoptsRevenge x) ∧ ¬regardsAsLaw x := by
+  intro X adoptsRevenge recognizesConflict regardsAsLaw criterion ex
+  obtain ⟨x,a,b⟩ := ex
+  exact ⟨x,a,criterion x b⟩
 
 end Practical
 

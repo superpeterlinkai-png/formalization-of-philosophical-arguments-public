@@ -12,7 +12,7 @@
 
 ## 读例
 
-**卡尔纳普《世界的逻辑构造》§§11–12，原页 13–14。** [原文](https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=24)从箭头图走到任意编号的有序对清单，再由清单画回图。读者因此知道结构描述保留了什么。[symmetry_iff](PhilosophyLean/Carnap.lean#L34)在双射给定时沿着一条边和反向边检查对称性。卡尔纳普把哪些形式性质足够确定结构留给具体研究。[第二条证明](PhilosophyLean/Carnap.lean#L48)选取有自环与无自环的两个例子，只排除单凭对称性确定结构的猜测。
+**卡尔纳普《世界的逻辑构造》§§11–12，原页 13–14。** [原文](https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=24)从箭头图走到任意编号的有序对清单，再由清单画回图。读者因此知道结构描述保留了什么。[symmetry_iff](PhilosophyLean/Carnap.lean#L33)在双射给定时沿着一条边和反向边检查对称性。卡尔纳普把哪些形式性质足够确定结构留给具体研究。[第二条证明](PhilosophyLean/Carnap.lean#L48)选取有自环与无自环的两个例子，只排除单凭对称性确定结构的猜测。
 
 **麦克法兰《评估敏感性》第三章，原页 63–66。** [例 24–28](https://www.johnmacfarlane.net/reltruth.pdf#page=80)用苏格拉底坐着说明同一个时间参数在句中能承担哪些作用。now 把求值时间移到使用时刻，设想的词 noy 则移到评估时刻。[第一条证明](PhilosophyLean/Contemporary.lean#L39)要求坐姿确有变化，才有真值变化的见证。[第二条](PhilosophyLean/Contemporary.lean#L57)检验两个时刻重合的特例。[第三条](PhilosophyLean/Contemporary.lean#L61)是编者关于怎样区分这两种算子的推论。读到例 27–28 的复合句，还要看外层时间算子改动了哪个参数。
 

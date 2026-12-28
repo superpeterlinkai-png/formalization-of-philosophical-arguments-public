@@ -26,7 +26,7 @@
 
 ## 听命而爱与乐意尽责
 
-[《实践理性批判》AA V 83.3–11](<https://www.korpora.org/Kant/aa05/083.html#z03>)引上帝与邻人的诫命。倾向之爱以感官对象为条件，所以就上帝而言，康德说这种爱不可能。紧跟一句对人「ist zwar möglich」，可能有这样的爱。随后才有能力的限制。人无力「jemanden blos auf Befehl zu lieben」，单凭一道命令去爱某人。读[编号 0407 的证明](../PhilosophyLean/KantCritiques.lean#L4466)，can 要在每一处都读作听命便可做到，才保得住前面那个可能。
+[《实践理性批判》AA V 83.3–11](<https://www.korpora.org/Kant/aa05/083.html#z03>)引上帝与邻人的诫命。倾向之爱以感官对象为条件，所以就上帝而言，康德说这种爱不可能。紧跟一句对人「ist zwar möglich」，可能有这样的爱。随后才有能力的限制。人无力「jemanden blos auf Befehl zu lieben」，单凭一道命令去爱某人。读[编号 0407 的证明](../PhilosophyLean/KantCritiques.lean#L4260)，can 要在每一处都读作听命便可做到，才保得住前面那个可能。
 
 [第 11–16 行](<https://www.korpora.org/Kant/aa05/083.html#z11>)改从实践的意义说明爱。爱上帝在于乐意遵行其诫命，爱邻人在于乐意对他尽一切义务。两处都有 gerne。康德接着论及乐意如此行事的心意，诫命所要求的是为此努力。若把努力的对象填成先前说的倾向之爱，就会跳过这一段对「爱」字所作的新说明。
 

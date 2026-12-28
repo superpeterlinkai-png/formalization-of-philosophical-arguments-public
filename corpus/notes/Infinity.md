@@ -1,6 +1,6 @@
 # 罗素的九个个体与无穷公理
 
-[罗素章](../systems/Russell.md) · [第十二章的选择问题](Selections.md) · [原有证明](../PhilosophyLean/FregeRussellBooks.lean#L1040) · [增补证明](checks/Selections.lean#L759)
+[罗素章](../systems/Russell.md) · [第十二章的选择问题](Selections.md) · [原有证明](../PhilosophyLean/FregeRussellBooks.lean#L1051) · [增补证明](checks/Selections.lean#L759)
 
 ## 按成员个数把类归入一束
 

@@ -4,67 +4,67 @@
 
 ## S1
 
-`Recheck.KpV.counsel`　[Lean 声明与证明](../checks/KpV.lean#L10) · [原条 0343](../entries/02-KpV.md#0343)
+`Recheck.KpV.adviceAndMeans`　[Lean 声明与证明](../checks/KpV.lean#L8) · [原条 0343](../entries/02-KpV.md#0343)
 
-同一条劝告可以准确适用于有该目的且须自备的所有人，同时有人符合这两个条件却没照办，也有人有该目的、无需自备、未受此要求。
+若为免晚年匮乏而须自己预备，就有年轻时工作储蓄的劝告。劝告以此目的和条件为限，有别的财源而无须自备时，不能沿用这项理由。
 
-**范围**　把劝告的适用与照办分别记录。这里故意只保留无须自备与须自备两种处境，未声称储蓄能保证免于贫乏。
+**范围**　AA V 20–21、25。advised 限于以须自备为由的这项劝告。
 
 ~~~text
-∃ (aim : PhilosophyLean.KantPracticalJudgment.Person → Prop), ∃ (needsOwn : PhilosophyLean.KantPracticalJudgment.Person → Prop), ∃ (advised : PhilosophyLean.KantPracticalJudgment.Person → Prop), ∃ (saves : PhilosophyLean.KantPracticalJudgment.Person → Prop), (∀ (a : PhilosophyLean.KantPracticalJudgment.Person), advised a ↔ aim a ∧ needsOwn a) ∧ (∃ (a : PhilosophyLean.KantPracticalJudgment.Person), aim a ∧ needsOwn a ∧ advised a ∧ ¬saves a) ∧ ∃ (b : PhilosophyLean.KantPracticalJudgment.Person), aim b ∧ ¬needsOwn b ∧ ¬advised b
+∀ {A : Type} (aim mustProvide advised : A → Prop), (∀ (a : A), advised a ↔ aim a ∧ mustProvide a) → (∀ (a : A), aim a → mustProvide a → advised a) ∧ ∀ (a : A), ¬mustProvide a → ¬advised a
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (PhilosophyLean.KantPracticalJudgment.Person → Prop) fun (aim : PhilosophyLean.KantPracticalJudgment.Person → Prop) => @Exists (PhilosophyLean.KantPracticalJudgment.Person → Prop) fun (needsOwn : PhilosophyLean.KantPracticalJudgment.Person → Prop) => @Exists (PhilosophyLean.KantPracticalJudgment.Person → Prop) fun (advised : PhilosophyLean.KantPracticalJudgment.Person → Prop) => @Exists (PhilosophyLean.KantPracticalJudgment.Person → Prop) fun (saves : PhilosophyLean.KantPracticalJudgment.Person → Prop) => And (∀ (a : PhilosophyLean.KantPracticalJudgment.Person), Iff (advised a) (And (aim a) (needsOwn a))) (And (@Exists PhilosophyLean.KantPracticalJudgment.Person fun (a : PhilosophyLean.KantPracticalJudgment.Person) => And (aim a) (And (needsOwn a) (And (advised a) (Not (saves a))))) (@Exists PhilosophyLean.KantPracticalJudgment.Person fun (b : PhilosophyLean.KantPracticalJudgment.Person) => And (aim b) (And (Not (needsOwn b)) (Not (advised b)))))
+∀ {A : Type} (aim mustProvide advised : A → Prop), (∀ (a : A), Iff (advised a) (And (aim a) (mustProvide a))) → And (∀ (a : A), aim a → mustProvide a → advised a) (∀ (a : A), Not (mustProvide a) → Not (advised a))
 ~~~
 
 </details>
 
 ## S2
 
-`Recheck.KpV.knownToEach`　[Lean 声明与证明](../checks/KpV.lean#L21) · [原条 0353](../entries/02-KpV.md#0353)
+`Recheck.KpV.expectationOfReturn`　[Lean 声明与证明](../checks/KpV.lean#L15) · [原条 0353](../entries/02-KpV.md#0353)
 
-可以给二人安排寄存与知情关系，使每人都获准抵赖，每人都恰好知道所有获准者有此许可，人人向他人寄存，无人向自己寄存，而且并非凡获准抵赖者都无人期待他返还寄存物。
+若凡无人能举证的寄存都可否认，且否认的许可使返还预期消失，则任何一笔依赖返还预期的寄存都不可能同时无人能举证。
 
-**范围**　知道许可按如实通报填写。保留返还预期以检验“众所周知”是否已经包含 Public 所要求的预期消失。
+**范围**　AA V 27。许可对预期的作用和寄存对预期的依赖是为说明寄存消失而列出的两个前提。
 
 ~~~text
-∃ (d : PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person), ∃ (knows : PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop), (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), knows a b ↔ d.mayDeny b) ∧ (∀ (b : PhilosophyLean.KantPracticalJudgment.Person), d.mayDeny b) ∧ (∀ (a : PhilosophyLean.KantPracticalJudgment.Person), ¬d.entrusts a a) ∧ (∀ (a : PhilosophyLean.KantPracticalJudgment.Person), ∃ (b : PhilosophyLean.KantPracticalJudgment.Person), d.entrusts a b) ∧ ¬PhilosophyLean.KantCritiques.KpV.Public d
+∀ {D : Type} (entrusted unprovable mayDeny expects : D → Prop), (∀ (d : D), unprovable d → mayDeny d) → (∀ (d : D), mayDeny d → ¬expects d) → (∀ (d : D), entrusted d → expects d) → ¬∃ (d : D), entrusted d ∧ unprovable d
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person) fun (d : PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person) => @Exists (PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop) fun (knows : PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop) => And (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), Iff (knows a b) (@PhilosophyLean.KantCritiques.KpV.Deposit.mayDeny PhilosophyLean.KantPracticalJudgment.Person d b)) (And (∀ (b : PhilosophyLean.KantPracticalJudgment.Person), @PhilosophyLean.KantCritiques.KpV.Deposit.mayDeny PhilosophyLean.KantPracticalJudgment.Person d b) (And (∀ (a : PhilosophyLean.KantPracticalJudgment.Person), Not (@PhilosophyLean.KantCritiques.KpV.Deposit.entrusts PhilosophyLean.KantPracticalJudgment.Person d a a)) (And (∀ (a : PhilosophyLean.KantPracticalJudgment.Person), @Exists PhilosophyLean.KantPracticalJudgment.Person fun (b : PhilosophyLean.KantPracticalJudgment.Person) => @PhilosophyLean.KantCritiques.KpV.Deposit.entrusts PhilosophyLean.KantPracticalJudgment.Person d a b) (Not (@PhilosophyLean.KantCritiques.KpV.Public PhilosophyLean.KantPracticalJudgment.Person d)))))
+∀ {D : Type} (entrusted unprovable mayDeny expects : D → Prop), (∀ (d : D), unprovable d → mayDeny d) → (∀ (d : D), mayDeny d → Not (expects d)) → (∀ (d : D), entrusted d → expects d) → Not (@Exists D fun (d : D) => And (entrusted d) (unprovable d))
 ~~~
 
 </details>
 
 ## S3
 
-`Recheck.KpV.proofOfDeposit`　[Lean 声明与证明](../checks/KpV.lean#L34) · [原条 0354](../entries/02-KpV.md#0354)
+`Recheck.KpV.meansPresupposeDeposit`　[Lean 声明与证明](../checks/KpV.lean#L24) · [原条 0354](../entries/02-KpV.md#0354)
 
-若每个保管人都可抵赖，可抵赖而无凭据时返还预期消失，且有无凭据可判，就有每一笔寄存都有凭据。另有一种安排，确有寄存，每笔寄存都有凭据，仍有相异的甲、乙，乙可抵赖、甲对乙无凭据却预期乙返还。
+康德所举寄存使增加财产的准则在这里取得一项可用的手段。若普遍化使这种手段的使用条件消失，就不能既保留使用条件，又把该准则当作普遍法则。
 
-**范围**　“有据”可以随一对当事人而变。后半举一例仍有预期但没有相应交付，并保留另一笔有据的交付。
+**范围**　AA V 27。这里只检验这种以寄存为条件的手段。
 
 ~~~text
-∀ (d : PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person) (recorded : PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop), (∀ (b : PhilosophyLean.KantPracticalJudgment.Person), d.mayDeny b) → (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), d.mayDeny b → ¬recorded a b → ¬d.expectsReturn a b) → ∀ [dRec : (a b : PhilosophyLean.KantPracticalJudgment.Person) → Decidable (recorded a b)], (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), d.entrusts a b → recorded a b) ∧ ∃ (e : PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person), ∃ (doc : PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop), PhilosophyLean.KantCritiques.KpV.Viable e ∧ (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), e.entrusts a b → doc a b) ∧ ∃ (a : PhilosophyLean.KantPracticalJudgment.Person), ∃ (b : PhilosophyLean.KantPracticalJudgment.Person), a ≠ b ∧ e.mayDeny b ∧ ¬doc a b ∧ e.expectsReturn a b
+∀ (usesDeposit depositViable asLaw : Prop), (usesDeposit → depositViable) → (asLaw → ¬depositViable) → ¬(usesDeposit ∧ asLaw)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (d : PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person) (recorded : PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop), (∀ (b : PhilosophyLean.KantPracticalJudgment.Person), @PhilosophyLean.KantCritiques.KpV.Deposit.mayDeny PhilosophyLean.KantPracticalJudgment.Person d b) → (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), @PhilosophyLean.KantCritiques.KpV.Deposit.mayDeny PhilosophyLean.KantPracticalJudgment.Person d b → Not (recorded a b) → Not (@PhilosophyLean.KantCritiques.KpV.Deposit.expectsReturn PhilosophyLean.KantPracticalJudgment.Person d a b)) → ∀ [dRec : (a b : PhilosophyLean.KantPracticalJudgment.Person) → Decidable (recorded a b)], And (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), @PhilosophyLean.KantCritiques.KpV.Deposit.entrusts PhilosophyLean.KantPracticalJudgment.Person d a b → recorded a b) (@Exists (PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person) fun (e : PhilosophyLean.KantCritiques.KpV.Deposit PhilosophyLean.KantPracticalJudgment.Person) => @Exists (PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop) fun (doc : PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop) => And (@PhilosophyLean.KantCritiques.KpV.Viable PhilosophyLean.KantPracticalJudgment.Person e) (And (∀ (a b : PhilosophyLean.KantPracticalJudgment.Person), @PhilosophyLean.KantCritiques.KpV.Deposit.entrusts PhilosophyLean.KantPracticalJudgment.Person e a b → doc a b) (@Exists PhilosophyLean.KantPracticalJudgment.Person fun (a : PhilosophyLean.KantPracticalJudgment.Person) => @Exists PhilosophyLean.KantPracticalJudgment.Person fun (b : PhilosophyLean.KantPracticalJudgment.Person) => And (@Ne PhilosophyLean.KantPracticalJudgment.Person a b) (And (@PhilosophyLean.KantCritiques.KpV.Deposit.mayDeny PhilosophyLean.KantPracticalJudgment.Person e b) (And (Not (doc a b)) (@PhilosophyLean.KantCritiques.KpV.Deposit.expectsReturn PhilosophyLean.KantPracticalJudgment.Person e a b))))))
+∀ (usesDeposit depositViable asLaw : Prop), (usesDeposit → depositViable) → (asLaw → Not depositViable) → Not (And usesDeposit asLaw)
 ~~~
 
 </details>
 
 ## S4
 
-`Recheck.KpV.remainingIsNotAdvancing`　[Lean 声明与证明](../checks/KpV.lean#L54) · [原条 0453](../entries/02-KpV.md#0453)
+`Recheck.KpV.remainingIsNotAdvancing`　[Lean 声明与证明](../checks/KpV.lean#L29) · [原条 0453](../entries/02-KpV.md#0453)
 
 在这个模型中，持续追求与始终在场等价。而且可以一直在场，只达到第一项，始终没有达到第二项。
 
@@ -84,7 +84,7 @@
 
 ## S5
 
-`Recheck.KpV.incentiveCoverage`　[Lean 声明与证明](../checks/KpV.lean#L67) · [原条 0474](../entries/02-KpV.md#0474)
+`Recheck.KpV.incentiveCoverage`　[Lean 声明与证明](../checks/KpV.lean#L42) · [原条 0474](../entries/02-KpV.md#0474)
 
 在考察的行为全都合规的条件下，没有一件具有道德价值，当且仅当每件都由求福动机规定。
 
@@ -104,60 +104,60 @@
 
 ## S6
 
-`Recheck.KpV.completeTable`　[Lean 声明与证明](../checks/KpV.lean#L81) · [原条 0485](../entries/02-KpV.md#0485)
+`Recheck.KpV.characterAndPlight`　[Lean 声明与证明](../checks/KpV.lean#L54) · [原条 0485](../entries/02-KpV.md#0485)
 
-在每一私利都有独立候选解释的表里，筛选对全部候选都等价于有道德价值，恰好当每个利益都已排除。
+听者想成为有这种品格的人，却不愿处在他遭受痛苦的境地。因此在这次效法愿望中可区分品格和境况。
 
-**范围**　必要性逐个用只依赖这一项的解释来测试。若几个利益须联合作用或没有对应的候选解释，整表都须排除的结论便须重审。
+**范围**　AA V 156 的括注。两个对象都依同一听者的愿望来区别。
 
 ~~~text
-∀ (lost : PhilosophyLean.KantCritiques.KpV.Examples.Interest → Prop), (∀ (x : Option PhilosophyLean.KantCritiques.KpV.Examples.Interest), PhilosophyLean.KantCritiques.KpV.Examples.Survives PhilosophyLean.KantCritiques.KpV.Examples.singleStake lost x ↔ PhilosophyLean.KantCritiques.KpV.Worth (PhilosophyLean.KantCritiques.KpV.Examples.refusal x)) ↔ ∀ (i : PhilosophyLean.KantCritiques.KpV.Examples.Interest), lost i
+∀ {X : Type} (wishes : X → Prop) (character situation : X), wishes character → ¬wishes situation → character ≠ situation
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (lost : PhilosophyLean.KantCritiques.KpV.Examples.Interest → Prop), Iff (∀ (x : Option PhilosophyLean.KantCritiques.KpV.Examples.Interest), Iff (@PhilosophyLean.KantCritiques.KpV.Examples.Survives (Option PhilosophyLean.KantCritiques.KpV.Examples.Interest) PhilosophyLean.KantCritiques.KpV.Examples.Interest PhilosophyLean.KantCritiques.KpV.Examples.singleStake lost x) (PhilosophyLean.KantCritiques.KpV.Worth (PhilosophyLean.KantCritiques.KpV.Examples.refusal x))) (∀ (i : PhilosophyLean.KantCritiques.KpV.Examples.Interest), lost i)
+∀ {X : Type} (wishes : X → Prop) (character situation : X), wishes character → Not (wishes situation) → @Ne X character situation
 ~~~
 
 </details>
 
 ## S7
 
-`Recheck.KpV.conflicted`　[Lean 声明与证明](../checks/KpV.lean#L96) · [原条 0516](../entries/02-KpV.md#0516)
+`Recheck.KpV.theMaximOfRevenge`　[Lean 声明与证明](../checks/KpV.lean#L59) · [原条 0516](../entries/02-KpV.md#0516)
 
-可安排两条要求和两种行动。说话者采纳报复（true），只承认它约束自己，报复并无普遍效力，另一条（false）有普遍效力。两条中，说话者承认它对所有人有效当且仅当它有普遍效力。两条各有行动可满足，却没有同一行动能兼顾两条。
+若一项准则作为人人的规则会自相冲突，而实践法则须能作为人人的规则，则虽已采纳这项准则，它也不具备实践法则的效力。
 
-**范围**　把采纳和承认效力分成两个关系。冲突由这一次必须报复和必须克制的行动条件构成。另一个要求的具体内容是为显示相容性而设的。
+**范围**　AA V 19。这里在同一条复仇准则上说明冲突对法则地位的影响。
 
 ~~~text
-∃ (adopted : Bool → Prop), ∃ (lawful : Bool → Prop), ∃ (recognizes : Bool → PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop), ∃ (fulfills : Bool → Bool → Prop), adopted true ∧ ¬lawful true ∧ (∀ (k : Bool), PhilosophyLean.KantPracticalJudgment.Practical.RecognizesUniversalScope (recognizes k) PhilosophyLean.KantPracticalJudgment.Person.speaker ↔ lawful k) ∧ PhilosophyLean.KantPracticalJudgment.Practical.OwnWillOnly (recognizes true) PhilosophyLean.KantPracticalJudgment.Person.speaker ∧ lawful false ∧ (∀ (k : Bool), ∃ (act : Bool), fulfills k act) ∧ ¬∃ (act : Bool), fulfills true act ∧ fulfills false act
+∀ (adopted coherentForAll isLaw : Prop), (isLaw → coherentForAll) → adopted → ¬coherentForAll → adopted ∧ ¬isLaw
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Prop) fun (adopted : Bool → Prop) => @Exists (Bool → Prop) fun (lawful : Bool → Prop) => @Exists (Bool → PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop) fun (recognizes : Bool → PhilosophyLean.KantPracticalJudgment.Person → PhilosophyLean.KantPracticalJudgment.Person → Prop) => @Exists (Bool → Bool → Prop) fun (fulfills : Bool → Bool → Prop) => And (adopted true) (And (Not (lawful true)) (And (∀ (k : Bool), Iff (@PhilosophyLean.KantPracticalJudgment.Practical.RecognizesUniversalScope PhilosophyLean.KantPracticalJudgment.Person (recognizes k) PhilosophyLean.KantPracticalJudgment.Person.speaker) (lawful k)) (And (@PhilosophyLean.KantPracticalJudgment.Practical.OwnWillOnly PhilosophyLean.KantPracticalJudgment.Person (recognizes true) PhilosophyLean.KantPracticalJudgment.Person.speaker) (And (lawful false) (And (∀ (k : Bool), @Exists Bool fun (act : Bool) => fulfills k act) (Not (@Exists Bool fun (act : Bool) => And (fulfills true act) (fulfills false act))))))))
+∀ (adopted coherentForAll isLaw : Prop), (isLaw → coherentForAll) → adopted → Not coherentForAll → And adopted (Not isLaw)
 ~~~
 
 </details>
 
 ## S8
 
-`Recheck.KpV.oneSubject`　[Lean 声明与证明](../checks/KpV.lean#L120)
+`Recheck.KpV.categoriesOfModality`　[Lean 声明与证明](../checks/KpV.lean#L64)
 
-可用真、假标出主体和场合。具有这项好恶的只能是真主体，且他在两场合都有。v 对他在真场合有效、假场合无效，因而未覆盖所有有此好恶的场合。w 覆盖所有有此好恶的场合，却未对所有主体和场合有效。
+若某一规定把义务列入自由的模态范畴，模态范畴又只是把向道德原则的过渡作为可能引入，则这一规定既列在模态一栏，也只在这一范围内引入过渡。
 
-**范围**　只固定同一个有此偏好的主体，改变他的处境就能检出 v 的不足。
+**范围**　依 AA V 66–67，表中的位置和紧随表后的过渡说明分别列作前提。
 
 ~~~text
-∃ (likes : Bool → Bool → Prop), ∃ (v : Bool → Bool → Prop), ∃ (w : Bool → Bool → Prop), likes true true ∧ v true true ∧ ¬PhilosophyLean.KantCritiques.KpV.Reading.Shared likes v ∧ PhilosophyLean.KantCritiques.KpV.Reading.Shared likes w ∧ ¬PhilosophyLean.KantCritiques.KpV.Universal w ∧ (∀ (a i : Bool), likes a i → a = true) ∧ likes true false ∧ ¬v true false
+∀ {X : Type} (duty modality problematic : X → Prop), (∀ (x : X), duty x → modality x) → (∀ (x : X), modality x → problematic x) → ∀ (x : X), duty x → modality x ∧ problematic x
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Bool → Prop) fun (likes : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (v : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (w : Bool → Bool → Prop) => And (likes true true) (And (v true true) (And (Not (@PhilosophyLean.KantCritiques.KpV.Reading.Shared Bool Bool likes v)) (And (@PhilosophyLean.KantCritiques.KpV.Reading.Shared Bool Bool likes w) (And (Not (@PhilosophyLean.KantCritiques.KpV.Universal Bool Bool w)) (And (∀ (a i : Bool), likes a i → @Eq Bool a true) (And (likes true false) (Not (v true false))))))))
+∀ {X : Type} (duty modality problematic : X → Prop), (∀ (x : X), duty x → modality x) → (∀ (x : X), modality x → problematic x) → ∀ (x : X), duty x → And (modality x) (problematic x)
 ~~~
 
 </details>

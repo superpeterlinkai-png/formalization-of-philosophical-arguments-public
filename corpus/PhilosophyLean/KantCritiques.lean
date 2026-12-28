@@ -239,16 +239,20 @@ theorem strictSource {W X : Type} {w : W} {L : (W → Prop) → Prop}
       | infer _ _ left right => exact fun all => ⟨left all.2.1,right all.2.2⟩
     exact ⟨exclude m subsidiary.1,exclude h subsidiary.2⟩
 
-/- A6–10，B 导论 IV。概念给出的标志已经展开。把满足该概念的描述
-再限制到可能经验，可以增加共同谓词。能否先天地指定这个限制，
-正是后面的演绎和原理要回答的问题。 -/
+/- AA III 34–35。Fits c x 表示 c 所含标志在 x 中都可找到。 -/
 def Fits {M : Type} (c x : M → Prop) : Prop := ∀ m, c m → x m
 
-theorem synthetic_needs_restriction {M : Type} {c : M → Prop} {m : M}
-    (extra : ¬ c m) (admissible : (M → Prop) → Prop)
-    (law : ∀ x, Fits c x → admissible x → x m) :
-    (∃ x, Fits c x ∧ ¬ x m) ∧ ¬ admissible c :=
-  ⟨⟨c, fun _ h => h, extra⟩, fun hc => extra (law c (fun _ h => h) hc)⟩
+/-- AA III 34–35. The conjunction Kant finds on returning to the experience from which body
+was taken enters as a premise. The quantifier ranges over that experience, leaving open the
+different ground required for a priori synthesis. -/
+theorem weightInExperience :
+    ∀ (M E : Type) (body : M → Prop) (weight : M) (given : E → M → Prop), ¬body weight → (∃ (e :
+      E), (Fits body ((given e)))) → (∀ (e : E), (Fits body ((given e))) → (given e weight)) → (∃
+      (e : E), (Fits body ((given e))) ∧ (given e weight)) ∧ (∀ (e : E), (Fits body ((given e))) →
+      ¬(Fits ((given e)) body)) := by
+  intro M E body weight given absent someBody together
+  obtain ⟨e,h⟩ := someBody
+  exact ⟨⟨e,h,together e h⟩,fun x hx back => absent (back weight (together x hx))⟩
 
 /- A22–34，B §§2–6。作为心灵的规定，外部表象也属内感官。
 空间和时间的先天性、单一性与无限性尚未从形而上学阐明重建。 -/
@@ -778,15 +782,15 @@ theorem materialCannotLegislate {valid : A → I → Prop} (m : Material valid) 
   obtain ⟨_,needs,a,i,no⟩ := m
   exact fun law => no (needs a i (law a i))
 
-/- AA V 26.7–23 甚至让对象与手段完全一致，仍追问先天根据。下例的
-欲求直接取 w，变化后的效力差异已由构造给定。另见 RevisitKant.agreementAndGround。 -/
-theorem actualAgreement (a : A) :
-    ∃ v w : A → Bool → Prop, (∀ x, v x true ↔ w x true) ∧
-      Universal v ∧ Material w ∧ ¬ Universal w := by
-  let w : A → Bool → Prop := fun _ i => i = true
-  have mat : Material w := ⟨w,fun _ _ h => h,a,false,Bool.noConfusion⟩
-  exact ⟨fun _ _ => True,w,fun _ => ⟨fun _ => rfl,fun _ => True.intro⟩,
-    fun _ _ => True.intro,mat,materialCannotLegislate mat⟩
+/-- AA V 26. The unanimity on both matters is Kant’s own supposition in section 3. -/
+theorem contingentAgreementOnObjectsAndMeans :
+    ∀ (agreeOnObjects agreeOnMeans contingentConcurrence givesNecessaryGround : Prop),
+      (agreeOnObjects → agreeOnMeans → contingentConcurrence) → (contingentConcurrence →
+      ¬givesNecessaryGround) → agreeOnObjects → agreeOnMeans → contingentConcurrence ∧
+      ¬givesNecessaryGround := by
+  intro agreeOnObjects agreeOnMeans contingentConcurrence givesNecessaryGround contingent limited objects means
+  have c := contingent objects means
+  exact ⟨c,limited c⟩
 
 /- §4 注，AA V 27.23–32。物主已死且未留凭据。康德问允许人人否认
 无人能举证的寄存，寄存本身还能否成立。publicity 加入许可即破坏返还预期，
@@ -807,12 +811,15 @@ theorem selfDefeat (d : Deposit A) (publicity : Public d)
   intro ⟨a,b,trust⟩
   exact publicity a b (permission b) (d.reliance a b trust)
 
-theorem permissionAlone (a : A) :
-    ∃ d : Deposit A, (∀ x, d.mayDeny x) ∧ Viable d ∧ ¬ Public d := by
-  let d : Deposit A := ⟨fun _ _ => True,fun _ _ => True,fun _ => True,fun _ _ h => h⟩
-  have all : ∀ x, d.mayDeny x := fun _ => True.intro
-  have v : Viable d := ⟨a,a,True.intro⟩
-  exact ⟨d,all,v,fun p => selfDefeat d p all v⟩
+/-- AA V 27. Unprovability in the stipulated situation is explicit. Death of the owner alone
+would not supply this premise. -/
+theorem aDepositNoOneCanProve :
+    ∀ (X : Type) (deposit unprovable mayBeDenied : X → Prop), (∀ (x : X), (deposit x) →
+      (unprovable x) → (mayBeDenied x)) → (∃ (x : X), (deposit x) ∧ (unprovable x)) → ∃ (x : X),
+      (deposit x) ∧ (mayBeDenied x) := by
+  intro X deposit unprovable mayBeDenied proposed instance1
+  obtain ⟨x,d,u⟩ := instance1
+  exact ⟨x,d,proposed x d u⟩
 
 /- AA V 27.7–19、29.14–22。康德明说撇去质料作为决定根据后，法则只余立法形式。
 把这一步写成 Ground 的两个构造子，再由 determinate 要求确有根据，才得到 reciprocal。
@@ -950,13 +957,15 @@ theorem endless {r : Progress W} {w : W} (advance : Pursuit r w) : Continuance r
   | zero => exact advance.1
   | succ n ih => exact advance.2 n ih (r.finite w n ih)
 
-/- 同一人格的持续是一项独立的同一性条件。把「每阶段都有人」
-换成「有人贯穿全部阶段」会重犯第一批判所揭出的量词跳跃。 -/
-theorem successiveSubjects :
-    (∀ i : Nat, ∃ a : Nat, a = i) ∧ ¬ (∃ a : Nat, ∀ i : Nat, a = i) := by
-  refine ⟨KrV.pointwise_is_insufficient.1,?_⟩
-  intro ⟨a,h⟩
-  exact KrV.pointwise_is_insufficient.2 ⟨a,fun i _ => h i⟩
+/-- AA V 122. The subject of progress stays fixed in both conditions. -/
+theorem oneAndTheSameRationalBeing :
+    ∀ (X : Type) (progressesWithoutEnd continuesToExist personalityPersists : X → Prop), (∀ (x :
+      X), (progressesWithoutEnd x) → (continuesToExist x)) → (∀ (x : X), (progressesWithoutEnd x)
+      → (personalityPersists x)) → (∃ (x : X), (progressesWithoutEnd x)) → ∃ (x : X),
+      (continuesToExist x) ∧ (personalityPersists x) := by
+  intro X progressesWithoutEnd continuesToExist personalityPersists being identity ex
+  obtain ⟨x,a⟩ := ex
+  exact ⟨x,being x a,identity x a⟩
 
 structure Highest (l : Legislation A I) (p : Project W) (o : Order W) (r : Progress W) where
   task : Prop
@@ -1415,13 +1424,13 @@ theorem noCreation (a : Option Bool) : ¬changed none a ∧ ¬changed a none := 
   · rintro ⟨x,y,_,h,_⟩
     cases h
 
-theorem clockInsufficient :
-    ¬Settled (fun (_ _ : Bool) => True)
-      (fun w => changed (some false) (some w)) := by
-  apply separates (u:=true) (v:=false) trivial
-  · exact ⟨false,true,rfl,rfl,Bool.noConfusion⟩
-  · rintro ⟨x,y,h,g,d⟩
-    exact d ((Option.some.inj h).symm.trans (Option.some.inj g))
+/-- AA III 59. Kant's example keeps the object and place fixed. The formula extracts the need
+for distinct times. Their order and the a priori character of the intuition are not derived. -/
+theorem changeOfPlace :
+    ∀ (X P T : Type) (atPlace : X → P → T → Prop) (x : X) (p : P) (s t : T), (atPlace x p s) →
+      ¬atPlace x p t → s ≠ t ∧ ¬(∃ (u : T), (atPlace x p u) ∧ ¬atPlace x p u) := by
+  intro X P T atPlace x p s t present absent
+  exact ⟨fun eq => absent (eq ▸ present),fun ⟨_,h,n⟩ => n h⟩
 
 /- B 1183–1187、1223–1235、6447–6463。原先的 strictOrder 对
 事件给出受规则约束的次序。将“同一承载者的相异规定何以构成客观事件”
@@ -1642,50 +1651,26 @@ theorem twoStandpoints (c : Account A I X) (r : RationalForm c)
   have no : ¬ c.legislates y := fun l => free y l (c.natural y hy)
   exact ⟨⟨x,hx,fun a => free x hx (c.natural x a)⟩,⟨y,hy,no⟩,fun all => no (all y hy)⟩
 
-/- 对照模型。把自然前因的记录固定，只变动哪一种根据能立法。
-第二参数另行控制是否把立法形式也列作显象，用以检验 §5 的前提。 -/
-def casesOfWill (pure : Bool) (includeForm : Prop) : Account Unit Bool Ground where
-  rule := if pure then pureLaw else
-    { valid := fun _ i => i = true
-      determines := fun g => g = .matter
-      determinate := ⟨.matter,rfl⟩
-      byDesire := fun _ => ⟨fun _ i => i = true,fun _ _ h => h,(),false,Bool.noConfusion⟩ }
-  legislates := fun g => g = (if pure then .form else .matter)
-  kind := id
-  realizes := by
-    intro g
-    cases pure <;> exact ⟨fun h => ⟨g,h,rfl⟩,fun ⟨x,h,e⟩ => (show x = g from e) ▸ h⟩
-  appears := fun x => x = .matter ∨ includeForm
-  antecedent := fun x => x = .matter
-  natural := fun _ h => Or.inl h
+/-- AA V 6. Kant applies the two laws to one human subject. The identity of that subject is a
+premise of the note on page 6. -/
+theorem oneSubjectOfBothCausalities :
+    ∀ (X : Type) (freeCausality naturalMechanism inPureConsciousness inEmpiricalConsciousness : X
+      → Prop), (∀ (x : X), (freeCausality x) → (inPureConsciousness x)) → (∀ (x : X),
+      (naturalMechanism x) → (inEmpiricalConsciousness x)) → (∃ (x : X), (freeCausality x) ∧
+      (naturalMechanism x)) → ∃ (x : X), (freeCausality x) ∧ (naturalMechanism x) ∧
+      (inPureConsciousness x) ∧ (inEmpiricalConsciousness x) := by
+  intro X freeCausality naturalMechanism inPureConsciousness inEmpiricalConsciousness free natural both
+  obtain ⟨x,a,b⟩ := both
+  exact ⟨x,a,b,free x a,natural x b⟩
 
-theorem sameHistory :
-    let c := fun b => casesOfWill b False
-    (∀ x, (c true).antecedent x ↔ (c false).antecedent x) ∧
-    (∃ w, Free (c w)) ∧ ¬ Warrant c (fun _ => True) ∧
-    Warrant c (WithLaw c (fun _ => True)) := by
-  intro c
-  have r : ∀ w, True → RationalForm (c w) := by
-    intro w _ x _ form app
-    change x = .form at form
-    rcases app with m | h
-    · exact Ground.noConfusion (form.symm.trans m)
-    · exact h
-  have no : ¬ Free (c false) := fun f => f .matter rfl (Or.inl rfl)
-  have h := ratioCognoscendi c (fun _ => True) r
-    ⟨true,True.intro,fun _ _ => True.intro⟩ ⟨false,True.intro,no⟩
-  obtain ⟨w,_,hw⟩ := h.1
-  exact ⟨fun _ => Iff.rfl,⟨w,hw⟩,h.2⟩
-
-theorem missingPremise :
-    ∃ c : Account Unit Bool Ground, Universal c.rule.valid ∧
-      Independent c.rule.determines ∧ SensibleMatter c ∧
-      ¬ RationalForm c ∧ ¬ Free c := by
-  let c := casesOfWill true True
-  have law : Universal c.rule.valid := fun _ _ => True.intro
-  have no : ¬ Free c := fun f => f .form rfl (Or.inr True.intro)
-  exact ⟨c,law,(autonomy _ law).2,fun _ _ m => Or.inl m,
-    fun r => ratioEssendi c r no law,no⟩
+/-- AA V 29–30. The two starting points and the two proposed routes to knowledge of freedom
+are those of the remark to section 6. -/
+theorem consciousnessOfTheLawComesFirst :
+    ∀ (beginsWithFreedom immediateFreedom derivedFromExperience beginsWithLaw : Prop),
+      (beginsWithFreedom → immediateFreedom ∨ derivedFromExperience) → (¬immediateFreedom) →
+      (¬derivedFromExperience) → (beginsWithFreedom ∨ beginsWithLaw) → beginsWithLaw := by
+  intro beginsWithFreedom immediateFreedom derivedFromExperience beginsWithLaw routes indirect noExperience first
+  exact first.elim (fun f => False.elim ((routes f).elim indirect noExperience)) id
 
 /- 第 5–7 页。对读后文的最高善论证。两项条件须同时满足。
 理论未定的反向设想单列，不能把这种未定算作实践要求的推论。 -/
@@ -2022,13 +2007,16 @@ theorem throughObject {l : Legislation A I} {p : Project W} {o : Order W}
   have need : Need p q := fun w hw => inseparable w (good w hw)
   exact ⟨need,primacy need⟩
 
-theorem coincidence :
-    ∃ (p : Project Bool) (o : Order Bool) (q : Bool → Prop),
-      Need p (Complete o) ∧ (∃ w, p.admissible w ∧ Complete o w ∧ q w) ∧ ¬ Need p q := by
-  let p : Project Bool := ⟨fun _ => True,fun _ => True,⟨true,True.intro⟩,fun _ h => h⟩
-  let o : Order Bool := ⟨fun _ => True,fun _ => True,fun _ => True,fun _ => False⟩
-  exact ⟨p,o,fun w => w = true,fun _ _ => ⟨True.intro,True.intro⟩,
-    ⟨true,True.intro,⟨True.intro,True.intro⟩,rfl⟩,fun n => Bool.noConfusion (n false True.intro)⟩
+/-- AA V 4–5. The domain is confined to God and immortality as discussed in the preface.
+Freedom has its own place as a condition of the law. -/
+theorem practicalNeedOfTheObject :
+    ∀ (X : Type) (conditionOfObject practicalNeed conditionOfLaw : X → Prop), (∀ (x : X),
+      (conditionOfObject x) → (practicalNeed x)) → (∀ (x : X), (conditionOfObject x) →
+      ¬conditionOfLaw x) → (∃ (x : X), (conditionOfObject x)) → ∃ (x : X), (practicalNeed x) ∧
+      ¬conditionOfLaw x := by
+  intro X conditionOfObject practicalNeed conditionOfLaw need scope ex
+  obtain ⟨x,a⟩ := ex
+  exact ⟨x,need x a,scope x a⟩
 
 /- 第 54 页。把同一威胁下实践上可采取的答复和实际答复分开。
 以至少一个可行答复满足全部有关要求解释应当所含的能，是重建补设。
@@ -2043,37 +2031,26 @@ theorem refusal (openTo right falseWitness : W → Prop)
   obtain ⟨w,hw,hr⟩ := feasible
   exact ⟨w,hw,duty w hr⟩
 
-theorem answerUndecided :
-    ∃ openTo right lie : Bool → Prop, (∃ w, openTo w ∧ right w) ∧
-      (∀ w, right w → ¬ lie w) ∧ CanRefuse openTo lie ∧
-      ¬ (∀ w, openTo w → ¬ lie w) ∧ ¬ (∀ w, openTo w → lie w) := by
-  let o : Bool → Prop := fun _ => True
-  let r : Bool → Prop := fun w => w = false
-  let l : Bool → Prop := fun w => w = true
-  have h : ∃ w, o w ∧ r w := ⟨false,True.intro,rfl⟩
-  have d : ∀ w, r w → ¬ l w := fun _ hr hl =>
-    Bool.noConfusion ((Eq.symm hr).trans hl)
-  exact ⟨o,r,l,h,d,refusal o r l h d,fun u => u true True.intro rfl,
-    fun u => Bool.noConfusion (u false True.intro)⟩
+/-- AA V 30. Kant says the speaker may hesitate to predict his conduct. This instance takes
+that hesitation as a premise. -/
+theorem acknowledgementOfAbilityUnderThreat :
+    ∀ (consciousOfDuty admitsCanRefuse recognizesFreedom assuresRefusal : Prop), (consciousOfDuty
+      → admitsCanRefuse) → (consciousOfDuty → admitsCanRefuse → recognizesFreedom) →
+      consciousOfDuty → (¬assuresRefusal) → admitsCanRefuse ∧ recognizesFreedom ∧ ¬assuresRefusal := by
+  intro consciousOfDuty admitsCanRefuse recognizesFreedom assuresRefusal can freedom ought hesitant
+  have b := can ought
+  exact ⟨b,freedom ought b,hesitant⟩
 
-/- 第 9–10 页注，第 169–175 页。假设主体在内直观中的时间规定也
-穷尽主体自身，则所有可归于此人的选择都得保持已过去的状态。把这个
-反事实后果显式写为 fixed。再以二分排他为附加前提才有「只是现象」。
-取任一有限时间段的起点，不假定整个时间系列有第一项。 -/
-theorem innerAppearance (state : W → Nat → S) (act : W → Bool) (n : Nat)
-    (step : ∀ u v i, state u i = state v i → state u (i+1) = state v (i+1))
-    (internal : ∀ u v, state u n = state v n → act u = act v)
-    (w : W) (done : act w = true) (options : W → Prop)
-    (canOmit : ∃ v, options v ∧ act v = false)
-    (intrinsic appearance : Prop) (division : intrinsic ∨ appearance)
-    (fixed : intrinsic → ∀ v, options v → state w 0 = state v 0) :
-    (∃ v, options v ∧ act v = false ∧ state w 0 ≠ state v 0) ∧
-    ¬ intrinsic ∧ appearance := by
-  obtain ⟨v,hv,omit⟩ := canOmit
-  have diff : state w 0 ≠ state v 0 := fun e =>
-    innerSequence state act n step internal w done ⟨v,e,omit⟩
-  have reject : ¬ intrinsic := fun h => diff (fixed h v hv)
-  exact ⟨⟨v,hv,omit,diff⟩,reject,division.elim (fun h => False.elim (reject h)) id⟩
+/-- AA V 6, 95–96. The predicates apply to the subject as given to itself in inner intuition.
+Pages 95–96 state the scope of determination in time. -/
+theorem theThinkingSubjectInInnerIntuition :
+    ∀ (X : Type) (givenInInnerIntuition appearance determinedInTime subjectToNaturalNecessity : X
+      → Prop), (∀ (x : X), (givenInInnerIntuition x) → (appearance x)) → (∀ (x : X),
+      (givenInInnerIntuition x) → (determinedInTime x)) → (∀ (x : X), (appearance x) →
+      (determinedInTime x) → (subjectToNaturalNecessity x)) → ∀ (x : X), (givenInInnerIntuition x)
+      → (appearance x) ∧ (subjectToNaturalNecessity x) := by
+  intro X givenInInnerIntuition appearance determinedInTime subjectToNaturalNecessity appears timed natural x h
+  exact ⟨appears x h,natural x (appears x h) (timed x h)⟩
 
 /- 第 174–179 页。以同一人自取的原则怎样表现为性格来检验归责。
 性格是按时点给出行为的整条函数。选项相异尚不足以使某次具体行为可免。
@@ -2081,16 +2058,16 @@ theorem innerAppearance (state : W → Nat → S) (act : W → Bool) (n : Nat)
 def Omissible (history : X → Nat → Bool) (adoptable : X → Prop) (i : Nat) :=
   ∃ x, adoptable x ∧ history x i = false
 
-theorem differentCharacters :
-    ∃ (h : Bool → Nat → Bool) (a : Bool → Prop),
-      a true ∧ a false ∧ h true ≠ h false ∧ h true 0 = true ∧ ¬ Omissible h a 0 := by
-  let h : Bool → Nat → Bool := fun b t => if t = 0 then true else b
-  refine ⟨h,fun _ => True,True.intro,True.intro,?_,rfl,?_⟩
-  · intro e
-    have bad : true = false := congrFun e 1
-    exact Bool.noConfusion bad
-  · intro ⟨_,_,bad⟩
-    exact Bool.noConfusion (show true = false from bad)
+/-- AA V 96–97. The qualification about the same respect retains Kant’s distinction between a
+temporal determination and the subject considered in itself. -/
+theorem theSpiritualAutomaton :
+    ∀ (X : Type) (determinedByInnerStates naturalNecessity transcendentallyFreeInThisRespect : X →
+      Prop), (∀ (x : X), (determinedByInnerStates x) → (naturalNecessity x)) → (∀ (x : X),
+      (naturalNecessity x) → ¬transcendentallyFreeInThisRespect x) → ∀ (x : X),
+      (determinedByInnerStates x) → (naturalNecessity x) ∧ ¬transcendentallyFreeInThisRespect x := by
+  intro X determinedByInnerStates naturalNecessity transcendentallyFreeInThisRespect natural excludes x h
+  have b := natural x h
+  exact ⟨b,excludes x b⟩
 
 /- 第 175–177 页。判词只看此事是否出自此人自取的原则、当时是否
 清醒、是否违法。回忆时点只能影响可回忆的范围。归属判据是解释性补设。 -/
@@ -2103,16 +2080,13 @@ theorem laterCensure (history : X → Nat → Bool) (adopted : A → X → Prop)
     Censure history adopted sane forbidden a i j ↔ Censure history adopted sane forbidden a i k :=
   ⟨fun h => ⟨Nat.le_trans h.1 later,h.2⟩,fun h => ⟨past,h.2⟩⟩
 
-/- 第 175、179 页。经验序列相同仍可分配给不同作者，除非另有原则归属条件。
-仅仅辨认行动规律，无法从中读出谁自取了原则。 -/
-theorem authorshipGap :
-    ∃ (h : Unit → Nat → Bool) (owner other : Bool → Unit → Prop),
-      (∀ i, h () i = h () (i+1)) ∧
-      Censure h owner (fun _ => True) (fun _ => True) true 0 0 ∧
-      ¬ Censure h other (fun _ => True) (fun _ => True) true 0 0 := by
-  exact ⟨fun _ _ => true,fun a _ => a = true,fun a _ => a = false,
-    fun _ => rfl,⟨Nat.le_refl _,True.intro,True.intro,(),rfl,rfl⟩,
-    fun ⟨_,_,_,_,e,_⟩ => Bool.noConfusion e⟩
+/-- AA V 99. The attribution of freedom is supplied separately. The example presupposes an
+extent of knowledge Kant takes hypothetically. -/
+theorem predictionOfConduct :
+    ∀ (knowsAllIncentives predictable attributedFreedom : Prop), (knowsAllIncentives →
+      predictable) → knowsAllIncentives → attributedFreedom → predictable ∧ attributedFreedom := by
+  intro knowsAllIncentives predictable attributedFreedom forecast knowledge free
+  exact ⟨forecast knowledge,free⟩
 
 /- 第 14–15 页。若人的特定情状影响义务分类，而批判只取各情状
 共有的原则，就不存在只靠这个原则逐案给出分类的函数。差异实例要另证。 -/
@@ -2131,33 +2105,25 @@ theorem rolePermission (permit duty : A → Prop) {orator poet : A}
   intro all
   exact no ((all orator).mpr (same.mpr ((all poet).mp yes)))
 
-/- 第 23–25 页及第 88–90 页。取任意长的有限观察段。每一观察都
-符合预期，且所有观察者赞同同一预期；同样的证据却容许下一例不同。
-用保持证据的变换表征能否断定某项判断，沿用第一批判的判据。 -/
-theorem expectation (n : Nat) :
-    ∃ (result : Bool → Nat → Prop) (assent : Bool → Prop),
-      (∀ a, assent a) ∧ (∀ w i, i < n → result w i) ∧
-      ¬ KrV.Settled (fun u v => ∀ i, i < n → (result u i ↔ result v i))
-        (fun w => result w n) := by
-  let r : Bool → Nat → Prop := fun w i => i < n ∨ w = true
-  refine ⟨r,fun _ => True,fun _ => True.intro,fun _ _ h => Or.inl h,?_⟩
-  intro determined
-  have h : r false n := determined true false
-    (fun _ hi => ⟨fun _ => Or.inl hi,fun _ => Or.inl hi⟩) (Or.inr rfl)
-  exact h.elim (Nat.lt_irrefl n) Bool.noConfusion
+/-- AA V 12–13. Kant locates the ground of necessary agreement in the objective validity of
+the judgment. Existence of a valid judgment is a premise here. -/
+theorem agreementGroundedInObjectiveValidity :
+    ∀ (X : Type) (objectivelyValid judgmentGroundsNecessaryAgreement restsOnlyOnHabit : X → Prop),
+      (∀ (x : X), (objectivelyValid x) → (judgmentGroundsNecessaryAgreement x)) → (∀ (x : X),
+      (restsOnlyOnHabit x) → ¬objectivelyValid x) → (∃ (x : X), (objectivelyValid x)) → ∃ (x : X),
+      (judgmentGroundsNecessaryAgreement x) ∧ ¬restsOnlyOnHabit x := by
+  intro X objectivelyValid judgmentGroundsNecessaryAgreement restsOnlyOnHabit ground habit someValid
+  obtain ⟨x,h⟩ := someValid
+  exact ⟨x,ground x h,fun c => habit x c h⟩
 
-/- 第 118–119 页。量的三项。给定同好的一群和其中一人，普遍法则
-在该群及个人层次均适用。反向的两次跳跃各取反例。这里仅检验效力范围。 -/
-def Shared (likes valid : A → I → Prop) := ∀ a i, likes a i → valid a i
-
-theorem scopeSteps :
-    ∃ likes v w : Bool → Bool → Prop,
-      likes true true ∧ v true true ∧ ¬ Shared likes v ∧
-      Shared likes w ∧ ¬ Universal w := by
-  let likes : Bool → Bool → Prop := fun _ i => i = true
-  exact ⟨likes,fun a _ => a = true,likes,rfl,rfl,
-    fun h => Bool.noConfusion (h false true rfl),fun _ _ h => h,
-    fun all => Bool.noConfusion (all true false)⟩
+/-- AA V 66. This is the third entry under quantity in the table. The two earlier entries
+concern maxims and precepts. -/
+theorem lawsAsObjectiveAndSubjectivePrinciples :
+    ∀ (X : Type) (law objective subjective aPriori : X → Prop), (∀ (x : X), (law x) → (objective
+      x) ∧ (subjective x)) → (∀ (x : X), (law x) → (aPriori x)) → ∀ (x : X), (law x) → (aPriori x)
+      ∧ (objective x) ∧ (subjective x) := by
+  intro X law objective subjective aPriori both prior x h
+  exact ⟨prior x h,both x h⟩
 
 end PhilosophyLean.KantCritiques.KpV.Reading
 
@@ -2377,17 +2343,19 @@ theorem necessaryLeaf {W : Type} {w : W} {L : (W → Prop) → Prop} {p : W → 
   | principle h => exact ⟨_,rfl,h,hp⟩
   | infer _ _ _ ih => exact ih (fun v _ => hp v)
 
-/- A6–9，B 1355–1435。按标志是否已含而分。只许使隐含内容
-   显出的分析，任意有限多次仍不能产生缺失的标志。 -/
-theorem analyticLimit {M : Type} (c : M → Prop) (m : M) (absent : ¬ c m)
-    (steps : List ((M → Prop) → M → Prop))
-    (unfolds : ∀ f, f ∈ steps → ∀ d, Fits (f d) d)
-    (allowed : (M → Prop) → Prop)
-    (law : ∀ d, Fits c d → allowed d → d m) :
-    ¬ strip steps c m ∧ ¬ allowed c :=
-  ⟨residue (fun d => ¬ d m) steps
-    (fun f hf d h yes => h (unfolds f hf d m yes)) c absent,
-    (synthetic_needs_restriction absent allowed law).2⟩
+/-- AA III 34–35. Kant finds extension by attending to what is already thought in body. The
+finite iteration spells out the containment condition on analysis. The marks selected at the
+end need not exhaust the concept. -/
+theorem analysisOfBody :
+    ∀ (M : Type) (body : M → Prop) (extension weight : M), (body extension) → ¬body weight → (∀
+      (steps : (List ((M → Prop) → M → Prop))), (∀ (f : (M → Prop) → M → Prop), f ∈ steps → (∀ (d
+      : M → Prop), (Fits ((f d)) d))) → (body extension) ∧ (Fits ((strip steps body)) body) ∧
+      ¬strip steps body weight) := by
+  intro M body extension weight ext absent steps select
+  have contained : Fits (strip steps body) body :=
+    residue (fun d => Fits d body) steps
+      (fun f hf d h m hm => h m (select f hf d m hm)) body (fun _ h => h)
+  exact ⟨ext,contained,fun h => absent (contained weight h)⟩
 
 end PhilosophyLean.KantCritiques.KrV.Trial
 
@@ -2440,33 +2408,23 @@ namespace PhilosophyLean.KantCritiques.KpV.Precepts
 open Preface Reading
 variable {A I X W S : Type}
 
-/- 序第 10 页注、§6 注第 53 页、§7 第 56 页及第 188–189 页。
-   两种解释的自然前因相同。若“纯粹意识”所凭的记录完全由这些
-   前因给出，就不能同时辨认两解释中不同的法则效力。 -/
-theorem awareness {D : Type} (record : Bool → D)
-    (natural : ∀ u v, (∀ x, (casesOfWill u False).antecedent x ↔
-      (casesOfWill v False).antecedent x) → record u = record v) :
-    ¬ ∃ readLaw : D → Prop, ∀ w,
-      readLaw (record w) ↔ Universal (casesOfWill w False).rule.valid := by
-  intro ⟨readLaw,h⟩
-  have hit := (h true).mpr (fun _ _ => True.intro)
-  rw [natural true false sameHistory.1] at hit
-  exact Bool.noConfusion ((h false).mp hit () false)
+/-- AA V 30–31. The designation as a fact of reason is taken directly from Kant. The inference
+concerns one proposed starting point. -/
+theorem theFactOfReason :
+    ∀ (deducedFromFreedom freedomGivenBefore factOfReason : Prop), (deducedFromFreedom →
+      freedomGivenBefore) → (¬freedomGivenBefore) → factOfReason → factOfReason ∧
+      ¬deducedFromFreedom := by
+  intro deducedFromFreedom freedomGivenBefore factOfReason prior late fact
+  exact ⟨fact,fun d => late (prior d)⟩
 
-/- 第 27 页。把经验可查验解作在固定深度内能分出。
-   有限分辨上界并不阻止数学模型继续分。只有把可分性等同于
-   该深度内可查，才引入冲突。以每次二分的层次记号作例。 -/
-theorem depthTest (cap : Nat) :
-    (∀ n, ∃ y, KrV.Steps (fun i j : Nat => j = i+1) 0 n y ∧
-       ∃ z, z = y+1) ∧
-    ¬ (∀ n y, KrV.Steps (fun i j : Nat => j = i+1) 0 n y → n ≤ cap) := by
-  have div := KrV.division (fun _ : Nat => True)
-    (sub:=fun i j => j = i+1) (whole:=0) True.intro (fun _ _ h _ => h)
-    (fun i _ => ⟨i+1,rfl⟩)
-  obtain ⟨x,h,_⟩ := div (cap+1)
-  exact ⟨fun n => by
-    obtain ⟨y,path,_,more⟩ := div n
-    exact ⟨y,path,more⟩,fun all => Nat.not_succ_le_self cap (all _ _ h)⟩
+/-- AA V 12–13. The target is the ground of an objectively valid causal judgment. -/
+theorem habitualSequenceAndNecessity :
+    ∀ (X : Type) (basedOnlyOnHabit lacksObjectiveNecessity groundsCausalJudgment : X → Prop), (∀
+      (x : X), (basedOnlyOnHabit x) → (lacksObjectiveNecessity x)) → (∀ (x : X),
+      (groundsCausalJudgment x) → ¬lacksObjectiveNecessity x) → ∀ (x : X), (basedOnlyOnHabit x) →
+      ¬groundsCausalJudgment x := by
+  intro X basedOnlyOnHabit lacksObjectiveNecessity groundsCausalJudgment habit cause x a c
+  exact cause x c (habit x a)
 
 /- §1 第 35–38 页、§3 第 46 页注。追求该目的并须由自己
    准备时才要求储蓄。所有人都服从该条件句，不推出无条件要求。
@@ -2495,15 +2453,17 @@ theorem variableGround (valid desire joy : A → I → Prop)
   exact ⟨⟨a,i,j,expected a i (needs a i h),lacks⟩,
     materialCannotLegislate ⟨desire,needs,a,j,lacks⟩⟩
 
-/- §3 第 40–44 页。局部预期愉悦与持续愉悦的强读法。
-   两种选择都可比较，只看当前会严格偏好前者，但反而失去
-   以后每期的满足。未把时时优化归给康德。 -/
-theorem oneEnjoyment :
-    ∃ joy : Bool → Nat → Nat, joy true 0 > joy false 0 ∧
-      (∀ n, joy false n > 0) ∧ (∀ n, joy true (n+1) = 0) ∧
-      ¬ (∀ n, joy true n > 0) :=
-  ⟨fun b i => if b then (if i = 0 then 2 else 0) else 1,
-    by decide,fun _ => Nat.zero_lt_succ _,fun _ => rfl,fun h => Nat.lt_irrefl 0 (h 1)⟩
+/-- AA V 22–23. The example of the book and the hunt belongs to Kant’s discussion of the
+character of a determining pleasure, whatever the source of the representation. -/
+theorem pleasureAsTheMeasureOfChoice :
+    ∀ (X : Type) (expectedPleasure determinesDesire empiricalGround belongsToSelfLove : X → Prop),
+      (∀ (x : X), (expectedPleasure x) → (determinesDesire x) → (empiricalGround x)) → (∀ (x : X),
+      (expectedPleasure x) → (determinesDesire x) → (belongsToSelfLove x)) → (∃ (x : X),
+      (expectedPleasure x) ∧ (determinesDesire x)) → ∃ (x : X), (determinesDesire x) ∧
+      (empiricalGround x) ∧ (belongsToSelfLove x) := by
+  intro X expectedPleasure determinesDesire empiricalGround belongsToSelfLove empirical self ex
+  obtain ⟨x,a,b⟩ := ex
+  exact ⟨x,b,empirical x a b,self x a b⟩
 
 /- 第 45–46、50–51 页。米兰例。即使处分同一对象的愿望
    具有共同形式，每个愿望单独可成，也没有必然的共同实现。 -/
@@ -2529,42 +2489,33 @@ theorem makerFixes (origin : W → X) (state : W → Nat → S)
     | true => exact False.elim (no h)
   exact innerSequence state act n step internal w done ⟨v,init w v e,omit⟩
 
-/- 第 183–184 页。以存在的根据不变、两种自取原则分别表现为
-   两条各自守律的行动史为模型。容许另一原则是补设。 -/
-theorem creatorLimit :
-    ∃ (origin : Bool → Unit) (state : Bool → Nat → Bool),
-      (∀ u v, origin u = origin v) ∧
-      (∀ u v i, state u i = state v i → state u (i+1) = state v (i+1)) ∧
-      (∀ i, state true i = true ∧ Omissible state (fun v => origin true = origin v) i) ∧
-      ¬ (∀ u v, origin u = origin v → state u 0 = state v 0) :=
-  ⟨fun _ => (),fun b _ => b,fun _ _ => rfl,fun _ _ _ h => h,
-   fun _ => ⟨rfl,false,rfl,rfl⟩,fun all => Bool.noConfusion (all true false rfl)⟩
+/-- AA V 101–103. This is Kant’s restriction of the relation of creation to things in
+themselves. -/
+theorem creationAndAppearance :
+    ∀ (X : Type) (actionAsAppearance appearance objectOfCreation : X → Prop), (∀ (x : X),
+      (actionAsAppearance x) → (appearance x)) → (∀ (x : X), (appearance x) → ¬objectOfCreation x)
+      → ∀ (x : X), (actionAsAppearance x) → ¬objectOfCreation x := by
+  intro X actionAsAppearance appearance objectOfCreation appears scope x h
+  exact scope x (appears x h)
 
-/- 第 36、57–58 页。同一要求对两类意志都有效，能否采纳相反
-   准则却有差别。以该可能性解释为何法则对有限者带强制形式。 -/
-def CanOppose (possible conforms : A → I → Prop) (a : A) :=
-  ∃ i, possible a i ∧ ¬ conforms a i
+/-- AA V 32. Kant distinguishes the standing of the law from the constraint it exercises on a
+sensibly affected will. -/
+theorem aHolyWillUnderTheLaw :
+    ∀ (X : Type) (holy underPracticalLaw contraryMaximPossible boundAsDuty : X → Prop), (∀ (x :
+      X), (holy x) → (underPracticalLaw x)) → (∀ (x : X), (holy x) → ¬contraryMaximPossible x) →
+      (∀ (x : X), (boundAsDuty x) → (contraryMaximPossible x)) → ∀ (x : X), (holy x) →
+      (underPracticalLaw x) ∧ ¬boundAsDuty x := by
+  intro X holy underPracticalLaw contraryMaximPossible boundAsDuty law holy duty x h
+  exact ⟨law x h,fun d => holy x h (duty x d)⟩
 
-theorem holyContrast :
-    ∃ (valid possible conforms : Bool → Bool → Prop),
-      Universal valid ∧ (∀ a, ∃ i, possible a i ∧ conforms a i) ∧
-      (∀ a i, possible a i → conforms a i → valid a i) ∧
-      CanOppose possible conforms false ∧ ¬ CanOppose possible conforms true :=
-  ⟨fun _ _ => True,fun a i => a = false ∨ i = true,fun _ i => i = true,
-    fun _ _ => True.intro,fun _ => ⟨true,Or.inr rfl,rfl⟩,fun _ _ _ _ => True.intro,
-    ⟨false,Or.inl rfl,Bool.noConfusion⟩,
-    fun ⟨_,h,no⟩ => no (h.resolve_left Bool.noConfusion)⟩
-
-/- §4 注第 49 页。把有记录和无记录两类寄存分开。
-   第一类的信任不随第二类的公开许可一道消失。 -/
-theorem documentedDeposit (a : A) :
-    ∃ ds : Bool → Deposit A, Public (ds false) ∧ (∀ x, (ds false).mayDeny x) ∧
-      ¬ Viable (ds false) ∧ Public (ds true) ∧ Viable (ds true) := by
-  let ds : Bool → Deposit A := fun b =>
-    ⟨fun _ _ => b = true,fun _ _ => b = true,fun _ => b = false,fun _ _ h => h⟩
-  have pub : ∀ b, Public (ds b) := fun _ _ _ p q => Bool.noConfusion (p.symm.trans q)
-  exact ⟨ds,pub false,fun _ => rfl,selfDefeat _ (pub false) (fun _ => rfl),
-    pub true,⟨a,a,rfl⟩⟩
+/-- AA V 27. The step from universal permission to the disappearance of deposits is Kant’s
+stated premise. The test concerns the use he proposes for that maxim. -/
+theorem theMaximOfEnlargingProperty :
+    ∀ (maximAdmissible allowsDenial depositPossible availableMeans : Prop), (maximAdmissible →
+      allowsDenial) → (allowsDenial → ¬depositPossible) → (availableMeans → depositPossible) →
+      availableMeans → ¬maximAdmissible := by
+  intro maximAdmissible allowsDenial depositPossible availableMeans allows destroys needs use
+  exact fun m => destroys (allows m) (needs use)
 
 end PhilosophyLean.KantCritiques.KpV.Precepts
 
@@ -2753,9 +2704,21 @@ def Route.terminus {I M : Type} : Route I M → I
   | .intuition i => i
   | .mediated _ q => q.terminus
 
-theorem referenceTerminates {I M : Type} (q : Route I M) :
-    ∃ i, q.terminus = i :=
-  ⟨q.terminus, rfl⟩
+def refersThrough {I M O : Type} (gives : I → O → Prop) : Route I M → O → Prop
+  | .intuition i, o => gives i o
+  | .mediated _ q, o => refersThrough gives q o
+open Route in
+
+/-- AA IV 29. The direct case is a relation of intuition to object. Each mediating step passes
+on this dependence. Induction unwinds the steps. The account of human receptivity motivates
+the choice of routes and is not derived by the induction. -/
+theorem referenceThroughIntuition :
+    ∀ (I M O : Type) (gives : I → O → Prop) (q : (Route I M)) (o : O), (refersThrough gives q o) ↔
+      (gives ((terminus q)) o) := by
+  intro I M O gives q o
+  induction q with
+  | intuition i => exact Iff.rfl
+  | mediated _ _ ih => exact ih
 
 /- A20--22 separates, first, what understanding contributes and, second,
 what belongs to sensation.  This is a procedure of isolation.  It does not,
@@ -2788,14 +2751,15 @@ theorem removalOrder {C M F : Type} (p : Presentation C M F) :
   cases p
   rfl
 
-/- A21's note rejects the then current use of "Aesthetik" for a science of
-taste: empirical criteria cannot guarantee an a priori law.  The existing
-finite-sample result supplies the relevant limit without treating the note
-as part of the space/time deduction. -/
-theorem tasteSampleLimit (n : Nat) :
-    ∃ criterion : Nat → Prop,
-      (∀ i, i ≤ n → criterion i) ∧ ¬ (∀ i, criterion i) :=
-  sampleLimit n
+/-- AA IV 30. Kant makes the judgment of taste the touchstone of the rule in this first-
+edition note. The test condition gives a necessary condition of correctness. No failure of a
+particular test is asserted. -/
+theorem tasteTestsRule :
+    ∀ (R J : Type) (empirical priorLaw correct : R → Prop) (test : J → R → Prop) (r : R),
+      (empirical r) → (∀ (u : R), (empirical u) → ¬priorLaw u) → (∀ (u : R), (correct u) → (∀ (j :
+      J), (test j u))) → ¬priorLaw r ∧ ((∃ (j : J), ¬test j r) → ¬correct r) := by
+  intro R J empirical priorLaw correct test r emp exclude checks
+  exact ⟨exclude r emp,fun ⟨j,fail⟩ yes => fail (checks r yes j)⟩
 
 /- A23--25.  "Outside" and "beside" already use a spatial ordering.  The
 modal asymmetry is represented separately: objects may be removed while the
@@ -2807,72 +2771,61 @@ theorem spaceObjectAsymmetry {W : Type} (outer spatial : W → Prop)
       ¬ (∀ w, spatial w → outer w) :=
   asymmetry outer spatial condition emptySpace
 
-/- The unity claim at A25 construes particular spaces as restrictions of
-one space, not as components from which it is assembled.  The following
-model verifies the restriction reading.  The alleged priority of the whole
-is still an interpretive premise; the set-theoretic model does not prove it. -/
-def Region (X : Type) := X → Prop
+/- AA IV 32–33。对同一个空间作限制时，表象依存的次序在前提中给定。 -/
+/-- AA IV 32–33. The common space is fixed before the quantifier over its restrictions. The
+premise expresses the dependence of thinking a part on representing the whole. It does not
+specify a chronology of mental acts. -/
+theorem thinkingRestrictedSpaces :
+    ∀ (A S : Type) (thinks : A → S → Prop) (part : S → Prop) (space : S), (∀ (a : A) (p : S),
+      (part p) → (thinks a p) → (thinks a space)) → (∀ (a : A), (∃ (p : S), (part p) ∧ (thinks a
+      p)) → (thinks a space)) ∧ ¬(∃ (a : A) (p : S), (part p) ∧ (thinks a p) ∧ ¬thinks a space) := by
+  intro A S thinks part space needs
+  exact ⟨fun a ⟨p,h,t⟩ => needs a p h t,fun ⟨a,p,h,t,no⟩ => no (needs a p h t)⟩
 
-def IsPart {X : Type} (whole part : Region X) := ∀ x, part x → whole x
+/-- AA IV 33. This unpacks absence of a final bound in the first edition. It covers the
+progression clause only. The opening characterization of space as given as an infinite
+magnitude is stronger. -/
+theorem noFinalSpatialBound :
+    ∀ (B : Type) (bound : B → Prop) (beyond : B → B → Prop), (∀ (b : B), (bound b) → (∃ (c : B),
+      (bound c) ∧ (beyond c b))) → ¬(∃ (b : B), (bound b) ∧ (∀ (c : B), (bound c) → ¬beyond c b)) := by
+  intro B bound beyond further
+  rintro ⟨b,h,stop⟩
+  obtain ⟨c,k,more⟩ := further b h
+  exact stop c k more
 
-theorem partsAsRestrictions :
-    ∃ (whole left right : Region Bool),
-      IsPart whole left ∧ IsPart whole right ∧
-      ¬ IsPart left whole ∧ ¬ IsPart right whole ∧
-      (∀ x, whole x ↔ left x ∨ right x) := by
-  refine ⟨fun _ => True, fun x => x = false, fun x => x = true,
-    fun _ _ => True.intro, fun _ _ => True.intro, ?_, ?_, ?_⟩
-  · intro h
-    exact Bool.noConfusion (h true True.intro)
-  · intro h
-    exact Bool.noConfusion (h false True.intro)
-  · intro x
-    cases x <;> simp
-
-/- A25's "infinite given magnitude" is not identified with a completed set
-of points here.  This weaker progression model only checks that every given
-finite restriction can be enlarged; it therefore records, rather than
-silently settles, the stronger thesis in Kant's wording. -/
-theorem everyFiniteRestrictionExtends (n : Nat) :
-    ∃ m, n < m :=
-  ⟨n + 1, Nat.lt_succ_self n⟩
-
-/- A26--30 qualifies the spatial judgment by the human standpoint.  The
-unqualified thesis about things in general does not follow merely from its
-validity for every appearance.  This countermodel expresses the scope gap;
-it neither asserts nor denies that things in themselves are spatial. -/
+/- AA IV 34, 38–39。把判断的限制条件收入主词概念。 -/
 def ValidFor {X : Type} (domain claim : X → Prop) :=
   ∀ x, domain x → claim x
 
-theorem appearanceScopeDoesNotExpand :
-    ∃ (appearance spatial : Bool → Prop),
-      ValidFor appearance spatial ∧
-      ¬ (∀ x, spatial x) := by
-  refine ⟨fun x => x = true, fun x => x = true, fun _ h => h, ?_⟩
-  intro all
-  exact Bool.noConfusion (all false)
+/-- AA IV 33–34. Kant incorporates the qualification into the subject of the judgment.
+ValidFor encodes that form of predication. Its expansion does not establish the principle of
+outer sense. -/
+theorem qualifyingOuterSubject :
+    ∀ (X : Type) (outer spatial : X → Prop), (ValidFor outer spatial) ↔ (∀ (x : X), (outer x) →
+      (spatial x)) := by
+  intro X outer spatial
+  exact Iff.rfl
 
-/- Empirical reality and transcendental ideality are compatible only after
-their domains are distinguished.  `absolute` is deliberately independent:
-an extra bridge would be needed to infer it from appearance-validity. -/
-theorem empiricalWithoutAbsolute :
-    ∃ (appearance spatial : Bool → Prop) (absolute : Prop),
-      ValidFor appearance spatial ∧ ¬ absolute := by
-  exact ⟨fun _ => True, fun _ => True, False, fun _ _ => True.intro, id⟩
+/-- AA IV 33–34. E ranges over possible outer experiences. The result gives the scope of
+empirical reality in the passage. It leaves out the separate argument concerning abstraction
+from our sensibility. -/
+theorem validityForOuterExperience :
+    ∀ (X E : Type) (outer spatial : X → Prop) (present : E → X → Prop), (ValidFor outer spatial) →
+      (∀ (e : E) (x : X), (present e x) → (outer x)) → (∀ (e : E) (x : X), (present e x) →
+      (spatial x)) := by
+  intro X E outer spatial present applies given
+  exact fun e x h => applies x (given e x h)
 
-/- A28--30 compares space with colour and taste only to reject the analogy.
-Accidental variation in a sensation and a necessary condition on all outer
-appearances are logically different axes. -/
-theorem sensationVariationIsNotFormCondition :
-    ∃ (outer form colour : Bool → Prop),
-      ValidFor outer form ∧
-      (∃ x y, outer x ∧ outer y ∧ colour x ∧ ¬ colour y) ∧
-      ¬ ValidFor outer colour := by
-  refine ⟨fun _ => True, fun _ => True, fun x => x = true,
-    fun _ _ => True.intro, ⟨true, false, True.intro, True.intro, rfl,
-      Bool.noConfusion⟩, ?_⟩
-  intro all
-  exact Bool.noConfusion (all false True.intro)
+/-- AA IV 34–35. The rose remains fixed while the eye varies. This conditional makes explicit
+what the example can show. Kant cautions against using variation in sensation as an
+explanation of the ideality of space. -/
+theorem roseColourByEye :
+    ∀ (E X C : Type) (sees : E → X → Prop) (colour : E → X → C) (rose : X) (a b : E), (sees a
+      rose) → (sees b rose) → (colour a rose) ≠ (colour b rose) → ¬(∃ (c : C), (∀ (e : E), (sees e
+      rose) → (colour e rose) = c)) := by
+  intro E X C sees colour rose a b ha hb differ
+  rintro ⟨c,h⟩
+  exact differ ((h a ha).trans (h b hb).symm)
 
 /- A30--35 repeats for time the non-empirical, necessary, singular and
 unbounded-form claims.  Because every representation is itself a state of
@@ -2884,32 +2837,34 @@ theorem outerIsAlsoTemporal {R : Type} (s : Sensibility R) {x : R}
     s.temporal x ∧ s.spatial x :=
   ⟨(forms s given).1, (forms s given).2 outer⟩
 
-/- A33 uses an indefinitely extended line as an analogy and immediately
-marks the disanalogy: line-parts coexist, time-parts succeed.  The same two
-indices can bear both relations without making the relations identical. -/
-def Coexists (i j : Nat) := i ≠ j
-def Succeeds (i j : Nat) := i < j
+/- AA IV 37–38。把直线各部分的共在同时间各部分的相继分别记下。 -/
+/-- AA IV 37–38. Order along the line represents succession. Coexistence is asserted of the
+parts of the line alone. No further geometric features are encoded. -/
+theorem successionInLine :
+    ∀ (L T : Type) (before : T → T → Prop) (along together : L → L → Prop) (draw : T → L), (∀ (s t
+      : T), (before s t) → (along ((draw s)) ((draw t)))) → (∀ (p q : L), (along p q) → (together
+      p q)) → (∀ (s t : T), (before s t) → (along ((draw s)) ((draw t))) ∧ (together ((draw s))
+      ((draw t)))) := by
+  intro L T before along together draw ordered coexist s t h
+  have step := ordered s t h
+  exact ⟨step,coexist _ _ step⟩
 
-theorem lineAnalogyHasALimit :
-    Coexists 0 1 ∧ Succeeds 0 1 ∧ ¬ Succeeds 1 0 ∧
-      ¬ (∀ i j, Coexists i j → Succeeds i j) := by
-  refine ⟨by simp [Coexists], by simp [Succeeds], by simp [Succeeds], ?_⟩
-  intro all
-  exact (by simp [Succeeds] : ¬ Succeeds 1 0) (all 1 0 (by simp [Coexists]))
-
-/- A34--36 gives time empirical reality for every sensible appearance while
-denying absolute reality outside that condition.  As with space, the
-qualified law does not license an unrestricted one. -/
-theorem temporalScopeDoesNotExpand :
-    ∃ (appearance temporal : Bool → Prop),
-      ValidFor appearance temporal ∧ ¬ (∀ x, temporal x) :=
-  appearanceScopeDoesNotExpand
+/-- AA IV 38–39. The range of the result is fixed by human sensibility. Kant calls objective
+validity in respect of everything that can be given to the senses the empirical reality of
+time. -/
+theorem timeInEveryExperience :
+    ∀ (X : Type) (given sensible temporal : X → Prop), (∀ (x : X), (given x) → (sensible x)) →
+      (ValidFor sensible temporal) → (ValidFor given temporal) ∧ ¬(∃ (x : X), (given x) ∧
+      ¬temporal x) := by
+  intro X given sensible temporal sens applies
+  have valid : ValidFor given temporal := fun x h => applies x (sens x h)
+  exact ⟨valid,fun ⟨x,h,no⟩ => no (valid x h)⟩
 
 /- A36--37 records an objection: changes are real; changes are possible only
 in time; therefore time is real.  Kant accepts the inference when "real"
 means the real form of inner experience, not when it means an independently
-subsisting object.  The first theorem reconstructs the valid part; the
-second is a countermodel to the equivocal extension. -/
+subsisting object.  The first theorem extracts a temporal instance. The second applies the
+condition to Kant’s supposition about the same determinations. -/
 theorem changeRequiresEmpiricalTime {X : Type} (changes temporal : X → Prop)
     (someChange : ∃ x, changes x)
     (condition : ∀ x, changes x → temporal x) :
@@ -2917,34 +2872,33 @@ theorem changeRequiresEmpiricalTime {X : Type} (changes temporal : X → Prop)
   obtain ⟨x, hx⟩ := someChange
   exact ⟨x, condition x hx⟩
 
-theorem changeDoesNotProveAbsoluteTime :
-    ∃ (changes temporal : Bool → Prop) (absolute : Prop),
-      (∃ x, changes x) ∧
-      (∀ x, changes x → temporal x) ∧
-      (∃ x, temporal x) ∧ ¬ absolute := by
-  exact ⟨fun x => x = true, fun x => x = true, False,
-    ⟨true, rfl⟩, fun _ h => h, ⟨true, rfl⟩, id⟩
+/-- AA IV 39–40. Kant considers what knowledge of the very same determinations would be like
+if one could intuit oneself without this sensible condition. The other way of intuiting is
+hypothetical. -/
+theorem sameDeterminationWithoutTime :
+    ∀ (D I : Type) (asChange inTime : I → D → Prop) (d : D) (ours other : I), (asChange ours d) →
+      (∀ (i : I), (asChange i d) → (inTime i d)) → ¬inTime other d → (inTime ours d) ∧ ¬asChange
+      other d := by
+  intro D I asChange inTime d ours other change requires absent
+  exact ⟨requires ours change,fun h => absent (requires other h)⟩
 
-/- A38--40 confines the objective use of spatial and temporal principles to
-appearances.  Certainty inside that field is compatible with failure of the
-same law outside it. -/
-theorem fieldValidityHasABoundary :
-    ∃ (appearance law : Bool → Prop),
-      ValidFor appearance law ∧
-      (∃ x, ¬ appearance x ∧ ¬ law x) := by
-  exact ⟨fun x => x = true, fun x => x = true, fun _ h => h,
-    ⟨false, Bool.noConfusion, Bool.noConfusion⟩⟩
+/-- AA IV 40–41. Use concerns objective application of the forms. The restriction is on their
+use, so no truth value for a spatial predicate outside this field is assigned. -/
+theorem useWithinSensibility :
+    ∀ (X : Type) (use sensible appearance : X → Prop), (∀ (x : X), (use x) → (sensible x)) → (∀ (x
+      : X), (sensible x) → (appearance x)) → (∀ (x : X), ¬appearance x → ¬use x) := by
+  intro X use sensible appearance condition field x beyond h
+  exact beyond (field x (condition x h))
 
-/- A41 closes the inventory: motion requires something movable and change
-requires an existent whose determinations succeed one another.  Spatial and
-temporal form alone therefore do not supply either empirical datum. -/
-theorem pureFormsDoNotSupplyMotionOrChange :
-    ∃ (spatial temporal moving changing : Bool → Prop),
-      (∃ x, spatial x) ∧ (∃ x, temporal x) ∧
-      ¬ (∃ x, moving x) ∧ ¬ (∃ x, changing x) := by
-  exact ⟨fun _ => True, fun _ => True, fun _ => False, fun _ => False,
-    ⟨true, True.intro⟩, ⟨true, True.intro⟩,
-    (fun ⟨_, h⟩ => h), (fun ⟨_, h⟩ => h)⟩
+/-- AA IV 42. The two perception predicates record what Kant says has to be perceived. The
+result explains why these concepts do not add further pure elements to the Aesthetic. -/
+theorem motionAndChangeRequirePerception :
+    ∀ (X : Type) (moves changes seenMovable seenSuccession empirical : X → Prop), (∀ (x : X),
+      (moves x) → (seenMovable x)) → (∀ (x : X), (changes x) → (seenSuccession x)) → (∀ (x : X),
+      (seenMovable x) ∨ (seenSuccession x) → (empirical x)) → (∀ (x : X), (moves x) ∨ (changes x)
+      → (empirical x)) := by
+  intro X moves changes seenMovable seenSuccession empirical motion change experience x h
+  exact experience x (h.imp (motion x) (change x))
 
 end PhilosophyLean.KantCritiques.KrV.AestheticA1781
 
@@ -2952,31 +2906,14 @@ namespace PhilosophyLean.KantCritiques.KpV.Section8Notes
 
 variable {A I X : Type}
 
-/- §8 注一，第 60–61 页。康德区分「意志有对象」与「对象的存在是
-准则的效力条件」。下例把他人的幸福保留为对象，同时让自然同情在一个
-情状中缺失；普遍效力因此不能经由该同情取得。对象由形式怎样被纳入，
-不是这个反模型所证明的内容。 -/
-def ConditionedBy (valid desire : A → I → Prop) : Prop :=
-  ∀ a i, valid a i → desire a i
-
-theorem objectCanRemainWithoutBeingCondition (a : A) :
-    ∃ valid object sympathy : A → Bool → Prop,
-      Universal valid ∧
-      (∀ x i, valid x i → object x i) ∧
-      (∃ x i, object x i ∧ ¬ sympathy x i) ∧
-      ¬ ConditionedBy valid sympathy ∧
-      ¬ Material valid := by
-  let valid : A → Bool → Prop := fun _ _ => True
-  let object : A → Bool → Prop := fun _ _ => True
-  let sympathy : A → Bool → Prop := fun _ i => i = true
-  have law : Universal valid := fun _ _ => True.intro
-  have absent : ¬ sympathy a false := Bool.noConfusion
-  refine ⟨valid,object,sympathy,law,fun _ _ _ => True.intro,
-    ⟨a,false,True.intro,absent⟩,?_,?_⟩
-  · intro condition
-    exact absent (condition a false True.intro)
-  · intro material
-    exact materialCannotLegislate material law
+/-- AA V 34. The antecedent condition in question is a sympathetic desire for the happiness of
+others. This inference concerns its legislative role. -/
+theorem theHappinessOfOthersAsObject :
+    ∀ (antecedentDesireRequired universallyPresupposed lawHoldsForAll : Prop),
+      (antecedentDesireRequired → lawHoldsForAll → universallyPresupposed) →
+      (¬universallyPresupposed) → lawHoldsForAll → ¬antecedentDesireRequired := by
+  intro antecedentDesireRequired universallyPresupposed lawHoldsForAll prior unavailable law
+  exact fun a => unavailable (prior a law)
 
 /- 第 61 页以他人幸福为例。若对象先作为一项可能缺失的目的给定，
 它便落回前章的 Material 结构。这里直接复用 §§1–3 的排除结果；
@@ -2987,38 +2924,24 @@ theorem antecedentEndCannotLegislate {valid endGiven : A → I → Prop}
     ¬ Universal valid :=
   materialCannotLegislate ⟨endGiven,needsEnd,missing⟩
 
-/- 注二第 62–63 页的伪证友人与管家两个叙事不是新的演绎，而是让
-听者分别用利益尺度和道德尺度判断同一行为。Bool 的 true 只标记该行为；
-模型所证明的是两种尺度可以分离，不证明普通判断必然如此反应。 -/
-structure Assessment (Act : Type) where
-  prudent : Act → Prop
-  moral : Act → Prop
+/-- AA V 35–36. The friend adduces his advantage and the precautions he took against
+discovery. The premise concerning duty makes explicit the assessment under discussion. -/
+theorem theFriendsDefenceOfFalseTestimony :
+    ∀ (testifiedFalsely securedAdvantage justifiedByAdvantage consistentWithDuty : Prop),
+      (testifiedFalsely → ¬consistentWithDuty) → (justifiedByAdvantage → consistentWithDuty) →
+      testifiedFalsely → securedAdvantage → securedAdvantage ∧ ¬justifiedByAdvantage := by
+  intro testifiedFalsely securedAdvantage justifiedByAdvantage consistentWithDuty breach defence act gain
+  exact ⟨gain,fun h => breach act (defence h)⟩
 
-def SameVerdict (s : Assessment X) : Prop :=
-  ∀ x, s.prudent x ↔ s.moral x
-
-theorem falseTestimonySeparatesStandards :
-    ∃ s : Assessment Bool,
-      s.prudent true ∧ ¬ s.moral true ∧ ¬ SameVerdict s := by
-  let s : Assessment Bool :=
-    ⟨fun _ => True, fun act => act = false⟩
-  refine ⟨s,True.intro,Bool.noConfusion,?_⟩
-  intro same
-  exact Bool.noConfusion ((same true).mp True.intro)
-
-/- 第 63–64 页。「幸福」是共同标题，并不使关于实现它的经验意见成为
-同一规则。每个主体在下例都有一个适合自己的方案，但交叉应用即失败；
-这只反驳由共同目的直接跳到同一普遍处方。 -/
-theorem commonTitleDoesNotGiveCommonRule :
-    ∃ title rule : Bool → Bool → Prop,
-      Universal title ∧
-      (∀ a, ∃ i, rule a i) ∧
-      ¬ Universal rule := by
-  let title : Bool → Bool → Prop := fun _ _ => True
-  let rule : Bool → Bool → Prop := fun a i => a = i
-  refine ⟨title,rule,fun _ _ => True.intro,fun a => ⟨a,rfl⟩,?_⟩
-  intro all
-  exact Bool.noConfusion (all true false)
+/-- AA V 36. The difference of rules is taken from the example in the remark to section 8. -/
+theorem rulesUnderTheHeadingOfHappiness :
+    ∀ (Agent Rule : Type) (seeks : Agent → Prop) (rule : Agent → Rule), (∃ (x y : Agent), (seeks
+      x) ∧ (seeks y) ∧ (rule x) ≠ (rule y)) → ¬(∃ (r : Rule), ∀ (a : Agent), (seeks a) → (rule a)
+      = r) := by
+  intro Agent Rule seeks rule ex common
+  obtain ⟨x,y,a,b,n⟩ := ex
+  obtain ⟨r,h⟩ := common
+  exact n ((h x a).trans (h y b).symm)
 
 /- 第 64–65 页把义务的可实行性与幸福方案所需的物理能力相对举。
 从「合乎义务者皆可实行」到结论的过渡由 moralCan 明列；原段没有另行
@@ -3032,33 +2955,27 @@ theorem powerConditionSeparatesPrescriptions
   obtain ⟨a,i,happy,cannot⟩ := happinessFailure
   exact cannot (moralCan a i ((same a i).mpr happy))
 
-/- 第 65–67 页的赌博、犯罪与刑罚段落。康德要求「可罚」先以正义为
-根据，而不是由刑罚造成的幸福损失反向定义犯罪。若自爱论把犯罪完全
-等同于损失，又把损失完全归于受罚，它便容不下虽尚未受罚却已应受罚的
-实例。independentDesert 是作者在该段坚持的规范前提，不由模型生成。 -/
-theorem independentDesertRefutesPenaltyAccount
-    (crime penalized loss : X → Prop)
-    (selfLoveAccount : ∀ x, crime x ↔ loss x)
-    (lossRequiresPenalty : ∀ x, loss x → penalized x)
-    (independentDesert : ∃ x, crime x ∧ ¬ penalized x) : False := by
-  obtain ⟨x,wrong,notPenalized⟩ := independentDesert
-  exact notPenalized (lossRequiresPenalty x ((selfLoveAccount x).mp wrong))
+/-- AA V 37. The test uses a conditional instance of Kant’s requirement of justice. The
+benevolent aim belongs to the punishing agent. -/
+theorem justificationOfPunishment :
+    ∀ (X : Type) (punishment permissible justifiedAsEvil intendedBenefit : X → Prop), (∀ (x : X),
+      (punishment x) → (permissible x) → (justifiedAsEvil x)) → (∃ (x : X), (punishment x) ∧
+      (intendedBenefit x) ∧ ¬justifiedAsEvil x) → ∃ (x : X), (punishment x) ∧ (intendedBenefit x)
+      ∧ ¬permissible x := by
+  intro X punishment permissible justifiedAsEvil intendedBenefit justice example1
+  obtain ⟨x,a,d,h⟩ := example1
+  exact ⟨x,a,d,fun b => h (justice x a b)⟩
 
-/- 第 67–68 页论特殊道德感。康德不否认反复守律可产生自我满足，
-但拒绝由这一后果取得义务概念。下例保持「感觉出现则已有义务认识」，
-同时让一次认识没有相应感觉，因而阻断把感觉当作充分且必要的唯一根据。
-这只是方向检验，不是关于感觉发生机制的心理学。 -/
-theorem effectDoesNotSupplySoleGround :
-    ∃ recognize feel : Bool → Prop,
-      (∀ x, feel x → recognize x) ∧
-      (∃ x, recognize x ∧ ¬ feel x) ∧
-      ¬ (∀ x, recognize x ↔ feel x) := by
-  let recognize : Bool → Prop := fun _ => True
-  let feel : Bool → Prop := fun x => x = true
-  refine ⟨recognize,feel,fun _ _ => True.intro,
-    ⟨false,True.intro,Bool.noConfusion⟩,?_⟩
-  intro eqv
-  exact Bool.noConfusion ((eqv false).mp True.intro)
+/-- AA V 38. The order here is the order of dependence between the assessment of duty and
+satisfaction with oneself. -/
+theorem satisfactionPresupposesAppreciationOfDuty :
+    ∀ (X : Type) (satisfactionFromDuty valuesDutyAlready firstGroundOfDuty : X → Prop), (∀ (x :
+      X), (satisfactionFromDuty x) → (valuesDutyAlready x)) → (∀ (x : X), (valuesDutyAlready x) →
+      ¬firstGroundOfDuty x) → ∀ (x : X), (satisfactionFromDuty x) → (valuesDutyAlready x) ∧
+      ¬firstGroundOfDuty x := by
+  intro X satisfactionFromDuty valuesDutyAlready firstGroundOfDuty prior order x h
+  have b := prior x h
+  exact ⟨b,order x b⟩
 
 /- AA V 39.5–13、40 表、41.28–38。康德主张已经穷尽其余质料根据。
 表中先分主观与客观，再分外在与内在。下列六个名称按学院版第 40 页原表。
@@ -3241,20 +3158,16 @@ theorem clarifyRight {M : Type} (content seen : M → Prop)
   exact ⟨⟨content,fun _ h => h,already,⟨m,inside,hidden⟩,fun _ h => h⟩,
     fun all => hidden (all m inside)⟩
 
-/- A45–46。每一情形可从两个位置观察。第一坐标表示降雨，第二坐标只
-   标记对感性之外某断言的两种答复。两答复被允许并存是反模型的补设。
-   对象自身有两个可观察部分或两种实际属性，均非此模型所断言。 -/
-def shower (w : Bool × Bool) (position : Bool) : Bool × Bool :=
-  (w.1,w.1 && position)
-
-theorem rainbow (detail : (Bool → Bool × Bool) → Nat) :
-    (∀ p, (shower (true,false) p).1 = true) ∧
-    (shower (true,false) true).2 ≠ (shower (true,false) false).2 ∧
-    ¬ OnEvidence shower (fun w => w.2 = true) ∧
-    ¬ OnEvidence (fun w => detail (shower w)) (fun w => w.2 = true) := by
-  have gap : ¬ OnEvidence shower (fun w => w.2 = true) :=
-    fun h => Bool.noConfusion (h (true,true) (true,false) rfl rfl)
-  exact ⟨fun _ => rfl,Bool.noConfusion,gap,clarificationLimit gap detail⟩
+/- 康德在物理意义上对雨所作的规定与雨滴作为经验对象的归属。 -/
+/-- AA IV 44–45. Kant allows the physical description of the rain as the thing itself.
+Treating the drops as appearances follows from the status of empirical intuition. Agreement
+across positions supports the physical description alone. -/
+theorem rainAcrossPositions :
+    ∀ (P D X : Type) (rain : P → D) (atPoint : P) (drop : X) (empirical appearance : X → Prop), (∀
+      (p : P), (rain p) = (rain atPoint)) → (empirical drop) → (∀ (x : X), (empirical x) →
+      (appearance x)) → (∀ (p q : P), (rain p) = (rain q)) ∧ (appearance drop) := by
+  intro P D X rain atPoint drop empirical appearance same obj field
+  exact ⟨fun p q => (same p).trans (same q).symm,field drop obj⟩
 
 /- A46–48。四路穷尽、几何的综合性与必然性、经验依据不足，均是康德
    的前提。纯概念一路只容许原标志的展开，这是分析模型的限制。
@@ -3315,7 +3228,7 @@ theorem triangularIncidence : UniqueJoin joins ∧ ¬ TwoSides joins ∧ ThreeSi
 
 /- A48–49。若要把构造域的每个谓词都传给对象域，后者须落在前者内。
    逆向取“属于构造域”本身。原文只有特定几何命题，量化一切谓词
-   是强化。反例同时保留一个有内容的共同性质和一项不被保留的性质。 -/
+   是强化。后一条只取特定构造所需的一个规定。 -/
 def Transfers {X : Type} (constructible target : X → Prop) :=
   ∀ p : X → Prop, (∀ x, constructible x → p x) → ∀ x, target x → p x
 
@@ -3324,16 +3237,13 @@ theorem transferCriterion {X : Type} (constructible target : X → Prop) :
   ⟨fun h => h constructible (fun _ a => a),
    fun sub _ law x hx => law x (sub x hx)⟩
 
-theorem sharedLawLimit :
-    ∃ c t p : Bool × Bool → Prop,
-      (∃ x, c x ∧ t x) ∧ (∃ x, ¬ p x) ∧
-      (∀ x, c x → p x) ∧ (∀ x, t x → p x) ∧ ¬ Transfers c t := by
-  let c := fun x : Bool × Bool => x.1 = true ∧ x.2 = true
-  let t := fun x : Bool × Bool => x.1 = true
-  refine ⟨c,t,t,⟨(true,true),⟨rfl,rfl⟩,rfl⟩,⟨(false,false),Bool.noConfusion⟩,
-    fun _ h => h.1,fun _ h => h,?_⟩
-  intro h
-  exact Bool.noConfusion (((transferCriterion c t).mp h (true,false) rfl).2)
+/-- AA IV 46. The argument uses the same formal condition for constructing the triangle and
+for its possibility as an object of outer intuition. The determination is fixed throughout. -/
+theorem formOfConstructedTriangle :
+    ∀ (X : Type) (outerTriangle form law : X → Prop), (∀ (x : X), (outerTriangle x) → (form x)) →
+      (∀ (x : X), (form x) → (law x)) → (∀ (x : X), (outerTriangle x) → (law x)) := by
+  intro X outerTriangle form law common entails x h
+  exact entails x (common x h)
 
 /- A50–51。把“相应”保留成一个独立关系。两种能力各有材料不足以
    得出同一个对象被给予又被思维。下式只给必要条件，不定义认识。 -/
@@ -3353,31 +3263,33 @@ theorem emptyOrBlind {I C : Type} {given : I → Prop} {thought : C → Prop}
   · exact b c t
   · exact d i c g t m
 
-theorem mismatch :
-    ∃ (g t : Bool → Prop), (∃ i, g i) ∧ (∃ c, t c) ∧ ¬ Pairing g t Eq := by
-  refine ⟨fun i => i = true,fun c => c = false,⟨true,rfl⟩,⟨false,rfl⟩,?_⟩
-  intro ⟨i,c,hi,hc,e⟩
-  exact Bool.noConfusion (hi.symm.trans (e.trans hc))
+/-- AA IV 47–48. Kant describes making concepts sensible and bringing intuitions under
+concepts. The formula takes the same pair in either order. -/
+theorem correspondingIntuition :
+    ∀ (I C : Type) (given : I → Prop) (thought : C → Prop) (matchesObject : I → C → Prop),
+      (Pairing given thought matchesObject) ↔ (∃ (c : C), (thought c) ∧ (∃ (i : I), (given i) ∧
+      (matchesObject i c))) := by
+  intro I C given thought matchesObject
+  constructor
+  · exact fun ⟨i,c,g,t,m⟩ => ⟨c,t,i,g,m⟩
+  · exact fun ⟨c,t,i,g,m⟩ => ⟨i,c,g,t,m⟩
 
-/- A52–55。一般性对对象替换不变；这里以对心理情形替换不变只检验
-   纯粹性的一项后果。未从不变性倒推出原则的先天来源。 -/
-def IgnoresObjects (p : Bool → Bool → Prop) := ∀ x y s, p x s → p y s
-def IgnoresStates (p : Bool → Bool → Prop) := ∀ x s t, p x s → p x t
+/- 应用逻辑仍撇开对象的种类。 -/
+/-- AA IV 49–50. Kant includes attention and its obstacles in applied general logic. The
+formalization holds the subjective circumstance fixed. -/
+theorem applicationAndAttention :
+    ∀ (O S : Type) (rule : O → Prop) (facilitates : S → Prop), (∀ (x y : O), (rule x) → (rule y))
+      → (∀ (x y : O) (s : S), (rule x) ∧ (facilitates s) → (rule y) ∧ (facilitates s)) := by
+  intro O S rule facilitates general x y s h
+  exact ⟨general x y h.1,h.2⟩
 
-theorem appliedGeneral :
-    (∃ p, IgnoresObjects p ∧ ¬ IgnoresStates p) ∧
-    (∃ q, IgnoresStates q ∧ ¬ IgnoresObjects q) := by
-  exact ⟨⟨fun _ s => s = true,fun _ _ _ h => h,
-    fun all => Bool.noConfusion (all true true false rfl)⟩,
-    ⟨fun x _ => x = true,fun _ _ _ h => h,
-    fun all => Bool.noConfusion (all true false true rfl)⟩⟩
-
-/- A55–57。抽象掉来源的一般逻辑，只能认识沿其保留内容不变的断言。
-   示例把同一逻辑形式配上两种来源。能先天地证明的个别几何判断与
-   说明其何以可先天地用于经验对象，是不同层次的任务。 -/
-theorem originInvisible :
-    ¬ OnEvidence (fun w : Bool × Bool => w.1) (fun w => w.2 = true) :=
-  fun h => Bool.noConfusion (h (true,true) (true,false) rfl rfl)
+/-- AA IV 50–51. The witness is Kant's geometrical determination of space. His positive
+account concerns how such representations are possible or applied a priori. -/
+theorem geometricDetermination :
+    ∀ (X : Type) (aPriori transcendental : X → Prop) (geometric : X), (aPriori geometric) →
+      ¬transcendental geometric → ¬(∀ (x : X), (aPriori x) → (transcendental x)) := by
+  intro X aPriori transcendental geometric prior distinction all
+  exact distinction (all geometric prior)
 
 /- A58–60。名义定义由 trueOf 表示。只凭形式给出充分且必要的判准，
    等价于同形式必同真值；逆向用“存在有这种形式的真判断”，不选代表。
@@ -3398,22 +3310,16 @@ theorem formCriterionIff {J F : Type} (form : J → F) (trueOf : J → Prop) :
       exact stable x y eq hx
     · exact fun hy => ⟨y,rfl,hy⟩
 
-/- 第一个坐标表示形式合规，第二个表示与本对象相合。形式合规为
-   真理必要条件，是本例采用的前提；只要求充分还容许永不通过的空检验。 -/
-def agrees (w : Bool × Bool) := w.1 = true ∧ w.2 = true
-
-theorem negativeTouchstone :
-    (∀ w, w.1 ≠ true → ¬ agrees w) ∧
-    (∃ w, w.1 = true ∧ ¬ agrees w) ∧
-    ¬ FormCriterion Prod.fst agrees ∧
-    (∀ test : Bool → Prop, (∀ w, test w.1 → agrees w) → ∀ f, ¬ test f) := by
-  refine ⟨fun _ fail h => fail h.1,⟨(true,false),rfl,fun h => Bool.noConfusion h.2⟩,
-    ?_,?_⟩
-  · intro criterion
-    exact Bool.noConfusion (((formCriterionIff Prod.fst agrees).mp criterion
-      (true,true) (true,false) rfl ⟨rfl,rfl⟩).2)
-  · intro test sound f passes
-    exact Bool.noConfusion (sound (f,false) passes).2
+/- 符合形式规则的检验。 -/
+/-- AA IV 52–53. The domain includes the possibility Kant describes, a judgment conforming to
+logical form that nevertheless conflicts with its object. -/
+theorem necessaryFormalTest :
+    ∀ (J : Type) (agrees lawful : J → Prop), (∀ (j : J), (agrees j) → (lawful j)) → (∃ (j : J),
+      (lawful j) ∧ ¬agrees j) → (∀ (j : J), ¬lawful j → ¬agrees j) ∧ ¬(∀ (j : J), (lawful j) →
+      (agrees j)) := by
+  intro J agrees lawful required possible
+  obtain ⟨j,h,no⟩ := possible
+  exact ⟨fun x bad yes => bad (required x yes),fun enough => no (enough j h)⟩
 
 /- A60–64。一般逻辑的消极检验与先验分析论的对象条件分开。
    对象关系要求可给出的直观；没有直观时，独立的形式检验无从补足。 -/
@@ -3448,33 +3354,32 @@ theorem completeBySlots {X Slot : Type} (qualifies : X → Prop) (table : Slot �
   · intro ⟨k,e⟩
     exact e ▸ sound k
 
-theorem fullSlotsMayMiss :
-    ∃ (table : Bool → Option Bool) (placed : Option Bool → Bool → Prop),
-      (∀ k, placed (table k) k) ∧
-      (∀ k x y, placed x k → placed y k → x = y) ∧
-      ∃ x, ¬ ∃ k, table k = x :=
-  ⟨some,fun x k => x = some k,fun _ => rfl,fun _ _ _ h g => h.trans g.symm,
-   none,fun ⟨_,e⟩ => Option.noConfusion e⟩
+/-- AA IV 56–58. The model gives a sufficient condition. Kant calls for a division grounded in
+the idea of the whole. -/
+theorem placeByPrinciple :
+    ∀ (X S : Type) (basic : X → Prop) (place : X → S) (table : S → X), (∀ (x : X), (basic x) →
+      (table ((place x))) = x) → (∀ (x : X), (basic x) → (∃ (s : S), (table s) = x)) ∧ (∀ (x y :
+      X), (basic x) → (basic y) → (place x) = (place y) → x = y) := by
+  intro X S basic place table recover
+  exact ⟨fun x h => ⟨place x,recover x h⟩,fun x y hx hy eq => (recover x hx).symm.trans ((congrArg table eq).trans (recover y hy))⟩
 
 /- 1781 初印 A68 与 1787 再版 B93 都先印 veränderlich 后印 Theilbaren。
    学院版 AA IV 58–59 和 III 85–86 均作 theilbar。
-   同词传递见 mediatedPredication。换词须有补充根据，见 changeabilityGap。 -/
+   同词传递见 mediatedPredication。两种读法分别见 predicatesInTwoReadings。 -/
 theorem mediatedPredication {X : Type} {metal body predicate : X → Prop}
     (lower : ∀ x, metal x → body x) (higher : ∀ x, body x → predicate x) :
     ∀ x, metal x → predicate x :=
   fun x hx => higher x (lower x hx)
 
-theorem changeabilityGap :
-    ∃ metal body changeable divisible : Bool → Prop,
-      (∃ x, metal x) ∧ (∀ x, metal x → body x) ∧
-      (∀ x, body x → changeable x) ∧ (∀ x, metal x → changeable x) ∧
-      ¬ (∀ x, metal x → divisible x) := by
-  let p := fun x : Bool => x = true
-  let q := fun _ : Bool => True
-  have lo : ∀ x, p x → p x := fun _ h => h
-  have hi : ∀ x, p x → q x := fun _ _ => True.intro
-  exact ⟨p,p,q,fun x => x = false,⟨true,rfl⟩,lo,hi,mediatedPredication lo hi,
-    fun all => Bool.noConfusion (all true rfl)⟩
+/-- AA IV 58–59, III 85–86. Both early printings at A68 and B93 have veränderlich before
+Theilbaren. The Akademie text prints theilbar at the first occurrence. Each conditional keeps
+its own predicate throughout. -/
+theorem predicatesInTwoReadings :
+    ∀ (X : Type) (metal body changeable divisible : X → Prop), (∀ (x : X), (metal x) → (body x)) →
+      ((∀ (x : X), (body x) → (changeable x)) → (∀ (x : X), (metal x) → (changeable x))) ∧ ((∀ (x
+      : X), (body x) → (divisible x)) → (∀ (x : X), (metal x) → (divisible x))) := by
+  intro X metal body changeable divisible lower
+  exact ⟨fun h => mediatedPredication lower h,fun h => mediatedPredication lower h⟩
 
 /- A70–71。仅就无例外地应用谓词建模。把单称处理成只在等于 a 的
    情况下作全称消去，是模拟推理位置，不赋予康德所谓单称一个量域。 -/
@@ -3482,20 +3387,25 @@ theorem singularUse {X : Type} (a : X) (p : X → Prop) :
     (∀ x, x = a → p x) ↔ p a :=
   ⟨fun h => h a rfl,fun h _ e => e.symm ▸ h⟩
 
-theorem singularSize :
-    (∀ x : Nat, x = 0 → x = 0) ∧ ¬ (∀ x : Nat, x = 0) :=
-  ⟨(singularUse 0 (fun x : Nat => x = 0)).mpr rfl,fun h => Nat.noConfusion (h 1)⟩
+/-- AA IV 60–61. This conditional illustrates the difference in range while preserving the use
+of singular judgments in inference. It does not assign a numerical size to a universal
+judgment. -/
+theorem singularRange :
+    ∀ (X : Type) (a : X) (domain pred : X → Prop), (domain a) → (pred a) → (∃ (x : X), (domain x)
+      ∧ ¬pred x) → (∀ (x : X), x = a → (domain x) ∧ (pred x)) ∧ ¬(∀ (x : X), (domain x) → (pred
+      x)) := by
+  intro X a domain pred member ha exampleInDomain
+  obtain ⟨x,h,no⟩ := exampleInDomain
+  exact ⟨(singularUse a (fun x => domain x ∧ pred x)).mpr ⟨member,ha⟩,fun all => no (all x h)⟩
 
-/- A72–73。两处 nicht sterblich 在此转录中同形。按说明区别否定
-   与肯定一个否定谓词。以排除初段的数例检验：余域仍无界，正面
-   谓词可在余域内一真一假。后者不能仅从无限性推出。 -/
-theorem exclusionLimit (cut : Nat) :
-    (∀ n, ∃ k, n < k ∧ cut < k) ∧
-    ∃ p : Nat → Prop, (∃ i, cut < i ∧ p i) ∧ (∃ j, cut < j ∧ ¬ p j) := by
-  refine ⟨fun n => ⟨n+cut+1,Nat.lt_succ_of_le (Nat.le_add_right n cut),
-    Nat.lt_succ_of_le (Nat.le_add_left cut n)⟩, fun x => x = cut+1,
-    ⟨cut+1,Nat.lt_succ_self cut,rfl⟩,cut+2, Nat.lt_trans (Nat.lt_succ_self cut)
-      (Nat.lt_succ_self (cut+1)),Nat.succ_ne_self _⟩
+/-- AA IV 61–62. The formula compares extensions under the stated domain condition. Kant
+distinguishes the negative act of judgment from affirmation of a negative predicate and
+assesses the gain in content. -/
+theorem soulInRemainder :
+    ∀ (X : Type) (possible mortal remaining : X → Prop) (soul : X), (∀ (x : X), (remaining x) ↔
+      (possible x) ∧ ¬mortal x) → (possible soul) → (¬mortal soul ↔ (remaining soul)) := by
+  intro X possible mortal remaining soul sphere member
+  exact ⟨fun no => (sphere soul).mpr ⟨member,no⟩,fun h => ((sphere soul).mp h).2⟩
 
 /- A73–75。假言判断只肯定后承关系，未各自断定两支。蕴涵是对
    可推得的最低检验，不穷尽原文“根据”的实义。 -/
@@ -3521,22 +3431,16 @@ theorem disjunctiveSphere {J : Type} [DecidableEq J] {holds : J → Prop}
       have nn : ¬ ¬ i = k := fun ne => no i ne hi
       exact (Decidable.of_not_not nn : i = k) ▸ hi
 
-/- A74–76。把三个模态当作对同一判断采取的不同态度。问题式只许
-   暂取命题，故取为无实质承诺；实然与必然各加不同的认可条件。
-   这里不把逻辑上可暂取误读为对象可能，也不由实然推必然。 -/
-inductive Force where
-  | entertain | assert | require
-
-def commitment {W : Type} (here : W) (p : W → Prop) : Force → Prop
-  | .entertain => True
-  | .assert => p here
-  | .require => ∀ w, p w
-
-theorem forceChanges {W : Type} {here other : W} {p : W → Prop}
-    (actual : p here) (fails : ¬ p other) :
-    commitment other p .entertain ∧ ¬ commitment other p .assert ∧
-    commitment here p .assert ∧ ¬ commitment here p .require :=
-  ⟨True.intro,fails,actual,fun h => fails (h other)⟩
+/- AA IV 63。假言推论的大前提和小前提。 -/
+/-- AA IV 63. Kant locates the problematic use of the antecedent in the major premise and the
+assertoric use in the minor premise. Detachment is supplied as a rule of inference. -/
+theorem assertoricMinor :
+    ∀ (P : Type) (considered asserted : P → Prop) (consequence : P → P → Prop) (a b : P), (∀ (x y
+      : P), (consequence x y) → (considered x) ∧ (considered y)) → (∀ (x y : P), (consequence x y)
+      → (asserted x) → (asserted y)) → (consequence a b) → (considered a) ∧ (considered b) ∧
+      ((asserted a) → (asserted b)) := by
+  intro P considered asserted consequence a b present detach relation
+  exact ⟨(present a b relation).1,(present a b relation).2,detach a b relation⟩
 
 /- A76–79。十进位例。十个单位进为一组，保留未成组的余数。证明
    规则反复运用时保存累积个数；不从这个实例演绎所有综合的统一性。 -/
@@ -3576,9 +3480,7 @@ theorem groupingIndependent (p : Nat × Nat) (u v : Nat) :
   | zero => rfl
   | succ v ih => exact congrArg countOne ih
 
-/- A79–80。既有 category 逐行配位。构造左右逆只核表内无重漏。
-   另一个配位在关系一栏内对换两格，仍有左右逆。两表的行数
-   和分组不能单独确立知性以同一机能统一判断及直观综合。 -/
+/- AA IV 65–66。复核判断机能和范畴的对应。 -/
 def rowOf : Category → Function
   | .unity => .universal
   | .plurality => .particular
@@ -3599,17 +3501,15 @@ def Mirrors (pair : Function → Category) (back : Category → Function) :=
 theorem tableCheck : Mirrors category rowOf :=
   ⟨by intro f; cases f <;> rfl,by intro c; cases c <;> rfl⟩
 
-def permuteRelation : Category → Category
-  | .causality => .community
-  | .community => .causality
-  | c => c
 
-theorem matchingGap :
-    Mirrors category rowOf ∧
-    Mirrors (fun f => permuteRelation (category f)) (fun c => rowOf (permuteRelation c)) ∧
-    permuteRelation (category .hypothetical) ≠ category .hypothetical := by
-  exact ⟨tableCheck,⟨by intro f; cases f <;> rfl,by intro c; cases c <;> rfl⟩,
-    fun e => Category.noConfusion e⟩
+open Function Category in
+
+/-- AA IV 65–66. The labels abbreviate inherence and subsistence, causality and dependence,
+and reciprocal action. This checks the order in the relation column. -/
+theorem relationRows :
+    (category categorical) = substance ∧ (category hypothetical) = causality ∧ (category
+      disjunctive) = community := by
+  exact ⟨rfl,rfl,rfl⟩
 
 /- 另给机能身份的条件重建。判断与综合使用的机能先分别编号；
    协调条件限于同一场合。旧模型 sameFunction 的方向由此前提和
@@ -3644,49 +3544,44 @@ theorem rootTraced {Mode : Type} (p : Branch Mode) :
     obtain ⟨f,h⟩ := ih
     exact ⟨f,Or.inl h⟩
 
-/- A84–86。按法权比拟区分已持有与有权使用。以任意长的共有来历
-   为条件，构造在未示的应用上意见相反的规则。只检验来历怎样不能
-   唯一决定授权；康德肯定感觉可为契机，并不否认经验概念有经验凭据。 -/
-def Supports (n : Nat) (scope : Nat → Prop) := ∀ i, i ≤ n → scope i
 
-theorem possessionLimit (n : Nat) :
-    ∃ a b : Nat → Prop, Supports n a ∧ Supports n b ∧
-      (∀ i, i ≤ n → (a i ↔ b i)) ∧ (∀ i, a i) ∧ ¬ (∀ i, b i) := by
-  let b := fun i => i ≤ n
-  exact ⟨fun _ => True,b,fun _ _ => True.intro,fun _ h => h,
-    fun _ h => ⟨fun _ => h,fun _ => True.intro⟩,
-    fun _ => True.intro,fun hb => Nat.not_succ_le_self n (hb (n+1))⟩
+/-- AA IV 68–69. An account of how a concept was acquired concerns possession. The demand for
+a deduction attaches to the claim of pure use. No particular pure concept is assigned an
+empirical origin here. -/
+theorem empiricalAcquisition :
+    ∀ (C : Type) (acquired account pureUse needsDeduction : C → Prop), (∀ (c : C), (account c) →
+      (acquired c)) → (∀ (c : C), (pureUse c) → (needsDeduction c)) → (∀ (c : C), (account c) ∧
+      (pureUse c) → (acquired c) ∧ (needsDeduction c)) := by
+  intro C acquired account pureUse needsDeduction history demand c h
+  exact ⟨history c h.1,demand c h.2⟩
 
-/- A87–88。唯一可用的证明路径与是否非证明不可是两个问题。
-   示例以一种合法路径为真，避免靠空路集取得“唯一”。 -/
-theorem soleRouteIsNotDemand :
-    ∃ (legal : Bool → Prop) (required : Bool → Prop),
-      (∃ k, legal k) ∧ (∀ k, legal k → k = true) ∧
-      required true ∧ ¬ required false :=
-  ⟨fun k => k = true,fun task => task = true,⟨true,rfl⟩,
-    fun _ h => h,rfl,Bool.noConfusion⟩
+/-- AA IV 69–71. The conclusion concerns the required account. The argument about how geometry
+presents its objects explains why this issue is especially pressing for the categories. -/
+theorem pureConceptDeduction :
+    ∀ (C : Type) (pureUse justified relatesAPriori : C → Prop), (∀ (c : C), (pureUse c) →
+      (justified c) → (relatesAPriori c)) → (∀ (c : C), (pureUse c) → ¬relatesAPriori c →
+      ¬justified c) := by
+  intro C pureUse justified relatesAPriori requires c pureUseOfC missing proof
+  exact missing (requires c pureUseOfC proof)
 
-/- A89–91。只检验把现有描述当作充分根据的规则。先行描述相同而
-   后项相反时，只看先行描述的规则无法决定后项。容许加入新条件
-   后可以恢复规则；故不能从此推出绝无因果综合。 -/
-def prediction (x : Bool × Bool) := x.2 = true
 
-theorem narrowCause :
-    ¬ FormCriterion Prod.fst prediction ∧
-    FormCriterion id prediction :=
-  ⟨fun h => originInvisible ((formCriterionIff Prod.fst prediction).mp h),
-    ⟨prediction,fun _ => Iff.rfl⟩⟩
+/-- AA IV 71–73. Necessary ranges over the admitted cases. The implication records conformity
+to the rule. The dependence of the effect on the cause is left to the passage. -/
+theorem followingUnderRule :
+    ∀ (W : Type) (a b : W → Prop), (Necessary (fun (w : W) => (a w) → (b w))) → (∀ (w : W), (a w)
+      → (b w)) ∧ ¬(∃ (w : W), (a w) ∧ ¬b w) := by
+  intro W a b rule
+  exact ⟨rule,fun ⟨w,ha,no⟩ => no (rule w ha)⟩
 
-/- 两条延展同意此前的全部场合。后一情形在一个未察场合失效，
-   不把实际序列的重复直接解释为每个容许情形中的严格规则。 -/
-theorem regularityGap (n : Nat) :
-    ∃ success : Bool → Nat → Prop,
-      (∀ w i, i ≤ n → success w i) ∧ (∀ i, success true i) ∧
-      ¬ Necessary (fun w => ∀ i, success w i) := by
-  refine ⟨fun w i => w = true ∨ i ≤ n,fun _ _ hi => Or.inr hi,
-    fun _ => Or.inl rfl,?_⟩
-  intro strict
-  exact (strict false (n+1)).elim Bool.noConfusion (Nat.not_succ_le_self n)
+/-- AA IV 71–73. The hypothesis strengthens customary succession to exceptionless agreement
+within observation. The possible exception is conditional. Kant does not report an observed
+exception. -/
+theorem observedRegularity :
+    ∀ (W : Type) (observed a b : W → Prop), (∀ (w : W), (observed w) → (a w) → (b w)) → (∀ (w :
+      W), (a w) ∧ ¬b w → ¬observed w) ∧ ((∃ (w : W), (a w) ∧ ¬b w) → ¬(Necessary (fun (w : W) =>
+      (a w) → (b w)))) := by
+  intro W observed a b record
+  exact ⟨fun w h seen => h.2 (record w seen h.1),fun ⟨w,h,no⟩ rule => no (rule w h)⟩
 
 /- A92–94。X 是待认作经验对象的项目，R 是候选的思维方式。把
    “只通过它们”解释为：每一合格方式必须满足同一项要求。概念
@@ -3706,19 +3601,15 @@ theorem necessityTest {X R : Type} {experience : X → Prop}
   ⟨fun h ⟨x,r,e,a,n⟩ => n (h x e r a),
     fun h x e r a => stable r (fun n => h ⟨x,r,e,a,n⟩)⟩
 
-/- 旧 Trial.determinationGap 在不同经验间换概念。此处更强，
-   对每项都可用同一机能，但每项尚可改走另一条路。假言机能只用作
-   事件判断的例子；不要求每个经验判断均为假言。 -/
-theorem uniformOptionGap :
-    ∃ (events : Bool → Prop) (route : Bool → Function → Prop),
-      (∃ x, events x) ∧
-      (∀ x, events x → route x .hypothetical) ∧
-      (∀ x f, route x f → ∃ c, category f = c) ∧
-      ¬ Indispensable events route (fun f => category f = .causality) := by
-  refine ⟨fun _ => True,fun _ f => f = .hypothetical ∨ f = .categorical,
-    ⟨true,True.intro⟩,fun _ _ => Or.inl rfl,fun _ f _ => ⟨category f,rfl⟩,?_⟩
-  intro h
-  exact Category.noConfusion (h true True.intro .categorical (Or.inr rfl))
+/-- AA IV 73–74. The existential premise supplies actual witnesses within the model. The
+necessity condition is the one to be proved in the deduction. -/
+theorem conditionInUse :
+    ∀ (X R : Type) (experience : X → Prop) (available : X → R → Prop) (uses : R → Prop),
+      (Indispensable experience available uses) → (∀ (x : X), (experience x) → (∃ (r : R),
+      (available x r))) → (∀ (x : X), (experience x) → (∃ (r : R), (available x r) ∧ (uses r))) := by
+  intro X R experience available uses needed someWay x e
+  obtain ⟨r,h⟩ := someWay x e
+  exact ⟨r,h,needed x e r h⟩
 
 /- 对任意指定的经验类型，若每项至少有一可行方式，又无一方式能绕过
    所需机能，则每项有相应范畴的应用。机能同一和通行表达来自 A79。
@@ -3734,15 +3625,17 @@ theorem categoryRequirement {X R : Type} {experiences : X → Prop}
   obtain ⟨r,a⟩ := possible x e
   exact ⟨r,a,coordinatedActs judge synth applies same express r f (necessary x e r a)⟩
 
-/- A94–95。把综观、综合、统一作为三个不同条件。删去任一均可保留
-   其余两个，这是逻辑独立性检验，不是三种能力实际上可分离的论断。 -/
-inductive Source where
-  | sense | imagination | apperception
-  deriving DecidableEq
 
-theorem threeConditions (s : Source) :
-    ∃ realized : Source → Prop, (∀ t, t ≠ s → realized t) ∧ ¬ (∀ t, realized t) :=
-  ⟨fun t => t ≠ s,fun _ ne => ne,fun all => all s rfl⟩
+/-- AA IV 74. The repetition of the same manifold and the same synthesis follows Kant's
+demonstratives. The existence of a synthesis and provision of its unity are assumed for this
+account of cognition. -/
+theorem sourcesOfOneSynthesis :
+    ∀ (M S : Type) (survey : M → Prop) (combine : M → S → Prop) (unity : S → Prop) (m : M),
+      (survey m) → (∀ (x : M), (survey x) → (∃ (s : S), (combine x s))) → (∀ (x : M) (s : S),
+      (combine x s) → (unity s)) → (∃ (s : S), (survey m) ∧ (combine m s) ∧ (unity s)) := by
+  intro M S survey combine unity m viewed synthesis unify
+  obtain ⟨s,h⟩ := synthesis m viewed
+  exact ⟨s,viewed,h,unify m s h⟩
 
 /- A95–97。以感性提供的可能直观为域。若对象关系以相应直观为
    必要条件，完全不及该域的形式就不能有对象关系。不可把这个否定
@@ -3756,10 +3649,16 @@ theorem outsideExperience {C I : Type} (objective : C → Prop)
   obtain ⟨i,p,k⟩ := needs c h
   exact no i p k
 
-theorem elementsNotEnough :
-    ∃ p q : Bool → Prop, (∃ i, p i) ∧ (∃ j, q j) ∧ ¬ ∃ k, p k ∧ q k :=
-  ⟨fun i => i = true,fun j => j = false,⟨true,rfl⟩,⟨false,rfl⟩,
-    fun ⟨_,a,b⟩ => Bool.noConfusion (a.symm.trans b)⟩
+/-- AA IV 74–75. This sufficient test takes the omission to preclude satisfaction of the
+condition. Merely leaving a condition unmentioned would not provide that premise. Kant's other
+case concerns extension beyond experience. -/
+theorem omittedCondition :
+    ∀ (C I : Type) (corresponds : I → C → Prop) (possible required : I → Prop) (c : C), (∀ (i :
+      I), (possible i) → (required i)) → (∀ (i : I), (corresponds i c) → ¬required i) → ¬(∃ (i :
+      I), (possible i) ∧ (corresponds i c)) := by
+  intro C I corresponds possible required c needs lacks
+  rintro ⟨i,p,h⟩
+  exact lacks i h (needs i p)
 
 /- A97–100。综观给出杂多，把握要求依次走过并收合。把“走过”解释为
    依下标取项；若所有项都压进一个时点，就不能以这个办法辨出先后。
@@ -3987,41 +3886,26 @@ theorem positiveDetermination (c : Account A I X) (r : RationalForm c)
   obtain ⟨x,hx,_⟩ := (c.realizes .form).mp ((form _).mpr rfl)
   exact ⟨free,⟨x,all x hx⟩,all⟩
 
-/- 第 72、79–82、167–168 页。旧结构允许同一组根据配上不同的
-效力函数。这个反例检验重建是否已足以反推 Factum。它没有主张康德
-承认一个以形式独自立法却无法则的自由意志。 -/
-def sameForm (valid : Unit → Bool → Prop) : Account Unit Bool Ground where
-  rule := ⟨valid,pureLaw.determines,pureLaw.determinate,fun h => Ground.noConfusion h⟩
-  legislates := fun x => x = .form
-  kind := id
-  realizes := fun g => ⟨fun h => ⟨g,h,rfl⟩,fun ⟨x,h,e⟩ => (show x = g from e) ▸ h⟩
-  appears := fun x => x = .matter
-  antecedent := fun x => x = .matter
-  natural := fun _ h => h
+/-- AA V 46–48. The shift of status concerns the practical use of the concept of freedom. -/
+theorem moralLawAsPrincipleOfDeduction :
+    ∀ (lawGiven determinesFreeCausality practicalReality merelyProblematic : Prop), (lawGiven →
+      determinesFreeCausality) → (determinesFreeCausality → practicalReality) → (practicalReality
+      → ¬merelyProblematic) → lawGiven → determinesFreeCausality ∧ practicalReality ∧
+      ¬merelyProblematic := by
+  intro lawGiven determinesFreeCausality practicalReality merelyProblematic law practical beyond given
+  have b := law given
+  have c := practical b
+  exact ⟨b,c,beyond c⟩
 
-theorem reverseNeedsMore :
-    ∃ c : Account Unit Bool Ground,
-      RationalForm c ∧ SensibleMatter c ∧ Free c ∧ FormAlone c.rule.determines ∧
-      (∃ x, ByReason c x) ∧ ¬ Universal c.rule.valid := by
-  let c := sameForm (fun _ i => i = true)
-  have free : Free c := fun _ h e => Ground.noConfusion (h.symm.trans e)
-  have s : SensibleMatter c := fun _ _ m => m
-  exact ⟨c,fun x h _ => free x h,s,free,fromFreedom c s free,
-    ⟨.form,rfl,rfl,Ground.noConfusion⟩,fun u => Bool.noConfusion (u () false)⟩
-
-/- 第 74–76、78–79 页。原型给出所求的形式，摹本还要保留自然机制。
-以每个成员在同一自然进程中的行为均合式表达摹本。将足够的物理能力
-落实为同一进程内可合并的实现条件是补设，不能从各人分别可行取得。
-这里不把合式的秩序等同于德福配称的最高善。 -/
-def Copy (nature : W → Prop) (fits : A → W → Prop) :=
-  ∃ w, nature w ∧ ∀ a, fits a w
-
-theorem separatePowers :
-    ∃ (nature : Bool → Prop) (fits : Bool → Bool → Prop),
-      (∀ a, ∃ w, nature w ∧ fits a w) ∧ ¬ Copy nature fits := by
-  have h := Precepts.milan true false Bool.noConfusion
-  exact ⟨fun _ => True,fun a w => w = a,fun a => ⟨a,True.intro,rfl⟩,
-    fun ⟨w,_,all⟩ => h.2.1 ⟨w,all⟩⟩
+/-- AA V 43. Existence of a copy is conditional. Kant speaks of the possible effect of the
+archetype as determining the will. -/
+theorem archetypeAndSensibleCopy :
+    ∀ (X : Type) (sensibleCopy effectOfIdea preservesNaturalLaw : X → Prop), (∀ (x : X),
+      (sensibleCopy x) → (effectOfIdea x)) → (∀ (x : X), (sensibleCopy x) → (preservesNaturalLaw
+      x)) → (∃ (x : X), (sensibleCopy x)) → ∃ (x : X), (effectOfIdea x) ∧ (preservesNaturalLaw x) := by
+  intro X sensibleCopy effectOfIdea preservesNaturalLaw idea nature given
+  obtain ⟨x,h⟩ := given
+  exact ⟨x,idea x h,nature x h⟩
 
 /- 第 75 页。「算作证据」和「被视为有意说假话」的冲突指同一证言
 在同一制度中的地位。若准则普遍化后人人都这样看待该类陈述，便无从
@@ -4031,61 +3915,45 @@ theorem testimony (evidence seenFalse : X → Prop)
     (publicRule : ∀ x, seenFalse x) : ¬ ∃ x, evidence x :=
   fun ⟨x,h⟩ => incompatible x h (publicRule x)
 
-theorem concealedIntention :
-    ∃ evidence seenFalse intendedFalse : Bool → Prop,
-      (∀ x, evidence x → ¬ seenFalse x) ∧ (∀ x, intendedFalse x) ∧
-      (∃ x, evidence x) ∧ ¬ (∀ x, seenFalse x) := by
-  let e : Bool → Prop := fun b => b = true
-  let s : Bool → Prop := fun b => b = false
-  have sep : ∀ x, e x → ¬ s x := fun _ h k => Bool.noConfusion (h.symm.trans k)
-  exact ⟨e,s,fun _ => True,sep,fun _ => True.intro,⟨true,rfl⟩,
-    fun h => testimony e s sep h ⟨true,rfl⟩⟩
+/-- AA V 44. Both predicates concern how a statement counts in the proposed order. They leave
+the speaker’s private intentions aside. -/
+theorem truthfulnessInGivingEvidence :
+    ∀ (X : Type) (evidence regardedAsDeliberateFalsehood : X → Prop), (∀ (x : X), (evidence x) →
+      ¬regardedAsDeliberateFalsehood x) → ¬(∃ (x : X), (evidence x) ∧
+      (regardedAsDeliberateFalsehood x)) := by
+  intro X evidence regardedAsDeliberateFalsehood inconsistent h
+  obtain ⟨x,a,b⟩ := h
+  exact inconsistent x a b
 
-/- 第 76 页的持存秩序例，第 123 页再现。取同一类秩序中获准和发生
-两种谓词。令普遍许可与实际从未行使并存，检验从许可到瓦解的缺口。
-这不处理为何能意愿的自然还必须经得起人人行使该许可的反事实检验。 -/
-theorem permissionAndPermanence :
-    ∃ permit exercise : Nat → Prop, (∀ i, permit i) ∧
-      (∀ i, exercise i → permit i) ∧ (∀ n, ∀ i, i ≤ n → ¬ exercise i) :=
-  ⟨fun _ => True,fun _ => False,fun _ => True.intro,fun _ _ => True.intro,
-    fun _ _ _ h => h⟩
+/-- AA V 44. The incompatibility with permanence is stated in the passage and supplied as a
+premise. -/
+theorem anEnduringOrderOfNature :
+    ∀ (X : Type) (passesTest sustainsNature permitsArbitraryEnding : X → Prop), (∀ (x : X),
+      (passesTest x) → (sustainsNature x)) → (∀ (x : X), (permitsArbitraryEnding x) →
+      ¬sustainsNature x) → ∀ (x : X), (permitsArbitraryEnding x) → ¬passesTest x := by
+  intro X passesTest sustainsNature permitsArbitraryEnding test fails x h a
+  exact fails x h (test x a)
 
-/- 第 77–81 页。即使没有一次严格遵行，只凭对法则效力的承认也仍可
-推出前述规定。把执行结果同形式分开，补设两种物理条件相反的情形。
-缺少完全合律的例子，同缺少客观约束内容，分别用不同的谓词表示。 -/
-theorem noPerfectExample :
-    ∃ (c : Account Unit Bool Ground) (obey success : Bool → Prop),
-      Universal c.rule.valid ∧ (∀ i, ¬ obey i) ∧ (∃ x, ByReason c x) ∧
-      ¬ KrV.Settled (fun i j => c.rule.valid () i ↔ c.rule.valid () j) success := by
-  let c := sameForm (fun _ _ => True)
-  have law : Universal c.rule.valid := fun _ _ => True.intro
-  have r : RationalForm c := fun _ h _ e => Ground.noConfusion (h.symm.trans e)
-  refine ⟨c,fun _ => False,fun i => i = true,law,fun _ h => h,
-    (positiveDetermination c r law).2.1,?_⟩
-  exact KrV.separates (u := true) (v := false) Iff.rfl rfl Bool.noConfusion
+/-- AA V 45–46. The instance of unexecuted willing is conditional. The criterion comes from
+Kant’s restriction of the practical task. -/
+theorem lawfulnessOfWilling :
+    ∀ (X : Type) (lawfulWilling meetsPracticalCondition executed : X → Prop), (∀ (x : X),
+      (lawfulWilling x) → (meetsPracticalCondition x)) → (∃ (x : X), (lawfulWilling x) ∧ ¬executed
+      x) → ∃ (x : X), (meetsPracticalCondition x) ∧ ¬executed x := by
+  intro X lawfulWilling meetsPracticalCondition executed law ex
+  obtain ⟨x,a,n⟩ := ex
+  exact ⟨x,law x a,n⟩
 
-/- 第 73、80–85 页。以第一批判的同一段经验记录为两种立法解释的
-共同背景，给出任意深度的回溯及一个有定序的事件。只凭此记录仍不足以
-断言自由。加入法则内容后，筛选出的非空范围中每一种解释都能指出
-积极的立法根据。筛选并不解释理性事实，或证明无条件者存在于系列中。 -/
-theorem historyAndLaw (m : Nat) :
-    let c := fun b => casesOfWill b False
-    KrV.ObjectiveOrder KrV.earlierState m ∧
-    (∀ d, ∃ j, KrV.Steps (KrV.Prior KrV.earlierState) m d j) ∧
-    ¬ Warrant c (fun _ => True) ∧
-    (∃ w, WithLaw c (fun _ => True) w) ∧
-    (∀ w, WithLaw c (fun _ => True) w → ∃ x, ByReason (c w) x) := by
-  intro c
-  refine ⟨KrV.chronologyModel.2.1 m,KrV.chronologyModel.2.2 m,
-    sameHistory.2.2.1,sameHistory.2.2.2.1,?_⟩
-  intro w h
-  have r : RationalForm (c w) := by
-    intro x _ f a
-    change x = .form at f
-    rcases a with e | impossible
-    · exact Ground.noConfusion (f.symm.trans e)
-    · exact impossible
-  exact (positiveDetermination (c w) r h.2).2.1
+/-- AA V 48–49. The same action is taken as both an empirical occurrence and imputable.
+Compare the preface at AA V 6. -/
+theorem indefiniteRegressAndPracticalDetermination :
+    ∀ (X : Type) (empiricalEvent hasNaturalCondition imputableAct underPracticalLaw : X → Prop),
+      (∀ (x : X), (empiricalEvent x) → (hasNaturalCondition x)) → (∀ (x : X), (imputableAct x) →
+      (underPracticalLaw x)) → (∃ (x : X), (empiricalEvent x) ∧ (imputableAct x)) → ∃ (x : X),
+      (hasNaturalCondition x) ∧ (underPracticalLaw x) := by
+  intro X empiricalEvent hasNaturalCondition imputableAct underPracticalLaw cause law both
+  obtain ⟨x,a,c⟩ := both
+  exact ⟨x,cause x a,law x c⟩
 
 /- 第 84–87、94–98 页。把同一行动的现象条件接回经验图式。
 realized 是模型接口，要求此事件的必要前件可在这个行动的自然前因
@@ -4105,73 +3973,34 @@ theorem oneAction {t : KrV.Stream R S} {u : KrV.Understanding t}
   obtain ⟨x,cx,lx,na,nk⟩ := Reading.practicalCause c r law cause intuition known link needs sense
   exact ⟨y,x,order,ante,notLaw,h.2.2 x lx,cx,nk,fun eq => na (eq ▸ ante)⟩
 
-/- 第一章 II，第 88–94 页。康德把由重复所得的期待与一切可能经验的
-条件区分开。第一批判的图式给出每次事件都有必要的在先关系。以下在
-同一回溯记录中只变动哪一个在先状态承担该关系，绝不变动事件次序。
-序号越大所指越早。不同的解释为重建者所构造。 -/
-def withLag (gap : Nat → Nat) : KrV.Schema KrV.history where
-  order := fun _ a b => b < a
-  requiresBefore := fun a b => a = b + gap b + 1
-  schematize := fun n _ _ =>
-    ⟨n + gap n + 1,Nat.lt_succ_of_le (Nat.le_add_right n (gap n)),rfl⟩
-  fixedOrder := by
-    intro a b e _ rev
-    change a = b + gap b + 1 at e
-    change a < b at rev
-    exact Nat.lt_asymm (e.symm ▸ Nat.lt_succ_of_le (Nat.le_add_right b (gap b))) rev
+/-- AA V 50, 55–56. The limitation concerns what this use of the concept itself yields. -/
+theorem noTheoreticalInsightFromPracticalUse :
+    ∀ (X : Type) (practicalUse causalDescription theoreticalInsight : X → Prop), (∀ (x : X),
+      (practicalUse x) → (causalDescription x)) → (∀ (x : X), (practicalUse x) →
+      ¬theoreticalInsight x) → (∃ (x : X), (practicalUse x)) → ∃ (x : X), (causalDescription x) ∧
+      ¬theoreticalInsight x := by
+  intro X practicalUse causalDescription theoreticalInsight cause scope ex
+  obtain ⟨x,a⟩ := ex
+  exact ⟨x,cause x a,scope x a⟩
 
-theorem necessityLeavesCauseOpen (n : Nat) :
-    ∃ k : Bool → KrV.Schema KrV.history,
-      (∀ b i, KrV.ObjectiveOrder (k b) i) ∧
-      (∀ a i j, (k true).order j a i ↔ (k false).order j a i) ∧
-      (∀ i, i < n → ∀ a, (k true).requiresBefore a i ↔ (k false).requiresBefore a i) ∧
-      ¬ (∃ a, ∀ b, (k b).requiresBefore a n) := by
-  let g : Bool → Nat → Nat := fun b i => if i < n then 0 else if b then 0 else 1
-  let k : Bool → KrV.Schema KrV.history := fun b => withLag (g b)
-  refine ⟨k,fun b i => KrV.secondAnalogy (k b) (KrV.chronologyModel.1 i),
-    fun _ _ _ => Iff.rfl,?_,?_⟩
-  · intro i hi a
-    change (a = i + g true i + 1) ↔ (a = i + g false i + 1)
-    have eq : g true i = g false i := (if_pos hi).trans (if_pos hi).symm
-    rw [eq]
-  · intro ⟨a,h⟩
-    have eq : n + g true n + 1 = n + g false n + 1 := (h true).symm.trans (h false)
-    have z : g true n = 0 := if_neg (Nat.lt_irrefl n)
-    have o : g false n = 1 := if_neg (Nat.lt_irrefl n)
-    rw [z,o] at eq
-    exact Nat.ne_of_lt (Nat.lt_succ_self (n+1)) eq
+/-- AA V 56. Kant qualifies the extension by the necessary connection to the determining
+ground of the pure will. -/
+theorem necessaryConnectionWithTheLaw :
+    ∀ (X : Type) (extendedInPractice necessarilyLinkedToLaw extendsTheory : X → Prop), (∀ (x : X),
+      (extendedInPractice x) → (necessarilyLinkedToLaw x)) → (∀ (x : X), (extendedInPractice x) →
+      ¬extendsTheory x) → ∀ (x : X), (extendedInPractice x) → (necessarilyLinkedToLaw x) ∧
+      ¬extendsTheory x := by
+  intro X extendedInPractice necessarilyLinkedToLaw extendsTheory link limit x h
+  exact ⟨link x h,limit x h⟩
 
-/- 第 98–100 页。对其余范畴，取法则对纯粹意志的直接规定这一条
-路径。必须证明所加的每一项与这一决定根据不可分。另一路由对象的
-必要条件而来，已在 Reading.throughObject 处理。 -/
-def BoundToLaw (c : W → Account A I X) (allowed : W → Prop)
-    (useOf : KrV.Category → W → Prop) (cat : KrV.Category) :=
-  ∀ w, allowed w → (∃ x, ByReason (c w) x) → useOf cat w
-
-theorem restrictedExtension (c : W → Account A I X) (allowed : W → Prop)
-    (r : ∀ w, allowed w → RationalForm (c w))
-    (binding : ∃ w, WithLaw c allowed w)
-    (useOf : KrV.Category → W → Prop) (cat : KrV.Category)
-    (inseparable : BoundToLaw c allowed useOf cat)
-    (alternative : ∃ w, allowed w ∧ ¬ useOf cat w) :
-    (∃ w, allowed w ∧ useOf cat w) ∧
-    KrV.Faith (∀ w, WithLaw c allowed w → useOf cat w) (∀ w, allowed w → useOf cat w) := by
-  let p : Project W := ⟨WithLaw c allowed,allowed,binding,fun _ h => h.1⟩
-  have need : Need p (useOf cat) := fun w h =>
-    inseparable w h.1 (positiveDetermination (c w) (r w h.1) h.2).2.1
-  exact ⟨primacy need,practicalFaith need alternative⟩
-
-/- 对于只是偶然伴随的一项，即使它与形式立法在一例中同时出现，
-对照另一例仍可驳回推广。这里未对某一范畴本身作否定判定。 -/
-theorem oneUseIsInsufficient (cat : KrV.Category) :
-    ∃ (c : Bool → Account Unit Bool Ground) (q : KrV.Category → Bool → Prop),
-      (∀ w, WithLaw c (fun _ => True) w) ∧ (∀ w, ∃ x, ByReason (c w) x) ∧
-      q cat true ∧ ¬ BoundToLaw c (fun _ => True) q cat := by
-  let c := fun _ : Bool => sameForm (fun _ _ => True)
-  have all : ∀ w, ∃ x, ByReason (c w) x :=
-    fun _ => ⟨.form,rfl,rfl,Ground.noConfusion⟩
-  exact ⟨c,fun _ w => w = true,fun _ => ⟨True.intro,fun _ _ => True.intro⟩,
-    all,rfl,fun h => Bool.noConfusion (h false True.intro (all false))⟩
+/-- AA V 56. The reference is to an indeterminate object of this concept. Possibility is
+supplied separately. -/
+theorem anEmptyYetPossibleConcept :
+    ∀ (noIntuition theoreticallyEmpty possible refersToIndeterminateObject : Prop), (noIntuition →
+      theoreticallyEmpty) → (possible → refersToIndeterminateObject) → noIntuition → possible →
+      theoreticallyEmpty ∧ refersToIndeterminateObject := by
+  intro noIntuition theoreticallyEmpty possible refersToIndeterminateObject empty refers none possible1
+  exact ⟨empty none,refers possible1⟩
 
 end PhilosophyLean.KantCritiques.KpV.Deduction
 
@@ -4179,63 +4008,44 @@ namespace PhilosophyLean.KantCritiques.KpV.PracticalObject
 
 variable {A I X W : Type}
 
-/- 第二章，第 100–101 页。此处只考察「若有能力，是否准许意愿这项
-行动」。以有一种指向该对象而可意愿的行动作简化判准。把物理可行性
-再加进去，所得是更强的要求，不是已经促成对象的事实。 -/
-def MayWill (aim : X → W → Prop) (permitted : X → Prop) (o : W) :=
-  ∃ x, aim x o ∧ permitted x
+/-- AA V 57–58. The second premise treats having the requisite power as sufficient for
+executability. Execution itself is left open. -/
+theorem willingAnActionWithinOurPower :
+    ∀ (X : Type) (purePracticalObject mayWillAction withinPower executable : X → Prop), (∀ (x :
+      X), (purePracticalObject x) → (mayWillAction x)) → (∀ (x : X), (mayWillAction x) →
+      (withinPower x) → (executable x)) → ∀ (x : X), (purePracticalObject x) → (mayWillAction x) ∧
+      ((withinPower x) → (executable x)) := by
+  intro X purePracticalObject mayWillAction withinPower executable will execute x h
+  have b := will x h
+  exact ⟨b,execute x b⟩
 
-def CanExecute (aim : X → W → Prop) (permitted able : X → Prop) (o : W) :=
-  ∃ x, aim x o ∧ permitted x ∧ able x
+/-- AA V 58–59. The criterion is conditional on making pleasure antecedent to the assessment. -/
+theorem aMeansToThePleasant :
+    ∀ (X : Type) (calledGoodUnderPleasure meansToPleasure goodRelativeToEnd : X → Prop), (∀ (x :
+      X), (calledGoodUnderPleasure x) → (meansToPleasure x)) → (∀ (x : X), (meansToPleasure x) →
+      (goodRelativeToEnd x)) → ∀ (x : X), (calledGoodUnderPleasure x) → (goodRelativeToEnd x) := by
+  intro X calledGoodUnderPleasure meansToPleasure goodRelativeToEnd means relative x h
+  exact relative x (means x h)
 
-theorem executionDependsOnPower (aim : X → W → Prop) (permitted : X → Prop)
-    {o : W} (h : MayWill aim permitted o) :
-    (∀ able, CanExecute aim permitted able o → MayWill aim permitted o) ∧
-    (∃ power : Bool → X → Prop,
-      CanExecute aim permitted (power true) o ∧ ¬ CanExecute aim permitted (power false) o) := by
-  obtain ⟨x,target,may⟩ := h
-  exact ⟨fun _ ⟨y,a,p,_⟩ => ⟨y,a,p⟩,
-    ⟨fun b _ => b = true,⟨x,target,may,rfl⟩,fun ⟨_,_,_,e⟩ => Bool.noConfusion e⟩⟩
+/-- AA V 59. Kant distinguishes the two uses of sub ratione boni in a note. -/
+theorem desireAndTheConceptOfTheGood :
+    ∀ (Reading Term : Type) (first second : Reading → Prop) (grounds : Reading → Term → Term →
+      Prop) (desire good : Term), (∀ (r : Reading), (first r) → (grounds r desire good)) → (∀ (r :
+      Reading), (second r) → (grounds r good desire)) → (∃ (r : Reading), (first r)) → (∃ (r :
+      Reading), (second r)) → (∃ (r : Reading), (grounds r desire good)) ∧ (∃ (r : Reading),
+      (grounds r good desire)) := by
+  intro Reading Term first second grounds desire good one two left right
+  obtain ⟨r,a⟩ := left
+  obtain ⟨s,b⟩ := right
+  exact ⟨⟨r,one r a⟩,⟨s,two s b⟩⟩
 
-/- 第 101–103 页，手段可以更换。即使对于任何一种欲求都有相应的
-适当手段，由此仍不产生不依欲求的同一手段。反例只排除这个推断，
-不能据此说任何两种欲求的手段都不相同。 -/
-theorem differentEnds :
-    ∃ serves : Bool → Bool → Prop,
-      (∀ wish, ∃ means, serves means wish) ∧
-      (∀ means, ∃ wish, serves means wish) ∧ ¬ (∃ means, ∀ wish, serves means wish) := by
-  let h := Precepts.milan true false Bool.noConfusion
-  exact ⟨fun means wish => means = wish,h.1,fun m => ⟨m,rfl⟩,h.2.1⟩
-
-/- 第 103–105 页，sub ratione boni 脚注。两种简单依赖模型各以一项
-为起点，另一项随之而定，日常记录都呈现同真同假。重建另加一次
-设想的变动，单改欲求，看看「认为善」是否随动。这不是康德的实验。 -/
-def Approves (desireFirst : Bool) (prior desired : Bool) : Bool :=
-  if desireFirst then desired else prior
-
-def Report (desireFirst : Bool) (prior : Bool) :=
-  (prior, Approves desireFirst prior prior)
-
-theorem agreementDoesNotOrderGrounds :
-    (∀ b, Report true b = Report false b) ∧
-    ¬ KrV.Settled (fun u v => ∀ b, Report u b = Report v b)
-      (fun u => Approves u false true = true) := by
-  have agree : ∀ b, Report true b = Report false b := fun _ => rfl
-  exact ⟨agree,KrV.separates (u := true) (v := false) agree rfl Bool.noConfusion⟩
-
-/- 第 105–108、157 页。疼痛损及处境，不能单独决定人格的道德评价。
-以同一行动判准配上两种感受，另让痛感相同的两个情形有不同的行为。
-以合律来比较行为只取这一层，非将手术的有用直接算作道德价值。 -/
-theorem painAndConduct :
-    ∃ (pain conforms : Bool × Bool → Prop),
-      (∃ x, pain x ∧ conforms x) ∧
-      ¬ KrV.Settled (fun u v => pain u ↔ pain v) conforms ∧
-      ¬ KrV.Settled (fun u v => conforms u ↔ conforms v) pain := by
-  let p : Bool × Bool → Prop := fun x => x.1 = true
-  let c : Bool × Bool → Prop := fun x => x.2 = true
-  refine ⟨p,c,⟨(true,true),rfl,rfl⟩,?_,?_⟩
-  · exact KrV.separates (u := (true,true)) (v := (true,false)) Iff.rfl rfl Bool.noConfusion
-  · exact KrV.separates (u := (true,true)) (v := (false,true)) Iff.rfl rfl Bool.noConfusion
+/-- AA V 60. Kant illustrates the meanings of Übel and Böse through the Stoic’s judgment about
+his own pain. -/
+theorem theStoicsPain :
+    ∀ (pain harmsCondition lowersPersonalWorth : Prop), (pain → harmsCondition) → (pain →
+      ¬lowersPersonalWorth) → pain → harmsCondition ∧ ¬lowersPersonalWorth := by
+  intro pain harmsCondition lowersPersonalWorth felt worth attack
+  exact ⟨felt attack,worth attack⟩
 
 /- 第 109–113 页。「先」指足以据之立法。来自愉悦的条件会在有些
 情状中缺失是实质前提。若把这个条件加进规则的效力判断，利用旧证明
@@ -4264,34 +4074,25 @@ theorem highestAfterLaw :
   obtain ⟨w,h⟩ := possibleOrders.consistent
   exact ⟨form,need,⟨w,h,need w h⟩,fun all => Bool.noConfusion (all false True.intro True.intro)⟩
 
-/- 第 114–118 页。对象的诸种实践规定回到同一立法根据。给定一个纯粹
-意志、每个待判断行动所据的准则和不同的判断方式。以同一根据的
-不同关系来读 modi，须由 applies 把各项规定接回同一立法者。
-尚未从这一条件生成自由范畴表。 -/
-def UsesGround {M : Type} (c : Preface.Account A I X)
-    (applies : M → X → Prop) :=
-  ∀ m x, applies m x → c.legislates x
+/-- AA V 65–67. The natural conditions concern the action as an appearance. Kant retains the
+idea of a free ground. -/
+theorem actionsUnderCategoriesOfFreedom :
+    ∀ (X : Type) (actionOfWill appearsInSensibleWorld subjectToCategoriesOfNature : X → Prop), (∀
+      (x : X), (actionOfWill x) → (appearsInSensibleWorld x)) → (∀ (x : X),
+      (appearsInSensibleWorld x) → (subjectToCategoriesOfNature x)) → ∀ (x : X), (actionOfWill x)
+      → (appearsInSensibleWorld x) ∧ (subjectToCategoriesOfNature x) := by
+  intro X actionOfWill appearsInSensibleWorld subjectToCategoriesOfNature appears conditions x h
+  have b := appears x h
+  exact ⟨b,conditions x b⟩
 
-theorem modesOfOneCausality {M : Type} (c : Preface.Account A I X)
-    (r : Preface.RationalForm c) (law : Universal c.rule.valid)
-    (applies : M → X → Prop) (uses : UsesGround c applies) :
-    (∀ m x, applies m x → Deduction.ByReason c x) ∧
-    ¬ (∃ m x, applies m x ∧ c.antecedent x) := by
-  have all := (Deduction.positiveDetermination c r law).2.2
-  exact ⟨fun m x h => all x (uses m x h),
-    fun ⟨m,x,h,a⟩ => (all x (uses m x h)).2.2 (c.natural x a)⟩
-
-/- 第 117–119 页。只就决定问题检验模态栏。固定同一行动和全部
-自然资料，两种不同的规范要求可以给它不同的判词。后者由哪个法则
-确定，不能由列出「义务／违反义务」这个位置决定。 -/
-theorem tableLeavesVerdictOpen :
-    ∃ (possible : Bool → Prop) (duty : Bool → Bool → Prop),
-      (∀ x, possible x) ∧ (∀ law, ∃ x, possible x ∧ duty law x) ∧
-      ¬ (∃ verdict : Bool → Prop, ∀ law x, duty law x ↔ verdict x) := by
-  refine ⟨fun _ => True,fun law x => x = law,fun _ => True.intro,
-    fun law => ⟨law,True.intro,rfl⟩,?_⟩
-  intro ⟨_,all⟩
-  exact Bool.noConfusion ((all false true).mpr ((all true true).mp rfl))
+/-- AA V 67. The text assigns the initial introduction to modality and the subsequent
+determination to the moral law. -/
+theorem transitionThroughModality :
+    ∀ (transitionIntroduced tentative settledByTable settledThroughLaw : Prop),
+      (transitionIntroduced → tentative) → (tentative → ¬settledByTable) → transitionIntroduced →
+      settledThroughLaw → ¬settledByTable ∧ settledThroughLaw := by
+  intro transitionIntroduced tentative settledByTable settledThroughLaw mode scope intro1 law
+  exact ⟨scope (mode intro1),law⟩
 
 end PhilosophyLean.KantCritiques.KpV.PracticalObject
 
@@ -4339,15 +4140,16 @@ theorem depositVerdict (a : A) (morallyPossible : Prop)
     (required : morallyPossible → PassesDepositTest a) :
     ¬ morallyPossible := fun h => typic a (required h)
 
-/- 第 124–126 页。任取一项只查行动、结果与普遍实施情形的测试。
-只要不区分相同合规表现背后的动机，就不能既充分又必要地断定道德
-价值。取同一合规表现是本例控制条件，并不把康德的整个典型等同于行为。 -/
-theorem mereResults (test : Deed → Prop)
-    (same : ∀ x y, x.conforms = y.conforms → (test x ↔ test y)) :
-    ¬ ∀ x, test x ↔ Worth x := by
-  obtain ⟨x,y,ex,ey,hx,hy⟩ := exercises True True.intro
-  intro criterion
-  exact hy ((criterion y).mp ((same x y (ex.trans ey.symm)).mp ((criterion x).mpr hx)))
+/-- AA V 71. The premise concerns requiring a feeling to determine the will. A feeling may
+also arise from the law. -/
+theorem actingThroughAnAntecedentFeeling :
+    ∀ (X : Type) (requiresFeeling conforms directlyFromLaw hasMoralWorth : X → Prop), (∀ (x : X),
+      (requiresFeeling x) → ¬directlyFromLaw x) → (∀ (x : X), (hasMoralWorth x) → (directlyFromLaw
+      x)) → (∃ (x : X), (requiresFeeling x) ∧ (conforms x)) → ∃ (x : X), (conforms x) ∧
+      ¬hasMoralWorth x := by
+  intro X requiresFeeling conforms directlyFromLaw hasMoralWorth indirect law ex
+  obtain ⟨x,a,b⟩ := ex
+  exact ⟨x,b,fun d => indirect x a (law x d)⟩
 
 end PhilosophyLean.KantCritiques.KpV.TypeOfLaw
 
@@ -4410,24 +4212,14 @@ theorem removal (reason before after : X → Prop)
   · intro ⟨x,r,b,a⟩
     exact ⟨x,⟨r,a⟩,fun u => u.2 b⟩
 
-theorem removalWithoutPositiveGround :
-    ∃ reason before after : Bool → Prop,
-      (∃ x, reason x) ∧ (∀ x, after x → before x) ∧
-      (∃ x, before x ∧ ¬ after x) ∧
-      ¬ (∃ x, Unblocked reason after x ∧ ¬ Unblocked reason before x) := by
-  let r : Bool → Prop := fun x => x = true
-  let b : Bool → Prop := fun x => x = false
-  let a : Bool → Prop := fun _ => False
-  have less : ∀ x, a x → b x := fun _ f => False.elim f
-  have classify : ∀ x, b x ∨ ¬ b x := by
-    intro x
-    cases x
-    · exact Or.inl rfl
-    · exact Or.inr Bool.noConfusion
-  refine ⟨r,b,a,⟨true,rfl⟩,less,⟨false,rfl,id⟩,?_⟩
-  intro grew
-  obtain ⟨_,yes,no,_⟩ := (removal r b a less classify).2.mp grew
-  exact Bool.noConfusion (yes.symm.trans no)
+/-- AA V 73–76. Kant specifies the increase as relative to the impulses of sensibility. -/
+theorem restraintOfConceit :
+    ∀ (checkedConceit obstacleDiminished greaterRelativeWeight : Prop), (checkedConceit →
+      obstacleDiminished) → (obstacleDiminished → greaterRelativeWeight) → checkedConceit →
+      obstacleDiminished ∧ greaterRelativeWeight := by
+  intro checkedConceit obstacleDiminished greaterRelativeWeight check1 weight law
+  have b := check1 law
+  exact ⟨b,weight b⟩
 
 /- 第 134–135、141–144 页。敬重的感受性条件与它的原因分列。
 lawEffect 说明法则在有限主体上的作用，由文本提供，未通过减少
@@ -4444,21 +4236,23 @@ theorem respectInFiniteSubject (l : Legislation A I) (law : Universal l.valid)
     (respect (x := x) l law same right feels (lawEffect a)).2.1⟩,
     fun p => (reciprocal x.determined).mp form (ifPrior p)⟩
 
-/- 第 135–139 页。职衔引起外在鞠躬，与因榜样显示法则而敬重可分。
-下例检验仅凭成就能否区分禀赋和勤勉。相加的表示是重建者的假定，
-康德只说成就的来源并不明白，因而把功绩的归属称作推测。 -/
-theorem talentAndEffort :
-    ¬ ∃ estimate : Nat → Nat, ∀ x : Nat × Nat, x.2 = estimate (x.1 + x.2) :=
-  Reading.dutiesNeedContext (fun x : Nat × Nat => x.1 + x.2) Prod.snd
-    (u := (1,0)) (v := (0,1)) rfl Nat.zero_ne_one
+/-- AA V 77–78. The attribution is conjectural and does not measure innate talent. -/
+theorem skillRegardedAsMerit :
+    ∀ (X : Type) (attributedToCultivation countedAsMerit checksConceit : X → Prop), (∀ (x : X),
+      (attributedToCultivation x) → (countedAsMerit x)) → (∀ (x : X), (countedAsMerit x) →
+      (checksConceit x)) → ∀ (x : X), (attributedToCultivation x) → (countedAsMerit x) ∧
+      (checksConceit x) := by
+  intro X attributedToCultivation countedAsMerit checksConceit merit effect x h
+  have b := merit x h
+  exact ⟨b,effect x b⟩
 
-/- 第 136–137、151–152 页。一个合规榜样为同类行动提供可行见证。
-能否归给榜样纯粹动机仍须单独审查。 -/
-theorem exampleAndMotive :
-    (∃ x : Deed, x.conforms) ∧
-    ¬ KrV.Settled (fun x y : Deed => x.conforms = y.conforms) Worth := by
-  obtain ⟨x,y,h,k,yes,no⟩ := exercises True True.intro
-  exact ⟨⟨x,yes.1⟩,KrV.separates (h.trans k.symm) yes no⟩
+/-- AA V 85. The requirement governs the presentation of the deed to a learner. -/
+theorem examplesForImitation :
+    ∀ (X : Type) (proposedForImitation requiresRespect appealsOnlyToEnthusiasm : X → Prop), (∀ (x
+      : X), (proposedForImitation x) → (requiresRespect x)) → (∀ (x : X), (appealsOnlyToEnthusiasm
+      x) → ¬requiresRespect x) → ∀ (x : X), (appealsOnlyToEnthusiasm x) → ¬proposedForImitation x := by
+  intro X proposedForImitation requiresRespect appealsOnlyToEnthusiasm duty fervour x c a
+  exact fervour x c (duty x a)
 
 /- 第 145–150 页。把出于命令能做的行动，与能按照命令立即产生的
 倾向区分。若应当预设能，无法仅凭命令唤起的爱便不是直接命令的内容。
@@ -4499,12 +4293,15 @@ theorem endsInThemselves (patient : X → A → Prop)
     fun agent h => no (respectAll agent x h a affected)
   exact ⟨reject a,reject⟩
 
-theorem ownAssentInsufficient :
-    ∃ (patient : Unit → Bool → Prop) (couldLegislate : Bool → Unit → Prop),
-      (∀ a, patient () a) ∧ couldLegislate true () ∧
-      ¬ Compatibility patient couldLegislate () :=
-  ⟨fun _ _ => True,fun a _ => a = true,fun _ => True.intro,rfl,
-    fun h => Bool.noConfusion (h false True.intro)⟩
+/-- AA V 87. The prohibition extends to a person’s use of their own humanity. -/
+theorem humanityAsSubjectOfTheLaw :
+    ∀ (X : Type) (rationalCreature subjectOfLaw endInItself disposableAsMereMeans : X → Prop), (∀
+      (x : X), (rationalCreature x) → (subjectOfLaw x)) → (∀ (x : X), (subjectOfLaw x) →
+      (endInItself x)) → (∀ (x : X), (endInItself x) → ¬disposableAsMereMeans x) → ∀ (x : X),
+      (rationalCreature x) → (endInItself x) ∧ ¬disposableAsMereMeans x := by
+  intro X rationalCreature subjectOfLaw endInItself disposableAsMereMeans subject end1 limit x h
+  have c := end1 x (subject x h)
+  exact ⟨c,limit x c⟩
 
 end PhilosophyLean.KantCritiques.KpV.Incentive
 
@@ -4524,18 +4321,14 @@ theorem practicalSyllogism (l : Legislation A I) (law : Universal l.valid) :
   have right : x.conforms := eq.symm ▸ True.intro
   exact ⟨enough,x,right,no,fun e => no (enough x right e)⟩
 
-/- 第 165–167 页，化学比喻。以同一人在不同场合取得利益和履行义务
-的关系作检验。把利益保留在过了义务检验的行为上，不以利益重新判定
-义务。第二例说明义务要求的必要手段可以在所有尽责方案中都是必需的，
-而单具该手段还不等于尽责。 -/
-theorem advantageSeparated :
-    ∃ duty gain : Bool → Bool → Prop,
-      (∀ i, ∃ x, duty i x) ∧ (∀ i, ∃ x, gain i x) ∧
-      ¬ (∃ x, Incentive.Limited (gain false) (duty false) x) ∧
-      (∃ x, Incentive.Limited (gain true) (duty true) x) := by
-  refine ⟨fun _ x => x = true,fun i x => x = i,fun _ => ⟨true,rfl⟩,
-    fun i => ⟨i,rfl⟩,?_,⟨true,rfl,rfl⟩⟩
-  exact fun ⟨_,g,d⟩ => Bool.noConfusion (g.symm.trans d)
+/-- AA V 92–93. The passage concerns the agent’s judgment about what ought to happen. -/
+theorem truthfulnessWhenAdvantageConflicts :
+    ∀ (lawConsidered judgesForTruth prefersGain retainsSelfRespect : Prop), (lawConsidered →
+      judgesForTruth) → (judgesForTruth → ¬prefersGain) → (judgesForTruth → retainsSelfRespect) →
+      lawConsidered → retainsSelfRespect ∧ ¬prefersGain := by
+  intro lawConsidered judgesForTruth prefersGain retainsSelfRespect law excludes preserves considered
+  have b := law considered
+  exact ⟨preserves b,excludes b⟩
 
 theorem indirectRequirement (p : Project W) (duty means : W → Prop)
     (satisfies : Need p duty) (necessary : ∀ w, duty w → means w)
@@ -4548,19 +4341,14 @@ theorem indirectRequirement (p : Project W) (duty means : W → Prop)
   exact ⟨need,⟨w,p.noConflict w h,satisfies w h,need w h⟩,
     fun all => no ((all v alt).mp yes)⟩
 
-/- 第 167–168 页，接第 169 页心理机制批评。若意志的自由性可完全
-从前因记录读出，保持前因就要保持自由判定。复用序言的两种解释，
-排除这样的读取函数。没有假定所有心理描述都只能记录外在事件。 -/
-theorem psychologyLimit {D : Type} (record : Bool → D)
-    (physical : ∀ u v, (∀ x, (Preface.casesOfWill u False).antecedent x ↔
-      (Preface.casesOfWill v False).antecedent x) → record u = record v) :
-    ¬ ∃ detect : D → Prop, ∀ b, detect (record b) ↔ Preface.Free (Preface.casesOfWill b False) := by
-  intro ⟨detect,h⟩
-  have free : Preface.Free (Preface.casesOfWill true False) :=
-    Preface.sameHistory.2.2.2.2 true ⟨True.intro,fun _ _ => True.intro⟩
-  have hit := (h true).mpr free
-  rw [physical true false Preface.sameHistory.1] at hit
-  exact (h false).mp hit .matter rfl (Or.inl rfl)
+/-- AA V 94–97. Kant includes inner representations among possible antecedents of an action. -/
+theorem freedomAsAPsychologicalProperty :
+    ∀ (X : Type) (determinedByPriorRepresentation determinedInTime belongsToMechanism : X → Prop),
+      (∀ (x : X), (determinedByPriorRepresentation x) → (determinedInTime x)) → (∀ (x : X),
+      (determinedInTime x) → (belongsToMechanism x)) → ∀ (x : X), (determinedByPriorRepresentation
+      x) → (belongsToMechanism x) := by
+  intro X determinedByPriorRepresentation determinedInTime belongsToMechanism timed mechanism x h
+  exact mechanism x (timed x h)
 
 end PhilosophyLean.KantCritiques.KpV.Elucidation
 
@@ -5696,21 +5484,13 @@ theorem seriesOfAppearances (visible : X → Prop) (back : X → X → Prop)
     | beginAt => exact given
     | more _ edge ih => exact sameRange _ _ ih edge
 
-/- 对照例。用「含有起点并对一切后继条件封闭」测试一种很弱的
-总体读法。即使所有这样的条件都被收在一个域内，也不能推出域内有
-无条件的终项。把整个域当作已给对象是另一步，例中未予辩护。 -/
-theorem closureWithoutLast :
-    (∀ domain : Nat → Prop, domain 0 → (∀ n, domain n → domain (n+1)) →
-      (∀ n, domain n) ∧ (∀ bound, ∃ n, domain n ∧ bound < n)) ∧
-    ¬ (∃ n, Unconditioned (fun i j : Nat => j = i+1) n) := by
-  refine ⟨?_,fun ⟨n,h⟩ => h ⟨n+1,rfl⟩⟩
-  intro domain starts closed
-  have contains : ∀ n, domain n := by
-    intro n
-    induction n with
-    | zero => exact starts
-    | succ n ih => exact closed n ih
-  exact ⟨contains,fun bound => ⟨bound+1,contains _,Nat.lt_succ_self _⟩⟩
+/-- AA V 107–108. The absence of the unconditioned from the series is an independent premise. -/
+theorem theDemandForTheTotality :
+    ∀ (conditionedGiven totalityDemanded unconditionedDemanded foundInSeries : Prop),
+      (conditionedGiven → totalityDemanded) → (totalityDemanded → unconditionedDemanded) →
+      conditionedGiven → (¬foundInSeries) → unconditionedDemanded ∧ ¬foundInSeries := by
+  intro conditionedGiven totalityDemanded unconditionedDemanded foundInSeries demand whole given limit
+  exact ⟨whole (demand given),limit⟩
 
 /- 第 113–114、194、196–197 页。一个表象可以包含不只一项内容。
 Carries 读作「其中有实际立法的根据」。OnlyMatter 是只凭表象中作为
@@ -5733,21 +5513,15 @@ theorem lawWithin (c : Preface.Account A I X) (r : Preface.RationalForm c)
   rintro ⟨y,⟨_,m⟩,active⟩
   exact Ground.noConfusion (m.symm.trans (formal y active).2.1)
 
-/- 同一表象里保留一个属质料的项。只凭这一项无法规定纯粹意志。
-若改成先由感觉所判的善立法，连允许加上另一项后仍要求原先的
-感觉条件也会丧失普遍效力。 -/
-theorem retainedObject :
-    ∃ (c : Preface.Account Unit Bool Ground) (content : Ground → Prop),
-      Universal c.rule.valid ∧ Carries c content ∧
-      (∃ x, OnlyMatter c content x) ∧ ¬ Carries c (OnlyMatter c content) ∧
-      ¬ (∀ x, content x → c.legislates x) := by
-  let c := Deduction.sameForm (fun _ _ => True)
-  let content := fun _ : Ground => True
-  have r : Preface.RationalForm c := fun _ h _ a => Ground.noConfusion (h.symm.trans a)
-  have law : Universal c.rule.valid := fun _ _ => True.intro
-  have t := lawWithin c r law content
-  exact ⟨c,content,law,t.2.2 (fun _ _ => True.intro),⟨.matter,True.intro,rfl⟩,
-    t.2.1,fun h => t.2.1 ⟨.matter,⟨True.intro,rfl⟩,h _ True.intro⟩⟩
+/-- AA V 109. The exclusion concerns a ground prior to the moral law. -/
+theorem theLawIncludedInTheHighestGood :
+    ∀ (highestGoodDetermines containsLaw lawDetermines priorMaterialGround : Prop),
+      (highestGoodDetermines → containsLaw) → (highestGoodDetermines → containsLaw →
+      lawDetermines) → (lawDetermines → ¬priorMaterialGround) → highestGoodDetermines →
+      lawDetermines ∧ ¬priorMaterialGround := by
+  intro highestGoodDetermines containsLaw lawDetermines priorMaterialGround included reason excludes h
+  have c := reason h (included h)
+  exact ⟨c,excludes c⟩
 
 theorem noPriorGood (l : Legislation A I) (law : Universal l.valid)
     (good joy : A → I → Prop) (byFeeling : ∀ a i, good a i → joy a i)
@@ -5801,14 +5575,15 @@ theorem wholeCriterion (kind : (Part → Prop) → Prop)
   · rintro ⟨ok,v,h⟩
     exact ⟨ok,fun _ _ _ p _ => full x v h p⟩
 
-theorem restrictedWhole :
-    ∃ kind : (Part → Prop) → Prop,
-      (∀ x, kind x → AdmissibleParts x) ∧
-      Consummate kind (fun x => x = .virtue) ∧
-      ¬ (∃ x, kind x ∧ x .virtue ∧ x .happiness) := by
-  let kind := fun x : Part → Prop => AdmissibleParts x ∧ (∀ p, x p → p = .virtue)
-  exact ⟨kind,fun _ h => h.1,⟨⟨supremeAndWhole.2.1,fun _ h => h⟩,fun _ k _ => k.2⟩,
-    fun ⟨_,k,_,h⟩ => Part.noConfusion (k.2 _ h)⟩
+/-- AA V 110. The supposition concerns a finite rational being and the completeness of its
+good. -/
+theorem theGoodOfAFiniteRationalBeing :
+    ∀ (X : Type) (worthyOfHappiness hasHappiness completeGood : X → Prop), (∀ (x : X),
+      (completeGood x) → (hasHappiness x)) → (∃ (x : X), (worthyOfHappiness x) ∧ ¬hasHappiness x)
+      → ∃ (x : X), (worthyOfHappiness x) ∧ ¬completeGood x := by
+  intro X worthyOfHappiness hasHappiness completeGood whole given
+  obtain ⟨x,a,h⟩ := given
+  exact ⟨x,a,fun c => h (whole x c)⟩
 
 /- 第 199 页。先固定两个都需要幸福、也都配享幸福的人。两个份额
 均为正，但有别。Bool 只为各份额和受领者编号，不把德性和幸福置于
@@ -5816,27 +5591,14 @@ theorem restrictedWhole :
 是三个不同判断。适合哪一份由 due 给出，形式化不生产配称尺度。 -/
 def Fitting {P D : Type} (due gift : P → D) := ∀ a, gift a = due a
 
-theorem impartialityAndProportion {D : Type} (positive : D → Prop)
-    (low high : D) (l : positive low) (h : positive high) (different : low ≠ high) :
-    ∃ due grant swap : Bool → D,
-      (∀ x, positive (grant x) ∧ positive (swap x)) ∧
-      (∀ share, (∃ a, grant a = share) ↔ (∃ b, swap b = share)) ∧
-      Fitting due grant ∧ ¬ Fitting due swap := by
-  let due := fun x : Bool => if x then high else low
-  let swap := fun x : Bool => due (!x)
-  have positiveDue : ∀ x, positive (due x) := by
-    intro x
-    cases x with
-    | false => exact l
-    | true => exact h
-  refine ⟨due,due,swap,fun x => ⟨positiveDue x,positiveDue (!x)⟩,?_,
-    fun _ => rfl,fun fit => different (fit true)⟩
-  intro share
-  constructor
-  · rintro ⟨a,e⟩
-    exact ⟨!a,by cases a <;> exact e⟩
-  · rintro ⟨b,e⟩
-    exact ⟨!b,e⟩
+/-- AA V 110. The requirement quantifies over each member. No numerical scale of desert is
+assumed. -/
+theorem happinessInProportionToMorality :
+    ∀ (Person : Type) (belongs fits : Person → Prop) (highest : Prop), (highest → ∀ (x : Person),
+      (belongs x) → (fits x)) → (∃ (x : Person), (belongs x) ∧ ¬fits x) → ¬highest := by
+  intro Person belongs fits highest proportion ex h
+  obtain ⟨x,b,n⟩ := ex
+  exact n (proportion h x b)
 
 end PhilosophyLean.KantCritiques.KpV.Dialectic
 
@@ -5845,30 +5607,14 @@ namespace PhilosophyLean.KantCritiques.KpV.Connection
 open Dialectic
 variable {A I W X D S : Type}
 
-/- 第 199–203 页。两派之争由康德叙述。把准则所追求的两项保留
-下来，调换其从属关系，便可检验从相同材料推相同实践原则是否有效。
-这里以「甲服从乙」记录根据的次序，无意主张两派都保留了独立的两项。 -/
-def AppearsIn (r : Part → Part → Prop) (a : Part) := ∃ b, r a b ∨ r b a
-
-theorem samePartsDifferentOrder :
-    ∃ r s : Part → Part → Prop,
-      (∀ x, AppearsIn r x ∧ AppearsIn s x) ∧
-      (∀ x, Unconditioned r x ↔ x = .virtue) ∧
-      (∀ x, Unconditioned s x ↔ x = .happiness) ∧
-      ¬ (∀ x y, r x y ↔ s x y) := by
-  let reverse := fun x y => Requires y x
-  refine ⟨Requires,reverse,?_,supremeAndWhole.1,?_,?_⟩
-  · intro x
-    cases x with
-    | virtue => exact ⟨⟨.happiness,.inr ⟨rfl,rfl⟩⟩,⟨.happiness,.inl ⟨rfl,rfl⟩⟩⟩
-    | happiness => exact ⟨⟨.virtue,.inl ⟨rfl,rfl⟩⟩,⟨.virtue,.inr ⟨rfl,rfl⟩⟩⟩
-  · intro x
-    cases x with
-    | virtue =>
-      exact ⟨fun k => False.elim (k ⟨.happiness,rfl,rfl⟩),fun e => Part.noConfusion e⟩
-    | happiness => exact ⟨fun _ => rfl,fun _ ⟨_,k⟩ => Part.noConfusion k.2⟩
-  · intro same
-    exact Part.noConfusion ((same .happiness .virtue).mp ⟨rfl,rfl⟩).1
+/-- AA V 111–112. The two attributions belong to Kant’s account of these schools. -/
+theorem theEpicureanAndStoicAccounts :
+    ∀ (X : Type) (epicurean stoic virtueIncluded happinessIncluded analyticConnection : X → Prop),
+      (∀ (x : X), (epicurean x) → (virtueIncluded x)) → (∀ (x : X), (stoic x) → (happinessIncluded
+      x)) → (∀ (x : X), (virtueIncluded x) ∨ (happinessIncluded x) → (analyticConnection x)) → ∀
+      (x : X), (epicurean x) ∨ (stoic x) → (analyticConnection x) := by
+  intro X epicurean stoic virtueIncluded happinessIncluded analyticConnection first second analytic x h
+  exact analytic x (h.imp (first x) (second x))
 
 /- 第 203–204 页同 §§2–4。若两种追求遵循同一实践原则，则改变
 欲求时仍应对同一主体给出相同的效力判断。这只是同一所需的一项
@@ -5921,37 +5667,24 @@ theorem noNaturalGuarantee (data : X → S) (due : X → D) (outcome : X → D)
     (different : due x ≠ due y) : ¬ Fitting due outcome :=
   fun fit => different (((exactFromData data due).mp ⟨outcome,nature,fit⟩) x y same)
 
-/- 同一具体技术、同一效果不足以识别动机。以合规行为作一种
-极少的输入。借用前文的例证，实际证明输入相同而要求不同。选用
-Worth 只表示有无道德价值，不把它当作测量幸福数量的函数。 -/
-theorem outwardDeeds :
-    ¬ ∃ report : Deed → Prop, FromData Deed.conforms report ∧
-      (∀ x, report x ↔ Worth x) := by
-  obtain ⟨x,y,h,k,yes,no⟩ := exercises True True.intro
-  rintro ⟨report,natural,correct⟩
-  have value := (correct x).mpr yes
-  rw [natural x y (h.trans k.symm)] at value
-  exact no ((correct y).mp value)
+/-- AA V 113. The premise concerns attaining an effect through one’s own use of natural laws. -/
+theorem knowledgeOfNatureAndItsUse :
+    ∀ (X : Type) (achievesEffect knowsRelevantLaws canUseLaws : X → Prop), (∀ (x : X),
+      (achievesEffect x) → (knowsRelevantLaws x) ∧ (canUseLaws x)) → (∃ (x : X), ¬canUseLaws x) →
+      ∃ (x : X), ¬achievesEffect x := by
+  intro X achievesEffect knowsRelevantLaws canUseLaws needs ex
+  obtain ⟨x,h⟩ := ex
+  exact ⟨x,fun a => h (needs x a).2⟩
 
-/- 第 75、166–167、205、214–215 页。「尽可能贡献」仍有可能只给出
-行动。把身体条件、行为、配称区别开来。复用间接义务模型，构造
-所有实际被要求的行动都有必要手段而配称仍无实例的情形。 -/
-theorem contributionAndResult :
-    ∃ (p : Project Bool) (o : Order Bool) (contributes able : Bool → Prop),
-      Need p contributes ∧ Need p able ∧
-      (∃ w, p.speculative w ∧ able w ∧ ¬ contributes w) ∧
-      (∀ w, contributes w → o.natural w ∧ o.virtuous w) ∧
-      ¬ (∃ w, p.speculative w ∧ Complete o w) := by
-  let acts := fun w : Bool => w = true
-  let able := fun _ : Bool => True
-  let o : Order Bool := ⟨acts,fun _ => False,fun _ => True,fun _ => False⟩
-  have action : Need possibleOrders acts := fun _ h => h
-  have extra : ∃ w, possibleOrders.speculative w ∧ able w ∧ ¬ acts w :=
-    ⟨false,True.intro,True.intro,Bool.noConfusion⟩
-  have means := Elucidation.indirectRequirement possibleOrders acts able action
-    (fun _ _ => True.intro) extra
-  exact ⟨possibleOrders,o,acts,able,action,means.1,extra,fun _ h => ⟨True.intro,h⟩,
-    fun ⟨_,_,c⟩ => c.2⟩
+/-- AA V 114, 119. The conclusion concerns the possibility of the object of a valid command. -/
+theorem promotionOfTheHighestGood :
+    ∀ (commandedToPromote endPossible endImpossible lawGroundless : Prop), (endImpossible →
+      lawGroundless) → commandedToPromote → (¬lawGroundless) → (¬endPossible → endImpossible) →
+      commandedToPromote ∧ endPossible := by
+  intro commandedToPromote endPossible endImpossible lawGroundless empty command force impossible
+  apply And.intro command
+  apply Classical.byContradiction
+  exact fun h => force (empty (impossible h))
 
 /- 第 205 页反证。可行性只要求有某个容许的完成情形，弱于
 Highest.possible 的全称读法。以此显出从不可能回指法则之处。
@@ -5983,19 +5716,15 @@ where
       ∃ v, distribution.natural v ∧ distribution.throughAuthor v ∧ Complete distribution v :=
     ⟨w,True.intro,a,g⟩
 
-/- 删去作者必要性。全部其余记录保持不变，包括不靠作者这一谓词
-所表达的自然失配。形式上容许一个无作者的配称实例，说明为什么
-只规定“若有作者则配称”不能支持第 225 页的反向推论。 -/
-theorem mediationNotYetRequired :
-    ∃ o : Order Bool, Need possibleOrders (Complete o) ∧
-      ¬ NaturalNecessity o ∧
-      (∀ w, o.throughAuthor w → o.virtuous w → o.adequate w) ∧
-      (∃ w, possibleOrders.admissible w ∧ Complete o w ∧ ¬ o.throughAuthor w) ∧
-      ¬ Need possibleOrders o.throughAuthor := by
-  let o : Order Bool := {distribution with throughAuthor := fun _ => False}
-  have need : Need possibleOrders (Complete o) := PracticalObject.highestAfterLaw.2.1
-  exact ⟨o,need,twoRanges.1,fun _ h _ => False.elim h,
-    ⟨true,rfl,need true rfl,fun h => h⟩,fun h => h true rfl⟩
+/-- AA V 114–115. Kant allows the possibility of mediation through an intelligible author of
+nature at this step. -/
+theorem mediationByAnIntelligibleAuthor :
+    ∀ (mediatedPossible connectionPossible absolutelyImpossible : Prop), (mediatedPossible →
+      connectionPossible) → (connectionPossible → ¬absolutelyImpossible) → mediatedPossible →
+      connectionPossible ∧ ¬absolutelyImpossible := by
+  intro mediatedPossible connectionPossible absolutelyImpossible route possible1 h
+  have b := route h
+  exact ⟨b,possible1 b⟩
 
 end PhilosophyLean.KantCritiques.KpV.Connection
 
@@ -6011,16 +5740,13 @@ def ByPromise (prior : Prop) (joy : Nat → Prop) : Nat → Prop
   | 0 => prior
   | n+1 => ByPromise prior joy n ∨ joy n
 
-theorem noFirstIncentive (prior : Prop) (joy : Nat → Prop)
-    (requires : ∀ n, joy n → ByPromise prior joy n) :
-    (∀ n, ByPromise prior joy n ↔ prior) ∧ (¬ prior → ∀ n, ¬ joy n) := by
-  have fixed : ∀ n, ByPromise prior joy n ↔ prior := by
-    intro n
-    induction n with
-    | zero => exact Iff.rfl
-    | succ n ih =>
-      exact ⟨fun h => ih.mp (h.elim id (requires n)),fun h => Or.inl (ih.mpr h)⟩
-  exact ⟨fixed,fun no n h => no ((fixed n).mp (requires n h))⟩
+/-- AA V 116. This is Kant’s criticism of the proposed origin of the incentive. -/
+theorem pleasureAlreadyPresupposingVirtue :
+    ∀ (X : Type) (pleasureInVirtue presupposesVirtue firstIncentiveToVirtue : X → Prop), (∀ (x :
+      X), (pleasureInVirtue x) → (presupposesVirtue x)) → (∀ (x : X), (presupposesVirtue x) →
+      ¬firstIncentiveToVirtue x) → ∀ (x : X), (pleasureInVirtue x) → ¬firstIncentiveToVirtue x := by
+  intro X pleasureInVirtue presupposesVirtue firstIncentiveToVirtue prior origin x h
+  exact origin x (prior x h)
 
 /- 第 209–211 页。对法则规定的意识引起愉悦。若把此愉悦当作先行
 动机，依旧模型应把动机归入质料。敬重本身和愉悦即便有同样的推动
@@ -6033,35 +5759,24 @@ theorem consequentPleasure (l : Legislation A I) (law : Universal l.valid)
   have h := respect (x := d) l law adopts right pleased (fun f => effect (aware f))
   exact ⟨h.1,h.2.1,fun p => h.2.2 (empirical p)⟩
 
-theorem indistinguishableImpulse :
-    ∃ (d : Bool → Deed) (impulse : Bool → Prop),
-      (∀ b, (d b).conforms ∧ impulse b) ∧
-      ¬ KrV.Settled (fun b c => (impulse b ↔ impulse c) ∧
-        (d b).conforms = (d c).conforms) (fun b => Worth (d b)) := by
-  obtain ⟨x,y,a,b,yes,no⟩ := exercises True True.intro
-  let d := fun flag : Bool => if flag then x else y
-  refine ⟨d,fun _ => True,?_,KrV.separates (u := true) (v := false)
-    ⟨Iff.rfl,a.trans b.symm⟩ yes no⟩
-  intro flag
-  cases flag with
-  | true => exact ⟨yes.1,True.intro⟩
-  | false => exact ⟨show y.conforms from b.symm ▸ True.intro,True.intro⟩
+/-- AA V 116–117. The mistake concerns the place assigned to the impulse. -/
+theorem anIllusionOfInnerSense :
+    ∀ (X : Type) (effectOfLaw countedAsPriorImpulse mistakenOrder : X → Prop), (∀ (x : X),
+      (effectOfLaw x) → (countedAsPriorImpulse x) → (mistakenOrder x)) → (∃ (x : X), (effectOfLaw
+      x) ∧ (countedAsPriorImpulse x)) → ∃ (x : X), (mistakenOrder x) := by
+  intro X effectOfLaw countedAsPriorImpulse mistakenOrder order ex
+  obtain ⟨x,a,b⟩ := ex
+  exact ⟨x,order x a b⟩
 
-/- 第 212–214、228–229 页。能排除倾向作为动机，不排除受到牵动。
-给一个明确情形，合律的意志规定对需要的改变保持不变，主体仍受
-影响。满足了倾向与否会变。用它检验能否把这样的自由当作全然无欲
-无求或实际得福，未把消极自足定义成某个快乐的强度。 -/
-theorem affectedStillFree :
-    ∃ (d : Deed) (affected satisfied : Bool → Prop),
-      Worth d ∧ Independent d.motive ∧ (∀ b, affected b) ∧
-      (∃ b, satisfied b) ∧ (∃ b, ¬ satisfied b) ∧
-      ¬ (∀ b, Independent d.motive → ¬ affected b) ∧
-      ¬ (∀ b, Worth d → satisfied b) := by
-  obtain ⟨x,_,_,_,value,_⟩ := exercises True True.intro
-  have free := (reciprocal x.determined).mp value.2
-  exact ⟨x,fun _ => True,fun b => b = true,value,free,fun _ => True.intro,
-    ⟨true,rfl⟩,⟨false,Bool.noConfusion⟩,fun h => h true free True.intro,
-    fun h => Bool.noConfusion (h false value)⟩
+/-- AA V 117–118. The independence concerns what determines the will. -/
+theorem intellectualContentment :
+    ∀ (X : Type) (consciousOfFreedom independentInDetermination contentWithOneself : X → Prop), (∀
+      (x : X), (consciousOfFreedom x) → (independentInDetermination x)) → (∀ (x : X),
+      (consciousOfFreedom x) → (independentInDetermination x) → (contentWithOneself x)) → ∀ (x :
+      X), (consciousOfFreedom x) → (independentInDetermination x) ∧ (contentWithOneself x) := by
+  intro X consciousOfFreedom independentInDetermination contentWithOneself free content x a
+  have b := free x a
+  exact ⟨b,content x a b⟩
 
 end PhilosophyLean.KantCritiques.KpV.Satisfaction
 
@@ -6088,29 +5803,23 @@ theorem properExtension (p : Project W) (q : W → Prop) (need : Need p q)
   exact ⟨fun _ h v av => h v (p.noConflict v av),fun h => no (h q need),
     fun h => h w s (need w a),w,s,fun _ h => h w a⟩
 
-/- 若只分别排除每个要求和理论矛盾，两个要求合在一起仍可能空。
-这是对旧模型 consistent 与 noConflict 两项输入的检验。 -/
-theorem separateCompatibility :
-    ∃ (theory : Bool → Prop) (q : Bool → Bool → Prop),
-      (∀ i, ∃ w, theory w ∧ q i w) ∧
-      ¬ ∃ p : Project Bool, (∀ w, p.speculative w ↔ theory w) ∧ ∀ i, Need p (q i) := by
-  refine ⟨fun _ => True,fun i w => w = i,fun i => ⟨i,True.intro,rfl⟩,?_⟩
-  rintro ⟨p,_,all⟩
-  obtain ⟨w,a⟩ := p.consistent
-  exact Bool.noConfusion ((all false w a).symm.trans (all true w a))
+/-- AA V 120–121. The interest is that of pure practical reason and the compatibility concerns
+speculative cognition. -/
+theorem receptionBySpeculativeReason :
+    ∀ (X : Type) (inseparable compatible speculativeProof accepted : X → Prop), (∀ (x : X),
+      (inseparable x) → (compatible x) → (accepted x)) → (∃ (x : X), (inseparable x) ∧ (compatible
+      x) ∧ ¬speculativeProof x) → ∃ (x : X), (accepted x) ∧ ¬speculativeProof x := by
+  intro X inseparable compatible speculativeProof accepted receive ex
+  obtain ⟨x,a,b,n⟩ := ex
+  exact ⟨x,receive x a b,n⟩
 
-/- 理论许可和共同一致仍不能挑出道德律的实践任务。固定理论范围，
-让许可域分别只迎合彼此冲突的两种愿望。
-这也是对第 217、257–259 页有关倾向的检验。 -/
-theorem arbitraryRestriction :
-    ∃ f : Bool → Project Bool,
-      (∀ i w, (f i).speculative w) ∧
-      (∀ i, Need (f i) (fun w => w = i)) ∧
-      ¬ (∀ i, Need (f i) (Complete distribution)) := by
-  let f := fun i : Bool =>
-    (⟨fun w => w = i,fun _ => True,⟨i,rfl⟩,fun _ _ => True.intro⟩ : Project Bool)
-  exact ⟨f,fun _ _ => True.intro,fun _ _ h => h,
-    fun all => Bool.noConfusion (all false false rfl).2⟩
+/-- AA V 121. This applies to the source of the interest invoked. -/
+theorem reasonPracticalOfItself :
+    ∀ (X : Type) (authorizedByPrimacy purePracticalInterest merelyInclination : X → Prop), (∀ (x :
+      X), (authorizedByPrimacy x) → (purePracticalInterest x)) → (∀ (x : X), (merelyInclination x)
+      → ¬purePracticalInterest x) → ∀ (x : X), (merelyInclination x) → ¬authorizedByPrimacy x := by
+  intro X authorizedByPrimacy purePracticalInterest merelyInclination requires lower x c a
+  exact lower x c (requires x a)
 
 end PhilosophyLean.KantCritiques.KpV.Primacy
 
@@ -6125,16 +5834,15 @@ variable {W : Type}
 def EventuallyAll (met : Nat → Nat → Prop) :=
   ∀ test, ∃ n, ∀ m, n ≤ m → met test m
 
-def AllAtOnce (met : Nat → Nat → Prop) := ∃ n, ∀ test, met test n
-
-theorem neverAtOneTime :
-    ∃ met : Nat → Nat → Prop, EventuallyAll met ∧
-      (∀ n, ∃ k, ¬ met k n) ∧ ¬ AllAtOnce met := by
-  let met := fun k n : Nat => k ≤ n
-  have lacks : ∀ n, ∃ k, ¬ met k n :=
-    fun n => ⟨n+1,Nat.not_succ_le_self n⟩
-  exact ⟨met,fun k => ⟨k,fun _ h => h⟩,lacks,
-    fun ⟨n,h⟩ => Nat.not_succ_le_self n (h (n+1))⟩
+/-- AA V 122. The domain is the moments of a finite rational being’s existence in the sensible
+world. -/
+theorem holinessAtNoMoment :
+    ∀ (X : Type) (momentOfFiniteLife completeConformity holiness : X → Prop), (∀ (x : X),
+      (completeConformity x) → (holiness x)) → (∀ (x : X), (momentOfFiniteLife x) → ¬holiness x) →
+      ¬(∃ (x : X), (momentOfFiniteLife x) ∧ (completeConformity x)) := by
+  intro X momentOfFiniteLife completeConformity holiness holy finite ex
+  obtain ⟨x,a,b⟩ := ex
+  exact finite x a (holy x b)
 
 /- 若活着的每一阶段都能继续改进，且已取得的项目得以保持，
 可从达成初项推及全部有限要求。每项的进一步可达是独立前提，
@@ -6160,19 +5868,15 @@ theorem cumulative (r : Progress W) (w : W) (advance : Pursuit r w)
   obtain ⟨n,a⟩ := reaches k
   exact ⟨n,fun m h => keep k n m a h (live m)⟩
 
-/- 同一人格一直存在，任何长的一段已达项目也可以保持不失，
-却从某一阶段起不再增加。延长观察期不能保证将来不停止。 -/
-theorem plateau (limit : Nat) :
-    ∃ met : Nat → Nat → Prop, Continuance progressModel true ∧
-      (∀ k n, n ≤ limit → (met k n ↔ k ≤ n)) ∧
-      (∀ k n m, met k n → n ≤ m → met k m) ∧ ¬ EventuallyAll met := by
-  let met := fun k n : Nat => k ≤ n ∧ k ≤ limit
-  have live := (postulates highestModel (fun _ _ => True.intro)).1 true rfl
-  refine ⟨met,live,fun _ _ h => ⟨And.left,fun a => ⟨a,Nat.le_trans a h⟩⟩,
-    fun _ _ _ h k => ⟨Nat.le_trans h.1 k,h.2⟩,?_⟩
-  intro all
-  obtain ⟨n,h⟩ := all (limit+1)
-  exact Nat.not_succ_le_self limit (h n (Nat.le_refl _)).2
+/-- AA V 123. The conclusion concerns a basis for hoping that progress will continue. -/
+theorem hopeFromATriedDisposition :
+    ∀ (X : Type) (experiencedImprovement steadfastResolve reasonToHope : X → Prop), (∀ (x : X),
+      (experiencedImprovement x) → (steadfastResolve x)) → (∀ (x : X), (experiencedImprovement x)
+      → (steadfastResolve x) → (reasonToHope x)) → ∀ (x : X), (experiencedImprovement x) →
+      (steadfastResolve x) ∧ (reasonToHope x) := by
+  intro X experiencedImprovement steadfastResolve reasonToHope resolve hope x h
+  have b := resolve x h
+  exact ⟨b,hope x h b⟩
 
 end PhilosophyLean.KantCritiques.KpV.Progression
 
@@ -6268,40 +5972,22 @@ theorem subjectivelyNecessary :
     fun h => Bool.noConfusion (h (false,false) True.intro True.intro),
     fun h => no (h (false,true) True.intro fit),indep.2.2.1⟩
 
-/- 第 225、252 页。分配要区分所有确实在配得上有别的情形。
-这是否要求无所不知，取决于一切差异是否都能在某个所需的判断上
-显出。以一族处境判断 tests 作检验。不能从准确分配直接导出这种
-分辨力必须及于一切事实。 -/
-def Separates {T : Type} (tests : T → X → D) :=
-  ∀ x y, (∀ test, tests test x = tests test y) → x = y
+/-- AA V 140. The requirement is drawn from practical determination of the concept. -/
+theorem theInmostDisposition :
+    ∀ (sourceOfProportion knowsAllConduct knowsInnerDisposition : Prop), (sourceOfProportion →
+      knowsAllConduct) → (knowsAllConduct → knowsInnerDisposition) → sourceOfProportion →
+      knowsInnerDisposition := by
+  intro sourceOfProportion knowsAllConduct knowsInnerDisposition range inner source
+  exact inner (range source)
 
-theorem requiredInsight {T : Type} (observes : X → S) (tests : T → X → D)
-    (sensitive : Separates tests)
-    (available : ∀ t, ∃ award, FromData observes award ∧ Fitting (tests t) award) :
-    ∀ x y, observes x = observes y → x = y := by
-  intro x y same
-  apply sensitive
-  intro t
-  exact (exactFromData observes (tests t)).mp (available t) x y same
-
-theorem unexaminedFact :
-    ∃ (observes : Bool × Bool → Bool) (tests : Bool → Bool × Bool → Bool),
-      (∀ t, ∃ award, FromData observes award ∧ Fitting (tests t) award) ∧
-      (∀ b, ∃ x, observes x = b) ∧ ¬ Separates tests ∧
-      ¬ (∀ x y, observes x = observes y → x = y) := by
-  let observes := fun x : Bool × Bool => x.1
-  let tests := fun t : Bool => fun x : Bool × Bool => if t then x.1 else !x.1
-  have enough : ∀ t, ∃ award, FromData observes award ∧ Fitting (tests t) award := by
-    intro t
-    apply (exactFromData observes (tests t)).mpr
-    intro x y e
-    change x.1 = y.1 at e
-    change (if t then x.1 else !x.1) = (if t then y.1 else !y.1)
-    rw [e]
-  have no : ¬ (∀ x y, observes x = observes y → x = y) :=
-    fun h => Bool.noConfusion (congrArg Prod.snd (h (true,false) (true,true) rfl))
-  exact ⟨observes,tests,enough,fun b => ⟨(b,true),rfl⟩,
-    fun all => no (requiredInsight observes tests all enough),no⟩
+/-- AA V 140. Both predicates apply to the same proposed author. -/
+theorem thePowerToGiveCorrespondingConsequences :
+    ∀ (X : Type) (adequateAuthor knowsDispositions canAssignConsequences : X → Prop), (∀ (x : X),
+      (adequateAuthor x) → (knowsDispositions x)) → (∀ (x : X), (adequateAuthor x) →
+      (canAssignConsequences x)) → ∀ (x : X), (adequateAuthor x) → (knowsDispositions x) ∧
+      (canAssignConsequences x) := by
+  intro X adequateAuthor knowsDispositions canAssignConsequences knows power x a
+  exact ⟨knows x a,power x a⟩
 
 /- 第 227–235 页。即使把配称作者作为所望结果的条件，法则本身
 的效力仍可对是否设有作者保持不变。检验把作者当成义务根据的逆推。
@@ -6367,28 +6053,15 @@ theorem noAddedDescription (p : Project W) (q : W → Prop) (need : Need p q)
   exact ⟨(useUnchanged p x q).1.mpr need,fun h => no (h (w,y) a),
     fun h => h (w,x) a yes,KrV.separates (u := (w,x)) (v := (w,y)) ⟨a,rfl⟩ yes no⟩
 
-/- 第 249–251 页。以有限的比较范围为例，设同一个被考察世界在
-所有已比较者中最好。若在范围外仍可补入更好的世界，这一结论无法
-扩大到所有可能世界。这是对经验比较能力的检验，不预设必有一个
-更好的实在世界。 -/
-def Best (better : Nat → Prop) := ∀ n, ¬ better n
+/-- AA V 138. The requirement applies to the inference from the known world. -/
+theorem comparisonWithAllPossibleWorlds :
+    ∀ (establishesMaximum knowsAllWorlds omniscient : Prop), (establishesMaximum → knowsAllWorlds)
+      → (knowsAllWorlds → omniscient) → (¬omniscient) → ¬establishesMaximum := by
+  intro establishesMaximum knowsAllWorlds omniscient compare all no claim
+  exact no (all (compare claim))
 
-theorem comparisonIncomplete (bound : Nat) :
-    ∃ better : Bool → Nat → Prop,
-      (∀ b n, n ≤ bound → ¬ better b n) ∧
-      ¬ KrV.Settled (fun b c => ∀ n, n ≤ bound → (better b n ↔ better c n))
-        (fun b => Best (better b)) := by
-  let better := fun b n => bound < n ∧ b = true
-  have none : ∀ b n, n ≤ bound → ¬ better b n :=
-    fun _ _ h k => Nat.not_lt_of_ge h k.1
-  refine ⟨better,none,KrV.separates (u := false) (v := true) ?_ ?_ ?_⟩
-  · intro n h
-    exact ⟨fun m => False.elim (none _ _ h m),fun m => False.elim (none _ _ h m)⟩
-  · exact fun _ k => Bool.noConfusion k.2
-  · exact fun best => best (bound+1) ⟨Nat.lt_succ_self _,rfl⟩
-
-/- 概念的规定相同并不保证有实际相应者。把是否实有交给另一
-谓词，是把第 250 页存在判断的综合性作为语义前提。 -/
+/- 概念的规定相同并不保证有实际相应者。此反例借存在谓词另记实存，
+以 AA V 143 注所举爱恋者为例，检验从概念直接断言对象实存这一步。 -/
 theorem contentAndExistence (concept : X → Prop) (instanceOf : ∃ x, concept x) :
     ∃ real : Bool → X → Prop,
       (∀ b x, real b x → concept x) ∧
@@ -6410,20 +6083,13 @@ theorem admirer {desired : X → Prop} (idea : ∃ x, desired x) :
   exact ⟨fun _ => True,real,fun _ => True.intro,inside,
     fun h => openQuestion (fun _ v _ _ => h v True.intro)⟩
 
-/- 第 260–263 页。用第一批判中「只凭共同理论根据的推论」
-取代单纯全称判词。设理论根据不能分辨两种同样配称的解释。
-对实践所需可有信念，同时推不出作者的存在，也推不出其否定。
-没有在这里把采取信念本身设成义务。 -/
-theorem rationalFaith (base : ((Bool × Bool) → Prop) → Prop)
-    (stable : ∀ q, base q → KrV.Settled (fun u v => u.2 = v.2) q)
-    (given : ∀ q, base q → q (true,true)) :
-    KrV.Faith (Need Author.byPracticalInterest Author.ways.throughAuthor)
-      (KrV.Argument base Author.ways.throughAuthor) ∧
-    ¬ KrV.Argument base (fun w => ¬ Author.ways.throughAuthor w) := by
-  have h := KrV.polemic (r := fun u v : Bool × Bool => u.2 = v.2)
-    (q := Author.ways.throughAuthor) (u := (true,true)) (v := (false,true))
-    stable given rfl rfl rfl Bool.noConfusion
-  exact ⟨⟨Author.subjectivelyNecessary.1,h.1⟩,h.2⟩
+/-- AA V 145–146. The limitation on knowledge is stated separately. -/
+theorem assentFromTheNeedOfReason :
+    ∀ (practicalNeed assumesAuthor theoreticallyDemonstrated : Prop), (practicalNeed →
+      assumesAuthor) → practicalNeed → (¬theoreticallyDemonstrated) → assumesAuthor ∧
+      ¬theoreticallyDemonstrated := by
+  intro practicalNeed assumesAuthor theoreticallyDemonstrated assent need scope
+  exact ⟨assent need,scope⟩
 
 /- 第 263–266 页。所设神与永恒历历在目的场景还要附上关于
 人性的预测，恐惧或报偿的希望实际成为主导动力。单凭认知上的
@@ -6438,16 +6104,15 @@ theorem marionettes (scene : X → Deed) (fear reward : X → Prop)
   rintro ⟨x,merit⟩
   exact noVirtueFromHappiness ((prediction x).elim (threat x) (promise x)) merit
 
-theorem certaintyAlone :
-    ∃ (knows : Bool → Prop) (scene : Bool → Deed),
-      (∀ x, knows x ∧ (scene x).conforms) ∧
-      (∃ x, Worth (scene x)) ∧ (∃ x, ¬ Worth (scene x)) := by
-  obtain ⟨x,y,_,b,yes,no⟩ := exercises True True.intro
-  refine ⟨fun _ => True,fun k => if k then x else y,?_,⟨true,yes⟩,⟨false,no⟩⟩
-  intro k
-  cases k with
-  | true => exact ⟨True.intro,yes.1⟩
-  | false => exact ⟨True.intro,show y.conforms from b.symm ▸ True.intro⟩
+/-- AA V 147. The predicted response depends on the supposition that human nature remains as
+it is. -/
+theorem gesturesWithoutLife :
+    ∀ (X : Type) (allConductByThreatOrReward conforms lacksMoralMotive : X → Prop), (∀ (x : X),
+      (allConductByThreatOrReward x) → (conforms x)) → (∀ (x : X), (allConductByThreatOrReward x)
+      → (lacksMoralMotive x)) → ∀ (x : X), (allConductByThreatOrReward x) → (conforms x) ∧
+      (lacksMoralMotive x) := by
+  intro X allConductByThreatOrReward conforms lacksMoralMotive law motion x h
+  exact ⟨law x h,motion x h⟩
 
 end PhilosophyLean.KantCritiques.KpV.UseOfIdeas
 
@@ -7584,15 +7249,16 @@ theorem conditionalYetSeveralCauses :
   · intro h
     exact no ((formCriterionIff _ _).mp h (true,false) (false,false) rfl (Or.inl rfl))
 
-/- A195–196。比较已认作事件的材料可以晚于对规则的使用。同一组
-   有限材料还容许另一条在此后失效的延展。此处只做相容性检验，
-   未由明晰化的次序推出先天根据。 -/
-theorem usedBeforeExplicit (n : Nat) :
-    ∃ (works : Bool → Nat → Prop) (clear : Nat → Prop),
-      (∀ w i, i ≤ n → works w i) ∧ ¬ clear n ∧ clear (n+1) ∧
-      (∀ i, works true i) ∧ ¬ Necessary (fun w => ∀ i, works w i) := by
-  obtain ⟨works,fit,all,gap⟩ := regularityGap n
-  exact ⟨works,fun i => n < i,fit,Nat.lt_irrefl n,Nat.lt_succ_self n,all,gap⟩
+/-- AA IV 132. The range is restricted to the causal rule under discussion. Prior use and the
+role of the rule in constituting experience are distinct premises. Temporal priority of use
+alone would not establish a priori grounding. -/
+theorem useBeforeClarification :
+    ∀ (R E : Type) (clear : R → Prop) (used unifies : R → E → Prop), (∀ (r : R), (clear r) → (∃ (e
+      : E), (used r e))) → (∀ (r : R) (e : E), (used r e) → (unifies r e)) → (∀ (r : R), (clear r)
+      → (∃ (e : E), (used r e) ∧ (unifies r e))) := by
+  intro R E clear used unifies prior grounds r h
+  obtain ⟨e,a⟩ := prior r h
+  exact ⟨e,a,grounds r e a⟩
 
 /- A197。再加一项表象，若所据的仍是原来的主观记录，无法决定
    一对原先不可区分的情形。此处用任意有限次处理重述，若另有
@@ -8081,17 +7747,15 @@ Hartenstein 的 wieder bedingt 和学院本的 wiederum bedingt。
 前件只取起点有条件及同质性。这个组合本身容许一步抵达终项。 -/
 open Dialectic
 
-theorem homogeneousAlone :
-    ∃ (spaceTime : Bool → Prop) (back : Bool → Bool → Prop),
-      spaceTime false ∧ (∃ y, back false y) ∧
-      (∀ x y, spaceTime x → back x y → spaceTime y) ∧
-      (∀ y, back false y → Unconditioned back y) ∧
-      ∃ y, KrV.Steps back false 1 y ∧ Unconditioned back y := by
-  let b := fun x y : Bool => x = false ∧ y = true
-  have stop : ∀ y, b false y → Unconditioned b y :=
-    fun _ h ⟨_,k,_⟩ => Bool.noConfusion (h.2.symm.trans k)
-  exact ⟨fun _ => True,b,True.intro,⟨true,rfl,rfl⟩,fun _ _ _ _ => True.intro,stop,
-    true,.more .beginAt ⟨rfl,rfl⟩,stop _ ⟨rfl,rfl⟩⟩
+/-- AA V 107. The range of the series is restricted to appearances. -/
+theorem theUnconditionedAndTheSeries :
+    ∀ (X : Type) (memberOfSeries appearance conditioned unconditioned : X → Prop), (∀ (x : X),
+      (memberOfSeries x) → (appearance x)) → (∀ (x : X), (appearance x) → (conditioned x)) → (∀ (x
+      : X), (conditioned x) → ¬unconditioned x) → ¬(∃ (x : X), (memberOfSeries x) ∧ (unconditioned
+      x)) := by
+  intro X memberOfSeries appearance conditioned unconditioned appears needs excludes ex
+  obtain ⟨x,a,d⟩ := ex
+  exact excludes x (needs x (appears x a)) d
 
 /- 若添第 187、192 页的全称限制，任何已给起点都能给出一个
 仍有条件的条件，因而排除上一读法。未以推论裁定排印的原委。 -/
@@ -8106,21 +7770,15 @@ theorem continuedDependence {X : Type} (s : X → Prop) (b : X → X → Prop)
   exact ⟨⟨y,z,h,k,same _ _ (same _ _ given h) k⟩,fun t => t y h ⟨z,k⟩,
     (seriesOfAppearances s b x given same all).2⟩
 
-/- 第 238 页，手边本影像 244。mittelbar 为排字，改读 unmittelbar
-出自 Hartenstein。左栏 nicht 的插入线在 zwar 和 das 之间。第 241 页
-有 unmittelbar，第 242–243 页则准许承认对象而拒绝扩大思辨。
-在有德福配称与失配两种理论设想的旧模型中，实践要求有实质内容，
-并未使思辨独立地确立这项要求，更未决定对象的一项可变内在属性。 -/
-theorem practicalAccession :
-    Need possibleOrders distribution.throughAuthor ∧
-    (∃ w, possibleOrders.speculative w ∧ distribution.throughAuthor w) ∧
-    ¬ Primacy.Established possibleOrders distribution.throughAuthor ∧
-    ¬ KrV.Settled (fun u v : Bool × Bool => possibleOrders.admissible u.1 ∧ u.1 = v.1)
-      (fun w => w.2 = true) := by
-  have need := (postulates highestModel (fun _ _ => True.intro)).2.1
-  exact ⟨need,primacy need,fun est => Bool.noConfusion (est false True.intro),
-    (UseOfIdeas.noAddedDescription possibleOrders distribution.throughAuthor need
-      (fun b => b = true) true false rfl Bool.noConfusion).2.2.2⟩
+/-- AA V 134–135. The restriction concerns what the postulate licenses on its own. -/
+theorem practicalExtension :
+    ∀ (X : Type) (practicalPostulate acknowledgedObject licensesTheoreticalSynthesis : X → Prop),
+      (∀ (x : X), (practicalPostulate x) → (acknowledgedObject x)) → (∀ (x : X),
+      (practicalPostulate x) → ¬licensesTheoreticalSynthesis x) → (∃ (x : X), (practicalPostulate
+      x)) → ∃ (x : X), (acknowledgedObject x) ∧ ¬licensesTheoreticalSynthesis x := by
+  intro X practicalPostulate acknowledgedObject licensesTheoreticalSynthesis object scope ex
+  obtain ⟨x,a⟩ := ex
+  exact ⟨x,object x a,scope x a⟩
 
 end PhilosophyLean.KantCritiques.KpV.Witnesses
 
@@ -8146,45 +7804,26 @@ theorem recurringInducement (acts : Nat → Deed) (atStage : Nat → Prop)
   obtain ⟨j,later,active⟩ := again i
   exact noVirtueFromHappiness (prompt j active) (steady j later)
 
-/- 第 271 页的 Gängelband。给定起初确有若干次靠私利守律的共同
-经历。外在表现始终相同。一个历程后来改换根据，另一个始终靠私利。
-该构造不声称这样的转变能靠某种教材自动实现。 -/
+/- 判断练习中用下列两项分别表示出于法则和出于求利的合规行动。 -/
 def forDuty : Deed := ⟨True,fun g => g = .form,.form,rfl⟩
 def forAdvantage : Deed := ⟨True,fun g => g = .matter,.matter,rfl⟩
 
-def changeAt (i n : Nat) : Deed := if n < i then forAdvantage else forDuty
+/-- AA V 152. The initial use of advantage is restricted to the educational situation Kant
+describes. -/
+theorem preliminaryGuidance :
+    ∀ (X : Type) (preliminaryAppeal usesAdvantage finalMoralIncentive : X → Prop), (∀ (x : X),
+      (preliminaryAppeal x) → (usesAdvantage x)) → (∀ (x : X), (usesAdvantage x) →
+      ¬finalMoralIncentive x) → ∀ (x : X), (preliminaryAppeal x) → ¬finalMoralIncentive x := by
+  intro X preliminaryAppeal usesAdvantage finalMoralIncentive appeal limit x a
+  exact limit x (appeal x a)
 
-theorem turningPoint (i k : Nat) : SteadyFrom (changeAt i) k ↔ i ≤ k := by
-  constructor
-  · intro steady
-    apply (Nat.lt_or_ge k i).resolve_left
-    intro earlier
-    have h := steady k (Nat.le_refl _)
-    unfold changeAt at h
-    rw [if_pos earlier] at h
-    exact noVirtueFromHappiness (x := forAdvantage) rfl h
-  · intro later n h
-    unfold changeAt
-    rw [if_neg (Nat.not_lt_of_ge (Nat.le_trans later h))]
-    exact ⟨True.intro,fun _ => Iff.rfl⟩
-
-theorem preparation (i : Nat) :
-    ∃ a b : Nat → Deed, (∀ n, n < i+1 → a n = b n ∧ HappinessMotive (a n)) ∧
-      (∀ n, (a n).conforms ∧ (b n).conforms) ∧
-      SteadyFrom a (i+1) ∧ ¬ ∃ k, SteadyFrom b k := by
-  let b := fun _ : Nat => forAdvantage
-  refine ⟨changeAt (i+1),b,?_,?_,(turningPoint _ _).mpr (Nat.le_refl _),
-    recurringInducement b (fun _ => True) (fun _ _ => rfl)
-      (fun k => ⟨k,Nat.le_refl _,True.intro⟩)⟩
-  · intro n h
-    unfold changeAt
-    rw [if_pos h]
-    exact ⟨rfl,rfl⟩
-  · intro n
-    unfold changeAt
-    cases Nat.lt_or_ge n (i+1) with
-    | inl h => rw [if_pos h]; exact ⟨True.intro,True.intro⟩
-    | inr h => rw [if_neg (Nat.not_lt_of_ge h)]; exact ⟨True.intro,True.intro⟩
+/-- AA V 152–153. The necessity of this incentive is Kant’s assertion in this passage. -/
+theorem durationInFollowingMaxims :
+    ∀ (X : Type) (lastingAndExact pureMoralInterest merelyByGain : X → Prop), (∀ (x : X),
+      (lastingAndExact x) → (pureMoralInterest x)) → (∀ (x : X), (merelyByGain x) →
+      ¬pureMoralInterest x) → ∀ (x : X), (merelyByGain x) → ¬lastingAndExact x := by
+  intro X lastingAndExact pureMoralInterest merelyByGain durable gain x c a
+  exact gain x c (durable x a)
 
 /- 第 270、272 页。能否构成道德价值和哪种呈现更能促成合规，是
 两个问题。保留纯粹根据下合规时有价值、私利根据下合规时无价值，
@@ -8210,63 +7849,24 @@ theorem worthAndEfficacy {X : Type} (law gain : X → Bool) :
     change Ground.matter = (if gain x then Ground.matter else Ground.matter)
     cases gain x <;> exact rfl
 
-theorem noComparativePrediction :
-    ∃ law gain : Bool → Bool,
-      (∃ x, Worth (response law .form x)) ∧
-      (∀ x, ¬ Worth (response gain .matter x)) ∧
-      (∀ x, (response gain .matter x).conforms) ∧
-      ¬ (∀ x, (response gain .matter x).conforms → (response law .form x).conforms) := by
-  let gain := fun _ : Bool => true
-  have h := worthAndEfficacy id gain
-  exact ⟨id,gain,⟨true,(h.1 _).mpr rfl⟩,h.2.1,fun _ => rfl,
-    fun f => Bool.noConfusion (h.2.2.mp f false rfl)⟩
+/-- AA V 152–153. Kant restricts the evidence because the proposed method had yet to be put
+into practice. -/
+theorem evidenceOfReceptivity :
+    ∀ (X : Type) (observation showsReceptivity provesImprovement : X → Prop), (∀ (x : X),
+      (observation x) → (showsReceptivity x)) → (∀ (x : X), (observation x) → ¬provesImprovement
+      x) → (∃ (x : X), (observation x)) → ∃ (x : X), (showsReceptivity x) ∧ ¬provesImprovement x := by
+  intro X observation showsReceptivity provesImprovement feeling scope ex
+  obtain ⟨x,a⟩ := ex
+  exact ⟨x,feeling x a,scope x a⟩
 
-/- 第 272–276、284–286 页。给旁观者一列已经说明决定根据的传记
-练习。甚至每次都能正确评价、喜欢判断，且已有任意有限次本人尽责，
-仍推不出他以后都出于义务。以下比单有感受性给了更多观察材料。
-两条行动史还共享合规性，区别发生在观察期限之后的动机。 -/
-structure Pupil (X : Type) where
-  approves : X → Prop
-  enjoysJudging : Prop
-  practice : Nat → Deed
-
-def Evidence {X : Type} (i : Nat) (a b : Pupil X) :=
-  (∀ x, a.approves x ↔ b.approves x) ∧ (a.enjoysJudging ↔ b.enjoysJudging) ∧
-  (∀ n, n < i → a.practice n = b.practice n) ∧
-  (∀ n, (a.practice n).conforms ↔ (b.practice n).conforms)
-
-def Trained {X : Type} (cases : X → Deed) (p : Pupil X) :=
-  p.enjoysJudging ∧ ∀ x, p.approves x ↔ Worth (cases x)
-
-theorem receptivityLimit {X : Type} (cases : X → Deed) (i : Nat) :
-    ∃ a b : Pupil X, Trained cases a ∧ Trained cases b ∧ Evidence i a b ∧
-      (∀ n, n < i → Worth (b.practice n)) ∧ SteadyFrom a.practice 0 ∧
-      (¬ ∃ k, SteadyFrom b.practice k) ∧
-      ¬ KrV.Settled (Evidence (X := X) i) (fun p => ∃ k, SteadyFrom p.practice k) := by
-  let a : Pupil X := ⟨fun x => Worth (cases x),True,fun _ => forDuty⟩
-  let b : Pupil X := ⟨a.approves,True,fun n => if n < i then forDuty else forAdvantage⟩
-  have first : ∀ n, n < i → a.practice n = b.practice n := by
-    intro n earlier
-    exact (if_pos earlier).symm
-  have same : Evidence i a b := by
-    refine ⟨fun _ => Iff.rfl,Iff.rfl,first,?_⟩
-    intro n
-    change forDuty.conforms ↔ (if n < i then forDuty else forAdvantage).conforms
-    cases Nat.lt_or_ge n i with
-    | inl h => rw [if_pos h]
-    | inr h => rw [if_neg (Nat.not_lt_of_ge h)]; exact Iff.rfl
-  have full : SteadyFrom a.practice 0 := fun _ _ => ⟨True.intro,fun _ => Iff.rfl⟩
-  have fails : ¬ ∃ k, SteadyFrom b.practice k := by
-    apply recurringInducement _ (fun n => i ≤ n)
-    · intro n later
-      change HappinessMotive (if n < i then forDuty else forAdvantage)
-      rw [if_neg (Nat.not_lt_of_ge later)]
-      exact rfl
-    · intro k
-      exact ⟨i + k,Nat.le_add_left _ _,Nat.le_add_right _ _⟩
-  exact ⟨a,b,⟨True.intro,fun _ => Iff.rfl⟩,⟨True.intro,fun _ => Iff.rfl⟩,same,
-    fun n h => first n h ▸ full n (Nat.zero_le n),full,fails,
-    KrV.separates same ⟨0,full⟩ fails⟩
+/-- AA V 154. The conclusion concerns the educator’s expectation. -/
+theorem repeatedExerciseOfJudgment :
+    ∀ (X : Type) (exercise distinguishesPurity groundsHopeOfLastingImpression : X → Prop), (∀ (x :
+      X), (exercise x) → (distinguishesPurity x)) → (∀ (x : X), (exercise x) →
+      (distinguishesPurity x) → (groundsHopeOfLastingImpression x)) → ∀ (x : X), (exercise x) →
+      (groundsHopeOfLastingImpression x) := by
+  intro X exercise distinguishesPurity groundsHopeOfLastingImpression discern hope x a
+  exact hope x a (discern x a)
 
 /- 第 280–281 页。每次非常努力若都只靠眼下的激动，且这次激动
 终于平息，就没有任何起点可以保证其后每逢考验都有行动。
@@ -8317,103 +7917,39 @@ theorem testOfPurity (readAs : X → Deed) (requires : X → I → Prop) (lost :
     exact clear i req gone
   · exact fun no i req _ => no (stake x i req)
 
-/- 第 277–278 页。就叙事列出礼物、地位、友情、遗产、权势者的
-庇护、自由、生命和家人免于窘迫，另设未明说的自我赞赏为反例。
-把每项当作一个独立解释是为检验排除范围，未把同情本身贬为私利。 -/
-inductive Interest where
-  | gift | rank | friendship | inheritance | security | liberty | life | family | selfPraise
+/-- AA V 155–156. The claim concerns the inducements in the opening part of the story. -/
+theorem theOfferOfGiftsOrRank :
+    ∀ (X : Type) (offered giftOrRank refused takenForGain : X → Prop), (∀ (x : X), (offered x) →
+      (giftOrRank x) → (refused x)) → (∀ (x : X), (refused x) → ¬takenForGain x) → (∃ (x : X),
+      (offered x) ∧ (giftOrRank x)) → ∃ (x : X), (refused x) ∧ ¬takenForGain x := by
+  intro X offered giftOrRank refused takenForGain refusal rejects ex
+  obtain ⟨x,a,b⟩ := ex
+  have c := refusal x a b
+  exact ⟨x,c,rejects x c⟩
 
-def declined : Interest → Prop
-  | .gift | .rank => True
-  | _ => False
+/-- AA V 156. Kant retains the man’s susceptibility to distress in the description of his
+resolve. -/
+theorem remainingTrueToTheResolution :
+    ∀ (familyPleads feelsDistress keepsResolution givesIn : Prop), (keepsResolution → ¬givesIn) →
+      familyPleads → feelsDistress → keepsResolution → familyPleads ∧ feelsDistress ∧ ¬givesIn := by
+  intro familyPleads feelsDistress keepsResolution givesIn steadfast family pain firm
+  exact ⟨family,pain,steadfast firm⟩
 
-def endangered : Interest → Prop
-  | .friendship | .inheritance | .security | .liberty | .life | .family => True
-  | _ => False
+/-- AA V 155–156. The parenthesis limits the object of the wish. The response is the one Kant
+anticipates. -/
+theorem theChildsResponse :
+    ∀ (reveres wishesToBeLikeHim wishesForHisPlight : Prop), reveres → wishesToBeLikeHim →
+      (¬wishesForHisPlight) → reveres ∧ wishesToBeLikeHim ∧ ¬wishesForHisPlight := by
+  intro reveres wishesToBeLikeHim wishesForHisPlight honour wish limit
+  exact ⟨honour,wish,limit⟩
 
-def named (i : Interest) := declined i ∨ endangered i
-
-def singleStake (x : Option Interest) (i : Interest) := x = some i
-
-def refusal : Option Interest → Deed
-  | none => Education.forDuty
-  | some _ => Education.forAdvantage
-
-theorem remainingExplanation :
-    (∀ i, named i ↔ i ≠ .selfPraise) ∧
-    Survives singleStake declined (some .liberty) ∧
-    ¬ Survives singleStake named (some .liberty) ∧
-    Survives singleStake named (some .selfPraise) ∧
-    Survives singleStake named none ∧
-    ¬ KrV.Settled (fun x y => (refusal x).conforms = (refusal y).conforms ∧
-      (Survives singleStake named x ↔ Survives singleStake named y))
-      (fun x => Worth (refusal x)) := by
-  have listed : ∀ i, named i ↔ i ≠ .selfPraise := by
-    intro i
-    cases i <;> simp only [named,declined,endangered] <;>
-      first
-      | exact ⟨fun _ => Interest.noConfusion,fun _ => Or.inl True.intro⟩
-      | exact ⟨fun _ => Interest.noConfusion,fun _ => Or.inr True.intro⟩
-      | exact ⟨fun t => False.elim (t.elim id id),fun h => False.elim (h rfl)⟩
-  have free : Survives singleStake named none :=
-    fun _ h => Option.noConfusion h
-  have hidden : Survives singleStake named (some .selfPraise) :=
-    fun i h n => (listed i).mp n (Option.some.inj h).symm
-  refine ⟨listed,?_,?_,hidden,free,KrV.separates (u := none) (v := some .selfPraise)
-    ⟨rfl,⟨fun _ => hidden,fun _ => free⟩⟩ ⟨True.intro,fun _ => Iff.rfl⟩
-    (noVirtueFromHappiness rfl)⟩
-  · intro i h
-    have e : Interest.liberty = i := Option.some.inj h
-    exact e ▸ (show ¬ declined .liberty from id)
-  · exact fun h => h .liberty rfl (Or.inr True.intro)
-
-/- 若把自我赞赏也排除，这份列举中只留下出于义务的解释。
-这里的穷尽性只属于定义的候选表。 -/
-theorem allStakesRemoved (x : Option Interest) :
-    Survives singleStake (fun _ => True) x ↔ Worth (refusal x) := by
-  apply testOfPurity
-  · intro y
-    cases y <;> exact True.intro
-  · intro y i h
-    change y = some i at h
-    rw [h]
-    exact rfl
-  · intro y h
-    cases y with
-    | none => exact Ground.noConfusion h
-    | some i => exact ⟨i,rfl,True.intro⟩
-
-/- 第 278–279 页。听者由赞许转至钦佩、惊异、敬仰。以自然数
-只标同一听者反应的序位。故事越往后，牺牲越大，同时解释越纯。
-两列反应对所有同步变化都一致，在固定牺牲只改呈现时却给出相反
-的判定结果。模型不把较高成本本身当作更高道德价值的判准。 -/
-def StrongerByPurity (r : Nat → Nat → Nat) :=
-  ∀ cost i, r cost i < r cost (i+1)
-
-theorem increasingAdmiration :
-    ∃ p q : Nat → Nat → Nat, (∀ n, p n n = q n n) ∧
-      (∀ n, p n n < p (n+1) (n+1)) ∧ (∀ n, q n n < q (n+1) (n+1)) ∧
-      StrongerByPurity p ∧ ¬ StrongerByPurity q ∧
-      ¬ KrV.Settled (fun a b => ∀ n, a n n = b n n) StrongerByPurity := by
-  let p := fun _ i : Nat => i
-  let q := fun c _ : Nat => c
-  have pos : StrongerByPurity p := fun _ i => Nat.lt_succ_self i
-  have neg : ¬ StrongerByPurity q := fun h => Nat.lt_irrefl 0 (h 0 0)
-  exact ⟨p,q,fun _ => rfl,fun _ => Nat.lt_succ_self _,fun _ => Nat.lt_succ_self _,
-    pos,neg,KrV.separates (u := p) (v := q) (fun _ => rfl) pos neg⟩
-
-/- 第 279 页回看第 132–134 页。同一组可受法则影响的场合中，
-若某些原有阻力消失而没有新增阻力，并出现先前未起作用的场合，
-能反推至少一项被除去的因素在此处确为阻力。要把责任归给特定
-因素，还需独立标出这个变化仅由哪一项引起。 -/
-theorem identifyImpediment (law before after mixed : X → Prop)
-    (less : ∀ x, after x → before x)
-    (classify : ∀ x, before x ∨ ¬ before x)
-    (isolate : ∀ x, before x → ¬ after x → mixed x)
-    (gain : ∃ x, Incentive.Unblocked law after x ∧ ¬ Incentive.Unblocked law before x) :
-    ∃ x, law x ∧ mixed x ∧ before x ∧ ¬ after x := by
-  obtain ⟨x,h,b,a⟩ := (Incentive.removal law before after less classify).2.mp gain
-  exact ⟨x,h,isolate x b a,b,a⟩
+/-- AA V 156. The effect is that of the moral law on the heart. -/
+theorem removingAdmixturesOfHappiness :
+    ∀ (X : Type) (motiveOfHappiness removalStrengthens obstacle : X → Prop), (∀ (x : X),
+      (motiveOfHappiness x) → (removalStrengthens x)) → (∀ (x : X), (removalStrengthens x) →
+      (obstacle x)) → ∀ (x : X), (motiveOfHappiness x) → (obstacle x) := by
+  intro X motiveOfHappiness removalStrengthens obstacle effect criterion x a
+  exact criterion x (effect x a)
 
 end PhilosophyLean.KantCritiques.KpV.Examples
 
@@ -8476,32 +8012,14 @@ theorem scopeOfFirstQuestion (c : Case D X) :
   · rintro ⟨d,g,_,x,yes,no⟩
     exact ⟨x,d,yes,g,no⟩
 
-/- 情形示例。两人之一有归还请求权，另一人有需要。同一份财物
-只能用于其一。把归还认作此时的确定要求，不能据此取消援助作为
-义务根据的地位。例中的资源冲突和优先关系由重建者给出，不能
-扩展为一切需要和一切权利的固定排序。 -/
-inductive Claim where
-  | need | right
-
-def repayment : Case Claim Claim where
-  ground := fun _ => True
-  binding := fun d => d = .right
-  concerned := fun _ _ => True.intro
-  fulfills := fun d act => act = d
-
-theorem oneResource :
-    (∀ d, repayment.ground d) ∧
-    (∀ act, Meets repayment act ↔ act = .right) ∧
-    ¬ (∃ act, MeetsAllGrounds repayment act) ∧
-    ¬ repayment.binding .need := by
-  have right : ∀ act, Meets repayment act ↔ act = .right := by
-    intro act
-    exact ⟨fun h => h .right rfl,fun h _ b => h.trans (Eq.symm b)⟩
-  have no : ¬ ∃ a, MeetsAllGrounds repayment a := by
-    rintro ⟨a,h⟩
-    exact Claim.noConfusion ((h .need True.intro).symm.trans
-      ((right a).mp ((scopeOfFirstQuestion repayment).1 a h)))
-  exact ⟨fun _ => True.intro,right,no,Claim.noConfusion⟩
+/-- AA V 159. The example concerns the grounds that coincide in one action. -/
+theorem needAndRightInOneAction :
+    ∀ (Act : Type) (fromNeed fromRight ground binding : Act → Prop), (∀ (x : Act), (fromNeed x) →
+      (ground x)) → (∀ (x : Act), (fromRight x) → (binding x)) → (∃ (x : Act), (fromNeed x) ∧
+      (fromRight x)) → ∃ (x : Act), (ground x) ∧ (binding x) := by
+  intro Act fromNeed fromRight ground binding need right ex
+  obtain ⟨x,n,r⟩ := ex
+  exact ⟨x,need x n,right x r⟩
 
 /- 第一项练习的第二问。即使所有相关义务及每项履行事实已明，
 要确定意向的价值，仍须看哪些根据起决定作用。沿用既有二分，
@@ -8552,31 +8070,13 @@ theorem negativePerfection (d : Deliberation I) (covers : AdequateList d) :
   exact ⟨e,⟨fun h => ⟨h.1,e.mpr ((reciprocal d.act.determined).mp h.2)⟩,
     fun h => ⟨h.1,(reciprocal d.act.determined).mpr (e.mp h.2)⟩⟩⟩
 
-/- 第 287 页，独自知道自己理亏，主动承认并提出补偿。用同一种
-外在答复构造两种动机说明，三项实际阻力全都保留。没有以旁人不知
-情作为唯一证据。第二项的清单故意漏掉另一个可能的质料动机。 -/
-inductive Objection where
-  | vanity | selfInterest | aversion
-
-def admission (m : Deed) : Deliberation Objection where
-  act := m
-  felt := fun _ => True
-  decides := fun _ => False
-  feltIfDecisive := fun _ _ => True.intro
-  classified := fun _ f => False.elim f
-
-theorem reparation :
-    ∃ a b : Deliberation Objection,
-      (∀ i, a.felt i ∧ b.felt i) ∧ Withstands a ∧ Withstands b ∧
-      a.act.conforms ∧ b.act.conforms ∧ AdequateList a ∧ ¬ AdequateList b ∧
-      Worth a.act ∧ ¬ Worth b.act := by
-  let a := admission Education.forDuty
-  let b := admission Education.forAdvantage
-  have covers : AdequateList a := fun h => Ground.noConfusion h
-  have ab : Withstands a := fun _ _ => id
-  exact ⟨a,b,fun _ => ⟨True.intro,True.intro⟩,ab,fun _ _ => id,True.intro,True.intro,
-    covers,fun complete => (complete rfl).elim (fun _ h => h),
-    (negativePerfection a covers).2.mpr ⟨True.intro,ab⟩,noVirtueFromHappiness rfl⟩
+/-- AA V 161. The modality concerns what the agent can do. -/
+theorem acknowledgementAndReparation :
+    ∀ (resistance canOvercome canAcknowledge canOfferReparation : Prop), (canOvercome →
+      canAcknowledge ∧ canOfferReparation) → resistance → canOvercome → resistance ∧
+      canAcknowledge ∧ canOfferReparation := by
+  intro resistance canOvercome canAcknowledge canOfferReparation respond resistance1 overcome
+  exact ⟨resistance1,respond overcome⟩
 
 /- 第 287–288 页。自重作为守卫。若每个决定性的私利都能在自审
 时被认出，且主体拒绝他如此认出的动机，保存下来的合规行动才
@@ -8597,138 +8097,73 @@ namespace PhilosophyLean.KantCritiques.KpV.Conclusion
 
 variable {X I : Type}
 
-/- 第 288–290 页。星空与法则都同对自身存在的意识相联。把
-「一个人在外部世界的位置」和「他作为法则主体的地位」分别
-置于可变的自然关系与普遍效力之下。并不以数字衡量人的价值。
-若某一自然位置随情形改变，无论该位置有多常见，都不能把它
-同在各该情形下必然适用的法则互换。模型不推出敬畏这种感受。 -/
-theorem differentRelations {A : Type} (l : Legislation A I) (law : Universal l.valid)
-    (a : A) (situation : I → Prop) (actual : ∃ i, situation i)
-    (otherwise : ∃ j, ¬ situation j) :
-    (∃ i, situation i ∧ l.valid a i) ∧ (∃ j, ¬ situation j ∧ l.valid a j) ∧
-    ¬ (∀ i, l.valid a i ↔ situation i) ∧ Independent l.determines := by
-  obtain ⟨i,p⟩ := actual
-  obtain ⟨j,h⟩ := otherwise
-  exact ⟨⟨i,p,law a i⟩,⟨j,h,law a j⟩,
-    fun e => h ((e j).mp (law a j)),(autonomy l law).2⟩
+/-- AA V 161–162. The first person remains the same throughout the conclusion. -/
+theorem theStarryHeavensAndPersonality :
+    ∀ (seesStars awareOfLaw sensiblePosition intelligibleConnection : Prop), (seesStars →
+      sensiblePosition) → (awareOfLaw → intelligibleConnection) → seesStars → awareOfLaw →
+      sensiblePosition ∧ intelligibleConnection := by
+  intro seesStars awareOfLaw sensiblePosition intelligibleConnection stars law a b
+  exact ⟨stars a,law b⟩
 
-/- 回看第 219–223 页。法则的要求不限于这个生命时段，与一个人
-已被证明能在任意将来时点继续存在有别。用两个不同的存在历程
-保留完全相同的无界要求，再说明要调用从前的持续推论还需哪一步。
-只把要求看成适用于任一给定阶段的条件命题，不声称死者仍负义务。 -/
-theorem unlimitedDemand (limit : Nat) :
-    ∃ (applies : Nat → Prop) (life : Progress Bool),
-      (∀ m, ∃ n, m < n ∧ applies n) ∧
-      (∀ w n, life.live w n → applies n) ∧
-      (∀ w n, n ≤ limit → life.live w n) ∧
-      Continuance life true ∧ ¬ Continuance life false ∧ ¬ Pursuit life false ∧
-      ¬ KrV.Settled (fun u v => ∀ n, n ≤ limit → (life.live u n ↔ life.live v n))
-        (Continuance life) := by
-  let r : Progress Bool :=
-    ⟨fun w n => n ≤ limit ∨ w = true,fun _ _ => False,fun _ _ _ => id⟩
-  have finite : ∀ w n, n ≤ limit → r.live w n := fun _ _ h => Or.inl h
-  have yes : Continuance r true := fun _ => Or.inr rfl
-  have no : ¬ Continuance r false :=
-    fun all => (all (limit+1)).elim
-      (fun h => Nat.not_lt_of_ge h (Nat.lt_succ_self _)) Bool.noConfusion
-  exact ⟨fun _ => True,r,fun m => ⟨m+1,Nat.lt_succ_self _,True.intro⟩,fun _ _ _ =>
-    True.intro,finite,yes,no,fun h => no (endless h),KrV.separates
-      (fun n h => ⟨fun _ => finite false n h,fun _ => finite true n h⟩) yes no⟩
+/-- AA V 162. The predicate belongs to the scope of vocation. No temporal sequence is
+introduced. -/
+theorem theVocationDisclosedByTheLaw :
+    ∀ (vocationExtendsBeyondLife confinedToThisLife lawDisclosesVocation : Prop),
+      (vocationExtendsBeyondLife → ¬confinedToThisLife) → lawDisclosesVocation →
+      vocationExtendsBeyondLife → lawDisclosesVocation ∧ ¬confinedToThisLife := by
+  intro vocationExtendsBeyondLife confinedToThisLife lawDisclosesVocation beyond law vocation
+  exact ⟨law,beyond vocation⟩
 
-/- 第 290–292 页。康德用化学的分离作比喻，要求在通常判断中
-反复试验。以下是检验「各自能做什么」的一个重建。r、e 两处
-只记题材是否分别凸显义务和经验利害，取值 false 不是使理性
-失去效力。四种安排不假定二者之和，也不假定实际可以独立操纵。
-判词只取某一项给定的反应（如赞同行动），不兼指内心的根据。 -/
-structure Presentation where
-  rational : Bool
-  empirical : Bool
+/-- AA V 163. The cited examples belong to the discussion of astronomy. -/
+theorem analysisOfMotion :
+    ∀ (X : Type) (motionStudied analyzedIntoForces treatedMathematically : X → Prop), (∀ (x : X),
+      (motionStudied x) → (analyzedIntoForces x)) → (∀ (x : X), (motionStudied x) →
+      (treatedMathematically x)) → (∃ (x : X), (motionStudied x)) → ∃ (x : X), (analyzedIntoForces
+      x) ∧ (treatedMathematically x) := by
+  intro X motionStudied analyzedIntoForces treatedMathematically analysis math ex
+  obtain ⟨x,a⟩ := ex
+  exact ⟨x,analysis x a,math x a⟩
 
-def SameAnswers (schedule : I → Presentation) (a b : Presentation → Prop) :=
-  ∀ i, a (schedule i) ↔ b (schedule i)
+/-- AA V 163. The proposed analysis takes its material from ordinary moral judgment. -/
+theorem moralJudgmentsAvailableForAnalysis :
+    ∀ (X : Type) (exampleAtHand moralJudgment availableForAnalysis : X → Prop), (∀ (x : X),
+      (exampleAtHand x) → (moralJudgment x)) → (∀ (x : X), (moralJudgment x) →
+      (availableForAnalysis x)) → (∃ (x : X), (exampleAtHand x)) → ∃ (x : X), (moralJudgment x) ∧
+      (availableForAnalysis x) := by
+  intro X exampleAtHand moralJudgment availableForAnalysis moral analysis ex
+  obtain ⟨x,h⟩ := ex
+  have b := moral x h
+  exact ⟨x,b,analysis x b⟩
 
-def Tells (schedule : I → Presentation) (target : Presentation) :=
-  KrV.Settled (SameAnswers schedule) (fun v => v target)
+/-- AA V 163. Success is conditional. The proposal concerns repeated trials on common human
+understanding. -/
+theorem separatingEmpiricalAndRationalElements :
+    ∀ (X : Type) (successfulSeparation empiricalContributionKnown rationalContributionKnown : X →
+      Prop), (∀ (x : X), (successfulSeparation x) → (empiricalContributionKnown x)) → (∀ (x : X),
+      (successfulSeparation x) → (rationalContributionKnown x)) → (∃ (x : X),
+      (successfulSeparation x)) → ∃ (x : X), (empiricalContributionKnown x) ∧
+      (rationalContributionKnown x) := by
+  intro X successfulSeparation empiricalContributionKnown rationalContributionKnown experience reason ex
+  obtain ⟨x,h⟩ := ex
+  exact ⟨x,experience x h,reason x h⟩
 
-/- 对没有额外规律限制的一切反应来说，练习题能确定某反应，当且
-仅当这个条件真出现过。反向证明用「至少有一题按此安排」构造
-另一种反应函数，不须把没有见到偷换成已经证明不会发生。 -/
-theorem whatTrialsDetermine (schedule : I → Presentation) (target : Presentation) :
-    Tells schedule target ↔ ∃ i, schedule i = target := by
-  constructor
-  · intro know
-    exact know (fun _ => True) (fun c => ∃ i, schedule i = c)
-      (fun i => ⟨fun _ => ⟨i,rfl⟩,fun _ => True.intro⟩) True.intro
-  · rintro ⟨i,e⟩ a b same h
-    exact e ▸ ((same i).mp (e.symm ▸ h))
+/-- AA V 163. The claim states a possibility of prevention. Kant compares baseless promises to
+those of seekers after the philosopher’s stone. -/
+theorem methodAndThePreventionOfError :
+    ∀ (discerned canPreventRawError canPreventSpeculativePromises : Prop), (discerned →
+      canPreventRawError) → (discerned → canPreventSpeculativePromises) → discerned →
+      canPreventRawError ∧ canPreventSpeculativePromises := by
+  intro discerned canPreventRawError canPreventSpeculativePromises first second h
+  exact ⟨first h,second h⟩
 
-def aloneR : Presentation := ⟨true,false⟩
-def aloneE : Presentation := ⟨false,true⟩
-def together : Presentation := ⟨true,true⟩
-def neither : Presentation := ⟨false,false⟩
-
-theorem separateTrials (schedule : I → Presentation) :
-    (Tells schedule aloneR ∧ Tells schedule aloneE) ↔
-      (∃ i, schedule i = aloneR) ∧ (∃ j, schedule j = aloneE) ∧
-        (∀ i j, schedule i = aloneR → schedule j = aloneE → i ≠ j) := by
-  constructor
-  · rintro ⟨a,b⟩
-    refine ⟨(whatTrialsDetermine _ _).mp a,(whatTrialsDetermine _ _).mp b,?_⟩
-    intro i j r e same
-    have wrong := r.symm.trans ((congrArg schedule same).trans e)
-    exact Bool.noConfusion (congrArg Presentation.rational wrong)
-  · exact fun h => ⟨(whatTrialsDetermine _ _).mpr h.1,(whatTrialsDetermine _ _).mpr h.2.1⟩
-
-/- 同现和同缺的情形可重复任意多次。两个解释都同意所有这些
-判词，即使对同现给肯定、对同缺给否定，它们也可在单独出现
-时反向判断。把试验延长到所有自然数编号仍然无补。 -/
-theorem repetitionWithoutSeparation (schedule : Nat → Presentation)
-    (paired : ∀ i, (schedule i).rational = (schedule i).empirical) :
-    (∃ a b, SameAnswers schedule a b ∧ a together ∧ b together ∧
-      ¬ a neither ∧ ¬ b neither ∧ a aloneR ∧ ¬ b aloneR ∧ b aloneE ∧ ¬ a aloneE) ∧
-    ¬ Tells schedule aloneR ∧ ¬ Tells schedule aloneE := by
-  let a := fun x : Presentation => x.rational = true
-  let b := fun x : Presentation => x.empirical = true
-  have agree : SameAnswers schedule a b := fun i =>
-    ⟨fun h => (paired i).symm.trans h,fun h => (paired i).trans h⟩
-  exact ⟨⟨a,b,agree,rfl,rfl,Bool.noConfusion,Bool.noConfusion,rfl,Bool.noConfusion,
-    rfl,Bool.noConfusion⟩,fun h => Bool.noConfusion (h a b agree rfl),
-    fun h => Bool.noConfusion (h b a (fun i => (agree i).symm) rfl)⟩
-
-/- 反方向也须检验。不另给二者怎样互相作用的条件时，分离
-所得仍不决定二者合在一起会怎样。这里保留两种单独呈现和都
-不凸显这三种观察。 -/
-def isolated : Option Bool → Presentation
-  | none => neither
-  | some false => aloneE
-  | some true => aloneR
-
-theorem separateNotCombined :
-    Tells isolated aloneR ∧ Tells isolated aloneE ∧ Tells isolated neither ∧
-    ¬ Tells isolated together := by
-  refine ⟨(whatTrialsDetermine _ _).mpr ⟨some true,rfl⟩,
-    (whatTrialsDetermine _ _).mpr ⟨some false,rfl⟩,
-    (whatTrialsDetermine _ _).mpr ⟨none,rfl⟩,?_⟩
-  intro h
-  obtain ⟨i,e⟩ := (whatTrialsDetermine _ _).mp h
-  cases i with
-  | none => exact Bool.noConfusion (congrArg Presentation.rational e)
-  | some b =>
-    cases b with
-    | false => exact Bool.noConfusion (congrArg Presentation.rational e)
-    | true => exact Bool.noConfusion (congrArg Presentation.empirical e)
-
-/- 第 291–292 页回扣第 272、285–286 页。即使每种题材都能
-分别给出判词，也未越过从评价到行动的界限。把前面两项检验接合，
-说明分辨材料的充分性与教育有效性的证据要求不同。 -/
-theorem completeJudgments (cases : Presentation → Deed) (n : Nat) :
-    (∀ target, Tells (fun x => x) target) ∧
-    (∃ a b : Education.Pupil Presentation,
-      Education.Trained cases a ∧ Education.Trained cases b ∧
-      Education.Evidence n a b ∧ Education.SteadyFrom a.practice 0 ∧
-      ¬ ∃ k, Education.SteadyFrom b.practice k) := by
-  obtain ⟨a,b,u,v,h,_,good,bad,_⟩ := Education.receptivityLimit cases n
-  exact ⟨fun t => (whatTrialsDetermine _ t).mpr ⟨t,rfl⟩,a,b,u,v,h,good,bad⟩
+/-- AA V 163. Kant defines the doctrine here in terms of guidance for teachers. -/
+theorem philosophyAndTheDoctrineOfWisdom :
+    ∀ (X : Type) (scienceAsDescribed guidesTeachers preservedByPhilosophy : X → Prop), (∀ (x : X),
+      (scienceAsDescribed x) → (guidesTeachers x)) → (∀ (x : X), (scienceAsDescribed x) →
+      (preservedByPhilosophy x)) → ∀ (x : X), (scienceAsDescribed x) → (guidesTeachers x) ∧
+      (preservedByPhilosophy x) := by
+  intro X scienceAsDescribed guidesTeachers preservedByPhilosophy teaching keeping x h
+  exact ⟨teaching x h,keeping x h⟩
 
 end PhilosophyLean.KantCritiques.KpV.Conclusion
 
@@ -10126,12 +9561,16 @@ end PhilosophyLean.KantCritiques.KrV.CriticalUse
 
 namespace PhilosophyLean.KantCritiques.KpV.Readings
 
-/- 第27页对读第一批判B。n 是已经完成的分割深度，切勿把它当作空间的单位。 -/
-theorem noLastLevel :
-    (∀ n : Nat, ∃ m, n < m) ∧ ¬ (∃ m : Nat, ∀ n, n ≤ m) := by
-  refine ⟨fun n => ⟨n+1,Nat.lt_succ_self n⟩,?_⟩
-  rintro ⟨m,h⟩
-  exact Nat.not_succ_le_self m (h (m+1))
+/-- AA V 13. This is the supposition Kant attributes to Hume. Its role is to limit the
+inference from mathematics to synthetic judgments in philosophy. -/
+theorem theAnalyticReadingOfMathematics :
+    ∀ (X : Type) (mathematical analytic apodictic synthetic : X → Prop), (∀ (x : X), (mathematical
+      x) → (analytic x)) → (∀ (x : X), (mathematical x) → (analytic x) → (apodictic x)) → (∀ (x :
+      X), (analytic x) → ¬synthetic x) → ∀ (x : X), (mathematical x) → (apodictic x) ∧ ¬synthetic
+      x := by
+  intro X mathematical analytic apodictic synthetic analysis certainty exclusive x m
+  have h := analysis x m
+  exact ⟨certainty x m h,exclusive x h⟩
 
 /- 第41、44–45页。若无上级能力，只排除了某类动机。 -/
 theorem lowerSurvives :
@@ -10145,21 +9584,22 @@ theorem lawAsPleasure {A I : Type} (l : Legislation A I)
     (contingent : Material pleases) : ¬ (∀ a i, l.valid a i → pleases a i) :=
   fun h => objectFirst l h contingent law
 
-/- 第186–187、192页。若确有落入同一时空系列的候选项，其归属和
-   无条件性同断为真即冲突。若只是讨论不可能的候选，不作存在推断。 -/
-theorem scopeOfContradiction {X : Type} (inSeries free : X → Prop)
-    (conditioned : ∀ x, inSeries x → ¬ free x) :
-    (∀ x, inSeries x → free x) ↔ ¬ ∃ x, inSeries x := by
-  constructor
-  · intro h ⟨x,s⟩
-    exact conditioned x s (h x s)
-  · intro h x s
-    exact False.elim (h ⟨x,s⟩)
+/-- AA V 104–105. Kant names the subject in the first person. -/
+theorem theAgentAndUnconditionedCausality :
+    ∀ (unconditionedCausality freedom belongsToSensibleWorld : Prop), (unconditionedCausality →
+      freedom) → unconditionedCausality → belongsToSensibleWorld → freedom ∧
+      belongsToSensibleWorld := by
+  intro unconditionedCausality freedom belongsToSensibleWorld capacity cause sensible
+  exact ⟨capacity cause,sensible⟩
 
-/- 217页。提出的两项中恰知一项。 -/
-theorem mixedKnowledge :
-    ∃ know : Bool → Prop, (¬ ∀ i, know i) ∧ ¬ (∀ i, ¬ know i) := by
-  exact ⟨fun i => i = true,fun h => Bool.noConfusion (h false),fun h => h true rfl⟩
+/-- AA V 120–121. The practical source is a necessary interest of pure reason. -/
+theorem speculativeReasonAndPracticalInterest :
+    ∀ (X : Type) (necessarilyPractical compatible toBeAccepted toBeConnected : X → Prop), (∀ (x :
+      X), (necessarilyPractical x) → (compatible x) → (toBeAccepted x)) → (∀ (x : X),
+      (toBeAccepted x) → (toBeConnected x)) → ∀ (x : X), (necessarilyPractical x) → (compatible x)
+      → (toBeConnected x) := by
+  intro X necessarilyPractical compatible toBeAccepted toBeConnected receive connect x a b
+  exact connect x (receive x a b)
 
 /- 225–226、257、259、261–263页。用接受范围的收缩来表示
    主观理由的作用。基础集合只选满足实践目标的情形。 -/
@@ -10174,16 +9614,14 @@ theorem selection {W : Type} (p : Project W) (o : Order W)
   obtain ⟨a,h⟩ := p.consistent
   exact ⟨⟨a,⟨p.noConflict a h,fit a h⟩,need a h⟩,fun w _ n a => n (need w a)⟩
 
-def twoWays : Order Bool := ⟨fun _ => True,fun _ => True,fun _ => True,fun b => b = true⟩
-
-theorem subjectOnly :
-    Need possibleOrders (Complete twoWays) ∧ Need possibleOrders twoWays.throughAuthor ∧
-      (∃ w, Fitting possibleOrders twoWays w ∧ ¬ twoWays.throughAuthor w) ∧
-      (∃ w, Fitting possibleOrders twoWays w ∧ twoWays.throughAuthor w) := by
-  have a : Need possibleOrders (Complete twoWays) := fun _ _ => ⟨True.intro,True.intro⟩
-  have b : Need possibleOrders twoWays.throughAuthor := fun _ h => h
-  exact ⟨a,b,⟨false,⟨True.intro,True.intro,True.intro⟩,Bool.noConfusion⟩,
-    (selection possibleOrders twoWays a b).1⟩
+/-- AA V 145–146. The command applies to the moral end. -/
+theorem voluntaryAssent :
+    ∀ (X : Type) (practicalFaith helpsMoralEnd voluntary commanded : X → Prop), (∀ (x : X),
+      (practicalFaith x) → (helpsMoralEnd x)) → (∀ (x : X), (practicalFaith x) → (voluntary x)) →
+      (∀ (x : X), (practicalFaith x) → ¬commanded x) → ∀ (x : X), (practicalFaith x) →
+      (helpsMoralEnd x) ∧ (voluntary x) ∧ ¬commanded x := by
+  intro X practicalFaith helpsMoralEnd voluntary commanded helps freely scope x h
+  exact ⟨helps x h,freely x h,scope x h⟩
 
 /- 第283–286页。S 是情境，辨认纯粹性与身体力行分开记。
    只有增加行动者采纳榜样之根据的条件，才可从判断到行动价值。 -/
@@ -10195,13 +9633,14 @@ theorem admiration {S : Type} (exemplar act : S → Deed)
   rw [copy s]
   exact (seen s).2
 
-theorem admirationAlone :
-    ∃ exemplar act : Nat → Deed, (∀ n, Worth (exemplar n)) ∧
-      (∀ n, (act n).conforms) ∧ (∀ n, ¬ Worth (act n)) := by
-  obtain ⟨d,no,yes,_⟩ := lowerSurvives
-  let e : Deed := ⟨True,fun g => g = .form,⟨.form,rfl⟩⟩
-  exact ⟨fun _ => e,fun _ => d,fun _ => ⟨True.intro,fun _ => Iff.rfl⟩,
-    fun _ => yes,fun _ => no⟩
+/-- AA V 160. Kant uses the Latin phrase laudatur et alget in discussing the exercise of
+judgment. -/
+theorem admirationAndSeekingVirtue :
+    ∀ (X : Type) (admired activelySought : X → Prop), (∃ (x : X), (admired x) ∧ ¬activelySought x)
+      → ¬(∀ (x : X), (admired x) → (activelySought x)) := by
+  intro X admired activelySought ex all
+  obtain ⟨x,a,n⟩ := ex
+  exact n (all x a)
 
 end PhilosophyLean.KantCritiques.KpV.Readings
 
@@ -10664,62 +10103,34 @@ end PhilosophyLean.KantCritiques.KrV.Postulates
 
 namespace PhilosophyLean.KantCritiques.KpV.Empiricism
 
-open KrV
+/-- AA V 13–14. Kant locates a remaining touchstone in mathematics in his account of Hume. -/
+theorem mathematicsAsATouchstone :
+    ∀ (unrestrictedEmpiricism allowsPriorPrinciples hasTouchstone : Prop), (unrestrictedEmpiricism
+      → ¬allowsPriorPrinciples) → (hasTouchstone → allowsPriorPrinciples) → unrestrictedEmpiricism
+      → ¬hasTouchstone := by
+  intro unrestrictedEmpiricism allowsPriorPrinciples hasTouchstone excludes needs empiricism criterion
+  exact excludes empiricism (needs criterion)
 
-/- 第26–28页。任一深度可在某次检查中达到，与一次检查到达一切
-   深度不同。对任意深度，停止延伸的模型与继续延伸的模型在此前
-   所有可见步骤上一致。这里尚未把经验论等同于任何一种限深论。 -/
-def cut (n : Nat) (i j : Nat) := i < n ∧ j = i+1
+/-- AA V 13–14. Kant presents a conflict between the demonstrated divisibility of space and
+the extension of empiricism to all principles. -/
+theorem divisibilityAndGeneralEmpiricism :
+    ∀ (admitsProof allowsInfiniteDivision generalEmpiricism : Prop), (admitsProof →
+      allowsInfiniteDivision) → (generalEmpiricism → ¬allowsInfiniteDivision) → admitsProof →
+      allowsInfiniteDivision ∧ ¬generalEmpiricism := by
+  intro admitsProof allowsInfiniteDivision generalEmpiricism proof excludes math
+  have d := proof math
+  exact ⟨d,fun e => excludes e d⟩
 
-theorem sameInspection (n : Nat) :
-    (∀ k y, k ≤ n → (Steps (cut n) 0 k y ↔ Steps (fun i j => j = i+1) 0 k y)) ∧
-    (∃ y, Steps (fun i j : Nat => j = i+1) 0 (n+1) y) ∧
-    ¬ ∃ y, Steps (cut n) 0 (n+1) y := by
-  have len : ∀ k y, Steps (fun i j : Nat => j = i+1) 0 k y → y = k := by
-    intro k y h
-    induction h with
-    | beginAt => rfl
-    | more _ e ih => exact e.trans (congrArg Nat.succ ih)
-  have short : ∀ k y, Steps (cut n) 0 k y → Steps (fun i j => j = i+1) 0 k y ∧ k ≤ n := by
-    intro k y h
-    induction h with
-    | beginAt => exact ⟨.beginAt,Nat.zero_le _⟩
-    | more _ e ih =>
-      have eq := len _ _ ih.1
-      exact ⟨.more ih.1 e.2,eq ▸ e.1⟩
-  obtain ⟨y,h,_⟩ := (Precepts.depthTest n).1 (n+1)
-  refine ⟨fun k y le => ⟨fun a => (short k y a).1,?_⟩,⟨y,h⟩,
-    fun ⟨_,a⟩ => Nat.not_succ_le_self n (short _ _ a).2⟩
-  intro path
-  induction path with
-  | beginAt => exact .beginAt
-  | more h e ih =>
-    exact .more (ih (Nat.le_of_succ_le le)) ⟨(len _ _ h).symm ▸ le,e⟩
-
-/- B 5827–5853、13788–13798。外物的空间规定由投影取得。几何允许
-   的每次继续须可在显象上落实；这条额外要求与单向投影不同。 -/
-theorem fromGeometry {X Y : Type} (space : X → Y)
-    (physical : X → X → Prop) (geometric : Y → Y → Prop)
-    (lift : ∀ x z, geometric (space x) z → ∃ y, physical x y ∧ space y = z)
-    (x : X) {n : Nat} {z : Y} (g : Steps geometric (space x) n z) :
-    ∃ y, Steps physical x n y ∧ space y = z := by
-  induction g with
-  | beginAt => exact ⟨x,.beginAt,rfl⟩
-  | more _ e ih =>
-    obtain ⟨y,p,rfl⟩ := ih
-    obtain ⟨u,a,b⟩ := lift y _ e
-    exact ⟨u,.more p a,b⟩
-
-/- 第37–38页。允许行动者另有资源时，储蓄劝告可不再适用。
-   反之在所有情形均提出要求，仍未决定禁令的实践正当性。 -/
-theorem twoCommands :
-    ∃ (requires : Bool → Bool → Prop) (right : Bool → Prop),
-      (∀ rule situation, requires rule situation) ∧
-      right true ∧ ¬ right false ∧
-      ¬ KrV.APath1781.FormCriterion requires right := by
-  refine ⟨fun _ _ => True,fun r => r = true,fun _ _ => ⟨⟩,rfl,by decide,?_⟩
-  intro f
-  exact Bool.noConfusion ((KrV.APath1781.formCriterionIff _ _).mp f true false rfl rfl)
+/-- AA V 20–21. The qualification concerning practical correctness is explicit in Kant’s
+example of the prohibition of a deceitful promise. -/
+theorem prohibitionOfFalsePromises :
+    ∀ (X : Type) (categorical practicallyCorrect practicalLaw concernsWill : X → Prop), (∀ (x :
+      X), (categorical x) → (practicallyCorrect x) → (practicalLaw x)) → (∀ (x : X), (practicalLaw
+      x) → (concernsWill x)) → ∀ (x : X), (categorical x) → (practicallyCorrect x) → (practicalLaw
+      x) ∧ (concernsWill x) := by
+  intro X categorical practicallyCorrect practicalLaw concernsWill law will x cat right
+  have h := law x cat right
+  exact ⟨h,will x h⟩
 
 end PhilosophyLean.KantCritiques.KpV.Empiricism
 
