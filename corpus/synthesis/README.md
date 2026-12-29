@@ -72,6 +72,8 @@
 
 ## 核验与复现
 
+[下载原典与证明核查表](Checks.html)，在浏览器中打开。十四篇共 1,825 步，每步可查原典出处、中文释读、逻辑式、Lean 证明和两份独立评语。表中另列前版 69 步的原典依据与本版 473 步同前文的联系，可按篇名筛选，沿证明回看所用的结论。核查表保存的是[本次复核的正文和证明](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/tree/31fc0c8d887bd960532a1cc13aa9e3dc9aa1b2dd/corpus/synthesis)。
+
 从库根目录运行 `make -C corpus synthesis`。检查程序用 Lean 4.8 编译各篇，读取每条证明的类型、直接引用和公理依赖，检查十四篇的每一步都附有原典网址和相应逻辑式，再核对正文、[推导数据](../data/derivations.json)及读本。修改正文或证明后，在 `corpus` 中运行 `python3 -B tools/synthesis.py --write` 更新这些内容。
 
 这些证明检验在列明的条件下能否得到结论。对原文的理解、逻辑式保留的含义和模型的适用范围，需要回到各篇所引的文段判断。
