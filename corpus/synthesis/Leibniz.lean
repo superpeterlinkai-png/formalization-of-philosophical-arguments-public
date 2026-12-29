@@ -177,6 +177,14 @@ structure Accommodation {g : Grounds G} (c : Choice g W) (X : Type) where
 def Mirrors {g : Grounds G} {c : Choice g W} (a : Accommodation c X) (w : W) :=
   ∀ x y, a.belongs w x → a.belongs w y → x ≠ y → a.expresses w x y
 
+theorem mirrorsInTheChosenWorld (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) :
+    ∃ z w, Realized c z w ∧ Mirrors a w := by
+  obtain ⟨z,w,best⟩ := actualOptimum g wholeHasGround c
+  refine ⟨z,w,best,?_⟩
+  intro x y hx hy ne
+  exact a.mirror w x y (a.order z w best.2.2.1 x y hx hy ne)
+
 -- §§2, 47, 56. Locate the composite of §2 in the world under
 -- discussion. Its simple constituents belong to this same world.
 def HasComposite {g : Grounds G} {c : Choice g W}
@@ -188,12 +196,10 @@ theorem commonUniverse (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
     (here : ∀ z w, c.makes z w → HasComposite a d w) :
     ∃ z w, Realized c z w ∧ Mirrors a w ∧
       ∃ y, a.belongs w y ∧ FromWithin d y := by
-  obtain ⟨z,w,best⟩ := actualOptimum g wholeHasGround c
+  obtain ⟨z,w,best,mirrors⟩ := mirrorsInTheChosenWorld g wholeHasGround c a
   obtain ⟨u,compound,parts⟩ := here z w best.2.2.1
   obtain ⟨y,part,inner⟩ := innerChange d u compound
-  refine ⟨z,w,best,?_,y,parts y inner.1 part,inner⟩
-  intro s t hs ht ne
-  exact a.mirror w s t (a.order z w best.2.2.1 s t hs ht ne)
+  exact ⟨z,w,best,mirrors,y,parts y inner.1 part,inner⟩
 
 -- Monadology §§62–70. B indexes living bodies, X their entelechies.
 structure Organism {g : Grounds G} {c : Choice g W}
@@ -364,13 +370,11 @@ theorem wakingAtANoise {T : Type} (perceives aware : T → Prop) (previous : T �
     (includes : ∀ t, aware t → perceives t)
     (natural : ∀ t u, previous t u → perceives u → perceives t)
     (t u : T) (prior : previous t u) (faint : ¬aware t)
-    (start sensation : Prop) (incipient : sensation → start) (returned : aware u)
-    (gathered stronger marked echo : Prop)
-    (union : gathered → stronger) (adjustment : stronger → marked)
-    (sense : sensation ↔ marked ∧ echo) (together : gathered) (memory : echo) :
-    start ∧ perceives t ∧ ¬aware t ∧ perceives u := by
-  have now := (senseAndMemory gathered stronger marked echo sensation union adjustment sense together).2.mpr memory
-  exact ⟨incipient now,perceptionBeforeReturn perceives aware previous includes natural t u prior faint returned⟩
+    (start waking : Prop) (incipient : waking → start) (returned : waking → aware u)
+    (awakened : waking) :
+    start ∧ perceives t ∧ ¬aware t ∧ perceives u :=
+  ⟨incipient awakened, perceptionBeforeReturn perceives aware previous includes natural t u
+    prior faint (returned awakened)⟩
 
 theorem oneOfTheIndistinctSounds (perceived alone : Fin 100000 → Prop)
     (gathered stronger marked echo roar : Prop)
@@ -441,6 +445,128 @@ theorem illnessAndTestimony {reports physical moral memory : Prop}
     physical ∧ moral ∧ ¬(moral → memory) :=
   ⟨(prove trusted).1,(prove trusted).2,fun h => gap (h (prove trusted).2)⟩
 
+-- Discours de métaphysique §§34–35. When applied to the evidence
+-- in the Essais the predicates express warranted attributions.
+theorem knownAsOneself {person knows capable : Prop}
+    (identity : person → knows) (bearing : knows → capable) :
+    person → knows ∧ capable :=
+  fun h => ⟨identity h,bearing (identity h)⟩
+
+theorem aSoundRecollected {T : Type} (hint remember : T → T → Prop)
+    (perceives aware : T → Prop) (t u : T)
+    (notice : hint t u → remember t u)
+    (former : remember t u → perceives t)
+    (event : hint t u) (miss : ¬aware t)
+    (looksBack moral : T → T → Prop)
+    (recognized : remember t u → perceives t → looksBack u t)
+    (evidence : looksBack u t → moral u t) :
+    moral u t ∧ ¬aware t := by
+  obtain ⟨r,p,n⟩ := remindedOfTheSound hint remember perceives aware t u notice former event miss
+  exact ⟨evidence (recognized r p),n⟩
+
+theorem recollectionAndSelf {T : Type} (hint remember : T → T → Prop)
+    (perceives aware : T → Prop) (t u : T)
+    (notice : hint t u → remember t u)
+    (former : remember t u → perceives t)
+    (event : hint t u) (miss : ¬aware t)
+    (looksBack moral : T → T → Prop)
+    (recognized : remember t u → perceives t → looksBack u t)
+    (evidence : looksBack u t → moral u t)
+    {knows capable : Prop} (identity : moral u t → knows) (bearing : knows → capable) :
+    knows ∧ capable ∧ ¬aware t := by
+  obtain ⟨m,n⟩ := aSoundRecollected hint remember perceives aware t u notice former
+    event miss looksBack moral recognized evidence
+  obtain ⟨k,q⟩ := knownAsOneself identity bearing m
+  exact ⟨k,q,n⟩
+
+theorem identityAfterIllness {reports physical moral memory knows capable : Prop}
+    (prove : reports → physical ∧ moral) (trusted : reports) (gap : ¬memory)
+    (identity : moral → knows) (bearing : knows → capable) :
+    knows ∧ capable ∧ ¬(capable → memory) := by
+  obtain ⟨_,m,n⟩ := illnessAndTestimony prove trusted gap
+  obtain ⟨k,q⟩ := knownAsOneself identity bearing m
+  exact ⟨k,q,fun h => n (fun prior => h (knownAsOneself identity bearing prior).2)⟩
+
+theorem testimonyToAnAct {reports physical moral memory : Prop}
+    (prove : reports → physical ∧ moral) (trusted : reports) (gap : ¬memory)
+    (verified deliberate responsible : X → Prop)
+    (d : X) (known : verified d) (intended : deliberate d)
+    (judge : ∀ e, moral → verified e → deliberate e → responsible e) :
+    responsible d ∧ ¬(responsible d → memory) := by
+  have m := (illnessAndTestimony prove trusted gap).2.1
+  have j := judge d m known intended
+  exact ⟨j,fun h => gap (h j)⟩
+
+theorem aDistantBelief (believes mistaken agreed enough : X → Prop)
+    (d : X) (holds : believes d) (error : mistaken d) (alone : ¬agreed d)
+    (immediate : X → Prop) (certain : ∀ e, immediate e → ¬mistaken e)
+    (limit : ∀ e, mistaken e → ¬agreed e → ¬enough e) :
+    ¬immediate d ∧ ¬∀ e, believes e → enough e :=
+  ⟨fun h => certain d h error,fun h => limit d error alone (h d holds)⟩
+
+theorem atALucidInterval {T : Type} (execute sensitive : T → Prop)
+    (purpose : ∀ s, execute s → sensitive s) (t : T) (insufficient : ¬sensitive t) :
+    ¬execute t :=
+  fun h => insufficient (purpose t h)
+
+theorem whatCouldBeAvoided (verified voluntary illness : X → Prop)
+    (rather : X → X → Prop) (d n : X)
+    (drunk : verified d) (sleep : verified n) (choice : voluntary d) (disease : illness n)
+    (judgment : ∀ x y, verified x → verified y → voluntary x → illness y → rather x y) :
+    ∃ x y, verified x ∧ verified y ∧ rather x y :=
+  ⟨d,n,drunk,sleep,judgment d n drunk sleep choice disease⟩
+
+-- II.27 §§9, 16, 22. Here the report really informs the subject about d.
+-- The conclusion concerns the illness case, not a future judgment.
+theorem learntWithoutRecollection {reports physical moral : Prop}
+    (prove : reports → physical ∧ moral) (trusted : reports)
+    (verified deliberate responsible memory learnt unknown : X → Prop)
+    (d : X) (gap : ¬memory d) (known : verified d) (intended : deliberate d)
+    (judge : ∀ e, moral → verified e → deliberate e → responsible e)
+    (told : learnt d) (informed : ∀ e, learnt e → ¬unknown e) :
+    ¬∀ e, responsible e → ¬unknown e → memory e := by
+  obtain ⟨_,noRecall⟩ :=
+    testimonyToAnAct prove trusted gap verified deliberate responsible d known intended judge
+  exact fun h => noRecall (fun j => h d j (informed d told))
+
+-- II.27 §22. X indexes imputations of past wickedness. S ranges over
+-- the other created spirits. The judge's knowledge belongs to the fiction.
+theorem judgmentAgainstWhatIsKnown {S : Type}
+    (believes trueOf knowsContrary mayCondemn : X → Prop)
+    (placed appears : S → X → Prop) (p : X)
+    (fiction : believes p ∧ (∀ s, placed s p → appears s p) ∧
+      ¬trueOf p ∧ knowsContrary p) :
+    (¬∀ q, believes q → (∀ s, placed s q → appears s q) → trueOf q) ∧
+    ((∀ q, believes q → (∀ s, placed s q → appears s q) → mayCondemn q) →
+      ∃ q, ¬trueOf q ∧ knowsContrary q ∧ mayCondemn q) := by
+  obtain ⟨self,others,wrong,known⟩ := fiction
+  exact ⟨fun h => wrong (h p self others),
+    fun h => ⟨p,wrong,known,h p self others⟩⟩
+
+theorem ordinaryPunishment {memory traces others penalty : Prop}
+    (limit : (¬(memory ∨ traces ∨ others)) → ¬penalty)
+    (given : penalty) (forgotten : ¬memory) : traces ∨ others :=
+  Classical.byContradiction fun n => limit (fun h => h.elim forgotten n) given
+
+-- u ranges over possible ways the earlier deed could become known.
+-- The witness makes no assertion of actual recollection or transmigration.
+theorem aFormerLifeMadeKnown {Case : Type} (trace report : Case → Prop)
+    {memory penalty sameSoul : Prop}
+    (limit : ¬(memory ∨ (∃ u, trace u) ∨ (∃ u, report u)) → ¬penalty)
+    (given : penalty) (forgotten : ¬memory) (retained : sameSoul)
+    (person knows capable : Case → Prop)
+    (recognize : ∀ u, sameSoul → trace u ∨ report u → person u)
+    (identity : ∀ u, person u → knows u) (bearing : ∀ u, knows u → capable u) :
+    ∃ u, (trace u ∨ report u) ∧ person u ∧ knows u ∧ capable u := by
+  have source := ordinaryPunishment limit given forgotten
+  have possible : ∃ u, trace u ∨ report u := by
+    rcases source with ⟨u,h⟩ | ⟨u,h⟩
+    · exact ⟨u,.inl h⟩
+    · exact ⟨u,.inr h⟩
+  obtain ⟨u,h⟩ := possible
+  have m := recognize u retained h
+  exact ⟨u,h,m,knownAsOneself (identity u) (bearing u) m⟩
+
 -- §§71–72. The indices are successive partial alterations. The overlap
 -- of neighbouring stages gives no fixed organ for all subsequent stages.
 structure Changes (B O : Type) where
@@ -458,6 +584,18 @@ theorem overlapOfOrgans {B O : Type} (c : Changes B O) (b : B) (n : Nat) :
   intro none
   exact c.gradual b n (c.test b n fun r l h => none ⟨r,l,h⟩)
 
+theorem passingToAnotherBody {B O : Type} (c : Changes B O) (b : B)
+    (passage : Nat → Prop) (abandons : ∀ n, passage n →
+      ¬∃ o, c.organ b n o ∧ c.organ b (n+1) o) :
+    ∀ n, ¬passage n :=
+  fun n h => abandons n h (overlapOfOrgans c b n).1
+
+theorem oneDepartingPart {O : Type} (material : Nat → O → Prop) (n : Nat)
+    (lost : ∃ r, material n r ∧ ¬material (n+1) r) :
+    ¬ (∀ r, material n r → material (n+1) r) ∧ material n ≠ material (n+1) := by
+  obtain ⟨r,p,gone⟩ := lost
+  exact ⟨fun retained => gone (retained r p),fun e => gone (e ▸ p)⟩
+
 theorem partsInFlux {B O : Type} (c : Changes B O) (b : B)
     (material : B → Nat → O → Prop) (n : Nat)
     (lost : ∃ r, material b n r ∧ ¬material b (n+1) r)
@@ -465,10 +603,42 @@ theorem partsInFlux {B O : Type} (c : Changes B O) (b : B)
     material b n ≠ material b (n+1) ∧
     (∃ r s, r ≠ s ∧ material b n r ∧ material b (n+1) s) ∧
     ∃ r, c.organ b n r ∧ c.organ b (n+1) r := by
-  obtain ⟨r,has,gone⟩ := lost
+  have different := (oneDepartingPart (material b) n lost).2
+  obtain ⟨r,has,_⟩ := lost
   obtain ⟨s,new,arrived⟩ := added
-  exact ⟨fun eq => gone (eq ▸ has),⟨r,s,fun h => new (h ▸ has),has,arrived⟩,
+  exact ⟨different,⟨r,s,fun h => new (h ▸ has),has,arrived⟩,
     (overlapOfOrgans c b n).1⟩
+
+theorem partsAndSelf {O : Type} (material : Nat → O → Prop) (n : Nat)
+    {same composite : Prop} (lost : composite → ∃ r, material n r ∧ ¬material (n+1) r)
+    (kept : same)
+    (whole : same → composite → ∀ r, material n r → material (n+1) r) : ¬composite := by
+  exact fun c => (oneDepartingPart material n (lost c)).1 (whole kept c)
+
+theorem fingerAndBody {O : Type} (material : Nat → O → Prop) (n : Nat)
+    {same composite : Prop} (lost : composite → ∃ r, material n r ∧ ¬material (n+1) r)
+    (kept : same)
+    (whole : same → composite → ∀ r, material n r → material (n+1) r)
+    (f : O) (mine partOfBody partOfSelf : O → Prop)
+    (belongs : mine f) (member : partOfBody f) (shares : partOfSelf f → composite) :
+    mine f ∧ partOfBody f ∧ ¬partOfSelf f :=
+  ⟨belongs,member,fun p => partsAndSelf material n lost kept whole (shares p)⟩
+
+theorem theSameSelfInReflection {O : Type} (owner : Nat → X) (close : Nat → Prop)
+    (immediate : ∀ k, close k → owner (k+1) = owner k)
+    (n : Nat) (chain : ∀ k, k < n → close k) (here : close n)
+    (material : Nat → O → Prop) {composite : Prop}
+    (lost : composite → ∃ r, material n r ∧ ¬material (n+1) r)
+    (whole : owner (n+1) = owner n → composite → ∀ r, material n r → material (n+1) r)
+    (f : O) (mine partOfBody partOfSelf : X → Nat → O → Prop)
+    (belongs : mine (owner n) n f) (member : partOfBody (owner n) n f)
+    (shares : partOfSelf (owner n) n f → composite) :
+    mine (owner 0) n f ∧ partOfBody (owner 0) n f ∧ ¬partOfSelf (owner 0) n f := by
+  have current := fingerAndBody material n lost (immediate n here) whole f
+    (mine (owner n) n) (partOfBody (owner n) n) (partOfSelf (owner n) n)
+    belongs member shares
+  have same := successiveActsOfReflection owner close immediate n chain
+  exact same ▸ current
 
 theorem organismsInChange {B O : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
     (c : Choice g W) (a : Accommodation c X) (d : Created X K)
@@ -493,8 +663,7 @@ theorem survivalOfTheAnimal {B O : Type} (q : Changes B O) (b : B) (n : Nat)
 
 -- Each finite observation index is covered. Time itself may be continuous.
 theorem conformity {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
-    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
-    (here : ∀ z w, c.makes z w → HasComposite a d w)
+    (c : Choice g W) (a : Accommodation c X)
     (soul : Nat → S) (body : Nat → B)
     (ends : S → S) (motions : B → B) (agree : W → S → B → Prop)
     (mental : ∀ n, soul (n+1) = ends (soul n))
@@ -502,7 +671,7 @@ theorem conformity {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultim
     (first : ∀ z w, c.makes z w → Mirrors a w → agree w (soul 0) (body 0))
     (harmony : ∀ z w, c.makes z w → ∀ s b, agree w s b → agree w (ends s) (motions b)) :
     ∃ z w, Realized c z w ∧ ∀ n, agree w (soul n) (body n) := by
-  obtain ⟨z,w,best,mirror,_⟩ := commonUniverse g wholeHasGround c a d here
+  obtain ⟨z,w,best,mirror⟩ := mirrorsInTheChosenWorld g wholeHasGround c a
   have made := best.2.2.1
   exact ⟨z,w,best,concordantPaths soul body ends motions (agree w)
     mental physical (first z w made mirror) (harmony z w made)⟩
@@ -567,11 +736,79 @@ theorem lesserPlan (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
     exact less (best.2.2.2 v)
   · exact fun h => less (c.wisdom z v best.1 best.2.1 h w)
 
+theorem presentThoughtOfAPastAct (n : Notion F)
+    (believes agreed enough immediate : F → Prop) (thinking : F → F)
+    (d : F) (holds : believes d) (error : ¬n.holds d) (alone : ¬agreed d)
+    (certain : ∀ e, immediate e → n.holds e)
+    (limit : ∀ e, ¬n.holds e → ¬agreed e → ¬enough e)
+    (present : immediate (thinking d)) :
+    thinking d ≠ d ∧ n.holds (thinking d) ∧ Contains n (thinking d) ∧
+      ¬∀ e, believes e → enough e := by
+  obtain ⟨remote,unsupported⟩ := aDistantBelief believes (fun e => ¬n.holds e)
+    agreed enough d holds error alone immediate (fun e h n => n (certain e h)) limit
+  have thought := certain (thinking d) present
+  exact ⟨fun eq => remote (eq ▸ present),thought,truePredicate n _ thought,unsupported⟩
+
+theorem dayAndNight (body conscious person : X → X → Prop)
+    (criterion : ∀ x y, person x y ↔ conscious x y)
+    (d n a b : X) (same : body d n) (separate : ¬conscious d n)
+    (two : ¬body a b) (one : conscious a b) :
+    (body d n ∧ ¬person d n) ∧ (¬body a b ∧ person a b) :=
+  ⟨⟨same,fun h => separate ((criterion d n).mp h)⟩,two,(criterion a b).mpr one⟩
+
+theorem anExchangeOfAppearances {changed inward outward conflict moral : Prop}
+    (extraordinary : changed) (transfer : inward) (clash : inward → ¬outward → conflict)
+    (coherent : ¬conflict) (follow : changed → inward → outward → moral) :
+    outward ∧ moral := by
+  have others := Classical.byContradiction fun n => coherent (clash transfer n)
+  exact ⟨others,follow extraordinary transfer others⟩
+
+theorem whatWouldBeMiraculous {inward traces split miracle : Prop}
+    (remain : traces) (separate : inward → traces → split)
+    (extraordinary : split → miracle) :
+    inward → miracle :=
+  fun h => extraordinary (separate h remain)
+
+-- p describes the exchange of apperceptions in the supposition of §23.
+-- Discours §16 restricts prediction of miracles by created reason.
+theorem anExchangeInTheIndividualNotion (n : Notion F) (p : F)
+    {changed outward conflict moral traces split miracle : Prop}
+    (change : changed) (transfer : n.holds p)
+    (clash : n.holds p → ¬outward → conflict)
+    (coherent : ¬conflict) (follow : changed → n.holds p → outward → moral)
+    (remain : traces) (separate : n.holds p → traces → split)
+    (extraordinary : split → miracle)
+    (foresees : X → F → Prop) (limit : ∀ s, miracle → ¬foresees s p) :
+    moral ∧ Contains n p ∧ miracle ∧ ∀ s, ¬foresees s p := by
+  have m := (anExchangeOfAppearances change transfer clash coherent follow).2
+  have h := whatWouldBeMiraculous remain separate extraordinary transfer
+  exact ⟨m,truePredicate n p transfer,h,fun s => limit s h⟩
+
+def DifferIn (n : X → Notion F) (x y : X) (p : F) :=
+  (n x).holds p ∧ Contains (n x) p ∧ ¬(n y).holds p
+
+theorem twoGlobes (n : X → Notion F) (internal visible : F → Prop)
+    (difference : ∀ a b, a ≠ b → ∃ p, internal p ∧ ¬((n a).holds p ↔ (n b).holds p))
+    (x y : X) (distinct : x ≠ y) (same : ∀ p, visible p → ((n x).holds p ↔ (n y).holds p)) :
+    ∃ p, internal p ∧ ¬visible p ∧ (DifferIn n x y p ∨ DifferIn n y x p) := by
+  obtain ⟨p,i,h⟩ := intrinsicDifference n internal difference x y distinct
+  refine ⟨p,i,fun v => ?_,h⟩
+  exact h.elim (fun l => l.2.2 ((same p v).mp l.1)) (fun r => r.2.2 ((same p v).mpr r.1))
+
+theorem differenceInTime {T : Type} (n : X → Notion F) (internal visible : F → Prop)
+    (difference : ∀ a b, a ≠ b → ∃ p, internal p ∧ ¬((n a).holds p ↔ (n b).holds p))
+    (x y : X) (distinct : x ≠ y) (same : ∀ p, visible p → ((n x).holds p ↔ (n y).holds p))
+    (similar : T → Prop)
+    (unfold : (∃ p, internal p ∧ ¬visible p ∧ (DifferIn n x y p ∨ DifferIn n y x p)) →
+      ∃ t, ¬similar t) :
+    ¬∀ t, similar t := by
+  obtain ⟨t,h⟩ := unfold (twoGlobes n internal visible difference x y distinct same)
+  exact fun all => h (all t)
+
 -- Système nouveau §§14–15. Each series is ordered by its own law;
 -- its correspondence at each observation is the extra claim of §14.
 theorem regulatedAppearance {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
-    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
-    (here : ∀ z w, c.makes z w → HasComposite a d w)
+    (c : Choice g W) (a : Accommodation c X)
     (soul : Nat → S) (body : Nat → B)
     (ends : S → S) (motions : B → B) (agree : W → S → B → Prop)
     (mental : ∀ n, soul (n+1) = ends (soul n))
@@ -581,7 +818,7 @@ theorem regulatedAppearance {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z
     (wills : S → Prop) (ready : B → Prop)
     (organism : ∀ w s b, agree w s b → wills s → ready b) :
     ∃ z w, Realized c z w ∧ ∀ n, wills (soul n) → agree w (soul n) (body n) ∧ ready (body n) := by
-  obtain ⟨z,w,best,accord⟩ := conformity g wholeHasGround c a d here soul body ends motions
+  obtain ⟨z,w,best,accord⟩ := conformity g wholeHasGround c a soul body ends motions
     agree mental physical first harmony
   refine ⟨z,w,best,?_⟩
   exact fun n wants => ⟨accord n,organism _ _ _ (accord n) wants⟩
@@ -696,7 +933,7 @@ theorem actionOfThePair (a b v y x z : Int) (t : Nat) (relative : v-y = z-x)
     a*(v*v)*t + b*(y*y)*t = a*(x*x)*t + b*(z*z)*t := by
   rw [←Int.add_mul,←Int.add_mul,forceInCollision a b v y x z relative progress]
 
-theorem equalTimesForCE (t : Nat) (positive : 0 < t) :
+theorem equalTimesForCE (t : Nat) :
     action 2 (9*t) 9 + action 1 (6*t) 6 =
       action 2 (1*t) 1 + action 1 (14*t) 14 := by
   have total : 2*(9*9)+1*(6*6) = (2*(1*1) + 1*(14*14) : Nat) :=
@@ -705,7 +942,7 @@ theorem equalTimesForCE (t : Nat) (positive : 0 < t) :
   have early := combine (actionAndTime 2 _ 9 t rfl).1 (actionAndTime 1 _ 6 t rfl).1
   have late := combine (actionAndTime 2 _ 1 t rfl).1 (actionAndTime 1 _ 14 t rfl).1
   exact early.trans ((Nat.add_mul _ _ t).symm.trans
-    (((forceAndInterval _ _ t positive).mpr total).trans ((Nat.add_mul _ _ t).trans late.symm)))
+    ((congrArg (fun f => f*t) total).trans ((Nat.add_mul _ _ t).trans late.symm)))
 
 -- Essay de dynamique, absorption in soft bodies. Effects accounted
 -- for by the small parts are excluded from the motion of the masses.
@@ -717,12 +954,11 @@ theorem absorbedForce (a b v y x z loss : Int)
   have same := forceInCollision a b v y x z rel progress
   omega
 
-theorem commonSpeed (a b v y c : Int) (mass : 0 < a+b)
-    (progress : a*v+b*y = a*c+b*c) :
-    (a+b)*c = a*v+b*y ∧ ∀ d, a*v+b*y = a*d+b*d → d = c := by
+theorem commonSpeed (a b v y c : Int) (progress : a*v+b*y = a*c+b*c) :
+    (a+b)*c = a*v+b*y ∧ (0 < a+b → ∀ d, a*v+b*y = a*d+b*d → d = c) := by
   rw [←Int.add_mul] at progress
   refine ⟨progress.symm,?_⟩
-  intro d eq
+  intro mass d eq
   rw [←Int.add_mul] at eq
   exact Int.eq_of_mul_eq_mul_left (by omega : a+b ≠ 0) (eq.symm.trans progress)
 
@@ -732,10 +968,10 @@ theorem aroundCenter (a v c : Int) :
     Int.mul_sub,Int.mul_sub,Int.mul_sub,Int.mul_assoc a v,Int.mul_assoc a c]
   omega
 
-theorem lossInClay (a b v y c : Int) (mass : 0 < a+b)
+theorem lossInClay (a b v y c : Int)
     (progress : a*v+b*y = a*c+b*c) :
     a*(v*v)+b*(y*y) = (a*c+b*c)*c + (a*((v-c)*(v-c)) + b*((y-c)*(y-c))) := by
-  have h := congrArg (fun s => s*c) (commonSpeed a b v y c mass progress).1
+  have h := congrArg (fun s => s*c) (commonSpeed a b v y c progress).1
   dsimp at h
   rw [Int.add_mul,Int.add_mul,Int.add_mul] at h
   rw [aroundCenter,aroundCenter,Int.add_mul]
@@ -763,7 +999,7 @@ theorem clayTogether (a b v y c : Int) (ma : 0 < a) (mb : 0 < b)
     0 < loss ∧ a*(v*v)+b*(y*y) = a*(c*c)+b*(c*c)+loss ∧
       a*(c*c)+b*(c*c) < a*(v*v)+b*(y*y) ∧ v-y ≠ c-c := by
   intro loss
-  have eq := lossInClay a b v y c (by omega) progress
+  have eq := lossInClay a b v y c progress
   rw [Int.add_mul,Int.mul_assoc a c,Int.mul_assoc b c] at eq
   obtain ⟨u,q⟩ := squareOfDeviation a v c ma
   obtain ⟨w,r⟩ := squareOfDeviation b y c mb
@@ -857,8 +1093,7 @@ theorem energyOfTheParts (a b v y x z : Int) (ma : 0 < a) (mb : 0 < b)
 
 -- An isolated elastic encounter is a special case of the bodily history.
 theorem preparedMotion {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
-    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
-    (here : ∀ z w, c.makes z w → HasComposite a d w)
+    (c : Choice g W) (a : Accommodation c X)
     (soul : Nat → S) (body : Nat → B)
     (ends : S → S) (motions : B → B) (agree : W → S → B → Prop)
     (mental : ∀ n, soul (n+1) = ends (soul n))
@@ -868,21 +1103,21 @@ theorem preparedMotion {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.u
     (wills : S → Prop) (ready : B → Prop)
     (organism : ∀ w s b, agree w s b → wills s → ready b)
     (encounter : B → Prop) (u t : B → Int) (mass other : Int)
-    (relative : ∀ b, ready b → encounter b → u b - t b = t (motions b) - u (motions b))
-    (progress : ∀ b, ready b → encounter b → mass*u b + other*t b =
+    (relative : ∀ b, encounter b → u b - t b = t (motions b) - u (motions b))
+    (progress : ∀ b, encounter b → mass*u b + other*t b =
       mass*u (motions b) + other*t (motions b)) :
-    ∃ z w, Realized c z w ∧ ∀ n, wills (soul n) → encounter (body n) →
-      agree w (soul n) (body n) ∧
+    ∃ z w, Realized c z w ∧ ∀ n, (wills (soul n) → agree w (soul n) (body n) ∧ ready (body n)) ∧
+      (encounter (body n) →
       mass*(u (body n)*u (body n)) + other*(t (body n)*t (body n)) =
-      mass*(u (body (n+1))*u (body (n+1))) + other*(t (body (n+1))*t (body (n+1))) := by
-  obtain ⟨z,w,best,steps⟩ := regulatedAppearance g wholeHasGround c a d here
+      mass*(u (body (n+1))*u (body (n+1))) + other*(t (body (n+1))*t (body (n+1)))) := by
+  obtain ⟨z,w,best,steps⟩ := regulatedAppearance g wholeHasGround c a
     soul body ends motions agree mental physical first harmony wills ready organism
   refine ⟨z,w,best,?_⟩
-  intro n intent hit
-  obtain ⟨same,prepared⟩ := steps n intent
-  refine ⟨same,?_⟩
+  intro n
+  refine ⟨steps n,?_⟩
+  intro hit
   rw [physical]
-  exact forceInCollision _ _ _ _ _ _ (relative _ prepared hit) (progress _ prepared hit)
+  exact forceInCollision _ _ _ _ _ _ (relative _ hit) (progress _ hit)
 
 structure City {g : Grounds G} {c : Choice g W} (a : Accommodation c X) (r : Reflection X) where
   image : G → X → Prop
@@ -912,13 +1147,12 @@ theorem reflectiveMember {g : Grounds G} {c : Choice g W} {a : Accommodation c X
   exact ⟨member,self,objects,(imageOfMaker city made x member).2⟩
 
 theorem spiritsInNature (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
-    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
-    (here : ∀ z w, c.makes z w → HasComposite a d w)
+    (c : Choice g W) (a : Accommodation c X)
     (r : Reflection X) (city : City a r) :
     ∃ z w, Realized c z w ∧ ∀ x, Citizen a r w x →
       (∀ y, a.belongs w y → x ≠ y → a.expresses w x y) ∧
       city.image z x ∧ city.canAssociate z x := by
-  obtain ⟨z,w,best,mirrors,_⟩ := commonUniverse g wholeHasGround c a d here
+  obtain ⟨z,w,best,mirrors⟩ := mirrorsInTheChosenWorld g wholeHasGround c a
   exact ⟨z,w,best,fun x m => ⟨fun y => mirrors x y m.1,imageOfMaker city best.2.2.1 x m⟩⟩
 
 -- The second harmony in §87 is an additional claim. The witnesses below
@@ -935,6 +1169,72 @@ theorem naturalMeans {D T : Type} {g : Grounds G} {c : Choice g W}
   intro x d member act
   exact harmony x d (law x d member (imageOfMaker city made x member).2 act)
 
+-- Discours §12, read with §§34–36 and Monadologie §§83–90.
+-- Only the conditional about deeds is at issue.
+theorem capacityInTheCity {D T : Type} {g : Grounds G} {c : Choice g W}
+    {a : Accommodation c X} {r : Reflection X} (city : City a r)
+    {z : G} {w : W} (made : c.makes z w)
+    (good bad : X → D → Prop) (due : G → X → D → Prop)
+    (natural realized : W → X → D → T → Prop)
+    (law : ∀ x d, Citizen a r w x → city.canAssociate z x → good x d ∨ bad x d → due z x d)
+    (harmony : ∀ x d, due z x d → ∃ t, natural w x d t ∧ realized w x d t)
+    (x : X) (here : a.belongs w x)
+    {capable : Prop} (only : capable → r.spirit x)
+    (power : capable) :
+    Citizen a r w x ∧ city.canAssociate z x ∧
+    ∀ d, good x d ∨ bad x d → ∃ t, natural w x d t ∧ realized w x d t := by
+  have member : Citizen a r w x := ⟨here,only power⟩
+  exact ⟨member,(imageOfMaker city made x member).2,
+    fun d => naturalMeans city made good bad due natural realized law harmony x d member⟩
+
+-- The subject actually recognizes a past perception. The sound itself
+-- supplies no instance of a good or a bad deed.
+theorem theListenerInTheCity {D T : Type} {g : Grounds G} {c : Choice g W}
+    {a : Accommodation c X} {r : Reflection X} (city : City a r)
+    {z : G} {w : W} (made : c.makes z w)
+    (good bad : X → D → Prop) (due : G → X → D → Prop)
+    (natural realized : W → X → D → T → Prop)
+    (law : ∀ x d, Citizen a r w x → city.canAssociate z x → good x d ∨ bad x d → due z x d)
+    (harmony : ∀ x d, due z x d → ∃ t, natural w x d t ∧ realized w x d t)
+    (x : X) (here : a.belongs w x)
+    {capable : Prop} (only : capable → r.spirit x)
+    {I : Type} (hint remember : I → I → Prop)
+    (perceives aware : I → Prop) (v u : I)
+    (notice : hint v u → remember v u)
+    (former : remember v u → perceives v)
+    (event : hint v u) (miss : ¬aware v)
+    (looksBack moral : I → I → Prop)
+    (recognized : remember v u → perceives v → looksBack u v)
+    (evidence : looksBack u v → moral u v)
+    {knows : Prop} (identity : moral u v → knows) (bearing : knows → capable) :
+    ¬aware v ∧ Citizen a r w x ∧ city.canAssociate z x ∧
+    ∀ d, good x d ∨ bad x d → ∃ t, natural w x d t ∧ realized w x d t := by
+  obtain ⟨_,q,n⟩ := recollectionAndSelf hint remember perceives aware v u notice former
+    event miss looksBack moral recognized evidence identity bearing
+  exact ⟨n,capacityInTheCity city made good bad due natural realized law harmony x here only q⟩
+
+-- Essais II.27 §9: the earlier life really is learnt from others and
+-- the rights retained. A report taken as credible can still be false.
+theorem rightsDuringTheGap {D T : Type} {g : Grounds G} {c : Choice g W}
+    {a : Accommodation c X} {r : Reflection X} (city : City a r)
+    {z : G} {w : W} (made : c.makes z w)
+    (good bad : X → D → Prop) (due : G → X → D → Prop)
+    (natural realized : W → X → D → T → Prop)
+    (law : ∀ x d, Citizen a r w x → city.canAssociate z x → good x d ∨ bad x d → due z x d)
+    (harmony : ∀ x d, due z x d → ∃ t, natural w x d t ∧ realized w x d t)
+    (x : X) (here : a.belongs w x)
+    {capable : Prop} (only : capable → r.spirit x)
+    {learned rights physical moral memory knows : Prop}
+    (account : (learned ∧ physical) ∧ rights → moral)
+    (past : learned ∧ physical) (kept : rights) (gap : ¬memory)
+    (identity : moral → knows) (bearing : knows → capable) :
+    ¬(capable → memory) ∧ Citizen a r w x ∧ city.canAssociate z x ∧
+    ∀ d, good x d ∨ bad x d → ∃ t, natural w x d t ∧ realized w x d t := by
+  have fact : (learned ∧ physical) ∧ rights → physical ∧ moral :=
+    fun h => ⟨h.1.2,account h⟩
+  obtain ⟨_,q,n⟩ := identityAfterIllness fact ⟨past,kept⟩ gap identity bearing
+  exact ⟨n,capacityInTheCity city made good bad due natural realized law harmony x here only q⟩
+
 theorem theSamePersonLater {D T : Type} {g : Grounds G} {c : Choice g W}
     {a : Accommodation c X} {r : Reflection X} (city : City a r)
     {z : G} {w : W} (made : c.makes z w)
@@ -946,18 +1246,20 @@ theorem theSamePersonLater {D T : Type} {g : Grounds G} {c : Choice g W}
     (immediate : ∀ k, close k → owner (k+1) = owner k)
     (appearance person : Nat → Nat → Prop)
     (joined : ∀ i j, owner i = owner j → appearance i j → person i j)
+    (knows capable : Nat → Prop) (identity : ∀ n, person n 0 → knows n)
+    (bearing : ∀ n, knows n → capable n)
     (time : Nat → T) (here : a.belongs w (owner 0)) (h : r.knows (owner 0))
-    (abs : r.abstracts (owner 0)) (d : D) (act : good (owner 0) d ∨ bad (owner 0) d) :
+    (d : D) (act : good (owner 0) d ∨ bad (owner 0) d) :
     ∃ t, natural w (owner 0) d t ∧ ∀ n, time n = t → (∀ k, k < n → close k) →
-      appearance n 0 → person n 0 ∧ realized w (owner n) d (time n) := by
-  have citizen := (reflectiveMember city made (owner 0) here h abs).1
+      appearance n 0 → person n 0 ∧ capable n ∧ realized w (owner n) d (time n) := by
+  have citizen : Citizen a r w (owner 0) := ⟨here,r.rational (owner 0) h⟩
   obtain ⟨t,nat,award⟩ := naturalMeans city made good bad due natural realized law harmony
     (owner 0) d citizen act
   refine ⟨t,nat,?_⟩
   intro n atTime path self
   obtain ⟨eq,same⟩ := appearanceAndTruth owner close immediate n path appearance person joined self
   rw [eq,atTime]
-  exact ⟨same,award⟩
+  exact ⟨same,(knownAsOneself (identity n) (bearing n) same).2,award⟩
 
 -- Principes de la nature et de la grâce §§15–18.
 theorem loveAndPleasure {g : Grounds G} {c : Choice g W} {a : Accommodation c X}
@@ -968,10 +1270,12 @@ theorem loveAndPleasure {g : Grounds G} {c : Choice g W} {a : Accommodation c X}
     (loves : pure x z) : city.canAssociate z x ∧ joy x z :=
   ⟨(imageOfMaker city made x member).2,delight x z loves supreme⟩
 
-theorem tranquillity (love trust peace : Prop)
-    (confidence : love → trust) (quiet : trust → peace) :
-    love → trust ∧ peace :=
-  fun h => ⟨confidence h,quiet (confidence h)⟩
+theorem tranquillity (love trust content peace : Prop)
+    (confidence : love → trust) (now : trust → content) (quiet : trust → content → peace) :
+    love → trust ∧ content ∧ peace := by
+  intro h
+  have f := confidence h
+  exact ⟨f,now f,quiet f (now f)⟩
 
 theorem progressOfHappiness {Stage : Type} (infinite : Prop) (limitless : infinite)
     (happy complete fulfilled : Stage → Prop) (further : Stage → Stage → Prop)
@@ -983,5 +1287,21 @@ theorem progressOfHappiness {Stage : Type} (infinite : Prop) (limitless : infini
   intro s h
   obtain ⟨t,k,later⟩ := progress s h
   exact ⟨more s,t,k,later,more t⟩
+
+theorem contentmentAndFuture {Stage : Type} (infinite : Prop) (limitless : infinite)
+    (happy complete fulfilled : Stage → Prop) (further : Stage → Stage → Prop)
+    (finite : infinite → ∀ s, ¬complete s)
+    (full : ∀ s, fulfilled s → complete s)
+    (progress : ∀ s, happy s → ∃ t, happy t ∧ further s t)
+    (good love trust content peace : Prop)
+    (confidence : love → trust) (now : trust → content) (quiet : trust → content → peace)
+    (person : good) (loves : good → love) (future : Stage → Prop)
+    (promise : content → ∃ s, future s ∧ happy s) :
+    peace ∧ ∃ s, future s ∧ happy s ∧ ¬fulfilled s ∧
+      ∃ t, happy t ∧ further s t ∧ ¬fulfilled t := by
+  obtain ⟨_,c,q⟩ := tranquillity love trust content peace confidence now quiet (loves person)
+  obtain ⟨s,f,h⟩ := promise c
+  exact ⟨q,s,f,h,progressOfHappiness infinite limitless happy complete fulfilled further
+    finite full progress s h⟩
 
 end Synthesis.Leibniz

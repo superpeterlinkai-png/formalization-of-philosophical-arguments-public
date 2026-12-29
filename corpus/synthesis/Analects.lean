@@ -178,27 +178,26 @@ theorem forLife {Person X T : Type} (a : Person)
   rintro ⟨t,h⟩
   exact toAnother a (unwanted t) (forbid t) (act t) (rule t) (kept t) h
 
-theorem fatherAndSon {Poetry Study Speak Stand : Prop}
-    (poems : ¬ Poetry → ¬ Speak) (rites : ¬ Study → ¬ Stand) :
-    (Speak → Poetry) ∧ (Stand → Study) :=
-  let h := courtInstruction Poetry Study Speak Stand poems rites
-  ⟨h.1,h.2.1⟩
+theorem fatherAndSon :
+    (∀ Poetry Speak : Prop, (¬ Poetry → ¬ Speak) → Speak → Poetry) ∧
+    (∀ Study Stand : Prop, (¬ Study → ¬ Stand) → Stand → Study) :=
+  ⟨fun _ _ poems h => Classical.byContradiction fun n => poems n h,
+   fun _ _ rites h => Classical.byContradiction fun n => rites n h⟩
 
-theorem standing {Poetry Study Speak Stand Know : Prop}
-    (poems : ¬ Poetry → ¬ Speak) (rites : ¬ Study → ¬ Stand)
-    (knowledge : ¬ Know → ¬ Stand) :
-    (Speak → Poetry) ∧ (Stand → Study ∧ Know) := by
-  have h := fatherAndSon poems rites
-  exact ⟨h.1,fun t => ⟨h.2 t,Classical.byContradiction fun n => knowledge n t⟩⟩
+theorem standing {Study Stand Know : Prop}
+    (rites : ¬ Study → ¬ Stand) (knowledge : ¬ Know → ¬ Stand) :
+    Stand → Study ∧ Know := by
+  intro h
+  exact ⟨fatherAndSon.2 _ _ rites h,Classical.byContradiction fun n => knowledge n h⟩
 
 variable {X : Type}
 
-theorem steadfastThroughRites {Poetry Study Speak Stand Know Firm Stable : Prop}
-    (poems : ¬ Poetry → ¬ Speak) (rites : ¬ Study → ¬ Stand)
+theorem steadfastThroughRites {Study Stand Know Firm Stable : Prop}
+    (rites : ¬ Study → ¬ Stand)
     (knowledge : ¬ Know → ¬ Stand) (sense : Firm → Stand ∧ Stable) :
     Firm → Study ∧ Know ∧ Stable := by
   intro h
-  obtain ⟨s,k⟩ := (standing poems rites knowledge).2 (sense h).1
+  obtain ⟨s,k⟩ := standing rites knowledge (sense h).1
   exact ⟨s,k,(sense h).2⟩
 
 theorem orderInMusic {join blend distinct connected harmony clear continuous complete : Prop}
@@ -207,13 +206,13 @@ theorem orderInMusic {join blend distinct connected harmony clear continuous com
     join ∧ blend ∧ distinct ∧ connected → complete :=
   fun h => finish ⟨h.1,mix h.2.1,sound h.2.2.1,thread h.2.2.2⟩
 
-theorem learningThroughMusic {Poetry Study Speak Stand Know Firm Stable Mature L M : Prop}
-    (poems : ¬ Poetry → ¬ Speak) (rites : ¬ Study → ¬ Stand)
+theorem learningThroughMusic {Study Stand Know Firm Stable Mature L M : Prop}
+    (rites : ¬ Study → ¬ Stand)
     (knowledge : ¬ Know → ¬ Stand) (sense : Firm → Stand ∧ Stable)
     (source : Firm → L) (endOfStudy : Mature → M) :
     Firm ∧ Mature → Study ∧ Know ∧ L ∧ M := by
   rintro ⟨s,m⟩
-  obtain ⟨a,b,_⟩ := steadfastThroughRites poems rites knowledge sense s
+  obtain ⟨a,b,_⟩ := steadfastThroughRites rites knowledge sense s
   exact ⟨a,b,source s,endOfStudy m⟩
 
 inductive Dance where
@@ -291,22 +290,21 @@ theorem sacrificeWithinOnePlace {Y : Type} {filial : Prop} (due offer : Y → Pr
   have both := properService due offer omit exceed h
   exact ⟨fun x => (both x).mp,fun ⟨x,n,a⟩ => n ((both x).mpr a)⟩
 
-theorem atMountTai {minister offer due usurps accepted flatter : Prop}
+theorem atMountTai {minister offer due usurps accepted : Prop}
     (ji : minister) (performed : offer) (rank : minister → ¬ due)
-    (over : ¬ due ∧ offer → usurps) (reject : usurps → ¬ accepted)
-    (seek : ¬ due ∧ offer → flatter) :
-    usurps ∧ ¬ accepted ∧ flatter := by
+    (over : ¬ due ∧ offer → usurps) (reject : usurps → ¬ accepted) :
+    usurps ∧ ¬ accepted ∧ (¬ due ∧ offer) := by
   have out := And.intro (rank ji) performed
-  exact ⟨over out,reject (over out),seek out⟩
+  exact ⟨over out,reject (over out),out⟩
 
-theorem stoppingTheOffering {minister due usurps accepted flatter : Prop}
+theorem stoppingTheOffering {minister due usurps accepted : Prop}
     {Y : Type} (against forbid act : Fin 4 → Y → Prop) (i : Fin 4) (x : Y)
     (ji : minister) (performed : act i x) (rank : minister → ¬ due)
     (over : ¬ due ∧ act i x → usurps) (reject : usurps → ¬ accepted)
-    (seek : ¬ due ∧ act i x → flatter) (breach : usurps → against i x)
+    (breach : usurps → against i x)
     (rule : ∀ j y, against j y → forbid j y) :
     forbid i x ∧ ¬ accepted ∧ ¬ (∀ j y, forbid j y → ¬ act j y) := by
-  obtain ⟨u,n,_⟩ := atMountTai ji performed rank over reject seek
+  obtain ⟨u,n,_⟩ := atMountTai ji performed rank over reject
   have bad := breach u
   exact ⟨rule i x bad,n,fun kept => fourPractices against forbid act rule kept i x performed bad⟩
 
@@ -327,15 +325,44 @@ inductive Mourning where
   | formal | grieved
 
 theorem substanceOfGrief (sorrow adequate fitting : Mourning → Prop)
-    (empty : ¬ sorrow .formal) (real : sorrow .grieved)
+    (empty : ¬ sorrow .formal)
     (short : ¬ adequate .grieved) (both : ∀ x, fitting x → sorrow x ∧ adequate x) :
-    sorrow .grieved ∧ ¬ fitting .formal ∧ ¬ fitting .grieved :=
-  ⟨real,fun f => empty (both _ f).1,fun f => short (both _ f).2⟩
+    ¬ fitting .formal ∧ ¬ fitting .grieved :=
+  ⟨fun f => empty (both _ f).1,fun f => short (both _ f).2⟩
 
 theorem zaiWoOnPractice {neglectRites neglectMusic ruin decline : Prop}
     (ritual : neglectRites → ruin) (music : neglectMusic → decline) :
     ¬ ruin ∧ ¬ decline → ¬ neglectRites ∧ ¬ neglectMusic :=
   fun h => ⟨fun r => h.1 (ritual r),fun m => h.2 (music m)⟩
+
+theorem practiceWithinThreeYears {T : Type} (rite music : T → Prop)
+    {ruin collapse : Prop} (first : (∀ t, ¬rite t) → ruin)
+    (second : (∀ t, ¬music t) → collapse) :
+    ¬ruin ∧ ¬collapse → (∃ t, rite t) ∧ (∃ u, music u) := by
+  intro intact
+  obtain ⟨r,m⟩ := zaiWoOnPractice first second intact
+  exact ⟨Classical.byContradiction (fun n => r (fun t a => n ⟨t,a⟩)),
+         Classical.byContradiction (fun n => m (fun u a => n ⟨u,a⟩))⟩
+
+theorem whileMourning {T Y : Type} (rite music : T → Prop) {ruin collapse : Prop}
+    (first : (∀ t, ¬rite t) → ruin) (second : (∀ t, ¬music t) → collapse)
+    (against forbid speak : T → Fin 4 → Y → Prop)
+    (rule : ∀ u j y, against u j y → forbid u j y)
+    (kept : ∀ u j y, forbid u j y → ¬ speak u j y)
+    (i : Fin 4) (x : Y) (proscription : ∀ u, against u i x) :
+    ¬ruin ∧ ¬collapse → (∃ t, rite t) ∧ (∃ u, music u ∧ ¬speak u i x) := by
+  intro h
+  obtain ⟨r,u,m⟩ := practiceWithinThreeYears rite music first second h
+  exact ⟨r,u,m,fun a =>
+    fourPractices (against u) (forbid u) (speak u) (rule u) (kept u) i x a (proscription u)⟩
+
+theorem theFullTurnOfTheYear {old fresh harvest fire alters stop : Prop}
+    (grain : old ∧ fresh → harvest) (cycle : fire)
+    (season : harvest ∧ fire → alters) (proposal : alters → stop) :
+    old ∧ fresh → alters ∧ stop := by
+  intro h
+  have v := season ⟨grain h,cycle⟩
+  exact ⟨v,proposal v⟩
 
 theorem mourningInConduct {mourn taste sound rest resume : Prop}
     (experience : mourn → taste ∧ sound ∧ rest)
@@ -358,11 +385,21 @@ theorem followingTheDeparted {proxy held absent sincere asIfNot recall : Prop}
   obtain ⟨a,n,r⟩ := offeringInPerson other lack miss p
   exact ⟨a,r,fun h => n (heart h)⟩
 
-theorem depthOfVirtue {rites sincerity last far self transformed people : Prop}
+theorem depthOfVirtue {rites sincerity last far self : Prop}
     (endRites : rites → last) (ancestry : sincerity → far)
-    (own : last ∧ far → self) (shared : transformed → people) :
-    rites ∧ sincerity → last ∧ far ∧ self ∧ (transformed → people) :=
-  fun h => ⟨endRites h.1,ancestry h.2,own ⟨endRites h.1,ancestry h.2⟩,shared⟩
+    (own : last ∧ far → self) :
+    rites ∧ sincerity → last ∧ far ∧ self :=
+  fun h => ⟨endRites h.1,ancestry h.2,own ⟨endRites h.1,ancestry h.2⟩⟩
+
+-- 學而一之九，集注「以此自為」及「下民化之」。
+theorem depthAmongThePeople {rites sincerity last far self transformed people : Prop}
+    (endRites : rites → last) (ancestry : sincerity → far)
+    (own : last ∧ far → self)
+    (shared : last ∧ far → transformed → people) :
+    rites ∧ sincerity → self ∧ (transformed → people) := by
+  intro h
+  obtain ⟨l,f,mine⟩ := depthOfVirtue endRites ancestry own h
+  exact ⟨mine,shared ⟨l,f⟩⟩
 
 theorem ascendingInCourt (p a d b r : Nat) (reverent relaxed : Nat → Prop)
     (up : p < a) (down : a < d) (endSteps : d < b) (back : b < r)
@@ -413,18 +450,16 @@ theorem newMoon {attend sheep known restore moon robed : Prop}
     moon → robed ∧ ¬ attend ∧ known ∧ restore :=
   fun h => ⟨court h,preservingTheRite stopped kept trace can⟩
 
-theorem eatingAndOffering {food honour worship gift ancestors bow : Prop}
-    (little : food → worship) (respect : worship → honour)
-    (meat : gift → ancestors) (salute : ancestors → bow) :
-    food ∧ gift → honour ∧ bow :=
-  fun h => ⟨respect (little h.1),salute (meat h.2)⟩
+theorem eatingAndOffering {G : Type} (little worship reverence : G → Prop)
+    (portion : ∀ x, little x → worship x) (respect : ∀ x, worship x → reverence x) :
+    ∀ x, little x → reverence x :=
+  fun x h => respect x (portion x h)
 
 theorem ritualInTheHouse {Y : Type} (fits occasion sings : Fin 3 → Prop)
     (words : ∀ h, fits h → occasion h) (houses : ∀ h, sings h ∧ ¬ occasion h)
     (ritual : Fin 3 → Y) (due : Fin 3 → Y → Prop)
     (done : Fin 3 → Fin 4 → Y → Prop) (i : Fin 4) (filial : Fin 3 → Prop)
-    (omit : ∀ h x, due h x ∧ ¬ done h i x → ¬ filial h)
-    (exceed : ∀ h x, ¬ due h x ∧ done h i x → ¬ filial h)
+    (exceed : ∀ h, ¬ due h (ritual h) ∧ done h i (ritual h) → ¬ filial h)
     (used : ∀ h, sings h → done h i (ritual h)) (limit : ∀ h, ¬ fits h → ¬ due h (ritual h))
     (against forbid : Fin 3 → Fin 4 → Y → Prop)
     (improper : ∀ h, ¬ due h (ritual h) → against h i (ritual h))
@@ -434,13 +469,10 @@ theorem ritualInTheHouse {Y : Type} (fits occasion sings : Fin 3 → Prop)
   intro h
   obtain ⟨song,no⟩ := hymnAtRemoval fits occasion sings words houses h
   have did := used h song
-  refine ⟨did,rule h i _ (improper h (limit h no)),?_,?_⟩
-  · intro p
-    exact (sacrificeWithinOnePlace (due h) (done h i) (omit h) (exceed h) p).2
-      ⟨_,limit h no,did⟩
-  · intro kept
-    exact fourPractices (against h) (forbid h) (done h) (rule h) kept i _ did
-      (improper h (limit h no))
+  have outside := limit h no
+  have bad := improper h outside
+  exact ⟨did,rule h i _ bad,exceed h ⟨outside,did⟩,
+    fun kept => fourPractices (against h) (forbid h) (done h) (rule h) kept i _ did bad⟩
 
 theorem inheritedRites {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
     (xia : ∀ x, basis x → observes 0 x)
@@ -458,25 +490,18 @@ def newYear : Dynasty → FirstMonth
   | .shang => .chou
   | .zhou => .zi
 
-theorem selectingTheCalendar {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
-    (xia : ∀ x, basis x → observes 0 x)
-    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x) :
-    (∀ x, basis x → observes 2 x) ∧ ∀ d, newYear d = .yin ↔ d = .xia := by
-  refine ⟨inheritedRites basis observes xia transmit 2,?_⟩
+theorem selectingTheCalendar : ∀ d, newYear d = .yin ↔ d = .xia := by
   intro d
   cases d <;> simp [newYear]
 
 theorem chariotCapAndDance (beautiful good : Dance → Prop)
     (shao : beautiful .shao ∧ good .shao) (wu : beautiful .wu ∧ ¬ good .wu)
-    {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
-    (xia : ∀ x, basis x → observes 0 x)
-    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x)
     {solid ranks elegant measured chariot cap : Prop}
     (wood : solid ∧ ranks → chariot) (crown : elegant ∧ measured → cap) :
     solid ∧ ranks ∧ elegant ∧ measured → chariot ∧ cap ∧
       ∀ d m, (newYear d = .yin ∧ beautiful m ∧ good m) ↔ d = .xia ∧ m = .shao := by
   rintro ⟨s,r,e,h⟩
-  have first := (selectingTheCalendar basis observes xia transmit).2
+  have first := selectingTheCalendar
   exact ⟨wood ⟨s,r⟩,crown ⟨e,h⟩,fun d m =>
     and_congr (first d) ((musicForGovernment beautiful good shao wu).2 m)⟩
 
@@ -486,37 +511,35 @@ theorem mourningAndProportion (sorrow adequate fitting excess pare supply : Mour
     (tooMuch : excess .formal) (reduce : ∀ x, excess x → pare x)
     (fill : ∀ x, ¬ adequate x → supply x) :
     ¬ fitting .formal ∧ pare .formal ∧ sorrow .grieved ∧ ¬ fitting .grieved ∧ supply .grieved := by
-  obtain ⟨a,e,g⟩ := substanceOfGrief sorrow adequate fitting empty real short both
-  exact ⟨e,reduce _ tooMuch,a,g,fill _ short⟩
+  obtain ⟨e,g⟩ := substanceOfGrief sorrow adequate fitting empty short both
+  exact ⟨e,reduce _ tooMuch,real,g,fill _ short⟩
 
 inductive Usage where | silk | upper
-theorem capAndBowing (allowed harms : Usage → Prop)
-    (silk : ¬ harms .silk) (proper : ∀ x, ¬ harms x → allowed x)
-    (rule : ∀ x, harms x → ¬ allowed x) (pride : harms .upper) :
-    allowed .silk ∧ ¬ allowed .upper :=
-  ⟨proper _ silk,rule _ pride⟩
+theorem capAndBowing (allowed harms : Usage → Prop) :
+    ((∀ x, ¬ harms x → allowed x) → ¬ harms .silk → allowed .silk) ∧
+    ((∀ x, harms x → ¬ allowed x) → harms .upper → ¬ allowed .upper) :=
+  ⟨fun proper silk => proper _ silk,fun rule pride => rule _ pride⟩
 
 theorem conditionsOfRemembrance (sorrow adequate fitting : Mourning → Prop)
-    (empty : ¬ sorrow .formal) (real : sorrow .grieved)
+    (empty : ¬ sorrow .formal)
     (short : ¬ adequate .grieved) (both : ∀ x, fitting x → sorrow x ∧ adequate x)
-    {proxy held absent sincere asIfNot recall rites sincerity last self transformed people e g : Prop}
-    (other : proxy → held ∧ absent) (lack : absent → ¬ sincere)
-    (miss : held ∧ ¬ sincere → asIfNot) (heart : recall → sincere)
+    {proxy absent sincere recall rites sincerity last self e g : Prop}
+    (other : proxy → absent) (lack : absent → ¬ sincere)
+    (heart : recall → sincere)
     (endRites : rites → last) (ancestry : sincerity → recall)
-    (own : last ∧ recall → self) (shared : transformed → people)
+    (own : last ∧ recall → self)
     (first : rites ∧ e → fitting .formal) (second : rites ∧ g → fitting .grieved) :
-    rites ∧ sincerity → ¬ e ∧ ¬ g ∧ ¬ proxy ∧ self ∧ (transformed → people) := by
+    rites ∧ sincerity → ¬ e ∧ ¬ g ∧ ¬ proxy ∧ self := by
   intro h
-  obtain ⟨_,r,d,p⟩ := depthOfVirtue endRites ancestry own shared h
-  obtain ⟨_,n,m⟩ := substanceOfGrief sorrow adequate fitting empty real short both
+  obtain ⟨_,r,mine⟩ := depthOfVirtue endRites ancestry own h
+  obtain ⟨n,m⟩ := substanceOfGrief sorrow adequate fitting empty short both
   exact ⟨fun u => n (first ⟨h.1,u⟩),fun v => m (second ⟨h.1,v⟩),
-    fun t => (followingTheDeparted other lack miss heart t).2.2 r,d,p⟩
+    fun p => lack (other p) (heart r),mine⟩
 
-theorem whatMayBeOffered {meal fresh live seat taste cook offer kill : Prop}
-    (e : meal → seat ∧ taste ∧ ¬ offer) (r : fresh → cook ∧ offer)
-    (l : live → ¬ kill) :
-    (meal → taste ∧ ¬ offer) ∧ (fresh → cook ∧ offer ∧ ¬ meal) ∧ (live → ¬ kill) :=
-  ⟨fun h => (e h).2, fun h => ⟨(r h).1,(r h).2,fun a => (e a).2.2 (r h).2⟩,l⟩
+theorem whatMayBeOffered {meal fresh seat taste cook offer : Prop}
+    (e : meal → seat ∧ taste ∧ ¬ offer) (r : fresh → cook ∧ offer) :
+    (meal → taste ∧ ¬ offer) ∧ (fresh → cook ∧ offer ∧ ¬ meal) :=
+  ⟨fun h => (e h).2, fun h => ⟨(r h).1,(r h).2,fun a => (e a).2.2 (r h).2⟩⟩
 
 theorem tastingForTheRuler {serving guest offer first : Prop}
     (place : serving → ¬ guest) (deed : serving ∧ ¬ guest → ¬ offer ∧ first) :
@@ -551,22 +574,24 @@ theorem afterLibation {Y : Type} (king celebrates entitled : Y → Prop)
   obtain ⟨done,n,_⟩ := kinglySacrifice king celebrates entitled r given use rank only
   exact ⟨n,first (course done).1,after (course done).2⟩
 
-theorem understandingDi {know light reaches easy participate complete : Prop}
-    (grasp : know → light ∧ reaches) (govern : light ∧ reaches → easy)
-    (needed : participate → complete) :
-    (know → light ∧ easy) ∧ (¬ complete → ¬ participate) :=
-  ⟨fun k => ⟨(grasp k).1,govern (grasp k)⟩,fun n p => n (needed p)⟩
+theorem understandingDi :
+    (∀ know light reaches easy : Prop, (know → light ∧ reaches) → (light ∧ reaches → easy) →
+      know → light ∧ easy) ∧
+    (∀ participate complete : Prop, (participate → complete) → ¬ complete → ¬ participate) :=
+  ⟨fun _ _ _ _ grasp govern k => ⟨(grasp k).1,govern (grasp k)⟩,
+    fun _ _ needed n p => n (needed p)⟩
 
 theorem rememberingWithinOnesDue {Y : Type} (due done : Y → Prop) (x : Y)
-    {filial king rites sincerity last far self transformed people : Prop}
-    (omit : ∀ y, due y ∧ ¬ done y → ¬ filial)
-    (exceed : ∀ y, ¬ due y ∧ done y → ¬ filial)
+    {filial king rites sincerity last far self : Prop}
+    (exceed : ¬ due x ∧ done x → ¬ filial)
     (endRites : rites → last) (ancestry : sincerity → far)
-    (own : last ∧ far → self) (shared : transformed → people) (only : due x → king) :
-    rites ∧ sincerity ∧ filial → far ∧ self ∧ (transformed → people) ∧ (done x → king) := by
+    (own : last ∧ far → self) (only : due x → king) :
+    rites ∧ sincerity ∧ filial → far ∧ self ∧ (done x → king) := by
   rintro ⟨a,b,c⟩
-  have h := (depthOfVirtue endRites ancestry own shared ⟨a,b⟩).2
-  exact ⟨h.1,h.2.1,h.2.2,fun d => only ((properService due done omit exceed c x).mpr d)⟩
+  have h := (depthOfVirtue endRites ancestry own ⟨a,b⟩).2
+  have within : done x → due x :=
+    fun u => Classical.byContradiction fun n => exceed ⟨n,u⟩ c
+  exact ⟨h.1,h.2,fun d => only (within d)⟩
 
 theorem dressInMourning {Y : Type} (against forbid act : Fin 4 → Y → Prop) (i : Fin 4)
     (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
@@ -578,23 +603,45 @@ theorem dressInMourning {Y : Type} (against forbid act : Fin 4 → Y → Prop) (
   exact ⟨fun q => q.elim (fun t d => fourPractices against forbid act rule kept i x d (time t))
     (fun j => (h j).2),fun j => (h j).1⟩
 
+theorem oneRoundAndTwo {old fresh harvest fire alters stop year raised twice : Prop}
+    (grain : old ∧ fresh → harvest) (cycle : fire)
+    (season : harvest ∧ fire → alters) (proposal : alters → stop)
+    (image : alters → year) (longer : year ∧ raised → twice) :
+    old ∧ fresh → stop ∧ year ∧ (raised → twice) := by
+  intro h
+  obtain ⟨v,p⟩ := theFullTurnOfTheYear grain cycle season proposal h
+  have y := image v
+  exact ⟨p,y,fun l => longer ⟨y,l⟩⟩
+
+theorem yearWithinMourning {old fresh harvest fire alters stop year raised twice : Prop}
+    (grain : old ∧ fresh → harvest) (cycle : fire)
+    (season : harvest ∧ fire → alters) (proposal : alters → stop)
+    (image : alters → year) (longer : year ∧ raised → twice)
+    {Y : Type} (against forbid act : Fin 4 → Y → Prop) (i : Fin 4)
+    (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
+    {stage : Prop} (x : Y) (time : stage → against i x)
+    (first : twice → stage) (a : old) (b : fresh) (l : raised) :
+    stop ∧ stage ∧ ¬act i x := by
+  obtain ⟨p,_,f⟩ := oneRoundAndTwo grain cycle season proposal image longer ⟨a,b⟩
+  have h := first (f l)
+  exact ⟨p,h,fun a => fourPractices against forbid act rule kept i x a (time h)⟩
+
 theorem dutiesAtTheEnd (sorrow adequate fitting : Mourning → Prop)
-    (empty : ¬ sorrow .formal) (real : sorrow .grieved)
+    (empty : ¬ sorrow .formal)
     (short : ¬ adequate .grieved) (both : ∀ x, fitting x → sorrow x ∧ adequate x)
-    {proxy held absent sincere asIfNot recall rites sincerity last self transformed people e g : Prop}
-    (other : proxy → held ∧ absent) (lack : absent → ¬ sincere)
-    (miss : held ∧ ¬ sincere → asIfNot) (heart : recall → sincere)
+    {proxy absent sincere recall rites sincerity last self e g : Prop}
+    (other : proxy → absent) (lack : absent → ¬ sincere)
+    (heart : recall → sincere)
     (endRites : rites → last) (ancestry : sincerity → recall)
-    (own : last ∧ recall → self) (shared : transformed → people)
+    (own : last ∧ recall → self)
     (first : rites ∧ e → fitting .formal) (second : rites ∧ g → fitting .grieved)
     {Y : Type} {filial : Prop} (due done : Y → Prop) (x : Y)
-    (omit : ∀ y, due y ∧ ¬ done y → ¬ filial)
-    (exceed : ∀ y, ¬ due y ∧ done y → ¬ filial) :
+    (omit : due x ∧ ¬ done x → ¬ filial) :
     rites ∧ sincerity ∧ filial ∧ due x → done x ∧ ¬ e ∧ ¬ g ∧ ¬ proxy ∧ self := by
   rintro ⟨a,b,c,d⟩
-  obtain ⟨f,k,n,h,_⟩ := conditionsOfRemembrance sorrow adequate fitting empty real short both
-    other lack miss heart endRites ancestry own shared first second ⟨a,b⟩
-  exact ⟨(properService due done omit exceed c x).mp d,f,k,n,h⟩
+  have performed : done x := Classical.byContradiction fun v => omit ⟨d,v⟩ c
+  exact ⟨performed,conditionsOfRemembrance sorrow adequate fitting empty short both
+    other lack heart endRites ancestry own first second ⟨a,b⟩⟩
 
 theorem howRitesAreUsed {Person : Type} (x : Person)
     (ren lost intend rite music participate complete : Person → Prop)
@@ -627,30 +674,26 @@ theorem bronzeAndJade {join blend distinct connected harmony clear continuous co
 
 theorem capacityForGovernment (beautiful good : Dance → Prop)
     (shao : beautiful .shao ∧ good .shao) (wu : beautiful .wu ∧ ¬ good .wu)
-    {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
-    (xia : ∀ x, basis x → observes 0 x)
-    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x)
     (carry : Dynasty → Dance → Prop) (d : Dynasty) (m : Dance)
     {able : Prop} (take : carry d m → newYear d = .yin ∧ beautiful m ∧ good m)
     (requiresAbility : carry .xia .shao → able) :
     carry d m → d = .xia ∧ m = .shao ∧ able := by
   intro h
   obtain ⟨j,a,z⟩ := take h
-  have cal := ((selectingTheCalendar basis observes xia transmit).2 d).mp j
+  have cal := (selectingTheCalendar d).mp j
   have song := ((musicForGovernment beautiful good shao wu).2 m).mp ⟨a,z⟩
   exact ⟨cal,song,requiresAbility (cal ▸ song ▸ h)⟩
 
 theorem fourRanksAtTheOffering (position : Rank) (actual : Nat)
     (ji : position = .minister) (eight : actual = 8)
-    {Y : Type} (against forbid act : Fin 4 → Y → Prop)
+    {Y : Type} (against : Fin 4 → Y → Prop)
     (i : Fin 4) (x : Y) (excess : actual > rows position → against i x)
-    (rule : ∀ j y, against j y → forbid j y) (did : act i x)
     {Person : Type} (j : Person) (ren lost : Person → Prop)
     (intend rite music : Nat → Person → Prop)
     (judgement : ¬ ren j) (heart : ∀ a, ¬ ren a → lost a)
     (use : ∀ a, lost a → intend 4 a → ¬ rite 4 a ∧ ¬ music 4 a) :
     against i x ∧ rows position = 4 ∧ (intend 4 j → ¬ rite 4 j ∧ ¬ music 4 j) := by
-  have bad := (illicitDance position actual ji eight against forbid act i x excess rule did).1
+  have bad := excess (rowsOfDancers position actual ji eight).1
   have count : rows position = 4 := by rw [ji]; rfl
   exact ⟨bad,count,renAndTheRites j ren lost (intend 4) (rite 4) (music 4) judgement heart use⟩
 
@@ -665,9 +708,6 @@ theorem toPutMusicToUse {Person : Type}
 
 theorem enactingTheFourTraditions (beautiful good : Dance → Prop)
     (shao : beautiful .shao ∧ good .shao) (wu : beautiful .wu ∧ ¬ good .wu)
-    {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
-    (xia : ∀ x, basis x → observes 0 x)
-    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x)
     (carry : Dynasty → Dance → Prop) (d : Dynasty) (m : Dance)
     {able : Prop} (take : carry d m → newYear d = .yin ∧ beautiful m ∧ good m)
     (requiresAbility : carry .xia .shao → able)
@@ -677,7 +717,7 @@ theorem enactingTheFourTraditions (beautiful good : Dance → Prop)
     (enacted : carry .xia .shao → intend x ∧ music x) :
     carry d m → d = .xia ∧ m = .shao ∧ able ∧ ren x := by
   intro h
-  obtain ⟨c,s,b⟩ := capacityForGovernment beautiful good shao wu basis observes xia transmit
+  obtain ⟨c,s,b⟩ := capacityForGovernment beautiful good shao wu
     carry d m take requiresAbility h
   exact ⟨c,s,b,toPutMusicToUse ren lost intend rite music heart use x (enacted (c ▸ s ▸ h))⟩
 
@@ -719,27 +759,26 @@ theorem musicAndTheArrow {join blend distinct connected harmony clear continuous
   exact ⟨w,wit (first w).1,sage (first w).2⟩
 
 theorem bowingInService (allowed harms : Usage → Prop)
-    (silk : ¬ harms .silk) (proper : ∀ x, ¬ harms x → allowed x)
     (rule : ∀ x, harms x → ¬ allowed x) (pride : harms .upper)
     {atFoot full judged : Prop} (below : atFoot) (fulfil : atFoot → full)
     (readAs : full → judged) : ¬ allowed .upper ∧ full ∧ judged :=
-  ⟨(capAndBowing allowed harms silk proper rule pride).2,fulfil below,readAs (fulfil below)⟩
+  ⟨(capAndBowing allowed harms).2 rule pride,fulfil below,readAs (fulfil below)⟩
 
-theorem theTwoOffices {lord minister rite loyalty peace : Prop}
-    (send : lord → rite) (serve : minister → loyalty) (both : lord ∧ minister → peace) :
-    (lord → rite) ∧ (minister → loyalty) ∧ (lord ∧ minister → rite ∧ loyalty ∧ peace) :=
-  ⟨send,serve,fun h => ⟨send h.1,serve h.2,both h⟩⟩
+theorem theTwoOffices {lord minister rite loyalty : Prop}
+    (send : lord → rite) (serve : minister → loyalty) :
+    (lord ∨ minister → rite ∨ loyalty) ∧
+    (∀ peace : Prop, (lord ∧ minister → peace) → lord ∧ minister → rite ∧ loyalty ∧ peace) :=
+  ⟨fun h => h.imp send serve,fun _ both h => ⟨send h.1,serve h.2,both h⟩⟩
 
-theorem toOfferInTheTemple {meal fresh live seat taste cook kill filial : Prop}
+theorem toOfferInTheTemple {meal fresh seat taste cook filial : Prop}
     {Y : Type} (due done : Y → Prop) (x : Y)
     (omit : ∀ y, due y ∧ ¬ done y → ¬ filial)
     (exceed : ∀ y, ¬ due y ∧ done y → ¬ filial)
-    (e : meal → seat ∧ taste ∧ ¬ done x) (r : fresh → cook ∧ done x)
-    (l : live → ¬ kill) :
+    (e : meal → seat ∧ taste ∧ ¬ done x) (r : fresh → cook ∧ done x) :
     filial → (fresh → cook ∧ done x ∧ due x) ∧ (meal → taste ∧ ¬ done x ∧ ¬ due x) := by
   intro h
   have a := properService due done omit exceed h x
-  obtain ⟨f,g,_⟩ := whatMayBeOffered e r l
+  obtain ⟨f,g⟩ := whatMayBeOffered e r
   exact ⟨fun s => ⟨(g s).1,(g s).2.1,a.mpr (g s).2.1⟩,
     fun s => ⟨(f s).1,(f s).2,fun d => (f s).2 (a.mp d)⟩⟩
 
@@ -754,51 +793,42 @@ theorem aGuestAtTheMeal {Occasion : Type} (serving guest command offer first : O
   exact ⟨j,f,n,fun u => n (u f)⟩
 
 theorem meatFromAFriend {Gift : Type} (bow meat honour : Gift → Prop)
-    (common : ∀ y, ¬ meat y → ¬ bow y) (ancestors : ∀ y, meat y → honour y)
-    (respect : ∀ y, honour y → bow y) :
+    (common : ∀ y, ¬ meat y → ¬ bow y) (ancestors : ∀ y, meat y → bow y ∧ honour y) :
     ∀ y, (bow y ↔ meat y) ∧ (bow y → honour y) := by
   intro y
   have a : bow y → meat y := fun b => Classical.byContradiction fun n => common y n b
-  exact ⟨⟨a,fun j => respect y (ancestors y j)⟩,fun b => ancestors y (a b)⟩
+  exact ⟨⟨a,fun j => (ancestors y j).1⟩,fun b => (ancestors y (a b)).2⟩
 
-theorem burialForAFriend {friend noHome due promise place : Prop}
-    (duty : friend ∧ noHome → due) (offer : friend ∧ noHome → promise)
-    (mourn : friend → place) : friend → place ∧ (noHome → due ∧ promise) :=
-  fun f => ⟨mourn f,fun g => ⟨duty ⟨f,g⟩,offer ⟨f,g⟩⟩⟩
+theorem burialForAFriend {friend noHome due promise : Prop}
+    (duty : friend ∧ noHome → due) (offer : friend ∧ noHome → promise) :
+    friend → noHome → due ∧ promise :=
+  fun f g => ⟨duty ⟨f,g⟩,offer ⟨f,g⟩⟩
 
 theorem thePlaceOfDi {Y : Type} (king celebrates entitled : Y → Prop)
     (r : Y) {gift : Prop} (given : gift) (use : gift → celebrates r)
     (rank : ¬ king r) (only : ∀ x, entitled x → king x)
     {sincere slack early late : Prop} (filialAt : Y → Prop) (course : celebrates r → sincere ∧ slack)
     (first : sincere → early) (after : slack → ¬ late)
-    (omit : ∀ x, entitled x ∧ ¬ celebrates x → ¬ filialAt x)
-    (exceed : ∀ x, ¬ entitled x ∧ celebrates x → ¬ filialAt x) :
+    (exceed : ¬ entitled r ∧ celebrates r → ¬ filialAt r) :
     early ∧ ¬ late ∧ ¬ filialAt r ∧ ¬ (early → filialAt r) := by
   obtain ⟨wrong,a,b⟩ := afterLibation king celebrates entitled r given use rank only course first after
-  have n : ¬ filialAt r := fun f => wrong ((properService (fun _ : Unit => entitled r)
-    (fun _ => celebrates r) (fun _ => omit r) (fun _ => exceed r) f ()).mpr (use given))
+  have n := exceed ⟨wrong,use given⟩
   exact ⟨a,b,n,fun h => n (h a)⟩
 
-theorem riteAfterThePouring {Y : Type} (king celebrates entitled : Y → Prop)
-    (r : Y) {gift : Prop} (given : gift) (use : gift → celebrates r)
-    (rank : ¬ king r) (only : ∀ x, entitled x → king x)
-    {sincere slack know light reaches easy participate complete : Prop}
-    (course : celebrates r → sincere ∧ slack)
-    (grasp : know → light ∧ reaches) (govern : light ∧ reaches → easy)
-    (needed : participate → complete) (less : slack → ¬ complete) : ¬ participate := by
-  have held := (kinglySacrifice king celebrates entitled r given use rank only).1
-  exact (understandingDi grasp govern needed).2 (less (course held).2)
+theorem riteAfterThePouring {gift held slack participate complete : Prop}
+    (given : gift) (use : gift → held) (course : held → slack)
+    (needed : participate → complete) (less : slack → ¬ complete) : ¬ participate :=
+  understandingDi.2 _ _ needed (less (course (use given)))
 
 theorem theSheepInTheTemple {Y : Type} (due done : Y → Prop) (x : Y)
     {filial sheep known restore moon robed : Prop}
-    (omit : ∀ y, due y ∧ ¬ done y → ¬ filial)
-    (exceed : ∀ y, ¬ due y ∧ done y → ¬ filial)
+    (omit : due x ∧ ¬ done x → ¬ filial)
     (stopped : ¬ done x) (kept : sheep) (trace : sheep → known) (can : known → restore)
     (court : moon → robed) (atTemple : moon → due x) :
     moon → robed ∧ restore ∧ ¬ done x ∧ ¬ filial := by
   intro m
   obtain ⟨c,n,_,r⟩ := newMoon stopped kept trace can court m
-  exact ⟨c,r,n,fun f => n ((properService due done omit exceed f x).mp (atTemple m))⟩
+  exact ⟨c,r,n,omit ⟨atTemple m,n⟩⟩
 
 theorem thePerformanceAndItsUse {join blend distinct connected harmony clear continuous complete : Prop}
     (mix : blend → harmony) (sound : distinct → clear) (thread : connected → continuous)
@@ -831,91 +861,133 @@ theorem whiteGround (colour base : Nat → Prop)
 theorem faithAndTheRite (rite base canStudy : Nat → Prop)
     (first : ∀ t, rite t → ∃ u, u < t ∧ base u)
     (learn : ∀ u, base u → canStudy u) :
-    ∀ t, (rite t → ∃ u, u < t ∧ canStudy u) ∧ ((∀ u, u < t → ¬ base u) → ¬ rite t) := by
+    ∀ t, (rite t → ∃ u, u < t ∧ base u ∧ canStudy u) ∧ ((∀ u, u < t → ¬ base u) → ¬ rite t) := by
   intro t
-  refine ⟨?_,whiteGround rite base first t⟩
+  have without := whiteGround rite base first t
+  refine ⟨?_,without⟩
   intro h
   obtain ⟨u,i,g⟩ := first t h
-  exact ⟨u,i,learn u g⟩
+  exact ⟨u,i,g,learn u g⟩
 
 theorem testimonyOfTheTwoStates (speak evidence verify : Fin 2 → Prop)
-    (can : ∀ d, speak d) (lack : ∀ d, ¬ verify d)
-    (enough : ∀ d, evidence d → verify d) :
-    (∀ d, speak d ∧ ¬ evidence d) ∧ ¬ ∀ d, speak d → verify d :=
-  ⟨fun d => ⟨can d,fun w => lack d (enough d w)⟩,fun h => lack 0 (h 0 (can 0))⟩
+    (can : ∀ d, speak d) (short : ∀ d, ¬ evidence d)
+    (reason : ∀ d, ¬ evidence d → ¬ verify d) :
+    (∀ d, speak d ∧ ¬ evidence d ∧ ¬ verify d) ∧ ¬ ∀ d, speak d → verify d :=
+  ⟨fun d => ⟨can d,short d,reason d (short d)⟩,fun h => reason 0 (short 0) (h 0 (can 0))⟩
 
 theorem whatRemainsInSong (speak evidence verify : Fin 2 → Prop)
-    (can : ∀ d, speak d) (lack : ∀ d, ¬ verify d)
-    (enough : ∀ d, evidence d → verify d)
+    (can : ∀ d, speak d) (short : ∀ d, ¬ evidence d)
+    (reason : ∀ d, ¬ evidence d → ¬ verify d)
     {kept current : Prop} (remains : kept) (past : ¬ current) :
-    kept ∧ speak 1 ∧ ¬ evidence 1 ∧ ¬ current := by
-  have h := (testimonyOfTheTwoStates speak evidence verify can lack enough).1 1
-  exact ⟨remains,h.1,h.2,past⟩
+    kept ∧ speak 1 ∧ ¬ evidence 1 ∧ ¬ verify 1 ∧ ¬ current := by
+  obtain ⟨s,w,v⟩ := (testimonyOfTheTwoStates speak evidence verify can short reason).1 1
+  exact ⟨remains,s,w,v,past⟩
 
 theorem theThreeDynasties {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
     (xia : ∀ x, basis x → observes 0 x)
     (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x)
-    (speak evidence verify : Fin 2 → Prop)
-    (can : ∀ d, speak d) (lack : ∀ d, ¬ verify d)
-    (enough : ∀ d, evidence d → verify d)
-    {kept current : Prop} (remains : kept) (past : ¬ current)
-    (x : Y) (basic : basis x) :
-    observes 1 x ∧ observes 2 x ∧ kept ∧ speak 1 ∧ ¬ evidence 1 ∧ ¬ current := by
-  have a := inheritedRites basis observes xia transmit
-  exact ⟨a 1 x basic,a 2 x basic,whatRemainsInSong speak evidence verify can lack enough remains past⟩
+    (x : Y) (basic : basis x) : observes 0 x ∧ observes 1 x ∧ observes 2 x := by
+  have fromXia := inheritedRites basis observes xia transmit
+  have shang := fromXia 1 x basic
+  exact ⟨xia x basic,shang,transmit 1 x ⟨basic,shang⟩⟩
+
+theorem zhouCulturalForm {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
+    (xia : ∀ x, basis x → observes 0 x)
+    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x) :
+    (∀ x, basis x → observes 0 x ∧ observes 1 x ∧ observes 2 x) ∧
+    ∀ x, (observes 0 x ∨ observes 1 x) ∧ ¬observes 2 x → ¬basis x := by
+  have shared := theThreeDynasties basis observes xia transmit
+  exact ⟨shared,fun x h b => h.2 (shared x b).2.2⟩
+
+theorem aGroundForFollowingZhou {complete admire follow : Prop}
+    (praise : complete → admire) (adopt : admire → follow) :
+    complete → follow := fun h => adopt (praise h)
+
+theorem whatCanBeVerified (evidence verify trust follow : Fin 2 → Prop)
+    (needs : ∀ d, verify d → evidence d)
+    (belief : ∀ d, ¬ verify d → ¬ trust d)
+    (accept : ∀ d, ¬ trust d → ¬ follow d) :
+    ∀ d, (trust d → evidence d) ∧ (follow d → evidence d) := by
+  intro d
+  have h : trust d → evidence d := fun t =>
+    needs d (Classical.byContradiction (fun n => belief d n t))
+  exact ⟨h,fun p => h (Classical.byContradiction (fun n => accept d n p))⟩
+
+theorem earlierRitesAndAssent (speak evidence verify trust follow : Fin 2 → Prop)
+    (can : ∀ d, speak d) (short : ∀ d, ¬ evidence d)
+    (needs : ∀ d, verify d → evidence d)
+    (belief : ∀ d, ¬ verify d → ¬ trust d)
+    (accept : ∀ d, ¬ trust d → ¬ follow d)
+    {kept current : Prop} (remains : kept) (past : ¬ current) :
+    kept ∧ speak 1 ∧ ¬ current ∧ ¬ trust 1 ∧ ¬ follow 1 := by
+  obtain ⟨r,s,w,v,n⟩ :=
+    whatRemainsInSong speak evidence verify can short (fun d nw e => nw (needs d e)) remains past
+  have required := (whatCanBeVerified evidence verify trust follow needs belief accept 1).2
+  exact ⟨r,s,n,belief 1 v,fun h => w (required h)⟩
+
+theorem thePresentRites {rank trust people establish current follow : Prop}
+    (below : ¬rank) (belief : ¬rank → ¬trust) (accept : ¬trust → ¬people)
+    (office : ¬rank → ¬establish) (used : current) (custom : current ∧ ¬rank → follow) :
+    ¬people ∧ ¬establish ∧ follow :=
+  ⟨accept (belief below),office below,custom ⟨used,below⟩⟩
+
+theorem theAnswerAboutTheCalendar {complete admire follow : Prop}
+    (praise : complete → admire) (adopt : admire → follow)
+    (w : complete) (d : Dynasty) (calendar : newYear d = .yin) :
+    follow ∧ d = .xia ∧ d ≠ .zhou := by
+  have h := (selectingTheCalendar d).mp calendar
+  exact ⟨aGroundForFollowingZhou praise adopt w,h,by rw [h]; intro bad; cases bad⟩
 
 theorem allPairsBeforeTheCup {Pair : Type} (down : Pair → Nat) (invite drink : Nat)
     (waitForAll : ∀ p, down p < invite) (cup : invite < drink)
     (p : Pair) (t : Nat) (early : t ≤ down p) : t < drink :=
   Nat.lt_of_le_of_lt early (awaitingThePairs down invite drink waitForAll cup p)
 
-theorem composureOfTheArcher {Person : Type} {judge firm aim body miss returnSelf : Prop}
-    (judgeHit : judge → firm) (hold : firm → aim ∧ body)
+theorem composureOfTheArcher {Person : Type} {judge firm hit returnSelf : Prop}
+    (judgeHit : judge → firm) (hold : firm → hit)
     (other blame : Person → Prop) (j : Person)
-    (look : miss → returnSelf) (notBlame : miss → ∀ y, other y → ¬ blame y)
+    (look : ¬hit → returnSelf) (notBlame : ¬hit → ∀ y, other y → ¬ blame y)
     (prevails : other j) :
-    judge ∧ miss → firm ∧ aim ∧ body ∧ returnSelf ∧ ¬ blame j := by
-  rintro ⟨a,b⟩
-  obtain ⟨h,i,g⟩ := lookingAtConduct judgeHit hold a
-  exact ⟨h,i,g,theShotThatMisses other blame j look notBlame prevails b⟩
+    ¬hit → ¬firm ∧ ¬judge ∧ returnSelf ∧ ¬ blame j := by
+  intro b
+  have n : ¬firm := fun f => b (hold f)
+  exact ⟨n,fun c => n (judgeHit c),theShotThatMisses other blame j look notBlame prevails b⟩
 
-theorem theWinnerAndTheLoser {Person Pair : Type} {judge firm aim body miss returnSelf : Prop}
-    (judgeHit : judge → firm) (hold : firm → aim ∧ body)
+theorem theWinnerAndTheLoser {Person Pair : Type} {judge firm hit returnSelf : Prop}
+    (judgeHit : judge → firm) (hold : firm → hit)
     (other blame : Person → Prop) (winner : Pair → Person) (p : Pair)
-    (look : miss → returnSelf) (notBlame : miss → ∀ y, other y → ¬ blame y)
+    (look : ¬hit → returnSelf) (notBlame : ¬hit → ∀ y, other y → ¬ blame y)
     (prevails : other (winner p)) (down : Pair → Nat) (invite drink : Nat)
     (waitForAll : ∀ q, down q < invite) (cup : invite < drink)
-    (h : judge ∧ miss) : aim ∧ body ∧ returnSelf ∧ ¬ blame (winner p) ∧ down p < drink := by
+    (h : ¬hit) : ¬firm ∧ ¬judge ∧ returnSelf ∧ ¬ blame (winner p) ∧ down p < drink := by
   have a := composureOfTheArcher judgeHit hold other blame (winner p) look notBlame prevails h
-  exact ⟨a.2.1,a.2.2.1,a.2.2.2.1,a.2.2.2.2,
-    allPairsBeforeTheCup down invite drink waitForAll cup p _ (Nat.le_refl _)⟩
+  exact ⟨a.1,a.2.1,a.2.2.1,a.2.2.2,
+    awaitingThePairs down invite drink waitForAll cup p⟩
 
 theorem theArcherAndHisConduct {Y Pair Person : Type} (against forbid act : Fin 4 → Y → Prop)
     (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
     (i : Fin 4) (x : Y) (down : Pair → Nat) (invite drink : Nat)
     (early : ∀ q, invite ≤ down q → against i x)
     (does : act i x) (cup : invite < drink)
-    {judge firm aim body miss returnSelf : Prop}
-    (judgeHit : judge → firm) (hold : firm → aim ∧ body)
+    {judge firm hit returnSelf : Prop}
+    (judgeHit : judge → firm) (hold : firm → hit)
     (other blame : Person → Prop) (winner : Pair → Person) (p : Pair)
-    (look : miss → returnSelf) (notBlame : miss → ∀ y, other y → ¬ blame y)
+    (look : ¬hit → returnSelf) (notBlame : ¬hit → ∀ y, other y → ¬ blame y)
     (prevails : other (winner p))
-    (h : judge ∧ miss) : aim ∧ body ∧ returnSelf ∧ ¬ blame (winner p) ∧ down p < drink := by
+    (h : ¬hit) : ¬firm ∧ ¬judge ∧ returnSelf ∧ ¬ blame (winner p) ∧ down p < drink := by
   have ready : ∀ q, down q < invite :=
     fun q => Nat.lt_of_not_ge (fun a => fourPractices against forbid act rule kept i x does (early q a))
   exact theWinnerAndTheLoser judgeHit hold other blame winner p look notBlame prevails
     down invite drink ready cup h
 
-theorem onSeeingMourning {meet pass familiar rise hasten change : Prop}
-    (stand : meet → rise) (walk : meet ∧ pass → hasten)
-    (face : meet ∧ familiar → change) :
-    meet ∧ pass ∧ familiar → rise ∧ hasten ∧ change :=
-  fun h => ⟨stand h.1,walk ⟨h.1,h.2.1⟩,face ⟨h.1,h.2.2⟩⟩
+theorem onSeeingMourning {meet pass hasten quick : Prop}
+    (walk : meet ∧ pass → hasten) (gloss : hasten → quick) :
+    meet ∧ pass → quick :=
+  fun h => gloss (walk h)
 
-theorem onTheCarriage {meet familiar change funeral lean : Prop}
-    (face : meet ∧ familiar → change) (clothes : meet → funeral)
-    (honour : funeral → lean) : meet ∧ familiar → change ∧ lean :=
-  fun h => ⟨face h,honour (clothes h.1)⟩
+theorem onTheCarriage {meet funeral lean : Prop}
+    (clothes : meet → funeral) (honour : funeral → lean) : meet → lean :=
+  fun h => honour (clothes h)
 
 theorem aChangeOfDress {Y : Type} (against forbid act : Fin 4 → Y → Prop)
     (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
@@ -928,22 +1000,134 @@ theorem aFriendWithoutAHome {friend noHome due promise place : Prop}
     (duty : friend ∧ noHome → due) (offer : friend ∧ noHome → promise)
     (mourn : friend → place) (dead : friend) :
     (noHome → place ∧ due ∧ promise) ∧ (¬ due → ¬ noHome) := by
-  obtain ⟨l,h⟩ := burialForAFriend duty offer mourn dead
-  exact ⟨fun g => ⟨l,h g⟩,fun n g => n (h g).1⟩
+  have h := burialForAFriend duty offer dead
+  exact ⟨fun g => ⟨mourn dead,h g⟩,fun n g => n (h g).1⟩
 
 theorem meatGivenByAFriend {Gift : Type} (bow meat honour likeOwn : Gift → Prop)
-    (common : ∀ y, ¬ meat y → ¬ bow y) (ancestors : ∀ y, meat y → honour y)
-    (respect : ∀ y, honour y → bow y) (same : ∀ y, honour y → likeOwn y) :
-    ∀ y, bow y → meat y ∧ likeOwn y := by
+    (common : ∀ y, ¬ meat y → ¬ bow y) (ancestors : ∀ y, meat y → bow y ∧ honour y)
+    (same : ∀ y, honour y → likeOwn y) : ∀ y, bow y → meat y ∧ likeOwn y := by
   intro y h
-  obtain ⟨a,b⟩ := meatFromAFriend bow meat honour common ancestors respect y
+  obtain ⟨a,b⟩ := meatFromAFriend bow meat honour common ancestors y
   exact ⟨a.mp h,same _ (b h)⟩
 
-theorem warningToTheRuler {lord minister rite loyalty peace : Prop}
-    (send : lord → rite) (serve : minister → loyalty) (both : lord ∧ minister → peace)
-    (yin : rite → loyalty) : (lord ∨ minister → loyalty) ∧ (lord ∧ minister → peace) := by
-  obtain ⟨a,b,c⟩ := theTwoOffices send serve both
-  exact ⟨fun h => h.elim (fun k => yin (a k)) b,fun h => (c h).2.2⟩
+theorem whereOneMayHasten {Y : Type} (against forbid act : Fin 4 → Y → Prop)
+    (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬act j y)
+    (i : Fin 4) (x : Y) {meet pass hasten hall jade : Prop}
+    (walk : meet ∧ pass → hasten) (gloss : hasten → act i x)
+    (inside : hall → against i x) (holding : jade → against i x) :
+    meet ∧ pass → ¬hall ∧ ¬jade := by
+  intro occasion
+  have h := onSeeingMourning walk gloss occasion
+  have allowed := fourPractices against forbid act rule kept i x h
+  exact ⟨fun a => allowed (inside a),fun b => allowed (holding b)⟩
+
+theorem lookingWhenBowed {meet funeral lean tail : Prop}
+    (clothes : meet → funeral) (honour : funeral → lean) (look : lean → tail) :
+    meet → tail :=
+  fun h => look (onTheCarriage clothes honour h)
+
+theorem censusToTheKing {X : Type} (count report submit receive : X → Prop)
+    {festival : Prop} (inform : ∀ x, count x → report x)
+    (offer : ∀ x, report x ∧ festival → submit x) (bow : ∀ x, submit x → receive x)
+    (x : X) : count x ∧ festival → receive x :=
+  fun h => bow x (offer x ⟨inform x h.1,h.2⟩)
+
+theorem carryingTheRegisters {X : Type} (count report submit receive : X → Prop)
+    {festival : Prop} (inform : ∀ x, count x → report x)
+    (offer : ∀ x, report x ∧ festival → submit x) (bow : ∀ x, submit x → receive x)
+    (x : X) {respect meeting lean tail : Prop}
+    (below : receive x → respect) (gesture : meeting ∧ respect → lean) (look : lean → tail) :
+    count x ∧ festival → meeting → tail := by
+  intro assembly encounter
+  have honoured := censusToTheKing count report submit receive inform offer bow x assembly
+  exact look (gesture ⟨encounter,below honoured⟩)
+
+theorem sightWhenBowing {X : Type} (count report submit receive : X → Prop) {festival : Prop}
+    (inform : ∀ x, count x → report x) (offer : ∀ x, report x ∧ festival → submit x)
+    (bow : ∀ x, submit x → receive x) (x : X)
+    {respect meeting meet funeral lean tail : Prop}
+    (below : receive x → respect) (gesture : meeting ∧ respect → lean)
+    (clothes : meet → funeral) (honour : funeral → lean) (look : lean → tail)
+    {Y : Type} (against forbid act : Fin 4 → Y → Prop)
+    (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
+    (i : Fin 4) (inView : Y → Prop) (bound : ∀ y, tail ∧ ¬inView y → against i y) :
+    meet ∨ (count x ∧ festival ∧ meeting) → ∀ y, act i y → inView y := by
+  intro h y seen
+  have t : tail := by
+    rcases h with q|⟨d,f,b⟩
+    · exact lookingWhenBowed clothes honour look q
+    · exact carryingTheRegisters count report submit receive inform offer bow x below gesture look ⟨d,f⟩ b
+  exact Classical.byContradiction fun n =>
+    fourPractices against forbid act rule kept i y seen (bound y ⟨t,n⟩)
+
+theorem fulfillingThePromise {friend noHome due promise fitting performable : Prop}
+    (duty : friend ∧ noHome → due) (offer : friend ∧ noHome → promise)
+    (dead : friend) (alone : noHome)
+    (inAccord : due ∧ promise → fitting) (word : fitting → performable) : due ∧ performable := by
+  have joint := burialForAFriend duty offer dead alone
+  exact ⟨joint.1,word (inAccord joint)⟩
+
+theorem actingOnTheDuty {friend noHome due promise fitting performable knows done brave : Prop}
+    (duty : friend ∧ noHome → due) (offer : friend ∧ noHome → promise)
+    (dead : friend) (alone : noHome)
+    (inAccord : due ∧ promise → fitting) (word : fitting → performable)
+    (fails : due ∧ knows ∧ ¬done → ¬brave)
+    {Person : Type} (x : Person) (ren lost intend rite music : Person → Prop)
+    (courage : ren x → brave) (heart : ∀ y, ¬ren y → lost y)
+    (use : ∀ y, lost y → intend y → ¬rite y ∧ ¬music y) :
+    performable ∧ (knows ∧ ¬done → ¬ren x ∧ (intend x → ¬rite x ∧ ¬music x)) := by
+  obtain ⟨d,w⟩ := fulfillingThePromise duty offer dead alone inAccord word
+  refine ⟨w,?_⟩
+  intro h
+  have n : ¬ren x := fun r => fails ⟨d,h⟩ (courage r)
+  exact ⟨n,renAndTheRites x ren lost intend rite music n heart use⟩
+
+theorem respectInTheGift {Gift : Type} (bow meat honour likeOwn : Gift → Prop)
+    (common : ∀ y, ¬meat y → ¬bow y) (ancestors : ∀ y, meat y → bow y ∧ honour y)
+    (same : ∀ y, honour y → likeOwn y) (x : Gift)
+    (rite : Gift → Nat → Prop) (base canStudy : Nat → Prop) (t : Nat)
+    (first : ∀ n, rite x n → ∃ u, u < n ∧ base u) (learn : ∀ u, base u → canStudy u)
+    (given : bow x) :
+    meat x ∧ likeOwn x ∧ (rite x t → ∃ u, u < t ∧ base u ∧ canStudy u) := by
+  obtain ⟨j,h⟩ := meatGivenByAFriend bow meat honour likeOwn common ancestors same x given
+  exact ⟨j,h,(faithAndTheRite (rite x) base canStudy first learn t).1⟩
+
+theorem dailyReviewAndTrust {Gift : Type} (bow meat honour likeOwn : Gift → Prop)
+    (common : ∀ y, ¬meat y → ¬bow y) (ancestors : ∀ y, meat y → bow y ∧ honour y)
+    (same : ∀ y, honour y → likeOwn y) (x : Gift)
+    {Person : Type} (a : Person) (ren lost intend : Person → Prop)
+    (observance : Person → Gift → Nat → Prop) (base canStudy conscientious sincere : Nat → Prop) (t : Nat)
+    (first : ∀ n, observance a x n → ∃ u, u < n ∧ base u) (learn : ∀ u, base u → canStudy u)
+    (given : bow x) (acted : observance a x t)
+    (read : ∀ u, base u → conscientious u ∧ sincere u)
+    (music : Person → Prop)
+    (heart : ∀ y, ¬ren y → lost y)
+    (use : ∀ y, lost y → intend y → ¬observance y x t ∧ ¬music y)
+    (aim : intend a) :
+    meat x ∧ likeOwn x ∧ ren a ∧ ∃ u, u < t ∧ conscientious u ∧ sincere u ∧ canStudy u := by
+  obtain ⟨j,h,requires⟩ := respectInTheGift bow meat honour likeOwn common ancestors same x
+    (observance a) base canStudy t first learn given
+  obtain ⟨u,e,b,k⟩ := requires acted
+  have r : ren a := Classical.byContradiction fun n =>
+    (renAndTheRites a ren lost intend (fun y => observance y x t) music n heart use aim).1 acted
+  exact ⟨j,h,r,u,e,(read u b).1,(read u b).2,k⟩
+
+theorem warningToTheRuler {lord minister rite loyalty : Prop}
+    (send : lord → rite) (serve : minister → loyalty) (yin : rite → loyalty) :
+    lord ∨ minister → loyalty :=
+  fun h => ((theTwoOffices send serve).1 h).elim yin id
+
+theorem theRulerAndTheRite {Person : Type} (a : Person)
+    (ren lost intend rite music : Person → Prop)
+    (heart : ∀ y, ¬ ren y → lost y)
+    (use : ∀ y, lost y → intend y → ¬ rite y ∧ ¬ music y)
+    {lord minister loyalty peace : Prop}
+    (send : lord → rite a) (serve : minister → loyalty) (both : lord ∧ minister → peace) :
+    lord ∧ minister → rite a ∧ loyalty ∧ peace ∧ (intend a → ren a) := by
+  intro fulfilled
+  obtain ⟨l,z,t⟩ := (theTwoOffices send serve).2 peace both fulfilled
+  exact ⟨l,z,t,fun aim => Classical.byContradiction fun n =>
+    (renAndTheRites a ren lost intend rite music n heart use aim).1 l⟩
 
 theorem reviewedLesson (s : Study X)
     (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x)
@@ -1010,33 +1194,43 @@ theorem measureAllSides (resent forbid act : Side → X → Prop)
   exact respectingTheBan (resent d) (forbid (across d)) (act (across d))
     (rule d) (kept (across d)) ⟨x,h,did⟩
 
-theorem sharedLikes (resent forbid act : Side → X → Prop)
+theorem theMinisterServingAbove (resent forbid act : Side → X → Prop)
     (rule : ∀ d x, resent d x → forbid (across d) x)
-    (kept : ∀ d x, forbid d x → ¬ act d x)
-    {canMeasure shared asChildren asParents noMonopoly proper peace : Prop}
+    (kept : ∀ d x, forbid d x → ¬ act d x) (x : X)
+    {conscientious loyalty : Prop} (dislike : resent .below x)
+    (offence : act .above x ↔ ¬conscientious) (means : loyalty ↔ conscientious) : loyalty := by
+  apply means.mpr
+  apply Classical.byContradiction
+  intro n
+  exact measureAllSides resent forbid act rule kept ⟨.below,x,dislike,offence.mpr n⟩
+
+theorem serviceAndExertion {lord minister rite loyalty conscientious : Prop}
+    (send : lord → rite) (serve : minister → loyalty)
+    (yin : rite → loyalty) (act : Side → X → Prop) (x : X) (means : loyalty ↔ conscientious)
+    (offence : act .above x ↔ ¬conscientious) :
+    lord ∨ minister → ¬ act .above x := by
+  have duty := warningToTheRuler send serve yin
+  exact fun m h => offence.mp h (means.mp (duty m))
+
+theorem sharedLikes {canMeasure shared asChildren asParents noMonopoly proper peace : Prop}
     (asFamily : canMeasure ∧ shared → asChildren ∧ asParents)
     (endOfChapter : shared ∧ noMonopoly → proper ∧ peace) :
-    (¬ ∃ d x, resent d x ∧ act (across d) x) ∧
-      (canMeasure ∧ shared → asChildren ∧ asParents ∧ (noMonopoly → proper ∧ peace)) := by
-  refine ⟨measureAllSides resent forbid act rule kept,?_⟩
+    canMeasure ∧ shared → asChildren ∧ asParents ∧ (noMonopoly → proper ∧ peace) := by
   intro h
   obtain ⟨c,p⟩ := asFamily h
   exact ⟨c,p,fun n => endOfChapter ⟨h.2,n⟩⟩
 
 
 variable {selfRight order act follow contrary : Prop}
-  (withoutOrder : selfRight ∧ ¬ order → act)
   (againstOrder : ¬ selfRight ∧ order → ¬ follow)
 
 theorem commandFollowed :
-    (order ∧ follow → selfRight) ∧ (selfRight → ¬ order → act) := by
-  constructor
-  · exact fun h => Classical.byContradiction (fun n => againstOrder ⟨n,h.1⟩ h.2)
-  · exact fun h n => withoutOrder ⟨h,n⟩
+    order ∧ follow → selfRight :=
+  fun h => Classical.byContradiction (fun n => againstOrder ⟨n,h.1⟩ h.2)
 
 theorem exampleAndOrder (reverse : contrary → ¬ follow) :
     order ∧ follow → selfRight ∧ ¬ contrary :=
-  fun h => ⟨(commandFollowed withoutOrder againstOrder).1 h,fun c => reverse c h.2⟩
+  fun h => ⟨commandFollowed againstOrder h,fun c => reverse c h.2⟩
 
 theorem correctingOthers {self others : Prop} (ask correct has : X → Prop)
     (needed : ¬ self → ¬ others)

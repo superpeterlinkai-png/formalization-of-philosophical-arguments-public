@@ -243,13 +243,13 @@ theorem fixedCoordinates {T : Type} [LT T] (strict : ∀ t u : T, t < u → ¬ u
     (time : E → T) (places : placesTime p time) {x y : E} (e : p x y) :
     (expressionFive mode c p five dim ↔ expressionFive mode c (converse p) five dim) ∧
     ¬ placesTime (converse p) time := by
-  obtain ⟨h,k,_⟩ := sameLawDifferentTime mode c five dim p (timePlacement strict p time places).1 e
-  exact ⟨h,fun other => strict _ _ (places x y k) (other y x (reversedTime p k))⟩
+  have k : Chain p x y := .one e
+  exact ⟨factorsThroughSimilarity mode c five dim (sameAeConverse p),
+    fun other => strict _ _ (places x y k) (other y x (reversedTime p k))⟩
 
 theorem singleSensation (p : Rel E) {x : E} {s : ClassOf (ClassOf E)}
     (h : positions (visual mode c five p) s) {a b : ClassOf E}
     (sa : s a) (sb : s b) (ax : a x) (bx : b x) : a = b := by
-  rw [← positionClasses] at h
   obtain ⟨_,_,ring,rfl⟩ := h
   rcases (ring.paired _ _ sa.1 sb.1).2.2 with eq|exclusive
   · exact eq
@@ -382,13 +382,13 @@ theorem colourAlongLine (w : T → Space) (all : covered v hidden w)
     (source : v.spot x a r = (t,w t)) (atPoint : paint (v.spot x a r) = K)
     (colour : colours (highEdge mode c p) (visualByQuality mode c five p) K) (ka : K a)
     (miss : ¬ seenSpot v (u,w u)) :
-    hidden (u,w u) ∧ ¬inFront v inside (u,w u) ∧ paint (u,w u) = K ∧
+    t ≠ u ∧ hidden (u,w u) ∧ ¬inFront v inside (u,w u) ∧ paint (u,w u) = K ∧
     colours (rawEdge mode c p) (visual mode c five p) K ∧ K a := by
   have seen : seenSpot v (t,w t) := ⟨x,a,r,ray,source⟩
-  obtain ⟨_,h,k,eq⟩ := lineColours v inside w all openView paint constant seen miss
+  obtain ⟨ne,h,k,eq⟩ := lineColours v inside w all openView paint constant seen miss
   rw [source] at atPoint
   rw [colourClasses] at colour
-  exact ⟨h,k,eq.trans atPoint,colour,ka⟩
+  exact ⟨ne,h,k,eq.trans atPoint,colour,ka⟩
 
 def traces (L : (T → Space) → Prop) (q : T × Space) :=
   ∃ w, L w ∧ w q.1 = q.2
@@ -486,9 +486,8 @@ theorem moveAlongRay (z : Choice v) (strict : ∀ t u : T, t < u → ¬ u < t)
     {x y : E} {a b : ClassOf E} {r s : Ray} (first : v.given x a r)
     (second : v.given y b s) :
     v.carries r (z.point x a r) ∧ seenSpot (placed v z) (z.point x a r) ∧
-    v.angle r = v.angle s ∧ (v.origin r = v.origin s ↔ x = y) :=
-  ⟨z.along x a r first,⟨x,a,r,first,rfl⟩,(assignedOrigins v strict first second).1,
-    (assignedOrigins v strict first second).2.1⟩
+    v.angle r = v.angle s ∧ (v.origin r = v.origin s ↔ x = y) ∧ (Chain p x y → r ≠ s) :=
+  ⟨z.along x a r first,⟨x,a,r,first,rfl⟩,assignedOrigins v strict first second⟩
 
 def permits (z : Choice v) :=
   dim (fill (placed v z) z.curves) ∧ pointCheck (placed v z) inside z.curves
@@ -512,10 +511,13 @@ def linkedAt (z : Choice v) (x : E) (a : ClassOf E) (r : Ray) :=
 
 theorem movingPoint (z : Choice v) (ok : permits v inside dim z)
     {x : E} {a : ClassOf E} {r : Ray} (joined : linkedAt v z x a r) :
-    ∃ w, z.curves w ∧ (v.continuous w ∧ covered (placed v z) (fill (placed v z) z.curves) w) ∧
-      w (z.point x a r).1 = (z.point x a r).2 :=
-  (completeLines (placed v z) inside dim z.curves ok.1 ok.2 z.cont).2.2 _
-    ⟨x,a,r,joined.1,rfl⟩ joined.2
+    ∃ w, z.curves w ∧ v.continuous w ∧
+      (∀ t, seenSpot (placed v z) (t,w t) ∨
+        fill (placed v z) z.curves (t,w t) ∧ ¬inFront (placed v z) inside (t,w t)) ∧
+      w (z.point x a r).1 = (z.point x a r).2 := by
+  obtain ⟨_,free,paths⟩ := completeLines (placed v z) inside dim z.curves ok.1 ok.2 z.cont
+  obtain ⟨w,hw,⟨cont,cover⟩,atPoint⟩ := paths _ ⟨x,a,r,joined.1,rfl⟩ joined.2
+  exact ⟨w,hw,cont,fun t => (cover t).imp_right (fun h => ⟨h,free _ h⟩),atPoint⟩
 
 -- Inclusion of attained requirements, without a numerical utility.
 inductive Aim where
@@ -573,7 +575,8 @@ theorem coverageAfterRevision (b : Survey v) (z : Choice v) (ok : permits v insi
     ∃ y, y ∈ z::ls ∧ permits v inside dim y ∧
       (∀ x ∈ ls, permits v inside dim x → ¬improves v b x y) ∧
       ∀ x a r, linkedAt v z x a r → ∃ w, y.curves w ∧
-        (v.continuous w ∧ covered (placed v y) (fill (placed v y) y.curves) w) ∧
+        v.continuous w ∧ (∀ t, seenSpot (placed v y) (t,w t) ∨
+          fill (placed v y) y.curves (t,w t) ∧ ¬inFront (placed v y) inside (t,w t)) ∧
         w (y.point x a r).1 = (y.point x a r).2 := by
   obtain ⟨y,mem,g,h,k⟩ := keepImprovements v inside dim b z ok ls
   exact ⟨y,mem,g,k,fun x a r j => movingPoint v inside dim y g (h.1 x a r j)⟩
@@ -779,9 +782,9 @@ theorem reportedFact {A P : Type} (says reliable acquainted : A → P → Prop)
     (fact : P → Prop) (content : ∀ a p, reliable a p → says a p → fact p)
     (news : ∀ a p, reliable a p → says a p → acquainted a p)
     (p : P) (given : ∃ a, says a p ∧ reliable a p) :
-    fact p ∧ ∃ a, acquainted a p ∧ says a p := by
+    fact p ∧ ∃ a, acquainted a p ∧ says a p ∧ reliable a p := by
   obtain ⟨a,s,r⟩ := given
-  exact ⟨content a p r s,a,news a p r s,s⟩
+  exact ⟨content a p r s,a,news a p r s,s,r⟩
 
 theorem testimonyAtAPoint {A J F : Type} (says reliable acquainted : A → J × F → Prop)
     (source target : J → F → Prop)
@@ -791,10 +794,340 @@ theorem testimonyAtAPoint {A J F : Type} (says reliable acquainted : A → J × 
     (ready : good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z))
     (given : ∃ a, says a (i,y) ∧ reliable a (i,y)) :
     addedByAnalogy source target rest good openCase i y ∧
-       ∃ a, acquainted a (i,y) ∧ says a (i,y) := by
+       ∃ a, acquainted a (i,y) ∧ says a (i,y) ∧ reliable a (i,y) := by
   obtain ⟨s,h⟩ := reportedFact says reliable acquainted (fun p => source p.1 p.2)
     content news (i,y) given
   exact ⟨⟨ready.1,ready.2.1,ready.2.2.1,ready.2.2.2,s⟩,h⟩
+
+-- §126(10–12), §135, §144. A report concerns the source.
+-- The colour assigned along the other line must still fit its own seen part.
+theorem onlyReportedAddition {J F : Type} (source target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J) (y : F)
+    (ready : good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z))
+    (entry : source i y)
+    (single : ∀ d f, source i d → source i f → d = f) :
+    ∀ f, addedByAnalogy source target rest good openCase i f ↔ f = y := by
+  exact fun f => ⟨fun add => single f y add.2.2.2.2 entry,
+    fun eq => ⟨ready.1,ready.2.1,ready.2.2.1,ready.2.2.2,eq.symm ▸ entry⟩⟩
+
+theorem alongTheOtherLine {F : Type} (z : Choice v) (ok : permits v inside dim z)
+    (anchor : anchored v z) (f : T × Space → F) (same : agreesAlong v z f)
+    (w : T → Space) (line : z.curves w) (t : T)
+    (seen : seenSpot (placed v z) (t,w t)) (rest : T → Prop)
+    (missing : ∀ u, rest u → ¬seenSpot (placed v z) (u,w u))
+    (i : T) (gap : rest i) (B : F → Prop) (y : F)
+    (one : ∀ k, B k ↔ k = y) :
+    (∃ a, marksEveryPoint v inside z f a ∧ B (a (i,w i))) ↔ y = f (t,w t) := by
+  obtain ⟨a,h,u⟩ := temporalCompletion v inside dim z ok anchor f same w line t seen rest missing
+  constructor
+  · rintro ⟨b,g,k⟩
+    exact ((one _).mp k).symm.trans (u b g i gap)
+  · exact fun eq => ⟨a,h,(one _).mpr ((u a h i gap).trans eq.symm)⟩
+
+theorem reportOnTheOtherLine {A F : Type} (says reliable : A → T × F → Prop)
+    (source target : T → F → Prop)
+    (content : ∀ a p, reliable a p → says a p → source p.1 p.2)
+    (rest : T → Prop) (good openCase : Prop) (i : T) (y : F)
+    (ready : good ∧ openCase ∧ rest i ∧ (∀ k, ¬ target i k))
+    (given : ∃ a, says a (i,y) ∧ reliable a (i,y))
+    (single : ∀ d f, source i d → source i f → d = f)
+    (z : Choice v) (ok : permits v inside dim z) (anchor : anchored v z)
+    (f : T × Space → F) (same : agreesAlong v z f) (w : T → Space) (line : z.curves w)
+    (t : T) (seen : seenSpot (placed v z) (t,w t))
+    (missing : ∀ u, rest u → ¬seenSpot (placed v z) (u,w u)) :
+    (∃ a, marksEveryPoint v inside z f a ∧
+      addedByAnalogy source target rest good openCase i (a (i,w i))) ↔ y = f (t,w t) := by
+  obtain ⟨a,s,r⟩ := given
+  have u := onlyReportedAddition source target rest good openCase i y ready
+    (content a (i,y) r s) single
+  exact alongTheOtherLine v inside dim z ok anchor f same w line t seen rest missing i
+    ready.2.2.1 _ y u
+
+-- §135. Test the whole remainder against one and the same colouring.
+theorem everyGapOnTheLine {F : Type} (source target : T → F → Prop)
+    (rest : T → Prop) (good openCase : Prop)
+    (ready : ∀ i, rest i → good ∧ openCase ∧ (∀ k, ¬ target i k) ∧ ∃ y, source i y)
+    (single : ∀ i, rest i → ∀ d k, source i d → source i k → d = k)
+    (z : Choice v) (ok : permits v inside dim z) (anchor : anchored v z)
+    (f : T × Space → F) (same : agreesAlong v z f) (w : T → Space) (line : z.curves w)
+    (t : T) (seen : seenSpot (placed v z) (t,w t))
+    (missing : ∀ i, rest i → ¬seenSpot (placed v z) (i,w i)) :
+    (∃ a, marksEveryPoint v inside z f a ∧
+      ∀ i, rest i → addedByAnalogy source target rest good openCase i (a (i,w i))) ↔
+    ∀ i, rest i → ∀ y, addedByAnalogy source target rest good openCase i y → y = f (t,w t) := by
+  obtain ⟨a,h,u⟩ := temporalCompletion v inside dim z ok anchor f same w line t seen rest missing
+  have each (i : T) (r : rest i) := isolatedAssignment source target rest good openCase i
+    (single i r) ⟨(ready i r).1,(ready i r).2.1,r,(ready i r).2.2⟩
+  constructor
+  · rintro ⟨b,k,all⟩ i r y hy
+    obtain ⟨_,_,only⟩ := each i r
+    exact ((only y hy).trans (only _ (all i r)).symm).trans (u b k i r)
+  · intro fitAll
+    refine ⟨a,h,fun i r => ?_⟩
+    obtain ⟨y,entry,_⟩ := each i r
+    rw [u a h i r,← fitAll i r y entry]
+    exact entry
+
+theorem reportsOnTheInterval {A F : Type} (says reliable acquainted : A → T × F → Prop)
+    (source target : T → F → Prop)
+    (content : ∀ a p, reliable a p → says a p → source p.1 p.2)
+    (news : ∀ a p, reliable a p → says a p → acquainted a p)
+    (rest : T → Prop) (good openCase : Prop)
+    (ready : ∀ i, rest i → good ∧ openCase ∧ (∀ k, ¬ target i k))
+    (reports : ∀ i, rest i → ∃ y a, says a (i,y) ∧ reliable a (i,y))
+    (single : ∀ i, rest i → ∀ d k, source i d → source i k → d = k)
+    (z : Choice v) (ok : permits v inside dim z) (anchor : anchored v z)
+    (f : T × Space → F) (same : agreesAlong v z f) (w : T → Space) (line : z.curves w)
+    (t : T) (seen : seenSpot (placed v z) (t,w t))
+    (missing : ∀ i, rest i → ¬seenSpot (placed v z) (i,w i)) :
+    (∃ a, marksEveryPoint v inside z f a ∧
+      ∀ i, rest i → addedByAnalogy source target rest good openCase i (a (i,w i))) ↔
+    ∀ i, rest i → ∃ b, acquainted b (i,f (t,w t)) ∧ says b (i,f (t,w t)) ∧
+                          reliable b (i,f (t,w t)) := by
+  have covered (i : T) (r : rest i) :
+      good ∧ openCase ∧ (∀ k, ¬target i k) ∧ ∃ y, source i y := by
+    obtain ⟨y,b,s,k⟩ := reports i r
+    obtain ⟨g,o,n⟩ := ready i r
+    exact ⟨g,o,n,y,content b (i,y) k s⟩
+  rw [everyGapOnTheLine v inside dim source target rest good openCase covered single z ok
+    anchor f same w line t seen missing]
+  constructor
+  · intro fixed i r
+    obtain ⟨y,who⟩ := reports i r
+    obtain ⟨g,o,n⟩ := ready i r
+    obtain ⟨entry,known⟩ := testimonyAtAPoint says reliable acquainted source target content news
+      rest good openCase i y ⟨g,o,r,n⟩ who
+    rw [← fixed i r y entry]
+    exact known
+  · intro known i r y entry
+    obtain ⟨b,_,s,k⟩ := known i r
+    exact single i r _ _ entry.2.2.2.2 (content b (i,f (t,w t)) k s)
+
+-- Samples are equally spaced in time. Only the exact straight and upright cases are tested.
+abbrev Three := Fin 3 → Int
+def straightSample (g : Nat → Three) :=
+  ∀ k j, g (k+2) j - g (k+1) j = g (k+1) j - g k j
+
+theorem sameDisplacement (g : Nat → Three) (h : straightSample g) (k : Nat) (j : Fin 3) :
+    g (k+1) j - g k j = g 1 j - g 0 j := by
+  induction k with
+  | zero => rfl
+  | succ k ih => exact (h k j).trans ih
+
+theorem parallelSamples (g : Nat → Three) :
+    (straightSample g ∧ g 1 = g 0) ↔ ∀ k, g k = g 0 := by
+  constructor
+  · rintro ⟨h,q⟩ k
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      funext j
+      have r := sameDisplacement g h k j
+      rw [ih,q] at r
+      omega
+  · exact fun h => ⟨fun k j => by rw [h (k+2),h (k+1),h k],h 1⟩
+
+theorem straightAfterReselection (b : Survey v) (sample : (T → Space) → Nat → Three)
+    (a : b.Test .bend) (d : b.Test .inclination)
+    (bend : ∀ z, b.meets .bend a z ↔ ∀ w, z.curves w → straightSample (sample w))
+    (angle : ∀ z, b.meets .inclination d z ↔ ∀ w, z.curves w → sample w 1 = sample w 0)
+    (z : Choice v) (ok : permits v inside dim z)
+    (fixed : ∀ w, z.curves w → ∀ k, sample w k = sample w 0) (ls : List (Choice v)) :
+    ∃ y ∈ z::ls, permits v inside dim y ∧
+      (∀ x ∈ ls, permits v inside dim x → ¬improves v b x y) ∧
+      ∀ w, y.curves w → ∀ k, sample w k = sample w 0 := by
+  obtain ⟨y,m,g,k,r⟩ := keepImprovements v inside dim b z ok ls
+  have h := fun w hw => (parallelSamples (sample w)).mpr (fixed w hw)
+  have all := (bend y).mp (k.2 _ _ ((bend z).mpr fun w hw => (h w hw).1))
+  have one := (angle y).mp (k.2 _ _ ((angle z).mpr fun w hw => (h w hw).2))
+  exact ⟨y,m,g,r,fun w u => (parallelSamples _).mp ⟨all w u,one w u⟩⟩
+
+-- §§130, 135. Keep the chosen colour points fixed. The last condition
+-- concerns the pressure sense alone, including the parts of my body
+-- traced by tactile world-lines without colour.
+theorem pressureOnTheSurface {Q : Type}
+    (L : (T → Space) → Prop) (surface : T × Space → Prop)
+    (source pressure : T × Space → Q → Prop)
+    (rest : T × Space → Prop) (good openCase : Prop) :
+    (∀ q, surface q → (seenSpot v q ∨ fill v L q) ∨
+      ∃ d, pressure q d ∨ addedByAnalogy source pressure rest good openCase q d) ↔
+    (∀ q, surface q → ¬seenSpot v q → ¬traces L q → (∀ d, ¬pressure q d) →
+      good ∧ openCase ∧ rest q ∧ ∃ d, source q d) := by
+  apply Iff.trans (PhilosophyLean.AufbauSpace.tactileRemainder surface
+    (fun q => seenSpot v q ∨ fill v L q)
+    (fun q => ∃ d, pressure q d ∨ addedByAnalogy source pressure rest good openCase q d))
+  constructor
+  · intro all q h unseen off empty
+    obtain ⟨d,present⟩ := all q ⟨h,fun h => off (h.resolve_left unseen).1⟩
+    have add := present.resolve_left (empty d)
+    obtain ⟨g,o,r,_,s⟩ := (correspondingPoints source pressure rest good openCase q).mp ⟨d,add⟩
+    exact ⟨g,o,r,s⟩
+  · rintro all ⟨t,s⟩ ⟨h,bare⟩
+    by_cases has : ∃ d, pressure (t,s) d
+    · obtain ⟨d,u⟩ := has
+      exact ⟨d,Or.inl u⟩
+    have off : ¬traces L (t,s) := by
+      rintro ⟨w,line,e⟩
+      change w t = s at e
+      subst s
+      exact bare ((leastFill v L).1 w line t)
+    have empty := fun d k => has ⟨d,k⟩
+    obtain ⟨g,o,r,u⟩ := all (t,s) h (fun a => bare (Or.inl a)) off empty
+    obtain ⟨d,add⟩ := (correspondingPoints source pressure rest good openCase (t,s)).mpr
+      ⟨g,o,r,empty,u⟩
+    exact ⟨d,Or.inr add⟩
+
+-- §145. ErM is taken on M's already constructed experiences.
+theorem qualityInBranch {B : Type} (branch : Rel B → Rel E) (basic : Rel B)
+    (x y : E) (same : Gl mode c (Ae (branch basic)) x y) :
+    branch basic x y ∨ branch basic y x ∨ x = y := by
+  obtain ⟨k,h,m,n⟩ := (sharingAQuality mode c (branch basic) x y).mp same
+  obtain ⟨l,r,u⟩ := h.2.2.2
+  exact r.1 x y (u x m) (u y n)
+
+-- §§138, 140, 144–145. E is the type of indices of M's reconstructed
+-- experiences. An entry (i,q) records a constituent of experience i.
+-- The restriction to indices with a trace is not a recognition rule.
+def bodilySign {A G P : Type} (movement : A → G → Prop)
+    (says reliable : A → P → Prop) (m : A) : G ⊕ P → Prop
+  | .inl g => movement m g
+  | .inr p => says m p ∧ reliable m p
+
+def tracedExperience {A G P Q : Type} (movement : A → G → Prop)
+    (says reliable : A → P → Prop) (first : G ⊕ P → E × Q → Prop)
+    (further : Rel (E × Q)) (m : A) (i : E) :=
+  ∃ q, Ascribed (bodilySign movement says reliable) first further m (i,q)
+
+def onTracedEntries (traced : E → Prop) (r : Rel E) : Rel E :=
+  fun x y => traced x ∧ traced y ∧ r x y
+
+theorem sourcesForSharedQuality {A G P Q : Type} (movement : A → G → Prop)
+    (says reliable acquainted : A → P → Prop) (fact : P → Prop)
+    (content : ∀ a p, reliable a p → says a p → fact p)
+    (news : ∀ a p, reliable a p → says a p → acquainted a p)
+    (first : G ⊕ P → E × Q → Prop) (further : Rel (E × Q))
+    (m : A) (r : Rel E) (x y : E) (different : x ≠ y)
+    (same : Gl mode c (Ae (onTracedEntries
+      (tracedExperience movement says reliable first further m) r)) x y) :
+    (r x y ∨ r y x) ∧ ∀ i, i = x ∨ i = y →
+      ∃ q w, (w = (i,q) ∨ Chain further w (i,q)) ∧
+        ((∃ g, movement m g ∧ first (.inl g) w) ∨
+          ∃ p, says m p ∧ reliable m p ∧ first (.inr p) w ∧ fact p ∧ acquainted m p) := by
+  let trace := tracedExperience movement says reliable first further m
+  have edges := qualityInBranch mode c (onTracedEntries trace) r x y same
+  have pair : (r x y ∨ r y x) ∧ trace x ∧ trace y := by
+    rcases edges with ⟨a,b,e⟩|⟨b,a,e⟩|eq
+    · exact ⟨.inl e,a,b⟩
+    · exact ⟨.inr e,a,b⟩
+    · exact (different eq).elim
+  refine ⟨pair.1,?_⟩
+  intro i h
+  have hit : trace i := h.elim (fun e => e.symm ▸ pair.2.1) (fun e => e.symm ▸ pair.2.2)
+  obtain ⟨q,hq⟩ := hit
+  have origin (u : E × Q) (k : Ascribed (bodilySign movement says reliable) first further m u) :
+      ∃ s w, bodilySign movement says reliable m s ∧ first s w ∧
+        (w = u ∨ Chain further w u) := by
+    induction k with
+    | first h =>
+      obtain ⟨s,h,d⟩ := h
+      exact ⟨s,_,h,d,.inl rfl⟩
+    | next _ e ih =>
+      obtain ⟨s,w,h,d,p⟩ := ih
+      exact ⟨s,w,h,d,.inr (p.elim (fun g => .one (g.symm ▸ e)) (fun g => .join g (.one e)))⟩
+  obtain ⟨s,w,onM,start,path⟩ := origin _ hq
+  refine ⟨q,w,path,?_⟩
+  cases s with
+  | inl g => exact Or.inl ⟨g,onM,start⟩
+  | inr p =>
+    change says m p ∧ reliable m p at onM
+    obtain ⟨f,a,k,⟨e,_⟩,_⟩ := reportedFact (fun a p => a = m ∧ says a p)
+      reliable acquainted fact (fun b u h j => content b u h j.2)
+      (fun b u h j => news b u h j.2) p ⟨m,⟨rfl,onM.1⟩,onM.2⟩
+    exact .inr ⟨p,onM.1,onM.2,start,f,e ▸ k⟩
+
+theorem noSharedQuality {B : Type} (branch : Rel B → Rel E) (basic : Rel B)
+    (x y : E) (diff : x ≠ y) (forward : ¬branch basic x y) (back : ¬branch basic y x) :
+    ¬Gl mode c (Ae (branch basic)) x y := by
+  intro h
+  have z := qualityInBranch mode c branch basic x y h
+  exact diff ((z.resolve_left forward).resolve_left back)
+
+-- §147 explicitly refers to §135 in completing an unassigned location.
+def supplemented {J F : Type} (source target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J) (y : F) :=
+  target i y ∨ addedByAnalogy source target rest good openCase i y
+
+theorem atAnOccupiedPoint {J F : Type} (source target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J) (filled : ∃ z, target i z) :
+    ∀ y, supplemented source target rest good openCase i y ↔ target i y := by
+  obtain ⟨z,g⟩ := filled
+  exact fun _ => ⟨fun a => a.resolve_right fun k => k.2.2.2.1 z g,Or.inl⟩
+
+theorem repeatedAtTheGap {A J F : Type} (says reliable acquainted : A → J × F → Prop)
+    (source target : J → F → Prop)
+    (content : ∀ a p, reliable a p → says a p → source p.1 p.2)
+    (news : ∀ a p, reliable a p → says a p → acquainted a p)
+    (rest : J → Prop) (good openCase : Prop) (i : J) (y : F)
+    (ready : good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z))
+    (given : ∃ a, says a (i,y) ∧ reliable a (i,y))
+    (single : ∀ d f, source i d → source i f → d = f) :
+    supplemented source target rest good openCase i = source i ∧
+    (∀ f, supplemented source target rest good openCase i f ↔ f = y) ∧
+    (∃ a, acquainted a (i,y) ∧ says a (i,y) ∧ reliable a (i,y)) ∧ ¬target i y := by
+  obtain ⟨add,h⟩ := testimonyAtAPoint says reliable acquainted source target content news
+    rest good openCase i y ready given
+  have eq : ∀ f, supplemented source target rest good openCase i f ↔ f = y := by
+    intro f
+    exact ⟨fun k => single f y (k.resolve_left (ready.2.2.2 f)).2.2.2.2 add.2.2.2.2,
+      fun e => e.symm ▸ (Or.inr add : supplemented source target rest good openCase i y)⟩
+  refine ⟨?_,eq,h,ready.2.2.2 y⟩
+  funext z
+  apply propext
+  exact ⟨fun k => (k.resolve_left (ready.2.2.2 z)).2.2.2.2,
+    fun c => (eq z).mpr (single z y c add.2.2.2.2)⟩
+
+theorem propertyAcrossSystems {J F : Type} (source target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J)
+    (corresponding : (∃ z, target i z) → target i = source i)
+    (gaps : (∀ z, ¬target i z) → good ∧ openCase ∧ rest i)
+    (claim : (F → Prop) → Prop) :
+    claim (supplemented source target rest good openCase i) ↔ claim (source i) := by
+  have eq : supplemented source target rest good openCase i = source i := by
+    by_cases h : ∃ y, target i y
+    · exact (funext fun y => propext (atAnOccupiedPoint source target rest good openCase i h y)).trans
+        (corresponding h)
+    have none := fun y k => h ⟨y,k⟩
+    obtain ⟨g,o,r⟩ := gaps none
+    exact funext fun _ => propext ⟨fun a => (a.resolve_left (none _)).2.2.2.2,
+      fun p => Or.inr ⟨g,o,r,none,p⟩⟩
+  rw [eq]
+
+-- §§147–148. Transfer a statement about colour, retaining the original
+-- distinction between what was assigned already and what was added.
+theorem coloursAfterExchange {F : Type} (source target : T → F → Prop)
+    (rest : T → Prop) (good openCase : Prop)
+    (corresponding : ∀ i, rest i → (∃ y, target i y) → target i = source i)
+    (gaps : ∀ i, rest i → (∀ y, ¬target i y) → good ∧ openCase)
+    (z : Choice v) (ok : permits v inside dim z) (anchor : anchored v z)
+    (f : T × Space → F) (same : agreesAlong v z f) (w : T → Space) (line : z.curves w)
+    (t : T) (seen : seenSpot (placed v z) (t,w t))
+    (missing : ∀ i, rest i → ¬seenSpot (placed v z) (i,w i)) :
+    (∃ a, marksEveryPoint v inside z f a ∧
+      ∀ i, rest i → supplemented source target rest good openCase i (a (i,w i))) ↔
+    ∀ i, rest i → source i (f (t,w t)) := by
+  obtain ⟨a,h,u⟩ := temporalCompletion v inside dim z ok anchor f same w line t seen rest missing
+  have transfer (i : T) (r : rest i) := propertyAcrossSystems source target rest good openCase i
+    (corresponding i r) (fun none => ⟨(gaps i r none).1,(gaps i r none).2,r⟩)
+      (fun colours => colours (f (t,w t)))
+  constructor
+  · rintro ⟨b,k,all⟩ i r
+    apply (transfer i r).mp
+    rw [← u b k i r]
+    exact all i r
+  · intro known
+    refine ⟨a,h,fun i r => ?_⟩
+    rw [u a h i r]
+    exact (transfer i r).mpr (known i r)
 
 end World
 
@@ -1006,8 +1339,11 @@ theorem separateConditions {u v p : X → Prop}
     t.mpr fun q s i j => (k q i).symm.trans (k s j)⟩
 
 structure Batch (L : Type) where
-  prior : L → Prop
-  tests : L → Prop
+  previous : List L
+  checks : List L
+
+def Batch.prior {L : Type} (g : Batch L) (x : L) := x ∈ g.previous
+def Batch.tests {L : Type} (g : Batch L) (x : L) := x ∈ g.checks
 
 inductive GroupChain {L : Type} (obs ready : L → Prop) (use : Batch L → L → Prop) : L → Prop
   | base {p} : obs p → GroupChain obs ready use p
@@ -1027,8 +1363,8 @@ structure TestPair (L : Type) where
   d : L
 
 def packet {L : Type} (rs : List (TestPair L)) : Batch L where
-  prior x := ∃ i, i ∈ rs ∧ (x = i.a ∨ x = i.b ∨ x = i.c ∨ x = i.d)
-  tests x := ∃ i, i ∈ rs ∧ (x = i.a ∨ x = i.c)
+  previous := rs.bind fun i => [i.a,i.b,i.c,i.d]
+  checks := rs.bind fun i => [i.a,i.c]
 
 def posTest {L : Type} (val : L → X → Prop) (rs : List (TestPair L)) (x : X) :=
   ∃ i, i ∈ rs ∧ val i.a x ∧ val i.b x
@@ -1037,27 +1373,23 @@ def negTest {L : Type} (val : L → X → Prop) (rs : List (TestPair L)) (x : X)
   ∃ i, i ∈ rs ∧ val i.c x ∧ val i.d x
 
 theorem groupResults {L : Type} {obs ready : L → Prop} {use : Batch L → L → Prop}
-    (val : L → X → Prop) {p : L} (rs : List (TestPair L))
-    (admitStep : use (packet rs) p)
-    (old : ∀ a, (packet rs).prior a → GroupChain obs ready use a)
-    (can : ∀ a, (packet rs).tests a → ready a)
-    (rules : ∀ i, i ∈ rs → ∀ x, (val i.a x → val i.b x → val p x) ∧
+    (val : L → X → Prop) {p : L} (first : TestPair L) (rs : List (TestPair L))
+    (admitStep : use (packet (first::rs)) p)
+    (old : ∀ a, (packet (first::rs)).prior a → GroupChain obs ready use a)
+    (can : ∀ a, (packet (first::rs)).tests a → ready a)
+    (rules : ∀ i, i ∈ (first::rs) → ∀ x, (val i.a x → val i.b x → val p x) ∧
       (val i.c x → val i.d x → ¬val p x)) :
     GroupChain obs ready use p ∧ GroupChain obs (fun _ => True) use p ∧
-    ∀ x, ¬ (posTest val rs x ∧ negTest val rs x) ∧
-      ((posTest val rs x ∨ negTest val rs x) ↔
-        ∀ q, reductions (posTest val rs) (negTest val rs) q → (val p x ↔ q x)) := by
+    ∀ x, ¬ (posTest val (first::rs) x ∧ negTest val (first::rs) x) ∧
+      ((posTest val (first::rs) x ∨ negTest val (first::rs) x) ↔
+        ∀ q, reductions (posTest val (first::rs)) (negTest val (first::rs)) q → (val p x ↔ q x)) := by
   have m := GroupChain.via admitStep old can
-  have h : reductions (posTest val rs) (negTest val rs) (val p) := by
-    apply (clauses _ _ _ (fun _ => False)).mp
-    intro x
-    rcases Classical.em (val p x) with y | n
-    · refine ⟨.inl y,.inr ?_,.inl y⟩
-      rintro ⟨i,hi,c,d⟩
-      exact (rules i hi x).2 c d y
-    · refine ⟨.inr ?_,.inl n,.inr (.inl n)⟩
-      rintro ⟨i,hi,a,b⟩
-      exact n ((rules i hi x).1 a b)
+  have h : reductions (posTest val (first::rs)) (negTest val (first::rs)) (val p) := by
+    constructor
+    · rintro x ⟨i,hi,a,b⟩
+      exact (rules i hi x).1 a b
+    · rintro x ⟨i,hi,c,d⟩
+      exact (rules i hi x).2 c d
   have s := (factualContent _ _).mp ⟨val p,h⟩
   exact ⟨m,groupConfirmation m,fun x => ⟨s x,separateConditions h x⟩⟩
 
@@ -1149,8 +1481,8 @@ theorem molecularForms (val : L → Prop) (f : Molecular L) :
       fun h => (Classical.em _).elim (fun x => .inr (fun y => h ⟨x,y⟩)) Or.inl⟩⟩
 
 def definitionStep (f : Molecular L) : Batch L where
-  prior p := p ∈ namesIn f
-  tests _ := False
+  previous := namesIn f
+  checks := []
 
 def Licensed (val : L → X → Prop) (possible : TestPair L → Prop)
     (g : Batch L) (p : L) :=
@@ -1213,13 +1545,14 @@ theorem molecularPacket {ls : List L} (built : InChain obs ready (Licensed val p
     (allowed : ∀ j ∈ i::rs, poss j ∧ ∀ x, (val j.a x → val j.b x → val p x) ∧
       (val j.c x → val j.d x → ¬val p x)) :
     InChain obs ready (Licensed val poss) (p::ls) ∧
+    GroupChain obs ready (Licensed val poss) p ∧
     ∀ x, ¬ (posTest val (i::rs) x ∧ negTest val (i::rs) x) ∧
       ((posTest val (i::rs) x ∨ negTest val (i::rs) x) ↔
         ∀ q, reductions (posTest val (i::rs)) (negTest val (i::rs)) q → (val p x ↔ q x)) := by
   have step : Licensed val poss (packet (i::rs)) p := .inr ⟨i,rs,rfl,allowed⟩
-  have h := groupResults val (i::rs) step
+  have h := groupResults val i rs step
     (fun a ha => moleculeInChain val poss built a (old a ha)) can (fun j hj => (allowed j hj).2)
-  exact ⟨.add built fresh new step old can,h.2.2⟩
+  exact ⟨.add built fresh new step old can,h.1,h.2.2⟩
 
 theorem witnessInPacket (models : X → Prop)
     {ls : List L} (built : InChain obs ready (Licensed val (eligible models val)) ls)
@@ -1231,7 +1564,7 @@ theorem witnessInPacket (models : X → Prop)
     InChain obs ready (Licensed val (eligible models val)) (p::ls) ∧
     ∃ x, models x ∧ ∀ q, reductions (posTest val (i::rs)) (negTest val (i::rs)) q →
       (val p x ↔ q x) := by
-  obtain ⟨next,range⟩ := molecularPacket val (eligible models val) built i rs p fresh new old can allowed
+  obtain ⟨next,_,range⟩ := molecularPacket val (eligible models val) built i rs p fresh new old can allowed
   have head : i ∈ i::rs := by simp
   obtain ⟨x,m,pos⟩ := (possiblePair models val i).mp (allowed i head).1
   exact ⟨next,x,m,(range x).2.mp (pos.imp (fun h => ⟨i,head,h⟩) (fun h => ⟨i,head,h⟩))⟩
@@ -1486,5 +1819,304 @@ theorem introducingPairs {L X : Type} {n : Nat} {base ready : L → Prop}
     determinedTuple val models p i rs allowed⟩
 
 end Reduction
+
+theorem afterDropping {X : Type} (p : X → Prop) (a : X) :
+    (∀ x, p a ∧ (p x → p x)) ↔ succeeds p (rowsFor (.atom a) true) := by
+  exact (reducibleDespiteQuantifier p a).trans (molecularForms _ _).1.symm
+
+theorem generalClauseAsDefinition {X L : Type} (val : L → X → Prop)
+    {base ready : L → Prop} (poss : TestPair L → Prop)
+    {ls : List L} (chain : InChain base ready (Licensed val poss) ls)
+    (p q : L) (old : base p ∨ p ∈ ls) (new : ¬base q) (fresh : q ∉ ls)
+    (defines : ∀ a, val q a ↔ ∀ x, val p a ∧ (val p x → val p x)) :
+    InChain base ready (Licensed val poss) (q::ls) := by
+  refine .add (g := definitionStep (.atom p)) chain new fresh ?_ ?_ ?_
+  · refine .inl ⟨.atom p,rfl,fun a => ?_⟩
+    exact (defines a).trans (reducibleDespiteQuantifier (val p) a)
+  · intro k h
+    have u : k = p := by simpa [Batch.prior,definitionStep,namesIn] using h
+    exact u.symm ▸ old
+  · simp [Batch.tests,definitionStep]
+
+-- Different arities may occur inside the component formulas.
+-- Every occurrence of the target nevertheless has one fixed tuple, as on p.460.
+variable {L X : Type} {arity : L → Nat} {n : Nat}
+
+abbrev Cond (X : Type) (arity : L → Nat) (n : Nat) := Molecular (Occurrence X arity n)
+def partValue (V : Interpretation X arity) (f : Cond X arity n) (a : Tuple X n) :=
+  meaning (atomValue V a) f
+
+def bothRows (V : Interpretation X arity) (f g : Cond X arity n) (a : Tuple X n) :=
+  succeeds (atomValue V a) (rowsFor (.both f g) true)
+
+theorem twoPartsOfLaw (V : Interpretation X arity) (f g : Cond X arity n) (a : Tuple X n) :
+    bothRows V f g a ↔ partValue V f a ∧ partValue V g a :=
+  (mixedMolecule V a (.both f g)).1
+
+def lawsAt (V : Interpretation X arity) (i : TestPair (Cond X arity n))
+    (p : Tuple X n → Prop) (a : Tuple X n) :=
+  (p a ∨ ¬ bothRows V i.a i.b a) ∧ (¬p a ∨ ¬ bothRows V i.c i.d a)
+
+-- §14, p.460. Omit the clause that contains both signs of Q.
+theorem droppingBothSigns (V : Interpretation X arity) (i : TestPair (Cond X arity n))
+    (q r : Tuple X n → Prop) :
+    (∀ a, lawsAt V i q a ∧ (q a ∨ ¬q a ∨ ¬r a)) ↔ ∀ a, lawsAt V i q a := by
+  constructor
+  · exact fun h a => (h a).1
+  · exact fun h a => ⟨h a,(Classical.em (q a)).imp_right Or.inl⟩
+
+theorem clausesAndPairs (V : Interpretation X arity) (i : TestPair (Cond X arity n))
+    (p : Tuple X n → Prop) (a : Tuple X n) :
+    lawsAt V i p a ↔
+    (partValue V i.a a → partValue V i.b a → p a) ∧
+    (partValue V i.c a → partValue V i.d a → ¬p a) := by
+  rw [lawsAt,twoPartsOfLaw,twoPartsOfLaw]
+  constructor
+  · exact fun h => ⟨fun u v => h.1.resolve_right (fun k => k ⟨u,v⟩),
+      fun u v => h.2.resolve_right (fun k => k ⟨u,v⟩)⟩
+  · intro h
+    exact ⟨Classical.or_iff_not_imp_left.mpr (fun no t => no (h.1 t.1 t.2)),
+      Classical.or_iff_not_imp_left.mpr (fun no t => no (h.2 t.1 t.2))⟩
+
+-- §14. Each of the clauses containing both signs can be dropped.
+theorem threeClauseForms (V : Interpretation X arity) (q : Tuple X n → Prop)
+    (i : TestPair (Cond X arity n)) (rs : List (TestPair (Cond X arity n)))
+    (r : TestPair (Cond X arity n) → Tuple X n → Prop) :
+    (∀ j ∈ i::rs, ∀ a, lawsAt V j q a ∧ (q a ∨ ¬q a ∨ ¬r j a)) ↔
+    reductions (posTest (partValue V) (i::rs)) (negTest (partValue V) (i::rs)) q := by
+  constructor
+  · intro all
+    have each (j) (m : j ∈ i::rs) (a : Tuple X n) :=
+      (clausesAndPairs V j q a).mp ((droppingBothSigns V j q (r j)).mp (all j m) a)
+    constructor
+    · rintro a ⟨j,m,u,v⟩
+      exact (each j m a).1 u v
+    · rintro a ⟨j,m,u,v⟩
+      exact (each j m a).2 u v
+  · intro h j m
+    apply (droppingBothSigns V j q (r j)).mpr
+    exact fun a => (clausesAndPairs V j q a).mpr
+      ⟨fun u v => h.1 a ⟨j,m,u,v⟩,fun u v => h.2 a ⟨j,m,u,v⟩⟩
+
+def wholeTuple (p : L) : Cond X arity (arity p+1) :=
+  .atom ⟨p,fun i => .inr i⟩
+
+theorem allArguments (V : Interpretation X arity) (p : L) (a : Tuple X (arity p+1)) :
+    partValue V (wholeTuple p) a ↔ V p a :=
+  Iff.rfl
+
+theorem differentArities (V : Interpretation X arity) (p : L)
+    (i : TestPair (Cond X arity (arity p+1)))
+    (rs : List (TestPair (Cond X arity (arity p+1))))
+    (models : Tuple X (arity p+1) → Prop)
+    (law : ∀ j ∈ i::rs, eligible models (partValue V) j ∧
+      ∀ a, lawsAt V j (V p) a) :
+    ∃ a, models a ∧ ∀ q, reductions (posTest (partValue V) (i::rs)) (negTest (partValue V) (i::rs)) q →
+      (V p a ↔ q a) := by
+  obtain ⟨a,h,g⟩ := determinedTuple (partValue V) models (wholeTuple p) i rs
+    (fun j m => ⟨(law j m).1,fun a => (clausesAndPairs V j _ a).mp ((law j m).2 a)⟩)
+  exact ⟨a,h,fun q r => (allArguments V p a).symm.trans (g q r)⟩
+
+theorem restrictionsFromTheLaws (V : Interpretation X arity) (p : L)
+    (i : TestPair (Cond X arity (arity p+1))) (rs : List (TestPair (Cond X arity (arity p+1))))
+    (law : ∀ j ∈ i::rs, ∀ a, lawsAt V j (V p) a) :
+    let u := posTest (partValue V) (i::rs)
+    let v := negTest (partValue V) (i::rs)
+    (∀ a, ¬(u a ∧ v a)) ∧
+      ∀ a, (u a ∨ v a) ↔ ∀ q, reductions u v q → (V p a ↔ q a) := by
+  intro u v
+  have h : reductions u v (V p) := tuplePacket (partValue V) (wholeTuple p) i rs
+    (fun j m a => (clausesAndPairs V j _ a).mp (law j m a))
+  exact ⟨(factualContent _ _).mp ⟨_,h⟩,separateConditions h⟩
+
+theorem namesForTheParts (V : Interpretation X arity) (p : L)
+    (base ready : Cond X arity (arity p+1) → Prop)
+    (models : Tuple X (arity p+1) → Prop)
+    {ls : List (Cond X arity (arity p+1))}
+    (built : InChain base ready (Licensed (partValue V) (eligible models (partValue V))) ls)
+    (i : TestPair (Cond X arity (arity p+1))) (rs : List (TestPair (Cond X arity (arity p+1))))
+    (unused : ∀ f, base f ∨ f ∈ ls → p ∉ descriptive (.matrix f))
+    (old : ∀ f, (packet (i::rs)).prior f → base f ∨ f ∈ ls)
+    (can : ∀ f, (packet (i::rs)).tests f → ready f)
+    (law : ∀ j ∈ i::rs, eligible models (partValue V) j ∧ ∀ a, lawsAt V j (V p) a) :
+    InChain base ready (Licensed (partValue V) (eligible models (partValue V))) (wholeTuple p::ls) ∧
+      ∃ a, models a ∧ ∀ W : Interpretation X arity,
+        (∀ q, q ≠ p → V q = W q) → (∀ j ∈ i::rs, ∀ b, lawsAt W j (W p) b) →
+        (V p a ↔ W p a) := by
+  have fresh : ¬(base (wholeTuple p) ∨ wholeTuple p ∈ ls) :=
+    fun h => unused _ h (by simp [wholeTuple,descriptive,namesIn])
+  obtain ⟨next,a,ok,determined⟩ := introducingPairs (partValue V) models built i rs (wholeTuple p)
+      (fun h => fresh (.inl h)) (fun h => fresh (.inr h)) old can
+      (fun j m => ⟨(law j m).1,fun b => (clausesAndPairs V j _ b).mp ((law j m).2 b)⟩)
+  refine ⟨next,a,ok,?_⟩
+  intro W agree alternate
+  have transfer (j : TestPair (Cond X arity (arity p+1))) (m : j ∈ i::rs)
+      (f : Cond X arity (arity p+1)) (hf : f ∈ [j.a,j.b,j.c,j.d]) (b : Tuple X (arity p+1)) :
+      partValue V f b → partValue W f b := by
+    have member : (packet (i::rs)).prior f :=
+      rowPairs.mpr ⟨j,m,hf⟩
+    exact (moleculeAgreement V W b f (fun q h => agree q
+      (fun e => unused f (old f member) (e ▸ h)))).mp
+  apply determined (W p)
+  constructor
+  · rintro b ⟨j,m,u,v⟩
+    exact ((clausesAndPairs W j _ b).mp (alternate j m b)).1
+      (transfer j m j.a (by simp) b u) (transfer j m j.b (by simp) b v)
+  · rintro b ⟨j,m,u,v⟩
+    exact ((clausesAndPairs W j _ b).mp (alternate j m b)).2
+      (transfer j m j.c (by simp) b u) (transfer j m j.d (by simp) b v)
+
+-- §145, "qualM, farbM". Substitute ErM before translating back.
+theorem colourInTheBranch {B : Type} (branch : Rel B → Rel E)
+    (context : (Rel B → Prop) → Prop) :
+    context (fun r => dim 3 (colourGraph mode c (branch r) five)) ↔
+    context (fun r => expressionFive mode c (branch r) five dim) :=
+  colourElimination mode c five dim (fun q => context fun r => q (branch r))
+
+-- At an indicated gap only the extension s at the corresponding source
+-- position varies. Quantification over the colours does not vary i.
+def atMostOneColour {F : Type} (s : F → Prop) :=
+  ∀ y z, s y → s z → y = z
+
+def oneSupplement {J F : Type} (target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J) (s : F → Prop) :=
+  ∃ d, addedByAnalogy (fun _ => s) target rest good openCase i d ∧
+    ∀ e, addedByAnalogy (fun _ => s) target rest good openCase i e → e = d
+
+def readsSupplement {J F : Type} (target : J → F → Prop) (rest : J → Prop)
+    (good openCase : Prop) (i : J) (f : Molecular F) :=
+  ∀ s, atMostOneColour s → (meaning s f ↔ oneSupplement target rest good openCase i s)
+
+-- Aufbau §§126(7), 135, 147. Testability and Meaning §6, definitions 7–8
+-- and Theorem 2. Both the empty and all singleton extensions are tested.
+theorem rowsForTheSupplement {J F : Type} (target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J)
+    (ready : good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z)) (f : Molecular F) :
+    readsSupplement target rest good openCase i f ↔
+    (∀ row ∈ rowsFor f true, ∃ z, (true,z) ∈ row) ∧
+    (∀ y, succeeds (fun z => z = y) (rowsFor f true)) := by
+  have one (s : F → Prop) (single : atMostOneColour s) :
+      oneSupplement target rest good openCase i s ↔ ∃ y, s y := by
+    constructor
+    · rintro ⟨y,b,_⟩
+      exact ((correspondingPoints (fun _ => s) target rest good openCase i).mp
+        ⟨y,b⟩).2.2.2.2
+    · intro someValue
+      exact isolatedAssignment (fun _ => s) target rest good openCase i single
+        ⟨ready.1,ready.2.1,ready.2.2.1,ready.2.2.2,someValue⟩
+  constructor
+  · intro rep
+    constructor
+    · intro row member
+      apply Classical.byContradiction
+      intro no
+      let empty : F → Prop := fun _ => False
+      have single : atMostOneColour empty := fun _ _ h => h.elim
+      have success : succeeds empty (rowsFor f true) := by
+        refine ⟨row,member,?_⟩
+        rintro ⟨b,z⟩ h
+        cases b
+        · exact fun k => k
+        · exact (no ⟨z,h⟩).elim
+      obtain ⟨_,k⟩ := (one empty single).mp
+        ((rep empty single).mp ((molecularForms empty f).1.mp success))
+      exact k
+    · intro y
+      have single : atMostOneColour (fun z => z = y) := fun _ _ h k => h.trans k.symm
+      exact (molecularForms _ f).1.mpr ((rep _ single).mpr
+        ((one _ single).mpr ⟨y,rfl⟩))
+  · rintro ⟨positive,each⟩ s single
+    rw [one s single,← (molecularForms s f).1]
+    constructor
+    · rintro ⟨row,m,h⟩
+      obtain ⟨z,u⟩ := positive row m
+      exact ⟨z,h _ u⟩
+    · rintro ⟨y,h⟩
+      have eq : s = fun z => z = y :=
+        funext fun z => propext ⟨fun k => single _ _ k h,fun e => e.symm ▸ h⟩
+      rw [eq]
+      exact each y
+
+-- A nonempty finite disjunction in the existing vocabulary.
+def listsColour {F : Type} (y : F) : List F → Molecular F
+  | [] => .atom y
+  | z :: zs => .neg (.both (.neg (.atom z)) (.neg (listsColour y zs)))
+
+theorem finiteListForSupplement {J F : Type} (target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J)
+    (ready : good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z)) (y : F) :
+    (∃ f, readsSupplement target rest good openCase i f) ↔
+      ∃ colours : List F, ∀ z, z ∈ colours := by
+  have criterion := rowsForTheSupplement target rest good openCase i ready
+  constructor
+  · rintro ⟨f,rep⟩
+    obtain ⟨positive,each⟩ := (criterion f).mp rep
+    refine ⟨namesIn f,?_⟩
+    intro z
+    apply Classical.byContradiction
+    intro missing
+    have same := finiteDependence f (fun w => w = z) (fun _ => False)
+      (fun w hw => ⟨fun e => missing (e ▸ hw),False.elim⟩)
+    obtain ⟨row,m,pass⟩ :=
+      (molecularForms _ f).1.mpr (same.mp ((molecularForms _ f).1.mp (each z)))
+    obtain ⟨w,h⟩ := positive row m
+    exact pass _ h
+  · rintro ⟨colours,all⟩
+    have check (s : F → Prop) (cs : List F) :
+        meaning s (listsColour y cs) ↔ s y ∨ ∃ z ∈ cs, s z := by
+      induction cs with
+      | nil => simp [meaning,listsColour]
+      | cons z zs ih =>
+        simp only [listsColour,meaning,ih]
+        constructor
+        · intro h
+          by_cases k : s z
+          · exact .inr ⟨z,List.mem_cons.mpr (.inl rfl),k⟩
+          have l := Classical.byContradiction (fun n => h ⟨k,n⟩)
+          exact l.imp_right fun ⟨w,m,v⟩ => ⟨w,List.mem_cons.mpr (.inr m),v⟩
+        · rintro (a|⟨w,m,v⟩) ⟨b,c⟩
+          · exact c (.inl a)
+          rcases List.mem_cons.mp m with rfl|d
+          · exact b v
+          · exact c (.inr ⟨_,d,v⟩)
+    refine ⟨listsColour y colours,?_⟩
+    intro s single
+    rw [check]
+    constructor
+    · intro val
+      have any : ∃ z, s z := val.elim (fun u => ⟨_,u⟩) (fun ⟨z,_,u⟩ => ⟨z,u⟩)
+      exact isolatedAssignment (fun _ => s) target rest good openCase i single
+        ⟨ready.1,ready.2.1,ready.2.2.1,ready.2.2.2,any⟩
+    · rintro ⟨z,u,_⟩
+      exact .inr ⟨z,all z,u.2.2.2.2⟩
+
+-- A reliable report supplies the very positive literal in every successful row.
+theorem reportedColourInRows {A J F : Type} (says reliable acquainted : A → J × F → Prop)
+    (source target : J → F → Prop)
+    (content : ∀ a p, reliable a p → says a p → source p.1 p.2)
+    (news : ∀ a p, reliable a p → says a p → acquainted a p)
+    (rest : J → Prop) (good openCase : Prop) (i : J)
+    (ready : good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z))
+    (single : atMostOneColour (source i)) (given : ∃ y a, says a (i,y) ∧ reliable a (i,y))
+    (f : Molecular F) (rep : readsSupplement target rest good openCase i f) :
+    ∃ y a, acquainted a (i,y) ∧ says a (i,y) ∧ reliable a (i,y) ∧
+      addedByAnalogy source target rest good openCase i y ∧
+      succeeds (source i) (rowsFor f true) ∧
+      ∀ row ∈ rowsFor f true, (∀ t ∈ row, signed (source i) t) →
+        ∀ z, (true,z) ∈ row ↔ z = y := by
+  obtain ⟨y,witness⟩ := given
+  obtain ⟨added,a,k,h,r⟩ := testimonyAtAPoint says reliable acquainted source target content news
+    rest good openCase i y ready witness
+  obtain ⟨positive,each⟩ :=
+    (rowsForTheSupplement target rest good openCase i ready f).mp rep
+  have eq (z : F) : source i z ↔ z = y :=
+    ⟨fun u => single _ _ u added.2.2.2.2,fun e => e.symm ▸ added.2.2.2.2⟩
+  refine ⟨y,a,k,h,r,added,?_,?_⟩
+  · rw [show source i = fun z => z = y from funext fun z => propext (eq z)]
+    exact each y
+  · intro row m pass z
+    obtain ⟨d,u⟩ := positive row m
+    have e := (eq d).mp (pass _ u)
+    exact ⟨fun j => (eq z).mp (pass _ j),fun v => (e.trans v.symm) ▸ u⟩
 
 end Synthesis.Carnap

@@ -70,7 +70,7 @@ theorem excludedLimit {Case : Type} (given contains : Case → Prop)
   obtain ⟨t,without⟩ := beyond h
   exact without (follows t (always t))
 
-structure Consequence (X A : Type) where
+structure Consequence (m : P1Lang X A E) where
   fromSource : A → Option X → X → Prop
   finiteInKind : X → Prop
   limitedDuration : X → Prop
@@ -83,53 +83,60 @@ structure Consequence (X A : Type) where
   present : time → X → Prop
   inherited : ∀ a k x, fromSource a k x → ∀ r, given a k r → contains r x
   persisting : ∀ a k x, fromSource a k x → ∀ t, existsAt a k t → present t x
-  sameKind : ∀ a k x, fromSource a k x → finiteInKind x →
+  -- Ip21–22. A finite modifying cause in Ip28 does not satisfy this scope.
+  sameKind : ∀ a k x, m.attr m.god a →
+    (∀ y, k = some y → ¬ finiteInKind y ∧ lasting y) →
+    fromSource a k x → finiteInKind x →
     ∃ r, given a k r ∧ ¬ contains r x
   beyond : ∀ x, limitedDuration x → ∃ t, ¬present t x
-  eternal : ∀ a k x, fromSource a k x → ¬limitedDuration x → lasting x
+  eternal : ∀ a k x, m.attr m.god a →
+    (∀ y, k = some y → ¬ finiteInKind y ∧ lasting y) →
+    fromSource a k x → ¬limitedDuration x → lasting x
 
-def Unbounded (z : Consequence X A) (x : X) :=
+def Unbounded (z : Consequence m) (x : X) :=
   ¬z.finiteInKind x ∧ z.lasting x
 
-theorem limitsOfConsequence (z : Consequence X A) (a : A) (k : Option X) (x : X)
+theorem limitsOfConsequence (z : Consequence m) (a : A) (k : Option X) (x : X)
+    (attr : m.attr m.god a) (scope : ∀ y, k = some y → Unbounded z y)
     (follows : z.fromSource a k x) (stays : ∀ t, z.existsAt a k t) :
     Unbounded z x := by
-  refine ⟨?_,z.eternal a k x follows ?_⟩
+  refine ⟨?_,z.eternal a k x attr scope follows ?_⟩
   · intro finite
-    obtain ⟨r,h,n⟩ := z.sameKind a k x follows finite
+    obtain ⟨r,h,n⟩ := z.sameKind a k x attr scope follows finite
     exact n (z.inherited a k x follows r h)
   · exact excludedLimit _ _ stays (z.persisting a k x follows) _ (z.beyond x)
 
-theorem immediately (z : Consequence X A) (a : A) (x : X)
-    (stays : ∀ t, z.existsAt a none t)
+theorem immediately (z : Consequence m) (a : A) (x : X)
+    (attr : m.attr m.god a) (stays : ∀ t, z.existsAt a none t)
     (direct : z.fromSource a none x) : Unbounded z x :=
-  limitsOfConsequence z a none x direct stays
+  limitsOfConsequence z a none x attr (by intro y h; cases h) direct stays
 
-theorem byModification (z : Consequence X A) (a : A) (x y : X)
-    (stays : Unbounded z y → ∀ t, z.existsAt a (some y) t)
+theorem byModification (z : Consequence m) (a : A) (x y : X)
+    (attr : m.attr m.god a) (stays : Unbounded z y → ∀ t, z.existsAt a (some y) t)
     (through : z.fromSource a (some y) x)
     (mode : Unbounded z y) : Unbounded z x :=
-  limitsOfConsequence z a (some y) x through (stays mode)
+  limitsOfConsequence z a (some y) x attr
+    (fun _ h => Option.some.inj h ▸ mode) through (stays mode)
 
 theorem sourceOfMode (base : P1Base m) (five : SameAttribute m)
-    (z : Consequence X A) (x : X)
-    (existsMode : m.actual x) (unbounded : Unbounded z x)
-    (expressed : m.through x m.god → Unbounded z x →
+    (z : Consequence m) (x : X)
+    (mode : m.Mode x) (existsMode : m.actual x) (unbounded : Unbounded z x)
+    (expressed : m.Mode x → m.through x m.god → Unbounded z x →
       ∃ a, m.attr m.god a ∧ (z.fromSource a none x ∨
         ∃ y, z.fromSource a none y ∧ z.fromSource a (some y) x))
     (stays : ∀ a, m.attr m.god a → ∀ t, z.existsAt a none t) :
     ∃ a, m.attr m.god a ∧ (z.fromSource a none x ∨
       ∃ y, Unbounded z y ∧ z.fromSource a (some y) x) := by
   obtain ⟨a,attrOf,origin⟩ :=
-    expressed (inAndThrough base five x (.inl existsMode)).2 unbounded
+    expressed mode (inAndThrough base five x (.inl existsMode)).2 unbounded
   refine ⟨a,attrOf,?_⟩
   rcases origin with direct | ⟨y,h,k⟩
   · exact .inl direct
-  · exact .inr ⟨y,immediately z a y (stays a attrOf) h,k⟩
+  · exact .inr ⟨y,immediately z a y attrOf (stays a attrOf) h,k⟩
 
 -- I.28. Distinguish the absolute attribute, the attribute under an
 -- infinite modification, and the case still left to be determined.
-structure Particulars (m : P1Lang X A E) (z : Consequence X A) where
+structure Particulars (m : P1Lang X A E) (z : Consequence m) where
   fixed : X → Prop
   actual : ∀ x, fixed x → m.actual x
   limited : ∀ x, fixed x → z.finiteInKind x
@@ -140,23 +147,23 @@ structure Particulars (m : P1Lang X A E) (z : Consequence X A) where
   absolute : ∀ a, m.attr m.god a → ∀ t, z.existsAt a none t
   mediated : ∀ a y, Unbounded z y → ∀ t, z.existsAt a (some y) t
 
-def determines (m : P1Lang X A E) (z : Consequence X A) (y x : X) :=
+def determines (m : P1Lang X A E) (z : Consequence m) (y x : X) :=
   y ≠ x ∧ ∃ a, m.attr m.god a ∧ z.fromSource a (some y) x
 
-variable {z : Consequence X A}
+variable {z : Consequence m}
 
 theorem excludedSources (s : Particulars m z) (x : X) (h : s.fixed x)
     (a : A) (attr : m.attr m.god a) :
     ¬z.fromSource a none x ∧
       ∀ y, z.fromSource a (some y) x → ¬Unbounded z y :=
-  ⟨fun q => (immediately z a x (s.absolute a attr) q).1 (s.limited x h),
+  ⟨fun q => (immediately z a x attr (s.absolute a attr) q).1 (s.limited x h),
    fun y q mode =>
-    (byModification z a x y (s.mediated a y) q mode).1 (s.limited x h)⟩
+    (byModification z a x y attr (s.mediated a y) q mode).1 (s.limited x h)⟩
 
-theorem particularCause (base : P1Base m) (five : SameAttribute m)
+theorem particularCause
     (prod : Production m) (s : Particulars m z) (x : X) (h : s.fixed x) :
     ∃ y, s.fixed y ∧ determines m z y x := by
-  have g := ((immanentCause base five prod).1 x (s.actual x h)).2
+  have g := (infiniteIntellect prod x (prod.included x (s.actual x h))).2
   obtain ⟨a,attr,step⟩ := s.alternatives x h g
   obtain ⟨direct,mediated⟩ := excludedSources s x h a attr
   obtain ⟨y,q,alt⟩ := step.resolve_left direct
@@ -179,11 +186,11 @@ theorem repeatedDetermination {U : Type} (p : U → Prop) (r : U → U → Prop)
     obtain ⟨y,path,_,w,pw,a⟩ := ih
     exact ⟨w,.next path pw a,pw,repeatable w pw⟩
 
-theorem finiteSeries (base : P1Base m) (five : SameAttribute m) (prod : Production m)
+theorem finiteSeries (prod : Production m)
     (s : Particulars m z) (x : X) (h : s.fixed x) (n : Nat) :
     ∃ y, Traced s.fixed (determines m z) x n y ∧ s.fixed y ∧
       ∃ w, s.fixed w ∧ determines m z w y :=
-  repeatedDetermination _ _ (particularCause base five prod s) x h n
+  repeatedDetermination _ _ (particularCause prod s) x h n
 
 theorem neverRemote (base : P1Base m) (five : SameAttribute m) (prod : Production m)
     (s : Particulars m z) (remote : X → X → Prop)
@@ -191,7 +198,7 @@ theorem neverRemote (base : P1Base m) (five : SameAttribute m) (prod : Productio
     (x : X) (h : s.fixed x) (n : Nat) :
     ∃ y, Traced s.fixed (determines m z) x n y ∧ ¬remote m.god y ∧
      m.causes m.god y ∧ ∃ w, s.fixed w ∧ determines m z w y := by
-  obtain ⟨y,path,part,further⟩ := finiteSeries base five prod s x h n
+  obtain ⟨y,path,part,further⟩ := finiteSeries prod s x h n
   obtain ⟨inside,cause⟩ := (immanentCause base five prod).1 _ (s.actual y part)
   exact ⟨y,path,fun rem => disjoined _ _ rem inside,cause,further⟩
 
@@ -250,17 +257,17 @@ theorem producedNature (base : P1Base m) (five : SameAttribute m)
   subst y
   exact ⟨asEffect x (particular x h) inside via,diff⟩
 
-theorem volition (base : P1Base m) (five : SameAttribute m)
+theorem volition
     (prod : Production m) (s : Particulars m z) (w : X) (finite : s.fixed w)
     (free : X → Prop)
     (requires : ∀ x y, determines m z y x → ¬free x) :
     ¬free w ∧ ∀ n, ∃ y, Traced s.fixed (determines m z) w n y ∧ ¬free y := by
-  obtain ⟨v,_,r⟩ := particularCause base five prod s w finite
+  obtain ⟨v,_,r⟩ := particularCause prod s w finite
   refine ⟨requires w v r,fun n => ?_⟩
-  obtain ⟨y,t,_,u,_,q⟩ := finiteSeries base five prod s w finite n
+  obtain ⟨y,t,_,u,_,q⟩ := finiteSeries prod s w finite n
   exact ⟨y,t,requires y u q⟩
 
-theorem necessityOfWill (base : P1Base m) (five : SameAttribute m)
+theorem necessityOfWill
     (prod : Production m) (s : Particulars m z)
     (will infinite free byThought : X → Prop)
     (casesOf : ∀ x, will x → s.fixed x ∨ infinite x)
@@ -270,7 +277,7 @@ theorem necessityOfWill (base : P1Base m) (five : SameAttribute m)
     ¬∃ w, will w ∧ free w := by
   rintro ⟨w,h,l⟩
   rcases casesOf _ h with p|q
-  · exact (volition base five prod s w p free requires).1 l
+  · exact (volition prod s w p free requires).1 l
   · exact need w (underAttr w q) l
 
 theorem noOtherOrder (base : P1Base m) (five : SameAttribute m)
@@ -285,12 +292,16 @@ theorem noOtherOrder (base : P1Base m) (five : SameAttribute m)
     ⟨t.1,t.2.1⟩) h
   exact other ((onlySubstance base five).2 _ sub)
 
-theorem eternalDecrees {established perfect before : Prop}
+theorem eternalDecrees {established perfect : Prop}
+    (inconstant : ¬established → ¬perfect) (complete : perfect) :
+    established :=
+  Classical.byContradiction fun n => inconstant n complete
+
+theorem noMomentBefore {established perfect before : Prop}
     (inconstant : ¬established → ¬perfect) (complete : perfect)
     (timeless : established → ¬before) :
-    established ∧ ¬before := by
-  have h := Classical.byContradiction fun n => inconstant n complete
-  exact ⟨h,timeless h⟩
+    ¬before :=
+  timeless (eternalDecrees inconstant complete)
 
 theorem anotherIntellect {decree intellect will actual essence : Prop}
     (meaning : decree → intellect ∧ will) (now : actual)
@@ -330,24 +341,114 @@ structure Order (m : P1Lang X A E) (L : Type) where
   decree : L → Prop
   opposes : X → L → Prop
   againstNature : X → Prop
+  understood : L → Prop
+  necessary : L → Prop
+  identity : ∀ p, decree p → understood p
+  eternalTruth : ∀ p, understood p → necessary p
   laws : ∀ l, decree l
-  contrary : ∀ x l, decree l → opposes x l → againstNature x
+  contrary : ∀ x l, necessary l → opposes x l → againstNature x
   consistent : ∀ x, m.causes m.god x → ¬againstNature x
 
-theorem universalLaws {L : Type} (base : P1Base m) (five : SameAttribute m)
-    (prod : Production m) (o : Order m L) :
+theorem whatWasDecreed {T : Type}
+    (decree understood necessary : T → Prop)
+    (identity : ∀ p, decree p → understood p)
+    (truth : ∀ p, understood p → necessary p) :
+    ∀ p, decree p → necessary p :=
+  fun p h => truth p (identity p h)
+
+theorem theTree {T : Type}
+    (decree understood necessary : T → Prop)
+    (identity : ∀ p, decree p → understood p)
+    (truth : ∀ p, understood p → necessary p)
+    (p : T) {eating : Prop} (impossible : necessary p → ¬eating) (ate : eating) :
+    ¬decree p :=
+  fun h => impossible (whatWasDecreed decree understood necessary
+    identity truth p h) ate
+
+theorem adamsUnderstanding {T : Type}
+    (decree understood necessary : T → Prop)
+    (identity : ∀ p, decree p → understood p)
+    (truth : ∀ p, understood p → necessary p)
+    (p : T) {eating : Prop} (impossible : necessary p → ¬eating) (ate : eating)
+    {command harm understands law : Prop} (story : command)
+    (account : command → ¬decree p → harm ∧ ¬understands)
+    (received : harm → ¬understands → law) : law := by
+  have d := theTree decree understood necessary identity truth
+    p impossible ate
+  exact (account story d).elim received
+
+theorem universalLaws {L : Type} (prod : Production m) (o : Order m L) :
     ∀ x, m.actual x → ∀ l, ¬o.opposes x l := by
   intro x hx l breach
-  have cause := ((immanentCause base five prod).1 x hx).2
-  exact o.consistent x cause (o.contrary x l (o.laws l) breach)
+  have cause := (infiniteIntellect prod x (prod.included x hx)).2
+  have fixed := whatWasDecreed o.decree
+    o.understood o.necessary o.identity o.eternalTruth l (o.laws l)
+  exact o.consistent x cause (o.contrary x l fixed breach)
 
-theorem miracleReport {L R : Type} (base : P1Base m) (five : SameAttribute m)
-    (prod : Production m) (o : Order m L)
+theorem eatingTheFruit {T L : Type} (prod : Production m) (o : Order m L)
+    (decree understood necessary : T → Prop)
+    (identity : ∀ q, decree q → understood q)
+    (truth : ∀ q, understood q → necessary q)
+    (p : T) (e : X) (forbiddenToAdam : X → Prop)
+    (impossible : necessary p → ¬m.actual e) (ate : m.actual e)
+    {command harm understands : Prop} (story : command)
+    (account : command → ¬decree p → harm ∧ ¬understands)
+    (received : harm → ¬understands → forbiddenToAdam e) :
+    ∃ x, m.actual x ∧ forbiddenToAdam x ∧ ∀ l, ¬o.opposes x l := by
+  have heard := adamsUnderstanding decree understood necessary identity
+    truth p impossible ate story account received
+  exact ⟨e, ate, heard, universalLaws prod o e ate⟩
+
+-- Ip33s2 takes up the concessions of those who attribute will to the divine essence.
+-- TTP VI identifies occurrences under eternal decrees with the operation of laws.
+theorem accordingToTheLaws (prod : Production m)
+    {established perfect : Prop}
+    (inconstant : ¬established → ¬perfect) (complete : perfect)
+    (byDecree according : X → Prop)
+    (otherwise : ¬ (∀ x, m.actual x → byDecree x) →
+      ¬ (∀ x, m.actual x → m.causes m.god x))
+    (rules : ∀ x, established → byDecree x → according x) :
+    ∀ x, m.actual x → according x := by
+  have every : ∀ x, m.actual x → byDecree x :=
+    Classical.byContradiction fun notAll =>
+      otherwise notAll (fun x h => (infiniteIntellect prod x (prod.included x h)).2)
+  exact fun x h => rules x (eternalDecrees inconstant complete) (every x h)
+
+-- TTP VI, from "Nihil igitur" to "Ex his itaque".
+theorem unchangingOrder {L : Type} (prod : Production m) (o : Order m L)
+    {established perfect samePower fixed : Prop}
+    (inconstant : ¬established → ¬perfect) (complete : perfect)
+    (byDecree according extendsTo : X → Prop)
+    (otherwise : ¬ (∀ x, m.actual x → byDecree x) →
+      ¬ (∀ x, m.actual x → m.causes m.god x))
+    (rules : ∀ x, established → byDecree x → according x)
+    (power : samePower)
+    (scope : samePower → (∀ l, o.decree l) → ∀ x, prod.field x → extendsTo x)
+    (order : (∀ x, m.actual x → according x) → fixed) :
+    (∀ x, m.actual x → according x) ∧ (∀ x, prod.field x → extendsTo x) ∧ fixed := by
+  have every := accordingToTheLaws prod inconstant complete byDecree according otherwise rules
+  exact ⟨every,scope power o.laws,order every⟩
+
+-- The restricted reading "vel saltem ipse ... qui miraculum scribit aut narrat".
+theorem miracleReport {R : Type} {L : Type} (prod : Production m) (o : Order m L)
+    {established perfect samePower fixed : Prop}
+    (inconstant : ¬established → ¬perfect) (complete : perfect)
+    (byDecree according extendsTo : X → Prop)
+    (otherwise : ¬ (∀ x, m.actual x → byDecree x) →
+      ¬ (∀ x, m.actual x → m.causes m.god x))
+    (rules : ∀ x, established → byDecree x → according x)
+    (power : samePower)
+    (scope : samePower → (∀ l, o.decree l) → ∀ x, prod.field x → extendsTo x)
+    (order : (∀ x, m.actual x → according x) → fixed)
     (miracle familiarAccount : R → X → Prop)
-    (sense : ∀ r x, miracle r x → ¬familiarAccount r x) :
+    (sense : (∀ x, m.actual x → according x) → (∀ x, prod.field x → extendsTo x) →
+      fixed → ∀ r x, miracle r x → ¬familiarAccount r x) :
     ∀ r x, m.actual x → miracle r x →
-      ¬familiarAccount r x ∧ ∀ l, ¬o.opposes x l :=
-  fun r x hx story => ⟨sense r x story, universalLaws base five prod o x hx⟩
+      ¬familiarAccount r x ∧ according x ∧ ∀ l, ¬o.opposes x l := by
+  obtain ⟨laws,all,stable⟩ := unchangingOrder prod o inconstant complete byDecree
+    according extendsTo otherwise rules power scope order
+  exact fun r x hx story =>
+    ⟨sense laws all stable r x story,laws x hx,universalLaws prod o x hx⟩
 
 -- IIp3: the same idea extends to all the consequences identified in Ip16.
 theorem inexhaustibleIdea (base : P1Base m) (five : SameAttribute m)
@@ -515,8 +616,8 @@ theorem highestKnowledge (base : P1Base m) (five : SameAttribute m)
 
 theorem commonGood (base : P1Base m) (five : SameAttribute m)
     (b : Ideas m I H) (common : Common b) (v : Value m) :
-    ∃ y, Highest m v.le y ∧ ∀ h, b.adequate h y :=
-  ⟨m.god, highestKnowledge base five v, knowledgeInEach base five b common⟩
+    Highest m v.le m.god ∧ ∀ h, b.adequate h m.god :=
+  ⟨highestKnowledge base five v, knowledgeInEach base five b common⟩
 
 -- IVp37. What benefits an agent, and willing for others, have a separate argument.
 theorem understandingForOthers (r : RationalAction)
@@ -788,6 +889,72 @@ theorem desireForAnother (base : P1Base m) (five : SameAttribute m)
   obtain ⟨s,t⟩ := understandingForOthers r benefit wantReason wantInsight useful pursuit goal v
   exact ⟨s,t,knowledgeInEach base five b common h⟩
 
+structure ReasonForOthers (H : Type) where
+  life : RationalAction
+  benefit : H → Prop
+  wantReason : H → Prop
+  wantInsight : H → Prop
+  useful : ∀ y, benefit y
+  pursuit : ∀ y, life.reason → benefit y → wantReason y
+  goal : ∀ y, wantReason y → wantInsight y
+
+def DirectedToOthers (a : ReasonForOthers H) : Prop := ∀ y, a.wantInsight y
+
+theorem strengthOfDesire (base : P1Base m) (five : SameAttribute m)
+    (ideas : Ideas m I H) (common : Common ideas)
+    (l : H → ReasonForOthers H) (more stronger : H → H → Prop)
+    (degrees : ∀ x y, DirectedToOthers (l x) → ideas.adequate x m.god →
+      DirectedToOthers (l y) → ideas.adequate y m.god → more x y → stronger x y)
+    (x y : H) (vx : (l x).life.a.virtue) (vy : (l y).life.a.virtue) (h : more x y) :
+    stronger x y := by
+  have w : ∀ i, (l i).life.a.virtue → DirectedToOthers (l i) ∧ ideas.adequate i m.god := by
+    intro i act
+    exact (desireForAnother base five ideas common i (l i).life (l i).benefit
+      (l i).wantReason (l i).wantInsight (l i).useful (l i).pursuit (l i).goal act).2
+  exact degrees x y (w x vx).1 (w x vx).2 (w y vy).1 (w y vy).2 h
+
+theorem understandingSingularThings (base : P1Base m) (five : SameAttribute m)
+    (ideas : Ideas m I H) (common : Common ideas)
+    (l : H → ReasonForOthers H) (more stronger : H → H → Prop)
+    (degrees : ∀ x y, DirectedToOthers (l x) → ideas.adequate x m.god →
+      DirectedToOthers (l y) → ideas.adequate y m.god → more x y → stronger x y)
+    (x y : H) (vx : (l x).life.a.virtue) (vy : (l y).life.a.virtue)
+    (singular : H → H → Prop) (growth : ∀ i j, singular i j → more i j)
+    (gain : singular x y) : stronger x y :=
+  strengthOfDesire base five ideas common l more stronger degrees x y vx vy (growth x y gain)
+
+theorem enjoymentOpenToEach (base : P1Base m) (five : SameAttribute m)
+    (b : Ideas m I H) (common : Common b) (v : Value m) (canEnjoy : H → Prop)
+    (equalAccess : ∀ h, Highest m v.le m.god → b.adequate h m.god → canEnjoy h) :
+    ∀ h, canEnjoy h := by
+  obtain ⟨top,knows⟩ := commonGood base five b common v
+  exact fun h => equalAccess h top (knows h)
+
+theorem othersEnjoyIt (base : P1Base m) (five : SameAttribute m)
+    (b : Ideas m I H) (common : Common b) (v : Value m) (canEnjoy : H → Prop)
+    (equalAccess : ∀ h, Highest m v.le m.god → b.adequate h m.god → canEnjoy h)
+    (loves : H → Prop) (tryLove tryEnjoy : H → H → Prop)
+    (imitate : ∀ x h, loves x → tryLove x h)
+    (extend : ∀ x h, tryLove x h → canEnjoy h → tryEnjoy x h)
+    (p : H) (lover : loves p) : ∀ h, tryEnjoy p h :=
+  fun h => extend p h (imitate p h lover)
+    (enjoymentOpenToEach base five b common v canEnjoy equalAccess h)
+
+theorem greaterEnjoyment (base : P1Base m) (five : SameAttribute m)
+    (b : Ideas m I H) (common : Common b) (v : Value m) (canEnjoy : H → Prop)
+    (equalAccess : ∀ h, Highest m v.le m.god → b.adequate h m.god → canEnjoy h)
+    (loves : H → Prop) (tryLove tryEnjoy : H → H → Prop)
+    (imitate : ∀ x h, loves x → tryLove x h)
+    (extend : ∀ x h, tryLove x h → canEnjoy h → tryEnjoy x h)
+    (p q : H) (first : loves p) (second : loves q)
+    (enjoysMore stronger : H → H → Prop)
+    (degree : ∀ x y, (∀ h, tryEnjoy x h) → (∀ h, tryEnjoy y h) →
+      enjoysMore x y → stronger x y) (more : enjoysMore p q) :
+    stronger p q := by
+  have both := othersEnjoyIt base five b common v canEnjoy equalAccess loves
+    tryLove tryEnjoy imitate extend
+  exact degree p q (both p first) (both q second) more
+
 theorem inSoFarAsWeKnowGod (base : P1Base m) (five : SameAttribute m)
     (b : Ideas m I H) (common : Common b) (h : H) (r : RationalAction)
     (benefit wantReason wantInsight : H → Prop) (useful : ∀ y, benefit y)
@@ -813,6 +980,76 @@ theorem fortitudeInLife (r : RationalAction) {firm avoid : Prop}
   obtain ⟨a,f⟩ := firmnessOfMind r keep name v
   exact ⟨f,respondingToHatred r avoid other canExtinguish turn kindness
     (fun _ => a) also power love generous v⟩
+
+theorem obedienceWithoutFear (r : RationalAction) {active fear sad : Prop}
+    (joyOrDesire : r.reason → active) (sorrow : fear → sad)
+    (excludes : active → ¬sad) : r.a.virtue → ¬fear :=
+  fun v h => excludes (joyOrDesire ((byReason r).mp v).1) (sorrow h)
+
+structure CommonLife (l : ReasonForOthers H) where
+  preserve : Prop
+  liveFreely : Prop
+  commonBenefit : Prop
+  decree : Prop
+  keepLaws : Prop
+  effort : l.life.reason → l.life.ownGood → preserve
+  freely : preserve → liveFreely
+  withOthers : liveFreely → DirectedToOthers l → commonBenefit
+  civil : commonBenefit → decree
+  laws : liveFreely → decree → keepLaws
+
+theorem sharedBenefit (l : ReasonForOthers H) (c : CommonLife l) :
+    l.life.a.virtue → c.liveFreely ∧ c.commonBenefit := by
+  intro v
+  obtain ⟨q,h⟩ := (byReason l.life).mp v
+  have f := c.freely (c.effort q h)
+  have w := (understandingForOthers l.life l.benefit l.wantReason l.wantInsight
+    l.useful l.pursuit l.goal v).2
+  exact ⟨f,c.withOthers f w⟩
+
+theorem livingByCommonDecision (l : ReasonForOthers H) (c : CommonLife l) :
+    l.life.a.virtue → c.keepLaws :=
+  fun v => (sharedBenefit l c v).elim fun f h => c.laws f (c.civil h)
+
+theorem peaceRequiresCommonLaw {S W : Type} (peace lawful : W → Prop) (can : S → W → Prop)
+    (requires : ∀ w, peace w → lawful w) :
+    ∀ s, (¬∃ w, can s w ∧ lawful w) → ¬∃ w, can s w ∧ peace w := by
+  rintro s no ⟨w,h,g⟩
+  exact no ⟨w,h,requires w g⟩
+
+theorem freedomInTheCity (l : ReasonForOthers H) (c : CommonLife l)
+    {S W : Type} (peace lawful : W → Prop) (can : S → W → Prop)
+    (requires : ∀ w, peace w → lawful w) (alone : S)
+    (own : ¬∃ w, can alone w ∧ lawful w) :
+    (l.life.a.virtue → c.keepLaws) ∧ ¬∃ w, can alone w ∧ peace w :=
+  ⟨livingByCommonDecision l c,peaceRequiresCommonLaw peace lawful can requires alone own⟩
+
+theorem lesserHarm {L : Type} (r : RationalAction) (e g : L)
+    (lessFor : L → L → Prop) (relativeGood choose : L → Prop)
+    (compensates : lessFor e g)
+    (compared : ∀ a b, lessFor a b → relativeGood a)
+    (follow : ∀ a, r.reason → relativeGood a → choose a) :
+    r.a.virtue → choose e :=
+  fun v => follow e ((byReason r).mp v).1 (compared e g compensates)
+
+theorem punishmentAfterDeath (r : RationalAction) {active fear sad punishment : Prop}
+    (joyOrDesire : r.reason → active) (sorrow : fear → sad)
+    (excludes : active → ¬sad) (motive : punishment → fear) (driven : punishment) :
+    ¬r.a.virtue :=
+  fun v => obedienceWithoutFear r joyOrDesire sorrow excludes v (motive driven)
+
+theorem pietyBeforeTheFifthPart (l : ReasonForOthers H)
+    {help piety generosity active fear sad : Prop}
+    (others : l.life.reason → DirectedToOthers l → help)
+    (pious : l.life.reason → help → piety)
+    (kind : l.life.reason → help → generosity)
+    (joyOrDesire : l.life.reason → active) (sorrow : fear → sad)
+    (excludes : active → ¬sad) :
+    l.life.a.virtue → piety ∧ generosity ∧ ¬fear := by
+  intro v
+  have h := withoutKnowledgeOfEternity l.life l.benefit l.wantReason l.wantInsight l.useful
+    l.pursuit l.goal help piety generosity others pious kind v
+  exact ⟨h.2.2.2.1,h.2.2.2.2,obedienceWithoutFear l.life joyOrDesire sorrow excludes v⟩
 
 -- Vp32c goes from an exercise of intuitive cognition to love. Vp42
 -- invokes the origin of this love in such cognition. This does not
@@ -923,5 +1160,128 @@ theorem repealProposal (r : Repeal) (a : r.reasoned) (p : r.proposes)
     (s : r.submits) (o : r.obeys) : r.maySpeak ∧ r.serves := by
   obtain ⟨say,obedience⟩ := reasonedSpeech r a s o
   exact ⟨say,r.service a p s obedience⟩
+
+/- 模型检验。以下自然数给对象编号，n 表示沿规定关系回溯的步数。
+   在同一解释中，0 取作实体，1 直接随出，2 以 1 为中介，
+   从 3 起每一项由下一项规定。检验范围限于命题 21、22、28
+   所用的结构和第一部相应条件。 -/
+namespace FiniteCauseCheck
+
+private def via (x y : Nat) : Prop :=
+  y = 0 ∨ (x = 2 ∧ y = 1) ∨ (3 ≤ x ∧ y = x + 1)
+
+private def language : P1Lang Nat Nat Nat where
+  god := 0
+  actual := fun _ => True
+  conceivable := fun _ => True
+  absentConceivable := fun x => x ≠ 0
+  inOf := fun _ y => y = 0
+  through := via
+  causes := fun y x => via x y
+  selfCause := fun x => x = 0
+  entailsBeing := fun x => x = 0
+  attr := fun x _ => x = 0
+  express := fun x _ => x = 0
+  essence := id
+  identifies := fun _ => 0
+  onlyModes := fun _ _ => False
+
+private def first : language.Sub 0 := by
+  refine ⟨rfl,Or.inl rfl,?_⟩
+  intro y h
+  change via 0 y at h
+  unfold via at h
+  omega
+
+private def background : P1Base language where
+  d1 := fun _ => Iff.rfl
+  d6 := first
+  covers := fun _ _ _ _ => rfl
+  hasAttr := fun _ h => ⟨0,h.1⟩
+  division := by
+    intro x _
+    by_cases h : x = 0
+    · exact .inl (h ▸ first)
+    exact .inr ⟨0,first,h,rfl,Or.inl rfl⟩
+  a4 := fun _ _ h => h
+  a7 := fun _ h => h
+  exhaust := fun _ _ _ _ s t _ _ => Eq.trans s.1 t.1.symm
+  discard := fun _ _ _ _ h => h
+  profile := fun _ _ s t _ _ => ⟨fun _ => t.1,fun _ => s.1⟩
+  grounds := fun _ s => .inl s.1
+  realize := fun _ _ => True.intro
+
+private def law : Production language where
+  field := fun _ => True
+  property := fun _ _ => True
+  follows := fun _ => True
+  covers := fun _ _ => ⟨0,rfl,True.intro⟩
+  deduction := fun _ _ _ _ => True.intro
+  efficient := fun _ _ => Or.inl rfl
+  included := fun _ _ => True.intro
+
+private def fromAttribute : Option Nat → Nat → Prop
+  | none, x => x = 1
+  | some y, x => (x = 2 ∧ y = 1) ∨ (3 ≤ x ∧ y = x+1)
+
+private def available : Option Nat → Nat → Prop
+  | none, _ => True
+  | some y, t => y < 3 ∨ t = 0
+
+private def result : Consequence language where
+  fromSource := fun _ => fromAttribute
+  finiteInKind := fun x => 3 ≤ x
+  limitedDuration := fun x => 3 ≤ x
+  lasting := fun x => x < 3
+  aspect := Unit
+  time := Nat
+  given := fun _ _ _ => True
+  existsAt := fun _ => available
+  contains := fun _ _ => True
+  present := fun t x => x < 3 ∨ t = 0
+  inherited := fun _ _ _ _ _ _ => True.intro
+  persisting := by
+    intro _ k x h t r
+    cases k with
+    | none => simp [fromAttribute] at h; exact .inl (by omega)
+    | some y =>
+      simp only [fromAttribute] at h
+      simp only [available] at r
+      omega
+  sameKind := by
+    intro _ k x _ scope h limited
+    cases k with
+    | none => simp [fromAttribute] at h; omega
+    | some y =>
+      have small := (scope y rfl).2
+      simp only [fromAttribute] at h
+      omega
+  beyond := fun x h => ⟨1,by omega⟩
+  eternal := fun _ _ _ _ _ _ n => Nat.lt_of_not_ge n
+
+example (a y t : Nat) :
+    result.existsAt a (some y) t ↔ result.present t y := Iff.rfl
+
+private def particulars : Particulars language result where
+  fixed := fun x => 3 ≤ x
+  actual := fun _ _ => True.intro
+  limited := fun _ h => h
+  alternatives := by
+    intro x h _
+    exact ⟨0,rfl,.inr ⟨x+1,.inr ⟨h,rfl⟩,.inr ⟨by omega,Nat.succ_ne_self x⟩⟩⟩
+  absolute := fun _ _ _ => True.intro
+  mediated := fun _ _ h _ => Or.inl h.2
+
+example : Unbounded result 1 ∧ Unbounded result 2 ∧ particulars.fixed 3 ∧
+    ∀ n, ∃ y, Traced particulars.fixed (determines language result) 3 n y ∧
+      ¬ (¬language.inOf y language.god) ∧ language.causes language.god y ∧
+      ∃ w, particulars.fixed w ∧ determines language result w y := by
+  have d := immediately result 0 1 rfl (particulars.absolute 0 rfl) rfl
+  have u := byModification result 0 2 1 rfl (particulars.mediated 0 1) (.inl ⟨rfl,rfl⟩) d
+  have same : SameAttribute language := fun _ _ _ s t _ _ _ _ => Eq.trans s.1 t.1.symm
+  exact ⟨d,u,Nat.le_refl _,neverRemote background same law particulars
+    (fun v x => ¬language.inOf x v) (fun _ _ h => h) 3 (Nat.le_refl _)⟩
+
+end FiniteCauseCheck
 
 end Synthesis.Spinoza

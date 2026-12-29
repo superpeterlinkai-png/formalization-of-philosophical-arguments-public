@@ -65,29 +65,40 @@ flowchart TD
   s46["从完整的领会到实在区分"]
   s47["三角形比拟中缺少的方向"]
   s48["由种而思及属的限度"]
-  s49["感觉观念实际来自物体"]
-  s50["身体的伤由我亲自感到"]
-  s51["感到脚痛时神经所传的运动"]
-  s52["水肿病人的口渴"]
-  s53["健康时同一感觉的用处"]
-  s54["记忆把当下知觉接入一生的活动"]
-  s55["对清醒时所遇之事的复核"]
-  s56["复核病中想喝水的判断"]
-  s57["冷与热由感觉给出时"]
-  s58["感觉自身有其所依"]
-  s59["晦暗给判断留下的机会"]
-  s60["判断错误发生在同意时"]
-  s61["以冷为积极之物的同意"]
-  s62["答辩再举水肿病人的口渴"]
-  s63["灵魂与器官组成的全体结合"]
-  s64["脑中小腺体的作用"]
-  s65["择取平常较安全的路"]
-  s66["依照理性选路以后"]
-  s67["估量自己和他人运用意志的能力"]
-  s68["看重有益于别人的行动"]
-  s69["已经尽力遵行理性"]
-  s70["欲望妨碍满足的情形"]
-  s71["持久的满足所需的德性"]
+  s49["设想图形时所含的广延"]
+  s50["设想运动而未想及图形"]
+  s51["在图形中把广延看作物体的本性"]
+  s52["感觉观念实际来自物体"]
+  s53["身体的伤由我亲自感到"]
+  s54["感到脚痛时神经所传的运动"]
+  s55["水肿病人的口渴"]
+  s56["健康时同一感觉的用处"]
+  s57["记忆把当下知觉接入一生的活动"]
+  s58["对清醒时所遇之事的复核"]
+  s59["复核病中想喝水的判断"]
+  s60["冷与热由感觉给出时"]
+  s61["晦暗以感觉本身为依托"]
+  s62["感到冷时的思维者"]
+  s63["冷仅为缺失时所感和所指"]
+  s64["晦暗给判断留下的机会"]
+  s65["同一观念留下的误判机会"]
+  s66["判断错误发生在同意时"]
+  s67["以冷为积极之物的同意"]
+  s68["答辩再举水肿病人的口渴"]
+  s69["偶像崇拜者虚构的诸神"]
+  s70["从虚构的观念到感性欲求"]
+  s71["没有理由使意志偏向一方时"]
+  s72["考察自己存在时的同意"]
+  s73["所据未明时仍有转向的余地"]
+  s74["灵魂与器官组成的全体结合"]
+  s75["脑中小腺体的作用"]
+  s76["择取平常较安全的路"]
+  s77["依照理性选路以后"]
+  s78["估量自己和他人运用意志的能力"]
+  s79["看重有益于别人的行动"]
+  s80["已经尽力遵行理性"]
+  s81["欲望妨碍满足的情形"]
+  s82["持久的满足所需的德性"]
   s0 --> s1
   s0 --> s3
   s1 --> s4
@@ -128,35 +139,45 @@ flowchart TD
   s39 --> s40
   s36 --> s43
   s41 --> s45
-  s34 --> s46
   s38 --> s46
   s44 --> s46
-  s45 --> s46
-  s43 --> s47
   s44 --> s47
   s42 --> s48
   s44 --> s48
   s45 --> s48
-  s9 --> s49
-  s51 --> s52
-  s52 --> s53
-  s9 --> s55
+  s42 --> s49
+  s49 --> s50
+  s37 --> s51
+  s49 --> s51
+  s9 --> s52
   s54 --> s55
-  s52 --> s56
-  s54 --> s56
   s55 --> s56
-  s13 --> s60
-  s14 --> s60
-  s59 --> s61
-  s60 --> s61
-  s52 --> s62
-  s60 --> s62
-  s50 --> s63
-  s63 --> s64
-  s65 --> s66
-  s67 --> s68
-  s69 --> s70
-  s67 --> s71
+  s9 --> s58
+  s57 --> s58
+  s55 --> s59
+  s57 --> s59
+  s58 --> s59
+  s0 --> s62
+  s61 --> s62
+  s61 --> s63
+  s60 --> s65
+  s64 --> s65
+  s13 --> s66
+  s14 --> s66
+  s65 --> s67
+  s66 --> s67
+  s55 --> s68
+  s66 --> s68
+  s66 --> s69
+  s55 --> s70
+  s71 --> s72
+  s66 --> s73
+  s53 --> s74
+  s74 --> s75
+  s76 --> s77
+  s78 --> s79
+  s80 --> s81
+  s78 --> s82
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -174,7 +195,7 @@ flowchart TD
 `¬E(i) → ∀a(思维(a) → ¬我的(a))，∃a(我的(a) ∧ 思维(a)) ⊢ E(i)`
 
 <!-- generated -->
-用于 [怀疑发生时我存在](#怀疑发生时我存在)、[判断蜡存在时我确知自己存在](#判断蜡存在时我确知自己存在)　·　[Lean](Descartes.lean#L12)
+用于 [怀疑发生时我存在](#怀疑发生时我存在)、[判断蜡存在时我确知自己存在](#判断蜡存在时我确知自己存在)、[感到冷时的思维者](#感到冷时的思维者)　·　[Lean](Descartes.lean#L12)
 <!-- /generated -->
 
 ### 怀疑发生时我存在
@@ -551,9 +572,9 @@ flowchart TD
 ### 一想起就同意
 <!-- step:assentBeyondLight -->
 
-[《哲学原理》第一部 §44](<https://fr.wikisource.org/wiki/Principes_de_la_philosophie#:~:text=nous%20y%20donnons%20notre%20consentement>)接着写到，想起这些内容时便给予同意。沿用上一项错误的旧见，并取这一次确已表示同意的情形。若每一项追认都遵守第四沉思中暂缓同意的限制，刚才找到的这次错误便无从发生。下式合读两书，只考察据旧日领会所作的追认。
+[《哲学原理》第一部 §44](<https://fr.wikisource.org/wiki/Principes_de_la_philosophie#:~:text=nous%20y%20donnons%20notre%20consentement>)接着写到，想起这些内容时便给予同意。沿用上一项错误的旧见，并取这一次确已表示同意的情形。这一例中，确已同意而自以为审察过的内容，并无记得看清过它的把握。若每一项追认都遵守第四沉思中暂缓同意的限制，刚才找到的这次错误便无从发生。下式合读两书，只考察据旧日领会所作的追认。
 
-`M, P, A, ∀y(R(y) → L(y)), H(x), ¬真(x), 同意(x) ⊢ ¬R(x) ∧ ¬∀y(¬L(y) → ¬同意(y))`
+`M, P, A, ∀y(R(y) → L(y)), H(x), ¬真(x), 同意(x) ⊢ ¬R(x) ∧ (∃z [H(z) ∧ 同意(z) ∧ ¬R(z)]) ∧ ¬∀y(¬L(y) → ¬同意(y))`
 
 <!-- generated -->
 取用 [把意志的决定限在知性看清的范围内](#把意志的决定限在知性看清的范围内)、[自以为先前曾经看清](#自以为先前曾经看清)　·　[Lean](Descartes.lean#L384)
@@ -568,7 +589,7 @@ flowchart TD
 `C, P 的本原与充分性两项, ∀cxy((G(c) ∧ S(x,y)) → Δ(x,y)), S(i,b), S(b,i) ⊢ i ≠ b ∧ Δ(i,b) ∧ Δ(b,i) 〔Δ(x,y) ≡ ∃w(Ew(x) ∧ ¬Ew(y))〕`
 
 <!-- generated -->
-取用 [完善的统一要求追到同一个本原](#完善的统一要求追到同一个本原)　·　用于 [思维与广延各自给出的完整之物](#思维与广延各自给出的完整之物)　·　[Lean](Descartes.lean#L393)
+取用 [完善的统一要求追到同一个本原](#完善的统一要求追到同一个本原)　·　用于 [思维与广延各自给出的完整之物](#思维与广延各自给出的完整之物)　·　[Lean](Descartes.lean#L395)
 <!-- /generated -->
 
 ### 受造者能确知的认识范围
@@ -581,7 +602,7 @@ flowchart TD
 `K → R ∨ I，¬I，H → K，¬R ⊢ ¬K ∧ ¬H`
 
 <!-- generated -->
-用于 [从完整的领会到实在区分](#从完整的领会到实在区分)　·　[Lean](Descartes.lean#L406)
+[Lean](Descartes.lean#L408)
 <!-- /generated -->
 
 ### 未看出的一项性质
@@ -592,7 +613,7 @@ flowchart TD
 `A(p)，¬V(p) ⊢ ¬∀a [A(a) → V(a)]`
 
 <!-- generated -->
-用于 [半圆中直角三角形的底边平方](#半圆中直角三角形的底边平方)　·　[Lean](Descartes.lean#L413)
+用于 [半圆中直角三角形的底边平方](#半圆中直角三角形的底边平方)　·　[Lean](Descartes.lean#L415)
 <!-- /generated -->
 
 ### 半圆中直角三角形的底边平方
@@ -605,7 +626,7 @@ flowchart TD
 `Vₖ(a)，A(p)，¬Vₖ(p)，∀j [Vⱼ(p) → Vⱼ(a)]，∀u [D(u) → ¬A(u)] ⊢ Vₖ(a) ∧ ¬∀u [A(u) → Vₖ(u)] ∧ ¬D(p) ∧ ¬∃j [Vⱼ(p) ∧ ¬Vⱼ(a)]`
 
 <!-- generated -->
-取用 [未看出的一项性质](#未看出的一项性质)　·　用于 [半圆中三角形的两次领会](#半圆中三角形的两次领会)　·　[Lean](Descartes.lean#L418)
+取用 [未看出的一项性质](#未看出的一项性质)　·　用于 [半圆中三角形的两次领会](#半圆中三角形的两次领会)　·　[Lean](Descartes.lean#L420)
 <!-- /generated -->
 
 ### 凭足以认出实体的属性把握一件完整的东西
@@ -616,7 +637,7 @@ flowchart TD
 `∀x a [R(x,a) ∧ B(a,x) → C(x)]，R(x,a)，B(a,x) ⊢ C(x) ∧ ¬∀p ¬R(x,p)`
 
 <!-- generated -->
-用于 [思维与广延各自给出的完整之物](#思维与广延各自给出的完整之物)、[组成一个人的两件实体](#组成一个人的两件实体)　·　[Lean](Descartes.lean#L429)
+用于 [思维与广延各自给出的完整之物](#思维与广延各自给出的完整之物)、[组成一个人的两件实体](#组成一个人的两件实体)、[在图形中把广延看作物体的本性](#在图形中把广延看作物体的本性)　·　[Lean](Descartes.lean#L431)
 <!-- /generated -->
 
 ### 思维与广延各自给出的完整之物
@@ -629,7 +650,7 @@ flowchart TD
 `依本原和完整之物诸条件，R(i,t) ∧ B(t,i)，R(b,e) ∧ B(e,b)，V(i,b)，V(b,i)，∀cxy [G(c) ∧ C(x) ∧ V(x,y) → Δ(x,y)] ⊢ C(i) ∧ C(b) ∧ i ≠ b ∧ Δ(i,b) ∧ Δ(b,i)`
 
 <!-- generated -->
-取用 [能够分别存在的心与身](#能够分别存在的心与身)、[凭足以认出实体的属性把握一件完整的东西](#凭足以认出实体的属性把握一件完整的东西)　·　用于 [从完整的领会到实在区分](#从完整的领会到实在区分)　·　[Lean](Descartes.lean#L436)
+取用 [能够分别存在的心与身](#能够分别存在的心与身)、[凭足以认出实体的属性把握一件完整的东西](#凭足以认出实体的属性把握一件完整的东西)　·　用于 [从完整的领会到实在区分](#从完整的领会到实在区分)　·　[Lean](Descartes.lean#L438)
 <!-- /generated -->
 
 ### 手对全身的关系
@@ -640,7 +661,7 @@ flowchart TD
 `∀x y [P(x,y) → I(x,y)]，P(h,b)，C(h) ⊢ I(h,b) ∧ ¬∀x y [I(x,y) → ¬C(x)]`
 
 <!-- generated -->
-用于 [组成一个人的两件实体](#组成一个人的两件实体)　·　[Lean](Descartes.lean#L455)
+用于 [组成一个人的两件实体](#组成一个人的两件实体)　·　[Lean](Descartes.lean#L457)
 <!-- /generated -->
 
 ### 组成一个人的两件实体
@@ -651,7 +672,7 @@ flowchart TD
 `依前文辨识实体的根据，∀x y [P(x,y) → I(x,y)]，P(i,u) ∧ P(b,u) ⊢ (C(i) ∧ I(i,u)) ∧ (C(b) ∧ I(b,u)) ∧ ¬∀x y [I(x,y) → ¬C(x)]`
 
 <!-- generated -->
-取用 [凭足以认出实体的属性把握一件完整的东西](#凭足以认出实体的属性把握一件完整的东西)、[手对全身的关系](#手对全身的关系)　·　[Lean](Descartes.lean#L461)
+取用 [凭足以认出实体的属性把握一件完整的东西](#凭足以认出实体的属性把握一件完整的东西)、[手对全身的关系](#手对全身的关系)　·　[Lean](Descartes.lean#L463)
 <!-- /generated -->
 
 ### 领会种时须想到属
@@ -662,7 +683,7 @@ flowchart TD
 `∀x y [S(x,y) → ∀j (Vⱼ(x) → Vⱼ(y))] ⊢ ∀x y [A(x,y) → ¬S(x,y)]`
 
 <!-- generated -->
-用于 [把属种之说用于心身](#把属种之说用于心身)　·　[Lean](Descartes.lean#L479)
+用于 [把属种之说用于心身](#把属种之说用于心身)　·　[Lean](Descartes.lean#L481)
 <!-- /generated -->
 
 ### 图形与圆的种差
@@ -673,7 +694,7 @@ flowchart TD
 `Vⱼ(f)，¬Vⱼ(c)，∀u [Vᵤ(c) → Vᵤ(f)] ⊢ A(f,c) ∧ ¬A(c,f)`
 
 <!-- generated -->
-用于 [由种而思及属的限度](#由种而思及属的限度)　·　[Lean](Descartes.lean#L484)
+用于 [由种而思及属的限度](#由种而思及属的限度)、[设想图形时所含的广延](#设想图形时所含的广延)　·　[Lean](Descartes.lean#L486)
 <!-- /generated -->
 
 ### 半圆中三角形的两次领会
@@ -684,7 +705,7 @@ flowchart TD
 `依半圆中直角三角形各据 ⊢ A(a,p) ∧ ¬A(p,a) ∧ ¬D(p) ∧ ¬∀r [性质(r) → Vₖ(r)]`
 
 <!-- generated -->
-取用 [半圆中直角三角形的底边平方](#半圆中直角三角形的底边平方)　·　用于 [三角形比拟中缺少的方向](#三角形比拟中缺少的方向)　·　[Lean](Descartes.lean#L490)
+取用 [半圆中直角三角形的底边平方](#半圆中直角三角形的底边平方)　·　[Lean](Descartes.lean#L492)
 <!-- /generated -->
 
 ### 不含思维规定的身体概念
@@ -695,7 +716,7 @@ flowchart TD
 `∀j [Vⱼ(i) → M(j)]，Vₖ(b)，¬M(k) ⊢ A(b,i)`
 
 <!-- generated -->
-用于 [从完整的领会到实在区分](#从完整的领会到实在区分)、[三角形比拟中缺少的方向](#三角形比拟中缺少的方向)、[由种而思及属的限度](#由种而思及属的限度)　·　[Lean](Descartes.lean#L500)
+用于 [从完整的领会到实在区分](#从完整的领会到实在区分)、[三角形比拟中缺少的方向](#三角形比拟中缺少的方向)、[由种而思及属的限度](#由种而思及属的限度)　·　[Lean](Descartes.lean#L502)
 <!-- /generated -->
 
 ### 把属种之说用于心身
@@ -706,18 +727,18 @@ flowchart TD
 `依种中必含属，A(i,b)，A(b,i) ⊢ ¬S(i,b) ∧ ¬S(b,i)`
 
 <!-- generated -->
-取用 [领会种时须想到属](#领会种时须想到属)　·　用于 [从完整的领会到实在区分](#从完整的领会到实在区分)、[由种而思及属的限度](#由种而思及属的限度)　·　[Lean](Descartes.lean#L505)
+取用 [领会种时须想到属](#领会种时须想到属)　·　用于 [由种而思及属的限度](#由种而思及属的限度)　·　[Lean](Descartes.lean#L507)
 <!-- /generated -->
 
 ### 从完整的领会到实在区分
 <!-- step:distinctionWithoutEnumeration -->
 
-[答辩开头对「充分地领会」的说明](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=nous%20la%20devions%20assez%20conno%C3%AEtre>)已给出受造者可以采用的尺度。沿用上文 H，指必须有穷尽各项性质的认识。通常情形下无须 H，足以认出实体的那些属性在这里便有了用处。A(i,b) 既可排除心对于身体如种对于属，又在 C(i) 已有根据时给出心离身而存在的可能。A(b,i) 使另一方向也成立。后两项仍取[笛卡尔在答辩末段重提的第六沉思](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=de%20la%20r%C3%A9elle%20distinction%20de%20l%E2%80%99esprit%20d%E2%80%99avec%20le%20corps>)中的神的能力为据。
+[答辩开头对「充分地领会」的说明](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=nous%20la%20devions%20assez%20conno%C3%AEtre>)已给出受造者可以采用的尺度。沿用上文 H，指必须有穷尽各项性质的认识。关于 H 的答复和上文对属种比拟的答复分别处理两项异议。现在取足以认出实体的属性，得到 C(i) 和 C(b)。A(i,b) 已有根据。再从领会身体时能撇开思维的规定取得 A(b,i)。将这两次分明领会各与完整之物的条件合起来，就可沿[笛卡尔在答辩末段重提的第六沉思](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=de%20la%20r%C3%A9elle%20distinction%20de%20l%E2%80%99esprit%20d%E2%80%99avec%20le%20corps>)中关于神的能力的论证，分别得到两者离开对方而存在的可能。
 
-`依受造者、属种、完整之物与身体概念各据，A(i,b) ⊢ ¬H ∧ ¬S(i,b) ∧ i ≠ b ∧ Δ(i,b) ∧ Δ(b,i)`
+`依完整之物与身体概念各据，A(i,b) ⊢ i ≠ b ∧ Δ(i,b) ∧ Δ(b,i)`
 
 <!-- generated -->
-取用 [受造者能确知的认识范围](#受造者能确知的认识范围)、[思维与广延各自给出的完整之物](#思维与广延各自给出的完整之物)、[不含思维规定的身体概念](#不含思维规定的身体概念)、[把属种之说用于心身](#把属种之说用于心身)　·　[Lean](Descartes.lean#L512)
+取用 [思维与广延各自给出的完整之物](#思维与广延各自给出的完整之物)、[不含思维规定的身体概念](#不含思维规定的身体概念)　·　[Lean](Descartes.lean#L514)
 <!-- /generated -->
 
 ### 三角形比拟中缺少的方向
@@ -725,10 +746,10 @@ flowchart TD
 
 [笛卡尔用「反过来」指出的差别](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=et%20r%C3%A9ciproquement%20le%20corps%20sans%20l%E2%80%99esprit>)现在可以只取一个方向来看。身体离开心能被分明领会。阿尔诺举出的三角形，要在相应方向上给出同样的领会，须能想到平方相等而不想到直角。前面已由相等所包含的直角条件排除了它。下式只检验比拟的这一处。
 
-`依三角形与身体概念诸据 ⊢ ¬(A(b,i) → A(p,a))`
+`依身体可离开心领会诸据，∀u [Vᵤ(p) → Vᵤ(a)] ⊢ ¬(A(b,i) → A(p,a))`
 
 <!-- generated -->
-取用 [半圆中三角形的两次领会](#半圆中三角形的两次领会)、[不含思维规定的身体概念](#不含思维规定的身体概念)　·　[Lean](Descartes.lean#L537)
+取用 [不含思维规定的身体概念](#不含思维规定的身体概念)　·　[Lean](Descartes.lean#L535)
 <!-- /generated -->
 
 ### 由种而思及属的限度
@@ -739,7 +760,46 @@ flowchart TD
 `依圆与图形各据、身体的领会及属种各据，A(i,b) ⊢ A(f,c) ∧ ¬A(c,f) ∧ ¬S(i,b) ∧ ¬S(b,i) ∧ ¬(A(i,b) → A(c,f))`
 
 <!-- generated -->
-取用 [图形与圆的种差](#图形与圆的种差)、[不含思维规定的身体概念](#不含思维规定的身体概念)、[把属种之说用于心身](#把属种之说用于心身)　·　[Lean](Descartes.lean#L550)
+取用 [图形与圆的种差](#图形与圆的种差)、[不含思维规定的身体概念](#不含思维规定的身体概念)、[把属种之说用于心身](#把属种之说用于心身)　·　[Lean](Descartes.lean#L546)
+<!-- /generated -->
+
+### 设想图形时所含的广延
+<!-- step:circleInExtension -->
+
+[第四组答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=concevoir%20aucune%20diff%C3%A9rence%20sp%C3%A9cifique>)说到设想图形 f 而没有想到圆的特有规定 c 的一次领会。笛卡尔说，这种领会要落实到某一具体图形才分明，还要包含物体的本性才能算对完整之物的领会。这里仍取他开头所说的设想。Vᵤ(x) 记第 u 次设想所含的规定 x，e 记广延。
+
+[《哲学原理》第一部第 53 条](<https://fr.wikisource.org/w/index.php?oldid=14460320#:~:text=de%20figure%2C%20si%20ce%20n%E2%80%99est%20en%20une%20chose%20%C3%A9tendue>)说，图形只能在有广延的东西中设想。把这一句用回答辩，先前那次设想含有广延和图形，却没有圆的特有规定。再沿答辩的另一向推。若能设想圆的种差而不含广延，便也没有想到图形。前文已经排除了这样的一次设想。
+
+`依图形与圆各据，∀u [Vᵤ(f) → Vᵤ(e)] ⊢ (∃u [Vᵤ(e) ∧ Vᵤ(f) ∧ ¬Vᵤ(c)]) ∧ ¬A(c,e)`
+
+<!-- generated -->
+取用 [图形与圆的种差](#图形与圆的种差)　·　用于 [设想运动而未想及图形](#设想运动而未想及图形)、[在图形中把广延看作物体的本性](#在图形中把广延看作物体的本性)　·　[Lean](Descartes.lean#L562)
+<!-- /generated -->
+
+### 设想运动而未想及图形
+<!-- step:extensionWithoutCircle -->
+
+[第一组答辩](<https://fr.wikisource.org/w/index.php?oldid=6980327#:~:text=le%20mouvement%20sans%20la%20figure%2C%20et%20la%20figure%20sans%20le%20mouvement>)说，同一物体的运动和图形可以分别设想。笛卡尔也说，要充分领会运动，仍须有运动所依的物体。[《哲学原理》第一部第 61 条](<https://fr.wikisource.org/w/index.php?oldid=14460320#:~:text=comme%20la%20figure%20sans%20le%20mouvement>)在同一实体的两个样态下再举这个例子。
+
+取其中设想运动 m 而未想及图形的那次领会 k。[第 53 条](<https://fr.wikisource.org/w/index.php?oldid=14460320#:~:text=de%20mouvement%20qu%E2%80%99en%20un%20espace%20qui%20est%20%C3%A9tendu>)说，只能在有广延的空间中设想运动。因此这一次仍含广延。若它还含有圆的特有规定，依第四组答辩又会把图形带进来。把两处答辩合读，就有两次领会都含广延而未想到圆。第四组答辩所举的那次还含有图形，故与 k 有别。
+
+`依上段诸据，Vₖ(m)，¬Vₖ(f)，∀u [Vᵤ(m) → Vᵤ(e)] ⊢ (∃u [u ≠ k ∧ Vᵤ(e) ∧ Vᵤ(f) ∧ ¬Vᵤ(c)]) ∧ (Vₖ(e) ∧ ¬Vₖ(c)) ∧ ¬A(c,e)`
+
+<!-- generated -->
+取用 [设想图形时所含的广延](#设想图形时所含的广延)　·　[Lean](Descartes.lean#L572)
+<!-- /generated -->
+
+### 在图形中把广延看作物体的本性
+<!-- step:extensionAsTheNatureOfBody -->
+
+[第四组答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=si%20elle%20ne%20comprend%20la%20nature%20du%20corps>)在说到图形时又加上一层限制。要把握一件完整的东西，领会中须包括物体的本性。[《哲学原理》第一部第 53 条](<https://fr.wikisource.org/w/index.php?oldid=14460320#:~:text=constitue%20la%20nature%20de%20la%20substance%20corporelle>)给出足以认出物体 b 为实体的广延 e。[第 63 条](<https://fr.wikisource.org/w/index.php?oldid=14460320#:~:text=sans%20faire%20r%C3%A9flexion%20sur%20la%20chose%20m%C3%AAme%20qui%20pense%20ou%20qui%20est%20%C3%A9tendue>)还说，我们有时想到广延，未曾反省有广延的东西本身。这里要取他在同条说的另一层领会，把广延看作构成物体本性的主要属性。
+
+回到想到图形而未想到圆的那一回。上文已经得到这次设想含有广延。记 Nᵤ(x,a) 为在这次领会中把 a 看作构成 x 本性的属性。前文由属性认出实体的规则，在此限于 Vᵤ(a) 与 Nᵤ(x,a) 俱备时使用。这样领会其中的广延，便能把物体把握为完整之物。再取想到圆的特有规定的场合。沿前一段排除 A(c,e) 的结果，这次也含广延，同样要看这次是否把它领会为物体的本性。图形本身要领会得分明，仍须如答辩所说落实到某一具体图形。
+
+`依设想图形时所含广延各据，∀u x a [Vᵤ(a) ∧ Nᵤ(x,a) ∧ B(a,x) → Cᵤ(x)]，B(e,b) ⊢ (∃u [Vᵤ(f) ∧ ¬Vᵤ(c) ∧ Vᵤ(e) ∧ (Nᵤ(b,e) → Cᵤ(b))]) ∧ ∀u [Vᵤ(c) ∧ Nᵤ(b,e) → Cᵤ(b)]`
+
+<!-- generated -->
+取用 [凭足以认出实体的属性把握一件完整的东西](#凭足以认出实体的属性把握一件完整的东西)、[设想图形时所含的广延](#设想图形时所含的广延)　·　[Lean](Descartes.lean#L584)
 <!-- /generated -->
 
 ### 感觉观念实际来自物体
@@ -751,7 +811,7 @@ flowchart TD
 `M, P, R₁, R₁ → ∃x K(x), K(i) → I ∨ U, ¬I ∧ ¬U, B, ¬R₀, ∀x(K(x) → E(x)), ∀c(F(c) → Z(c)), ∀c((Z(c) ∧ B ∧ ¬R₀ ∧ X ∧ ¬Y) → D(c)) ⊢ ∃x(K(x) ∧ E(x) ∧ 物体(x) ∧ x ≠ i)`
 
 <!-- generated -->
-取用 [关于造物者的疑虑得到解除](#关于造物者的疑虑得到解除)　·　[Lean](Descartes.lean#L566)
+取用 [关于造物者的疑虑得到解除](#关于造物者的疑虑得到解除)　·　[Lean](Descartes.lean#L603)
 <!-- /generated -->
 
 ## 心身结合与日常判断
@@ -764,7 +824,7 @@ flowchart TD
 `¬U → ∀e [受伤(e) → ¬痛(e)]，∃e [受伤(e) ∧ 痛(e)] ⊢ U`
 
 <!-- generated -->
-用于 [灵魂与器官组成的全体结合](#灵魂与器官组成的全体结合)　·　[Lean](Descartes.lean#L586)
+用于 [灵魂与器官组成的全体结合](#灵魂与器官组成的全体结合)　·　[Lean](Descartes.lean#L623)
 <!-- /generated -->
 
 ### 感到脚痛时神经所传的运动
@@ -775,20 +835,20 @@ flowchart TD
 `B(a) = B(b)，F(a)，¬F(b) ⊢ S(B(a)) = S(B(b)) ∧ ¬∃J ∀w [J(S(B(w))) ↔ F(w)]`
 
 <!-- generated -->
-用于 [水肿病人的口渴](#水肿病人的口渴)　·　[Lean](Descartes.lean#L591)
+用于 [水肿病人的口渴](#水肿病人的口渴)　·　[Lean](Descartes.lean#L628)
 <!-- /generated -->
 
 ### 水肿病人的口渴
 <!-- step:dropsy -->
 
-[第六沉思第 107–109 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=hydrope%20laboret>)把水肿病人和走时不准的钟放在一起。一架钟走得不准，轮和锤的运动仍然遵循自然法则。就身体的构造说，病中的咽干也一样能使神经和其他部分配合起来取水。把病体同健康的身体相比，才从外面给它加上「败坏」的名称。就心身结合的整体说，喝水会加重病情，自己却感到渴而想喝，笛卡尔称此为自然的真正错误。
+[第六沉思第 107–109 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=hydrope%20laboret>)把水肿病人和走时不准的钟放在一起。一架钟走得不准，轮和重锤的运动仍然遵循自然法则。就身体的构造说，病中的咽干也一样能使神经和其他部分配合起来取水。把病体同健康的身体相比，才从外面给它加上「败坏」的名称。就心身结合的整体说，喝水会加重病情，自己却感到渴而想喝，笛卡尔称此为自然的真正错误。
 
 [第 113–114 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=ut%20in%20hydropico%20contingit>)把脚痛处的推理移到咽干。取健康时确需饮水的 a 和病中饮水有害的 b。取咽干经神经传至脑内引起同一运动的情形。沿用上一步 B、S，记 s(w) 为 S(B(w))，T 表示感觉催促饮水，U 表示饮水有益。由同一运动只有同一感觉，便可把 a 的催促移到 b，也可把先前只凭痛感不能辨明伤处的论证用于饮水的利害。
 
 `D₁ ≔ {B(a) = B(b)，T(s(a))，U(a)，¬U(b)}，D₁ ⊢ T(s(b)) ∧ ¬U(b) ∧ ¬∃J ∀w [J(s(w)) ↔ U(w)]`
 
 <!-- generated -->
-取用 [感到脚痛时神经所传的运动](#感到脚痛时神经所传的运动)　·　用于 [健康时同一感觉的用处](#健康时同一感觉的用处)、[复核病中想喝水的判断](#复核病中想喝水的判断)、[答辩再举水肿病人的口渴](#答辩再举水肿病人的口渴)　·　[Lean](Descartes.lean#L611)
+取用 [感到脚痛时神经所传的运动](#感到脚痛时神经所传的运动)　·　用于 [健康时同一感觉的用处](#健康时同一感觉的用处)、[复核病中想喝水的判断](#复核病中想喝水的判断)、[答辩再举水肿病人的口渴](#答辩再举水肿病人的口渴)、[从虚构的观念到感性欲求](#从虚构的观念到感性欲求)　·　[Lean](Descartes.lean#L648)
 <!-- /generated -->
 
 ### 健康时同一感觉的用处
@@ -799,7 +859,7 @@ flowchart TD
 `D₁，¬T′(s(b)) ⊢ [T(s(b)) ∧ ¬U(b)] ∧ ∀w [(B(w) = B(a) ∧ U(w)) → T(s(w)) ∧ ¬T′(s(w))]`
 
 <!-- generated -->
-取用 [水肿病人的口渴](#水肿病人的口渴)　·　[Lean](Descartes.lean#L618)
+取用 [水肿病人的口渴](#水肿病人的口渴)　·　[Lean](Descartes.lean#L655)
 <!-- /generated -->
 
 ### 记忆把当下知觉接入一生的活动
@@ -810,18 +870,18 @@ flowchart TD
 `∀w [梦(w) → ¬N(w)] ⊢ ∀w [(L(w) ∧ N(w)) → L(w) ∧ ¬梦(w)]`
 
 <!-- generated -->
-用于 [对清醒时所遇之事的复核](#对清醒时所遇之事的复核)、[复核病中想喝水的判断](#复核病中想喝水的判断)　·　[Lean](Descartes.lean#L638)
+用于 [对清醒时所遇之事的复核](#对清醒时所遇之事的复核)、[复核病中想喝水的判断](#复核病中想喝水的判断)　·　[Lean](Descartes.lean#L675)
 <!-- /generated -->
 
 ### 对清醒时所遇之事的复核
 <!-- step:closingExamination -->
 
-[末段第 114–116 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=omnes%20sensus%2C%20memoriam%20et%20intellectum>) 把各感官、记忆和知性全都召来查验，记作 Q。用 C 表示检查中出现互相冲突的报告。若没有冲突，笛卡尔这时才再次援用上帝不欺骗。下式保留第三沉思得到的 V。F(c) 和 Z(c) 沿用观念的完善本原与赋予我这种本性的造物者的含义，R 表示我在所查之事上判断无误。最后两项全称条件写明此处关于造物者及其责任的理解。笛卡尔随即承认实际行动常常等不及如此细密的检查，日常判断仍会出错。
+[末段第 114–116 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=omnes%20sensus%2C%20memoriam%20et%20intellectum>) 把各感官、记忆和知性全都召来查验，记作 Q。用 C 表示检查中出现互相冲突的报告。若没有冲突，笛卡尔这时才再次援用上帝不欺骗。下式仍从第三沉思的 M、P 得到 V。F(c) 和 Z(c) 沿用观念的完善本原与赋予我这种本性的造物者的含义，R 表示我在所查之事上判断无误。最后两项全称条件写明此处关于造物者及其责任的理解。笛卡尔随即承认实际行动常常等不及如此细密的检查，日常判断仍会出错。
 
-`V，∀w [梦(w) → ¬N(w)]，∀c [F(c) → Z(c)]，∀c w [(Z(c) ∧ L(w) ∧ ¬梦(w) ∧ Q(w) ∧ ¬C(w) ∧ ¬R(w)) → D(c)] ⊢ ∀w [(L(w) ∧ N(w) ∧ Q(w) ∧ ¬C(w)) → ¬梦(w) ∧ R(w)]`
+`M、P（由此取得 V），∀w [梦(w) → ¬N(w)]，∀c [F(c) → Z(c)]，∀c w [(Z(c) ∧ L(w) ∧ ¬梦(w) ∧ Q(w) ∧ ¬C(w) ∧ ¬R(w)) → D(c)] ⊢ ∀w [(L(w) ∧ N(w) ∧ Q(w) ∧ ¬C(w)) → ¬梦(w) ∧ R(w)]`
 
 <!-- generated -->
-取用 [关于造物者的疑虑得到解除](#关于造物者的疑虑得到解除)、[记忆把当下知觉接入一生的活动](#记忆把当下知觉接入一生的活动)　·　用于 [复核病中想喝水的判断](#复核病中想喝水的判断)　·　[Lean](Descartes.lean#L642)
+取用 [关于造物者的疑虑得到解除](#关于造物者的疑虑得到解除)、[记忆把当下知觉接入一生的活动](#记忆把当下知觉接入一生的活动)　·　用于 [复核病中想喝水的判断](#复核病中想喝水的判断)　·　[Lean](Descartes.lean#L679)
 <!-- /generated -->
 
 ### 复核病中想喝水的判断
@@ -832,7 +892,7 @@ flowchart TD
 `上段复核诸根据，D₁，∀w [R(w) ∧ T(s(w)) → U(w)]，L(b)，N(b) ⊢ ¬梦(b) ∧ ¬[Q(b) ∧ ¬C(b)]`
 
 <!-- generated -->
-取用 [水肿病人的口渴](#水肿病人的口渴)、[记忆把当下知觉接入一生的活动](#记忆把当下知觉接入一生的活动)、[对清醒时所遇之事的复核](#对清醒时所遇之事的复核)　·　[Lean](Descartes.lean#L655)
+取用 [水肿病人的口渴](#水肿病人的口渴)、[记忆把当下知觉接入一生的活动](#记忆把当下知觉接入一生的活动)、[对清醒时所遇之事的复核](#对清醒时所遇之事的复核)　·　[Lean](Descartes.lean#L692)
 <!-- /generated -->
 
 ## 冷的观念与判断之误
@@ -842,23 +902,45 @@ flowchart TD
 ### 冷与热由感觉给出时
 <!-- step:undecidedBySensation -->
 
-[第三沉思](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=an%20frigus%20sit%20tantum%20privatio>)列举了几种情形。冷是热的缺失、热是冷的缺失、两者都实有、两者皆非实有，单凭感觉还判不清。以下取[第四组答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=soit%20que%20le%20froid%20soit%20une%20chose%20positive>)明说的两项。若冷是积极的东西，若它只是缺失，我所有的这同一个观念仍如其旧。以 a、b 标出所考虑的两项，I 记观念，P 记冷为积极之物。用同一观念给出同一个判定，不能在两项上都恰当。这是从同一性写出的限制，量域只是所考虑的情形。
+[第三沉思](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=an%20frigus%20sit%20tantum%20privatio>)列举了几种情形。冷是热的缺失、热是冷的缺失、两者都实有、两者皆非实有，单凭感觉还判不清。以下取[第四组答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=soit%20que%20le%20froid%20soit%20une%20chose%20positive>)明说的两项。无论冷有积极的存在还是仅为热的缺失，我从感官得到的观念始终如一。以 a、b 标出所考虑的两项，I 记观念，P 记冷为积极之物。用同一观念给出同一个判定，不能在两项上都恰当。这是从同一性写出的限制，量域只是所考虑的情形。
 
 `I(a)=I(b)，P(a)，¬P(b) ⊢ ¬∃f ∀w [f(I(w)) ↔ P(w)]`
 
 <!-- generated -->
-[Lean](Descartes.lean#L669)
+用于 [同一观念留下的误判机会](#同一观念留下的误判机会)　·　[Lean](Descartes.lean#L706)
 <!-- /generated -->
 
-### 感觉自身有其所依
+### 晦暗以感觉本身为依托
 <!-- step:aFeelingInMe -->
 
-[第四组答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=mais%20par%20la%20seule%20obscurit%C3%A9>)说，晦暗有所依，那是我之中的感觉 S。这种感觉本身有积极的存在 B。即使取[冷是缺失](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=si%20le%20froid%20est%20seulement%20une%20privation>)的一支 D，作为所感的它仍有此存在，而它作为感觉又没有在知性以外的存在 E。以 P 记心外的冷是积极的东西。这样，感觉本身的实有并不足以作出 P 的判断。
+阿尔诺问[冷的观念所表现的内容](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=Mais%20M.%20Arnauld%20demande%20ce%20que%20cette%20id%C3%A9e%20du%20froid>)。笛卡尔在回答末尾说，观念的晦暗[有所依托](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=a%20pour%20sujet%20et%20fondement%20un%20%C3%AAtre%20positif>)。那就是感觉本身。这一积极的存在在我之中。以 F(z) 记 z 是这里的晦暗所依，S(z) 记 z 是这一次冷的感觉，B(z) 记 z 作为我的活动确有其事。这样便能在我这里指明一项实有的感觉。
 
-`S，S → B，S → ¬E，D → ¬P ⊢ D → B ∧ ¬E ∧ ¬(B → P)`
+`∃z F(z)，∀z [F(z) → S(z)]，∀z [F(z) → B(z)] ⊢ ∃z [S(z) ∧ B(z)]`
 
 <!-- generated -->
-[Lean](Descartes.lean#L675)
+用于 [感到冷时的思维者](#感到冷时的思维者)、[冷仅为缺失时所感和所指](#冷仅为缺失时所感和所指)　·　[Lean](Descartes.lean#L712)
+<!-- /generated -->
+
+### 感到冷时的思维者
+<!-- step:theOneFeelingCold -->
+
+[《哲学原理》第一部第 9 条](<https://fr.wikisource.org/w/index.php?oldid=14460320#:~:text=mais%20aussi%20sentir%2C%20est%20la%20m%C3%AAme%20chose%20ici%20que%20penser>)把直接觉察到的感觉算作思维。第 10 条随即提到[思维须有思维者的存在](<https://fr.wikisource.org/w/index.php?oldid=14460320#:~:text=pour%20penser%20il%20faut%20%C3%AAtre>)。取答辩中刚刚指明的那一项感觉。这一感觉作为我直接觉察的活动，既是思维，又确实属于我。将两者用于第二沉思的推理，便知此时我存在。
+
+`依上段诸据，∀z [S(z) → 思维(z)]，¬实存(i) → ∀z [思维(z) → ¬B(z)] ⊢ 实存(i)`
+
+<!-- generated -->
+取用 [思维活动的归属](#思维活动的归属)、[晦暗以感觉本身为依托](#晦暗以感觉本身为依托)　·　[Lean](Descartes.lean#L719)
+<!-- /generated -->
+
+### 冷仅为缺失时所感和所指
+<!-- step:feelingUnderPrivation -->
+
+[同一答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=si%20le%20froid%20est%20seulement%20une%20privation%2C%20l%E2%80%99id%C3%A9e%20du%20froid>)先前取冷是缺失这一支 D，说此时我们把一个只在知性中有存在的感觉当成了那项缺失。令 E(z) 记 z 在知性外有存在，P 仍说心外的冷是积极之物。仍取前文在我这里确有其事的感觉 z。按这段话，D 之下有 S(z) 就能排除 E(z)。此时 B(z) 成立而 P 不成立，凭感觉的实有肯定 P 就会出错。
+
+`依晦暗所依的感觉一节，D → ∀z [S(z) → ¬E(z)]，D → ¬P ⊢ D → ∃z [S(z) ∧ B(z) ∧ ¬E(z) ∧ ¬(B(z) → P)]`
+
+<!-- generated -->
+取用 [晦暗以感觉本身为依托](#晦暗以感觉本身为依托)　·　[Lean](Descartes.lean#L728)
 <!-- /generated -->
 
 ### 晦暗给判断留下的机会
@@ -869,7 +951,18 @@ flowchart TD
 `O → ¬D，¬D → U，U → M ⊢ O → ¬D ∧ U ∧ M`
 
 <!-- generated -->
-用于 [以冷为积极之物的同意](#以冷为积极之物的同意)　·　[Lean](Descartes.lean#L681)
+用于 [同一观念留下的误判机会](#同一观念留下的误判机会)　·　[Lean](Descartes.lean#L738)
+<!-- /generated -->
+
+### 同一观念留下的误判机会
+<!-- step:whatTheSensesLeaveOpen -->
+
+[第四组答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=elle%20demeure%20en%20moi%20la%20m%C3%AAme>)说即使就冷的实情作两种考虑，感觉给出的观念仍旧。把上段的分辨限在这两种情形内。D 表示有一种单凭观念就能在这两种情形中逐一判准的办法。在这两项中把晦暗 O 具体写作观念仍旧。前面由同一观念所得的限制就给出 O → ¬D。现在取[冷只是缺失的情形](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=et%20qu%E2%80%99il%20n%E2%80%99ait%20pas%20autant%20de%20r%C3%A9alit%C3%A9>)，据此把感觉留给误判的机会 U 追到质料上的虚假 M。
+
+`D ≔ ∃f ∀w [f(I(w)) ↔ P(w)]，I(a)=I(b)，P(a)，¬P(b)，¬D → U，U → M ⊢ M`
+
+<!-- generated -->
+取用 [冷与热由感觉给出时](#冷与热由感觉给出时)、[晦暗给判断留下的机会](#晦暗给判断留下的机会)　·　用于 [以冷为积极之物的同意](#以冷为积极之物的同意)　·　[Lean](Descartes.lean#L744)
 <!-- /generated -->
 
 ### 判断错误发生在同意时
@@ -880,18 +973,18 @@ flowchart TD
 `依 M、P 及归因各据，∀y [¬L(y) ∧ A(y) → F(y)]，¬真(x)，A(x) ⊢ ¬L(x) ∧ F(x) ∧ ¬∀y [¬L(y) → ¬A(y)]`
 
 <!-- generated -->
-取用 [清楚分明的领会与造物者的完善](#清楚分明的领会与造物者的完善)、[把意志的决定限在知性看清的范围内](#把意志的决定限在知性看清的范围内)　·　用于 [以冷为积极之物的同意](#以冷为积极之物的同意)、[答辩再举水肿病人的口渴](#答辩再举水肿病人的口渴)　·　[Lean](Descartes.lean#L687)
+取用 [清楚分明的领会与造物者的完善](#清楚分明的领会与造物者的完善)、[把意志的决定限在知性看清的范围内](#把意志的决定限在知性看清的范围内)　·　用于 [以冷为积极之物的同意](#以冷为积极之物的同意)、[答辩再举水肿病人的口渴](#答辩再举水肿病人的口渴)、[偶像崇拜者虚构的诸神](#偶像崇拜者虚构的诸神)、[所据未明时仍有转向的余地](#所据未明时仍有转向的余地)　·　[Lean](Descartes.lean#L751)
 <!-- /generated -->
 
 ### 以冷为积极之物的同意
 <!-- step:coldAndAssent -->
 
-回到[第三沉思的条件](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=siquidem%20verum%20sit%20frigus%20nihil>)，假若冷仅为缺失，x 是心外的冷为积极之物这一判断。保留[答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=parcequ%E2%80%99%C3%A9tant%20obscure%20et%20confuse>)所说晦暗的观念，再把其中当真作了肯定的一次代入第四沉思。M 在下式中仅记观念的质料虚假。判断之假和未用好意志各自有进一步的条件。
+回到[第三沉思的条件](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=siquidem%20verum%20sit%20frigus%20nihil>)，假若冷仅为缺失，x 是心外的冷为积极之物这一判断。保留[答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=parcequ%E2%80%99%C3%A9tant%20obscure%20et%20confuse>)所说的晦暗。先取观念仍旧的 a、b 两种情形，在冷仅为缺失的 b，判定 x 为真便要求 P(b)。由感觉相同而无法分辨的推导可得质料上的虚假。再由 ¬P(b) 将这次错误的同意代入第四沉思。M 在下式中仅记观念的质料虚假。判断之假和未用好意志各自有进一步的条件。
 
-`依上两段诸据，O，缺失，缺失 → ¬真(x) ⊢ M ∧ (A(x) → ¬真(x) ∧ ¬L(x) ∧ F(x))`
+`依同一观念留下的误判机会、判断错误诸据，真(x) → P(b) ⊢ M ∧ (A(x) → ¬真(x) ∧ ¬L(x) ∧ F(x))`
 
 <!-- generated -->
-取用 [晦暗给判断留下的机会](#晦暗给判断留下的机会)、[判断错误发生在同意时](#判断错误发生在同意时)　·　[Lean](Descartes.lean#L695)
+取用 [同一观念留下的误判机会](#同一观念留下的误判机会)、[判断错误发生在同意时](#判断错误发生在同意时)　·　[Lean](Descartes.lean#L759)
 <!-- /generated -->
 
 ### 答辩再举水肿病人的口渴
@@ -902,7 +995,64 @@ flowchart TD
 `依水肿与判断诸据，想喝 ∧ ¬益 → U，真(x) → 益 ⊢ U ∧ ¬真(x) ∧ (A(x) → ¬L(x) ∧ F(x))`
 
 <!-- generated -->
-取用 [水肿病人的口渴](#水肿病人的口渴)、[判断错误发生在同意时](#判断错误发生在同意时)　·　[Lean](Descartes.lean#L708)
+取用 [水肿病人的口渴](#水肿病人的口渴)、[判断错误发生在同意时](#判断错误发生在同意时)　·　[Lean](Descartes.lean#L773)
+<!-- /generated -->
+
+### 偶像崇拜者虚构的诸神
+<!-- step:fabricatedGods -->
+
+[第四组答辩](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=Quant%20aux%20id%C3%A9es%20confuses%20des%20dieux>)在清楚分明的神观念之后，谈到偶像崇拜者凭自己心灵虚构的诸神。笛卡尔说，这些混杂的观念在给虚假判断以材料的限度内也可称为质料上虚假。令 U 记给错误判断以材料，M 记观念在此义上可称为假。下式只取这里明说已经作出虚假判断的场合。把同意 A 和判断为假带回第四沉思，才得到这次意志运用的过失 F。
+
+`依判断各据，U → M，U，A(x)，¬真(x) ⊢ M ∧ ¬L(x) ∧ F(x)`
+
+<!-- generated -->
+取用 [判断错误发生在同意时](#判断错误发生在同意时)　·　[Lean](Descartes.lean#L786)
+<!-- /generated -->
+
+### 从虚构的观念到感性欲求
+<!-- step:relativeOccasions -->
+
+[同一段](<https://fr.wikisource.org/w/index.php?oldid=10886156#:~:text=telles%20que%20sont%20celles%20des%20faux%20dieux>)还按给误判留下的机会比较各例。以 g 记自造的诸神观念，以 c 记感觉混杂地给出的冷的观念。后者给的机会更大，这里仍以它所表现的东西并非实有为条件。笛卡尔又把感性欲求所生的观念列在最高处，举水肿病人的口渴 t。取第六沉思中病人想喝、饮水又有害的情形。和健康时一样的脑内运动仍使他想喝。答辩所举的误判机会就在于，这种渴感给他理由相信饮水有益，实际却会受害。令 x ≺ y 表前者给的机会小于后者，x ≼ y 表不大于。由最高这一规定，只须取不小于 c 即可定出 t 与 g 的先后。
+
+`依水肿各据，缺失 → g ≺ c，缺失，t ≔ s(b)，催促饮水(t) ∧ ¬益(b) → c ≼ t，∀x y z [x ≺ y ∧ y ≼ z → x ≺ z] ⊢ g ≺ t`
+
+<!-- generated -->
+取用 [水肿病人的口渴](#水肿病人的口渴)　·　[Lean](Descartes.lean#L795)
+<!-- /generated -->
+
+## 第四沉思中的自由、倾向与判断
+
+### 没有理由使意志偏向一方时
+<!-- step:lowestDegree -->
+
+[第四沉思第 67 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=est%20infimus%20gradus%20libertatis>)把没有理由让我更倾向一方时的无所偏向称为自由的最低程度。到[第 69 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=nullam%20adhuc%20intellectui%20meo%20rationem%20occurrere>)，我已经知道自己作为思维者而存在，物体本性的观念也出现在心中。此刻考察这两种本性是否相同，笛卡尔明取还没有一条理由使他更信其中一方的阶段。令 I 记这个意义的无所偏向，x ≼ y 表前一决定的自由程度不高于后一决定。此处只比较自由的运用。
+
+`无偏向理由(a)，∀x [无偏向理由(x) → I(x)]，∀x [I(x) → ∀y x ≼ y] ⊢ ∀y a ≼ y`
+
+<!-- generated -->
+用于 [考察自己存在时的同意](#考察自己存在时的同意)　·　[Lean](Descartes.lean#L805)
+<!-- /generated -->
+
+### 考察自己存在时的同意
+<!-- step:theLightOfTheCogito -->
+
+[第 68–69 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=non%20potui%20quidem%20non%20judicare>)回到考察世上是否有任何东西存在的那一刻。就我正在考察这一点，已经明见我存在。我不能不作此判断。笛卡尔说，知性中的明见使意志有极大的倾向，当时相信得格外自发、自由。用 q 记这次判断。依[第 67 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=sed%20potius%20augent%2C%20et%20corroborant>)，明见所生的倾向增进自由。以 R 记这种出于明见的强烈倾向，以 m(x) 记 x 处在最低程度，即对任意 y 都有 x ≼ y。q 的自由已经高于最低程度。若 q 不高于 a，则依比较的传递性，q 也不高于任何一次决定，便又落在最低程度。
+
+`依上段诸据，明见(q)，∀x [明见(x) → R(x)]，∀x [R(x) → ¬m(x)]，≼ 传递 ⊢ a ≼ q ∧ ¬q ≼ a`
+
+<!-- generated -->
+取用 [没有理由使意志偏向一方时](#没有理由使意志偏向一方时)　·　[Lean](Descartes.lean#L812)
+<!-- /generated -->
+
+### 所据未明时仍有转向的余地
+<!-- step:restraintWhileConsidering -->
+
+[第 69–70 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=sola%20cognitio%20quod%20sint%20tantum%20conjecturae>)把审议时的无所偏向推广到当时看得不够清楚的事项。这时虽可有极可信的推测，一旦认清根据只是推测，便足以向另一方转去。[《哲学原理》第一部第 39 条](<https://fr.wikisource.org/w/index.php?oldid=14460320#:~:text=nous%20pouvions%20nous%20emp%C3%AAcher%20de%20croire>)回指普遍悬疑时实际经验到的自由。我能不相信还没有充分认识的事。前面以冷为积极之物的判断 x，若冷实为缺失而我又作了肯定，已有一次误判。依[第 43 条](<https://fr.wikisource.org/w/index.php?oldid=14460320#:~:text=la%20facult%C3%A9%20de%20conna%C3%AEtre%20qu%E2%80%99il%20nous%20a%20donn%C3%A9e%20ne%20saurait%20faillir>)和第四沉思，知性就此所见不足。将这个结果用在第 69 页，便能把这次同意放到审议中仍有转向余地的那些决定中。以 I 记这里较宽的用法。此处容许推测已使意志倾向一方。
+
+`依判断错误发生在同意时诸据，¬P(b)，真(x) → P(b)，A(x)，∀y [¬L(y) → I(y)] ⊢ I(x) ∧ F(x)`
+
+<!-- generated -->
+取用 [判断错误发生在同意时](#判断错误发生在同意时)　·　[Lean](Descartes.lean#L824)
 <!-- /generated -->
 
 ## 身体各部分的配合
@@ -915,7 +1065,7 @@ flowchart TD
 `¬U → ∀e(受伤(e) → ¬痛(e)), ∃e(受伤(e) ∧ 痛(e)), U → W, W → ∀r ¬X(r) ⊢ W ∧ ¬∃r X(r)`
 
 <!-- generated -->
-取用 [身体的伤由我亲自感到](#身体的伤由我亲自感到)　·　用于 [脑中小腺体的作用](#脑中小腺体的作用)　·　[Lean](Descartes.lean#L722)
+取用 [身体的伤由我亲自感到](#身体的伤由我亲自感到)　·　用于 [脑中小腺体的作用](#脑中小腺体的作用)　·　[Lean](Descartes.lean#L836)
 <!-- /generated -->
 
 ### 脑中小腺体的作用
@@ -926,7 +1076,7 @@ flowchart TD
 `I, S(g) ⊢ W ∧ S(g) ∧ ¬X(g)`
 
 <!-- generated -->
-取用 [灵魂与器官组成的全体结合](#灵魂与器官组成的全体结合)　·　[Lean](Descartes.lean#L731)
+取用 [灵魂与器官组成的全体结合](#灵魂与器官组成的全体结合)　·　[Lean](Descartes.lean#L845)
 <!-- /generated -->
 
 ## 行动的决断与欲望的范围
@@ -939,7 +1089,7 @@ flowchart TD
 `∀r(P(r) → D(r)), P(s) ⊢ D(s)`
 
 <!-- generated -->
-用于 [依照理性选路以后](#依照理性选路以后)　·　[Lean](Descartes.lean#L742)
+用于 [依照理性选路以后](#依照理性选路以后)　·　[Lean](Descartes.lean#L856)
 <!-- /generated -->
 
 ### 依照理性选路以后
@@ -950,7 +1100,7 @@ flowchart TD
 `∀r(P(r) → D(r)), P(s), ∀r((D(r) ∧ F(r)) → Q(r)), F(s) ⊢ D(s) ∧ Q(s)`
 
 <!-- generated -->
-取用 [择取平常较安全的路](#择取平常较安全的路)　·　[Lean](Descartes.lean#L747)
+取用 [择取平常较安全的路](#择取平常较安全的路)　·　[Lean](Descartes.lean#L861)
 <!-- /generated -->
 
 ## 慷慨与待人
@@ -963,7 +1113,7 @@ flowchart TD
 `G(x) ≔ K(x) ∧ R(x), ∀xy((x ≠ y ∧ K(x) ∧ R(x)) → A(x,y)), ∀xy((G(x) ∧ A(x,y)) → ¬C(x,y)), G(a) ⊢ ∀y(a ≠ y → A(a,y) ∧ ¬C(a,y))`
 
 <!-- generated -->
-用于 [看重有益于别人的行动](#看重有益于别人的行动)、[持久的满足所需的德性](#持久的满足所需的德性)　·　[Lean](Descartes.lean#L758)
+用于 [看重有益于别人的行动](#看重有益于别人的行动)、[持久的满足所需的德性](#持久的满足所需的德性)　·　[Lean](Descartes.lean#L872)
 <!-- /generated -->
 
 ### 看重有益于别人的行动
@@ -974,7 +1124,7 @@ flowchart TD
 `T, ∀x(G(x) → B(x)), ∀x((G(x) ∧ B(x)) → S(x)), G(a) ⊢ S(a) ∧ ¬∃y(a ≠ y ∧ C(a,y))`
 
 <!-- generated -->
-取用 [估量自己和他人运用意志的能力](#估量自己和他人运用意志的能力)　·　[Lean](Descartes.lean#L768)
+取用 [估量自己和他人运用意志的能力](#估量自己和他人运用意志的能力)　·　[Lean](Descartes.lean#L882)
 <!-- /generated -->
 
 ## 写给伊丽莎白的信　决心、德性与内心的满足
@@ -989,7 +1139,7 @@ flowchart TD
 `∀t [D(t) → F(t)]，G → ∃t [D(t) ∧ ¬F(t)] ⊢ ¬∃t [D(t) ∧ ¬F(t)] ∧ ¬G`
 
 <!-- generated -->
-用于 [欲望妨碍满足的情形](#欲望妨碍满足的情形)　·　[Lean](Descartes.lean#L783)
+用于 [欲望妨碍满足的情形](#欲望妨碍满足的情形)　·　[Lean](Descartes.lean#L897)
 <!-- /generated -->
 
 ### 欲望妨碍满足的情形
@@ -1000,7 +1150,7 @@ flowchart TD
 `T，¬U，B → U ∨ G ⊢ ¬G ∧ ¬B`
 
 <!-- generated -->
-取用 [已经尽力遵行理性](#已经尽力遵行理性)　·　[Lean](Descartes.lean#L791)
+取用 [已经尽力遵行理性](#已经尽力遵行理性)　·　[Lean](Descartes.lean#L905)
 <!-- /generated -->
 
 ### 持久的满足所需的德性
@@ -1011,5 +1161,5 @@ flowchart TD
 `∀x [S(x) → V(x)]，∀x [V(x) → E(x) ∧ W(x)]，W(a) → R(a)，G(x) ≔ K(x) ∧ R(x)，T₁₅₄，S(a)，K(a) ⊢ E(a) ∧ G(a) ∧ ∀y [a ≠ y → ¬C(a,y)]`
 
 <!-- generated -->
-取用 [估量自己和他人运用意志的能力](#估量自己和他人运用意志的能力)　·　[Lean](Descartes.lean#L800)
+取用 [估量自己和他人运用意志的能力](#估量自己和他人运用意志的能力)　·　[Lean](Descartes.lean#L914)
 <!-- /generated -->

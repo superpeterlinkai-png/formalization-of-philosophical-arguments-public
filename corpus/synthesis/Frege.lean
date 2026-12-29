@@ -455,12 +455,13 @@ theorem oneByDescription (six : sixth e det) :
 variable (P : A → Prop)
 
 theorem emptyDescription (empty : ∀ x, ¬P x)
-    (test : courseTest P (sole (e P)) (e P) (e (sole (e P)))) (six : sixth e det) :
-    e P = e (sole (e P)) ∧ det (e P) = e P ∧ ∀ a, e (sole a) = e P → a = e P := by
+    (test : courseTest P (sole (e P)) (e P) (e (sole (e P)))) :
+    e P = e (sole (e P)) ∧
+      (∀ det : A → A, sixth e det → det (e P) = e P ∧ ∀ a, e (sole a) = e P → a = e P) := by
   have eq := test.mpr fun x n => propext
     ⟨fun hx => (empty x hx).elim,fun h => (n.1 (Eq.symm h)).elim⟩
-  exact ⟨eq,(congrArg det eq).trans (six (e P)),
-    fun a h => ((oneByDescription e det six).1 a (e P)).mp (h.trans eq)⟩
+  exact ⟨eq,fun d six => ⟨(congrArg d eq).trans (six (e P)),
+    fun a h => ((oneByDescription e d six).1 a (e P)).mp (h.trans eq)⟩⟩
 
 theorem ownOnly (own : ∀ x, P x ↔ e P = x)
     (test : courseTest P (sole (e P)) (e P) (e (sole (e P)))) (six : sixth e det) :
@@ -595,7 +596,7 @@ theorem codedEmpty (empty : ∀ x, ¬ P x) (six : sixth e det)
     (pair : testOnNumbers e χ (e P) v) :
     det (e P) = e P ∧ (counted e χ (det (e P)) = counted e χ v ↔ ∀ x, ¬ χ v x) := by
   have nil : ∀ x, ¬ χ (e P) x := by rw [ret]; exact fun x h => empty x h.1
-  have chosen := (emptyDescription e det P empty test six).2.1
+  have chosen := ((emptyDescription e P empty test).2 det six).1
   rw [chosen]
   exact ⟨rfl,
     zeroByTheReader r e χ (e P) v nil pair⟩
@@ -629,7 +630,7 @@ theorem countZeroItself (empty : ∀ x, ¬ χ u x)
     rw [single.mpr ne]
     exact (startsAtZero r).2
 
-theorem secondEmptyCode (empty : ∀ x, ¬ P x) (six : sixth e det)
+theorem secondEmptyCode (empty : ∀ x, ¬ P x)
     (test : courseTest P (sole (e P)) (e P) (e (sole (e P))))
     (ret : χ (e P) = retrieved e P)
     (family : courseTest (similarAt χ (e P)) P (counted e χ (e P)) (e P)) :
@@ -651,11 +652,11 @@ theorem secondEmptyCode (empty : ∀ x, ¬ P x) (six : sixth e det)
     apply diff
     unfold counted
     rw [only]
-    exact (emptyDescription e det P empty test six).1.symm
+    exact (emptyDescription e P empty test).1.symm
   · rintro ⟨v,n,h⟩ same
     exact empty v ((twoReturns family same v).2.1 n ▸ (eq v).mpr h : P v)
 
-theorem distinctBeginning (empty : ∀ x, ¬ P x) (six : sixth e det)
+theorem distinctBeginning (empty : ∀ x, ¬ P x)
     (test : courseTest P (sole (e P)) (e P) (e (sole (e P))))
     (ret : χ (e P) = retrieved e P)
     (family : courseTest (similarAt χ (e P)) P (counted e χ (e P)) (e P))
@@ -675,12 +676,12 @@ theorem distinctBeginning (empty : ∀ x, ¬ P x) (six : sixth e det)
         ⟨fun p => (empty x p).elim,fun p => (n.2 ((show z = x from p).symm.trans h)).elim⟩).trans h.symm
     · intro h
       rw [h]
-      exact (emptyDescription e det P empty test six).1
-  exact (not_congr (first.trans same)).trans (secondEmptyCode r e det P χ empty six test ret family)
+      exact (emptyDescription e P empty test).1
+  exact (not_congr (first.trans same)).trans (secondEmptyCode r e P χ empty test ret family)
 
--- GGA I §§42–44. The witness of §43 is itself the larger number.
+-- GGA I §§42–44. The two bound variables in H are the course and the member removed.
 def immediate (m n : A) :=
-  ∃ a, χ a n ∧ counted e χ a = n ∧ counted e χ (e (without (χ a) n)) = m
+  ∃ a b, χ a b ∧ counted e χ a = n ∧ counted e χ (e (without (χ a) b)) = m
 
 theorem deletedOnce (a b : A) (inF : χ a b) :
     step r (num r (without (χ a) b)) (num r (χ a)) :=
@@ -703,23 +704,23 @@ theorem removeThenRead (a b : A)
     exact ⟨And.left,fun h => ⟨h,fun eq => out (eq ▸ h)⟩⟩
 
 theorem projectedStep (m n : A) (h : immediate e χ m n)
-    (ret : ∀ a, χ a n → counted e χ a = n →
-      χ (e (without (χ a) n)) = retrieved e (without (χ a) n))
-    (safe : ∀ a, χ a n → counted e χ a = n →
-      ¬without (χ a) n (e (without (χ a) n))) :
+    (kept : ∀ a b, χ a b → counted e χ a = n →
+      let D := without (χ a) b
+      counted e χ (e D) = m → χ (e D) = retrieved e D ∧ ¬D (e D)) :
     ∃ a d, counted e χ d = m ∧ counted e χ a = n ∧
       step r (num r (χ d)) (num r (χ a)) := by
-  obtain ⟨a,k,b,c⟩ := h
-  refine ⟨a,e (without (χ a) n),c,b,?_⟩
-  rw [(removeThenRead e χ a n (ret a k b)).mpr (safe a k b)]
-  exact deletedOnce r χ a n k
+  obtain ⟨a,b,k,p,q⟩ := h
+  refine ⟨a,e (without (χ a) b),q,p,?_⟩
+  obtain ⟨ret,safe⟩ := kept a b k p q
+  rw [(removeThenRead e χ a b ret).mpr safe]
+  exact deletedOnce r χ a b k
 
 theorem selfEntry (t : A) (fixed : e (sole t) = t)
     (ret : χ (e (sole t)) = retrieved e (sole t)) :
     ∀ x, ¬ χ t x := by
-  have h := (soleAtTheNumber r e χ t ret).2.mpr fixed.symm
-  rw [fixed] at h
-  exact (countZero r _).mp h
+  intro x
+  rw [← fixed,ret]
+  exact fun h => h.2 ((show t = x from h.1).symm.trans fixed.symm)
 
 theorem twoTruthValues (t f : A) (diff : t ≠ f)
     (yes : e (sole t) = t) (no : e (sole f) = f)
@@ -727,10 +728,10 @@ theorem twoTruthValues (t f : A) (diff : t ≠ f)
     (retrF : χ (e (sole f)) = retrieved e (sole f)) :
     ∃ v, v ≠ e P ∧ ∀ x, ¬ χ v x := by
   by_cases eq : t = e P
-  · exact ⟨f,fun h => diff (eq.trans h.symm),selfEntry r e χ f no retrF⟩
-  · exact ⟨t,eq,selfEntry r e χ t yes retrT⟩
+  · exact ⟨f,fun h => diff (eq.trans h.symm),selfEntry e χ f no retrF⟩
+  · exact ⟨t,eq,selfEntry e χ t yes retrT⟩
 
-theorem distinctUsingTruth (empty : ∀ x, ¬ P x) (six : sixth e det)
+theorem distinctUsingTruth (empty : ∀ x, ¬ P x)
     (test : courseTest P (sole (e P)) (e P) (e (sole (e P))))
     (ret : χ (e P) = retrieved e P)
     (family : courseTest (similarAt χ (e P)) P (counted e χ (e P)) (e P))
@@ -742,8 +743,8 @@ theorem distinctUsingTruth (empty : ∀ x, ¬ P x) (six : sixth e det)
     (retrF : χ (e (sole f)) = retrieved e (sole f)) :
     let z := counted e χ (e P)
     counted e χ (e (sole z)) ≠ z :=
-  (distinctBeginning r e det P χ empty six test ret family atZero oneReturn pair).mpr
-    (twoTruthValues r e P χ t f diff yes no retrT retrF)
+  (distinctBeginning r e P χ empty test ret family atZero oneReturn pair).mpr
+    (twoTruthValues e P χ t f diff yes no retrT retrF)
 
 theorem meetingTheEmptyCourse (empty : ∀ x, ¬ P x) (Q : A → Prop)
     (test : courseTest P Q (e P) (e Q)) (h : ∀ x, ¬ retrieved e Q x) :
@@ -784,5 +785,233 @@ theorem whereRelationDiffers (R Q : A → A → Prop) (a b : A)
   · exact Or.inl h
   exact Or.inr ( Classical.byContradiction fun ny =>
     mismatch (relationAtTwoPlaces e R Q a b outer inner eq x h y ny))
+
+-- Nachwort, pp.262–264. The two comparisons that fail concern
+-- fixed singleton courses, not comparisons between numerical families.
+theorem missingComparison (empty : ∀ x, ¬ P x) (t f : A) (diff : t ≠ f)
+    (yes : e (sole t) = t) (no : e (sole f) = f)
+    (retrT : χ (e (sole t)) = retrieved e (sole t))
+    (retrF : χ (e (sole f)) = retrieved e (sole f)) :
+    ∃ v, (v = t ∨ v = f) ∧ v ≠ e P ∧ (∀ x, ¬ χ v x) ∧
+      ¬ courseTest P (sole v) (e P) (e (sole v)) := by
+  have outside : ∀ x, e (sole x) = x →
+      ¬courseTest P (sole x) (e P) (e (sole x)) → x ≠ e P := by
+    intro x fixed bad eq
+    apply bad
+    constructor
+    · intro _ y h
+      exact propext ⟨fun p => (empty y p).elim, fun a => (h.1 ((Eq.symm a).trans eq)).elim⟩
+    · exact fun _ => eq.symm.trans fixed.symm
+  by_cases k : courseTest P (sole t) (e P) (e (sole t))
+  · have b := fun q => incompatibleComparisons e P empty t f diff yes no ⟨k,q⟩
+    exact ⟨f,Or.inr rfl,outside f no b,selfEntry e χ f no retrF,b⟩
+  · exact ⟨t,Or.inl rfl,outside t yes k,selfEntry e χ t yes retrT,k⟩
+
+theorem outsideButZero (empty : ∀ x, ¬ P x) (t f : A) (diff : t ≠ f)
+    (yes : e (sole t) = t) (no : e (sole f) = f)
+    (retrT : χ (e (sole t)) = retrieved e (sole t))
+    (retrF : χ (e (sole f)) = retrieved e (sole f))
+    (ret : χ (e P) = retrieved e P)
+    (numbers : ∀ v, (v = t ∨ v = f) → testOnNumbers e χ (e P) v) :
+    ∃ v, (v = t ∨ v = f) ∧ counted e χ v = counted e χ (e P) ∧
+      ¬ courseTest P (sole v) (e P) (e (sole v)) := by
+  obtain ⟨v,inPair,_,nil,bad⟩ := missingComparison e P χ empty t f diff yes no retrT retrF
+  have n : ∀ x, ¬ χ (e P) x := by rw [ret]; exact fun x h => empty x h.1
+  exact ⟨v,inPair,((zeroByTheReader r e χ (e P) v n (numbers v inPair)).mpr nil).symm,bad⟩
+
+-- GGA I §43 writes m ∩ (n ∩ f). α, the outside variable, is n.
+-- The self-value of a course in the Nachwort is the course of
+-- the all-embracing concept. Its second application excludes that course.
+def wide (A : Type) (_ : A) := True
+
+def readTwice (R : A → A → Prop) (c m n : A) :=
+  (n = c ∧ m ≠ e (wide A)) ∨ (n ≠ c ∧ retrieved e (fun x => R x n) m)
+
+theorem ordinaryRow (R : A → A → Prop) (c m n : A) (h : n ≠ c) :
+    readTwice e R c m n ↔ R m n ∧ m ≠ e (fun x => R x n) :=
+  ⟨fun s => (s.resolve_left fun t => h t.1).2,fun s => Or.inr ⟨h,s⟩⟩
+
+theorem ownRow (R : A → A → Prop) (c m : A) :
+    readTwice e R c m c ↔ m ≠ e (wide A) :=
+  ⟨fun h => (h.resolve_right fun s => s.1 rfl).2,fun h => Or.inl ⟨rfl,h⟩⟩
+
+theorem twoOtherObjects (u : A) :
+    ∃ m n, m ≠ u ∧ n ≠ u ∧ m ≠ n := by
+  let a := zero r
+  let b := num r (initial r a)
+  let c := num r (initial r b)
+  obtain ⟨hb,ba,_⟩ := finiteSuccessor r (n := a) (Or.inl rfl)
+  obtain ⟨_,cb,nxt⟩ := finiteSuccessor r hb
+  have ca : c ≠ a := fun h => (startsAtZero r).1 b ((nxt a).mpr h.symm)
+  by_cases ha : a = u
+  · exact ⟨c,b,fun h => ca (h.trans ha.symm),fun h => ba (h.trans ha.symm),cb⟩
+  by_cases hu : b = u
+  · exact ⟨a,c,ha,fun h => cb (h.trans hu.symm),Ne.symm ca⟩
+  · exact ⟨a,b,ha,hu,Ne.symm ba⟩
+
+theorem twoPredecessorsAtCourse (c : A) :
+    ¬∀ m p n, readTwice e (immediate e χ) c m n → readTwice e (immediate e χ) c p n → m = p := by
+  obtain ⟨m,p,b,d,h⟩ := twoOtherObjects r (e (wide A))
+  exact fun single => h (single m p c ((ownRow _ _ _ _).mpr b) ((ownRow _ _ _ _).mpr d))
+
+-- GGA I §44, Grundlagen §78(6). First retain the matrix H of §43.
+theorem predecessorInMatrix (empty : ∀ x, ¬χ u x)
+    (checks : ∀ a, counted e χ a = counted e χ v → testOnNumbers e χ u a) :
+    (∃ m, immediate e χ m (counted e χ v)) ↔ counted e χ u ≠ counted e χ v := by
+  constructor
+  · rintro ⟨_,a,b,k,eq,_⟩ same
+    exact (zeroByTheReader r e χ u a empty (checks a eq)).mp (same.trans eq.symm) b k
+  · intro ne
+    have has : ∃ b, χ v b := Classical.byContradiction fun none =>
+      ne ((zeroByTheReader r e χ u v empty (checks v rfl)).mpr (fun x h => none ⟨x,h⟩))
+    obtain ⟨b,k⟩ := has
+    exact ⟨_,v,b,k,rfl,rfl⟩
+
+theorem lostPredecessor (empty : ∀ x, ¬χ u x)
+    (checks : ∀ a, counted e χ a = counted e χ v → testOnNumbers e χ u a) (c : A)
+    (nonzero : counted e χ u ≠ counted e χ v) (ordinary : counted e χ v ≠ c) :
+    let row := fun m => immediate e χ m (counted e χ v)
+    (¬∃ m, readTwice e (immediate e χ) c m (counted e χ v)) ↔ row = sole (e row) := by
+  intro row
+  have value := fun m => ordinaryRow e (immediate e χ) c m _ ordinary
+  constructor
+  · intro absent
+    have forced (m : A) (h : row m) : m = e row :=
+      Classical.byContradiction fun ne => absent ⟨m,(value m).mpr ⟨h,ne⟩⟩
+    obtain ⟨j,t⟩ := (predecessorInMatrix r e χ u v empty checks).mpr nonzero
+    have witness : row (e row) := (forced j t) ▸ (show row j from t)
+    exact funext fun m => propext ⟨fun h => (forced m h).symm,
+      fun k => (show e row = m from k) ▸ witness⟩
+  · rintro eq ⟨m,h⟩
+    obtain ⟨k,ne⟩ := (value m).mp h
+    exact ne (Eq.mp (congrFun eq m) k).symm
+
+theorem atTheCountOfAnEmptyConcept (empty : ∀ x, ¬χ u x)
+    (checks : ∀ a, counted e χ a = counted e χ u → testOnNumbers e χ u a) (c : A) :
+    (∃ m, readTwice e (immediate e χ) c m (counted e χ u)) ↔ counted e χ u = c := by
+  constructor
+  · rintro ⟨m,h⟩
+    exact Classical.byContradiction fun ne =>
+      (predecessorInMatrix r e χ u u empty checks).mp
+        ⟨m,((ordinaryRow e _ _ _ _ ne).mp h).1⟩ rfl
+  · rintro rfl
+    obtain ⟨m,_,k,_⟩ := twoOtherObjects r (e (wide A))
+    exact ⟨m,(ownRow _ _ _ _).mpr k⟩
+
+-- §45 applied directly to the two readings, before any restriction to K.
+theorem actualSeriesAtZero (empty : ∀ x, ¬χ u x)
+    (checks : ∀ a, counted e χ a = counted e χ u → testOnNumbers e χ u a) (c s x : A) (ordinary : counted e χ u ≠ c) :
+    readTwice e (Follows (readTwice e (immediate e χ) c)) s x (counted e χ u) ↔
+      counted e χ u = s ∧ x ≠ e (wide A) := by
+  have none := fun h => ordinary ((atTheCountOfAnEmptyConcept r e χ u empty checks c).mp h)
+  have noPath : ¬ Follows (readTwice e (immediate e χ) c) x (counted e χ u) := by
+    intro path
+    exact none (path (fun y => ∃ m, readTwice e (immediate e χ) c m y)
+      (fun _ h => ⟨x,h⟩) (fun m _ _ h => ⟨m,h⟩))
+  exact ⟨fun h => h.resolve_right fun k => noPath k.2.1,Or.inl⟩
+
+-- Only edges for which the deletion is preserved. All additional
+-- restrictions appear in the relation, not as global axioms.
+def keptLink (c m n : A) :=
+  n ≠ c ∧ readTwice e (immediate e χ) c m n ∧
+    ∀ a b, χ a b → counted e χ a = n →
+      let D := without (χ a) b
+      counted e χ (e D) = m → χ (e D) = retrieved e D ∧ ¬D (e D)
+
+theorem keptStep (c m n : A) (h : keptLink e χ c m n) :
+    ∃ a d, counted e χ d = m ∧ counted e χ a = n ∧ step r (num r (χ d)) (num r (χ a)) :=
+  projectedStep r e χ m n ((ordinaryRow _ _ _ _ _ h.1).mp h.2.1).1
+    h.2.2
+
+variable (tests : ∀ x y, testOnNumbers e χ x y)
+
+-- Check what the second deletion does to a finite count in the J-series.
+theorem predecessorOfFinite {x y : A} (finite : natural r y) (link : step r x y) :
+    natural r x := by
+  rcases finite with eq|path
+  · exact False.elim ((startsAtZero r).1 _ (eq.symm ▸ link))
+  obtain ⟨z,h,k⟩ := (finalLink r).mp path
+  exact ((twoDirections r).2 link k).symm ▸ h
+
+theorem countsAfterDeletion (a b : A) (member : χ a b)
+    (finite : natural r (num r (χ a)))
+    (ret : χ (e (without (χ a) b)) = retrieved e (without (χ a) b)) :
+    let D := without (χ a) b
+    step r (num r (χ (e D))) (num r (χ a)) ↔ ¬D (e D) := by
+  intro D
+  have edge := deletedOnce r χ a b member
+  constructor
+  · intro together again
+    have extra : step r (num r (χ (e D))) (num r D) := ⟨D,e D,again,congrArg (num r) ret.symm,rfl⟩
+    have eq := (twoDirections r).1 extra together
+    exact noReturn r (predecessorOfFinite r finite edge) (firstStep (eq.symm ▸ edge))
+  · intro safe
+    rw [(removeThenRead e χ a b ret).mpr safe]
+    exact edge
+
+theorem anyWitnessOfFiniteCount (x y : A)
+    (finite : natural r (num r (χ y))) (given : immediate e χ (counted e χ x) (counted e χ y))
+    (prior : ∀ i, counted e χ i = counted e χ x → testOnNumbers e χ i x)
+    (later : ∀ j, counted e χ j = counted e χ y → testOnNumbers e χ j y)
+    (ret : ∀ a b, χ a b → counted e χ a = counted e χ y →
+      let D := without (χ a) b
+      counted e χ (e D) = counted e χ x → χ (e D) = retrieved e D) :
+    step r (num r (χ x)) (num r (χ y)) ↔
+    ∀ a b, χ a b → counted e χ a = counted e χ y →
+      let D := without (χ a) b
+      counted e χ (e D) = counted e χ x → ¬D (e D) := by
+  have left (i) (h : counted e χ i = counted e χ x) := (objectsRepresentingFamilies r e χ i x (prior i h)).1.mp h
+  have right (i) (h : counted e χ i = counted e χ y) := (objectsRepresentingFamilies r e χ i y (later i h)).1.mp h
+  constructor
+  · intro direct a b member eq D count
+    have old := right a eq
+    have new := left (e D) count
+    exact (countsAfterDeletion r e χ a b member (old.symm ▸ finite) (ret a b member eq count)).mp
+      (by rw [new,old]; exact direct)
+  · intro all
+    obtain ⟨a,d,m,n,k⟩ := projectedStep r e χ _ _ given
+      (fun a b h l g => ⟨ret a b h l g,all a b h l g⟩)
+    rw [left d m,right a n] at k
+    exact k
+
+theorem uniqueEnds (c m n u' v' : A)
+    (first : keptLink e χ c m n) (second : keptLink e χ c u' v') :
+    (m = u' → n = v') ∧ (n = v' → m = u') := by
+  obtain ⟨a,d,m1,n1,p⟩ := keptStep r e χ c m n first
+  obtain ⟨b,f,m2,n2,q⟩ := keptStep r e χ c u' v' second
+  rw [← m1,← n1,← m2,← n2,(objectsRepresentingFamilies r e χ _ _ (tests d f)).1,
+    (objectsRepresentingFamilies r e χ _ _ (tests a b)).1]
+  exact ⟨fun h => (twoDirections r).1 (h ▸ p) q,fun h => (twoDirections r).2 (h ▸ p) q⟩
+
+theorem fieldOfStep (c x y : A) (edge' : keptLink e χ c (counted e χ x) y) :
+    ∃ z, counted e χ z = y ∧ step r (num r (χ x)) (num r (χ z)) := by
+  obtain ⟨z,d,m,n,h⟩ := keptStep r e χ _ _ _ edge'
+  have k := (objectsRepresentingFamilies r e χ _ _ (tests d x)).1.mp m
+  exact ⟨z,n,k ▸ h⟩
+
+theorem fieldOfSeries (c x y : A) (path : Follows (keptLink e χ c) (counted e χ x) y) :
+    ∃ z, counted e χ z = y ∧ Follows (step r) (num r (χ x)) (num r (χ z)) := by
+  refine path (fun w => ∃ z, counted e χ z = w ∧ Follows (step r) (num r (χ x)) (num r (χ z))) ?_ ?_
+  · intro w h
+    obtain ⟨z,hz,s⟩ := fieldOfStep r e χ tests c x w h
+    exact ⟨z,hz,firstStep s⟩
+  · rintro w v ⟨d,rfl,p⟩ h
+    obtain ⟨z,hz,s⟩ := fieldOfStep r e χ tests c d v h
+    exact ⟨z,hz,followsHereditary _ _ _ _ p s⟩
+
+theorem noReturnOfTheCounted (c x : A) (fin : natural r (num r (χ x))) :
+    ¬Follows (keptLink e χ c) (counted e χ x) (counted e χ x) := by
+  intro cycle
+  obtain ⟨z,h,p⟩ := fieldOfSeries r e χ tests _ _ _ cycle
+  have same := (objectsRepresentingFamilies r e χ _ _ (tests z x)).1.mp h
+  exact noReturn r fin (same ▸ p)
+
+theorem seriesAtItsOwnCourse (c x s : A) (fin : natural r (num r (χ x))) :
+    readTwice e (Follows (keptLink e χ c)) s (counted e χ x) (counted e χ x) ↔
+    counted e χ x = s ∧ counted e χ x ≠ e (wide A) := by
+  constructor
+  · intro h
+    exact h.resolve_right (fun k => noReturnOfTheCounted r e χ tests c x fin k.2.1)
+  · exact Or.inl
 
 end Synthesis.Frege

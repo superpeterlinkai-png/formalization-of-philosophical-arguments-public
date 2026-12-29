@@ -152,11 +152,11 @@ theorem showsByTautology (p q : Sentence S) :
   rfl
 
 theorem inferenceInTheSign (p q : Sentence S) :
-    Valid (project name (.disj (.neg (both (.disj p q) (.neg p))) q)) := by
+    Valid (project name (.disj (.neg (both (.nor (.nor p q) (.nor p q)) (.nor p p))) q)) := by
   apply (showsByTautology name _ _).mpr
   intro v _ nq hp
   have facts := (bothGround _ _ _).mp hp
-  exact nq (disjunctive_syllogism p q v ⟨facts.1,facts.2,trivial⟩)
+  exact nq (((grounds_in_stroke_notation _ p q v).mp ⟨facts.1,facts.2,trivial⟩).2)
 
 theorem drawADistinction (p : Sentence S) :
     Bipolar (project name p) ↔
@@ -285,11 +285,8 @@ theorem tableInUse {I : Type} (tile : I → Hue) (text : I → Sign) :
 
 theorem reconstruct {I : Type} {text : I → Sign} {tile other : I → Hue}
     (h : fits text tile) (k : fits text other) : tile = other := by
-  have e := ((tableInUse tile text).mp h).symm.trans ((tableInUse other text).mp k)
   funext i
-  exact ((readWrite (tile i) .R).1.symm.trans
-    (congrArg lookup (congrFun e i))).trans (readWrite (other i) .R).1
-
+  exact (h i).symm.trans (k i)
 
 theorem correctedSquare {I : Type} {t : I → Sign} {g : I → Hue} (i : I)
     (r : t i = .R) (b : g i = .black) :
@@ -511,36 +508,27 @@ theorem mistakenUse {I G : Type} (use : I → G) (takes : I → Uptake)
   exact ⟨understandingInUse use takes shows u v (fun eq => wrong (eq.trans good)),
     apparentUnderstanding seems (fun i => takes i = .right) ⟨u,looks,wrong⟩⟩
 
-theorem questionOfUse {P : Type} (a s : P) (knows doubt : P → P → Prop)
-    (other : a ≠ s) (seen : knows a s) (sense : doubt a s) (self : ¬doubt s s)
-    {hasUse : Prop} (meaning : hasUse → doubt s s) :
-    (∃ b, doubt b s) ∧ ¬hasUse := by
-  obtain ⟨b,h,n⟩ := (othersCanKnow a s knows doubt other seen sense self).2
-  exact ⟨⟨b,h⟩,fun use => n (meaning use)⟩
+theorem questionOfUse {P : Type} (a s : P) (doubt : P → P → Prop)
+    (sense : doubt a s) (self : ¬doubt s s) {hasUse : Prop} (meaning : hasUse → doubt s s) :
+    (∃ b, doubt b s) ∧ ¬hasUse :=
+  ⟨⟨a,sense⟩,fun use => self (meaning use)⟩
 
 theorem identityAfterRemoval {removed criterion mistakePossible : Prop}
     (need : removed → criterion) (opens : removed ∧ criterion → mistakePossible) :
     removed → criterion ∧ mistakePossible :=
   fun m => ⟨need m,opens ⟨m,need m⟩⟩
 
-theorem expressionBegins {W : Type} (w : W) (natural expresses describes intelligible privateUse : W → Prop)
-    (linked : natural w) (exclamation : expresses w) (report : ¬describes w)
-    (access : natural w → intelligible w) (only : privateUse w → ¬intelligible w)
+theorem expressionBegins {W : Type} (w : W) (natural expresses intelligible : W → Prop)
+    (linked : natural w) (exclamation : expresses w) (access : natural w → intelligible w)
     (same identify starts : W → Prop) (again : same w) (no : ¬identify w)
     (start : same w → starts w) :
-    starts w ∧ expresses w ∧ intelligible w ∧ ¬∀ v, expresses v → identify v := by
-  obtain ⟨e,_,i,_⟩ := cryAndWords w natural expresses describes intelligible privateUse
-    linked exclamation report access only
-  exact ⟨start again,e,i,fun h => no (h w e)⟩
+    starts w ∧ expresses w ∧ intelligible w ∧ ¬∀ v, expresses v → identify v :=
+  ⟨start again,exclamation,access linked,fun h => no (h w exclamation)⟩
 
-theorem answerInGestures {W F G : Type} (w : W) (natural expresses describes intelligible privateUse : W → Prop)
-    (linked : natural w) (exclamation : expresses w) (report : ¬describes w)
-    (access : natural w → intelligible w) (only : privateUse w → ¬intelligible w)
-    (f : W → F) (g : W → G) (r n m : W) (cry : f w = f n) (reaction : g r = g m) :
-    expresses w ∧ ∀ J : F → G → Prop, J (f w) (g r) ↔ J (f n) (g m) := by
-  have e := cryAndWords w natural expresses describes intelligible privateUse
-    linked exclamation report access only
-  exact ⟨e.1,fun _ => by rw [cry,reaction]⟩
+theorem answerInGestures {W F G : Type} (w : W) (f : W → F) (g : W → G)
+    (r n m : W) (cry : f w = f n) (reaction : g r = g m) :
+    ∀ J : F → G → Prop, J (f w) (g r) ↔ J (f n) (g m) :=
+  fun _ => by rw [cry,reaction]
 
 theorem privateShowing {showing prior : Prop} (before : showing → prior) :
     ¬(¬prior ∧ showing) := fun h => h.1 (before h.2)
@@ -560,12 +548,12 @@ theorem errorInTheSupposition {removed criterion : Prop} {T : Type}
   obtain ⟨c,e⟩ := identityAfterRemoval need opens h
   exact ⟨c,apparentUnderstanding taken correct e⟩
 
-theorem showingAndNaming {W : Type} (w : W) (invent understood naming grammar : W → Prop)
-    (new : invent w) (fails : ¬understood w) (place : ∀ x, naming x → grammar x)
+theorem showingAndNaming {W : Type} (w : W) (naming grammar : W → Prop)
+    (place : ∀ x, naming x → grammar x)
     {showing prior : Prop} (before : showing → prior) :
     (naming w ∧ showing → grammar w ∧ prior) ∧ ¬(¬ grammar w ∧ naming w) ∧
     ¬(¬prior ∧ showing) := by
-  have g := (preparedUse w invent understood naming grammar new fails place).2
+  have g := place w
   exact ⟨fun h => ⟨g h.1,before h.2⟩,privateShowing g,privateShowing before⟩
 
 theorem redPatch {L T : Type} (spot : L → Hue) (letters : L → Sign)
@@ -574,9 +562,11 @@ theorem redPatch {L T : Type} (spot : L → Hue) (letters : L → Sign)
     (inferFrom (shape (fun i => letters i = .R)) ↔ inferFrom (shape (fun i => spot i = .red))) := by
   apply patches
   intro i
-  rw [(tableInUse spot letters).mp matchSheet]
-  change writeSign (spot i) = .R ↔ spot i = .red
-  cases spot i <;> simp [writeSign]
+  have reconstructed : spot = fun j => lookup (letters j) :=
+    reconstruct matchSheet (fun _ => rfl)
+  rw [reconstructed]
+  change letters i = .R ↔ lookup (letters i) = .red
+  cases letters i <;> simp [lookup]
 
 theorem conditionOnImagining {P : Type} (imagine felt : P → Prop) :
     (∀ p, imagine p → felt p) ↔ ¬ ∃ p, imagine p ∧ ¬ felt p :=
@@ -633,9 +623,9 @@ theorem extentOfSuccess :
   decide
 
 -- A particular report of burning, distinguished from its explanation.
-theorem flameInference {past burns : Prop} (experience : past)
-    (projection : past → burns) : burns ∧ ¬(past ∧ ¬burns) :=
-  ⟨projection experience,fun h => h.2 (projection h.1)⟩
+theorem flameInference (past burns : Prop) :
+    (past → burns) ↔ ¬(past ∧ ¬burns) :=
+  ⟨fun h p => p.2 (h p.1), fun n p => Classical.byContradiction fun b => n ⟨p,b⟩⟩
 
 theorem endOfReasons {A : Type} (reason : A → A → Prop) (chain : Nat → A) (n : Nat)
     (last : ¬ ∃ a, reason a (chain n)) :
@@ -653,7 +643,7 @@ theorem thoughtInMeasuring {A : Type} (a b c : A) (p : a = c) (q : b = c)
   ⟨sizes a b c p q,apparentUnderstanding reads speaks ⟨o,observer,silent⟩⟩
 
 -- §§336–338. Keep forms, capabilities, and occasions separate.
-theorem wordOrder {W : Type} {n : Nat} (before said : Fin n → W)
+theorem wordOrder {W I : Type} (before said : I → W)
     (same : ∀ i, before i = said i) :
     before = said ∧ ¬ ∃ i, before i ≠ said i :=
   ⟨funext same,fun ⟨i,h⟩ => h (same i)⟩
@@ -673,5 +663,200 @@ theorem silentSpeech {P : Type} (ordinary inner : P → Prop)
     ¬inner x ∧ ¬∀ y, inner y :=
   let h := planningAPhrase inner ordinary criterion x unable
   ⟨h,fun all => h (all x)⟩
+
+-- §§344–345. Statements inside a practice and the question of its survival.
+def agreesAt (k : Nat) := repeatOp pupil (k+1) 0 = teacher (repeatOp pupil k 0)
+
+theorem correctionWithinPlay :
+    (∃ k, ¬agreesAt k) ∧ ¬ (∀ k, ¬agreesAt k) :=
+  ⟨⟨500,placeOfCorrection.2.2⟩,fun h => h 0 (placeOfCorrection.1 0 (by decide))⟩
+
+theorem someOrders {I : Type} (done : I → Prop) {purpose : Prop}
+    (lost : (∀ i, ¬ done i) → ¬ purpose) :
+    purpose → ∃ i, done i :=
+  fun p => Classical.byContradiction fun no => lost (fun i h => no ⟨i,h⟩) p
+
+theorem bothInUse {I : Type} (done : I → Prop) {purpose : Prop}
+    (lost : (∀ i, ¬ done i) → ¬ purpose) (used : purpose)
+    (missed : ∃ j, ¬ done j) :
+    ∃ i j, done i ∧ ¬ done j ∧ i ≠ j := by
+  obtain ⟨i,h⟩ := someOrders done lost used
+  obtain ⟨j,k⟩ := missed
+  exact ⟨i,j,h,k,fun eq => k (eq ▸ h)⟩
+
+-- §§347–351, 357. Only what is at issue is negated.
+theorem ownUseOnly {A : Type} (me other : A) (meaningKnown : A → Prop)
+    (mine : meaningKnown me) (unknown : ¬ meaningKnown other) :
+    me ≠ other ∧ ¬∀ p, meaningKnown p :=
+  ⟨fun h => unknown (h ▸ mine), fun all => unknown (all _)⟩
+
+theorem antipodes {Place : Type} (below : Place → Place → Prop) (us them : Place)
+    (here : below them us) (there : below us them) :
+    ¬ ∀ x y, below x y → ¬ below y x := fun h => h them us here there
+
+-- §352. The truth of a disjunction does not select a disjunct.
+theorem excludedMiddleColumn (p : Sentence S) :
+    Valid (project name (.disj p (.neg p))) := by
+  intro w
+  unfold Ground
+  rw [truthFunction]
+  change (eval _ p || !(eval _ p)) = true
+  cases eval (row name w) p <;> rfl
+
+theorem fromNoChoiceOfSign (p : Sentence S) (possible : Bipolar (project name p)) :
+    ¬Consequence [project name (.disj p (.neg p))] (project name p) ∧
+    ¬Consequence [project name (.disj p (.neg p))] (project name (.neg p)) := by
+  obtain ⟨v,u,ov,ou,yes,no⟩ := (drawADistinction name p).mp possible
+  have all : ∀ w, coherent name w → Ground (.disj p (.neg p)) w := by
+    intro w ok
+    obtain ⟨z,h⟩ := (realizable name w).mpr ok
+    have eq : row name z = w := funext fun j => (elementary name j z).symm.trans (h j)
+    rw [← eq]
+    exact (truthFunction name _ z).symm.trans (excludedMiddleColumn name p z)
+  refine ⟨fun h => no ((includedGrounds name _ _).mp h u ou (all u ou)),?_⟩
+  intro h
+  have t := (includedGrounds name _ _).mp h v ov (all v ov)
+  unfold Ground at *
+  change (!eval v p) = true at t
+  rw [yes] at t
+  contradiction
+
+-- §§354–356. The false row for rain is also used to compute the
+-- weather example in 4.461, if there is a true row for rain.
+theorem appearanceOfRain (appears rain : Sentence S)
+    (possibleMistake : ∃ v, coherent name v ∧ Ground appears v ∧ ¬Ground rain v) :
+    ¬Consequence [project name appears] (project name rain) ∧
+    ((∃ w, coherent name w ∧ Ground rain w) →
+      ¬Consequence [project name (.disj rain (.neg rain))] (project name rain) ∧
+      ¬Consequence [project name (.disj rain (.neg rain))] (project name (.neg rain))) := by
+  obtain ⟨v,h,e,r⟩ := possibleMistake
+  refine ⟨fun follows => r ((includedGrounds name _ _).mp follows v h e),?_⟩
+  rintro ⟨w,c,a⟩
+  exact fromNoChoiceOfSign name rain ((drawADistinction name rain).mpr ⟨w,v,c,h,a,r⟩)
+
+theorem firstPersonReport {I : Type} (sense conducts byObservation : I → Prop)
+    (requires : ∀ x, sense x → conducts x) (i : I) (here : sense i)
+    (notFromWatching : ¬ byObservation i) :
+    conducts i ∧ ¬∀ x, sense x → byObservation x :=
+  ⟨requires i here,fun h => notFromWatching (h i here)⟩
+
+-- §368, what is accepted as a rendering of the room.
+theorem paintingTheRoom {I Colour : Type} (described painted : I → Colour)
+    (green darkRed : Colour) (chairs : I)
+    (distinct : green ≠ darkRed) (word : described chairs = green)
+    (paint : painted chairs = darkRed)
+    (approved : (I → Colour) → Prop) (yes : approved painted) :
+    ¬∀ image, approved image → ∀ x, described x = image x :=
+  fun h => distinct (word.symm.trans ((h painted yes chairs).trans paint))
+
+-- §§325, 477–482. Test a proposed logical reading, without presuming it.
+theorem inductionColumn (p q : Sentence S) :
+    Consequence [project name p] (project name q) ↔
+    ¬∃ v, coherent name v ∧ Ground p v ∧ ¬Ground q v := by
+  rw [includedGrounds]
+  constructor
+  · rintro h ⟨v,hv,a⟩
+    exact (flameInference _ _).mp (h v hv) a
+  · exact fun h v hv => (flameInference _ _).mpr (fun a => h ⟨v,hv,a⟩)
+
+theorem differentSituations (s t : S × S) (ne : pairMap name s ≠ pairMap name t) :
+    ∃ v, coherent name v ∧ Ground (.atom s) v ∧ ¬Ground (.atom t) v :=
+  Classical.byContradiction fun no =>
+    ne ((atomicConsequence name s t).mp ((inductionColumn name _ _).mpr no))
+
+theorem groundsInUse (p q : Sentence S) (reason : Sentence S → Sentence S → Prop)
+    (past : reason p q)
+    (noEntailment : ¬Consequence [project name p] (project name q)) :
+    ∃ v, coherent name v ∧ reason p q ∧ Ground p v ∧ ¬Ground q v := by
+  obtain ⟨v,hv,y,n⟩ := Classical.byContradiction
+    (fun h => noEntailment ((inductionColumn name p q).mpr h))
+  exact ⟨v,hv,past,y,n⟩
+
+theorem stoppingAtTheStandard {A : Type} (why : A → A → Prop) (a : Nat → A) (n : Nat)
+    (upTo : ∀ k, k < n → why (a (k+1)) (a k))
+    (endHere : ¬∃ x, why x (a n)) :
+    ∀ j, (∀ k, k < j → why (a (k+1)) (a k)) ↔ j ≤ n := by
+  intro j
+  exact ⟨fun h => Nat.le_of_not_gt (fun b =>
+    endOfReasons why a n endHere (fun k hk => h k (Nat.lt_of_le_of_lt hk b))),
+    fun b k hk => upTo k (Nat.lt_of_lt_of_le hk b)⟩
+
+def reachesEnd {A : Type} (why : A → A → Prop) (a : Nat → A) (n : Nat) :=
+  (∀ k, k < n → why (a (k+1)) (a k)) ∧ ¬∃ x, why x (a n)
+
+theorem endInExperience {A : Type} (why : A → A → Prop) (a : Nat → A)
+    (stops : ∃ n, reachesEnd why a n) :
+    ∃ n, ∀ j, reachesEnd why a j ↔ j = n := by
+  obtain ⟨n,h⟩ := stops
+  have bound := stoppingAtTheStandard why a n h.1 h.2
+  refine ⟨n,fun j => ⟨fun k => ?_,fun e => e.symm ▸ h⟩⟩
+  exact Nat.le_antisymm ((bound j).mp k.1) ((stoppingAtTheStandard why a j k.1 k.2 n).mp h.1)
+
+-- PI §§478–481, 485. Count in a fixed ordering of this justification.
+theorem reasonsActuallyGiven {A : Type} (why : A → A → Prop) (a : Nat → A)
+    (givenReason : ∃ p, why p (a 0)) (stops : ∃ n, reachesEnd why a n) :
+    ∃ n, 0 < n ∧ ∀ j, reachesEnd why a j ↔ j = n := by
+  obtain ⟨n,h⟩ := endInExperience why a stops
+  refine ⟨n,Nat.pos_of_ne_zero ?_,h⟩
+  intro e
+  exact ((h 0).mpr e.symm).2 givenReason
+
+theorem tableAndExperience (why : Sentence S → Sentence S → Prop) (a : Nat → Sentence S)
+    (past : why (a 1) (a 0))
+    (noEntailment : ¬Consequence [project name (a 1)] (project name (a 0)))
+    (stops : ∃ n, reachesEnd why a n) :
+    ∃ n, (∀ j, reachesEnd why a j ↔ j = n) ∧
+      ∃ k, k < n ∧ why (a (k+1)) (a k) ∧
+        ∃ v, coherent name v ∧ Ground (a (k+1)) v ∧ ¬Ground (a k) v := by
+  obtain ⟨v,h,r,p,q⟩ := groundsInUse name (a 1) (a 0) why past noEntailment
+  obtain ⟨n,pos,unique⟩ := reasonsActuallyGiven why a ⟨a 1,r⟩ stops
+  exact ⟨n,unique,0,pos,r,v,h,p,q⟩
+
+-- On Certainty §§190, 192, 203–204. Ranges over evidence cited here.
+theorem historicalEvidence {A : Type} (why : A → A → Prop) (a b : Nat → A)
+    (support : ∃ p, why p (a 0)) (noneForOther : ¬∃ p, why p (b 0))
+    (stops : ∃ n, reachesEnd why a n) :
+    ∃ n, 0 < n ∧ (∀ j, reachesEnd why a j ↔ j = n) ∧
+      ∀ j, 0 < j → ¬(∀ k, k < j → why (b (k+1)) (b k)) := by
+  obtain ⟨n,pos,unique⟩ := reasonsActuallyGiven why a support stops
+  exact ⟨n,pos,unique,fun _ positive step => noneForOther ⟨b 1,step 0 positive⟩⟩
+
+-- §§213, 337, 633–637. The entries may be words or the written terms
+-- of a series. The possibilities do not specify an act of interpretation.
+theorem twoPossibleContinuations {W : Type}
+    (possible : (Nat → W) → Prop) (u v : Nat → W)
+    (one : possible u) (another : possible v) (different : u ≠ v) :
+    ¬∃ b : Nat → W, ∀ s, possible s → ∀ k, b k = s k := by
+  rintro ⟨b,h⟩
+  exact different ((wordOrder b u (h _ one)).1.symm.trans (wordOrder b v (h _ another)).1)
+
+theorem whatIsRemembered {W : Type} (fitsSituation : (Nat → Option W) → Prop)
+    (u v : Nat → Option W) (one : fitsSituation u) (another : fitsSituation v) (different : u ≠ v)
+    (remember : (Nat → Option W) → Prop) (recall : ∃ s, fitsSituation s ∧ remember s) :
+    ∃ s k t, remember s ∧ fitsSituation s ∧ fitsSituation t ∧ s k ≠ t k := by
+  obtain ⟨s,f,r⟩ := recall
+  have h := twoPossibleContinuations fitsSituation u v one another different
+  apply Classical.byContradiction
+  intro no
+  exact h ⟨s,fun t a k => Classical.byContradiction fun ne => no ⟨s,k,t,r,f,a,ne⟩⟩
+
+theorem withoutChoosing {W : Type} (fitsSituation : (Nat → Option W) → Prop)
+    (u v : Nat → Option W) (one : fitsSituation u) (another : fitsSituation v) (different : u ≠ v)
+    (remember chose : (Nat → Option W) → Prop)
+    (recalled : ∃ s, fitsSituation s ∧ remember s ∧ ¬chose s) :
+    ¬∀ s, fitsSituation s → remember s →
+      (∃ k t, fitsSituation t ∧ s k ≠ t k) → chose s := by
+  obtain ⟨s,k,t,⟨r,n⟩,f,g,d⟩ := whatIsRemembered fitsSituation u v one another different
+    (fun s => remember s ∧ ¬chose s) recalled
+  exact fun all => n (all s f r ⟨k,t,g,d⟩)
+
+def startsAsTaught (a : Nat → Nat) := ∀ k, k ≤ 500 → a k = repeatOp teacher k 0
+
+theorem readingsOfTheBeginning :
+    ¬∃ b : Nat → Nat, ∀ a, startsAsTaught a → ∀ k, b k = a k := by
+  obtain ⟨⟨f,h,j⟩,⟨g,u,v⟩,ne⟩ := interpretations
+  exact twoPossibleContinuations startsAsTaught (fun k => repeatOp f k 0)
+    (fun k => repeatOp g k 0) h u
+    (fun eq => ne (j.symm.trans ((congrFun eq 501).trans v)))
 
 end Synthesis.Wittgenstein

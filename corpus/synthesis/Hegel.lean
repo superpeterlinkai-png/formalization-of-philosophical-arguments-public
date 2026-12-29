@@ -66,23 +66,23 @@ theorem contentAndMovement (a : Analysis being) (start : Unmediated a)
 theorem momentsOfBecoming (a : Analysis being) (start : Unmediated a)
     (n : EmptyContent nothing) (passes : Pole → Pole → Prop) (movement : BothWays passes)
     (belongs alone : Pole → Prop)
-    (vanishes : ∀ x y, passes x y → belongs x ∧ ¬ alone x) :
+    (vanishes : ∀ x y, SameContent being nothing → passes x y → passes y x → belongs x ∧ ¬ alone x) :
     SameContent being nothing ∧ (∀ x, belongs x) ∧ ¬ ∃ x, alone x := by
   obtain ⟨same,both⟩ := contentAndMovement a start n passes movement
   have each : ∀ x, belongs x ∧ ¬ alone x := by
     intro x
-    obtain ⟨y,_,h,_⟩ := both x
-    exact vanishes x y h
+    obtain ⟨y,_,h,k⟩ := both x
+    exact vanishes x y same h k
   exact ⟨same,fun x => (each x).1, fun ⟨x,h⟩ => (each x).2 h⟩
 
 -- GW 11, 57–59. The continued subsistence of the distinction is not
 -- the inequality between two names for the moments.
-structure Resolution where
+structure Resolution (same : Prop) where
   passes : Pole → Pole → Prop
   movement : BothWays passes
   belongs : Pole → Prop
   apart : Pole → Prop
-  vanishes : ∀ x y, passes x y → belongs x ∧ ¬ apart x
+  vanishes : ∀ x y, same → passes x y → passes y x → belongs x ∧ ¬ apart x
   abidingDifference : Prop
   becomingStands : Prop
   needsDifference : becomingStands → abidingDifference
@@ -94,13 +94,13 @@ structure Resolution where
   immediateForm : Prop
   simplicity : atRest → retained .being → retained .nothing → immediateForm
 
-theorem vanishingOfVanishing (w : Resolution) :
+theorem vanishingOfVanishing {same : Prop} (w : Resolution same) :
     ¬ w.becomingStands ∧ w.atRest := by
   have h : ¬ w.becomingStands := fun rests => w.losingDifference (w.needsDifference rests)
   exact ⟨h,w.subsides h⟩
 
 theorem retainedInResult (a : Analysis being) (start : Unmediated a)
-    (n : EmptyContent nothing) (w : Resolution) :
+    (n : EmptyContent nothing) (w : Resolution (SameContent being nothing)) :
     ∀ x, w.retained x ∧ ¬ w.apart x := by
   obtain ⟨_,present,noApart⟩ := momentsOfBecoming a start n w.passes w.movement
     w.belongs w.apart w.vanishes
@@ -108,17 +108,17 @@ theorem retainedInResult (a : Analysis being) (start : Unmediated a)
   have neg : ¬ w.apart x := fun h => noApart ⟨x,h⟩
   exact ⟨w.keeps x (vanishingOfVanishing w).2 (present x) neg,neg⟩
 
-def Dasein (w : Resolution) := w.immediateForm ∧ w.retained .being ∧ w.retained .nothing
+def Dasein {same : Prop} (w : Resolution same) := w.immediateForm ∧ w.retained .being ∧ w.retained .nothing
 
 theorem determinateBeing (a : Analysis being) (start : Unmediated a)
-    (n : EmptyContent nothing) (w : Resolution) : Dasein w := by
+    (n : EmptyContent nothing) (w : Resolution (SameContent being nothing)) : Dasein w := by
   have keep := retainedInResult a start n w
   have b := (keep .being).1
   have z := (keep .nothing).1
   exact ⟨w.simplicity (vanishingOfVanishing w).2 b z,b,z⟩
 
 theorem determinacyOfResult (a : Analysis being) (start : Unmediated a)
-    (n : EmptyContent nothing) (w : Resolution) (content : D → Prop)
+    (n : EmptyContent nothing) (w : Resolution (SameContent being nothing)) (content : D → Prop)
     (quality : Dasein w → ∃ d, content d) :
     w.immediateForm ∧ ∃ d, content d ∧ ¬ being d ∧
       ∀ study : Analysis content, ¬ Unmediated study := by
@@ -191,8 +191,8 @@ theorem actualityAndContent (part : D → Prop) (has relevant : I → D → Prop
     (A B : Prop) (major : A → B) (middle : A ↔ ∀ i, required i → present i)
     (minor : ∀ i, required i → present i) :
     B ∧ ∀ d, part d ↔ ∃ i, required i ∧ present i ∧ has i d ∧ relevant i d := by
-  obtain ⟨a,b⟩ := hypothetical required present A B major middle minor
-  have all := dispersedContent required present part has relevant covered fits (middle.mp a)
+  obtain ⟨_,b⟩ := hypothetical required present A B major middle minor
+  have all := dispersedContent required present part has relevant covered fits minor
   exact ⟨b,all⟩
 
 /- GW 12, 80–83, 123–126, 215–219. -/
@@ -224,9 +224,8 @@ theorem throughDivision (div : Division genus species) (p : X → Prop) :
   constructor
   · exact fun all i x h => all x (div.within i x h)
   · intro every x gx
-    obtain ⟨i,_,only⟩ := oneSpecies div x gx
-    exact (mediatedPredicate div p i (every i) x gx
-      (fun j ne h => ne (only j h))).2
+    obtain ⟨i,h⟩ := div.total x gx
+    exact every i x h
 
 /- GW 12, 244–252. The relation negates is between determinations.
    The two occurrences of negation are not propositional complements. -/
@@ -264,16 +263,15 @@ theorem opensAgain (a b r : X) (one : m.negates b a) (two : m.negates r b) :
   obtain ⟨h,absent⟩ := m.displayed a r d next
   exact ⟨m.restart r direct,ha,hb,fun same => absent (same ▸ h)⟩
 
-theorem resultAndBeginning (a b r : X) (one : m.negates b a) (two : m.negates r b)
-    (opening : Analysis (m.content a)) (start : Unmediated opening) :
+theorem resultAndBeginning (a b r : X) (one : m.negates b a) (two : m.negates r b) :
     m.opens r ∧ m.gathers r a ∧ r ≠ a ∧
       ∃ d, m.content r d ∧ ¬ m.content a d ∧ m.reflects d ∧ m.grounds d a ∧ (∀ study : Analysis (m.content r), ¬ Unmediated study) := by
   obtain ⟨again,ha,_,different⟩ := opensAgain m a b r one two
   obtain ⟨d,next⟩ := m.enrichment a b r one two
-  have h := (m.displayed a r d next).1
+  obtain ⟨h,absent⟩ := m.displayed a r d next
   have ref := m.inward a r d next
   have back := m.grounding a r d next ref
-  refine ⟨again,ha,different,d,h,firstContent opening start d,ref,back,?_⟩
+  refine ⟨again,ha,different,d,h,absent,ref,back,?_⟩
   exact fun study bare => firstContent study bare d h
 
 -- Phenomenology §§183–191 and Encyclopaedia §§436, 490.
@@ -323,17 +321,36 @@ theorem partiesToContract (x y : Person) (t : Thing) (h : tr.contract x y t) :
 
 theorem consentOfRecipient (x y : Person) (t : Thing) (no : ¬ tr.accepts y t) :
     ¬ tr.contract x y t ∧ ¬ tr.agreed x y t := by
-  have n : ¬ tr.contract x y t := fun h => no (partiesToContract tr x y t h).2.2
+  have n : ¬ tr.contract x y t := fun h => no (tr.wills x y t h).2
   exact ⟨n,fun a => n (tr.expression x y t a)⟩
 
 theorem pendingPerformance (x y : Person) (t : Thing)
     (h : tr.agreed x y t) (pending : ¬ tr.performance x y t) :
     tr.gives x t ∧ tr.accepts y t ∧ tr.passed x y t ∧ tr.bound x y t ∧
       ¬ tr.performance x y t := by
-  obtain ⟨_,g,a⟩ := partiesToContract tr x y t (tr.expression x y t h)
+  obtain ⟨g,a⟩ := tr.wills x y t (tr.expression x y t h)
   obtain ⟨p,b⟩ := tr.effects x y t h
   exact ⟨g,a,p,b,pending⟩
 
+
+-- §§76, 79 Anm., 80 B.1.b. Goods and price are the two performances
+-- of this sale. No proviso makes one duty conditional on prior performance.
+theorem beforeEitherBegins (x y : Person) (goods price : Thing)
+    (begun : Person → Person → Thing → Prop)
+    (finished : ∀ u v t, tr.performance u v t → begun u v t)
+    (sale : tr.agreed x y goods) (purchase : tr.agreed y x price)
+    (notSent : ¬ begun x y goods) (notPaid : ¬ begun y x price) :
+    tr.passed x y goods ∧ tr.passed y x price ∧
+    tr.bound x y goods ∧ tr.bound y x price ∧
+    ¬ tr.performance x y goods ∧ ¬ tr.performance y x price ∧
+    ¬ (tr.bound x y goods → begun y x price) ∧
+    ¬ (tr.bound y x price → begun x y goods) := by
+  obtain ⟨_,_,sold,deliver,goodsOutstanding⟩ := pendingPerformance tr x y goods sale
+    (fun h => notSent (finished x y goods h))
+  obtain ⟨_,_,priceTitle,pay,priceOutstanding⟩ := pendingPerformance tr y x price purchase
+    (fun h => notPaid (finished y x price h))
+  exact ⟨sold,priceTitle,deliver,pay,goodsOutstanding,priceOutstanding,
+    fun h => notPaid (h deliver),fun h => notSent (h pay)⟩
 
 -- §§79, 81. The two moments belong to the same parties.
 theorem particularWills (x y : Person) (t : Thing)
@@ -342,8 +359,7 @@ theorem particularWills (x y : Person) (t : Thing)
     (agreement : tr.agreed x y t) (pending : ¬ tr.performance x y t) :
     particular x ∧ particular y ∧ tr.bound x y t ∧ ¬ tr.performance x y t := by
   obtain ⟨a,b⟩ := individuals x y t (tr.expression x y t agreement)
-  obtain ⟨_,_,_,d,n⟩ := pendingPerformance tr x y t agreement pending
-  exact ⟨a,b,d,n⟩
+  exact ⟨a,b,(tr.effects x y t agreement).2,pending⟩
 
 -- Right §§92–101. The same injury a is answered by b.
 structure Penal (X : Type) where
@@ -365,11 +381,67 @@ structure Penal (X : Type) where
 
 variable {Act : Type} (j : Penal Act) (offence reply : Act)
 
+-- §§79, 93 Anm. The first branch concerns the alienated thing,
+-- the second the performance owed under this same stipulation.
+theorem withholdingTheStipulated (x y : Person) (t : Thing)
+    (agreement : tr.agreed x y t) (pending : ¬ tr.performance x y t)
+    (retains refuses : Act → Person → Person → Thing → Prop) (violence : Act → Prop)
+    (delinquent : retains offence x y t ∨ refuses offence x y t)
+    (violation : ¬ tr.performance x y t →
+      (tr.passed x y t ∧ retains offence x y t ∨ tr.bound x y t ∧ refuses offence x y t) →
+      j.first offence ∨ violence offence) :
+    j.first offence ∨ violence offence := by
+  obtain ⟨_,_,right,due,notDone⟩ := pendingPerformance tr x y t agreement pending
+  exact violation notDone (delinquent.imp (fun h => ⟨right,h⟩) (fun h => ⟨due,h⟩))
+
+theorem coercionAgainstWithholding (x y : Person) (t : Thing)
+    (agreement : tr.agreed x y t) (pending : ¬ tr.performance x y t)
+    (retains refuses : Act → Person → Person → Thing → Prop) (violence : Act → Prop)
+    (delinquent : retains offence x y t ∨ refuses offence x y t)
+    (violation : ¬ tr.performance x y t →
+      (tr.passed x y t ∧ retains offence x y t ∨ tr.bound x y t ∧ refuses offence x y t) →
+      j.first offence ∨ violence offence) :
+    (j.first offence ∧ (j.cancels reply offence → j.second reply ∧ j.required reply)) ∨
+      violence offence := by
+  have h := withholdingTheStipulated tr j offence x y t agreement pending
+    retains refuses violence delinquent violation
+  exact h.imp_left (fun f => ⟨f,fun c => ⟨j.secondForce reply offence f c,
+    j.necessary reply (j.secondForce reply offence f c)⟩⟩)
+
 theorem secondCoercion (f : j.first offence) (r : j.againstRight offence)
     (c : j.cancels reply offence) :
     j.crime offence ∧ j.second reply ∧ j.required reply := by
   have h := j.secondForce reply offence f c
   exact ⟨j.breach offence f r,h,j.necessary reply h⟩
+
+-- GW 12, 69–70, with Right §§84–85 and 95.
+-- The predicates concern the scope of the negation in each act.
+structure NegativeJudgment (A : Type) where
+  deniesTitle : A → Prop
+  keepsRight : A → Prop
+  deniesRight : A → Prop
+  negative : A → Prop
+  infinite : A → Prop
+  limited : ∀ a, deniesTitle a → keepsRight a → negative a
+  complete : ∀ a, infinite a → deniesTitle a ∧ deniesRight a
+
+variable (judgment : NegativeJudgment Act)
+
+theorem disputeOverTitle (claims : Act → Prop)
+    (conflict : ∀ a, claims a → judgment.deniesTitle a ∧ judgment.keepsRight a)
+    (suit : claims offence) :
+    judgment.keepsRight offence ∧ judgment.negative offence := by
+  obtain ⟨n,p⟩ := conflict offence suit
+  exact ⟨p,judgment.limited offence n p⟩
+
+theorem crimeAsJudgment (f : j.first offence) (r : j.againstRight offence)
+    (c : j.cancels reply offence)
+    (reading : ∀ a, j.crime a → judgment.infinite a) :
+    judgment.deniesTitle offence ∧ judgment.deniesRight offence ∧
+      j.second reply ∧ j.required reply := by
+  obtain ⟨v,s,n⟩ := secondCoercion j offence reply f r c
+  obtain ⟨d,g⟩ := judgment.complete offence (reading offence v)
+  exact ⟨d,g,s,n⟩
 
 theorem restorationOfRight (f : j.first offence) (r : j.againstRight offence)
     (c : j.cancels reply offence) :
@@ -443,7 +515,7 @@ theorem livingGood (eth : Ethical Determination) (same : eth.concrete)
 theorem ethicalDuty (eth : Ethical Determination) (same : eth.concrete)
     (d : Determination) (objective : eth.substance d) (forMe : eth.relation d) :
     eth.fixedContent d ∧ eth.obligation d := by
-  have h := (livingGood eth same d objective).2.2
+  have h := eth.objective d same objective
   exact ⟨h,eth.binds d h forMe⟩
 
 -- §135 read with §§71, 217. Keep the formality at civil law explicit.
@@ -564,12 +636,12 @@ theorem confidenceInFinders (known openCourt confidence law application facts : 
     (text : known → law) (access : openCourt → application)
     (judges : confidence → facts) (k : known) (o : openCourt) (trust : confidence)
     (fact : hearing.found offence) (kind : hearing.qualified offence) :
-    hearing.evidence offence ∧ law ∧ application ∧ facts ∧
+    hearing.evidence offence ∧ hearing.ready offence ∧ law ∧ application ∧ facts ∧
       (¬ hearing.applyLaw offence → ¬ hearing.decision offence) := by
   obtain ⟨l,a,b⟩ := publicProcedure known openCourt confidence law application facts
     text access judges k o
-  obtain ⟨e,_,need⟩ := findingTheCase offence hearing fact kind
-  exact ⟨e,l,a,b trust,need⟩
+  obtain ⟨e,ready,need⟩ := findingTheCase offence hearing fact kind
+  exact ⟨e,ready,l,a,b trust,need⟩
 
 theorem sentenceInCourt (fact : hearing.found offence) (kind : hearing.qualified offence)
     (f : j.first offence) (r : j.againstRight offence) (c : j.cancels reply offence)
@@ -797,17 +869,16 @@ theorem theMiddleEstate (hierarchy responsible localRights fromAbove fromBelow :
   exact ⟨a,b,restrain ⟨s,l⟩⟩
 
 -- §§301, 308–311. The deputy comes from the organized civil sphere.
-theorem interestsOfTheDeputy (s : Labour P) (u : Guild P) (p : P)
-    (income : s.earns p) (member : u.member p)
+theorem interestsOfTheDeputy (u : Guild P) (p : P)
+    (member : u.member p)
     (deputy informed universal mandated political concrete contribution : P → Prop)
     (chosen : deputy p) (seat : ∀ q, u.member q → deputy q → political q)
     (knowledge : ∀ q, political q → informed q)
     (charge : ∀ q, deputy q → universal q ∧ ¬ mandated q)
-    (insight : ∀ q, informed q → concrete q → contribution q) (sees : concrete p) :
-    universal p ∧ ¬ mandated p ∧ contribution p := by
-  obtain ⟨_,_,_,i,v,n⟩ := membersInTheEstates s u p income member deputy informed universal
-    mandated political chosen seat knowledge charge
-  exact ⟨v,n,insight _ i sees⟩
+    (insight : ∀ q, deputy q → concrete q → contribution q) (sees : concrete p) :
+    informed p ∧ universal p ∧ ¬ mandated p ∧ contribution p := by
+  obtain ⟨v,n⟩ := charge p chosen
+  exact ⟨knowledge p (seat p member chosen),v,n,insight _ chosen sees⟩
 
 theorem chambers (land movable mediates separate divided : Prop)
     (apart : land → movable → mediates → separate)
@@ -827,16 +898,18 @@ theorem supportOfTheOtherHouse (land movable mediates separate divided : Prop)
   obtain ⟨a,b⟩ := chambers land movable mediates separate divided apart form given
   exact ⟨(instances b).1,(instances b).2,fun h => ⟨sides a h,greater (sides a h)⟩⟩
 
-theorem knowledgeThroughPublicity (whole finalAct advice estates aware legislative : Prop)
-    (assembly : whole → finalAct ∧ advice ∧ estates)
-    (both : estates → aware ∧ legislative)
-    (openMeeting wider judgement : Prop)
-    (spread : estates → openMeeting → wider) (education : wider → judgement)
-    (w : whole) (publicity : openMeeting) :
-    aware ∧ legislative ∧ wider ∧ judgement := by
-  obtain ⟨_,_,i,g⟩ := (legislativeMoments whole finalAct advice estates aware legislative assembly both).1 w
-  have h := spread (assembly w).2.2 publicity
-  exact ⟨i,g,h,education h⟩
+-- §§301, 314–315. Participation belongs to the estates. The insight
+-- developed by publicity belongs to public opinion in this setting.
+theorem knowledgeThroughPublicity
+    (participation openMeeting wider trueThought insight judgement : Prop)
+    (spread : participation → openMeeting → wider)
+    (learn : wider → trueThought ∧ insight)
+    (education : trueThought → insight → judgement)
+    (part : participation) (publicity : openMeeting) :
+    wider ∧ trueThought ∧ insight ∧ judgement := by
+  have k := spread part publicity
+  obtain ⟨t,i⟩ := learn k
+  exact ⟨k,t,i,education t i⟩
 
 theorem anticipationOfCriticism {A : Type} (official deputy exposed care : A → Prop)
     (observers : ∀ x, official x ∨ deputy x → exposed x)
@@ -848,12 +921,8 @@ theorem civilScrutiny (hierarchy responsible localRights fromAbove fromBelow : P
     (order : hierarchy ∧ responsible → fromAbove) (voice : localRights → fromBelow)
     (sovereignty isolated arbitrary : Prop)
     (restrain : sovereignty ∧ localRights → ¬ isolated ∧ ¬ arbitrary)
-    (s : Labour P) (u : Guild P) (y : P) (income : s.earns y) (member : u.member y)
-    (official deputy exposed care informed universal mandated political concrete contribution : P → Prop)
-    (seat : ∀ q, u.member q → deputy q → political q)
-    (knowledge : ∀ q, political q → informed q)
-    (charge : ∀ q, deputy q → universal q ∧ ¬ mandated q)
-    (insight : ∀ q, informed q → concrete q → contribution q) (sees : concrete y)
+    (y : P) (official deputy exposed care concrete contribution : P → Prop)
+    (insight : ∀ q, deputy q → concrete q → contribution q) (sees : concrete y)
     (observers : ∀ x, official x ∨ deputy x → exposed x)
     (pressure : ∀ x, exposed x → care x) (x : P)
     (serves : official x) (sits : deputy y)
@@ -862,15 +931,431 @@ theorem civilScrutiny (hierarchy responsible localRights fromAbove fromBelow : P
   obtain ⟨a,b,c,d⟩ := theMiddleEstate hierarchy responsible localRights fromAbove fromBelow
     order voice sovereignty isolated arbitrary restrain h
   have f := anticipationOfCriticism official deputy exposed care observers pressure
-  have info := (interestsOfTheDeputy s u y income member deputy informed universal mandated
-    political concrete contribution sits seat knowledge charge insight sees).2.2
+  have info := insight y sits sees
   exact ⟨a,b,c,d,info,(f x).1 serves,(f y).2 sits⟩
 
 theorem judgementOfOpinion (basis expressed essential accidental respect disregard : Prop)
     (content : basis → essential) (appearance : expressed → accidental)
     (honour : essential → respect) (discount : accidental → disregard) :
-    basis ∧ expressed → respect ∧ disregard :=
-  fun h => ⟨honour (content h.1),discount (appearance h.2)⟩
+    basis ∧ expressed → essential ∧ accidental ∧ respect ∧ disregard := by
+  intro g
+  have s := content g.1
+  have a := appearance g.2
+  exact ⟨s,a,honour s,discount a⟩
+
+-- §§305–308 and 312. L and B are contributions to deliberation.
+-- B is instantiated at the representative place in question.
+structure LandedEstate where
+  familyLand : Prop
+  entail : Prop
+  ownWill : Prop
+  independent : Prop
+  settled : Prop
+  position : Prop
+  mediation : Prop
+  principle : familyLand → ownWill
+  estate : entail → independent
+  status : ownWill → independent → settled
+  place : settled → position ∧ mediation
+
+variable (landed : LandedEstate)
+
+theorem placeOfTheFirstEstate (f : landed.familyLand) (e : landed.entail) :
+    landed.independent ∧ landed.position ∧ landed.mediation := by
+  have i := landed.estate e
+  exact ⟨i, landed.place (landed.status (landed.principle f) i)⟩
+
+-- §303 refers the second estate back to the labour mediating particular needs.
+theorem deliberationByDeputies (s : Labour P) (u : Guild P) (p : P)
+    (earns : s.earns p) (member : u.member p)
+    (deputy familiar universal mandated political : P → Prop)
+    (chosen : deputy p) (seat : ∀ q, u.member q → deputy q → political q)
+    (knowledge : ∀ q, political q → familiar q)
+    (charge : ∀ q, deputy q → universal q ∧ ¬ mandated q)
+    (f : landed.familyLand) (e : landed.entail)
+    (otherSeats separate divided : Prop) (others : otherSeats)
+    (apart : landed.position → (political p ∧ otherSeats) → landed.mediation → separate)
+    (form : landed.position → (political p ∧ otherSeats) → separate → divided)
+    (mature lessDirect agrees impartial weight : Prop)
+    (instances : divided → mature ∧ lessDirect)
+    (sides : separate → agrees → impartial) (greater : impartial → weight) :
+    (s.sustains p ∧ u.commonEnd p ∧ familiar p ∧ universal p ∧ ¬ mandated p) ∧
+    mature ∧ lessDirect ∧ (agrees → impartial ∧ weight) := by
+  obtain ⟨stock,aim,politics,knows,general,free⟩ :=
+    membersInTheEstates s u p earns member deputy familiar universal mandated political
+      chosen seat knowledge charge
+  obtain ⟨_,l,m⟩ := placeOfTheFirstEstate landed f e
+  exact ⟨⟨stock,aim,knows,general,free⟩,
+    supportOfTheOtherHouse landed.position (political p ∧ otherSeats) landed.mediation
+      separate divided apart form mature lessDirect agrees impartial weight instances
+      sides greater ⟨l,⟨politics,others⟩,m⟩⟩
+
+
+-- §§316–318. The ability to judge better in §315 concerns the
+-- educated public. The criterion of distinction is a different matter.
+theorem basisOfOpinion (publicOpinion basis expressed essential accidental respect disregard : Prop)
+    (twoAspects : publicOpinion → basis ∧ expressed)
+    (content : basis → essential) (appearance : expressed → accidental)
+    (honour : essential → respect) (discount : accidental → disregard)
+    (criterion elevation independent deed : Prop)
+    (lacks : publicOpinion → ¬ criterion ∧ ¬ elevation)
+    (condition : ¬ criterion ∧ ¬ elevation → deed → independent)
+    (h : publicOpinion) :
+    respect ∧ disregard ∧ (deed → independent) := by
+  obtain ⟨_,_,r,d⟩ := judgementOfOpinion basis expressed essential accidental respect
+    disregard content appearance honour discount (twoAspects h)
+  exact ⟨r,d,condition (lacks h)⟩
+
+-- §318. The public's subsequent recognition concerns the achievement.
+theorem laterRecognition (publicOpinion basis expressed essential accidental respect disregard : Prop)
+    (twoAspects : publicOpinion → basis ∧ expressed)
+    (content : basis → essential) (appearance : expressed → accidental)
+    (honour : essential → respect) (discount : accidental → disregard)
+    (criterion elevation independent deed : Prop)
+    (lacks : publicOpinion → ¬ criterion ∧ ¬ elevation)
+    (condition : ¬ criterion ∧ ¬ elevation → deed → independent)
+    (accepted acknowledged familiar : Prop)
+    (eventually : publicOpinion → deed → accepted ∧ acknowledged ∧ familiar)
+    (o : publicOpinion) (g : deed) :
+    respect ∧ disregard ∧ independent ∧ accepted ∧ acknowledged ∧ familiar := by
+  obtain ⟨r,d,free⟩ := basisOfOpinion publicOpinion basis expressed essential accidental
+    respect disregard twoAspects content appearance honour discount criterion elevation
+    independent deed lacks condition o
+  exact ⟨r,d,free g,eventually o g⟩
+
+-- §§315–318. The same public opinion acquires insight and still
+-- lacks a criterion of distinction within itself.
+theorem judgingTheAffairsOfState {O : Type}
+    (participation openMeeting wider : Prop)
+    (opinion trueThought insight canJudge : O → Prop)
+    (s : O) (o : opinion s)
+    (spread : participation → openMeeting → wider)
+    (learn : wider → ∀ t, opinion t → trueThought t ∧ insight t)
+    (education : ∀ t, opinion t → trueThought t → insight t → canJudge t)
+    (part : participation) (publicity : openMeeting)
+    (basis expressed essential accidental respect disregard : Prop)
+    (twoAspects : opinion s → basis ∧ expressed)
+    (content : basis → essential) (appearance : expressed → accidental)
+    (honour : essential → respect) (discount : accidental → disregard)
+    (criterion elevation independent deed : Prop)
+    (lacks : opinion s → ¬ criterion ∧ ¬ elevation)
+    (condition : ¬ criterion ∧ ¬ elevation → deed → independent) :
+    canJudge s ∧ respect ∧ disregard ∧ ¬ criterion ∧ ¬ elevation ∧ (¬ independent → ¬ deed) := by
+  have j := (knowledgeThroughPublicity participation openMeeting wider (trueThought s)
+    (insight s) (canJudge s) spread (fun h => learn h s o) (education s o)
+    part publicity).2.2.2
+  obtain ⟨r,d,n⟩ := basisOfOpinion (opinion s) basis expressed essential accidental
+    respect disregard twoAspects content appearance honour discount criterion elevation
+    independent deed lacks condition o
+  exact ⟨j,r,d,(lacks o).1,(lacks o).2,fun no g => no (n g)⟩
+
+theorem securityOfCommunication (rules direct rational firm openMeeting insight
+    slight indifferent harmless indirect : Prop)
+    (law : rules → direct) (hearing : openMeeting → insight → slight)
+    (social : rational → firm → slight → indifferent → harmless)
+    (protection : harmless → indirect) :
+    rules ∧ rational ∧ firm ∧ openMeeting ∧ insight ∧ indifferent → direct ∧ indirect :=
+  fun ⟨r,c,f,o,i,d⟩ => ⟨law r,protection (social c f (hearing o i) d)⟩
+
+-- §319 adds the expression of informed judgement in the assembly.
+theorem educatedPublic
+    (participation openMeeting wider trueThought insight judgement : Prop)
+    (spread : participation → openMeeting → wider)
+    (learn : wider → trueThought ∧ insight)
+    (education : trueThought → insight → judgement)
+    (part : participation) (publicity : openMeeting)
+    (rules direct rational firm voicedInsight slight indifferent harmless indirect : Prop)
+    (law : rules → direct) (hearing : openMeeting → voicedInsight → slight)
+    (social : rational → firm → slight → indifferent → harmless)
+    (protection : harmless → indirect) (conditions : rules ∧ rational ∧ firm ∧ voicedInsight ∧ indifferent) :
+    judgement ∧ direct ∧ indirect := by
+  have educated := knowledgeThroughPublicity participation openMeeting wider trueThought
+    insight judgement spread learn education part publicity
+  obtain ⟨r,c,f,i,d⟩ := conditions
+  exact ⟨educated.2.2.2, securityOfCommunication rules direct rational firm openMeeting
+    voicedInsight slight indifferent harmless indirect law hearing social protection ⟨r,c,f,publicity,i,d⟩⟩
+
+-- §319 Anm. links the danger of an actual speech offence explicitly to §218.
+theorem injuryByPublication (f : j.first offence) (r : j.againstRight offence)
+    (c : j.cancels reply offence) (court privateAct punishment : Act → Prop)
+    (impartial : ∀ a, court a → ¬ privateAct a)
+    (penalty : ∀ a b, j.restored a → j.cancels b a → court b → punishment b)
+    (inLaw publicInjury prosecution : Prop)
+    (standing : inLaw → j.crime offence → publicInjury)
+    (office : publicInjury → prosecution → court reply)
+    (valid : inLaw) (takenUp : prosecution)
+    (dangerRelevant speechEffect audienceMatters : Prop)
+    (socialRisk : publicInjury → dangerRelevant)
+    (ground : dangerRelevant → speechEffect → audienceMatters) (speech : speechEffect) :
+    audienceMatters ∧ punishment reply ∧ ¬privateAct reply ∧ j.equivalent offence reply := by
+  obtain ⟨injury,law⟩ := injuryToThePublic j offence reply f r c court privateAct punishment
+    impartial penalty inLaw publicInjury prosecution standing office valid takenUp
+  exact ⟨ground (socialRisk injury) speech,law⟩
+
+-- §§278–279, 321–322, 329 and Enc. §544. The person is supplied by the
+-- internal constitution. The scope of external action comes from §329.
+structure External where
+  stateAsOne : Prop
+  actsAsOne : Office → Prop
+  foreign : Office → Prop
+  treaty : Office → Prop
+  exclusion : Prop
+  independent : Prop
+  subject : stateAsOne → ∀ x, king.last x → king.individual x → actsAsOne x
+  power : ∀ x, actsAsOne x → foreign x
+  representation : ∀ x, foreign x → treaty x
+  negative : stateAsOne → exclusion
+  outward : exclusion → independent
+
+variable (ext : External king)
+
+theorem stateAsIndividual (united : ext.stateAsOne) :
+    ext.independent ∧ ∃ x, king.last x ∧ ext.actsAsOne x ∧ ext.foreign x ∧ ext.treaty x := by
+  obtain ⟨x,h,i,_,_⟩ := monarchByBirth king
+  have a := ext.subject united x h i
+  have p := ext.power x a
+  exact ⟨ext.outward (ext.negative united),x,h,a,p,ext.representation x p⟩
+
+-- §§320–321. The subjectivity in the two clauses is the same.
+-- The actuality of the state's individuality still requires §§278–279.
+theorem subjectivityOfTheState {S : Type} (s : S) (united : ext.stateAsOne)
+    (basis expressed essential accidental respect disregard : Prop)
+    (content : basis → essential) (appearance : expressed → accidental)
+    (honour : essential → respect) (discount : accidental → disregard)
+    (given : basis ∧ expressed)
+    (assertion outer : S → Prop) (actual : S → Office → Prop)
+    (claim : assertion s) (extreme : accidental → assertion s → outer s)
+    (embodied : ∀ x, king.last x → ext.actsAsOne x → actual s x) :
+    respect ∧ disregard ∧ outer s ∧
+    ∃ x, king.last x ∧ ext.actsAsOne x ∧ actual s x := by
+  obtain ⟨_,a,r,d⟩ := judgementOfOpinion basis expressed essential accidental
+    respect disregard content appearance honour discount given
+  obtain ⟨_,x,l,h,_,_⟩ := stateAsIndividual king ext united
+  exact ⟨r,d,extreme a claim,x,l,h,embodied x l h⟩
+
+theorem authorityInExternalAffairs (united : ext.stateAsOne)
+    {Measure : Type} (warOrPeace individual legislative : Measure → Prop)
+    (occasion : ∀ t, warOrPeace t → individual t)
+    (scope : ∀ t, legislative t → ¬ individual t) :
+    ∃ x, ext.foreign x ∧ ext.treaty x ∧ ∀ t, warOrPeace t → ¬ legislative t := by
+  obtain ⟨_,x,_,_,p,treaty⟩ := stateAsIndividual king ext united
+  exact ⟨x,p,treaty,fun t h l => scope t l (occasion t h)⟩
+
+-- We fix a pair of states. Recognition is indexed by the recognizing state.
+structure Dealings (S : Type) where
+  independent : S → S → Prop
+  claim : S → S → Prop
+  accepts : S → S → Prop
+  willing : S → S → Prop
+  assurance : S → S → Prop
+  entitled : ∀ x y, independent x y → claim x y
+  will : ∀ x y, accepts y x → willing y x
+  guarantee : ∀ x y, accepts y x → assurance x y
+
+variable {Nation : Type} (d : Dealings Nation) (a b : Nation)
+
+-- §§322, 329, 331. The argument starts with the state taken above.
+-- Its external office is domestic in origin. The other state has a will of its own.
+theorem claimToRecognition (united : ext.stateAsOne)
+    (pairing : ext.independent → d.independent a b) :
+    (∃ x, king.last x ∧ ext.foreign x ∧ ext.treaty x) ∧
+      d.claim a b ∧ (¬ d.willing b a ∨ ¬ d.assurance a b → ¬ d.accepts b a) := by
+  obtain ⟨i,x,last,_,foreign,treaty⟩ := stateAsIndividual king ext united
+  exact ⟨⟨x,last,foreign,treaty⟩,d.entitled a b (pairing i),fun n h =>
+    n.elim (fun w => w (d.will a b h)) (fun g => g (d.guarantee a b h))⟩
+
+-- §333, Enc. §§545,547. Obligations and their realization have separate predicates.
+theorem keepingTreaties (accord obligation carried particularA particularB : Prop)
+    (binding : accord → obligation)
+    (wills : reciprocal d.independent a b → carried → particularA ∧ particularB)
+    (sovereign : reciprocal d.independent a b) (signed : accord) :
+    obligation ∧ (¬ particularA ∨ ¬ particularB → ¬ carried) := by
+  refine ⟨binding signed,fun n h => ?_⟩
+  exact n.elim (fun x => x (wills sovereign h).1) (fun y => y (wills sovereign h).2)
+
+theorem termsOfPeace (peace powers : Prop)
+    (settlement : peace → reciprocal d.accepts a b ∧ powers) (h : peace) :
+    reciprocal d.willing a b ∧ reciprocal d.assurance a b ∧ powers := by
+  obtain ⟨⟨p,q⟩,terms⟩ := settlement h
+  exact ⟨⟨d.will b a p,d.will a b q⟩,⟨d.guarantee a b q,d.guarantee b a p⟩,terms⟩
+
+-- Enc. §547 calls peace settlements positive treaties. The right r is
+-- singled out among the particular powers fixed by this settlement.
+theorem peaceAsTreaty {Right : Type} (peace lasting kept : Prop)
+    (fixes realized : Right → Prop) (givesEffect : Nation → Right → Prop)
+    (settlement : peace → reciprocal d.accepts a b ∧ (lasting ∧ ∃ r, fixes r))
+    (binding : peace → kept)
+    (wills : ∀ r, fixes r → reciprocal d.independent a b →
+      realized r → givesEffect a r ∧ givesEffect b r)
+    (independent : reciprocal d.independent a b) (h : peace) :
+    reciprocal d.willing a b ∧ reciprocal d.assurance a b ∧ lasting ∧ kept ∧
+    ∃ r, fixes r ∧ (¬ givesEffect a r ∨ ¬ givesEffect b r → ¬ realized r) := by
+  obtain ⟨w,g,l,r,f⟩ := termsOfPeace d a b peace (lasting ∧ ∃ r, fixes r) settlement h
+  have both := keepingTreaties d a b peace kept (realized r) (givesEffect a r)
+    (givesEffect b r) binding (wills r f) independent h
+  exact ⟨w,g,l,both.1,r,f,both.2⟩
+
+theorem limitsOfWar (war bond provisional peace envoys limitsOnTargets : Prop)
+    (remains : reciprocal d.accepts a b → war → bond)
+    (passing : bond → provisional)
+    (limit : provisional → peace)
+    (respected : peace → envoys)
+    (spared : peace → limitsOnTargets)
+    (regard : reciprocal d.accepts a b) (hostility : war) :
+    bond ∧ provisional ∧ peace ∧ envoys ∧ limitsOnTargets := by
+  have h := remains regard hostility
+  have t := passing h
+  have p := limit t
+  exact ⟨h,t,p,respected p,spared p⟩
+
+-- §334 makes war necessary for a decision in this stated case.
+-- No occurrence of war follows merely from a disputed treaty.
+theorem decisionInDispute (dispute agreement decision war : Prop)
+    (onlyByWar : dispute → ¬ agreement → decision → war)
+    (bond provisional possible envoys limitsOnTargets : Prop)
+    (remains : reciprocal d.accepts a b → war → bond)
+    (passing : bond → provisional)
+    (limit : provisional → possible)
+    (respected : possible → envoys)
+    (spared : possible → limitsOnTargets)
+    (regard : reciprocal d.accepts a b) (issue : dispute) (no : ¬ agreement) :
+    decision → war ∧ provisional ∧ possible ∧ envoys ∧ limitsOnTargets := by
+  intro resolved
+  have w := onlyByWar issue no resolved
+  have h := limitsOfWar d a b war bond provisional possible envoys limitsOnTargets
+    remains passing limit respected spared regard w
+  exact ⟨w,h.2⟩
+
+-- The same two states figure at both stages. Their standing in war
+-- and the recognition fixed by the peace are indexed separately.
+theorem peaceInWar (war bond provisional possible envoys limitsOnTargets : Prop)
+    (remains : reciprocal d.accepts a b → war → bond)
+    (passing : bond → provisional)
+    (limit : provisional → possible)
+    (respected : possible → envoys)
+    (spared : possible → limitsOnTargets)
+    (hostility : war) (recognized : reciprocal d.accepts a b)
+    (later : Dealings Nation) {Right : Type} (peace lasting kept : Prop)
+    (fixes realized : Right → Prop) (givesEffect : Nation → Right → Prop)
+    (settlement : peace → reciprocal later.accepts a b ∧ (lasting ∧ ∃ r, fixes r))
+    (binding : peace → kept)
+    (wills : ∀ r, fixes r → reciprocal later.independent a b →
+      realized r → givesEffect a r ∧ givesEffect b r) :
+    possible ∧ envoys ∧ limitsOnTargets ∧
+      (reciprocal later.independent a b → peace → reciprocal later.willing a b ∧ reciprocal later.assurance a b ∧
+        lasting ∧ kept ∧ ∃ r, fixes r ∧
+          (¬ givesEffect a r ∨ ¬ givesEffect b r → ¬ realized r)) := by
+  have hit := limitsOfWar d a b war bond provisional possible envoys limitsOnTargets
+    remains passing limit respected spared recognized hostility
+  exact ⟨hit.2.2.1,hit.2.2.2.1,hit.2.2.2.2,
+    peaceAsTreaty later a b peace lasting kept fixes realized givesEffect
+      settlement binding wills⟩
+
+-- §§329, 334, 338 and Encyclopaedia §547. In the first state a,
+-- relations with b through envoys fall to the power identified in §329.
+-- The later settlement is conditional. Neither offices nor recognition
+-- are transported from the time of the dispute into the later treaty.
+theorem envoysOfTheState {Envoy : Type} (united : ext.stateAsOne)
+    (mission : Office → Envoy → Prop) (respect : Envoy → Prop)
+    (dispute agreement decision war bond provisional possible targets : Prop)
+    (onlyByWar : dispute → ¬ agreement → decision → war)
+    (remains : reciprocal d.accepts a b → war → bond)
+    (passing : bond → provisional)
+    (limit : provisional → possible)
+    (respected : possible → ∀ x, ext.foreign x → ∀ e, mission x e → respect e)
+    (spared : possible → targets)
+    (regard : reciprocal d.accepts a b) (issue : dispute) (no : ¬ agreement)
+    (later : Dealings Nation) {Right : Type} (peace lasting kept : Prop)
+    (fixes realized : Right → Prop) (givesEffect : Nation → Right → Prop)
+    (settlement : peace → reciprocal later.accepts a b ∧ (lasting ∧ ∃ r, fixes r))
+    (binding : peace → kept)
+    (wills : ∀ r, fixes r → reciprocal later.independent a b →
+      realized r → givesEffect a r ∧ givesEffect b r) :
+    ∃ x, king.last x ∧ ext.foreign x ∧ ext.treaty x ∧
+      (decision → war ∧ possible ∧ (∀ e, mission x e → respect e) ∧ targets ∧
+        (reciprocal later.independent a b → peace →
+          reciprocal later.willing a b ∧ reciprocal later.assurance a b ∧
+          lasting ∧ kept ∧ ∃ r, fixes r ∧
+            (¬ givesEffect a r ∨ ¬ givesEffect b r → ¬ realized r))) := by
+  obtain ⟨_,x,last,_,foreign,treaty⟩ := stateAsIndividual king ext united
+  refine ⟨x,last,foreign,treaty,?_⟩
+  intro j
+  have w := onlyByWar issue no j
+  obtain ⟨k,env,c,h⟩ := peaceInWar d a b war bond provisional possible _ targets
+    remains passing limit respected spared w regard later peace lasting kept
+    fixes realized givesEffect settlement binding wills
+  exact ⟨w,k,env x foreign,c,h⟩
+
+-- Philosophy of Right §§279 Remark, 344, 348. The person who leads
+-- the action is not thereby identified with the constitutional sovereign.
+structure HistoricalWork (A P O : Type) where
+  historical : A → Prop
+  action : A → Prop
+  leads : P → A → Prop
+  instrument : P → A → Prop
+  immediate : P → A → Prop
+  hidden : P → A → Prop
+  object : P → A → Prop
+  aim : P → A → Prop
+  inHistory : ∀ a, historical a → action a
+  head : ∀ a, action a → ∃ p, leads p a
+  work : ∀ a p, historical a → leads p a → instrument p a
+  bearer : ∀ a p, historical a → leads p a → immediate p a
+  implicitWork : ∀ a p, immediate p a → hidden p a
+  aims : ∀ a p, hidden p a → ¬object p a ∧ ¬aim p a
+  posterity : O → Prop
+  glory : O → P → A → Prop
+  credit : O → P → A → Prop
+  formalShare : P → A → Prop
+  publicReward : ∀ a p, historical a → leads p a →
+    ∃ o, posterity o ∧ glory o p a ∧ ¬credit o p a
+  reward : ∀ a p o, instrument p a → glory o p a → formalShare p a
+
+variable {Act Agent Public : Type} (h : HistoricalWork Act Agent Public)
+
+theorem headOfAnAction (a : Act) (w : h.historical a) :
+    ∃ p, h.leads p a ∧ h.instrument p a ∧ h.immediate p a ∧ h.hidden p a ∧ ¬h.object p a ∧ ¬h.aim p a := by
+  obtain ⟨p,l⟩ := h.head a (h.inHistory a w)
+  have t := h.work a p w l
+  have i := h.bearer a p w l
+  have u := h.implicitWork a p i
+  exact ⟨p,l,t,i,u,h.aims a p u⟩
+
+-- Encyclopaedia §551 explains the form of the reward attested in §348.
+theorem fameInPosterity (a : Act) (w : h.historical a) :
+    ∃ p o, h.leads p a ∧ ¬h.aim p a ∧ h.posterity o ∧ h.glory o p a ∧
+      ¬h.credit o p a ∧ h.formalShare p a := by
+  obtain ⟨p,l,t,_,_,_,n⟩ := headOfAnAction h a w
+  obtain ⟨o,s,g,c⟩ := h.publicReward a p w l
+  exact ⟨p,o,l,n,s,g,c,h.reward a p o t g⟩
+
+-- §§316–318 apply to posterity's public opinion as a whole.
+-- A particular award of fame is not assigned to either evaluation here.
+theorem judgementInPosterity (a : Act) (w : h.historical a)
+    (basis expressed essential accidental respect disregard criterion elevation : Public → Prop)
+    (two : ∀ o, h.posterity o → basis o ∧ expressed o)
+    (content : ∀ o, basis o → essential o) (appearance : ∀ o, expressed o → accidental o)
+    (honour : ∀ o, essential o → respect o) (discount : ∀ o, accidental o → disregard o)
+    (lacks : ∀ o, h.posterity o → ¬criterion o ∧ ¬elevation o) :
+    ∃ p o, h.glory o p a ∧ ¬h.credit o p a ∧ h.formalShare p a ∧
+      respect o ∧ disregard o ∧ ¬criterion o ∧ ¬elevation o := by
+  obtain ⟨p,o,_,_,s,g,c,f⟩ := fameInPosterity h a w
+  obtain ⟨_,_,r,d⟩ := judgementOfOpinion (basis o) (expressed o) (essential o)
+    (accidental o) (respect o) (disregard o) (content o) (appearance o)
+    (honour o) (discount o) (two o s)
+  exact ⟨p,o,g,c,f,r,d,lacks o s⟩
+
+-- Phenomenology ¶¶665–666, Philosophy of Right §124 Remark.
+-- The rejected inference has the consequence alone as its ground.
+theorem judgementFromFame (a : Act) (w : h.historical a)
+    (imputes consequence warrantsOnlyAim : Agent → Act → Prop)
+    (reading : ∀ p o, h.glory o p a → imputes p a)
+    (result : ∀ p o, h.glory o p a → h.formalShare p a → consequence p a)
+    (critique : ∀ p, consequence p a → ¬ warrantsOnlyAim p a) :
+    ∃ p o, h.glory o p a ∧ imputes p a ∧ consequence p a ∧ ¬ warrantsOnlyAim p a := by
+  obtain ⟨p,o,_,_,_,g,_,f⟩ := fameInPosterity h a w
+  have c := result p o g f
+  exact ⟨p,o,g,reading p o g,c,critique p c⟩
 
 -- Phenomenology §§788, 798, 805 and Science of Logic, GW 11:33.
 -- The argument tracks a content through changes of form.
@@ -911,12 +1396,11 @@ theorem artAndReligion {C : Type} (inUnity distinct necessary free : C → Prop)
 -- A first presentation and the determination reached at the end are
 -- compared for the role they occupy, not identified as contents.
 theorem circleOfScience (a b r : X) (one : m.negates b a) (two : m.negates r b)
-    (opening : Analysis (m.content a)) (start : Unmediated opening)
     (standpoint : X → T) (returnToStart : standpoint r = standpoint a) :
     standpoint r = standpoint a ∧ r ≠ a ∧ m.opens r ∧
       ∃ d, m.grounds d a ∧ m.content r d ∧ ¬ m.content a d := by
   obtain ⟨op,_,diff,d,here,there,_,ground,_⟩ :=
-    resultAndBeginning m a b r one two opening start
+    resultAndBeginning m a b r one two
   exact ⟨returnToStart,diff,op,d,ground,here,there⟩
 
 -- §§244, 381, 575–577. Each edge is an occurrence of a passage
@@ -961,12 +1445,11 @@ def middleOf (f : Figures Y) (y : Y) := ∃ x z, f.joins x y z
 theorem allMiddles (f : Figures Y) :
     ∀ y, y = f.nature ∨ y = f.spirit ∨ y = f.reason → middleOf f y := by
   obtain ⟨one,_,two⟩ := spiritualReflection f
-  obtain ⟨three,_,_⟩ := knowingReason f
   intro y h
   rcases h with rfl|rfl|rfl
   · exact ⟨_,_,one⟩
   · exact ⟨_,_,two⟩
-  · exact ⟨_,_,three⟩
+  · exact ⟨_,_,f.third⟩
 
 -- §§249, 252, 271. Succession here belongs to the exposition.
 inductive Stage where | mechanics | physics | organics
@@ -1056,12 +1539,14 @@ theorem livingReturn (n : Nature) (external reproduced kind : Prop)
 -- §§366,369–370. The result of reproduction is itself individual.
 theorem genusInAnother (n : Nature) (external reproduced kind need : Prop)
     (assimilation : external → reproduced) (self : reproduced → n.returnToSelf)
-    (genus : reproduced → kind) (form : n.determinedFromWithin) (work : external)
+    (genus : reproduced → kind) (work : external)
     (inadequate lack drive : Prop)
     (felt : kind → inadequate → need) (tension : need → lack)
     (impulse : lack → drive) (one : inadequate)
     : n.life ∧ need ∧ drive := by
-  obtain ⟨_,_,l,g⟩ := livingReturn n external reproduced kind assimilation self genus form work
+  have r := assimilation work
+  have l := n.organicResult (self r)
+  have g := genus r
   exact ⟨l,felt g one,impulse (tension (felt g one))⟩
 
 theorem productOfGenus {A : Type} (offspring : A → A → Prop)
@@ -1180,7 +1665,7 @@ theorem signsAndRecovery {O : Type} (affected persists hampers : O → Prop)
 
 theorem generationAndFinitude (n : Nature) (external reproduced kind need : Prop)
     (assimilation : external → reproduced) (self : reproduced → n.returnToSelf)
-    (genus : reproduced → kind) (form : n.determinedFromWithin) (work : external)
+    (genus : reproduced → kind) (work : external)
     (inadequate lack drive : Prop)
     (felt : kind → inadequate → need) (tension : need → lack)
     (impulse : lack → drive) (one : inadequate)
@@ -1188,17 +1673,17 @@ theorem generationAndFinitude (n : Nature) (external reproduced kind need : Prop
     (product : ∀ x y, offspring x y → individual y)
     (development : ∀ y, individual y → transient y)
     (line : Nat → A) (m : Nat)
-    (completed : Prop) (issue : drive ∧ completed → offspring (line 0) (line 1))
+    (completed : Prop) (issue : completed → offspring (line 0) (line 1))
     (further : ∀ k, 0 < k → k < m+1 → offspring (line k) (line (k+1))) :
-    n.life ∧ need ∧ (completed → ∀ k, k < m+1 →
+    n.life ∧ need ∧ drive ∧ (completed → ∀ k, k < m+1 →
       transient (line (k+1)) ∧ individual (line (k+1))) := by
   obtain ⟨l,b,d⟩ := genusInAnother n external reproduced kind need assimilation self
-    genus form work inadequate lack drive felt tension impulse one
-  refine ⟨l,b,fun h => recurringFinitude offspring individual transient product development
+    genus work inadequate lack drive felt tension impulse one
+  refine ⟨l,b,d,fun h => recurringFinitude offspring individual transient product development
     line (m+1) ?_⟩
   intro k t
   cases k with
-  | zero => exact issue ⟨d,h⟩
+  | zero => exact issue h
   | succ i => exact further _ (Nat.zero_lt_succ i) t
 
 
@@ -1216,36 +1701,234 @@ theorem finiteEvenInRecovery {A O : Type}
     (response : ill y → fever → beginning)
     (finite : ∀ t, individual t → ill t → overcome t ∧ succumb t)
     (sign : fever) :
-    beginning ∧ overcome y ∧ succumb y ∧ transient y ∧
-    ¬ (∀ t, overcome t → ¬ transient t) := by
+    beginning ∧ overcome y ∧ succumb y ∧ transient y := by
   obtain ⟨one,ends⟩ := productOfGenus offspring individual transient product development x y born
   obtain ⟨a,b,c⟩ := recoveryBegun affected persists hampers (ill y) fever beginning
     (overcome y) (succumb y) blocks condition w response (finite y one) sign
-  exact ⟨a,b,c,ends,fun cancel => cancel y b ends⟩
+  exact ⟨a,b,c,ends⟩
 
 -- §§313–315
 theorem endsOfMagnetism {Pole : Type} (x y : Pole) (pull push : Pole → Prop)
     (near : pull x) (far : push y) (apart : ∀ p, pull p → ¬ push p) : x ≠ y :=
   fun same => apart x near (same.symm ▸ far)
 
-theorem crystallized (heat dissolution immanent shape spatial : Prop)
-    (undo : heat → dissolution) (total : dissolution → immanent)
-    (immediate : immanent → shape) (together : shape → spatial)
-    (product crystal neutral surface interior : Prop)
-    (asProduct : spatial → product → crystal)
+theorem crystallized (product crystal neutral surface interior : Prop)
+    (asProduct : product → crystal)
     (poles : crystal → neutral) (form : crystal → surface ∧ interior)
-    (warm : heat) (finished : product) :
+    (finished : product) :
     crystal ∧ neutral ∧ surface ∧ interior := by
-  have place := (formInMatter heat dissolution immanent shape spatial undo total
-    immediate together warm).2.2
-  have h := asProduct place finished
+  have h := asProduct finished
   exact ⟨h,poles h,form h⟩
+
+-- §§312–316. Polarity concerns one and the same third body.
+-- "finished" records the passage of an activity into its product.
+structure Formation (Pole : Type) where
+  active : Prop
+  pull : Pole → Prop
+  push : Pole → Prop
+  apart : ∀ p, pull p → ¬ push p
+  pair : active → ∃ x y, pull x ∧ push y
+  finished : Prop
+  crystal : Prop
+  neutral : Prop
+  surface : Prop
+  interior : Prop
+  product : finished → crystal
+  poles : crystal → neutral
+  form : crystal → surface ∧ interior
+  atRest : Pole → Pole → Prop
+  cancelled : ∀ x y, x ≠ y → pull x → push y → neutral → atRest x y
+
+variable {Pole : Type} (g : Formation Pole)
+
+theorem differencesInForm (stage : g.active) :
+    ∃ x y, x ≠ y ∧ g.pull x ∧ g.push y := by
+  obtain ⟨x,y,i,j⟩ := g.pair stage
+  exact ⟨x,y,endsOfMagnetism x y g.pull g.push i j g.apart,i,j⟩
+
+-- §§309–312 Anm. Real shape beyond mere brittleness contains the principle.
+-- The abstract activity's free existence remains an express condition.
+theorem principleOfTheShape (n : Nature)
+    (heat dissolution inner shape spatial beyondBrittle principle free : Prop)
+    (undo : heat → dissolution) (total : dissolution → inner)
+    (immediate : inner → shape) (together : shape → spatial)
+    (determination : inner → n.determinedFromWithin)
+    (hasPrinciple : shape → beyondBrittle → principle)
+    (abstractForm : principle → free → g.active) (w : heat) :
+    n.qualified ∧ n.proceeds .mechanics .physics ∧ spatial ∧
+      (beyondBrittle → principle ∧ (free → ∃ x y, x ≠ y ∧ g.pull x ∧ g.push y)) := by
+  obtain ⟨i,k,p⟩ := formInMatter heat dissolution inner shape spatial undo total
+    immediate together w
+  obtain ⟨m,r⟩ := qualifiedMatter n (determination i)
+  refine ⟨m,r,p,fun realShape => ?_⟩
+  have h := hasPrinciple k realShape
+  exact ⟨h,fun f => differencesInForm g (abstractForm h f)⟩
+
+-- GW 11, 351 n.; GW 9, 97–98; §312 Anm. No assignment of the north
+-- pole to the attracting end for an unspecified third body.
+theorem polesOnOneMagnet {Body : Type} (bearer : Pole → Body)
+    (opposite together : Pole → Pole → Prop)
+    (sides : ∀ x y, x ≠ y → g.pull x → g.push y → opposite x y)
+    (same : ∀ x y, opposite x y → bearer x = bearer y)
+    (middle : ∀ x y, opposite x y → together x y)
+    (a : g.active) :
+    ∃ x y, x ≠ y ∧ opposite x y ∧ bearer x = bearer y ∧ together x y := by
+  obtain ⟨x,y,d,l,r⟩ := differencesInForm g a
+  have rel := sides x y d l r
+  exact ⟨x,y,d,rel,same x y rel,middle x y rel⟩
+
+
+theorem differencesInCrystal (stage : g.active) (result : g.finished) :
+    g.crystal ∧ g.surface ∧ g.interior ∧ ∃ x y, x ≠ y ∧ g.atRest x y := by
+  obtain ⟨x,y,d,i,j⟩ := differencesInForm g stage
+  obtain ⟨k,p,f,l⟩ := crystallized g.finished g.crystal g.neutral
+    g.surface g.interior g.product g.poles g.form result
+  exact ⟨k,f,l,x,y,d,g.cancelled x y d i j p⟩
+
+-- §§316–319. Each property is also a relation to an element.
+theorem bodyAsMedium (result : g.finished)
+    (pure uniform toLight transparent medium : Prop)
+    (homogeneous : g.crystal → g.neutral → g.interior → pure → uniform)
+    (relation : g.crystal → toLight)
+    (clarity : toLight → uniform → transparent ∧ medium)
+    (clean : pure) :
+    toLight ∧ transparent ∧ medium := by
+  obtain ⟨k,p,_,i⟩ := crystallized g.finished g.crystal g.neutral
+    g.surface g.interior g.product g.poles g.form result
+  exact ⟨relation k,clarity (relation k) (homogeneous k p i clean)⟩
+
+theorem twoDeterminationsOfVisibility (transparent medium deviantCore internal visibility double : Prop)
+    (comparison : medium → deviantCore → internal)
+    (place : internal → visibility)
+    (further : transparent → visibility → double) :
+    transparent ∧ medium ∧ deviantCore → internal ∧ double := by
+  rintro ⟨t,m,n⟩
+  have h := comparison m n
+  exact ⟨h,further t (place h)⟩
+
+theorem doubleInCrystal (result : g.finished)
+    (pure uniform toLight transparent medium : Prop)
+    (homogeneous : g.crystal → g.neutral → g.interior → pure → uniform)
+    (relation : g.crystal → toLight)
+    (clarity : toLight → uniform → transparent ∧ medium) (clean : pure)
+    (deviantCore internal visibility double : Prop)
+    (comparison : medium → deviantCore → internal)
+    (place : internal → visibility)
+    (further : transparent → visibility → double) (inner : deviantCore) :
+    internal ∧ double := by
+  obtain ⟨_,t,m⟩ := bodyAsMedium g result pure uniform toLight transparent
+    medium homogeneous relation clarity clean
+  exact twoDeterminationsOfVisibility transparent medium deviantCore internal
+    visibility double comparison place further ⟨t,m,inner⟩
+
+-- §§321–325. First take bodies in relation to the elements, then to one another.
+structure ParticularBody where
+  shaped : Prop
+  particular : Prop
+  properties : Prop
+  smell : Prop
+  taste : Prop
+  air : Prop
+  water : Prop
+  differentiated : shaped → particular
+  held : particular → properties
+  volatilizes : properties → smell → air
+  soluble : properties → taste → water
+  contact : Prop
+  different : Prop
+  separate : Prop
+  tension : Prop
+  light : Prop
+  transfer : properties → contact → different
+  opposed : different → separate → tension
+  manifested : tension → light
+  sinks : Prop
+  flash : Prop
+  concussion : Prop
+  discharge : light → sinks → flash ∧ concussion
+  dependent : Prop
+  whole : Prop
+  chemical : Prop
+  bodily : properties → dependent → whole
+  development : whole → chemical
+
+variable (bdy : ParticularBody)
+
+theorem propertiesTowardsElements (s : bdy.shaped) :
+    bdy.properties ∧ (bdy.smell → bdy.air) ∧ (bdy.taste → bdy.water) := by
+  have p := bdy.held (bdy.differentiated s)
+  exact ⟨p,bdy.volatilizes p,bdy.soluble p⟩
+
+theorem tensionBetweenBodies (s : bdy.shaped) (c : bdy.contact) (i : bdy.separate) :
+    bdy.tension ∧ bdy.light ∧ (bdy.sinks → bdy.flash ∧ bdy.concussion) := by
+  have p := (propertiesTowardsElements bdy s).1
+  have t := bdy.opposed (bdy.transfer p c) i
+  exact ⟨t,bdy.manifested t,bdy.discharge (bdy.manifested t)⟩
+
+theorem processOfTheWhole (s : bdy.shaped) (d : bdy.dependent) :
+    bdy.whole ∧ bdy.chemical := by
+  have w := bdy.bodily (propertiesTowardsElements bdy s).1 d
+  exact ⟨w,bdy.development w⟩
+
+theorem physicsOfForm (result : g.finished)
+    (formed : g.crystal → g.surface → g.interior → bdy.shaped)
+    (c : bdy.contact) (i : bdy.separate) (d : bdy.dependent) :
+    bdy.tension ∧ bdy.light ∧ bdy.whole ∧ bdy.chemical := by
+  obtain ⟨k,_,f,l⟩ := crystallized g.finished g.crystal g.neutral
+    g.surface g.interior g.product g.poles g.form result
+  have s := formed k f l
+  obtain ⟨t,w,_⟩ := tensionBetweenBodies bdy s c i
+  exact ⟨t,w,processOfTheWhole bdy s d⟩
+
+-- §§325, 328–330. Electrical tension comes from §324. A metal, water,
+-- and air enter in §330, as do the conditions for the medium to act.
+theorem tensionInMetals (s : bdy.shaped) (c : bdy.contact) (i : bdy.separate)
+    (metals water air active realized reaction : Prop)
+    (medium : metals → water → air → active)
+    (develop : bdy.tension → active → realized)
+    (transition : realized → reaction)
+    (m : metals) (w : water) (a : air) :
+    bdy.tension ∧ realized ∧ reaction := by
+  have t := (tensionBetweenBodies bdy s c i).1
+  have r := develop t (medium m w a)
+  exact ⟨t,r,transition r⟩
+
+-- Enc. Logic §§200–202, recalled in Nature §328.
+structure Chemical where
+  opposed : Prop
+  process : Prop
+  product : Prop
+  neutral : Prop
+  loses : Prop
+  principle : Prop
+  separable : Prop
+  tension : opposed → process
+  outcome : process → product ∧ neutral
+  suspended : product → neutral → loses
+  lacks : product → neutral → ¬ principle
+  possible : neutral → ¬ principle → separable
+
+variable (z : Chemical)
+theorem neutralProduct (h : z.opposed) :
+    z.product ∧ z.neutral ∧ z.loses ∧ ¬ z.principle ∧ z.separable := by
+  obtain ⟨p,n⟩ := z.outcome (z.tension h)
+  have a := z.lacks p n
+  exact ⟨p,n,z.suspended p n,a,z.possible n a⟩
+
+theorem acidAndAlkali (acid alkali salt : Prop)
+    (difference : acid → alkali → z.opposed)
+    (concrete : acid → alkali → z.product → z.neutral → salt)
+    (a : acid) (b : alkali) :
+    salt ∧ ¬ z.principle ∧ z.separable := by
+  obtain ⟨p,n,_,f,d⟩ := neutralProduct z (difference a b)
+  exact ⟨concrete a b p n,f,d⟩
 
 theorem unionWithSeparation {A : Type} (divides unites towardsUnion moment : A → Prop)
     (withUnion : ∀ x, divides x → unites x)
-    (withSeparation : ∀ x, towardsUnion x → moment x) :
-    ¬ (∃ x, divides x ∧ ¬ unites x) ∧ ¬ (∃ x, towardsUnion x ∧ ¬ moment x) :=
-  ⟨fun ⟨x,d,n⟩ => n (withUnion x d),fun ⟨x,u,n⟩ => n (withSeparation x u)⟩
+    (withSeparation : ∀ x, towardsUnion x → moment x)
+    (r t : A) (d : divides r) (a : towardsUnion t) :
+    unites r ∧ moment t :=
+  ⟨withUnion r d,withSeparation t a⟩
 
 theorem conditionAtAnotherStage {R C : Type} (prior result : R → C → Prop)
     (r : R) (c : C) (initial : prior r c)
@@ -1256,6 +1939,45 @@ theorem conditionAtAnotherStage {R C : Type} (prior result : R → C → Prop)
   have p := chemicalRoles prior result r t c initial h derived
   exact ⟨⟨t,Ne.symm p.1,h⟩,p.2⟩
 
+-- §329: one and the same neutral body in two particular processes.
+structure Reaction (R C : Type) where
+  prior : R → C → Prop
+  result : R → C → Prop
+  derived : ∀ i x, result i x → ¬ prior i x
+  divides : R → Prop
+  unites : R → Prop
+  towardsUnion : R → Prop
+  moment : R → Prop
+  withUnion : ∀ x, divides x → unites x
+  withSeparation : ∀ x, towardsUnion x → moment x
+
+variable {Run Substance : Type} (y : Reaction Run Substance)
+
+theorem formationAndExchange (r t : Run) (c : Substance)
+    (acid alkali salt : Prop) (difference : acid → alkali → z.opposed)
+    (concrete : acid → alkali → z.product → z.neutral → salt)
+    (a : acid) (b : alkali)
+    (formation : salt → y.result t c ∧ y.towardsUnion t)
+    (second : y.prior r c)
+    (affinity water : Prop) (w : water) (pair : affinity)
+    (cleavage : y.prior r c → z.separable → water → affinity → y.divides r) :
+    t ≠ r ∧ y.unites r ∧ y.moment t ∧ ¬ ∃ fixed : Substance → Prop,
+      ∀ i, y.prior i c ↔ fixed c := by
+  obtain ⟨s,_,k⟩ := acidAndAlkali z acid alkali salt difference concrete a b
+  obtain ⟨made,toward⟩ := formation s
+  obtain ⟨diff,dep⟩ := chemicalRoles y.prior y.result r t c second made y.derived
+  obtain ⟨mix,sep⟩ := unionWithSeparation y.divides y.unites y.towardsUnion y.moment
+    y.withUnion y.withSeparation r t (cleavage second k w pair) toward
+  exact ⟨diff.symm,mix,sep,dep⟩
+
+-- §329 and §335. The next process does not start up of itself.
+theorem finiteChemism (chemical immediate external finished restarts : Prop)
+    (bodies : chemical → immediate)
+    (conditions : immediate → external)
+    (diesOut : external → finished → ¬ restarts) :
+    chemical → external ∧ (finished → ¬ restarts) :=
+  fun h => ⟨conditions (bodies h),diesOut (conditions (bodies h))⟩
+
 -- §§363–366
 theorem assimilationOfFood (assimilation unity mechanical chemical external : Prop)
     (turn : assimilation → unity) (outside : mechanical ∨ chemical → external)
@@ -1264,12 +1986,12 @@ theorem assimilationOfFood (assimilation unity mechanical chemical external : Pr
   fun a => ⟨turn a,fun m => lack (outside (.inl m)) (turn a),
     fun c => lack (outside (.inr c)) (turn a)⟩
 
-theorem digestiveMediation (assimilation direct mediated digestion water fire : Prop)
-    (moments : assimilation → direct ∧ mediated)
+theorem digestiveMediation (assimilation higher direct mediated digestion water fire : Prop)
+    (moments : assimilation → direct ∧ (higher → mediated))
     (process : mediated → digestion) (forms : digestion → water ∧ fire)
-    (a : assimilation) : direct ∧ digestion ∧ water ∧ fire := by
+    (a : assimilation) (s : higher) : direct ∧ digestion ∧ water ∧ fire := by
   obtain ⟨d,h⟩ := moments a
-  have g := process h
+  have g := process (h s)
   exact ⟨d,g,forms g⟩
 
 theorem animalReturns (engagement conflict overcome discharge reproduced : Prop)
@@ -1290,6 +2012,140 @@ theorem lifeFromReproduction (n : Nature)
   exact ⟨(back work).2.1,livingReturn n engagement reproduced kind
     (fun h => (back h).2.2) self genus form work⟩
 
+-- §§329, 335, 362–363. The chemical characterization is applied to
+-- assimilation itself. Mechanical acquisition can still precede it.
+theorem unityOfAssimilation (assimilation unity mechanical chemical immediate
+    external : Prop)
+    (turn : assimilation → unity)
+    (apart : mechanical → external)
+    (bodies : chemical → immediate)
+    (conditions : immediate → external)
+    (lack : external → ¬ unity)
+    (a : assimilation) :
+    unity ∧ ¬ mechanical ∧ ¬ chemical :=
+  assimilationOfFood assimilation unity mechanical chemical external turn
+    (fun cases => cases.elim apart (fun h => conditions (bodies h)))
+    lack a
+
+-- §§364–365 with Enc. Logic §§208–209. "asMeans" and "second" mark
+-- the positions to which the author refers the actions.
+structure Feeding where
+  assimilation : Prop
+  higher : Prop
+  direct : Prop
+  mediated : Prop
+  digestion : Prop
+  water : Prop
+  fire : Prop
+  moments : assimilation → direct ∧ (higher → mediated)
+  process : mediated → digestion
+  forms : digestion → water ∧ fire
+  asMeans : Prop
+  second : Prop
+  correspond : direct → asMeans
+  engagement : Prop
+  conflict : Prop
+  overcome : Prop
+  discharge : Prop
+  reproduced : Prop
+  outward : digestion → engagement
+  activity : engagement → second
+  itself : engagement → conflict
+  negate : conflict → overcome
+  two : overcome → discharge ∧ reproduced
+
+variable (feed : Feeding)
+theorem livingMeans (a : feed.assimilation) (h : feed.higher) :
+    feed.asMeans ∧ feed.digestion ∧ feed.water ∧ feed.fire ∧ feed.engagement ∧ feed.second := by
+  obtain ⟨d,m,w,f⟩ := digestiveMediation feed.assimilation feed.higher feed.direct
+    feed.mediated feed.digestion feed.water feed.fire feed.moments feed.process feed.forms a h
+  exact ⟨feed.correspond d,m,w,f,feed.outward m,feed.activity (feed.outward m)⟩
+
+theorem outwardActivityAsObject (a : feed.assimilation) (h : feed.higher) :
+    feed.asMeans ∧ feed.engagement ∧ feed.conflict ∧ feed.discharge ∧ feed.reproduced := by
+  obtain ⟨u,_,_,_,e,_⟩ := livingMeans feed a h
+  exact ⟨u,e,animalReturns feed.engagement feed.conflict feed.overcome feed.discharge
+    feed.reproduced feed.itself feed.negate feed.two e⟩
+
+-- §§336–337 specify return to the beginning in the developed process.
+-- Here §365 supplies just that return for the animal's assimilation.
+theorem unityInTheReturn (n : Nature) (a : feed.assimilation) (h : feed.higher)
+    (self : feed.reproduced → n.returnToSelf)
+    (unity mechanical chemical immediate external : Prop)
+    (subjective : n.returnToSelf → unity)
+    (apart : mechanical → external)
+    (bodies : chemical → immediate)
+    (conditions : immediate → external)
+    (lack : external → ¬ unity) :
+    n.life ∧ unity ∧ ¬ mechanical ∧ ¬ chemical := by
+  have back : feed.assimilation → n.returnToSelf :=
+    fun x => self (outwardActivityAsObject feed x h).2.2.2.2
+  exact ⟨n.organicResult (back a),
+    unityOfAssimilation feed.assimilation unity mechanical chemical immediate external
+      (fun x => subjective (back x)) apart bodies conditions lack a⟩
+
+
+theorem chyleAndBlood (a : feed.assimilation) (h : feed.higher)
+    (chyle duct blood : Prop)
+    (product : feed.digestion → chyle)
+    (receives : chyle → duct) (passes : duct → blood) :
+    chyle ∧ duct ∧ blood := by
+  have d := feed.process ((feed.moments a).2 h)
+  have l := product d
+  exact ⟨l,receives l,passes (receives l)⟩
+
+-- §365 Anm. The comparison concerns the product alone.
+theorem lymphInBothProcesses {Matter : Type} (a : feed.assimilation) (h : feed.higher)
+    (chyle lymph : Matter) (madeDigestively madeDirectly : Matter → Prop)
+    (duct blood : Prop)
+    (product : feed.digestion → madeDigestively chyle)
+    (receives : madeDigestively chyle → duct) (passes : duct → blood)
+    (same : chyle = lymph) (immediate : feed.direct → madeDirectly lymph) :
+    madeDigestively chyle ∧ madeDirectly chyle ∧ blood := by
+  obtain ⟨g,_,b⟩ := chyleAndBlood feed a h (madeDigestively chyle) duct blood
+    product receives passes
+  exact ⟨g,same.symm ▸ immediate (feed.moments a).1,b⟩
+
+-- §354 b-c. The source of nourishment is the circulating blood.
+theorem nourishmentOfMembers {O : Type} (member : O → Prop)
+    (linked : O → OrganicSystem → Prop)
+    (penetration : ∀ x, member x → ∀ m, linked x (realised m))
+    (a : feed.assimilation) (h : feed.higher)
+    (chyle duct blood : Prop)
+    (product : feed.digestion → chyle)
+    (receives : chyle → duct) (passes : duct → blood)
+    (circulating : Prop) (flow : circulating)
+    (draws : O → Prop)
+    (nourishes : ∀ x, member x → linked x .blood → circulating → draws x) :
+    blood ∧ ∀ x, member x → linked x .digestion ∧ draws x := by
+  have linkedTo := systemsInEachPart member linked penetration
+  have entry := (chyleAndBlood feed a h chyle duct blood product receives passes).2.2
+  exact ⟨entry,fun x m => ⟨linkedTo x m .digestion,nourishes x m (linkedTo x m .blood) flow⟩⟩
+
+-- Logic §§217–220 and Nature §§352, 363, 365–366. The second
+-- process concerns external objectivity. Its result in §365 has
+-- the form of the first. The same individual occurs in both.
+theorem reproductionOfTheIndividual (n : Nature)
+    (a : feed.assimilation) (h : feed.higher)
+    (self : feed.reproduced → n.returnToSelf) (form : n.determinedFromWithin)
+    (unity mechanical chemical immediate external : Prop)
+    (subjective : n.returnToSelf → unity)
+    (apart : mechanical → external)
+    (bodies : chemical → immediate) (conditions : immediate → external)
+    (lack : external → ¬ unity)
+    (first kind : Prop)
+    (back : feed.reproduced → first)
+    (asGenus : first → feed.assimilation ∧ unity → kind) :
+    ¬ mechanical ∧ ¬ chemical ∧ feed.discharge ∧
+      n.proceeds .mechanics .physics ∧ n.proceeds .physics .organics ∧
+      n.life ∧ kind := by
+  obtain ⟨_,u,m,c⟩ := unityInTheReturn feed n a h self unity mechanical chemical immediate
+    external subjective apart bodies conditions lack
+  have genus : feed.reproduced → kind := fun r => asGenus (back r) ⟨a,u⟩
+  have e := (livingMeans feed a h).2.2.2.2.1
+  exact ⟨m,c,lifeFromReproduction n feed.engagement feed.conflict feed.overcome feed.discharge
+    feed.reproduced kind feed.itself feed.negate feed.two self genus form e⟩
+
 -- §§376, 381, 575–576. The middle of the first syllogism is
 -- presupposed by spirit in the second.
 
@@ -1303,5 +2159,16 @@ theorem natureAndSpirit (f : Figures Y) (account : Y → Nature)
   obtain ⟨a,b,l⟩ := stagesOfNature (account f.nature) form process
   obtain ⟨j,h,k⟩ := spiritualReflection f
   exact ⟨f.nature,j,a,b,l,h,k⟩
+
+theorem assimilationInTheMiddle (f : Figures Y) (account : Y → Nature)
+    (a : feed.assimilation) (h : feed.higher)
+    (form : (account f.nature).determinedFromWithin)
+    (self : feed.reproduced → (account f.nature).returnToSelf) :
+    ∃ y, f.joins f.logic y f.spirit ∧
+      (account y).proceeds .mechanics .physics ∧
+      (account y).proceeds .physics .organics ∧ (account y).life ∧
+      f.presupposes f.spirit y ∧ f.joins y f.spirit f.logic := by
+  have r := (outwardActivityAsObject feed a h).2.2.2.2
+  exact natureAndSpirit f account form (self r)
 
 end Synthesis.Hegel

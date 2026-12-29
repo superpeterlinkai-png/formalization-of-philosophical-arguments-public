@@ -48,13 +48,14 @@ theorem twoAndFive {change elements interact life : Prop}
 theorem standardForHumanLife {move distinguish affairs still fix centre standard accord : Prop}
     (stir : move → distinguish ∧ affairs) (quietly : W → still)
     (root : W → V ∧ D) (light : V → M) (reach : M → T)
-    (fair : D → G) (extend : G → P) (near : (M ∧ T) ∧ (G ∧ P) → N)
+    (fair : D → G) (extend : G → P)
     (setStandard : fix ∧ centre → standard) (joinHeaven : standard → accord) :
     move ∧ W ∧ fix ∧ centre → distinguish ∧ affairs ∧ still ∧ (M ∧ T) ∧ (G ∧ P) ∧
       standard ∧ accord := by
   rintro ⟨m,w,f⟩
   obtain ⟨d,s⟩ := stir m
-  obtain ⟨b,c,_⟩ := approaching root light reach fair extend near w
+  have b := inStillness root light reach w
+  have c := inAction root fair extend w
   exact ⟨d,s,quietly w,b,c,setStandard f,joinHeaven (setStandard f)⟩
 
 theorem returnFromError {turn free honest : Prop}
@@ -67,13 +68,12 @@ theorem personAndHousehold {turn free honest root model harmony : Prop}
     turn → (root ∧ model ↔ harmony) := fun h =>
   ⟨fun p => kin.mp p.2,fun k => ⟨trueRoot (returnFromError back sincere h).2,kin.mpr k⟩⟩
 
-/- Zhang Zai, Zhengmeng, Taihe. The index marks succession only. -/
 theorem kinAndTheirRoles {turn free honest root model harmony : Prop}
     (back : turn → free) (sincere : free → honest)
-    (trueRoot : honest → root) (kin : model ↔ harmony)
+    (trueRoot : honest → root) (kin : model → harmony)
     (due : Fin 3 → Prop) (order : harmony → ∀ i, due i) :
     turn ∧ model → root ∧ ∀ i, due i :=
-  fun h => ⟨((personAndHousehold back sincere trueRoot kin h.1).mpr (kin.mp h.2)).1,order (kin.mp h.2)⟩
+  fun h => ⟨trueRoot (returnFromError back sincere h.1).2,order (kin h.2)⟩
 
 theorem makingMusic {rule peace minds music reach sky things gods beasts : Prop}
     (base : rule ∧ peace → minds) (declare : minds ∧ music → reach)
@@ -109,23 +109,22 @@ theorem autumnAndRestraint {growth autumn excess strife restrain ruin : Prop}
   ⟨fun h => Classical.byContradiction fun n => h.2 (season ⟨h.1,n⟩),
    fun h => Classical.byContradiction fun n => h.2 (harm ⟨h.1,n⟩)⟩
 
-theorem inChargeOfJustice {growth autumn excess strife restrain ruin
+theorem inChargeOfJustice {strife restrain ruin
     middle clear decide govern : Prop}
-    (season : growth ∧ ¬ autumn → excess) (harm : strife ∧ ¬ restrain → ruin)
+    (harm : strife ∧ ¬ restrain → ruin)
     (need : ¬ (middle ∧ clear ∧ decide) → ¬ govern) :
     strife ∧ ¬ ruin ∧ govern → restrain ∧ middle ∧ clear ∧ decide :=
-  fun h => ⟨(autumnAndRestraint season harm).2 ⟨h.1,h.2.1⟩,
+  fun h => ⟨Classical.byContradiction fun n => h.2.1 (harm ⟨h.1,n⟩),
     Classical.byContradiction fun n => need n h.2.2⟩
 
 theorem aTeacherAndTheCourt {ask instruct school people court peace : Prop}
-    (root : W → V ∧ D) (light : V → M) (reach : M → T)
+    (root : W → V ∧ D) (light : V → M)
     (teach : M ∧ ask ∧ instruct → school) (more : school → people)
-    (right : people → court) (order : court → peace) :
+    (right : people → court ∧ peace) :
     W ∧ ask ∧ instruct → school ∧ people ∧ court ∧ peace := by
   rintro ⟨w,h,e⟩
-  have s := teach ⟨(inStillness root light reach w).1,h,e⟩
-  have c := right (more s)
-  exact ⟨s,more s,c,order c⟩
+  have s := teach ⟨light (root w).1,h,e⟩
+  exact ⟨s,more s,right (more s)⟩
 
 theorem propagationOfTeaching {fine love spread worthy learn shame teachable : Prop}
     (read : fine → love) (pass : love → spread) (study : spread ∧ worthy → learn)
@@ -147,15 +146,15 @@ theorem atThePointOfReturn {turn free honest right doubt : Prop}
   have h := (returnFromError back sincere t).2
   exact ⟨h,(upright h).1,clear (upright h).2⟩
 
-theorem lookingIntoTheCase {growth autumn excess strife restrain ruin
+theorem lookingIntoTheCase {strife restrain ruin
     middle clear decide govern doubt : Prop}
-    (season : growth ∧ ¬ autumn → excess) (harm : strife ∧ ¬ restrain → ruin)
+    (harm : strife ∧ ¬ restrain → ruin)
     (need : ¬ (middle ∧ clear ∧ decide) → ¬ govern)
     (short : ¬ clear → doubt) (certain : clear → ¬ doubt) :
     (strife ∧ ¬ ruin ∧ govern → restrain ∧ middle ∧ decide ∧ ¬ doubt) ∧ (¬ doubt → clear) := by
   refine ⟨?_,fun n => Classical.byContradiction fun c => n (short c)⟩
   intro h
-  obtain ⟨a,b,c,d⟩ := inChargeOfJustice season harm need h
+  obtain ⟨a,b,c,d⟩ := inChargeOfJustice harm need h
   exact ⟨a,b,d,certain c⟩
 
 theorem studyWithOthers {fine love spread worthy learn shame teachable
@@ -171,40 +170,40 @@ theorem studyWithOthers {fine love spread worthy learn shame teachable
 theorem actingAfterDeliberation {Act : Type} (move formed between incipient fine obscure : Act → Prop)
     (first : ∀ x, move x ∧ ¬ formed x ∧ between x → incipient x)
     (minute : ∀ x, incipient x → fine x) (hidden : ∀ x, fine x → obscure x)
-    (x : Act) {think grasp wrong extreme shame harm : Prop}
-    (need : ¬ think → ¬ grasp) (loss : wrong → shame) (further : wrong ∧ extreme → harm) :
-    move x ∧ ¬ formed x ∧ between x ∧ grasp →
-    incipient x ∧ obscure x ∧ think ∧ (wrong ∧ extreme → shame ∧ harm) := by
-  rintro ⟨d,n,i,q⟩
-  obtain ⟨j,u⟩ := atTheFirstStir move formed between incipient fine obscure first minute hidden x ⟨d,n,i⟩
-  exact ⟨j,u,Classical.byContradiction fun a => need a q,fun h => ⟨loss h.1,further h⟩⟩
+    (x : Act) {think grasp : Prop}
+    (need : ¬ think → ¬ grasp) :
+    move x ∧ ¬ formed x ∧ between x →
+    incipient x ∧ obscure x ∧ (grasp → think) := by
+  intro start
+  obtain ⟨j,u⟩ := atTheFirstStir move formed between incipient fine obscure first minute hidden x start
+  exact ⟨j,u,fun q => Classical.byContradiction fun a => need a q⟩
 
-theorem doubtInAnOffice {growth autumn excess strife restrain ruin middle decide govern doubt : Prop}
-    (root : W → V ∧ D) (light : V → M) (reach : M → T) (clear : M → ¬ doubt)
-    (season : growth ∧ ¬ autumn → excess) (harm : strife ∧ ¬ restrain → ruin)
+theorem doubtInAnOffice {strife restrain ruin middle decide govern doubt : Prop}
+    (light : V → M) (reach : M → T) (clear : M → ¬ doubt)
+    (harm : strife ∧ ¬ restrain → ruin)
     (need : ¬ (middle ∧ M ∧ decide) → ¬ govern) :
     (strife ∧ ¬ ruin ∧ govern → restrain ∧ T ∧ ¬ doubt) ∧ (doubt → ¬ V ∧ ¬ govern) := by
   constructor
   · intro h
-    obtain ⟨r,_,m,_⟩ := inChargeOfJustice season harm need h
+    obtain ⟨r,_,m,_⟩ := inChargeOfJustice harm need h
     exact ⟨r,reach m,clear m⟩
   · intro q
-    have n := (clarityWithoutDoubt root light reach clear).2 q
+    have n : ¬ M := fun m => clear m q
     exact ⟨fun v => n (light v),need (fun h => n h.2.1)⟩
 
 theorem teachingByTheWrittenWord {fine love spread worthy learn shame teachable
     ask instruct school people court peace attain : Prop}
     (read : fine → love) (pass : love → spread) (study : spread ∧ worthy → learn)
     (ready : shame → teachable)
-    (root : W → V ∧ D) (light : V → M) (reach : M → T)
+    (root : W → V ∧ D) (light : V → M)
     (teach : M ∧ ask ∧ instruct → school) (more : school → people)
-    (right : people → court) (order : court → peace)
+    (right : people → court ∧ peace)
     (fromText : learn ∧ attain → instruct) :
     fine ∧ worthy ∧ shame ∧ W ∧ ask →
     learn ∧ teachable ∧ (attain → school ∧ people ∧ court ∧ peace) := by
   rintro ⟨f,v,s,w,h⟩
   obtain ⟨_,l,c⟩ := propagationOfTeaching read pass study ready ⟨f,v,s⟩
-  exact ⟨l,c,fun j => aTeacherAndTheCourt root light reach teach more right order
+  exact ⟨l,c,fun j => aTeacherAndTheCourt root light teach more right
     ⟨w,h,fromText ⟨l,j⟩⟩⟩
 
 theorem reachingTheMinute {allOpen minute think wise : Prop}
@@ -216,31 +215,26 @@ theorem reachingTheMinute {allOpen minute think wise : Prop}
 theorem seeingTheBeginning {Act : Type} (move formed between incipient fine obscure : Act → Prop)
     (first : ∀ x, move x ∧ ¬ formed x ∧ between x → incipient x)
     (minute : ∀ x, incipient x → fine x) (hidden : ∀ x, fine x → obscure x)
-    (x : Act) {think grasp wrong extreme shame harm allOpen wise : Prop}
-    (need : ¬ think → ¬ grasp) (loss : wrong → shame) (further : wrong ∧ extreme → harm)
-    (through : allOpen → grasp) (light : ¬ wise → ¬ allOpen)
+    (x : Act) {think grasp allOpen wise : Prop}
+    (need : ¬ think → ¬ grasp) (through : allOpen → grasp) (light : ¬ wise → ¬ allOpen)
     (a : move x ∧ ¬ formed x ∧ between x ∧ allOpen) :
-    incipient x ∧ obscure x ∧ think ∧ wise := by
-  obtain ⟨q,_,w⟩ := reachingTheMinute through need light a.2.2.2
-  obtain ⟨i,g,t,_⟩ := actingAfterDeliberation move formed between incipient fine obscure first
-    minute hidden x need loss further ⟨a.1,a.2.1,a.2.2.1,q⟩
-  exact ⟨i,g,t,w⟩
+    incipient x ∧ obscure x ∧ grasp ∧ think ∧ wise := by
+  obtain ⟨i,g⟩ := atTheFirstStir move formed between incipient fine obscure first
+    minute hidden x ⟨a.1,a.2.1,a.2.2.1⟩
+  exact ⟨i,g,reachingTheMinute through need light a.2.2.2⟩
 
-theorem theWorkOfTheSage {Act : Type} (move formed between incipient fine obscure : Act → Prop)
+theorem theWorkOfTheSage {Act : Type} (move formed between incipient : Act → Prop)
     (first : ∀ x, move x ∧ ¬ formed x ∧ between x → incipient x)
-    (minute : ∀ x, incipient x → fine x) (hidden : ∀ x, fine x → obscure x)
-    (x : Act) {think grasp wrong extreme shame harm allOpen wise base sage honest doubt : Prop}
-    (need : ¬ think → ¬ grasp) (loss : wrong → shame) (further : wrong ∧ extreme → harm)
-    (through : allOpen → grasp) (light : ¬ wise → ¬ allOpen)
+    (x : Act) {think grasp allOpen base sage honest doubt : Prop}
+    (need : ¬ think → ¬ grasp)
+    (through : allOpen → grasp)
     (mark : base ∧ allOpen → sage) (sincere : sage → honest)
     (bright : honest → M) (clear : M → ¬ doubt) :
     base ∧ allOpen ∧ move x ∧ ¬ formed x ∧ between x →
     honest ∧ ¬ doubt ∧ incipient x ∧ think := by
   rintro ⟨b,u,a,f,i⟩
   have h := sincere (mark ⟨b,u⟩)
-  have z := seeingTheBeginning move formed between incipient fine obscure first minute hidden x
-    need loss further through light ⟨a,f,i,u⟩
-  exact ⟨h,clear (bright h),z.1,z.2.2.1⟩
+  exact ⟨h,clear (bright h),first x ⟨a,f,i⟩,Classical.byContradiction fun n => need n (through u)⟩
 
 theorem learningFromYan {surpass reach short sage honest worthy name : Prop}
     (more : surpass → sage) (sincere : sage → honest)
@@ -248,17 +242,63 @@ theorem learningFromYan {surpass reach short sage honest worthy name : Prop}
     (surpass → sage ∧ honest) ∧ (reach ∨ short → worthy ∨ name) :=
   ⟨fun h => ⟨more h,sincere (more h)⟩,fun h => h.imp equal less⟩
 
-theorem learningAndIllumination {surpass reach short sage honest worthy name doubt : Prop}
+theorem learningAndIllumination {surpass sage honest doubt : Prop}
     (more : surpass → sage) (sincere : sage → honest)
-    (equal : reach → worthy) (less : short → name)
     (root : W → V ∧ D) (light : V → M) (openUp : M → T) (clear : M → ¬ doubt)
     (bright : honest → M) : surpass ∨ W → T ∧ ¬ doubt := by
   intro h
   rcases h with p|w
-  · have m := bright ((learningFromYan more sincere equal less).1 p).2
+  · have m := bright (sincere (more p))
     exact ⟨openUp m,clear m⟩
   · exact (clarityWithoutDoubt root light openUp clear).1 w
 
+theorem theBeginningOfTheFive {Act : Type}
+    (move formed between incipient fine obscure stirred : Act → Prop)
+    (first : ∀ x, move x ∧ ¬ formed x ∧ between x → incipient x)
+    (minute : ∀ x, incipient x → fine x) (hidden : ∀ x, fine x → obscure x)
+    (x : Act) {think grasp : Prop} (need : ¬ think → ¬ grasp)
+    (identify : stirred x → move x ∧ ¬ formed x ∧ between x) :
+    stirred x → incipient x ∧ obscure x ∧ (grasp → think) :=
+  fun h => actingAfterDeliberation move formed between incipient fine obscure first minute hidden x
+    need (identify h)
+
+theorem dangerInActing {wrong extreme shame harm : Prop}
+    (loss : wrong → shame) (further : wrong ∧ extreme → harm) :
+    wrong → shame ∧ (extreme → harm) :=
+  fun h => ⟨loss h,fun e => further ⟨h,e⟩⟩
+
+theorem continualCorrection {continues checks follows revises shame teachable : Prop}
+    (needs : continues → checks ∧ follows ∧ revises)
+    (prior : revises → shame) (learn : shame → teachable) :
+    continues → checks ∧ follows ∧ revises ∧ shame ∧ teachable := by
+  intro c
+  obtain ⟨p,t,g⟩ := needs c
+  exact ⟨p,t,g,prior g,learn (prior g)⟩
+
+theorem correctingTheMovement {turn revises gentleman free honest root : Prop}
+    (change : turn → revises) (rank : revises → gentleman)
+    (back : turn → free) (sincere : free → honest) (right : honest → root) :
+    turn → gentleman ∧ free ∧ root := by
+  intro h
+  obtain ⟨f,s⟩ := returnFromError back sincere h
+  exact ⟨rank (change h),f,right s⟩
+
+theorem yanAtEase {sees forgets calm content : Prop}
+    (less : sees → forgets) (peace : sees → calm) (enough : calm → content) :
+    sees → forgets ∧ content :=
+  fun g => ⟨less g,enough (peace g)⟩
+
+theorem yanInPoverty {sees forgets calm content alike changed next : Prop}
+    (less : sees → forgets) (peace : sees → calm) (enough : calm → content)
+    (same : content → alike) (transform : alike → changed) (rank : changed → next) :
+    sees → forgets ∧ alike ∧ changed ∧ next := by
+  intro g
+  obtain ⟨f,s⟩ := yanAtEase less peace enough g
+  have u := same s
+  have c := transform u
+  exact ⟨f,u,c,rank c⟩
+
+/- Zhang Zai, Zhengmeng, Taihe. The index marks succession only. -/
 structure Taihe where
   qi : Nat → Prop
   things : Nat → Prop
@@ -346,8 +386,7 @@ theorem bodyInBoth (body : Nat → Prop) (inForm : ∀ j, z.things j → body j)
     (spread : ∀ k, z.dispersed k → body k) (i : Nat) :
     z.qi i → ∃ j k, i < j ∧ j < k ∧ body j ∧ body k ∧ z.dispersed k := by
   intro q
-  obtain ⟨j,h,g⟩ := z.gather i q
-  obtain ⟨k,f,d⟩ := z.scatter j g
+  obtain ⟨j,k,h,g,f,d⟩ := fromGathering z i q
   exact ⟨j,k,h,f,inForm j g,spread k d,d⟩
 
 theorem kinInDistress {Person : Type} (kin vulnerable alone : Person → Prop)
@@ -358,15 +397,15 @@ theorem kinInDistress {Person : Type} (kin vulnerable alone : Person → Prop)
     fun x h => ⟨family x,condition x h⟩
   exact ⟨included,fun ⟨x,h,n⟩ => n (included x h)⟩
 
-theorem temperamentAndForm (showing : ∀ j, z.things j → z.visible j)
-    (i : Nat) (start : z.qi i) (disposition hasForm : Nat → Prop)
+theorem temperamentAndForm (i : Nat) (start : z.qi i) (disposition hasForm : Nat → Prop)
     (formed : ∀ t, disposition t → hasForm t)
     (formless : ∀ t, z.dispersed t → ¬ hasForm t)
     (embodied : ∀ t, z.things t → hasForm t) :
     ∀ n, ∃ k j, i + n < k ∧ (z.dispersed k ∧ z.qi k ∧ ¬ z.visible k) ∧
       ¬ hasForm k ∧ ¬ disposition k ∧ k < j ∧ hasForm j := by
   intro n
-  obtain ⟨k,j,b,d,r,g,_⟩ := visibleAgain z showing i start n
+  obtain ⟨k,b,d⟩ := alwaysFurther z i start n
+  obtain ⟨j,r,g⟩ := z.gather k d.2.1
   have noForm := formless k d.1
   exact ⟨k,j,b,d,noForm,fun h => noForm (formed k h),r,embodied j g⟩
 
@@ -435,30 +474,28 @@ theorem knowingAndUsing {subtle ready effective secure nourish notice know full 
   obtain ⟨e,s,d⟩ := preparedForAction prepare applyWell settle sustain h
   exact ⟨both ⟨clear n,e⟩,s,d⟩
 
-theorem fulfillingTheNatureOfOthers {balanced restored present fulfilled heavenly birth death
+theorem fulfillingTheNatureOfOthers {balanced fulfilled birth death
     sincere understand nature mandate others : Prop}
-    (back : balanced → restored) (kept : restored → present)
-    (whole : balanced → fulfilled ∧ heavenly)
+    (whole : balanced → fulfilled)
     (born : fulfilled → birth) (dying : birth → death)
     (light : sincere ∧ fulfilled → understand)
     (both : understand ∧ fulfilled → nature ∧ mandate)
     (extend : fulfilled → others) :
     balanced → fulfilled ∧ others ∧ birth ∧ death ∧ (sincere → understand ∧ nature ∧ mandate) := by
   intro h
-  have f := (returnToBalance back kept whole h).2.1
-  obtain ⟨_,b,d⟩ := lifeAndDeath back kept whole born dying h
-  exact ⟨f,extend f,b,d,fun c => (natureAndPrinciples back kept whole light both ⟨h,c⟩).2⟩
+  have f := whole h
+  have b := born f
+  exact ⟨f,extend f,b,dying b,fun c => ⟨light ⟨c,f⟩,both ⟨light ⟨c,f⟩,f⟩⟩⟩
 
-theorem seeingAllAsOnesOwn {balanced restored present fulfilled heavenly sage free : Prop}
-    (back : balanced → restored) (kept : restored → present)
-    (whole : balanced → fulfilled ∧ heavenly)
+theorem seeingAllAsOnesOwn {balanced fulfilled sage free : Prop}
+    (whole : balanced → fulfilled)
     {Person Thing : Type} (p : Person → Thing) (own : Thing → Prop)
     (kin vulnerable alone : Person → Prop)
     (family : ∀ x, kin x) (condition : ∀ x, vulnerable x → alone x)
     (see : sage ∧ fulfilled ∧ free → ∀ y, own y) :
     balanced ∧ sage ∧ free → ∀ x, vulnerable x → kin x ∧ alone x ∧ own (p x) := by
   rintro ⟨b,s,f⟩ x v
-  have h := (returnToBalance back kept whole b).2.1
+  have h := whole b
   obtain ⟨k,a⟩ := (kinInDistress kin vulnerable alone family condition).1 x v
   exact ⟨k,a,see ⟨s,h,f⟩ (p x)⟩
 
@@ -501,16 +538,16 @@ theorem seekingTheChange {seek outside discover see : Prop}
   fun h => Classical.byContradiction fun n => h.elim (loss n).2.1 (loss n).2.2
 
 theorem inquiryAfterFulfilment {balanced restored present fulfilled heavenly
-    sincere understand nature mandate seek outside discover see : Prop}
+    sincere understand seek outside discover see : Prop}
     (back : balanced → restored) (kept : restored → present)
     (whole : balanced → fulfilled ∧ heavenly)
     (light : sincere ∧ fulfilled → understand)
-    (both : understand ∧ fulfilled → nature ∧ mandate)
     (loss : ¬ seek → outside ∧ ¬ discover ∧ ¬ see)
     (actual : understand → discover) :
     balanced ∧ sincere → present ∧ understand ∧ seek := by
   intro h
-  obtain ⟨p,u,_⟩ := natureAndPrinciples back kept whole light both h
+  obtain ⟨p,f,_⟩ := returnToBalance back kept whole h.1
+  have u := light ⟨h.2,f⟩
   exact ⟨p,u,seekingTheChange loss (.inl (actual u))⟩
 
 theorem stillLearningAfterCompletion {Person : Type} (c : Person)
@@ -527,21 +564,20 @@ theorem theSageAtEase {Y : Type} (knows byRite owns : Y → Prop)
     {completed lasting right constant fitting ready calm : Prop}
     (keep : completed → lasting) (out : lasting → right) (persist : completed → constant)
     (ease : completed → fitting ∧ ready) (steady : completed → calm)
-    {balanced restored present fulfilled heavenly sage free : Prop}
-    (sageAtEase : fitting ∧ ready ∧ calm → sage)
-    (back : balanced → restored) (kept : restored → present)
-    (whole : balanced → fulfilled ∧ heavenly)
+    {balanced fulfilled sage free : Prop}
+    (sageAtEase : completed → sage)
+    (whole : balanced → fulfilled)
     {Person Thing : Type} (p : Person → Thing) (own : Thing → Prop)
     (kin vulnerable alone : Person → Prop)
     (family : ∀ y, kin y) (condition : ∀ y, vulnerable y → alone y)
     (see : sage ∧ fulfilled ∧ free → ∀ y, own y) :
-    knows x ∧ owns x ∧ completed → byRite x ∧ right ∧ sage ∧
+    knows x ∧ owns x ∧ completed → byRite x ∧ right ∧ constant ∧ fitting ∧ ready ∧ calm ∧ sage ∧
       (balanced ∧ free → ∀ y, vulnerable y → kin y ∧ alone y ∧ own (p y)) := by
   rintro ⟨k,h,c⟩
   obtain ⟨b,g⟩ := continuityOfConduct knows byRite owns lack x keep out persist ease ⟨k,h⟩
-  obtain ⟨r,_,m,n⟩ := g c
-  have s := sageAtEase ⟨m,n,steady c⟩
-  exact ⟨b,r,s,fun u => seeingAllAsOnesOwn back kept whole p own kin vulnerable alone
+  obtain ⟨r,t,m,n⟩ := g c
+  have s := sageAtEase c
+  exact ⟨b,r,t,m,n,steady c,s,fun u => seeingAllAsOnesOwn whole p own kin vulnerable alone
     family condition see ⟨u.1,s,u.2⟩⟩
 
 inductive Three where
@@ -563,15 +599,14 @@ theorem respondingToTheTime (paired way root : Three → Prop)
     (knows → ∀ x, way x ∧ root x) ∧ (visible → ¬ broken) :=
   ⟨fun h x => ⟨(theThreeInPairs paired way a b c includes x).2,need h x⟩,fun e d => lost d e⟩
 
-theorem theSkyAndItsTwo (paired way : Three → Prop)
-    (a : paired .sky) (b : paired .earth) (c : paired .human)
-    (includes : ∀ x, paired x → way x)
+theorem theSkyAndItsTwo (paired : Three → Prop)
+    (a : paired .sky)
     {united hidden gradual shen hua : Prop}
     (unfathomed : paired .sky → hidden)
     (one : united ∧ hidden → shen) (phases : gradual → hua) :
     united ∧ gradual → shen ∧ hua :=
   fun h => gradualAndUnfathomed unfathomed one phases
-    ⟨(theThreeInPairs paired way a b c includes .sky).1,h⟩
+    ⟨a,h⟩
 
 theorem theFifthPlaceOfQian {completed lasting right constant sage position fitting : Prop}
     (keep : completed → lasting) (out : lasting → right) (persist : completed → constant)
@@ -591,6 +626,90 @@ theorem howLearningBecomesOnesOwn {Y : Type} (knows byRite owns learn understand
   intro h
   obtain ⟨a,m,s⟩ := theNarrowTemper release up light keep can h
   exact ⟨a,m,s,fun o => toMakeOnesOwn knows byRite owns lack x ⟨reached m,o⟩⟩
+
+theorem recognisingAFault {Fault : Type} {faithful : Prop} (fault knows repeats : Fault → Prop)
+    (notice : faithful → ∀ x, fault x → knows x)
+    (cease : ∀ x, fault x ∧ knows x → ¬ repeats x) :
+    faithful → ∀ x, fault x → knows x ∧ ¬ repeats x := by
+  intro n x e
+  have k := notice n x e
+  exact ⟨k,cease x ⟨e,k⟩⟩
+
+theorem thePointOfRecognition {Fault : Type} {faithful : Prop}
+    (fault knows repeats trace sees : Fault → Prop)
+    (notice : faithful → ∀ x, fault x → knows x)
+    (cease : ∀ x, fault x ∧ knows x → ¬ repeats x)
+    (minute : ∀ x, fault x ∧ trace x ∧ knows x → sees x) :
+    faithful → ∀ x, fault x ∧ trace x → sees x ∧ ¬ repeats x := by
+  intro n x e
+  obtain ⟨k,r⟩ := recognisingAFault fault knows repeats notice cease n x e.1
+  exact ⟨minute x ⟨e.1,e.2,k⟩,r⟩
+
+theorem theThreeMonths {Time Fault : Type} (faithful : Time → Prop)
+    (fault knows repeats trace sees : Time → Fault → Prop)
+    (notice : ∀ t, faithful t → ∀ x, fault t x → knows t x)
+    (cease : ∀ t x, fault t x ∧ knows t x → ¬ repeats t x)
+    (minute : ∀ t x, fault t x ∧ trace t x ∧ knows t x → sees t x)
+    (period : ∀ t, faithful t) :
+    ∀ t x, fault t x ∧ trace t x → sees t x ∧ ¬ repeats t x :=
+  fun t => thePointOfRecognition (fault t) (knows t) (repeats t) (trace t) (sees t)
+    (notice t) (cease t) (minute t) (period t)
+
+theorem thePowerOfYarrow {round reaches touches deep : Prop}
+    (openUp : round → reaches) (move : reaches → touches)
+    (need : ¬ deep → ¬ reaches) : round → touches ∧ deep := by
+  intro c
+  have t := openUp c
+  exact ⟨move t,Classical.byContradiction fun n => need n t⟩
+
+theorem whatIsShown {sign clear echo exchange : Prop}
+    (reveal : sign → clear) (answer : clear → exchange) (respond : echo → exchange) :
+    sign ∨ echo → exchange :=
+  fun h => h.elim (fun s => answer (reveal s)) respond
+
+theorem comingAndPast {openEarly discern settle coming past spirit : Prop}
+    (foresee : openEarly → coming) (keep : discern ∧ settle → past)
+    (quality : coming ∧ past → spirit) :
+    openEarly ∧ discern ∧ settle → coming ∧ past ∧ spirit := by
+  intro h
+  have k := foresee h.1
+  have b := keep h.2
+  exact ⟨k,b,quality ⟨k,b⟩⟩
+
+theorem aidInDivination {openEarly discern settle coming past spirit aid : Prop}
+    (foresee : openEarly → coming) (keep : discern ∧ settle → past)
+    (quality : coming ∧ past → spirit) (help : spirit → aid) :
+    openEarly ∧ discern ∧ settle → aid := by
+  intro h
+  exact help (comingAndPast foresee keep quality h).2.2
+
+theorem foreknowledgeInCounsel {honour coming numbers foresight : Prop}
+    (seek : honour → coming) (foresee : numbers ∧ coming → foresight) :
+    numbers ∧ honour → foresight :=
+  fun h => foresee ⟨h.1,seek h.2⟩
+
+theorem theThreeUses {round square lines reaches settles decides book trouble withdrawal : Prop}
+    (openUp : round → reaches) (fix : square → settles) (resolve : lines → decides)
+    (together : book ∧ reaches ∧ settles ∧ decides → trouble ∧ withdrawal) :
+    book ∧ round ∧ square ∧ lines → trouble ∧ withdrawal :=
+  fun h => together ⟨h.1,openUp h.2.1,fix h.2.2.1,resolve h.2.2.2⟩
+
+theorem whereAnxietiesAreClear
+    {round square lines reaches settles decides book trouble withdrawal : Prop}
+    {openEarly settle coming past spirit aid : Prop}
+    (openUp : round → reaches) (fix : square → settles) (resolve : lines → decides)
+    (together : book ∧ reaches ∧ settles ∧ decides → trouble ∧ withdrawal)
+    (foresee : openEarly → coming) (keep : trouble ∧ settle → past)
+    (quality : coming ∧ past → spirit) (help : spirit → aid)
+    (s : book ∧ round ∧ square ∧ lines) : withdrawal ∧ (openEarly ∧ settle → aid) := by
+  obtain ⟨m,l⟩ := theThreeUses openUp fix resolve together s
+  exact ⟨l,fun p => aidInDivination foresee keep quality help ⟨p.1,m,p.2⟩⟩
+
+theorem atTheTimeOfConsultation {echo exchange ask honour coming numbers foresight : Prop}
+    (seek : honour → coming) (foresee : numbers ∧ coming → foresight)
+    (respond : echo → exchange) (response : ask → echo) :
+    ask ∧ honour ∧ numbers → exchange ∧ foresight :=
+  fun h => ⟨respond (response h.1),foreknowledgeInCounsel seek foresee ⟨h.2.2,h.2.1⟩⟩
 
 theorem movementInTheRound {Time : Type} (before : Time → Time → Prop)
     (move rest : Time → Prop)
@@ -621,11 +740,11 @@ theorem principleInQi {Thing : Type} (qi li : Thing → Prop)
 theorem formationAndEndowment {Thing : Type} {change elements interact life : Prop}
     (generate : change → elements) (produce : interact ∧ elements → life)
     (qi li : Thing → Prop) (formed : life → ∀ x, qi x)
-    (first : ¬ ∃ x, qi x ∧ ¬ li x) (second : ¬ ∃ x, li x ∧ ¬ qi x) :
+    (first : ¬ ∃ x, qi x ∧ ¬ li x) :
     change ∧ interact → elements ∧ ∀ x, qi x ∧ li x := by
   intro h
   obtain ⟨e,l⟩ := twoAndFive generate produce h
-  exact ⟨e,fun x => ⟨formed l x,(principleInQi qi li first second x).mp (formed l x)⟩⟩
+  exact ⟨e,fun x => ⟨formed l x,Classical.byContradiction fun n => first ⟨x,formed l x,n⟩⟩⟩
 
 theorem yangInTheRound {Time : Type} (before : Time → Time → Prop)
     (move rest yang : Time → Prop)
@@ -647,21 +766,21 @@ theorem lifeInTheRound {Time Thing : Type} (before : Time → Time → Prop)
     {change elements interact life : Prop}
     (generate : change → elements) (produce : interact ∧ elements → life)
     (qi li : Thing → Prop) (formed : life → ∀ x, qi x)
-    (first : ¬ ∃ x, qi x ∧ ¬ li x) (second : ¬ ∃ x, li x ∧ ¬ qi x) :
+    (first : ¬ ∃ x, qi x ∧ ¬ li x) :
     yang t ∧ change ∧ interact → (∃ v, before v t ∧ yang v) ∧ elements ∧ ∀ x, qi x ∧ li x := by
   rintro ⟨y,h⟩
   have n := yangInTheRound before move rest yang stillFirst moveFirst earlier isYang
   exact ⟨Classical.byContradiction fun none => n ⟨t,y,none⟩,
-         formationAndEndowment generate produce qi li formed first second h⟩
+         formationAndEndowment generate produce qi li formed first h⟩
 
 theorem natureInItsConstitution {Thing : Type} {change elements interact life : Prop}
     (generate : change → elements) (produce : interact ∧ elements → life)
     (qi li nature : Thing → Prop) (formed : life → ∀ x, qi x)
-    (first : ¬ ∃ x, qi x ∧ ¬ li x) (second : ¬ ∃ x, li x ∧ ¬ qi x)
+    (first : ¬ ∃ x, qi x ∧ ¬ li x)
     (endowed : ∀ x, li x → nature x) :
     change ∧ interact → ∀ x, li x ∧ (qi x ∧ nature x) := by
   intro h x
-  obtain ⟨q,l⟩ := (formationAndEndowment generate produce qi li formed first second h).2 x
+  obtain ⟨q,l⟩ := (formationAndEndowment generate produce qi li formed first h).2 x
   exact ⟨l,q,endowed x l⟩
 
 theorem everydayWay {Person Act Principle : Type}
@@ -674,7 +793,6 @@ theorem everydayWay {Person Act Principle : Type}
   obtain ⟨r,h⟩ := way x f s
   exact ⟨r,h,heart x s r h⟩
 
-/- Zhu Xi, supplement to Daxue zhangju V, and glosses on the classic. -/
 theorem beforeExpression {still nature impartial centre timely root : Prop}
     (unexpressed : still → nature ∧ impartial) (middle : still ∧ impartial → centre)
     (needed : timely → centre) (ground : centre → root) :
@@ -708,25 +826,32 @@ theorem guardingInBoth {Time : Type} (still stir alone guard extra : Time → Pr
     ∀ t, (still t → guard t) ∧ (stir t ∧ alone t → guard t ∧ extra t) :=
   fun t => ⟨fun _ => always t,fun h => ⟨always t,particular t h.2⟩⟩
 
+theorem reachingTheUtmost {centre harmony place growth settled thrive : Prop}
+    (order : centre → place) (nurture : harmony → growth)
+    (abide : place → settled) (live : growth → thrive) :
+    centre ∧ harmony → place ∧ settled ∧ growth ∧ thrive := by
+  intro h
+  have p := order h.1
+  have g := nurture h.2
+  exact ⟨p,abide p,g,live g⟩
+
 theorem positionAndGrowth {guarded watched centre harmony place growth settled thrive : Prop}
     (quiet : guarded → centre) (respond : watched → harmony)
     (order : centre → place) (nurture : harmony → growth)
     (abide : place → settled) (live : growth → thrive) :
     guarded ∧ watched → place ∧ settled ∧ growth ∧ thrive := by
   intro h
-  have p := order (quiet h.1)
-  have g := nurture (respond h.2)
-  exact ⟨p,abide p,g,live g⟩
+  exact reachingTheUtmost order nurture abide live ⟨quiet h.1,respond h.2⟩
 
-theorem whereToFindTheCentre {still nature impartial centre timely root : Prop}
+theorem whereToFindTheCentre {still nature impartial centre root : Prop}
     (unexpressed : still → nature ∧ impartial) (middle : still ∧ impartial → centre)
-    (needed : timely → centre) (ground : centre → root)
+    (ground : centre → root)
     {Occasion : Type} (j : Occasion) (measure : Occasion → Nat) (apt : Occasion → Prop)
     (given : measure j = 3 ∨ measure j = 4 ∨ measure j = 7 ∨ measure j = 8)
     (due : apt j → measure j = 5) (atRest : still) :
     impartial ∧ root ∧ ¬ ∀ i, apt i :=
   ⟨(unexpressed atRest).2,
-   ((beforeExpression unexpressed middle needed ground).1 atRest).2,
+   ground (middle ⟨atRest,(unexpressed atRest).2⟩),
    measureInEachResponse j measure apt given due⟩
 
 theorem careThroughout {Time : Type} (still stir alone guard extra nurture inspect : Time → Prop)
@@ -746,24 +871,24 @@ theorem whatTheOldReadingSpanned {Time : Type} (still expressed : Time → Prop)
   exact fun all => sense t u (all t)
 
 theorem noDimnessBeforeThought {Time : Type} (still expressed nurture think aware : Time → Prop)
-    (v : Time) {nature impartial centre timely root : Prop}
+    (v : Time) {nature impartial centre root : Prop}
     (unexpressed : still v → nature ∧ impartial) (middle : still v ∧ impartial → centre)
-    (needed : timely → centre) (ground : centre → root)
+    (ground : centre → root)
     (sense : ∀ t, still t → ¬ expressed t)
     (care : ∀ t, still t ∧ nurture t → ¬ think t ∧ aware t)
     (u : still v) (s : nurture v) :
     (¬ ∀ t, expressed t) ∧ root ∧ ¬ think v ∧ aware v :=
   ⟨whatTheOldReadingSpanned still expressed sense ⟨v,u⟩,
-    ((beforeExpression unexpressed middle needed ground).1 u).2,care v ⟨u,s⟩⟩
+    ground (middle ⟨u,(unexpressed u).2⟩),care v ⟨u,s⟩⟩
 
 theorem careAlreadyThere {Time : Type} (still stir alone guard extra nurture inspect aware : Time → Prop)
     (always : ∀ t, guard t) (particular : ∀ t, alone t → extra t)
     (both : ∀ t, nurture t ∧ inspect t) (t u : Time)
     (wake : ∀ v, still v ∧ nurture v → aware v) :
-    still t ∧ stir u ∧ alone u → nurture t ∧ aware t ∧ inspect u ∧ extra u := by
+    still t ∧ stir u ∧ alone u → guard t ∧ nurture t ∧ aware t ∧ guard u ∧ inspect u ∧ extra u := by
   intro h
   obtain ⟨x,y⟩ := careThroughout still stir alone guard extra nurture inspect always particular both t u h
-  exact ⟨x.2.1,wake t ⟨h.1,x.2.1⟩,y.2.2⟩
+  exact ⟨x.1,x.2.1,wake t ⟨h.1,x.2.1⟩,y.1,y.2.2⟩
 
 theorem theContinuanceOfLife {Time : Type} (before : Time → Time → Prop)
     (move rest yang : Time → Prop) (t : Time)
@@ -787,24 +912,63 @@ theorem lettersAndAgreement {Person : Type} (wrote assents : Person → Prop)
 theorem readingFromTheOpeningWords {Time : Type} (still expressed ought : Time → Prop)
     (sense : ∀ t, still t → ¬ expressed t) (appears : ∃ t, still t)
     (care : ∀ t, still t → ought t) :
-    (¬ ∀ t, expressed t) ∧ ∃ t, ought t ∧ ¬ expressed t := by
+    (¬ ∀ t, expressed t) ∧ ∃ t, still t ∧ ought t ∧ ¬ expressed t := by
   have n := whatTheOldReadingSpanned still expressed sense appears
   obtain ⟨v,h⟩ := appears
-  exact ⟨n,v,care v h,sense v h⟩
+  exact ⟨n,v,h,care v h,sense v h⟩
 
-theorem theHeartInBoth {Time : Type} (still expressed nurture think aware : Time → Prop)
-    (v : Time) {nature impartial centre timely root : Prop}
+theorem theHeartInBoth {Time : Type} (still nurture think aware : Time → Prop)
+    (v : Time) {nature impartial centre root : Prop}
     (unexpressed : still v → nature ∧ impartial) (middle : still v ∧ impartial → centre)
-    (needed : timely → centre) (ground : centre → root)
-    (sense : ∀ t, still t → ¬ expressed t)
+    (ground : centre → root)
     (care : ∀ t, still t ∧ nurture t → ¬ think t ∧ aware t)
     (h : still v) (s : nurture v)
     (heart moved : Time → Prop) (u : Time) (always : ∀ t, heart t)
     (meeting : moved u) (arise : moved u → think u) :
     heart v ∧ heart u ∧ aware v ∧ root ∧ v ≠ u := by
-  obtain ⟨_,r,n,a⟩ := noDimnessBeforeThought still expressed nurture think aware v
-    unexpressed middle needed ground sense care h s
+  have r := ground (middle ⟨h,(unexpressed h).2⟩)
+  obtain ⟨n,a⟩ := care v ⟨h,s⟩
   exact ⟨always v,always u,a,r,fun eq => n (eq.symm ▸ arise meeting)⟩
+
+theorem carePrecedingReflection {Time : Type} (still expressed ought visible : Time → Prop)
+    (sense : ∀ t, still t → ¬ expressed t) (appears : ∃ t, still t)
+    (care : ∀ t, still t → ought t) (seen : ∀ t, visible t → expressed t) :
+    ∃ t, still t ∧ ought t ∧ ¬ visible t := by
+  obtain ⟨t,u,n,e⟩ := (readingFromTheOpeningWords still expressed ought sense appears care).2
+  exact ⟨t,u,n,fun v => e (seen t v)⟩
+
+theorem whenAffairsCome {Time : Type}
+    (still expressed ought visible respect evident precise : Time → Prop) (meets : Time → Time → Prop)
+    (sense : ∀ t, still t → ¬ expressed t) (appears : ∃ t, still t)
+    (care : ∀ t, still t → ought t) (seen : ∀ t, visible t → expressed t)
+    (work : ∀ v, still v ∧ respect v → ∀ u, meets v u → evident u ∧ precise u) :
+    ∃ v, still v ∧ ought v ∧ ¬ visible v ∧ (respect v → ∀ u, meets v u → evident u ∧ precise u) := by
+  obtain ⟨v,h,n,k⟩ := carePrecedingReflection still expressed ought visible sense appears care seen
+  exact ⟨v,h,n,k,fun j => work v ⟨h,j⟩⟩
+
+theorem respectThroughSpeechAndSilence {Time : Type}
+    (still expressed ought visible respect evident precise : Time → Prop) (meets : Time → Time → Prop)
+    (sense : ∀ t, still t → ¬ expressed t) (appears : ∃ t, still t)
+    (care : ∀ t, still t → ought t) (seen : ∀ t, visible t → expressed t)
+    (work : ∀ v, still v ∧ respect v → ∀ u, meets v u → evident u ∧ precise u)
+    (heart attends : Time → Prop)
+    (master : ∀ t, heart t)
+    (everywhere : (∀ t, heart t) → ∀ t, attends t)
+    (preserves : ∀ t, still t ∧ attends t → respect t) :
+    ∃ v, still v ∧ ¬ expressed v ∧ heart v ∧ ought v ∧ ¬ visible v ∧ respect v ∧
+      ∀ u, meets v u → evident u ∧ precise u := by
+  obtain ⟨v,h,n,k,f⟩ := whenAffairsCome still expressed ought visible respect evident precise
+    meets sense appears care seen work
+  have j := preserves v ⟨h,everywhere master v⟩
+  exact ⟨v,h,sense v h,master v,n,k,j,f j⟩
+
+theorem theHeartBeforeStirring {Time : Type} (still expressed ought visible heart nature : Time → Prop)
+    (sense : ∀ t, still t → ¬ expressed t) (appears : ∃ t, still t)
+    (care : ∀ t, still t → ought t) (seen : ∀ t, visible t → expressed t)
+    (master : ∀ t, heart t) (one : ∀ t, still t → nature t) :
+    ∃ t, ought t ∧ ¬visible t ∧ heart t ∧ nature t := by
+  obtain ⟨t,u,n,k⟩ := carePrecedingReflection still expressed ought visible sense appears care seen
+  exact ⟨t,n,k,master t,one t u⟩
 
 structure Learning (S : Type) where
   longWork : Prop
@@ -821,6 +985,51 @@ structure Learning (S : Type) where
 
 variable {S : Type} (u : Learning S)
 
+theorem quotesForEarlierAction {heart first lack troubled hurried : Prop}
+    (omit : heart ∧ first → lack) (harm : lack → troubled ∧ hurried) :
+    heart ∧ first → troubled ∧ hurried :=
+  fun h => harm (omit h)
+
+theorem actualCareAtRest {Person Act Principle Occasion : Type}
+    (follow : Person → Prop) (due : Person → Act → Principle → Prop)
+    (has : Person → Principle → Prop)
+    (way : ∀ x, follow x → ∀ s, ∃ r, due x s r)
+    (heart : ∀ x s r, due x s r → has x r)
+    (felt apt : Person → Occasion → Prop) (harmony kept : Person → Prop)
+    (even : ∀ x, (∃ i, felt x i) ∧ (∀ i, felt x i → apt x i) → harmony x)
+    (common : ∀ x, harmony x → follow x)
+    (measure : ∀ x, kept x → ∀ i, felt x i → apt x i) :
+    ∀ x, kept x ∧ (∃ i, felt x i) → harmony x ∧ ∀ s, ∃ r, due x s r ∧ has x r :=
+  fun x h => harmonyAndTheWay follow due has way heart felt apt harmony even common x ⟨h.2,measure x h.1⟩
+
+theorem theTwoReadingsOfRest {Time : Type}
+    (still expressed nurture think aware kun fu : Time → Prop) (v : Time)
+    {nature impartial centre root : Prop}
+    (unexpressed : still v → nature ∧ impartial) (middle : still v ∧ impartial → centre)
+    (ground : centre → root)
+    (sense : ∀ t, still t → ¬ expressed t)
+    (care : ∀ t, still t ∧ nurture t → ¬ think t ∧ aware t)
+    (u : still v) (s : nurture v)
+    (quiet : ¬ think v → kun v) (wake : aware v → fu v) :
+    (¬ ∀ t, expressed t) ∧ root ∧ kun v ∧ fu v := by
+  obtain ⟨n,r,t,a⟩ := noDimnessBeforeThought still expressed nurture think aware v
+    unexpressed middle ground sense care u s
+  exact ⟨n,r,quiet t,wake a⟩
+
+-- 四庫本卷三十二〈答張欽夫〉「諸説例䝉印可」札，接《中庸章句》第一章「致」字訓。
+theorem theHeartThroughStillnessAndResponse
+    {hold discern quiet alert continuous humane centre harmony place growth settled thrive : Prop}
+    (within : hold → quiet) (amid : discern → alert)
+    (runs : quiet ∧ alert → continuous ∧ humane)
+    (reach : continuous ∧ humane → centre ∧ harmony)
+    (order : centre → place) (nurture : harmony → growth)
+    (abide : place → settled) (live : growth → thrive) :
+    hold ∧ discern → continuous ∧ humane ∧ place ∧ settled ∧ growth ∧ thrive := by
+  intro h
+  have c := runs ⟨within h.1,amid h.2⟩
+  exact ⟨c.1,c.2,reachingTheUtmost order nurture abide live (reach c)⟩
+
+/- Zhu Xi, supplement to Daxue zhangju V, and glosses on the classic. -/
 theorem atInsight (work : u.longWork) :
     ∃ t, u.sees t ∧ u.investigated t ∧ u.complete t :=
   inquiryAndKnowledge u.longWork u.sees u.reaches u.clear u.investigated u.complete
@@ -874,11 +1083,33 @@ variable (knowsEnd fixed : S → Prop)
     (recognise : ∀ t, u.investigated t ∧ u.complete t → knowsEnd t)
     (direct : ∀ t, knowsEnd t → fixed t)
 
-theorem knowingTheEnd (work : u.longWork) :
-    ∃ t, u.investigated t ∧ u.complete t ∧ knowsEnd t ∧ fixed t := by
-  obtain ⟨t,_,i,c⟩ := atInsight u work
-  have k := recognise t ⟨i,c⟩
-  exact ⟨t,i,c,k,direct t k⟩
+theorem knowingTheEnd (investigated complete stop resolved : S → Prop)
+    (recognizeAt : ∀ t, investigated t ∧ complete t → stop t)
+    (direction : ∀ t, stop t → resolved t) :
+    ∀ t, investigated t ∧ complete t → stop t ∧ resolved t := by
+  intro t both
+  have k := recognizeAt t both
+  exact ⟨k,direction t k⟩
+
+theorem discernmentAndTheEnd {Act : Type}
+    (move formed between incipient fine obscure stirred : Act → Prop)
+    (first : ∀ x, move x ∧ ¬ formed x ∧ between x → incipient x)
+    (minute : ∀ x, incipient x → fine x) (hidden : ∀ x, fine x → obscure x)
+    (x : Act) {think grasp : Prop} (need : ¬ think → ¬ grasp)
+    (identify : stirred x → move x ∧ ¬ formed x ∧ between x)
+    (discerned : S → Act → Prop) (investigated complete stop resolved : S → Prop)
+    (insight : ∀ t, incipient x ∧ discerned t x → investigated t ∧ complete t)
+    (recognizeAt : ∀ t, investigated t ∧ complete t → stop t)
+    (direction : ∀ t, stop t → resolved t) :
+    stirred x → incipient x ∧ obscure x ∧ (grasp → think) ∧
+      ∀ t, discerned t x → investigated t ∧ complete t ∧ stop t ∧ resolved t := by
+  intro start
+  obtain ⟨j,o,s⟩ := theBeginningOfTheFive move formed between incipient fine obscure stirred
+    first minute hidden x need identify start
+  refine ⟨j,o,s,?_⟩
+  intro t d
+  have both := insight t ⟨j,d⟩
+  exact ⟨both.1,both.2,knowingTheEnd investigated complete stop resolved recognizeAt direction t both⟩
 
 def CanReach (a : S → S → Prop) (p q : S → Prop) :=
   ∀ x, p x → ∃ y, a x y ∧ q y
@@ -890,7 +1121,8 @@ variable (a : S → S → Prop) (quiet ease reflection : S → Prop)
 theorem deliberation (work : u.longWork) :
     ∃ t v w y, knowsEnd t ∧ fixed t ∧ a t v ∧ quiet v ∧ a v w ∧ ease w ∧
       a w y ∧ reflection y := by
-  obtain ⟨t,_,_,k,f⟩ := knowingTheEnd u knowsEnd fixed recognise direct work
+  obtain ⟨t,_,i,c⟩ := atInsight u work
+  obtain ⟨k,f⟩ := knowingTheEnd u.investigated u.complete knowsEnd fixed recognise direct t ⟨i,c⟩
   obtain ⟨v,tv,q⟩ := pq t f
   obtain ⟨w,vw,r⟩ := qr v q
   obtain ⟨y,wy,s⟩ := rs w r
@@ -919,7 +1151,8 @@ theorem keepingTheMind (work : u.longWork) (achieved preserved : S → Prop)
     (finish : ∀ t, u.complete t → achieved t)
     (condition : ∀ t, ¬ preserved t → ¬ achieved t) :
     ∃ t, u.complete t ∧ knowsEnd t ∧ fixed t ∧ preserved t := by
-  obtain ⟨t,_,c,k,f⟩ := knowingTheEnd u knowsEnd fixed recognise direct work
+  obtain ⟨t,_,i,c⟩ := atInsight u work
+  obtain ⟨k,f⟩ := knowingTheEnd u.investigated u.complete knowsEnd fixed recognise direct t ⟨i,c⟩
   exact ⟨t,c,k,f,Classical.byContradiction fun n => condition t n (finish t c)⟩
 
 theorem knownToOneself {Moment : Type} (knows real deceives alone watch : Moment → Prop)
@@ -934,13 +1167,13 @@ theorem partialityAtHome {cultivate able : Prop} (blind biased : Fin 5 → Prop)
     ∀ i, blind i → biased i ∧ ¬ able :=
   fun i h => ⟨(neglect i h).1,root (neglect i h).2⟩
 
-theorem judgementInTheFamily {cultivate able home country world : Prop}
+theorem judgementInTheFamily {cultivate able home country : Prop}
     (root : ¬ cultivate → ¬ able) (effective : home → able)
-    (family : country → home) (realm : world → country)
+    (family : country → home)
     (blind biased : Fin 5 → Prop) (neglect : ∀ i, blind i → biased i ∧ ¬ cultivate) :
     country → cultivate ∧ ∀ i, ¬ blind i := by
   intro c
-  exact ⟨(rootAndBranches root effective family realm).2.1 c,
+  exact ⟨Classical.byContradiction fun n => root n (effective (family c)),
     fun i b => (partialityAtHome blind biased neglect root i b).2 (effective (family c))⟩
 
 -- The four indices stand for the four encounters in the opening reply.
@@ -971,7 +1204,7 @@ theorem extendingCare (care unity clear : Relation → Prop)
     ∀ i, clear i → unity i ∧ care i :=
   fun i h => ⟨onlyInUnity i h,onlyThroughCare i (onlyInUnity i h)⟩
 
-/- Wang Shouren, Daxue wen. Several matters may occupy one intention.
+/- Wang Shouren, Daxue wen. The relation does not assume uniqueness.
    Only matters toward which an intention is directed are in scope. -/
 variable {I X : Type} (atWork : I → X → Prop)
 def attended (x : X) := ∃ i, atWork i x
@@ -999,7 +1232,7 @@ theorem noMatterOmitted (work : practice atWork good bad done removed) :
 def extendsTo (duties : Relation → X → Prop) (performed : X → Prop) (i : Relation) :=
   (∃ x, duties i x) ∧ ∀ x, duties i x → performed x
 
-theorem practisingCare (work : practice atWork good bad done removed)
+theorem practisingCare (work : ∀ x, attended atWork x → good x → done x)
     (duties : Relation → X → Prop) (unity clear : Relation → Prop)
     (onlyThroughCare : ∀ i, unity i → extendsTo duties done i)
     (onlyInUnity : ∀ i, clear i → unity i) :
@@ -1009,9 +1242,8 @@ theorem practisingCare (work : practice atWork good bad done removed)
   intro i
   constructor
   · rintro ⟨someDuty,scope⟩
-    have allDone := (noMatterOmitted atWork good bad done removed work).1
     have care : extendsTo duties done i :=
-      ⟨someDuty,fun x h => allDone x (scope x h).1 (scope x h).2⟩
+      ⟨someDuty,fun x h => work x (scope x h).1 (scope x h).2⟩
     exact care
   · intro manifest
     obtain ⟨⟨x,duty⟩,allDone⟩ :=
@@ -1080,18 +1312,20 @@ theorem blockedSense {T : Type} (smelt known disliked acted present : T → Prop
     (perceive : ∀ t, smelt t → known t) (already : ∀ t, smelt t → disliked t)
     (actNow : ∀ t, disliked t → acted t)
     (blocked : ∃ t, present t ∧ ¬ smelt t ∧ ¬ known t) :
-    (∀ t, smelt t → acted t) ∧ ¬ (∀ t, present t → known t) := by
+    (∀ t, smelt t → known t ∧ acted t) ∧ ¬ (∀ t, present t → known t) := by
   obtain ⟨t,p,_,n⟩ := blocked
-  exact ⟨fun s h => (aversionWhenSmelt smelt known disliked acted perceive already actNow s h).2.2,
+  exact ⟨fun s h => by
+    obtain ⟨k,_,a⟩ := aversionWhenSmelt smelt known disliked acted perceive already actNow s h
+    exact ⟨k,a⟩,
     fun all => n (all t p)⟩
 
 theorem intentionFromTheHeart (heart : I → Prop) (thing : X → Prop)
-    (source : ∀ i, heart i) (occasion : ∀ i, ∃ x, atWork i x)
+    (source : ∀ i, heart i)
     (means : ∀ x, thing x ↔ attended atWork x) :
-    (∀ i, ∃ x, atWork i x ∧ thing x) ∧
+    ((∀ i, ∃ x, atWork i x) → ∀ i, ∃ x, atWork i x ∧ thing x) ∧
     ∀ x, thing x → ∃ i, heart i ∧ atWork i x := by
   constructor
-  · intro i
+  · intro occasion i
     obtain ⟨x,h⟩ := occasion i
     exact ⟨x,h,(means x).mpr ⟨i,h⟩⟩
   · intro x w
@@ -1099,44 +1333,42 @@ theorem intentionFromTheHeart (heart : I → Prop) (thing : X → Prop)
     exact ⟨i,source i,h⟩
 
 theorem careInThisIntention (heart : I → Prop) (thing : X → Prop)
-    (source : ∀ i, heart i) (occasion : ∀ i, ∃ x, atWork i x)
+    (source : ∀ i, heart i)
     (means : ∀ x, thing x ↔ attended atWork x)
-    (work : practice atWork good bad done removed) (duties : Relation → X → Prop)
+    (work : ∀ x, attended atWork x → good x → done x) (duties : Relation → X → Prop)
     (someDuty : ∃ x, duties .father x)
     (scope : ∀ x, duties .father x → thing x ∧ good x) :
     extendsTo duties done .father ∧
     ∀ x, duties .father x → ∃ i, heart i ∧ atWork i x ∧ done x := by
-  have trace := (intentionFromTheHeart atWork heart thing source occasion means).2
-  have act := (noMatterOmitted atWork good bad done removed work).1
+  have trace := (intentionFromTheHeart atWork heart thing source means).2
   have each : ∀ x, duties .father x → ∃ i, heart i ∧ atWork i x ∧ done x := by
     intro x h
     obtain ⟨w,g⟩ := scope x h
     obtain ⟨i,f,r⟩ := trace x w
-    exact ⟨i,f,r,act x ⟨i,r⟩ g⟩
+    exact ⟨i,f,r,work x ⟨i,r⟩ g⟩
   refine ⟨⟨someDuty,?_⟩,each⟩
   intro x h
   obtain ⟨_,_,_,d⟩ := each x h
   exact d
 
 theorem nothingBeyondIntention (heart : I → Prop) (thing task : X → Prop)
-    (source : ∀ i, heart i) (occasion : ∀ i, ∃ x, atWork i x)
+    (source : ∀ i, heart i)
     (means : ∀ x, thing x ↔ attended atWork x) :
     (¬ ∃ x, thing x ∧ ¬ ∃ i, heart i ∧ atWork i x) ∧
     ((∀ x, thing x → task x) ↔ ∀ i x, atWork i x → task x) := by
-  have back := (intentionFromTheHeart atWork heart thing source occasion means).2
+  have back := (intentionFromTheHeart atWork heart thing source means).2
   refine ⟨fun ⟨x,w,n⟩ => n (back x w),?_⟩
   exact ⟨fun h => (fromIntention atWork task).mpr (fun x a => h x ((means x).mpr a)),
     fun f x w => (fromIntention atWork task).mp f x ((means x).mp w)⟩
 
-theorem unobscuredInTheMatter (heart : I → Prop) (thing cleanse clear : X → Prop)
-    (source : ∀ i, heart i) (occasion : ∀ i, ∃ x, atWork i x)
+theorem unobscuredInTheMatter (thing cleanse clear : X → Prop)
     (means : ∀ x, thing x ↔ attended atWork x)
     (work : ∀ x, thing x → (good x → done x) ∧ (bad x → removed x))
     (know : ∀ x, cleanse x → clear x) :
     ∀ i x, atWork i x ∧ cleanse x →
       ((good x → done x) ∧ (bad x → removed x)) ∧ clear x := by
-  have all := (nothingBeyondIntention atWork heart thing
-    (fun x => (good x → done x) ∧ (bad x → removed x)) source occasion means).2.mp work
+  have all := (fromIntention atWork (fun x => (good x → done x) ∧ (bad x → removed x))).mpr
+    (fun x h => work x ((means x).mpr h))
   exact fun i x r => ⟨all i x r.1,know x r.2⟩
 
 inductive Duty where
@@ -1153,21 +1385,19 @@ inductive Season where
 
 theorem winterAndSummer (intention principle : Duty → Prop)
     (present : ∀ r, intention r → principle r)
-    (absent : ∀ r, ¬ intention r → ¬ principle r)
     {filial : Prop} (sincere : filial → intention .filial)
     (now consider seek : Season → Prop)
     (notice : ∀ s, filial ∧ now s → consider s)
     (care : ∀ s, filial ∧ consider s → seek s) :
     filial → principle .filial ∧ ∀ s, now s → consider s ∧ seek s := by
   intro f
-  refine ⟨(heartAndPrinciple intention principle present absent .filial).mp (sincere f),?_⟩
+  refine ⟨present .filial (sincere f),?_⟩
   intro s time
   have c := notice s ⟨f,time⟩
   exact ⟨c,care s ⟨f,c⟩⟩
 
 theorem rootAndBranchesOfCare (intention principle : Duty → Prop)
     (present : ∀ r, intention r → principle r)
-    (absent : ∀ r, ¬ intention r → ¬ principle r)
     {filial : Prop} (sincere : filial → intention .filial)
     (now consider seek branch : Season → Prop)
     (notice : ∀ s, filial ∧ now s → consider s)
@@ -1175,7 +1405,7 @@ theorem rootAndBranchesOfCare (intention principle : Duty → Prop)
     (root : ∀ s, branch s → filial) :
     (∃ s, branch s) → principle .filial ∧ ∀ s, now s → seek s := by
   rintro ⟨s,b⟩
-  obtain ⟨l,each⟩ := winterAndSummer intention principle present absent sincere
+  obtain ⟨l,each⟩ := winterAndSummer intention principle present sincere
     now consider seek notice care (root s b)
   exact ⟨l,fun t h => (each t h).2⟩
 
@@ -1222,50 +1452,45 @@ theorem oneBowl {stakes both : Prop} (love prefer : Recipient → Prop)
     stakes ∧ ¬ both → love .kin ∧ prefer .kin ∧ ∃ x, love x ∧ ¬ prefer x :=
   fun h => ⟨care.1,(choice h).1,.passerBy,care.2,(choice h).2⟩
 
-theorem orderOfCare {stakes both rite wisdom trust : Prop} (love prefer : Recipient → Prop)
-    (care : love .kin ∧ love .passerBy)
-    (choice : stakes ∧ ¬ both → prefer .kin ∧ ¬ prefer .passerBy)
+theorem orderOfCare {rite wisdom trust : Prop} (prefer : Recipient → Prop)
     (follow know keep : (Recipient → Prop) → Prop)
     (li : follow prefer → rite) (zhi : know prefer → wisdom) (xin : keep prefer → trust) :
-    stakes ∧ ¬ both → (∃ y, love y ∧ ¬ prefer y) ∧
-      (follow prefer ∧ know prefer ∧ keep prefer → rite ∧ wisdom ∧ trust) :=
-  fun h => ⟨(oneBowl love prefer care choice h).2.2,
-    fun f => ⟨li f.1,zhi f.2.1,xin f.2.2⟩⟩
+    follow prefer ∧ know prefer ∧ keep prefer → rite ∧ wisdom ∧ trust :=
+  fun f => ⟨li f.1,zhi f.2.1,xin f.2.2⟩
 
 theorem seasonalPractice (intention principle : Duty → Prop)
     (present : ∀ r, intention r → principle r)
-    (absent : ∀ r, ¬ intention r → ¬ principle r)
     {filial : Prop} (sincere : filial → intention .filial)
     (now consider seek branch : Season → Prop)
     (notice : ∀ s, filial ∧ now s → consider s)
     (care : ∀ s, filial ∧ consider s → seek s)
     (root : ∀ s, branch s → filial)
     (heart : I → Prop) (thing : X → Prop)
-    (source : ∀ i, heart i) (occasion : ∀ i, ∃ x, atWork i x)
+    (source : ∀ i, heart i)
     (means : ∀ x, thing x ↔ attended atWork x)
-    (work : practice atWork good bad done removed) (duties : Relation → X → Prop)
+    (work : ∀ x, attended atWork x → good x → done x) (duties : Relation → X → Prop)
     (s : Season) (x : Season → X) (here : ∀ t, seek t → duties .father (x t))
     (scope : ∀ y, duties .father y → thing y ∧ good y) :
     (∃ t, branch t) ∧ now s → principle .filial ∧ seek s ∧
        ∃ i, heart i ∧ atWork i (x s) ∧ done (x s) := by
   rintro ⟨b,n⟩
-  obtain ⟨l,q⟩ := rootAndBranchesOfCare intention principle present absent sincere
+  obtain ⟨l,q⟩ := rootAndBranchesOfCare intention principle present sincere
     now consider seek branch notice care root b
   have picked := here s (q s n)
-  have acts := careInThisIntention atWork good bad done removed heart thing
-    source occasion means work duties ⟨x s,picked⟩ scope
+  have acts := careInThisIntention atWork good done heart thing
+    source means work duties ⟨x s,picked⟩ scope
   exact ⟨l,q s n,acts.2 (x s) picked⟩
 
 theorem thisActOfSeeing {Time : Type} (before looking still bright : Time → Prop)
     (t u : Time) {knows : Prop} (quiet : before t → still t)
     (colour : looking u → bright u) (learn : still t ∧ bright u → knows)
     (heart : I → Prop) (thing : X → Prop) (source : ∀ i, heart i)
-    (occasion : ∀ i, ∃ x, atWork i x) (means : ∀ x, thing x ↔ attended atWork x)
+    (means : ∀ x, thing x ↔ attended atWork x)
     (x : X) (i : I) (early : before t) (now : looking u) (sight : atWork i x) :
-    bright u ∧ knows ∧ thing x ∧ ∃ j, heart j ∧ atWork j x := by
+    bright u ∧ knows ∧ thing x ∧ heart i := by
   obtain ⟨_,m,k⟩ := seeingTheFlower before looking still bright t u quiet colour learn ⟨early,now⟩
   have w := (means x).mpr ⟨i,sight⟩
-  exact ⟨m,k,w,(intentionFromTheHeart atWork heart thing source occasion means).2 x w⟩
+  exact ⟨m,k,w,source i⟩
 
 theorem theRootOfCare (care unity clear : Relation → Prop)
     (onlyThroughCare : ∀ i, unity i → care i)
@@ -1288,20 +1513,19 @@ theorem oneMatterInAllFour (heart : I → Prop) (thing examine extend attest cor
     (one : ∀ x, thing x → examine x ∧ extend x ∧ attest x ∧ correct x) :
     ∀ i, ∃ x, heart i ∧ atWork i x ∧ examine x ∧ extend x ∧ attest x ∧ correct x := by
   intro i
-  obtain ⟨x,r,w⟩ := (intentionFromTheHeart atWork heart thing source occasion means).1 i
+  obtain ⟨x,r,w⟩ := (intentionFromTheHeart atWork heart thing source means).1 occasion i
   exact ⟨x,source i,r,one x w⟩
 
 theorem knowledgeInThisVeryMatter (heart : I → Prop) (thing cleanse clear : X → Prop)
-    (source : ∀ i, heart i) (occasion : ∀ i, ∃ x, atWork i x)
+    (source : ∀ i, heart i)
     (means : ∀ x, thing x ↔ attended atWork x)
     (work : ∀ x, thing x → (good x → done x) ∧ (bad x → removed x))
     (know : ∀ x, cleanse x → clear x) :
     ∀ x, thing x ∧ cleanse x → ∃ i, heart i ∧ atWork i x ∧
       ((good x → done x) ∧ (bad x → removed x)) ∧ clear x := by
   intro x t
-  obtain ⟨i,h,r⟩ := (intentionFromTheHeart atWork heart thing source occasion means).2 x t.1
-  exact ⟨i,h,r,unobscuredInTheMatter atWork good bad done removed heart thing cleanse clear
-    source occasion means work know i x ⟨r,t.2⟩⟩
+  obtain ⟨i,h,r⟩ := (intentionFromTheHeart atWork heart thing source means).2 x t.1
+  exact ⟨i,h,r,unobscuredInTheMatter atWork good bad done removed thing cleanse clear means work know i x ⟨r,t.2⟩⟩
 
 theorem theBeginningOfEating (desire start : I → Prop) {knows : Prop}
     (before : knows → ∃ i, desire i) (first : ∀ i, desire i → start i) :
@@ -1317,7 +1541,7 @@ theorem theMatterOfEating (desire start heart : I → Prop) (thing : X → Prop)
     knows → ∃ i x, desire i ∧ start i ∧ heart i ∧ atWork i x ∧ thing x := by
   intro k
   obtain ⟨i,d,b⟩ := theBeginningOfEating desire start before first k
-  obtain ⟨x,r,w⟩ := (intentionFromTheHeart atWork heart thing source occasion means).1 i
+  obtain ⟨x,r,w⟩ := (intentionFromTheHeart atWork heart thing source means).1 occasion i
   exact ⟨i,x,d,b,source i,r,w⟩
 
 theorem tastingAndTravelling {taste path mouth walk : Prop}
@@ -1325,33 +1549,171 @@ theorem tastingAndTravelling {taste path mouth walk : Prop}
     (¬ mouth → ¬ taste) ∧ (¬ walk → ¬ path) :=
   ⟨fun n h => n (food h),fun n h => n (road h)⟩
 
-theorem knowingTheRoad (desire start : I → Prop) {knows taste path mouth walk : Prop}
+theorem knowingTheRoad (desire start : I → Prop) {knows path walk : Prop}
     (before : knows → ∃ i, desire i) (first : ∀ i, desire i → start i)
-    (food : taste → mouth) (road : path → walk)
+    (road : path → walk)
     (k : knows) (notYet : ¬ walk) : (∃ i, desire i ∧ start i) ∧ ¬ path :=
-  ⟨theBeginningOfEating desire start before first k,(tastingAndTravelling food road).2 notYet⟩
+  ⟨theBeginningOfEating desire start before first k,fun r => notYet (road r)⟩
 
-theorem theKnowledgeInTheAct (knows acts true earnest : X → Prop)
-    (real : ∀ x, knows x ∧ true x → acts x) (clear : ∀ x, acts x ∧ earnest x → knows x) :
-    ∀ x, true x ∧ earnest x → (knows x ↔ acts x) :=
-  fun x h => ⟨fun k => real x ⟨k,h.1⟩,fun u => clear x ⟨u,h.2⟩⟩
+theorem theKnowledgeInTheAct (knows acts : X → Prop) :
+    (∀ {exactKnowledge : X → Prop}, (∀ x, knows x ∧ exactKnowledge x → acts x) →
+      ∀ x, ¬ acts x → ¬ (knows x ∧ exactKnowledge x)) ∧
+    (∀ {clearAct : X → Prop}, (∀ x, acts x ∧ clearAct x → knows x) →
+      ∀ x, clearAct x → acts x → knows x) :=
+  ⟨fun real x n h => n (real x h),fun clear x q a => clear x ⟨a,q⟩⟩
 
-theorem fromBeginningToEnd {Stage : Type} {J : Stage → Type} (b e : Stage) (work : Stage → Prop)
-    (fromStart : ∀ s, work s) (endLater : e ≠ b)
+theorem knowingInFilialConduct (duties : Relation → X → Prop)
+    (unity manifest canCall : Relation → Prop)
+    (onlyThroughCare : ∀ i, unity i → extendsTo duties done i)
+    (onlyInUnity : ∀ i, manifest i → unity i)
+    (once : ∀ i, canCall i → ∃ x, duties i x ∧ done x)
+    (knows clearAct : X → Prop)
+    (clear : ∀ x, done x ∧ clearAct x → knows x) :
+    canCall .father ∨ manifest .father →
+      ∃ x, duties .father x ∧ done x ∧ (clearAct x → knows x) := by
+  intro h
+  obtain ⟨x,b,d⟩ := knowledgeInConduct done duties unity manifest canCall
+    onlyThroughCare onlyInUnity once .father h
+  have inThisAct := (theKnowledgeInTheAct knows done).2 clear x
+  exact ⟨x,b,d,fun q => inThisAct q d⟩
+
+theorem fromBeginningToEnd {Stage : Type} {J : Stage → Type} (work : Stage → Prop)
+    (fromStart : ∀ s, work s)
     (whereAt : ∀ t, J t → X → Prop) (heart : ∀ t, J t → Prop)
     (thing : Stage → X → Prop) (examine extend attest correct : Stage → X → Prop)
     (source : ∀ t i, heart t i)
     (somewhere : ∀ t i, ∃ x, whereAt t i x)
     (matter : ∀ t x, thing t x ↔ attended (whereAt t) x)
     (one : ∀ t x, work t ∧ thing t x → examine t x ∧ extend t x ∧ attest t x ∧ correct t x) :
-    ∀ t, t = b ∨ t = e → ∀ i,
-      ∃ x, whereAt t i x ∧ examine t x ∧ extend t x ∧ attest t x ∧ correct t x := by
-  obtain ⟨a,z,_⟩ := throughoutTheWork b e work fromStart endLater
-  intro t pair i
-  have w : work t := pair.elim (fun p => p.symm ▸ a) (fun p => p.symm ▸ z)
-  obtain ⟨x,_,h⟩ := oneMatterInAllFour (whereAt t) (heart t) (thing t)
+    ∀ t, ∀ i,
+      ∃ x, heart t i ∧ whereAt t i x ∧ examine t x ∧ extend t x ∧ attest t x ∧ correct t x := by
+  intro t i
+  exact oneMatterInAllFour (whereAt t) (heart t) (thing t)
     (examine t) (extend t) (attest t) (correct t)
-    (source t) (somewhere t) (matter t) (fun y m => one t y ⟨w,m⟩) i
-  exact ⟨x,h⟩
+    (source t) (somewhere t) (matter t) (fun y m => one t y ⟨fromStart t,m⟩) i
+
+theorem tastingBitterness (knows acts exactKnowledge clearAct : X → Prop)
+    (real : ∀ x, knows x ∧ exactKnowledge x → acts x)
+    (clear : ∀ x, acts x ∧ clearAct x → knows x) (b : X) {mouth : Prop} (eat : acts b → mouth) :
+    (¬ mouth → ¬ (knows b ∧ exactKnowledge b)) ∧
+    (acts b ∧ clearAct b → mouth ∧ knows b) := by
+  obtain ⟨must,know⟩ := theKnowledgeInTheAct knows acts
+  exact ⟨fun no => must real b (fun a => no (eat a)),fun h => ⟨eat h.1,know clear b h.2 h.1⟩⟩
+
+theorem fromTheHeartToHeaven {full nature sincere knows heaven : Prop}
+    (body : full → nature) (only : nature → sincere)
+    (identify : full → knows) (source : knows → heaven) :
+    full → sincere ∧ heaven :=
+  fun h => ⟨only (body h),source (identify h)⟩
+
+theorem knowingAndBeingOne {full nature sincere knows heaven one sage : Prop}
+    (body : full → nature) (only : nature → sincere)
+    (identify : full → knows) (source : knows → heaven)
+    (unity : heaven → one) (work : sincere ∧ heaven → sage) :
+    full → one ∧ sage := by
+  intro h
+  have a := fromTheHeartToHeaven body only identify source h
+  exact ⟨unity a.2,work a⟩
+
+theorem preservingAndServing {keep full good tend serve knows : Prop}
+    (effort : keep → ¬ full ∧ good) (service : keep ∧ tend → serve)
+    (understands : serve → knows) :
+    keep ∧ tend → ¬ full ∧ good ∧ knows :=
+  fun h => ⟨(effort h.1).1,(effort h.1).2,understands (service h)⟩
+
+theorem whenPreservationIsUnforced {Time : Type} {speak long unforced : Prop}
+    (present : Time → Prop) (requires : speak → long ∧ unforced)
+    (always : unforced → ∀ t, present t) :
+    speak → long ∧ ¬ ∃ t, ¬ present t :=
+  fun h => ⟨(requires h).1,fun ⟨t,n⟩ => n (always (requires h).2 t)⟩
+
+theorem waitingForTheMandate {keep tend serve knows wait steady establish : Prop}
+    (service : keep ∧ tend → serve)
+    (understands : serve → knows) (notYet : wait → ¬ knows) (form : steady ∧ wait → establish) :
+    steady ∧ wait → establish ∧ ¬ (keep ∧ tend) :=
+  fun h => ⟨form h,fun c => notYet h.2 (understands (service c))⟩
+
+theorem establishingTheMandate {keep tend serve knows wait steady establish first effort : Prop}
+    (service : keep ∧ tend → serve) (understands : serve → knows)
+    (notYet : wait → ¬ knows) (form : steady ∧ wait → establish)
+    (begin : establish → first) (learn : steady ∧ wait → effort) :
+    steady ∧ wait → first ∧ effort ∧ ¬ (keep ∧ tend) := by
+  intro h
+  obtain ⟨m,n⟩ := waitingForTheMandate service understands notYet form h
+  exact ⟨begin m,learn h,n⟩
+
+theorem effortWhilePreserving {keep full good tend serve knows seek includesWait wait : Prop}
+    (effort : keep → ¬ full ∧ good) (service : keep ∧ tend → serve)
+    (understands : serve → knows) (work : serve ∧ keep ∧ tend → seek ∧ includesWait)
+    (notYet : wait → ¬ knows) :
+    keep ∧ tend → ¬ full ∧ good ∧ seek ∧ includesWait ∧ ¬ wait := by
+  intro h
+  obtain ⟨n,g,d⟩ := preservingAndServing effort service understands h
+  obtain ⟨s,a⟩ := work ⟨service h,h⟩
+  exact ⟨n,g,s,a,fun x => notYet x d⟩
+
+theorem effortWhenComplete {full nature sincere knows heaven one sage includesCare includesWait keep : Prop}
+    (body : full → nature) (only : nature → sincere) (identify : full → knows)
+    (source : knows → heaven) (unity : heaven → one) (work : sincere ∧ heaven → sage)
+    (within : sage → includesCare ∧ includesWait) (unready : keep → ¬ full) :
+    full → one ∧ includesCare ∧ includesWait ∧ ¬ keep := by
+  intro h
+  obtain ⟨u,b⟩ := knowingAndBeingOne body only identify source unity work h
+  obtain ⟨c,a⟩ := within b
+  exact ⟨u,c,a,fun k => unready k h⟩
+
+theorem filialPracticeInTheThree {full nature sincere knows heaven sage
+    keep tend serve learner wait steady effort : Prop}
+    (body : full → nature) (only : nature → sincere)
+    (identify : full → knows) (source : knows → heaven)
+    (work : sincere ∧ heaven → sage)
+    (service : keep ∧ tend → serve) (learns : keep ∧ tend ∧ serve → learner)
+    (strives : steady ∧ wait → effort)
+    (know act real clear : X → Prop)
+    (practices : ∀ y, know y ∧ real y → act y)
+    (perceives : ∀ y, act y ∧ clear y → know y)
+    (x : X) {wants watch hindered added : Prop}
+    (filial : wants ∧ sage → act x) (review : wants ∧ learner → watch)
+    (must : wants ∧ effort ∧ hindered → act x → added) :
+    wants → (full → act x ∧ (clear x → know x)) ∧
+      (keep ∧ tend → watch) ∧
+      (steady ∧ wait → hindered → ¬ added → ¬ (know x ∧ real x)) := by
+  intro wish
+  obtain ⟨withoutAct,withClarity⟩ := theKnowledgeInTheAct know act
+  refine ⟨?_,?_,?_⟩
+  · intro h
+    have a := filial ⟨wish,work (fromTheHeartToHeaven body only identify source h)⟩
+    exact ⟨a,fun q => withClarity perceives x q a⟩
+  · intro h
+    exact review ⟨wish,learns ⟨h.1,h.2,service h⟩⟩
+  · intro h obstacle lack
+    exact withoutAct practices x (fun a => lack (must ⟨wish,strives h,obstacle⟩ a))
+
+theorem oneConscienceInService {ruler brother parent filial : Prop}
+    (elder : ruler → brother) (parents : brother → parent)
+    (careForParents : parent → filial)
+    (intention principle : Duty → Prop)
+    (present : ∀ r, intention r → principle r) (sincere : filial → intention .filial)
+    (now consider seek : Season → Prop)
+    (notice : ∀ s, filial ∧ now s → consider s)
+    (care : ∀ s, filial ∧ consider s → seek s) :
+    ruler → brother ∧ parent ∧ principle .filial ∧
+      ∀ s, now s → consider s ∧ seek s := by
+  intro h
+  have b := elder h
+  have p := parents b
+  exact ⟨b,p,winterAndSummer intention principle present sincere now consider seek
+    notice care (careForParents p)⟩
+
+theorem thePresentBeginning {Act : Type}
+    (move formed between incipient fine obscure stirred known present : Act → Prop)
+    (first : ∀ x, move x ∧ ¬ formed x ∧ between x → incipient x)
+    (minute : ∀ x, incipient x → fine x) (hidden : ∀ x, fine x → obscure x)
+    (x : Act) (identify : stirred x → move x ∧ ¬ formed x ∧ between x)
+    (nowAt : known x → present x) :
+    stirred x ∧ known x → incipient x ∧ obscure x ∧ present x := by
+  intro h
+  obtain ⟨j,o⟩ := atTheFirstStir move formed between incipient fine obscure first minute hidden x (identify h.1)
+  exact ⟨j,o,nowAt h.2⟩
 
 end Synthesis.SongMing

@@ -222,7 +222,7 @@ theorem countDescription (F P : A → Prop) :
 
 theorem authorIdentity (F : A → Prop) (a : A) :
     says F (fun x => x = a) ↔ F a ∧ ∀ x, F x → x = a := by
-  rw [countDescription, ← exactlyOne]
+  rw [descriptionIff]
   constructor
   · rintro ⟨⟨c,h⟩,u⟩
     exact ⟨(h a).mpr (u c ((h c).mpr rfl)).symm,u⟩
@@ -424,7 +424,8 @@ theorem relationOfDescribed {Mind Rel : Type} (belief : Mind → A → Rel → A
     (ha : says F (fun x => x = a)) (hb : says G (fun y => y = b)) :
     veridical belief holds s a r b ↔
       ∃ d, representsRel Z (holds r) d ∧ says F (fun x => says G (Z d x)) := by
-  rw [describedRelation belief holds act ha hb,describedJudgement ha,describedJudgement hb]
+  have truth : veridical belief holds s a r b ↔ holds r a b := ⟨And.right,And.intro act⟩
+  apply truth.trans
   apply (relationExtension Z red (holds r) a b).trans
   exact exists_congr fun d => and_congr Iff.rfl (by
     rw [describedJudgement ha,describedJudgement hb])
@@ -935,12 +936,10 @@ theorem mortalityWithReplacement (sat : D → A → Prop) (mortal : A → Prop) 
     ClassPred sat (fun u => ∀ x, sat u x → mortal x) (sat d) ↔ ∀ x, sat d x → mortal x :=
   (derivedExtension sat _).mp (preservedInContext (mortalityContext sat mortal)) d
 
-theorem beliefNotByValues (sat : D → A → Prop) (u v : D)
-    (mortal : A → Prop) (B : D → Prop)
+theorem beliefNotByValues (sat : D → A → Prop) (u v : D) (B : D → Prop)
     (agree : ∀ x, sat u x ↔ sat v x) (believes : B u) (notThought : ¬B v) :
-    ¬ByValues sat B := by
-  have q := intensionalCase sat u v mortal B agree believes notThought
-  exact fun h => q.2.2 (((derivedExtension sat B).mp (preservedInContext h) v).mp q.2.1)
+    ¬ByValues sat B :=
+  fun h => notThought (((derivedExtension sat B).mp (preservedInContext h) v).mp ⟨u,agree,believes⟩)
 
 theorem replacingARequiredPredicate (red : Reducible (unaryVal Z))
     (g : V (.predicate [predSlot])) (ρ : Env V []) (P : V predSlot → Prop)
@@ -949,5 +948,459 @@ theorem replacingARequiredPredicate (red : Reducible (unaryVal Z))
       (ClassPred (unaryVal Z) P (fun x => satisfied Z ρ (atObject (allRequired g) (.value x))) ↔ P d) := by
   obtain ⟨d,h,k⟩ := judgementWithReplacement Z red g ρ P (preservedInContext built)
   exact ⟨d,fun x => (h x).trans (qualitiesOfAGeneral Z g x ρ),k⟩
+
+-- *21 and *31. Swap both places, including their types.
+variable {B C : Type}
+
+def otherWay (R : A → B → Prop) (y : B) (x : A) := R x y
+def beforeSome (R : A → B → Prop) (x : A) := ∃ y, R x y
+def afterSome (R : A → B → Prop) (y : B) := ∃ x, R x y
+def swapPlaces : Change V [s,t] [t,s]
+  | _,.here => .var (.past .here)
+  | _,.past .here => .var .here
+
+def transposeBody (f : Abstraction V [s,t] []) : Abstraction V [t,s] [] :=
+  ⟨insertBody f swapPlaces (fun i => nomatch i)⟩
+def onTwo (f : Abstraction V [s,t] []) (ρ : Env V []) (x : V s) (y : V t) :=
+  satisfied Z (extendEnv (extendEnv ρ y) x) f.body
+
+theorem transposing (f : Abstraction V [s,t] []) (ρ : Env V []) :
+    onTwo Z (transposeBody f) ρ = otherWay (onTwo Z f ρ) := by
+  funext y x
+  apply propext
+  unfold onTwo transposeBody otherWay
+  dsimp only
+  rw [applicationOfBody]
+  apply iff_of_eq
+  congr 1
+  funext k i
+  cases i with
+  | here => rfl
+  | past j =>
+    cases j with
+    | here => rfl
+    | past q => cases q
+
+theorem converseTwice (f : Abstraction V [s,t] []) (ρ : Env V []) :
+    onTwo Z (transposeBody (transposeBody f)) ρ = onTwo Z f ρ := by
+  rw [transposing,transposing]
+  rfl
+
+theorem converseOfRepresented (eval : D → V .object → V .object → Prop)
+    (red : ∀ H, ∃ d, representsRel eval H d)
+    (f : Abstraction V [.object,.object] []) (ρ : Env V []) (x y : V .object) :
+    onTwo Z (transposeBody f) ρ y x ↔
+      ∃ d, representsRel eval (binaryValue Z f ρ) d ∧ eval d x y := by
+  rw [transposing]
+  exact relationExtension eval red (binaryValue Z f ρ) x y
+
+theorem twoDomains (R : A → B → Prop) :
+    beforeSome (otherWay R) = afterSome R ∧ afterSome (otherWay R) = beforeSome R :=
+  ⟨rfl,rfl⟩
+
+theorem domainsAfterExchange (f : Abstraction V [s,t] []) (ρ : Env V []) :
+    beforeSome (onTwo Z (transposeBody f) ρ) = afterSome (onTwo Z f ρ) ∧
+    afterSome (onTwo Z (transposeBody f) ρ) = beforeSome (onTwo Z f ρ) := by
+  rw [transposing]; exact twoDomains _
+
+def inField (R : A → A → Prop) (x : A) := beforeSome R x ∨ afterSome R x
+
+theorem fieldAfterExchange (f : Abstraction V [s,s] []) (ρ : Env V []) :
+    inField (onTwo Z (transposeBody f) ρ) = inField (onTwo Z f ρ) := by
+  obtain ⟨a,b⟩ := domainsAfterExchange Z f ρ
+  funext x
+  apply propext
+  rw [inField,inField,a,b,or_comm]
+
+-- *30, *32–34. The argument occurs in the second place.
+def via (R : A → B → Prop) (S : B → C → Prop) (x : A) (z : C) :=
+  ∃ y, R x y ∧ S y z
+def returnsOnly (R : A → B → Prop) :=
+  ∀ x z, via R (otherWay R) x z → x = z
+
+theorem converseProduct (R : A → B → Prop) (S : B → C → Prop) :
+    otherWay (via R S) = via (otherWay S) (otherWay R) :=
+  funext fun _ => funext fun _ => propext (exists_congr fun _ => and_comm)
+
+theorem referents (R : A → B → Prop) :
+    returnsOnly R ↔ ∀ y, afterSome R y → denotes (fun x => R x y) := by
+  constructor
+  · intro k y h
+    exact (denotesIff _).mpr ⟨h,fun x z f g => k x z ⟨y,f,g⟩⟩
+  · rintro h x z ⟨y,f,g⟩
+    exact ((denotesIff _).mp (h y ⟨x,f⟩)).2 x z f g
+
+theorem descriptiveValue (R : A → B → Prop) (left : returnsOnly R)
+    (y : B) (P : A → Prop) :
+    says (fun x => R x y) P ↔ afterSome R y ∧ ∀ x, R x y → P x := by
+  rw [descriptionIff]
+  exact and_congr ⟨fun h => ((denotesIff _).mp h).1,(referents R).mp left y⟩ Iff.rfl
+
+theorem rangeOfTheValue (R : A → B → Prop) (left : returnsOnly R) (x : A) :
+    beforeSome R x ↔ ∃ y, says (fun z => R z y) (fun z => z = x) := by
+  constructor
+  · rintro ⟨y,h⟩
+    exact ⟨y,(descriptiveValue _ left _ _).mpr ⟨⟨x,h⟩,fun z g => left z x ⟨y,g,h⟩⟩⟩
+  · rintro ⟨y,k⟩
+    obtain ⟨⟨z,h⟩,p⟩ := (descriptiveValue R left y _).mp k
+    exact ⟨y,p z h ▸ h⟩
+
+theorem oneToOneByClasses (R : A → B → Prop) :
+    returnsOnly R ∧ returnsOnly (otherWay R) ↔
+    (∀ y, afterSome R y → numberExtension (fun x => R x y) = increment (nilNumber A)) ∧
+    (∀ x, beforeSome R x → numberExtension (R x) = increment (nilNumber B)) := by
+  rw [referents,referents,(twoDomains R).2]
+  exact and_congr (forall_congr' fun _ => imp_congr_right fun _ => exactlyOne _)
+    (forall_congr' fun _ => imp_congr_right fun _ => exactlyOne _)
+
+def pairsOnly (R : A → A → Prop) (F G : A → Prop) :=
+  beforeSome R = F ∧ afterSome R = G ∧ returnsOnly R ∧ returnsOnly (otherWay R)
+
+theorem pairingWithItsDomains (F G : A → Prop) :
+    (∃ R, pairsOnly R F G) ↔ Equinumerous F G := by
+  constructor
+  · rintro ⟨R,a,b,k,l⟩
+    subst F; subst G
+    refine ⟨{ relates := fun i j => R i.val j.val
+              hasRight := ?_
+              hasLeft := ?_
+              uniqueRight := fun {x y z} h g => subEquality (l _ _ ⟨x.val,h,g⟩)
+              uniqueLeft := fun {x y z} h g => subEquality (k _ _ ⟨z.val,h,g⟩) }⟩
+    · rintro ⟨x,y,h⟩
+      exact ⟨⟨y,x,h⟩,h⟩
+    · rintro ⟨y,x,h⟩
+      exact ⟨⟨x,y,h⟩,h⟩
+  · rintro ⟨m⟩
+    let R := fun x y => ∃ f : F x, ∃ g : G y, m.relates ⟨x,f⟩ ⟨y,g⟩
+    refine ⟨R,?_,?_,?_,?_⟩
+    · funext x
+      apply propext
+      refine ⟨fun ⟨_,h,_,_⟩ => h,fun h => ?_⟩
+      obtain ⟨y,r⟩ := m.hasRight ⟨x,h⟩
+      exact ⟨y,h,y.property,r⟩
+    · funext y
+      apply propext
+      refine ⟨fun ⟨_,_,h,_⟩ => h,fun h => ?_⟩
+      obtain ⟨x,r⟩ := m.hasLeft ⟨y,h⟩
+      exact ⟨x,x.property,h,r⟩
+    · rintro x z ⟨y,⟨_,_,h⟩,_,_,g⟩
+      exact congrArg Subtype.val (m.uniqueLeft h g)
+    · rintro x z ⟨y,⟨_,_,h⟩,_,_,g⟩
+      exact congrArg Subtype.val (m.uniqueRight h g)
+
+theorem sameNumberByDomains (F G : A → Prop) :
+    numberExtension F = numberExtension G ↔ ∃ R, pairsOnly R F G :=
+  (bySimilarity G F).symm.trans (pairingWithItsDomains F G).symm
+
+theorem returnsInTheSeries (H : Arithmetic A) :
+    returnsOnly H.adjacency ∧ returnsOnly (otherWay H.adjacency) := by
+  constructor
+  · rintro x z ⟨_,h,k⟩
+    exact subEquality (H.cancel _ _ x.property z.property (h.trans (Eq.symm k)))
+  · rintro x z ⟨_,h,k⟩
+    exact subEquality ((Eq.symm h).trans k)
+
+theorem domainOfNext (H : Arithmetic A) (y : Subtype H.numbers) :
+    beforeSome H.adjacency y ∧ (afterSome H.adjacency y ↔ y.val ≠ H.first) := by
+  refine ⟨⟨⟨_,H.closed y y.property⟩,rfl⟩,?_,?_⟩
+  · rintro ⟨x,h⟩ k
+    exact H.firstMissed _ x.property (h.trans k)
+  · intro ne
+    obtain ⟨i,hi,_⟩ := allPositions H y
+    cases i with
+    | zero => exact False.elim (ne hi.symm)
+    | succ i => exact ⟨⟨_,H.termNumber i⟩,hi⟩
+
+theorem predecessorValue (H : Arithmetic A) (y : Subtype H.numbers)
+    (P : Subtype H.numbers → Prop) :
+    says (fun x => H.adjacency x y) P ↔
+    y.val ≠ H.first ∧ ∀ x, H.adjacency x y → P x := by
+  rw [descriptiveValue H.adjacency (returnsInTheSeries H).1,(domainOfNext H y).2]
+
+theorem comparingTheSeries (H : Arithmetic A) :
+    numberExtension (fun _ : Subtype H.numbers => True) =
+    numberExtension (fun y : Subtype H.numbers => y.val ≠ H.first) := by
+  apply (sameNumberByDomains _ _).mpr
+  refine ⟨H.adjacency,?_,?_,returnsInTheSeries H⟩
+  · exact funext fun y => propext (iff_true_intro (domainOfNext H y).1)
+  · exact funext fun y => propext (domainOfNext H y).2
+
+theorem inductiveNumbersExceptZero (h : infinityAt A) :
+    numberExtension (fun _ : Subtype (@InductiveNumber A) => True) =
+    numberExtension (fun y : Subtype (@InductiveNumber A) => y.val ≠ nilNumber A) := by
+  obtain ⟨H,d,z,_⟩ := (arithmeticExactly A).mpr h
+  have x := comparingTheSeries H
+  rw [d,z] at x
+  exact x
+
+-- *34·2 applied to the return journey. The two middle terms must coincide.
+theorem returnThroughProduct (R : A → B → Prop) (S : B → C → Prop)
+    (first : returnsOnly R) (second : returnsOnly S) : returnsOnly (via R S) := by
+  rintro x z ⟨w,⟨i,h,k⟩,back⟩
+  rw [converseProduct] at back
+  obtain ⟨j,p,q⟩ := back
+  have ij := second i j ⟨w,k,p⟩
+  subst j
+  exact first x z ⟨i,h,q⟩
+
+def imageOf (R : A → A → Prop) (P : A → Prop) (y : A) := ∃ x, P x ∧ R x y
+
+theorem pairingTheImage (R S : A → A → Prop) (D P : A → Prop)
+    (pair : pairsOnly R D P) (defined : ∀ y, P y → beforeSome S y)
+    (one : returnsOnly S ∧ returnsOnly (otherWay S)) :
+    pairsOnly (via R S) D (imageOf S P) := by
+  obtain ⟨rfl,rfl,left,right⟩ := pair
+  refine ⟨?_,?_,returnThroughProduct R S left one.1,?_⟩
+  · funext x
+    apply propext
+    refine ⟨fun ⟨_,y,h,_⟩ => ⟨y,h⟩,?_⟩
+    rintro ⟨y,h⟩
+    obtain ⟨z,k⟩ := defined y ⟨x,h⟩
+    exact ⟨z,y,h,k⟩
+  · funext z
+    apply propext
+    exact ⟨fun ⟨x,y,h,k⟩ => ⟨y,⟨x,h⟩,k⟩,fun ⟨y,⟨x,h⟩,k⟩ => ⟨x,y,h,k⟩⟩
+  · rw [converseProduct]
+    exact returnThroughProduct _ _ one.2 right
+
+def properPart (P D : A → Prop) :=
+  (∀ x, P x → D x) ∧ ∃ x, D x ∧ ¬ P x
+
+theorem reflectThePart (R : A → A → Prop) (D P : A → Prop)
+    (defined : ∀ x, D x → beforeSome R x) (back : returnsOnly R)
+    (small : properPart P D) : properPart (imageOf R P) (imageOf R D) := by
+  obtain ⟨included,x,h,missed⟩ := small
+  obtain ⟨y,k⟩ := defined x h
+  refine ⟨fun _ ⟨t,p,r⟩ => ⟨t,included t p,r⟩,y,⟨x,h,k⟩,?_⟩
+  rintro ⟨z,m,n⟩
+  exact missed ((back z x ⟨y,n,k⟩) ▸ m)
+
+-- *91. Identity on the field is identity on A here since every term has an image.
+def relPower (R : A → A → Prop) : Nat → A → A → Prop
+  | 0 => Eq
+  | n+1 => via (relPower R n) R
+
+def layer (R : A → A → Prop) : Nat → A → Prop
+  | 0 => fun _ => True
+  | n+1 => imageOf R (layer R n)
+
+theorem powerPairs (R : A → A → Prop)
+    (all : ∀ x, beforeSome R x) (one : returnsOnly R ∧ returnsOnly (otherWay R))
+    (n : Nat) : pairsOnly (relPower R n) (fun _ => True) (layer R n) := by
+  induction n with
+  | zero =>
+    exact ⟨funext fun x => propext (iff_true_intro ⟨x,rfl⟩),
+      funext fun x => propext (iff_true_intro ⟨x,rfl⟩),
+      fun _ _ ⟨_,h,k⟩ => h.trans (Eq.symm k),fun _ _ ⟨_,h,k⟩ => (Eq.symm h).trans k⟩
+  | succ n ih =>
+    exact pairingTheImage _ _ _ _ ih (fun x _ => all x) one
+
+theorem numberOfEachPart (R : A → A → Prop)
+    (all : ∀ x, beforeSome R x) (one : returnsOnly R ∧ returnsOnly (otherWay R))
+    (n : Nat) : numberExtension (fun _ : A => True) = numberExtension (layer R n) :=
+  (sameNumberByDomains _ _).mpr ⟨_,powerPairs R all one n⟩
+
+theorem properAtEachStep (R : A → A → Prop)
+    (all : ∀ x, beforeSome R x) (back : returnsOnly R)
+    (missed : ∃ y, ¬afterSome R y)
+    (n : Nat) : properPart (layer R (n+1)) (layer R n) := by
+  induction n with
+  | zero =>
+    obtain ⟨y,h⟩ := missed
+    exact ⟨fun _ _ => trivial,y,trivial,fun ⟨x,_,k⟩ => h ⟨x,k⟩⟩
+  | succ n ih => exact reflectThePart R _ _ (fun x _ => all x) back ih
+
+theorem noPartIsInductive (R : A → A → Prop)
+    (all : ∀ x, beforeSome R x) (one : returnsOnly R ∧ returnsOnly (otherWay R))
+    (missed : ∃ y, ¬afterSome R y) (n : Nat) :
+    ¬ InductiveNumber (numberExtension (layer R n)) := by
+  intro h
+  obtain ⟨incl,y,old,excluded⟩ := properAtEachStep R all one.1 missed n
+  have equal := (numberOfEachPart R all one (n+1)).symm.trans (numberOfEachPart R all one n)
+  have same := (bySimilarity (layer R n) _).mpr equal
+  have full := (bySimilarity (layer R n) _).mpr rfl
+  exact excluded ((inductiveRigid h).2 _ _ same full incl y old)
+
+theorem tailsOfTheSeries (H : Arithmetic A) (n : Nat) :
+    layer H.adjacency n = (fun y => ∃ k, H.term (k+n) = y.val) := by
+  induction n with
+  | zero =>
+    funext y
+    exact propext (iff_true_intro ((allPositions H y).elim fun i h => ⟨i,h.1⟩)).symm
+  | succ n ih =>
+    rw [layer,ih]
+    funext y
+    apply propext
+    constructor
+    · rintro ⟨x,⟨k,h⟩,next⟩
+      exact ⟨k,(congrArg H.succ h).trans next⟩
+    · rintro ⟨k,h⟩
+      exact ⟨⟨_,H.termNumber (k+n)⟩,⟨k,rfl⟩,h⟩
+
+theorem numberOfEveryTail (H : Arithmetic A) (n : Nat) :
+    numberExtension (fun _ : Subtype H.numbers => True) =
+    numberExtension (fun y : Subtype H.numbers => ∃ k, H.term (k+n) = y.val) := by
+  rw [← tailsOfTheSeries]
+  exact numberOfEachPart _ (fun y => (domainOfNext H y).1) (returnsInTheSeries H) n
+
+-- Introduction, pp.79–80. Doubling on the positions of a progression.
+def doubling (H : Arithmetic A) (x y : Subtype H.numbers) :=
+  ∃ i, H.term i = x.val ∧ H.term (2*i) = y.val
+
+theorem doublingPairs (H : Arithmetic A) :
+    (∀ x, beforeSome (doubling H) x) ∧
+      returnsOnly (doubling H) ∧ returnsOnly (otherWay (doubling H)) := by
+  refine ⟨?_,?_,?_⟩
+  · intro x
+    obtain ⟨i,h,_⟩ := allPositions H x
+    exact ⟨⟨_,H.termNumber (2*i)⟩,i,h,rfl⟩
+  · rintro x z ⟨_,⟨i,h,g⟩,j,k,m⟩
+    have ij : i = j := by have t := H.termInj (g.trans m.symm); omega
+    subst j
+    exact subEquality (h.symm.trans k)
+  · rintro x z ⟨_,⟨i,h,g⟩,j,k,m⟩
+    have ij := H.termInj (h.trans k.symm)
+    subst j
+    exact subEquality (g.symm.trans m)
+
+theorem successiveMultiples (H : Arithmetic A) (n : Nat) :
+    layer (doubling H) n = (fun y => ∃ k, H.term (2^n*k) = y.val) := by
+  induction n with
+  | zero =>
+    funext y
+    apply propext
+    simp only [Nat.pow_zero,Nat.one_mul]
+    obtain ⟨i,h,_⟩ := allPositions H y
+    exact iff_true_intro ⟨i,h⟩ |>.symm
+  | succ n ih =>
+    rw [layer,ih]
+    funext y
+    apply propext
+    have next (k : Nat) : 2^(n+1)*k = 2*(2^n*k) := by
+      rw [Nat.pow_succ,Nat.mul_comm (2^n) 2,Nat.mul_assoc]
+    constructor
+    · rintro ⟨x,⟨k,h⟩,i,m,t⟩
+      have eq := H.termInj (h.trans m.symm)
+      subst i
+      exact ⟨k,by rw [next]; exact t⟩
+    · rintro ⟨k,h⟩
+      rw [next] at h
+      exact ⟨⟨_,H.termNumber (2^n*k)⟩,⟨k,rfl⟩,2^n*k,rfl,h⟩
+
+theorem numberOfMultiples (H : Arithmetic A) (n : Nat) :
+    numberExtension (fun _ : Subtype H.numbers => True) =
+    numberExtension (fun y : Subtype H.numbers => ∃ k, H.term (2^n*k) = y.val) := by
+  rw [← successiveMultiples]
+  obtain ⟨all,one⟩ := doublingPairs H
+  exact numberOfEachPart _ all one n
+
+def numeral (A : Type) : Nat → Bundle A
+  | 0 => nilNumber A
+  | n+1 => increment (numeral A n)
+
+theorem inductiveMultiples (inf : infinityAt A) (n : Nat) :
+    numberExtension (fun _ : Subtype (@InductiveNumber A) => True) =
+    numberExtension (fun y : Subtype (@InductiveNumber A) => ∃ k, numeral A (2^n*k) = y.val) := by
+  obtain ⟨H,num,z,s⟩ := (arithmeticExactly A).mpr inf
+  have eq : H.term = numeral A := by
+    funext i
+    induction i with
+    | zero => exact z
+    | succ i h => rw [Arithmetic.term,numeral,h,s]
+  have h := numberOfMultiples H n
+  rw [eq,num] at h
+  exact h
+
+-- Introduction, p.78, gives the result; the orbit proof here uses *91.
+def reached (R : A → A → Prop) (b y : A) := ∃ n, relPower R n b y
+
+theorem firstMissedInOrbit (R : A → A → Prop) (b : A) (missed : ¬afterSome R b)
+    (y : A) : imageOf R (reached R b) y ↔ reached R b y ∧ y ≠ b := by
+  constructor
+  · rintro ⟨x,⟨n,h⟩,k⟩
+    exact ⟨⟨n+1,x,h,k⟩,fun e => missed ⟨x,e ▸ k⟩⟩
+  · rintro ⟨⟨n,h⟩,ne⟩
+    cases n with
+    | zero => exact False.elim (ne (Eq.symm h))
+    | succ n =>
+      obtain ⟨x,h,k⟩ := h
+      exact ⟨x,⟨n,h⟩,k⟩
+
+def shiftOnOrbit (R : A → A → Prop) (b x y : A) :=
+  (reached R b x ∧ R x y) ∨ (¬reached R b x ∧ x = y)
+
+theorem omittingOnlyOne (R : A → A → Prop) (all : ∀ x, beforeSome R x)
+    (one : returnsOnly R ∧ returnsOnly (otherWay R)) (b : A) (missed : ¬afterSome R b) :
+    pairsOnly (shiftOnOrbit R b) (fun _ => True) (fun y => y ≠ b) := by
+  have step := firstMissedInOrbit R b missed
+  refine ⟨?_,?_,?_,?_⟩
+  · funext x
+    apply propext
+    refine iff_true_intro ?_
+    by_cases h : reached R b x
+    · obtain ⟨y,k⟩ := all x
+      exact ⟨y,.inl ⟨h,k⟩⟩
+    · exact ⟨x,.inr ⟨h,rfl⟩⟩
+  · funext y
+    apply propext
+    constructor
+    · rintro ⟨x,⟨h,k⟩|⟨h,rfl⟩⟩
+      · exact ((step _).mp ⟨x,h,k⟩).2
+      · exact fun e => h ⟨0,e.symm⟩
+    · intro ne
+      by_cases h : reached R b y
+      · obtain ⟨x,u,w⟩ := (step y).mpr ⟨h,ne⟩
+        exact ⟨x,.inl ⟨u,w⟩⟩
+      · exact ⟨y,.inr ⟨h,rfl⟩⟩
+  · rintro x z ⟨y,a,k⟩
+    change shiftOnOrbit R b z y at k
+    rcases a with ⟨u,w⟩|⟨u,rfl⟩ <;> rcases k with ⟨v,t⟩|⟨v,rfl⟩
+    · exact one.1 _ _ ⟨_,w,t⟩
+    · exact False.elim (v ((step _).mp ⟨_,u,w⟩).1)
+    · exact False.elim (u ((step _).mp ⟨_,v,t⟩).1)
+    · rfl
+  · rintro x z ⟨y,a,k⟩
+    change shiftOnOrbit R b y x at a
+    change shiftOnOrbit R b y z at k
+    rcases a with ⟨u,w⟩|⟨u,rfl⟩ <;> rcases k with ⟨v,t⟩|⟨v,rfl⟩
+    · exact one.2 _ _ ⟨_,w,t⟩
+    · exact False.elim (v u)
+    · exact False.elim (u v)
+    · rfl
+
+theorem reflexiveExactly (A : Type) :
+    (∃ R : A → A → Prop, (∀ x, beforeSome R x) ∧
+      (returnsOnly R ∧ returnsOnly (otherWay R)) ∧ ∃ b, ¬afterSome R b) ↔
+    increment (numberExtension (fun _ : A => True)) = numberExtension (fun _ : A => True) := by
+  let U := fun _ : A => True
+  constructor
+  · rintro ⟨R,all,one,b,missed⟩
+    let F := fun y => y ≠ b
+    have same : numberExtension U = numberExtension F :=
+      (sameNumberByDomains U F).mpr ⟨_,omittingOnlyOne R all one b missed⟩
+    have restore : plusPoint F b = U := by
+      funext x
+      exact propext (iff_true_intro (Classical.em (x = b)).symm)
+    exact (congrArg increment same).trans ((incrementRealized F b (fun n => n rfl)).trans
+      (congrArg numberExtension restore))
+  · intro eq
+    have h : increment (numberExtension U) U := Eq.mpr (congrFun eq U) ((bySimilarity U U).mpr rfl)
+    obtain ⟨b,_,same⟩ := h
+    obtain ⟨R,d,e,u⟩ := (sameNumberByDomains U (without U b)).mp
+      ((bySimilarity U _).mp same).symm
+    exact ⟨R,fun x => Eq.mpr (congrFun d x) trivial,u,b,
+      fun k => (Eq.mp (congrFun e b) k).2 rfl⟩
+
+theorem addingOneToEachPart (H : Arithmetic A) (n : Nat) :
+    let K := numberExtension (fun y : Subtype H.numbers => ∃ k, H.term (2^n*k) = y.val)
+    increment K = K := by
+  dsimp only
+  rw [← numberOfMultiples]
+  obtain ⟨all,one⟩ := doublingPairs H
+  apply (reflexiveExactly _).mp
+  refine ⟨_,all,one,⟨_,H.termNumber 1⟩,?_⟩
+  rintro ⟨_,i,_,m⟩
+  have t : 2*i = 1 := H.termInj m
+  omega
 
 end Synthesis.Russell

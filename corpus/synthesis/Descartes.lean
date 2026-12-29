@@ -386,9 +386,11 @@ theorem assentBeyondLight (med : Meditation m A) (p : Principles m)
     (recall : J → Prop) (faithful : ∀ x, recall x → Illuminated j x)
     (assumed : J → Prop) (x : J) (presumed : assumed x) (error : ¬ j.right x)
     (consent : j.assent x) :
-    ¬ recall x ∧ ¬ (∀ y, ¬ Illuminated j y → ¬ j.assent y) := by
-  have absent := (mistakenMemory m med p j link recall faithful assumed x presumed error).2.1
-  exact ⟨absent,fun hold => exerciseOfWill m med p j link hold ⟨x,consent,error⟩⟩
+    ¬ recall x ∧ (∃ z, assumed z ∧ j.assent z ∧ ¬ recall z) ∧
+      ¬ (∀ y, ¬ Illuminated j y → ¬ j.assent y) := by
+  obtain ⟨believed,absent,_⟩ := mistakenMemory m med p j link recall faithful assumed x presumed error
+  exact ⟨absent,⟨x,believed,consent,absent⟩,
+    fun hold => exerciseOfWill m med p j link hold ⟨x,consent,error⟩⟩
 
 theorem realDistinction {W : Type} (comparison : Comparison m) (origin : m.actual m.ego → (∀ p, m.represents p) → ∃ c, m.original c)
     (adequate : Adequate m)
@@ -521,31 +523,25 @@ theorem distinctionWithoutEnumeration {F W K : Type} (comparison : Comparison m)
     (mark : K → Prop) (need : ∀ j, v j m.ego → mark j)
     (k : K) (corp : v k b) (exclude : ¬mark k)
     (power : ∀ c, m.actual c → (∀ p, m.has c p) →
-      ∀ x y, whole x ∧ conceivedApart v x y → ∃ w, possible w x ∧ ¬possible w y)
-    (species : C → C → Prop) (included : ∀ x y, species x y → ∀ j, v j x → v j y)
-    (revealed knows equalPower required : Prop) (test : knows → revealed ∨ equalPower)
-    (limit : ¬equalPower) (order : required → knows) (ordinary : ¬revealed) :
-    ¬required ∧ ¬species m.ego b ∧ m.ego ≠ b ∧
+      ∀ x y, whole x ∧ conceivedApart v x y → ∃ w, possible w x ∧ ¬possible w y) :
+    m.ego ≠ b ∧
       (∃ w, possible w m.ego ∧ ¬possible w b) ∧
       (∃ w, possible w b ∧ ¬possible w m.ego) := by
   have two := conceptOfBody m v b mark need k corp exclude
   have independent := twoCompleteThings m comparison origin adequate possible recognized sufficient
     whole criterion thought extension b mental bodily (conceivedApart v) one two power
-  exact ⟨(assuranceOfAdequacy revealed knows equalPower required test limit order ordinary).2,
-    (neitherGenusNorSpecies m v species included b one two).1,independent.2.2⟩
+  exact independent.2.2
 
-theorem comparisonOfTheCases {F K : Type} (property : F → Prop)
-    (view : K → F → Prop) (k : K) (angle squares : F)
-    (right : view k angle) (equation : property squares) (overlooked : ¬view k squares)
+theorem comparisonOfTheCases {F K : Type}
+    (view : K → F → Prop) (angle squares : F)
     (reverse : ∀ j, view j squares → view j angle)
-    (denial : F → Prop) (reject : ∀ p, denial p → ¬property p)
     {J : Type} (v : J → C → Prop) (b : C)
     (mark : J → Prop) (need : ∀ j, v j m.ego → mark j)
     (w : J) (corp : v w b) (exclude : ¬mark w) :
     ¬ (conceivedApart v b m.ego → conceivedApart view squares angle) := by
-  have fail := (twoDirectionsInGeometry property view k angle squares right equation overlooked
-    reverse denial reject).2.1
-  exact fun h => fail (h (conceptOfBody m v b mark need w corp exclude))
+  intro parallel
+  obtain ⟨u,p,n⟩ := parallel (conceptOfBody m v b mark need w corp exclude)
+  exact n (reverse u p)
 
 theorem scopeOfTheComparison {F K T : Type} (sees : K → F → Prop)
     (circle figure : F) (j : K) (shape : sees j figure) (omit : ¬sees j circle)
@@ -562,6 +558,47 @@ theorem scopeOfTheComparison {F K T : Type} (sees : K → F → Prop)
   have apart := conceptOfBody m v b mental condition k body exclude
   obtain ⟨n,q⟩ := neitherGenusNorSpecies m v species included b mind apart
   exact ⟨f,c,n,q,fun h => c (h mind)⟩
+
+theorem circleInExtension {F K : Type} (v : K → F → Prop)
+    (circle figure ext : F) (j : K) (shape : v j figure) (omit : ¬v j circle)
+    (need : ∀ u, v u circle → v u figure)
+    (depends : ∀ u, v u figure → v u ext) :
+    (∃ u, v u ext ∧ v u figure ∧ ¬v u circle) ∧ ¬conceivedApart v circle ext := by
+  obtain ⟨⟨w,f,n⟩,requires⟩ := figureAndCircle v circle figure j shape omit need
+  refine ⟨⟨w,depends w f,f,n⟩,?_⟩
+  rintro ⟨k,c,h⟩
+  exact requires ⟨k,c,fun g => h (depends k g)⟩
+
+theorem extensionWithoutCircle {F K : Type} (v : K → F → Prop)
+    (circle figure ext : F) (j : K) (shape : v j figure) (omit : ¬v j circle)
+    (need : ∀ u, v u circle → v u figure)
+    (depends : ∀ u, v u figure → v u ext)
+    (motion : F) (k : K) (move : v k motion) (without : ¬v k figure)
+    (space : ∀ u, v u motion → v u ext) :
+    (∃ u, u ≠ k ∧ v u ext ∧ v u figure ∧ ¬v u circle) ∧
+      (v k ext ∧ ¬v k circle) ∧ ¬conceivedApart v circle ext := by
+  obtain ⟨⟨w,a,f,n⟩,r⟩ := circleInExtension v circle figure ext j shape omit need depends
+  have different : w ≠ k := fun same => without (same ▸ f)
+  exact ⟨⟨w,different,a,f,n⟩,⟨space k move,fun c => without (need k c)⟩,r⟩
+
+theorem extensionAsTheNatureOfBody {F K : Type} (v : K → F → Prop)
+    (circle figure ext : F) (j : K) (shape : v j figure) (omit : ¬v j circle)
+    (need : ∀ u, v u circle → v u figure)
+    (depends : ∀ u, v u figure → v u ext)
+    (asNature : K → C → F → Prop) (sufficient : F → C → Prop)
+    (whole : K → C → Prop)
+    (criterion : ∀ u x a, (v u a ∧ asNature u x a) → sufficient a x → whole u x)
+    (b : C) (mark : sufficient ext b) :
+    (∃ u, v u figure ∧ ¬v u circle ∧ v u ext ∧ (asNature u b ext → whole u b)) ∧
+    (∀ u, v u circle → asNature u b ext → whole u b) := by
+  obtain ⟨⟨u,e,f,n⟩,contains⟩ := circleInExtension v circle figure ext j shape omit need depends
+  have body (k : K) (h : v k ext) (a : asNature k b ext) :=
+    (completeThing (fun x t => v k t ∧ asNature k x t)
+      sufficient (whole k) (criterion k) b ext ⟨h,a⟩ mark).1
+  refine ⟨⟨u,f,n,e,body u e⟩,?_⟩
+  intro k c
+  have incl : v k ext := Classical.byContradiction fun no => contains ⟨k,c,no⟩
+  exact body k incl
 
 theorem sensoryCause (med : Meditation m A) (p : Principles m)
     (makes bodily : C → Prop) (intellect cooperation tendency remedy : Prop)
@@ -672,17 +709,44 @@ theorem undecidedBySensation {W U : Type} (idea : W → U) (positive : W → Pro
   rintro ⟨f,h⟩
   exact no ((h b).mp (same ▸ (h a).mpr yes))
 
-theorem aFeelingInMe {feels hasBeing outside lack positive : Prop}
-    (felt : feels) (basis : feels → hasBeing) (inner : feels → ¬outside)
+theorem aFeelingInMe (basis sensation mine : A → Prop)
+    (ground : ∃ z, basis z) (feeling : ∀ z, basis z → sensation z)
+    (within : ∀ z, basis z → mine z) :
+    ∃ z, sensation z ∧ mine z := by
+  obtain ⟨z,h⟩ := ground
+  exact ⟨z,feeling z h,within z h⟩
+
+theorem theOneFeelingCold (basis sensation mine thinks : A → Prop)
+    (ground : ∃ z, basis z) (feeling : ∀ z, basis z → sensation z)
+    (within : ∀ z, basis z → mine z)
+    (thinking : ∀ z, sensation z → thinks z)
+    (bearer : ¬ m.actual m.ego → ∀ z, thinks z → ¬ mine z) :
+    m.actual m.ego := by
+  obtain ⟨z,s,h⟩ := aFeelingInMe basis sensation mine ground feeling within
+  exact thoughtPresent m mine thinks bearer ⟨z,h,thinking z s⟩
+
+theorem feelingUnderPrivation (basis sensation mine outside : A → Prop)
+    (ground : ∃ z, basis z) (feeling : ∀ z, basis z → sensation z)
+    (within : ∀ z, basis z → mine z) {lack positive : Prop}
+    (inner : lack → ∀ z, sensation z → ¬ outside z)
     (privative : lack → ¬positive) :
-    lack → hasBeing ∧ ¬outside ∧ ¬(hasBeing → positive) :=
-  fun h => ⟨basis felt,inner felt,fun f => privative h (f (basis felt))⟩
+    lack → ∃ z, sensation z ∧ mine z ∧ ¬outside z ∧ ¬(mine z → positive) := by
+  intro d
+  obtain ⟨z,s,h⟩ := aFeelingInMe basis sensation mine ground feeling within
+  exact ⟨z,s,h,inner d z s,fun f => privative d (f h)⟩
 
 theorem occasionToJudge {obscure discern occasion material : Prop}
     (dim : obscure → ¬discern) (source : ¬discern → occasion)
     (sense : occasion → material) :
     obscure → ¬discern ∧ occasion ∧ material :=
   fun h => ⟨dim h,source (dim h),sense (source (dim h))⟩
+
+theorem whatTheSensesLeaveOpen {W U : Type} (idea : W → U) (positive : W → Prop)
+    (a b : W) (same : idea a = idea b) (yes : positive a) (no : ¬positive b)
+    {occasion material : Prop}
+    (source : (¬ ∃ f : U → Prop, ∀ w, f (idea w) ↔ positive w) → occasion)
+    (sense : occasion → material) : material :=
+  (occasionToJudge (fun h => undecidedBySensation idea positive a b h yes no) source sense same).2.2
 
 theorem assentingInTheDark (med : Meditation m A) (p : Principles m)
     (j : Judgment J) (link : Attribution m j)
@@ -695,13 +759,14 @@ theorem assentingInTheDark (med : Meditation m A) (p : Principles m)
 theorem coldAndAssent (med : Meditation m A) (p : Principles m)
     (j : Judgment J) (link : Attribution m j)
     (fault : J → Prop) (misuse : ∀ y, ¬ Illuminated j y → j.assent y → fault y)
-    (x : J) {obscure discern occasion material lack : Prop}
-    (dim : obscure → ¬discern) (source : ¬discern → occasion)
-    (sense : occasion → material) (h : obscure) (privative : lack)
-    (test : lack → ¬j.right x) :
+    (x : J) {W U : Type} (idea : W → U) (positive : W → Prop)
+    (a b : W) (same : idea a = idea b) (yes : positive a) (no : ¬positive b)
+    {occasion material : Prop}
+    (source : (¬ ∃ f : U → Prop, ∀ w, f (idea w) ↔ positive w) → occasion)
+    (sense : occasion → material) (content : j.right x → positive b) :
     material ∧ (j.assent x → ¬j.right x ∧ ¬Illuminated j x ∧ fault x) := by
-  have e := test privative
-  refine ⟨(occasionToJudge dim source sense h).2.2,fun consent => ?_⟩
+  have e := fun h => no (content h)
+  refine ⟨whatTheSensesLeaveOpen idea positive a b same yes no source sense,fun consent => ?_⟩
   have g := assentingInTheDark m med p j link fault misuse x e consent
   exact ⟨e,g.1,g.2.1⟩
 
@@ -717,6 +782,55 @@ theorem thirstInTheReplies {W B S : Type} (t : Thirst W B S) (med : Meditation m
   refine ⟨urge drink harm,e,fun consent => ?_⟩
   have g := assentingInTheDark m med p j link fault misuse x e consent
   exact ⟨g.1,g.2.1⟩
+
+theorem fabricatedGods (med : Meditation m A) (p : Principles m)
+    (j : Judgment J) (link : Attribution m j)
+    (fault : J → Prop) (misuse : ∀ y, ¬ Illuminated j y → j.assent y → fault y)
+    (x : J) {occasion material : Prop} (sense : occasion → material)
+    (matter : occasion) (yes : j.assent x) (wrong : ¬j.right x) :
+    material ∧ ¬Illuminated j x ∧ fault x := by
+  have h := assentingInTheDark m med p j link fault misuse x wrong yes
+  exact ⟨sense matter,h.1,h.2.1⟩
+
+theorem relativeOccasions {I W B : Type} (thirst : Thirst W B I)
+    (less atMost : I → I → Prop) (g c : I)
+    {lack : Prop} (sense : lack → less g c) (empty : lack)
+    (appetite : thirst.sign (thirst.sense (thirst.brain thirst.ill)) →
+      ¬thirst.benefits thirst.ill → atMost c (thirst.sense (thirst.brain thirst.ill)))
+    (trans : ∀ x y z, less x y → atMost y z → less x z) :
+    less g (thirst.sense (thirst.brain thirst.ill)) := by
+  obtain ⟨signal,harm,_⟩ := dropsy thirst
+  exact trans g c _ (sense empty) (appetite signal harm)
+
+theorem lowestDegree (le : J → J → Prop) (noGround indifferent : J → Prop)
+    (a : J) (even : noGround a)
+    (balanced : ∀ x, noGround x → indifferent x)
+    (lowest : ∀ x, indifferent x → ∀ y, le x y) :
+    ∀ y, le a y :=
+  lowest a (balanced a even)
+
+theorem theLightOfTheCogito (le : J → J → Prop) (noGround indifferent : J → Prop)
+    (a : J) (even : noGround a)
+    (balanced : ∀ x, noGround x → indifferent x)
+    (lowest : ∀ x, indifferent x → ∀ y, le x y)
+    (q : J) (clear inclination : J → Prop) (light : clear q)
+    (inclines : ∀ x, clear x → inclination x)
+    (gain : ∀ x, inclination x → ¬∀ y, le x y)
+    (trans : ∀ x y z, le x y → le y z → le x z) :
+    le a q ∧ ¬le q a := by
+  have h := lowestDegree le noGround indifferent a even balanced lowest
+  exact ⟨h q,fun rev => gain q (inclines q light) (fun y => trans _ _ _ rev (h y))⟩
+
+theorem restraintWhileConsidering (med : Meditation m A) (p : Principles m)
+    (j : Judgment J) (link : Attribution m j)
+    (fault : J → Prop) (misuse : ∀ y, ¬ Illuminated j y → j.assent y → fault y)
+    (x : J) {positiveAtB : Prop} (no : ¬ positiveAtB)
+    (content : j.right x → positiveAtB) (yes : j.assent x)
+    (openChoice : J → Prop) (deliberates : ∀ y, ¬Illuminated j y → openChoice y) :
+    openChoice x ∧ fault x := by
+  obtain ⟨unseen,f,_⟩ := assentingInTheDark m med p j link fault misuse x
+    (fun h => no (content h)) yes
+  exact ⟨deliberates x unseen,f⟩
 
 -- Passions I.30–31. Local predominance is not an exclusive location.
 theorem wholeBody {E R : Type} (injury pain : E → Prop) (united : Prop)
