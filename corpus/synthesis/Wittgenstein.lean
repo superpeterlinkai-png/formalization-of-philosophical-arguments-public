@@ -616,4 +616,62 @@ theorem seemingToGoOn {I : Type} (feels carriedOut : I → Prop)
   obtain ⟨i,h⟩ := again
   exact apparentUnderstanding feels carriedOut ⟨i,h,never i h⟩
 
+-- §§323–326. A test at a specified continuation.
+theorem successfulRun (a : Nat → Nat) (n : Nat) (start : a 0 = 0)
+    (step : ∀ k, k < n → a (k+1) = teacher (a k)) :
+    a n = 2*n ∧ a n = repeatOp teacher n 0 :=
+  let v := guidedSteps a n start step n (Nat.le_refl _)
+  ⟨v,v.trans (ordinarySeries n).symm⟩
+
+theorem extentOfSuccess :
+    (∀ k, k ≤ 500 → repeatOp pupil k 0 = 2*k) ∧
+    repeatOp pupil 501 0 ≠ 2*501 := by
+  obtain ⟨h,_,_⟩ := placeOfCorrection
+  refine ⟨fun k hk => (successfulRun (fun i => repeatOp pupil i 0) k rfl
+    (fun i hi => h i (Nat.lt_of_lt_of_le hi hk))).1,?_⟩
+  rw [continuation.2.1]
+  decide
+
+-- A particular report of burning, distinguished from its explanation.
+theorem flameInference {past burns : Prop} (experience : past)
+    (projection : past → burns) : burns ∧ ¬(past ∧ ¬burns) :=
+  ⟨projection experience,fun h => h.2 (projection h.1)⟩
+
+theorem endOfReasons {A : Type} (reason : A → A → Prop) (chain : Nat → A) (n : Nat)
+    (last : ¬ ∃ a, reason a (chain n)) :
+    ¬ (∀ k, k ≤ n → reason (chain (k+1)) (chain k)) :=
+  fun h => last ⟨_,h _ (Nat.le_refl n)⟩
+
+-- §§328–330. A calculation and its attribution.
+theorem sizes {A : Type} (a b c : A) (p : a = c) (q : b = c) : a = b :=
+  p.trans q.symm
+
+theorem thoughtInMeasuring {A : Type} (a b c : A) (p : a = c) (q : b = c)
+    {Occ : Type} (o : Occ) (reads speaks : Occ → Prop)
+    (observer : reads o) (silent : ¬ speaks o) :
+    a = b ∧ ¬∀ j, reads j → speaks j :=
+  ⟨sizes a b c p q,apparentUnderstanding reads speaks ⟨o,observer,silent⟩⟩
+
+-- §§336–338. Keep forms, capabilities, and occasions separate.
+theorem wordOrder {W : Type} {n : Nat} (before said : Fin n → W)
+    (same : ∀ i, before i = said i) :
+    before = said ∧ ¬ ∃ i, before i ≠ said i :=
+  ⟨funext same,fun ⟨i,h⟩ => h (same i)⟩
+
+theorem planningAPhrase {P : Type} (plans able : P → Prop)
+    (requires : ∀ x, plans x → able x) :
+    ∀ x, ¬able x → ¬plans x :=
+  fun x n h => privateShowing (requires x) ⟨n,h⟩
+
+theorem willingToSay {P : Type} (wants can uttering : P → Prop)
+    (mastery : ∀ x, wants x → can x) (x : P) (intend : wants x) (quiet : ¬ uttering x) :
+    can x ∧ ¬∀ y, wants y → uttering y :=
+  ⟨mastery x intend,apparentUnderstanding wants uttering ⟨x,intend,quiet⟩⟩
+
+theorem silentSpeech {P : Type} (ordinary inner : P → Prop)
+    (criterion : ∀ x, inner x → ordinary x) (x : P) (unable : ¬ ordinary x) :
+    ¬inner x ∧ ¬∀ y, inner y :=
+  let h := planningAPhrase inner ordinary criterion x unable
+  ⟨h,fun all => h (all x)⟩
+
 end Synthesis.Wittgenstein

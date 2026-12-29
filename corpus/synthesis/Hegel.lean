@@ -588,6 +588,22 @@ theorem sentenceInCourt (fact : hearing.found offence) (kind : hearing.qualified
     f r c court privateAct punishment impartial penalty judge applyNow
   exact ⟨measure,notPrivate,definiteSentence within decided a b (amount p) bounds one⟩
 
+-- §§222–226. Only a civil suit taking the extended procedural route.
+theorem decisionAfterAttempt (proceed forum attempt : Prop)
+    (obligation : proceed → forum ∧ attempt)
+    (course : hearing.decision offence → proceed)
+    (fact : hearing.found offence) (kind : hearing.qualified offence) :
+    hearing.evidence offence ∧ hearing.ready offence ∧
+      (¬ forum ∨ ¬ attempt ∨ ¬ hearing.applyLaw offence → ¬ hearing.decision offence) := by
+  obtain ⟨e,p,law⟩ := findingTheCase offence hearing fact kind
+  refine ⟨e,p,?_⟩
+  intro missing decision
+  have stop := attemptBeforeSuit proceed forum attempt obligation
+  rcases missing with f|a|h
+  · exact stop (.inl f) (course decision)
+  · exact stop (.inr a) (course decision)
+  · exact law h decision
+
 -- §§158, 175, 177. Recognition at majority concerns standing and
 -- capacity. Ownership by contract requires its own determinations.
 structure Family (A : Type) where
@@ -779,6 +795,82 @@ theorem theMiddleEstate (hierarchy responsible localRights fromAbove fromBelow :
   obtain ⟨a,b⟩ := remediesForAbuse hierarchy responsible localRights fromAbove
     fromBelow order voice ⟨h,r,l⟩
   exact ⟨a,b,restrain ⟨s,l⟩⟩
+
+-- §§301, 308–311. The deputy comes from the organized civil sphere.
+theorem interestsOfTheDeputy (s : Labour P) (u : Guild P) (p : P)
+    (income : s.earns p) (member : u.member p)
+    (deputy informed universal mandated political concrete contribution : P → Prop)
+    (chosen : deputy p) (seat : ∀ q, u.member q → deputy q → political q)
+    (knowledge : ∀ q, political q → informed q)
+    (charge : ∀ q, deputy q → universal q ∧ ¬ mandated q)
+    (insight : ∀ q, informed q → concrete q → contribution q) (sees : concrete p) :
+    universal p ∧ ¬ mandated p ∧ contribution p := by
+  obtain ⟨_,_,_,i,v,n⟩ := membersInTheEstates s u p income member deputy informed universal
+    mandated political chosen seat knowledge charge
+  exact ⟨v,n,insight _ i sees⟩
+
+theorem chambers (land movable mediates separate divided : Prop)
+    (apart : land → movable → mediates → separate)
+    (form : land → movable → separate → divided) :
+    land ∧ movable ∧ mediates → separate ∧ divided :=
+  fun ⟨l,m,k⟩ => ⟨apart l m k,form l m (apart l m k)⟩
+
+theorem supportOfTheOtherHouse (land movable mediates separate divided : Prop)
+    (apart : land → movable → mediates → separate)
+    (form : land → movable → separate → divided)
+    (mature lessDirect agrees impartial weight : Prop)
+    (instances : divided → mature ∧ lessDirect)
+    (sides : separate → agrees → impartial)
+    (greater : impartial → weight)
+    (given : land ∧ movable ∧ mediates) :
+    mature ∧ lessDirect ∧ (agrees → impartial ∧ weight) := by
+  obtain ⟨a,b⟩ := chambers land movable mediates separate divided apart form given
+  exact ⟨(instances b).1,(instances b).2,fun h => ⟨sides a h,greater (sides a h)⟩⟩
+
+theorem knowledgeThroughPublicity (whole finalAct advice estates aware legislative : Prop)
+    (assembly : whole → finalAct ∧ advice ∧ estates)
+    (both : estates → aware ∧ legislative)
+    (openMeeting wider judgement : Prop)
+    (spread : estates → openMeeting → wider) (education : wider → judgement)
+    (w : whole) (publicity : openMeeting) :
+    aware ∧ legislative ∧ wider ∧ judgement := by
+  obtain ⟨_,_,i,g⟩ := (legislativeMoments whole finalAct advice estates aware legislative assembly both).1 w
+  have h := spread (assembly w).2.2 publicity
+  exact ⟨i,g,h,education h⟩
+
+theorem anticipationOfCriticism {A : Type} (official deputy exposed care : A → Prop)
+    (observers : ∀ x, official x ∨ deputy x → exposed x)
+    (pressure : ∀ x, exposed x → care x) :
+    ∀ x, (official x → care x) ∧ (deputy x → care x) :=
+  fun x => ⟨fun h => pressure x (observers x (.inl h)),fun h => pressure x (observers x (.inr h))⟩
+
+theorem civilScrutiny (hierarchy responsible localRights fromAbove fromBelow : Prop)
+    (order : hierarchy ∧ responsible → fromAbove) (voice : localRights → fromBelow)
+    (sovereignty isolated arbitrary : Prop)
+    (restrain : sovereignty ∧ localRights → ¬ isolated ∧ ¬ arbitrary)
+    (s : Labour P) (u : Guild P) (y : P) (income : s.earns y) (member : u.member y)
+    (official deputy exposed care informed universal mandated political concrete contribution : P → Prop)
+    (seat : ∀ q, u.member q → deputy q → political q)
+    (knowledge : ∀ q, political q → informed q)
+    (charge : ∀ q, deputy q → universal q ∧ ¬ mandated q)
+    (insight : ∀ q, informed q → concrete q → contribution q) (sees : concrete y)
+    (observers : ∀ x, official x ∨ deputy x → exposed x)
+    (pressure : ∀ x, exposed x → care x) (x : P)
+    (serves : official x) (sits : deputy y)
+    (h : hierarchy ∧ responsible ∧ localRights ∧ sovereignty) :
+    fromAbove ∧ fromBelow ∧ ¬ isolated ∧ ¬ arbitrary ∧ contribution y ∧ care x ∧ care y := by
+  obtain ⟨a,b,c,d⟩ := theMiddleEstate hierarchy responsible localRights fromAbove fromBelow
+    order voice sovereignty isolated arbitrary restrain h
+  have f := anticipationOfCriticism official deputy exposed care observers pressure
+  have info := (interestsOfTheDeputy s u y income member deputy informed universal mandated
+    political concrete contribution sits seat knowledge charge insight sees).2.2
+  exact ⟨a,b,c,d,info,(f x).1 serves,(f y).2 sits⟩
+
+theorem judgementOfOpinion (basis expressed essential accidental respect disregard : Prop)
+    (content : basis → essential) (appearance : expressed → accidental)
+    (honour : essential → respect) (discount : accidental → disregard) :
+    basis ∧ expressed → respect ∧ disregard :=
+  fun h => ⟨honour (content h.1),discount (appearance h.2)⟩
 
 -- Phenomenology §§788, 798, 805 and Science of Logic, GW 11:33.
 -- The argument tracks a content through changes of form.
@@ -1130,6 +1222,73 @@ theorem finiteEvenInRecovery {A O : Type}
   obtain ⟨a,b,c⟩ := recoveryBegun affected persists hampers (ill y) fever beginning
     (overcome y) (succumb y) blocks condition w response (finite y one) sign
   exact ⟨a,b,c,ends,fun cancel => cancel y b ends⟩
+
+-- §§313–315
+theorem endsOfMagnetism {Pole : Type} (x y : Pole) (pull push : Pole → Prop)
+    (near : pull x) (far : push y) (apart : ∀ p, pull p → ¬ push p) : x ≠ y :=
+  fun same => apart x near (same.symm ▸ far)
+
+theorem crystallized (heat dissolution immanent shape spatial : Prop)
+    (undo : heat → dissolution) (total : dissolution → immanent)
+    (immediate : immanent → shape) (together : shape → spatial)
+    (product crystal neutral surface interior : Prop)
+    (asProduct : spatial → product → crystal)
+    (poles : crystal → neutral) (form : crystal → surface ∧ interior)
+    (warm : heat) (finished : product) :
+    crystal ∧ neutral ∧ surface ∧ interior := by
+  have place := (formInMatter heat dissolution immanent shape spatial undo total
+    immediate together warm).2.2
+  have h := asProduct place finished
+  exact ⟨h,poles h,form h⟩
+
+theorem unionWithSeparation {A : Type} (divides unites towardsUnion moment : A → Prop)
+    (withUnion : ∀ x, divides x → unites x)
+    (withSeparation : ∀ x, towardsUnion x → moment x) :
+    ¬ (∃ x, divides x ∧ ¬ unites x) ∧ ¬ (∃ x, towardsUnion x ∧ ¬ moment x) :=
+  ⟨fun ⟨x,d,n⟩ => n (withUnion x d),fun ⟨x,u,n⟩ => n (withSeparation x u)⟩
+
+theorem conditionAtAnotherStage {R C : Type} (prior result : R → C → Prop)
+    (r : R) (c : C) (initial : prior r c)
+    (reduced : ∃ t, result t c)
+    (derived : ∀ i x, result i x → ¬ prior i x) :
+    (∃ t, t ≠ r ∧ result t c) ∧ ¬ ∃ fixed : C → Prop, ∀ i, prior i c ↔ fixed c := by
+  obtain ⟨t,h⟩ := reduced
+  have p := chemicalRoles prior result r t c initial h derived
+  exact ⟨⟨t,Ne.symm p.1,h⟩,p.2⟩
+
+-- §§363–366
+theorem assimilationOfFood (assimilation unity mechanical chemical external : Prop)
+    (turn : assimilation → unity) (outside : mechanical ∨ chemical → external)
+    (lack : external → ¬ unity) :
+    assimilation → unity ∧ ¬ mechanical ∧ ¬ chemical :=
+  fun a => ⟨turn a,fun m => lack (outside (.inl m)) (turn a),
+    fun c => lack (outside (.inr c)) (turn a)⟩
+
+theorem digestiveMediation (assimilation direct mediated digestion water fire : Prop)
+    (moments : assimilation → direct ∧ mediated)
+    (process : mediated → digestion) (forms : digestion → water ∧ fire)
+    (a : assimilation) : direct ∧ digestion ∧ water ∧ fire := by
+  obtain ⟨d,h⟩ := moments a
+  have g := process h
+  exact ⟨d,g,forms g⟩
+
+theorem animalReturns (engagement conflict overcome discharge reproduced : Prop)
+    (itself : engagement → conflict) (negate : conflict → overcome)
+    (two : overcome → discharge ∧ reproduced) :
+    engagement → conflict ∧ discharge ∧ reproduced :=
+  fun h => ⟨itself h,two (negate (itself h))⟩
+
+theorem lifeFromReproduction (n : Nature)
+    (engagement conflict overcome discharge reproduced kind : Prop)
+    (itself : engagement → conflict) (negate : conflict → overcome)
+    (two : overcome → discharge ∧ reproduced)
+    (self : reproduced → n.returnToSelf) (genus : reproduced → kind)
+    (form : n.determinedFromWithin) (work : engagement) :
+    discharge ∧ n.proceeds .mechanics .physics ∧ n.proceeds .physics .organics ∧
+    n.life ∧ kind := by
+  have back := animalReturns engagement conflict overcome discharge reproduced itself negate two
+  exact ⟨(back work).2.1,livingReturn n engagement reproduced kind
+    (fun h => (back h).2.2) self genus form work⟩
 
 -- §§376, 381, 575–576. The middle of the first syllogism is
 -- presupposed by spirit in the second.

@@ -959,4 +959,119 @@ theorem theWorkThatRemains {complete abandon reside follow arising remains : Pro
   obtain ⟨c,n⟩ := theirs (byIt h)
   exact ⟨c,fun a => n (rely ⟨c,a⟩),stay n⟩
 
+theorem aWayWithoutTracks (good refrain follow impose : FiveWorks → Prop)
+    (sense : ∀ x, good x → refrain x ∧ follow x ∧ ¬ impose x)
+    {arrive trace : Prop} (walk : follow .walking ∧ refrain .walking → arrive ∧ ¬ trace) :
+    good .walking → arrive ∧ ¬ trace ∧ ¬ impose .walking := by
+  intro h
+  have a := sense .walking h
+  have z := walk ⟨a.2.1,a.1⟩
+  exact ⟨z.1,z.2,fun i => followingTheirNatures good refrain follow impose sense ⟨_,h,i⟩⟩
+
+theorem aWordAndACount (good refrain follow impose : FiveWorks → Prop)
+    (sense : ∀ x, good x → refrain x ∧ follow x ∧ ¬ impose x)
+    {whole flaw number sticks : Prop} (plain : refrain .speech → whole)
+    (faultless : follow .speech ∧ whole → ¬ flaw)
+    (count : follow .reckoning → number) (noForm : number → ¬ sticks) :
+    (good .speech → whole ∧ ¬ flaw) ∧ (good .reckoning → number ∧ ¬ sticks) := by
+  constructor
+  · intro h
+    obtain ⟨u,v,_⟩ := sense .speech h
+    exact ⟨plain u,faultless ⟨v,plain u⟩⟩
+  · intro h
+    have c := count (sense .reckoning h).2.1
+    exact ⟨c,noForm c⟩
+
+theorem closingAndBinding (good refrain follow impose : FiveWorks → Prop)
+    (sense : ∀ x, good x → refrain x ∧ follow x ∧ ¬ impose x)
+    (device undo : FiveWorks → Prop)
+    (secure : ∀ x, x = .closing ∨ x = .binding → follow x ∧ refrain x → ¬ device x ∧ ¬ undo x) :
+    ∀ x, x = .closing ∨ x = .binding → good x → ¬ device x ∧ ¬ undo x ∧ ¬ impose x := by
+  intro x pair g
+  obtain ⟨r,f,i⟩ := sense x g
+  have h := secure x pair ⟨f,r⟩
+  exact ⟨h.1,h.2,i⟩
+
+theorem teachingWithoutExclusion {force failure hold lose careful help rescue things kept : Prop}
+    (act : force → failure) (guard : careful → ¬ failure) (seize : hold → lose)
+    (begin : help ∧ ¬ force → rescue)
+    (good teach aid use reject : X → Prop)
+    (save : rescue → ¬ ∃ x, reject x) (allThings : things → kept)
+    {change together : Prop} (guide : ∀ x, good x → teach x)
+    (learn : ∀ x, ¬ good x → aid x) (each : ∀ x, teach x ∨ aid x → use x)
+    (keep : ∀ x, use x → ¬ reject x) (alter : (∀ x, teach x ∨ aid x) → change)
+    (one : change → together) (s : careful) (a' : help) :
+    ∀ x, ¬ good x → aid x ∧ use x ∧ ¬ reject x := by
+  have none := (aidWithoutStarting act guard seize begin save allThings).1 ⟨s,a'⟩
+  have used := (teacherAndResource good teach aid use reject guide learn each keep alter one).1
+  exact fun x h => ⟨learn _ h,used x,fun r => none ⟨x,r⟩⟩
+
+theorem resentmentAfterAccord {breach arrived harmonise hurt left : Prop}
+    (cause : breach → arrived) (wound : arrived ∧ harmonise → hurt)
+    (remains : hurt → left) :
+    (breach ∧ harmonise → hurt ∧ left) ∧ (arrived ∧ harmonise → left) := by
+  refine ⟨?_,fun h => remains (wound h)⟩
+  intro h
+  have a := wound ⟨cause h.1,h.2⟩
+  exact ⟨a,remains a⟩
+
+theorem attendingToTheTally {virtue tally prevents charges : Prop}
+    (care : virtue → tally) (work : tally → prevents ∧ ¬ charges) :
+    (virtue → prevents ∧ ¬ charges) ∧ (charges → ¬ virtue) :=
+  ⟨fun v => work (care v),fun h v => (work (care v)).2 h⟩
+
+theorem virtueAndTheTally {know virtue deep far returnTrue accord worthy unknown
+    tally prevents charges : Prop}
+    (name : know → virtue) (reach : virtue → deep ∧ far ∧ returnTrue)
+    (order : returnTrue → accord) (gloss : virtue → worthy ∧ unknown)
+    (care : worthy → tally) (work : tally → prevents ∧ ¬ charges) :
+    know → accord ∧ prevents ∧ ¬ charges := by
+  intro h
+  obtain ⟨w,_,_,s⟩ := theUnseenSource name reach order gloss h
+  exact ⟨s,(attendingToTheTally care work).1 w.1⟩
+
+theorem theLowPlaceOfWater {low shunned helps yields near flow king call : Prop}
+    (place : low) (avoided : low → shunned) (benefit : helps) (peace : yields)
+    (close : helps ∧ yields ∧ shunned → near)
+    (replace : X → Prop) (unique : ∀ x, ¬ replace x)
+    (streams : low → flow) (beneath : low → king) (unbidden : ¬ call) :
+    near ∧ flow ∧ king ∧ ¬ (flow → call) :=
+  ⟨(waterAndLowGround place avoided benefit peace close replace unique).1,
+   whereTheRiversGo place streams beneath unbidden⟩
+
+theorem givingWhereThereIsLack (high low lower raise excess lack reduce supply : X → Prop)
+    (a : ∀ x, high x → lower x) (b : ∀ x, low x → raise x)
+    {equalise : Prop} (c : equalise → ∀ x, excess x → reduce x)
+    (d : equalise → ∀ x, lack x → supply x) (act : equalise) :
+    ∀ x y, excess x ∧ lack y → reduce x ∧ supply y :=
+  fun x y => (theBentBow high low lower raise excess lack reduce supply a b (c act) (d act) x y).2
+
+theorem theSurplusApplied (high low lower raise excess lack reduce supply : X → Prop)
+    (a : ∀ x, high x → lower x) (b : ∀ x, low x → raise x)
+    {offer way inAccord impartial particular equalise work give respected joined : Prop}
+    (c : equalise → ∀ x, excess x → reduce x)
+    (d : equalise → ∀ x, lack x → supply x)
+    (onlyWay : offer → way) (share : offer → equalise) (accord : equalise → inAccord)
+    (withoutSelf : inAccord → impartial) (limit : particular → ¬ equalise)
+    (forOthers : work → respected) (gift : give → joined)
+    (p : offer) :
+    impartial ∧ ∀ x y, excess x ∧ lack y → reduce x ∧ supply y ∧ (give → joined) := by
+  obtain ⟨_,n,t,_⟩ := whatGrowsWhenGiven onlyWay share accord withoutSelf limit forOthers gift p
+  have h := givingWhereThereIsLack high low lower raise excess lack reduce supply a b c d (share p)
+  exact ⟨n,fun x y e => ⟨(h x y e).1,(h x y e).2,t⟩⟩
+
+theorem whatTheGiverDoesNotClaim (aid : X → Prop)
+    (help : ∀ x, aid x → ¬ a.blocks x ∧ ¬ a.constrains x)
+    (birth : ∀ x, ¬ a.blocks x → a.arises x)
+    (sustenance : ∀ x, ¬ a.constrains x → a.fares x)
+    (own : ∀ x, a.arises x → ¬ a.credit x)
+    (rely : ∀ x, a.fares x → ¬ a.relies x)
+    {complete abandon reside follow arising remains : Prop}
+    (gives : complete ∧ abandon → reside) (byIt : follow → arising)
+    (theirs : arising → complete ∧ ¬ reside) (stay : ¬ reside → remains)
+    (x : X) (use : follow) (h : aid x) :
+    a.fares x ∧ ¬ a.relies x ∧ complete ∧ ¬ abandon ∧ remains := by
+  have f := (withoutBlocking a aid help birth sustenance own rely x h).2
+  exact ⟨f.1,f.2,theWorkThatRemains gives byIt theirs stay use⟩
+
 end Synthesis.Daodejing

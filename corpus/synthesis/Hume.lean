@@ -718,6 +718,93 @@ theorem prideInTheComparison (a : Association X) (x : X)
     humility → a.impression x .delight :=
   fun h => ((prideAndItsCause a x suitable).mp (comparison h)).2
 
+theorem pleasureBeforeEnvy (c : Communication X)
+    (estimate brighter pleasure : X → Prop)
+    (compareSelf : ∀ x, c.misery x → estimate x → brighter x)
+    (satisfaction : ∀ x, brighter x → pleasure x) (x : X)
+    (adverse : c.misery x) (look : estimate x)
+    (gain smaller compares pain : Prop) (rise : gain) (decline : gain → smaller)
+    (compare : pleasure x → smaller → compares) (change : compares → pain) :
+    pleasure x ∧ smaller ∧ compares ∧ pain := by
+  have h := (comparingFortunes c estimate brighter pleasure compareSelf satisfaction x adverse).2 look
+  exact ⟨h,repeatedComparison (pleasure x) gain smaller compares pain h rise decline compare change⟩
+
+theorem thePoetsConsideredDirectly (a : Association X) (x : X)
+    (fit : a.suitable x) (his : a.related x .companion)
+    (pleasant : a.impression x .delight)
+    (tie compare near envy humility : X → Prop)
+    (requires : ∀ y, envy y → compare y)
+    (broken : ∀ y, ¬tie y → ¬compare y)
+    (tacit : ∀ y, humility y → compare y)
+    (merit : near x) (different : ¬tie x) :
+    a.occasions x .love ∧ ¬envy x ∧ ¬humility x ∧ ¬∀ y, near y → envy y := by
+  obtain ⟨e,h⟩ := relationsOfPoets tie compare near envy requires broken x merit different
+  exact ⟨(kinAndAffection a x fit his).1 pleasant,e,fun u => broken x different (tacit x u),h⟩
+
+theorem whenTwoPeopleApproach {near link respect contempt felt uneasy : Prop}
+    (together : near → link) (need : felt → link)
+    (meet : respect → contempt → link → felt) (clash : felt → uneasy) :
+    (respect ∧ contempt ∧ near → felt ∧ uneasy) ∧ (¬link → ¬felt) := by
+  constructor
+  · rintro ⟨r,c,n⟩
+    have h := meet r c (together n)
+    exact ⟨h,clash h⟩
+  · exact fun n h => n (need h)
+
+theorem affectsOfTheSpectator (a : Association X) (i j k l : X)
+    (fit : a.suitable i ∧ a.suitable j ∧ a.suitable k ∧ a.suitable l)
+    (belongs : a.related i .companion ∧ a.related j .self ∧ a.related k .companion ∧ a.related l .self)
+    (views : a.impression i .delight ∧ a.impression j .unease ∧ a.impression k .unease ∧ a.impression l .delight)
+    (r c : X → X → Prop)
+    (mixed : ∀ x y, a.occasions x .love → a.occasions y .humility → r x y)
+    (mixed' : ∀ x y, a.occasions x .hatred → a.occasions y .pride → c x y)
+    {near link felt uneasy : Prop}
+    (together : near → link) (need : felt → link)
+    (meet : r i j → c k l → link → felt) (clash : felt → uneasy)
+    (place : near) :
+    r i j ∧ c k l ∧ felt ∧ uneasy := by
+  obtain ⟨fi,fj,fk,fl⟩ := fit
+  obtain ⟨bi,bj,bk,bl⟩ := belongs
+  obtain ⟨u,v,w,z⟩ := views
+  have first := (respectAndContempt a i j fi fj bi bj _ _ (mixed i j) (mixed' i j)).1 ⟨u,v⟩
+  have last := (respectAndContempt a k l fk fl bk bl _ _ (mixed k l) (mixed' k l)).2 ⟨w,z⟩
+  exact ⟨first,last,(whenTwoPeopleApproach together need meet clash).1 ⟨first,last,place⟩⟩
+
+theorem signsOfDeference {superior distance bound marks : Prop}
+    (inclines : superior → distance)
+    (redoubles : superior → bound → marks) :
+    (superior ∧ bound → distance ∧ marks) ∧ (bound ∧ ¬marks → ¬superior) :=
+  ⟨fun h => ⟨inclines h.1,redoubles h.1 h.2⟩,fun h s => h.2 (redoubles s h.1)⟩
+
+theorem aSubordinateDesire (parallel secondary related : X → X → Prop)
+    (byMeans : ∀ x y z, parallel x y → secondary y z → related x z)
+    (u s p : X) (inclination : parallel u s) (means : secondary s p) :
+    related u p :=
+  byMeans u s p inclination means
+
+theorem fromBeautyToAppetite (parallel secondary related : X → X → Prop)
+    (byMeans : ∀ x y z, parallel x y → secondary y z → related x z)
+    (u s p : X) (inclination : parallel u s) (means : secondary s p)
+    {agreeable alike tendency : Prop} (pleased : agreeable)
+    (same : agreeable → alike) (pair : alike → related u p → tendency) :
+    alike ∧ related u p ∧ tendency := by
+  have h := aSubordinateDesire parallel secondary related byMeans u s p inclination means
+  exact ⟨same pleased,h,pair (same pleased) h⟩
+
+theorem beautyAndGoodWill (a : Association X) (d : Desire a T) (x : X) (t : T)
+    (fit : a.suitable x) (his : a.related x .companion)
+    (beauty : a.impression x .delight)
+    (happy : d.considers x t .delight) (sad : d.considers x t .unease)
+    (parallel secondary related : X → X → Prop)
+    (byMeans : ∀ i y z, parallel i y → secondary y z → related i z)
+    (s p : X) (inclination : parallel x s) (means : secondary s p)
+    {agreeable alike tendency : Prop} (pleased : agreeable)
+    (same : agreeable → alike) (pair : alike → related x p → tendency) :
+    d.wants x t .delight ∧ d.avoids x t .unease ∧ tendency := by
+  obtain ⟨h,k⟩ := (affectionAndDesire a d x fit his t).1 beauty
+  have g := fromBeautyToAppetite parallel secondary related byMeans x s p inclination means pleased same pair
+  exact ⟨h happy,k sad,g.2.2⟩
+
 -- T 3.2.2.24. The actions here are contemplated in the general survey.
 theorem remoteInjustice (remote harmful uneasy vicious : X → Prop)
     (injury : ∀ x, remote x → harmful x)
@@ -782,6 +869,38 @@ theorem blameOfMyConduct (a : Association X) (r : Passage a)
   have u : a.occasions y .humility := (circuitOfPassions p).2.2.2.mp both ▸ t
   obtain ⟨q,given,pair⟩ := r.assisted y _ _ u returning
   exact ⟨h,u,(circuitOfPassions q).2.2.1.mp pair ▸ given⟩
+
+theorem wordsOfPraise {natural intelligible : Prop}
+    (empty : ¬natural → ¬intelligible) (heard : intelligible) :
+    natural :=
+  Classical.byContradiction fun n => empty n heard
+
+theorem earlyInstruction {natural intelligible useful stronger teach canRoot : Prop}
+    (empty : ¬natural → ¬intelligible) (heard : intelligible)
+    (induce : useful → stronger → teach) (roots : teach → canRoot)
+    (benefit : useful) (strength : stronger) :
+    natural ∧ teach ∧ canRoot := by
+  have h := induce benefit strength
+  exact ⟨wordsOfPraise empty heard,h,roots h⟩
+
+theorem lawForMyself {settled depends cares peace bound : Prop}
+    (rule : settled → depends → cares ∨ peace → bound)
+    (publicView : settled) (property : depends) :
+    (cares → bound) ∧ (peace → bound) :=
+  ⟨fun h => rule publicView property (.inl h),fun h => rule publicView property (.inr h)⟩
+
+theorem myConductUnderTheRule (c : Communication X)
+    (remote vicious own unjust forbidden : X → Prop)
+    (harm : ∀ x, remote x → c.misery x) (survey : ∀ x, c.feels x → vicious x)
+    (extension : (∀ x, remote x → vicious x) → ∀ y, own y → unjust y → vicious y)
+    {settled depends cares peace bound : Prop}
+    (rule : settled → depends → cares ∨ peace → bound)
+    (publicView : settled) (property : depends) (regard : cares)
+    (scope : ∀ x, bound → own x → unjust x → forbidden x) :
+    ∀ x, own x → unjust x → vicious x ∧ forbidden x := by
+  have b := (lawForMyself rule publicView property).1 regard
+  intro x mine h
+  exact ⟨judgingOurOwn c remote vicious own unjust harm survey extension x mine h,scope x b mine h⟩
 
 -- EPM App. III.3,6. The scope of the judgment of utility is the scheme.
 theorem inheritance (application harms : X → Prop) (advantageous : Prop)

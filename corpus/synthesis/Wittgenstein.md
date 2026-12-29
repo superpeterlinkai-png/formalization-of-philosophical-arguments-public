@@ -84,6 +84,16 @@ flowchart TD
   s65["公式所生的差数"]
   s66["从第五项算到第十项"]
   s67["「现在我会接下去了」"]
+  s68["续写到这一项的成绩"]
+  s69["到一千为止的成功和下一次落笔"]
+  s70["从以往灼伤说到这一次"]
+  s71["理由在这里到头"]
+  s72["量度时两量同等于第三量"]
+  s73["旁观者怎样叙述这次量度"]
+  s74["打算说的整句和说出的语序"]
+  s75["打算用这种句式和会说德语"]
+  s76["想说话时已经学会的事"]
+  s77["向自己说话的用法"]
   s0 --> s1
   s0 --> s2
   s0 --> s3
@@ -164,6 +174,16 @@ flowchart TD
   s31 --> s65
   s65 --> s66
   s45 --> s67
+  s31 --> s68
+  s35 --> s68
+  s33 --> s69
+  s36 --> s69
+  s68 --> s69
+  s45 --> s73
+  s72 --> s73
+  s58 --> s75
+  s45 --> s76
+  s75 --> s77
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -539,7 +559,7 @@ flowchart TD
 `S(x) = x + 1，(S²)ᵏ0 = 2k`
 
 <!-- generated -->
-取用 [以两次为一组的替换](#以两次为一组的替换)　·　用于 [练习所及的每一项](#练习所及的每一项)、[一千后面写下的三项](#一千后面写下的三项)、[从示范到学生自己续写](#从示范到学生自己续写)、[公式所生的差数](#公式所生的差数)　·　[Lean](Wittgenstein.lean#L320)
+取用 [以两次为一组的替换](#以两次为一组的替换)　·　用于 [练习所及的每一项](#练习所及的每一项)、[一千后面写下的三项](#一千后面写下的三项)、[从示范到学生自己续写](#从示范到学生自己续写)、[公式所生的差数](#公式所生的差数)、[续写到这一项的成绩](#续写到这一项的成绩)　·　[Lean](Wittgenstein.lean#L320)
 <!-- /generated -->
 
 ### 练习所及的每一项
@@ -561,7 +581,7 @@ flowchart TD
 `(S²)^501 0 = 1002 ∧ U^501 0 = 1004 ∧ U^502 0 = 1008 ∧ U^503 0 = 1012`
 
 <!-- generated -->
-取用 [把命令「+2」用于基本数列](#把命令2用于基本数列)、[练习所及的每一项](#练习所及的每一项)　·　用于 [已有记录所能确定的范围](#已有记录所能确定的范围)、[纠正落在从哪一项到哪一项](#纠正落在从哪一项到哪一项)、[共同的做法与接连更换的解释](#共同的做法与接连更换的解释)　·　[Lean](Wittgenstein.lean#L341)
+取用 [把命令「+2」用于基本数列](#把命令2用于基本数列)、[练习所及的每一项](#练习所及的每一项)　·　用于 [已有记录所能确定的范围](#已有记录所能确定的范围)、[纠正落在从哪一项到哪一项](#纠正落在从哪一项到哪一项)、[共同的做法与接连更换的解释](#共同的做法与接连更换的解释)、[到一千为止的成功和下一次落笔](#到一千为止的成功和下一次落笔)　·　[Lean](Wittgenstein.lean#L341)
 <!-- /generated -->
 
 ### 已有记录所能确定的范围
@@ -585,7 +605,7 @@ flowchart TD
 `a(0) = 0 ∧ ∀k < n (a(k+1) = S²(a(k))) ⊢ ∀k ≤ n (a(k) = 2k)`
 
 <!-- generated -->
-取用 [把命令「+2」用于基本数列](#把命令2用于基本数列)　·　用于 [纠正落在从哪一项到哪一项](#纠正落在从哪一项到哪一项)　·　[Lean](Wittgenstein.lean#L358)
+取用 [把命令「+2」用于基本数列](#把命令2用于基本数列)　·　用于 [纠正落在从哪一项到哪一项](#纠正落在从哪一项到哪一项)、[续写到这一项的成绩](#续写到这一项的成绩)　·　[Lean](Wittgenstein.lean#L358)
 <!-- /generated -->
 
 ### 纠正落在从哪一项到哪一项
@@ -596,7 +616,7 @@ flowchart TD
 `a(k) ≔ Uᵏ0，(∀k < 500 (a(k+1) = S²(a(k)))) ∧ S²(a(500)) = 1002 ∧ a(501) ≠ S²(a(500))`
 
 <!-- generated -->
-取用 [练习所及的每一项](#练习所及的每一项)、[一千后面写下的三项](#一千后面写下的三项)、[从示范到学生自己续写](#从示范到学生自己续写)　·　[Lean](Wittgenstein.lean#L369)
+取用 [练习所及的每一项](#练习所及的每一项)、[一千后面写下的三项](#一千后面写下的三项)、[从示范到学生自己续写](#从示范到学生自己续写)　·　用于 [到一千为止的成功和下一次落笔](#到一千为止的成功和下一次落笔)　·　[Lean](Wittgenstein.lean#L369)
 <!-- /generated -->
 
 ### 共同的做法与接连更换的解释
@@ -699,7 +719,7 @@ flowchart TD
 `∃t (S(t) ∧ ¬C(t)) ⊢ ¬∀t (S(t) → C(t))`
 
 <!-- generated -->
-取用 [日记里重写 E](#日记里重写-e)　·　用于 [疼痛表现和有痛无痛](#疼痛表现和有痛无痛)、[觉得懂了与用错的场合](#觉得懂了与用错的场合)、[把一种感觉错当另一种](#把一种感觉错当另一种)、[「现在我会接下去了」](#现在我会接下去了)　·　[Lean](Wittgenstein.lean#L452)
+取用 [日记里重写 E](#日记里重写-e)　·　用于 [疼痛表现和有痛无痛](#疼痛表现和有痛无痛)、[觉得懂了与用错的场合](#觉得懂了与用错的场合)、[把一种感觉错当另一种](#把一种感觉错当另一种)、[「现在我会接下去了」](#现在我会接下去了)、[旁观者怎样叙述这次量度](#旁观者怎样叙述这次量度)、[想说话时已经学会的事](#想说话时已经学会的事)　·　[Lean](Wittgenstein.lean#L452)
 <!-- /generated -->
 
 ### 借 E 报告血压上升
@@ -852,7 +872,7 @@ flowchart TD
 `C → K ⊢ ¬(¬K ∧ C)`
 
 <!-- generated -->
-用于 [给疼痛命名时已经准备好的东西](#给疼痛命名时已经准备好的东西)、[只看棋局的末着](#只看棋局的末着)　·　[Lean](Wittgenstein.lean#L545)
+用于 [给疼痛命名时已经准备好的东西](#给疼痛命名时已经准备好的东西)、[只看棋局的末着](#只看棋局的末着)、[打算用这种句式和会说德语](#打算用这种句式和会说德语)　·　[Lean](Wittgenstein.lean#L545)
 <!-- /generated -->
 
 ### 叶面引起疼痛的斑点
@@ -960,4 +980,118 @@ flowchart TD
 
 <!-- generated -->
 取用 [以为懂了而仍能指明错误](#以为懂了而仍能指明错误)　·　[Lean](Wittgenstein.lean#L613)
+<!-- /generated -->
+
+## 续写的成功、确信与所举的理由
+
+### 续写到这一项的成绩
+<!-- step:successfulRun -->
+
+[§324](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=179>)紧接着上节反复出现的感叹，谈能往下写的确信以及实际的成功。把[§185](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=128>)的加二练习拿来具体标出所说的成功。若从零写起，到第 n 步每次都按教师的加二继续，先前逐项求值的证明给出这一次实际写到的数，也给出它和教师从零迭代所得数的相等。这里从零开始计步。
+
+`a₀=0，∀k<n aₖ₊₁=T(aₖ) ⊢ aₙ=2n ∧ aₙ=Tⁿ(0)`
+
+<!-- generated -->
+取用 [把命令「+2」用于基本数列](#把命令2用于基本数列)、[从示范到学生自己续写](#从示范到学生自己续写)　·　用于 [到一千为止的成功和下一次落笔](#到一千为止的成功和下一次落笔)　·　[Lean](Wittgenstein.lean#L620)
+<!-- /generated -->
+
+### 到一千为止的成功和下一次落笔
+<!-- step:extentOfSuccess -->
+
+用[§185](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=128>)中学生的记录 U 代入。取先前找出的纠正位置，就可以把上段的计算逐次做到五百步。学生下一次已写下 1004。由此标出的界限关乎这个练习的成绩。[§324](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=179>)同时说到这种确信也用不着我们给出理由，不能把这次计算当成学生在说自己会做以前实际进行的推理。
+
+`⊢ (∀k≤500 Uᵏ(0)=2k) ∧ U⁵⁰¹(0)≠2·501`
+
+<!-- generated -->
+取用 [一千后面写下的三项](#一千后面写下的三项)、[纠正落在从哪一项到哪一项](#纠正落在从哪一项到哪一项)、[续写到这一项的成绩](#续写到这一项的成绩)　·　[Lean](Wittgenstein.lean#L626)
+<!-- /generated -->
+
+### 从以往灼伤说到这一次
+<!-- step:flameInference -->
+
+[§325](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=180>)把「根据归纳」放到火焰的例子里。若把这话读成正在作一项推论，原文说出的两项是以往每次都被烧伤 P 和这次也将如此 B。把其中的「所以」保留作所试读法的推移 P→B，便有下式。以往经验是不是确信的原因，维特根斯坦接着要看研究这种现象所用的假说和自然律系统。这个读法没有给 P→B 另作证明。
+
+`P，P → B ⊢ B ∧ ¬(P ∧ ¬B)`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L636)
+<!-- /generated -->
+
+### 理由在这里到头
+<!-- step:endOfReasons -->
+
+[§326](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=180>)写期待与意外，末句说理由之链有个尽头。以 R(x,y) 表在这次说明中还给 y 举出理由 x，取末项为 aₙ。若沿这条说明连末项也一概要求再给一项，把 n 代入便同末项相抵。n 只记这一条链停在何处。
+
+`¬∃x R(x,aₙ) ⊢ ¬∀k≤n R(aₖ₊₁,aₖ)`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L640)
+<!-- /generated -->
+
+## 量度中的思考和话语的次序
+
+### 量度时两量同等于第三量
+<!-- step:sizes -->
+
+[§§327–328](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=180>)写到一段思考中实际插入的一次量度。到[§330](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=181>)，旁观者会把量度者的动作读作不出声地想到了一个判断。先照原文把这判断本身写出来。以 a、b、c 记量值，从第二个等式反向取代 c 即可。
+
+`a=c，b=c ⊢ a=b`
+
+<!-- generated -->
+用于 [旁观者怎样叙述这次量度](#旁观者怎样叙述这次量度)　·　[Lean](Wittgenstein.lean#L646)
+<!-- /generated -->
+
+### 旁观者怎样叙述这次量度
+<!-- step:thoughtInMeasuring -->
+
+[§330 同段](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=181>)也举检查笔尖、皱眉、做个听其自然的手势继续写字的例子。就量度这一例，R(j) 记旁观者会说第 j 次动作表达了上项思考，S(j) 记动作中说出了这句话。在原文设想的无言场合 o，把上项判断的内容和旁观者归给量度者的思考分开。这里沿用前文取反例的推法。
+
+`a=c，b=c，R(o)，¬S(o) ⊢ a=b ∧ ¬∀j [R(j) → S(j)]`
+
+<!-- generated -->
+取用 [以为懂了而仍能指明错误](#以为懂了而仍能指明错误)、[量度时两量同等于第三量](#量度时两量同等于第三量)　·　[Lean](Wittgenstein.lean#L649)
+<!-- /generated -->
+
+### 打算说的整句和说出的语序
+<!-- step:wordOrder -->
+
+[§§332–335](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=181>)把伴随说话的过程和实际找词时出现的情形分别写出。写信时可以先想到英语，再找德语，也可以先作手势，再找相应的话。[§§336–337](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=183>)谈德语、拉丁语的语序。就整句已经在心里而通常也如此排列的场合，B、S 分记心中和说出时各位置上的词。若依次是同一些词，两列相等，没有一处还须调换词才能对上。维特根斯坦在此特意说「一般说来」。
+
+`∀i<n B(i)=S(i) ⊢ B=S ∧ ¬∃i<n B(i)≠S(i)`
+
+<!-- generated -->
+[Lean](Wittgenstein.lean#L656)
+<!-- /generated -->
+
+### 打算用这种句式和会说德语
+<!-- step:planningAPhrase -->
+
+[§337](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=184>)说意向嵌在情境、习惯和制度中。没有下棋的技术便不能打算下一盘棋。就先已打算好德语句式的情形，P 表这一打算，A 表会说德语。把这句话写成条件式后，可以用前文检查演示所需准备的同一推法。这里所需的准备是说德语的能力。
+
+`∀x [P(x) → A(x)] ⊢ ∀x [¬A(x) → ¬P(x)]`
+
+<!-- generated -->
+取用 [只凭私下演示所缺的辨认](#只凭私下演示所缺的辨认)　·　用于 [向自己说话的用法](#向自己说话的用法)　·　[Lean](Wittgenstein.lean#L661)
+<!-- /generated -->
+
+### 想说话时已经学会的事
+<!-- step:willingToSay -->
+
+[§338](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=184>)继续说，想说点什么的人必须学会说话。想要说时并不必已经在说，原文还写到想跳舞。令 W、C、S 分别记想说、已经会说、此刻正说，取想说而未开口的情形 x。此例既可取出 C，也能用来检查把 W 直接换成 S 所得的全称式。
+
+`∀y [W(y) → C(y)]，W(x)，¬S(x) ⊢ C(x) ∧ ¬∀y [W(y) → S(y)]`
+
+<!-- generated -->
+取用 [以为懂了而仍能指明错误](#以为懂了而仍能指明错误)　·　[Lean](Wittgenstein.lean#L666)
+<!-- /generated -->
+
+### 向自己说话的用法
+<!-- step:silentSpeech -->
+
+[§§339–341](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=184>)从为「想」寻求一种说法，回到看这个词如何使用。[§342](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=185>)记詹姆斯引巴拉德早年无言思考的回忆。维特根斯坦明说不知能从这回忆推出哪些往事。接着在[§344](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=186>)，他写向自己说话 I 的判准，既看对方的讲述，也看其他行为，且只就通常意义下会说话 C 的人这样说。用上文检查必要条件的推法，在包含尚不会说话者 x 的范围中，可以指出从有些人到所有人的推广会在哪个位置失效。式子没有给巴拉德早年的想法作判定。
+
+`∀y [I(y) → C(y)]，¬C(x) ⊢ ¬I(x) ∧ ¬∀y I(y)`
+
+<!-- generated -->
+取用 [打算用这种句式和会说德语](#打算用这种句式和会说德语)　·　[Lean](Wittgenstein.lean#L671)
 <!-- /generated -->

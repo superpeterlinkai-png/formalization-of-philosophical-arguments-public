@@ -605,6 +605,109 @@ theorem varyingSpeed (m : M) (i u j : T) (count : r.counted m i j)
   exact ⟨fun h => change (same h u a b),(numberedChange r i u left).1,
     (numberedChange r u j right).1⟩
 
+-- VI.5. The terminus, the interval, and its divisions.
+theorem atTheTerm (done left target elsewhere underway : Prop)
+    (leave : done → left) (place : left → target ∨ elsewhere)
+    (interval : elsewhere → underway) (endOfChange : done → ¬ underway) :
+    done → left ∧ target :=
+  fun h => ⟨leave h,(place (leave h)).resolve_right (fun e => endOfChange h (interval e))⟩
+
+theorem undividedCompletion {A : Type} (whole : A) (split : A → A → A → Prop)
+    (done moving : A → Prop)
+    (caseOf : ∀ a b, split whole a b → (done a ∨ moving a) ∧ (done b ∨ moving b))
+    (prior : ∀ a b, split whole a b → ¬ done a ∧ ¬ done b)
+    (together : ∀ a b, split whole a b → moving a → moving b → moving whole)
+    (complete : ¬ moving whole) : ¬ ∃ a b, split whole a b := by
+  rintro ⟨a,b,h⟩
+  obtain ⟨l,g⟩ := caseOf _ _ h
+  obtain ⟨p,t⟩ := prior _ _ h
+  exact complete (together _ _ h (l.resolve_left p) (g.resolve_left t))
+
+theorem changeInEitherPart (m : M)
+    (occurs : ∀ a b u, r.counted m a b → r.elapses a u → r.elapses u b →
+      r.counted m a u ∨ r.counted m u b)
+    (primary : ∀ a b u, r.counted m a b → r.elapses a u → r.elapses u b →
+      (r.counted m a u ↔ r.counted m u b)) (a b u : T)
+    (h : r.counted m a b) (l : r.elapses a u) (g : r.elapses u b) :
+    r.counted m a u ∧ r.counted m u b := by
+  have e := primary a b u h l g
+  exact (occurs a b u h l g).elim (fun p => ⟨p,e.mp p⟩) (fun p => ⟨e.mpr p,p⟩)
+
+theorem earlierPartOfChange (q' : Race r D) (m : M)
+    (occurs : ∀ a b u, r.counted m a b → r.elapses a u → r.elapses u b →
+      r.counted m a u ∨ r.counted m u b)
+    (primary : ∀ a b u, r.counted m a b → r.elapses a u → r.elapses u b →
+      (r.counted m a u ↔ r.counted m u b))
+    (i j : T) (h : r.counted m i j) :
+    (∃ u, r.earlier u j ∧ r.counted m i u) ∧
+    ∀ n, Divisions (r.counted m) n i j := by
+  have cut := changeInEitherPart (r := r) m occurs primary
+  obtain ⟨u,l,g,_,before⟩ := measuredParts r i j ((r.number i j).mpr ⟨m,h⟩) q'
+  exact ⟨⟨u,before,(cut i j u h l g).1⟩,motionByTime r q' i j m h cut⟩
+
+theorem noInitialInterval (q' : Race r D) (m : M)
+    (occurs : ∀ a b u, r.counted m a b → r.elapses a u → r.elapses u b →
+      r.counted m a u ∨ r.counted m u b)
+    (primary : ∀ a b u, r.counted m a b → r.elapses a u → r.elapses u b →
+      (r.counted m a u ↔ r.counted m u b))
+    (i j : T) (h : r.counted m i j) :
+    ¬ (∀ u, r.earlier u j → ¬ r.counted m i u) := by
+  obtain ⟨u,l,g⟩ := (earlierPartOfChange q' m occurs primary i j h).1
+  exact fun least => least u l g
+
+theorem betweenTheBounds (q' : Race r D) (i j : T) (here : T → Prop)
+    (initial : here i) (done left target elsewhere underway : Prop)
+    (leave : done → left) (place : left → target ∨ elsewhere)
+    (interval : elsewhere → underway) (endOfChange : done → ¬ underway)
+    (departure : left → ¬ here j) (completed : done)
+    (order : i ≠ j → r.elapses i j) :
+    target ∧ ∃ u, r.earlier i u ∧ r.earlier u j := by
+  obtain ⟨l,t⟩ := atTheTerm done left target elsewhere underway leave place interval endOfChange completed
+  have ne : i ≠ j := fun e => departure l (e ▸ initial)
+  obtain ⟨u,_,_,a,b⟩ := measuredParts r i j (order ne) q'
+  exact ⟨t,u,a,b⟩
+
+theorem bearerDuringChange (m : M) (i j : T) (act : r.counted m i j)
+    {Y : Type} (here there : Y → Prop) (allHere allThere : Prop)
+    (fromOnly : (¬ ∃ y, there y) → allHere)
+    (toOnly : (¬ ∃ y, here y) → allThere)
+    (distinct : ∀ a b, here a → there b → a ≠ b)
+    (before : allHere → ¬ r.motion m) (after : allThere → ¬ r.motion m) :
+    r.earlier i j ∧ ∃ a b, here a ∧ there b ∧ a ≠ b := by
+  obtain ⟨order,active⟩ := r.marks _ _ _ act
+  exact ⟨order,partsInTransition here there allHere allThere (r.motion m)
+    fromOnly toOnly distinct before after active⟩
+
+-- VI.7. The finite iteration is over measuring pieces, not over instants.
+theorem finiteJoining {A : Type} (bounded : A → A → Prop)
+    (join : ∀ x y z, bounded x y → bounded y z → bounded x z)
+    (endpoints : Nat → A) (n : Nat)
+    (each : ∀ i, i < n+1 → bounded (endpoints i) (endpoints (i+1))) :
+    bounded (endpoints 0) (endpoints (n+1)) := by
+  induction n with
+  | zero => exact each 0 (Nat.zero_lt_succ 0)
+  | succ n ih =>
+    exact join _ _ _ (ih (fun i h => each i (Nat.lt_trans h (Nat.lt_succ_self _))))
+      (each _ (Nat.lt_succ_self _))
+
+theorem measuringTheCourse (m : M) (t : Nat → T) (n : Nat)
+    (finite : T → T → Prop)
+    (join : ∀ x y z, finite x y → finite y z → finite x z)
+    (parts : ∀ i, i < n+1 → r.counted m (t i) (t (i+1)))
+    (limited : ∀ i, i < n+1 → r.earlier (t i) (t (i+1)) → finite (t i) (t (i+1))) :
+    finite (t 0) (t (n+1)) :=
+  finiteJoining finite join t n fun i h =>
+    limited i h (r.marks _ _ _ (parts i h)).1
+
+theorem measuringTheTime {A : Type} (x : Nat → A) (t : Nat → T) (n : Nat)
+    (extent : A → A → Prop)
+    (join : ∀ a b c, extent a b → extent b c → extent a c)
+    (parts : ∀ i, i < n+1 → r.elapses (t i) (t (i+1)))
+    (limited : ∀ i, i < n+1 → r.earlier (t i) (t (i+1)) → extent (x i) (x (i+1))) :
+    extent (x 0) (x (n+1)) :=
+  finiteJoining extent join x n fun i l =>
+    limited i l (numberedChange r _ _ (parts i l)).1
+
 -- VIII.1. Each now is a limit on both sides.
 def TwoSided (r : Reckoning T M) : Prop :=
   ∀ t, (∃ i, r.elapses i t) ∧ ∃ j, r.elapses t j
@@ -1059,6 +1162,79 @@ theorem choosingByLot {Role : Type} (lot needs : Role → Prop)
     ∀ x, ¬ lot x → needs x := by
   intro x n
   exact Classical.byContradiction fun h => n (arrangement.elim (fun f => f x) (fun f => f x h))
+
+-- VI.4–5. The citizen body can elect and examine persons who meet
+-- a higher threshold than some of the electors.
+theorem assemblyAndOffice {Person : Type} (citizen elect audit judge : Person → Prop)
+    (roles : ∀ x, citizen x → elect x ∧ audit x ∧ judge x)
+    (low high : Nat) (lt : low < high) (wealth : Person → Nat)
+    (senior : Person → Prop) (qualification : ∀ x, senior x → admitted high (wealth x)) :
+    (∀ x, senior x → admitted low (wealth x)) ∧
+    (∀ x, citizen x → wealth x = low → elect x ∧ audit x ∧ judge x ∧ ¬ senior x) := by
+  have test := (lowerAssessment lt).1
+  refine ⟨fun x h => test _ (qualification x h),?_⟩
+  intro x c e
+  obtain ⟨l,a,j⟩ := roles x c
+  exact ⟨l,a,j,fun h => (Nat.not_le_of_lt lt) (e ▸ qualification x h : high ≤ low)⟩
+
+theorem equalAndUnequalLimits (low high t k : Nat) (lt : low < high)
+    (g : 1 < k) (pos : 0 < t) (small : 0 < low)
+    (x : Nat) (same : shares t (k*t) low x) :
+    x < k*high ∧ ∀ w, admitted x (k*w) ↔ admitted low w := by
+  obtain ⟨_,e,p⟩ := proportionalLimit low t k g pos small x same
+  rw [e]
+  exact ⟨Nat.mul_lt_mul_of_pos_left lt (Nat.zero_lt_of_lt g),by simpa only [e] using p⟩
+
+theorem choiceAtTarentum {R : Type} (elected lot popular better : R → Prop)
+    (method : ∀ x, elected x ∨ lot x) (purpose : ∀ x, elected x → better x)
+    (share : ∀ x, lot x → popular x) :
+    ∀ x, (¬ lot x → elected x ∧ better x) ∧ (¬ elected x → lot x ∧ popular x) :=
+  fun x =>
+    ⟨fun h => have p := (method x).resolve_right h; ⟨p,purpose x p⟩,
+     fun h => have p := (method x).resolve_left h; ⟨p,share x p⟩⟩
+
+theorem outsideTheLot {R : Type} (elected lot popular better needs : R → Prop)
+    (method : ∀ x, elected x ∨ lot x) (purpose : ∀ x, elected x → better x)
+    (share : ∀ x, lot x → popular x)
+    (arrangement : (∀ x, lot x) ∨ ∀ x, ¬ needs x → lot x) :
+    ∀ x, ¬ lot x → (elected x ∧ better x) ∧ needs x :=
+  fun x h => ⟨(choiceAtTarentum elected lot popular better method purpose share x).1 h,
+    choosingByLot lot needs arrangement x h⟩
+
+theorem militarySelection (military experience trust : Charge → Prop)
+    (belongs : military .command)
+    (requirements : ∀ x, military x → experience x ∧ trust x)
+    (scarceSkill scarceVirtue preferSkill preferVirtue : Charge → Prop)
+    (generals : scarceSkill .command)
+    (accounts : ∀ x, x = .treasury ∨ x = .guard → scarceVirtue x)
+    (skill : ∀ x, scarceSkill x → preferSkill x)
+    (virtue : ∀ x, scarceVirtue x → preferVirtue x) :
+    experience .command ∧ trust .command ∧ preferSkill .command := by
+  have p := (prioritiesOfSelection scarceSkill scarceVirtue generals accounts
+    preferSkill preferVirtue skill virtue).1
+  obtain ⟨e,h⟩ := requirements _ belongs
+  exact ⟨e,h,p⟩
+
+theorem firstConcessionAtThurii (allowed : Nat → Prop) (repeal further intact dominated : Prop)
+    (agreed : repeal) (removed : repeal → ∀ e, e < 5 → allowed e)
+    (more : further) (altered : further → ¬ intact) (outcome : dominated) :
+    allowed 0 ∧ dominated ∧ ¬ (allowed 0 → intact) := by
+  obtain ⟨test,bad⟩ := continuedCommand allowed repeal further intact agreed removed more altered
+  have h := (test 0 (by decide)).2
+  exact ⟨h,outcome,fun unchanged => bad (fun _ => unchanged h)⟩
+
+theorem sittingDays (unit bound : Nat) (positive : 0 < unit) (small : unit < bound) :
+    ∃ n, ¬ n * unit < bound ∧ ∀ d, d < n → d * unit < n * unit := by
+  obtain ⟨_,n,h⟩ := repeatedExpense unit bound positive small
+  exact ⟨n,h,fun _ lt => Nat.mul_lt_mul_of_pos_right lt positive⟩
+
+theorem courtsWithFewDays (crowded short unpaid willing costConcern hearings : Prop)
+    (arranged : crowded ∧ short) (rich : unpaid)
+    (participate : short → willing)
+    (expense : short → unpaid → ¬ costConcern)
+    (cases : crowded → willing → hearings) :
+    ¬ costConcern ∧ willing ∧ hearings :=
+  ⟨expense arranged.2 rich,participate arranged.2,cases arranged.1 (participate arranged.2)⟩
 
 theorem moderateKingship {C : Type} (common correct : C → Prop)
     (rules : C → Rulers) (kind : C → Constitution → Prop)

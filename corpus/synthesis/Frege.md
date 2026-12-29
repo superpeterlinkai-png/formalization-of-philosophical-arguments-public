@@ -81,6 +81,17 @@ flowchart TD
   s62["用第一卷的定义重算开头两项"]
   s63["另一处也取到空概念"]
   s64["开头两项相异的条件"]
+  s65["第四十三节指定删去的对象"]
+  s66["删除以后再取回所余的概念"]
+  s67["两种紧接记法中的同一次删除"]
+  s68["真值在取回时所占的位置"]
+  s69["从真和假中选出另一个对象"]
+  s70["在开头两项的计算中代入真值见证"]
+  s71["把取回为空的概念同空概念比较"]
+  s72["单项概念的外延与空概念的外延"]
+  s73["两项真值约定所限制的比较"]
+  s74["先定一个变元再比较另一变元"]
+  s75["两处例外位置"]
   s0 --> s1
   s1 --> s2
   s0 --> s3
@@ -193,6 +204,17 @@ flowchart TD
   s47 --> s64
   s62 --> s64
   s63 --> s64
+  s65 --> s67
+  s66 --> s67
+  s1 --> s68
+  s61 --> s68
+  s68 --> s69
+  s64 --> s70
+  s69 --> s70
+  s71 --> s72
+  s72 --> s73
+  s39 --> s74
+  s74 --> s75
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -221,7 +243,7 @@ flowchart TD
 `0 ≔ #[x ≠ x]，#F = 0 ↔ ∀x ¬F(x)`
 
 <!-- generated -->
-取用 [配对给出数的同一性](#配对给出数的同一性)　·　用于 [零没有前项，数零本身便得到一](#零没有前项数零本身便得到一)、[从一回到概念下的对象](#从一回到概念下的对象)、[每一个非零的数都有前项](#每一个非零的数都有前项)、[惟有外延自身落在概念下](#惟有外延自身落在概念下)、[用取回的概念认出零](#用取回的概念认出零)、[数与这个数相等的对象](#数与这个数相等的对象)、[用第一卷的定义重算开头两项](#用第一卷的定义重算开头两项)、[另一处也取到空概念](#另一处也取到空概念)　·　[Lean](Frege.lean#L31)
+取用 [配对给出数的同一性](#配对给出数的同一性)　·　用于 [零没有前项，数零本身便得到一](#零没有前项数零本身便得到一)、[从一回到概念下的对象](#从一回到概念下的对象)、[每一个非零的数都有前项](#每一个非零的数都有前项)、[惟有外延自身落在概念下](#惟有外延自身落在概念下)、[用取回的概念认出零](#用取回的概念认出零)、[数与这个数相等的对象](#数与这个数相等的对象)、[用第一卷的定义重算开头两项](#用第一卷的定义重算开头两项)、[另一处也取到空概念](#另一处也取到空概念)、[真值在取回时所占的位置](#真值在取回时所占的位置)　·　[Lean](Frege.lean#L31)
 <!-- /generated -->
 
 ### 零没有前项，数零本身便得到一
@@ -660,7 +682,7 @@ flowchart TD
 `W，α=β ⊢ ∀x [(x≠α → f(x)=g(x)) ∧ (x≠β → f(x)=g(x)) ∧ (f(x)≠g(x) → x=α ∧ x=β)]`
 
 <!-- generated -->
-用于 [按 V′ 判准从取回的概念再认出外延](#按-v-判准从取回的概念再认出外延)、[第二个对象也在外延以外](#第二个对象也在外延以外)、[修订的判准用于数目函数](#修订的判准用于数目函数)、[另一处也取到空概念](#另一处也取到空概念)　·　[Lean](Frege.lean#L356)
+用于 [按 V′ 判准从取回的概念再认出外延](#按-v-判准从取回的概念再认出外延)、[第二个对象也在外延以外](#第二个对象也在外延以外)、[修订的判准用于数目函数](#修订的判准用于数目函数)、[另一处也取到空概念](#另一处也取到空概念)、[先定一个变元再比较另一变元](#先定一个变元再比较另一变元)　·　[Lean](Frege.lean#L356)
 <!-- /generated -->
 
 ### 以共同外延为界再作回推
@@ -912,7 +934,7 @@ flowchart TD
 `χ(E_z)=U(S_z) ⊢ [#χ(E_z)=1 ↔ z≠E_z] ∧ [#χ(E_z)=0 ↔ z=E_z]`
 
 <!-- generated -->
-取用 [属于空概念的数](#属于空概念的数)、[从一回到概念下的对象](#从一回到概念下的对象)　·　用于 [用第一卷的定义重算开头两项](#用第一卷的定义重算开头两项)　·　[Lean](Frege.lean#L603)
+取用 [属于空概念的数](#属于空概念的数)、[从一回到概念下的对象](#从一回到概念下的对象)　·　用于 [用第一卷的定义重算开头两项](#用第一卷的定义重算开头两项)、[真值在取回时所占的位置](#真值在取回时所占的位置)　·　[Lean](Frege.lean#L603)
 <!-- /generated -->
 
 ### 用第一卷的定义重算开头两项
@@ -940,10 +962,137 @@ flowchart TD
 ### 开头两项相异的条件
 <!-- step:distinctBeginning -->
 
-取 z=N(p)，y=E_z。在上一步之外，再对 P、S_z 使用[后记第 262 页的 W](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>)。若 z=y，离开 p、y 的位置都不属于 P 和 S_z，故 W 给出 p=y。若 z=p，前文的 Eₚ=p 便给出 z=y。因此 z=y 与 z=p 等值。现在将[§§41–42](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=94>)开头两项的计算同上一段接起来，在逐对列出的外延条件下，两项相异等价于还有另一处取到空概念。这一条件由本篇按修订后的取回式推出。另一个对象是否存在，尚须给出见证。
+取 z=N(p)，y=E_z。在上一步之外，再对 P、S_z 使用[后记第 262 页的 W](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>)。若 z=y，离开 p、y 的位置都不属于 P 和 S_z，故 W 给出 p=y。若 z=p，前文的 Eₚ=p 便给出 z=y。因此 z=y 与 z=p 等值。现在将[§§41–42](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=94>)开头两项的计算同上一段接起来，在逐对列出的外延条件下，两项相异等价于还有另一处取到空概念。这一条件由本篇按修订后的取回式推出。下文从真值的两项约定取得见证，再检查这些约定容许同时使用哪些外延比较。
 
 `依上步诸据，W(P,S_z,p,y)，χ_y=U(S_z)，Wₙ(p,y) ⊢ [N(y)≠z ↔ ∃v (v≠p ∧ ∀x ¬χᵥ(x))]`
 
 <!-- generated -->
-取用 [空概念的外延在新判准下所取的值](#空概念的外延在新判准下所取的值)、[用第一卷的定义重算开头两项](#用第一卷的定义重算开头两项)、[另一处也取到空概念](#另一处也取到空概念)　·　[Lean](Frege.lean#L658)
+取用 [空概念的外延在新判准下所取的值](#空概念的外延在新判准下所取的值)、[用第一卷的定义重算开头两项](#用第一卷的定义重算开头两项)、[另一处也取到空概念](#另一处也取到空概念)　·　用于 [在开头两项的计算中代入真值见证](#在开头两项的计算中代入真值见证)　·　[Lean](Frege.lean#L658)
+<!-- /generated -->
+
+## 从一个数所计的概念中去掉这个数
+
+### 第四十三节指定删去的对象
+<!-- step:deletedOnce -->
+
+[《算术基本规律》第一卷 §43，第 58 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=94>)明引《算术基础》§76 并改写定义。前文的紧接关系 J 允许从 F 中去掉落在 F 下的一个对象。现在取 F=χₐ，假定 n 落在它下面。记 D(x) 为 χₐ(x) 且 x≠n。先按《基础》里的数目表示 ν 算，删去 n 正好给出 J 所要的见证。新定义还规定 n 自己就是所计得的后一数。
+
+`χₐ(n) ⊢ J(ν(D),ν(χₐ))`
+
+<!-- generated -->
+用于 [两种紧接记法中的同一次删除](#两种紧接记法中的同一次删除)　·　[Lean](Frege.lean#L685)
+<!-- /generated -->
+
+### 删除以后再取回所余的概念
+<!-- step:removeThenRead -->
+
+[§43](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=94>)用对象 a 取回概念，N(a)=n。若 χₐ(n) 且 N(e(D))=m，便把 n 紧接于 m 记作 H(m,n)，其中 a 取存在量词。这里要复查[后记第 264 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=582>)对取回的说明。从 e(D) 取回时又去掉 e(D) 这一项。若它本来就在 D 下，二次取回便少了这一项。若它不在 D 下，取回后的概念逐项还原为 D。
+
+`χₑ₍ᴰ₎=U(D) ⊢ [χₑ₍ᴰ₎=D ↔ ¬D(e(D))]`
+
+<!-- generated -->
+用于 [两种紧接记法中的同一次删除](#两种紧接记法中的同一次删除)　·　[Lean](Frege.lean#L689)
+<!-- /generated -->
+
+### 两种紧接记法中的同一次删除
+<!-- step:projectedStep -->
+
+把[§43](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=94>)中 H 的见证 a 取出，记 d=e(D)。就满足 χₐ(n) 与 N(a)=n 的见证，逐一列明[取回](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=582>)时不再减少一项的条件。这样 ν 所计的两个概念恰是从 d 和 a 取回的两个概念。上一段所得的等式可直接用于《基础》的紧接关系。这个转换限于这次取回保持原概念的场合。
+
+`H(m,n)，∀a [χₐ(n) ∧ N(a)=n → χₑ₍ᴰ₎=U(D) ∧ ¬D(e(D))] ⊢ ∃a d [N(d)=m ∧ N(a)=n ∧ J(ν(χ_d),ν(χₐ))]`
+
+<!-- generated -->
+取用 [第四十三节指定删去的对象](#第四十三节指定删去的对象)、[删除以后再取回所余的概念](#删除以后再取回所余的概念)　·　[Lean](Frege.lean#L705)
+<!-- /generated -->
+
+## 真值所代表的概念与空概念的比较
+
+### 真值在取回时所占的位置
+<!-- step:selfEntry -->
+
+[第一卷第 17 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=53>)以只对真为真的函数的值域为真，以只对假为真的函数的值域为假。[后记第 263 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=581>)说这两项约定仍旧。对任一这样的对象 t，有 Eₜ=t。沿[第 264 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=582>)的取回，上一节对单项概念的计数便给出零，故从 t 取回的概念一项也没有。
+
+`Eₜ=t，χ(Eₜ)=U(Sₜ) ⊢ ∀x ¬χₜ(x)`
+
+<!-- generated -->
+取用 [属于空概念的数](#属于空概念的数)、[数与这个数相等的对象](#数与这个数相等的对象)　·　用于 [从真和假中选出另一个对象](#从真和假中选出另一个对象)　·　[Lean](Frege.lean#L717)
+<!-- /generated -->
+
+### 从真和假中选出另一个对象
+<!-- step:twoTruthValues -->
+
+沿用[两项真值约定](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=581>)及上段各自的取回式。真 t 与假 f 有别。对空概念 P 的外延 p，若 t=p 就取 f，若 t≠p 就取 t。故只用这些条件便能给出前文要找的另一个对象。以下连同对约定相容性的检查，都是本篇逐项代入所得。
+
+`t≠f，Eₜ=t，E_f=f，依两处取回 ⊢ ∃v [v≠p ∧ ∀x ¬χᵥ(x)]`
+
+<!-- generated -->
+取用 [真值在取回时所占的位置](#真值在取回时所占的位置)　·　用于 [在开头两项的计算中代入真值见证](#在开头两项的计算中代入真值见证)　·　[Lean](Frege.lean#L724)
+<!-- /generated -->
+
+### 在开头两项的计算中代入真值见证
+<!-- step:distinctUsingTruth -->
+
+取前文[§§41–42](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=94>)开头两项的局部计算。把刚才得到的 v 交给「开头两项相异的条件」，在所列的比较中可得 N(E_z)≠z。逐对列明判准在此很要紧。[后记](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=583>)说还要重新检查已经证明的命题。下一步便检查把空概念和这两个单项概念另作比较时的结果。
+
+`依开头两项相异的条件及真值见证的各据，z=N(p) ⊢ N(E_z)≠z`
+
+<!-- generated -->
+取用 [开头两项相异的条件](#开头两项相异的条件)、[从真和假中选出另一个对象](#从真和假中选出另一个对象)　·　[Lean](Frege.lean#L733)
+<!-- /generated -->
+
+### 把取回为空的概念同空概念比较
+<!-- step:meetingTheEmptyCourse -->
+
+[后记第 262 页右栏](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>)规定 V′。取 P 为空概念，Q 从自身外延取回时为空。若在二者之间应用 W，则在每个异于两外延的位置 x，P(x) 为假，Q(x) 若真便留在取回的范围内，故也为假。比较所及的各处同值，于是两外延相等。
+
+`∀x ¬P(x)，∀x ¬U(Q)(x)，W(P,Q,p,e(Q)) ⊢ p=e(Q)`
+
+<!-- generated -->
+用于 [单项概念的外延与空概念的外延](#单项概念的外延与空概念的外延)　·　[Lean](Frege.lean#L748)
+<!-- /generated -->
+
+### 单项概念的外延与空概念的外延
+<!-- step:fixedAndEmpty -->
+
+若[第 263 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=581>)的单项概念满足 Eₜ=t，则落在 Sₜ 下的唯一对象恰好也是取回时排除的对象。代入上段的 Q，便得 p=t。此处只用到 P 和 Sₜ 之间的那一对 W。
+
+`∀x ¬P(x)，Eₜ=t，W(P,Sₜ,p,Eₜ) ⊢ p=t`
+
+<!-- generated -->
+取用 [把取回为空的概念同空概念比较](#把取回为空的概念同空概念比较)　·　用于 [两项真值约定所限制的比较](#两项真值约定所限制的比较)　·　[Lean](Frege.lean#L754)
+<!-- /generated -->
+
+### 两项真值约定所限制的比较
+<!-- step:incompatibleComparisons -->
+
+现在把[第 263 页的两项约定](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=581>)放回[第 262 页的比较式](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>)。若两次比较同时成立，前一步分别给出 p=t 和 p=f，与真、假有别冲突。这给出了本篇重建的具体限制。弗雷格说两项真值约定可照旧。按本文以 W 写出的 V′，保留这些约定时，不能把上面的局部数目计算扩成任意两概念一概服从 W 的解释。
+
+`∀x ¬P(x)，Eₜ=t，E_f=f，t≠f ⊢ ¬[W(P,Sₜ,p,Eₜ) ∧ W(P,S_f,p,E_f)]`
+
+<!-- generated -->
+取用 [单项概念的外延与空概念的外延](#单项概念的外延与空概念的外延)　·　[Lean](Frege.lean#L760)
+<!-- /generated -->
+
+## 两次取值中的次序
+
+### 先定一个变元再比较另一变元
+<!-- step:relationAtTwoPlaces -->
+
+[§43 右栏](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=94>)把紧接写成二元关系，继而取两重值域。依[后记](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=580>)，现把两层的检验分开。按从外到内的次序写 R(x,y)、Q(x,y)。令 a、b 是外层函数 x↦e(Rₓ)、x↦e(Qₓ) 的值域。若 a=b，在异于 a 的 x 处先得内层值域相等。再在异于这个内层值域的 y 处比较原来的两个真值。
+
+`W外，∀x [x≠a → W内(x)]，a=b ⊢ ∀x≠a ∀y≠e(Rₓ) [R(x,y) ↔ Q(x,y)]`
+
+<!-- generated -->
+取用 [值域相同以后排除的变元](#值域相同以后排除的变元)　·　用于 [两处例外位置](#两处例外位置)　·　[Lean](Frege.lean#L768)
+<!-- /generated -->
+
+### 两处例外位置
+<!-- step:whereRelationDiffers -->
+
+仍以[§43](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=94>)的两重值域为例，给定外层相等，若在某一对变元上关系的真值不同，则第一个变元就是外层值域，或者第二个变元就是该行的内层值域。若两个位置都避开，上一项已保证同值。这里给出的范围允许再检查紧接与[§45](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=95>)所用的系列关系。
+
+`依上段，¬[R(x,y) ↔ Q(x,y)] ⊢ x=a ∨ y=e(Rₓ)`
+
+<!-- generated -->
+取用 [先定一个变元再比较另一变元](#先定一个变元再比较另一变元)　·　[Lean](Frege.lean#L777)
 <!-- /generated -->

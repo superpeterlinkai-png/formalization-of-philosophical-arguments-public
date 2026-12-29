@@ -547,6 +547,22 @@ theorem comparisonOfTheCases {F K : Type} (property : F → Prop)
     reverse denial reject).2.1
   exact fun h => fail (h (conceptOfBody m v b mark need w corp exclude))
 
+theorem scopeOfTheComparison {F K T : Type} (sees : K → F → Prop)
+    (circle figure : F) (j : K) (shape : sees j figure) (omit : ¬sees j circle)
+    (need : ∀ u, sees u circle → sees u figure)
+    (v : T → C → Prop) (b : C) (mental : T → Prop)
+    (condition : ∀ u, v u m.ego → mental u) (k : T) (body : v k b)
+    (exclude : ¬mental k) (species : C → C → Prop)
+    (included : ∀ x y, species x y → ∀ u, v u x → v u y)
+    (mind : conceivedApart v m.ego b) :
+    conceivedApart sees figure circle ∧ ¬conceivedApart sees circle figure ∧
+    ¬species m.ego b ∧ ¬species b m.ego ∧
+    ¬(conceivedApart v m.ego b → conceivedApart sees circle figure) := by
+  obtain ⟨f,c⟩ := figureAndCircle sees circle figure j shape omit need
+  have apart := conceptOfBody m v b mental condition k body exclude
+  obtain ⟨n,q⟩ := neitherGenusNorSpecies m v species included b mind apart
+  exact ⟨f,c,n,q,fun h => c (h mind)⟩
+
 theorem sensoryCause (med : Meditation m A) (p : Principles m)
     (makes bodily : C → Prop) (intellect cooperation tendency remedy : Prop)
     (received : Prop) (useOfSense : received) (production : received → ∃ x, makes x)
@@ -649,6 +665,58 @@ theorem checkingThirst {W B S : Type} (t : Thirst W B S) (med : Meditation m A)
   rintro ⟨consulted,agree⟩
   have checked := closingExamination m med p v gift given failure _ place link consulted agree
   exact harm (test _ checked.2 urge)
+
+theorem undecidedBySensation {W U : Type} (idea : W → U) (positive : W → Prop)
+    (a b : W) (same : idea a = idea b) (yes : positive a) (no : ¬positive b) :
+    ¬ ∃ f : U → Prop, ∀ w, f (idea w) ↔ positive w := by
+  rintro ⟨f,h⟩
+  exact no ((h b).mp (same ▸ (h a).mpr yes))
+
+theorem aFeelingInMe {feels hasBeing outside lack positive : Prop}
+    (felt : feels) (basis : feels → hasBeing) (inner : feels → ¬outside)
+    (privative : lack → ¬positive) :
+    lack → hasBeing ∧ ¬outside ∧ ¬(hasBeing → positive) :=
+  fun h => ⟨basis felt,inner felt,fun f => privative h (f (basis felt))⟩
+
+theorem occasionToJudge {obscure discern occasion material : Prop}
+    (dim : obscure → ¬discern) (source : ¬discern → occasion)
+    (sense : occasion → material) :
+    obscure → ¬discern ∧ occasion ∧ material :=
+  fun h => ⟨dim h,source (dim h),sense (source (dim h))⟩
+
+theorem assentingInTheDark (med : Meditation m A) (p : Principles m)
+    (j : Judgment J) (link : Attribution m j)
+    (fault : J → Prop) (misuse : ∀ y, ¬ Illuminated j y → j.assent y → fault y)
+    (x : J) (wrong : ¬j.right x) (yes : j.assent x) :
+    ¬Illuminated j x ∧ fault x ∧ ¬(∀ y, ¬ Illuminated j y → ¬j.assent y) := by
+  have dim := fun h => wrong (evidence m med p j link x h)
+  exact ⟨dim,misuse x dim yes,fun hold => exerciseOfWill m med p j link hold ⟨x,yes,wrong⟩⟩
+
+theorem coldAndAssent (med : Meditation m A) (p : Principles m)
+    (j : Judgment J) (link : Attribution m j)
+    (fault : J → Prop) (misuse : ∀ y, ¬ Illuminated j y → j.assent y → fault y)
+    (x : J) {obscure discern occasion material lack : Prop}
+    (dim : obscure → ¬discern) (source : ¬discern → occasion)
+    (sense : occasion → material) (h : obscure) (privative : lack)
+    (test : lack → ¬j.right x) :
+    material ∧ (j.assent x → ¬j.right x ∧ ¬Illuminated j x ∧ fault x) := by
+  have e := test privative
+  refine ⟨(occasionToJudge dim source sense h).2.2,fun consent => ?_⟩
+  have g := assentingInTheDark m med p j link fault misuse x e consent
+  exact ⟨e,g.1,g.2.1⟩
+
+theorem thirstInTheReplies {W B S : Type} (t : Thirst W B S) (med : Meditation m A) (p : Principles m)
+    (j : Judgment J) (link : Attribution m j)
+    (fault : J → Prop) (misuse : ∀ y, ¬ Illuminated j y → j.assent y → fault y)
+    (x : J) {occasion : Prop}
+    (urge : t.sign (t.sense (t.brain t.ill)) → ¬t.benefits t.ill → occasion)
+    (content : j.right x → t.benefits t.ill) :
+    occasion ∧ ¬j.right x ∧ (j.assent x → ¬Illuminated j x ∧ fault x) := by
+  obtain ⟨drink,harm,_⟩ := dropsy t
+  have e := fun h => harm (content h)
+  refine ⟨urge drink harm,e,fun consent => ?_⟩
+  have g := assentingInTheDark m med p j link fault misuse x e consent
+  exact ⟨g.1,g.2.1⟩
 
 -- Passions I.30–31. Local predominance is not an exclusive location.
 theorem wholeBody {E R : Type} (injury pain : E → Prop) (united : Prop)

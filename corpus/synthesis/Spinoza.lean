@@ -285,6 +285,45 @@ theorem noOtherOrder (base : P1Base m) (five : SameAttribute m)
     ⟨t.1,t.2.1⟩) h
   exact other ((onlySubstance base five).2 _ sub)
 
+theorem eternalDecrees {established perfect before : Prop}
+    (inconstant : ¬established → ¬perfect) (complete : perfect)
+    (timeless : established → ¬before) :
+    established ∧ ¬before := by
+  have h := Classical.byContradiction fun n => inconstant n complete
+  exact ⟨h,timeless h⟩
+
+theorem anotherIntellect {decree intellect will actual essence : Prop}
+    (meaning : decree → intellect ∧ will) (now : actual)
+    (identity : actual → intellect → will → essence) :
+    decree → intellect ∧ will ∧ essence := by
+  intro d
+  obtain ⟨i,w⟩ := meaning d
+  exact ⟨i,w,identity now i w⟩
+
+theorem decreeAndSubstance (base : P1Base m) (five : SameAttribute m)
+    {decree intellect will actual essence otherwiseMade : Prop}
+    (meaning : decree → intellect ∧ will) (now : actual)
+    (identity : actual → intellect → will → essence)
+    (other : essence → ∃ x, m.Sub x ∧ x ≠ m.god)
+    (depends : otherwiseMade → decree) :
+    ¬decree ∧ ¬otherwiseMade := by
+  have fixed : ¬decree := by
+    intro d
+    obtain ⟨x,s,ne⟩ := other (anotherIntellect meaning now identity d).2.2
+    exact ne ((onlySubstance base five).2 x s)
+  exact ⟨fixed,fun h => fixed (depends h)⟩
+
+theorem perfectionAtWill (base : P1Base m) (five : SameAttribute m)
+    {reverse intellect will actual essence : Prop}
+    (wanted : reverse → will) (understood : reverse → will → intellect)
+    (now : actual) (identity : actual → intellect → will → essence)
+    (other : essence → ∃ x, m.Sub x ∧ x ≠ m.god) :
+    ¬reverse := by
+  intro h
+  have w := wanted h
+  obtain ⟨x,s,n⟩ := other (identity now (understood h w) w)
+  exact n ((onlySubstance base five).2 x s)
+
 -- TTP VI. L ranges over universal laws. A happening is considered as a
 -- determination of nature, not as the narrator's interpretation of it.
 structure Order (m : P1Lang X A E) (L : Type) where
@@ -730,6 +769,50 @@ theorem withoutKnowledgeOfEternity (r : RationalAction)
   obtain ⟨seek,wish⟩ := understandingForOthers r benefit wantReason wantInsight useful pursuit goal v
   have desire := others q wish
   exact ⟨own,seek,wish,pious q desire,kind q desire⟩
+
+theorem firmnessOfMind (r : RationalAction) {strive firm : Prop}
+    (keep : r.reason → r.ownGood → strive)
+    (name : r.reason → strive → firm) :
+    r.a.virtue → strive ∧ firm := by
+  intro v
+  obtain ⟨q,o⟩ := (byReason r).mp v
+  exact ⟨keep q o,name q (keep q o)⟩
+
+theorem desireForAnother (base : P1Base m) (five : SameAttribute m)
+    (b : Ideas m I H) (common : Common b) (h : H) (r : RationalAction)
+    (benefit wantReason wantInsight : H → Prop) (useful : ∀ y, benefit y)
+    (pursuit : ∀ y, r.reason → benefit y → wantReason y)
+    (goal : ∀ y, wantReason y → wantInsight y) :
+    r.a.virtue → r.seek ∧ (∀ y, wantInsight y) ∧ b.adequate h m.god := by
+  intro v
+  obtain ⟨s,t⟩ := understandingForOthers r benefit wantReason wantInsight useful pursuit goal v
+  exact ⟨s,t,knowledgeInEach base five b common h⟩
+
+theorem inSoFarAsWeKnowGod (base : P1Base m) (five : SameAttribute m)
+    (b : Ideas m I H) (common : Common b) (h : H) (r : RationalAction)
+    (benefit wantReason wantInsight : H → Prop) (useful : ∀ y, benefit y)
+    (pursuit : ∀ y, r.reason → benefit y → wantReason y)
+    (goal : ∀ y, wantReason y → wantInsight y)
+    {cause religion : Prop}
+    (asKnown : b.adequate h m.god → cause → (∀ y, wantInsight y) → religion) :
+    r.a.virtue → r.seek ∧ (∀ y, wantInsight y) ∧ (cause → religion) := by
+  intro v
+  obtain ⟨s,t,k⟩ := desireForAnother base five b common h r benefit wantReason wantInsight
+    useful pursuit goal v
+  exact ⟨s,t,fun c => asKnown k c t⟩
+
+theorem fortitudeInLife (r : RationalAction) {firm avoid : Prop}
+    (keep : r.reason → r.ownGood → avoid)
+    (name : r.reason → avoid → firm)
+    (other canExtinguish turn kindness : Prop)
+    (also : r.reason → avoid → other)
+    (power : canExtinguish) (love : r.reason → other → canExtinguish → turn)
+    (generous : turn → kindness) :
+    r.a.virtue → firm ∧ other ∧ turn ∧ kindness := by
+  intro v
+  obtain ⟨a,f⟩ := firmnessOfMind r keep name v
+  exact ⟨f,respondingToHatred r avoid other canExtinguish turn kindness
+    (fun _ => a) also power love generous v⟩
 
 -- Vp32c goes from an exercise of intuitive cognition to love. Vp42
 -- invokes the origin of this love in such cognition. This does not

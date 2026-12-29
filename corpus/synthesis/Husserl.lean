@@ -689,6 +689,153 @@ theorem homeAndDistance {A R : Type} (apperceptive : A → Prop)
   ⟨regularTogether apperceptive implicit discoverable typical unfold home here,
    regularTogether apperceptive implicit discoverable typical unfold far there⟩
 
+-- Hua VI 297, 307, 470–471 and Fourth Meditation §§32–33
+theorem styleThroughAcquisition (n : Nat) (i : I) (v : V)
+    (posits : X → Prop) (explicates habit familiar : X → I → V → Prop)
+    (creation : ∀ x, posits x → explicates x i v → habit x i v)
+    (kept : ∀ x, habit x i v → familiar x i v)
+    (act : posits (r.pole 0)) (part : explicates (r.pole n) i v)
+    {T S : Type} (state : T → X → Prop) (style : T → S)
+    (a b : T) (stable : style a = style b)
+    (acquired : ∀ x, habit x i v → state b x) (first : ¬ state a (r.pole 0)) :
+    familiar (r.pole 0) i v ∧ state a ≠ state b ∧
+      ¬ ∃ f : S → X → Prop, ∀ t, f (style t) = state t := by
+  obtain ⟨h,k'⟩ := firstAcquisition r n i v posits explicates habit familiar creation kept act part
+  exact ⟨k',personalStyle state style a b stable ⟨_,first,acquired _ h⟩⟩
+
+theorem changeOfValidity {T : Type} (memory valid cancelled held crossed : T → Prop)
+    (withdraw : ∀ t, cancelled t → ¬ valid t)
+    (remains : ∀ t, cancelled t → held t → crossed t)
+    (later : T) (remembers : memory later) (lost : cancelled later) (kept : held later) :
+    crossed later ∧ ¬ valid later ∧ ¬ (∀ t, memory t → valid t) :=
+  ⟨remains _ lost kept,cancelledConviction memory valid cancelled withdraw later remembers lost⟩
+
+theorem resolutionToResume {T : Type} (abandoned holds asleep exercising : T → Prop)
+    (lasts : ∀ t, ¬ abandoned t → holds t)
+    (pause : ∀ t, asleep t → ¬ exercising t)
+    (t : T) (continues : ¬ abandoned t) (sleep : asleep t) :
+    holds t ∧ ¬ exercising t ∧ ¬ (∀ s, holds s → exercising s) := by
+  have h := (decisionWhileAsleep abandoned holds asleep lasts t continues sleep).1
+  exact ⟨h,pause _ sleep,fun f => pause _ sleep (f _ h)⟩
+
+-- Hua VI, supplementary texts pp. 369–372
+theorem originalAchievement {T : Type}
+    (done fulfilled mine recall renewed identical : T → Prop)
+    (changeMode : ∀ t, done t → fulfilled t)
+    (recognize : ∀ t, fulfilled t → mine t)
+    (produce : ∀ t, recall t → renewed t)
+    (coincide : ∀ t, recall t → renewed t → identical t)
+    (t : T) (achieved : done t) (recalled : recall t) :
+    mine t ∧ renewed t ∧ identical t := by
+  have h := (myCompletedAct done fulfilled mine changeMode recognize t achieved).2
+  exact ⟨h,produce _ recalled,coincide _ recalled (produce _ recalled)⟩
+
+theorem sharedAchievement (requires : ∀ a i j, soc.addresses a i j → c.empathy i j)
+    (contact : soc.communicates w u)
+    (speech full coact same : Prop)
+    (possibility : c.given w u → speech → full → coact)
+    (identity : full → coact → same) (language : speech) (grasp : full) :
+    ¬ c.original w u ∧ coact ∧ same := by
+  obtain ⟨_,_,given,no⟩ := intentionalAddress c w u soc requires contact
+  have h := possibility given language grasp
+  exact ⟨no,h,identity grasp h⟩
+
+theorem writtenTransmission {T : Type} (script understands passive active evidence : T → Prop)
+    (legible : ∀ x, script x → understands x)
+    (unrevived : ∀ x, passive x → ¬ active x)
+    (needs : ∀ x, evidence x → active x)
+    (x : T) (reading : script x) (receptive : passive x) :
+    understands x ∧ ¬ evidence x ∧ ¬ (∀ y, understands y → evidence y) := by
+  have no := fun h => unrevived x receptive (needs x h)
+  exact ⟨legible x reading,no,fun f => no (f _ (legible x reading))⟩
+
+-- Hua VI 262–263, 322 and the Fifth Meditation §58
+theorem constitutedInActs {G A : Type} (g : G)
+    (higher community spiritual : G → Prop)
+    (special : ∀ h, higher h → community h)
+    (objectivity : ∀ h, community h → spiritual h) (given : higher g)
+    (constitutes : A → G → Prop) (intersubjective : A → Prop)
+    (formed : ∀ h, higher h → ∃ a, constitutes a h ∧ intersubjective a) :
+    community g ∧ spiritual g ∧ ∃ a, constitutes a g ∧ intersubjective a :=
+  ⟨(higherPerson g higher community spiritual special objectivity given).1,
+    (higherPerson g higher community spiritual special objectivity given).2,formed g given⟩
+
+theorem culturalFormation {G : Type} (g : G)
+    (higher community spiritual : G → Prop)
+    (special : ∀ h, higher h → community h)
+    (objectivity : ∀ h, community h → spiritual h) (given : higher g)
+    (constitutes : Acts → G → Prop) (intersubjective : Acts → Prop)
+    (formed : ∀ h, higher h → ∃ a, constitutes a h ∧ intersubjective a)
+    (requires : ∀ a i j, soc.addresses a i j → c.empathy i j) :
+    spiritual g ∧ ∃ a, constitutes a g ∧ intersubjective a ∧
+      ∀ i j, soc.addresses a i j → c.body i j ∧ c.given i j ∧ ¬ c.original i j := by
+  obtain ⟨_,s,a,f,t⟩ := constitutedInActs g higher community spiritual special
+    objectivity given constitutes intersubjective formed
+  exact ⟨s,a,f,t,fun i j h => experienceOfAnother c i j (requires _ _ _ h)⟩
+
+theorem communityOfInquiry (requires : ∀ a i j, soc.addresses a i j → c.empathy i j)
+    (contact : soc.communicates w u)
+    (speech full coact same sharedAim community horizon : Prop)
+    (possibility : c.given w u → speech → full → coact)
+    (identity : full → coact → same) (language : speech) (grasp : full)
+    (life : coact → same → sharedAim → community)
+    (future : community → horizon) (aim : sharedAim) :
+    same ∧ community ∧ horizon := by
+  obtain ⟨_,h,k'⟩ := sharedAchievement c u w soc requires contact speech full coact same
+    possibility identity language grasp
+  have founded := life h k' aim
+  exact ⟨k',founded,future founded⟩
+
+-- Hua VI 488, 502–503
+theorem generationalInheritance {P : Type}
+    (person context historical heritage : P → Prop)
+    (generations : ∀ x, person x → context x)
+    (history : ∀ x, context x → historical x)
+    (formation : ∀ x, historical x → heritage x) :
+    ∀ x, person x → context x ∧ heritage x :=
+  fun x h => ⟨generations x h,formation x (history x (generations x h))⟩
+
+theorem formingTheMilieu {T H S : Type} (state : T → H → Prop) (style : T → S)
+    (a b : T) (stable : style a = style b)
+    (change work : T → T → Prop)
+    (correlate : ∀ i j, change i j → ∃ h, ¬ state i h ∧ state j h)
+    (reshapes : ∀ i j, work i j → change i j) (practice : work a b) :
+    change a b ∧ state a ≠ state b ∧ ¬ ∃ f : S → H → Prop, ∀ t, f (style t) = state t :=
+  ⟨reshapes _ _ practice,changingMilieu state style a b stable change correlate (reshapes _ _ practice)⟩
+
+theorem transmittedPractices {G : Type} (g : G)
+    (member immediate canDeepen : People → G → Prop)
+    (native : ∀ a, member a g → canDeepen a g)
+    (specific : ∀ a, immediate a g → member a g)
+    (inGroup : member u g) (outside : ¬ member w g)
+    (culture products manners : G → Prop)
+    (world : ∀ i, member i g → culture g)
+    (passedOn : ∀ q, culture q → products q ∧ manners q) :
+    canDeepen u g ∧ ¬ immediate w g ∧ products g ∧ manners g := by
+  obtain ⟨d',n,_⟩ := historicalAccess u w g member immediate canDeepen native specific inGroup outside
+  exact ⟨d',n,passedOn _ (world _ inGroup)⟩
+
+-- Hua VI 303, 482 n.2
+theorem animalHorizon {W : Type} (unusual normal animal : W → Prop) (varies : W → W → Prop)
+    (reference : ∀ x, unusual x → ∃ y, normal y ∧ varies x y)
+    (asVariant : ∀ x, animal x → unusual x)
+    (felt horizon : W → Prop) (species : ∀ x, animal x → felt x → horizon x)
+    (x : W) (experienced : animal x) (empathy : felt x) :
+    (∃ y, normal y ∧ varies x y) ∧ horizon x :=
+  ⟨(normalBasis unusual normal animal varies reference asVariant x experienced).2,
+    species x experienced empathy⟩
+
+theorem apperceptionAcrossDistance {A R : Type} (apperceptive : A → Prop)
+    (implicit discoverable : A → R → Prop)
+    (typical : ∀ a, apperceptive a → ∃ r, implicit a r)
+    (unfold : ∀ a r, implicit a r → discoverable a r)
+    (home far : A) (here : apperceptive home) (there : apperceptive far)
+    (inquiry : A → Prop) (opens : ∀ a r, discoverable a r → inquiry a) :
+    inquiry home ∧ inquiry far := by
+  obtain ⟨⟨p,_,h⟩,q,_,k'⟩ := homeAndDistance apperceptive implicit discoverable typical unfold
+    home far here there
+  exact ⟨opens _ p h,opens _ q k'⟩
+
 -- VI.8, 11–12, 16. Conditions on the content of a possible synthesis.
 -- The fulfilment of the identifying part is given separately; it
 -- cannot be inferred from equality in the type of poles.

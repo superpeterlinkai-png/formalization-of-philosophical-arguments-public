@@ -858,4 +858,96 @@ theorem judgementWithReplacement (red : Reducible (unaryVal Z))
   rw [← (funext fun x => propext (e x))]
   exact (derivedExtension (unaryVal Z) P).mp unchanged d
 
+-- Intro II, pp.55–56. Orders on a finite list of variable occurrences.
+theorem ordersOfBoth (l v : List Nat) :
+    greatestOrder (l ++ v) = max (greatestOrder l) (greatestOrder v) := by
+  induction l with
+  | nil => simp [greatestOrder]
+  | cons k t ih => simp [greatestOrder,ih,Nat.max_assoc]
+
+theorem predicativeTest (args hidden : List Tier) :
+    functionRank args hidden = rank (.predicate args) ↔
+      ∀ i ∈ domains hidden, i ≤ greatestOrder (domains args) := by
+  rw [functionRank,rank,ordersOfBoth]
+  have a := ordersInside (domains hidden) (greatestOrder (domains args)+1)
+  simp only [Nat.succ_lt_succ_iff,Nat.lt_succ_iff,Nat.zero_le,true_and] at a
+  rw [←a,Nat.add_right_cancel_iff]
+  exact ⟨fun h => h ▸ Nat.le_max_left _ _,Nat.max_eq_right⟩
+
+theorem bindingTheHighest (args hidden : List Tier) (p : Tier)
+    (top : ∀ i ∈ domains hidden ++ domains args, i ≤ rank p)
+    (higher : greatestOrder (domains args) < rank p) :
+    functionRank (p::args) hidden = rank (.predicate (p::args)) ∧
+    functionRank args (p::hidden) = functionRank (p::args) hidden ∧
+    rank (.predicate args) < functionRank args (p::hidden) := by
+  have bound := (ordersInside (domains args) (rank p)).mp higher
+  have h := highestBound (rank p) _ _ top bound.1 bound.2
+  have eq : functionRank args (p::hidden) = rank p + 1 := by
+    rw [functionRank,domains,List.cons_append]
+    exact h.1
+  have pred := (predicativeTest (p::args) hidden).mpr (fun i hi => by
+    rw [domains,greatestOrder]
+    exact Nat.le_trans (top i (List.mem_append_of_mem_left _ hi)) (Nat.le_max_left _ _))
+  refine ⟨pred,?_,?_⟩
+  · rw [pred,eq,rank,domains,greatestOrder,Nat.max_eq_left (Nat.le_of_lt higher)]
+  · rw [eq,rank]
+    exact Nat.succ_lt_succ higher
+
+def successiveTier : Nat → Tier
+  | 0 => .object
+  | n+1 => .predicate [successiveTier n]
+
+theorem finiteOrders (n : Nat) :
+    rank (successiveTier n) = n ∧ successiveTier n ≠ successiveTier (n+1) := by
+  have ranks : ∀ i, rank (successiveTier i) = i := by
+    intro i
+    induction i with
+    | zero => rfl
+    | succ i h => rw [successiveTier,rank,domains,domains,greatestOrder,greatestOrder,Nat.max_zero,h]
+  exact ⟨ranks n,fun h => noSelfArgument [successiveTier n]
+    (List.mem_cons.mpr (.inl (show successiveTier (n+1) = successiveTier n from h.symm)))⟩
+
+-- Intro III, pp.76–78. A sufficient grammatical class of extensional contexts.
+inductive ByValues (sat : D → A → Prop) : (D → Prop) → Prop
+  | point (a : A) : ByValues sat (fun d => sat d a)
+  | independent (p : Prop) : ByValues sat (fun _ => p)
+  | neg {P} : ByValues sat P → ByValues sat (fun d => ¬ P d)
+  | imp {P Q} : ByValues sat P → ByValues sat Q → ByValues sat (fun d => P d → Q d)
+  | all {X : Type} {P : X → D → Prop} :
+      (∀ x, ByValues sat (P x)) → ByValues sat (fun d => ∀ x, P x d)
+
+theorem preservedInContext {sat : D → A → Prop} {P : D → Prop} (built : ByValues sat P) :
+    ∀ u v, (∀ x, sat u x ↔ sat v x) → (P u ↔ P v) := by
+  intro u v same
+  induction built with
+  | point a => exact same a
+  | independent => exact Iff.rfl
+  | neg _ h => exact not_congr h
+  | imp _ _ h k => exact imp_congr h k
+  | all _ h => exact forall_congr' h
+
+theorem mortalityContext (sat : D → A → Prop) (mortal : A → Prop) :
+    ByValues sat (fun d => ∀ x, sat d x → mortal x) :=
+  ByValues.all (P := fun x d => sat d x → mortal x)
+    fun x => .imp (.point x) (.independent _)
+
+theorem mortalityWithReplacement (sat : D → A → Prop) (mortal : A → Prop) (d : D) :
+    ClassPred sat (fun u => ∀ x, sat u x → mortal x) (sat d) ↔ ∀ x, sat d x → mortal x :=
+  (derivedExtension sat _).mp (preservedInContext (mortalityContext sat mortal)) d
+
+theorem beliefNotByValues (sat : D → A → Prop) (u v : D)
+    (mortal : A → Prop) (B : D → Prop)
+    (agree : ∀ x, sat u x ↔ sat v x) (believes : B u) (notThought : ¬B v) :
+    ¬ByValues sat B := by
+  have q := intensionalCase sat u v mortal B agree believes notThought
+  exact fun h => q.2.2 (((derivedExtension sat B).mp (preservedInContext h) v).mp q.2.1)
+
+theorem replacingARequiredPredicate (red : Reducible (unaryVal Z))
+    (g : V (.predicate [predSlot])) (ρ : Env V []) (P : V predSlot → Prop)
+    (built : ByValues (unaryVal Z) P) :
+    ∃ d, (∀ x, unaryVal Z d x ↔ ∀ p, required Z g p → unaryVal Z p x) ∧
+      (ClassPred (unaryVal Z) P (fun x => satisfied Z ρ (atObject (allRequired g) (.value x))) ↔ P d) := by
+  obtain ⟨d,h,k⟩ := judgementWithReplacement Z red g ρ P (preservedInContext built)
+  exact ⟨d,fun x => (h x).trans (qualitiesOfAGeneral Z g x ρ),k⟩
+
 end Synthesis.Russell

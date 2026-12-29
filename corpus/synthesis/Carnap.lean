@@ -725,6 +725,77 @@ theorem bendAndDirection (b : Survey v) (x y : Choice v)
   · exact a
   · exact stop _
 
+-- §§126, 135. The constant-colour case of temporal completion.
+theorem allFillValues {F : Type} (z : Choice v) (ok : permits v inside dim z)
+    (anchor : anchored v z) (f : T × Space → F) :
+    agreesAlong v z f ↔ ∃ a, marksEveryPoint v inside z f a ∧
+      ∀ b, marksEveryPoint v inside z f b →
+        ∀ x, fill (placed v z) z.curves x → a x = b x := by
+  have h := hiddenColour v inside dim z ok anchor f
+  constructor
+  · intro eq
+    obtain ⟨a,k⟩ := h.mpr eq
+    exact ⟨a,k,fun b l => fixedOnFill v inside z anchor f a b k l⟩
+  · rintro ⟨a,k,_⟩
+    exact h.mp ⟨a,k⟩
+
+theorem temporalCompletion {F : Type} (z : Choice v) (ok : permits v inside dim z)
+    (anchor : anchored v z) (f : T × Space → F) (same : agreesAlong v z f)
+    (w : T → Space) (line : z.curves w) (t : T)
+    (seen : seenSpot (placed v z) (t,w t)) (rest : T → Prop)
+    (missing : ∀ u, rest u → ¬seenSpot (placed v z) (u,w u)) :
+    ∃ a, marksEveryPoint v inside z f a ∧
+      ∀ b, marksEveryPoint v inside z f b → ∀ u, rest u → b (u,w u) = f (t,w t) := by
+  obtain ⟨a,h,fixed⟩ := (allFillValues v inside dim z ok anchor f).mp same
+  refine ⟨a,h,fun b k u hu => ?_⟩
+  obtain ⟨slot,_,c⟩ := h.2.2 w line t u seen (missing u hu)
+  exact (fixed b k _ slot).symm.trans c
+
+def addedByAnalogy {J F : Type} (source target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J) (y : F) :=
+  good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z) ∧ source i y
+
+theorem correspondingPoints {J F : Type} (source target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J) :
+    (∃ y, addedByAnalogy source target rest good openCase i y) ↔
+    good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z) ∧ ∃ y, source i y := by
+  constructor
+  · rintro ⟨y,g,u,r,h,c⟩
+    exact ⟨g,u,r,h,y,c⟩
+  · rintro ⟨g,u,r,h,y,c⟩
+    exact ⟨y,g,u,r,h,c⟩
+
+theorem isolatedAssignment {J F : Type} (source target : J → F → Prop)
+    (rest : J → Prop) (good openCase : Prop) (i : J)
+    (unique : ∀ y z, source i y → source i z → y = z)
+    (ready : good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z) ∧ ∃ y, source i y) :
+    ∃ y, addedByAnalogy source target rest good openCase i y ∧
+      ∀ z, addedByAnalogy source target rest good openCase i z → z = y := by
+  obtain ⟨y,k⟩ := (correspondingPoints source target rest good openCase i).mpr ready
+  exact ⟨y,k,fun z hz => unique z y hz.2.2.2.2 k.2.2.2.2⟩
+
+-- §144. Only statements already selected as reliable enter both conclusions.
+theorem reportedFact {A P : Type} (says reliable acquainted : A → P → Prop)
+    (fact : P → Prop) (content : ∀ a p, reliable a p → says a p → fact p)
+    (news : ∀ a p, reliable a p → says a p → acquainted a p)
+    (p : P) (given : ∃ a, says a p ∧ reliable a p) :
+    fact p ∧ ∃ a, acquainted a p ∧ says a p := by
+  obtain ⟨a,s,r⟩ := given
+  exact ⟨content a p r s,a,news a p r s,s⟩
+
+theorem testimonyAtAPoint {A J F : Type} (says reliable acquainted : A → J × F → Prop)
+    (source target : J → F → Prop)
+    (content : ∀ a p, reliable a p → says a p → source p.1 p.2)
+    (news : ∀ a p, reliable a p → says a p → acquainted a p)
+    (rest : J → Prop) (good openCase : Prop) (i : J) (y : F)
+    (ready : good ∧ openCase ∧ rest i ∧ (∀ z, ¬ target i z))
+    (given : ∃ a, says a (i,y) ∧ reliable a (i,y)) :
+    addedByAnalogy source target rest good openCase i y ∧
+       ∃ a, acquainted a (i,y) ∧ says a (i,y) := by
+  obtain ⟨s,h⟩ := reportedFact says reliable acquainted (fun p => source p.1 p.2)
+    content news (i,y) given
+  exact ⟨⟨ready.1,ready.2.1,ready.2.2.1,ready.2.2.2,s⟩,h⟩
+
 end World
 
 theorem identifyingTheBasis (p : Rel E) (fund : ClassOf (Rel E))
@@ -1312,6 +1383,107 @@ theorem noObservers {condition : X → T → Prop} (perception : X → T → Pro
     ¬ (table ↔ ∀ x, conditionalList (condition x) (perception x)) := by
   have h := fun x => vacantConditions (perception x) (vacant x)
   exact ⟨h,fun eq => empty (eq.mpr h)⟩
+
+end Reduction
+
+section Reduction
+
+-- §6. The fixed first argument of an atomic formula survives quantification.
+theorem fixedInARow {L X : Type} {arity : L → Nat} (V : Interpretation X arity)
+    (p : L) (two : arity p = 1) (c x : X) :
+    succeeds (atomValue V (fun _ => x)) (rowsFor (.atom (fixFirst p arity two c)) true) ↔
+      V p (fun i => if i.val = 0 then c else x) :=
+  (mixedMolecule V _ _).1.trans (fixedFirstArgument V p two c x)
+
+theorem quantifyingTheOther {L X : Type} {arity : L → Nat} (V : Interpretation X arity)
+    (p : L) (two : arity p = 1) (c : X) (a : Tuple X 0) :
+    readGeneral V a (.some (.matrix (.atom (fixFirst p arity two c)))) ↔
+      ∃ x, V p (fun i => if i.val = 0 then c else x) := by
+  refine (quantifiedMatrix V a _).1.trans (exists_congr fun x => ?_)
+  have h : Fin.cases x a = (fun _ : Fin 1 => x) := by
+    funext i
+    have eq : i = 0 := by omega
+    rw [eq]
+    rfl
+  rw [h]
+  exact fixedInARow V p two c x
+
+-- Definition 8b. Closed molecules using the sole descriptive predicate P.
+theorem finiteDependence {X : Type} (m : Molecular X) (p q : X → Prop)
+    (same : ∀ x ∈ namesIn m, p x ↔ q x) : meaning p m ↔ meaning q m := by
+  induction m with
+  | atom x => exact same x (by simp [namesIn])
+  | neg g h => exact not_congr (h same)
+  | both f g h k =>
+    exact and_congr (h (fun x e => same x (eitherRow.mpr (.inl e))))
+      (k (fun x e => same x (eitherRow.mpr (.inr e))))
+
+theorem notMolecular {X : Type} (more : ∀ s : List X, ∃ x, x ∉ s) (m : Molecular X) :
+    ¬(∀ p : X → Prop, meaning p m ↔ ∀ x, p x) ∧
+    ¬(∀ p : X → Prop, meaning p m ↔ ∃ x, p x) := by
+  obtain ⟨a,b⟩ := noFiniteDecision more (namesIn m)
+  constructor
+  · intro h
+    apply a
+    intro p pos
+    exact (h p).mp ((finiteDependence m p (fun _ => True)
+      (fun x hx => ⟨fun _ => trivial,fun _ => pos x hx⟩)).mpr
+      ((h _).mpr fun _ => trivial))
+  · intro h
+    apply b
+    intro p neg yes
+    obtain ⟨_,e⟩ := (h _).mp ((finiteDependence m p (fun _ => False)
+      (fun x hx => ⟨neg x hx,False.elim⟩)).mp ((h _).mpr yes))
+    exact e
+
+theorem noMolecularRows {X : Type} (more : ∀ s : List X, ∃ x, x ∉ s) (m : Molecular X) :
+    ¬(∀ p : X → Prop, succeeds p (rowsFor m true) ↔ ∀ x, p x) ∧
+    ¬(∀ p : X → Prop, succeeds p (rowsFor m true) ↔ ∃ x, p x) := by
+  obtain ⟨a,b⟩ := notMolecular more m
+  exact ⟨fun h => a (fun p => (molecularForms p m).1.symm.trans (h p)),
+    fun h => b (fun p => (molecularForms p m).1.symm.trans (h p))⟩
+
+theorem reducibleDespiteQuantifier {X : Type} (p : X → Prop) (a : X) :
+    (∀ x, p a ∧ (p x → p x)) ↔ meaning p (.atom a) :=
+  ⟨fun h => (h a).1,fun h _ => ⟨h,id⟩⟩
+
+-- A packet with matching arities. Work with the entire tuple as the argument.
+theorem tuplePacket {L X : Type} {n : Nat} (val : L → Tuple X n → Prop) (p : L)
+    (i : TestPair L) (rs : List (TestPair L))
+    (rules : ∀ j ∈ i::rs, ∀ a, (val j.a a → val j.b a → val p a) ∧
+      (val j.c a → val j.d a → ¬val p a)) :
+    reductions (posTest val (i::rs)) (negTest val (i::rs)) (val p) := by
+  constructor
+  · rintro a ⟨j,m,h,k⟩
+    exact (rules j m a).1 h k
+  · rintro a ⟨j,m,h,k⟩
+    exact (rules j m a).2 h k
+
+theorem determinedTuple {L X : Type} {n : Nat} (val : L → Tuple X n → Prop)
+    (models : Tuple X n → Prop) (p : L) (i : TestPair L) (rs : List (TestPair L))
+    (rules : ∀ j ∈ i::rs, eligible models val j ∧ ∀ a,
+      (val j.a a → val j.b a → val p a) ∧ (val j.c a → val j.d a → ¬val p a)) :
+    ∃ a, models a ∧ ∀ q, reductions (posTest val (i::rs)) (negTest val (i::rs)) q →
+      (val p a ↔ q a) := by
+  have h := tuplePacket val p i rs (fun j x => (rules j x).2)
+  have head : i ∈ i :: rs := List.mem_cons.mpr (.inl rfl)
+  obtain ⟨a,u,g⟩ := (possiblePair models val i).mp (rules i head).1
+  exact ⟨a,u,(separateConditions h a).mp (g.imp
+    (fun e => ⟨i,head,e⟩) (fun e => ⟨i,head,e⟩))⟩
+
+theorem introducingPairs {L X : Type} {n : Nat} {base ready : L → Prop}
+    (val : L → Tuple X n → Prop) (models : Tuple X n → Prop)
+    {ls : List L} (built : InChain base ready (Licensed val (eligible models val)) ls)
+    (i : TestPair L) (rs : List (TestPair L)) (p : L) (fresh : ¬base p) (new : p ∉ ls)
+    (old : ∀ a, (packet (i::rs)).prior a → base a ∨ a ∈ ls)
+    (can : ∀ a, (packet (i::rs)).tests a → ready a)
+    (allowed : ∀ j ∈ i::rs, eligible models val j ∧ ∀ x,
+      (val j.a x → val j.b x → val p x) ∧ (val j.c x → val j.d x → ¬val p x)) :
+    InChain base ready (Licensed val (eligible models val)) (p::ls) ∧
+    ∃ a, models a ∧ ∀ q, reductions (posTest val (i::rs)) (negTest val (i::rs)) q →
+      (val p a ↔ q a) :=
+  ⟨(molecularPacket val _ built i rs p fresh new old can allowed).1,
+    determinedTuple val models p i rs allowed⟩
 
 end Reduction
 

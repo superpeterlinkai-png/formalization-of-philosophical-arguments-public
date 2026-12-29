@@ -110,6 +110,17 @@ flowchart TD
   s93["有余以奉天下"]
   s94["物所尊与物所归"]
   s95["功成而不处"]
+  s96["物得至而无辙迹"]
+  s97["善言之无瑕与善数不用筹策"]
+  s98["不用关楗绳约而不可开解"]
+  s99["不殊弃不肖"]
+  s100["伤不复与余怨"]
+  s101["思契与不责于人"]
+  s102["常知稽式者所司"]
+  s103["川谷所归的江海"]
+  s104["张弓之喻用于有余不足"]
+  s105["由奉天下取出损补"]
+  s106["任物而功不居"]
   s1 --> s2
   s3 --> s4
   s4 --> s5
@@ -183,6 +194,18 @@ flowchart TD
   s79 --> s90
   s81 --> s91
   s93 --> s94
+  s82 --> s96
+  s69 --> s99
+  s84 --> s99
+  s91 --> s102
+  s101 --> s102
+  s43 --> s103
+  s72 --> s103
+  s92 --> s104
+  s94 --> s105
+  s104 --> s105
+  s85 --> s106
+  s95 --> s106
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -662,7 +685,7 @@ flowchart TD
 `处卑，处卑 → 处众人所恶，利物，不争，利物 ∧ 不争 ∧ 处众人所恶 → 几道，∀x ¬可代(x,W) ⊢ 几道 ∧ ¬∃x 可代(x,W)`
 
 <!-- generated -->
-[Lean](Daodejing.lean#L460)
+用于 [川谷所归的江海](#川谷所归的江海)　·　[Lean](Daodejing.lean#L460)
 <!-- /generated -->
 
 ### 由静而能为下，百川所归
@@ -968,7 +991,7 @@ flowchart TD
 `∀x (善(x) → 师(x))，∀x (¬善(x) → 资(x))，∀x (师(x) ∨ 资(x) → 取用(x))，∀x (取用(x) → ¬弃(x))，(∀x [师(x) ∨ 资(x)]) → 移俗，移俗 → 归一 ⊢ (∀x 取用(x)) ∧ ¬∃x 弃(x) ∧ 归一`
 
 <!-- generated -->
-用于 [力者所任与用人之力](#力者所任与用人之力)　·　[Lean](Daodejing.lean#L707)
+用于 [力者所任与用人之力](#力者所任与用人之力)、[不殊弃不肖](#不殊弃不肖)　·　[Lean](Daodejing.lean#L707)
 <!-- /generated -->
 
 ### 力者所任与用人之力
@@ -1005,7 +1028,7 @@ flowchart TD
 `D，D → G，D → K，¬C ⊢ G ∧ K ∧ ¬(G → C)`
 
 <!-- generated -->
-用于 [大国下流与小国来附](#大国下流与小国来附)、[从百谷王到言下身后](#从百谷王到言下身后)　·　[Lean](Daodejing.lean#L736)
+用于 [大国下流与小国来附](#大国下流与小国来附)、[从百谷王到言下身后](#从百谷王到言下身后)、[川谷所归的江海](#川谷所归的江海)　·　[Lean](Daodejing.lean#L736)
 <!-- /generated -->
 
 ### 两国各得其所欲
@@ -1123,7 +1146,7 @@ flowchart TD
 `∀x∈五事 [善(x) → 不造施(x) ∧ 因性(x) ∧ ¬制物(x)] ⊢ ¬∃x∈五事 [善(x) ∧ 制物(x)]`
 
 <!-- generated -->
-[Lean](Daodejing.lean#L823)
+用于 [物得至而无辙迹](#物得至而无辙迹)　·　[Lean](Daodejing.lean#L823)
 <!-- /generated -->
 
 ### 慎终如始
@@ -1145,7 +1168,7 @@ flowchart TD
 `依慎终诸条件，A ∧ ¬F → 善救人，善救人 → D，善救物 → 无弃物 ⊢ (S ∧ A → D) ∧ (S ∧ A ∧ 善救物 → D ∧ 无弃物)`
 
 <!-- generated -->
-取用 [慎终如始](#慎终如始)　·　[Lean](Daodejing.lean#L833)
+取用 [慎终如始](#慎终如始)　·　用于 [不殊弃不肖](#不殊弃不肖)　·　[Lean](Daodejing.lean#L833)
 <!-- /generated -->
 
 ### 辅其自生自济
@@ -1156,7 +1179,7 @@ flowchart TD
 `依物自生自济，∀x [A(x) → ¬塞原(x) ∧ ¬禁性(x)] ⊢ ∀x [A(x) → (自生(x) ∧ ¬有功(x)) ∧ (自济(x) ∧ ¬恃(x))]`
 
 <!-- generated -->
-取用 [物所自成的功](#物所自成的功)　·　[Lean](Daodejing.lean#L841)
+取用 [物所自成的功](#物所自成的功)　·　用于 [任物而功不居](#任物而功不居)　·　[Lean](Daodejing.lean#L841)
 <!-- /generated -->
 
 ## 百姓各用其能与上之无事
@@ -1226,7 +1249,7 @@ flowchart TD
 `依稽式、玄德与大顺，V → U ⊢ K → U ∧ 深 ∧ 远 ∧ 大顺`
 
 <!-- generated -->
-取用 [稽式、玄德与大顺](#稽式玄德与大顺)　·　[Lean](Daodejing.lean#L922)
+取用 [稽式、玄德与大顺](#稽式玄德与大顺)　·　用于 [常知稽式者所司](#常知稽式者所司)　·　[Lean](Daodejing.lean#L922)
 <!-- /generated -->
 
 ## 损有余与既以与人
@@ -1241,7 +1264,7 @@ flowchart TD
 `∀x [高(x) → 抑(x)]，∀x [下(x) → 举(x)]，∀x [余(x) → 损(x)]，∀x [缺(x) → 补(x)] ⊢ ∀x y [(高(x) ∧ 下(y) → 抑(x) ∧ 举(y)) ∧ (余(x) ∧ 缺(y) → 损(x) ∧ 补(y))]`
 
 <!-- generated -->
-[Lean](Daodejing.lean#L930)
+用于 [张弓之喻用于有余不足](#张弓之喻用于有余不足)　·　[Lean](Daodejing.lean#L930)
 <!-- /generated -->
 
 ### 有余以奉天下
@@ -1263,7 +1286,7 @@ flowchart TD
 `依有余以奉天下，W → R，G → T ⊢ P → D ∧ N ∧ (G → T) ∧ (W ∧ G → R ∧ T)`
 
 <!-- generated -->
-取用 [有余以奉天下](#有余以奉天下)　·　[Lean](Daodejing.lean#L945)
+取用 [有余以奉天下](#有余以奉天下)　·　用于 [由奉天下取出损补](#由奉天下取出损补)　·　[Lean](Daodejing.lean#L945)
 <!-- /generated -->
 
 ### 功成而不处
@@ -1274,5 +1297,138 @@ flowchart TD
 `功成 ∧ 舍本 → 居成，因物而用 → 功自彼成，功自彼成 → 功成 ∧ ¬居成，¬居成 → 不去 ⊢ 因物而用 → 功成 ∧ ¬舍本 ∧ 不去`
 
 <!-- generated -->
-[Lean](Daodejing.lean#L954)
+用于 [任物而功不居](#任物而功不居)　·　[Lean](Daodejing.lean#L954)
+<!-- /generated -->
+
+## 善行、善言、善数、善闭与善结
+[二十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>)五事各有一句。王弼从每一句所说的事写到「不造不施，因物之性，不以形制物也」，下接圣人善救人。
+
+### 物得至而无辙迹
+<!-- step:aWayWithoutTracks -->
+
+[王注](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>)说「順自然而行，不造不始，故物得至而無轍迹也」。令 w 为行，G、R、F、I 分别沿用上文善、不造施、因性、以形制物。取行这一项的因性为顺自然而行，R(w) 在这里包括不为始。A 指物得至，T 记辙迹。在行上可从五事总说取到两项，又由此处专说落实到所行。
+
+`依五事总说，F(w) ∧ R(w) → A ∧ ¬T ⊢ G(w) → A ∧ ¬T ∧ ¬I(w)`
+
+<!-- generated -->
+取用 [不以形制物](#不以形制物)　·　[Lean](Daodejing.lean#L962)
+<!-- /generated -->
+
+### 善言之无瑕与善数不用筹策
+<!-- step:aWordAndACount -->
+
+[同章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>)以顺物之性、不别不析解言，以因物之数、不假形解数。就言 s 取 B 为不别不析，E 为瑕谪有门可入。就数 n 取 N 为因物之数，H 为须假有形筹策。下式把两条各自用到的「因」落回本句，善言和善数各取一次。
+
+`依五事总说，R(s) → B，F(s) ∧ B → ¬E，F(n) → N，N → ¬H ⊢ (G(s) → B ∧ ¬E) ∧ (G(n) → N ∧ ¬H)`
+
+<!-- generated -->
+[Lean](Daodejing.lean#L971)
+<!-- /generated -->
+
+### 不用关楗绳约而不可开解
+<!-- step:closingAndBinding -->
+
+[善闭、善结](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>)共用「因物自然，不設不施」一注。取 x 遍这两件事，M(x) 指用关楗或绳约，O(x) 各指可以开、可以解。依注，不设不施落在两种闭结之具上，不可开解还依于因物自然。两处的所不用与所得同在一件事上。
+
+`依五事总说，∀x∈{闭,结} [F(x) ∧ R(x) → ¬M(x) ∧ ¬O(x)] ⊢ ∀x∈{闭,结} [G(x) → ¬M(x) ∧ ¬O(x) ∧ ¬I(x)]`
+
+<!-- generated -->
+[Lean](Daodejing.lean#L985)
+<!-- /generated -->
+
+### 不殊弃不肖
+<!-- step:teachingWithoutExclusion -->
+
+[二十七章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>)把不造作的意思推及用人，说「不造進向以殊棄不肖」。循前文[六十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十四章>)慎终辅物的一条，得没有人被弃。再看[二十八章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十八章>)以善为师、不善为资，前文于立官长而用此法时已逐人得其用。取同一批人，单就其中不善的一位 x，在师资之法中他为善人之所取，同时落在二十七章所说不弃的范围内。两处的条件在式中各自保留。
+
+`依慎终辅人与师资诸据，S，A ⊢ ∀x [¬善(x) → 资(x) ∧ 取用(x) ∧ ¬弃(x)]`
+
+<!-- generated -->
+取用 [善为师，不善为资](#善为师不善为资)、[辅之而不为始](#辅之而不为始)　·　[Lean](Daodejing.lean#L995)
+<!-- /generated -->
+
+## 左契与大怨之所由生
+[七十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十九章>)先说和大怨以后仍有余怨，随即写圣人怎么执契。王注在这两个时候都提到契。
+
+### 伤不复与余怨
+<!-- step:resentmentAfterAccord -->
+
+[七十九章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十九章>)说「不明理其契，以致大怨已至。而德和之，其傷不復，故有餘怨也」。取 B 为这里失于理契以致生怨的事，A 为大怨已至，H 为此时以德和之，U 为所伤未复，R 为余怨。取已成大怨之后的和解，余怨仍在，其所由可追到尚未平复的伤。
+
+`B → A，A ∧ H → U，U → R ⊢ (B ∧ H → U ∧ R) ∧ (A ∧ H → R)`
+
+<!-- generated -->
+[Lean](Daodejing.lean#L1009)
+<!-- /generated -->
+
+### 思契与不责于人
+<!-- step:attendingToTheTally -->
+
+[「有德司契」注](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十九章>)说有德者念思其契，不待怨生才责人。左契的用处，注解作「防怨之所由生也」。令 V 为有德，Q 为所司在契，P 为就怨之所由生而防之，D 为在怨生以后责人。P 只记所防的范围。
+
+`V → Q，Q → P ∧ ¬D ⊢ (V → P ∧ ¬D) ∧ (D → ¬V)`
+
+<!-- generated -->
+用于 [常知稽式者所司](#常知稽式者所司)　·　[Lean](Daodejing.lean#L1018)
+<!-- /generated -->
+
+### 常知稽式者所司
+<!-- step:virtueAndTheTally -->
+
+[十章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#十章>)「凡言玄德，皆有德而不知其主」。用这句通说回到[六十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十五章>)，常知稽式者已有德。取他经办[七十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十九章>)所说契事的情形，依有德司契便可把防怨的用处落实到这里。六十五章的大顺和七十九章的司契各从原章取义，以这一有德者合读是本篇的用法。用 K 记常知稽式，S 记大顺。
+
+`依稽式反真诸据，玄德 → V ∧ 不知其主，依司契两据 ⊢ K → S ∧ P ∧ ¬D`
+
+<!-- generated -->
+取用 [玄德之主](#玄德之主)、[思契与不责于人](#思契与不责于人)　·　[Lean](Daodejing.lean#L1023)
+<!-- /generated -->
+
+## 水之利物和江海之下
+[八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#八章>)说水所处，至[三十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十二章>)以江海为川谷所归。
+
+### 川谷所归的江海
+<!-- step:theLowPlaceOfWater -->
+
+[六十一章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十一章>)说「江海居大而處下，則百川流之」，[三十二章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十二章>)又说川谷「不召不求而自歸」。取江海之水，以[八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#八章>)说的处卑释此下，王注特以卑解人之所恶。依前文水利物不争诸据得几于道。再以[六十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十六章>)「善下之」取百谷王的论述。就这一处取同一低下位置 D，几道 N、川谷自归 G 和百谷王 K 所用的其余条件各依原章。
+
+`依前文水与江海诸据，D ⊢ N ∧ G ∧ K ∧ ¬(G → 召)`
+
+<!-- generated -->
+取用 [水所处的地方与水之用](#水所处的地方与水之用)、[百川不召而自归](#百川不召而自归)　·　[Lean](Daodejing.lean#L1033)
+<!-- /generated -->
+
+## 奉天下和功自彼成
+[七十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十七章>)从损有余补不足论有道者，末句随即写到功成而不处。
+
+### 张弓之喻用于有余不足
+<!-- step:givingWhereThereIsLack -->
+
+[七十七章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十七章>)同时说「損有以補無」与「蕩而均者」。就王弼明说如天之道、能均的情形 Q，取 x、y 为其所及的有余和不足之处，把天道所行的损补分别用在这两处。以下 R、S 分指所行的损与补。式中限在实际依天道损补的一回。
+
+`依张弓各据，Q → ∀x [余(x) → R(x)]，Q → ∀y [缺(y) → S(y)]，Q ⊢ ∀x y [余(x) ∧ 缺(y) → R(x) ∧ S(y)]`
+
+<!-- generated -->
+取用 [张弓所抑所举](#张弓所抑所举)　·　用于 [由奉天下取出损补](#由奉天下取出损补)　·　[Lean](Daodejing.lean#L1042)
+<!-- /generated -->
+
+### 由奉天下取出损补
+<!-- step:theSurplusApplied -->
+
+[七十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十七章>)所取的能以有余奉天下 P，按注取「蕩而均者」，N 为前文无身无私。循前段，在它落实于损补的场合，代入任意一对有余和不足之处。八十一章说「既以與人己愈多」，循[王注](<https://zh.wikisource.org/w/index.php?oldid=14096719#八十一章>)可由实际与人 G 找到物所归 T，仍另取已与人这一项。
+
+`依有余奉天下诸据，P → Q，Q → ∀x [余(x) → R(x)]，Q → ∀y [缺(y) → S(y)]，P ⊢ N ∧ ∀x y [余(x) ∧ 缺(y) → R(x) ∧ S(y) ∧ (G → T)]`
+
+<!-- generated -->
+取用 [物所尊与物所归](#物所尊与物所归)、[张弓之喻用于有余不足](#张弓之喻用于有余不足)　·　[Lean](Daodejing.lean#L1049)
+<!-- /generated -->
+
+### 任物而功不居
+<!-- step:whatTheGiverDoesNotClaim -->
+
+[八十一章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#八十一章>)释不积为「無私自有，唯善是與，任物而已」。就圣人既已为人，任物而用的情形，按[二章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#二章>)「因物而用，功自彼成」续读[七十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十七章>)的功成不处。取其中由物自济而见功的 x，依[十章注](<https://zh.wikisource.org/w/index.php?oldid=14096719#十章>)「不禁其性，則物自濟，何為之恃」，可以沿前文辅物回取自济与不恃，再就这一次功成求出不居。下式 W 专记在 x 上任物而用，A(x) 是前文辅其自然。两注用任物、因物同读这一层，未把任物和自济通作同义。
+
+`依辅物与功成诸据，W，A(x) ⊢ 自济(x) ∧ ¬恃(x) ∧ 功成 ∧ ¬舍本 ∧ 不去`
+
+<!-- generated -->
+取用 [辅其自生自济](#辅其自生自济)、[功成而不处](#功成而不处)　·　[Lean](Daodejing.lean#L1063)
 <!-- /generated -->

@@ -678,4 +678,111 @@ theorem distinctBeginning (empty : ∀ x, ¬ P x) (six : sixth e det)
       exact (emptyDescription e det P empty test six).1
   exact (not_congr (first.trans same)).trans (secondEmptyCode r e det P χ empty six test ret family)
 
+-- GGA I §§42–44. The witness of §43 is itself the larger number.
+def immediate (m n : A) :=
+  ∃ a, χ a n ∧ counted e χ a = n ∧ counted e χ (e (without (χ a) n)) = m
+
+theorem deletedOnce (a b : A) (inF : χ a b) :
+    step r (num r (without (χ a) b)) (num r (χ a)) :=
+  ⟨χ a,b,inF,rfl,rfl⟩
+
+theorem removeThenRead (a b : A)
+    (ret : χ (e (without (χ a) b)) = retrieved e (without (χ a) b)) :
+    let D := without (χ a) b
+    χ (e D) = D ↔ ¬D (e D) := by
+  intro D
+  change χ (e D) = retrieved e D at ret
+  rw [ret]
+  constructor
+  · intro eq inc
+    have z : retrieved e D (e D) := eq.symm ▸ inc
+    exact z.2 rfl
+  · intro out
+    funext x
+    apply propext
+    exact ⟨And.left,fun h => ⟨h,fun eq => out (eq ▸ h)⟩⟩
+
+theorem projectedStep (m n : A) (h : immediate e χ m n)
+    (ret : ∀ a, χ a n → counted e χ a = n →
+      χ (e (without (χ a) n)) = retrieved e (without (χ a) n))
+    (safe : ∀ a, χ a n → counted e χ a = n →
+      ¬without (χ a) n (e (without (χ a) n))) :
+    ∃ a d, counted e χ d = m ∧ counted e χ a = n ∧
+      step r (num r (χ d)) (num r (χ a)) := by
+  obtain ⟨a,k,b,c⟩ := h
+  refine ⟨a,e (without (χ a) n),c,b,?_⟩
+  rw [(removeThenRead e χ a n (ret a k b)).mpr (safe a k b)]
+  exact deletedOnce r χ a n k
+
+theorem selfEntry (t : A) (fixed : e (sole t) = t)
+    (ret : χ (e (sole t)) = retrieved e (sole t)) :
+    ∀ x, ¬ χ t x := by
+  have h := (soleAtTheNumber r e χ t ret).2.mpr fixed.symm
+  rw [fixed] at h
+  exact (countZero r _).mp h
+
+theorem twoTruthValues (t f : A) (diff : t ≠ f)
+    (yes : e (sole t) = t) (no : e (sole f) = f)
+    (retrT : χ (e (sole t)) = retrieved e (sole t))
+    (retrF : χ (e (sole f)) = retrieved e (sole f)) :
+    ∃ v, v ≠ e P ∧ ∀ x, ¬ χ v x := by
+  by_cases eq : t = e P
+  · exact ⟨f,fun h => diff (eq.trans h.symm),selfEntry r e χ f no retrF⟩
+  · exact ⟨t,eq,selfEntry r e χ t yes retrT⟩
+
+theorem distinctUsingTruth (empty : ∀ x, ¬ P x) (six : sixth e det)
+    (test : courseTest P (sole (e P)) (e P) (e (sole (e P))))
+    (ret : χ (e P) = retrieved e P)
+    (family : courseTest (similarAt χ (e P)) P (counted e χ (e P)) (e P))
+    (atZero : courseTest P (sole (counted e χ (e P))) (e P) (e (sole (counted e χ (e P)))))
+    (oneReturn : χ (e (sole (counted e χ (e P)))) = retrieved e (sole (counted e χ (e P))))
+    (pair : testOnNumbers e χ (e P) (e (sole (counted e χ (e P)))))
+    (t f : A) (diff : t ≠ f) (yes : e (sole t) = t) (no : e (sole f) = f)
+    (retrT : χ (e (sole t)) = retrieved e (sole t))
+    (retrF : χ (e (sole f)) = retrieved e (sole f)) :
+    let z := counted e χ (e P)
+    counted e χ (e (sole z)) ≠ z :=
+  (distinctBeginning r e det P χ empty six test ret family atZero oneReturn pair).mpr
+    (twoTruthValues r e P χ t f diff yes no retrT retrF)
+
+theorem meetingTheEmptyCourse (empty : ∀ x, ¬ P x) (Q : A → Prop)
+    (test : courseTest P Q (e P) (e Q)) (h : ∀ x, ¬ retrieved e Q x) :
+    e P = e Q :=
+  test.mpr fun x n => propext
+    ⟨fun hx => (empty x hx).elim,fun hx => (h x ⟨hx,n.2⟩).elim⟩
+
+theorem fixedAndEmpty (empty : ∀ x, ¬ P x) (t : A) (yes : e (sole t) = t)
+    (test : courseTest P (sole t) (e P) (e (sole t))) :
+    e P = t := by
+  refine (meetingTheEmptyCourse e P empty _ test ?_).trans yes
+  exact fun _ h => h.2 ((show t = _ from h.1).symm.trans yes.symm)
+
+theorem incompatibleComparisons (empty : ∀ x, ¬ P x) (t f : A) (diff : t ≠ f)
+    (yes : e (sole t) = t) (no : e (sole f) = f) :
+    ¬(courseTest P (sole t) (e P) (e (sole t)) ∧
+      courseTest P (sole f) (e P) (e (sole f))) :=
+  fun h => diff ((fixedAndEmpty e P empty t yes h.1).symm.trans
+    (fixedAndEmpty e P empty f no h.2))
+
+-- Pairwise comparison for the double courses, GGA I §43.
+theorem relationAtTwoPlaces (R Q : A → A → Prop) (a b : A)
+    (outer : courseTest (fun x => e (R x)) (fun x => e (Q x)) a b)
+    (inner : ∀ x, x ≠ a → courseTest (R x) (Q x) (e (R x)) (e (Q x)))
+    (eq : a = b) :
+    ∀ x, x ≠ a → ∀ y, y ≠ e (R x) → (R x y ↔ Q x y) := by
+  intro x ne y ny
+  have row := (twoReturns outer eq x).1 ne
+  exact Iff.of_eq ((twoReturns (inner x ne) row y).1 ny)
+
+theorem whereRelationDiffers (R Q : A → A → Prop) (a b : A)
+    (outer : courseTest (fun x => e (R x)) (fun x => e (Q x)) a b)
+    (inner : ∀ x, x ≠ a → courseTest (R x) (Q x) (e (R x)) (e (Q x)))
+    (eq : a = b) (x y : A) (mismatch : ¬(R x y ↔ Q x y)) :
+    x = a ∨ y = e (R x) :=
+  by
+  by_cases h : x = a
+  · exact Or.inl h
+  exact Or.inr ( Classical.byContradiction fun ny =>
+    mismatch (relationAtTwoPlaces e R Q a b outer inner eq x h y ny))
+
 end Synthesis.Frege

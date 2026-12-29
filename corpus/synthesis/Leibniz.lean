@@ -372,6 +372,75 @@ theorem wakingAtANoise {T : Type} (perceives aware : T → Prop) (previous : T �
   have now := (senseAndMemory gathered stronger marked echo sensation union adjustment sense together).2.mpr memory
   exact ⟨incipient now,perceptionBeforeReturn perceives aware previous includes natural t u prior faint returned⟩
 
+theorem oneOfTheIndistinctSounds (perceived alone : Fin 100000 → Prop)
+    (gathered stronger marked echo roar : Prop)
+    (union : gathered → stronger) (adjustment : stronger → marked)
+    (sense : roar ↔ marked ∧ echo) (together : gathered) (memory : echo)
+    (nothing : (∀ i, ¬perceived i) → ¬roar) (faint : ∀ i, ¬alone i) :
+    roar ∧ ∃ i, perceived i ∧ ¬alone i := by
+  have h := (senseAndMemory gathered stronger marked echo roar union adjustment sense together).2.mpr memory
+  obtain ⟨i,p⟩ := hundredThousandWaves perceived roar nothing h
+  exact ⟨h,i,p,faint i⟩
+
+theorem remindedOfTheSound {T : Type} (hint remember : T → T → Prop)
+    (perceives aware : T → Prop) (t u : T)
+    (notice : hint t u → remember t u)
+    (former : remember t u → perceives t)
+    (event : hint t u) (miss : ¬aware t) :
+    remember t u ∧ perceives t ∧ ¬aware t :=
+  ⟨notice event,former (notice event),miss⟩
+
+theorem retainedAcrossWaking {T : Type} (perceives aware : T → Prop) (previous : T → T → Prop)
+    (includes : ∀ t, aware t → perceives t)
+    (natural : ∀ t u, previous t u → perceives u → perceives t)
+    (t u : T) (prior : previous t u) (faint : ¬aware t) (returned : aware u)
+    (trace linked : T → T → Prop)
+    (preserve : ∀ i j, previous i j → perceives i → ¬aware i → perceives j → trace i j)
+    (connect : ∀ i j, trace i j → linked i j) :
+    perceives t ∧ trace t u ∧ linked t u := by
+  obtain ⟨p,n,q⟩ := perceptionBeforeReturn perceives aware previous includes natural t u prior faint returned
+  have h := preserve t u prior p n q
+  exact ⟨p,h,connect t u h⟩
+
+theorem whenRecallIsMissing {T : Type} (perceives aware : T → Prop) (previous : T → T → Prop)
+    (includes : ∀ t, aware t → perceives t)
+    (natural : ∀ t u, previous t u → perceives u → perceives t)
+    (t u : T) (prior : previous t u) (faint : ¬aware t) (returned : aware u)
+    (trace linked known remember : T → T → Prop)
+    (preserve : ∀ i j, previous i j → perceives i → ¬aware i → perceives j → trace i j)
+    (connect : ∀ i j, trace i j → linked i j)
+    (readable : ∀ i j, trace i j → known i j) (forgotten : ¬remember t u) :
+    known t u ∧ linked t u ∧ ¬(∀ i j, linked i j → remember i j) := by
+  obtain ⟨_,h,l⟩ := retainedAcrossWaking perceives aware previous includes natural t u
+    prior faint returned trace linked preserve connect
+  exact ⟨readable t u h,l,fun f => forgotten (f t u l)⟩
+
+theorem successiveActsOfReflection (owner : Nat → X) (close : Nat → Prop)
+    (immediate : ∀ k, close k → owner (k+1) = owner k)
+    (n : Nat) (chain : ∀ k, k < n → close k) :
+    owner n = owner 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    exact (immediate n (chain n (Nat.lt_succ_self n))).trans
+      (ih (fun k h => chain k (Nat.lt_trans h (Nat.lt_succ_self n))))
+
+theorem appearanceAndTruth (owner : Nat → X) (close : Nat → Prop)
+    (immediate : ∀ k, close k → owner (k+1) = owner k)
+    (n : Nat) (chain : ∀ k, k < n → close k)
+    (appearance person : Nat → Nat → Prop)
+    (joined : ∀ i j, owner i = owner j → appearance i j → person i j)
+    (present : appearance n 0) :
+    owner n = owner 0 ∧ person n 0 := by
+  have e := successiveActsOfReflection owner close immediate n chain
+  exact ⟨e,joined n 0 e present⟩
+
+theorem illnessAndTestimony {reports physical moral memory : Prop}
+    (prove : reports → physical ∧ moral) (trusted : reports)
+    (gap : ¬memory) :
+    physical ∧ moral ∧ ¬(moral → memory) :=
+  ⟨(prove trusted).1,(prove trusted).2,fun h => gap (h (prove trusted).2)⟩
+
 -- §§71–72. The indices are successive partial alterations. The overlap
 -- of neighbouring stages gives no fixed organ for all subsequent stages.
 structure Changes (B O : Type) where
@@ -777,6 +846,15 @@ theorem partlyElastic (a b v y x z : Int) (ma : 0 < a) (mb : 0 < b)
   have abs := Int.mul_pos (Int.mul_pos ma (show 0 < v-x by omega)) (show 0 < (v-y)-(z-x) by omega)
   exact ⟨less,other,abs,absorbedForce a b v y x z _ (differenceOfForces a b v y x z progress) abs progress⟩
 
+theorem energyOfTheParts (a b v y x z : Int) (ma : 0 < a) (mb : 0 < b)
+    (progress : a*v+b*y = a*x+b*z) (apart : 0 < z-x) (weaker : z-x < v-y)
+    (loss t : Int) (given : loss = a*(v-x)*((v-y)-(z-x))) (positive : 0 < t) :
+    0 < loss*t ∧ (a*(v*v)+b*(y*y))*t = (a*(x*x)+b*(z*z))*t + loss*t := by
+  subst loss
+  have h := (partlyElastic a b v y x z ma mb progress apart weaker).2.2.1
+  refine ⟨Int.mul_pos h positive,?_⟩
+  rw [differenceOfForces a b v y x z progress,Int.add_mul]
+
 -- An isolated elastic encounter is a special case of the bodily history.
 theorem preparedMotion {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
     (c : Choice g W) (a : Accommodation c X) (d : Created X K)
@@ -856,6 +934,30 @@ theorem naturalMeans {D T : Type} {g : Grounds G} {c : Choice g W}
       ∃ t, natural w x d t ∧ realized w x d t := by
   intro x d member act
   exact harmony x d (law x d member (imageOfMaker city made x member).2 act)
+
+theorem theSamePersonLater {D T : Type} {g : Grounds G} {c : Choice g W}
+    {a : Accommodation c X} {r : Reflection X} (city : City a r)
+    {z : G} {w : W} (made : c.makes z w)
+    (good bad : X → D → Prop) (due : G → X → D → Prop)
+    (natural realized : W → X → D → T → Prop)
+    (law : ∀ x d, Citizen a r w x → city.canAssociate z x → good x d ∨ bad x d → due z x d)
+    (harmony : ∀ x d, due z x d → ∃ t, natural w x d t ∧ realized w x d t)
+    (owner : Nat → X) (close : Nat → Prop)
+    (immediate : ∀ k, close k → owner (k+1) = owner k)
+    (appearance person : Nat → Nat → Prop)
+    (joined : ∀ i j, owner i = owner j → appearance i j → person i j)
+    (time : Nat → T) (here : a.belongs w (owner 0)) (h : r.knows (owner 0))
+    (abs : r.abstracts (owner 0)) (d : D) (act : good (owner 0) d ∨ bad (owner 0) d) :
+    ∃ t, natural w (owner 0) d t ∧ ∀ n, time n = t → (∀ k, k < n → close k) →
+      appearance n 0 → person n 0 ∧ realized w (owner n) d (time n) := by
+  have citizen := (reflectiveMember city made (owner 0) here h abs).1
+  obtain ⟨t,nat,award⟩ := naturalMeans city made good bad due natural realized law harmony
+    (owner 0) d citizen act
+  refine ⟨t,nat,?_⟩
+  intro n atTime path self
+  obtain ⟨eq,same⟩ := appearanceAndTruth owner close immediate n path appearance person joined self
+  rw [eq,atTime]
+  exact ⟨same,award⟩
 
 -- Principes de la nature et de la grâce §§15–18.
 theorem loveAndPleasure {g : Grounds G} {c : Choice g W} {a : Accommodation c X}

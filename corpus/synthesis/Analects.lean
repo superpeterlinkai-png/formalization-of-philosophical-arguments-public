@@ -821,6 +821,130 @@ theorem notTakingTheGuestsPlace {Y : Type} (against forbid act : Fin 4 → Y →
     serving → ¬ act i x ∧ first ∧ ¬ offer :=
   tastingForTheRuler (fun h g => fourPractices against forbid act rule kept i x g (rank h)) deed
 
+theorem whiteGround (colour base : Nat → Prop)
+    (first : ∀ t, colour t → ∃ u, u < t ∧ base u) :
+    ∀ t, (∀ u, u < t → ¬ base u) → ¬ colour t := by
+  intro t none h
+  obtain ⟨u,m,b⟩ := first t h
+  exact none u m b
+
+theorem faithAndTheRite (rite base canStudy : Nat → Prop)
+    (first : ∀ t, rite t → ∃ u, u < t ∧ base u)
+    (learn : ∀ u, base u → canStudy u) :
+    ∀ t, (rite t → ∃ u, u < t ∧ canStudy u) ∧ ((∀ u, u < t → ¬ base u) → ¬ rite t) := by
+  intro t
+  refine ⟨?_,whiteGround rite base first t⟩
+  intro h
+  obtain ⟨u,i,g⟩ := first t h
+  exact ⟨u,i,learn u g⟩
+
+theorem testimonyOfTheTwoStates (speak evidence verify : Fin 2 → Prop)
+    (can : ∀ d, speak d) (lack : ∀ d, ¬ verify d)
+    (enough : ∀ d, evidence d → verify d) :
+    (∀ d, speak d ∧ ¬ evidence d) ∧ ¬ ∀ d, speak d → verify d :=
+  ⟨fun d => ⟨can d,fun w => lack d (enough d w)⟩,fun h => lack 0 (h 0 (can 0))⟩
+
+theorem whatRemainsInSong (speak evidence verify : Fin 2 → Prop)
+    (can : ∀ d, speak d) (lack : ∀ d, ¬ verify d)
+    (enough : ∀ d, evidence d → verify d)
+    {kept current : Prop} (remains : kept) (past : ¬ current) :
+    kept ∧ speak 1 ∧ ¬ evidence 1 ∧ ¬ current := by
+  have h := (testimonyOfTheTwoStates speak evidence verify can lack enough).1 1
+  exact ⟨remains,h.1,h.2,past⟩
+
+theorem theThreeDynasties {Y : Type} (basis : Y → Prop) (observes : Nat → Y → Prop)
+    (xia : ∀ x, basis x → observes 0 x)
+    (transmit : ∀ n x, basis x ∧ observes n x → observes (n+1) x)
+    (speak evidence verify : Fin 2 → Prop)
+    (can : ∀ d, speak d) (lack : ∀ d, ¬ verify d)
+    (enough : ∀ d, evidence d → verify d)
+    {kept current : Prop} (remains : kept) (past : ¬ current)
+    (x : Y) (basic : basis x) :
+    observes 1 x ∧ observes 2 x ∧ kept ∧ speak 1 ∧ ¬ evidence 1 ∧ ¬ current := by
+  have a := inheritedRites basis observes xia transmit
+  exact ⟨a 1 x basic,a 2 x basic,whatRemainsInSong speak evidence verify can lack enough remains past⟩
+
+theorem allPairsBeforeTheCup {Pair : Type} (down : Pair → Nat) (invite drink : Nat)
+    (waitForAll : ∀ p, down p < invite) (cup : invite < drink)
+    (p : Pair) (t : Nat) (early : t ≤ down p) : t < drink :=
+  Nat.lt_of_le_of_lt early (awaitingThePairs down invite drink waitForAll cup p)
+
+theorem composureOfTheArcher {Person : Type} {judge firm aim body miss returnSelf : Prop}
+    (judgeHit : judge → firm) (hold : firm → aim ∧ body)
+    (other blame : Person → Prop) (j : Person)
+    (look : miss → returnSelf) (notBlame : miss → ∀ y, other y → ¬ blame y)
+    (prevails : other j) :
+    judge ∧ miss → firm ∧ aim ∧ body ∧ returnSelf ∧ ¬ blame j := by
+  rintro ⟨a,b⟩
+  obtain ⟨h,i,g⟩ := lookingAtConduct judgeHit hold a
+  exact ⟨h,i,g,theShotThatMisses other blame j look notBlame prevails b⟩
+
+theorem theWinnerAndTheLoser {Person Pair : Type} {judge firm aim body miss returnSelf : Prop}
+    (judgeHit : judge → firm) (hold : firm → aim ∧ body)
+    (other blame : Person → Prop) (winner : Pair → Person) (p : Pair)
+    (look : miss → returnSelf) (notBlame : miss → ∀ y, other y → ¬ blame y)
+    (prevails : other (winner p)) (down : Pair → Nat) (invite drink : Nat)
+    (waitForAll : ∀ q, down q < invite) (cup : invite < drink)
+    (h : judge ∧ miss) : aim ∧ body ∧ returnSelf ∧ ¬ blame (winner p) ∧ down p < drink := by
+  have a := composureOfTheArcher judgeHit hold other blame (winner p) look notBlame prevails h
+  exact ⟨a.2.1,a.2.2.1,a.2.2.2.1,a.2.2.2.2,
+    allPairsBeforeTheCup down invite drink waitForAll cup p _ (Nat.le_refl _)⟩
+
+theorem theArcherAndHisConduct {Y Pair Person : Type} (against forbid act : Fin 4 → Y → Prop)
+    (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
+    (i : Fin 4) (x : Y) (down : Pair → Nat) (invite drink : Nat)
+    (early : ∀ q, invite ≤ down q → against i x)
+    (does : act i x) (cup : invite < drink)
+    {judge firm aim body miss returnSelf : Prop}
+    (judgeHit : judge → firm) (hold : firm → aim ∧ body)
+    (other blame : Person → Prop) (winner : Pair → Person) (p : Pair)
+    (look : miss → returnSelf) (notBlame : miss → ∀ y, other y → ¬ blame y)
+    (prevails : other (winner p))
+    (h : judge ∧ miss) : aim ∧ body ∧ returnSelf ∧ ¬ blame (winner p) ∧ down p < drink := by
+  have ready : ∀ q, down q < invite :=
+    fun q => Nat.lt_of_not_ge (fun a => fourPractices against forbid act rule kept i x does (early q a))
+  exact theWinnerAndTheLoser judgeHit hold other blame winner p look notBlame prevails
+    down invite drink ready cup h
+
+theorem onSeeingMourning {meet pass familiar rise hasten change : Prop}
+    (stand : meet → rise) (walk : meet ∧ pass → hasten)
+    (face : meet ∧ familiar → change) :
+    meet ∧ pass ∧ familiar → rise ∧ hasten ∧ change :=
+  fun h => ⟨stand h.1,walk ⟨h.1,h.2.1⟩,face ⟨h.1,h.2.2⟩⟩
+
+theorem onTheCarriage {meet familiar change funeral lean : Prop}
+    (face : meet ∧ familiar → change) (clothes : meet → funeral)
+    (honour : funeral → lean) : meet ∧ familiar → change ∧ lean :=
+  fun h => ⟨face h,honour (clothes h.1)⟩
+
+theorem aChangeOfDress {Y : Type} (against forbid act : Fin 4 → Y → Prop)
+    (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
+    (i : Fin 4) (x : Y) {condole change : Prop}
+    (dress : condole → change) (improper : change → against i x) :
+    condole → change ∧ ¬ act i x :=
+  fun h => ⟨dress h,fun a => fourPractices against forbid act rule kept i x a (improper (dress h))⟩
+
+theorem aFriendWithoutAHome {friend noHome due promise place : Prop}
+    (duty : friend ∧ noHome → due) (offer : friend ∧ noHome → promise)
+    (mourn : friend → place) (dead : friend) :
+    (noHome → place ∧ due ∧ promise) ∧ (¬ due → ¬ noHome) := by
+  obtain ⟨l,h⟩ := burialForAFriend duty offer mourn dead
+  exact ⟨fun g => ⟨l,h g⟩,fun n g => n (h g).1⟩
+
+theorem meatGivenByAFriend {Gift : Type} (bow meat honour likeOwn : Gift → Prop)
+    (common : ∀ y, ¬ meat y → ¬ bow y) (ancestors : ∀ y, meat y → honour y)
+    (respect : ∀ y, honour y → bow y) (same : ∀ y, honour y → likeOwn y) :
+    ∀ y, bow y → meat y ∧ likeOwn y := by
+  intro y h
+  obtain ⟨a,b⟩ := meatFromAFriend bow meat honour common ancestors respect y
+  exact ⟨a.mp h,same _ (b h)⟩
+
+theorem warningToTheRuler {lord minister rite loyalty peace : Prop}
+    (send : lord → rite) (serve : minister → loyalty) (both : lord ∧ minister → peace)
+    (yin : rite → loyalty) : (lord ∨ minister → loyalty) ∧ (lord ∧ minister → peace) := by
+  obtain ⟨a,b,c⟩ := theTwoOffices send serve both
+  exact ⟨fun h => h.elim (fun k => yin (a k)) b,fun h => (c h).2.2⟩
+
 theorem reviewedLesson (s : Study X)
     (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x)
     (review : X → Prop)
