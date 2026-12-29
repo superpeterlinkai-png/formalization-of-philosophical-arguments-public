@@ -311,6 +311,67 @@ theorem senseAndMemory (gathered stronger distinctTrace echo sensation : Prop)
   have h := adjustment (union rays)
   ⟨h,fun s => (sense.mp s).2,fun e => sense.mpr ⟨h,e⟩⟩
 
+theorem ownBodyInEachLayer {B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
+    (here : ∀ z w, c.makes z w → HasComposite a d w) (o : Organism a B)
+    (marked : X → B → Prop)
+    (own : ∀ w y, Organized o w y → marked (o.lead y) y) :
+    ∃ z w b, Realized c z w ∧ ∀ n, ∃ r s, LivingDepth o.within b n r ∧ o.within s r ∧
+      marked (o.lead r) r ∧ marked (o.lead s) s ∧ o.lead s ≠ o.lead r ∧
+      a.expresses w (o.lead r) (o.lead s) := by
+  obtain ⟨z,w,b,best,_,layers⟩ := subordinateLives g wholeHasGround c a d here o
+  refine ⟨z,w,b,best,fun n => ?_⟩
+  obtain ⟨r,s,t,h,x,y,m,q⟩ := layers n
+  exact ⟨r,s,t,h,own w _ x,own w _ y,m,q⟩
+
+theorem pondAtADistance {B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)
+    (c : Choice g W) (a : Accommodation c X) (d : Created X K)
+    (here : ∀ z w, c.makes z w → HasComposite a d w) (o : Organism a B)
+    (p : Portion F B) (pond : F) (fish seen : B → Prop)
+    (existsFish : ∃ y, p.contains pond y ∧ fish y) (stir : Prop) (appearance : stir)
+    (distance : ∀ y, p.contains pond y → fish y → ¬seen y)
+    (present : ∀ z w, Realized c z w → ∀ y, p.contains pond y → fish y → a.belongs w (o.lead y)) :
+    ∃ z w y, Realized c z w ∧ stir ∧ p.contains pond y ∧ fish y ∧ ¬seen y ∧
+      Organized o w y ∧ ∃ s, o.within s y ∧ o.lead s ≠ o.lead y ∧ Organized o w s := by
+  obtain ⟨z,w,best,_,_,every⟩ := dominant g wholeHasGround c a d here o
+  obtain ⟨h,⟨y,u,f,n⟩,_⟩ := confusedShoal p pond fish seen existsFish stir appearance distance
+  have org := every y (present z w best y u f)
+  obtain ⟨s,inside,belong,diff⟩ := o.members w y org.1 org.2.2
+  exact ⟨z,w,y,best,h,u,f,n,org,s,inside,diff,every s belong⟩
+
+theorem hundredThousandWaves (perceived : Fin 100000 → Prop) (roar : Prop)
+    (nothing : (∀ i, ¬perceived i) → ¬roar) (heard : roar) :
+    ∃ i, perceived i :=
+  Classical.byContradiction fun n => nothing (fun i h => n ⟨i,h⟩) heard
+
+theorem everyWave (wave heard alone : X → Prop) (roar : Prop)
+    (part : ∀ i, wave i → roar → heard i)
+    (faint : ∀ i, wave i → ¬alone i) :
+    roar → ∀ i, wave i → heard i ∧ ¬alone i :=
+  fun h i w => ⟨part i w h,faint i w⟩
+
+theorem unitedUndulations (wave heard alone : X → Prop) (roar : Prop)
+    (part : ∀ i, wave i → roar → heard i)
+    (faint : ∀ i, wave i → ¬alone i)
+    (gathered stronger marked echo : Prop)
+    (union : gathered → stronger) (adjustment : stronger → marked)
+    (sense : roar ↔ marked ∧ echo) (together : gathered) (memory : echo) :
+    marked ∧ roar ∧ ∀ i, wave i → heard i ∧ ¬alone i := by
+  obtain ⟨t,h⟩ := senseAndMemory gathered stronger marked echo roar union adjustment sense together
+  exact ⟨t,h.mpr memory,everyWave wave heard alone roar part faint (h.mpr memory)⟩
+
+theorem wakingAtANoise {T : Type} (perceives aware : T → Prop) (previous : T → T → Prop)
+    (includes : ∀ t, aware t → perceives t)
+    (natural : ∀ t u, previous t u → perceives u → perceives t)
+    (t u : T) (prior : previous t u) (faint : ¬aware t)
+    (start sensation : Prop) (incipient : sensation → start) (returned : aware u)
+    (gathered stronger marked echo : Prop)
+    (union : gathered → stronger) (adjustment : stronger → marked)
+    (sense : sensation ↔ marked ∧ echo) (together : gathered) (memory : echo) :
+    start ∧ perceives t ∧ ¬aware t ∧ perceives u := by
+  have now := (senseAndMemory gathered stronger marked echo sensation union adjustment sense together).2.mpr memory
+  exact ⟨incipient now,perceptionBeforeReturn perceives aware previous includes natural t u prior faint returned⟩
+
 -- §§71–72. The indices are successive partial alterations. The overlap
 -- of neighbouring stages gives no fixed organ for all subsequent stages.
 structure Changes (B O : Type) where
@@ -653,6 +714,68 @@ theorem hiddenAction (a b v y c : Int) (ma : 0 < a) (mb : 0 < b)
   obtain ⟨h,eq,_⟩ := clayTogether a b v y c ma mb approach progress
   refine ⟨_,Int.mul_pos h (by omega : (0:Int) < t),?_⟩
   rw [←Int.add_mul,eq,Int.add_mul,Int.add_mul]
+
+theorem measuredSeparation (a b v y x z s : Int) (progress : a*v+b*y = a*x+b*z)
+    (measured : z-x = s) :
+    (a+b)*x = a*v+b*y-b*s ∧ (a+b)*z = a*v+b*y+a*s := by
+  subst s
+  rw [Int.add_mul,Int.add_mul,Int.mul_sub,Int.mul_sub]
+  omega
+
+theorem predictionForWood (a b v y s : Int) (ma : 0 < a) (mb : 0 < b)
+    (x z u w : Int)
+    (first : a*v+b*y = a*x+b*z) (gap : z-x = s)
+    (second : a*v+b*y = a*u+b*w) (again : w-u = s) :
+    x = u ∧ z = w := by
+  obtain ⟨k,h⟩ := measuredSeparation a b v y x z s first gap
+  obtain ⟨k',h'⟩ := measuredSeparation a b v y u w s second again
+  have mass : a+b ≠ 0 := by omega
+  exact ⟨Int.eq_of_mul_eq_mul_left mass (k.trans k'.symm),
+    Int.eq_of_mul_eq_mul_left mass (h.trans h'.symm)⟩
+
+theorem differenceOfForces (a b v y x z : Int)
+    (progress : a*v+b*y = a*x+b*z) :
+    a*(v*v)+b*(y*y) = a*(x*x)+b*(z*z) + a*(v-x)*((v-y)-(z-x)) := by
+  have squares (r s : Int) : (r-s)*(r+s) = r*r-s*s := by
+    rw [Int.sub_mul, Int.mul_add, Int.mul_add, Int.mul_comm s r]
+    omega
+  have exchange : a*(v-x) = b*(z-y) := by
+    rw [Int.mul_sub,Int.mul_sub]
+    omega
+  have split : (v-y)-(z-x) = (v+x)-(z+y) := by omega
+  rw [split,Int.mul_sub,exchange,←exchange]
+  rw [show a*(v-x)*(z+y) = b*(z-y)*(z+y) by rw [exchange],
+    Int.mul_assoc a, Int.mul_assoc b, squares, squares, Int.mul_sub, Int.mul_sub]
+  omega
+
+theorem partlyElastic (a b v y x z : Int) (ma : 0 < a) (mb : 0 < b)
+    (progress : a*v+b*y = a*x+b*z) (apart : 0 < z-x) (weaker : z-x < v-y) :
+    x < v ∧ y < z ∧ 0 < a*(v-x)*((v-y)-(z-x)) ∧
+      a*(x*x)+b*(z*z) < a*(v*v)+b*(y*y) ∧ v-y ≠ z-x := by
+  have h := measuredSeparation a b v y x z (z-x) progress rfl
+  have l : 0 < (a+b)*(v-x) := by
+    have k := Int.mul_pos mb (show 0 < (v-y)+(z-x) by omega)
+    rw [Int.mul_add,Int.mul_sub] at k
+    rw [Int.mul_sub,Int.add_mul a b v]
+    omega
+  have mass : 0 < a+b := by omega
+  have less : x < v := by
+    apply Classical.byContradiction
+    intro h'
+    have := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt mass) (show v-x ≤ 0 by omega)
+    omega
+  have other : y < z := by
+    have k := Int.mul_pos ma (show 0 < (v-y)+(z-x) by omega)
+    rw [Int.mul_add,Int.mul_sub] at k
+    have l' : 0 < (a+b)*(z-y) := by
+      rw [Int.mul_sub,Int.add_mul a b y]
+      omega
+    apply Classical.byContradiction
+    intro h'
+    have := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt mass) (show z-y ≤ 0 by omega)
+    omega
+  have abs := Int.mul_pos (Int.mul_pos ma (show 0 < v-x by omega)) (show 0 < (v-y)-(z-x) by omega)
+  exact ⟨less,other,abs,absorbedForce a b v y x z _ (differenceOfForces a b v y x z progress) abs progress⟩
 
 -- An isolated elastic encounter is a special case of the bodily history.
 theorem preparedMotion {S B : Type} (g : Grounds G) (wholeHasGround : ∃ z, g.ultimate z)

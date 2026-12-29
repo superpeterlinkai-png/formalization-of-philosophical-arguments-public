@@ -539,4 +539,143 @@ theorem diagonalNumber
   rw [← eq] at edge
   exact noReturn r n (firstStep edge)
 
+-- Objects taken as arguments of the counting function, GGA I §§39–43.
+def similarAt (χ : A → A → Prop) (u v : A) := Equinumerous (χ v) (χ u)
+def counted (χ : A → A → Prop) (u : A) := e (similarAt χ u)
+def testOnNumbers (χ : A → A → Prop) (u v : A) :=
+  courseTest (similarAt χ u) (similarAt χ v) (counted e χ u) (counted e χ v)
+
+variable (χ : A → A → Prop) (u v : A)
+
+theorem equalFamilies :
+    similarAt χ u = similarAt χ v ↔ Equinumerous (χ u) (χ v) := by
+  constructor
+  · intro same
+    have self : similarAt χ u u := equinumerousOfEqualNumberExtensions rfl
+    rw [same] at self
+    exact self
+  · intro pair
+    exact funext fun w => propext (sameMembersOfNumberExtension pair (χ w))
+
+theorem differentAtTwoArguments (diff : ¬ Equinumerous (χ u) (χ v)) :
+    u ≠ v ∧ similarAt χ u u ≠ similarAt χ v u ∧ similarAt χ u v ≠ similarAt χ v v := by
+  have atU : similarAt χ u u := equinumerousOfEqualNumberExtensions rfl
+  have atV : similarAt χ v v := equinumerousOfEqualNumberExtensions rfl
+  refine ⟨?_,fun h => diff (h ▸ atU : similarAt χ v u),?_⟩
+  · exact fun eq => diff (by rw [eq]; exact equinumerousOfEqualNumberExtensions rfl)
+  · intro h
+    obtain ⟨m⟩ := (h.symm ▸ atV : similarAt χ u v)
+    exact diff ⟨m.reverse⟩
+
+theorem criterionOnNumbers (pair : testOnNumbers e χ u v) :
+    counted e χ u = counted e χ v ↔ Equinumerous (χ u) (χ v) := by
+  constructor
+  · intro eq
+    apply Classical.byContradiction
+    intro n
+    obtain ⟨ne,h,k⟩ := differentAtTwoArguments χ u v n
+    have a := (twoReturns pair eq u).2.2 h
+    have b := (twoReturns pair eq v).2.2 k
+    exact ne (a.1.trans b.1.symm)
+  · exact fun p => forwardCourse pair (congrFun ((equalFamilies χ u v).mpr p))
+
+theorem objectsRepresentingFamilies (pair : testOnNumbers e χ u v) :
+    (counted e χ u = counted e χ v ↔ num r (χ u) = num r (χ v)) ∧
+    (counted e χ u = counted e χ v ↔ ∀ F : A → Prop, F (num r (χ u)) ↔ F (num r (χ v))) :=
+  ⟨(criterionOnNumbers e χ u v pair).trans (numberIdentity r _ _).symm,
+    (criterionOnNumbers e χ u v pair).trans (substituteNumber r _ _)⟩
+
+theorem zeroByTheReader (empty : ∀ x, ¬ χ u x) (pair : testOnNumbers e χ u v) :
+    counted e χ u = counted e χ v ↔ ∀ x, ¬ χ v x := by
+  rw [(objectsRepresentingFamilies r e χ u v pair).1,(countZero r _).mpr empty,eq_comm,countZero]
+
+theorem codedEmpty (empty : ∀ x, ¬ P x) (six : sixth e det)
+    (test : courseTest P (sole (e P)) (e P) (e (sole (e P))))
+    (ret : χ (e P) = retrieved e P)
+    (pair : testOnNumbers e χ (e P) v) :
+    det (e P) = e P ∧ (counted e χ (det (e P)) = counted e χ v ↔ ∀ x, ¬ χ v x) := by
+  have nil : ∀ x, ¬ χ (e P) x := by rw [ret]; exact fun x h => empty x h.1
+  have chosen := (emptyDescription e det P empty test six).2.1
+  rw [chosen]
+  exact ⟨rfl,
+    zeroByTheReader r e χ (e P) v nil pair⟩
+
+theorem soleAtTheNumber (z : A) (ret : χ (e (sole z)) = retrieved e (sole z)) :
+    (num r (χ (e (sole z))) = one r ↔ z ≠ e (sole z)) ∧
+    (num r (χ (e (sole z))) = zero r ↔ z = e (sole z)) := by
+  rw [ret]
+  constructor
+  · rw [one,oneObject]
+    constructor
+    · rintro ⟨a,⟨eq,n⟩,_⟩
+      exact fun bad => n ((show z = a from eq).symm.trans bad)
+    · exact fun n => ⟨z,⟨rfl,n⟩,fun x h => (show z = x from h.1).symm⟩
+  · rw [countZero]
+    exact ⟨fun h => Classical.byContradiction fun n => h z ⟨rfl,n⟩,
+      fun eq _ h => h.2 ((show z = _ from h.1).symm.trans eq)⟩
+
+theorem countZeroItself (empty : ∀ x, ¬ χ u x)
+    (ret : χ (e (sole (counted e χ u))) = retrieved e (sole (counted e χ u)))
+    (pair : testOnNumbers e χ u (e (sole (counted e χ u)))) :
+    let z := counted e χ u
+    let y := e (sole z)
+    (counted e χ y = z ↔ z = y) ∧ (z ≠ y → step r (zero r) (num r (χ y))) := by
+  intro z y
+  obtain ⟨single,nil⟩ := soleAtTheNumber r e χ z ret
+  have eq := zeroByTheReader r e χ u y empty pair
+  constructor
+  · exact (eq_comm.trans eq).trans ((countZero r (χ y)).symm.trans nil)
+  · intro ne
+    rw [single.mpr ne]
+    exact (startsAtZero r).2
+
+theorem secondEmptyCode (empty : ∀ x, ¬ P x) (six : sixth e det)
+    (test : courseTest P (sole (e P)) (e P) (e (sole (e P))))
+    (ret : χ (e P) = retrieved e P)
+    (family : courseTest (similarAt χ (e P)) P (counted e χ (e P)) (e P)) :
+    counted e χ (e P) ≠ e P ↔ ∃ v, v ≠ e P ∧ ∀ x, ¬ χ v x := by
+  have nil : ∀ x, ¬ χ (e P) x := by rw [ret]; exact fun x h => empty x h.1
+  have eq : ∀ v, similarAt χ (e P) v ↔ ∀ x, ¬ χ v x := by
+    intro v
+    change Equinumerous _ _ ↔ _
+    rw [← numberIdentity r, (countZero r _).mpr nil,countZero]
+  constructor
+  · intro diff
+    apply Classical.byContradiction
+    intro none
+    have only : similarAt χ (e P) = sole (e P) := by
+      funext v
+      apply propext
+      exact (eq v).trans ⟨fun h => Classical.byContradiction
+        (fun n => none ⟨v,Ne.symm n,h⟩),fun h => (show e P = v from h) ▸ nil⟩
+    apply diff
+    unfold counted
+    rw [only]
+    exact (emptyDescription e det P empty test six).1.symm
+  · rintro ⟨v,n,h⟩ same
+    exact empty v ((twoReturns family same v).2.1 n ▸ (eq v).mpr h : P v)
+
+theorem distinctBeginning (empty : ∀ x, ¬ P x) (six : sixth e det)
+    (test : courseTest P (sole (e P)) (e P) (e (sole (e P))))
+    (ret : χ (e P) = retrieved e P)
+    (family : courseTest (similarAt χ (e P)) P (counted e χ (e P)) (e P))
+    (atZero : courseTest P (sole (counted e χ (e P))) (e P) (e (sole (counted e χ (e P)))))
+    (oneReturn : χ (e (sole (counted e χ (e P)))) = retrieved e (sole (counted e χ (e P))))
+    (pair : testOnNumbers e χ (e P) (e (sole (counted e χ (e P))))) :
+    let z := counted e χ (e P)
+    counted e χ (e (sole z)) ≠ z ↔ ∃ v, v ≠ e P ∧ ∀ x, ¬ χ v x := by
+  intro z
+  have nil : ∀ x, ¬ χ (e P) x := by rw [ret]; exact fun x h => empty x h.1
+  have first := (countZeroItself r e χ (e P) nil oneReturn pair).1
+  have same : z = e (sole z) ↔ z = e P := by
+    constructor
+    · intro h
+      apply Eq.symm
+      exact (atZero.mpr fun x n => propext
+        ⟨fun p => (empty x p).elim,fun p => (n.2 ((show z = x from p).symm.trans h)).elim⟩).trans h.symm
+    · intro h
+      rw [h]
+      exact (emptyDescription e det P empty test six).1
+  exact (not_congr (first.trans same)).trans (secondEmptyCode r e det P χ empty six test ret family)
+
 end Synthesis.Frege

@@ -76,6 +76,14 @@ flowchart TD
   s57["以自然声音和手势代替一来一答"]
   s58["只凭私下演示所缺的辨认"]
   s59["叶面引起疼痛的斑点"]
+  s60["把一种感觉错当另一种"]
+  s61["给疼痛命名时已经准备好的东西"]
+  s62["叶上红斑的形状"]
+  s63["感受过疼痛这一条件"]
+  s64["只看棋局的末着"]
+  s65["公式所生的差数"]
+  s66["从第五项算到第十项"]
+  s67["「现在我会接下去了」"]
   s0 --> s1
   s0 --> s2
   s0 --> s3
@@ -145,6 +153,17 @@ flowchart TD
   s40 --> s54
   s38 --> s56
   s38 --> s57
+  s45 --> s60
+  s55 --> s60
+  s39 --> s61
+  s58 --> s61
+  s26 --> s62
+  s59 --> s62
+  s42 --> s63
+  s58 --> s64
+  s31 --> s65
+  s65 --> s66
+  s45 --> s67
 ```
 
 箭头从前一步的结论指向使用它的证明。图中只画本篇内的直接引用。
@@ -463,7 +482,7 @@ flowchart TD
 `M(t,g) ↔ t = (i ↦ ρ(g(i)))`
 
 <!-- generated -->
-取用 [一张表的两个查找方向](#一张表的两个查找方向)　·　用于 [按同一张表从记号再得方格图](#按同一张表从记号再得方格图)、[纠正黑格上的字母](#纠正黑格上的字母)、[把记录与方格图逐格核对](#把记录与方格图逐格核对)　·　[Lean](Wittgenstein.lean#L275)
+取用 [一张表的两个查找方向](#一张表的两个查找方向)　·　用于 [按同一张表从记号再得方格图](#按同一张表从记号再得方格图)、[纠正黑格上的字母](#纠正黑格上的字母)、[把记录与方格图逐格核对](#把记录与方格图逐格核对)、[叶上红斑的形状](#叶上红斑的形状)　·　[Lean](Wittgenstein.lean#L275)
 <!-- /generated -->
 
 ### 按同一张表从记号再得方格图
@@ -520,7 +539,7 @@ flowchart TD
 `S(x) = x + 1，(S²)ᵏ0 = 2k`
 
 <!-- generated -->
-取用 [以两次为一组的替换](#以两次为一组的替换)　·　用于 [练习所及的每一项](#练习所及的每一项)、[一千后面写下的三项](#一千后面写下的三项)、[从示范到学生自己续写](#从示范到学生自己续写)　·　[Lean](Wittgenstein.lean#L320)
+取用 [以两次为一组的替换](#以两次为一组的替换)　·　用于 [练习所及的每一项](#练习所及的每一项)、[一千后面写下的三项](#一千后面写下的三项)、[从示范到学生自己续写](#从示范到学生自己续写)、[公式所生的差数](#公式所生的差数)　·　[Lean](Wittgenstein.lean#L320)
 <!-- /generated -->
 
 ### 练习所及的每一项
@@ -614,7 +633,7 @@ flowchart TD
 `F(w)，¬U₁(w)，∀x [M(x) → G(x)] ⊢ ¬∀x [F(x) → U₁(x)] ∧ (M(w) → G(w))`
 
 <!-- generated -->
-[Lean](Wittgenstein.lean#L398)
+用于 [给疼痛命名时已经准备好的东西](#给疼痛命名时已经准备好的东西)　·　[Lean](Wittgenstein.lean#L398)
 <!-- /generated -->
 
 ### 别人知道我痛与别人拿不准
@@ -647,7 +666,7 @@ flowchart TD
 `(∀t (S(t) → C(t))) ↔ ¬∃t (S(t) ∧ ¬C(t))`
 
 <!-- generated -->
-用于 [把记录与方格图逐格核对](#把记录与方格图逐格核对)、[以为懂了而仍能指明错误](#以为懂了而仍能指明错误)、[借 E 报告血压上升](#借-e-报告血压上升)　·　[Lean](Wittgenstein.lean#L414)
+用于 [把记录与方格图逐格核对](#把记录与方格图逐格核对)、[以为懂了而仍能指明错误](#以为懂了而仍能指明错误)、[借 E 报告血压上升](#借-e-报告血压上升)、[感受过疼痛这一条件](#感受过疼痛这一条件)　·　[Lean](Wittgenstein.lean#L414)
 <!-- /generated -->
 
 ### 复查记忆所用的表
@@ -680,7 +699,7 @@ flowchart TD
 `∃t (S(t) ∧ ¬C(t)) ⊢ ¬∀t (S(t) → C(t))`
 
 <!-- generated -->
-取用 [日记里重写 E](#日记里重写-e)　·　用于 [疼痛表现和有痛无痛](#疼痛表现和有痛无痛)、[觉得懂了与用错的场合](#觉得懂了与用错的场合)　·　[Lean](Wittgenstein.lean#L452)
+取用 [日记里重写 E](#日记里重写-e)　·　用于 [疼痛表现和有痛无痛](#疼痛表现和有痛无痛)、[觉得懂了与用错的场合](#觉得懂了与用错的场合)、[把一种感觉错当另一种](#把一种感觉错当另一种)、[「现在我会接下去了」](#现在我会接下去了)　·　[Lean](Wittgenstein.lean#L452)
 <!-- /generated -->
 
 ### 借 E 报告血压上升
@@ -798,7 +817,7 @@ flowchart TD
 `A → C，A ∧ C → M ⊢ A → C ∧ M`
 
 <!-- generated -->
-[Lean](Wittgenstein.lean#L521)
+用于 [把一种感觉错当另一种](#把一种感觉错当另一种)　·　[Lean](Wittgenstein.lean#L521)
 <!-- /generated -->
 
 ### 不凭判准重认时仍使用同一个说法
@@ -833,7 +852,7 @@ flowchart TD
 `C → K ⊢ ¬(¬K ∧ C)`
 
 <!-- generated -->
-[Lean](Wittgenstein.lean#L545)
+用于 [给疼痛命名时已经准备好的东西](#给疼痛命名时已经准备好的东西)、[只看棋局的末着](#只看棋局的末着)　·　[Lean](Wittgenstein.lean#L545)
 <!-- /generated -->
 
 ### 叶面引起疼痛的斑点
@@ -846,5 +865,99 @@ flowchart TD
 `∀x [M(x) ↔ P(x)] ⊢ F(M)=F(P) ∧ [I(F(M)) ↔ I(F(P))]`
 
 <!-- generated -->
-[Lean](Wittgenstein.lean#L548)
+用于 [叶上红斑的形状](#叶上红斑的形状)　·　[Lean](Wittgenstein.lean#L548)
+<!-- /generated -->
+
+## 当下的感觉与指示
+
+### 把一种感觉错当另一种
+<!-- step:errorInTheSupposition -->
+
+[§288 末段](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=168>)的「可能弄错」可以写得更确切些。t 只遍及撤去日常表现之后所设想的辨认情形。A 是这种撤去，C 记需要同一性判准。若把感觉认作某物 T(t)，却认错了 ¬R(t)，这就是所说的可能之一。仍用[§258](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=157>)查「看起来对就算对」的式子来检查这项辨认。此处代入的是设想中可能的误认，故结论也只在这个范围内。维特根斯坦在[§290](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=169>)接着写自己使用同一种表达时语言游戏才开始。
+
+`A → C，A ∧ C → ∃t [T(t) ∧ ¬R(t)] ⊢ A → C ∧ ¬∀t [T(t) → R(t)]`
+
+<!-- generated -->
+取用 [以为懂了而仍能指明错误](#以为懂了而仍能指明错误)、[去掉疼痛表现以后所需的同一判准](#去掉疼痛表现以后所需的同一判准)　·　[Lean](Wittgenstein.lean#L555)
+<!-- /generated -->
+
+### 给疼痛命名时已经准备好的东西
+<!-- step:showingAndNaming -->
+
+[§257](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=156>)说到孩子发明名字，所准备的 G 是「痛」的语法，它指明新词所占的位置。[§258](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=157>)随即让写日记者集中注意，仿佛在内心指出感觉。依[§311](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=175>)前文对这种演示的读法，照意图演示 C 还要求事先知道演示什么 K。就把这样的演示用来命名 M 的打算合读这三节，分别写清两处所需的准备。下式的两个否定各自限于原来的活动。
+
+`依命名段 F(w)，¬U₁(w)，∀x [M(x) → G(x)]，C → K ⊢ (M(w) ∧ C → G(w) ∧ K) ∧ ¬(¬G(w) ∧ M(w)) ∧ ¬(¬K ∧ C)`
+
+<!-- generated -->
+取用 [给牙痛取名所需的位置](#给牙痛取名所需的位置)、[只凭私下演示所缺的辨认](#只凭私下演示所缺的辨认)　·　[Lean](Wittgenstein.lean#L563)
+<!-- /generated -->
+
+### 叶上红斑的形状
+<!-- step:redPatch -->
+
+[§312](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=176>)取现实中叶面的红斑来说明设想中的疼痛斑。对红斑一端，可以把[§53](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=50>)的查表法用到这里。以下是合读时所作的记录。限于所见各处的色彩可用前表记下，t 是符合叶面颜色 g 的记录。用表反查，写 R 处恰是红处。再用前面斑形一段对任意标记范围所作的推导，得按 R 圈出的形状与按红色圈出的形状一致。F 取范围的形状，I 表示一项仅依该形状作的判断。
+
+`M(t,g) ⊢ F({i ∣ t(i)=R})=F({i ∣ g(i)=红}) ∧ [I(F({i ∣ t(i)=R})) ↔ I(F({i ∣ g(i)=红}))]`
+
+<!-- generated -->
+取用 [逐格从颜色查到整列记号](#逐格从颜色查到整列记号)、[叶面引起疼痛的斑点](#叶面引起疼痛的斑点)　·　[Lean](Wittgenstein.lean#L571)
+<!-- /generated -->
+
+### 感受过疼痛这一条件
+<!-- step:conditionOnImagining -->
+
+[§314](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=176>)把盯着眼下的头痛以求澄清感觉的哲学问题称作根本的误解。[§315](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=176>)先问从未感到疼痛的人能否懂「痛」这个词，接着引出一句关于想象的话。就这句被引来审查的话，I(p) 记能想象疼痛，E(p) 记曾感到过疼痛。把曾有之感列为想象的必要条件，等于排除能想象而从未感到的人。原文问这句话如何判定真伪。下式仅沿用日记段落从全称式转到排除反例的证明，I 仍指想象。
+
+`[∀p (I(p) → E(p))] ↔ ¬∃p [I(p) ∧ ¬E(p)]`
+
+<!-- generated -->
+取用 [日记里重写 E](#日记里重写-e)　·　[Lean](Wittgenstein.lean#L581)
+<!-- /generated -->
+
+## 思想的表述与数列的续写
+
+### 只看棋局的末着
+<!-- step:lastMove -->
+
+[§316](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=177>)重述观察自己的思想活动以求「思」的意义的做法，随即说这个概念的用法和这种做法所假定的不符。他举出不懂象棋而细看最后一步以求懂得「将死」的意思。依[§31](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=32>)所举已会下棋、只待指出王的形状的例子，K 指已有的棋艺，允许从观看中学会。§31 说只有位置已经准备好了，指出王才教得会人使用它。用 R 记单凭所指的那一步辨明「将死」的用法。这里把 §31 的「位置已经准备好」用于 §316 的棋喻，取作 R → K，再代入「不懂棋」。演示一节的证明只在排除缺少准备这一处复用。
+
+`R → K，¬K ⊢ ¬R`
+
+<!-- generated -->
+取用 [只凭私下演示所缺的辨认](#只凭私下演示所缺的辨认)　·　[Lean](Wittgenstein.lean#L585)
+<!-- /generated -->
+
+### 公式所生的差数
+<!-- step:nextDifference -->
+
+[§317–319](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=177>)从叫声和句子说到平常思考着说话、思想一闪而过以及寥寥几笔的记录。[§320](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=178>)以代数式和从它展开的数列说明闪现的思想同说出的思想可以有的关系。[§151](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=104>)已有同一个数列的两种继续办法。A 写到 19 时，B 可以试用公式 aₖ=k²+k−1。B 也可以从 1、5、11、19、29 求出差数 4、6、8、10。
+
+以下用 n 从 0 起数位置，A(n)=aₙ₊₁。用前文每回进二的运算 T，T 的 n+2 次迭代从零起给出 2(n+2)。展开公式，恰得这个差数。此处的迭代沿用[《逻辑哲学论》6.241](<https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=109>)的运算写法。
+
+`A(n)=(n+1)(n+2)−1，T(x)=x+2 ⊢ ∀n [A(n+1)=A(n)+Tⁿ⁺²(0)]`
+
+<!-- generated -->
+取用 [把命令「+2」用于基本数列](#把命令2用于基本数列)　·　用于 [从第五项算到第十项](#从第五项算到第十项)　·　[Lean](Wittgenstein.lean#L591)
+<!-- /generated -->
+
+### 从第五项算到第十项
+<!-- step:throughTen -->
+
+取[§151](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=104>)所列四项差数。为同写出的公式逐项对读，这里让差数每次再加二，由 1 起逐项累加。初项与公式相符，每一回所加又恰是公式所给的差，故从两种写法可得到相同的各项。第五项 29 是原文用来印证猜想的数。[§320](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=178>)另举从一到十给自变元取值的计算。这里用刚才的式子做这次计算，第十项为 109。这两个数列写法的全程相合用到了所取的差数继续法。
+
+`D(0)=1，D(n+1)=D(n)+Tⁿ⁺²(0) ⊢ (∀n D(n)=A(n)) ∧ D(4)=29 ∧ D(9)=109`
+
+<!-- generated -->
+取用 [公式所生的差数](#公式所生的差数)　·　[Lean](Wittgenstein.lean#L603)
+<!-- /generated -->
+
+### 「现在我会接下去了」
+<!-- step:seemingToGoOn -->
+
+[§321–322](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=178>)区分了问「突然懂得」的意思、寻找懂得的迹象、描述心理上的伴随现象，又追到比较这些经历时所据的同一性判准。[§323](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=179>)写「现在我会接下去了」可以是感叹，也设想一再觉得豁然开朗却从来不能用行动印证。令 S 记这种自觉，J 记实际做出来。按这个设想，取出一次 S 即得前面检验表面领会时所用的例证。这里只用反复发生所含的至少一次。原文另有遭遇意外干扰的情形，所说的意外还须能独立指明。
+
+`∃i S(i)，∀i [S(i) → ¬J(i)] ⊢ ¬∀i [S(i) → J(i)]`
+
+<!-- generated -->
+取用 [以为懂了而仍能指明错误](#以为懂了而仍能指明错误)　·　[Lean](Wittgenstein.lean#L613)
 <!-- /generated -->

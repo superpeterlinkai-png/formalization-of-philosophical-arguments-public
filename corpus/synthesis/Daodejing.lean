@@ -817,4 +817,146 @@ theorem theConstantPattern {know virtue deep far returnTrue accord : Prop}
   obtain ⟨d,f,r⟩ := reach v
   exact ⟨v,d,f,order r⟩
 
+inductive FiveWorks where
+  | walking | speech | reckoning | closing | binding
+
+theorem followingTheirNatures (good refrain follow impose : FiveWorks → Prop)
+    (sense : ∀ x, good x → refrain x ∧ follow x ∧ ¬ impose x) :
+    ¬ ∃ x, good x ∧ impose x :=
+  fun ⟨x,g,i⟩ => (sense x g).2.2 i
+
+theorem careBeforeCompletion {act fail hold lose care : Prop}
+    (force : act → fail) (guard : care → ¬ fail) (seize : hold → lose) :
+    (care → ¬ fail ∧ ¬ act) ∧ (¬ lose → ¬ hold) :=
+  ⟨fun s => ⟨guard s,fun a => guard s (force a)⟩,fun n e => n (seize e)⟩
+
+theorem aidWithoutStarting {force failure hold lose careful aid rescue kept things allKept : Prop}
+    (act : force → failure) (guard : careful → ¬ failure) (seize : hold → lose)
+    (begin : aid ∧ ¬ force → rescue) (help : rescue → kept) (save : things → allKept) :
+    (careful ∧ aid → kept) ∧ (careful ∧ aid ∧ things → kept ∧ allKept) := by
+  have people : careful ∧ aid → kept := fun h =>
+    help (begin ⟨h.2,((careBeforeCompletion act guard seize).1 h.1).2⟩)
+  exact ⟨people,fun h => ⟨people ⟨h.1,h.2.1⟩,save h.2.2⟩⟩
+
+theorem withoutBlocking (aid : X → Prop)
+    (help : ∀ x, aid x → ¬ a.blocks x ∧ ¬ a.constrains x)
+    (birth : ∀ x, ¬ a.blocks x → a.arises x)
+    (sustenance : ∀ x, ¬ a.constrains x → a.fares x)
+    (own : ∀ x, a.arises x → ¬ a.credit x)
+    (rely : ∀ x, a.fares x → ¬ a.relies x) :
+    ∀ x, aid x → (a.arises x ∧ ¬ a.credit x) ∧ (a.fares x ∧ ¬ a.relies x) := by
+  intro x h
+  obtain ⟨u,v⟩ := help x h
+  exact noClaim a birth sustenance own rely x (fun s => s.elim u v)
+
+theorem theirOwnAbilities (good teach aid use reject lower served strong heavy : X → Prop)
+    {change together : Prop} (guide : ∀ x, good x → teach x)
+    (learn : ∀ x, ¬ good x → aid x) (each : ∀ x, teach x ∨ aid x → use x)
+    (keep : ∀ x, use x → ¬ reject x) (alter : (∀ x, teach x ∨ aid x) → change)
+    (one : change → together) (lost : ∀ x, use x ∧ ¬ lower x → ¬ served x)
+    (fit : ∀ x, strong x → heavy x) {Y : Type} (acts can : X → Y → Prop)
+    (able : ∀ x y, acts x y → can x y) :
+    ∀ x y, strong x ∧ served x ∧ acts x y → heavy x ∧ can x y ∧ lower x := by
+  rintro x y ⟨h,s,t⟩
+  obtain ⟨w,_,l⟩ := serviceThroughDeference good teach aid use reject lower served strong heavy
+    guide learn each keep alter one lost fit x ⟨h,s⟩
+  exact ⟨w,Classical.byContradiction fun n => skillAndStrength acts can able ⟨x,y,t,n⟩,l⟩
+
+theorem withoutInspection {incite prevent know stirred evade subtle increase many hard
+    hide inspectNone seekNone respond genuine : Prop}
+    (move : incite → stirred) (escape : stirred ∧ prevent ∧ know → evade)
+    (plan : evade → subtle) (grow : subtle → increase) (rule : many → hard)
+    (specific : evade → hide) (leave : inspectNone → ¬ hide) (ask : seekNone → ¬ respond)
+    (openUp : ¬ hide ∧ ¬ respond → genuine) :
+    inspectNone → ¬ (incite ∧ prevent ∧ know) ∧ (seekNone → genuine) :=
+  fun h => ⟨fun z => leave h (specific (tricksAndEvasions move escape plan grow rule z).1),
+    fun b => openUp ⟨leave h,ask b⟩⟩
+
+theorem eachDoingTheirPart {incite prevent know stirred evade subtle increase many hard
+    hide inspectNone seekNone respond genuine : Prop}
+    (move : incite → stirred) (escape : stirred ∧ prevent ∧ know → evade)
+    (plan : evade → subtle) (grow : subtle → increase) (rule : many → hard)
+    (specific : evade → hide) (leave : inspectNone → ¬ hide) (ask : seekNone → ¬ respond)
+    (openUp : ¬ hide ∧ ¬ respond → genuine)
+    (good teach aid use reject lower served strong heavy : X → Prop)
+    {change together : Prop} (guide : ∀ x, good x → teach x)
+    (learn : ∀ x, ¬ good x → aid x) (each : ∀ x, teach x ∨ aid x → use x)
+    (keep : ∀ x, use x → ¬ reject x) (alter : (∀ x, teach x ∨ aid x) → change)
+    (one : change → together) (lost : ∀ x, use x ∧ ¬ lower x → ¬ served x)
+    (fit : ∀ x, strong x → heavy x) {Y : Type} (acts can : X → Y → Prop)
+    (able : genuine → ∀ x y, acts x y → can x y) :
+    inspectNone ∧ seekNone → ∀ x y, strong x ∧ served x ∧ acts x y → heavy x ∧ can x y ∧ lower x := by
+  rintro ⟨a,b⟩
+  have t := (withoutInspection move escape plan grow rule specific leave ask openUp a).2 b
+  exact theirOwnAbilities good teach aid use reject lower served strong heavy guide learn each
+    keep alter one lost fit acts can (able t)
+
+theorem takingAfterOthers {incite prevent know stirred evade subtle increase many hard
+    hide inspectNone seekNone respond genuine : Prop}
+    (move : incite → stirred) (escape : stirred ∧ prevent ∧ know → evade)
+    (plan : evade → subtle) (grow : subtle → increase) (rule : many → hard)
+    (specific : evade → hide) (leave : inspectNone → ¬ hide) (ask : seekNone → ¬ respond)
+    (openUp : ¬ hide ∧ ¬ respond → genuine)
+    {hearts follows realm rich : Prop} (follow : hearts → follows)
+    (take : follows → realm) (prosper : follows → rich) :
+    hearts ∧ inspectNone ∧ seekNone → realm ∧ rich ∧ genuine ∧ ¬ (incite ∧ prevent ∧ know) := by
+  rintro ⟨c,a,b⟩
+  obtain ⟨r,f⟩ := withoutAffairs take prosper (follow c)
+  obtain ⟨n,t⟩ := withoutInspection move escape plan grow rule specific leave ask openUp a
+  exact ⟨r,f,t b,n⟩
+
+theorem actsThatOriginateAbove {incite prevent know stirred evade subtle increase many hard
+    tax work life hunger death tricks evil : Prop}
+    (move : incite → stirred) (escape : stirred ∧ prevent ∧ know → evade)
+    (plan : evade → subtle) (grow : subtle → increase) (rule : many → hard)
+    (food : tax → hunger) (burden : work → hard) (risk : life → death)
+    (classify : increase → tricks) (follows : tricks → evil) (action : incite → work)
+    {busy take free rich : Prop} (realm : free → take) (prosper : free → rich) (selfMade : incite → busy) (cannot : busy → ¬ take) :
+    incite ∧ prevent ∧ know → evil ∧ hard ∧ ¬ take ∧ ¬ free := by
+  intro h
+  obtain ⟨rise,n⟩ := whatCunningStirs move escape plan grow rule food burden risk classify follows action
+  have lost := cannot (selfMade h.1)
+  exact ⟨rise h,Classical.byContradiction fun b => n b h.1,lost,
+    fun f => lost (withoutAffairs realm prosper f).1⟩
+
+theorem theUnseenSource {know virtue deep far returnTrue accord unseen : Prop}
+    (name : know → virtue) (reach : virtue → deep ∧ far ∧ returnTrue)
+    (order : returnTrue → accord) (gloss : virtue → unseen) :
+    know → unseen ∧ deep ∧ far ∧ accord := by
+  intro k
+  obtain ⟨v,d,f,s⟩ := theConstantPattern name reach order k
+  exact ⟨gloss v,d,f,s⟩
+
+theorem theBentBow (high low lower raise excess lack reduce supply : X → Prop)
+    (a : ∀ x, high x → lower x) (b : ∀ x, low x → raise x)
+    (c : ∀ x, excess x → reduce x) (d : ∀ x, lack x → supply x) :
+    ∀ x y, (high x ∧ low y → lower x ∧ raise y) ∧
+      (excess x ∧ lack y → reduce x ∧ supply y) :=
+  fun x y => ⟨fun h => ⟨a x h.1,b y h.2⟩,fun h => ⟨c x h.1,d y h.2⟩⟩
+
+theorem anExcessForAll {offer way inAccord impartial particular equalise : Prop}
+    (onlyWay : offer → way) (share : offer → equalise) (accord : equalise → inAccord)
+    (withoutSelf : inAccord → impartial) (limit : particular → ¬ equalise) :
+    offer → way ∧ inAccord ∧ impartial ∧ ¬ particular := by
+  intro p
+  have q := share p
+  exact ⟨onlyWay p, accord q,withoutSelf (accord q),fun c => limit c q⟩
+
+theorem whatGrowsWhenGiven {offer way inAccord impartial particular equalise work give respected joined : Prop}
+    (onlyWay : offer → way) (share : offer → equalise) (accord : equalise → inAccord)
+    (withoutSelf : inAccord → impartial) (limit : particular → ¬ equalise)
+    (forOthers : work → respected) (gift : give → joined) :
+    offer → way ∧ impartial ∧ (give → joined) ∧ (work ∧ give → respected ∧ joined) := by
+  intro p
+  obtain ⟨d,_,n,_⟩ := anExcessForAll onlyWay share accord withoutSelf limit p
+  exact ⟨d,n,gift,fun h => ⟨forOthers h.1,gift h.2⟩⟩
+
+theorem theWorkThatRemains {complete abandon reside follow arising remains : Prop}
+    (rely : complete ∧ abandon → reside) (byIt : follow → arising)
+    (theirs : arising → complete ∧ ¬ reside) (stay : ¬ reside → remains) :
+    follow → complete ∧ ¬ abandon ∧ remains := by
+  intro h
+  obtain ⟨c,n⟩ := theirs (byIt h)
+  exact ⟨c,fun a => n (rely ⟨c,a⟩),stay n⟩
+
 end Synthesis.Daodejing

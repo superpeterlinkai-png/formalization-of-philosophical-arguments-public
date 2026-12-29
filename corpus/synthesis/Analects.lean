@@ -681,6 +681,146 @@ theorem enactingTheFourTraditions (beautiful good : Dance → Prop)
     carry d m take requiresAbility h
   exact ⟨c,s,b,toPutMusicToUse ren lost intend rite music heart use x (enacted (c ▸ s ▸ h))⟩
 
+theorem awaitingThePairs {Pair : Type} (down : Pair → Nat) (invite drink : Nat)
+    (waitForAll : ∀ p, down p < invite) (cup : invite < drink) :
+    ∀ p, down p < drink :=
+  fun p => Nat.lt_trans (waitForAll p) cup
+
+theorem lookingAtConduct {judge firm aim body : Prop}
+    (judgeHit : judge → firm) (hold : firm → aim ∧ body) :
+    judge → firm ∧ aim ∧ body :=
+  fun h => ⟨judgeHit h, hold (judgeHit h)⟩
+
+theorem theShotThatMisses {Person : Type} {miss returnSelf : Prop}
+    (other blame : Person → Prop) (j : Person)
+    (look : miss → returnSelf) (notBlame : miss → ∀ y, other y → ¬ blame y)
+    (prevails : other j) : miss → returnSelf ∧ ¬ blame j :=
+  fun h => ⟨look h,notBlame h j prevails⟩
+
+theorem aSingleStrayingSound {join blend distinct connected harmony clear continuous complete : Prop}
+    (mix : blend → harmony) (sound : distinct → clear) (thread : connected → continuous)
+    (finish : join ∧ harmony ∧ clear ∧ continuous → complete)
+    {Voice : Type} (strays : Voice → Prop) (fails : ∀ x, strays x → ¬ complete) :
+    join ∧ blend ∧ distinct ∧ connected → complete ∧ ∀ x, ¬ strays x := by
+  intro h
+  have done := orderInMusic mix sound thread finish h
+  exact ⟨done,fun x bad => fails x bad done⟩
+
+theorem musicAndTheArrow {join blend distinct connected harmony clear continuous complete : Prop}
+    (mix : blend → harmony) (sound : distinct → clear) (thread : connected → continuous)
+    (finish : join ∧ harmony ∧ clear ∧ continuous → complete)
+    (b s e q : Nat) {full whole understanding attainment skill strength : Prop} (beginning : b < s)
+    (close : complete → s < e ∧ e < q) (unite : b < s ∧ e < q ∧ full → whole)
+    (first : whole → understanding ∧ attainment)
+    (wit : understanding → skill) (sage : attainment → strength) :
+    join ∧ blend ∧ distinct ∧ connected ∧ full → whole ∧ skill ∧ strength := by
+  rintro ⟨j,a,d,k,f⟩
+  have w := (bronzeAndJade mix sound thread finish b s e q beginning close unite ⟨j,a,d,k⟩).2.2.2 f
+  exact ⟨w,wit (first w).1,sage (first w).2⟩
+
+theorem bowingInService (allowed harms : Usage → Prop)
+    (silk : ¬ harms .silk) (proper : ∀ x, ¬ harms x → allowed x)
+    (rule : ∀ x, harms x → ¬ allowed x) (pride : harms .upper)
+    {atFoot full judged : Prop} (below : atFoot) (fulfil : atFoot → full)
+    (readAs : full → judged) : ¬ allowed .upper ∧ full ∧ judged :=
+  ⟨(capAndBowing allowed harms silk proper rule pride).2,fulfil below,readAs (fulfil below)⟩
+
+theorem theTwoOffices {lord minister rite loyalty peace : Prop}
+    (send : lord → rite) (serve : minister → loyalty) (both : lord ∧ minister → peace) :
+    (lord → rite) ∧ (minister → loyalty) ∧ (lord ∧ minister → rite ∧ loyalty ∧ peace) :=
+  ⟨send,serve,fun h => ⟨send h.1,serve h.2,both h⟩⟩
+
+theorem toOfferInTheTemple {meal fresh live seat taste cook kill filial : Prop}
+    {Y : Type} (due done : Y → Prop) (x : Y)
+    (omit : ∀ y, due y ∧ ¬ done y → ¬ filial)
+    (exceed : ∀ y, ¬ due y ∧ done y → ¬ filial)
+    (e : meal → seat ∧ taste ∧ ¬ done x) (r : fresh → cook ∧ done x)
+    (l : live → ¬ kill) :
+    filial → (fresh → cook ∧ done x ∧ due x) ∧ (meal → taste ∧ ¬ done x ∧ ¬ due x) := by
+  intro h
+  have a := properService due done omit exceed h x
+  obtain ⟨f,g,_⟩ := whatMayBeOffered e r l
+  exact ⟨fun s => ⟨(g s).1,(g s).2.1,a.mpr (g s).2.1⟩,
+    fun s => ⟨(f s).1,(f s).2,fun d => (f s).2 (a.mp d)⟩⟩
+
+theorem aGuestAtTheMeal {Occasion : Type} (serving guest command offer first : Occasion → Prop)
+    (place : ∀ x, serving x → ¬ guest x)
+    (deed : ∀ x, serving x ∧ ¬ guest x → ¬ offer x ∧ first x)
+    (invited : ∀ x, guest x ∧ command x → offer x ∧ first x) :
+    ∀ x, guest x ∧ command x → offer x ∧ first x ∧ ¬ serving x ∧ ¬ (first x → serving x) := by
+  intro x h
+  obtain ⟨j,f⟩ := invited x h
+  have n : ¬ serving x := fun s => (tastingForTheRuler (place x) (deed x) s).2.2 j
+  exact ⟨j,f,n,fun u => n (u f)⟩
+
+theorem meatFromAFriend {Gift : Type} (bow meat honour : Gift → Prop)
+    (common : ∀ y, ¬ meat y → ¬ bow y) (ancestors : ∀ y, meat y → honour y)
+    (respect : ∀ y, honour y → bow y) :
+    ∀ y, (bow y ↔ meat y) ∧ (bow y → honour y) := by
+  intro y
+  have a : bow y → meat y := fun b => Classical.byContradiction fun n => common y n b
+  exact ⟨⟨a,fun j => respect y (ancestors y j)⟩,fun b => ancestors y (a b)⟩
+
+theorem burialForAFriend {friend noHome due promise place : Prop}
+    (duty : friend ∧ noHome → due) (offer : friend ∧ noHome → promise)
+    (mourn : friend → place) : friend → place ∧ (noHome → due ∧ promise) :=
+  fun f => ⟨mourn f,fun g => ⟨duty ⟨f,g⟩,offer ⟨f,g⟩⟩⟩
+
+theorem thePlaceOfDi {Y : Type} (king celebrates entitled : Y → Prop)
+    (r : Y) {gift : Prop} (given : gift) (use : gift → celebrates r)
+    (rank : ¬ king r) (only : ∀ x, entitled x → king x)
+    {sincere slack early late : Prop} (filialAt : Y → Prop) (course : celebrates r → sincere ∧ slack)
+    (first : sincere → early) (after : slack → ¬ late)
+    (omit : ∀ x, entitled x ∧ ¬ celebrates x → ¬ filialAt x)
+    (exceed : ∀ x, ¬ entitled x ∧ celebrates x → ¬ filialAt x) :
+    early ∧ ¬ late ∧ ¬ filialAt r ∧ ¬ (early → filialAt r) := by
+  obtain ⟨wrong,a,b⟩ := afterLibation king celebrates entitled r given use rank only course first after
+  have n : ¬ filialAt r := fun f => wrong ((properService (fun _ : Unit => entitled r)
+    (fun _ => celebrates r) (fun _ => omit r) (fun _ => exceed r) f ()).mpr (use given))
+  exact ⟨a,b,n,fun h => n (h a)⟩
+
+theorem riteAfterThePouring {Y : Type} (king celebrates entitled : Y → Prop)
+    (r : Y) {gift : Prop} (given : gift) (use : gift → celebrates r)
+    (rank : ¬ king r) (only : ∀ x, entitled x → king x)
+    {sincere slack know light reaches easy participate complete : Prop}
+    (course : celebrates r → sincere ∧ slack)
+    (grasp : know → light ∧ reaches) (govern : light ∧ reaches → easy)
+    (needed : participate → complete) (less : slack → ¬ complete) : ¬ participate := by
+  have held := (kinglySacrifice king celebrates entitled r given use rank only).1
+  exact (understandingDi grasp govern needed).2 (less (course held).2)
+
+theorem theSheepInTheTemple {Y : Type} (due done : Y → Prop) (x : Y)
+    {filial sheep known restore moon robed : Prop}
+    (omit : ∀ y, due y ∧ ¬ done y → ¬ filial)
+    (exceed : ∀ y, ¬ due y ∧ done y → ¬ filial)
+    (stopped : ¬ done x) (kept : sheep) (trace : sheep → known) (can : known → restore)
+    (court : moon → robed) (atTemple : moon → due x) :
+    moon → robed ∧ restore ∧ ¬ done x ∧ ¬ filial := by
+  intro m
+  obtain ⟨c,n,_,r⟩ := newMoon stopped kept trace can court m
+  exact ⟨c,r,n,fun f => n ((properService due done omit exceed f x).mp (atTemple m))⟩
+
+theorem thePerformanceAndItsUse {join blend distinct connected harmony clear continuous complete : Prop}
+    (mix : blend → harmony) (sound : distinct → clear) (thread : connected → continuous)
+    (finish : join ∧ harmony ∧ clear ∧ continuous → complete)
+    {Person : Type} (x : Person) (ren lost intend rite music : Person → Prop)
+    (heart : ∀ y, ¬ ren y → lost y)
+    (use : ∀ y, lost y → intend y → ¬ rite y ∧ ¬ music y) :
+    join ∧ blend ∧ distinct ∧ connected ∧ ¬ ren x ∧ intend x →
+    complete ∧ ¬ music x ∧ ¬ (complete → music x) := by
+  rintro ⟨a,b,c,d,n,h⟩
+  have t := orderInMusic mix sound thread finish ⟨a,b,c,d⟩
+  have u := (renAndTheRites x ren lost intend rite music n heart use h).2
+  exact ⟨t,u,fun f => u (f t)⟩
+
+theorem notTakingTheGuestsPlace {Y : Type} (against forbid act : Fin 4 → Y → Prop)
+    (rule : ∀ j y, against j y → forbid j y) (kept : ∀ j y, forbid j y → ¬ act j y)
+    (i : Fin 4) (x : Y) {serving offer first : Prop}
+    (rank : serving → against i x)
+    (deed : serving ∧ ¬ act i x → ¬ offer ∧ first) :
+    serving → ¬ act i x ∧ first ∧ ¬ offer :=
+  tastingForTheRuler (fun h g => fourPractices against forbid act rule kept i x g (rank h)) deed
+
 theorem reviewedLesson (s : Study X)
     (mastery : ∀ x, s.learned x ∧ s.rehearsed x → s.own x)
     (review : X → Prop)

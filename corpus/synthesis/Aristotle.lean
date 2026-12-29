@@ -461,6 +461,150 @@ theorem distanceByTime {X : Type} (q' : Race r D) (i j : T) (m : M)
   exact transfer n i j (motionByTime r q' i j m act restrict n)
 end
 
+-- VI.1 and the express reference to it at 232a23.
+structure GapTest (cut : Prop) where
+  atoms : Prop
+  join : Prop
+  touch : Prop
+  limit : Prop
+  proper : Prop
+  whole : Prop
+  apart : Prop
+  division : cut ∨ atoms
+  meet : atoms → join ∨ touch
+  one : join → limit
+  distinct : limit → proper
+  partless : ¬ proper
+  contact : touch → proper ∨ whole
+  overlap : whole → ¬ apart
+  parts : atoms → apart
+
+theorem insideTheLead {D : Type} (lt : D → D → Prop) (e d : D)
+    (test : GapTest (∃ h, lt e h ∧ lt h d)) : ∃ h, lt e h ∧ lt h d :=
+  test.division.resolve_right
+    (noPointSum _ _ _ _ _ _ _ test.meet test.one test.distinct test.partless
+      test.contact test.overlap test.parts)
+
+structure Lead (r : Reckoning T M) (D : Type) where
+  slow : T → T → D → Prop
+  fast : T → T → D → Prop
+  less : D → D → Prop
+  ahead : ∀ i j e, slow i j e → ∃ d, fast i j d ∧ less e d
+  gap : ∀ e d, less e d → GapTest (∃ h, less e h ∧ less h d)
+  shorter : ∀ i j d h, fast i j d → less h d →
+    ∃ u, fast i u h ∧ r.elapses i u ∧ r.elapses u j
+  order : ∀ a b c, r.elapses a b → r.elapses b c → r.elapses a c
+
+variable {r : Reckoning T M}
+
+theorem fartherInLess (p : Lead r D) (i j : T) (e : D) (run : p.slow i j e) :
+    ∃ h u, p.less e h ∧ p.fast i u h ∧ r.elapses i u ∧ r.elapses u j := by
+  obtain ⟨d,f,l⟩ := p.ahead i j e run
+  obtain ⟨h,a,b⟩ := insideTheLead p.less e d (p.gap e d l)
+  obtain ⟨u,k,t⟩ := p.shorter i j d h f b
+  exact ⟨h,u,a,k,t⟩
+
+theorem sameCourseInLess (p : Lead r D) (i j : T) (e : D) (run : p.slow i j e) :
+    ∃ v, p.fast i v e ∧ r.elapses i v ∧ r.elapses v j := by
+  obtain ⟨h,u,a,k,_,l⟩ := fartherInLess p i j e run
+  obtain ⟨v,f,t,g⟩ := p.shorter i u h e k a
+  exact ⟨v,f,t,p.order v u j g l⟩
+
+theorem cutsFromTheLead (p : Lead r D)
+    (travel : ∀ a b, r.elapses a b → ∃ d, p.slow a b d)
+    (behind : ∀ a b d, p.fast a b d → ∃ e, p.slow a b e ∧ p.less e d)
+    (excluded : ∀ a b u d e, p.slow a b d → p.slow a u e →
+      (u = b ∨ r.elapses b u) → ¬ p.less e d)
+    (i j : T) (span : r.elapses i j) (n : Nat) : Divisions r.elapses n i j := by
+  let q : Race r D := ⟨p.slow,p.fast,p.less,travel,fun a b d run => by
+    obtain ⟨v,f,t,g⟩ := sameCourseInLess p a b d run
+    exact ⟨v,f,t,Or.inl g⟩,behind,excluded⟩
+  exact timeContinuous r q i j span n
+
+-- VI.3 and VI.8.
+theorem atAnInstant (q : Race r D) (i j : T)
+    (undivided : ∀ u, r.elapses i u → ¬ r.elapses u j)
+    (moving still : Prop) (comparison : moving → ∃ d, q.slow i j d)
+    (earlier : still → r.elapses i j) : ¬ moving ∧ ¬ still := by
+  constructor
+  · intro h
+    obtain ⟨d,k⟩ := comparison h
+    obtain ⟨u,_,a,b,_⟩ := earlierArrival r q i j d k
+    exact undivided u a b
+  · intro h
+    exact noLeastDuration r q i j (earlier h) undivided
+
+theorem comingToRest (q : Race r D) (m : M) (stopping still : Prop)
+    (casesHere : stopping → r.motion m ∨ still) (already : still → ¬ stopping)
+    (timed : r.motion m → ∃ i j, r.counted m i j) (h : stopping) :
+    r.motion m ∧ ∃ i j u, r.counted m i j ∧ r.earlier i u ∧ r.earlier u j := by
+  have moving := (casesHere h).resolve_right (fun s => already s h)
+  obtain ⟨i,j,c⟩ := timed moving
+  obtain ⟨u,_,_,a,b⟩ := measuredParts r i j ((r.number i j).mpr ⟨m,c⟩) q
+  exact ⟨moving,i,j,u,c,a,b⟩
+
+theorem noFirstStoppingTime (q : Race r D) (stop : T → T → Prop)
+    (interval : ∀ i j, stop i j → r.elapses i j)
+    (parts : ∀ i u j, stop i j → r.elapses i u → r.elapses u j → stop i u)
+    (i j : T) (s : stop i j) : ∃ u, stop i u ∧ r.elapses u j := by
+  obtain ⟨u,a,b,_⟩ := measuredParts r i j (interval i j s) q
+  exact ⟨u,parts i u j s a b,b⟩
+
+-- VI.4: the next term of the change, e.g. grey.
+theorem partsInTransition {Y : Type} (here there : Y → Prop)
+    (allHere allThere changing : Prop)
+    (fromOnly : (¬ ∃ y, there y) → allHere)
+    (toOnly : (¬ ∃ y, here y) → allThere)
+    (distinct : ∀ a b, here a → there b → a ≠ b)
+    (before : allHere → ¬ changing)
+    (after : allThere → ¬ changing) (underway : changing) :
+    ∃ a b, here a ∧ there b ∧ a ≠ b := by
+  have old : ∃ a, here a := Classical.byContradiction fun n => after (toOnly n) underway
+  have new : ∃ b, there b := Classical.byContradiction fun n => before (fromOnly n) underway
+  obtain ⟨a,h⟩ := old
+  obtain ⟨b,k⟩ := new
+  exact ⟨a,b,h,k,distinct a b h k⟩
+
+theorem motionOfTheWhole {Y : Type} (owns : M → Y → Prop) (ac ab bc : Y)
+    (dz : M) (bearer : ∃ x, owns dz x)
+    (options : ∀ x, owns dz x → x = ac ∨ x = ab ∨ x = bc)
+    (first : ¬ owns dz ab) (last : ¬ owns dz bc) :
+    owns dz ac ∧ ∀ x, owns dz x → x = ac := by
+  have unique : ∀ x, owns dz x → x = ac := by
+    intro x h
+    rcases options x h with e|e|e
+    · exact e
+    · exact (first (e ▸ h)).elim
+    · exact (last (e ▸ h)).elim
+  obtain ⟨x,h⟩ := bearer
+  exact ⟨unique x h ▸ h,unique⟩
+
+theorem motionInItsParts {Y : Type} (owns : M → Y → Prop) (ac ab bc : Y) (dz de ez : M)
+    (bearer : ∃ x, owns dz x)
+    (options : ∀ x, owns dz x → x = ac ∨ x = ab ∨ x = bc)
+    (first : ¬ owns dz ab) (last : ¬ owns dz bc)
+    (split : owns dz ac → owns de ab ∧ owns ez bc)
+    (different : ab ≠ bc) (one : ∀ x y, owns de x → owns de y → x = y)
+    (q : Race r D) (i j : T) (count : r.counted dz i j)
+    (restrict : ∀ a b u, r.counted dz a b → r.elapses a u → r.elapses u b →
+      r.counted dz a u ∧ r.counted dz u b) (n : Nat) :
+    owns de ab ∧ owns ez bc ∧ de ≠ ez ∧ Divisions (r.counted dz) n i j := by
+  have whole := (motionOfTheWhole owns ac ab bc dz bearer options first last).1
+  obtain ⟨a,b⟩ := split whole
+  exact ⟨a,b,fun e => different (one _ _ a (e.symm ▸ b)),motionByTime r q i j dz count restrict n⟩
+
+theorem varyingSpeed (m : M) (i u j : T) (count : r.counted m i j)
+    (restrict : ∀ a b v, r.counted m a b → r.elapses a v → r.elapses v b →
+      r.counted m a v ∧ r.counted m v b)
+    (left : r.elapses i u) (right : r.elapses u j)
+    {Speed : Type} (speed : T → T → Speed) (regular : Prop)
+    (same : regular → ∀ v, r.counted m i v → r.counted m v j → speed i v = speed v j)
+    (change : speed i u ≠ speed u j) :
+    ¬ regular ∧ r.earlier i u ∧ r.earlier u j := by
+  obtain ⟨a,b⟩ := restrict i j u count left right
+  exact ⟨fun h => change (same h u a b),(numberedChange r i u left).1,
+    (numberedChange r u j right).1⟩
+
 -- VIII.1. Each now is a limit on both sides.
 def TwoSided (r : Reckoning T M) : Prop :=
   ∀ t, (∃ i, r.elapses i t) ∧ ∃ j, r.elapses t j
@@ -851,6 +995,70 @@ theorem unalteredAssessment (old total factor : Nat)
   have larger : old < factor * old := by
     simpa using Nat.mul_lt_mul_of_pos_right growth threshold
   exact ⟨(lowerAssessment larger).2,(assessmentRatio old total factor growth).2⟩
+
+theorem proportionalLimit (h t k : Nat) (g : 1 < k) (total : 0 < t)
+    (positive : 0 < h) (x : Nat) (same : shares t (k*t) h x) :
+    h < x ∧ x = k*h ∧ (∀ w, admitted x (k*w) ↔ admitted h w) := by
+  obtain ⟨ratio,test⟩ := assessmentRatio h t k g
+  have more : t < k*t := by simpa using Nat.mul_lt_mul_of_pos_right g total
+  have size := greaterShare (show shares (k*t) t x h from Eq.symm same) more positive
+  have id : x = k*h := Nat.eq_of_mul_eq_mul_left total (Eq.trans same (Eq.symm ratio))
+  exact ⟨size,id,id.symm ▸ test⟩
+
+theorem sameOrNewLimit (h t k : Nat) (g : 1 < k) (total : 0 < t)
+    (positive : 0 < h) (x : Nat) (same : shares t (k*t) h x) :
+    (∃ w, admitted h w ∧ ¬ admitted x w) ∧
+    (∀ w, admitted x (k*w) ↔ admitted h w) := by
+  obtain ⟨_,id,test⟩ := proportionalLimit h t k g total positive x same
+  subst x
+  exact ⟨(unalteredAssessment h t k g positive).1,test⟩
+
+theorem lostProportion (a b c d u v : Nat) (relative : b*c < a*d)
+    (equalUnit : 0 < u) (same : shares 1 1 u v) :
+    ¬ shares a b (c*u) (d*v) := by
+  have eq := equalShares same (by decide) rfl
+  have n := (wartimeLoss a b c d relative (shares a b c d) id).1
+  subst v
+  intro h
+  apply n
+  apply Nat.eq_of_mul_eq_mul_right equalUnit
+  rw [Nat.mul_assoc,Nat.mul_assoc]
+  exact h
+
+theorem turnsOfOffice {m n u v : Nat} (equal : m = n) (weight : 0 < m)
+    (allotment : shares m n u v) :
+    u = v ∧ 6 * u = 6 * v :=
+  ⟨equalShares allotment weight equal,congrArg (6 * ·) (equalShares allotment weight equal)⟩
+
+theorem continuedCommand (allowed : Nat → Prop) (repeal further intact : Prop)
+    (agreed : repeal) (removed : repeal → ∀ e, e < 5 → allowed e)
+    (more : further) (altered : further → ¬ intact) :
+    (∀ e, e < 5 → ¬ 5 ≤ e ∧ allowed e) ∧ ¬ (repeal → intact) := by
+  have check := fun e h => thuriiCouncillors (elapsed := e) h (allowed e) repeal
+    further intact agreed (fun r => removed r e h) more altered
+  exact ⟨fun e h => (check e h).1,(check 0 (by decide)).2⟩
+
+theorem sumsOfSmallOutlays (unit bound : Nat) (positive : 0 < unit) (small : unit < bound) :
+    ¬ (∀ n, (∀ i : Nat, i < n → unit < bound) → n * unit < bound) := by
+  obtain ⟨p,n,f⟩ := repeatedExpense unit bound positive small
+  exact fun h => f (h n (fun _ _ => p))
+
+inductive Charge where | command | treasury | guard
+
+theorem prioritiesOfSelection (scarceSkill scarceVirtue : Charge → Prop)
+    (generals : scarceSkill .command)
+    (accounts : ∀ x, x = .treasury ∨ x = .guard → scarceVirtue x)
+    (preferSkill preferVirtue : Charge → Prop)
+    (skill : ∀ x, scarceSkill x → preferSkill x)
+    (virtue : ∀ x, scarceVirtue x → preferVirtue x) :
+    preferSkill .command ∧ preferVirtue .treasury ∧ preferVirtue .guard :=
+  ⟨skill _ generals,virtue _ (accounts _ (Or.inl rfl)),virtue _ (accounts _ (Or.inr rfl))⟩
+
+theorem choosingByLot {Role : Type} (lot needs : Role → Prop)
+    (arrangement : (∀ x, lot x) ∨ ∀ x, ¬ needs x → lot x) :
+    ∀ x, ¬ lot x → needs x := by
+  intro x n
+  exact Classical.byContradiction fun h => n (arrangement.elim (fun f => f x) (fun f => f x h))
 
 theorem moderateKingship {C : Type} (common correct : C → Prop)
     (rules : C → Rulers) (kind : C → Constitution → Prop)

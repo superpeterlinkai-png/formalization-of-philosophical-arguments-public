@@ -538,6 +538,16 @@ theorem persistenceOfPassion (passion considers desires : T → Prop)
   have neg := fun d => n (needs t d)
   exact ⟨⟨t,h,neg⟩,fun all => neg (all t h)⟩
 
+theorem occasionsOfDesire (a : Association X) (d : Desire a T)
+    (x : X) (fit : a.suitable x) (kin : a.related x .companion)
+    (pleasant : a.impression x .delight) (continues : T → Prop)
+    (needs : ∀ t, d.wants x t .delight → d.considers x t .delight)
+    (persist : ∃ t, continues t ∧ ¬d.considers x t .delight) :
+    (∀ t, d.considers x t .delight ↔ d.wants x t .delight) ∧
+    ∃ t, continues t ∧ ¬d.wants x t .delight :=
+  ⟨fun t => ⟨((affectionAndDesire a d x fit kin t).1 pleasant).1,needs t⟩,
+    (persistenceOfPassion continues _ _ needs persist).1⟩
+
 structure Communication (X : Type) where
   misery : X → Prop
   related : X → Prop
@@ -614,6 +624,100 @@ theorem extendedSympathy (strong weak prospect sharesBoth parallel : Prop)
   ⟨fun h => ⟨two h (transfer h),sufficient (two h (transfer h))⟩,
     fun h p => narrow h (needs (necessary p))⟩
 
+def attends (a : Association X) (d : Desire a T) (i : Impulse) (v : Passion) :=
+  ∀ x t, a.occasions x v →
+    (d.considers x t (aimsAt i) → d.wants x t (aimsAt i)) ∧
+    (d.considers x t (avoidsWhat i) → d.avoids x t (avoidsWhat i))
+
+theorem revivedDirection (a : Association X) (d : Desire a T) :
+    attends a d .pity .love ∧ attends a d .malice .hatred := by
+  apply throughDirection (attends a d) (attends a d)
+  · exact fun x t h => ⟨d.love x t h,d.kindness x t h⟩
+  · exact fun x t h => ⟨d.hatred x t h,d.anger x t h⟩
+  · intro i j v h link x t e
+    rw [h.1,h.2]
+    exact link x t e
+
+theorem pityAndWelfare (a : Association X) (d : Desire a T)
+    (x : X) (fit : a.suitable x) (kin : a.related x .companion)
+    (pleasant : a.impression x .delight) (t : T)
+    (happiness : d.considers x t (aimsAt .pity))
+    (sorrow : d.considers x t (avoidsWhat .pity)) :
+    d.wants x t (aimsAt .pity) ∧ d.avoids x t (avoidsWhat .pity) := by
+  have love := (kinAndAffection a x fit kin).1 pleasant
+  obtain ⟨w,e⟩ := (revivedDirection a d).1 x t love
+  exact ⟨w happiness,e sorrow⟩
+
+theorem sympathyInAdversity (c : Communication X) (x : X) (usual suffers : Prop)
+    (association : c.misery x → usual) (fancy : usual → c.lively x)
+    (unmoved : ¬suffers) (adversity : c.misery x)
+    (strong weak prospect sharesBoth parallel : Prop)
+    (transfer : c.feels x → strong → prospect) (narrow : c.feels x → weak → ¬prospect)
+    (two : strong → prospect → sharesBoth) (needs : sharesBoth → prospect)
+    (sufficient : sharesBoth → parallel) (necessary : parallel → sharesBoth) :
+    c.feels x ∧ ¬suffers ∧ (strong → sharesBoth ∧ parallel) ∧ (weak → ¬parallel) := by
+  obtain ⟨felt,n,_⟩ := patience _ _ _ _ _ association fancy (c.sympathy x) unmoved adversity
+  exact ⟨felt,n,extendedSympathy _ _ _ _ _ (transfer felt) (narrow felt) two needs sufficient necessary⟩
+
+theorem strongConcern (c : Communication X) (x : X)
+    (strong weak prospect sharesBoth parallel affection : Prop)
+    (transfer : strong → prospect) (narrow : weak → ¬prospect)
+    (two : strong → prospect → sharesBoth) (needs : sharesBoth → prospect)
+    (sufficient : sharesBoth → parallel) (necessary : parallel → sharesBoth)
+    (direction : c.feels x ∧ parallel → affection)
+    (adverse : c.misery x) (great : strong) :
+    c.feels x ∧ sharesBoth ∧ affection := by
+  have present := sufferingBySympathy c x adverse
+  obtain ⟨both,p⟩ := (extendedSympathy _ _ _ _ _ transfer narrow two needs sufficient necessary).1 great
+  exact ⟨present,both,direction ⟨present,p⟩⟩
+
+theorem repeatedComparison (first gain smaller compares pain : Prop)
+    (old : first) (rise : gain) (decline : gain → smaller)
+    (compare : first → smaller → compares) (change : compares → pain) :
+    smaller ∧ compares ∧ pain :=
+  let less := decline rise
+  let h := compare old less
+  ⟨less,h,change h⟩
+
+theorem envyAtADistance (relation compare large envy : X → Prop)
+    (requires : ∀ x, envy x → compare x)
+    (far : ∀ x, large x → ¬relation x)
+    (broken : ∀ x, ¬relation x → ¬compare x) :
+    ∀ x, large x → ¬envy x :=
+  fun x h e => broken x (far x h) (requires x e)
+
+theorem relationsOfPoets (tie compare near envy : X → Prop)
+    (requires : ∀ x, envy x → compare x)
+    (broken : ∀ x, ¬tie x → ¬compare x)
+    (pair : X) (merit : near pair) (different : ¬tie pair) :
+    ¬envy pair ∧ ¬∀ x, near x → envy x := by
+  have h := envyAtADistance tie compare (fun x => ¬tie x) envy requires
+    (fun _ n => n) broken pair different
+  exact ⟨h,fun general => h (general pair merit)⟩
+
+theorem respectAndContempt (a : Association X) (i j : X)
+    (other : a.suitable i) (withSelf : a.suitable j)
+    (his : a.related i .companion) (mine : a.related j .self)
+    (respect contempt : Prop)
+    (mixed : a.occasions i .love → a.occasions j .humility → respect)
+    (mixed' : a.occasions i .hatred → a.occasions j .pride → contempt) :
+    (a.impression i .delight ∧ a.impression j .unease → respect) ∧
+    (a.impression i .unease ∧ a.impression j .delight → contempt) := by
+  obtain ⟨l,h⟩ := kinAndAffection a i other his
+  constructor
+  · rintro ⟨p,q⟩
+    obtain ⟨v,occ,both⟩ := a.transfer j _ _ withSelf mine q
+    exact mixed (l p) ((circuitOfPassions v).2.2.2.mp both ▸ occ)
+  · rintro ⟨p,q⟩
+    obtain ⟨v,occ,both⟩ := a.transfer j _ _ withSelf mine q
+    exact mixed' (h p) ((circuitOfPassions v).1.mp both ▸ occ)
+
+theorem prideInTheComparison (a : Association X) (x : X)
+    (suitable : a.suitable x)
+    (humility : Prop) (comparison : humility → a.occasions x .pride) :
+    humility → a.impression x .delight :=
+  fun h => ((prideAndItsCause a x suitable).mp (comparison h)).2
+
 -- T 3.2.2.24. The actions here are contemplated in the general survey.
 theorem remoteInjustice (remote harmful uneasy vicious : X → Prop)
     (injury : ∀ x, remote x → harmful x)
@@ -640,6 +744,44 @@ theorem publicConcern (remote harmful uneasy vicious : X → Prop)
   obtain ⟨x,h⟩ := instanceOf
   have felt := (remoteInjustice remote harmful uneasy vicious injury sympathy survey x h).1
   exact fun i => unmoved i x (injury x h) felt
+
+theorem judgingOurOwn (c : Communication X)
+    (remote vicious own unjust : X → Prop)
+    (harm : ∀ x, remote x → c.misery x) (survey : ∀ x, c.feels x → vicious x)
+    (extension : (∀ x, remote x → vicious x) → ∀ y, own y → unjust y → vicious y) :
+    ∀ y, own y → unjust y → vicious y :=
+  extension (fun x h => (sympathyAndCensure c remote vicious harm survey x h).2)
+
+theorem theirSentimentOfUs (response vivid participate : X → Prop)
+    (acquire : ∀ x, response x → vivid x)
+    (transfer : ∀ x, vivid x → participate x) :
+    ∀ x, response x → participate x :=
+  fun x h => transfer x (acquire x h)
+
+theorem praiseOfMyConduct (a : Association X) (r : Passage a)
+    (response vivid participate : X → Prop)
+    (acquire : ∀ x, response x → vivid x) (transfer : ∀ x, vivid x → participate x)
+    (y : X) (approval : response y) (fit : a.suitable y)
+    (own : a.related y .self) (pleasure : participate y → a.impression y .delight)
+    (returning : r.turns y .self .companion) :
+    participate y ∧ a.occasions y .pride ∧ r.passes y .pride .love := by
+  have h := theirSentimentOfUs response vivid participate acquire transfer y approval
+  have p := (prideAndItsCause a y fit).mpr ⟨own,pleasure h⟩
+  obtain ⟨q,given,pair⟩ := r.assisted y _ _ p returning
+  exact ⟨h,p,(circuitOfPassions q).2.1.mp pair ▸ given⟩
+
+theorem blameOfMyConduct (a : Association X) (r : Passage a)
+    (response vivid participate : X → Prop)
+    (acquire : ∀ x, response x → vivid x) (transfer : ∀ x, vivid x → participate x)
+    (y : X) (blame : response y) (fit : a.suitable y)
+    (own : a.related y .self) (pain : participate y → a.impression y .unease)
+    (returning : r.turns y .self .companion) :
+    participate y ∧ a.occasions y .humility ∧ r.passes y .humility .hatred := by
+  have h := theirSentimentOfUs response vivid participate acquire transfer y blame
+  obtain ⟨p,t,both⟩ := a.transfer y .self .unease fit own (pain h)
+  have u : a.occasions y .humility := (circuitOfPassions p).2.2.2.mp both ▸ t
+  obtain ⟨q,given,pair⟩ := r.assisted y _ _ u returning
+  exact ⟨h,u,(circuitOfPassions q).2.2.1.mp pair ▸ given⟩
 
 -- EPM App. III.3,6. The scope of the judgment of utility is the scheme.
 theorem inheritance (application harms : X → Prop) (advantageous : Prop)

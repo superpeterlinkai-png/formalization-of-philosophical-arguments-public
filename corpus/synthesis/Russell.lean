@@ -711,4 +711,151 @@ theorem variationOfDomain : peanoAt Nat ∧ ¬ peanoAt (Fin 9) := by
   exact ⟨(arithmeticExactly _).mpr (existenceNeeded differentWorlds.1),
     fun h => differentWorlds.2 (cancellation ((arithmeticExactly _).mp h))⟩
 
+variable {Ξ sctx : List Tier}
+
+structure Abstraction (V : Tier → Type) (args fixed : List Tier) where
+  body : TypedFormula V (args ++ fixed)
+
+def together : {Γ : List Tier} → Change V Γ Δ → Change V Ξ Δ → Change V (Γ ++ Ξ) Δ
+  | [], _, τ, _, i => τ i
+  | _::_, σ, _, _, .here => σ .here
+  | _::_, σ, τ, _, .past i => together (fun j => σ (.past j)) τ i
+
+def joinValues : {Γ : List Tier} → Env V Γ → Env V Ξ → Env V (Γ ++ Ξ)
+  | [], _, ν, _, i => ν _ i
+  | _::_, μ, _, _, .here => μ _ .here
+  | _::_, μ, ν, _, .past i => joinValues (fun _ j => μ _ (.past j)) ν _ i
+
+theorem valuesInOrder (σ : Change V Γ Δ) (τ : Change V Ξ Δ) (ρ : Env V Δ) :
+    substituteEnv (together σ τ) ρ =
+      joinValues (substituteEnv σ ρ) (substituteEnv τ ρ) := by
+  induction Γ with
+  | nil => rfl
+  | cons s g ih =>
+    funext t i
+    cases i with
+    | here => rfl
+    | past k => exact congrFun (congrFun (ih (fun j => σ (.past j))) t) k
+
+def insertBody (f : Abstraction V Γ Ξ) (σ : Change V Γ Δ) (τ : Change V Ξ Δ) :=
+  substTypedFormula (together σ τ) f.body
+
+theorem applicationOfBody (f : Abstraction V Γ Ξ) (σ : Change V Γ Δ) (τ : Change V Ξ Δ)
+    (ρ : Env V Δ) :
+    satisfied Z ρ (insertBody f σ τ) ↔
+    satisfied Z (joinValues (substituteEnv σ ρ) (substituteEnv τ ρ)) f.body := by
+  rw [insertBody,substitutionLaw,valuesInOrder]
+
+theorem bodyInScope (f : Abstraction V Γ Ξ) (σ : Change V Γ Δ) (τ : Change V Ξ Δ)
+    (θ : Change V Δ sctx) (ρ : Env V sctx) :
+    satisfied Z ρ (substTypedFormula θ (insertBody f σ τ)) ↔
+      satisfied Z ρ (insertBody f (fun i => replaceArg θ (σ i))
+        (fun i => replaceArg θ (τ i))) := by
+  rw [substitutionLaw,applicationOfBody,applicationOfBody]
+  have comp : ∀ {g} (u : Change V g Δ), substituteEnv u (substituteEnv θ ρ) = substituteEnv (fun i => replaceArg θ (u i)) ρ := by
+    intro g u
+    funext a i
+    exact (argumentMeaning θ ρ (u i)).symm
+  rw [comp σ,comp τ]
+
+def oneArg (x : Argument V Δ .object) : Change V [.object] Δ
+  | _,.here => x
+
+def keepPositions : Change V Γ Γ := fun i => .var i
+
+def atObject (f : Abstraction V [.object] Γ) (x : Argument V Γ .object) :=
+  insertBody f (oneArg x) keepPositions
+
+theorem bodyAtObject (f : Abstraction V [.object] Γ) (x : Argument V Γ .object) (ρ : Env V Γ) :
+    satisfied Z ρ (atObject f x) ↔ satisfied Z (extendEnv ρ (assign ρ x)) f.body := by
+  rw [atObject,applicationOfBody]
+  have eq : joinValues (substituteEnv (oneArg x) ρ) (substituteEnv keepPositions ρ) =
+      extendEnv ρ (assign ρ x) := by
+    funext t i
+    cases i <;> rfl
+  rw [eq]
+
+def allRequired (g : V (.predicate [predSlot])) : Abstraction V [.object] [] :=
+  ⟨.all predSlot (.disj
+    (.neg (.atom [predSlot] (.value g) (fun i => by
+      obtain ⟨i,h⟩ := i
+      cases i with
+      | zero => exact .var .here
+      | succ i => exact nomatch Nat.not_lt_zero i (Nat.lt_of_succ_lt_succ h))))
+    (instanceAt (.var .here) (.var (.past .here))))⟩
+
+def required (g : V (.predicate [predSlot])) (d : V predSlot) :=
+  Z [predSlot] g (fun i => by
+    obtain ⟨i,h⟩ := i
+    cases i with
+    | zero => exact d
+    | succ i => exact nomatch Nat.not_lt_zero i (Nat.lt_of_succ_lt_succ h))
+
+theorem qualitiesOfAGeneral (g : V (.predicate [predSlot])) (x : V .object) (ρ : Env V []) :
+    satisfied Z ρ (atObject (allRequired g) (.value x)) ↔
+      ∀ d, required Z g d → unaryVal Z d x := by
+  rw [bodyAtObject]
+  apply forall_congr'
+  intro d
+  rw [satisfied, satisfied, unaryMeaning]
+  have e : satisfied Z (extendEnv (extendEnv ρ x) d)
+      (.atom [predSlot] (.value g) (fun i => by
+        obtain ⟨i,h⟩ := i
+        cases i with
+        | zero => exact .var .here
+        | succ i => exact nomatch Nat.not_lt_zero i (Nat.lt_of_succ_lt_succ h))) ↔
+      required Z g d := by
+    rw [satisfied,required]
+    apply iff_of_eq
+    apply congrArg (Z [predSlot] g)
+    funext i
+    obtain ⟨i,h⟩ := i
+    cases i with
+    | zero => rfl
+    | succ i => cases Nat.not_lt_zero i (Nat.lt_of_succ_lt_succ h)
+  change (¬ _ ∨ unaryVal Z d x) ↔ _
+  rw [Classical.or_iff_not_imp_left]
+  exact imp_congr ((Classical.not_not).trans e) Iff.rfl
+
+theorem onePredicateForAll (red : Reducible (unaryVal Z))
+    (g : V (.predicate [predSlot])) (ρ : Env V []) :
+    ∃ d, ∀ x, satisfied Z ρ (instanceAt (.value d) (.value x)) ↔
+      satisfied Z ρ (atObject (allRequired g) (.value x)) := by
+  obtain ⟨d,h⟩ := red (fun x => ∀ p, required Z g p → unaryVal Z p x)
+  exact ⟨d,fun x => (unaryMeaning Z _ _ ρ).trans
+    ((h x).trans (qualitiesOfAGeneral Z g x ρ).symm)⟩
+
+def binaryValue (f : Abstraction V [.object,.object] []) (ρ : Env V []) (x y : V .object) :=
+  satisfied Z (extendEnv (extendEnv ρ y) x) f.body
+
+theorem pairInOrder (f : Abstraction V [.object,.object] []) (x y : V .object) (ρ : Env V []) :
+    satisfied Z ρ (insertBody f (twoNames x y) keepPositions) ↔ binaryValue Z f ρ x y := by
+  rw [applicationOfBody]
+  have e : joinValues (substituteEnv (twoNames x y) ρ) (substituteEnv keepPositions ρ) =
+      extendEnv (extendEnv ρ y) x := by
+    funext t i
+    cases i with
+    | here => rfl
+    | past i => cases i <;> rfl
+  exact iff_of_eq (congrArg (fun μ => satisfied Z μ f.body) e)
+
+theorem relationOfBody {D : Type} (eval : D → V .object → V .object → Prop)
+    (red : ∀ H, ∃ d, representsRel eval H d)
+    (f : Abstraction V [.object,.object] []) (x y : V .object) (ρ : Env V []) :
+    satisfied Z ρ (insertBody f (twoNames x y) keepPositions) ↔
+      ∃ d, representsRel eval (binaryValue Z f ρ) d ∧ eval d x y :=
+  (pairInOrder Z f x y ρ).trans (relationExtension eval red _ x y)
+
+theorem judgementWithReplacement (red : Reducible (unaryVal Z))
+    (g : V (.predicate [predSlot])) (ρ : Env V []) (P : V predSlot → Prop)
+    (unchanged : ∀ d e, (∀ x, unaryVal Z d x ↔ unaryVal Z e x) → (P d ↔ P e)) :
+    ∃ d, (∀ x, unaryVal Z d x ↔ satisfied Z ρ (atObject (allRequired g) (.value x))) ∧
+      (ClassPred (unaryVal Z) P (fun x => satisfied Z ρ (atObject (allRequired g) (.value x))) ↔ P d) := by
+  obtain ⟨d,h⟩ := onePredicateForAll Z red g ρ
+  have e : ∀ x, unaryVal Z d x ↔ satisfied Z ρ (atObject (allRequired g) (.value x)) :=
+    fun x => (unaryMeaning Z (.value d) (.value x) ρ).symm.trans (h x)
+  refine ⟨d,e,?_⟩
+  rw [← (funext fun x => propext (e x))]
+  exact (derivedExtension (unaryVal Z) P).mp unchanged d
+
 end Synthesis.Russell

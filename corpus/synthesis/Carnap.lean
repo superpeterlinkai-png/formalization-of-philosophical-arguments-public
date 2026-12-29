@@ -644,6 +644,87 @@ theorem constantAssignment {F : Type} (z : Choice v) (observed : T × Space → 
       obtain ⟨a,b⟩ := good x ⟨x,seen,Journey.same x⟩
       exact same _ _ a seen (lineBack b)
 
+def agreesAlong {F : Type} (z : Choice v) (colour : T × Space → F) :=
+  ∀ x y, seenSpot (placed v z) x → seenSpot (placed v z) y →
+      Journey z.curves x y → colour x = colour y
+
+def anchored (z : Choice v) :=
+  ∀ w, z.curves w → ∃ t, seenSpot (placed v z) (t,w t)
+
+def marksEveryPoint {F : Type} (z : Choice v) (f paint : T × Space → F) :=
+  steady paint z.curves ∧ (∀ x, seenSpot (placed v z) x → paint x = f x) ∧
+    ∀ w, z.curves w → ∀ t u, seenSpot (placed v z) (t,w t) →
+      ¬ seenSpot (placed v z) (u,w u) → fill (placed v z) z.curves (u,w u) ∧
+        ¬inFront (placed v z) inside (u,w u) ∧ paint (u,w u) = f (t,w t)
+
+theorem hiddenColour {F : Type} (z : Choice v) (ok : permits v inside dim z)
+    (anchor : anchored v z) (f : T × Space → F) :
+    (∃ paint, marksEveryPoint v inside z f paint) ↔ agreesAlong v z f := by
+  have eq := constantAssignment v z f anchor
+  constructor
+  · rintro ⟨paint,steadyOn,same,_⟩
+    exact eq.mp ⟨paint,steadyOn,same⟩
+  · intro hits
+    obtain ⟨paint,fixed,same⟩ := eq.mpr hits
+    refine ⟨paint,fixed,same,?_⟩
+    intro w line t u seen miss
+    have cover := (leastFill (placed v z) z.curves).1 w line
+    have free := ((hiddenRecomputed v inside dim z).mp ok).2
+    obtain ⟨_,slot,front,c⟩ := lineColours (placed v z) inside w cover free paint
+      (fixed w line) seen miss
+    exact ⟨slot,front,c.trans (same _ seen)⟩
+
+theorem fixedOnFill {F : Type} (z : Choice v) (anchor : anchored v z)
+    (f a b : T × Space → F)
+    (left : marksEveryPoint v inside z f a) (right : marksEveryPoint v inside z f b) :
+    ∀ x, fill (placed v z) z.curves x → a x = b x := by
+  rintro ⟨u,s⟩ ⟨⟨w,line,h⟩,miss⟩
+  change w u = s at h
+  subst s
+  obtain ⟨t,seen⟩ := anchor w line
+  exact (left.2.2 w line t u seen miss).2.2.trans
+    (right.2.2 w line t u seen miss).2.2.symm
+
+def colourTest (b : Survey v) {F : Type} (f : Choice v → T × Space → F)
+    (test : b.Test .colour) :=
+  ∀ z, b.meets .colour test z ↔ ∃ paint, marksEveryPoint v inside z (f z) paint
+
+theorem retainSteady {F : Type} (b : Survey v) (f : Choice v → T × Space → F)
+    (test : b.Test .colour) (meaning : colourTest v inside b f test)
+    (z : Choice v) (ok : permits v inside dim z) (anchor : anchored v z)
+    (same : agreesAlong v z (f z)) (ls : List (Choice v)) :
+    ∃ y ∈ z::ls, permits v inside dim y ∧
+      (∀ x ∈ ls, permits v inside dim x → ¬improves v b x y) ∧
+      (∃ paint, marksEveryPoint v inside y (f y) paint) ∧
+      ∀ x a r, linkedAt v z x a r → linkedAt v y x a r := by
+  obtain ⟨y,m,hy,inc,best⟩ := keepImprovements v inside dim b z ok ls
+  have h := (meaning z).mpr ((hiddenColour v inside dim z ok anchor (f z)).mpr same)
+  exact ⟨y,m,hy,best,(meaning y).mp (inc.2 _ _ h),inc.1⟩
+
+theorem opposedRequirements {F : Type} (b : Survey v) (f : Choice v → T × Space → F)
+    (test : b.Test .colour) (meaning : colourTest v inside b f test)
+    (x y : Choice v) (hx : permits v inside dim x) (hy : permits v inside dim y)
+    (ax : anchored v x) (ay : anchored v y)
+    (same : agreesAlong v x (f x)) (diff : ¬agreesAlong v y (f y))
+    (i : Aim) (j : b.Test i) (gain : b.meets i j y) (missing : ¬b.meets i j x) :
+    ¬improves v b x y ∧ ¬improves v b y x := by
+  have a := (meaning x).trans (hiddenColour v inside dim x hx ax (f x))
+  have c := (meaning y).trans (hiddenColour v inside dim y hy ay (f y))
+  exact noTradeOff v b .colour i test j (a.mpr same) (fun h => diff (c.mp h)) gain missing
+
+theorem bendAndDirection (b : Survey v) (x y : Choice v)
+    (curve : b.Test .bend) (angle : b.Test .inclination)
+    (straighter : b.meets .bend curve x) (bent : ¬b.meets .bend curve y)
+    (upright : b.meets .inclination angle y) (tilted : ¬b.meets .inclination angle x) :
+    (∀ z ∈ [x,y], ¬improves v b z x) ∧ (∀ z ∈ [x,y], ¬improves v b z y) := by
+  obtain ⟨a,c⟩ := noTradeOff v b .bend .inclination curve angle straighter bent upright tilted
+  have stop : ∀ z, ¬ improves v b z z := fun _ h => h.2 h.1
+  constructor <;> intro z hz <;> simp at hz <;> rcases hz with rfl|rfl
+  · exact stop _
+  · exact c
+  · exact a
+  · exact stop _
+
 end World
 
 theorem identifyingTheBasis (p : Rel E) (fund : ClassOf (Rel E))
@@ -1068,6 +1149,152 @@ theorem molecularPacket {ls : List L} (built : InChain obs ready (Licensed val p
   have h := groupResults val (i::rs) step
     (fun a ha => moleculeInChain val poss built a (old a ha)) can (fun j hj => (allowed j hj).2)
   exact ⟨.add built fresh new step old can,h.2.2⟩
+
+theorem witnessInPacket (models : X → Prop)
+    {ls : List L} (built : InChain obs ready (Licensed val (eligible models val)) ls)
+    (i : TestPair L) (rs : List (TestPair L)) (p : L) (fresh : ¬obs p) (new : p ∉ ls)
+    (old : ∀ a, (packet (i::rs)).prior a → obs a ∨ a ∈ ls)
+    (can : ∀ a, (packet (i::rs)).tests a → ready a)
+    (allowed : ∀ j ∈ i::rs, eligible models val j ∧ ∀ x,
+      (val j.a x → val j.b x → val p x) ∧ (val j.c x → val j.d x → ¬val p x)) :
+    InChain obs ready (Licensed val (eligible models val)) (p::ls) ∧
+    ∃ x, models x ∧ ∀ q, reductions (posTest val (i::rs)) (negTest val (i::rs)) q →
+      (val p x ↔ q x) := by
+  obtain ⟨next,range⟩ := molecularPacket val (eligible models val) built i rs p fresh new old can allowed
+  have head : i ∈ i::rs := by simp
+  obtain ⟨x,m,pos⟩ := (possiblePair models val i).mp (allowed i head).1
+  exact ⟨next,x,m,(range x).2.mp (pos.imp (fun h => ⟨i,head,h⟩) (fun h => ⟨i,head,h⟩))⟩
+
+abbrev Tuple (X : Type) (n : Nat) := Fin n → X
+abbrev Interpretation (X : Type) (arity : L → Nat) :=
+  ∀ p, Tuple X (arity p + 1) → Prop
+
+structure Occurrence (X : Type) (arity : L → Nat) (n : Nat) where
+  name : L
+  terms : Fin (arity name + 1) → X ⊕ Fin n
+
+variable {arity : L → Nat} {n : Nat}
+def atomValue (V : Interpretation X arity) (a : Tuple X n)
+    (o : Occurrence X arity n) := V o.name (fun i => Sum.rec id a (o.terms i))
+
+def fixFirst (p : L) (arity : L → Nat) (_two : arity p = 1)
+    (c : X) : Occurrence X arity 1 where
+  name := p
+  terms i := if i.val = 0 then .inl c else .inr 0
+
+theorem fixedFirstArgument (V : Interpretation X arity) (p : L)
+    (two : arity p = 1) (c x : X) :
+    atomValue V (fun _ => x) (fixFirst p arity two c) ↔
+      V p (fun i => if i.val = 0 then c else x) := by
+  unfold atomValue
+  apply iff_of_eq
+  apply congrArg (V p)
+  funext i
+  change Sum.rec (motive := fun _ => X) id (fun _ => x) (if i.val = 0 then .inl c else .inr (0 : Fin 1)) = _
+  split <;> rfl
+
+theorem mixedMolecule (V : Interpretation X arity) (a : Tuple X n)
+    (f : Molecular (Occurrence X arity n)) :
+    (succeeds (atomValue V a) (rowsFor f true) ↔ meaning (atomValue V a) f) ∧
+    (succeeds (atomValue V a) (rowsFor f false) ↔ ¬meaning (atomValue V a) f) :=
+  molecularForms _ _
+
+inductive General (X : Type) (arity : L → Nat) : Nat → Type where
+  | matrix {n} (f : Molecular (Occurrence X arity n)) : General X arity n
+  | neg {n} (f : General X arity n) : General X arity n
+  | both {n} (f g : General X arity n) : General X arity n
+  | all {n} (f : General X arity (n+1)) : General X arity n
+  | some {n} (f : General X arity (n+1)) : General X arity n
+
+def readGeneral (V : Interpretation X arity) :
+    {n : Nat} → Tuple X n → General X arity n → Prop
+  | _, a, .matrix f => meaning (atomValue V a) f
+  | _, a, .neg f => ¬readGeneral V a f
+  | _, a, .both f g => readGeneral V a f ∧ readGeneral V a g
+  | _, a, .all f => ∀ x, readGeneral V (Fin.cases x a) f
+  | _, a, .some f => ∃ x, readGeneral V (Fin.cases x a) f
+
+theorem quantifiedMatrix (V : Interpretation X arity) (a : Tuple X n)
+    (f : Molecular (Occurrence X arity (n+1))) :
+    (readGeneral V a (.some (.matrix f)) ↔
+      ∃ x, succeeds (atomValue V (Fin.cases x a)) (rowsFor f true)) ∧
+    (¬ readGeneral V a (.all (.matrix f)) ↔
+      ∃ x, succeeds (atomValue V (Fin.cases x a)) (rowsFor f false)) := by
+  simp only [readGeneral,(mixedMolecule V _ f).1,(mixedMolecule V _ f).2]
+  exact ⟨trivial,Classical.not_forall⟩
+
+def descriptive : {n : Nat} → General X arity n → List L
+  | _, .matrix f => (namesIn f).map Occurrence.name
+  | _, .neg f => descriptive f
+  | _, .both f g => descriptive f ++ descriptive g
+  | _, .all f => descriptive f
+  | _, .some f => descriptive f
+
+theorem moleculeAgreement (V W : Interpretation X arity) (a : Tuple X n)
+    (f : Molecular (Occurrence X arity n))
+    (same : ∀ p ∈ descriptive (.matrix f), V p = W p) :
+    meaning (atomValue V a) f ↔ meaning (atomValue W a) f := by
+  induction f with
+  | atom x =>
+    have eq := same x.name (by simp [descriptive,namesIn])
+    simp only [meaning,atomValue,eq]
+  | neg f ih => exact not_congr (ih same)
+  | both f g i j =>
+    simp only [descriptive,namesIn,List.map_append] at same
+    exact and_congr (i fun p h => same p (eitherRow.mpr (.inl h)))
+      (j fun p h => same p (eitherRow.mpr (.inr h)))
+
+theorem generalAgreement (V W : Interpretation X arity) (a : Tuple X n)
+    (f : General X arity n)
+    (same : ∀ p ∈ descriptive f, V p = W p) :
+    readGeneral V a f ↔ readGeneral W a f := by
+  induction f with
+  | matrix f => exact moleculeAgreement V W a f same
+  | neg f ih => exact not_congr (ih a same)
+  | both f g i j =>
+    exact and_congr (i a (fun p h => same p (eitherRow.mpr (.inl h))))
+      (j a (fun p h => same p (eitherRow.mpr (.inr h))))
+  | all f ih => exact forall_congr' (fun x => ih (Fin.cases x a) same)
+  | some f ih => exact exists_congr (fun x => ih (Fin.cases x a) same)
+
+inductive DefinedIn (base : L → Prop) (V W : Interpretation X arity) : List L → Prop where
+  | nil : DefinedIn base V W []
+  | add {p ls} (f : General X arity (arity p + 1)) :
+      DefinedIn base V W ls → p ∉ ls → ¬base p →
+      (∀ q ∈ descriptive f, base q ∨ q ∈ ls) →
+      (∀ a, V p a ↔ readGeneral V a f) → (∀ a, W p a ↔ readGeneral W a f) →
+      DefinedIn base V W (p::ls)
+
+theorem definitionChain {V W : Interpretation X arity} {ls : List L}
+    (chain : DefinedIn obs V W ls) (agree : ∀ p, obs p → V p = W p) :
+    ∀ p, obs p ∨ p ∈ ls → V p = W p := by
+  induction chain with
+  | nil => exact fun p h => agree p (h.resolve_right (by simp))
+  | @add p ls f _ _ _ prev v w ih =>
+    intro q h
+    rcases h with known|more
+    · exact agree q known
+    rcases List.mem_cons.mp more with rfl|rest
+    · exact funext fun a => propext ((v a).trans
+        ((generalAgreement V W a f fun x hx => ih x (prev x hx)).trans (w a).symm))
+    · exact ih q (.inr rest)
+
+theorem fullInstances (p : X → Prop) :
+    (¬ (∀ x, p x) ↔ ∃ x, ¬p x) ∧ (¬ (∀ x, ¬p x) ↔ ∃ x, p x) :=
+  ⟨Classical.not_forall,by simp⟩
+
+theorem outsideTheList (more : ∀ s : List X, ∃ x, x ∉ s) (s : List X) :
+    (∃ p : X → Prop, (∀ x ∈ s, p x) ∧ ¬∀ x, p x) ∧
+    (∃ q : X → Prop, (∀ x ∈ s, ¬q x) ∧ ∃ x, q x) := by
+  obtain ⟨x,h⟩ := more s
+  exact ⟨⟨fun a => a ∈ s,fun _ k => k,(fullInstances _).1.mpr ⟨x,h⟩⟩,
+    ⟨fun a => a ∉ s,fun _ k n => n k,x,h⟩⟩
+
+theorem noFiniteDecision (more : ∀ s : List X, ∃ x, x ∉ s) (s : List X) :
+    ¬(∀ p : X → Prop, (∀ x ∈ s, p x) → ∀ x, p x) ∧
+    ¬(∀ q : X → Prop, (∀ x ∈ s, ¬q x) → ¬∃ x, q x) := by
+  obtain ⟨⟨p,h,n⟩,⟨q,g,y⟩⟩ := outsideTheList more s
+  exact ⟨fun a => n (a p h),fun b => b q g y⟩
 
 theorem colourElimination (context : (Rel E → Prop) → Prop) :
     context (fun r => dim 3 (colourGraph mode c r five)) ↔

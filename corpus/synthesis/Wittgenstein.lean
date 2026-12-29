@@ -552,4 +552,68 @@ theorem patches {L T : Type} (marks contact : L → Prop) (shape : (L → Prop) 
   rw [eq]
   exact ⟨rfl,Iff.rfl⟩
 
+theorem errorInTheSupposition {removed criterion : Prop} {T : Type}
+    (taken correct : T → Prop) (need : removed → criterion)
+    (opens : removed ∧ criterion → ∃ t, taken t ∧ ¬ correct t) :
+    removed → criterion ∧ ¬∀ t, taken t → correct t := by
+  intro h
+  obtain ⟨c,e⟩ := identityAfterRemoval need opens h
+  exact ⟨c,apparentUnderstanding taken correct e⟩
+
+theorem showingAndNaming {W : Type} (w : W) (invent understood naming grammar : W → Prop)
+    (new : invent w) (fails : ¬understood w) (place : ∀ x, naming x → grammar x)
+    {showing prior : Prop} (before : showing → prior) :
+    (naming w ∧ showing → grammar w ∧ prior) ∧ ¬(¬ grammar w ∧ naming w) ∧
+    ¬(¬prior ∧ showing) := by
+  have g := (preparedUse w invent understood naming grammar new fails place).2
+  exact ⟨fun h => ⟨g h.1,before h.2⟩,privateShowing g,privateShowing before⟩
+
+theorem redPatch {L T : Type} (spot : L → Hue) (letters : L → Sign)
+    (shape : (L → Prop) → T) (inferFrom : T → Prop) (matchSheet : fits letters spot) :
+    shape (fun i => letters i = .R) = shape (fun i => spot i = .red) ∧
+    (inferFrom (shape (fun i => letters i = .R)) ↔ inferFrom (shape (fun i => spot i = .red))) := by
+  apply patches
+  intro i
+  rw [(tableInUse spot letters).mp matchSheet]
+  change writeSign (spot i) = .R ↔ spot i = .red
+  cases spot i <;> simp [writeSign]
+
+theorem conditionOnImagining {P : Type} (imagine felt : P → Prop) :
+    (∀ p, imagine p → felt p) ↔ ¬ ∃ p, imagine p ∧ ¬ felt p :=
+  diaryCheck imagine felt
+
+theorem lastMove {knowsGame readsMate : Prop}
+    (need : readsMate → knowsGame) (unfamiliar : ¬ knowsGame) :
+    ¬ readsMate := fun h => privateShowing need ⟨unfamiliar,h⟩
+
+def series151 (n : Nat) := (n+1)*(n+2)-1
+
+theorem nextDifference (n : Nat) :
+    series151 (n+1) = series151 n + repeatOp teacher (n+2) 0 := by
+  rw [ordinarySeries]
+  unfold series151
+  simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one, Nat.mul_two]
+  have pos : 0 ≤ n*n := Nat.zero_le (n*n)
+  omega
+
+def byDifferences : Nat → Nat
+  | 0 => 1
+  | n+1 => byDifferences n + repeatOp teacher (n+2) 0
+
+theorem throughTen :
+    (∀ n, byDifferences n = series151 n) ∧
+    byDifferences 4 = 29 ∧ byDifferences 9 = 109 := by
+  have eq : ∀ n, byDifferences n = series151 n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [byDifferences,ih,nextDifference]
+  exact ⟨eq,by rw [eq]; rfl,by rw [eq]; rfl⟩
+
+theorem seemingToGoOn {I : Type} (feels carriedOut : I → Prop)
+    (again : ∃ i, feels i) (never : ∀ i, feels i → ¬ carriedOut i) :
+    ¬∀ i, feels i → carriedOut i := by
+  obtain ⟨i,h⟩ := again
+  exact apparentUnderstanding feels carriedOut ⟨i,h,never i h⟩
+
 end Synthesis.Wittgenstein

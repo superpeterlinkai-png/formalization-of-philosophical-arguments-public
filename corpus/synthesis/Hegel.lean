@@ -541,6 +541,53 @@ theorem publicProcedure (known openCourt confidence law application facts : Prop
     law ∧ application ∧ (confidence → facts) :=
   ⟨text k,access o,judges⟩
 
+theorem civilReparation (damage replaceable lost due value : Prop)
+    (redress : damage → replaceable → due)
+    (substitution : due → lost → value) :
+    damage ∧ replaceable ∧ lost → due ∧ value :=
+  fun h => ⟨redress h.1 h.2.1,substitution (redress h.1 h.2.1) h.2.2⟩
+
+theorem damageAndOffence (f : j.first offence) (r : j.againstRight offence)
+    (c : j.cancels reply offence) (damage replaceable lost due value : Prop)
+    (redress : damage → replaceable → due) (substitution : due → lost → value)
+    (also : damage ∧ replaceable ∧ lost) :
+    (due ∧ value) ∧ j.restored offence ∧ j.equivalent offence reply := by
+  have legal := restorationOfRight j offence reply f r c
+  exact ⟨civilReparation damage replaceable lost due value redress substitution also,legal.2⟩
+
+theorem attemptBeforeSuit (proceed forum trySettlement : Prop)
+    (obligation : proceed → forum ∧ trySettlement) :
+    (¬ forum ∨ ¬ trySettlement) → ¬ proceed :=
+  fun n h => n.elim (fun a => a (obligation h).1) (fun b => b (obligation h).2)
+
+theorem confidenceInFinders (known openCourt confidence law application facts : Prop)
+    (text : known → law) (access : openCourt → application)
+    (judges : confidence → facts) (k : known) (o : openCourt) (trust : confidence)
+    (fact : hearing.found offence) (kind : hearing.qualified offence) :
+    hearing.evidence offence ∧ law ∧ application ∧ facts ∧
+      (¬ hearing.applyLaw offence → ¬ hearing.decision offence) := by
+  obtain ⟨l,a,b⟩ := publicProcedure known openCourt confidence law application facts
+    text access judges k o
+  obtain ⟨e,_,need⟩ := findingTheCase offence hearing fact kind
+  exact ⟨e,l,a,b trust,need⟩
+
+theorem sentenceInCourt (fact : hearing.found offence) (kind : hearing.qualified offence)
+    (f : j.first offence) (r : j.againstRight offence) (c : j.cancels reply offence)
+    (court privateAct punishment : Act → Prop)
+    (impartial : ∀ a, court a → ¬ privateAct a)
+    (penalty : ∀ a b, j.restored a → j.cancels b a → court b → punishment b)
+    (judge : hearing.ready offence → hearing.applyLaw offence → court reply)
+    (applyNow : hearing.applyLaw offence)
+    (within decided : Nat → Prop) (a : within 40) (b : within 39)
+    (amount : punishment reply → ∃ n, decided n)
+    (bounds : ∀ n, decided n → within n)
+    (one : ∀ u v, decided u → decided v → u = v) :
+    j.equivalent offence reply ∧ ¬ privateAct reply ∧
+      ∃ n, decided n ∧ within n ∧ ¬ ∀ m, within m → decided m := by
+  obtain ⟨_,p,notPrivate,measure⟩ := caseUnderLaw j offence reply hearing fact kind
+    f r c court privateAct punishment impartial penalty judge applyNow
+  exact ⟨measure,notPrivate,definiteSentence within decided a b (amount p) bounds one⟩
+
 -- §§158, 175, 177. Recognition at majority concerns standing and
 -- capacity. Ownership by contract requires its own determinations.
 structure Family (A : Type) where
@@ -699,6 +746,39 @@ theorem legislativeMoments (whole finalAct advice estates aware legislative : Pr
     (¬aware ∨ ¬legislative → ¬whole) := by
   exact ⟨fun h => ⟨(assembly h).1,(assembly h).2.1,both (assembly h).2.2⟩,
     fun lost h => mediatingEstates aware legislative estates both lost (assembly h).2.2⟩
+
+theorem responsibilityInLegislation (whole finalAct advice estates aware legislative : Prop)
+    (assembly : whole → finalAct ∧ advice ∧ estates)
+    (both : estates → aware ∧ legislative)
+    (advises grounds answerable : Office → Prop)
+    (council : advice → ∃ a, advises a)
+    (presents : ∀ a, advises a → grounds a)
+    (account : ∀ a, advises a → grounds a → answerable a)
+    (exempt : ∀ x, king.last x → ¬ answerable x)
+    (w : whole) :
+    aware ∧ legislative ∧ finalAct ∧
+    ∃ x a, king.last x ∧ king.birth x ∧ grounds a ∧ answerable a ∧ x ≠ a := by
+  obtain ⟨f,v,i,g⟩ :=
+    (legislativeMoments whole finalAct advice estates aware legislative assembly both).1 w
+  exact ⟨i,g,f,groundsAndDecision king advises grounds answerable (council v)
+    presents account exempt⟩
+
+theorem remediesForAbuse (hierarchy responsible localRights fromAbove fromBelow : Prop)
+    (order : hierarchy ∧ responsible → fromAbove)
+    (voice : localRights → fromBelow) :
+    hierarchy ∧ responsible ∧ localRights → fromAbove ∧ fromBelow :=
+  fun h => ⟨order ⟨h.1,h.2.1⟩,voice h.2.2⟩
+
+theorem theMiddleEstate (hierarchy responsible localRights fromAbove fromBelow : Prop)
+    (order : hierarchy ∧ responsible → fromAbove) (voice : localRights → fromBelow)
+    (sovereignty isolated arbitrary : Prop)
+    (restrain : sovereignty ∧ localRights → ¬ isolated ∧ ¬ arbitrary) :
+    hierarchy ∧ responsible ∧ localRights ∧ sovereignty →
+    fromAbove ∧ fromBelow ∧ ¬ isolated ∧ ¬ arbitrary := by
+  rintro ⟨h,r,l,s⟩
+  obtain ⟨a,b⟩ := remediesForAbuse hierarchy responsible localRights fromAbove
+    fromBelow order voice ⟨h,r,l⟩
+  exact ⟨a,b,restrain ⟨s,l⟩⟩
 
 -- Phenomenology §§788, 798, 805 and Science of Logic, GW 11:33.
 -- The argument tracks a content through changes of form.
@@ -931,6 +1011,125 @@ theorem recoveryBegun {O : Type} (affected persists hampers : O → Prop)
     beginning ∧ overcome ∧ succumb := by
   have disease := (fixedActivity affected persists hampers ill blocks condition w).1
   exact ⟨response disease sign,finite disease⟩
+
+theorem formInMatter (heat dissolution immanent shape spatial : Prop)
+    (undo : heat → dissolution) (total : dissolution → immanent)
+    (immediate : immanent → shape) (together : shape → spatial) :
+    heat → immanent ∧ shape ∧ spatial := by
+  intro h
+  have f := total (undo h)
+  exact ⟨f,immediate f,together (immediate f)⟩
+
+theorem heatAndShape {Body : Type}
+    (negated restored alternating sounding realLoss heat expands : Body → Prop)
+    (elastic : ∀ x, negated x → restored x)
+    (vibration : ∀ x, negated x → restored x → alternating x)
+    (tone : ∀ x, alternating x → sounding x)
+    (transition : ∀ x, alternating x → realLoss x)
+    (warmth : ∀ x, realLoss x → heat x)
+    (space : ∀ x, heat x → expands x) (x : Body) (h : negated x)
+    (dissolution immanent shape spatial : Prop)
+    (undo : heat x → dissolution) (total : dissolution → immanent)
+    (immediate : immanent → shape) (together : shape → spatial) :
+    sounding x ∧ expands x ∧ immanent ∧ shape ∧ spatial := by
+  obtain ⟨s,w,e⟩ := heatInSound negated restored alternating sounding realLoss heat expands
+    elastic vibration tone transition warmth space x h
+  exact ⟨s,e,formInMatter (heat x) dissolution immanent shape spatial
+    undo total immediate together w⟩
+
+inductive OrganicMoment where | sensibility | irritability | reproduction
+inductive OrganicSystem where | nerves | blood | digestion
+
+def realised : OrganicMoment → OrganicSystem
+  | .sensibility => .nerves
+  | .irritability => .blood
+  | .reproduction => .digestion
+
+theorem systemsInEachPart {O : Type} (member : O → Prop)
+    (linked : O → OrganicSystem → Prop)
+    (penetration : ∀ x, member x → ∀ m, linked x (realised m)) :
+    ∀ x, member x → ∀ s, linked x s := by
+  intro x h s
+  cases s with
+  | nerves => exact penetration x h .sensibility
+  | blood => exact penetration x h .irritability
+  | digestion => exact penetration x h .reproduction
+
+theorem organInIllness {O : Type} (member : O → Prop)
+    (linked : O → OrganicSystem → Prop)
+    (penetration : ∀ x, member x → ∀ m, linked x (realised m))
+    (affected persists hampers : O → Prop) (ill : Prop)
+    (blocks : ∀ x, affected x → persists x → hampers x)
+    (condition : (∃ x, affected x ∧ persists x ∧ hampers x) → ill)
+    (w : ∃ x, member x ∧ affected x ∧ persists x) :
+    ill ∧ ∃ x, (∀ s, linked x s) ∧ hampers x := by
+  obtain ⟨x,m,a,p⟩ := w
+  have disease := (fixedActivity affected persists hampers ill blocks condition ⟨x,a,p⟩).1
+  exact ⟨disease,x,systemsInEachPart member linked penetration x m,blocks x a p⟩
+
+theorem restorationOfCirculation (fixedAgain restored : Prop)
+    (flow : restored → ¬ fixedAgain) : fixedAgain → ¬ restored :=
+  fun f h => flow h f
+
+theorem signsAndRecovery {O : Type} (affected persists hampers : O → Prop)
+    (ill fever beginning overcome succumb : Prop)
+    (blocks : ∀ x, affected x → persists x → hampers x)
+    (condition : (∃ x, affected x ∧ persists x ∧ hampers x) → ill)
+    (w : ∃ x, affected x ∧ persists x)
+    (response : ill → fever → beginning)
+    (finite : ill → overcome ∧ succumb) (sign : fever)
+    (fixedAgain restored : O → Prop) (flow : ∀ x, restored x → ¬ fixedAgain x) :
+    beginning ∧ overcome ∧ succumb ∧
+      ∃ x, affected x ∧ persists x ∧ hampers x ∧ (fixedAgain x → ¬ restored x) := by
+  obtain ⟨a,b,c⟩ := recoveryBegun affected persists hampers ill fever beginning
+    overcome succumb blocks condition w response finite sign
+  obtain ⟨x,e,p⟩ := w
+  exact ⟨a,b,c,x,e,p,blocks x e p,restorationOfCirculation (fixedAgain x) (restored x) (flow x)⟩
+
+theorem generationAndFinitude (n : Nature) (external reproduced kind need : Prop)
+    (assimilation : external → reproduced) (self : reproduced → n.returnToSelf)
+    (genus : reproduced → kind) (form : n.determinedFromWithin) (work : external)
+    (inadequate lack drive : Prop)
+    (felt : kind → inadequate → need) (tension : need → lack)
+    (impulse : lack → drive) (one : inadequate)
+    {A : Type} (offspring : A → A → Prop) (individual transient : A → Prop)
+    (product : ∀ x y, offspring x y → individual y)
+    (development : ∀ y, individual y → transient y)
+    (line : Nat → A) (m : Nat)
+    (completed : Prop) (issue : drive ∧ completed → offspring (line 0) (line 1))
+    (further : ∀ k, 0 < k → k < m+1 → offspring (line k) (line (k+1))) :
+    n.life ∧ need ∧ (completed → ∀ k, k < m+1 →
+      transient (line (k+1)) ∧ individual (line (k+1))) := by
+  obtain ⟨l,b,d⟩ := genusInAnother n external reproduced kind need assimilation self
+    genus form work inadequate lack drive felt tension impulse one
+  refine ⟨l,b,fun h => recurringFinitude offspring individual transient product development
+    line (m+1) ?_⟩
+  intro k t
+  cases k with
+  | zero => exact issue ⟨d,h⟩
+  | succ i => exact further _ (Nat.zero_lt_succ i) t
+
+
+-- §§370, 374–375. Both capacities belong to this finite organism.
+theorem finiteEvenInRecovery {A O : Type}
+    (offspring : A → A → Prop) (individual transient : A → Prop)
+    (product : ∀ x y, offspring x y → individual y)
+    (development : ∀ y, individual y → transient y)
+    (x y : A) (born : offspring x y)
+    (affected persists hampers : O → Prop)
+    (ill overcome succumb : A → Prop) (fever beginning : Prop)
+    (blocks : ∀ o, affected o → persists o → hampers o)
+    (condition : (∃ o, affected o ∧ persists o ∧ hampers o) → ill y)
+    (w : ∃ o, affected o ∧ persists o)
+    (response : ill y → fever → beginning)
+    (finite : ∀ t, individual t → ill t → overcome t ∧ succumb t)
+    (sign : fever) :
+    beginning ∧ overcome y ∧ succumb y ∧ transient y ∧
+    ¬ (∀ t, overcome t → ¬ transient t) := by
+  obtain ⟨one,ends⟩ := productOfGenus offspring individual transient product development x y born
+  obtain ⟨a,b,c⟩ := recoveryBegun affected persists hampers (ill y) fever beginning
+    (overcome y) (succumb y) blocks condition w response (finite y one) sign
+  exact ⟨a,b,c,ends,fun cancel => cancel y b ends⟩
 
 -- §§376, 381, 575–576. The middle of the first syllogism is
 -- presupposed by spirit in the second.

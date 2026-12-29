@@ -195,6 +195,96 @@ theorem neverRemote (base : P1Base m) (five : SameAttribute m) (prod : Productio
   obtain ⟨inside,cause⟩ := (immanentCause base five prod).1 _ (s.actual y part)
   exact ⟨y,path,fun rem => disjoined _ _ rem inside,cause,further⟩
 
+theorem determinationOfAction (fixed setsSelf undoes : X → Prop)
+    (absent : ∀ x, ¬fixed x → ¬setsSelf x)
+    (given : ∀ x, fixed x → ¬undoes x) :
+    ∀ x, (setsSelf x → fixed x) ∧ (undoes x → ¬fixed x) :=
+  fun x => ⟨fun h => Classical.byContradiction fun n => absent x n h,
+            fun h y => given x y h⟩
+
+structure Necessitation (m : P1Lang X A E) (prod : Production m) where
+  determined : X → Prop
+  canUndo : X → Prop
+  selfSet : X → Prop
+  contingent : X → Prop
+  operation : ∀ x, m.Mode x → prod.follows x → determined x
+  first : ∀ x, ¬determined x → ¬selfSet x
+  next : ∀ x, determined x → ¬canUndo x
+  modal : ∀ x, m.Mode x → prod.follows x → determined x → ¬canUndo x → ¬contingent x
+  divine : m.Necessary m.god → ¬contingent m.god
+
+theorem existenceAndAction (base : P1Base m) (five : SameAttribute m)
+    (prod : Production m) (d : Necessitation m prod) :
+    ∀ x, m.actual x → ¬d.contingent x ∧
+      (m.Mode x → prod.follows x ∧ d.determined x ∧ ¬d.canUndo x) := by
+  intro x hx
+  have step : m.Mode x → prod.follows x ∧ d.determined x ∧ ¬d.canUndo x := by
+    intro a
+    have fromGod := (infiniteIntellect prod x (prod.included x hx)).1
+    have fixed := d.operation x a fromGod
+    exact ⟨fromGod,fixed,fun h => (determinationOfAction _ _ _ d.first d.next x).2 h fixed⟩
+  refine ⟨?_,step⟩
+  rcases base.division x (.inl hx) with sub | mode
+  · rw [(onlySubstance base five).2 _ sub]
+    exact d.divine (necessarySubstance base m.god base.d6).2.1
+  · obtain ⟨f,g,h⟩ := step mode
+    exact d.modal x mode f g h
+
+theorem intellectualObject (base : P1Base m) (five : SameAttribute m)
+    (objective : X → Prop) (trueOf : ∀ x, objective x → m.actual x) :
+    ∀ x, objective x → (x = m.god ∨ m.Mode x) ∧ m.inOf x m.god ∧ m.through x m.god := by
+  intro x h
+  have existsNow := trueOf _ h
+  exact ⟨(base.division x (.inl existsNow)).imp ((onlySubstance base five).2 x) id,
+    inAndThrough base five x (.inl existsNow)⟩
+
+theorem producedNature (base : P1Base m) (five : SameAttribute m)
+    (thought produced : X → Prop)
+    (particular : ∀ x, thought x → m.Mode x)
+    (asEffect : ∀ x, m.Mode x → m.inOf x m.god → m.through x m.god → produced x) :
+    ∀ x, thought x → produced x ∧ x ≠ m.god := by
+  intro x h
+  have q := particular x h
+  obtain ⟨y,sy,diff,inside,via⟩ := q
+  have same := (onlySubstance base five).2 y sy
+  subst y
+  exact ⟨asEffect x (particular x h) inside via,diff⟩
+
+theorem volition (base : P1Base m) (five : SameAttribute m)
+    (prod : Production m) (s : Particulars m z) (w : X) (finite : s.fixed w)
+    (free : X → Prop)
+    (requires : ∀ x y, determines m z y x → ¬free x) :
+    ¬free w ∧ ∀ n, ∃ y, Traced s.fixed (determines m z) w n y ∧ ¬free y := by
+  obtain ⟨v,_,r⟩ := particularCause base five prod s w finite
+  refine ⟨requires w v r,fun n => ?_⟩
+  obtain ⟨y,t,_,u,_,q⟩ := finiteSeries base five prod s w finite n
+  exact ⟨y,t,requires y u q⟩
+
+theorem necessityOfWill (base : P1Base m) (five : SameAttribute m)
+    (prod : Production m) (s : Particulars m z)
+    (will infinite free byThought : X → Prop)
+    (casesOf : ∀ x, will x → s.fixed x ∨ infinite x)
+    (underAttr : ∀ x, infinite x → byThought x)
+    (need : ∀ x, byThought x → ¬free x)
+    (requires : ∀ x y, determines m z y x → ¬free x) :
+    ¬∃ w, will w ∧ free w := by
+  rintro ⟨w,h,l⟩
+  rcases casesOf _ h with p|q
+  · exact (volition base five prod s w p free requires).1 l
+  · exact need w (underAttr w q) l
+
+theorem noOtherOrder (base : P1Base m) (five : SameAttribute m)
+    (prod : Production m) (d : Necessitation m prod)
+    (different : Prop)
+    (change : (∀ x, m.actual x → m.Mode x → prod.follows x ∧ d.determined x) →
+      different → ∃ y, m.Sub y ∧ y ≠ m.god) :
+    ¬different := by
+  intro h
+  obtain ⟨y,sub,other⟩ := change (fun x hx p =>
+    let t := (existenceAndAction base five prod d x hx).2 p
+    ⟨t.1,t.2.1⟩) h
+  exact other ((onlySubstance base five).2 _ sub)
+
 -- TTP VI. L ranges over universal laws. A happening is considered as a
 -- determination of nature, not as the narrator's interpretation of it.
 structure Order (m : P1Lang X A E) (L : Type) where
@@ -597,6 +687,49 @@ theorem wholeAndSeries {S : Type} (e : Eternity f u) (a : ThoughtModes e S)
   cases path with
   | beginAt first => exact first
   | next _ part _ => exact part
+
+theorem tracedThought (base : P1Base m) (five : SameAttribute m)
+    (e : Eternity f u) (a : ThoughtModes e X) (members : X → Prop)
+    (collected : ∀ y, members y ↔ ∃ n, Traced a.mode (fun v u => v ≠ u ∧ a.fixes v u) a.understands n y)
+    (produced : X → Prop) (particular : ∀ x, a.mode x → m.Mode x)
+    (asEffect : ∀ x, m.Mode x → m.inOf x m.god → m.through x m.god → produced x) :
+    (∀ y, members y → a.intellect y ∧ produced y ∧ y ≠ m.god) ∧
+      ∀ n, ∃ y, Traced a.mode (fun v u => v ≠ u ∧ a.fixes v u) a.understands n y ∧ members y ∧ produced y ∧ ∃ w, a.intellect w ∧ w ≠ y ∧ a.fixes w y := by
+  have each : ∀ y, members y → a.intellect y ∧ produced y ∧ y ≠ m.god := by
+    intro y h
+    have q := wholeAndSeries e a members collected y h
+    exact ⟨q,producedNature base five _ _ particular asEffect y ((a.together y).mp q)⟩
+  refine ⟨each,fun n => ?_⟩
+  obtain ⟨y,t,_,further⟩ := infiniteIntellectOfGod e a n
+  have hy := (collected y).mpr ⟨n,t⟩
+  exact ⟨y,t,hy,(each _ hy).2.1,further⟩
+
+theorem respondingToHatred (r : RationalAction)
+    (avoid other canExtinguish turn kindness : Prop)
+    (evil : r.reason → avoid) (also : r.reason → avoid → other)
+    (powerOfLove : canExtinguish) (love : r.reason → other → canExtinguish → turn)
+    (generous : turn → kindness) :
+    r.a.virtue → other ∧ turn ∧ kindness := by
+  intro v
+  have h := ((byReason r).mp v).1
+  have care := also h (evil h)
+  have response := love h care powerOfLove
+  exact ⟨care,response,generous response⟩
+
+theorem withoutKnowledgeOfEternity (r : RationalAction)
+    (benefit wantReason wantInsight : H → Prop) (useful : ∀ h, benefit h)
+    (pursuit : ∀ h, r.reason → benefit h → wantReason h)
+    (goal : ∀ h, wantReason h → wantInsight h)
+    (help piety generosity : Prop)
+    (others : r.reason → (∀ h, wantInsight h) → help)
+    (pious : r.reason → help → piety)
+    (kind : r.reason → help → generosity) :
+    r.a.virtue → r.ownGood ∧ r.seek ∧ (∀ h, wantInsight h) ∧ piety ∧ generosity := by
+  intro v
+  obtain ⟨q,own⟩ := (byReason r).mp v
+  obtain ⟨seek,wish⟩ := understandingForOthers r benefit wantReason wantInsight useful pursuit goal v
+  have desire := others q wish
+  exact ⟨own,seek,wish,pious q desire,kind q desire⟩
 
 -- Vp32c goes from an exercise of intuitive cognition to love. Vp42
 -- invokes the origin of this love in such cognition. This does not

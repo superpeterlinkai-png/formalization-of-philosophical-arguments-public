@@ -74,6 +74,23 @@ theorem exclusionOfDeceit (cause : ∃ c, PerfectOrigin m c)
   exact lack (perfect p)
 
 -- The same cause must satisfy all these requirements. Keep their uses separate.
+theorem artificeInTheCause (intrinsic higher : C → P → Prop)
+    (actual : ∀ c, m.original c → m.actual c)
+    (source : ∀ c, m.original c → ∀ p, m.represents p → intrinsic c p ∨ higher c p)
+    (has : ∀ c p, intrinsic c p ∨ higher c p → m.has c p) : Adequate m :=
+  fun c o => ⟨actual c o,fun p h => has c p (source c o p h)⟩
+
+theorem originOfTheIdea (comparison : Comparison m)
+    (cause : m.actual m.ego → (∀ p, m.represents p) → ∃ c, m.original c)
+    (intrinsic higher : C → P → Prop)
+    (actual : ∀ c, m.original c → m.actual c)
+    (source : ∀ c, m.original c → ∀ p, m.represents p → intrinsic c p ∨ higher c p)
+    (has : ∀ c p, intrinsic c p ∨ higher c p → m.has c p)
+    (defect : ∀ c, m.deceives c → ∃ p, ¬ m.has c p) :
+    ∃ c, PerfectOrigin m c ∧ ¬m.deceives c :=
+  exclusionOfDeceit m (originalOfUnity m comparison cause
+    (artificeInTheCause m intrinsic higher actual source has)) defect
+
 structure Principles : Prop where
   origin : m.actual m.ego → (∀ p, m.represents p) → ∃ c, m.original c
   adequate : Adequate m
@@ -434,6 +451,101 @@ theorem twoCompleteThings {F W : Type} (comparison : Comparison m)
   have body := (completeThing recognized sufficient whole criterion _ _ bodily.1 bodily.2).1
   exact ⟨mind,body,realDistinction m comparison origin adequate
     (fun x y => whole x ∧ without x y) possible b power ⟨mind,one⟩ ⟨body,two⟩⟩
+
+theorem handAndBody (part incomplete : C → C → Prop) (complete : C → Prop)
+    (relative : ∀ x y, part x y → incomplete x y)
+    (hand body : C) (p : part hand body) (h : complete hand) :
+    incomplete hand body ∧ ¬(∀ x y, incomplete x y → ¬complete x) :=
+  ⟨relative _ _ p, fun rule => rule hand body (relative _ _ p) h⟩
+
+theorem compositionOfMan {F : Type} (recognized : C → F → Prop)
+    (sufficient : F → C → Prop) (whole : C → Prop)
+    (criterion : ∀ x a, recognized x a → sufficient a x → whole x)
+    (thought extension : F) (b man : C)
+    (mental : recognized m.ego thought ∧ sufficient thought m.ego)
+    (bodily : recognized b extension ∧ sufficient extension b)
+    (part incomplete : C → C → Prop) (relative : ∀ x y, part x y → incomplete x y)
+    (compose : part m.ego man ∧ part b man) :
+    (whole m.ego ∧ incomplete m.ego man) ∧ (whole b ∧ incomplete b man) ∧
+       ¬(∀ x y, incomplete x y → ¬whole x) := by
+  have a := (completeThing recognized sufficient whole criterion _ _ mental.1 mental.2).1
+  have c := (completeThing recognized sufficient whole criterion _ _ bodily.1 bodily.2).1
+  obtain ⟨p,h⟩ := handAndBody part incomplete whole relative m.ego man compose.1 a
+  exact ⟨⟨a,p⟩,⟨c,relative _ _ compose.2⟩,h⟩
+
+def conceivedApart {J F : Type} (view : J → F → Prop) (x y : F) :=
+  ∃ j, view j x ∧ ¬view j y
+
+theorem genusInTheSpecies {F K : Type} (v : K → F → Prop)
+    (species : F → F → Prop) (included : ∀ x y, species x y → ∀ j, v j x → v j y) :
+    ∀ x y, conceivedApart v x y → ¬species x y :=
+  fun x y ⟨j,h,n⟩ p => n (included x y p j h)
+
+theorem figureAndCircle {F K : Type} (v : K → F → Prop)
+    (circle figure : F) (j : K) (shape : v j figure) (omit : ¬v j circle)
+    (need : ∀ u, v u circle → v u figure) :
+    conceivedApart v figure circle ∧ ¬conceivedApart v circle figure :=
+  ⟨⟨j,shape,omit⟩,fun ⟨u,c,n⟩ => n (need u c)⟩
+
+theorem twoDirectionsInGeometry {F K : Type} (property : F → Prop)
+    (view : K → F → Prop) (k : K) (angle squares : F)
+    (right : view k angle) (equation : property squares) (overlooked : ¬view k squares)
+    (reverse : ∀ j, view j squares → view j angle)
+    (denial : F → Prop) (reject : ∀ p, denial p → ¬property p) :
+    conceivedApart view angle squares ∧ ¬conceivedApart view squares angle ∧
+      ¬denial squares ∧ ¬(∀ a, property a → view k a) := by
+  obtain ⟨r,n,d,a⟩ := rightTriangle property view k angle squares right equation overlooked reverse denial reject
+  exact ⟨⟨k,r,overlooked⟩,a,d,n⟩
+
+theorem conceptOfBody {J : Type} (v : J → C → Prop) (b : C) (mental : J → Prop)
+    (need : ∀ j, v j m.ego → mental j) (k : J) (body : v k b)
+    (exclude : ¬mental k) : conceivedApart v b m.ego :=
+  ⟨k,body,fun h => exclude (need k h)⟩
+
+theorem neitherGenusNorSpecies {K : Type} (v : K → C → Prop)
+    (species : C → C → Prop) (included : ∀ x y, species x y → ∀ j, v j x → v j y)
+    (b : C) (mind : conceivedApart v m.ego b) (body : conceivedApart v b m.ego) :
+    ¬species m.ego b ∧ ¬species b m.ego := by
+  have test := genusInTheSpecies v species included
+  exact ⟨test _ _ mind,test _ _ body⟩
+
+theorem distinctionWithoutEnumeration {F W K : Type} (comparison : Comparison m)
+    (origin : m.actual m.ego → (∀ p, m.represents p) → ∃ c, m.original c)
+    (adequate : Adequate m) (possible : W → C → Prop)
+    (recognized : C → F → Prop) (sufficient : F → C → Prop) (whole : C → Prop)
+    (criterion : ∀ x a, recognized x a → sufficient a x → whole x)
+    (thought extension : F) (b : C)
+    (mental : recognized m.ego thought ∧ sufficient thought m.ego)
+    (bodily : recognized b extension ∧ sufficient extension b)
+    (v : K → C → Prop) (one : conceivedApart v m.ego b)
+    (mark : K → Prop) (need : ∀ j, v j m.ego → mark j)
+    (k : K) (corp : v k b) (exclude : ¬mark k)
+    (power : ∀ c, m.actual c → (∀ p, m.has c p) →
+      ∀ x y, whole x ∧ conceivedApart v x y → ∃ w, possible w x ∧ ¬possible w y)
+    (species : C → C → Prop) (included : ∀ x y, species x y → ∀ j, v j x → v j y)
+    (revealed knows equalPower required : Prop) (test : knows → revealed ∨ equalPower)
+    (limit : ¬equalPower) (order : required → knows) (ordinary : ¬revealed) :
+    ¬required ∧ ¬species m.ego b ∧ m.ego ≠ b ∧
+      (∃ w, possible w m.ego ∧ ¬possible w b) ∧
+      (∃ w, possible w b ∧ ¬possible w m.ego) := by
+  have two := conceptOfBody m v b mark need k corp exclude
+  have independent := twoCompleteThings m comparison origin adequate possible recognized sufficient
+    whole criterion thought extension b mental bodily (conceivedApart v) one two power
+  exact ⟨(assuranceOfAdequacy revealed knows equalPower required test limit order ordinary).2,
+    (neitherGenusNorSpecies m v species included b one two).1,independent.2.2⟩
+
+theorem comparisonOfTheCases {F K : Type} (property : F → Prop)
+    (view : K → F → Prop) (k : K) (angle squares : F)
+    (right : view k angle) (equation : property squares) (overlooked : ¬view k squares)
+    (reverse : ∀ j, view j squares → view j angle)
+    (denial : F → Prop) (reject : ∀ p, denial p → ¬property p)
+    {J : Type} (v : J → C → Prop) (b : C)
+    (mark : J → Prop) (need : ∀ j, v j m.ego → mark j)
+    (w : J) (corp : v w b) (exclude : ¬mark w) :
+    ¬ (conceivedApart v b m.ego → conceivedApart view squares angle) := by
+  have fail := (twoDirectionsInGeometry property view k angle squares right equation overlooked
+    reverse denial reject).2.1
+  exact fun h => fail (h (conceptOfBody m v b mark need w corp exclude))
 
 theorem sensoryCause (med : Meditation m A) (p : Principles m)
     (makes bodily : C → Prop) (intellect cooperation tendency remedy : Prop)

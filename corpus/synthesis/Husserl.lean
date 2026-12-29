@@ -563,6 +563,132 @@ theorem presentThroughPast (understands advance : Nat → Prop)
   have h := accessByStages understands advance first progress n work
   exact ⟨h,renew h reached⟩
 
+-- §55 and the supplementary text in Hua VI, p. 284
+theorem anotherSenseLayer (enc : Encounter c u w d z k p) (a b : J) (m n : Nat)
+    (i : I) (v : V) (seen : ((c.view w).line b).content n i v)
+    (lacks : ∀ y, ¬ fieldContent (c.view u) i y) :
+    objectAt c u a m = objectAt c w b n ∧ throughAnother c u i v ∧
+    ¬ ∃ y, fieldContent (c.view u) i y ∧ y ≠ v := by
+  obtain ⟨eq,h,_⟩ := missingLayer c u w d z k p enc a b m n i v seen lacks
+  exact ⟨eq,layerWithoutOpposition c u i v h lacks⟩
+
+-- §§32–33. The position belongs to the act under description.
+theorem firstAcquisition (n : Nat) (i : I) (v : V)
+    (posits : X → Prop) (explicates habit familiar : X → I → V → Prop)
+    (creation : ∀ x, posits x → explicates x i v → habit x i v)
+    (kept : ∀ x, habit x i v → familiar x i v)
+    (act : posits (r.pole 0)) (part : explicates (r.pole n) i v) :
+    habit (r.pole 0) i v ∧ familiar (r.pole 0) i v := by
+  rw [samePole r n] at part
+  have h := creation _ act part
+  exact ⟨h,kept _ h⟩
+
+theorem familiarAtAnotherView (n m : Nat) (i : I) (v : V)
+    (posits : X → Prop) (explicates habit familiar : X → I → V → Prop)
+    (creation : ∀ x, posits x → explicates x i v → habit x i v)
+    (kept : ∀ x, habit x i v → familiar x i v)
+    (act : posits (r.pole 0)) (part : explicates (r.pole n) i v) :
+    familiar (r.pole m) i v := by
+  rw [samePole r m]
+  exact (firstAcquisition r n i v posits explicates habit familiar creation kept act part).2
+
+theorem cancelledConviction {T : Type} (memory valid cancelled : T → Prop)
+    (withdraw : ∀ t, cancelled t → ¬ valid t)
+    (later : T) (remembers : memory later) (lost : cancelled later) :
+    ¬ valid later ∧ ¬ (∀ t, memory t → valid t) :=
+  ⟨withdraw _ lost,fun h => withdraw _ lost (h _ remembers)⟩
+
+theorem decisionWhileAsleep {T : Type} (abandoned holds asleep : T → Prop)
+    (lasts : ∀ t, ¬ abandoned t → holds t)
+    (t : T) (continues : ¬ abandoned t) (sleep : asleep t) :
+    holds t ∧ ¬ (∀ s, holds s → ¬ asleep s) :=
+  ⟨lasts _ continues,fun h => h t (lasts _ continues) sleep⟩
+
+theorem myCompletedAct {T : Type} (done fulfilled mine : T → Prop)
+    (changeMode : ∀ t, done t → fulfilled t)
+    (recognize : ∀ t, fulfilled t → mine t) (t : T) (achieved : done t) :
+    fulfilled t ∧ mine t :=
+  ⟨changeMode _ achieved,recognize _ (changeMode _ achieved)⟩
+
+theorem personalStyle {T H S : Type} (state : T → H → Prop) (style : T → S)
+    (a b : T) (stable : style a = style b)
+    (newHabit : ∃ h, ¬ state a h ∧ state b h) :
+    state a ≠ state b ∧ ¬ ∃ f : S → H → Prop, ∀ t, f (style t) = state t := by
+  obtain ⟨h,old,fresh⟩ := newHabit
+  have diff : state a ≠ state b := fun e => old (e.symm ▸ fresh)
+  refine ⟨diff,?_⟩
+  rintro ⟨f,k'⟩
+  exact diff ((k' a).symm.trans ((congrArg f stable).trans (k' b)))
+
+theorem changingMilieu {T H S : Type} (state : T → H → Prop) (style : T → S)
+    (a b : T) (stable : style a = style b)
+    (change : T → T → Prop)
+    (correlate : ∀ i j, change i j → ∃ h, ¬ state i h ∧ state j h)
+    (development : change a b) :
+    state a ≠ state b ∧ ¬ ∃ f : S → H → Prop, ∀ t, f (style t) = state t :=
+  personalStyle state style a b stable (correlate _ _ development)
+
+-- §58. Restrict to a visitor who actually enters communication.
+theorem visitingMember {G : Type} (g : G)
+    (member immediate canDeepen : People → G → Prop)
+    (native : ∀ a, member a g → canDeepen a g)
+    (specific : ∀ a, immediate a g → member a g)
+    (inGroup : member u g) (outside : ¬ member w g)
+    (requires : ∀ a i j, soc.addresses a i j → c.empathy i j)
+    (contact : soc.communicates w u) :
+    ∃ a, soc.addresses a w u ∧ c.given w u ∧ ¬ c.original w u ∧
+      canDeepen u g ∧ ¬ immediate w g ∧ u ≠ w := by
+  obtain ⟨⟨a,h⟩,_,v,t⟩ := intentionalAddress c w u soc requires contact
+  exact ⟨a,h,v,t,historicalAccess u w g member immediate canDeepen native specific inGroup outside⟩
+
+theorem enteringHistory {G : Type} (g : G)
+    (member immediate canDeepen : People → G → Prop)
+    (native : ∀ a, member a g → canDeepen a g)
+    (specific : ∀ a, immediate a g → member a g)
+    (inGroup : member u g) (outside : ¬ member w g)
+    (requires : ∀ a i j, soc.addresses a i j → c.empathy i j)
+    (contact : soc.communicates w u)
+    (understands advance : Nat → Prop)
+    (initial : c.given w u → member u g → understands 0)
+    (progress : ∀ i, understands i → advance i → understands (i+1))
+    (n : Nat) (work : ∀ i, i < n → advance i)
+    (past easier : Prop) (renew : understands n → past → easier) (reached : past) :
+    ¬ immediate w g ∧ understands n ∧ easier := by
+  obtain ⟨_,_,given,_,_,no,_⟩ := visitingMember c u w soc g member immediate canDeepen
+    native specific inGroup outside requires contact
+  exact ⟨no,presentThroughPast understands advance (initial given inGroup)
+    progress n work past easier renew reached⟩
+
+theorem communicationAcrossMilieus {Environment World : Type}
+    (milieu : People → Environment) (nature : People → World)
+    (common : ∀ a b, nature a = nature b) (different : milieu u ≠ milieu w)
+    (requires : ∀ a i j, soc.addresses a i j → c.empathy i j)
+    (contact : soc.communicates w u) :
+    c.given w u ∧ nature u = nature w ∧
+    ¬ ∃ f : World → Environment, ∀ a, f (nature a) = milieu a := by
+  have h := intentionalAddress c w u soc requires contact
+  exact ⟨h.2.2.1,severalCultures u w milieu nature common different⟩
+
+-- Hua VI, supplementary text, pp. 303–305
+theorem regularTogether {A R : Type} (apperceptive : A → Prop)
+    (implicit discoverable : A → R → Prop)
+    (typical : ∀ a, apperceptive a → ∃ r, implicit a r)
+    (unfold : ∀ a r, implicit a r → discoverable a r)
+    (a : A) (experience : apperceptive a) :
+    ∃ r, implicit a r ∧ discoverable a r := by
+  obtain ⟨z',h⟩ := typical a experience
+  exact ⟨z',h,unfold _ _ h⟩
+
+theorem homeAndDistance {A R : Type} (apperceptive : A → Prop)
+    (implicit discoverable : A → R → Prop)
+    (typical : ∀ a, apperceptive a → ∃ r, implicit a r)
+    (unfold : ∀ a r, implicit a r → discoverable a r)
+    (home far : A) (here : apperceptive home) (there : apperceptive far) :
+    (∃ r, implicit home r ∧ discoverable home r) ∧
+    (∃ s, implicit far s ∧ discoverable far s) :=
+  ⟨regularTogether apperceptive implicit discoverable typical unfold home here,
+   regularTogether apperceptive implicit discoverable typical unfold far there⟩
+
 -- VI.8, 11–12, 16. Conditions on the content of a possible synthesis.
 -- The fulfilment of the identifying part is given separately; it
 -- cannot be inferred from equality in the type of poles.
