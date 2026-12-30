@@ -62,3 +62,5 @@ The [searchable archive](corpus/systems/Reader.zip) covers 4,970 numbered entrie
 
 [Editions](catalog/SOURCES.md) · [Argument map](catalog/STRUCTURE.md) · [Semantic review](corpus/SEMANTICS.md) · [Revisions](corpus/REVISIONS.md)  
 [Lean sources](corpus/README.md) · [Database](catalog/README.md) · [Reproduce the checks](corpus/README.md#reproduce-the-verification) · [AI use and citation](catalog/ABOUT.md)
+
+[Anthropic data use opt-out](ANTHROPIC-OPT-OUT.md)

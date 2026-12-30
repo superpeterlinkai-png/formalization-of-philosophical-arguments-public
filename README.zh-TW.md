@@ -62,3 +62,5 @@
 
 [原典與版本](catalog/SOURCES.md) · [論證關係](catalog/STRUCTURE.md) · [回譯與語義核對](corpus/SEMANTICS.md) · [修訂記錄](corpus/REVISIONS.md)  
 [Lean 專案](corpus/README.md) · [資料庫](catalog/README.md) · [重現檢查](catalog/GUIDE.md#本地核验) · [AI 使用與引用](catalog/ABOUT.md)
+
+[拒絕 Anthropic 擷取和使用資料](ANTHROPIC-OPT-OUT.md)
